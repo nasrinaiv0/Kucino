@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "product": "Kucino",
+  "formerly": "Cucino",
+  "source": "Conversation product vision and master architecture illustrations, 2026-12-07",
+  "status": "reconstructed conceptual vector references, not exported original pixels or runtime screenshots",
+  "sampleData": true,
+  "historicalMeaning": "Earlier diagrams retained; the current product requirements and revised architecture govern.",
+  "illustrations": [
+    {
+      "id": "01-brand-chef-mark",
+      "title": "Original culinary brand direction",
+      "description": "Earlier chef-hat mark, updated to the Kucino name; forest, gold and cream.",
+      "category": "Brand",
+      "historical": true,
+      "width": 800,
+      "height": 420,
+      "file": "illustrations/01-brand-chef-mark.svg"
+    },
+    {
+      "id": "02-original-ecosystem",
+      "title": "Original six-module ecosystem",
+      "description": "Initial product structure, retained as historical concept.",
+      "category": "Product diagram",
+      "historical": true,
+      "width": 900,
+      "height": 403,
+      "file": "illustrations/02-original-ecosystem.svg"
+    },
+    {
+      "id": "03-home",
+      "title": "What are you craving?",
+      "description": "Davao City • manual location selection supported",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 705,
+      "file": "illustrations/03-home.svg"
+    },
+    {
+      "id": "04-explore-categories",
+      "title": "Explore categories",
+      "description": "Browse categories or search using natural language.",
+      "category": "Product diagram",
+      "historical": false,
+      "width": 900,
+      "height": 653,
+      "file": "illustrations/04-explore-categories.svg"
+    },
+    {
+      "id": "05-explore-map",
+      "title": "Explore nearby",
+      "description": "Schematic map • fictional offers and pins",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 730,
+      "file": "illustrations/05-explore-map.svg"
+    },
+    {
+      "id": "06-rewards-wallet",
+      "title": "Your rewards wallet",
+      "description": "Fictional balances; pending and settled rewards must be distinct.",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 670,
+      "file": "illustrations/06-rewards-wallet.svg"
+    },
+    {
+      "id": "07-qr-redemption",
+      "title": "QR voucher redemption",
+      "description": "Online, authorized, one-time confirmation; no live offer is represented.",
+      "category": "Workflow",
+      "historical": false,
+      "width": 900,
+      "height": 452,
+      "file": "illustrations/07-qr-redemption.svg"
+    },
+    {
+      "id": "08-planner-modes",
+      "title": "Budget planning modes",
+      "description": "Only budget is mandatory; defaults are visible and editable.",
+      "category": "Product diagram",
+      "historical": false,
+      "width": 900,
+      "height": 528,
+      "file": "illustrations/08-planner-modes.svg"
+    },
+    {
+      "id": "09-budget-planner",
+      "title": "AI meal planner",
+      "description": "Static reference for the adjustable budget/quantity demo.",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 948,
+      "file": "illustrations/09-budget-planner.svg"
+    },
+    {
+      "id": "10-nutrition",
+      "title": "Estimated nutrition",
+      "description": "Illustrative values for a chicken and rice bowl, per serving; not computed from the planner.",
+      "category": "Nutrition concept",
+      "historical": false,
+      "width": 700,
+      "height": 390,
+      "file": "illustrations/10-nutrition.svg"
+    },
+    {
+      "id": "11-cuisine-catalog",
+      "title": "Explore by cuisine",
+      "description": "Recipe origin, chef nationality and specialty are distinct fields.",
+      "category": "Product diagram",
+      "historical": false,
+      "width": 900,
+      "height": 778,
+      "file": "illustrations/11-cuisine-catalog.svg"
+    },
+    {
+      "id": "12-chef-recipe",
+      "title": "Chef recipe",
+      "description": "Original and AI-adapted versions must remain distinct.",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 712,
+      "file": "illustrations/12-chef-recipe.svg"
+    },
+    {
+      "id": "13-pantry-market-cycle",
+      "title": "Pantry and market feedback loop",
+      "description": "Confirmed purchases and cooking update pantry and spending.",
+      "category": "Workflow",
+      "historical": false,
+      "width": 800,
+      "height": 540,
+      "file": "illustrations/13-pantry-market-cycle.svg"
+    },
+    {
+      "id": "14-original-architecture",
+      "title": "Initial system topology",
+      "description": "Historical first-pass modular architecture, superseded by revised reference.",
+      "category": "Architecture diagram",
+      "historical": true,
+      "width": 960,
+      "height": 994,
+      "file": "illustrations/14-original-architecture.svg"
+    },
+    {
+      "id": "15-ai-planning-workflow",
+      "title": "AI planning pipeline",
+      "description": "AI proposes, deterministic software calculates, authoritative data verifies.",
+      "category": "Workflow",
+      "historical": false,
+      "width": 900,
+      "height": 594,
+      "file": "illustrations/15-ai-planning-workflow.svg"
+    },
+    {
+      "id": "16-merchant-dashboard",
+      "title": "Merchant dashboard",
+      "description": "Conceptual business KPIs and weekly redemption chart.",
+      "category": "Merchant mockup",
+      "historical": false,
+      "width": 900,
+      "height": 520,
+      "file": "illustrations/16-merchant-dashboard.svg"
+    },
+    {
+      "id": "17-subscriptions",
+      "title": "Proposed subscriptions",
+      "description": "Illustrative free and Plus tiers; pricing requires market validation.",
+      "category": "Commercial concept",
+      "historical": true,
+      "width": 800,
+      "height": 455,
+      "file": "illustrations/17-subscriptions.svg"
+    },
+    {
+      "id": "18-original-roadmap",
+      "title": "Original six-phase roadmap",
+      "description": "Historical release sequence; use the latest delivery roadmap for implementation.",
+      "category": "Roadmap",
+      "historical": true,
+      "width": 900,
+      "height": 452,
+      "file": "illustrations/18-original-roadmap.svg"
+    },
+    {
+      "id": "19-design-system",
+      "title": "Brand palette and typography",
+      "description": "Forest, gold, cream, sage and charcoal; proposed typography and accessible UI.",
+      "category": "Brand",
+      "historical": false,
+      "width": 900,
+      "height": 500,
+      "file": "illustrations/19-design-system.svg"
+    },
+    {
+      "id": "20-product-positioning",
+      "title": "Product positioning matrix",
+      "description": "Illustrative comparison; no audited competitor claims.",
+      "category": "Product diagram",
+      "historical": true,
+      "width": 900,
+      "height": 535,
+      "file": "illustrations/20-product-positioning.svg"
+    },
+    {
+      "id": "21-product-vision",
+      "title": "Kucino product vision",
+      "description": "The intelligent food and lifestyle super app.",
+      "category": "Brand",
+      "historical": false,
+      "width": 800,
+      "height": 430,
+      "file": "illustrations/21-product-vision.svg"
+    },
+    {
+      "id": "22-expanded-ecosystem",
+      "title": "Expanded twelve-module ecosystem",
+      "description": "Current product modules; not separate services or deployables.",
+      "category": "Product diagram",
+      "historical": false,
+      "width": 900,
+      "height": 653,
+      "file": "illustrations/22-expanded-ecosystem.svg"
+    },
+    {
+      "id": "23-cookbook",
+      "title": "My cookbook",
+      "description": "Your personal culinary collection • fictional account data.",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 728,
+      "file": "illustrations/23-cookbook.svg"
+    },
+    {
+      "id": "24-guided-cooking",
+      "title": "Guided cooking",
+      "description": "Step navigation, narration and independent timers are planned.",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 730,
+      "file": "illustrations/24-guided-cooking.svg"
+    },
+    {
+      "id": "25-cooking-journal",
+      "title": "Cooking journal",
+      "description": "Private confirmed sessions • sample costs and statistics.",
+      "category": "Mobile mockup",
+      "historical": false,
+      "width": 430,
+      "height": 660,
+      "file": "illustrations/25-cooking-journal.svg"
+    },
+    {
+      "id": "26-cooking-session-lifecycle",
+      "title": "Cooking session lifecycle",
+      "description": "Resume paused cooking; confirmed completion is the only automatic history event.",
+      "category": "Workflow",
+      "historical": false,
+      "width": 900,
+      "height": 555,
+      "file": "illustrations/26-cooking-session-lifecycle.svg"
+    },
+    {
+      "id": "27-revised-architecture",
+      "title": "Revised system architecture",
+      "description": "Modular monolith with explicit boundaries, authoritative state and adapters.",
+      "category": "Architecture diagram",
+      "historical": false,
+      "width": 960,
+      "height": 1190,
+      "file": "illustrations/27-revised-architecture.svg"
+    },
+    {
+      "id": "28-cooking-completion",
+      "title": "Confirmed cooking completion",
+      "description": "Single transaction for terminal state and authorized inventory movements; derived work after commit.",
+      "category": "Workflow",
+      "historical": false,
+      "width": 900,
+      "height": 452,
+      "file": "illustrations/28-cooking-completion.svg"
+    },
+    {
+      "id": "29-revised-roadmap",
+      "title": "Implementation sequence",
+      "description": "Proposed delivery sequence; use repository release gates for execution.",
+      "category": "Roadmap",
+      "historical": false,
+      "width": 900,
+      "height": 778,
+      "file": "illustrations/29-revised-roadmap.svg"
+    },
+    {
+      "id": "30-updated-brand-mark",
+      "title": "Kucino K mark",
+      "description": "Current proposed name and minimalist K/leaf app mark.",
+      "category": "Brand",
+      "historical": false,
+      "width": 800,
+      "height": 420,
+      "file": "illustrations/30-updated-brand-mark.svg"
+    }
+  ],
+  "interactiveDemo": "interactive-demo.html"
+}

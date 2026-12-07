@@ -1,0 +1,104 @@
+# Data model, API contracts and invariants
+
+Proposed relational schema and versioned REST surface; identifiers UUID unless external IDs are explicitly namespaced. All records have appropriate timestamps, revision, provenance and deletion policy. Use UTC instants, local date/timezone for schedules, integer money minor units and currency code, exact decimal quantities and canonical units. Final migrations/OpenAPI generated in implementation; no executable schema yet.
+
+## 1. Domain model
+
+| Entities | Key fields / relationships |
+| --- | --- |
+| users, profiles, devices, consents, notification_preferences | user ID, auth subject, locale, currency, region, consent type/version/time, role; separate sensitive preference record |
+| households, household_members, invites | household ID, user ID, role, status, expiry; membership scoped |
+| merchants, merchant_members, branches, branch_categories, place_refs | owner/roles, spatial location, timezone, hours/source, verification/status, external provider + ID unique |
+| menus, menu_items, merchant_products | branch, name, price/currency, source/time, status, SKU/pack |
+| offers, offer_versions, offer_branches, eligibility_rules, card_programs, saved_offers | merchant/branch, type, validity, cap/quota, conditions, version, source, state |
+| claims, redemption_tokens, redemptions, partner_events | user, offer version, expiry, token hash, status, transaction reference, unique idempotency/partner event ID |
+| reward_accounts, reward_ledger, reconciliation_runs | owner/program/currency or points unit, delta, pending/available/reversed/expired classification, reference, reversal link; immutable entries |
+| chefs, creator_members, specialties, cuisines, chef_collections | owner, verification, region, specialty relation, license/rights status |
+| recipes, recipe_versions, recipe_ingredients, recipe_steps, media_assets, licenses | recipe logical ID, version unique, author, original/adaptation lineage, title, yield, units, safety/allergen metadata, ordered step IDs, media rights, status |
+| ingredients, ingredient_aliases, conversions, nutrient_facts, allergen_facts | canonical ID, locale, base unit, conversion factor/source, edible yield, nutrients per reference amount, preparation/source version, unknown vs zero |
+| products, pack_sizes, price_observations | canonical ingredient/SKU/store/region, pack unit/count, currency/amount, validity, availability, provenance |
+| bookmarks, collections, collection_members, saved_places | user + recipe unique, saved version optional, collection membership user-scoped, timestamps/notes |
+| cooking_sessions, cooking_step_states, cooking_timers, cooking_events | user/optional household, recipe/version, snapshot/hash, scale, state, cursor, revision, actual servings; timer ID/deadline/remaining/state; client event unique per actor/session |
+| cooking_history | unique completed session ID or manual event ID, owner, recipe/version, snapshot reference, completed time/source, actual servings, private notes/rating/actual cost; deletion/tombstone policy |
+| budgets, meal_plans, plan_versions, planned_meals, meal_allocations, plan_locks | scope, budget/currency/time window, recipe version, portions, ingredient quantities, locks, pricing/nutrition snapshot references, state/revision |
+| pantry_items, inventory_batches, inventory_movements | owner scope, canonical ingredient, quantity, unit, optional expiry, movement delta, source, unique event ID and reversal link |
+| shopping_lists, shopping_items, receipts, receipt_lines | scope, plan version optional, required/purchase quantity, pack, estimate/actual, item status, revision, confirmed receipt source, limited raw receipt retention |
+| ai_conversations, ai_requests, tool_audits | scoped conversation ID, minimal permitted history, model/tool versions, status, usage, trace ID; sensitive payload retention policy |
+| outbox_events, idempotency_keys, notifications, moderation_reports, audit_events | event/version/actor/correlation ID, dispatch attempts, dedup keys, scoped reason and retention |
+
+Add FK integrity, uniqueness, nonnegative bounded decimal constraints and valid status enums; use scoped composite keys or validated access joins to prevent cross-tenant references. Index branch geospatial data, public recipe cuisine/status, user bookmarks/history by timestamp, active offer validity/branch, latest price by region/SKU/currency, and outbox pending queue. Cursor pagination with stable (timestamp, ID) sort. Separate sensitive columns/encryption keys from general data and sanitize rich text.
+
+## 2. State machines and business invariants
+
+- Recipe: draft -> review -> published -> retired/takedown. Published versions immutable; edits create draft version. Rights/entitlement checked before serving or adapting. History snapshots may retain permitted minimal metadata, but not revoked media/content.
+- Session: in_progress <-> paused -> completed or abandoned (terminal). In_progress -> completed/abandoned directly; paused -> completed only via explicit finish review. Reopen means new session. Local pending_sync is client transport status, not authoritative state. Timer: running <-> paused -> elapsed/canceled; reset creates a new timer generation; deadline and remaining duration nonnegative. Timer events don't finalize session.
+- History: completion record created only on explicit authenticated finish; one per session enforced unique. Manual log unique event key; history deletion does not erase unrelated reward/stock ledger. No duplicate analytics event on retries.
+- Plan: draft -> saved/active -> archived; revision conflicts resolved via preview; saved versions immutable, current pointer advances. Original recipe untouched by plan edits.
+- Offer: draft -> review -> scheduled/active -> paused/expired/retired. Claim: claimed -> redeemed/expired/canceled. Redemption: pending -> confirmed/rejected -> reversed if confirmed and authorized. Token consumed atomically, validity/rules re-evaluated on confirmation. Offer rules versioned; define at publication whether outstanding claims are honored under old terms.
+- Rewards: append-only credit/debit/reversal entries with unique event reference; available balances derived from valid entries, pending separate; currency/points not mixed. Never silently edit balances. Reconcile partner statement before settlement. Refund rules versioned.
+- Inventory: confirmed signed movements within scope, one logical event per source/action; quantity never negative without explicit discrepancy resolution. Corrections compensating movements. Use row lock/optimistic revision and atomic transactions.
+- Budget: purchase quantity rounded to pack, estimated checkout spend includes known taxes/fees and immediate discount only, pantry consumption nonnegative, future cashback not reducing checkout. Nutrition values distinguish missing vs zero. Every estimate has source/version and freshness.
+- All state changes authorization checked server-side, with audit where sensitive. Unique constraints and transactions enforce invariants even if clients retry simultaneously.
+
+## 3. API conventions
+
+Base /v1; JSON typed request/response with OpenAPI generated from contracts in implementation. Auth bearer/session via managed identity; public reads use throttling; server scopes by authenticated subject not user_id supplied in request. Idempotency-Key required for retryable mutations (completion, redemption, inventory, receipt, partner events); key scoped to actor+operation and request hash; different payload on same key -> conflict. If-Match/expected_revision for mutable records; 409 returns current revision and resolvable conflict. Cursor pagination; stable error envelope { code, message, details, request_id, retryable }; 400 malformed, 401 auth, 403 forbidden, 404 unavailable/resource not found, 409 conflict, 422 business constraint, 429 throttled, 503 provider degraded. No sensitive details in errors. Read endpoints redact fields based on role/entitlement. All request sizes and filters bounded. Use request IDs, tracing and API version deprecation policy.
+
+| Endpoints (proposed) | Scope / behavior |
+| --- | --- |
+| GET/PATCH /me; GET/POST/DELETE /me/consents; POST /me/export; DELETE /me | own account, export/deletion jobs |
+| GET/POST /households; POST /households/{id}/invites; POST /invites/{id}/accept; DELETE /households/{id}/members/{userId} | membership/role checked |
+| GET /places; GET /places/{id}; GET /places/{id}/offers; PUT/DELETE /me/saved-places/{id} | public place query, user saves |
+| GET /offers; GET /offers/{id}; POST /offers/{id}/eligibility-preview; PUT/DELETE /me/saved-offers/{id}; GET/PATCH /me/card-programs | public plus personalized eligibility |
+| POST /offers/{id}/claims; GET /me/claims; POST /claims/{id}/token; POST /claims/{id}/cancel | consumer claims |
+| POST /merchant/redemptions/validate; POST /merchant/redemptions/confirm; POST /merchant/redemptions/{id}/reverse | scoped branch, token/receipt and audit |
+| GET /me/reward-accounts; GET /me/reward-transactions; POST /partners/{provider}/events | own ledger; signed partner webhook, later |
+| GET /chefs; GET /chefs/{id}; GET /recipes; GET /recipes/{id}; GET /recipes/{id}/versions/{version} | published, authorized content |
+| POST /recipes/{id}/adaptations | licensed source, private draft with provenance |
+| GET /me/bookmarks; PUT/DELETE /me/bookmarks/{recipeId}; GET/POST /me/collections; PATCH/DELETE /me/collections/{id}; PUT/DELETE /me/collections/{id}/recipes/{recipeId} | idempotent personal library |
+| POST /cooking-sessions; GET /cooking-sessions; GET /cooking-sessions/{id}; PATCH /cooking-sessions/{id}; POST /cooking-sessions/{id}/events | scoped session start, resume, progress, timer transitions |
+| POST /cooking-sessions/{id}/complete; POST /cooking-sessions/{id}/abandon | explicit terminal transitions |
+| GET /me/cooking-history; GET/PATCH/DELETE /me/cooking-history/{id}; POST /me/cooking-history/manual; POST /me/cooking-history/{id}/cook-again | own history, notes or new session |
+| POST /plans/generate; GET/POST /plans; GET/PATCH /plans/{id}; POST /plans/{id}/preview-edit; POST /plans/{id}/optimize; POST /plans/{id}/restore; GET /plans/{id}/versions | scoped validated draft and revisions; asynchronous jobs optional |
+| POST /ai/conversations; POST /ai/conversations/{id}/messages; GET /jobs/{id} | structured streamed/draft output or poll; cancel where feasible |
+| GET /ingredients; GET /prices; POST /nutrition/estimate | reference, quote and deterministic estimates |
+| GET/POST /pantry/items; PATCH /pantry/items/{id}; POST /pantry/movements; GET/POST /shopping-lists; GET/PATCH /shopping-lists/{id}; POST /shopping-lists/{id}/items | scoped inventory and lists |
+| POST /receipts/import; GET /receipts/{id}; POST /receipts/{id}/confirm | upload intent, OCR review, confirm |
+| POST/PATCH /merchant/branches; POST/PATCH /merchant/menus; POST/PATCH /merchant/offers; GET /merchant/reports | merchant-specific authorization |
+| POST/PATCH /creator/recipes; POST /creator/recipes/{id}/submit; GET /creator/analytics | chef ownership, license and review |
+| POST /reports; GET/PATCH /admin/moderation/{id}; GET /admin/audit | support/moderation role restrictions |
+| GET/PATCH /me/notification-preferences; POST/DELETE /me/devices | opted-in delivery and device cleanup |
+
+Bulk list changes and deletions require scoped operations; final method/path details and media upload flows to be finalized in OpenAPI. Provider webhook paths and auth intentionally abstract until partner chosen.
+
+## 4. Representative payloads
+
+Start cooking: POST /v1/cooking-sessions
+```json
+{"recipe_id":"recipe-uuid","recipe_version_id":"version-uuid","servings":"2","locale":"en-PH","client_event_id":"uuid"}
+```
+Response:
+```json
+{"id":"session-uuid","state":"in_progress","revision":1,"snapshot":{"recipe_version_id":"version-uuid","servings":"2","ordered_step_ids":["step-1","step-2"],"hash":"server-generated"},"current_step_id":"step-1","completed_step_ids":[],"timers":[]}
+```
+Actual response includes authorized scaled ingredients/steps or a scoped snapshot reference.
+
+Session event: POST /v1/cooking-sessions/{id}/events with expected_revision, client_event_id, event_type (step_completed, step_selected, playback_position_changed, timer_started, timer_paused, timer_resumed, timer_canceled, session_paused/resumed), payload, client timestamp. Server validates step IDs, transitions and timer duration, returns canonical revision and timers. Timer deadlines stored with source and recovery metadata; never trust an arbitrary deadline from client without validation.
+
+Complete: POST /v1/cooking-sessions/{id}/complete with Idempotency-Key header and body:
+```json
+{"expected_revision":8,"client_event_id":"uuid","actual_servings":"2","confirm_cooked":true,"consume_pantry":false,"notes":"Optional private note"}
+```
+Returns session state, history ID, revision, optional inventory result. If already completed with same intent return original result; differing terminal intent conflicts. If requested inventory update conflicts return reviewable 409 without partial completion; user may retry with corrected quantities or no pantry update.
+
+Generate plan: POST /v1/plans/generate
+```json
+{"budget":{"amount_minor":50000,"currency":"PHP"},"region":"PH","days":1,"servings":2,"meal_types":["breakfast","lunch","dinner","snack"],"constraints":{"excluded_ingredients":[],"allergy_status":"unspecified"},"locks":[]}
+```
+Response schema: plan_id, revision, status (feasible/estimated_feasible/infeasible/needs_data), assumptions, meal allocations with recipe_version_id and scaled quantities, shopping lines with required/purchase quantities, packs, currency and source/time, checkout subtotal/discounts/fees/total, unknown cost count, estimate range, pantry allocation, consumed-cost estimate, estimated nutrients per serving and missing values, warnings, remaining budget, alternatives. If unknown totals cannot be bounded, total may be null and feasibility needs_data; never label as guaranteed budget fit. Allergen status unspecified is visible and does not imply allergy-free food.
+
+## 5. Events and transactions
+
+Outbox envelope: event_id, type, schema_version, occurred_at, aggregate_id, aggregate_revision, scope_id, correlation_id, minimal payload. Events include recipe.published/retired, bookmark.saved/removed, cooking.session.started/paused/completed/abandoned, cooking.history.logged/deleted, pantry.movement.recorded, plan.version.saved, price.observed, offer.published/expired, claim.created, redemption.confirmed/reversed, reward.entry.posted, receipt.confirmed. Consumers dedup by event_id; ordering only guaranteed per aggregate with revision checks. Keep private data out of event payload unless required and authorized. Publish after commit via durable outbox, retry safely, dead-letter with alert and replay. Partner webhooks verify signature, timestamp and unique event ID before processing.
+
+Transaction boundaries: session completion+history+optional inventory+outbox; voucher confirmation+quota+redemption+eligible ledger+outbox; receipt confirmation+purchase movements+outbox; plan save+version pointer+outbox. Lock consistent resource order and retry serialization conflicts. No cross-provider transaction assumed; external operations use pending status, reconciliation and compensating records.
