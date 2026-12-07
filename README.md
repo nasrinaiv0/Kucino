@@ -29,3 +29,13 @@ These documents propose a Philippines-first pilot with localization and internat
 - Show provenance, uncertainty and freshness for prices, nutrition, offers and content.
 - Build a modular monolith first; split services only when measured needs warrant it.
 - No production integration until its contractual, regulatory and security gates are met.
+
+## Design references and coding-agent responsibilities
+
+- [Design illustration gallery](docs/design/README.md): 30 SVG reconstructions of the conversation's concept illustrations, including current and historical architecture and UI concepts.
+- [Design manifest](docs/design/manifest.json) and [local interactive reference demo](docs/design/interactive-demo.html).
+- [AGENTS.md](AGENTS.md): mandatory shared responsibility charter following Vayad; Codex owns authoritative engineering and builds, Claude owns frontend/user-facing implementation and residual scope.
+- [CLAUDE.md](CLAUDE.md): Claude frontend execution mandate; read AGENTS.md first.
+- [Frontend visual contract](docs/design/frontend-quality.md) and [agent handoff template](docs/engineering/agent-handoff.md).
+
+Illustrations are reconstructed concepts, not actual runtime screenshots. No autonomous agent was invoked, app implemented, production deployment or merge authorized by this documentation change.
