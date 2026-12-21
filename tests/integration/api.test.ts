@@ -15,6 +15,7 @@ test('local recipe HTTP journey, strict origin, isolation, optimistic revisions 
   const at = server.address()
   assert(at && typeof at === 'object')
   const url = `http://127.0.0.1:${at.port}`
+  const accounts = new Map<string, string>()
   async function request(
     path: string,
     cookie = '',
@@ -22,7 +23,14 @@ test('local recipe HTTP journey, strict origin, isolation, optimistic revisions 
     body?: unknown,
     overrides: Record<string, string> = {},
   ) {
-    const headers: Record<string, string> = { cookie, origin: url, 'X-Kucino': 'recipe', ...overrides }
+    const profile = accounts.get(cookie)
+    const headers: Record<string, string> = {
+      cookie,
+      origin: url,
+      'X-Kucino': 'recipe',
+      ...(profile ? { 'X-Kucino-Profile': profile } : {}),
+      ...overrides,
+    }
     if (method !== 'GET') headers['content-type'] = 'application/json'
     return fetch(url + path, { method, headers, body: body ? JSON.stringify(body) : undefined })
   }
@@ -39,6 +47,7 @@ test('local recipe HTTP journey, strict origin, isolation, optimistic revisions 
     assert.match(r.headers.get('set-cookie') ?? '', /HttpOnly/)
     const cookie = r.headers.get('set-cookie')?.split(';')[0]
     assert(cookie)
+    accounts.set(cookie, (await r.json()).account)
     return cookie
   }
   const a = await bootstrap(),
@@ -46,6 +55,28 @@ test('local recipe HTTP journey, strict origin, isolation, optimistic revisions 
   assert.notEqual(a, b)
   const recipeId = 'adobo',
     version = 'wikibooks.4630209.1'
+  const stale = { 'X-Kucino-Profile': accounts.get(a) ?? '' }
+  assert.equal((await request('/v1/me/bookmarks', b, 'GET', undefined, stale)).status, 401)
+  assert.equal(
+    (await request('/v1/me/bookmarks', b, 'GET', undefined, { 'X-Kucino-Profile': '' })).status,
+    401,
+  )
+  assert.equal((await request('/v1/me/bookmarks/adobo', b, 'PUT', { version }, stale)).status, 401)
+  assert.equal(
+    (
+      await request(
+        '/v1/cooking-sessions',
+        b,
+        'POST',
+        { recipeId, version, portions: '1', locale: 'en' },
+        { ...stale, 'idempotency-key': randomUUID() },
+      )
+    ).status,
+    401,
+  )
+  assert.equal((await request('/v1/demo', b, 'DELETE', undefined, stale)).status, 401)
+  assert.equal((await request('/v1/demo', b, 'POST', {}, stale)).status, 401)
+  assert.deepEqual(await (await request('/v1/cooking-sessions', b)).json(), [])
   const versionPath = `/v1/recipes/${recipeId}/versions/${version}`
   const detail = await (await request(`${versionPath}?portions=2&locale=en`, a)).json()
   assert.equal(detail.lines[1].measurement, '160 ml')

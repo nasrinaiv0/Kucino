@@ -17,3 +17,9 @@ The guide warns about divergent wall and monotonic clocks, marks uncertain timer
 ## Edition withdrawal
 
 A 404 or 410 on an edition or cooking session withdraws the matching ID and version. Remove that edition’s cached detail, drafts, bookmarks, card and visible history, dismiss any open guide for it, and keep other meals available. A queue keeps processing the other versions after this response. A refreshed profile contains the complete visible catalog. Reconcile against it on reconnect and check individual sessions missing from the active list, even if another meal still has pending changes. A user who remains completely offline can retain an authorized snapshot until the local grant expires. Instant remote takedown for a disconnected client is unavailable.
+
+## Profile lifecycle
+
+A cookie authenticates the actor and the tab supplies the expected account via `X-Kucino-Profile`. All private reads, writes, retries and reset require both to match. The server never uses the supplied header to choose an actor. The client closes private views and forgets only its own encrypted generation after rejection. Tabs with BroadcastChannel share the reset signal. Browser history restores reload their grant. Without channel support the server still enforces the precondition on each request.
+
+Reset requires a network response. A failed or offline request preserves the existing profile and local progress and leaves the retry available. Successful reset revokes the cookie and forgets the profile in that browser. A response lost after server commitment is reconciled by the next profile check. The isolated server retains inaccessible demonstration records until its test data is removed by its operator. Production retention and erasure remain open.

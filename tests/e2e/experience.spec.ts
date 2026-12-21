@@ -1,5 +1,20 @@
 import { expect, type Page, test } from '@playwright/test'
 
+async function historyFor(page: Page) {
+  const origin = new URL(page.url()).origin
+  const bootstrap = await page.request.post('/v1/demo', {
+    headers: { origin, 'X-Kucino': 'recipe' },
+    data: {},
+  })
+  expect(bootstrap.ok()).toBe(true)
+  const { account } = await bootstrap.json()
+  const response = await page.request.get('/v1/me/cooking-history', {
+    headers: { 'X-Kucino-Profile': account },
+  })
+  expect(response.ok()).toBe(true)
+  return response.json()
+}
+
 async function open(page: Page, path = '/') {
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -35,7 +50,7 @@ test('30% viewer, gestures, reversible real geometry and list synchronization', 
   await expect(page.locator('[data-line=rice]')).toContainText('As needed')
   await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Cooking instructions' })).toBeAttached()
-  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
+  expect(await historyFor(page)).toEqual([])
 })
 test.describe('Media failure injection', () => {
   // A controlling worker can bypass Playwright request routing on WebKit.
@@ -78,10 +93,10 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
     }
     await dialog.getByRole('button', { name: i === 5 ? 'Review and finish' : 'Next step' }).click()
   }
-  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
+  expect(await historyFor(page)).toEqual([])
   await dialog.getByRole('button', { name: 'Confirm cooked' }).click()
   await expect(dialog.getByRole('heading', { name: 'Cooking complete' })).toBeVisible()
-  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toHaveLength(1)
+  expect(await historyFor(page)).toHaveLength(1)
 })
 
 test('opening after idle loads every model on the first animated page', async ({ page }) => {
@@ -122,5 +137,5 @@ test('guide warns about a clock jump without claiming completion', async ({ page
   })
   await expect(dialog.getByRole('status').filter({ hasText: 'Clock changed' })).toBeVisible()
   await expect(dialog.locator('.timer-row .time')).not.toContainText('Time’s up')
-  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
+  expect(await historyFor(page)).toEqual([])
 })

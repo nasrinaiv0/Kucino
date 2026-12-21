@@ -74,6 +74,10 @@ export class Offline {
   static clear() {
     return Vault.clear()
   }
+  forget() {
+    // A rejected stale tab must never clear a replacement profile.
+    return this.#vault.change((state) => [state?.generation === this.#generation ? null : state, undefined])
+  }
   now() {
     return this.#clock.time()
   }
@@ -234,10 +238,7 @@ export class Offline {
           throw error
         }
         if ([401, 403].includes(status)) {
-          await this.#vault.change((state) => [
-            state?.generation === this.#generation ? null : state,
-            undefined,
-          ])
+          await this.forget()
           throw error
         }
         if (status >= 400 && status < 500) {

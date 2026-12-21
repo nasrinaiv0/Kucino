@@ -20,11 +20,18 @@ export class ApiError extends Error {
     this.code = code
   }
 }
-export async function request<T>(path: string, method = 'GET', value?: object, key?: string): Promise<T> {
+export async function request<T>(
+  path: string,
+  method = 'GET',
+  value?: object,
+  key?: string,
+  expected?: string,
+): Promise<T> {
   const timeout = new AbortController()
   const handle = window.setTimeout(() => timeout.abort(), 10000)
   try {
     const headers: Record<string, string> = { 'X-Kucino': 'recipe' }
+    if (expected) headers['X-Kucino-Profile'] = expected
     if (value) headers['Content-Type'] = 'application/json'
     if (key) headers['Idempotency-Key'] = key
     const res = await fetch(`/v1/${path}`, {
@@ -47,13 +54,6 @@ export async function request<T>(path: string, method = 'GET', value?: object, k
 type Edition = Pick<RecipeCard, 'id' | 'version'>
 const retired = (error: unknown) => error instanceof ApiError && [404, 410].includes(error.status)
 const sessions = 'cooking-sessions'
-async function submit(id: string, key: string, revision: number, action: Progress | Finish) {
-  const finish = 'confirmCooked' in action
-  const body = finish
-    ? { ...action, expectedRevision: revision }
-    : { event: action, expectedRevision: revision }
-  return request<Session>(`${sessions}/${id}${finish ? '/complete' : '/events'}`, 'POST', body, key)
-}
 const pathFor = (card: RecipeCard) => `recipes/${card.id}/versions/${card.version}`
 function byRevision(sessions: Session[], entry: Session) {
   return [entry, ...sessions.filter((s) => s.id !== entry.id)].filter(
@@ -74,6 +74,39 @@ export class Kitchen {
   #inFlight: Promise<void> | null = null
   #submit: Map<string, string> = new Map()
   #listeners = new Set<() => void>()
+  #channel: BroadcastChannel | null = null
+  constructor() {
+    try {
+      this.#channel = new BroadcastChannel('kucino-demo-profile')
+      this.#channel.onmessage = ({ data }) => {
+        if (this.#account && data === this.#account) void this.purge(false)
+      }
+    } catch {
+      // The profile precondition still protects every private HTTP operation.
+    }
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) location.reload()
+    })
+  }
+  async #request<T>(path: string, method = 'GET', value?: object, key?: string): Promise<T> {
+    if (this.denied) throw new ApiError(401, 'changed_profile')
+    const account = this.#account
+    try {
+      const result = await request<T>(path, method, value, key, account)
+      if (this.denied || this.#account !== account) throw new ApiError(401, 'changed_profile')
+      return result
+    } catch (error) {
+      if (error instanceof ApiError && [401, 403].includes(error.status)) await this.purge()
+      throw error
+    }
+  }
+  #send = async (id: string, key: string, revision: number, action: Progress | Finish) => {
+    const finish = 'confirmCooked' in action
+    const body = finish
+      ? { ...action, expectedRevision: revision }
+      : { event: action, expectedRevision: revision }
+    return this.#request<Session>(`${sessions}/${id}${finish ? '/complete' : '/events'}`, 'POST', body, key)
+  }
   #notify() {
     for (const cb of this.#listeners) cb()
   }
@@ -123,7 +156,7 @@ export class Kitchen {
   async #load() {
     let profile: SnapshotMeta | null = null
     try {
-      profile = await request<SnapshotMeta>('demo', 'POST', {})
+      profile = await this.#request<SnapshotMeta>('demo', 'POST', {})
       if (this.#account && this.#account !== profile.account) {
         await this.purge()
         throw new ApiError(401, 'changed_profile')
@@ -136,7 +169,12 @@ export class Kitchen {
       this.disconnected = true
     }
     if (!this.recovery || profile) {
-      this.recovery = await Offline.open(profile, submit)
+      const recovery = await Offline.open(profile, this.#send)
+      if (this.denied) {
+        if (profile?.account === recovery?.account) await recovery?.forget()
+        throw new ApiError(401, 'changed_profile')
+      }
+      this.recovery = recovery
     }
     if (profile) {
       // A fresh grant includes the complete set of currently visible editions.
@@ -179,7 +217,7 @@ export class Kitchen {
     return this.#inFlight
   }
   async refresh() {
-    if (this.disconnected) return
+    if (this.disconnected || this.denied) return
     try {
       await this.recovery?.sync().catch((e) => {
         if (e.status !== 409) throw e
@@ -192,9 +230,9 @@ export class Kitchen {
         this.#notify()
       }
       const [saved, history, active] = await Promise.all([
-        request<Bookmark[]>('me/bookmarks'),
-        request<History[]>('me/cooking-history'),
-        request<Session[]>(sessions),
+        this.#request<Bookmark[]>('me/bookmarks'),
+        this.#request<History[]>('me/cooking-history'),
+        this.#request<Session[]>(sessions),
       ])
       const visible = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
       this.saved = saved.filter(visible)
@@ -208,7 +246,7 @@ export class Kitchen {
         for (const old of local) {
           if (active.some((s) => s.id === old.id)) continue
           try {
-            const remote = await request<Session>(`${sessions}/${old.id}`)
+            const remote = await this.#request<Session>(`${sessions}/${old.id}`)
             await this.recovery.remember(remote)
           } catch (error) {
             if (!retired(error)) throw error
@@ -224,23 +262,27 @@ export class Kitchen {
     }
     this.#notify()
   }
-  async purge() {
+  async purge(broadcast = true) {
+    if (this.denied) return
+    this.denied = true
     clearTimeout(this.#expires)
+    const recovery = this.recovery
+    if (broadcast && this.#account) this.#channel?.postMessage(this.#account)
+    this.#channel?.close()
+    this.#channel = null
+    this.#submit.clear()
     this.cards = []
     this.active = []
     this.saved = []
     this.history = []
     this.recovery = null
-    this.denied = true
-    await Offline.clear()
     this.#notify()
+    await recovery?.forget()
   }
   async leave() {
-    try {
-      await request('demo', 'DELETE')
-    } finally {
-      await this.purge()
-    }
+    if (!navigator.onLine || this.disconnected) throw new ApiError(503, 'offline')
+    await this.#request('demo', 'DELETE')
+    await this.purge()
   }
   async detail(card: RecipeCard, portions?: string, locale: Locale = language) {
     const path = pathFor(card)
@@ -248,7 +290,7 @@ export class Kitchen {
     const key = ['detail', card.id, card.version, locale, portions ?? 'base'].join('.')
     try {
       if (this.disconnected || !navigator.onLine) throw new TypeError('offline')
-      const data = await request<Scaled>(url)
+      const data = await this.#request<Scaled>(url)
       if (data.recipe.id !== card.id || data.recipe.version !== card.version || data.locale !== locale)
         throw new ApiError(409, 'edition')
       await this.#cache(key, data)
@@ -274,7 +316,7 @@ export class Kitchen {
     const remove = this.bookmarked(card.id, card.version)
     this.saved = await this.#checkEdition(
       card,
-      request<Bookmark[]>(
+      this.#request<Bookmark[]>(
         `me/bookmarks/${card.id}`,
         remove ? 'DELETE' : 'PUT',
         remove ? undefined : { version: card.version },
@@ -296,7 +338,7 @@ export class Kitchen {
     this.#submit.set(token, key)
     const canonical = await this.#checkEdition(
       snapshot.recipe,
-      request<Session>(sessions, 'POST', start, key),
+      this.#request<Session>(sessions, 'POST', start, key),
     )
     const session = (await this.recovery?.remember(canonical)) ?? canonical
     this.#submit.delete(token)
@@ -308,7 +350,7 @@ export class Kitchen {
     const next = await this.#checkEdition(
       session.snapshot.recipe,
       this.recovery?.apply(session, action) ??
-        submit(session.id, crypto.randomUUID(), session.revision, action),
+        this.#send(session.id, crypto.randomUUID(), session.revision, action),
     )
     this.active = byRevision(this.active, next)
     if (await this.recovery?.pending()) this.disconnected = !navigator.onLine
@@ -316,7 +358,7 @@ export class Kitchen {
     return next
   }
   async latest({ id, snapshot }: Session) {
-    const latest = await this.#checkEdition(snapshot.recipe, request<Session>(`${sessions}/${id}`))
+    const latest = await this.#checkEdition(snapshot.recipe, this.#request<Session>(`${sessions}/${id}`))
     const entry = (await this.recovery?.remember(latest, true)) ?? latest
     this.active = byRevision(this.active, entry)
     this.#notify()

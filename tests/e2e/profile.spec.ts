@@ -30,3 +30,53 @@ test.describe('Edition and profile transport faults', () => {
     await expect(page.locator('.catalog-item').filter({ hasText: 'Chicken Adobo' })).toHaveCount(0)
   })
 })
+
+async function resetPrompt(page: Page) {
+  await page.getByRole('button', { name: 'Recipe options' }).click()
+  await page.getByRole('button', { name: 'Forget this profile' }).click()
+  return page.getByRole('button', { name: 'Confirm reset' })
+}
+
+test.describe('Profile lifecycle', () => {
+  test.use({ serviceWorkers: 'block' })
+  test('a failed profile reset is retryable and preserves unsynchronized local steps across reload', async ({
+    page,
+    context,
+  }) => {
+    await recipe(page)
+    const dialog = await guide(page)
+    await page.route('**/v1/cooking-sessions/*/events', (r) => r.abort())
+    await dialog.getByRole('button', { name: 'Next step' }).click()
+    await expect(dialog.getByText('Step 2 of 6')).toBeVisible()
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    const reset = await resetPrompt(page)
+    await context.setOffline(true)
+    await reset.click()
+    await expect(page.getByText('Please reconnect and retry.')).toBeVisible()
+    await expect(reset).toBeEnabled()
+    await context.setOffline(false)
+    await page.reload()
+    await page.getByRole('button', { name: 'Continue cooking' }).click()
+    await page.getByRole('button', { name: 'Resume', exact: true }).click()
+    await expect(page.getByText('Step 2 of 6')).toBeVisible()
+  })
+  test('a confirmed reset dismisses the other tab and only the new profile can save', async ({
+    page,
+    context,
+  }) => {
+    await recipe(page)
+    const other = await context.newPage()
+    await recipe(other)
+    await guide(other)
+    const reset = await resetPrompt(page)
+    await reset.click()
+    await expect(other.getByRole('dialog')).toHaveCount(0)
+    await expect(other.getByRole('button', { name: 'Try again' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+    await page.getByRole('button', { name: 'Save recipe', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Remove bookmark' })).toBeVisible()
+    await other.reload()
+    await expect(other.getByRole('button', { name: 'Remove bookmark' })).toBeVisible()
+    await expect(other.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+  })
+})

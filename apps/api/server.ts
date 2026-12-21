@@ -75,6 +75,15 @@ export function app(options: { db: string; catalog?: Catalog }) {
           return
         }
         const actor = profiles.actor(req)
+        const expected = req.headers['x-kucino-profile']
+        const privateRoute =
+          path.startsWith('/v1/me/') ||
+          path.startsWith('/v1/cooking-sessions') ||
+          (path === '/v1/demo' && method === 'DELETE')
+        // The cookie determines identity. A tab must prove it still expects
+        // that identity before it can read, change, or clear private state.
+        if ((privateRoute || expected !== undefined) && (!actor || actor !== expected))
+          throw new StoreError(401, 'changed_profile')
         if (path === '/v1/demo') {
           if (method === 'POST') {
             await body(req, z.strictObject({}))

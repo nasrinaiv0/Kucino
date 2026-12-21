@@ -332,6 +332,7 @@ function settings() {
           await kitchen.leave()
           location.reload()
         } catch {
+          confirm.disabled = false
           announce(t('Please reconnect and retry.', 'Kumonekta at subukan muli.', 'Riconnettiti e riprova.'))
         }
       })
