@@ -3,8 +3,8 @@
     "version": "wikibooks.4630209.1",
     "recipe": "7966af04854b58b4ca979df7b2abfca15714f37c7960217460f162efdd56f87c",
     "dish": {
-      "source": "3302dca6c8cf3db4f121ccc1fb41fb7a496d0098286cd436fce07c911fb11b17",
-      "image": "1b7a5f2dbbc10d12ccbc2463d303a3765e56274a2f81e744dea0bd2b816f4da3"
+      "source": "13efd4bf7ff9025ee97b0c32a51d55b518934cc93e17392cf49422847bca9ef5",
+      "image": "e6ee9c3637614c9c91f3e89364b091c4a7dfdd4ebfe3ea8e7a846a7048b8af3f"
     },
     "ingredients": {
       "chicken": {
@@ -227,8 +227,8 @@
     "version": "wikibooks.4629624.1",
     "recipe": "6808779e7cabd10d6cf869a7a99de17852a9d94100b4b0c3feadd64190481112",
     "dish": {
-      "source": "3e758c514b7ebc4cb923449f06831069ba1866128f0c6051678fc7e28d659383",
-      "image": "1f3587a0b0b0fbb2c695947c66bcdaa8f1e09c3504471aff491156b07e356184"
+      "source": "1117e6108ee90125b7424e6b65c118d06dd7e0cc508b1ffed935cc74456e070e",
+      "image": "7b53c54a291ac8cacd0fac6615fcaab474cdee2c94e5729aaf84e8588a273563"
     },
     "ingredients": {
       "oxtail": {

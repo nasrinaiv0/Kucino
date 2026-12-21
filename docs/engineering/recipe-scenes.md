@@ -36,15 +36,15 @@ The orthographic frustum uses CSS-pixel world units. A 64-band radial support en
 
 ## Measured payloads and provisional caps
 
-Byte counts and triangles from the packed library at 6f3acf8. Primitive counts exclude shadow and contact passes. Actual frame counters are separate.
+Byte counts and triangles from the packed library after the adobo and kare-kare rice update on 21 December 2026. Primitive counts exclude shadow and contact passes. Actual frame counters are separate.
 
 | Dish | Lite bytes | Full bytes | Lite triangles | Full triangles | Full primitives |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Chicken Adobo | 1,486,048 | 3,405,372 | 34,212 | 79,590 | 12 |
+| Chicken Adobo | 1,520,176 | 3,467,956 | 37,124 | 86,364 | 12 |
 | Aglio | 952,252 | 1,377,276 | 33,044 | 76,860 | 5 |
 | Gelato | 669,160 | 926,936 | 14,934 | 34,732 | 2 |
 | Halo-Halo | 811,152 | 1,154,356 | 22,750 | 52,940 | 13 |
-| Kare-Kare | 1,006,960 | 1,436,592 | 25,988 | 60,478 | 15 |
+| Kare-Kare | 1,026,416 | 1,472,080 | 27,622 | 64,276 | 15 |
 | Pancit | 1,393,756 | 1,991,012 | 39,436 | 91,744 | 13 |
 | Pears | 621,952 | 870,704 | 14,924 | 34,712 | 4 |
 | Sinigang | 812,900 | 1,125,236 | 16,924 | 39,468 | 15 |
