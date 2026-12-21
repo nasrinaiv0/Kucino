@@ -46,3 +46,48 @@ test('offline recipe reload restores a guided session and confirms a queued meal
   await expect(dialog.locator('.catalog-item')).toHaveCount(1)
   await expect(dialog.locator('.catalog-item')).toContainText('1 batch')
 })
+
+test('a conflicting server edit cannot silently complete the offline meal', async ({ page, context }) => {
+  test.setTimeout(100_000)
+  await page.goto('/#/recipe/gelato')
+  const dialog = page.getByRole('dialog')
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  const started = page.waitForResponse((r) => r.url().endsWith('/cooking-sessions') && r.status() === 201)
+  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
+  const response = await started
+  const { id, revision } = await response.json()
+  const account = await response.request().headerValue('X-Kucino-Profile')
+  expect(account).toBeTruthy()
+  const headers = {
+    'X-Kucino-Profile': account ?? '',
+    origin: new URL(page.url()).origin,
+    'X-Kucino': 'recipe',
+  }
+  // A separate API client makes progress without notifying the original page.
+  await expect(dialog.getByText('Step 1 of 5')).toBeVisible()
+  const remote = await page.request.post(`/v1/cooking-sessions/${id}/events`, {
+    headers: { ...headers, 'Idempotency-Key': crypto.randomUUID() },
+    data: { expectedRevision: revision, event: { kind: 'step', stepId: 'boil' } },
+  })
+  expect(remote.ok()).toBe(true)
+  await context.setOffline(true)
+  await page.waitForFunction(() => !navigator.onLine)
+  for (let i = 1; i <= 5; i++) {
+    await expect(dialog.getByText(`Step ${i} of 5`)).toBeVisible()
+    const check = dialog.getByRole('checkbox')
+    if (await check.count()) {
+      await check.check()
+      await expect(dialog.locator('h3.step-title')).toBeFocused()
+    }
+    await dialog.getByRole('button', { name: i === 5 ? 'Review and finish' : 'Next step' }).click()
+  }
+  await dialog.getByRole('button', { name: 'Confirm cooked' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Awaiting sync' })).toBeVisible()
+  await context.setOffline(false)
+  await expect(dialog.getByRole('heading', { name: 'Progress changed' })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Reload saved steps' }).click()
+  await expect(dialog.getByText('Step 2 of 5')).toBeVisible()
+  const entries = await page.request.get('/v1/me/cooking-history', { headers })
+  expect(entries.ok()).toBe(true)
+  expect(await entries.json()).toEqual([])
+})
