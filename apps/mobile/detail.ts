@@ -226,7 +226,7 @@ export class Detail {
         this.#count,
         button(
           'plain inspect',
-          t('View ingredients in 3D', 'Tingnan sa 3D', 'Vedi ingredienti in 3D'),
+          null,
           () => {
             this.#viewer.toggle(true)
           },
@@ -363,14 +363,13 @@ export class Detail {
   }
   #renderRows() {
     this.#rows = this.#data.lines.map((line, i) => {
-      const label = `${line.label} · ${line.measurement} · ${local(line.prep)}`
       const image = this.#card.thumbnails[i]
       const thumb = image ? picture(image.url, '', 'thumb') : el('span', 'thumb', icon(Utensils, 18))
       if (thumb instanceof HTMLImageElement) thumb.loading = 'lazy'
       const row = el('li', '')
       const select = button(
         'select',
-        label,
+        null,
         () => this.#viewer.select(i),
         thumb,
         el(

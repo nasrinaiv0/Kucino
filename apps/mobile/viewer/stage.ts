@@ -296,6 +296,7 @@ export class Stage {
     }
     const boxes = [bounds]
     const projected = [cooked]
+    const visible = this.#debug ? ([] as number[]) : null
     const labels = slots.flatMap((s) => (s.label ? [s.label] : []))
     // The first frame after idle has zero elapsed time, even when opening.
     if (!this.timeline.open && p === 0 && this.#loading) this.#clear()
@@ -341,6 +342,7 @@ export class Stage {
       }
       boxes.push(box)
       projected.push(projectedBox)
+      visible?.push(index)
       view.contact(boxes.length - 1, projectedBox, pitch, travel * 0.72)
     }
     view.draw()
@@ -354,6 +356,12 @@ export class Stage {
       const { render, memory } = view.renderer.info
       host.dataset.probe = JSON.stringify({
         projected,
+        visible,
+        page: this.#page,
+        pages: this.#grid.pages,
+        slots: slots.map((s) => s.index),
+        moveText: this.#grid.moveText,
+        progress: p,
         rails,
         labels,
         frames: this.#frames,

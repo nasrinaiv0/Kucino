@@ -165,7 +165,7 @@ function browse() {
       )
       const row = button(
         'catalog-item',
-        [local(card.title), date].filter(Boolean).join(', '),
+        null,
         () =>
           afterClose(panel, () => {
             if (portions) {

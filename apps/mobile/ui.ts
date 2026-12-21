@@ -75,11 +75,18 @@ export function icon(glyph: Glyph, size = 21) {
     'aria-hidden': 'true',
   })
 }
-export function button(cls: string, label: string, onclick: (event: MouseEvent) => void, ...kids: Child[]) {
+export function button(
+  cls: string,
+  label: string | null,
+  onclick: (event: MouseEvent) => void,
+  ...kids: Child[]
+) {
   const node = el('button', cls, ...kids)
   node.type = 'button'
-  node.setAttribute('aria-label', label)
-  node.title = label
+  if (label !== null) {
+    node.setAttribute('aria-label', label)
+    node.title = label
+  }
   node.addEventListener('click', onclick)
   return node
 }

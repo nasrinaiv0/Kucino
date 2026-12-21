@@ -94,7 +94,7 @@ export class Viewer {
       t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette'),
       options.browse,
       icon(ChevronLeft, 24),
-      el('span', '', t('Recipes', 'Mga resipe', 'Ricette')),
+      el('span', '', t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette')),
     )
     this.#save = button('glass save', '', options.save, icon(Bookmark, 21))
     this.saved(saved)
@@ -190,7 +190,7 @@ export class Viewer {
     if (!line) throw new Error('Unbound label')
     const node = button(
       'label',
-      `${line.label} · ${line.measurement}`,
+      null,
       () => this.select(index, true),
       el('strong', '', line.label),
       el('span', '', line.measurement),
@@ -333,11 +333,7 @@ export class Viewer {
     pin(this.#explode, open ? reassemble() : explore())
     this.#explode.replaceChildren(
       icon(open ? Layers2 : Box, 22),
-      el(
-        'span',
-        '',
-        open ? reassemble() : t('Explore ingredients', 'Tuklasin ang mga sangkap', 'Esplora gli ingredienti'),
-      ),
+      el('span', '', open ? reassemble() : explore()),
     )
     if (!ready) return
     for (const { index, label, model } of slots) {
