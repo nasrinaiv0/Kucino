@@ -1,0 +1,195 @@
+import {ArrowLeft,ArrowRight,Check,Clock,Pause,Play,RotateCcw,Timer as TimerIcon,Volume2,X} from 'lucide'
+import type {Scaled,Session,Timer,Progress,Finish} from '../../packages/contracts/cooking.ts'
+import {type Kitchen} from './data.ts'
+import {list,portionLabel,warnings} from './detail.ts'
+import {action,alertText,announce,button,checking,el,icon,language,local,sheet,t} from './ui.ts'
+
+function remain(timer:Timer,now:number){
+ return Math.max(0,timer.deadline!==null?Math.min(timer.remainingMs,timer.deadline-now):timer.remainingMs)
+}
+function duration(ms:number){
+ const s=Math.ceil(ms/1000)
+ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+}
+export function startGuide(kitchen:Kitchen,data:Scaled,resume?:Session){
+ let session=resume
+ const snapshot=resume?.snapshot??data
+ const recipe=snapshot.recipe
+ const title=local(recipe.title)
+ const panel=sheet(title,'guided',()=>void kitchen.refresh())
+ const {body}=panel
+ let busy=false,alive=true,clock=0
+ let voice:SpeechSynthesisUtterance|null=null
+ const timers=el('div','timers')
+ const warning=el('p','network')
+ warning.setAttribute('role','status')
+ const stop=()=>{if(voice){speechSynthesis.cancel();voice=null}}
+ panel.setCleanup(()=>{alive=false;stop();clearInterval(clock)})
+ const left=t('Previous','Bumalik','Indietro')
+ const finishText=t('Review and finish','Suriin at tapusin','Rivedi e termina')
+ function render(...nodes:HTMLElement[]){
+  if(!alive)return
+  clearInterval(clock)
+  stop()
+  body.replaceChildren(warning,...nodes)
+  body.scrollTop=0
+  const first=body.querySelector('h3')
+  if(first){first.tabIndex=-1;first.focus({preventScroll:true})}
+ }
+ function conflict(){
+  render(el('h3','',t('Progress changed','Nagbago ang progreso','Progressi modificati')),
+   el('p','',t('Another session changed these steps. Reload to discard conflicting local changes.','May nagbago sa ibang sesyon. I-reload upang alisin ang lokal na pagbabago.','Modifiche da un’altra sessione. Ricarica per scartare le modifiche locali in conflitto.')),
+   action(t('Reload saved steps','I-reload ang mga hakbang','Ricarica passaggi'),RotateCcw,()=>void perform(async()=>{
+    if(session)session=await kitchen.latest(session.id)
+   })))
+ }
+ async function perform(task:()=>Promise<unknown>,after=step){
+  if(busy)return
+  busy=true;body.inert=true
+  try{
+   await task()
+   if(!alive)return
+   const pending=session?await kitchen.recovery?.pendingTerminal(session.id):null
+   const unsynced=await kitchen.recovery?.pending()
+   warning.textContent=unsynced?t('Saved on this device. Reconnect to sync.','Nasa device ang datos. Kumonekta para mai-sync.','Salvato sul dispositivo. Riconnettiti per sincronizzare.'):''
+   if(pending)render(el('h3','',t('Awaiting sync','Naghihintay ng sync','In attesa di sincronizzazione')),el('p','',t('History updates after the server confirms.','Ia-update ang tala kapag nakumpirma na.','La cronologia si aggiorna dopo la conferma del server.')))
+   else after()
+  }catch(error){
+   if(error&&typeof error==='object'&&'status' in error&&error.status===409)conflict()
+   else {announce(alertText());if(session)step()}
+  }finally{busy=false;body.inert=false}
+ }
+ function send(event:Progress|Finish,after=step){
+  void perform(async()=>{
+   if(session)session=await kitchen.update(session,event)
+  },after)
+ }
+ function updateTimers(){
+  clearInterval(clock)
+  if(!session)return
+  timers.replaceChildren()
+  const visible=session.timers.filter(i=>i.state!=='canceled')
+  const ticks=visible.map(timer=>{
+   const text=el('span','time')
+   const running=timer.state==='running'
+   const toggle=button('circle',running?t('Pause timer','Ihinto muna','Pausa'):t('Resume timer','Ituloy','Riprendi'),()=>send({kind:running?'timer_pause':'timer_resume',timerId:timer.id}),icon(running?Pause:Play,17))
+   const reset=button('circle',t('Reset timer','Ulitin','Riavvia'),()=>send({kind:'timer_reset',timerId:timer.id}),icon(RotateCcw,17))
+   const cancel=button('circle',t('Remove timer','Alisin','Elimina timer'),()=>send({kind:'timer_cancel',timerId:timer.id}),icon(X,17))
+   const card=el('div','timer-row',el('span','',timer.label,text),toggle,reset,cancel)
+   timers.append(card)
+   let sent=false
+   return ()=>{
+    const value=remain(timer,kitchen.now())
+    const label=value===0?t('Time’s up · Check the food','Tapos na · Suriin ang luto','Tempo scaduto · Controlla il cibo'):duration(value)
+    if(text.textContent!==label)text.textContent=label
+    toggle.hidden=!value
+    if(!value&&!sent){announce(timer.label+' · '+label);sent=true}
+   }
+  })
+  const tick=()=>ticks.forEach(fn=>fn())
+  tick()
+  if(ticks.length)clock=window.setInterval(tick,400)
+ }
+ function step(){
+  if(!session||!alive)return
+  if(session.state==='completed'){complete();return}
+  if(session.state==='abandoned'){panel.close();return}
+  const i=recipe.steps.findIndex(s=>s.id===session?.currentStep)
+  const current=recipe.steps[i]
+  if(!current)return
+  const n=i+1,total=recipe.steps.length
+  const status=t(`Step ${n} of ${total}`,`Hakbang ${n} sa ${total}`,`Passaggio ${n} di ${total}`)
+  const bar=el('progress','');bar.value=n;bar.max=total;bar.setAttribute('aria-label',status)
+  const prep=el('p','',local(current.instruction))
+  const items=el('ul','items')
+  for(const id of current.lines){
+   const line=snapshot.lines.find(l=>l.id===id)
+   if(line)items.append(el('li','',local(line.name)+' · '+line.measurement))
+  }
+  const checkText=current.critical?t('I completed this safety step','Nagawa ko ang hakbang pangkaligtasan','Ho completato questo controllo'):t('Step complete','Tapos na','Fatto')
+  const done=session.completedSteps.includes(current.id)
+  const safety=checking(checkText,done,value=>send({kind:'check',stepId:current.id,done:value}))
+  safety.append(checkText)
+  safety.classList.add('confirm')
+  const next=recipe.steps[i+1],prev=recipe.steps[i-1]
+  const previous=action(left,ArrowLeft,()=>{if(prev)send({kind:'step',stepId:prev.id})},'secondary')
+  previous.disabled=!prev
+  const advance=action(next?t('Next step','Susunod','Avanti'):finishText,ArrowRight,()=>{
+   if(next)send({kind:'step',stepId:next.id})
+   else review()
+  })
+  advance.disabled=current.critical&&!done
+  const tools=el('div','step-tools')
+  const voiceFor=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().split('-')[0]===language)
+  if(voiceFor){
+   const narration=t('Read aloud','Basahin','Ascolta')
+   const speak=action(narration,Volume2,()=>{
+    if(voice){stop();speak.replaceChildren(icon(Volume2),narration);return}
+    voice=new SpeechSynthesisUtterance(local(current.instruction))
+    voice.voice=voiceFor
+    voice.onend=voice.onerror=()=>{voice=null;speak.replaceChildren(icon(Volume2),narration)}
+    speak.replaceChildren(icon(Pause),t('Stop','Ihinto','Ferma'))
+    speechSynthesis.speak(voice)
+   },'small-action')
+   tools.append(speak)
+  }
+  const makeTimer=(seconds:number)=>send({kind:'timer_start',timerId:crypto.randomUUID(),stepId:current.id,
+   label:local(current.title).slice(0,80),durationMs:seconds*1000,elapsedMs:0})
+  if(current.seconds){
+   const seconds=current.seconds
+   tools.append(action(duration(seconds*1000),TimerIcon,()=>makeTimer(seconds),'small-action'))
+  }
+  const input=el('input','seconds')
+  input.type='number';input.step='1';input.min='1';input.max='86400';input.required=true
+  input.placeholder=t('Seconds','Segundo','Secondi')
+  input.setAttribute('aria-label',input.placeholder)
+  const add=action(t('Add timer','Magdagdag ng oras','Aggiungi timer'),Clock,()=>{
+   if(input.reportValidity())makeTimer(input.valueAsNumber)
+  },'small-action')
+  const edit=el('div','custom-timer',input,add)
+  const pause=action(t('Pause cooking','Huminto muna','Pausa ricetta'),Pause,()=>send({kind:'pause'},()=>panel.close()),'plain')
+  render(el('div','overline',status),bar,el('h3','step-title',local(current.title)),prep,items,
+   ...(current.critical?[safety]:[]),tools,edit,timers,el('div','step-actions',previous,advance),pause)
+  updateTimers()
+ }
+ function complete(){
+  render(el('h3','step-title',t('Cooking complete','Tapos na ang pagluluto','Preparazione completata')),
+   el('p','',t('Saved once to your cooking history. No pantry items changed.','Naitala sa kasaysayan. Walang binawas sa imbakan.','Salvato nella cronologia. Nessuna modifica alla dispensa.')),
+   action(t('Done','Tapos','Fine'),Check,panel.close))
+  void kitchen.refresh()
+ }
+ function review(){
+  if(!session)return
+  const missing=recipe.steps.find(s=>s.critical&&!session?.completedSteps.includes(s.id))
+  const confirm=action(t('Confirm cooked','Kumpirmahin ang pagluto','Conferma preparazione'),Check,()=>{
+   send({confirmCooked:true,actualPortions:snapshot.portions,consumePantry:false},complete)
+  })
+  confirm.disabled=!!missing
+  render(el('h3','step-title',finishText),
+   el('p','',title+' · '+portionLabel(snapshot)),
+   el('p','',t('Confirm only after cooking. This ends all timers and adds one entry to history. Your pantry stays unchanged.','Kumpirmahin lamang kapag luto na. Titigil ang mga timer at maitatala ito. Walang ibabawas sa imbakan.','Conferma solo dopo la cottura. I timer si fermeranno e verrà aggiunta una voce alla cronologia. La dispensa non cambia.')),
+   warnings(recipe),timers,el('div','step-actions',action(missing?local(missing.title):left,ArrowLeft,()=>{
+    if(missing)send({kind:'step',stepId:missing.id})
+    else step()
+   },'secondary'),confirm))
+  updateTimers()
+ }
+ function preflight(){
+  const start=action(resume?t('Resume','Ituloy','Riprendi'):t('Begin step 1','Simulan ang unang hakbang','Inizia dal primo passaggio'),Play,()=>{
+   void perform(async()=>{
+    if(!session)session=await kitchen.begin(snapshot)
+    else if(session.state==='paused')session=await kitchen.update(session,{kind:'resume'})
+   })
+  })
+  start.disabled=!resume&&kitchen.disconnected
+  render(el('h3','step-title',t('Before you start','Bago magsimula','Prima di iniziare')),
+    el('p','',portionLabel(snapshot)+' · '+recipe.version),
+    start,
+    el('p','quiet',start.disabled?t('Reconnect to start a new session.','Kumonekta para magsimula.','Riconnettiti per iniziare.'):t('Timers keep running when you pause. Check doneness separately.','Tuloy ang oras kahit huminto ka. Suriin ang luto.','I timer proseguono durante le pause. Verifica la cottura.')),
+    warnings(recipe),el('h3','',t('Equipment','Kagamitan','Utensili')),list(recipe.equipment),
+    el('h3','',t('Preparation','Paghahanda','Preparazione')),list(recipe.preparation,true),timers)
+  updateTimers()
+  if(resume)void kitchen.recovery?.conflicts().then(ids=>{if(ids.includes(resume.id))conflict()})
+ }
+ preflight()
+}

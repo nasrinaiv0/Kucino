@@ -25,3 +25,5 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - At 22:23 UTC restored the working tree. The owner requested commits, PRs and transferable handoffs. Preserve all scoped paths, omit personal records, artifacts, credentials and shared toolkit files. The development branch remains in review.
 
 - Draft PR #2 now contains the initial handoff. Connected the public shell to a pinned recipe hash, server data, language and theme settings, ingredient exclusions held only in memory, saved recipes and confirmed history in apps/mobile/main.ts. Browser startup still needs the guide and style modules. Recorded the owner’s 5% checkpoint instruction in CONTINUE.md.
+
+- apps/mobile/guide.ts connects recipe preflight, critical safety checks, local-only narration where available, independent timers, pause/resume, conflict recovery and explicit confirmation. TypeScript passed. Importer validated 65 models and rebuilt 24 raw assets after the final authoring pass. Browser verification follows styling.
