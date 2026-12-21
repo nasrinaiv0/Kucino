@@ -383,7 +383,9 @@ window.addEventListener('hashchange', () => void route())
 window.addEventListener('offline', disconnected)
 window.addEventListener('online', () => void kitchen.reconnect().catch(disconnected))
 kitchen.listen(() => {
-  if (kitchen.denied) {
+  if (kitchen.denied || (current && !kitchen.has(current))) {
+    ++revision
+    current = null
     if (modalOpen()) dismissSheet()
     failure()
   }

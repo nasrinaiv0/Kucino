@@ -44,6 +44,8 @@ export async function request<T>(path: string, method = 'GET', value?: object, k
     clearTimeout(handle)
   }
 }
+type Edition = Pick<RecipeCard, 'id' | 'version'>
+const retired = (error: unknown) => error instanceof ApiError && [404, 410].includes(error.status)
 const sessions = 'cooking-sessions'
 async function submit(id: string, key: string, revision: number, action: Progress | Finish) {
   const finish = 'confirmCooked' in action
@@ -93,6 +95,31 @@ export class Kitchen {
   async #read<T>(key: string) {
     return this.recovery?.get<T>(key)
   }
+  has(edition: Edition) {
+    return this.cards.some((card) => card.id === edition.id && card.version === edition.version)
+  }
+  async #withdraw({ id, version }: Edition) {
+    const keep = (item: { recipeId: string; version: string }) =>
+      item.recipeId !== id || item.version !== version
+    this.cards = this.cards.filter((card) => card.id !== id || card.version !== version)
+    this.saved = this.saved.filter(keep)
+    this.history = this.history.filter(keep)
+    this.active = this.active.filter(
+      ({ snapshot: { recipe } }) => recipe.id !== id || recipe.version !== version,
+    )
+    this.#notify()
+    await this.recovery?.retire(id, version)
+  }
+  async #checkEdition<T>(edition: Edition, work: Promise<T>) {
+    try {
+      const data = await work
+      if (!this.has(edition)) throw new ApiError(404, 'unavailable')
+      return data
+    } catch (error) {
+      if (retired(error)) await this.#withdraw(edition)
+      throw error
+    }
+  }
   async #load() {
     let profile: SnapshotMeta | null = null
     try {
@@ -112,6 +139,10 @@ export class Kitchen {
       this.recovery = await Offline.open(profile, submit)
     }
     if (profile) {
+      // A fresh grant includes the complete set of currently visible editions.
+      for (const old of (await this.#read<RecipeCard[]>('cards')) ?? []) {
+        if (!this.has(old)) await this.recovery?.retire(old.id, old.version)
+      }
       await this.#cache('cards', profile.cards)
       await this.#cache('expiry', profile.until)
     } else {
@@ -153,31 +184,42 @@ export class Kitchen {
       await this.recovery?.sync().catch((e) => {
         if (e.status !== 409) throw e
       })
+      const known = await this.#read<RecipeCard[]>('cards')
+      if (known) {
+        this.cards = this.cards.filter((card) =>
+          known.some((c) => c.id === card.id && c.version === card.version),
+        )
+        this.#notify()
+      }
       const [saved, history, active] = await Promise.all([
         request<Bookmark[]>('me/bookmarks'),
         request<History[]>('me/cooking-history'),
         request<Session[]>(sessions),
       ])
-      this.saved = saved
-      this.history = history
-      await this.#cache('saved', saved)
+      const visible = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
+      this.saved = saved.filter(visible)
+      this.history = history.filter(visible)
+      await this.#cache('saved', this.saved)
       let live = active
       if (this.recovery) {
-        for (const session of active) await this.recovery.remember(session)
+        for (const session of active)
+          if (this.has(session.snapshot.recipe)) await this.recovery.remember(session)
         const local = await this.recovery.sessions()
-        if (!(await this.recovery.pending())) {
-          for (const old of local) {
-            if (!active.some((s) => s.id === old.id)) {
-              const remote = await request<Session>(`${sessions}/${old.id}`)
-              await this.recovery.remember(remote)
-            }
+        for (const old of local) {
+          if (active.some((s) => s.id === old.id)) continue
+          try {
+            const remote = await request<Session>(`${sessions}/${old.id}`)
+            await this.recovery.remember(remote)
+          } catch (error) {
+            if (!retired(error)) throw error
+            await this.#withdraw(old.snapshot.recipe)
           }
         }
         live = await this.recovery.sessions()
       }
       this.active = live
     } catch (e) {
-      if (e instanceof ApiError && [401, 403, 410].includes(e.status)) await this.purge()
+      if (e instanceof ApiError && [401, 403].includes(e.status)) await this.purge()
       else if (!(e instanceof ApiError)) this.disconnected = true
     }
     this.#notify()
@@ -213,7 +255,8 @@ export class Kitchen {
       return data
     } catch (e) {
       if (e instanceof ApiError) {
-        if ([401, 403, 404, 410].includes(e.status)) await this.purge()
+        if ([401, 403].includes(e.status)) await this.purge()
+        if (retired(e)) await this.#withdraw(card)
         throw e
       }
       this.disconnected = true
@@ -229,10 +272,13 @@ export class Kitchen {
   }
   async save(card: RecipeCard) {
     const remove = this.bookmarked(card.id, card.version)
-    this.saved = await request<Bookmark[]>(
-      `me/bookmarks/${card.id}`,
-      remove ? 'DELETE' : 'PUT',
-      remove ? undefined : { version: card.version },
+    this.saved = await this.#checkEdition(
+      card,
+      request<Bookmark[]>(
+        `me/bookmarks/${card.id}`,
+        remove ? 'DELETE' : 'PUT',
+        remove ? undefined : { version: card.version },
+      ),
     )
     await this.#cache('saved', this.saved)
     this.#notify()
@@ -248,7 +294,10 @@ export class Kitchen {
     const token = JSON.stringify(start)
     const key = this.#submit.get(token) ?? crypto.randomUUID()
     this.#submit.set(token, key)
-    const canonical = await request<Session>(sessions, 'POST', start, key)
+    const canonical = await this.#checkEdition(
+      snapshot.recipe,
+      request<Session>(sessions, 'POST', start, key),
+    )
     const session = (await this.recovery?.remember(canonical)) ?? canonical
     this.#submit.delete(token)
     this.active = byRevision(this.active, session)
@@ -256,15 +305,18 @@ export class Kitchen {
     return session
   }
   async update(session: Session, action: Progress | Finish) {
-    const next = await (this.recovery?.apply(session, action) ??
-      submit(session.id, crypto.randomUUID(), session.revision, action))
+    const next = await this.#checkEdition(
+      session.snapshot.recipe,
+      this.recovery?.apply(session, action) ??
+        submit(session.id, crypto.randomUUID(), session.revision, action),
+    )
     this.active = byRevision(this.active, next)
     if (await this.recovery?.pending()) this.disconnected = !navigator.onLine
     this.#notify()
     return next
   }
-  async latest(id: string) {
-    const latest = await request<Session>(`${sessions}/${id}`)
+  async latest({ id, snapshot }: Session) {
+    const latest = await this.#checkEdition(snapshot.recipe, request<Session>(`${sessions}/${id}`))
     const entry = (await this.recovery?.remember(latest, true)) ?? latest
     this.active = byRevision(this.active, entry)
     this.#notify()

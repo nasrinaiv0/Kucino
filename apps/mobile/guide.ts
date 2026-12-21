@@ -85,7 +85,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         RotateCcw,
         () =>
           void perform(async () => {
-            if (session) session = await kitchen.latest(session.id)
+            if (session) session = await kitchen.latest(session)
           }),
       ),
     )
@@ -121,6 +121,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         )
       else after()
     } catch (error) {
+      if (!alive || kitchen.denied || !kitchen.has(recipe)) return
       if (error && typeof error === 'object' && 'status' in error && error.status === 409) conflict()
       else {
         announce(alertText())

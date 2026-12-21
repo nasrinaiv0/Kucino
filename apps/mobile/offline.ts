@@ -1,4 +1,5 @@
-import type { Finish, Session } from '../../packages/contracts/cooking.ts'
+import type { Bookmark, Finish, Scaled, Session } from '../../packages/contracts/cooking.ts'
+import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { authorize, type Profile, RecoveryClock, restoreTime } from './offline/clock.ts'
 import { type Action, enqueue, prepare, problem, type Submit, terminal, visible } from './offline/queue.ts'
 import { type State, Vault } from './offline/vault.ts'
@@ -9,6 +10,25 @@ const lookup = (state: State, id: string) => state.drafts.find((d) => d.view.id 
 const active = (s: Session) => s.state === 'paused' || s.state === 'in_progress'
 function statusOf(error: unknown) {
   return error instanceof Object && 'status' in error && typeof error.status === 'number' ? error.status : 0
+}
+
+function removeEdition(state: State, id: string, version: string) {
+  const matches = (r: { id: string; version: string }) => r.id === id && r.version === version
+  state.drafts = state.drafts.filter((d) => !matches(d.view.snapshot.recipe))
+  state.values = state.values.filter(([key, value]) => {
+    if (!key.startsWith('detail.')) return true
+    const recipe = (value as Scaled)?.recipe
+    return recipe
+      ? !matches(recipe)
+      : !['en', 'it', 'fil'].some((locale) => key.startsWith(['detail', id, version, locale, ''].join('.')))
+  })
+  for (const entry of state.values) {
+    if (entry[0] === 'cards') entry[1] = (entry[1] as RecipeCard[]).filter((card) => !matches(card))
+    if (entry[0] === 'saved')
+      entry[1] = (entry[1] as Bookmark[]).filter(
+        (bookmark) => bookmark.recipeId !== id || bookmark.version !== version,
+      )
+  }
 }
 
 export class Offline {
@@ -111,6 +131,9 @@ export class Offline {
     return state.values.find(([name]) => name === key)?.[1] as T | undefined
   }
 
+  retire(id: string, version: string) {
+    return this.#write((state) => removeEdition(state, id, version))
+  }
   async sessions() {
     const { drafts } = await this.#read()
     return drafts.map((draft) => visible(draft, this.now()))
@@ -178,6 +201,7 @@ export class Offline {
         try {
           await this.#flush(draft.view.id)
         } catch (error) {
+          if ([404, 410].includes(statusOf(error))) continue
           if (![409, 422].includes(statusOf(error))) throw error
           conflict ??= error
         }
@@ -200,7 +224,16 @@ export class Offline {
         server = await this.#submit(id, command.key, command.revision, structuredClone(command.action))
       } catch (error) {
         const status = statusOf(error)
-        if ([401, 403, 404, 410].includes(status)) {
+        if ([404, 410].includes(status)) {
+          await this.#write((state) => {
+            const draft = lookup(state, id)
+            if (draft?.queue[0]?.key !== command.key) return
+            const recipe = draft.view.snapshot.recipe
+            removeEdition(state, recipe.id, recipe.version)
+          })
+          throw error
+        }
+        if ([401, 403].includes(status)) {
           await this.#vault.change((state) => [
             state?.generation === this.#generation ? null : state,
             undefined,

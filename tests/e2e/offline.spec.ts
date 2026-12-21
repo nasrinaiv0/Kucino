@@ -193,3 +193,48 @@ test('two connections cannot overwrite newer progress or unrelated encrypted ent
   }, session)
   expect(result).toEqual({ first: 1, second: 2, pending: 1, success: 1 })
 })
+
+test('retiring one pending edition preserves other meals and clears its own detail cache', async ({
+  page,
+}) => {
+  await start(page)
+  const otherId = randomUUID()
+  const result = await page.evaluate(
+    async ({ session, otherId }) => {
+      const other = structuredClone(session)
+      other.id = otherId
+      other.snapshot.recipe.version = 'v2'
+      await window.offline.remember(other)
+      await window.offline.remember(session)
+      await window.offline.set('detail.dish.v1.en.base', 'old')
+      await window.offline.set('detail.dish.v2.en.base', 'current')
+      await window.offline.apply(other, { kind: 'pause' })
+      await window.offline.apply(session, { kind: 'pause' })
+      const sent: string[] = []
+      const live = await window.recovery.Offline.open(null, async (id) => {
+        sent.push(id)
+        if (id === session.id) throw Object.assign(new Error('retired'), { status: 404 })
+        return { ...other, revision: 2, state: 'paused' }
+      })
+      if (!live) throw Error('Expected offline data')
+      await live.sync()
+      return {
+        sent,
+        ids: (await live.sessions()).map((x) => x.id),
+        pending: await live.pending(),
+        old: (await live.get('detail.dish.v1.en.base')) ?? null,
+        current: await live.get('detail.dish.v2.en.base'),
+        unrelated: await live.get('preference'),
+      }
+    },
+    { session, otherId },
+  )
+  expect(result.sent.sort()).toEqual([session.id, otherId].sort())
+  expect(result).toMatchObject({
+    ids: [otherId],
+    pending: 0,
+    old: null,
+    current: 'current',
+    unrelated: 'private-text',
+  })
+})
