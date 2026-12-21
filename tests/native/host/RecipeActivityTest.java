@@ -191,7 +191,11 @@ public final class RecipeActivityTest {
             RecipeActivity activity = controller.get();
             WebView web = (WebView) frame(activity).getChildAt(0);
             String detail = Navigation.HOME + "#/recipe/aglio";
-            // A sheet uses pushState on the current URL.
+            // Robolectric records loadUrl separately from the history stack.
+            // Model a completed home load, navigation to a detail, then a sheet
+            // that pushes the same URL as the current detail.
+            assertEquals(Navigation.HOME, shadowOf(web).getLastLoadedUrl());
+            shadowOf(web).pushEntryToHistory(Navigation.HOME);
             shadowOf(web).pushEntryToHistory(detail);
             shadowOf(web).pushEntryToHistory(detail);
             // The Activity delegates to this window through a proxy on API 35.
@@ -205,7 +209,11 @@ public final class RecipeActivityTest {
             assertEquals(Navigation.HOME, web.getUrl());
             assertFalse(shadowOf(activity).isTaskMovedToBack());
             dispatcher.getTopCallback().onBackInvoked();
-            assertTrue(shadowOf(activity).isTaskMovedToBack());
+            shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(2, shadowOf(web).getGoBackInvocations());
+            assertFalse(web.canGoBack());
+            assertTrue("Back callback " + dispatcher.getTopCallback() + ", finishing " + activity.isFinishing(),
+                    shadowOf(activity).isTaskMovedToBack());
         }
     }
 

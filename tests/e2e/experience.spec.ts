@@ -36,14 +36,21 @@ test('30% viewer, gestures, reversible real geometry and list synchronization',a
  await expect(page.getByRole('heading',{name:'Cooking instructions'})).toBeAttached()
  expect(await page.request.get('/v1/me/cooking-history').then(r=>r.json())).toEqual([])
 })
+test.describe('Media failure injection',()=>{
+// A controlling worker can bypass Playwright request routing on WebKit.
+// Block its installation only in these transport fault fixtures.
+test.use({serviceWorkers:'block'})
 test('blocked 3D and blocked preview preserve every ingredient, safety statement and step',async({page})=>{
- await page.route('**/media/**',route=>route.abort())
+ let blocked=0
+ await page.route('**/media/**',route=>{blocked++;return route.fulfill({status:404,body:'Unavailable'})})
  await page.goto('/#/recipe/sinigang')
  await expect(page.getByRole('heading',{level:1})).toContainText('Sinigang')
  await expect(page.locator('[data-line]')).toHaveCount(15)
  await expect(page.locator('.viewer')).toHaveAttribute('data-state','UNAVAILABLE')
  await expect(page.getByRole('button',{name:'Start cooking'})).toBeEnabled()
  await expect(page.locator('.instructions li').last()).toBeAttached()
+ expect(blocked).toBeGreaterThan(1)
+})
 })
 test('guided cooking, save, explicit safety checks and idempotent history',async({page})=>{
  await open(page)

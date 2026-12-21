@@ -6,7 +6,20 @@ Kucino is a proposed food and lifestyle platform combining location-based discov
 
 ## Project status
 
-Architecture and product planning only. No production application, provider integration, database migration, deployment, live price feed or merchant partnership is implied by this repository.
+The recipe experience is now a runnable, isolated engineering evaluation. It includes nine attributed recipes, interactive 3D models, English, Filipino and Italian text, bookmarks, a cooking guide, timers and local recovery. The wider platform remains a proposal. No production service, payments, personal accounts, store release or live pricing.
+
+## Run the recipe experience
+
+Use Node 24.22 or later within major 24, npm and a browser with WebGL 2. Without WebGL the recipe and its instructions remain available.
+
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open [Chicken Adobo](http://127.0.0.1:4173/#/recipe/adobo) on the same machine. The first build validates and compresses the GLBs. Drag or use arrow keys to rotate, pinch or use + and − to zoom, tap or press Enter to see the ingredients and use Home to reset. Use the arrow buttons for more groups. Select a row to focus it in the viewer. When a source gives no yield, adjust batches instead of inferred servings. Keep this local demo on loopback and use synthetic data only.
+
+See [the handoff for coding agents](docs/engineering/CONTINUE.md), [change record](docs/engineering/change-log.md), [browser evidence](docs/evidence/b9d5afe/README.md), [recipe credits](content/recipes/README.md) and [market gates](docs/engineering/worldwide.md). `npm run handoff` writes a local inventory. `npm run review` collects fresh engineering checks, including browser and native host tests when dependencies are available. It flags missing tools and cannot approve a release.
 
 ## Engineering specifications
 
