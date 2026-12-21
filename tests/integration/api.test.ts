@@ -19,6 +19,8 @@ test('local recipe HTTP journey, strict origin, isolation, optimistic revisions 
  }
  assert.equal((await request('/v1/me/bookmarks')).status,401)
  assert.equal((await request('/v1/demo','','POST',{}, {origin:'https://untrusted.invalid'})).status,403)
+ assert.equal((await request('/v1/demo','','POST',{}, {origin:'null'})).status,403)
+ assert.equal((await request('/v1/recipes')).headers.get('referrer-policy'),'same-origin')
  const bootstrap=async()=>{
  const r=await request('/v1/demo','','POST',{})
  assert.equal(r.status,200)

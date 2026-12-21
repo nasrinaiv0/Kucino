@@ -1,0 +1,424 @@
+{
+  "adobo": {
+    "version": "wikibooks.4630209.1",
+    "recipe": "7966af04854b58b4ca979df7b2abfca15714f37c7960217460f162efdd56f87c",
+    "dish": {
+      "source": "3302dca6c8cf3db4f121ccc1fb41fb7a496d0098286cd436fce07c911fb11b17",
+      "image": "1b7a5f2dbbc10d12ccbc2463d303a3765e56274a2f81e744dea0bd2b816f4da3"
+    },
+    "ingredients": {
+      "chicken": {
+        "source": "ca73282ace736199601c41c3871ebd2fd38c350f39042840ee56df70abd6cb3e",
+        "image": "086af6957c603e3786da31594c4acaf5380e8eee603585e2fc7597b33fc2d2c4"
+      },
+      "vinegar": {
+        "source": "eed254168b1a83ac8da55dd0e78a45245486c7463672d38bdfb7714e1c74c2a6",
+        "image": "82fb00d03fbf0d2a54c880153eb2e988f8b901d3dea994abc41d91a9297ee101"
+      },
+      "soy": {
+        "source": "6f8d1c0874aa5a8702c37247308cf46c75ab4c63132e40241b8b33a1549f15eb",
+        "image": "fd5aa2466805f8228980e3140a00c3ea71820d2e21acf442ac55c7c0ffe17a48"
+      },
+      "garlic": {
+        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
+        "image": "7c30d04f02973d263aeee481466cafbfea74dfd562f16348c71effb0c86e74b6"
+      },
+      "bay": {
+        "source": "f807c24b3e6007808b86286f858a6204ddcf04abe5e8fc42ca05f09c456897e7",
+        "image": "6f7c1bc417b572d8e55d414679ba4c3fabe927d012194bb68e00d237c4d214e5"
+      },
+      "pepper": {
+        "source": "bc47370af3b45893133807610e19c3561642e7af9ed1ea9af90dea39a4feec60",
+        "image": "8fdf5423f9bfa0a0d0787270d1bdce2028e53ee258b098ce8503de93b44c744a"
+      },
+      "oil": {
+        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
+        "image": "eb12f6705a3bc9b0683d38d8ab47574aac4ff5b52256583dbfca4836fcb8f1d1"
+      },
+      "rice": {
+        "source": "5f546cf4d23c1ab13775742dbf17f00af5aeddb1ef7c182295da380bd5af4e1c",
+        "image": "388514366847f648f34438d43b0d969a2a2e408b6093aa64b37f9bf6be8972a9"
+      }
+    }
+  },
+  "sinigang": {
+    "version": "wikibooks.4605288.1",
+    "recipe": "b0fa115a7a70cf4b899687553c0d6061fb47aabb79b2219c47ef012c4a7f10e0",
+    "dish": {
+      "source": "de3f9ef987fa44082116231451b25a03362224c1825b308d02012ab517cb2aa1",
+      "image": "ec00f82e7ef480d921ffe874b6f103dbf794bab1f0c0308cb88b0007d9f17766"
+    },
+    "ingredients": {
+      "tamarind": {
+        "source": "03fbe6b3f76251c326ecee6fc93b8350cc530e7791cc4d70f4225ce731f102a2",
+        "image": "86bb4285ac5f0ddfbd6937c8d5595e2477022747e0d71f52b21676df38c44926"
+      },
+      "onion": {
+        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
+        "image": "d1bbbaa3b3e492b5fa11afb842be94d19a9b3bd9fa72331743b6f4be7dcf5a5d"
+      },
+      "tomato": {
+        "source": "06472e14a9b64175603c6afa2466475b1cd46b482c983932c8688da2e3d2f770",
+        "image": "3e94edab3c361529c39478dcfdcc71347ffb258e0cdfcab79bbda5f1053749c4"
+      },
+      "pork": {
+        "source": "e4a17e4acad0025b9f3463033512d2f883d720eeee0f6e3d2d12d2cd34913fed",
+        "image": "a034041c76d3a56daa2c0a693022b78d557eed632c33be93e41801b4e7fd79a6"
+      },
+      "taro": {
+        "source": "36122c7eb0a49119db756bcce7b1c57f2e892502e7477135a5571e1f9a515967",
+        "image": "0fefa8d1a0de20dacf8b4a1a082190306da81452542b41075ddb4c8c65efb8e1"
+      },
+      "horseradish": {
+        "source": "94d1eda8ce34cacaab3461d5d389c342417b134457d5987ddd29f0709c949980",
+        "image": "447b12fc47d1ab069a6e5dc41f835a0073ee77f28437778d06980db1bc3ded4c"
+      },
+      "beans": {
+        "source": "00d73907426cadcc2a7f5d8f4fabbeea27d0622f1242470733eaf2d6bf59d78c",
+        "image": "b6212c901c72c4a2118ca68f905a9fc517a06152c8ef6d5de2841d5fa3b1d50e"
+      },
+      "kangkong": {
+        "source": "f8568e71f3ee12791d85536c17827505f5977b13617f5f6c6f8bbaab7c559716",
+        "image": "5d8220d1a49e17503bfa739ad2b9391426e281b39346d893cb863dc883f09420"
+      },
+      "fish_sauce": {
+        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
+        "image": "1b9299039b54d95331100546d1ea80934fa2212a4575f4b3215676a4d8e816ac"
+      },
+      "salt": {
+        "source": "91125e87e1b185fdce9ae320f877c5f92dbd8b53a2d73705ccc1de4a6a91aaae",
+        "image": "a1807b22125de34d378ee85564717f7ca74524014882595e9bb736a1091e9312"
+      },
+      "pepper": {
+        "source": "bc47370af3b45893133807610e19c3561642e7af9ed1ea9af90dea39a4feec60",
+        "image": "8fdf5423f9bfa0a0d0787270d1bdce2028e53ee258b098ce8503de93b44c744a"
+      },
+      "msg": {
+        "source": "a49ed697222fa00a8761ae54aad40f4c3dd404388e96680400d257fc574c0261",
+        "image": "54513381f9be5850cb0c9d50da27c4b0d1b13e42534363e56914753daca48054"
+      },
+      "chili": {
+        "source": "4097b9d8cf064e817438f07688fab79276457a7bc6b2b1a7ac8a8b2bb268092d",
+        "image": "63219168830420481cd0fa20aed092ea058dd041c120625e3108f1b8bcdcc1a1"
+      },
+      "water": {
+        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
+        "image": "ce6becfada73e211d221728881e63d3ea8665538e65b8a9508feef4ebf2a2675"
+      }
+    }
+  },
+  "pancit": {
+    "version": "wikibooks.27877.1",
+    "recipe": "6fdd36ddf18bff48dc1247182156887c87cfbaec48752368ba930dacc0bc0c55",
+    "dish": {
+      "source": "84895faad81ac9d46a0ffe9df6eda39a767444b6a52a5f9e9623b8e7b10934a9",
+      "image": "4f022439c29ad32748ab8578e25e788971f09af1ba5749cfc7521d03605ae18d"
+    },
+    "ingredients": {
+      "oil": {
+        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
+        "image": "eb12f6705a3bc9b0683d38d8ab47574aac4ff5b52256583dbfca4836fcb8f1d1"
+      },
+      "garlic": {
+        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
+        "image": "7c30d04f02973d263aeee481466cafbfea74dfd562f16348c71effb0c86e74b6"
+      },
+      "onion": {
+        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
+        "image": "d1bbbaa3b3e492b5fa11afb842be94d19a9b3bd9fa72331743b6f4be7dcf5a5d"
+      },
+      "poached_chicken": {
+        "source": "6a0e86d6d75744e2134533aed3a93a5ba8936b0690bb7693a02c34266c72ebc9",
+        "image": "eb53adf200d57c511b275cb9b4f385636f166ce25303ce5ad5fbcb7a7889528c"
+      },
+      "shrimp": {
+        "source": "7941e01b1de5845f5d09936a82acf963911bae6566c4c55945a2f33edbe11ef2",
+        "image": "edb55b75d020cf3ebc54a465f70a7b0329441b5fe3358fbf60659407fd44ae5b"
+      },
+      "soy": {
+        "source": "6f8d1c0874aa5a8702c37247308cf46c75ab4c63132e40241b8b33a1549f15eb",
+        "image": "fd5aa2466805f8228980e3140a00c3ea71820d2e21acf442ac55c7c0ffe17a48"
+      },
+      "pepper": {
+        "source": "bc47370af3b45893133807610e19c3561642e7af9ed1ea9af90dea39a4feec60",
+        "image": "8fdf5423f9bfa0a0d0787270d1bdce2028e53ee258b098ce8503de93b44c744a"
+      },
+      "carrot": {
+        "source": "cbf9d958fb4cc14c5dc35830b935549a2056e59d63b3846ecbebdb610ef12692",
+        "image": "c5e119a51ed9a4d21b2c31cfc3fe5d03949ae304727b65679be9ee281122cc3c"
+      },
+      "cabbage": {
+        "source": "003d084e2907cff202d6f89b344e5d38aee249db101dfe380dbeaa2444b352d7",
+        "image": "4aef2a66961576b57f97620d197294662400243fe00923d61caf9bcb53e14fce"
+      },
+      "beans": {
+        "source": "00d73907426cadcc2a7f5d8f4fabbeea27d0622f1242470733eaf2d6bf59d78c",
+        "image": "b6212c901c72c4a2118ca68f905a9fc517a06152c8ef6d5de2841d5fa3b1d50e"
+      },
+      "stock": {
+        "source": "5c1b8e83adb90bd8fb5896d5c55910597f7407a07a01de7b792a2d1ef5d6ad84",
+        "image": "9533974dc2de3d962ef44531719716f49a4c1b4f2259233a112c3f81f2961572"
+      },
+      "bihon": {
+        "source": "77833df02b9b2e4db3567fda29000d000e0005e7ce9e95d75a2a81fc830c0b03",
+        "image": "ea27e766dd5be23370df3a85d7309f579907731a4d2565cd6c54ac0a2e2ee36b"
+      },
+      "water": {
+        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
+        "image": "ce6becfada73e211d221728881e63d3ea8665538e65b8a9508feef4ebf2a2675"
+      },
+      "fish_sauce": {
+        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
+        "image": "1b9299039b54d95331100546d1ea80934fa2212a4575f4b3215676a4d8e816ac"
+      },
+      "calamansi": {
+        "source": "c98d7b82cd55044ebe03accd14f72190ff77d74239c8741a2cd40a8662e826c6",
+        "image": "24aa5619d66ba4600d9f12dad905fd60e43c1b048eb00198b3982452625ba8eb"
+      }
+    }
+  },
+  "tinola": {
+    "version": "wikibooks.28055.1",
+    "recipe": "a0bccd9ac5533d22cd47cda291154a85f5f1676a9329dfdb65bf43a92c587aae",
+    "dish": {
+      "source": "da25eeed6febe5ddd9187b9e405d756a71e53c6c0b8e4f9aeab0bbd005490dfc",
+      "image": "d65dd395403eca1ec639c6c3d4fdd941b330afaadda41744299657720f0a6901"
+    },
+    "ingredients": {
+      "chicken": {
+        "source": "ca73282ace736199601c41c3871ebd2fd38c350f39042840ee56df70abd6cb3e",
+        "image": "086af6957c603e3786da31594c4acaf5380e8eee603585e2fc7597b33fc2d2c4"
+      },
+      "oil": {
+        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
+        "image": "eb12f6705a3bc9b0683d38d8ab47574aac4ff5b52256583dbfca4836fcb8f1d1"
+      },
+      "garlic": {
+        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
+        "image": "7c30d04f02973d263aeee481466cafbfea74dfd562f16348c71effb0c86e74b6"
+      },
+      "ginger": {
+        "source": "bdb59aadee1b60934422ace537b46087a3cf538cb3681cbdf16bfb3df6dceeb0",
+        "image": "e92b7d1a8b9b1cc0fcf29666e713d0df100bfeb9381a7235b747f4823fc57b68"
+      },
+      "onion": {
+        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
+        "image": "d1bbbaa3b3e492b5fa11afb842be94d19a9b3bd9fa72331743b6f4be7dcf5a5d"
+      },
+      "fish_sauce": {
+        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
+        "image": "1b9299039b54d95331100546d1ea80934fa2212a4575f4b3215676a4d8e816ac"
+      },
+      "rice_wash": {
+        "source": "5231d3a3cad4109ceb8a66f0d79efac354c306af654c72c8bc8010dde52eb647",
+        "image": "39ca63c06e3b004aa0e71c11b3c9eef4230fe9df578449b0e2358b30d89cea59"
+      },
+      "papaya": {
+        "source": "2e1be7afc59e76544d4cfbbb8fac7bc3e6f108d395beae16832a45079cb6e223",
+        "image": "63465cb841714ae578649dfcb46c00ac60d400ffb0646fa7a9cf843a436ff48b"
+      },
+      "chili_leaves": {
+        "source": "2e74d3e2cb77bb127a50354b246914128a84accf2466f48f91d25b7949f904de",
+        "image": "1d721efac1509b62102e01b901f1f4d8d6a61f01a421d6fe37954c2badabdcbd"
+      }
+    }
+  },
+  "kare": {
+    "version": "wikibooks.4629624.1",
+    "recipe": "6808779e7cabd10d6cf869a7a99de17852a9d94100b4b0c3feadd64190481112",
+    "dish": {
+      "source": "3e758c514b7ebc4cb923449f06831069ba1866128f0c6051678fc7e28d659383",
+      "image": "1f3587a0b0b0fbb2c695947c66bcdaa8f1e09c3504471aff491156b07e356184"
+    },
+    "ingredients": {
+      "oxtail": {
+        "source": "63dc16c235d102aa2ca552159ab59428e0360432bcfda60e988a9cea98d114a2",
+        "image": "846ad28814002552979d0144991c04b33059cbf1cf1c4dd8970345563def7b40"
+      },
+      "water": {
+        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
+        "image": "ce6becfada73e211d221728881e63d3ea8665538e65b8a9508feef4ebf2a2675"
+      },
+      "annatto": {
+        "source": "097b32fb8747d2783c605ec1bfd994508ed8229e3d913a1405c8a7b518f1cd07",
+        "image": "f37795f1536522f15f667a2f3e575e4ac64ee046f89d198acd497ea4ca772916"
+      },
+      "eggplant": {
+        "source": "6c760233d2a325daa2d810f3d24c7f883b56860494a4f0bc60c557b78781ad87",
+        "image": "ec8e2fb6c7f0e6c4817f6db4dba0bf135bf8c410e2b8419e88db4ce0a77074f9"
+      },
+      "beans": {
+        "source": "00d73907426cadcc2a7f5d8f4fabbeea27d0622f1242470733eaf2d6bf59d78c",
+        "image": "b6212c901c72c4a2118ca68f905a9fc517a06152c8ef6d5de2841d5fa3b1d50e"
+      },
+      "blossom": {
+        "source": "ce4e500c1a5fef18d21cc658f0dc45700c2ffcd73e49c6362c6fb1d9a4e0535f",
+        "image": "ef9f737fc707995dd7d39398f7970a6527d0e4c0bcd9dc6414b8816c425a5518"
+      },
+      "garlic": {
+        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
+        "image": "7c30d04f02973d263aeee481466cafbfea74dfd562f16348c71effb0c86e74b6"
+      },
+      "onion": {
+        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
+        "image": "d1bbbaa3b3e492b5fa11afb842be94d19a9b3bd9fa72331743b6f4be7dcf5a5d"
+      },
+      "oil": {
+        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
+        "image": "eb12f6705a3bc9b0683d38d8ab47574aac4ff5b52256583dbfca4836fcb8f1d1"
+      },
+      "peanuts": {
+        "source": "ecf6f777c67eb31028cd39fe5c397a7b7c3f4ef7efbb41731382767c654339e7",
+        "image": "10d23ff3ec2ba8fc7630f009fb0dcc2afe5d12a6aa4b4169ef9a11139826357f"
+      },
+      "ground_rice": {
+        "source": "1aafff2b85c6d50df40e3ed12399e3fa159c34b067beda067b71584c92f331d0",
+        "image": "b216b54257ee435b6838159222030407b593648aa2c48a476c483d2da2dcaa71"
+      },
+      "fish_sauce": {
+        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
+        "image": "1b9299039b54d95331100546d1ea80934fa2212a4575f4b3215676a4d8e816ac"
+      },
+      "rice": {
+        "source": "5f546cf4d23c1ab13775742dbf17f00af5aeddb1ef7c182295da380bd5af4e1c",
+        "image": "388514366847f648f34438d43b0d969a2a2e408b6093aa64b37f9bf6be8972a9"
+      },
+      "bagoong": {
+        "source": "a5dcf4ea34fe4c35effecbe21bc90df9daf9eafe7ec42141893faf0e5dba0252",
+        "image": "655b4c152797fe8b51424c0f5cabf9ac52cfe6442e31f7f76985ac09d832eefb"
+      }
+    }
+  },
+  "halo": {
+    "version": "wikibooks.4630693.1",
+    "recipe": "73007f9f8abfc94706e245860888f0a204bcbb2ee2521ab1ed07d18b79520d80",
+    "dish": {
+      "source": "3ed1b6a7d06deb52eaf7a65c83a30b348b4cd8953299bcb8f0c4f04c80351026",
+      "image": "a79e344cbb7beb9c220736e44db772c68608e1274d536ac3b2d72a376deb8d0d"
+    },
+    "ingredients": {
+      "ice": {
+        "source": "099271f193cb0c7ef737c4849ab85c434bd85b009aeb60d2193b7f8617073319",
+        "image": "cd4ecf309ecb79fc44e14888143cb742daf34b5e6726195b78faf4e257f8e407"
+      },
+      "chickpeas": {
+        "source": "cc3943580cd4b961e48becf9a79adb766a6ecbb58d619d31ca60f28610867f5d",
+        "image": "c6e89b374aed02c9590734c30bbe3a43cfb01b4668ccb33a3328aeedb4030b4e"
+      },
+      "mung": {
+        "source": "4c747343a7491f04a6c7fc2596578adbdd5571178b8d77b83fd08196ecff1e03",
+        "image": "85963f1dbd27b3b7af525a8dd42aab5192525b1e8ba9978002c79e3be4d2bd17"
+      },
+      "nata": {
+        "source": "3567f24b6423f59e5bdec2bc70ef155f9a801a961c3034dca4e7645c09aa88ce",
+        "image": "5ecd01787765c4cc5443f96fcd560a153ec7cd7ac1884258ef6e58ac30230332"
+      },
+      "kaong": {
+        "source": "3f38f46a69d54a3552c84d04de464b7fa822236cd8b50a2ebb734f37042d850f",
+        "image": "a4499da462a51efc5a6b13a5bc9288894104931ac80b6b14dc19ee49ddc42cf8"
+      },
+      "ube_jam": {
+        "source": "89d2f77618c7429fccfeb4dbae702df6882c707eab1ceda4f4c8f07a6d4f1ee3",
+        "image": "956a7c534534ab2ce687a4b90b96e9940e1cfb9de14b3a6e1fe7852443a0f08c"
+      },
+      "ube_ice": {
+        "source": "2f295dfc3656ea077e9805a48c33544f4382cbde2efb18e639866bceb67da2b7",
+        "image": "261f25e0caa0ffe618e2e6c95b6b652bf29b39a14e97334709a0269f8b6c70c0"
+      },
+      "flan": {
+        "source": "3e668d4b8f987f0a1e09e695cf5fc5e771c43ccd9195256b94b50f09efe8e02f",
+        "image": "da013b2e9f4be7a68fdb3d8c48c8d7749d358520bae86266a7f515919ed6ae9f"
+      },
+      "milk": {
+        "source": "b9a1e182f3e22c9af906e1041ea0e984e6f4d6e838a492a068667a8ff4b0bd36",
+        "image": "08fd94d0102d17cccb53bb193a8df01ee51bf4fb9af01ebf741dc45a1dd8d661"
+      },
+      "pinipig": {
+        "source": "eb94f33370a2889183bf1f1647c0bb05174e7e72254727170ebb8e492230a387",
+        "image": "d623029363787af12561f704205b1d51df2fc6676d0ac579c6dd45ef28d540ce"
+      }
+    }
+  },
+  "aglio": {
+    "version": "wikibooks.384730.1",
+    "recipe": "b9f0ea8358dcaedb9edbb6ff8b408c348e6a996b8dd3743be19cb6660911f8ad",
+    "dish": {
+      "source": "caa89be025b0704e7ec7c428ab00c778de3fccee127114d7d31cec23aecbc00c",
+      "image": "e9a26b2d6de022c3f387dc5e549d14ed8ccfc08a521f1e1e312aeb3a6c673189"
+    },
+    "ingredients": {
+      "spaghetti": {
+        "source": "757a7c719e6b23a2bf09d17bba7a3557511d3c109701f9a7ff8c971c0fd83dcb",
+        "image": "44578e92ddeab894d462f669953c031240deb35e7bf8de556ec31b7cddbef245"
+      },
+      "water": {
+        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
+        "image": "ce6becfada73e211d221728881e63d3ea8665538e65b8a9508feef4ebf2a2675"
+      },
+      "garlic": {
+        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
+        "image": "7c30d04f02973d263aeee481466cafbfea74dfd562f16348c71effb0c86e74b6"
+      },
+      "peperoncino": {
+        "source": "169786947646eda7c1c2379ecc3eed4ed79cd28011f59e65d12c5daaf8a7218d",
+        "image": "25f2aeb925afe31fefb6152b1d9909e16d73aa8e73bbc21b7a537dcb3d696afd"
+      },
+      "salt": {
+        "source": "91125e87e1b185fdce9ae320f877c5f92dbd8b53a2d73705ccc1de4a6a91aaae",
+        "image": "a1807b22125de34d378ee85564717f7ca74524014882595e9bb736a1091e9312"
+      },
+      "olive_oil": {
+        "source": "50df9421c4f6d054621e42edd76845dc651c9665efc2d98f7a16ddb76c3ccb3f",
+        "image": "5853f4175039db5327120cf6f6a0d3033a64b130a4f47abc766f1059e6a867cb"
+      }
+    }
+  },
+  "pears": {
+    "version": "gutenberg.41899.1",
+    "recipe": "cbd51c4c7644a9468ecbf14beb496865a76cf3a40d863a97f166a1acd497135c",
+    "dish": {
+      "source": "b2e88cb692c3d6538b807ebb71c19f92ea12851215e992430bad4af507b94f95",
+      "image": "63623dabfcb70a634ab7cc33773c4b61464868be539c43aad5d9dc4ef718cffd"
+    },
+    "ingredients": {
+      "pear": {
+        "source": "818ed6ceb3c6cdba3cc2203608540e302db5aff5160527170ae563e759bceb36",
+        "image": "edff7214bafe757b446a6188c2babce09ce9745ead30748b5512cbd01eb24f6f"
+      },
+      "powdered_sugar": {
+        "source": "12159bf81dffa0a150b75e48001db7de00824f8dbf7798187a5588d4fc28ab7c",
+        "image": "c6695527a5e4751a7945fe6cd16fa70112aa3fa9842851207b02d593b58081e8"
+      },
+      "lemon": {
+        "source": "1e6ba111587e4f1845c9afcfe5f88372845dd1c06434518b6206786ca6e25141",
+        "image": "99bdc8b99d78ca66335b18bc2c0e40c9ad49038eb2359ccdfb29d5a648a28818"
+      },
+      "water": {
+        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
+        "image": "ce6becfada73e211d221728881e63d3ea8665538e65b8a9508feef4ebf2a2675"
+      }
+    }
+  },
+  "gelato": {
+    "version": "gutenberg.59047.1",
+    "recipe": "381d9a2f7fa614980334771236df7957de84bd3d9c2f5da26470ef98aca84b09",
+    "dish": {
+      "source": "0f420749cf956e697db9f8377937690163fcef4a76868d4619911d6e60544b49",
+      "image": "9aefba2837e45c3cff8d5dd2cbd40f1b34c598ac6dec5ddc127cf2cd2b01d377"
+    },
+    "ingredients": {
+      "sugar": {
+        "source": "70075af0d6632259cbf604edeff7aa1949c91b093236bcced9606442cb6087e5",
+        "image": "03b647804bc4c0375e48b13b4114d5e17563314756751b4cb8a473ea0114bb0c"
+      },
+      "water": {
+        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
+        "image": "ce6becfada73e211d221728881e63d3ea8665538e65b8a9508feef4ebf2a2675"
+      },
+      "lemon": {
+        "source": "1e6ba111587e4f1845c9afcfe5f88372845dd1c06434518b6206786ca6e25141",
+        "image": "99bdc8b99d78ca66335b18bc2c0e40c9ad49038eb2359ccdfb29d5a648a28818"
+      }
+    }
+  }
+}

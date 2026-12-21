@@ -1,4 +1,5 @@
 import {existsSync,readFileSync} from 'node:fs'
+import {approvedSources,type SceneLock} from './bindings.ts'
 import {parseRecipe} from '../../packages/domain/catalog.ts'
 import {digest,Media,librarySchema} from './media.ts'
 import type {FileRef,RecipeCard,Scene,Tier} from '../../packages/contracts/scene.ts'
@@ -31,13 +32,15 @@ export class Catalog{
    const preview='content/previews/'+id.replace('/','_')+'.webp'
    if(existsSync(preview)){
     const bytes=readFileSync(preview)
-    if(bytes.length>1024*1024||bytes.toString('ascii',8,12)!=='WEBP')throw new Error('Invalid preview')
+    if(bytes.length>1024*1024||bytes.toString('ascii',8,12)!=='WEBP')continue
     const sha256=digest(bytes)
     images[id]={bytes:bytes.length,sha256}
     this.#images.set(sha256,bytes)
    }
   }
-  this.#media=new Media(assets,(_,id,version)=>({allowed:this.allowed(id,version),restricted:false,expiresAt:null}),Date.now,images)
+  const locks:Record<string,SceneLock>=JSON.parse(readFileSync('content/bindings.json','utf8'))
+  const {verified,previews}=approvedSources(locks,this.#recipes.values(),assets,images)
+  this.#media=new Media(verified,(_,id,version)=>({allowed:this.allowed(id,version),restricted:false,expiresAt:null}),Date.now,previews)
  }
  allowed(id:string,version:string){return this.#recipes.get(id)?.version===version&&!this.#retired.has(id)}
  retire(id:string){

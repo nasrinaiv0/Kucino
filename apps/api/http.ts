@@ -8,7 +8,7 @@ import {StoreError} from './store.ts'
 export function guard(req:IncomingMessage,res:ServerResponse){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')
- res.setHeader('Referrer-Policy','no-referrer')
+ res.setHeader('Referrer-Policy','same-origin')
  res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=(), payment=()')
  res.setHeader('Cross-Origin-Resource-Policy','same-origin')
  res.setHeader('Content-Security-Policy',[
