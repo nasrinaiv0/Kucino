@@ -27,3 +27,5 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Draft PR #2 now contains the initial handoff. Connected the public shell to a pinned recipe hash, server data, language and theme settings, ingredient exclusions held only in memory, saved recipes and confirmed history in apps/mobile/main.ts. Browser startup still needs the guide and style modules. Recorded the owner’s 5% checkpoint instruction in CONTINUE.md.
 
 - apps/mobile/guide.ts connects recipe preflight, critical safety checks, local-only narration where available, independent timers, pause/resume, conflict recovery and explicit confirmation. TypeScript passed. Importer validated 65 models and rebuilt 24 raw assets after the final authoring pass. Browser verification follows styling.
+
+- Added the 30% safe-area viewer, editorial typography, theme and layout rules, floating controls, guided sheets and thumbnails regenerated from the final raw models. First Chromium exercise reached synchronized 1½ batches (6 cloves of garlic). An ambiguous test matched the canvas and the dedicated Reassemble button. Changed the test to exact accessible name and started a full rerun.

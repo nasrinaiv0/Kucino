@@ -29,7 +29,7 @@ test('30% viewer, gestures, reversible real geometry and list synchronization',a
  await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('4 cloves')
  await page.getByRole('button',{name:'Increase quantity'}).click()
  await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('6 cloves')
- await page.getByRole('button',{name:'Reassemble'}).click()
+ await page.getByRole('button',{name:'Reassemble',exact:true}).click()
  await expect(viewer).toHaveAttribute('data-state','ASSEMBLED')
  await expect(page.locator('[data-line=rice]')).toContainText('As needed')
  await expect(page.getByRole('button',{name:'Start cooking'})).toBeVisible()
