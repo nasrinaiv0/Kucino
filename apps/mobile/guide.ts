@@ -47,8 +47,36 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       voice = null
     }
   }
+  let finishing: string | undefined
+  const reconcileFinish = async () => {
+    const id = finishing
+    if (!id || !alive || kitchen.denied || kitchen.disconnected) return
+    // Only a confirmed record for this exact session and edition can finish a
+    // queued meal. A conflict requires a conscious choice to reload server state.
+    const conflicts = await kitchen.recovery?.conflicts()
+    if (finishing !== id || !alive || kitchen.denied || !kitchen.has(recipe)) return
+    if (conflicts?.includes(id)) {
+      finishing = undefined
+      warning.textContent = ''
+      conflict()
+    } else if (
+      kitchen.history.some(
+        (h) => h.sessionId === id && h.recipeId === recipe.id && h.version === recipe.version,
+      )
+    ) {
+      finishing = undefined
+      warning.textContent = ''
+      complete()
+    }
+  }
+  const checkFinish = () =>
+    void reconcileFinish().catch(() => {
+      if (alive && finishing) announce(alertText())
+    })
+  const unsubscribe = kitchen.listen(checkFinish)
   panel.setCleanup(() => {
     alive = false
+    unsubscribe()
     stop()
     clearInterval(clock)
   })
@@ -106,7 +134,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
             'Salvato sul dispositivo. Riconnettiti per sincronizzare.',
           )
         : ''
-      if (pending)
+      if (pending) {
+        finishing = pending === 'finish' ? session?.id : undefined
         render(
           el('h3', '', t('Awaiting sync', 'Naghihintay ng sync', 'In attesa di sincronizzazione')),
           el(
@@ -118,8 +147,15 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
               'La cronologia si aggiorna dopo la conferma del server.',
             ),
           ),
+          action(t('Retry sync', 'Subukang muli', 'Riprova'), RotateCcw, () => {
+            if (!navigator.onLine) return announce(warning.textContent || alertText())
+            void kitchen.reconnect().catch(() => {
+              if (alive && finishing) announce(alertText())
+            })
+          }),
         )
-      else after()
+        checkFinish()
+      } else after()
     } catch (error) {
       if (!alive || kitchen.denied || !kitchen.has(recipe)) return
       if (error && typeof error === 'object' && 'status' in error && error.status === 409) conflict()
