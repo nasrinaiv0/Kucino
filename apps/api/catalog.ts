@@ -2,35 +2,41 @@ import { existsSync, readFileSync } from 'node:fs'
 import type { Recipe } from '../../packages/contracts/recipe.ts'
 import type { FileRef, RecipeCard, Scene, Tier } from '../../packages/contracts/scene.ts'
 import { parseRecipe } from '../../packages/domain/catalog.ts'
-import { approvedSources, type SceneLock } from './bindings.ts'
+import { approvedSources, type SceneLock, textMatches } from './bindings.ts'
 import { digest, librarySchema, Media } from './media.ts'
 import { StoreError } from './store.ts'
 
 const ids = ['adobo', 'sinigang', 'pancit', 'tinola', 'kare', 'halo', 'aglio', 'pears', 'gelato']
+export function readCandidates() {
+  const italian: Record<string, string> = JSON.parse(readFileSync('content/locales/it.json', 'utf8'))
+  return ids.map((id) => {
+    const recipe = parseRecipe(
+      JSON.parse(readFileSync(`content/recipes/${id}.json`, 'utf8'), (_, value) => {
+        if (value?.en && value.fil) {
+          if (!Object.hasOwn(italian, value.en)) throw new Error(`Untranslated recipe text for ${id}`)
+          return { ...value, it: italian[value.en] }
+        }
+        return value
+      }),
+    )
+    if (id !== recipe.id) throw new Error('Incorrect recipe file')
+    return recipe
+  })
+}
 export class Catalog {
   #recipes = new Map<string, Recipe>()
   #media: Media
   #retired = new Set<string>()
   #images = new Map<string, Buffer>()
-  constructor() {
-    const indexPath = 'build/library/index.json'
+  constructor(candidates: Recipe[] = readCandidates(), indexPath = 'build/library/index.json') {
     const assets = existsSync(indexPath)
       ? librarySchema.parse(JSON.parse(readFileSync(indexPath, 'utf8')))
       : {}
     const images: Record<string, Omit<FileRef, 'url'>> = {}
-    const italian: Record<string, string> = JSON.parse(readFileSync('content/locales/it.json', 'utf8'))
-    for (const id of ids) {
-      const recipe = parseRecipe(
-        JSON.parse(readFileSync(`content/recipes/${id}.json`, 'utf8'), (_, value) => {
-          if (value?.en && value.fil) {
-            if (!Object.hasOwn(italian, value.en)) throw new Error(`Untranslated recipe text for ${id}`)
-            return { ...value, it: italian[value.en] }
-          }
-          return value
-        }),
-      )
-      if (id !== recipe.id) throw new Error('Incorrect recipe file')
-      this.#recipes.set(id, recipe)
+    const locks: Record<string, SceneLock> = JSON.parse(readFileSync('content/bindings.json', 'utf8'))
+    for (const candidate of candidates) {
+      const recipe = parseRecipe(candidate)
+      if (textMatches(locks[recipe.id], recipe)) this.#recipes.set(recipe.id, recipe)
     }
     for (const id of [...ids, ...Object.keys(assets).filter((key) => key.startsWith('raw/'))]) {
       const preview = `content/previews/${id.replace('/', '_')}.webp`
@@ -42,7 +48,6 @@ export class Catalog {
         this.#images.set(sha256, bytes)
       }
     }
-    const locks: Record<string, SceneLock> = JSON.parse(readFileSync('content/bindings.json', 'utf8'))
     const { verified, previews } = approvedSources(locks, this.#recipes.values(), assets, images)
     this.#media = new Media(
       verified,
@@ -84,7 +89,7 @@ export class Catalog {
           author: source.author,
           thumbnails: scene?.ingredients.map((b) => b.thumb) ?? [],
           ingredients: ingredients.map(({ name, ingredientId }) => ({ name, ingredientId })),
-          preview: scene?.preview ?? null,
+          preview: scene?.preview ?? this.#media.preview(this.recipe(id, version), actor),
         }
       })
   }

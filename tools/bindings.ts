@@ -1,10 +1,10 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import type { SceneLock } from '../apps/api/bindings.ts'
-import { Catalog } from '../apps/api/catalog.ts'
+import { readCandidates } from '../apps/api/catalog.ts'
 import { digest, librarySchema } from '../apps/api/media.ts'
 
 // This explicit command writes a review candidate, never part of a normal build.
-const catalog = new Catalog()
+const candidates = readCandidates()
 const index = librarySchema.parse(JSON.parse(readFileSync('build/library/index.json', 'utf8')))
 const locks: Record<string, SceneLock> = {}
 function asset(key: string, preview: string) {
@@ -12,8 +12,8 @@ function asset(key: string, preview: string) {
   if (!file || file.source !== digest(readFileSync(`content/${key}.glb`))) throw Error(`Rebuild ${key}`)
   return { source: file.source, image: digest(readFileSync(`content/previews/${preview}.webp`)) }
 }
-for (const { id, version } of catalog.cards('guest')) {
-  const recipe = catalog.recipe(id, version)
+for (const recipe of candidates) {
+  const { id, version } = recipe
   locks[id] = {
     version,
     recipe: digest(JSON.stringify(recipe)),

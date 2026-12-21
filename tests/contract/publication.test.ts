@@ -34,3 +34,23 @@ test('each checked-in publication binds to both levels, all source lines and onl
   }
   assert.equal(total, 84)
 })
+
+test('a same-version translation change cannot enter cards, detail or a session snapshot', () => {
+  const original = new Catalog().recipe('adobo')
+  const recipe = { ...original, safety: { ...original.safety, it: 'Changed safety statement' } }
+  const catalog = new Catalog([recipe])
+  assert.equal(catalog.allowed(recipe.id, recipe.version), false)
+  assert.throws(() => catalog.recipe(recipe.id, recipe.version), { status: 404 })
+  assert.deepEqual(catalog.cards('guest'), [])
+})
+test('the approved recipe and static still survive a missing model library', () => {
+  const original = new Catalog().recipe('adobo')
+  const catalog = new Catalog([original], 'build/library/unavailable.json')
+  assert.deepEqual(catalog.recipe(original.id), original)
+  assert.equal(catalog.scene(original.id, original.version, 'lite', 'guest'), null)
+  const preview = catalog.cards('guest')[0]?.preview
+  assert(preview)
+  assert.equal(catalog.asset(preview.url, 'guest').preview?.length, preview.bytes)
+  catalog.retire(original.id)
+  assert.throws(() => catalog.asset(preview.url, 'guest'), { status: 404 })
+})

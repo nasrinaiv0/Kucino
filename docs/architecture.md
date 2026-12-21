@@ -61,6 +61,8 @@ docs/
 
 Keep dependency direction UI -> typed contracts -> API application -> domain -> repository/adapter interfaces. Domain has no mobile, HTTP or vendor imports. Compose implementations at runtime; enforce boundaries via lint rules. Shared UI tokens not platform-specific business state.
 
+[ADR-07 · Interactive recipe feasibility](engineering/ADR-07.md) selects Three.js WebGL 2, an on-demand stage, shared browser UI and restricted UIKit and Android hosts for the isolated evaluation. A local typed API computes quantities, gates published editions and assets, and commits explicit cooking actions to disposable SQLite. [Scene schema 1](engineering/recipe-scenes.md) binds the exact edition to original GLBs and stills. Native stack, distribution and production storage decisions remain open.
+
 ## 3. Module ownership
 
 | Module | Owns | Integration boundary |

@@ -7,11 +7,13 @@ export type SceneLock = { version: string; recipe: string; dish: Entry; ingredie
 
 // The imported files and recipe text have independent lifecycles. Only an
 // explicit, reviewable publication may bind a new data version to an old mesh.
+export function textMatches(lock: SceneLock | undefined, recipe: Recipe) {
+  return lock?.version === recipe.version && lock.recipe === digest(JSON.stringify(recipe))
+}
 export function lockMatches(lock: SceneLock | undefined, recipe: Recipe, index: Record<string, Packed>) {
   return (
     !!lock &&
-    lock.version === recipe.version &&
-    lock.recipe === digest(JSON.stringify(recipe)) &&
+    textMatches(lock, recipe) &&
     !!lock.dish?.source &&
     lock.dish.source === index[`cooked/${recipe.id}`]?.source
   )
@@ -27,7 +29,10 @@ export function approvedSources(
   for (const recipe of recipes) {
     const { id } = recipe
     const lock = locks[id]
-    if (!lock || !lockMatches(lock, recipe, assets)) continue
+    if (!lock || !textMatches(lock, recipe)) continue
+    const still = images[id]
+    if (still && lock.dish?.image === still.sha256) previews[id] = still
+    if (!lockMatches(lock, recipe, assets)) continue
     if (
       recipe.ingredients.some(({ ingredientId: key }) => {
         const expected = lock.ingredients?.[key]
@@ -44,8 +49,6 @@ export function approvedSources(
     const dish = assets[`cooked/${id}`]
     if (!dish) continue
     verified[`cooked/${id}`] = dish
-    const still = images[id]
-    if (still && lock.dish.image === still.sha256) previews[id] = still
     for (const line of recipe.ingredients) {
       const key = `raw/${line.ingredientId}`
       const entry = lock.ingredients?.[line.ingredientId]

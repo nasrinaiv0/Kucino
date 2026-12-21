@@ -51,4 +51,4 @@ These documents propose a Philippines-first pilot with localization and internat
 - [CLAUDE.md](CLAUDE.md): Claude frontend execution mandate; read AGENTS.md first.
 - [Frontend visual contract](docs/design/frontend-quality.md) and [agent handoff template](docs/engineering/agent-handoff.md).
 
-Illustrations are reconstructed concepts, not actual runtime screenshots. No autonomous agent was invoked, app implemented, production deployment or merge authorized by this documentation change.
+The original illustrations are reconstructed concepts. [Runtime captures](docs/evidence/b9d5afe/README.md) and the [active handoff](docs/engineering/CONTINUE.md) track the implemented experience. The owner assigned this entire feature to Codex under the charter’s reassignment rule. Production deployment, signing and merge require separate authorization.

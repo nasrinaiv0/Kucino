@@ -129,6 +129,31 @@ export class Media {
     } else if (query !== undefined) return null
     return { ...record, ...policy }
   }
+  #links(
+    { id, version }: Recipe,
+    actor: string,
+    revision: string,
+    policy: { restricted: boolean; expiresAt: number | null },
+  ) {
+    const prefix = `/media/${id}/${version}/${revision}/`
+    const deadline = Math.min(this.#clock() + 60000, policy.expiresAt ?? Infinity)
+    return <T extends Preview>(data: T, image = false) => {
+      const path = prefix + data.sha256
+      this.#paths.set(path, { id, version, image, file: { bytes: data.bytes, sha256: data.sha256 } })
+      const url = policy.restricted
+        ? `${path}?until=${deadline}&signature=${this.#sign(actor, path, deadline)}`
+        : path
+      return { ...data, url }
+    }
+  }
+  preview(recipe: Recipe, actor: string) {
+    const { id, version } = recipe
+    const policy = this.#policy(actor, id, version)
+    const still = this.#previews[id]
+    if (!policy || !still) return null
+    const revision = digest(JSON.stringify([1, recipe, still]))
+    return this.#links(recipe, actor, revision, policy)(still, true)
+  }
   scene(recipe: Recipe, tier: Tier, actor: string): Scene | null {
     const { id, version } = recipe
     const policy = this.#policy(actor, id, version)
@@ -138,16 +163,7 @@ export class Media {
     const entries = recipe.ingredients.map((line) => this.#files[`raw/${line.ingredientId}`])
     const thumbs = recipe.ingredients.map((line) => this.#previews[`raw/${line.ingredientId}`])
     const revision = digest(JSON.stringify([1, recipe, model, entries, preview, thumbs]))
-    const prefix = `/media/${id}/${version}/${revision}/`
-    const deadline = Math.min(this.#clock() + 60000, policy.expiresAt ?? Infinity)
-    const link = <T extends Preview>(data: T, image = false) => {
-      const path = prefix + data.sha256
-      this.#paths.set(path, { id, version, image, file: { bytes: data.bytes, sha256: data.sha256 } })
-      const url = policy.restricted
-        ? `${path}?until=${deadline}&signature=${this.#sign(actor, path, deadline)}`
-        : path
-      return { ...data, url }
-    }
+    const link = this.#links(recipe, actor, revision, policy)
     const finished = link(model[tier])
     const vessel = finished.nodes.filter((n) => n.startsWith('vessel'))
     // Liquids, dissolved spices and other blended inputs share their actual cooked component.
