@@ -18,6 +18,7 @@
     "check": "npm run typecheck && npm run lint && npm test",
     "handoff": "node tools/handoff.ts",
     "previews": "node tools/previews.ts",
+    "evidence": "node tools/evidence.ts",
     "review": "node tools/review.ts"
   },
   "dependencies": {
