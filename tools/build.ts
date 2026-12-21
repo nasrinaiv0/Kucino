@@ -1,75 +1,94 @@
-import {createHash} from 'node:crypto'
-import {mkdir,readFile,writeFile} from 'node:fs/promises'
-import {basename} from 'node:path'
-import {build} from 'esbuild'
-import {prepareAssets} from './assets.ts'
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { basename } from 'node:path'
+import { build } from 'esbuild'
+import { prepareAssets } from './assets.ts'
 
-const dest='build/web'
-const stamp=(data:Buffer|string)=>createHash('sha256').update(data).digest('hex').slice(0,16)
-const cache:string[]=[]
-async function emit(file:string,data:Buffer|string){
- await writeFile(dest+'/'+file,data)
- return '/'+file
+const dest = 'build/web'
+const stamp = (data: Buffer | string) => createHash('sha256').update(data).digest('hex').slice(0, 16)
+const cache: string[] = []
+async function emit(file: string, data: Buffer | string) {
+  await writeFile(`${dest}/${file}`, data)
+  return `/${file}`
 }
-async function resource(path:string){
- const data=await readFile(path)
- const name=basename(path).replace('.', '-'+stamp(data)+'.')
- const url=await emit(name,data)
- cache.push(url)
- return url
+async function resource(path: string) {
+  const data = await readFile(path)
+  const name = basename(path).replace('.', `-${stamp(data)}.`)
+  const url = await emit(name, data)
+  cache.push(url)
+  return url
 }
 
-if(!process.argv.includes('--web'))await prepareAssets()
-await mkdir(dest,{recursive:true})
-const js=await build({
- entryPoints:['apps/mobile/main.ts'],bundle:true,outdir:dest,
- format:'esm',platform:'browser',target:['ios17','chrome120','safari17'],
- splitting:true,chunkNames:'part-[hash]',entryNames:'[name]-[hash]',minify:true,write:false,
- legalComments:'inline',metafile:true,
+if (!process.argv.includes('--web')) await prepareAssets()
+await mkdir(dest, { recursive: true })
+const js = await build({
+  entryPoints: ['apps/mobile/main.ts'],
+  bundle: true,
+  outdir: dest,
+  format: 'esm',
+  platform: 'browser',
+  target: ['ios17', 'chrome120', 'safari17'],
+  splitting: true,
+  chunkNames: 'part-[hash]',
+  entryNames: '[name]-[hash]',
+  minify: true,
+  write: false,
+  legalComments: 'inline',
+  metafile: true,
 })
-let main=''
-for(const item of js.outputFiles){
- const name=basename(item.path)
- if(name.startsWith('main-'))main='/'+name
- await emit(name,Buffer.from(item.contents))
- console.log(name,Math.ceil(item.contents.length/1024)+' KiB')
+let main = ''
+for (const item of js.outputFiles) {
+  const name = basename(item.path)
+  if (name.startsWith('main-')) main = `/${name}`
+  await emit(name, Buffer.from(item.contents))
+  console.log(name, `${Math.ceil(item.contents.length / 1024)} KiB`)
 }
-if(!main)throw new Error('Missing entry module')
-await writeFile('build/esbuild.json',JSON.stringify(js.metafile))
-const fonts=['playfair-display','manrope']
-let style=await readFile('apps/mobile/style.css','utf8')
-for(const font of fonts){
- const packageDir='node_modules/@fontsource-variable/'+font+'/'
- const url=await resource(packageDir+'files/'+font+'-latin-wght-normal.woff2')
- await emit(font+'-license.txt',await readFile(packageDir+'LICENSE'))
- style=style.replaceAll('@'+font+'@',url)
+if (!main) throw new Error('Missing entry module')
+await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
+const fonts = ['playfair-display', 'manrope']
+let style = await readFile('apps/mobile/style.css', 'utf8')
+for (const font of fonts) {
+  const packageDir = `node_modules/@fontsource-variable/${font}/`
+  const url = await resource(`${packageDir}files/${font}-latin-wght-normal.woff2`)
+  await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
+  style = style.replaceAll(`@${font}@`, url)
 }
-for(const shape of ['wide','phone','mid']){
- const path=await resource('content/studio/'+shape+'.webp')
- style=style.replaceAll('@'+shape+'@',path)
+for (const shape of ['wide', 'phone', 'mid']) {
+  const path = await resource(`content/studio/${shape}.webp`)
+  style = style.replaceAll(`@${shape}@`, path)
 }
-const css=await build({stdin:{contents:style,loader:'css'},write:false,minify:true,target:['ios17','chrome120']})
-const bytes=css.outputFiles[0]?.text
-if(!bytes)throw new Error('Missing styles')
-const stylesheet=await emit('style-'+stamp(bytes)+'.css',bytes)
+const css = await build({
+  stdin: { contents: style, loader: 'css' },
+  write: false,
+  minify: true,
+  target: ['ios17', 'chrome120'],
+})
+const bytes = css.outputFiles[0]?.text
+if (!bytes) throw new Error('Missing styles')
+const stylesheet = await emit(`style-${stamp(bytes)}.css`, bytes)
 // Keep all API, profile and GLB traffic outside Cache Storage. Only the
 // public offline shell and its static resources get a build-specific cache.
-const entries=Object.entries(js.metafile.outputs)
-const needed=new Set<string>()
-function include(name:string){
- if(needed.has(name))return
- needed.add(name)
- const entry=entries.find(e=>e[0]===name)?.[1]
- if(!entry)throw new Error('Missing entry '+name)
- for(const link of entry.imports)if(link.kind!=='dynamic-import')include(link.path)
+const entries = Object.entries(js.metafile.outputs)
+const needed = new Set<string>()
+function include(name: string) {
+  if (needed.has(name)) return
+  needed.add(name)
+  const entry = entries.find((e) => e[0] === name)?.[1]
+  if (!entry) throw new Error(`Missing entry ${name}`)
+  for (const link of entry.imports) if (link.kind !== 'dynamic-import') include(link.path)
 }
-include(dest+main)
-for(const name of needed)cache.push('/'+basename(name))
+include(dest + main)
+for (const name of needed) cache.push(`/${basename(name)}`)
 cache.push(stylesheet)
-const shell=await readFile('apps/mobile/index.html','utf8')
-const html=shell.replace('@style@',stylesheet).replace('@entry@',main)
-await emit('index.html',html)
-const worker=await readFile('apps/mobile/worker.js','utf8')
-const version=stamp(worker+html+cache.join(','))
-await emit('worker.js',worker.replace('CACHE_KEY',JSON.stringify('kucino-shell-'+version)).replace('PRECACHE',JSON.stringify([...cache,'/'])))
-console.log('Shell',version)
+const shell = await readFile('apps/mobile/index.html', 'utf8')
+const html = shell.replace('@style@', stylesheet).replace('@entry@', main)
+await emit('index.html', html)
+const worker = await readFile('apps/mobile/worker.js', 'utf8')
+const version = stamp(worker + html + cache.join(','))
+await emit(
+  'worker.js',
+  worker
+    .replace('CACHE_KEY', JSON.stringify(`kucino-shell-${version}`))
+    .replace('PRECACHE', JSON.stringify([...cache, '/'])),
+)
+console.log('Shell', version)

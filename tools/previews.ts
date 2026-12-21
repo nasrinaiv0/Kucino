@@ -1,19 +1,22 @@
 // Render local derivative stills through the same Three.js lighting and camera
 // as the interactive view. No network access or external sites are involved.
-import {readFile,writeFile,mkdir} from 'node:fs/promises'
-import {existsSync} from 'node:fs'
-import {build} from 'esbuild'
-import {chromium} from '@playwright/test'
-import sharp from 'sharp'
-import type {Packed} from '../packages/contracts/scene.ts'
-import {cameraDefaults} from '../apps/api/media.ts'
 
-const index:Record<string,Packed>=JSON.parse(await readFile('build/library/index.json','utf8'))
-const job=process.argv.slice(2)
-const size=Number(process.env.SIZE??940)
-const output=process.env.OUTPUT??'content/previews'
-await mkdir(output,{recursive:true})
-const source=await build({stdin:{contents:`
+import { existsSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { chromium } from '@playwright/test'
+import { build } from 'esbuild'
+import sharp from 'sharp'
+import { cameraDefaults } from '../apps/api/media.ts'
+import type { Packed } from '../packages/contracts/scene.ts'
+
+const index: Record<string, Packed> = JSON.parse(await readFile('build/library/index.json', 'utf8'))
+const job = process.argv.slice(2)
+const size = Number(process.env.SIZE ?? 940)
+const output = process.env.OUTPUT ?? 'content/previews'
+await mkdir(output, { recursive: true })
+const source = await build({
+  stdin: {
+    contents: `
  import {Figure,inspect,clearModel} from './apps/mobile/viewer/figure.ts'
  import {loadModel} from './apps/mobile/viewer/load.ts'
  import {Studio} from './apps/mobile/viewer/studio.ts'
@@ -33,35 +36,63 @@ const source=await build({stdin:{contents:`
   clearModel(figure.pivot)
   return data
  }
-`,resolveDir:process.cwd()},bundle:true,write:false,minify:true,platform:'browser'})
-const browser=await chromium.launch({
- executablePath:process.env.CHROMIUM??(existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),
- args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+`,
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  write: false,
+  minify: true,
+  platform: 'browser',
 })
-try{
- const page=await browser.newPage()
- page.on('pageerror',e=>console.error(e))
- page.on('console',msg=>{if(msg.type()==='error')console.error(msg.text())})
- await page.route('**/*',async route=>{
-  const uri=new URL(route.request().url()),path=uri.pathname.slice(1)
-  if(uri.origin!=='http://127.0.0.1:4173')return route.abort()
-  if(!path)return route.fulfill({contentType:'text/html',body:'<html lang="en"><title>Local renderer</title></html>'})
-  if(!/^[a-f0-9]{64}$/.test(path))return route.abort()
-  return route.fulfill({path:'build/library/'+path,contentType:'model/gltf-binary'})
- })
- await page.goto('http://127.0.0.1:4173/')
- await page.addScriptTag({content:source.outputFiles[0]?.text})
- for(const [key,entry] of Object.entries(index)){
-  if(job.length&&!job.includes(key)&&!job.includes(key.split('/')[0]??''))continue
-  const cooked=key.startsWith('cooked/'),id=key.slice(key.indexOf('/')+1)
-  const data=await page.evaluate(async vars=>{
-   const capture=window as unknown as {photo:(sha:string,dish:boolean,elevation:number,size:number,yaw:number)=>Promise<string>}
-   return capture.photo(vars.sha,vars.cooked,vars.elevation,vars.dim,vars.yaw)
-  },{sha:entry[process.env.LITE?'lite':'full'].sha256,cooked,elevation:Number(process.env.ANGLE??(cooked?cameraDefaults[id]??40:43)),dim:cooked?size:Math.min(size,Number(process.env.RAW_SIZE??200)),yaw:Number(process.env.YAW??0)})
-  const bytes=Buffer.from(data.split(',')[1]??'','base64')
-  const raster=sharp(bytes)
-  const webp=await raster.webp({quality:cooked?91:87,effort:5}).toBuffer()
-  await writeFile(output+'/'+(cooked?'':'raw_')+id+'.webp',webp)
-  console.log(key,webp.length,'bytes')
- }
-} finally{await browser.close()}
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
+  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+})
+try {
+  const page = await browser.newPage()
+  page.on('pageerror', (e) => console.error(e))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') console.error(msg.text())
+  })
+  await page.route('**/*', async (route) => {
+    const uri = new URL(route.request().url()),
+      path = uri.pathname.slice(1)
+    if (uri.origin !== 'http://127.0.0.1:4173') return route.abort()
+    if (!path)
+      return route.fulfill({
+        contentType: 'text/html',
+        body: '<html lang="en"><title>Local renderer</title></html>',
+      })
+    if (!/^[a-f0-9]{64}$/.test(path)) return route.abort()
+    return route.fulfill({ path: `build/library/${path}`, contentType: 'model/gltf-binary' })
+  })
+  await page.goto('http://127.0.0.1:4173/')
+  await page.addScriptTag({ content: source.outputFiles[0]?.text })
+  for (const [key, entry] of Object.entries(index)) {
+    if (job.length && !job.includes(key) && !job.includes(key.split('/')[0] ?? '')) continue
+    const cooked = key.startsWith('cooked/'),
+      id = key.slice(key.indexOf('/') + 1)
+    const data = await page.evaluate(
+      async (vars) => {
+        const capture = window as unknown as {
+          photo: (sha: string, dish: boolean, elevation: number, size: number, yaw: number) => Promise<string>
+        }
+        return capture.photo(vars.sha, vars.cooked, vars.elevation, vars.dim, vars.yaw)
+      },
+      {
+        sha: entry[process.env.LITE ? 'lite' : 'full'].sha256,
+        cooked,
+        elevation: Number(process.env.ANGLE ?? (cooked ? (cameraDefaults[id] ?? 40) : 43)),
+        dim: cooked ? size : Math.min(size, Number(process.env.RAW_SIZE ?? 200)),
+        yaw: Number(process.env.YAW ?? 0),
+      },
+    )
+    const bytes = Buffer.from(data.split(',')[1] ?? '', 'base64')
+    const raster = sharp(bytes)
+    const webp = await raster.webp({ quality: cooked ? 91 : 87, effort: 5 }).toBuffer()
+    await writeFile(`${output}/${cooked ? '' : 'raw_'}${id}.webp`, webp)
+    console.log(key, webp.length, 'bytes')
+  }
+} finally {
+  await browser.close()
+}

@@ -186,6 +186,10 @@ public final class RecipeActivityTest {
 
     @Test
     public void systemBackDismissesSheetBeforeLeavingActivity() {
+        // Binary resource mode skips the predictive-back flag in Robolectric's
+        // synthetic ApplicationInfo. Mirror the manifest checked by check.py.
+        org.robolectric.RuntimeEnvironment.getApplication().getApplicationInfo()
+                .setEnableOnBackInvokedCallback(true);
         try (ActivityController<RecipeActivity> controller =
                 Robolectric.buildActivity(RecipeActivity.class).setup()) {
             RecipeActivity activity = controller.get();
@@ -200,6 +204,7 @@ public final class RecipeActivityTest {
             shadowOf(web).pushEntryToHistory(detail);
             // The Activity delegates to this window through a proxy on API 35.
             WindowOnBackInvokedDispatcher dispatcher = web.getViewRootImpl().getOnBackInvokedDispatcher();
+            assertTrue(dispatcher.isOnBackInvokedCallbackEnabled());
             assertNotNull(dispatcher.getTopCallback());
             dispatcher.getTopCallback().onBackInvoked();
             assertEquals(1, shadowOf(web).getGoBackInvocations());

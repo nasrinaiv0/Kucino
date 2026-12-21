@@ -1,72 +1,78 @@
-import {test,expect,type Page} from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
-async function open(page:Page,path='/'){
- await page.goto(path)
- await expect(page.getByRole('heading',{level:1})).toBeVisible()
- await expect(page.locator('.viewer')).toHaveAttribute('data-state','ASSEMBLED')
+async function open(page: Page, path = '/') {
+  await page.goto(path)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.locator('.viewer')).toHaveAttribute('data-state', 'ASSEMBLED')
 }
-test('30% viewer, gestures, reversible real geometry and list synchronization',async({page})=>{
- await open(page)
- const viewer=page.locator('.viewer')
- const canvas=viewer.locator('canvas')
- const bounds=await canvas.boundingBox()
- expect(bounds).toBeTruthy()
- if(!bounds)throw new Error('No canvas')
- expect(bounds.height).toBeCloseTo(844*.3,0)
- const x=bounds.width/2,y=bounds.height/2
- await page.mouse.move(x,y)
- await page.mouse.down()
- await page.mouse.move(x-90,y+26,{steps:10})
- await page.mouse.up()
- await expect(viewer).toHaveAttribute('data-state','ASSEMBLED')
- await expect.poll(()=>viewer.getAttribute('data-yaw')).not.toBe('0')
- await canvas.tap({position:{x,y}})
- await expect(viewer).toHaveAttribute('data-state','DECONSTRUCTED')
- await expect(page.locator('.label').first()).toContainText('Chicken')
- await page.locator('.label').first().click()
- await expect(page.locator('[data-line=chicken] .select')).toHaveAttribute('aria-pressed','true')
- await page.locator('[data-line=garlic] .select').click()
- await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('4 cloves')
- await page.getByRole('button',{name:'Increase quantity'}).click()
- await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('6 cloves')
- await page.getByRole('button',{name:'Reassemble',exact:true}).click()
- await expect(viewer).toHaveAttribute('data-state','ASSEMBLED')
- await expect(page.locator('[data-line=rice]')).toContainText('As needed')
- await expect(page.getByRole('button',{name:'Start cooking'})).toBeVisible()
- await expect(page.getByRole('heading',{name:'Cooking instructions'})).toBeAttached()
- expect(await page.request.get('/v1/me/cooking-history').then(r=>r.json())).toEqual([])
+test('30% viewer, gestures, reversible real geometry and list synchronization', async ({ page }) => {
+  await open(page)
+  const viewer = page.locator('.viewer')
+  const canvas = viewer.locator('canvas')
+  const bounds = await canvas.boundingBox()
+  expect(bounds).toBeTruthy()
+  if (!bounds) throw new Error('No canvas')
+  expect(bounds.height).toBeCloseTo(844 * 0.3, 0)
+  const x = bounds.width / 2,
+    y = bounds.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x - 90, y + 26, { steps: 10 })
+  await page.mouse.up()
+  await expect(viewer).toHaveAttribute('data-state', 'ASSEMBLED')
+  await expect.poll(() => viewer.getAttribute('data-yaw')).not.toBe('0')
+  await canvas.tap({ position: { x, y } })
+  await expect(viewer).toHaveAttribute('data-state', 'DECONSTRUCTED')
+  await expect(page.locator('.label').first()).toContainText('Chicken')
+  await page.locator('.label').first().click()
+  await expect(page.locator('[data-line=chicken] .select')).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('[data-line=garlic] .select').click()
+  await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('4 cloves')
+  await page.getByRole('button', { name: 'Increase quantity' }).click()
+  await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('6 cloves')
+  await page.getByRole('button', { name: 'Reassemble', exact: true }).click()
+  await expect(viewer).toHaveAttribute('data-state', 'ASSEMBLED')
+  await expect(page.locator('[data-line=rice]')).toContainText('As needed')
+  await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cooking instructions' })).toBeAttached()
+  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
 })
-test.describe('Media failure injection',()=>{
-// A controlling worker can bypass Playwright request routing on WebKit.
-// Block its installation only in these transport fault fixtures.
-test.use({serviceWorkers:'block'})
-test('blocked 3D and blocked preview preserve every ingredient, safety statement and step',async({page})=>{
- let blocked=0
- await page.route('**/media/**',route=>{blocked++;return route.fulfill({status:404,body:'Unavailable'})})
- await page.goto('/#/recipe/sinigang')
- await expect(page.getByRole('heading',{level:1})).toContainText('Sinigang')
- await expect(page.locator('[data-line]')).toHaveCount(15)
- await expect(page.locator('.viewer')).toHaveAttribute('data-state','UNAVAILABLE')
- await expect(page.getByRole('button',{name:'Start cooking'})).toBeEnabled()
- await expect(page.locator('.instructions li').last()).toBeAttached()
- expect(blocked).toBeGreaterThan(1)
+test.describe('Media failure injection', () => {
+  // A controlling worker can bypass Playwright request routing on WebKit.
+  // Block its installation only in these transport fault fixtures.
+  test.use({ serviceWorkers: 'block' })
+  test('blocked 3D and blocked preview preserve every ingredient, safety statement and step', async ({
+    page,
+  }) => {
+    let blocked = 0
+    await page.route('**/media/**', (route) => {
+      blocked++
+      return route.fulfill({ status: 404, body: 'Unavailable' })
+    })
+    await page.goto('/#/recipe/sinigang')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Sinigang')
+    await expect(page.locator('[data-line]')).toHaveCount(15)
+    await expect(page.locator('.viewer')).toHaveAttribute('data-state', 'UNAVAILABLE')
+    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeEnabled()
+    await expect(page.locator('.instructions li').last()).toBeAttached()
+    expect(blocked).toBeGreaterThan(1)
+  })
 })
-})
-test('guided cooking, save, explicit safety checks and idempotent history',async({page})=>{
- await open(page)
- await page.getByRole('button',{name:'Save recipe',exact:true}).click()
- await expect(page.getByRole('button',{name:'Remove bookmark'})).toHaveAttribute('aria-pressed','true')
- await page.getByRole('button',{name:'Start cooking'}).click()
- const dialog=page.getByRole('dialog')
- await dialog.getByRole('button',{name:'Begin step 1'}).click()
- for(let i=0;i<6;i++){
-  await expect(dialog.getByText('Step '+(i+1)+' of 6')).toBeVisible()
-  const check=dialog.getByRole('checkbox')
-  if(await check.count())await check.check()
-  await dialog.getByRole('button',{name:i===5?'Review and finish':'Next step'}).click()
- }
- expect(await page.request.get('/v1/me/cooking-history').then(r=>r.json())).toEqual([])
- await dialog.getByRole('button',{name:'Confirm cooked'}).click()
- await expect(dialog.getByRole('heading',{name:'Cooking complete'})).toBeVisible()
- expect(await page.request.get('/v1/me/cooking-history').then(r=>r.json())).toHaveLength(1)
+test('guided cooking, save, explicit safety checks and idempotent history', async ({ page }) => {
+  await open(page)
+  await page.getByRole('button', { name: 'Save recipe', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Remove bookmark' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
+  for (let i = 0; i < 6; i++) {
+    await expect(dialog.getByText(`Step ${i + 1} of 6`)).toBeVisible()
+    const check = dialog.getByRole('checkbox')
+    if (await check.count()) await check.check()
+    await dialog.getByRole('button', { name: i === 5 ? 'Review and finish' : 'Next step' }).click()
+  }
+  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
+  await dialog.getByRole('button', { name: 'Confirm cooked' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Cooking complete' })).toBeVisible()
+  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toHaveLength(1)
 })
