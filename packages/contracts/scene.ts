@@ -47,6 +47,7 @@ export type RecipeCard = {
   country: string
   cuisine: string
   author: string
+  servings: number | null
   thumbnails: (FileRef | null)[]
   ingredients: { ingredientId: string; name: Local }[]
 }

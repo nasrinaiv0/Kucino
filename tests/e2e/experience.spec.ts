@@ -94,9 +94,20 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
     await dialog.getByRole('button', { name: i === 5 ? 'Review and finish' : 'Next step' }).click()
   }
   expect(await historyFor(page)).toEqual([])
+  await dialog.getByRole('combobox', { name: 'Batches cooked' }).selectOption('1.5')
   await dialog.getByRole('button', { name: 'Confirm cooked' }).click()
   await expect(dialog.getByRole('heading', { name: 'Cooking complete' })).toBeVisible()
-  expect(await historyFor(page)).toHaveLength(1)
+  const saved = await historyFor(page)
+  expect(saved).toHaveLength(1)
+  expect(saved[0].actualPortions).toBe('1.5')
+  await dialog.getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('button', { name: 'Recipe collection' }).click()
+  await dialog.getByRole('button', { name: 'History' }).click()
+  const meal = dialog.getByRole('button', { name: /Chicken Adobo.*1½ batches.*wikibooks\.4630209\.1/ })
+  await expect(meal).toContainText(/\d+:\d+/)
+  await meal.click()
+  await expect(page.locator('[data-line=garlic]')).toContainText('6 cloves')
+  expect(page.url()).not.toContain('1.5')
 })
 
 test('opening after idle loads every model on the first animated page', async ({ page }) => {

@@ -375,17 +375,31 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   function review() {
     if (!session) return
     const missing = recipe.steps.find((s) => s.critical && !session?.completedSteps.includes(s.id))
+    const batches = recipe.servings === null
+    const actual = el('select', 'cooked-quantity')
+    const label = batches
+      ? t('Batches cooked', 'Dami ng niluto', 'Dosi preparate')
+      : t('Servings cooked', 'Mga inihandang hain', 'Porzioni preparate')
+    const choices = batches ? 16 : 24
+    for (let n = 1; n <= choices; n++) {
+      const value = String(batches ? n / 2 : n)
+      const option = el('option', '', portionLabel(snapshot, value))
+      option.value = value
+      actual.append(option)
+    }
+    actual.value = snapshot.portions
     const confirm = action(
       t('Confirm cooked', 'Kumpirmahin ang pagluto', 'Conferma preparazione'),
       Check,
       () => {
-        send({ confirmCooked: true, actualPortions: snapshot.portions, consumePantry: false }, complete)
+        send({ confirmCooked: true, actualPortions: actual.value, consumePantry: false }, complete)
       },
     )
     confirm.disabled = !!missing
     render(
       el('h3', 'step-title', finishText),
       el('p', '', `${title} · ${portionLabel(snapshot)}`),
+      el('label', 'cooked-choice', label, actual),
       el(
         'p',
         '',

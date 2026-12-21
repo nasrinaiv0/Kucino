@@ -78,7 +78,7 @@ export class Catalog {
   cards(actor: string): RecipeCard[] {
     return [...this.#recipes.values()]
       .filter((r) => this.allowed(r.id, r.version))
-      .map(({ id, version, title, country, cuisine, ingredients, source }) => {
+      .map(({ id, version, title, country, cuisine, ingredients, source, servings }) => {
         const scene = this.scene(id, version, 'lite', actor)
         return {
           id,
@@ -87,6 +87,7 @@ export class Catalog {
           country,
           cuisine,
           author: source.author,
+          servings,
           thumbnails: scene?.ingredients.map((b) => b.thumb) ?? [],
           ingredients: ingredients.map(({ name, ingredientId }) => ({ name, ingredientId })),
           preview: scene?.preview ?? this.#media.preview(this.recipe(id, version), actor),

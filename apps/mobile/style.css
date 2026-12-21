@@ -1013,6 +1013,19 @@
     min-width: 0;
     width: 100%;
   }
+  .cooked-choice {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 660;
+  }
+  .cooked-quantity {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding-inline: 0.85rem;
+    min-height: 48px;
+    width: 100%;
+  }
   input[type="search"] {
     padding-inline-start: 2.4rem;
   }

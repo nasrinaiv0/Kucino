@@ -36,12 +36,14 @@ import {
 import { Viewer } from './viewer/index.ts'
 
 type Actions = { browse: () => void; settings: () => void; cook: (data: Scaled, resume?: Session) => void }
-export const portionLabel = (data: Scaled, count = data.portions) => {
+export const portionLabel = (data: Scaled, count = data.portions) =>
+  quantityLabel(data.recipe.servings, count)
+export function quantityLabel(servings: number | null, count: string) {
   const one = count === '1'
   const number = count.replace('.5', '½').replace('0½', '½')
   const serving = one ? t('serving', 'hain', 'porzione') : t('servings', 'hain', 'porzioni')
   const batch = one || count === '0.5' ? t('batch', 'luto', 'dose') : t('batches', 'luto', 'dosi')
-  return `${number} ${data.recipe.servings !== null ? serving : batch}`
+  return `${number} ${servings !== null ? serving : batch}`
 }
 export function origin(country: string) {
   return new Intl.DisplayNames([language, 'en'], { type: 'region' }).of(country) ?? country

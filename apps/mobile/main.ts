@@ -13,7 +13,7 @@ import {
 import type { Locale, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { Kitchen } from './data.ts'
-import { Detail, origin } from './detail.ts'
+import { Detail, origin, quantityLabel } from './detail.ts'
 import { startGuide } from './guide.ts'
 import {
   action,
@@ -78,7 +78,7 @@ function failure() {
 function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
-async function route() {
+async function route(portions?: string) {
   const token = ++revision
   const [, kind, id, version] = location.hash.split('/')
   const card =
@@ -90,7 +90,7 @@ async function route() {
     return
   }
   try {
-    const data = await kitchen.detail(card)
+    const data = await kitchen.detail(card, portions)
     if (token !== revision) return
     const before = active
     const next = new Detail(kitchen, data, card, { cook, browse, settings })
@@ -148,21 +148,32 @@ function browse() {
       selected === 2
         ? kitchen.history.flatMap((h) => {
             const card = matching.find((c) => c.id === h.recipeId && c.version === h.version)
-            return card ? [{ card, date: new Date(h.completedAt).toLocaleDateString(language) }] : []
+            if (!card) return []
+            const time = new Date(h.completedAt).toLocaleString(language, {
+              dateStyle: 'medium',
+              timeStyle: 'medium',
+            })
+            const date = [time, quantityLabel(card.servings, h.actualPortions), h.version].join(' · ')
+            return [{ card, date, portions: h.actualPortions }]
           })
         : matching
             .filter((c) => !selected || kitchen.bookmarked(c.id, c.version))
-            .map((card) => ({ card, date: '' }))
-    for (const { card, date } of cards) {
+            .map((card) => ({ card, date: '', portions: undefined }))
+    for (const { card, date, portions } of cards) {
       const live = kitchen.active.some(
         (s) => s.snapshot.recipe.id === card.id && s.snapshot.recipe.version === card.version,
       )
       const row = button(
         'catalog-item',
-        local(card.title),
+        [local(card.title), date].filter(Boolean).join(', '),
         () =>
           afterClose(panel, () => {
-            if (location.hash !== recipeUrl(card)) location.hash = recipeUrl(card)
+            if (portions) {
+              // Preserve quantity only in this navigation. Private meal details
+              // do not belong in a shareable URL or a browser history entry.
+              if (location.hash !== recipeUrl(card)) history.pushState(null, '', recipeUrl(card))
+              void route(portions)
+            } else if (location.hash !== recipeUrl(card)) location.hash = recipeUrl(card)
             else if (!active) void route()
           }),
         el('span', 'mini', card.preview ? picture(card.preview.url) : icon(BookOpen)),
@@ -393,4 +404,7 @@ kitchen.listen(() => {
 })
 if ('serviceWorker' in navigator)
   void navigator.serviceWorker.register('/worker.js', { updateViaCache: 'none' }).catch(() => {})
-void kitchen.init().then(route).catch(failure)
+void kitchen
+  .init()
+  .then(() => route())
+  .catch(failure)
