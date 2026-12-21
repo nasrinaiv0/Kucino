@@ -1,5 +1,9 @@
 # Kucino recipe experience • engineering record
 
+## Current status
+
+The owner later requested ongoing PR checkpoints. The earlier local-only scope below is a historical record. Changes are now on [draft PR #2](https://github.com/nasrinaiv0/Kucino/pull/2), with trigger visibility and release limitations recorded in [CONTINUE.md](CONTINUE.md#missing-and-unverified). The release gates still apply. Always read the [latest journal](change-log.md) and check the actual head before continuing.
+
 ## Scope before implementation
 
 - Request of 20 December 2026, CHF-01, CAT-03, LIB-01, CK-01–07 and FND-01/02. Codex (GPT-6, this Cloud task) is accountable for all work on this feature. After reading the charter the owner explicitly reassigned UI, models, interactions and accessibility to Codex and requested no Claude. This is a scoped authorization under AGENTS.md §2. It does not change the charter for unrelated work. No independent approval yet.
