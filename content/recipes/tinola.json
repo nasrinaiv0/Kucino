@@ -1,0 +1,327 @@
+{
+  "id": "tinola",
+  "version": "wikibooks.28055.1",
+  "title": {
+    "en": "Chicken Tinola",
+    "fil": "Tinolang Manok"
+  },
+  "description": {
+    "en": "Ginger scents the chicken broth with green papaya and chili leaves.",
+    "fil": "Mabango sa luya ang sabaw ng manok na may hilaw na papaya at dahon ng sili."
+  },
+  "cuisine": "Filipino",
+  "country": "PH",
+  "difficulty": null,
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://tl.wikibooks.org/w/index.php?title=Pagluluto:Tinolang_Manok&oldid=28055",
+    "title": "Pagluluto:Tinolang Manok",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Adapted and translated from Tagalog. We chose green papaya, kept the rice rinse water and added a poultry temperature check.",
+      "fil": "Isinalin at iniangkop mula sa Tagalog. Pinili ang hilaw na papaya, pinanatili ang hugas-bigas at idinagdag ang pagsukat sa init ng manok."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Fish",
+      "fil": "Isda"
+    },
+    {
+      "en": "Check fish sauce label",
+      "fil": "Suriin ang etiketa ng patis"
+    }
+  ],
+  "safety": {
+    "en": "Check the thickest part of each piece with a food thermometer, away from bone. Chicken must reach at least 74°C (165°F).",
+    "fil": "Sukatin ang init sa pinakamakapal na laman ng bawat piraso. Iwasang isayad ang termometro sa buto. Dapat umabot sa 74°C (165°F) ang manok."
+  },
+  "safetyURL": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  "equipment": [
+    {
+      "en": "Measuring cups and spoons",
+      "fil": "Mga panukat na tasa at kutsara"
+    },
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Knife and separate cutting boards",
+      "fil": "Kutsilyo at magkahiwalay na sangkalan"
+    },
+    {
+      "en": "Covered pot",
+      "fil": "Kalderong may takip"
+    },
+    {
+      "en": "Cooking spoon",
+      "fil": "Sandok"
+    },
+    {
+      "en": "Food thermometer",
+      "fil": "Termometro para sa pagkain"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "ingredientId": "chicken",
+      "name": {
+        "en": "Chicken",
+        "fil": "Manok"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "kg"
+      },
+      "prep": {
+        "en": "Cut into small pieces",
+        "fil": "Hiniwa nang maliliit"
+      }
+    },
+    {
+      "id": "oil",
+      "ingredientId": "oil",
+      "name": {
+        "en": "Cooking oil",
+        "fil": "Mantika"
+      },
+      "amount": {
+        "min": "3",
+        "unit": "tbsp"
+      },
+      "prep": {
+        "en": "For sautéing",
+        "fil": "Para sa paggisa"
+      }
+    },
+    {
+      "id": "garlic",
+      "ingredientId": "garlic",
+      "name": {
+        "en": "Garlic",
+        "fil": "Bawang"
+      },
+      "amount": {
+        "min": "4",
+        "unit": "tsp"
+      },
+      "prep": {
+        "en": "Crushed",
+        "fil": "Dinikdik"
+      }
+    },
+    {
+      "id": "ginger",
+      "ingredientId": "ginger",
+      "name": {
+        "en": "Ginger",
+        "fil": "Luya"
+      },
+      "amount": {
+        "min": "2",
+        "unit": "tbsp"
+      },
+      "prep": {
+        "en": "Cut into thin strips",
+        "fil": "Ginayat"
+      }
+    },
+    {
+      "id": "onion",
+      "ingredientId": "onion",
+      "name": {
+        "en": "Onion",
+        "fil": "Sibuyas"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Chopped",
+        "fil": "Tinadtad"
+      }
+    },
+    {
+      "id": "fish_sauce",
+      "ingredientId": "fish_sauce",
+      "name": {
+        "en": "Fish sauce",
+        "fil": "Patis"
+      },
+      "amount": {
+        "min": "2",
+        "unit": "tbsp"
+      },
+      "prep": {
+        "en": "Measure and add to taste",
+        "fil": "Sukatin at idagdag ayon sa panlasa"
+      }
+    },
+    {
+      "id": "rice_wash",
+      "ingredientId": "rice_wash",
+      "name": {
+        "en": "Rice rinse water",
+        "fil": "Hugas-bigas"
+      },
+      "amount": {
+        "min": "4",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Water from rinsing rice",
+        "fil": "Tubig na pinagbanlawan ng bigas"
+      }
+    },
+    {
+      "id": "papaya",
+      "ingredientId": "papaya",
+      "name": {
+        "en": "Green papaya",
+        "fil": "Hilaw na papaya"
+      },
+      "amount": {
+        "min": "2",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Sliced",
+        "fil": "Hiniwa"
+      }
+    },
+    {
+      "id": "chili_leaves",
+      "ingredientId": "chili_leaves",
+      "name": {
+        "en": "Chili leaves",
+        "fil": "Dahon ng sili"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Add at the end",
+        "fil": "Ilagay sa huli"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Crush the garlic, cut the ginger into thin strips and chop the onion.",
+      "fil": "Dikdikin ang bawang, gayatin ang luya at tadtarin ang sibuyas."
+    },
+    {
+      "en": "Rinse and slice the green papaya. Rinse the chili leaves and measure the rice rinse water.",
+      "fil": "Hugasan at hiwain ang hilaw na papaya. Banlawan ang mga dahon ng sili at sukatin ang hugas-bigas."
+    },
+    {
+      "en": "Cut the chicken into small pieces on a separate board. Wash your hands and utensils afterward.",
+      "fil": "Hiwain nang maliliit ang manok sa hiwalay na sangkalan. Maghugas ng kamay at linisin ang mga ginamit."
+    }
+  ],
+  "steps": [
+    {
+      "id": "saute",
+      "title": {
+        "en": "Sauté the aromatics",
+        "fil": "Igisa ang mga pampalasa"
+      },
+      "instruction": {
+        "en": "Heat the oil in a pot. Sauté the garlic, ginger and onion.",
+        "fil": "Painitin ang mantika sa kaldero. Igisa ang bawang, luya at sibuyas."
+      },
+      "lines": [
+        "oil",
+        "garlic",
+        "ginger",
+        "onion"
+      ],
+      "critical": false
+    },
+    {
+      "id": "chicken",
+      "title": {
+        "en": "Season the chicken",
+        "fil": "Timplahan ang manok"
+      },
+      "instruction": {
+        "en": "Add the chicken and season to taste with fish sauce.",
+        "fil": "Ilagay ang manok at timplahan ng patis ayon sa panlasa."
+      },
+      "lines": [
+        "chicken",
+        "fish_sauce"
+      ],
+      "critical": false
+    },
+    {
+      "id": "boil",
+      "title": {
+        "en": "Cook until tender",
+        "fil": "Palambutin ang manok"
+      },
+      "instruction": {
+        "en": "Pour in the rice rinse water and cover the pot. Bring to a boil and cook until the chicken is tender.",
+        "fil": "Ibuhos ang hugas-bigas at takpan ang kaldero. Pakuluin hanggang lumambot ang manok."
+      },
+      "lines": [
+        "rice_wash",
+        "chicken"
+      ],
+      "critical": false
+    },
+    {
+      "id": "check",
+      "title": {
+        "en": "Check the chicken",
+        "fil": "Sukatin ang init ng manok"
+      },
+      "instruction": {
+        "en": "Keep cooking until a food thermometer reads at least 74°C (165°F) in the thickest part of each piece, away from bone.",
+        "fil": "Lutuin hanggang sa umabot sa 74°C (165°F) ang pinakamakapal na laman ng bawat piraso. Ilayo sa buto ang dulo ng termometro."
+      },
+      "lines": [
+        "chicken"
+      ],
+      "critical": true
+    },
+    {
+      "id": "papaya",
+      "title": {
+        "en": "Soften the papaya",
+        "fil": "Palambutin ang papaya"
+      },
+      "instruction": {
+        "en": "Add the slices of green papaya and cook until tender.",
+        "fil": "Idagdag ang hiniwang hilaw na papaya at lutuin hanggang lumambot."
+      },
+      "lines": [
+        "papaya"
+      ],
+      "critical": false
+    },
+    {
+      "id": "finish",
+      "title": {
+        "en": "Add the chili leaves",
+        "fil": "Ilagay ang dahon ng sili"
+      },
+      "instruction": {
+        "en": "Stir the chili leaves into the broth just before turning off the heat.",
+        "fil": "Ihalo ang dahon ng sili sa sabaw bago patayin ang apoy."
+      },
+      "lines": [
+        "chili_leaves"
+      ],
+      "critical": false
+    }
+  ]
+}

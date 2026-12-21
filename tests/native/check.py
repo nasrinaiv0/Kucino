@@ -1,0 +1,172 @@
+"""Host checks. No SDK, device, emulator, network or signing needed."""
+import argparse
+import json
+import plistlib
+import re
+import subprocess
+import tempfile
+import unittest
+import xml.etree.ElementTree as xml
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+NATIVE = ROOT / "apps/native"
+ANDROID = NATIVE / "android"
+IOS = NATIVE / "ios"
+LINKS = NATIVE / "assets/sources.txt"
+ATTR = "{http://schemas.android.com/apk/res/android}"
+JAVA = ["java", "-XX:ActiveProcessorCount=2"]
+
+
+def run(*args):
+    subprocess.run(args, check=True)
+
+
+def sources():
+    return LINKS.read_text().splitlines()
+
+
+def cases(folder):
+    rows = (HERE / "urls.txt").read_text()
+    rows += "".join(f"source {link}\nblock {link}#more\n" for link in sources())
+    path = Path(folder) / "cases.txt"
+    path.write_text(rows)
+    return path
+
+
+class TestNative(unittest.TestCase):
+    def test_sources(self):
+        expected = set()
+        for recipe in (ROOT / "content/recipes").glob("*.json"):
+            data = json.loads(recipe.read_text())
+            expected.update((data["source"]["url"], data["source"]["licenseURL"], data["safetyURL"]))
+        self.assertEqual(sorted(sources()), sorted(expected))
+        self.assertTrue(all(url.startswith("https://") for url in expected))
+
+    def test_android_navigation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run(*JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main",
+                "-Xlint:all", "-Werror", "-d", directory, ANDROID / "Navigation.java",
+                HERE / "NavigationTest.java")
+            run(*JAVA, "-cp", directory, "dev.kucino.recipes.demo.NavigationTest",
+                LINKS, cases(directory))
+
+    def test_swift_navigation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "test"
+            run("swiftc", "-j", "2", "-module-cache-path", directory,
+                "-swift-version", "5", "-warnings-as-errors",
+                IOS / "Navigation.swift", HERE / "main.swift", "-o", binary)
+            run(binary, LINKS, cases(directory))
+
+    def test_swift_syntax(self):
+        run("swiftc", "-frontend", "-parse", *sorted(IOS.glob("*.swift")))
+
+    def test_network_rules(self):
+        rules = json.loads((IOS / "Network.json").read_text())
+        with tempfile.TemporaryDirectory() as directory:
+            for row in cases(directory).read_text().splitlines():
+                category, url = row.split(" ", 1)
+                allowed = True
+                for rule in rules:
+                    if re.search(rule["trigger"]["url-filter"], url, re.IGNORECASE):
+                        allowed = rule["action"]["type"] == "ignore-previous-rules"
+                self.assertEqual(allowed, category in {"page", "local"}, row)
+
+    def test_ios_configuration(self):
+        info = plistlib.loads((IOS / "Info.plist").read_bytes())
+        self.assertEqual(info["WKAppBoundDomains"], ["127.0.0.1"])
+        self.assertEqual(info["NSAppTransportSecurity"], {
+            "NSExceptionDomains": {"127.0.0.1": {"NSExceptionAllowsInsecureHTTPLoads": True}}
+        })
+        self.assertEqual(info["CFBundleIdentifier"], "dev.kucino.recipes.simulator")
+        self.assertEqual(info["UIDeviceFamily"], [1, 2])
+        self.assertEqual(info["CFBundleSupportedPlatforms"], ["iPhoneSimulator"])
+        self.assertEqual(info["CFBundleDevelopmentRegion"], "en")
+        self.assertEqual(set(info["CFBundleLocalizations"]), {"en", "fil", "it"})
+        self.assertFalse(info.get("UIBackgroundModes"))
+        privacy = plistlib.loads((IOS / "PrivacyInfo.xcprivacy").read_bytes())
+        self.assertFalse(privacy["NSPrivacyTracking"])
+        self.assertEqual(privacy["NSPrivacyCollectedDataTypes"], [])
+
+    def test_native_languages(self):
+        base = xml.parse(ANDROID / "res/values/strings.xml")
+        swift = (IOS / "App.swift").read_text()
+        for language in ("fil", "it"):
+            with self.subTest(language=language):
+                values = xml.parse(ANDROID / f"res/values-{language}/strings.xml")
+                self.assertEqual({s.get("name") for s in base.iter("string")},
+                                 {s.get("name") for s in values.iter("string") if s.text})
+                translated = (IOS / f"{language}.lproj/Localizable.strings").read_text()
+                self.assertEqual(set(re.findall(r'String\(localized: "([^"]+)"', swift)),
+                                 set(re.findall(r'^"([^"]+)" = "[^"]+";', translated, re.MULTILINE)))
+
+    def test_android_bars(self):
+        for folder, light in (("values", "true"), ("values-night", "false")):
+            with self.subTest(folder=folder):
+                theme = xml.parse(ANDROID / f"res/{folder}/recipe.xml")
+                styles = {item.get("name"): item.text for item in theme.iter("item")}
+                for bar in ("statusBarColor", "navigationBarColor"):
+                    self.assertEqual(styles[f"android:{bar}"], "@android:color/transparent")
+                for bar in ("windowLightStatusBar", "windowLightNavigationBar"):
+                    self.assertEqual(styles[f"android:{bar}"], light)
+
+    def test_android_configuration(self):
+        manifest = xml.parse(ANDROID / "AndroidManifest.xml")
+        self.assertEqual(manifest.getroot().get("package"), "dev.kucino.recipes.demo")
+        self.assertEqual([node.get(ATTR + "name") for node in manifest.findall("uses-permission")],
+                         ["android.permission.INTERNET"])
+        app = manifest.find("application")
+        self.assertEqual(app.get(ATTR + "allowBackup"), "false")
+        self.assertEqual(app.get(ATTR + "hardwareAccelerated"), "true")
+        self.assertEqual(app.get(ATTR + "enableOnBackInvokedCallback"), "true")
+        self.assertEqual(app.get(ATTR + "debuggable", "false"), "false")
+        self.assertEqual(app.get(ATTR + "networkSecurityConfig"), "@xml/network_security")
+        self.assertEqual(app.findall(".//data"), [])
+        config = xml.parse(ANDROID / "res/xml/network_security.xml")
+        self.assertEqual(config.find("base-config").get("cleartextTrafficPermitted"), "false")
+        self.assertEqual([node.text for node in config.iter("domain")], ["127.0.0.1"])
+        self.assertEqual(config.find("domain-config").get("cleartextTrafficPermitted"), "true")
+
+    def test_data_transfer_exclusions(self):
+        app = xml.parse(ANDROID / "AndroidManifest.xml").find("application")
+        self.assertEqual(app.get(ATTR + "dataExtractionRules"), "@xml/data_extraction")
+        rules = xml.parse(ANDROID / "res/xml/data_extraction.xml")
+        for channel in ("cloud-backup", "device-transfer"):
+            self.assertEqual({node.get("domain") for node in rules.find(channel).findall("exclude")
+                              if node.get("path") == "."}, {
+                "root", "file", "database", "sharedpref", "external", "device_root",
+                "device_file", "device_database", "device_sharedpref"
+            })
+
+
+def check_apk(path):
+    with zipfile.ZipFile(path) as archive:
+        names = archive.namelist()
+        if archive.testzip() or "classes.dex" not in names or "AndroidManifest.xml" not in names:
+            raise ValueError("Incomplete Android package")
+        if len(names) != len(set(names)) or any(name.startswith("META-INF/") for name in names):
+            raise ValueError("Unexpected or signed package")
+        if b"APK Sig Block 42" in path.read_bytes():
+            raise ValueError("APK signing block present")
+        if archive.read("assets/sources.txt") != LINKS.read_bytes():
+            raise ValueError("Unexpected source links")
+        resources = archive.getinfo("resources.arsc")
+        with path.open("rb") as binary:
+            binary.seek(resources.header_offset + 26)
+            offset = resources.header_offset + 30 + int.from_bytes(binary.read(2), "little")
+            offset += int.from_bytes(binary.read(2), "little")
+        if resources.compress_type != zipfile.ZIP_STORED or offset % 4:
+            raise ValueError("resources.arsc must be uncompressed and aligned")
+        print("Unsigned APK, manifest, DEX, sources and resource alignment checked")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--apk", type=Path)
+    args = parser.parse_args()
+    if args.apk:
+        check_apk(args.apk)
+    unittest.main(argv=[__file__], verbosity=2)

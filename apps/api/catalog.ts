@@ -1,0 +1,67 @@
+import {existsSync,readFileSync} from 'node:fs'
+import {parseRecipe} from '../../packages/domain/catalog.ts'
+import {digest,Media,librarySchema} from './media.ts'
+import type {FileRef,RecipeCard,Scene,Tier} from '../../packages/contracts/scene.ts'
+import type {Recipe} from '../../packages/contracts/recipe.ts'
+import {StoreError} from './store.ts'
+
+const ids=['adobo','sinigang','pancit','tinola','kare','halo','aglio','pears','gelato']
+export class Catalog{
+ #recipes=new Map<string,Recipe>()
+ #media:Media
+ #retired=new Set<string>()
+ #images=new Map<string,Buffer>()
+ constructor(){
+  const indexPath='build/library/index.json'
+  const assets=existsSync(indexPath)?librarySchema.parse(JSON.parse(readFileSync(indexPath,'utf8'))):{}
+  const images:Record<string,Omit<FileRef,'url'>>={}
+  const italian:Record<string,string>=JSON.parse(readFileSync('content/locales/it.json','utf8'))
+  for(const id of ids){
+   const recipe=parseRecipe(JSON.parse(readFileSync('content/recipes/'+id+'.json','utf8'),(_,value)=>{
+    if(value?.en&&value.fil){
+     if(!Object.hasOwn(italian,value.en))throw new Error('Untranslated recipe text for '+id)
+     return {...value,it:italian[value.en]}
+    }
+    return value
+   }))
+   if(id!==recipe.id)throw new Error('Incorrect recipe file')
+   this.#recipes.set(id,recipe)
+  }
+  for(const id of [...ids,...Object.keys(assets).filter(key=>key.startsWith('raw/'))]){
+   const preview='content/previews/'+id.replace('/','_')+'.webp'
+   if(existsSync(preview)){
+    const bytes=readFileSync(preview)
+    if(bytes.length>1024*1024||bytes.toString('ascii',8,12)!=='WEBP')throw new Error('Invalid preview')
+    const sha256=digest(bytes)
+    images[id]={bytes:bytes.length,sha256}
+    this.#images.set(sha256,bytes)
+   }
+  }
+  this.#media=new Media(assets,(_,id,version)=>({allowed:this.allowed(id,version),restricted:false,expiresAt:null}),Date.now,images)
+ }
+ allowed(id:string,version:string){return this.#recipes.get(id)?.version===version&&!this.#retired.has(id)}
+ retire(id:string){
+  const recipe=this.#recipes.get(id)
+  if(recipe){this.#retired.add(id);this.#media.revoke(id,recipe.version)}
+ }
+ recipe(id:string,version?:string){
+  const recipe=this.#recipes.get(id)
+  if(!recipe||!this.allowed(id,version??recipe.version))throw new StoreError(404,'unavailable')
+  return recipe
+ }
+ scene(id:string,version:string,tier:Tier,actor:string):Scene|null{
+  const recipe=this.recipe(id,version)
+  return this.#media.scene(recipe,tier,actor)
+ }
+ cards(actor:string):RecipeCard[]{
+  return [...this.#recipes.values()].filter(r=>this.allowed(r.id,r.version)).map(({id,version,title,country,cuisine,ingredients,source})=>{
+   const scene=this.scene(id,version,'lite',actor)
+   return {id,version,title,country,cuisine,author:source.author,thumbnails:scene?.ingredients.map(b=>b.thumb)??[],ingredients:ingredients.map(({name,ingredientId})=>({name,ingredientId})),preview:scene?.preview??null}
+  })
+ }
+ asset(url:string,actor:string){
+  const record=this.#media.resolve(url,actor)
+  if(!record)throw new StoreError(404,'unavailable')
+  return {...record,preview:this.#images.get(record.file.sha256)}
+ }
+}

@@ -1,0 +1,237 @@
+{
+  "id": "pears",
+  "version": "gutenberg.41899.1",
+  "title": {
+    "en": "Pear Compote",
+    "fil": "Minatamis na Peras"
+  },
+  "description": {
+    "en": "Ripe pear halves simmer with strips of lemon peel and cool in their own syrup.",
+    "fil": "Marahang niluluto ang hinating peras kasama ng maninipis na balat ng limon at pinalalamig sa sarili nitong arnibal."
+  },
+  "cuisine": "British cookbook",
+  "country": "GB",
+  "difficulty": null,
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://www.gutenberg.org/ebooks/41899",
+    "title": "The Modern Housewife or, Ménagère · American edition, 1850 · 816. Pears, p. 310",
+    "author": "Alexis Soyer",
+    "license": "Public domain (US)",
+    "licenseURL": "https://www.gutenberg.org/policy/permission.html",
+    "changes": {
+      "en": "Adapted from the American edition of Soyer’s London cookbook. We kept the very low heat specified for these compotes and added instructions for rinsing and chilling. Soyer gives no serving count.",
+      "fil": "Hango sa edisyong Amerikano ng aklat ni Soyer na inilathala sa London. Pinanatili ang mahinang-mahinang apoy para sa minatamis at idinagdag ang pagbanlaw at pagpapalamig sa ref. Hindi tinukoy ni Soyer kung para sa ilang tao ito."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Pears and lemon",
+      "fil": "Peras at limon"
+    },
+    {
+      "en": "Check the powdered sugar label for allergens",
+      "fil": "Suriin ang etiketa ng pulbos na asukal para sa mga sanhi ng alerhiya"
+    }
+  ],
+  "safety": {
+    "en": "Rinse the pears and lemon under running water before cutting. Refrigerate the compote promptly in a shallow heatproof dish.",
+    "fil": "Banlawan ang mga peras at limon sa dumadaloy na tubig bago hiwain. Ilipat ang minatamis sa mababaw na lalagyang matibay sa init at ilagay agad sa ref."
+  },
+  "safetyURL": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+  "equipment": [
+    {
+      "en": "Knife and cutting board",
+      "fil": "Kutsilyo at sangkalan"
+    },
+    {
+      "en": "Peeler",
+      "fil": "Pambalat"
+    },
+    {
+      "en": "Citrus juicer",
+      "fil": "Pampiga ng limon"
+    },
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Stewpan",
+      "fil": "Kaserola"
+    },
+    {
+      "en": "Serving spoon",
+      "fil": "Kutsarang pansandok"
+    },
+    {
+      "en": "Shallow heatproof dish",
+      "fil": "Mababaw na lalagyang matibay sa init"
+    },
+    {
+      "en": "Refrigerator",
+      "fil": "Ref"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "pear",
+      "ingredientId": "pear",
+      "name": {
+        "en": "Pears",
+        "fil": "Peras"
+      },
+      "amount": {
+        "min": "6",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Ripe, medium-sized",
+        "fil": "Hinog, katamtaman ang laki"
+      }
+    },
+    {
+      "id": "powdered_sugar",
+      "ingredientId": "powdered_sugar",
+      "name": {
+        "en": "Powdered sugar",
+        "fil": "Pulbos na asukal"
+      },
+      "amount": {
+        "min": "0.25",
+        "unit": "lb"
+      },
+      "prep": {
+        "en": "Weigh before cooking",
+        "fil": "Timbangin bago lutuin"
+      }
+    },
+    {
+      "id": "lemon",
+      "ingredientId": "lemon",
+      "name": {
+        "en": "Lemon",
+        "fil": "Limon"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Juice and thin strips of peel",
+        "fil": "Katas at balat na hiniwa nang maninipis na pahaba"
+      }
+    },
+    {
+      "id": "water",
+      "ingredientId": "water",
+      "name": {
+        "en": "Water",
+        "fil": "Tubig"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Just a tiny drop",
+        "fil": "Kaunting patak lang"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Choose ripe pears of medium size. Rinse the pears and lemon under running water.",
+      "fil": "Pumili ng hinog na peras na katamtaman ang laki. Banlawan ang mga peras at limon sa dumadaloy na tubig."
+    },
+    {
+      "en": "Weigh the powdered sugar and set out a shallow heatproof dish for chilling.",
+      "fil": "Timbangin ang pulbos na asukal at maghanda ng mababaw na lalagyang matibay sa init para sa pagpapalamig."
+    }
+  ],
+  "steps": [
+    {
+      "id": "halve",
+      "title": {
+        "en": "Halve and core the pears",
+        "fil": "Hatiin ang mga peras"
+      },
+      "instruction": {
+        "en": "Halve the pears, peel them and cut out the cores. Lay the halves in a stewpan.",
+        "fil": "Hatiin sa dalawa ang bawat peras. Balatan, alisin ang gitnang may mga buto at ilagay ang mga kalahati sa kaserola."
+      },
+      "lines": [
+        "pear"
+      ],
+      "critical": false
+    },
+    {
+      "id": "lemon",
+      "title": {
+        "en": "Cut the lemon peel",
+        "fil": "Hiwain ang balat ng limon"
+      },
+      "instruction": {
+        "en": "Pare the lemon thinly and cut the peel into strips. Squeeze the lemon and keep both the juice and the strips.",
+        "fil": "Balatan nang manipis ang limon at hiwa-hiwain nang pahaba ang balat. Pigain ang limon. Itabi ang katas at balat."
+      },
+      "lines": [
+        "lemon"
+      ],
+      "critical": false
+    },
+    {
+      "id": "combine",
+      "title": {
+        "en": "Add sugar and lemon",
+        "fil": "Idagdag ang asukal at limon"
+      },
+      "instruction": {
+        "en": "Add the powdered sugar, lemon juice and strips of peel to the pears. Add just a tiny drop of water.",
+        "fil": "Idagdag sa peras ang pulbos na asukal, katas ng limon at hiniwang balat. Patakan ng napakakaunting tubig."
+      },
+      "lines": [
+        "pear",
+        "powdered_sugar",
+        "lemon",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "stew",
+      "title": {
+        "en": "Stew gently",
+        "fil": "Lutuin sa mahinang apoy"
+      },
+      "instruction": {
+        "en": "Cook over very low heat until the pears are tender. As they cook, their juices and the sugar form the pears’ own syrup.",
+        "fil": "Lutuin sa mahinang-mahinang apoy hanggang lumambot ang peras. Habang naluluto, ang katas ng peras at asukal ay nagiging arnibal."
+      },
+      "lines": [
+        "pear",
+        "powdered_sugar",
+        "lemon",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "chill",
+      "title": {
+        "en": "Serve the pears cold",
+        "fil": "Ihain nang malamig"
+      },
+      "instruction": {
+        "en": "Spoon the pears and their syrup into a shallow heatproof dish. Refrigerate promptly and serve the pears cold with the syrup.",
+        "fil": "Isalin ang peras at arnibal sa mababaw na lalagyang matibay sa init. Ilagay agad sa ref at ihain nang malamig kasama ang arnibal."
+      },
+      "lines": [
+        "pear",
+        "powdered_sugar",
+        "lemon",
+        "water"
+      ],
+      "critical": true
+    }
+  ]
+}

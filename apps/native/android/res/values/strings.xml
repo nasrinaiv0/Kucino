@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline">The local recipe demo is unavailable. Check the server and USB connection.</string>
+    <string name="retry">Try again</string>
+    <string name="source">Open this source in your browser?</string>
+    <string name="open">Open</string>
+    <string name="missing_browser">No browser is available for this source.</string>
+    <string name="viewer">Android WebView is unavailable. Check the system browser settings.</string>
+</resources>

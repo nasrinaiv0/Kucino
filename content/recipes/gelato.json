@@ -1,0 +1,238 @@
+{
+  "id": "gelato",
+  "version": "gutenberg.59047.1",
+  "title": {
+    "en": "Lemon Gelato",
+    "fil": "Gelatong Limon"
+  },
+  "description": {
+    "en": "Lemon peel scents the syrup, then fresh juice gives this water ice its tang.",
+    "fil": "Pinababango ng balat ng limon ang arnibal at binibigyan ng sariwang katas ang gelato ng asim."
+  },
+  "cuisine": "Italian",
+  "country": "IT",
+  "difficulty": null,
+  "servings": 6,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://www.gutenberg.org/ebooks/59047",
+    "title": "La scienza in cucina e l’arte di mangiar bene · 25ª edizione, 1922 · 754. Gelato di limone, pp. 533–534",
+    "author": "Pellegrino Artusi",
+    "license": "Public domain (US)",
+    "licenseURL": "https://www.gutenberg.org/policy/permission.html",
+    "changes": {
+      "en": "Adapted from the Italian edition. Artusi estimates 6 servings. We added guidance on rinsing the fruit, chilling the syrup and using a modern ice cream maker.",
+      "fil": "Hango sa edisyong Italyano. Tantiya ni Artusi na kasya ito sa 6 na tao. Idinagdag ang mga paalala sa pagbanlaw ng prutas, pagpapalamig ng arnibal at paggamit ng makabagong makinang pang-ice cream."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Lemon (citrus)",
+      "fil": "Limon (sitrus)"
+    },
+    {
+      "en": "Check the ice cream maker for traces of allergens",
+      "fil": "Suriin ang makina para sa mga bakas ng sanhi ng alerhiya"
+    }
+  ],
+  "safety": {
+    "en": "Rinse the lemons under running water before peeling. Handle hot syrup carefully and refrigerate it promptly in a shallow heatproof dish.",
+    "fil": "Banlawan ang mga limon sa dumadaloy na tubig bago balatan. Mag-ingat sa mainit na arnibal. Ilipat ito sa mababaw na lalagyang matibay sa init at ilagay agad sa ref."
+  },
+  "safetyURL": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+  "equipment": [
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Measuring jug",
+      "fil": "Panukat ng tubig"
+    },
+    {
+      "en": "Knife and cutting board",
+      "fil": "Kutsilyo at sangkalan"
+    },
+    {
+      "en": "Peeler",
+      "fil": "Pambalat"
+    },
+    {
+      "en": "Saucepan",
+      "fil": "Kaserola"
+    },
+    {
+      "en": "Shallow heatproof dish",
+      "fil": "Mababaw na lalagyang matibay sa init"
+    },
+    {
+      "en": "Refrigerator",
+      "fil": "Ref"
+    },
+    {
+      "en": "Citrus juicer",
+      "fil": "Pampiga ng limon"
+    },
+    {
+      "en": "Tasting spoons",
+      "fil": "Mga kutsara para sa pagtikim"
+    },
+    {
+      "en": "Fine sieve",
+      "fil": "Pinong salaan"
+    },
+    {
+      "en": "Ice cream maker",
+      "fil": "Makinang pang-ice cream"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "sugar",
+      "ingredientId": "sugar",
+      "name": {
+        "en": "Fine white sugar",
+        "fil": "Pinong puting asukal"
+      },
+      "amount": {
+        "min": "300",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "For the syrup",
+        "fil": "Para sa arnibal"
+      }
+    },
+    {
+      "id": "water",
+      "ingredientId": "water",
+      "name": {
+        "en": "Water",
+        "fil": "Tubig"
+      },
+      "amount": {
+        "min": "500",
+        "unit": "ml"
+      },
+      "prep": {
+        "en": "For boiling with the sugar",
+        "fil": "Pakuluan kasama ng asukal"
+      }
+    },
+    {
+      "id": "lemon",
+      "ingredientId": "lemon",
+      "name": {
+        "en": "Lemon",
+        "fil": "Limon"
+      },
+      "amount": {
+        "min": "3",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Peel for the syrup, juice to taste",
+        "fil": "Balat para sa arnibal, katas ayon sa panlasa"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Prepare the ice cream maker according to its instructions.",
+      "fil": "Ihanda ang makinang pang-ice cream ayon sa mga tagubilin nito."
+    },
+    {
+      "en": "Weigh the sugar, measure the water and rinse the lemons under running water.",
+      "fil": "Timbangin ang asukal, sukatin ang tubig at banlawan ang mga limon sa dumadaloy na tubig."
+    }
+  ],
+  "steps": [
+    {
+      "id": "peel",
+      "title": {
+        "en": "Scent the syrup",
+        "fil": "Pabanguhin ang arnibal"
+      },
+      "instruction": {
+        "en": "Pare off a few small pieces of lemon peel. Put them in a saucepan with the sugar and water. Keep the lemons for their juice.",
+        "fil": "Kumuha ng ilang maliliit na piraso ng balat ng limon. Ilagay sa kaserola kasama ng asukal at tubig. Itabi ang mga limon para pigain mamaya."
+      },
+      "lines": [
+        "lemon",
+        "sugar",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "boil",
+      "title": {
+        "en": "Boil uncovered",
+        "fil": "Pakuluan nang walang takip"
+      },
+      "instruction": {
+        "en": "Bring the mixture to a boil. Once it boils, keep the pan uncovered and boil for 10 minutes.",
+        "fil": "Pakuluin ang timpla. Mula sa unang pagkulo, pakuluan nang 10 minuto nang walang takip."
+      },
+      "lines": [
+        "water",
+        "sugar",
+        "lemon"
+      ],
+      "critical": false,
+      "seconds": 600
+    },
+    {
+      "id": "chill",
+      "title": {
+        "en": "Chill the syrup",
+        "fil": "Palamigin ang arnibal"
+      },
+      "instruction": {
+        "en": "Take the pan off the heat. Carefully pour the hot syrup into a shallow heatproof dish and refrigerate promptly. Wait until the syrup is cold.",
+        "fil": "Alisin sa apoy ang kaserola. Maingat na ibuhos ang mainit na arnibal sa mababaw na lalagyang matibay sa init at ilagay agad sa ref. Hintaying lumamig ang arnibal."
+      },
+      "lines": [
+        "sugar",
+        "water",
+        "lemon"
+      ],
+      "critical": true
+    },
+    {
+      "id": "juice",
+      "title": {
+        "en": "Adjust the tartness",
+        "fil": "Timplahin ang asim"
+      },
+      "instruction": {
+        "en": "Squeeze the lemons one at a time into the cold syrup. Taste with a clean spoon after each addition and stop when the tartness suits you.",
+        "fil": "Isa-isang pigain ang mga limon sa malamig na arnibal. Tikman gamit ang malinis na kutsara pagkatapos ng bawat piga. Huminto kapag tama na ang asim para sa iyo."
+      },
+      "lines": [
+        "lemon",
+        "sugar",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "churn",
+      "title": {
+        "en": "Strain and churn",
+        "fil": "Salain at gawing gelato"
+      },
+      "instruction": {
+        "en": "Strain the mixture to remove the peel. Pour it into the ice cream maker and churn according to the machine’s instructions.",
+        "fil": "Salain ang timpla para maalis ang balat. Ibuhos sa makinang pang-ice cream at paandarin ayon sa mga tagubilin nito hanggang maging gelato."
+      },
+      "lines": [
+        "lemon",
+        "sugar",
+        "water"
+      ],
+      "critical": false
+    }
+  ]
+}

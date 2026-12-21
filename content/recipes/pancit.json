@@ -1,0 +1,438 @@
+{
+  "id": "pancit",
+  "version": "wikibooks.27877.1",
+  "title": {
+    "en": "Pancit Bihon",
+    "fil": "Pansit Bihon"
+  },
+  "description": {
+    "en": "Bihon noodles absorb the chicken stock as they cook with shrimp, shredded chicken and vegetables.",
+    "fil": "Malasa ang bihong niluto sa sabaw ng manok kasama ng hipon, hinimay na manok at mga gulay."
+  },
+  "cuisine": "Filipino",
+  "country": "PH",
+  "difficulty": null,
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://tl.wikibooks.org/w/index.php?title=Pagluluto:Pansit_Bihon&oldid=27877",
+    "title": "Pagluluto:Pansit Bihon",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Adapted and translated from Tagalog. We listed the soaking water and condiments from the method, named the seasonings and added safety checks. Wikibooks files this version under Chinese cuisine.",
+      "fil": "Isinalin at iniangkop mula sa Tagalog. Inilista ang tubig na pambabad at mga sawsawan, tinukoy ang mga panimpla at idinagdag ang mga paalala sa kaligtasan. Nasa kategoryang Lutuing Intsik ito sa Wikibooks."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Shrimp",
+      "fil": "Hipon"
+    },
+    {
+      "en": "Soy",
+      "fil": "Soya"
+    },
+    {
+      "en": "Fish",
+      "fil": "Isda"
+    },
+    {
+      "en": "Check soy sauce for wheat",
+      "fil": "Tingnan kung may trigo ang toyo"
+    },
+    {
+      "en": "Check stock and noodle labels",
+      "fil": "Suriin ang mga etiketa ng sabaw at bihon"
+    }
+  ],
+  "safety": {
+    "en": "Cook shrimp until pearly or white and opaque. Reheat leftover chicken to at least 74°C (165°F). Check with a food thermometer.",
+    "fil": "Lutuin ang hipon hanggang maging puti o kulay-perlas ang laman at hindi na maaninag ang loob. Kung tirang manok ang gamit, initin muli hanggang 74°C (165°F). Tiyakin ito gamit ang termometro."
+  },
+  "safetyURL": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  "equipment": [
+    {
+      "en": "Measuring cups and spoons",
+      "fil": "Mga panukat na tasa at kutsara"
+    },
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Knife and separate cutting boards",
+      "fil": "Kutsilyo at magkahiwalay na sangkalan"
+    },
+    {
+      "en": "Soaking bowl",
+      "fil": "Mangkok na pambabad"
+    },
+    {
+      "en": "Colander",
+      "fil": "Salaan"
+    },
+    {
+      "en": "Wok",
+      "fil": "Kawali"
+    },
+    {
+      "en": "Cooking spoon",
+      "fil": "Sandok"
+    },
+    {
+      "en": "Food thermometer",
+      "fil": "Termometro para sa pagkain"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "oil",
+      "ingredientId": "oil",
+      "name": {
+        "en": "Cooking oil",
+        "fil": "Mantika"
+      },
+      "amount": {
+        "min": "3",
+        "unit": "tbsp"
+      },
+      "prep": {
+        "en": "For sautéing",
+        "fil": "Para sa paggisa"
+      }
+    },
+    {
+      "id": "garlic",
+      "ingredientId": "garlic",
+      "name": {
+        "en": "Garlic",
+        "fil": "Bawang"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "tsp"
+      },
+      "prep": {
+        "en": "Chopped",
+        "fil": "Tinadtad"
+      }
+    },
+    {
+      "id": "onion",
+      "ingredientId": "onion",
+      "name": {
+        "en": "Onion",
+        "fil": "Sibuyas"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Chopped",
+        "fil": "Tinadtad"
+      }
+    },
+    {
+      "id": "poached_chicken",
+      "ingredientId": "poached_chicken",
+      "name": {
+        "en": "Cooked chicken",
+        "fil": "Nilagang manok"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "kg"
+      },
+      "prep": {
+        "en": "Boiled and shredded",
+        "fil": "Nilaga at hinimay"
+      }
+    },
+    {
+      "id": "shrimp",
+      "ingredientId": "shrimp",
+      "name": {
+        "en": "Shrimp",
+        "fil": "Hipon"
+      },
+      "amount": {
+        "min": "0.25",
+        "unit": "kg"
+      },
+      "prep": {
+        "en": "Peeled",
+        "fil": "Binalatan"
+      }
+    },
+    {
+      "id": "soy",
+      "ingredientId": "soy",
+      "name": {
+        "en": "Soy sauce",
+        "fil": "Toyo"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "For seasoning",
+        "fil": "Panimpla"
+      }
+    },
+    {
+      "id": "pepper",
+      "ingredientId": "pepper",
+      "name": {
+        "en": "Pepper",
+        "fil": "Paminta"
+      },
+      "amount": {
+        "min": "0.25",
+        "unit": "tsp"
+      },
+      "prep": {
+        "en": "For seasoning",
+        "fil": "Panimpla"
+      }
+    },
+    {
+      "id": "carrot",
+      "ingredientId": "carrot",
+      "name": {
+        "en": "Carrot",
+        "fil": "Karot"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Sliced",
+        "fil": "Hiniwa"
+      }
+    },
+    {
+      "id": "cabbage",
+      "ingredientId": "cabbage",
+      "name": {
+        "en": "Cabbage",
+        "fil": "Repolyo"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Shredded",
+        "fil": "Ginayat"
+      }
+    },
+    {
+      "id": "beans",
+      "ingredientId": "beans",
+      "name": {
+        "en": "Green beans",
+        "fil": "Bitsuelas"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Sliced",
+        "fil": "Hiniwa"
+      }
+    },
+    {
+      "id": "stock",
+      "ingredientId": "stock",
+      "name": {
+        "en": "Chicken stock",
+        "fil": "Sabaw ng manok"
+      },
+      "amount": {
+        "min": "2",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "For cooking the noodles",
+        "fil": "Panluto ng bihon"
+      }
+    },
+    {
+      "id": "bihon",
+      "ingredientId": "bihon",
+      "name": {
+        "en": "Rice noodles",
+        "fil": "Bihon"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "kg"
+      },
+      "prep": {
+        "en": "Soak in water",
+        "fil": "Ibabad sa tubig"
+      }
+    },
+    {
+      "id": "water",
+      "ingredientId": "water",
+      "name": {
+        "en": "Water",
+        "fil": "Tubig"
+      },
+      "amount": null,
+      "prep": {
+        "en": "For soaking",
+        "fil": "Pambabad"
+      }
+    },
+    {
+      "id": "fish_sauce",
+      "ingredientId": "fish_sauce",
+      "name": {
+        "en": "Fish sauce",
+        "fil": "Patis"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Serve alongside",
+        "fil": "Ihain sa tabi"
+      }
+    },
+    {
+      "id": "calamansi",
+      "ingredientId": "calamansi",
+      "name": {
+        "en": "Calamansi",
+        "fil": "Kalamansi"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Serve alongside",
+        "fil": "Ihain sa tabi"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Rinse the vegetables and calamansi. Chop the garlic and onion, slice the carrot and beans and shred the cabbage.",
+      "fil": "Hugasan ang mga gulay at kalamansi. Tadtarin ang bawang at sibuyas, hiwain ang karot at bitsuelas at gayatin ang repolyo."
+    },
+    {
+      "en": "Shred the boiled chicken. Peel the shrimp separately and wash your hands and utensils afterward.",
+      "fil": "Himayin ang nilagang manok. Balatan ang hipon nang hiwalay at pagkatapos ay maghugas ng kamay at linisin ang mga kagamitan."
+    }
+  ],
+  "steps": [
+    {
+      "id": "soak",
+      "title": {
+        "en": "Soak the noodles",
+        "fil": "Ibabad ang bihon"
+      },
+      "instruction": {
+        "en": "Soak the bihon in a bowl of water. Drain before adding it to the wok.",
+        "fil": "Ibabad ang bihon sa isang mangkok ng tubig. Salain bago ilagay sa kawali."
+      },
+      "lines": [
+        "bihon",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "saute",
+      "title": {
+        "en": "Sauté the chicken and shrimp",
+        "fil": "Igisa ang mga sahog"
+      },
+      "instruction": {
+        "en": "Heat the oil in a wok. Sauté the garlic, onion, shredded chicken and peeled shrimp. Season with soy sauce and pepper.",
+        "fil": "Painitin ang mantika sa kawali. Igisa ang bawang, sibuyas, hinimay na manok at binalatang hipon. Timplahan ng toyo at paminta."
+      },
+      "lines": [
+        "oil",
+        "garlic",
+        "onion",
+        "poached_chicken",
+        "shrimp",
+        "soy",
+        "pepper"
+      ],
+      "critical": false
+    },
+    {
+      "id": "vegetables",
+      "title": {
+        "en": "Stir in the vegetables",
+        "fil": "Ihalo ang mga gulay"
+      },
+      "instruction": {
+        "en": "Add the carrot, cabbage and green beans. Stir-fry briefly.",
+        "fil": "Idagdag ang karot, repolyo at bitsuelas. Sangkutsahin."
+      },
+      "lines": [
+        "carrot",
+        "cabbage",
+        "beans"
+      ],
+      "critical": false
+    },
+    {
+      "id": "noodles",
+      "title": {
+        "en": "Cook the noodles",
+        "fil": "Lutuin ang bihon"
+      },
+      "instruction": {
+        "en": "Pour in the chicken stock. When it boils, add the drained bihon and cook until the noodles absorb the liquid.",
+        "fil": "Ibuhos ang sabaw ng manok. Kapag kumulo, ilagay ang pinatulong bihon at lutuin hanggang masipsip nito ang sabaw."
+      },
+      "lines": [
+        "stock",
+        "bihon"
+      ],
+      "critical": false
+    },
+    {
+      "id": "check",
+      "title": {
+        "en": "Check the shrimp and chicken",
+        "fil": "Suriin ang hipon at manok"
+      },
+      "instruction": {
+        "en": "Cook until the shrimp are pearly or white and opaque. If reheating leftover chicken, check with a food thermometer that it reaches at least 74°C (165°F).",
+        "fil": "Lutuin ang hipon hanggang maging puti o kulay-perlas ang laman at hindi na maaninag ang loob. Kung tirang manok ang gamit, sukatin sa termometro kung umabot na ito sa 74°C (165°F)."
+      },
+      "lines": [
+        "shrimp",
+        "poached_chicken"
+      ],
+      "critical": true
+    },
+    {
+      "id": "serve",
+      "title": {
+        "en": "Serve with calamansi",
+        "fil": "Ihain kasama ng kalamansi"
+      },
+      "instruction": {
+        "en": "Serve the pancit with fish sauce and calamansi on the side.",
+        "fil": "Ihain ang pansit kasama ng patis at kalamansi."
+      },
+      "lines": [
+        "bihon",
+        "fish_sauce",
+        "calamansi"
+      ],
+      "critical": false
+    }
+  ]
+}

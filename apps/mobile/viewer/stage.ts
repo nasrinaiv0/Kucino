@@ -1,0 +1,297 @@
+import {Box3,Group,Vector3,type Object3D} from 'three'
+import type {ModelRef,Scene} from '../../../packages/contracts/scene.ts'
+import {clearModel,Figure,inspect} from './figure.ts'
+import {loadModel,modelBytes} from './load.ts'
+import {clamp,mix,ramp,Transition} from './motion.ts'
+import {Orbit} from './orbit.ts'
+import {contains,layout,overlaps,type Grid,type Rect} from './space.ts'
+import {Studio} from './studio.ts'
+
+type Events={
+ select:(index:number)=>void;page:(change:number)=>void
+ state:(name:Transition['state'],open:boolean)=>void
+ missing:(index:number)=>void;error:()=>void;reduced:()=>boolean
+}
+type Part={node:Object3D;start:Vector3;scale:Vector3;center:Vector3}
+type Item={figure:Figure;index:number}
+const inside=(point:{x:number;y:number},b:Rect)=>contains(b,{...point,w:0,h:0})
+function separate(figure:Figure,names:string[]):Part[]{
+ figure.asset.updateWorldMatrix(true,true)
+ const inverse=figure.asset.matrixWorld.clone().invert()
+ return names.map(name=>{
+  const node=figure.asset.getObjectByName(name)
+  if(!node||node.parent!==figure.asset)throw new Error('Invalid assembly tree')
+  const center=new Box3().setFromObject(node,true).getCenter(new Vector3()).applyMatrix4(inverse)
+  return {node,center,start:node.position.clone(),scale:node.scale.clone()}
+ })
+}
+
+export class Stage{
+ readonly timeline=new Transition()
+ readonly orbit:Orbit
+ #dish:Figure
+ #parts:Part[]
+ #view:Studio
+ #surface:HTMLCanvasElement
+ #scene:Scene
+ #grid:Grid
+ #selected=-1
+ #page=0
+ #events:Events
+ #items:Item[]=[]
+ #inFlight=new AbortController()
+ #loading=''
+ #state=''
+ #raf=0
+ #last=0
+ #paused=false
+ #disposed=false
+ #resolution=1
+ #slow=0
+ #smooth=0
+ #frames=0
+ #movedAt=0
+ #settle=0
+ #failed=new Set<number>()
+ #debug:boolean
+ #dishBounds:Rect={x:0,y:0,w:0,h:0}
+
+ static async open(canvas:HTMLCanvasElement,scene:Scene,grid:Grid,events:Events,signal:AbortSignal){
+  const data=await modelBytes(scene.finished,signal)
+  const asset=await loadModel(data,scene.quality==='full',signal)
+  let studio:Studio|undefined
+  try{
+   studio=new Studio(canvas,scene.quality==='lite')
+   return new Stage(canvas,scene,grid,events,new Figure(asset),studio)
+  }catch(error){studio?.dispose();clearModel(asset);throw error}
+ }
+ private constructor(surface:HTMLCanvasElement,scene:Scene,grid:Grid,events:Events,dish:Figure,studio:Studio){
+  this.#view=studio
+  this.#surface=surface
+  this.#events=events
+  this.#scene=scene
+  this.#grid=grid
+  this.#debug=new URLSearchParams(location.search).has('probe')
+  this.#dish=dish
+  this.#parts=separate(dish,scene.finished.nodes.filter(n=>!scene.vessel.includes(n)))
+  studio.scene.add(dish.pivot)
+  this.orbit=new Orbit(surface,scene.camera,{
+   tap:(x,y)=>this.#tap(x,y),redraw:()=>this.redraw(),flip:()=>this.toggle(!this.timeline.open),
+   page:events.page,reduced:events.reduced,expanded:()=>this.timeline.open
+  })
+  surface.addEventListener('webglcontextlost',this.#lost)
+  this.redraw()
+ }
+ #lost=(event:Event)=>{event.preventDefault();if(!this.#disposed)this.#events.error()}
+ #tap(x:number,y:number){
+  if(this.timeline.moving){this.toggle(!this.timeline.open);return}
+  if(this.timeline.open){
+   const slot=layout(this.#grid,this.#page).slots.find(s=>inside({x,y},s.model))
+   if(slot){this.#events.select(slot.index);return}
+   this.toggle(false)
+  }else if(inside({x,y},this.#dishBounds))this.toggle(true)
+ }
+ #publish(){
+  const next=this.timeline.state
+  if(next===this.#state)return
+  this.#state=next
+  this.#events.state(next,this.timeline.open)
+ }
+ toggle(open:boolean){
+  this.timeline.target(open,this.#events.reduced())
+  if(open)this.#load()
+  this.#publish()
+  this.redraw()
+ }
+ update(grid:Grid,page:number,index:number){
+  this.#grid=grid
+  this.#page=page
+  this.#selected=index
+  if(this.timeline.open)this.#load()
+  this.redraw()
+ }
+ #clear(){
+  this.#inFlight.abort()
+  this.#loading=''
+  for(const item of this.#items)clearModel(item.figure.pivot)
+  this.#items=[]
+ }
+ #load(){
+  if(this.#paused||this.#disposed)return
+  const {slots}=layout(this.#grid,this.#page)
+  const key=slots.map(s=>s.index).join('.')
+  if(this.#loading===key)return
+  this.#clear()
+  this.#loading=key
+  this.#inFlight=new AbortController()
+  const {signal}=this.#inFlight
+  const queue=slots.slice()
+  // Each page is bounded. Limit decoders and texture uploads in flight.
+  const next=async()=>{
+   while(queue.length&&!signal.aborted){
+    const slot=queue.shift()
+    if(!slot)return
+    const {index}=slot
+    const ref=this.#scene.ingredients[index]?.raw
+    let root:Group|undefined
+    try{
+     if(!ref||this.#failed.has(index))throw new Error('Unavailable ingredient')
+     root=await this.#fetch(ref,signal)
+     const figure=new Figure(root)
+     this.#items.push({figure,index})
+     this.#view.scene.add(figure.pivot)
+     this.redraw()
+    }catch{
+     if(root)clearModel(root)
+     if(!signal.aborted){
+      this.#failed.add(index)
+      this.#events.missing(index)
+     }
+    }
+   }
+  }
+  void next()
+  void next()
+ }
+ async #fetch(ref:ModelRef,signal:AbortSignal){
+  const bytes=await modelBytes(ref,signal)
+  return loadModel(bytes,false,signal)
+ }
+ pause(paused:boolean){
+  if(this.#paused===paused)return
+  this.#paused=paused
+  this.#last=0
+  if(paused){
+   cancelAnimationFrame(this.#raf);this.#raf=0
+   this.orbit.cancel()
+   if(this.timeline.open&&this.#items.length<layout(this.#grid,this.#page).slots.length)this.#clear()
+  }else{
+   if(this.timeline.open)this.#load()
+   this.redraw()
+  }
+ }
+ redraw(){
+  if(!this.#paused&&!this.#disposed&&!this.#raf)this.#raf=requestAnimationFrame(this.#frame)
+ }
+ #frame=(at:number)=>{
+  this.#raf=0
+  const ms=this.#last?at-this.#last:0
+  this.#last=at
+  if(this.#events.reduced())this.timeline.target(this.timeline.open,true)
+  this.timeline.advance(ms)
+  const inertia=this.orbit.advance(ms,at)
+  const moving=this.timeline.moving||inertia||this.orbit.dragging
+  const tracking=this.#movedAt&&at-this.#movedAt<160
+  if(tracking&&ms>0&&ms<300){
+   this.#slow=ms>25?this.#slow+1:0
+   this.#smooth=ms<19?this.#smooth+1:0
+   if(this.#slow>=3){this.#resolution=Math.max(.54,this.#resolution*.80);this.#slow=0}
+   if(this.#smooth>=45){this.#resolution=Math.min(1,this.#resolution+.10);this.#smooth=0}
+  }
+  if(moving){
+   this.#movedAt=at
+   clearTimeout(this.#settle)
+   this.#settle=window.setTimeout(()=>this.redraw(),180)
+  }
+  try{
+   this.#draw(moving||!!tracking)
+   this.#publish()
+  }catch{this.#events.error();return}
+  if(this.timeline.moving||inertia)this.redraw()
+  else this.#last=0
+ }
+
+ #draw(active:boolean){
+  const {w,h}=this.#grid
+  const {slots,plate,rails}=layout(this.#grid,this.#page)
+  const {pitch,yaw,zoom}=this.orbit
+  const p=this.timeline.progress
+  const view=this.#view
+  const lite=this.#scene.quality==='lite'
+  const ratio=Math.min(devicePixelRatio||1,lite?1.5:2.5,Math.sqrt((lite?580000:1450000)/(w*h)))*(active?this.#resolution:1)
+  view.resize(w,h,ratio)
+  const inset=w<600?Math.max(27,Math.min(46,w*.105)):72
+  const frame={x:inset,y:3,w:w-2*inset,h:h-6}
+  const fill=clamp(zoom*.925,.5,.994)
+  const main=this.#dish.pose(frame,yaw,pitch,fill)
+  const small=this.#dish.pose(plate,yaw,pitch,.94)
+  const shrink=ramp(p,.28,.88)
+  const pose={...main,x:mix(main.x,small.x,shrink),y:mix(main.y,small.y,shrink),
+   scale:mix(main.scale*(1-.024*Math.sin(ramp(p,0,.16)*Math.PI)),small.scale,shrink)}
+  const bounds=this.#dish.apply(pose,w,h)
+  const cooked=inspect(bounds,w,h)
+  this.#dishBounds=cooked
+  view.light(pose,bounds,p<.32&&!active)
+  view.contact(0,cooked,pitch,1-.43*shrink,true)
+
+  // Move authored nodes about their own centers. No accumulated transforms,
+  // unbounded physics or inferred changes to the published recipe.
+  const hide=ramp(p,.16,.57)
+  const lift=Math.sin(Math.PI*ramp(p,.035,.57))
+  const radius=this.#dish.radius
+  for(const part of this.#parts){
+   const {node,start,scale,center}=part
+   node.visible=hide<.9999
+   node.scale.copy(scale).multiplyScalar(1-hide)
+   node.position.copy(start).lerp(center,hide)
+   node.position.x+=(center.x-this.#dish.mid.x)*lift*.22
+   node.position.z+=(center.z-this.#dish.mid.z)*lift*.22
+   node.position.y+=lift*.24*radius
+  }
+  const boxes=[bounds]
+  const projected=[cooked]
+  const labels=slots.flatMap(s=>s.label?[s.label]:[])
+  if(p===0&&this.#loading)this.#clear()
+  for(const {index,figure} of this.#items){
+   const slot=slots.find(item=>item.index===index)
+   if(!slot||p<=.2){figure.pivot.visible=false;continue}
+   const binding=this.#scene.ingredients[index]
+   const part=this.#parts.find(x=>binding?.cookedNodes.includes(x.node.name))
+   const start=part?part.center.clone().sub(this.#dish.mid).applyEuler(this.#dish.pivot.rotation).multiplyScalar(main.scale*.77):new Vector3()
+   const travel=ramp(p,.23+.04*(index%3),.94)
+   const scale=ramp(p,.20,.64)
+   const selected=this.#selected===index
+   const raw=figure.pose(slot.model,yaw,pitch,clamp(zoom*(selected?.96:.84),.54,.985))
+   raw.x=mix(main.x+start.x,raw.x,travel)
+   raw.y=mix(main.y-start.y,raw.y,travel)-Math.sin(travel*Math.PI)*Math.min(h*.13,25)
+   raw.scale*=scale
+   figure.pivot.visible=true
+   const box=figure.apply(raw,w,h)
+   const projectedBox=inspect(box,w,h)
+   // Orthographic projection is conservative even for rotating, concave
+   // ingredients. Reject occlusion rather than drawing a hidden ingredient.
+   if(p===1&&(!contains(slot.model,projectedBox)||boxes.some(b=>b.intersectsBox(box))||
+    [...projected,...labels,...rails].some(rect=>overlaps(projectedBox,rect)))){
+     figure.pivot.visible=false
+     if(!this.#failed.has(index)){this.#failed.add(index);this.#events.missing(index)}
+     continue
+   }
+   boxes.push(box)
+   projected.push(projectedBox)
+   view.contact(boxes.length-1,projectedBox,pitch,travel*.72)
+  }
+  view.draw()
+  this.#frames++
+  const host=this.#surface.parentElement
+  if(!host)return
+  host.dataset.yaw=String(Math.round(yaw))
+  host.dataset.zoom=String(Number(zoom.toFixed(3)))
+  host.dataset.pitch=String(Math.round(pitch))
+  if(this.#debug){
+   const {render,memory}=view.renderer.info
+   host.dataset.probe=JSON.stringify({projected,rails,labels,frames:this.#frames,dpr:ratio,
+    time:performance.now(),calls:render.calls,triangles:render.triangles,memory,failed:[...this.#failed]})
+  }
+ }
+ dispose(){
+  if(this.#disposed)return
+  this.#disposed=true
+  clearTimeout(this.#settle)
+  cancelAnimationFrame(this.#raf)
+  this.#surface.removeEventListener('webglcontextlost',this.#lost)
+  this.orbit.dispose()
+  this.#clear()
+  clearModel(this.#dish.pivot)
+  this.#view.dispose()
+ }
+}

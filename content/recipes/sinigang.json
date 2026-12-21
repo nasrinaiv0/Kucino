@@ -1,0 +1,434 @@
+{
+  "id": "sinigang",
+  "version": "wikibooks.4605288.1",
+  "title": {
+    "en": "Sinigang",
+    "fil": "Sinigang na Baboy"
+  },
+  "description": {
+    "en": "Tamarind brightens this pork belly soup, thickened with soft taro and finished with green chiles.",
+    "fil": "Maasim sa sampalok ang sabaw ng liempo, malapot sa gabi at mabango sa siling berde."
+  },
+  "cuisine": "Filipino",
+  "country": "PH",
+  "difficulty": "medium",
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Sinigang_(Philippine_Sour_Soup)&oldid=4605288",
+    "title": "Cookbook:Sinigang (Philippine Sour Soup)",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Translated and adapted with tamarind paste and water. We kept both onion cuts and added safety checks and a reminder to check the vegetables.",
+      "fil": "Isinalin at iniangkop gamit ang pastang sampalok at tubig. Pinanatili ang dalawang paraan ng paghiwa sa sibuyas. Nagdagdag ng mga paalala sa kaligtasan at sa pagsuri ng gulay."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Fish",
+      "fil": "Isda"
+    },
+    {
+      "en": "Check tamarind paste label",
+      "fil": "Suriin ang etiketa ng pastang sampalok"
+    }
+  ],
+  "safety": {
+    "en": "Keep raw pork separate. Check the thickest pieces with a food thermometer, away from fat. Follow safe cooking guidance for your cut.",
+    "fil": "Ihiwalay ang hilaw na baboy. Sukatin ang init ng pinakamakapal na laman gamit ang termometro, iwas sa taba. Sundin ang gabay sa ligtas na pagluluto ng hiwang ito."
+  },
+  "safetyURL": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+  "equipment": [
+    {
+      "en": "Measuring cups and spoons",
+      "fil": "Mga panukat na tasa at kutsara"
+    },
+    {
+      "en": "Knife and separate cutting boards",
+      "fil": "Kutsilyo at magkahiwalay na sangkalan"
+    },
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Large pot",
+      "fil": "Malaking kaldero"
+    },
+    {
+      "en": "Cooking spoon",
+      "fil": "Sandok"
+    },
+    {
+      "en": "Food thermometer",
+      "fil": "Termometro para sa pagkain"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "tamarind",
+      "ingredientId": "tamarind",
+      "name": {
+        "en": "Tamarind paste",
+        "fil": "Pastang sampalok"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Ready to use",
+        "fil": "Handa nang gamitin"
+      }
+    },
+    {
+      "id": "onion_chopped",
+      "ingredientId": "onion",
+      "name": {
+        "en": "Chopped onion",
+        "fil": "Tinadtad na sibuyas"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "For sautéing",
+        "fil": "Para sa paggisa"
+      }
+    },
+    {
+      "id": "tomato",
+      "ingredientId": "tomato",
+      "name": {
+        "en": "Tomatoes",
+        "fil": "Kamatis"
+      },
+      "amount": {
+        "min": "4",
+        "max": "6",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Quartered",
+        "fil": "Hiniwa sa apat"
+      }
+    },
+    {
+      "id": "pork",
+      "ingredientId": "pork",
+      "name": {
+        "en": "Pork belly",
+        "fil": "Liempo"
+      },
+      "amount": {
+        "min": "0.5",
+        "max": "1",
+        "unit": "kg"
+      },
+      "prep": {
+        "en": "Cubed",
+        "fil": "Hiniwa nang pakuwadrado"
+      }
+    },
+    {
+      "id": "taro",
+      "ingredientId": "taro",
+      "name": {
+        "en": "Taro root",
+        "fil": "Gabi"
+      },
+      "amount": {
+        "min": "250",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "Cut into chunks",
+        "fil": "Hiniwa nang malalaki"
+      }
+    },
+    {
+      "id": "horseradish",
+      "ingredientId": "horseradish",
+      "name": {
+        "en": "Horseradish",
+        "fil": "Horseradish"
+      },
+      "amount": {
+        "min": "3",
+        "max": "4",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Sliced",
+        "fil": "Hiniwa"
+      }
+    },
+    {
+      "id": "beans",
+      "ingredientId": "beans",
+      "name": {
+        "en": "String beans",
+        "fil": "Sitaw"
+      },
+      "amount": {
+        "min": "200",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "Cut into 1-inch lengths",
+        "fil": "Hiniwa nang tig-1 pulgada"
+      }
+    },
+    {
+      "id": "onion_quartered",
+      "ingredientId": "onion",
+      "name": {
+        "en": "Quartered onions",
+        "fil": "Sibuyas na hinati sa apat"
+      },
+      "amount": {
+        "min": "1",
+        "max": "3",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Simmer with the beans",
+        "fil": "Isabay sa sitaw"
+      }
+    },
+    {
+      "id": "kangkong",
+      "ingredientId": "kangkong",
+      "name": {
+        "en": "Water spinach",
+        "fil": "Kangkong"
+      },
+      "amount": {
+        "min": "250",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "Leaves",
+        "fil": "Mga dahon"
+      }
+    },
+    {
+      "id": "fish_sauce",
+      "ingredientId": "fish_sauce",
+      "name": {
+        "en": "Fish sauce",
+        "fil": "Patis"
+      },
+      "amount": {
+        "min": "5",
+        "unit": "tbsp"
+      },
+      "prep": {
+        "en": "Measure and add to taste",
+        "fil": "Sukatin at idagdag ayon sa panlasa"
+      }
+    },
+    {
+      "id": "salt",
+      "ingredientId": "salt",
+      "name": {
+        "en": "Salt",
+        "fil": "Asin"
+      },
+      "amount": null,
+      "prep": {
+        "en": "To taste",
+        "fil": "Ayon sa panlasa"
+      }
+    },
+    {
+      "id": "pepper",
+      "ingredientId": "pepper",
+      "name": {
+        "en": "Pepper",
+        "fil": "Paminta"
+      },
+      "amount": null,
+      "prep": {
+        "en": "To taste",
+        "fil": "Ayon sa panlasa"
+      }
+    },
+    {
+      "id": "msg",
+      "ingredientId": "msg",
+      "name": {
+        "en": "MSG",
+        "fil": "Betsin"
+      },
+      "amount": null,
+      "prep": {
+        "en": "To taste",
+        "fil": "Ayon sa panlasa"
+      },
+      "optional": true
+    },
+    {
+      "id": "chili",
+      "ingredientId": "chili",
+      "name": {
+        "en": "Green chiles",
+        "fil": "Siling berde"
+      },
+      "amount": {
+        "min": "3",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "For topping",
+        "fil": "Pampatong"
+      }
+    },
+    {
+      "id": "water",
+      "ingredientId": "water",
+      "name": {
+        "en": "Water",
+        "fil": "Tubig"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Enough to cover the pork and tomatoes",
+        "fil": "Sapat para malubog ang baboy at kamatis"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Rinse the vegetables. Chop the onion for sautéing and quarter the remaining onions and tomatoes.",
+      "fil": "Hugasan ang mga gulay. Tadtarin ang sibuyas na panggisa at hatiin sa apat ang natitirang sibuyas at mga kamatis."
+    },
+    {
+      "en": "Cut the taro into chunks, slice the horseradish and cut the beans into 1-inch lengths. Pick the water spinach leaves.",
+      "fil": "Hiwain nang malalaki ang gabi, hiwain ang horseradish at putulin ang sitaw nang tig-1 pulgada. Pitasin ang mga dahon ng kangkong."
+    },
+    {
+      "en": "Cube the pork on a separate board. Wash your hands and utensils after handling raw pork.",
+      "fil": "Hiwain nang pakuwadrado ang liempo sa hiwalay na sangkalan. Maghugas ng kamay at linisin ang mga ginamit sa hilaw na baboy."
+    }
+  ],
+  "steps": [
+    {
+      "id": "saute",
+      "title": {
+        "en": "Start with the onion",
+        "fil": "Igisa ang sibuyas"
+      },
+      "instruction": {
+        "en": "Sauté the chopped onion in a large pot. Add the tomatoes and pork and sauté until the outside of the pork loses its pink color.",
+        "fil": "Igisa ang tinadtad na sibuyas sa malaking kaldero. Isama ang kamatis at liempo at igisa hanggang mawala ang kulay rosas sa labas ng karne."
+      },
+      "lines": [
+        "onion_chopped",
+        "tomato",
+        "pork"
+      ],
+      "critical": false
+    },
+    {
+      "id": "boil",
+      "title": {
+        "en": "Tenderize the pork",
+        "fil": "Palambutin ang liempo"
+      },
+      "instruction": {
+        "en": "Cover the pork with water and boil until tender. Use a food thermometer to check the thickest pieces against the safe temperature for your cut. Color alone is unreliable.",
+        "fil": "Lagyan ng tubig hanggang malubog at pakuluin hanggang lumambot. Gamit ang termometro, suriin ang pinakamakapal na laman ayon sa gabay para sa hiwang ito. Huwag umasa sa kulay lang."
+      },
+      "lines": [
+        "pork",
+        "tomato",
+        "water"
+      ],
+      "critical": true
+    },
+    {
+      "id": "thicken",
+      "title": {
+        "en": "Soften the taro",
+        "fil": "Palambutin ang gabi"
+      },
+      "instruction": {
+        "en": "Add the taro and simmer until fully tender. The broth should start to thicken.",
+        "fil": "Idagdag ang gabi at pakuluin sa mahinang apoy hanggang sa lumambot nang husto. Magsisimula nang lumapot ang sabaw."
+      },
+      "lines": [
+        "taro"
+      ],
+      "critical": true
+    },
+    {
+      "id": "simmer",
+      "title": {
+        "en": "Add the horseradish",
+        "fil": "Ilagay ang horseradish"
+      },
+      "instruction": {
+        "en": "Add the sliced horseradish. Simmer until tender but still crisp.",
+        "fil": "Idagdag ang hiniwang horseradish. Pakuluin sa mahinang apoy hanggang lumambot nang kaunti at malutong pa rin."
+      },
+      "lines": [
+        "horseradish"
+      ],
+      "critical": false
+    },
+    {
+      "id": "greens",
+      "title": {
+        "en": "Finish the vegetables",
+        "fil": "Isunod ang mga gulay"
+      },
+      "instruction": {
+        "en": "Add the string beans, quartered onions and water spinach leaves. Simmer for 2–3 minutes, then check that all the vegetables are cooked.",
+        "fil": "Ilagay ang sitaw, sibuyas na hinati sa apat at mga dahon ng kangkong. Pakuluin sa mahinang apoy nang 2–3 minuto at tingnan kung luto na ang lahat ng gulay."
+      },
+      "lines": [
+        "beans",
+        "onion_quartered",
+        "kangkong"
+      ],
+      "critical": false,
+      "seconds": 120
+    },
+    {
+      "id": "season",
+      "title": {
+        "en": "Balance the broth",
+        "fil": "Timplahan ang sabaw"
+      },
+      "instruction": {
+        "en": "Stir in the tamarind paste. Season to taste with fish sauce, salt and pepper. Add MSG if you like.",
+        "fil": "Ihalo sa sabaw ang pastang sampalok. Timplahan ng patis, asin at paminta ayon sa panlasa. Magdagdag ng betsin kung nais."
+      },
+      "lines": [
+        "tamarind",
+        "fish_sauce",
+        "salt",
+        "pepper",
+        "msg"
+      ],
+      "critical": false
+    },
+    {
+      "id": "serve",
+      "title": {
+        "en": "Top with chiles",
+        "fil": "Patungan ng sili"
+      },
+      "instruction": {
+        "en": "Top the soup with green chiles and serve hot.",
+        "fil": "Patungan ng siling berde at ihain nang mainit."
+      },
+      "lines": [
+        "chili"
+      ],
+      "critical": false
+    }
+  ]
+}

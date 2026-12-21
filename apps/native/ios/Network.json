@@ -1,0 +1,18 @@
+[
+  {
+    "trigger": { "url-filter": ".*" },
+    "action": { "type": "block" }
+  },
+  {
+    "trigger": { "url-filter": "^http://127[.]0[.]0[.]1:4173/" },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^blob:http://127[.]0[.]0[.]1:4173/" },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^data:image/" },
+    "action": { "type": "ignore-previous-rules" }
+  }
+]
