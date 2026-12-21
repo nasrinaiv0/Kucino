@@ -111,6 +111,9 @@ export function prepare(draft: Draft, now: number) {
     command.action = {
       ...action,
       elapsedMs: paused === undefined ? Math.min(limit, elapsed) : limit - paused,
+      // A pending pause/reset freezes the interval. Otherwise include transport
+      // and retry time even if the first request never reached the server.
+      ...(!next ? { observedAt: now } : {}),
     }
   }
   command.prepared = true

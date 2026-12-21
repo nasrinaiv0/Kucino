@@ -64,11 +64,18 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
   await expect(page.getByRole('button', { name: 'Remove bookmark' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Start cooking' }).click()
   const dialog = page.getByRole('dialog')
+  await expect(dialog.locator('.ingredients-total li')).toHaveCount(await page.locator('[data-line]').count())
+  await expect(dialog.locator('.ingredients-total')).toContainText('4 cloves')
   await dialog.getByRole('button', { name: 'Begin step 1' }).click()
   for (let i = 0; i < 6; i++) {
     await expect(dialog.getByText(`Step ${i + 1} of 6`)).toBeVisible()
+    const heading = dialog.locator('h3.step-title')
+    await expect(heading).toBeFocused()
     const check = dialog.getByRole('checkbox')
-    if (await check.count()) await check.check()
+    if (await check.count()) {
+      await check.check()
+      await expect(heading).toBeFocused()
+    }
     await dialog.getByRole('button', { name: i === 5 ? 'Review and finish' : 'Next step' }).click()
   }
   expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
@@ -92,4 +99,28 @@ test('opening after idle loads every model on the first animated page', async ({
       return { models: report.projected.length, failed: report.failed }
     })
     .toEqual({ models: labels + 1, failed: [] })
+})
+
+test('guide warns about a clock jump without claiming completion', async ({ page }) => {
+  await page.addInitScript(() => {
+    const wall = Date.now
+    let offset = 0
+    Date.now = () => wall() + offset
+    window.addEventListener('jump-clock', () => {
+      offset = 60_000
+    })
+  })
+  await open(page)
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
+  await dialog.getByRole('spinbutton', { name: 'Seconds' }).fill('45')
+  await dialog.getByRole('button', { name: 'Add timer' }).click()
+  await expect(dialog.locator('.timer-row .time')).toContainText('0:')
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('jump-clock'))
+  })
+  await expect(dialog.getByRole('status').filter({ hasText: 'Clock changed' })).toBeVisible()
+  await expect(dialog.locator('.timer-row .time')).not.toContainText('Time’s up')
+  expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toEqual([])
 })

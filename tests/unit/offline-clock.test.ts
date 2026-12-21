@@ -62,7 +62,12 @@ test('queued start, pause and resume replay only the active intervals and freeze
   draft.queue.shift()
   assert.deepEqual(prepare(draft, now + 31000)?.action, { kind: 'timer_pause', timerId, remainingMs: 56000 })
   draft.queue.shift()
-  assert.deepEqual(prepare(draft, now + 31000)?.action, { kind: 'timer_resume', timerId, elapsedMs: 18000 })
+  assert.deepEqual(prepare(draft, now + 31000)?.action, {
+    kind: 'timer_resume',
+    timerId,
+    elapsedMs: 18000,
+    observedAt: now + 31_000,
+  })
 })
 
 test('late first dispatch caps elapsed time and a reset starts its own generation', (t) => {
@@ -79,5 +84,10 @@ test('late first dispatch caps elapsed time and a reset starts its own generatio
   assert.ok(start && 'kind' in start && start.kind === 'timer_start')
   assert.equal(start.elapsedMs, 10_000)
   draft.queue.shift()
-  assert.deepEqual(prepare(draft, now + 15000)?.action, { kind: 'timer_reset', timerId, elapsedMs: 2000 })
+  assert.deepEqual(prepare(draft, now + 15000)?.action, {
+    kind: 'timer_reset',
+    timerId,
+    elapsedMs: 2000,
+    observedAt: now + 15_000,
+  })
 })

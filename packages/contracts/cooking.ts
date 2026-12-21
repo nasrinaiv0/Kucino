@@ -42,12 +42,14 @@ export type Progress =
       label: string
       durationMs: number
       elapsedMs: number
+      observedAt?: number
     } // elapsedMs used for offline retry, bound it
   | {
       kind: 'timer_pause' | 'timer_resume' | 'timer_cancel' | 'timer_reset'
       timerId: string
       remainingMs?: number
       elapsedMs?: number
+      observedAt?: number
     }
 export type Finish = { confirmCooked: true; actualPortions: string; consumePantry: boolean; notes?: string } // require all critical checks completed; fail on mismatching pantry snapshot
 export type History = {

@@ -21,11 +21,13 @@ export const update = z.strictObject({
       label: z.string().trim().min(1).max(80),
       durationMs: nonnegative.min(1000),
       elapsedMs: nonnegative,
+      observedAt: z.int().nonnegative().optional(),
     }),
     z.strictObject({
       kind: z.enum(['timer_resume', 'timer_reset']),
       ...timer,
       elapsedMs: nonnegative.optional(),
+      observedAt: z.int().nonnegative().optional(),
     }),
     z.strictObject({ kind: z.literal('timer_pause'), ...timer, remainingMs: nonnegative.optional() }),
     z.strictObject({ kind: z.literal('timer_cancel'), ...timer }),

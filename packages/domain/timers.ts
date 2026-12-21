@@ -31,9 +31,13 @@ function milliseconds(value: number, min: number, max: number) {
   return value
 }
 
-function run(timer: Timer, at: number, elapsedMs: number) {
+function run(timer: Timer, at: number, elapsedMs: number, observedAt = at) {
   timer.remainingMs -= milliseconds(elapsedMs, 0, timer.remainingMs)
-  timer.deadline = at + timer.remainingMs
+  // Bound an advisory client time to one maximum duration before receipt.
+  // A future device clock can never extend a timer. Keep the initial remainder
+  // for a locally paused event that may still be waiting behind this command.
+  const start = Math.max(at - 86_400_000, Math.min(at, milliseconds(observedAt, 0, Number.MAX_SAFE_INTEGER)))
+  timer.deadline = start + timer.remainingMs
   timer.state = 'running'
   if (!timer.remainingMs) stop(timer, 'elapsed')
 }
@@ -65,14 +69,16 @@ export function editTimer(session: Session, event: TimerEvent, at: number) {
       remainingMs: durationMs,
       deadline: null,
     }
-    run(started, at, elapsedMs)
+    run(started, at, elapsedMs, event.observedAt)
     session.timers.push(started)
     return
   }
   if (
     !timer ||
     (event.remainingMs !== undefined && event.kind !== 'timer_pause') ||
-    (event.elapsedMs !== undefined && event.kind !== 'timer_resume' && event.kind !== 'timer_reset')
+    ((event.elapsedMs !== undefined || event.observedAt !== undefined) &&
+      event.kind !== 'timer_resume' &&
+      event.kind !== 'timer_reset')
   )
     throw invalid
   switch (event.kind) {
@@ -90,12 +96,12 @@ export function editTimer(session: Session, event: TimerEvent, at: number) {
       break
     case 'timer_resume':
       if (timer.state !== 'paused') throw invalid
-      run(timer, at, event.elapsedMs ?? 0)
+      run(timer, at, event.elapsedMs ?? 0, event.observedAt)
       break
     case 'timer_reset':
       timer.generation++
       timer.remainingMs = timer.durationMs
-      run(timer, at, event.elapsedMs ?? 0)
+      run(timer, at, event.elapsedMs ?? 0, event.observedAt)
       break
     case 'timer_cancel':
       if (timer.state === 'canceled') throw invalid

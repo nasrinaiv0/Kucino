@@ -37,6 +37,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     clock = 0
   let voice: SpeechSynthesisUtterance | null = null
   const timers = el('div', 'timers')
+  const clockWarning = el('p', 'network')
+  clockWarning.setAttribute('role', 'status')
   const warning = el('p', 'network')
   warning.setAttribute('role', 'status')
   const stop = () => {
@@ -56,6 +58,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     if (!alive) return
     clearInterval(clock)
     stop()
+    // Restore interaction before trying to focus descendants of an inert body.
+    body.inert = false
     body.replaceChildren(warning, ...nodes)
     body.scrollTop = 0
     const first = body.querySelector('h3')
@@ -135,7 +139,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   function updateTimers() {
     clearInterval(clock)
     if (!session) return
-    timers.replaceChildren()
+    timers.replaceChildren(clockWarning)
     const visible = session.timers.filter((i) => i.state !== 'canceled')
     const ticks = visible.map((timer) => {
       const text = el('span', 'time')
@@ -161,29 +165,52 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       const card = el('div', 'timer-row', el('span', '', timer.label, text), toggle, reset, cancel)
       timers.append(card)
       let sent = false
-      return () => {
+      return (uncertain: boolean) => {
         const value = remain(timer, kitchen.now())
         const label =
-          value === 0
-            ? t(
-                'Time’s up · Check the food',
-                'Tapos na · Suriin ang luto',
-                'Tempo scaduto · Controlla il cibo',
-              )
-            : duration(value)
+          uncertain && timer.state !== 'paused'
+            ? t('Check time', 'Suriin ang oras', 'Verifica il tempo')
+            : value === 0
+              ? t(
+                  'Time’s up · Check the food',
+                  'Tapos na · Suriin ang luto',
+                  'Tempo scaduto · Controlla il cibo',
+                )
+              : duration(value)
         if (text.textContent !== label) text.textContent = label
         toggle.hidden = !value
-        if (!value && !sent) {
+        if (!value && !sent && !uncertain) {
           announce(`${timer.label} · ${label}`)
           sent = true
         }
       }
     })
     const tick = () => {
-      for (const fn of ticks) fn()
+      const uncertain = !!ticks.length && !!kitchen.recovery?.uncertain()
+      const message = uncertain
+        ? t(
+            'Clock changed. Check the food and each timer manually.',
+            'Nagbago ang oras. Suriin ang pagkain at bawat timer.',
+            'L’orologio è cambiato. Verifica il cibo e ogni timer manualmente.',
+          )
+        : ''
+      if (clockWarning.textContent !== message) clockWarning.textContent = message
+      for (const fn of ticks) fn(uncertain)
     }
     tick()
     if (ticks.length) clock = window.setInterval(tick, 400)
+  }
+  function quantities(ids: string[]) {
+    const items = el('ul', 'items ingredients-total')
+    for (const id of ids) {
+      const line = snapshot.lines.find((l) => l.id === id)
+      if (!line) continue
+      const note = [line.optional ? t('Optional', 'Opsiyonal', 'Facoltativo') : '', local(line.prep)]
+        .filter(Boolean)
+        .join(' · ')
+      items.append(el('li', '', [line.label, line.measurement, note].filter(Boolean).join(' · ')))
+    }
+    return items
   }
   function step() {
     if (!session || !alive) return
@@ -206,11 +233,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     bar.max = total
     bar.setAttribute('aria-label', status)
     const prep = el('p', '', local(current.instruction))
-    const items = el('ul', 'items')
-    for (const id of current.lines) {
-      const line = snapshot.lines.find((l) => l.id === id)
-      if (line) items.append(el('li', '', `${local(line.name)} · ${line.measurement}`))
-    }
+    const items = quantities(current.lines)
     const checkText = current.critical
       ? t(
           'I completed this safety step',
@@ -309,7 +332,20 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       bar,
       el('h3', 'step-title', local(current.title)),
       prep,
-      items,
+      ...(items.children.length
+        ? [
+            el(
+              'h4',
+              '',
+              t(
+                'Recipe totals · Use the portion in this step',
+                'Kabuuan sa resipe · Sundin ang dami sa hakbang',
+                'Totali della ricetta · Usa la quota indicata nel passaggio',
+              ),
+            ),
+            items,
+          ]
+        : []),
       ...(current.critical ? [safety] : []),
       tools,
       edit,
@@ -407,6 +443,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
             ),
       ),
       warnings(recipe),
+      el('h3', '', t('Recipe totals', 'Kabuuan sa resipe', 'Totali della ricetta')),
+      quantities(snapshot.lines.map((line) => line.id)),
       el('h3', '', t('Equipment', 'Kagamitan', 'Utensili')),
       list(recipe.equipment),
       el('h3', '', t('Preparation', 'Paghahanda', 'Preparazione')),
