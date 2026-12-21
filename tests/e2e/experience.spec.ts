@@ -76,3 +76,20 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
   await expect(dialog.getByRole('heading', { name: 'Cooking complete' })).toBeVisible()
   expect(await page.request.get('/v1/me/cooking-history').then((r) => r.json())).toHaveLength(1)
 })
+
+test('opening after idle loads every model on the first animated page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page, '/?probe=1')
+  const viewer = page.locator('.viewer')
+  await expect(viewer).toHaveAttribute('data-probe', /"frames":/)
+  await viewer.locator('.explode').click()
+  await expect(viewer).toHaveAttribute('data-state', 'DECONSTRUCTED')
+  const labels = await viewer.locator('button.label').count()
+  expect(labels).toBeGreaterThan(0)
+  await expect
+    .poll(async () => {
+      const report = JSON.parse((await viewer.getAttribute('data-probe')) ?? '{}')
+      return { models: report.projected.length, failed: report.failed }
+    })
+    .toEqual({ models: labels + 1, failed: [] })
+})

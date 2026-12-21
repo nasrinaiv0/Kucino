@@ -132,6 +132,7 @@ export class Orbit {
     this.#v = 0
     this.#reset = null
     if (this.#points.size > 1) {
+      this.#swipe = null
       clearTimeout(this.#delay)
       this.#pending = null
     }

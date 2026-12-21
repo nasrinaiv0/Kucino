@@ -2,7 +2,7 @@ import { Box3, type Group, type Object3D, Vector3 } from 'three'
 import type { ModelRef, Scene } from '../../../packages/contracts/scene.ts'
 import { clearModel, Figure, inspect } from './figure.ts'
 import { loadModel, modelBytes } from './load.ts'
-import { clamp, mix, ramp, Transition } from './motion.ts'
+import { mix, ramp, Transition } from './motion.ts'
 import { Orbit } from './orbit.ts'
 import { contains, type Grid, layout, overlaps, type Rect } from './space.ts'
 import { Studio } from './studio.ts'
@@ -245,7 +245,7 @@ export class Stage {
       return
     }
     if (this.timeline.moving || inertia) this.redraw()
-    else this.#last = 0
+    else if (!this.orbit.dragging) this.#last = 0
   }
 
   #draw(active: boolean) {
@@ -261,7 +261,10 @@ export class Stage {
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72
     const frame = { x: inset, y: 3, w: w - 2 * inset, h: h - 6 }
-    const fill = clamp(zoom * 0.925, 0.5, 0.994)
+    // Preserve headroom for the whole pinch range while fitting the dish at every angle.
+    const magnify = (base: number, max: number) =>
+      zoom <= 1 ? base * zoom : mix(base, max, (zoom - 1) / (this.#scene.camera.maxZoom - 1))
+    const fill = magnify(0.9, 0.994)
     const main = this.#dish.pose(frame, yaw, pitch, fill)
     const small = this.#dish.pose(plate, yaw, pitch, 0.94)
     const shrink = ramp(p, 0.28, 0.88)
@@ -294,7 +297,8 @@ export class Stage {
     const boxes = [bounds]
     const projected = [cooked]
     const labels = slots.flatMap((s) => (s.label ? [s.label] : []))
-    if (p === 0 && this.#loading) this.#clear()
+    // The first frame after idle has zero elapsed time, even when opening.
+    if (!this.timeline.open && p === 0 && this.#loading) this.#clear()
     for (const { index, figure } of this.#items) {
       const slot = slots.find((item) => item.index === index)
       if (!slot || p <= 0.2) {
@@ -313,7 +317,7 @@ export class Stage {
       const travel = ramp(p, 0.23 + 0.04 * (index % 3), 0.94)
       const scale = ramp(p, 0.2, 0.64)
       const selected = this.#selected === index
-      const raw = figure.pose(slot.model, yaw, pitch, clamp(zoom * (selected ? 0.96 : 0.84), 0.54, 0.985))
+      const raw = figure.pose(slot.model, yaw, pitch, selected ? magnify(0.91, 0.99) : magnify(0.82, 0.95))
       raw.x = mix(main.x + start.x, raw.x, travel)
       raw.y = mix(main.y - start.y, raw.y, travel) - Math.sin(travel * Math.PI) * Math.min(h * 0.13, 25)
       raw.scale *= scale
