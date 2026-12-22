@@ -39,10 +39,9 @@ def serveware(dish, depth=0, glaze="315448", radius=14.):
     colors[:outer] = rgb(glaze)
     colors[:4] = rgb("d3bc9b")
     colors[4:8] = rgb("b79670")
-    colors[outer] = rgb("785034")
-    colors[lip - 1] = rgb("915832")
-    colors[lip] = rgb("ce9852")
-    colors[lip + 1] = rgb("efd3a1")
+    # The lip is the same cream glaze as the well. No painted rim line.
+    colors[outer] = rgb("eee4cf")
+    colors[lip - 1:lip + 2] = rgb("f6efdf")
     colors *= (1. + .017 * noise(p, 1.47, 15)[..., None])
     material = dish.glaze("Speckled stoneware", .93, paint.stoneware(), .73, ao=.58)
     dish.add("vessel", material, p * scale, colors, (u * 5, v))
