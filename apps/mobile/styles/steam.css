@@ -1,0 +1,49 @@
+/* Steam rises off a hot dish a few times after it arrives, then stops. */
+@layer steam {
+  .steam {
+    position: absolute;
+    inset: 4% 26% 46%;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease);
+  }
+  .viewer:not([data-state="ASSEMBLED"]) .steam {
+    opacity: 0;
+  }
+  .steam i {
+    position: absolute;
+    inset: 0;
+    background: url(@steam@) center / 100% 100% no-repeat;
+    opacity: 0;
+    transform-origin: 50% 100%;
+    animation: steam 4.6s cubic-bezier(0.3, 0.2, 0.5, 1) 0.5s 3 both;
+  }
+  .steam i:nth-child(2) {
+    inset-inline: -22% 38%;
+    animation-delay: 1.9s;
+    animation-duration: 5.4s;
+  }
+  .steam i:nth-child(3) {
+    inset-inline: 40% -20%;
+    animation-delay: 3.1s;
+    animation-duration: 5s;
+    --flip: -1;
+  }
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(34%) scale(calc(0.7 * var(--flip, 1)), 0.6);
+    }
+    35% {
+      opacity: 0.62;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-16%) scale(calc(1.15 * var(--flip, 1)), 1.15);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steam {
+      display: none;
+    }
+  }
+}

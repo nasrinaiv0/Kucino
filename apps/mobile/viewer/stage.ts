@@ -31,6 +31,11 @@ function separate(figure: Figure, names: string[]): Part[] {
   })
 }
 
+const CALM = 380
+function saving() {
+  const nav: Navigator & { connection?: { saveData: boolean } } = navigator
+  return !!nav.connection?.saveData
+}
 export class Stage {
   readonly timeline = new Transition()
   readonly orbit: Orbit
@@ -59,6 +64,10 @@ export class Stage {
   #settle = 0
   #failed = new Set<number>()
   #debug: boolean
+  #framing = false
+  #calm = 0
+  #warmed = new Map<string, Promise<ArrayBuffer | null>>()
+  #leaving = new AbortController()
   #dishBounds: Rect = { x: 0, y: 0, w: 0, h: 0 }
 
   static async open(
@@ -69,7 +78,7 @@ export class Stage {
     signal: AbortSignal,
   ) {
     const data = await modelBytes(scene.finished, signal)
-    const asset = await loadModel(data, scene.quality === 'full', signal)
+    const asset = await loadModel(data, true, signal)
     let studio: Studio | undefined
     try {
       studio = new Studio(canvas, scene.quality === 'lite')
@@ -194,8 +203,20 @@ export class Stage {
     void next()
     void next()
   }
+  // Fetched while the dish rests, so the bowl never stands empty after a tap.
+  #warm() {
+    if (this.#warmed.size || this.timeline.open || saving()) return
+    for (const { index } of layout(this.#grid, 0).slots) {
+      const ref = this.#scene.ingredients[index]?.raw
+      if (ref)
+        this.#warmed.set(
+          ref.sha256,
+          modelBytes(ref, this.#leaving.signal).catch(() => null),
+        )
+    }
+  }
   async #fetch(ref: ModelRef, signal: AbortSignal) {
-    const bytes = await modelBytes(ref, signal)
+    const bytes = (await this.#warmed.get(ref.sha256)) ?? (await modelBytes(ref, signal))
     return loadModel(bytes, false, signal)
   }
   pause(paused: boolean) {
@@ -205,6 +226,8 @@ export class Stage {
     if (paused) {
       cancelAnimationFrame(this.#raf)
       this.#raf = 0
+      this.#framing = false
+      clearTimeout(this.#calm)
       this.orbit.cancel()
       if (this.timeline.open && this.#items.length < layout(this.#grid, this.#page).slots.length)
         this.#clear()
@@ -214,10 +237,17 @@ export class Stage {
     }
   }
   redraw() {
-    if (!this.#paused && !this.#disposed && !this.#raf) this.#raf = requestAnimationFrame(this.#frame)
+    if (this.#paused || this.#disposed || this.#framing) return
+    // A new frame always replaces one that was only refining the still picture.
+    cancelAnimationFrame(this.#raf)
+    clearTimeout(this.#calm)
+    this.#framing = true
+    this.#raf = requestAnimationFrame(this.#frame)
   }
   #frame = (at: number) => {
     this.#raf = 0
+    this.#framing = false
+    this.#mark(false)
     const ms = this.#last ? at - this.#last : 0
     this.#last = at
     if (this.#events.reduced()) this.timeline.target(this.timeline.open, true)
@@ -250,9 +280,43 @@ export class Stage {
       return
     }
     if (this.timeline.moving || inertia) this.redraw()
-    else if (!this.orbit.dragging) this.#last = 0
+    else if (!this.orbit.dragging) {
+      this.#last = 0
+      if (!moving && !tracking) this.#beginDevelop()
+    }
   }
 
+  // The still dish sharpens over the next few frames, then drawing stops.
+  #beginDevelop() {
+    if (!this.#view.canDevelop) {
+      this.#mark(true)
+      return
+    }
+    // A finger may be about to tap again, so leave it a moment before working.
+    this.#calm = window.setTimeout(() => {
+      if (this.#paused || this.#disposed || this.#framing) return
+      this.#view.startDevelop()
+      this.#raf = requestAnimationFrame(this.#develop)
+    }, CALM)
+  }
+  #develop = () => {
+    this.#raf = 0
+    if (this.#paused || this.#disposed) return
+    try {
+      const done = this.#view.developStep()
+      this.#frames++
+      if (done) this.#mark(true)
+      else this.#raf = requestAnimationFrame(this.#develop)
+    } catch {
+      this.#events.error()
+    }
+  }
+
+  #mark(still: boolean) {
+    const host = this.#surface.parentElement
+    if (host) host.dataset.still = String(still)
+    if (still) this.#warm()
+  }
   #draw(active: boolean) {
     const { w, h } = this.#grid
     const { slots, plate, rails } = layout(this.#grid, this.#page)
@@ -282,7 +346,9 @@ export class Stage {
     const bounds = this.#dish.apply(pose, w, h)
     const cooked = inspect(bounds, w, h)
     this.#dishBounds = cooked
-    view.light(pose, bounds, p < 0.32 && !active)
+    const apart = p === 1
+    view.light(pose, bounds, (p < 0.32 || apart) && !active, apart)
+    view.table(pose, !apart)
     view.contact(0, cooked, pitch, 1 - 0.43 * shrink, true)
 
     // Move authored nodes about their own centers. No accumulated transforms,
@@ -327,6 +393,8 @@ export class Stage {
       raw.x = mix(main.x + start.x, raw.x, travel)
       raw.y = mix(main.y - start.y, raw.y, travel) - Math.sin(travel * Math.PI) * Math.min(h * 0.13, 25)
       raw.scale *= scale
+      // Each piece tumbles once in flight and lands square, so the labelled view is exact.
+      raw.yaw += (1 - travel) * (index % 2 ? 210 : -210)
       figure.pivot.visible = true
       const box = figure.apply(raw, w, h)
       const projectedBox = inspect(box, w, h)
@@ -382,7 +450,9 @@ export class Stage {
   dispose() {
     if (this.#disposed) return
     this.#disposed = true
+    this.#leaving.abort()
     clearTimeout(this.#settle)
+    clearTimeout(this.#calm)
     cancelAnimationFrame(this.#raf)
     this.#surface.removeEventListener('webglcontextlost', this.#lost)
     this.orbit.dispose()

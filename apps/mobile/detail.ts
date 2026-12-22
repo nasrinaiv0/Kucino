@@ -216,6 +216,7 @@ export class Detail {
           )
       },
     })
+    this.#viewer.root.dataset.subject = card.id
     this.#scroll.tabIndex = 0
     this.#scroll.setAttribute('aria-labelledby', 'title')
     this.#status.setAttribute('role', 'status')

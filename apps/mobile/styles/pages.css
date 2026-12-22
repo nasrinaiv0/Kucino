@@ -1,0 +1,425 @@
+/* Home and Explore, and the tab bar they share with Chefs. */
+@layer pages {
+  .page {
+    height: 100%;
+    position: relative;
+    background: var(--paper);
+    --edge: clamp(16px, 4.5vw, 56px);
+    --tabs: calc(84px + var(--bottom));
+  }
+  .page-scroll {
+    height: 100%;
+    overflow: hidden auto;
+    padding: 0 0 calc(var(--tabs) + 12px);
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .page-scroll > * {
+    margin-inline: var(--edge);
+  }
+  .page-head {
+    padding-top: 28px;
+    margin-bottom: 18px;
+  }
+  .page-head h1 {
+    font-size: clamp(2.3rem, 6vw, 3.6rem);
+  }
+  .page-head .lede {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+  }
+  .wordmark {
+    font: 600 1.35rem / 1 var(--serif);
+    font-variation-settings: "SOFT" 100;
+    letter-spacing: -0.03em;
+    color: var(--brand);
+  }
+  .bar .circle {
+    background: none;
+    margin-inline-end: -10px;
+  }
+
+  /* The tab bar floats clear of the page, which fades out beneath it. */
+  .tabs {
+    position: absolute;
+    inset: auto 0 calc(12px + var(--bottom));
+    margin-inline: auto;
+    width: min(340px, calc(100% - 32px));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 5px;
+    border-radius: 26px;
+    background: color-mix(in srgb, var(--lift) 86%, transparent);
+    backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: 0 10px 34px #3b261d24;
+    view-transition-name: tabs;
+  }
+  .tab-link {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1px;
+    min-height: 52px;
+    border-radius: 21px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: transform 0.4s var(--snap);
+    position: relative;
+  }
+  .tab-link:active {
+    transform: scale(0.95);
+  }
+  .tab-link > * {
+    position: relative;
+  }
+  .tab-link[aria-current] {
+    color: var(--ink);
+  }
+  .tab-link[aria-current]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--chosen);
+    view-transition-name: tab-here;
+  }
+
+  /* Dishes on a turning counter. Depth follows the finger, on the compositor. */
+  .page-scroll > .counter {
+    margin-inline: 0;
+  }
+  .deck {
+    /* Whatever height the name, button and tab bar leave, at four to five. */
+    --card: max(170px, min(74vw, (100svh - 356px) * 0.8, 430px));
+    list-style: none;
+    display: flex;
+    gap: 14px;
+    /* Room for the shadow, taken back by the text that follows. */
+    padding: 14px calc((100% - var(--card)) / 2) 64px;
+    margin-bottom: -40px;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    perspective: 900px;
+    overscroll-behavior-x: contain;
+  }
+  .deck li {
+    flex: 0 0 var(--card);
+    scroll-snap-align: center;
+    transform-style: preserve-3d;
+  }
+  .face {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--soft);
+    box-shadow: 0 18px 38px #3b261d2e;
+  }
+  .face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  img.model {
+    object-fit: contain;
+  }
+  @supports (animation-timeline: view(inline)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .face {
+        animation: turn linear both;
+        animation-timeline: view(inline);
+      }
+      .face img {
+        animation: drift linear both;
+        animation-timeline: view(inline);
+      }
+    }
+  }
+  @keyframes turn {
+    0% {
+      transform: translateX(-26%) rotateY(-52deg) scale(0.84);
+    }
+    50% {
+      transform: none;
+    }
+    100% {
+      transform: translateX(26%) rotateY(52deg) scale(0.84);
+    }
+  }
+  /* The photograph moves a little less than its frame, as if set behind it. */
+  @keyframes drift {
+    0% {
+      transform: scale(1.16) translateX(-6%);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+    100% {
+      transform: scale(1.16) translateX(6%);
+    }
+  }
+  .counter-text {
+    position: relative;
+    margin-inline: var(--edge);
+    display: grid;
+    gap: 16px;
+  }
+  .facing {
+    text-align: center;
+  }
+  .facing h1 {
+    font-size: clamp(2.2rem, 9vw, 3.8rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .place {
+    margin-top: 4px;
+    color: var(--sub);
+    font-weight: 700;
+  }
+  .fresh > * {
+    animation: arrive 0.42s var(--ease) both;
+  }
+  .fresh .place {
+    animation-delay: 0.05s;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  .counter-text .primary {
+    justify-self: center;
+    min-width: min(100%, 260px);
+  }
+  .mine {
+    margin-top: 26px;
+    display: grid;
+    gap: 8px;
+  }
+  .row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 14px;
+    text-align: start;
+    padding: 8px 14px 8px 8px;
+    border-radius: 22px;
+    background: var(--soft);
+  }
+  .row-photo {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .row-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .row-text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+  }
+  .row svg {
+    color: var(--muted);
+  }
+  .section-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Explore */
+  .explore .page-scroll > * + * {
+    margin-top: 12px;
+  }
+  .explore .search {
+    display: flex;
+    flex-wrap: nowrap;
+    position: sticky;
+    top: 8px;
+    z-index: 2;
+  }
+  .explore .search input {
+    width: 100%;
+    min-height: 50px;
+    border: 0;
+    border-radius: 25px;
+    padding-inline: 2.7rem 1rem;
+    background: var(--lift);
+    color: var(--ink);
+    box-shadow: var(--shade);
+    appearance: none;
+  }
+  .explore .search .circle {
+    width: 50px;
+    height: 50px;
+    flex: none;
+    background: var(--lift);
+    box-shadow: var(--shade);
+  }
+  .explore .search .highlight {
+    background: var(--chosen);
+  }
+  .explore .segments {
+    display: flex;
+    max-width: 440px;
+  }
+  .filter h2 {
+    font-size: 1.15rem;
+  }
+  .plain {
+    font-size: 0.88rem;
+    color: var(--sub);
+  }
+  .collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.6rem, 21vw)), 1fr));
+    gap: 20px 12px;
+  }
+  .collection > p {
+    grid-column: 1 / -1;
+    padding-block: 40px;
+    text-align: center;
+  }
+  .catalog-item {
+    display: block;
+    border-radius: 24px;
+    text-align: start;
+    align-self: start;
+  }
+  .catalog-item strong,
+  .catalog-item small {
+    display: block;
+    padding-inline: 4px;
+  }
+  .catalog-item strong {
+    font: 550 1.12rem / 1.2 var(--serif);
+    font-variation-settings: "SOFT" 100;
+    margin-top: 9px;
+  }
+  .tile-photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--soft);
+    color: var(--muted);
+  }
+  .tile-photo img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+  @media (hover: hover) {
+    .catalog-item:hover img,
+    .chef-tile:hover img {
+      transform: scale(1.04);
+    }
+    .tab-link:hover {
+      color: var(--ink);
+    }
+  }
+
+  /* Tablets on their side and desktops: photographs lead, words sit beside them. */
+  @media (min-width: 640px) and (orientation: landscape) {
+    .counter {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+      align-items: center;
+    }
+    .deck {
+      --card: max(150px, min(34vw, (100svh - 170px) * 0.8, 520px));
+      mask-image: linear-gradient(90deg, #000 84%, transparent);
+    }
+    .counter-text {
+      margin-inline-start: 0;
+    }
+    .facing {
+      text-align: start;
+    }
+    .counter-text .primary {
+      justify-self: start;
+    }
+  }
+  @media (min-width: 700px) {
+    .mine {
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+  }
+
+  /* Changing screens. The shared picture travels; everything else crossfades. */
+  ::view-transition-group(subject) {
+    animation-duration: 0.46s;
+    animation-timing-function: var(--spring);
+  }
+  ::view-transition-old(subject),
+  ::view-transition-new(subject) {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    overflow: clip;
+  }
+  ::view-transition-group(tab-here) {
+    animation-duration: 0.4s;
+    animation-timing-function: var(--spring);
+    z-index: 2;
+  }
+  ::view-transition-group(tabs) {
+    z-index: 1;
+    /* The snapshot would otherwise carry the blur as a hard rectangle. */
+    backdrop-filter: none;
+  }
+  /* A frosted bar cannot fade as a snapshot, so on its own it simply goes. */
+  ::view-transition-old(tabs):only-child,
+  ::view-transition-old(tab-here):only-child {
+    display: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.24s;
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .tabs {
+      background: var(--lift);
+      backdrop-filter: none;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .tabs,
+    .row,
+    .explore .search input {
+      outline: 1px solid var(--ink);
+    }
+  }
+}

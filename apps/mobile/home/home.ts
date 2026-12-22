@@ -1,0 +1,118 @@
+import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from 'lucide'
+import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { chefs } from '../chefs/chefs.ts'
+import { chefTile } from '../chefs/tile.ts'
+import type { Kitchen } from '../data.ts'
+import type { Page } from '../shell/page.ts'
+import { tabBar } from '../shell/tabs.ts'
+import { action, button, el, icon, local, picture, t } from '../ui.ts'
+import { deck, dishPhoto } from './deck.ts'
+
+const CHEFS_SHOWN = 8
+type Actions = {
+  open: (card: RecipeCard) => void
+  settings: () => void
+  origin: (country: string) => string
+  /** The dish last looked at, so coming back finds it in front. */
+  last: RecipeCard | null
+}
+function row(card: RecipeCard, note: string, open: () => void) {
+  const photo = dishPhoto(card)
+  return button(
+    'row',
+    null,
+    open,
+    el('span', 'row-photo', photo && picture(photo.thumb)),
+    el('span', 'row-text', el('small', '', note), el('strong', '', local(card.title))),
+    icon(ChevronRight, 18),
+  )
+}
+export function homePage(kitchen: Kitchen, actions: Actions): Page {
+  const { cards } = kitchen
+  // A dish on either side shows at once that the counter turns.
+  const last = cards.findIndex((c) => c.id === actions.last?.id)
+  const start = last >= 0 ? last : Math.min(1, cards.length - 1)
+  const name = el('h1', '')
+  const place = el('p', 'place')
+  const facing = el('div', 'facing', name, place)
+  facing.setAttribute('aria-live', 'polite')
+  let shown = cards[start]
+  const face = (index: number) => {
+    shown = cards[index]
+    if (!shown) return
+    name.textContent = local(shown.title)
+    place.textContent = actions.origin(shown.country)
+    facing.classList.remove('fresh')
+    void facing.offsetWidth // Restarts the short fade for the new name.
+    facing.classList.add('fresh')
+  }
+  const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open)
+  face(start)
+  const mine = el('section', 'mine')
+  const refresh = () => {
+    const busy = kitchen.active.flatMap((session) => {
+      const { id, version } = session.snapshot.recipe
+      return cards.filter((c) => c.id === id && c.version === version)
+    })
+    const kept = cards.filter((c) => kitchen.bookmarked(c.id, c.version) && !busy.includes(c))
+    mine.replaceChildren(
+      ...[...new Set(busy)].map((c) =>
+        row(c, t('Still cooking', 'Niluluto pa', 'In preparazione'), () => actions.open(c)),
+      ),
+      ...kept.map((c) => row(c, t('Saved', 'Naka-save', 'Salvata'), () => actions.open(c))),
+    )
+    mine.hidden = !mine.childElementCount
+  }
+  refresh()
+  const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
+  more.href = '#/chefs'
+  const settings = t('App options', 'Mga opsiyon', 'Opzioni app')
+  const root = el(
+    'main',
+    'page home',
+    el(
+      'div',
+      'page-scroll',
+      el(
+        'header',
+        'bar',
+        el('span', 'wordmark', 'Kucino'),
+        button('circle', settings, actions.settings, icon(Ellipsis)),
+      ),
+      el(
+        'section',
+        'counter',
+        dishes.root,
+        el(
+          'div',
+          'counter-text',
+          facing,
+          action(
+            t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'),
+            CookingPot,
+            () => shown && actions.open(shown),
+          ),
+        ),
+      ),
+      mine,
+      chefs.length > 0 &&
+        el(
+          'section',
+          'chef-row',
+          el(
+            'div',
+            'section-top',
+            el('h2', '', t('Chefs of the world', 'Mga chef ng mundo', 'Chef dal mondo')),
+            more,
+          ),
+          el(
+            'ul',
+            'chef-strip',
+            ...chefs.slice(0, CHEFS_SHOWN).map((chef) => el('li', '', chefTile(chef, actions.origin))),
+          ),
+        ),
+    ),
+    tabBar('home'),
+  )
+  return { root, title: 'Kucino', attached: dishes.settle, refresh, dispose: dishes.dispose }
+}

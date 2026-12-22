@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { Recipe } from '../../../packages/contracts/recipe.ts'
 import type { FileRef, ModelRef, Scene } from '../../../packages/contracts/scene.ts'
 import { clearModel } from './figure.ts'
+import { dress } from './surface.ts'
 
 function validate(ref: FileRef, limit: number) {
   if (
@@ -98,6 +99,7 @@ export async function loadModel(buffer: ArrayBuffer, shadow: boolean, signal?: A
     clearModel(scene)
     signal.throwIfAborted()
   }
+  dress(scene)
   scene.traverse((node) => {
     if (!(node instanceof Mesh)) return
     node.castShadow = shadow && !node.material.transparent

@@ -15,7 +15,7 @@ async function historyFor(page: Page) {
   return response.json()
 }
 
-async function open(page: Page, path = '/') {
+async function open(page: Page, path = '/#/recipe/adobo') {
   await page.goto(path)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(page.locator('.viewer')).toHaveAttribute('data-state', 'ASSEMBLED')
@@ -166,8 +166,8 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
   expect(saved[0].actualPortions).toBe('1.5')
   await dialog.getByRole('button', { name: 'Done' }).click()
   await page.getByRole('button', { name: 'Recipe collection' }).click()
-  await dialog.getByRole('button', { name: 'History' }).click()
-  const meal = dialog.getByRole('button', { name: /Chicken Adobo.*1½ batches.*wikibooks\.4630209\.1/ })
+  await page.getByRole('button', { name: 'History' }).click()
+  const meal = page.getByRole('button', { name: /Chicken Adobo.*1½ batches.*wikibooks\.4630209\.1/ })
   await expect(meal).toContainText(/\d+:\d+/)
   await meal.click()
   await expect(page.locator('[data-line=garlic]')).toContainText('6 cloves')
@@ -176,7 +176,7 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
 
 test('opening after idle loads every model on the first animated page', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await open(page, '/?probe=1')
+  await open(page, '/?probe=1#/recipe/adobo')
   const viewer = page.locator('.viewer')
   await expect(viewer).toHaveAttribute('data-probe', /"frames":/)
   await viewer.locator('.explode').click()

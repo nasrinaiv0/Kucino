@@ -1,0 +1,223 @@
+[
+ {
+  "id": "adria",
+  "name": "Ferran Adrià",
+  "country": "ES",
+  "city": "Roses",
+  "summary": {
+   "en": "Led elBulli until it closed as a restaurant in 2011. Its experiments changed what a tasting menu could be.",
+   "fil": "Pinamunuan ang elBulli hanggang magsara ito noong 2011. Binago ng mga eksperimento nito ang tasting menu.",
+   "it": "Ha guidato elBulli fino alla chiusura del ristorante nel 2011. I suoi esperimenti hanno cambiato il menu degustazione."
+  },
+  "source": "https://en.wikipedia.org/wiki/Ferran_Adri%C3%A0",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "anand",
+  "name": "Gaggan Anand",
+  "country": "TH",
+  "city": "Bangkok",
+  "summary": {
+   "en": "Opened Gaggan in Bangkok in 2010. It topped Asia’s 50 Best Restaurants every year from 2015 to 2018, and again in 2025.",
+   "fil": "Binuksan ang Gaggan sa Bangkok noong 2010. Nanguna ito sa Asia’s 50 Best Restaurants mula 2015 hanggang 2018, at muli noong 2025.",
+   "it": "Ha aperto Gaggan a Bangkok nel 2010. È stato primo in Asia’s 50 Best Restaurants dal 2015 al 2018 e di nuovo nel 2025."
+  },
+  "source": "https://en.wikipedia.org/wiki/Gaggan_Anand",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "andres",
+  "name": "José Andrés",
+  "country": "US",
+  "city": "Washington",
+  "summary": {
+   "en": "Helped make Spanish small plates popular in the United States. In 2010 he founded World Central Kitchen, which cooks for people after disasters.",
+   "fil": "Nakatulong na pasikatin ang tapas sa Estados Unidos. Itinatag niya noong 2010 ang World Central Kitchen, na nagluluto para sa mga nasalanta.",
+   "it": "Ha contribuito a diffondere le tapas negli Stati Uniti. Nel 2010 ha fondato World Central Kitchen, che cucina per chi è colpito da disastri."
+  },
+  "source": "https://en.wikipedia.org/wiki/Jos%C3%A9_Andr%C3%A9s",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "arzak",
+  "name": "Elena Arzak",
+  "country": "ES",
+  "city": "San Sebastián",
+  "summary": {
+   "en": "Leads Arzak, her family’s Basque restaurant, where she cooked beside her father, Juan Mari. Named World’s Best Female Chef in 2012.",
+   "fil": "Namumuno sa Arzak, ang restawrang Basque ng kaniyang pamilya. Hinirang na World’s Best Female Chef noong 2012.",
+   "it": "Guida Arzak, il ristorante basco di famiglia, dove ha cucinato con il padre Juan Mari. World’s Best Female Chef nel 2012."
+  },
+  "source": "https://en.wikipedia.org/wiki/Elena_Arzak",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "atala",
+  "name": "Alex Atala",
+  "country": "BR",
+  "city": "São Paulo",
+  "summary": {
+   "en": "Opened D.O.M. in 1999 and brought ingredients from the Amazon to fine dining.",
+   "fil": "Binuksan ang D.O.M. noong 1999 at dinala ang mga sangkap ng Amazon sa fine dining.",
+   "it": "Ha aperto D.O.M. nel 1999 e ha portato gli ingredienti dell’Amazzonia nell’alta cucina."
+  },
+  "source": "https://en.wikipedia.org/wiki/Alex_Atala",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "bottura",
+  "name": "Massimo Bottura",
+  "country": "IT",
+  "city": "Modena",
+  "summary": {
+   "en": "Retells Italian classics at Osteria Francescana, his restaurant in Modena. It was named the world’s best restaurant in 2016 and 2018.",
+   "fil": "May-ari ng Osteria Francescana sa Modena. Hinirang itong pinakamahusay na restawran sa mundo noong 2016 at 2018.",
+   "it": "Reinterpreta i classici italiani all’Osteria Francescana, il suo ristorante di Modena. Miglior ristorante del mondo nel 2016 e nel 2018."
+  },
+  "source": "https://en.wikipedia.org/wiki/Massimo_Bottura",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "child",
+  "name": "Julia Child",
+  "country": "US",
+  "city": "Cambridge",
+  "summary": {
+   "en": "Co-wrote Mastering the Art of French Cooking in 1961, then taught French home cooking on television in The French Chef.",
+   "fil": "Kapwa-may-akda ng Mastering the Art of French Cooking noong 1961, at nagturo ng lutuing Pranses sa telebisyon.",
+   "it": "Coautrice di Mastering the Art of French Cooking nel 1961, ha poi insegnato la cucina francese in televisione con The French Chef."
+  },
+  "source": "https://en.wikipedia.org/wiki/Julia_Child",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "crenn",
+  "name": "Dominique Crenn",
+  "country": "US",
+  "city": "San Francisco",
+  "summary": {
+   "en": "Born in France, she opened Atelier Crenn in 2011. In 2018 she became the first woman in the United States to earn three Michelin stars.",
+   "fil": "Isinilang sa France at nagbukas ng Atelier Crenn noong 2011. Noong 2018, siya ang unang babae sa Estados Unidos na may tatlong Michelin star.",
+   "it": "Nata in Francia, ha aperto Atelier Crenn nel 2011. Nel 2018 è stata la prima donna negli Stati Uniti a ottenere tre stelle Michelin."
+  },
+  "source": "https://en.wikipedia.org/wiki/Dominique_Crenn",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "ducasse",
+  "name": "Alain Ducasse",
+  "country": "FR",
+  "city": "Paris",
+  "summary": {
+   "en": "Known for cooking built around vegetables, fish and the Mediterranean. He has run three-star restaurants in Monaco, Paris and London.",
+   "fil": "Kilala sa lutuing nakasentro sa gulay, isda at Mediterranean. Nagpatakbo ng mga three-star na restawran sa Monaco, Paris at London.",
+   "it": "Noto per una cucina di verdure, pesce e Mediterraneo. Ha diretto ristoranti a tre stelle a Monaco, Parigi e Londra."
+  },
+  "source": "https://en.wikipedia.org/wiki/Alain_Ducasse",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "fores",
+  "name": "Margarita Forés",
+  "country": "PH",
+  "city": "Manila",
+  "summary": {
+   "en": "Opened the first Cibo in 1997 and championed Philippine farmers and produce. Named Asia’s Best Female Chef in 2016. She died in 2025.",
+   "fil": "Binuksan ang unang Cibo noong 1997 at itinaguyod ang mga magsasaka at ani ng Pilipinas. Asia’s Best Female Chef noong 2016. Pumanaw siya noong 2025.",
+   "it": "Ha aperto il primo Cibo nel 1997 e ha sostenuto agricoltori e prodotti filippini. Asia’s Best Female Chef nel 2016. È morta nel 2025."
+  },
+  "source": "https://en.wikipedia.org/wiki/Margarita_For%C3%A9s",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "martinez",
+  "name": "Virgilio Martínez",
+  "country": "PE",
+  "city": "Lima",
+  "summary": {
+   "en": "Opened Central in 2008, with menus that climb through Peru by altitude. It was named the world’s best restaurant in 2023.",
+   "fil": "Binuksan ang Central noong 2008, na may menung sumusunod sa taas ng lupain ng Peru. Pinakamahusay na restawran sa mundo noong 2023.",
+   "it": "Ha aperto Central nel 2008, con menu che attraversano il Perù per altitudine. Miglior ristorante del mondo nel 2023."
+  },
+  "source": "https://en.wikipedia.org/wiki/Virgilio_Mart%C3%ADnez_V%C3%A9liz",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "matsuhisa",
+  "name": "Nobu Matsuhisa",
+  "country": "US",
+  "city": "Los Angeles",
+  "summary": {
+   "en": "Mixed Japanese cooking with what he learned in Peru. He opened Matsuhisa in Beverly Hills in 1987 and the first Nobu in New York in 1994.",
+   "fil": "Pinagsama ang lutuing Hapones at ang natutuhan niya sa Peru. Binuksan ang Matsuhisa noong 1987 at ang unang Nobu sa New York noong 1994.",
+   "it": "Ha unito la cucina giapponese a ciò che ha imparato in Perù. Ha aperto Matsuhisa nel 1987 e il primo Nobu a New York nel 1994."
+  },
+  "source": "https://en.wikipedia.org/wiki/Nobu_Matsuhisa",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "oliver",
+  "name": "Jamie Oliver",
+  "country": "GB",
+  "city": "London",
+  "summary": {
+   "en": "Became known for relaxed home cooking with The Naked Chef in 1999. He has campaigned for better school meals since 2005.",
+   "fil": "Nakilala sa simpleng lutong-bahay sa The Naked Chef noong 1999. Mula 2005, isinusulong niya ang mas mabuting pagkain sa paaralan.",
+   "it": "Noto per la cucina di casa informale di The Naked Chef, del 1999. Dal 2005 si batte per mense scolastiche migliori."
+  },
+  "source": "https://en.wikipedia.org/wiki/Jamie_Oliver",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "ottolenghi",
+  "name": "Yotam Ottolenghi",
+  "country": "GB",
+  "city": "London",
+  "summary": {
+   "en": "Born in Jerusalem, he opened his first London deli in 2002. His books put vegetables, herbs and spices at the centre of the plate.",
+   "fil": "Isinilang sa Jerusalem at nagbukas ng unang deli sa London noong 2002. Gulay, damo at pampalasa ang bida sa kaniyang mga aklat.",
+   "it": "Nato a Gerusalemme, ha aperto la prima gastronomia a Londra nel 2002. I suoi libri mettono al centro verdure, erbe e spezie."
+  },
+  "source": "https://en.wikipedia.org/wiki/Yotam_Ottolenghi",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "puck",
+  "name": "Wolfgang Puck",
+  "country": "US",
+  "city": "Los Angeles",
+  "summary": {
+   "en": "Born in Austria, he opened Spago in West Hollywood in 1982 and helped shape Californian cooking.",
+   "fil": "Isinilang sa Austria at nagbukas ng Spago sa West Hollywood noong 1982. Nakatulong siyang hubugin ang lutuing California.",
+   "it": "Nato in Austria, ha aperto Spago a West Hollywood nel 1982 e ha contribuito a definire la cucina californiana."
+  },
+  "source": "https://en.wikipedia.org/wiki/Wolfgang_Puck",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "ramsay",
+  "name": "Gordon Ramsay",
+  "country": "GB",
+  "city": "London",
+  "summary": {
+   "en": "Opened Restaurant Gordon Ramsay in 1998. It holds three Michelin stars. Many know him from Hell’s Kitchen and MasterChef.",
+   "fil": "Binuksan ang Restaurant Gordon Ramsay noong 1998. May tatlong Michelin star ito. Kilala rin siya sa Hell’s Kitchen at MasterChef.",
+   "it": "Ha aperto Restaurant Gordon Ramsay nel 1998, che ha tre stelle Michelin. Molti lo conoscono per Hell’s Kitchen e MasterChef."
+  },
+  "source": "https://en.wikipedia.org/wiki/Gordon_Ramsay",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "smyth",
+  "name": "Clare Smyth",
+  "country": "GB",
+  "city": "London",
+  "summary": {
+   "en": "Born in Northern Ireland, she opened Core in 2017. It received its third Michelin star in 2021.",
+   "fil": "Isinilang sa Northern Ireland at nagbukas ng Core noong 2017. Nakuha nito ang ikatlong Michelin star noong 2021.",
+   "it": "Nata in Irlanda del Nord, ha aperto Core nel 2017. Ha ricevuto la terza stella Michelin nel 2021."
+  },
+  "source": "https://en.wikipedia.org/wiki/Clare_Smyth",
+  "focus": "50% 25%"
+ }
+]

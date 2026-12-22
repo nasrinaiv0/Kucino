@@ -34,6 +34,8 @@ const place = (node: HTMLElement, box: Rect) => {
   node.style.left = `${box.x}px`
   node.style.top = `${box.y}px`
 }
+/** Dishes served hot enough to steam. A visual cue, never a sign that food is safe. */
+const HOT = new Set(['adobo', 'aglio', 'kare', 'pancit', 'sinigang', 'tinola'])
 function quality(): Tier {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData: boolean } }
   const forced = new URLSearchParams(location.search).get('quality')
@@ -157,6 +159,7 @@ export class Viewer {
     this.#canvas.setAttribute('role', 'button')
     this.#canvas.setAttribute('aria-label', `${local(data.recipe.title)}. ${explore()}`)
     this.#canvas.tabIndex = -1
+    if (HOT.has(data.recipe.id)) this.root.append(el('div', 'steam', el('i'), el('i'), el('i')))
     root.append(description)
     this.#observer = new ResizeObserver(() => this.#arrange())
     this.#observer.observe(root)

@@ -2,6 +2,7 @@
 
 python3 -I tools/photos/fetch.py candidates OUTPUT_DIR   # search and make contact sheets
 python3 -I tools/photos/fetch.py publish                 # fill empty dishes from picks.json
+python3 -I tools/photos/fetch.py chefs                   # fill missing portraits from chefs.json
 
 A person chooses the photos: look at the sheets, then list the chosen Commons
 titles per recipe in tools/photos/picks.json. Downloads are untrusted, so only
@@ -25,6 +26,8 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "content" / "photos"
 PICKS = ROOT / "tools" / "photos" / "picks.json"
+CHEFS = ROOT / "content" / "chefs"
+CHEF_PICKS = ROOT / "tools" / "photos" / "chefs.json"
 HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
 AGENT = "recipe-app-photo-fetch/1.0"
 MAX_BYTES = 25 * 1024 * 1024
@@ -248,7 +251,7 @@ def candidates(directory):
         print(recipe, len(listing), flush=True)
 
 
-def save(image, edge, quality, stem):
+def save(image, edge, quality, stem, folder=OUTPUT):
     copy = image.copy()
     copy.thumbnail((edge, edge))
     for step in (quality, quality - 10, quality - 20):
@@ -257,14 +260,15 @@ def save(image, edge, quality, stem):
         if buffer.tell() <= 600 * 1024:
             break
     data = buffer.getvalue()
-    (OUTPUT / f"{stem}.webp").write_bytes(data)
+    (folder / f"{stem}.webp").write_bytes(data)
     return f"{stem}.webp", hashlib.sha256(data).hexdigest(), copy.size
 
 
-def publish():
-    picks = json.loads(PICKS.read_text())
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    listing = OUTPUT / "manifest.json"
+def publish(source=PICKS, output=None):
+    output = output or OUTPUT
+    picks = json.loads(source.read_text())
+    output.mkdir(parents=True, exist_ok=True)
+    listing = output / "manifest.json"
     manifest = json.loads(listing.read_text()) if listing.exists() else {}
     for recipe, titles in picks.items():
         if not re.fullmatch(r"[a-z]+", recipe):
@@ -279,8 +283,8 @@ def publish():
             if not facts:
                 raise ValueError(f"{title} is missing or not openly licensed")
             image = decode(download(facts.pop("image")))
-            file, sha256, (width, height) = save(image, 1600, 80, f"{recipe}-{number}")
-            thumb, thumb_sha256, _ = save(image, 420, 76, f"{recipe}-{number}-t")
+            file, sha256, (width, height) = save(image, 1600, 80, f"{recipe}-{number}", output)
+            thumb, thumb_sha256, _ = save(image, 420, 76, f"{recipe}-{number}-t", output)
             entries.append(
                 dict(file=file, sha256=sha256, thumb=thumb, thumbSha256=thumb_sha256,
                      width=width, height=height, **facts)
@@ -295,6 +299,8 @@ def main(arguments):
         candidates(Path(arguments[1]))
     elif arguments == ["publish"]:
         publish()
+    elif arguments == ["chefs"]:
+        publish(CHEF_PICKS, CHEFS)
     else:
         sys.exit(__doc__)
 

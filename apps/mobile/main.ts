@@ -1,25 +1,20 @@
-import {
-  BookOpen,
-  Check,
-  History,
-  Languages,
-  RefreshCw,
-  Search,
-  Settings2,
-  SlidersHorizontal,
-  Trash2,
-} from 'lucide'
+import { BookOpen, History, Languages, RefreshCw, Settings2, Trash2 } from 'lucide'
 import type { Locale, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
+import { chefById } from './chefs/chefs.ts'
+import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin, quantityLabel } from './detail.ts'
+import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
+import { homePage } from './home/home.ts'
+import { morph } from './shell/morph.ts'
+import type { Page } from './shell/page.ts'
 import {
   action,
   announce,
   applyTheme,
   button,
-  checking,
   dismissSheet,
   el,
   icon,
@@ -27,7 +22,6 @@ import {
   local,
   locale,
   modalOpen,
-  picture,
   pressed,
   type Sheet,
   sheet,
@@ -39,6 +33,12 @@ const kitchen = new Kitchen()
 let active: Detail | null = null
 let revision = 0
 let current: RecipeCard | null = null
+let screen: Page | null = null
+let lastChef: string | null = null
+let shownAt = ''
+// Coming back to a page returns to where it was left.
+const places = new Map<string, number>()
+const EXPLORE = '#/explore'
 const excluded = new Set<string>()
 const recipes = () => t('Recipes', 'Mga resipe', 'Ricette')
 const options = () => t('Recipe options', 'Mga opsiyon', 'Opzioni ricetta')
@@ -83,6 +83,8 @@ function afterClose(panel: Sheet, fn: () => void) {
 function failure() {
   active?.dispose()
   active = null
+  screen?.dispose?.()
+  screen = null
   app.replaceChildren(
     el(
       'main',
@@ -105,214 +107,93 @@ function failure() {
 function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
+function show(page: Page, subject: string | null) {
+  const old = app.querySelector('.page-scroll')
+  if (old) places.set(shownAt, old.scrollTop)
+  shownAt = location.hash
+  morph(subject, () => {
+    active?.dispose()
+    active = null
+    screen?.dispose?.()
+    screen = page
+    app.replaceChildren(page.root, spoken)
+    page.attached?.()
+    document.title = page.title
+    page.root.querySelector('.page-scroll')?.scrollTo(0, places.get(shownAt) ?? 0)
+  })
+}
+/** Home, Explore and Chefs need no recipe data beyond the collection. */
+function pageFor(kind: string | undefined, id: string | undefined): Page | null {
+  switch (kind) {
+    case undefined:
+    case '':
+      return kitchen.cards.length ? homePage(kitchen, { open, settings, origin, last: current }) : null
+    case 'explore':
+      return explorePage(kitchen, { open, origin, amount: quantityLabel, excluded })
+    case 'chefs': {
+      const chef = chefById(id)
+      return chef ? chefPage(chef, origin) : chefsPage(origin)
+    }
+    default:
+      return null
+  }
+}
+function open(card: RecipeCard, portions?: string) {
+  if (!portions) {
+    location.hash = recipeUrl(card)
+    return
+  }
+  // Preserve quantity only in this navigation. Private meal details do not
+  // belong in a shareable URL or a browser history entry.
+  history.pushState(null, '', recipeUrl(card))
+  void route(portions)
+}
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const [, kind, id, version] = location.hash.split('/')
-  const card =
-    kind === 'recipe'
-      ? kitchen.cards.find((c) => c.id === id && (!version || c.version === version))
-      : kitchen.cards[0]
-  if (!card) {
+  const page = pageFor(kind, id)
+  if (page) {
+    const chef = kind === 'chefs' ? (id ?? lastChef) : null
+    lastChef = chef
+    show(page, chef ? `chef-${chef}` : (active && current?.id) || null)
+    if (kind === 'explore') void kitchen.refresh().then(() => screen === page && page.refresh?.())
+    return
+  }
+  const card = kitchen.cards.find((c) => c.id === id && (!version || c.version === version))
+  if (kind !== 'recipe' || !card) {
     failure()
     return
   }
   try {
     const data = await kitchen.detail(card, portions)
     if (token !== revision) return
-    const before = active
     const next = new Detail(kitchen, data, card, surroundings(card, arrival), {
       cook,
       browse,
       settings,
       step,
     })
+    const place = () => {
+      active?.dispose()
+      active = next
+      screen?.dispose?.()
+      screen = null
+      app.replaceChildren(next.root, spoken)
+    }
+    const old = app.querySelector('.page-scroll')
+    if (old) places.set(shownAt, old.scrollTop)
     current = card
-    active = next
-    before?.dispose()
-    app.replaceChildren(next.root, spoken)
+    if (screen) morph(card.id, place)
+    else place()
+    shownAt = location.hash
     document.title = `${local(card.title)} · Kucino`
     if (location.hash !== recipeUrl(card)) history.replaceState(null, '', recipeUrl(card))
   } catch {
     if (token === revision) failure()
   }
 }
-
 function browse() {
-  const panel = sheet('Kucino', 'library')
-  const query = el('input', '')
-  query.type = 'search'
-  query.placeholder = t('Search recipes', 'Maghanap ng recipe', 'Cerca ricette')
-  query.setAttribute('aria-label', query.placeholder)
-  const tabs = el('div', 'segments'),
-    results = el('div', 'collection')
-  const labels = [recipes(), t('Saved', 'Naka-save', 'Salvate'), t('History', 'Kasaysayan', 'Cronologia')]
-  let selected = 0
-  const filters = button(
-    'small-action',
-    t('Ingredient filters', 'Salain sa sangkap', 'Filtra ingredienti'),
-    () => {
-      filter.hidden = !filter.hidden
-    },
-    icon(SlidersHorizontal, 19),
-    t('Filter', 'Salain', 'Filtra'),
-  )
-  const filter = el('section', 'filter')
-  filter.hidden = true
-  const choices = new Map(
-    kitchen.cards.flatMap((c) => c.ingredients.map((i) => [i.ingredientId, local(i.name)] as const)),
-  )
-  const show = () => {
-    results.replaceChildren()
-    for (const [i, option] of tabs.querySelectorAll('button').entries()) pressed(option, selected === i)
-    const matching = kitchen.cards.filter(
-      (card) =>
-        !card.ingredients.some((i) => excluded.has(i.ingredientId)) &&
-        [local(card.title), card.author, card.cuisine, origin(card.country)]
-          .join(' ')
-          .toLocaleLowerCase(language)
-          .includes(query.value.trim().toLocaleLowerCase(language)),
-    )
-    const cards =
-      selected === 2
-        ? kitchen.history.flatMap((h) => {
-            const card = matching.find((c) => c.id === h.recipeId && c.version === h.version)
-            if (!card) return []
-            const time = new Date(h.completedAt).toLocaleString(language, {
-              dateStyle: 'medium',
-              timeStyle: 'medium',
-            })
-            const date = [time, quantityLabel(card.servings, h.actualPortions), h.version].join(' · ')
-            return [{ card, date, portions: h.actualPortions }]
-          })
-        : matching
-            .filter((c) => !selected || kitchen.bookmarked(c.id, c.version))
-            .map((card) => ({ card, date: '', portions: undefined }))
-    for (const { card, date, portions } of cards) {
-      const live = kitchen.active.some(
-        (s) => s.snapshot.recipe.id === card.id && s.snapshot.recipe.version === card.version,
-      )
-      const row = button(
-        'catalog-item',
-        null,
-        () =>
-          afterClose(panel, () => {
-            if (portions) {
-              // Preserve quantity only in this navigation. Private meal details
-              // do not belong in a shareable URL or a browser history entry.
-              if (location.hash !== recipeUrl(card)) history.pushState(null, '', recipeUrl(card))
-              void route(portions)
-            } else if (location.hash !== recipeUrl(card)) location.hash = recipeUrl(card)
-            else if (!active) void route()
-          }),
-        el('span', 'mini', card.preview ? picture(card.preview.url) : icon(BookOpen, 28)),
-        el(
-          'span',
-          '',
-          el('strong', '', local(card.title)),
-          el(
-            'small',
-            '',
-            date ||
-              (live
-                ? t('In progress', 'Ipinagpapatuloy', 'In corso')
-                : card.author === 'Wikibooks contributors'
-                  ? origin(card.country)
-                  : card.author),
-          ),
-        ),
-        current?.id === card.id && el('span', 'here', icon(Check, 14)),
-      )
-      row.style.setProperty('--i', String(results.childElementCount))
-      results.append(row)
-    }
-    if (!cards.length)
-      results.append(
-        el(
-          'p',
-          'quiet',
-          selected === 2
-            ? t(
-                'No confirmed meals here yet.',
-                'Wala pang nakumpirmang luto.',
-                'Ancora nessun piatto confermato.',
-              )
-            : t('No matching recipes.', 'Walang katugmang resipe.', 'Nessuna ricetta corrispondente.'),
-        ),
-      )
-    filters.setAttribute('aria-expanded', String(!filter.hidden))
-    filters.classList.toggle('highlight', excluded.size > 0)
-  }
-  filter.append(
-    el('h3', '', t('Hide dishes containing', 'Itago ang mga putaheng may', 'Nascondi piatti con')),
-    el(
-      'p',
-      'quiet',
-      t(
-        'Only for this tab. Still check every label.',
-        'Sa tab na ito lang. Suriin pa rin ang etiketa.',
-        'Solo in questa scheda. Controlla le etichette.',
-      ),
-    ),
-  )
-  const reset = button(
-    'plain',
-    t('Clear filters', 'Alisin ang mga salaan', 'Azzera filtri'),
-    () => {
-      excluded.clear()
-      filter.querySelectorAll('input').forEach((i) => {
-        i.checked = false
-      })
-      show()
-    },
-    t('Clear filters', 'Alisin ang mga salaan', 'Azzera filtri'),
-  )
-  filter.append(reset)
-  const choicesView = el('div', 'choices')
-  for (const [id, name] of [...choices].sort((a, b) => a[1].localeCompare(b[1], language))) {
-    const row = checking(name, excluded.has(id), (value) => {
-      if (value) excluded.add(id)
-      else excluded.delete(id)
-      show()
-    })
-    row.append(name)
-    choicesView.append(row)
-  }
-  filter.append(choicesView)
-  for (const [i, label] of labels.entries()) {
-    tabs.append(
-      button(
-        '',
-        label,
-        () => {
-          selected = i
-          show()
-        },
-        label,
-      ),
-    )
-  }
-  query.oninput = show
-  filters.addEventListener('click', show)
-  panel.body.append(
-    tabs,
-    el('div', 'search', el('label', '', icon(Search, 18), query), filters),
-    filter,
-    results,
-  )
-  if (kitchen.disconnected)
-    panel.body.prepend(
-      el(
-        'p',
-        'quiet',
-        t(
-          'Offline · Only previously opened recipes are available.',
-          'Offline · Mga nabuksan na lang ang makikita.',
-          'Offline · Sono disponibili solo le ricette già aperte.',
-        ),
-      ),
-    )
-  show()
-  void kitchen.refresh().then(show)
+  location.hash = EXPLORE
 }
 function settings() {
   const dialog = sheet(options())
@@ -416,6 +297,7 @@ function settings() {
 function disconnected() {
   kitchen.disconnected = true
   active?.refresh()
+  screen?.refresh?.()
 }
 applyTheme()
 locale(language, false)
@@ -429,7 +311,9 @@ kitchen.listen(() => {
     current = null
     if (modalOpen()) dismissSheet()
     failure()
+    return
   }
+  screen?.refresh?.()
 })
 if ('serviceWorker' in navigator)
   void navigator.serviceWorker.register('/worker.js', { updateViaCache: 'none' }).catch(() => {})

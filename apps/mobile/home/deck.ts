@@ -1,0 +1,70 @@
+import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { photosFor } from '../gallery/photos.ts'
+import { button, el, local, motion, picture } from '../ui.ts'
+
+export function dishPhoto(card: RecipeCard) {
+  return photosFor(card.id)[0] ?? null
+}
+/** Dishes on a turning counter. The one facing you is `chosen`. */
+export function deck(
+  cards: RecipeCard[],
+  start: number,
+  label: string,
+  chosen: (index: number) => void,
+  open: (card: RecipeCard) => void,
+) {
+  const root = el('ul', 'deck')
+  root.setAttribute('aria-label', label)
+  let current = start
+  let frame = 0
+  const centre = (item: HTMLElement, smooth: boolean) =>
+    root.scrollTo({
+      left: item.offsetLeft - (root.clientWidth - item.offsetWidth) / 2,
+      behavior: smooth && motion() ? 'smooth' : 'instant',
+    })
+  const items = cards.map((card, index) => {
+    const photo = dishPhoto(card)
+    const image = photo ? picture(photo.src) : card.preview ? picture(card.preview.url, '', 'model') : null
+    if (image && Math.abs(index - start) > 1) image.loading = 'lazy'
+    const face = button(
+      'face',
+      local(card.title),
+      () => (index === current ? open(card) : centre(item, true)),
+      image,
+    )
+    face.dataset.subject = card.id
+    face.addEventListener('focus', () => {
+      if (face.matches(':focus-visible')) centre(item, true)
+    })
+    const item = el('li', '', face)
+    return item
+  })
+  root.append(...items)
+  root.addEventListener(
+    'scroll',
+    () => {
+      frame ||= requestAnimationFrame(() => {
+        frame = 0
+        const middle = root.scrollLeft + root.clientWidth / 2
+        const distance = (item: HTMLElement) => Math.abs(item.offsetLeft + item.offsetWidth / 2 - middle)
+        const next = items.reduce(
+          (best, item, i) => (distance(item) < distance(items[best] ?? item) ? i : best),
+          0,
+        )
+        if (next === current) return
+        current = next
+        chosen(next)
+      })
+    },
+    { passive: true },
+  )
+  return {
+    root,
+    /** Call once attached: only then does the deck have a width to centre in. */
+    settle() {
+      const item = items[start]
+      if (item) centre(item, false)
+    },
+    dispose: () => cancelAnimationFrame(frame),
+  }
+}

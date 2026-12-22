@@ -1,0 +1,166 @@
+import { BookOpen, Search, SlidersHorizontal } from 'lucide'
+import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import type { Kitchen } from '../data.ts'
+import { dishPhoto } from '../home/deck.ts'
+import type { Page } from '../shell/page.ts'
+import { tabBar } from '../shell/tabs.ts'
+import { button, el, icon, language, local, picture, pressed, t } from '../ui.ts'
+import { ingredientFilter } from './filter.ts'
+
+type Actions = {
+  open: (card: RecipeCard, portions?: string) => void
+  origin: (country: string) => string
+  amount: (servings: number | null, portions: string) => string
+  excluded: Set<string>
+}
+type Entry = { card: RecipeCard; note: string; portions?: string }
+type Shelf = 'all' | 'saved' | 'history'
+
+function tile({ card, note, portions }: Entry, open: Actions['open']) {
+  const photo = dishPhoto(card)
+  const image = photo
+    ? picture(photo.thumb)
+    : card.preview
+      ? picture(card.preview.url, '', 'model')
+      : icon(BookOpen, 28)
+  const frame = el('span', 'tile-photo', image)
+  frame.dataset.subject = card.id
+  return button(
+    'catalog-item',
+    null,
+    () => open(card, portions),
+    frame,
+    el('strong', '', local(card.title)),
+    el('small', '', note),
+  )
+}
+function emptyNote(shelf: Shelf) {
+  switch (shelf) {
+    case 'history':
+      return t(
+        'No confirmed meals here yet.',
+        'Wala pang nakumpirmang luto.',
+        'Ancora nessun piatto confermato.',
+      )
+    case 'saved':
+      return t(
+        'Nothing saved yet. Tap the bookmark on a recipe.',
+        'Wala pang naka-save. Pindutin ang bookmark sa resipe.',
+        'Ancora niente. Tocca il segnalibro in una ricetta.',
+      )
+    default:
+      return t('No matching recipes.', 'Walang katugmang resipe.', 'Nessuna ricetta corrispondente.')
+  }
+}
+export function explorePage(kitchen: Kitchen, actions: Actions): Page {
+  const { excluded, open, origin, amount } = actions
+  let shelf: Shelf = 'all'
+  const query = el('input', '')
+  query.type = 'search'
+  query.placeholder = t('Search recipes', 'Maghanap ng recipe', 'Cerca ricette')
+  query.setAttribute('aria-label', query.placeholder)
+  const results = el('div', 'collection')
+  const offline = el(
+    'p',
+    'quiet',
+    t(
+      'Offline. Only recipes you have opened are available.',
+      'Offline. Mga nabuksan na lang ang makikita.',
+      'Offline. Sono disponibili solo le ricette già aperte.',
+    ),
+  )
+  const cooking = (card: RecipeCard) =>
+    kitchen.active.some(
+      ({ snapshot: { recipe } }) => recipe.id === card.id && recipe.version === card.version,
+    )
+  const matching = () => {
+    const words = query.value.trim().toLocaleLowerCase(language)
+    return kitchen.cards.filter(
+      (card) =>
+        !card.ingredients.some((i) => excluded.has(i.ingredientId)) &&
+        [local(card.title), card.author, card.cuisine, origin(card.country)]
+          .join(' ')
+          .toLocaleLowerCase(language)
+          .includes(words),
+    )
+  }
+  const entries = (): Entry[] => {
+    const cards = matching()
+    if (shelf === 'history')
+      return kitchen.history.flatMap((meal) => {
+        const card = cards.find((c) => c.id === meal.recipeId && c.version === meal.version)
+        if (!card) return []
+        const time = new Date(meal.completedAt).toLocaleString(language, {
+          dateStyle: 'medium',
+          timeStyle: 'medium',
+        })
+        const note = [time, amount(card.servings, meal.actualPortions), meal.version].join(' · ')
+        return [{ card, note, portions: meal.actualPortions }]
+      })
+    return cards
+      .filter((c) => shelf === 'all' || kitchen.bookmarked(c.id, c.version))
+      .map((card) => ({
+        card,
+        note: cooking(card) ? t('Still cooking', 'Niluluto pa', 'In preparazione') : origin(card.country),
+      }))
+  }
+  const show = () => {
+    const found = entries()
+    offline.hidden = !kitchen.disconnected
+    for (const option of shelves.children)
+      if (option instanceof HTMLElement) pressed(option, option.dataset.shelf === shelf)
+    results.replaceChildren(
+      ...(found.length ? found.map((entry) => tile(entry, open)) : [el('p', 'quiet', emptyNote(shelf))]),
+    )
+    toggle.classList.toggle('highlight', excluded.size > 0)
+  }
+  const filter = ingredientFilter(kitchen.cards, excluded, () => show())
+  const toggle = button(
+    'circle',
+    t('Ingredient filters', 'Salain sa sangkap', 'Filtra ingredienti'),
+    () => {
+      filter.hidden = !filter.hidden
+      toggle.setAttribute('aria-expanded', String(!filter.hidden))
+    },
+    icon(SlidersHorizontal, 19),
+  )
+  toggle.setAttribute('aria-expanded', 'false')
+  const names: readonly (readonly [Shelf, string])[] = [
+    ['all', t('Recipes', 'Mga resipe', 'Ricette')],
+    ['saved', t('Saved', 'Naka-save', 'Salvate')],
+    ['history', t('History', 'Kasaysayan', 'Cronologia')],
+  ]
+  const shelves = el('div', 'segments')
+  for (const [name, label] of names) {
+    const option = button(
+      '',
+      label,
+      () => {
+        shelf = name
+        show()
+      },
+      label,
+    )
+    option.dataset.shelf = name
+    shelves.append(option)
+  }
+  query.addEventListener('input', show)
+  const title = t('Explore', 'Tuklasin', 'Esplora')
+  const root = el(
+    'main',
+    'page explore',
+    el(
+      'div',
+      'page-scroll',
+      el('header', 'page-head', el('h1', '', title)),
+      el('div', 'search', el('label', '', icon(Search, 18), query), toggle),
+      shelves,
+      filter,
+      offline,
+      results,
+    ),
+    tabBar('explore'),
+  )
+  show()
+  return { root, title: `${title} · Kucino`, refresh: show }
+}

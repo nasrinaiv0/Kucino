@@ -21,11 +21,17 @@ import {
   WebGLRenderer,
   type WebGLRenderTarget,
 } from 'three'
+import { Develop, halton, SAMPLES } from './develop.ts'
 import { degrees, type Pose } from './figure.ts'
 import type { Rect } from './space.ts'
+import { Table } from './table.ts'
 
 // Original linear HDR studio. Large rectangular windows for reflected detail in
 // glaze and narrow rim highlights on oil and ceramic. Prefilter just once per view.
+const soften = (n: number) => {
+  const x = Math.max(0, Math.min(1, n))
+  return x * x * (3 - 2 * x)
+}
 function studioMap(renderer: WebGLRenderer, small: boolean) {
   const width = small ? 256 : 512,
     height = width / 2
@@ -35,8 +41,8 @@ function studioMap(renderer: WebGLRenderer, small: boolean) {
     for (let x = 0; x < width; x++) {
       const u = (x + 0.5) / width
       const window = (a: number, b: number, w: number, h: number) =>
-        Math.max(0, Math.min(1, (w - Math.abs(u - a)) * 340, (h - Math.abs(v - b)) * 200))
-      const fill = 0.16 + v * v * 0.66
+        soften((w - Math.abs(u - a)) * 26) * soften((h - Math.abs(v - b)) * 18)
+      const fill = 0.12 + v * v * 0.7
       const warm = window(0.85, 0.65, 0.064, 0.108) * 6 + window(0.19, 0.71, 0.045, 0.058) * 5
       const sky = window(0.57, 0.62, 0.027, 0.09) * 2.6 + window(0.43, 0.9, 0.095, 0.04)
       const i = (y * width + x) * 4
@@ -78,19 +84,31 @@ function falloff() {
   return new CanvasTexture(canvas)
 }
 const axis = new Vector3(1, 0, 0)
+const KEY = new Vector3(-3, 5, 3)
+const KEY_INTENSITY = 2.32
+const HEMISPHERE = 1
+// At rest, part of the flat fill is replaced by light sampled over a dome, which
+// the dish itself can block. That is what darkens the gaps between pieces.
+const REST = { key: 2.2, dome: 1.9, hemisphere: 0.18, softness: 1.15, blob: 0.35 } as const
 export class Studio {
   readonly renderer: WebGLRenderer
   readonly scene = new Scene()
   readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 10000)
-  readonly key = new DirectionalLight(0xfff6ec, 2.32)
+  readonly key = new DirectionalLight(0xfff6ec, KEY_INTENSITY)
   readonly rim = new DirectionalLight(0xfff4e4, 1.65)
-  readonly bounce = new HemisphereLight(0xfff8ef, 0xc4b9ad, 1)
+  readonly bounce = new HemisphereLight(0xfff8ef, 0xc4b9ad, HEMISPHERE)
   #environment: WebGLRenderTarget | null = null
   #texture = falloff()
   #plane = new PlaneGeometry(1, 1)
   // Keyed by slot: ingredients that have not started moving cast none, and the
   // gaps that leaves in an array crashed the next frame.
   #shadows = new Map<number, Mesh<PlaneGeometry, MeshBasicMaterial>>()
+  #develop: Develop | null = null
+  #ground = new Table()
+  #small: boolean
+  #tabled = true
+  #pitch = 0
+  #fill = HEMISPHERE
   #width = 0
   #height = 0
   #ratio = 0
@@ -116,9 +134,11 @@ export class Studio {
     renderer.toneMapping = NeutralToneMapping
     renderer.toneMappingExposure = 0.91
     renderer.shadowMap.type = PCFShadowMap
-    renderer.shadowMap.enabled = !small
+    // Small devices cast shadows only while the resting picture is refined.
+    renderer.shadowMap.enabled = true
+    this.#small = small
     this.camera.position.z = 5000
-    this.key.castShadow = !small
+    this.key.castShadow = true
     this.key.shadow.mapSize.set(1024, 1024)
     this.key.shadow.bias = -0.00018
     this.key.shadow.radius = 2
@@ -131,12 +151,15 @@ export class Studio {
         this.#environment = studioMap(renderer, small)
         this.scene.environment = this.#environment.texture
         this.scene.environmentIntensity = 0.52
+        if (!capture) this.#develop = new Develop(renderer, small ? SAMPLES.lite : SAMPLES.full)
       } else {
-        this.bounce.intensity = 1.72
+        this.#fill = 1.72
       }
     } catch {
-      this.bounce.intensity = 1.72
+      this.#fill = 1.72
     }
+    this.bounce.intensity = this.#fill
+    this.scene.add(this.#ground)
   }
   resize(w: number, h: number, ratio: number) {
     if (this.#width === w && this.#height === h && this.#ratio === ratio) return
@@ -147,15 +170,19 @@ export class Studio {
     this.camera.updateProjectionMatrix()
     this.renderer.setDrawingBufferSize(w, h, ratio)
   }
-  light(pose: Pose, box: Box3, cast: boolean) {
-    const scale = Math.max(64, (box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2)
+  /** `wide` lights the whole view, for ingredients laid out across it. */
+  light(pose: Pose, box: Box3, cast: boolean, wide = false) {
+    const scale = wide
+      ? Math.max(this.#width, this.#height) / 2
+      : Math.max(64, (box.max.x - box.min.x) / 2, (box.max.y - box.min.y) / 2)
     const rad = pose.pitch * degrees
-    this.key.position.set(-3, 5, 3).applyAxisAngle(axis, rad).multiplyScalar(scale)
+    this.#pitch = rad
+    this.key.position.copy(KEY).applyAxisAngle(axis, rad).multiplyScalar(scale)
     this.rim.position.set(1, 1.4, -1.6).applyAxisAngle(axis, rad).multiplyScalar(scale)
     this.bounce.position.set(0, 1, 0).applyAxisAngle(axis, rad)
     this.scene.environmentRotation.x = rad - 0.64
-    this.key.castShadow = cast && this.renderer.shadowMap.enabled
-    if (this.#light !== scale && this.key.castShadow) {
+    this.key.castShadow = cast
+    if (this.#light !== scale && cast) {
       const side = scale * 1.57
       const view = this.key.shadow.camera
       this.key.shadow.normalBias = scale * 0.005
@@ -203,12 +230,96 @@ export class Studio {
   draw() {
     this.renderer.render(this.scene, this.camera)
   }
+  /** Lays the table the resting dish throws its real shadow on. */
+  table(pose: Pose, shown: boolean) {
+    this.#tabled = shown
+    this.#ground.position
+      .set(0, -pose.base * pose.scale, 0)
+      .applyAxisAngle(axis, this.#pitch)
+      .add({ x: pose.x - this.#width / 2, y: this.#height / 2 - pose.y, z: 0 })
+    this.#ground.rotation.x = this.#pitch - Math.PI / 2
+    this.#ground.fit(this.#light, this.#height * this.#ratio * 0.16)
+  }
+  get canDevelop() {
+    return !!this.#develop && this.key.castShadow
+  }
+  startDevelop() {
+    this.#develop?.begin(() => this.draw())
+  }
+  /** Adds one differently lit frame. Returns true once the picture is finished. */
+  developStep() {
+    const develop = this.#develop
+    if (!develop) return true
+    if (develop.tooSlow(performance.now())) {
+      // This device showed it cannot keep up. Do not try again for this dish.
+      develop.dispose()
+      this.#develop = null
+      this.draw()
+      return true
+    }
+    // A capable GPU takes two samples per frame. Smaller ones stay cool with one.
+    if (!this.#small) this.#sample(develop)
+    this.#sample(develop)
+    develop.present()
+    return develop.done
+  }
+  #sample(develop: Develop) {
+    if (develop.done) return
+    this.#pose(develop.count)
+    develop.add(() => this.draw())
+    this.#unpose()
+  }
+  #pose(index: number) {
+    const n = Math.floor(index / 2) + 1
+    const a = halton(n, 2),
+      b = halton(n, 3)
+    const turn = b * Math.PI * 2
+    const distance = KEY.length()
+    const dome = index % 2 === 1
+    if (dome) {
+      // Cosine-weighted, but kept above the horizon where shadows leave the map.
+      const out = Math.sqrt(a) * 0.86
+      this.key.position.set(Math.cos(turn) * out, Math.sqrt(1 - out * out), Math.sin(turn) * out)
+      this.key.position.multiplyScalar(distance)
+    } else {
+      const out = Math.sqrt(a) * REST.softness
+      this.key.position.copy(KEY)
+      this.key.position.x += Math.cos(turn) * out
+      this.key.position.z += Math.sin(turn) * out
+      this.key.position.setLength(distance)
+    }
+    this.key.position.applyAxisAngle(axis, this.#pitch).multiplyScalar(this.#light)
+    this.key.intensity = 2 * (dome ? REST.dome : REST.key)
+    this.bounce.intensity = REST.hemisphere
+    // Laid-out pieces share no table, so each keeps its own soft contact shadow.
+    this.#ground.visible = this.#tabled
+    if (this.#tabled) for (const shadow of this.#shadows.values()) shadow.material.opacity *= REST.blob
+    const x = halton(index + 1, 2) - 0.5
+    const y = halton(index + 1, 3) - 0.5
+    this.camera.setViewOffset(
+      this.#width,
+      this.#height,
+      x / this.#ratio,
+      y / this.#ratio,
+      this.#width,
+      this.#height,
+    )
+  }
+  #unpose() {
+    this.camera.clearViewOffset()
+    this.key.intensity = KEY_INTENSITY
+    this.bounce.intensity = this.#fill
+    this.#ground.visible = false
+    if (this.#tabled) for (const shadow of this.#shadows.values()) shadow.material.opacity /= REST.blob
+  }
   dispose() {
     if (this.#dispose) return
     this.#dispose = true
     this.scene.environment = null
     this.#environment?.dispose()
     this.key.shadow.dispose()
+    this.#develop?.dispose()
+    this.#ground.dispose()
     this.#plane.dispose()
     this.#texture.dispose()
     for (const obj of this.#shadows.values()) obj.material.dispose()

@@ -1,0 +1,107 @@
+{
+ "adria": [
+  {
+   "file": "adria-1.webp",
+   "sha256": "fa5a7e28b42d665d0fdf917acc9b34a85028a6b0c879a8ff9a21f7ab95da1c57",
+   "thumb": "adria-1-t.webp",
+   "thumbSha256": "5b44acf8b48abf09845d426ade3f7b22ff1600fdbbb23ba82c27c90d2508d41f",
+   "width": 1183,
+   "height": 1600,
+   "title": "Ferran Adrià a El Bulli",
+   "author": "Charles Haynes from Bangalore, India",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ferran_Adri%C3%A0_a_El_Bulli.jpg"
+  }
+ ],
+ "andres": [
+  {
+   "file": "andres-1.webp",
+   "sha256": "47da7a93e72d0c95147b3cc55c44b04d6708df4a3415f52dc631194bcbd7370c",
+   "thumb": "andres-1-t.webp",
+   "thumbSha256": "df99c358bdbbac7de842ca68ed79c16446076f8e976ccf950fe15326a0386280",
+   "width": 1600,
+   "height": 1067,
+   "title": "20190831SM0645 (48684503978)",
+   "author": "Library of Congress Life",
+   "license": "CC0",
+   "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:20190831SM0645_(48684503978).jpg"
+  }
+ ],
+ "bottura": [
+  {
+   "file": "bottura-1.webp",
+   "sha256": "0940cd480e6902bf29840a73315ff5e1b7faba4a5b2c8c16f9e2ba1e8d578b21",
+   "thumb": "bottura-1-t.webp",
+   "thumbSha256": "dc3f73e637036549618665ba32da39a269a5c16dfc67e78c0c13d67ccc6fc510",
+   "width": 1600,
+   "height": 1418,
+   "title": "Massimo Bottura Rimini",
+   "author": "Pietro Luca Cassarino",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Massimo_Bottura_Rimini.jpg"
+  }
+ ],
+ "crenn": [
+  {
+   "file": "crenn-1.webp",
+   "sha256": "85ee250a8259282d994720ec4d0b9327d3fcc5e6d4f31e970061a660ba94af0c",
+   "thumb": "crenn-1-t.webp",
+   "thumbSha256": "3b5b072c0e10aa36551c9dd9f750585cf9318891740d98d7197451f18d7f9301",
+   "width": 615,
+   "height": 909,
+   "title": "Dominique Crenn 2013",
+   "author": "City Foodsters",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dominique_Crenn_2013.jpg"
+  }
+ ],
+ "ducasse": [
+  {
+   "file": "ducasse-1.webp",
+   "sha256": "fbcfd801ff1ccdc8c256670f8f3e4ced569540201405a93054ee9ce5d384d38d",
+   "thumb": "ducasse-1-t.webp",
+   "thumbSha256": "c63ce3d682cb76a6c5e3db9d599ba10aba18990f0d8dad8077d53b9a237f2a3e",
+   "width": 1064,
+   "height": 1600,
+   "title": "Alain Ducasse",
+   "author": "Bruno Cordioli for CIBVS",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alain_Ducasse.jpg"
+  }
+ ],
+ "matsuhisa": [
+  {
+   "file": "matsuhisa-1.webp",
+   "sha256": "7ee7b3282b3faddb6a439717b49adc5ab9c06465d61efa8db9734fa898e4c95a",
+   "thumb": "matsuhisa-1-t.webp",
+   "thumbSha256": "9541e2d1d44d9ae75a23192390a4114f6f62bb8c9973339ca74af3798a854e8d",
+   "width": 807,
+   "height": 1005,
+   "title": "Nobu Matsuhisa with sushi",
+   "author": "https://www.youtube.com/@Sethluifoodtravel",
+   "license": "CC BY 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nobu_Matsuhisa_with_sushi.png"
+  }
+ ],
+ "oliver": [
+  {
+   "file": "oliver-1.webp",
+   "sha256": "76fdf6341247ead05d928b9c3f0b18359b79367e0bb8d2ee3251c9729137fb67",
+   "thumb": "oliver-1-t.webp",
+   "thumbSha256": "8524eee2a9cee731fb6d42fb278a6b58196b3147e249e13fdc51d4f1f5afa378",
+   "width": 1600,
+   "height": 1135,
+   "title": "Jamie130412-2695",
+   "author": "Karl Gabor",
+   "license": "CC BY 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jamie130412-2695.jpg"
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { build } from 'esbuild'
 import { prepareAssets } from './assets.ts'
+import { chefLibrary } from './chefs.ts'
 import { photoLibrary } from './photos.ts'
 import { videoLibrary } from './videos.ts'
 
@@ -25,6 +26,7 @@ if (!process.argv.includes('--web')) await prepareAssets()
 await mkdir(dest, { recursive: true })
 // Photos load on demand, so they stay out of the offline shell.
 const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
+const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit))
 const videos = await videoLibrary('content/videos.json')
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
@@ -40,7 +42,11 @@ const js = await build({
   write: false,
   legalComments: 'inline',
   metafile: true,
-  define: { __PHOTOS__: JSON.stringify(photos), __VIDEOS__: JSON.stringify(videos) },
+  define: {
+    __PHOTOS__: JSON.stringify(photos),
+    __VIDEOS__: JSON.stringify(videos),
+    __CHEFS__: JSON.stringify(chefs),
+  },
 })
 let main = ''
 for (const item of js.outputFiles) {
@@ -52,14 +58,15 @@ for (const item of js.outputFiles) {
 if (!main) throw new Error('Missing entry module')
 await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
 const fonts = { fraunces: 'soft', nunito: 'wght' }
-let style = await readFile('apps/mobile/style.css', 'utf8')
+const sheets = ['style', 'styles/pages', 'styles/chefs', 'styles/steam']
+let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 for (const [font, axes] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
   const url = await resource(`${packageDir}files/${font}-latin-${axes}-normal.woff2`)
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
   style = style.replaceAll(`@${font}@`, url)
 }
-for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light']) {
+for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light', 'steam']) {
   const path = await resource(`content/studio/${shape}.webp`)
   style = style.replaceAll(`@${shape}@`, path)
 }

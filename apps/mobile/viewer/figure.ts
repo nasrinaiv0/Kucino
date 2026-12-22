@@ -1,7 +1,15 @@
 import { Box3, Group, type Material, Mesh, type Object3D, Texture, Vector3 } from 'three'
 import { center, type Rect } from './space.ts'
 
-export type Pose = { x: number; y: number; scale: number; yaw: number; pitch: number; bounds: Box3 }
+export type Pose = {
+  x: number
+  y: number
+  scale: number
+  yaw: number
+  pitch: number
+  bounds: Box3
+  base: number
+}
 export const degrees = Math.PI / 180
 
 // Cylindrical support intervals use the actual mesh vertices. Projecting rotated
@@ -69,7 +77,15 @@ export class Figure {
     const { x, y } = center(frame),
       bounds = this.#bounds(pitch)
     const scale = fill * Math.min(frame.w / (2 * this.radius), frame.h / (bounds.max.y - bounds.min.y))
-    return { x, y: y + (scale * (bounds.max.y + bounds.min.y)) / 2, scale, yaw, pitch, bounds }
+    return {
+      x,
+      y: y + (scale * (bounds.max.y + bounds.min.y)) / 2,
+      scale,
+      yaw,
+      pitch,
+      bounds,
+      base: this.extent.max.y - this.mid.y,
+    }
   }
   apply(pose: Pose, w: number, h: number) {
     const { x, y, scale, yaw, pitch, bounds } = pose

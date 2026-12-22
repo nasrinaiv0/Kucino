@@ -42,9 +42,9 @@ test('offline recipe reload restores a guided session and confirms a queued meal
   await dialog.getByRole('button', { name: 'Done' }).click()
   await page.reload()
   await page.getByRole('button', { name: 'Recipe collection' }).click()
-  await dialog.getByRole('button', { name: 'History' }).click()
-  await expect(dialog.locator('.catalog-item')).toHaveCount(1)
-  await expect(dialog.locator('.catalog-item')).toContainText('1 batch')
+  await page.getByRole('button', { name: 'History' }).click()
+  await expect(page.locator('.catalog-item')).toHaveCount(1)
+  await expect(page.locator('.catalog-item')).toContainText('1 batch')
 })
 
 test('a conflicting server edit cannot silently complete the offline meal', async ({ page, context }) => {
