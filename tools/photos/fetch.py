@@ -28,6 +28,10 @@ PICKS = ROOT / "tools" / "photos" / "picks.json"
 HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
 AGENT = "recipe-app-photo-fetch/1.0"
 MAX_BYTES = 25 * 1024 * 1024
+# Downloads are kept, so trying again never asks for the same file twice.
+CACHE = ROOT / ".cache" / "photos"
+# Widths Wikimedia keeps ready. It limits automated downloads of original files.
+STEPS = (1920, 1280, 960)
 # Wikimedia throttles bursts, so requests are spaced and refusals are waited out.
 PAUSE = 1.0
 ATTEMPTS = 6
@@ -148,6 +152,31 @@ def query(width, **params):
         time.sleep(retry_delay(None, attempt))
 
 
+def is_thumbnail(page):
+    return "/thumb/" in (page.get("imageinfo") or [{}])[0].get("thumburl", "")
+
+
+def thumbnails(titles, ask=query):
+    """Each title at the largest ready-made width narrower than its original."""
+    pages = {}
+    for width in STEPS:
+        wanted = [t for t in titles if not is_thumbnail(pages.get(t, {}))]
+        if not wanted:
+            break
+        pages.update({page["title"]: page for page in ask(width, titles="|".join(wanted))})
+    return pages
+
+
+def download(url):
+    kept = CACHE / hashlib.sha256(url.encode()).hexdigest()
+    if kept.exists():
+        return kept.read_bytes()
+    data = read(url)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    kept.write_bytes(data)
+    return data
+
+
 def decode(data):
     from PIL import Image, ImageOps
 
@@ -243,13 +272,13 @@ def publish():
         # A dish that already has photos is left alone: the owner may have changed them.
         if manifest.get(recipe):
             continue
-        pages = {page["title"]: page for page in query(1920, titles="|".join(titles))}
+        pages = thumbnails(titles)
         entries = []
         for number, title in enumerate(titles, 1):
             facts = record(pages.get(title, {}))
             if not facts:
                 raise ValueError(f"{title} is missing or not openly licensed")
-            image = decode(read(facts.pop("image")))
+            image = decode(download(facts.pop("image")))
             file, sha256, (width, height) = save(image, 1600, 80, f"{recipe}-{number}")
             thumb, thumb_sha256, _ = save(image, 420, 76, f"{recipe}-{number}-t")
             entries.append(

@@ -55,6 +55,21 @@ class FetchTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             fetch.read("https://example.org/")
 
+    def test_originals_are_replaced_by_a_smaller_ready_width(self):
+        asked = []
+
+        def ask(width, titles):
+            asked.append((width, titles))
+            for title in titles.split("|"):
+                narrow = title == "File:B.jpg" and width == 1920
+                path = "a.jpg" if narrow else f"thumb/{width}px-a.jpg"
+                url = f"https://upload.wikimedia.org/{path}"
+                yield {"title": title, "imageinfo": [{"thumburl": url}]}
+
+        pages = fetch.thumbnails(["File:A.jpg", "File:B.jpg"], ask)
+        self.assertEqual(asked, [(1920, "File:A.jpg|File:B.jpg"), (1280, "File:B.jpg")])
+        self.assertTrue(all(fetch.is_thumbnail(page) for page in pages.values()))
+
 
 if __name__ == "__main__":
     unittest.main()
