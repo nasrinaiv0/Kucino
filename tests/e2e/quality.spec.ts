@@ -117,6 +117,8 @@ test('camera uses the whole zoom range and preserves stable label positions thro
   }
   await canvas.press('Enter')
   await expect(root).toHaveAttribute('data-state', 'ASSEMBLED')
+  // One sharper redraw follows 180 ms after movement stops; idle starts after it.
+  await page.waitForTimeout(400)
   const idle = await frame(page)
   await page.waitForTimeout(500)
   expect((await frame(page)).frames).toEqual(idle.frames)
