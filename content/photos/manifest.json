@@ -318,5 +318,85 @@
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio_e_prezzemolo.jpg"
   }
+ ],
+ "sinigang": [
+  {
+   "file": "sinigang-1.webp",
+   "sha256": "b94a23993710b6bfa85e02145e89709edcac8cd261aa611e282ad7618a66dce7",
+   "thumb": "sinigang-1-t.webp",
+   "thumbSha256": "0a764e049f149a8df02902ae3eafad1306339b0777c594a5787f790f645ca03b",
+   "width": 1600,
+   "height": 1067,
+   "title": "Sinigang na Baboy DSCF4234",
+   "author": "Joy D. Ganaden",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_Baboy_DSCF4234.jpg"
+  },
+  {
+   "file": "sinigang-2.webp",
+   "sha256": "b5e45c4cfce8534ad8cece88c27a204d0a86f63871976e880809891edb3c3b63",
+   "thumb": "sinigang-2-t.webp",
+   "thumbSha256": "640c7f52169995f1019b9e602bce9ba4ad448594573d942e24c79676575e8e25",
+   "width": 1200,
+   "height": 1600,
+   "title": "Sinigang na baboy",
+   "author": "Anne Molina",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_baboy.jpg"
+  },
+  {
+   "file": "sinigang-3.webp",
+   "sha256": "6fa0fb141c6a2bad04ac32471d41e2e2280bb2b97e71f6136b2a83c097eccede",
+   "thumb": "sinigang-3-t.webp",
+   "thumbSha256": "da9bfe721a5ee98fdbeb1959862bf8a97a30af8addeda017cfc343fcd6d700f2",
+   "width": 1600,
+   "height": 900,
+   "title": "Sinigang na Baboy with Taro",
+   "author": "MarvinBikolano",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_Baboy_with_Taro.jpg"
+  },
+  {
+   "file": "sinigang-4.webp",
+   "sha256": "1013b1a85621809bd6fe93b36f6d80d452c3c1f304848c11240ef40bc3721623",
+   "thumb": "sinigang-4-t.webp",
+   "thumbSha256": "9d0d62dc0a4f1a396cef511a08493276f3a94c2fa148fec61e13d24649b7281a",
+   "width": 1600,
+   "height": 1200,
+   "title": "Pork sinigang",
+   "author": "BrokenSphere",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pork_sinigang.JPG"
+  },
+  {
+   "file": "sinigang-5.webp",
+   "sha256": "953b9993c62c970e35951a295f5259fecb942050e54106c7be0b4e6b9c70471a",
+   "thumb": "sinigang-5-t.webp",
+   "thumbSha256": "c1e249e65ca35c65f72c8a1d80e2c6dd2aee6a46e0bb8e588f612232e65b873e",
+   "width": 1600,
+   "height": 1332,
+   "title": "Pork Sinigang, Feb 2024",
+   "author": "Ralff Nestor Nacor",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pork_Sinigang,_Feb_2024.jpg"
+  },
+  {
+   "file": "sinigang-6.webp",
+   "sha256": "595891bccf52f1a3818051bcb44e63ac3920982439405f6d2be2b8f9771a0232",
+   "thumb": "sinigang-6-t.webp",
+   "thumbSha256": "c02413d4d6a29b25deed06c4ab07ac4c1edafb33cf6b87d5d44a08082cd339b7",
+   "width": 1200,
+   "height": 1600,
+   "title": "Ph Food-35",
+   "author": "BiancaBrazal",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ph_Food-35.jpg"
+  }
  ]
 }
