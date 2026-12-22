@@ -225,9 +225,9 @@ test('a video tutorial asks nothing of YouTube until it is played', async ({ pag
   const videos = page.locator('.videos')
   await expect(videos.getByRole('button', { name: /^Play video:/ })).toBeVisible()
   expect(outside).toEqual([])
-  const other = videos.getByRole('button', { name: 'Easy Chicken Adobo' })
+  const other = videos.getByRole('button', { name: /^Easy Chicken Adobo/ })
   // Its title must be on screen, not only announced.
-  await expect(other).toHaveText('Easy Chicken Adobo')
+  await expect(other).toContainText('Easy Chicken Adobo')
   await other.click()
   const frame = videos.locator('iframe')
   await expect(frame).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/mtyULaM6RfQ\?/)

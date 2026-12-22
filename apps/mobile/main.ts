@@ -141,11 +141,7 @@ function browse() {
   const panel = sheet('Kucino', 'library')
   const query = el('input', '')
   query.type = 'search'
-  query.placeholder = t(
-    'Search dishes and authors',
-    'Hanapin ang putahe at may-akda',
-    'Cerca piatti e autori',
-  )
+  query.placeholder = t('Search recipes', 'Maghanap ng recipe', 'Cerca ricette')
   query.setAttribute('aria-label', query.placeholder)
   const tabs = el('div', 'segments'),
     results = el('div', 'collection')

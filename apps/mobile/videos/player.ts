@@ -54,10 +54,11 @@ export function videoSection(videos: Video[], poster: string | undefined) {
     stage.replaceChildren(player)
     player.focus({ preventScroll: true })
   }
+  const by = (video: Video) => (video.channel ? `${video.channel}, YouTube` : 'YouTube')
   function show(video: Video) {
     chosen = video
     title.textContent = video.title
-    channel.textContent = video.channel ? `${video.channel}, YouTube` : 'YouTube'
+    channel.textContent = by(video)
     for (const item of rows) pressed(item.row, item.video === video)
   }
 
@@ -68,7 +69,10 @@ export function videoSection(videos: Video[], poster: string | undefined) {
       cover()
       play()
     }
-    const row = button('video-row', null, pick, video.title)
+    const mark = icon(Play, 14)
+    mark.setAttribute('fill', 'currentColor')
+    const words = el('span', '', el('span', 'video-name', video.title), el('small', '', by(video)))
+    const row = button('video-row', null, pick, el('span', 'video-mark', mark), words)
     rows.push({ video, row })
     list.append(el('li', '', row))
   }
@@ -81,7 +85,7 @@ export function videoSection(videos: Video[], poster: string | undefined) {
     stage,
     // With several videos the highlighted row already names the one in the player.
     !rows.length && title,
-    channel,
+    !rows.length && channel,
     rows.length > 0 && list,
     el(
       'p',

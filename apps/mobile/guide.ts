@@ -505,11 +505,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     start.disabled = !resume && kitchen.disconnected
     render(
       el('h3', 'step-title', t('Before you start', 'Bago magsimula', 'Prima di iniziare')),
-      el(
-        'p',
-        'quiet',
-        `${portionLabel(snapshot)}, ${t('version', 'bersiyon', 'versione')} ${recipe.version}`,
-      ),
+      el('p', 'quiet', portionLabel(snapshot)),
       start,
       el(
         'p',
@@ -530,6 +526,11 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       el('h3', '', t('Get ready', 'Maghanda', 'Prepara')),
       list(recipe.preparation, true),
       timers,
+      el(
+        'small',
+        'version quiet',
+        `${t('Recipe version', 'Bersiyon ng recipe', 'Versione della ricetta')} ${recipe.version}`,
+      ),
     )
     updateTimers()
     if (resume)
