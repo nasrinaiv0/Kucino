@@ -43,6 +43,7 @@ class FetchTest(unittest.TestCase):
             self.assertIsNone(fetch.record(page(name)), name)
 
     def test_only_wikimedia_hosts_and_bitmaps(self):
+        self.assertIsNotNone(fetch.record(page(thumburl="https://thumb.wikimedia.org/a.jpg")))
         for info in (
             {"thumburl": "https://example.org/a.jpg"},
             {"thumburl": "http://upload.wikimedia.org/a.jpg"},

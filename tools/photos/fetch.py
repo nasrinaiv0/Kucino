@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "content" / "photos"
 PICKS = ROOT / "tools" / "photos" / "picks.json"
-HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org"}
+HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
 AGENT = "recipe-app-photo-fetch/1.0"
 MAX_BYTES = 25 * 1024 * 1024
 # Wikimedia throttles bursts, so requests are spaced and refusals are waited out.
