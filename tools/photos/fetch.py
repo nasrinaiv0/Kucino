@@ -30,7 +30,21 @@ MAX_BYTES = 25 * 1024 * 1024
 # Wikimedia throttles bursts, so requests are spaced and refusals are waited out.
 PAUSE = 1.0
 ATTEMPTS = 6
+BUSY = {"cirrussearch-too-busy-error", "ratelimited", "maxlag"}
 LICENSE = re.compile(r"^(?:CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$")
+# Curated categories are read first; the text search only fills a thin result.
+CATEGORIES = {
+    "adobo": ("Chicken adobo", "Adobo"),
+    "aglio": ("Spaghetti aglio e olio", "Spaghetti aglio, olio e peperoncino"),
+    "gelato": ("Lemon sorbet", "Lemon ice cream"),
+    "halo": ("Halo-halo",),
+    "kare": ("Kare-kare",),
+    "pancit": ("Pancit bihon", "Pancit"),
+    "pears": ("Pear compote", "Poached pears"),
+    "sinigang": ("Sinigang",),
+    "tinola": ("Tinola",),
+}
+ENOUGH = 16
 SEARCHES = {
     "adobo": "chicken adobo dish",
     "aglio": "spaghetti aglio olio peperoncino",
@@ -122,8 +136,16 @@ def query(width, **params):
     params.update(
         action="query", format="json", prop="imageinfo", iiprop="url|mime|extmetadata", iiurlwidth=width
     )
-    found = json.loads(read(f"https://commons.wikimedia.org/w/api.php?{urlencode(params)}"))
-    return found.get("query", {}).get("pages", {}).values()
+    url = f"https://commons.wikimedia.org/w/api.php?{urlencode(params)}"
+    # A busy server answers 200 with an error body, which is not the same as no results.
+    for attempt in range(ATTEMPTS):
+        found = json.loads(read(url))
+        code = found.get("error", {}).get("code")
+        if not code:
+            return found.get("query", {}).get("pages", {}).values()
+        if code not in BUSY or attempt == ATTEMPTS - 1:
+            raise ValueError(f"Wikimedia refused the query: {code}")
+        time.sleep(retry_delay(None, attempt))
 
 
 def decode(data):
@@ -134,17 +156,36 @@ def decode(data):
         return ImageOps.exif_transpose(image).convert("RGB")
 
 
+def usable(recipe, search):
+    """Up to 24 openly licensed files for one dish, as (title, facts) pairs."""
+    found = {}
+    sources = [
+        dict(generator="categorymembers", gcmtitle=f"Category:{name}", gcmtype="file", gcmlimit=40)
+        for name in CATEGORIES.get(recipe, ())
+    ]
+    sources.append(dict(generator="search", gsrsearch=f"{search} filetype:bitmap", gsrnamespace=6, gsrlimit=40))
+    for params in sources:
+        if len(found) >= ENOUGH:
+            break
+        for page in query(500, **params):
+            if facts := record(page):
+                found[page["title"]] = facts
+    return list(found.items())[:24]
+
+
 def candidates(directory):
     from PIL import Image, ImageDraw
 
     directory.mkdir(parents=True, exist_ok=True)
     for recipe, search in SEARCHES.items():
-        if (directory / f"{recipe}.json").exists():
+        listing_file = directory / f"{recipe}.json"
+        if listing_file.exists() and json.loads(listing_file.read_text()):
             continue
-        pages = query(
-            500, generator="search", gsrsearch=f"{search} filetype:bitmap", gsrnamespace=6, gsrlimit=40
-        )
-        found = [(page["title"], facts) for page in pages if (facts := record(page))][:24]
+        try:
+            found = usable(recipe, search)
+        except (OSError, ValueError) as error:
+            print(f"later {recipe}: {error}", file=sys.stderr, flush=True)
+            continue
         sheet = Image.new("RGB", (6 * 320, 4 * 340), "white")
         listing = []
         for index, (title, facts) in enumerate(found):
@@ -159,7 +200,7 @@ def candidates(directory):
             ImageDraw.Draw(sheet).text((spot[0] + 8, spot[1] + 318), f"{index}", fill="black")
             listing.append({"index": index, "title": title, **facts})
         sheet.save(directory / f"{recipe}.jpg", quality=85)
-        (directory / f"{recipe}.json").write_text(json.dumps(listing, indent=1))
+        listing_file.write_text(json.dumps(listing, indent=1))
         print(recipe, len(listing), flush=True)
 
 

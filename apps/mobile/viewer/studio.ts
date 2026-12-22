@@ -88,7 +88,9 @@ export class Studio {
   #environment: WebGLRenderTarget | null = null
   #texture = falloff()
   #plane = new PlaneGeometry(1, 1)
-  #shadows: Mesh<PlaneGeometry, MeshBasicMaterial>[] = []
+  // Keyed by slot: ingredients that have not started moving cast none, and the
+  // gaps that leaves in an array crashed the next frame.
+  #shadows = new Map<number, Mesh<PlaneGeometry, MeshBasicMaterial>>()
   #width = 0
   #height = 0
   #ratio = 0
@@ -168,11 +170,11 @@ export class Studio {
       view.updateProjectionMatrix()
       this.#light = scale
     }
-    for (const shadow of this.#shadows) shadow.visible = false
+    for (const shadow of this.#shadows.values()) shadow.visible = false
   }
   contact(index: number, b: Rect, pitch: number, strength: number, cooked = false) {
     if (strength < 0.01) return
-    let obj = this.#shadows[index]
+    let obj = this.#shadows.get(index)
     if (!obj) {
       obj = new Mesh(
         this.#plane,
@@ -184,7 +186,7 @@ export class Studio {
         }),
       )
       this.scene.add(obj)
-      this.#shadows[index] = obj
+      this.#shadows.set(index, obj)
     }
     const span = cooked ? b.w * 1.19 : b.w * 0.92
     const depth = cooked ? span * (0.09 + 0.9 * Math.sin(pitch * degrees)) : Math.min(b.h * 0.6, span * 0.35)
@@ -209,7 +211,7 @@ export class Studio {
     this.key.shadow.dispose()
     this.#plane.dispose()
     this.#texture.dispose()
-    for (const obj of this.#shadows) obj.material.dispose()
+    for (const obj of this.#shadows.values()) obj.material.dispose()
     this.scene.clear()
     this.renderer.dispose()
     this.renderer.forceContextLoss()
