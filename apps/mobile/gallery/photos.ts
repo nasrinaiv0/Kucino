@@ -8,7 +8,8 @@ export type Photo = {
   author: string
   license: string
   licenseURL: string | null
-  source: string
+  /** Null only for the owner's own pictures, which have nowhere to link to. */
+  source: string | null
 }
 
 declare const __PHOTOS__: unknown
@@ -32,7 +33,7 @@ function isPhoto(value: unknown): value is Photo {
     text(photo.author) &&
     text(photo.license) &&
     (photo.licenseURL === null || secure(photo.licenseURL)) &&
-    secure(photo.source)
+    (secure(photo.source) || (photo.source === null && photo.license === 'Own photo'))
   )
 }
 

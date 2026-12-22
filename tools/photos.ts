@@ -8,12 +8,16 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import type { Photo } from '../apps/mobile/gallery/photos.ts'
 
+/** The owner's own pictures have no licence page or source address to link to. */
+export const OWN = 'Own photo'
 const name = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/)
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 const https = z.url({ protocol: /^https$/ })
 // Public domain and attribution licences only: no NonCommercial or NoDerivatives.
-const license = z.string().regex(/^(?:CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$/)
-const entry = z.strictObject({
+const license = z
+  .string()
+  .regex(/^(?:Own photo|CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$/)
+const fields = z.strictObject({
   file: name,
   sha256,
   thumb: name,
@@ -24,9 +28,14 @@ const entry = z.strictObject({
   author: z.string().min(1).max(200),
   license,
   licenseURL: https.nullable(),
-  source: https,
+  source: https.nullable(),
 })
-const manifest = z.record(z.string().regex(/^[a-z]+$/), z.array(entry).max(24))
+export const photoEntry = fields.refine((photo) => photo.source !== null || photo.license === OWN, {
+  message: 'A photo from elsewhere needs its source address',
+})
+export type PhotoEntry = z.infer<typeof photoEntry>
+export const MAX_PHOTOS = 24
+export const photoManifest = z.record(z.string().regex(/^[a-z]+$/), z.array(photoEntry).max(MAX_PHOTOS))
 
 export async function photoLibrary(directory: string, emit: (file: string, data: Buffer) => Promise<string>) {
   const text = await readFile(join(directory, 'manifest.json'), 'utf8').catch(
@@ -44,7 +53,7 @@ export async function photoLibrary(directory: string, emit: (file: string, data:
     return emit(file.replace('.webp', `-${digest.slice(0, 16)}.webp`), data)
   }
   const library: Record<string, Photo[]> = {}
-  for (const [recipe, entries] of Object.entries(manifest.parse(JSON.parse(text)))) {
+  for (const [recipe, entries] of Object.entries(photoManifest.parse(JSON.parse(text)))) {
     library[recipe] = []
     for (const { file, sha256: digest, thumb, thumbSha256, ...details } of entries)
       library[recipe].push({

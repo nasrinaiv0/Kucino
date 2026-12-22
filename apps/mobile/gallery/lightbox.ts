@@ -49,12 +49,15 @@ export function openPhotos(photos: Photo[], start: number, origin: HTMLElement, 
     const photo = photos[index]
     if (!photo) return
     view.title.textContent = `${index + 1} / ${total}`
-    credit.replaceChildren(
-      `${t('Photo by', 'Larawan ni', 'Foto di')} `,
-      link(photo.source, photo.author),
-      ', ',
-      photo.licenseURL ? link(photo.licenseURL, photo.license) : photo.license,
-    )
+    const by = `${t('Photo by', 'Larawan ni', 'Foto di')} `
+    if (!photo.source) credit.replaceChildren(by, photo.author)
+    else
+      credit.replaceChildren(
+        by,
+        link(photo.source, photo.author),
+        ', ',
+        photo.licenseURL ? link(photo.licenseURL, photo.license) : photo.license,
+      )
   }
   function render() {
     const width = slides[0]?.offsetWidth ?? 0

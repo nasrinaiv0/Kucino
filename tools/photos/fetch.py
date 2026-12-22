@@ -1,7 +1,7 @@
 """Gather openly licensed dish photographs from Wikimedia Commons.
 
 python3 -I tools/photos/fetch.py candidates OUTPUT_DIR   # search and make contact sheets
-python3 -I tools/photos/fetch.py publish                 # build content/photos from picks.json
+python3 -I tools/photos/fetch.py publish                 # fill empty dishes from picks.json
 
 A person chooses the photos: look at the sheets, then list the chosen Commons
 titles per recipe in tools/photos/picks.json. Downloads are untrusted, so only
@@ -16,6 +16,7 @@ import re
 import sys
 import time
 from html.parser import HTMLParser
+from itertools import zip_longest
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -32,29 +33,28 @@ PAUSE = 1.0
 ATTEMPTS = 6
 BUSY = {"cirrussearch-too-busy-error", "ratelimited", "maxlag"}
 LICENSE = re.compile(r"^(?:CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$")
-# Curated categories are read first; the text search only fills a thin result.
+# Curated categories and several searches per dish: names vary by language.
 CATEGORIES = {
-    "adobo": ("Chicken adobo", "Adobo"),
+    "adobo": ("Chicken adobo",),
     "aglio": ("Spaghetti aglio e olio", "Spaghetti aglio, olio e peperoncino"),
     "gelato": ("Lemon sorbet", "Lemon ice cream"),
     "halo": ("Halo-halo",),
     "kare": ("Kare-kare",),
     "pancit": ("Pancit bihon", "Pancit"),
     "pears": ("Pear compote", "Poached pears"),
-    "sinigang": ("Sinigang",),
+    "sinigang": ("Sinigang na baboy", "Sinigang"),
     "tinola": ("Tinola",),
 }
-ENOUGH = 16
 SEARCHES = {
-    "adobo": "chicken adobo dish",
-    "aglio": "spaghetti aglio olio peperoncino",
-    "gelato": "lemon gelato",
-    "halo": "halo-halo dessert",
-    "kare": "kare-kare dish",
-    "pancit": "pancit bihon",
-    "pears": "pear compote",
-    "sinigang": "sinigang",
-    "tinola": "chicken tinola",
+    "adobo": ("chicken adobo", "adobong manok", "Filipino adobo chicken"),
+    "aglio": ("spaghetti aglio olio peperoncino",),
+    "gelato": ("lemon sorbet", "sorbetto al limone", "lemon gelato", "Zitronensorbet"),
+    "halo": ("halo-halo dessert", "halo-halo ube leche flan"),
+    "kare": ("kare-kare dish",),
+    "pancit": ("pancit bihon",),
+    "pears": ("pear compote", "poached pears"),
+    "sinigang": ("sinigang na baboy", "pork sinigang"),
+    "tinola": ("chicken tinola",),
 }
 
 
@@ -156,20 +156,35 @@ def decode(data):
         return ImageOps.exif_transpose(image).convert("RGB")
 
 
-def usable(recipe, search):
-    """Up to 24 openly licensed files for one dish, as (title, facts) pairs."""
-    found = {}
+def usable(recipe):
+    """Up to 24 openly licensed files for one dish, as (title, facts) pairs.
+
+    Sources take turns so one uploader's long series cannot fill the whole list.
+    """
     sources = [
         dict(generator="categorymembers", gcmtitle=f"Category:{name}", gcmtype="file", gcmlimit=40)
         for name in CATEGORIES.get(recipe, ())
     ]
-    sources.append(dict(generator="search", gsrsearch=f"{search} filetype:bitmap", gsrnamespace=6, gsrlimit=40))
+    sources += [
+        dict(generator="search", gsrsearch=f"{words} filetype:bitmap", gsrnamespace=6, gsrlimit=40)
+        for words in SEARCHES[recipe]
+    ]
+    lists, failure = [], None
     for params in sources:
-        if len(found) >= ENOUGH:
-            break
-        for page in query(500, **params):
-            if facts := record(page):
-                found[page["title"]] = facts
+        try:
+            pages = query(500, **params)
+        except (OSError, ValueError) as error:
+            failure = error
+            continue
+        lists.append([(page["title"], facts) for page in pages if (facts := record(page))])
+    # One busy source should not cost the others, but nothing at all is not an answer.
+    if failure and not any(lists):
+        raise failure
+    found = {}
+    for row in zip_longest(*lists):
+        for item in row:
+            if item:
+                found.setdefault(*item)
     return list(found.items())[:24]
 
 
@@ -177,12 +192,12 @@ def candidates(directory):
     from PIL import Image, ImageDraw
 
     directory.mkdir(parents=True, exist_ok=True)
-    for recipe, search in SEARCHES.items():
+    for recipe in SEARCHES:
         listing_file = directory / f"{recipe}.json"
         if listing_file.exists() and json.loads(listing_file.read_text()):
             continue
         try:
-            found = usable(recipe, search)
+            found = usable(recipe)
         except (OSError, ValueError) as error:
             print(f"later {recipe}: {error}", file=sys.stderr, flush=True)
             continue
@@ -220,24 +235,30 @@ def save(image, edge, quality, stem):
 def publish():
     picks = json.loads(PICKS.read_text())
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    manifest = {}
+    listing = OUTPUT / "manifest.json"
+    manifest = json.loads(listing.read_text()) if listing.exists() else {}
     for recipe, titles in picks.items():
         if not re.fullmatch(r"[a-z]+", recipe):
             raise ValueError(f"Bad recipe id {recipe}")
-        manifest[recipe] = []
+        # A dish that already has photos is left alone: the owner may have changed them.
+        if manifest.get(recipe):
+            continue
+        pages = {page["title"]: page for page in query(1920, titles="|".join(titles))}
+        entries = []
         for number, title in enumerate(titles, 1):
-            facts = next((r for page in query(1920, titles=title) if (r := record(page))), None)
+            facts = record(pages.get(title, {}))
             if not facts:
                 raise ValueError(f"{title} is missing or not openly licensed")
             image = decode(read(facts.pop("image")))
             file, sha256, (width, height) = save(image, 1600, 80, f"{recipe}-{number}")
             thumb, thumb_sha256, _ = save(image, 420, 76, f"{recipe}-{number}-t")
-            manifest[recipe].append(
+            entries.append(
                 dict(file=file, sha256=sha256, thumb=thumb, thumbSha256=thumb_sha256,
                      width=width, height=height, **facts)
             )
             print(recipe, number, facts["license"], flush=True)
-    (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+        manifest[recipe] = entries
+        listing.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
 
 
 def main(arguments):
