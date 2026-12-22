@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { build } from 'esbuild'
+import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
 import { photoLibrary } from './photos.ts'
+import { shelfLibrary } from './shelves.ts'
 import { videoLibrary } from './videos.ts'
 
 const dest = 'build/web'
@@ -27,6 +29,13 @@ await mkdir(dest, { recursive: true })
 // Photos load on demand, so they stay out of the offline shell.
 const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
 const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit))
+const recipeIds = (await readdir('content/recipes'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.slice(0, -5))
+const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)
+const stills = z
+  .record(z.string(), z.number().min(0.3).max(3))
+  .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
 const videos = await videoLibrary('content/videos.json')
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
@@ -46,6 +55,8 @@ const js = await build({
     __PHOTOS__: JSON.stringify(photos),
     __VIDEOS__: JSON.stringify(videos),
     __CHEFS__: JSON.stringify(chefs),
+    __SHELVES__: JSON.stringify(shelves),
+    __STILLS__: JSON.stringify(stills),
   },
 })
 let main = ''
@@ -66,7 +77,7 @@ for (const [font, axes] of Object.entries(fonts)) {
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
   style = style.replaceAll(`@${font}@`, url)
 }
-for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light', 'steam']) {
+for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light']) {
   const path = await resource(`content/studio/${shape}.webp`)
   style = style.replaceAll(`@${shape}@`, path)
 }

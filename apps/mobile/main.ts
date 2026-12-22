@@ -1,4 +1,4 @@
-import { BookOpen, History, Languages, RefreshCw, Settings2, Trash2 } from 'lucide'
+import { BookOpen, History, Languages, RefreshCw, Settings2, Trash2, Wind } from 'lucide'
 import type { Locale, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { chefById } from './chefs/chefs.ts'
@@ -24,7 +24,9 @@ import {
   modalOpen,
   pressed,
   type Sheet,
+  setSteam,
   sheet,
+  steamWanted,
   t,
 } from './ui.ts'
 
@@ -150,7 +152,8 @@ function open(card: RecipeCard, portions?: string) {
 }
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
-  const [, kind, id, version] = location.hash.split('/')
+  const [path = ''] = location.hash.split('?')
+  const [, kind, id, version] = path.split('/')
   const page = pageFor(kind, id)
   if (page) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
@@ -234,6 +237,21 @@ function settings() {
     pressed(b, document.documentElement.dataset.theme === style)
     themes.append(b)
   }
+  const steam = el('div', 'segments')
+  for (const on of [true, false]) {
+    const label = on ? t('On', 'Bukas', 'Attivo') : t('Off', 'Sarado', 'Disattivo')
+    const b = button(
+      '',
+      label,
+      () => {
+        setSteam(on)
+        for (const option of steam.querySelectorAll('button')) pressed(option, option === b)
+      },
+      label,
+    )
+    pressed(b, steamWanted() === on)
+    steam.append(b)
+  }
   const clear = action(
     t('Forget this profile', 'Alisin ang profile', 'Dimentica questo profilo'),
     Trash2,
@@ -266,6 +284,8 @@ function settings() {
     picker,
     el('h3', '', icon(Settings2), t('Appearance', 'Hitsura', 'Aspetto')),
     themes,
+    el('h3', '', icon(Wind), t('Steam and mist', 'Usok at singaw', 'Vapore e nebbia')),
+    steam,
     el('h3', '', icon(History), t('Cooking and privacy', 'Pagluluto at privacy', 'Cucina e privacy')),
     el(
       'p',

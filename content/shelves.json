@@ -1,0 +1,11 @@
+{
+  "adobo": { "type": "rice", "main": ["chicken"], "served": "hot", "special": true },
+  "aglio": { "type": "noodles", "main": ["pasta"], "served": "hot", "special": false },
+  "gelato": { "type": "dessert", "main": ["fruit"], "served": "cold", "special": false },
+  "halo": { "type": "dessert", "main": ["fruit"], "served": "cold", "special": true },
+  "kare": { "type": "rice", "main": ["beef"], "served": "hot", "special": true },
+  "pancit": { "type": "noodles", "main": ["chicken", "seafood"], "served": "hot", "special": false },
+  "pears": { "type": "dessert", "main": ["fruit"], "served": null, "special": false },
+  "sinigang": { "type": "soup", "main": ["pork"], "served": "hot", "special": true },
+  "tinola": { "type": "soup", "main": ["chicken"], "served": "hot", "special": false }
+}

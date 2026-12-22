@@ -23,7 +23,7 @@ async function open(page: Page, path = '/#/recipe/adobo') {
 test('30% viewer, gestures, reversible real geometry and list synchronization', async ({ page }) => {
   await open(page)
   const viewer = page.locator('.viewer')
-  const canvas = viewer.locator('canvas')
+  const canvas = viewer.locator('canvas.turntable')
   const bounds = await canvas.boundingBox()
   expect(bounds).toBeTruthy()
   if (!bounds) throw new Error('No canvas')

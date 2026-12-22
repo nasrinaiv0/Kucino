@@ -3,6 +3,7 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { chefs } from '../chefs/chefs.ts'
 import { chefTile } from '../chefs/tile.ts'
 import type { Kitchen } from '../data.ts'
+import { categories } from '../explore/categories.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
 import { action, button, el, icon, local, picture, t } from '../ui.ts'
@@ -46,7 +47,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     void facing.offsetWidth // Restarts the short fade for the new name.
     facing.classList.add('fresh')
   }
-  const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open)
+  const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open, actions.origin)
   face(start)
   const mine = el('section', 'mine')
   const refresh = () => {
@@ -95,6 +96,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
         ),
       ),
       mine,
+      categories(cards).root,
       chefs.length > 0 &&
         el(
           'section',

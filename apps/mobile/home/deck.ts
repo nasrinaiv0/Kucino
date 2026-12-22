@@ -1,5 +1,6 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { photosFor } from '../gallery/photos.ts'
+import { photoCard } from '../shell/card.ts'
 import { button, el, local, motion, picture } from '../ui.ts'
 
 export function dishPhoto(card: RecipeCard) {
@@ -12,6 +13,7 @@ export function deck(
   label: string,
   chosen: (index: number) => void,
   open: (card: RecipeCard) => void,
+  origin: (country: string) => string,
 ) {
   const root = el('ul', 'deck')
   root.setAttribute('aria-label', label)
@@ -26,13 +28,14 @@ export function deck(
     const photo = dishPhoto(card)
     const image = photo ? picture(photo.src) : card.preview ? picture(card.preview.url, '', 'model') : null
     if (image && Math.abs(index - start) > 1) image.loading = 'lazy'
-    const face = button(
-      'face',
-      local(card.title),
-      () => (index === current ? open(card) : centre(item, true)),
+    const face = button('face', null, () => (index === current ? open(card) : centre(item, true)))
+    photoCard(face, {
+      subject: card.id,
       image,
-    )
-    face.dataset.subject = card.id
+      tone: photo?.tone,
+      title: local(card.title),
+      note: origin(card.country),
+    })
     face.addEventListener('focus', () => {
       if (face.matches(':focus-visible')) centre(item, true)
     })

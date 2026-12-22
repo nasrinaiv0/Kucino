@@ -4,6 +4,7 @@ import type { Local, Locale } from '../../packages/contracts/cooking.ts'
 
 const languageKey = 'kucino-ui-lang'
 const themeKey = 'kucino-ui-theme'
+const steamKey = 'kucino-ui-steam'
 type Theme = 'system' | 'light' | 'dark'
 function stored(key: string) {
   try {
@@ -51,6 +52,12 @@ export function applyTheme(theme?: Theme) {
   document.documentElement.dataset.theme = active === 'light' || active === 'dark' ? active : 'system'
   updateAppearance()
   if (theme) preference(themeKey, theme)
+}
+/** Moving vapour never stops by itself, so people need a way to stop it. */
+export const steamWanted = () => stored(steamKey) !== 'off'
+export function setSteam(on: boolean) {
+  preference(steamKey, on ? 'on' : 'off')
+  document.dispatchEvent(new Event('steam-changed'))
 }
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 export const motion = () => !reduced.matches

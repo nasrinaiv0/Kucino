@@ -1,7 +1,7 @@
 /** Joins each chef's reviewed profile to a licensed portrait for the web build. */
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import type { Chef } from '../apps/mobile/chefs/chefs.ts'
+import { type Chef, CUISINES } from '../apps/mobile/chefs/chefs.ts'
 import type { Photo } from '../apps/mobile/gallery/photos.ts'
 
 const text = z.string().min(1).max(320)
@@ -11,6 +11,7 @@ export const chefProfiles = z.array(
     name: text,
     country: z.string().regex(/^[A-Z]{2}$/),
     city: text,
+    cuisines: z.array(z.enum(CUISINES)).min(1),
     summary: z.strictObject({ en: text, fil: text, it: text }),
     /** Where a reader can check the summary. */
     source: z.url({ protocol: /^https$/ }),

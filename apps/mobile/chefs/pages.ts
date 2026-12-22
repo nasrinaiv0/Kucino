@@ -3,12 +3,19 @@ import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
 import { el, icon, link, local, picture, t } from '../ui.ts'
 import { type Chef, chefs } from './chefs.ts'
+import { chefFilter } from './filter.ts'
 import { chefTile } from './tile.ts'
 
 type Origin = (country: string) => string
 
 export function chefsPage(origin: Origin): Page {
   const title = t('Chefs', 'Mga chef', 'Chef')
+  const grid = el('ul', 'chef-grid')
+  const none = el('p', 'quiet', t('No chefs match.', 'Walang tugmang chef.', 'Nessuno chef corrisponde.'))
+  const show = (shown: readonly Chef[]) => {
+    grid.replaceChildren(...shown.map((chef) => el('li', '', chefTile(chef, origin))))
+    none.hidden = shown.length > 0
+  }
   const root = el(
     'main',
     'page chefs',
@@ -18,7 +25,7 @@ export function chefsPage(origin: Origin): Page {
       el(
         'header',
         'page-head',
-        el('h1', '', title),
+        el('div', 'page-title', el('h1', '', title), chefs.length > 1 && chefFilter(chefs, origin, show)),
         el(
           'p',
           'lede',
@@ -29,8 +36,9 @@ export function chefsPage(origin: Origin): Page {
           ),
         ),
       ),
+      chefs.length > 1 && none,
       chefs.length
-        ? el('ul', 'chef-grid', ...chefs.map((chef) => el('li', '', chefTile(chef, origin))))
+        ? grid
         : el('p', 'quiet', t('No profiles yet.', 'Wala pang profile.', 'Ancora nessun profilo.')),
     ),
     tabBar('chefs'),

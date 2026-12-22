@@ -144,7 +144,7 @@ function series(frames: Pick<Frame, 'time' | 'dpr' | 'calls' | 'triangles'>[]) {
 }
 async function orbit(page: Page) {
   const samples = await page.evaluate(async () => {
-    const canvas = document.querySelector('canvas')
+    const canvas = document.querySelector<HTMLCanvasElement>('canvas.turntable')
     const viewer = document.querySelector<HTMLElement>('.viewer')
     if (!canvas || !viewer) throw Error('No renderer')
     const results: Pick<Frame, 'time' | 'dpr' | 'calls' | 'triangles'>[] = []
@@ -177,7 +177,7 @@ async function timing(quality: 'full' | 'lite') {
   const context = await browser.newContext({ ...options, reducedMotion: 'reduce' })
   const page = await context.newPage()
   const root = await open(page, 'adobo', quality)
-  const backend = await root.locator('canvas').evaluate((el) => {
+  const backend = await root.locator('canvas.turntable').evaluate((el) => {
     const gl = (el as HTMLCanvasElement).getContext('webgl2')
     const info = gl?.getExtension('WEBGL_debug_renderer_info')
     return gl && info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'unreported'

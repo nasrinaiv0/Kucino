@@ -1,47 +1,54 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { button, checking, el, language, local, t } from '../ui.ts'
+import { choices, filterButton, type Group } from '../shell/filter.ts'
+import { local, t } from '../ui.ts'
+import { type Choice, FACETS, valuesOf } from './facets.ts'
+import { facetName, valueName } from './labels.ts'
 
-/** Checkboxes that hide dishes by ingredient. The choice lasts for this tab only. */
-export function ingredientFilter(cards: RecipeCard[], excluded: Set<string>, changed: () => void) {
+type Options = {
+  cards: RecipeCard[]
+  choice: Choice
+  excluded: Set<string>
+  origin: (country: string) => string
+  changed: () => void
+  closed: () => void
+}
+function facetGroups({ cards, choice, origin }: Options): Group[] {
+  const found = cards.map((card) => valuesOf(card))
+  // Kinds of dish have their own photo row on the page, so they are not repeated here.
+  return FACETS.filter((facet) => facet !== 'type').flatMap((facet) => {
+    const label = facet === 'country' ? origin : valueName
+    const options = choices(
+      found.flatMap((value) => value[facet]),
+      label,
+    )
+    return options.length > 1 ? [{ name: facetName(facet), options, chosen: choice[facet] }] : []
+  })
+}
+/** Hides dishes by ingredient. This choice stays out of the shareable address. */
+function avoiding({ cards, excluded }: Options): Group {
   const names = new Map(
-    cards.flatMap((c) => c.ingredients.map((i) => [i.ingredientId, local(i.name)] as const)),
+    cards.flatMap((card) => card.ingredients.map((i) => [i.ingredientId, local(i.name)] as const)),
   )
-  const choices = el('div', 'choices')
-  for (const [id, name] of [...names].sort((a, b) => a[1].localeCompare(b[1], language))) {
-    const row = checking(name, excluded.has(id), (on) => {
-      if (on) excluded.add(id)
-      else excluded.delete(id)
-      changed()
-    })
-    row.append(name)
-    choices.append(row)
+  return {
+    name: t('Hide ingredients', 'Itago ang sangkap', 'Nascondi ingredienti'),
+    options: choices([...names.keys()], (id) => names.get(id) ?? id),
+    chosen: excluded,
+    none: t('None', 'Wala', 'Nessuno'),
+    note: t(
+      'Only for this tab. Still check every label.',
+      'Sa tab na ito lang. Suriin pa rin ang etiketa.',
+      'Solo in questa scheda. Controlla le etichette.',
+    ),
   }
-  const clear = t('Clear filters', 'Alisin ang mga salaan', 'Azzera filtri')
-  const root = el(
-    'section',
-    'filter',
-    el('h2', '', t('Hide dishes containing', 'Itago ang mga putaheng may', 'Nascondi piatti con')),
-    el(
-      'p',
-      'quiet',
-      t(
-        'Only for this tab. Still check every label.',
-        'Sa tab na ito lang. Suriin pa rin ang etiketa.',
-        'Solo in questa scheda. Controlla le etichette.',
-      ),
-    ),
-    button(
-      'plain',
-      clear,
-      () => {
-        excluded.clear()
-        for (const input of choices.querySelectorAll('input')) input.checked = false
-        changed()
-      },
-      clear,
-    ),
-    choices,
-  )
-  root.hidden = true
-  return root
+}
+export function dishFilter(options: Options) {
+  return filterButton({
+    groups: [...facetGroups(options), avoiding(options)],
+    changed: options.changed,
+    closed: options.closed,
+    results: (found) =>
+      found === 1
+        ? t('Show 1 dish', 'Ipakita ang 1 putahe', 'Mostra 1 piatto')
+        : t(`Show ${found} dishes`, `Ipakita ang ${found} putahe`, `Mostra ${found} piatti`),
+  })
 }

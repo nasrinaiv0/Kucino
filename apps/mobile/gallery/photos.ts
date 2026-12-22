@@ -10,11 +10,14 @@ export type Photo = {
   licenseURL: string | null
   /** Null only for the owner's own pictures, which have nowhere to link to. */
   source: string | null
+  /** The photo's own lower colour, dark enough for white text. */
+  tone: string
 }
 
 declare const __PHOTOS__: unknown
 
 const local = /^\/[a-zA-Z0-9_-]+\.webp$/
+const hex = /^#[0-9a-f]{6}$/
 const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 const secure = (value: unknown) => text(value) && value.startsWith('https://')
 const size = (value: unknown) => Number.isInteger(value) && Number(value) > 0
@@ -32,6 +35,8 @@ function isPhoto(value: unknown): value is Photo {
     text(photo.title) &&
     text(photo.author) &&
     text(photo.license) &&
+    text(photo.tone) &&
+    hex.test(photo.tone) &&
     (photo.licenseURL === null || secure(photo.licenseURL)) &&
     (secure(photo.source) || (photo.source === null && photo.license === 'Own photo'))
   )

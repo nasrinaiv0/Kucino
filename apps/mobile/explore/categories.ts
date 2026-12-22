@@ -1,0 +1,45 @@
+import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { dishPhoto } from '../home/deck.ts'
+import { el, picture, t } from '../ui.ts'
+import { address, type Choice, TYPES, valuesOf } from './facets.ts'
+import { valueName } from './labels.ts'
+
+/** Round photo links for each kind of dish, the owner's specials first. */
+export function categories(cards: RecipeCard[], choice?: Choice) {
+  const links = new Map<string, HTMLAnchorElement>()
+  const taken = new Set<string>()
+  const items = ['special', ...TYPES].flatMap((type) => {
+    const dishes = cards.filter((card) => valuesOf(card).type.includes(type))
+    // Each circle shows a different dish while there are enough to go round.
+    const face = dishes.find((card) => !taken.has(card.id)) ?? dishes[0]
+    if (!face) return []
+    taken.add(face.id)
+    const photo = dishPhoto(face)
+    const item = el(
+      'a',
+      'category',
+      el('span', 'category-photo', photo && picture(photo.thumb)),
+      el('span', '', valueName(type)),
+    )
+    if (choice?.type.has(type)) item.setAttribute('aria-current', 'true')
+    links.set(type, item)
+    return [el('li', '', item)]
+  })
+  const root = el('ul', 'categories', ...items)
+  root.setAttribute('aria-label', t('Categories', 'Mga kategorya', 'Categorie'))
+  // Changing the kind of dish keeps every other filter, and a second tap lets it go.
+  const update = () => {
+    for (const [type, link] of links)
+      link.href = address('#/explore', { ...choice, type: choice?.type.has(type) ? [] : [type] })
+  }
+  update()
+  return {
+    root,
+    update,
+    /** Brings the chosen kind into view when it sits beyond the edge. */
+    reveal() {
+      const item = root.querySelector<HTMLElement>('[aria-current]')?.parentElement
+      if (item) root.scrollLeft = item.offsetLeft - (root.clientWidth - item.offsetWidth) / 2
+    },
+  }
+}

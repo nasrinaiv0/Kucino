@@ -5,8 +5,10 @@
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import sharp from 'sharp'
 import { z } from 'zod'
 import type { Photo } from '../apps/mobile/gallery/photos.ts'
+import { toneOf } from './tone.ts'
 
 /** The owner's own pictures have no licence page or source address to link to. */
 export const OWN = 'Own photo'
@@ -55,12 +57,17 @@ export async function photoLibrary(directory: string, emit: (file: string, data:
   const library: Record<string, Photo[]> = {}
   for (const [recipe, entries] of Object.entries(photoManifest.parse(JSON.parse(text)))) {
     library[recipe] = []
-    for (const { file, sha256: digest, thumb, thumbSha256, ...details } of entries)
+    for (const { file, sha256: digest, thumb, thumbSha256, ...details } of entries) {
+      const { width, height } = await sharp(join(directory, file)).metadata()
+      if (width !== details.width || height !== details.height)
+        throw new Error(`Photo ${file} is ${width} by ${height}, not the size recorded`)
       library[recipe].push({
         ...details,
         src: await publish(file, digest),
         thumb: await publish(thumb, thumbSha256),
+        tone: await toneOf(await readFile(join(directory, thumb))),
       })
+    }
   }
   return library
 }

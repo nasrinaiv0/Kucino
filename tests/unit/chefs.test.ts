@@ -14,6 +14,7 @@ const photo = {
   license: 'CC0',
   licenseURL: null,
   source: 'https://commons.wikimedia.org/wiki/File:A.jpg',
+  tone: '#302010',
 }
 test('chef profiles are unique, translated and link to a source', async () => {
   const profiles = chefProfiles.parse(JSON.parse(await readFile(FILE, 'utf8')))
@@ -33,6 +34,7 @@ test('a profile with an insecure source is refused', () => {
     name: 'A',
     country: 'PH',
     city: 'Manila',
+    cuisines: ['filipino'],
     summary: { en: 'a', fil: 'b', it: 'c' },
     source: 'http://example.com',
     focus: '50% 25%',

@@ -4,6 +4,7 @@ blender -b --factory-startup --python-exit-code 1 -P tools/studio/portraits.py
 Append -- [cooked/adobo raw/garlic ...] to limit the job. --proof renders small and fast.
 
 Writes transparent WebP stills, with a soft contact shadow, into content/previews.
+Shipped dish stills come from tools/previews.ts instead, to match the live view.
 Only models from content/ are used. No photographs, scans or generated imagery.
 Stills are pinned by digest: run tools/bindings.ts and review after changing them.
 """

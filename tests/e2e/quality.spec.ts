@@ -48,7 +48,7 @@ test('responsive layouts keep settled objects, labels, controls and the article 
     const state = await settled(page)
     if (!state.f.moveText) expect(state.labels.length).toBeGreaterThan(0)
     else await expect(page.locator('[data-line] .select[aria-pressed=true]')).toBeInViewport()
-    await root.locator('canvas').press('ArrowRight')
+    await root.locator('canvas.turntable').press('ArrowRight')
     await expect.poll(async () => (await frame(page)).frames).toBeGreaterThan(state.f.frames)
     const next = await settled(page)
     expect(next.labels).toEqual(state.labels)
@@ -82,7 +82,7 @@ test('light and dark recipe, exploded view and guide have no automated WCAG A or
   await check('light')
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
   await expect(page.locator('html')).toHaveAttribute('data-appearance', 'dark')
-  await root.locator('canvas').press('Enter')
+  await root.locator('canvas.turntable').press('Enter')
   await settled(page)
   await check('dark expanded')
   await page.getByRole('button', { name: 'Start cooking' }).click()
@@ -96,7 +96,7 @@ test('camera uses the whole zoom range and preserves stable label positions thro
 }) => {
   test.setTimeout(130_000)
   const root = await ready(page)
-  const canvas = root.locator('canvas')
+  const canvas = root.locator('canvas.turntable')
   let width = (await frame(page)).projected[0]?.w ?? 0
   for (let i = 0; i < 4; i++) {
     const previous = (await frame(page)).frames
@@ -130,7 +130,7 @@ test('zoom input, double tap, interruption, pause and loss of graphics context',
 }) => {
   test.setTimeout(120_000)
   const root = await ready(page, 'adobo', false)
-  const canvas = root.locator('canvas')
+  const canvas = root.locator('canvas.turntable')
   if (browserName === 'chromium') {
     const client = await page.context().newCDPSession(page)
     const touch = async (type: 'touchStart' | 'touchMove' | 'touchEnd', radius = 0) => {

@@ -94,8 +94,8 @@ export class Studio {
   readonly renderer: WebGLRenderer
   readonly scene = new Scene()
   readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 10000)
-  readonly key = new DirectionalLight(0xfff6ec, KEY_INTENSITY)
-  readonly rim = new DirectionalLight(0xfff4e4, 1.65)
+  readonly key = new DirectionalLight(0xfff7ec, KEY_INTENSITY)
+  readonly rim = new DirectionalLight(0xfff1e0, 2.3)
   readonly bounce = new HemisphereLight(0xfff8ef, 0xc4b9ad, HEMISPHERE)
   #environment: WebGLRenderTarget | null = null
   #texture = falloff()
@@ -150,7 +150,7 @@ export class Studio {
       ) {
         this.#environment = studioMap(renderer, small)
         this.scene.environment = this.#environment.texture
-        this.scene.environmentIntensity = 0.52
+        this.scene.environmentIntensity = 0.44
         if (!capture) this.#develop = new Develop(renderer, small ? SAMPLES.lite : SAMPLES.full)
       } else {
         this.#fill = 1.72

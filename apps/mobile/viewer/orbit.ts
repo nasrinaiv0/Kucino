@@ -18,6 +18,11 @@ type Gesture = 'undecided' | 'swipe' | 'rotate' | 'ignore'
 // Leave the screen edges to the iOS and Android system back gestures.
 const EDGE = 24
 const INTRO_TURN = 26
+type Tap = Point & { seen: number }
+/** A second tap close behind the first. A busy frame can hold the first one up, so the wait
+ *  counts from when it was seen: until then nothing has answered it. */
+export const doubled = (last: Tap, next: Point) =>
+  next.at - last.seen <= 280 && next.at - last.at <= 600 && Math.hypot(next.x - last.x, next.y - last.y) < 36
 const span = (points: Map<number, Point>) => {
   const [a, b] = points.values()
   return a && b ? Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)) : 1
@@ -34,7 +39,7 @@ export class Orbit {
   #intent = new PointerIntent()
   #v = 0
   #reset: { yaw: number; pitch: number; zoom: number; at: number; ms: number } | null = null
-  #pending: Point | null = null
+  #pending: Tap | null = null
   #delay = 0
   #events = new AbortController()
   #gesture: Gesture = 'undecided'
@@ -222,12 +227,12 @@ export class Orbit {
     }
     clearTimeout(this.#delay)
     const last = this.#pending
-    if (last && next.at - last.at <= 280 && Math.hypot(next.x - last.x, next.y - last.y) < 36) {
+    if (last && doubled(last, next)) {
       this.reset()
       return
     }
     if (last) this.#input.tap(last.x, last.y)
-    this.#pending = next
+    this.#pending = { ...next, seen: performance.now() }
     this.#delay = window.setTimeout(() => {
       this.#pending = null
       this.#input.tap(next.x, next.y)

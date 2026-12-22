@@ -103,5 +103,65 @@
    "licenseURL": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jamie130412-2695.jpg"
   }
+ ],
+ "atala": [
+  {
+   "file": "atala-1.webp",
+   "sha256": "6be5d1deb4938b9f2fc2d06a51e05578d75e1d87a9935fbdf63d5047c82af15e",
+   "thumb": "atala-1-t.webp",
+   "thumbSha256": "61a4cf7df17ab12a058fae055caab78d474e4c1f9938a08cfeb4ba31d8d1c2bc",
+   "width": 620,
+   "height": 449,
+   "title": "Alex atala (15751919598)",
+   "author": "Leticia Bittencourt Cozinha Vibrante",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alex_atala_(15751919598).jpg"
+  }
+ ],
+ "martinez": [
+  {
+   "file": "martinez-1.webp",
+   "sha256": "bd164681f4d69586527de65c891a2398b9d885461c41239cc7817d83f7f49b01",
+   "thumb": "martinez-1-t.webp",
+   "thumbSha256": "5371b746025146cf703368dd9a03bb4253ef86024847fa31b649cce7008aabf9",
+   "width": 256,
+   "height": 305,
+   "title": "Virgilio Martínez Véliz",
+   "author": "Central Restaurante",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Virgilio_Mart%C3%ADnez_V%C3%A9liz.JPG"
+  }
+ ],
+ "ottolenghi": [
+  {
+   "file": "ottolenghi-1.webp",
+   "sha256": "92508a8326f8e50a898fd5dc79f95d69a53b9a568745cef87bc5157505d3fcb5",
+   "thumb": "ottolenghi-1-t.webp",
+   "thumbSha256": "c7e9cc2662662b0d9635e83fd24b4fac383e8feaae76afb075c63bf8f5766a62",
+   "width": 1067,
+   "height": 1600,
+   "title": "Yotam Ottolenghi",
+   "author": "Keiko Oikawa",
+   "license": "Public domain",
+   "licenseURL": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Yotam_Ottolenghi.jpg"
+  }
+ ],
+ "ramsay": [
+  {
+   "file": "ramsay-1.webp",
+   "sha256": "34d499ea61626bd9e52f3a53e23efdc565a22938e80eac4378687292532eb1e2",
+   "thumb": "ramsay-1-t.webp",
+   "thumbSha256": "1e8b0a244a3b4c9601daad4f9139cb08943ebef1ae9087b7fba3443f6cc367cf",
+   "width": 853,
+   "height": 1280,
+   "title": "Gordon Ramsay",
+   "author": "Dave Pullig",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gordon_Ramsay.jpg"
+  }
  ]
 }

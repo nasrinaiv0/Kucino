@@ -56,7 +56,7 @@ export type Surroundings = {
   arrival: number
 }
 const dish = (card: RecipeCard | null) =>
-  card && { title: local(card.title), image: card.preview?.url ?? null }
+  card && { id: card.id, title: local(card.title), image: card.preview?.url ?? null }
 const SECTION_GAP = 80
 export const portionLabel = (data: Scaled, count = data.portions) =>
   quantityLabel(data.recipe.servings, count)

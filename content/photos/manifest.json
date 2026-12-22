@@ -1,19 +1,6 @@
 {
  "adobo": [
   {
-   "file": "adobo-1.webp",
-   "sha256": "27be55a06a2b684f8ab75d7526fff1d881680e35b44410aaa8d303ebbbb53471",
-   "thumb": "adobo-1-t.webp",
-   "thumbSha256": "2cdb18c2175ab77efbadc30a116f0333817bab875218bc6eb30d67711969aad5",
-   "width": 1600,
-   "height": 1207,
-   "title": "Chicken Adobo over rice",
-   "author": "Jack Lawrence",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Adobo_over_rice.jpg"
-  },
-  {
    "file": "adobo-2.webp",
    "sha256": "a071bef7c8d2bd63eef0d0c5f50f366f9eb2e49127b71d51569d9d4893d33281",
    "thumb": "adobo-2-t.webp",
@@ -25,6 +12,19 @@
    "license": "CC BY 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Chicken_adobo_(Philippines)_2.jpg"
+  },
+  {
+   "file": "adobo-1.webp",
+   "sha256": "27be55a06a2b684f8ab75d7526fff1d881680e35b44410aaa8d303ebbbb53471",
+   "thumb": "adobo-1-t.webp",
+   "thumbSha256": "2cdb18c2175ab77efbadc30a116f0333817bab875218bc6eb30d67711969aad5",
+   "width": 1600,
+   "height": 1207,
+   "title": "Chicken Adobo over rice",
+   "author": "Jack Lawrence",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Adobo_over_rice.jpg"
   },
   {
    "file": "adobo-3.webp",
@@ -40,17 +40,17 @@
    "source": "https://commons.wikimedia.org/wiki/File:Filipino_Chicken_Adobo.JPG"
   },
   {
-   "file": "adobo-4.webp",
-   "sha256": "0aad6ad83be50788c2cb50865cec5e5091d0eb5e35951de26eb288cab38d8f90",
-   "thumb": "adobo-4-t.webp",
-   "thumbSha256": "d928c2e95a0ede5b2c09d6d55aab035f0c51825b28cd8b25938958b5fb9fe302",
+   "file": "adobo-6.webp",
+   "sha256": "c769eea13a41bdbabf7391d120ff79d54d0ce835c8f739eb86dce6abf063218b",
+   "thumb": "adobo-6-t.webp",
+   "thumbSha256": "28f15cb79c237d39ccae765fa0244f94c4a1671af38825419bbdad8c85e9b181",
    "width": 1600,
    "height": 1200,
-   "title": "Tropical White Chicken Adobo",
-   "author": "Mhackvidanes",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Tropical_White_Chicken_Adobo.jpg"
+   "title": "Homemade chicken adobo 1",
+   "author": "BrokenSphere",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Homemade_chicken_adobo_1.JPG"
   },
   {
    "file": "adobo-5.webp",
@@ -66,33 +66,20 @@
    "source": "https://commons.wikimedia.org/wiki/File:Homemade_chicken_adobo_2.JPG"
   },
   {
-   "file": "adobo-6.webp",
-   "sha256": "c769eea13a41bdbabf7391d120ff79d54d0ce835c8f739eb86dce6abf063218b",
-   "thumb": "adobo-6-t.webp",
-   "thumbSha256": "28f15cb79c237d39ccae765fa0244f94c4a1671af38825419bbdad8c85e9b181",
+   "file": "adobo-4.webp",
+   "sha256": "0aad6ad83be50788c2cb50865cec5e5091d0eb5e35951de26eb288cab38d8f90",
+   "thumb": "adobo-4-t.webp",
+   "thumbSha256": "d928c2e95a0ede5b2c09d6d55aab035f0c51825b28cd8b25938958b5fb9fe302",
    "width": 1600,
    "height": 1200,
-   "title": "Homemade chicken adobo 1",
-   "author": "BrokenSphere",
-   "license": "CC BY-SA 3.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Homemade_chicken_adobo_1.JPG"
+   "title": "Tropical White Chicken Adobo",
+   "author": "Mhackvidanes",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tropical_White_Chicken_Adobo.jpg"
   }
  ],
  "gelato": [
-  {
-   "file": "gelato-1.webp",
-   "sha256": "7d8841c7d6a5679a2d2732eec66bbefd8a1db691b5b7c6daf867bd743708276f",
-   "thumb": "gelato-1-t.webp",
-   "thumbSha256": "a50b8b3cbd7f61bdd8e8ef550e88f96bd6cbf28e0a76c3c85b9b457726fc2ad6",
-   "width": 1600,
-   "height": 1067,
-   "title": "Lemon sorbet (4173840081)",
-   "author": "Rex Roof from Ann Arbor, MI, USA",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Lemon_sorbet_(4173840081).jpg"
-  },
   {
    "file": "gelato-2.webp",
    "sha256": "194b11ffa8d5aea1baa2891db0ad7ccbe3138ae3e9e5da346c6a1a2bb7c1e7ae",
@@ -107,17 +94,30 @@
    "source": "https://commons.wikimedia.org/wiki/File:Lebanese_lemonade_sorbet_(365151867).jpg"
   },
   {
-   "file": "gelato-3.webp",
-   "sha256": "61bbe1e2db4f2662888c99789a087c6c2568c16359060bca96bf7d4c0445f8b5",
-   "thumb": "gelato-3-t.webp",
-   "thumbSha256": "30e332fa8d320e9f1b833fd8f24973efb426af41b094ecdd36aa95f84845084e",
+   "file": "gelato-6.webp",
+   "sha256": "9abad24348aef7ed256a8cbfebd15110d7d26e2e7887950ddfb9a10ad11044c3",
+   "thumb": "gelato-6-t.webp",
+   "thumbSha256": "0a6a2f2370375588374fb2efa2038b390a9b770ac2418ed11a604f97ced4d214",
+   "width": 960,
+   "height": 1394,
+   "title": "Lebanese lemonade sorbet with pistachio nougat (357601020)",
+   "author": "jules",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lebanese_lemonade_sorbet_with_pistachio_nougat_(357601020).jpg"
+  },
+  {
+   "file": "gelato-1.webp",
+   "sha256": "7d8841c7d6a5679a2d2732eec66bbefd8a1db691b5b7c6daf867bd743708276f",
+   "thumb": "gelato-1-t.webp",
+   "thumbSha256": "a50b8b3cbd7f61bdd8e8ef550e88f96bd6cbf28e0a76c3c85b9b457726fc2ad6",
    "width": 1600,
-   "height": 1600,
-   "title": "Eis 002 2015 04 25",
-   "author": "Friedrich Haag",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Eis_002_2015_04_25.jpg"
+   "height": 1067,
+   "title": "Lemon sorbet (4173840081)",
+   "author": "Rex Roof from Ann Arbor, MI, USA",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lemon_sorbet_(4173840081).jpg"
   },
   {
    "file": "gelato-4.webp",
@@ -133,6 +133,19 @@
    "source": "https://commons.wikimedia.org/wiki/File:Lemon_and_mango_sorbet_with_fresh_berries_(44748649961).jpg"
   },
   {
+   "file": "gelato-3.webp",
+   "sha256": "61bbe1e2db4f2662888c99789a087c6c2568c16359060bca96bf7d4c0445f8b5",
+   "thumb": "gelato-3-t.webp",
+   "thumbSha256": "30e332fa8d320e9f1b833fd8f24973efb426af41b094ecdd36aa95f84845084e",
+   "width": 1600,
+   "height": 1600,
+   "title": "Eis 002 2015 04 25",
+   "author": "Friedrich Haag",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eis_002_2015_04_25.jpg"
+  },
+  {
    "file": "gelato-5.webp",
    "sha256": "14061d835e4a9237ad9d9bf115e0e71afa133af2666f045dcf2e3f54aff04c18",
    "thumb": "gelato-5-t.webp",
@@ -144,35 +157,9 @@
    "license": "CC0",
    "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Sicilian_Lemon_Delight_-_PizzaExpress,_Stanford_Cottage,_Worthing_2026-06-16.jpg"
-  },
-  {
-   "file": "gelato-6.webp",
-   "sha256": "9abad24348aef7ed256a8cbfebd15110d7d26e2e7887950ddfb9a10ad11044c3",
-   "thumb": "gelato-6-t.webp",
-   "thumbSha256": "0a6a2f2370375588374fb2efa2038b390a9b770ac2418ed11a604f97ced4d214",
-   "width": 960,
-   "height": 1394,
-   "title": "Lebanese lemonade sorbet with pistachio nougat (357601020)",
-   "author": "jules",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Lebanese_lemonade_sorbet_with_pistachio_nougat_(357601020).jpg"
   }
  ],
  "halo": [
-  {
-   "file": "halo-1.webp",
-   "sha256": "16f173d2ab62f669361569025bb5d0f7e26bbf39aacddbdb6645a7ef1583905c",
-   "thumb": "halo-1-t.webp",
-   "thumbSha256": "04357d5865376f5a88ae3dddcc276e66f03b9bc2e2e7b054cf5bec8c24322c55",
-   "width": 1200,
-   "height": 1600,
-   "title": "Halo-Halo",
-   "author": "Herbertkikoy",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
-  },
   {
    "file": "halo-2.webp",
    "sha256": "324decd469177c6a90d96aed235fddd2d9a2c5bb8cc06991df61be69de63c3ea",
@@ -185,19 +172,6 @@
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Halu-halo.jpg"
-  },
-  {
-   "file": "halo-3.webp",
-   "sha256": "e03458a359738b78da9175f7e4eee7f9c31c05435fb38f5d364002f800fe6181",
-   "thumb": "halo-3-t.webp",
-   "thumbSha256": "8e33693c1ab07b5840eb698fa32dacaf9e2ec544e25a1fbea0bb93ac6c66729c",
-   "width": 960,
-   "height": 745,
-   "title": "Halo halo1",
-   "author": "bingbing from Quezon City, Philippines",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo_halo1.jpg"
   },
   {
    "file": "halo-4.webp",
@@ -213,17 +187,30 @@
    "source": "https://commons.wikimedia.org/wiki/File:Halo-halo_special.jpg"
   },
   {
-   "file": "halo-5.webp",
-   "sha256": "df56563f9f27f55dc2cce34ffc27ee3049848d0063829b4fa7cf8545be2acf8e",
-   "thumb": "halo-5-t.webp",
-   "thumbSha256": "cddd6d68c81d1271815755ac51c7749227bca2f868212159c05071a6a7db8901",
-   "width": 1201,
+   "file": "halo-3.webp",
+   "sha256": "e03458a359738b78da9175f7e4eee7f9c31c05435fb38f5d364002f800fe6181",
+   "thumb": "halo-3-t.webp",
+   "thumbSha256": "8e33693c1ab07b5840eb698fa32dacaf9e2ec544e25a1fbea0bb93ac6c66729c",
+   "width": 960,
+   "height": 745,
+   "title": "Halo halo1",
+   "author": "bingbing from Quezon City, Philippines",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo_halo1.jpg"
+  },
+  {
+   "file": "halo-1.webp",
+   "sha256": "16f173d2ab62f669361569025bb5d0f7e26bbf39aacddbdb6645a7ef1583905c",
+   "thumb": "halo-1-t.webp",
+   "thumbSha256": "04357d5865376f5a88ae3dddcc276e66f03b9bc2e2e7b054cf5bec8c24322c55",
+   "width": 1200,
    "height": 1600,
-   "title": "Halo-Halo at mang inasal",
-   "author": "Chammy17",
+   "title": "Halo-Halo",
+   "author": "Herbertkikoy",
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_at_mang_inasal.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
   },
   {
    "file": "halo-6.webp",
@@ -237,21 +224,34 @@
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_in_Taichung_(1).jpg"
+  },
+  {
+   "file": "halo-5.webp",
+   "sha256": "df56563f9f27f55dc2cce34ffc27ee3049848d0063829b4fa7cf8545be2acf8e",
+   "thumb": "halo-5-t.webp",
+   "thumbSha256": "cddd6d68c81d1271815755ac51c7749227bca2f868212159c05071a6a7db8901",
+   "width": 1201,
+   "height": 1600,
+   "title": "Halo-Halo at mang inasal",
+   "author": "Chammy17",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_at_mang_inasal.jpg"
   }
  ],
  "aglio": [
   {
-   "file": "aglio-1.webp",
-   "sha256": "170300b80a6c07e3a9b64437825bd837dd76512f03a6f2998f03263df8a65c2a",
-   "thumb": "aglio-1-t.webp",
-   "thumbSha256": "4bfae1f80329ce39ca241a87950c5a5216e9a712eff25c6db528d72b8c0dd35d",
+   "file": "aglio-6.webp",
+   "sha256": "0a84e4bda3bfd85c02a68f216d0e0bfbb94da77016e5f81949fadc94d1eb6776",
+   "thumb": "aglio-6-t.webp",
+   "thumbSha256": "6499c16f0de67ee987be973a566e80e358077fa308ec1ad44d924882b6b3f508",
    "width": 1600,
-   "height": 1200,
-   "title": "Spaghetti aglio e olio KB",
-   "author": "Bairuilong",
+   "height": 1067,
+   "title": "Aglio e olio e prezzemolo",
+   "author": "Schellenberg",
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio_e_prezzemolo.jpg"
   },
   {
    "file": "aglio-2.webp",
@@ -267,19 +267,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_Aglio_e_Olio_Acciuga.jpg"
   },
   {
-   "file": "aglio-3.webp",
-   "sha256": "3607ba77417893de9f75de5d2bc67540815da8cc17dc13d2d190867457f890cc",
-   "thumb": "aglio-3-t.webp",
-   "thumbSha256": "c2b4a00780a6973a6f4484e7f88c1ed345c67659870e61aae927a34381fa833f",
-   "width": 1280,
-   "height": 1280,
-   "title": "Spaghetti aglio, olio e peperoncino (16284859030)",
-   "author": "Vee Satayamas from Bangkok, Thailand",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio,_olio_e_peperoncino_(16284859030).jpg"
-  },
-  {
    "file": "aglio-4.webp",
    "sha256": "17bb5b10673564e5b906e2b999b4c3a3a781199c56d1371c7c0c07e6bc14efdb",
    "thumb": "aglio-4-t.webp",
@@ -293,6 +280,32 @@
    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_agll%27_aglio,_olio_e_peperoncino_by_matsuyuki.jpg"
   },
   {
+   "file": "aglio-1.webp",
+   "sha256": "170300b80a6c07e3a9b64437825bd837dd76512f03a6f2998f03263df8a65c2a",
+   "thumb": "aglio-1-t.webp",
+   "thumbSha256": "4bfae1f80329ce39ca241a87950c5a5216e9a712eff25c6db528d72b8c0dd35d",
+   "width": 1600,
+   "height": 1200,
+   "title": "Spaghetti aglio e olio KB",
+   "author": "Bairuilong",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
+  },
+  {
+   "file": "aglio-3.webp",
+   "sha256": "3607ba77417893de9f75de5d2bc67540815da8cc17dc13d2d190867457f890cc",
+   "thumb": "aglio-3-t.webp",
+   "thumbSha256": "c2b4a00780a6973a6f4484e7f88c1ed345c67659870e61aae927a34381fa833f",
+   "width": 1280,
+   "height": 1280,
+   "title": "Spaghetti aglio, olio e peperoncino (16284859030)",
+   "author": "Vee Satayamas from Bangkok, Thailand",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio,_olio_e_peperoncino_(16284859030).jpg"
+  },
+  {
    "file": "aglio-5.webp",
    "sha256": "728a4f51a233fe68022befacdec404a4716f2e5afbf2b1eb2769c0302ea99318",
    "thumb": "aglio-5-t.webp",
@@ -304,19 +317,6 @@
    "license": "CC BY-SA 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_olio_e_peperoncino_by_matsuyuki.jpg"
-  },
-  {
-   "file": "aglio-6.webp",
-   "sha256": "0a84e4bda3bfd85c02a68f216d0e0bfbb94da77016e5f81949fadc94d1eb6776",
-   "thumb": "aglio-6-t.webp",
-   "thumbSha256": "6499c16f0de67ee987be973a566e80e358077fa308ec1ad44d924882b6b3f508",
-   "width": 1600,
-   "height": 1067,
-   "title": "Aglio e olio e prezzemolo",
-   "author": "Schellenberg",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio_e_prezzemolo.jpg"
   }
  ],
  "sinigang": [
@@ -334,17 +334,17 @@
    "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_Baboy_DSCF4234.jpg"
   },
   {
-   "file": "sinigang-2.webp",
-   "sha256": "b5e45c4cfce8534ad8cece88c27a204d0a86f63871976e880809891edb3c3b63",
-   "thumb": "sinigang-2-t.webp",
-   "thumbSha256": "640c7f52169995f1019b9e602bce9ba4ad448594573d942e24c79676575e8e25",
-   "width": 1200,
-   "height": 1600,
-   "title": "Sinigang na baboy",
-   "author": "Anne Molina",
+   "file": "sinigang-5.webp",
+   "sha256": "953b9993c62c970e35951a295f5259fecb942050e54106c7be0b4e6b9c70471a",
+   "thumb": "sinigang-5-t.webp",
+   "thumbSha256": "c1e249e65ca35c65f72c8a1d80e2c6dd2aee6a46e0bb8e588f612232e65b873e",
+   "width": 1600,
+   "height": 1332,
+   "title": "Pork Sinigang, Feb 2024",
+   "author": "Ralff Nestor Nacor",
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_baboy.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Pork_Sinigang,_Feb_2024.jpg"
   },
   {
    "file": "sinigang-3.webp",
@@ -360,30 +360,17 @@
    "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_Baboy_with_Taro.jpg"
   },
   {
-   "file": "sinigang-4.webp",
-   "sha256": "1013b1a85621809bd6fe93b36f6d80d452c3c1f304848c11240ef40bc3721623",
-   "thumb": "sinigang-4-t.webp",
-   "thumbSha256": "9d0d62dc0a4f1a396cef511a08493276f3a94c2fa148fec61e13d24649b7281a",
-   "width": 1600,
-   "height": 1200,
-   "title": "Pork sinigang",
-   "author": "BrokenSphere",
-   "license": "CC BY-SA 3.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Pork_sinigang.JPG"
-  },
-  {
-   "file": "sinigang-5.webp",
-   "sha256": "953b9993c62c970e35951a295f5259fecb942050e54106c7be0b4e6b9c70471a",
-   "thumb": "sinigang-5-t.webp",
-   "thumbSha256": "c1e249e65ca35c65f72c8a1d80e2c6dd2aee6a46e0bb8e588f612232e65b873e",
-   "width": 1600,
-   "height": 1332,
-   "title": "Pork Sinigang, Feb 2024",
-   "author": "Ralff Nestor Nacor",
+   "file": "sinigang-2.webp",
+   "sha256": "b5e45c4cfce8534ad8cece88c27a204d0a86f63871976e880809891edb3c3b63",
+   "thumb": "sinigang-2-t.webp",
+   "thumbSha256": "640c7f52169995f1019b9e602bce9ba4ad448594573d942e24c79676575e8e25",
+   "width": 1200,
+   "height": 1600,
+   "title": "Sinigang na baboy",
+   "author": "Anne Molina",
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Pork_Sinigang,_Feb_2024.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Sinigang_na_baboy.jpg"
   },
   {
    "file": "sinigang-6.webp",
@@ -397,21 +384,47 @@
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ph_Food-35.jpg"
+  },
+  {
+   "file": "sinigang-4.webp",
+   "sha256": "1013b1a85621809bd6fe93b36f6d80d452c3c1f304848c11240ef40bc3721623",
+   "thumb": "sinigang-4-t.webp",
+   "thumbSha256": "9d0d62dc0a4f1a396cef511a08493276f3a94c2fa148fec61e13d24649b7281a",
+   "width": 1600,
+   "height": 1200,
+   "title": "Pork sinigang",
+   "author": "BrokenSphere",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pork_sinigang.JPG"
   }
  ],
  "tinola": [
   {
-   "file": "tinola-1.webp",
-   "sha256": "6595232b0af746b7843280fbebadbb871427f93412c9a3c02d6dc13eff905801",
-   "thumb": "tinola-1-t.webp",
-   "thumbSha256": "9fd1e8823f7ad40e4eb2a9fc8166bfb0d942e000255b84e7f4e1c1121ed27ebd",
-   "width": 960,
-   "height": 1117,
-   "title": "Chicken tinola with kalamunggay (moringa leaves) and chayote (Philippines)",
-   "author": "Obsidian Soul",
-   "license": "CC0",
-   "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "source": "https://commons.wikimedia.org/wiki/File:Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg"
+   "file": "tinola-5.webp",
+   "sha256": "2d8a253828981f116d4e329cf55c3d7f580af8f8679c356115afe8b4ada1dd80",
+   "thumb": "tinola-5-t.webp",
+   "thumbSha256": "6c56deed704f3e3827be2e2176dfe42ce0e59eed61df44f155dd4b2f71043218",
+   "width": 1600,
+   "height": 1197,
+   "title": "Chicken Tinola, Feb 2024",
+   "author": "Ralff Nestor Nacor",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tinola,_Feb_2024.jpg"
+  },
+  {
+   "file": "tinola-4.webp",
+   "sha256": "072a18f679347d688b0c85be46930a81abfbb1a8e91130407340b28f7ff3b353",
+   "thumb": "tinola-4-t.webp",
+   "thumbSha256": "c166e6c81c24653537ff317db0a9bdf0e4328e7435cafaeb424f21e16ebd90e1",
+   "width": 1200,
+   "height": 1600,
+   "title": "Chicken tinola",
+   "author": "Anne Molina",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_tinola.jpg"
   },
   {
    "file": "tinola-2.webp",
@@ -440,30 +453,17 @@
    "source": "https://commons.wikimedia.org/wiki/File:Tinolalunch.jpg"
   },
   {
-   "file": "tinola-4.webp",
-   "sha256": "072a18f679347d688b0c85be46930a81abfbb1a8e91130407340b28f7ff3b353",
-   "thumb": "tinola-4-t.webp",
-   "thumbSha256": "c166e6c81c24653537ff317db0a9bdf0e4328e7435cafaeb424f21e16ebd90e1",
-   "width": 1200,
-   "height": 1600,
-   "title": "Chicken tinola",
-   "author": "Anne Molina",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Chicken_tinola.jpg"
-  },
-  {
-   "file": "tinola-5.webp",
-   "sha256": "2d8a253828981f116d4e329cf55c3d7f580af8f8679c356115afe8b4ada1dd80",
-   "thumb": "tinola-5-t.webp",
-   "thumbSha256": "6c56deed704f3e3827be2e2176dfe42ce0e59eed61df44f155dd4b2f71043218",
-   "width": 1600,
-   "height": 1197,
-   "title": "Chicken Tinola, Feb 2024",
-   "author": "Ralff Nestor Nacor",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Chicken_Tinola,_Feb_2024.jpg"
+   "file": "tinola-1.webp",
+   "sha256": "6595232b0af746b7843280fbebadbb871427f93412c9a3c02d6dc13eff905801",
+   "thumb": "tinola-1-t.webp",
+   "thumbSha256": "9fd1e8823f7ad40e4eb2a9fc8166bfb0d942e000255b84e7f4e1c1121ed27ebd",
+   "width": 960,
+   "height": 1117,
+   "title": "Chicken tinola with kalamunggay (moringa leaves) and chayote (Philippines)",
+   "author": "Obsidian Soul",
+   "license": "CC0",
+   "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Chicken_tinola_with_kalamunggay_(moringa_leaves)_and_chayote_(Philippines).jpg"
   },
   {
    "file": "tinola-6.webp",
@@ -494,19 +494,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:Mac_MG_5939.jpg"
   },
   {
-   "file": "kare-2.webp",
-   "sha256": "93b27483b8b2fd82eaf87b9fe8ceac83efd26cc3102567fcdb1b03db391131aa",
-   "thumb": "kare-2-t.webp",
-   "thumbSha256": "01f30e79e732080765c0180c49c179d0e654f8eae7e64c785a28f4fa1e5f4269",
-   "width": 1600,
-   "height": 1200,
-   "title": "Kare-kare oxtail stew 1",
-   "author": "takaokun",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Kare-kare_oxtail_stew_1.jpg"
-  },
-  {
    "file": "kare-3.webp",
    "sha256": "70efe48558fef707b7025650b5801f1c5e6dae227ab67aa0f4d0034582eab642",
    "thumb": "kare-3-t.webp",
@@ -520,17 +507,17 @@
    "source": "https://commons.wikimedia.org/wiki/File:Kare-Kare,_Aug_2024.jpg"
   },
   {
-   "file": "kare-4.webp",
-   "sha256": "1b8554c8dbe96810ad5ba2ceeee11fd64d61cfaae3d8869027bf84934bb53aa1",
-   "thumb": "kare-4-t.webp",
-   "thumbSha256": "e6f25a17dc912d78bf75b999adbcb791a90ac5de946a9d37916ec01fc352bb21",
+   "file": "kare-2.webp",
+   "sha256": "93b27483b8b2fd82eaf87b9fe8ceac83efd26cc3102567fcdb1b03db391131aa",
+   "thumb": "kare-2-t.webp",
+   "thumbSha256": "01f30e79e732080765c0180c49c179d0e654f8eae7e64c785a28f4fa1e5f4269",
    "width": 1600,
    "height": 1200,
-   "title": "Oxtail kare-kare 1",
-   "author": "BrokenSphere",
-   "license": "CC BY 3.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/3.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Oxtail_kare-kare_1.JPG"
+   "title": "Kare-kare oxtail stew 1",
+   "author": "takaokun",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kare-kare_oxtail_stew_1.jpg"
   },
   {
    "file": "kare-5.webp",
@@ -557,21 +544,34 @@
    "license": "CC BY 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kare-kare_oxtail_stew_2.jpg"
+  },
+  {
+   "file": "kare-4.webp",
+   "sha256": "1b8554c8dbe96810ad5ba2ceeee11fd64d61cfaae3d8869027bf84934bb53aa1",
+   "thumb": "kare-4-t.webp",
+   "thumbSha256": "e6f25a17dc912d78bf75b999adbcb791a90ac5de946a9d37916ec01fc352bb21",
+   "width": 1600,
+   "height": 1200,
+   "title": "Oxtail kare-kare 1",
+   "author": "BrokenSphere",
+   "license": "CC BY 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Oxtail_kare-kare_1.JPG"
   }
  ],
  "pancit": [
   {
-   "file": "pancit-1.webp",
-   "sha256": "e65c7dbda262ef7a62b0a2c69a1a4fa1523cd5c7874037c85c0f73c11888cbcb",
-   "thumb": "pancit-1-t.webp",
-   "thumbSha256": "1de501f945c07d5ef3b3e030c402370be89de909c918fe22be29c33c10fb8dd9",
+   "file": "pancit-4.webp",
+   "sha256": "926f5205eca3225247ad121a05f841afc653f7ce573b58e765d4c6fa8383a146",
+   "thumb": "pancit-4-t.webp",
+   "thumbSha256": "6a6ca9e390361d58d08cd1aa74b4e93a6a528deb47ef1f7c8fb7829815c50712",
    "width": 1600,
-   "height": 1205,
-   "title": "Pancit Bihon, Mar 2024",
-   "author": "Ralff Nestor Nacor",
+   "height": 1200,
+   "title": "Pancit Bihon Guisado",
+   "author": "Aerous",
    "license": "CC BY-SA 4.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Pancit_Bihon,_Mar_2024.jpg"
+   "source": "https://commons.wikimedia.org/wiki/File:Pancit_Bihon_Guisado.jpg"
   },
   {
    "file": "pancit-2.webp",
@@ -587,6 +587,19 @@
    "source": "https://commons.wikimedia.org/wiki/File:Pancit_Bihon_with_kalamansi.jpg"
   },
   {
+   "file": "pancit-1.webp",
+   "sha256": "e65c7dbda262ef7a62b0a2c69a1a4fa1523cd5c7874037c85c0f73c11888cbcb",
+   "thumb": "pancit-1-t.webp",
+   "thumbSha256": "1de501f945c07d5ef3b3e030c402370be89de909c918fe22be29c33c10fb8dd9",
+   "width": 1600,
+   "height": 1205,
+   "title": "Pancit Bihon, Mar 2024",
+   "author": "Ralff Nestor Nacor",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Pancit_Bihon,_Mar_2024.jpg"
+  },
+  {
    "file": "pancit-3.webp",
    "sha256": "50d506dc7c0e35522e0adec944cd5914b131389b5f9c5eb2de04c07e7cd91e35",
    "thumb": "pancit-3-t.webp",
@@ -598,19 +611,6 @@
    "license": "CC BY 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Pancit_bihon_3.jpg"
-  },
-  {
-   "file": "pancit-4.webp",
-   "sha256": "926f5205eca3225247ad121a05f841afc653f7ce573b58e765d4c6fa8383a146",
-   "thumb": "pancit-4-t.webp",
-   "thumbSha256": "6a6ca9e390361d58d08cd1aa74b4e93a6a528deb47ef1f7c8fb7829815c50712",
-   "width": 1600,
-   "height": 1200,
-   "title": "Pancit Bihon Guisado",
-   "author": "Aerous",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Pancit_Bihon_Guisado.jpg"
   },
   {
    "file": "pancit-5.webp",
@@ -641,17 +641,17 @@
  ],
  "pears": [
   {
-   "file": "pears-1.webp",
-   "sha256": "2a26e781fc621bbee970c6a555f0b7db32b07c6d8fce03f88fcf7b373f57d45c",
-   "thumb": "pears-1-t.webp",
-   "thumbSha256": "fa93656d43ca2238d90d5b114a0bcea15b9544f270cc252fab9d22e3c9edd006",
-   "width": 960,
-   "height": 676,
-   "title": "Birnenkompott",
-   "author": "User:MarkusHagenlocher",
-   "license": "CC BY-SA 3.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Birnenkompott.jpg"
+   "file": "pears-3.webp",
+   "sha256": "01222b0bbecbeaeb4b2da9e4e6a4908c2cfdda68620ecda3bb0798f3081bcde1",
+   "thumb": "pears-3-t.webp",
+   "thumbSha256": "841a1fd3245304e40a120f6ecdc81f8b8793cc08bb03607534c9710a4f7b4244",
+   "width": 1600,
+   "height": 1067,
+   "title": "Konstam at The Prince Albert, St Pancras, London (4262243170)",
+   "author": "Ewan Munro from London, UK",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Konstam_at_The_Prince_Albert,_St_Pancras,_London_(4262243170).jpg"
   },
   {
    "file": "pears-2.webp",
@@ -667,19 +667,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:Poire_au_romarin,_caramel_beurre_sal%C3%A9_et_sabl%C3%A9_au_th%C3%A9_matcha_-_2012-09-30_(8043868839).jpg"
   },
   {
-   "file": "pears-3.webp",
-   "sha256": "01222b0bbecbeaeb4b2da9e4e6a4908c2cfdda68620ecda3bb0798f3081bcde1",
-   "thumb": "pears-3-t.webp",
-   "thumbSha256": "841a1fd3245304e40a120f6ecdc81f8b8793cc08bb03607534c9710a4f7b4244",
-   "width": 1600,
-   "height": 1067,
-   "title": "Konstam at The Prince Albert, St Pancras, London (4262243170)",
-   "author": "Ewan Munro from London, UK",
-   "license": "CC BY-SA 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Konstam_at_The_Prince_Albert,_St_Pancras,_London_(4262243170).jpg"
-  },
-  {
    "file": "pears-4.webp",
    "sha256": "c9769b6ea28263d1f25c2ab8b710fd68953398915ab315a9b3cbbd44da60be0c",
    "thumb": "pears-4-t.webp",
@@ -691,6 +678,19 @@
    "license": "CC BY-SA 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:William_Angliss_Desserts_-_Poached_Pears_w-_Chocolate_Basket_and_Creme_Anglais_(5844365225).jpg"
+  },
+  {
+   "file": "pears-1.webp",
+   "sha256": "2a26e781fc621bbee970c6a555f0b7db32b07c6d8fce03f88fcf7b373f57d45c",
+   "thumb": "pears-1-t.webp",
+   "thumbSha256": "fa93656d43ca2238d90d5b114a0bcea15b9544f270cc252fab9d22e3c9edd006",
+   "width": 960,
+   "height": 676,
+   "title": "Birnenkompott",
+   "author": "User:MarkusHagenlocher",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Birnenkompott.jpg"
   },
   {
    "file": "pears-5.webp",

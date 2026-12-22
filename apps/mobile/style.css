@@ -19,8 +19,8 @@
     font-display: swap;
   }
   :root {
-    /* Cozy Bakery palette. Text on caramel is Dark Roast, because white on
-       caramel is only 2.9:1; cinnamon carries white text and accent words. */
+    /* Cozy Bakery palette. White on caramel is only 2.9:1, so anything that
+       carries white text uses a deeper caramel at 4.7:1. */
     --caramel: #c68b45;
     --gold: #e6b15b;
     --cinnamon: #9e472a;
@@ -33,8 +33,8 @@
     --ink: var(--roast);
     --muted: #6f584c;
     --sub: var(--cinnamon);
-    --action: var(--caramel);
-    --button: #2a1a13;
+    --action: #a0672a;
+    --button: #ffffff;
     --chosen: #f6e4c4;
     --outline: var(--cinnamon);
     --brand: var(--roast);
@@ -318,7 +318,6 @@
     background: var(--paper);
     --edge: 10px;
     --gutter: max(14px, (100% - 1120px) / 2);
-    --photo: min(80cqw, 130cqh);
     user-select: none;
     -webkit-user-select: none;
   }
@@ -328,6 +327,8 @@
     inset: 0;
     z-index: -1;
     background: url(@phone-light@) center / cover no-repeat;
+    /* A deeper, warmer table makes food look richer and lets steam be seen. */
+    filter: grayscale(1) sepia(0.5) hue-rotate(-14deg) saturate(1.25) brightness(0.72);
     -webkit-mask-image: linear-gradient(#000 52%, #0000 98%);
     mask-image: linear-gradient(#000 52%, #0000 98%);
     pointer-events: none;
@@ -339,6 +340,7 @@
     background-image: url(@wide-light@);
   }
   :root[data-appearance="dark"] .viewer::before {
+    filter: none;
     background-image: url(@phone@);
   }
   :root[data-appearance="dark"] .viewer[data-shape="mid"]::before {
@@ -363,27 +365,38 @@
     -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
     mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
   }
+  /* The same sum as the live camera: the dish fills 90% of the space between the
+     margins, and 80% of its still. See viewer/stage.ts and tools/previews.ts. */
   .preview img,
-  .neighbor {
+  .neighbor img {
+    --margin: clamp(27px, 10.5cqw, 46px);
+    --photo: calc(
+      1.125 *
+      min((100cqw - 2 * var(--margin)) * var(--wide, 1), (100cqh - 6px) * var(--tall, 1))
+    );
     position: absolute;
     left: 50%;
     top: 50%;
     width: var(--photo);
     height: var(--photo);
+    max-width: none;
     translate: -50% -50%;
-  }
-  .preview img,
-  .neighbor img {
     object-fit: contain;
+  }
+  @container (min-width: 600px) {
+    .preview img,
+    .neighbor img {
+      --margin: 72px;
+    }
+  }
+  .neighbor {
+    position: absolute;
+    inset: 0;
   }
   .neighbor {
     --near: 0;
     transform: translateX(calc(var(--side) * 52cqw * (1 - var(--near)))) scale(calc(0.4 + 0.6 * var(--near)));
     opacity: calc(0.7 + 0.3 * var(--near));
-  }
-  .neighbor img {
-    width: 100%;
-    height: 100%;
   }
   .neighbor.before {
     --side: -1;
@@ -743,7 +756,7 @@
     height: 58px;
     border-radius: 50%;
     background: var(--action);
-    color: #2a1a13;
+    color: var(--button);
   }
   .video-title {
     margin-top: 10px;
@@ -784,7 +797,7 @@
   }
   .video-row[aria-pressed="true"] .video-mark {
     background: var(--action);
-    color: #2a1a13;
+    color: var(--button);
   }
   .video-name {
     display: -webkit-box;

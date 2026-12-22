@@ -1,12 +1,14 @@
 import { Box, ChevronLeft, ChevronRight, Layers2, Utensils } from 'lucide'
 import type { Scaled } from '../../../packages/contracts/cooking.ts'
 import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
-import { announce, button, el, icon, local, modalOpen, picture, pressed, reduced, t } from '../ui.ts'
+import { announce, button, el, icon, local, modalOpen, pressed, reduced, steamWanted, t } from '../ui.ts'
 import type { Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
 import type { Stage } from './stage.ts'
+import { type Air, Steam } from './steam.ts'
+import { still } from './still.ts'
 
-type Dish = { title: string; image: string | null }
+type Dish = { id: string; title: string; image: string | null }
 type Options = {
   select: (index: number, fromViewer: boolean) => void
   fallback: (message: string) => void
@@ -34,8 +36,12 @@ const place = (node: HTMLElement, box: Rect) => {
   node.style.left = `${box.x}px`
   node.style.top = `${box.y}px`
 }
-/** Dishes served hot enough to steam. A visual cue, never a sign that food is safe. */
-const HOT = new Set(['adobo', 'aglio', 'kare', 'pancit', 'sinigang', 'tinola'])
+/** What rises or falls from each dish. A visual cue, never a sign that food is safe. */
+const AIR = new Map<string, Air>([
+  ...['adobo', 'aglio', 'kare', 'pancit', 'sinigang', 'tinola'].map((id) => [id, 'hot'] as const),
+  ['gelato', 'cold'],
+  ['halo', 'cold'],
+])
 function quality(): Tier {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData: boolean } }
   const forced = new URLSearchParams(location.search).get('quality')
@@ -48,9 +54,9 @@ function pin(b: HTMLButtonElement, label: string) {
   b.setAttribute('aria-label', label)
   b.title = label
 }
-function thumb(file: FileRef | null, alt: string) {
+function thumb(id: string, file: FileRef | null, alt: string) {
   const fallback = el('div', 'preview')
-  if (file) fallback.append(picture(file.url, alt))
+  if (file) fallback.append(still(id, file.url, alt))
   return fallback
 }
 
@@ -90,11 +96,12 @@ export class Viewer {
   #expires = 0
   #sheet = false
   #timer = 0
+  #steam: Steam | null = null
 
   constructor(data: Scaled, preview: FileRef | null, options: Options) {
     this.#options = options
     this.#scaled = data
-    this.#fallback = thumb(preview, local(data.recipe.title))
+    this.#fallback = thumb(data.recipe.id, preview, local(data.recipe.title))
     const { root } = this
     root.dataset.state = 'LOADING'
     root.setAttribute('aria-label', t('Interactive dish', 'Pagkain sa 3D', 'Piatto interattivo'))
@@ -126,7 +133,7 @@ export class Viewer {
       if (!dish) continue
       const image = el('div', `neighbor ${side < 0 ? 'before' : 'after'}`)
       image.setAttribute('aria-hidden', 'true')
-      if (dish.image) image.append(picture(dish.image))
+      if (dish.image) image.append(still(dish.id, dish.image))
       stage.append(image)
       this.#track.push({ side, image })
       const name =
@@ -159,7 +166,7 @@ export class Viewer {
     this.#canvas.setAttribute('role', 'button')
     this.#canvas.setAttribute('aria-label', `${local(data.recipe.title)}. ${explore()}`)
     this.#canvas.tabIndex = -1
-    if (HOT.has(data.recipe.id)) this.root.append(el('div', 'steam', el('i'), el('i'), el('i')))
+    this.#vapour()
     root.append(description)
     this.#observer = new ResizeObserver(() => this.#arrange())
     this.#observer.observe(root)
@@ -191,12 +198,46 @@ export class Viewer {
       },
       { signal },
     )
-    reduced.addEventListener('change', () => this.#stage?.redraw(), { signal })
+    document.addEventListener('steam-changed', () => this.#vapour(), { signal })
+    reduced.addEventListener(
+      'change',
+      () => {
+        this.#stage?.redraw()
+        this.#breathe()
+      },
+      { signal },
+    )
     document.fonts.addEventListener('loadingdone', () => this.#arrange(), { signal })
+  }
+  #vapour() {
+    this.#steam?.dispose()
+    this.#steam = null
+    const air = AIR.get(this.#scaled.recipe.id)
+    if (!air || !steamWanted()) return
+    this.#steam = new Steam(air, quality())
+    this.root.append(this.#steam.root)
+    this.#steam.resize(this.root.clientWidth, this.root.clientHeight)
+    this.#breathe()
+  }
+  /** Vapour drifts only while the whole dish is on screen. */
+  #breathe() {
+    const shown = this.root.dataset.state === 'ASSEMBLED' && !this.#pending && !this.#away
+    if (shown) this.#steam?.run(!reduced.matches)
+    else this.#steam?.stop()
+  }
+  get #away() {
+    return document.hidden || this.#sheet || modalOpen() || !this.#intersect
   }
   // Until the 3D stage takes over, the still image can already be swiped.
   #swipeWhileLoading() {
     const { signal } = this.#abort
+    this.root.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.buttons) this.#steam?.blow(e.movementX)
+      },
+      { signal, passive: true },
+    )
     const canvas = this.#canvas
     canvas.addEventListener(
       'pointerdown',
@@ -223,6 +264,7 @@ export class Viewer {
     if (!width) return
     const shift = Math.max(-width, Math.min(width, dx))
     this.#canvas.style.translate = `${shift}px 0`
+    if (this.#steam) this.#steam.root.style.translate = `${shift}px 0`
     this.#fallback.style.translate = `${shift}px 0`
     const fade = String(1 - Math.min(0.85, Math.abs(shift) / width))
     this.#canvas.style.filter = shift ? `opacity(${fade})` : ''
@@ -262,7 +304,8 @@ export class Viewer {
   }
   #hide = () => this.#stage?.pause(true)
   #visibility = () => {
-    const paused = document.hidden || this.#sheet || modalOpen() || !this.#intersect
+    const paused = this.#away
+    this.#breathe()
     this.#stage?.pause(paused)
     if (!paused && !this.#started && this.#grid) void this.#start()
   }
@@ -299,6 +342,7 @@ export class Viewer {
     const w = this.root.clientWidth,
       h = this.root.clientHeight
     if (!w || !h || this.#abort.signal.aborted) return
+    this.#steam?.resize(w, h)
     this.root.dataset.shape = w / h >= 4 ? 'wide' : w / h >= 2.1 ? 'mid' : 'phone'
     this.#remembered.clear()
     const before = this.#grid
@@ -387,6 +431,7 @@ export class Viewer {
   #state = (state: Transition['state'], open: boolean) => {
     this.root.dataset.state = state
     this.#pending = open
+    this.#breathe()
     this.#canvas.tabIndex = 0
     this.#canvas.setAttribute(
       'aria-label',
@@ -502,6 +547,7 @@ export class Viewer {
       announce(unavailable())
       return
     }
+    if (open !== this.#pending) this.#steam?.puff()
     this.#pending = open
     if (this.#stage) this.#stage.toggle(open)
     else this.#paint()
@@ -515,6 +561,7 @@ export class Viewer {
     clearTimeout(this.#expires)
     clearTimeout(this.#moving)
     this.#abort.abort()
+    this.#steam?.dispose()
     this.#stage?.dispose()
     this.#observer.disconnect()
     this.#visible.disconnect()

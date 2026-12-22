@@ -12,9 +12,11 @@ import type { Packed } from '../packages/contracts/scene.ts'
 const index: Record<string, Packed> = JSON.parse(await readFile('build/library/index.json', 'utf8'))
 const job = process.argv.slice(2)
 const size = Number(process.env.SIZE ?? 940)
-// Shipped stills come from tools/studio/portraits.py; this is a runtime-look check.
+// Shipped dish stills are made here, so they match the live view they hand over to.
+// Shipped ingredient stills come from tools/studio/portraits.py.
 const output = process.env.OUTPUT ?? 'build/previews'
 await mkdir(output, { recursive: true })
+const shapes: Record<string, number> = {}
 const source = await build({
   stdin: {
     contents: `
@@ -28,14 +30,15 @@ const source = await build({
   const figure=new Figure(model)
   studio.scene.add(figure.pivot)
   studio.resize(dim,dim,1)
-  const pose=figure.pose({x:0,y:0,w:dim,h:dim},yaw,elevation,.93)
+  // A dish leaves room for its shadow; style.css undoes this share exactly.
+  const pose=figure.pose({x:0,y:0,w:dim,h:dim},yaw,elevation,cooked?.8:.93)
   const bounds=figure.apply(pose,dim,dim)
   studio.light(pose,bounds,cooked)
   studio.contact(0,inspect(bounds,dim,dim),elevation,cooked?.91:.54,cooked)
   studio.draw()
   const data=canvas.toDataURL()
   clearModel(figure.pivot)
-  return data
+  return {data,shape:2*figure.radius/(pose.bounds.max.y-pose.bounds.min.y)}
  }
 `,
     resolveDir: process.cwd(),
@@ -73,10 +76,16 @@ try {
     if (job.length && !job.includes(key) && !job.includes(key.split('/')[0] ?? '')) continue
     const cooked = key.startsWith('cooked/'),
       id = key.slice(key.indexOf('/') + 1)
-    const data = await page.evaluate(
+    const { data, shape } = await page.evaluate(
       async (vars) => {
         const capture = window as unknown as {
-          photo: (sha: string, dish: boolean, elevation: number, size: number, yaw: number) => Promise<string>
+          photo: (
+            sha: string,
+            dish: boolean,
+            elevation: number,
+            size: number,
+            yaw: number,
+          ) => Promise<{ data: string; shape: number }>
         }
         return capture.photo(vars.sha, vars.cooked, vars.elevation, vars.dim, vars.yaw)
       },
@@ -84,16 +93,19 @@ try {
         sha: entry[process.env.LITE ? 'lite' : 'full'].sha256,
         cooked,
         elevation: Number(process.env.ANGLE ?? (cooked ? (cameraDefaults[id] ?? 40) : 43)),
-        dim: cooked ? size : Math.min(size, Number(process.env.RAW_SIZE ?? 200)),
+        dim: cooked ? size * 2 : Math.min(size, Number(process.env.RAW_SIZE ?? 200)),
         yaw: Number(process.env.YAW ?? 0),
       },
     )
     const bytes = Buffer.from(data.split(',')[1] ?? '', 'base64')
-    const raster = sharp(bytes)
+    // Drawn at twice the size, so fine grains and noodles stay smooth.
+    const raster = cooked ? sharp(bytes).resize(size, size) : sharp(bytes)
+    if (cooked) shapes[id] = Number(shape.toFixed(4))
     const webp = await raster.webp({ quality: cooked ? 91 : 87, effort: 5 }).toBuffer()
     await writeFile(`${output}/${cooked ? '' : 'raw_'}${id}.webp`, webp)
     console.log(key, webp.length, 'bytes')
   }
 } finally {
   await browser.close()
+  await writeFile(`${output}/shapes.json`, `${JSON.stringify(shapes, null, 2)}\n`)
 }

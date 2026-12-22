@@ -99,7 +99,7 @@
   }
   .deck {
     /* Whatever height the name, button and tab bar leave, at four to five. */
-    --card: max(170px, min(74vw, (100svh - 356px) * 0.8, 430px));
+    --card: max(170px, min(74vw, (100svh - 348px) * 0.8, 430px));
     list-style: none;
     display: flex;
     gap: 14px;
@@ -116,21 +116,6 @@
     flex: 0 0 var(--card);
     scroll-snap-align: center;
     transform-style: preserve-3d;
-  }
-  .face {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 32px;
-    overflow: hidden;
-    background: var(--soft);
-    box-shadow: 0 18px 38px #3b261d2e;
-  }
-  .face img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
   }
   img.model {
     object-fit: contain;
@@ -285,8 +270,189 @@
     background: var(--lift);
     box-shadow: var(--shade);
   }
-  .explore .search .highlight {
-    background: var(--chosen);
+  .filter-button {
+    position: relative;
+  }
+  .page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .badge:not(:empty) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 20px;
+    border-radius: 10px;
+    background: var(--action);
+    color: var(--button);
+    font: 700 0.75rem / 20px var(--sans, inherit);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  /* The filter sheet: a few quiet rows, one open at a time, and one button. */
+  .filter-row {
+    border-radius: 20px;
+    transition: background-color 0.3s var(--ease);
+  }
+  .filter-row[open] {
+    background: var(--card);
+  }
+  .filter-row summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding-inline: 14px;
+    border-radius: 20px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .filter-row summary::-webkit-details-marker {
+    display: none;
+  }
+  .filter-row summary svg {
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.35s var(--snap);
+  }
+  .filter-row[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .filter-value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-weight: 500;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .filter-value.set {
+    color: var(--sub);
+    font-weight: 700;
+  }
+  .filter-row .quiet {
+    padding-inline: 14px;
+  }
+  .filter-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
+    padding: 0 14px 10px;
+    column-gap: 18px;
+  }
+  .filter-row[open] .filter-options {
+    animation: arrive 0.35s var(--ease) both;
+  }
+  .filter-options .checkbox {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    line-height: 1.25;
+  }
+  /* A tick appears only once chosen, so an unchosen list is just words. */
+  .filter-options .checkbox:not(:has(:checked)) span {
+    opacity: 0;
+  }
+  .filter-done {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+  .filter-done .idle {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .filter-done .primary {
+    flex: 0 1 260px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Saved and history are words, not more buttons. */
+  .explore .segments {
+    gap: 22px;
+    padding: 0;
+    background: none;
+  }
+  .explore .segments button {
+    flex: none;
+    min-width: 0;
+    padding: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+  .explore .segments button[aria-pressed="true"] {
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+  }
+
+  /* One line that scrolls sideways and dissolves at the edge. */
+  .categories {
+    display: flex;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 4px var(--edge);
+    overflow: auto hidden;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #0000, #000 var(--edge), #000 calc(100% - 32px), #0000);
+    mask-image: linear-gradient(90deg, #0000, #000 var(--edge), #000 calc(100% - 32px), #0000);
+  }
+  .categories {
+    position: relative;
+    gap: 6px;
+    margin-block: 18px 0;
+    list-style: none;
+  }
+  .categories li {
+    flex: 0 0 clamp(84px, 23vw, 124px);
+  }
+  .category {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    text-wrap: balance;
+    transition: transform 0.3s var(--snap);
+  }
+  .category:active {
+    transform: scale(0.96);
+  }
+  .category-photo {
+    width: clamp(68px, 19vw, 104px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--soft);
+    transition: transform 0.45s var(--spring);
+  }
+  .category-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .category[aria-current] {
+    color: var(--sub);
+  }
+  .category[aria-current] .category-photo {
+    transform: scale(1.09);
+  }
+  .categories:has([aria-current]) .category:not([aria-current]) .category-photo {
+    opacity: 0.45;
+  }
+  .page-scroll > .categories {
+    margin-inline: 0;
   }
   .explore .segments {
     display: flex;
@@ -309,37 +475,93 @@
     padding-block: 40px;
     text-align: center;
   }
-  .catalog-item {
-    display: block;
-    border-radius: 24px;
-    text-align: start;
-    align-self: start;
-  }
-  .catalog-item strong,
-  .catalog-item small {
-    display: block;
-    padding-inline: 4px;
-  }
-  .catalog-item strong {
-    font: 550 1.12rem / 1.2 var(--serif);
-    font-variation-settings: "SOFT" 100;
-    margin-top: 9px;
-  }
-  .tile-photo {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 5;
+  /* A photo and its name as one surface. The photo dissolves into a flat fill of its
+     own colour, so there is no edge between them. */
+  .photo-card {
+    --melt: linear-gradient(
+      to top,
+      #0000 4%,
+      #0000001f 15%,
+      #0000006b 28%,
+      #000000b8 40%,
+      #000000eb 51%,
+      #000 62%
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    height: 100%;
+    padding: 0 0 14px;
     border-radius: 24px;
     overflow: hidden;
-    background: var(--soft);
-    color: var(--muted);
+    background: var(--tone, #3b261d);
+    color: #ffffff;
+    text-align: start;
+    text-decoration: none;
+    line-height: 1.3;
+    transition: transform 0.4s var(--snap);
   }
-  .tile-photo img {
+  .photo-card:active {
+    transform: scale(0.97);
+  }
+  .melt {
+    display: grid;
+    flex: none;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
+    -webkit-mask-image: var(--melt);
+    mask-image: var(--melt);
+  }
+  .melt img {
+    display: block;
     width: 100%;
     height: 100%;
     min-height: 0;
     object-fit: cover;
     transition: transform 0.7s var(--ease);
+  }
+  .photo-card strong,
+  .photo-card small {
+    position: relative;
+    padding-inline: 14px;
+  }
+  .photo-card strong {
+    margin-top: -1.9rem;
+    font: 550 1.12rem / 1.2 var(--serif);
+    font-variation-settings: "SOFT" 100;
+  }
+  .photo-card small {
+    margin-top: 2px;
+    color: #ffffffd9;
+  }
+  .face.photo-card {
+    width: 100%;
+    padding-bottom: 22px;
+    border-radius: 32px;
+    box-shadow: 0 18px 38px #3b261d2e;
+  }
+  .face .melt {
+    border-radius: 32px 32px 0 0;
+  }
+  .face strong,
+  .face small {
+    text-align: center;
+  }
+  .face strong {
+    margin-top: -2.7rem;
+    font-size: clamp(1.7rem, 8vw, 2.7rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .face small {
+    margin-top: 5px;
+    font-size: 0.95rem;
+    font-weight: 700;
   }
   @media (hover: hover) {
     .catalog-item:hover img,
@@ -352,6 +574,17 @@
   }
 
   /* Tablets on their side and desktops: photographs lead, words sit beside them. */
+  /* Upright, the name sits in each card, so this heading is only for screen readers. */
+  @media (orientation: portrait), (max-width: 639px) {
+    .facing {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
   @media (min-width: 640px) and (orientation: landscape) {
     .counter {
       display: grid;
@@ -364,6 +597,25 @@
     }
     .counter-text {
       margin-inline-start: 0;
+    }
+    .face.photo-card {
+      padding: 0;
+    }
+    .face .melt {
+      border-radius: 32px;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    /* Kept for screen readers: these words are the button's name. */
+    .face strong,
+    .face small {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     .facing {
       text-align: start;

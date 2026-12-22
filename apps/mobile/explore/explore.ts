@@ -1,11 +1,14 @@
-import { BookOpen, Search, SlidersHorizontal } from 'lucide'
+import { BookOpen, Search } from 'lucide'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
 import { dishPhoto } from '../home/deck.ts'
+import { photoCard } from '../shell/card.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
 import { button, el, icon, language, local, picture, pressed, t } from '../ui.ts'
-import { ingredientFilter } from './filter.ts'
+import { categories } from './categories.ts'
+import { address, matches, readChoice, valuesOf } from './facets.ts'
+import { dishFilter } from './filter.ts'
 
 type Actions = {
   open: (card: RecipeCard, portions?: string) => void
@@ -23,16 +26,8 @@ function tile({ card, note, portions }: Entry, open: Actions['open']) {
     : card.preview
       ? picture(card.preview.url, '', 'model')
       : icon(BookOpen, 28)
-  const frame = el('span', 'tile-photo', image)
-  frame.dataset.subject = card.id
-  return button(
-    'catalog-item',
-    null,
-    () => open(card, portions),
-    frame,
-    el('strong', '', local(card.title)),
-    el('small', '', note),
-  )
+  const node = button('catalog-item', null, () => open(card, portions))
+  return photoCard(node, { subject: card.id, image, tone: photo?.tone, title: local(card.title), note })
 }
 function emptyNote(shelf: Shelf) {
   switch (shelf) {
@@ -55,6 +50,7 @@ function emptyNote(shelf: Shelf) {
 export function explorePage(kitchen: Kitchen, actions: Actions): Page {
   const { excluded, open, origin, amount } = actions
   let shelf: Shelf = 'all'
+  const choice = readChoice(location.hash)
   const query = el('input', '')
   query.type = 'search'
   query.placeholder = t('Search recipes', 'Maghanap ng recipe', 'Cerca ricette')
@@ -78,6 +74,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
     return kitchen.cards.filter(
       (card) =>
         !card.ingredients.some((i) => excluded.has(i.ingredientId)) &&
+        matches(valuesOf(card), choice) &&
         [local(card.title), card.author, card.cuisine, origin(card.country)]
           .join(' ')
           .toLocaleLowerCase(language)
@@ -112,19 +109,29 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
     results.replaceChildren(
       ...(found.length ? found.map((entry) => tile(entry, open)) : [el('p', 'quiet', emptyNote(shelf))]),
     )
-    toggle.classList.toggle('highlight', excluded.size > 0)
+    filter.update(found.length)
+    kinds.update()
+    note.hidden = shelf !== 'all' || !choice.type.has('special')
   }
-  const filter = ingredientFilter(kitchen.cards, excluded, () => show())
-  const toggle = button(
-    'circle',
-    t('Ingredient filters', 'Salain sa sangkap', 'Filtra ingredienti'),
-    () => {
-      filter.hidden = !filter.hidden
-      toggle.setAttribute('aria-expanded', String(!filter.hidden))
-    },
-    icon(SlidersHorizontal, 19),
+  const filter = dishFilter({
+    cards: kitchen.cards,
+    choice,
+    excluded,
+    origin,
+    changed: () => show(),
+    // Rewriting the address keeps the view shareable without adding Back steps.
+    closed: () => history.replaceState(history.state, '', address('#/explore', choice)),
+  })
+  const kinds = categories(kitchen.cards, choice)
+  const note = el(
+    'p',
+    'quiet',
+    t(
+      'Kucino’s own picks to cook first.',
+      'Mga pili ng Kucino na unang lutuin.',
+      'Scelti da Kucino per iniziare.',
+    ),
   )
-  toggle.setAttribute('aria-expanded', 'false')
   const names: readonly (readonly [Shelf, string])[] = [
     ['all', t('Recipes', 'Mga resipe', 'Ricette')],
     ['saved', t('Saved', 'Naka-save', 'Salvate')],
@@ -153,14 +160,15 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
       'div',
       'page-scroll',
       el('header', 'page-head', el('h1', '', title)),
-      el('div', 'search', el('label', '', icon(Search, 18), query), toggle),
+      el('div', 'search', el('label', '', icon(Search, 18), query), filter.root),
       shelves,
-      filter,
+      kinds.root,
+      note,
       offline,
       results,
     ),
     tabBar('explore'),
   )
   show()
-  return { root, title: `${title} · Kucino`, refresh: show }
+  return { root, title: `${title} · Kucino`, refresh: show, attached: kinds.reveal }
 }
