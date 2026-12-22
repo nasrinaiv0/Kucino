@@ -1526,27 +1526,6 @@
     gap: 0.4rem;
     font-weight: 650;
   }
-  .choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .choices .checkbox {
-    font-size: 0.86rem;
-    background: var(--soft);
-    border-radius: var(--round);
-    padding: 0 14px 0 8px;
-  }
-  .choices .checkbox:has(:checked) {
-    background: var(--chosen);
-  }
-  .filter p {
-    margin-top: 0.4rem;
-  }
-  .highlight {
-    background: var(--chosen);
-  }
 
   /* Enlarged photographs turning on a cylinder. */
   .sheet.gallery {

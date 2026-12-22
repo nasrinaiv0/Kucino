@@ -159,86 +159,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:Sicilian_Lemon_Delight_-_PizzaExpress,_Stanford_Cottage,_Worthing_2026-06-16.jpg"
   }
  ],
- "halo": [
-  {
-   "file": "halo-2.webp",
-   "sha256": "324decd469177c6a90d96aed235fddd2d9a2c5bb8cc06991df61be69de63c3ea",
-   "thumb": "halo-2-t.webp",
-   "thumbSha256": "f789480083a8811354101061c3140825619e7834bf2b1317b6700569cc448db6",
-   "width": 1600,
-   "height": 1200,
-   "title": "Halu-halo",
-   "author": "Daragang Nagueña",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halu-halo.jpg"
-  },
-  {
-   "file": "halo-4.webp",
-   "sha256": "1bc402a7e37755b9e9e689b51a0a2e26243335e476d77a9af22ec7d809d392ab",
-   "thumb": "halo-4-t.webp",
-   "thumbSha256": "d8c56046aa2172ffbbd7e821906dbaa887182bc398b082838c88aefe04e684ec",
-   "width": 1423,
-   "height": 1600,
-   "title": "Halo-halo special",
-   "author": "Arthrob1",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo-halo_special.jpg"
-  },
-  {
-   "file": "halo-3.webp",
-   "sha256": "e03458a359738b78da9175f7e4eee7f9c31c05435fb38f5d364002f800fe6181",
-   "thumb": "halo-3-t.webp",
-   "thumbSha256": "8e33693c1ab07b5840eb698fa32dacaf9e2ec544e25a1fbea0bb93ac6c66729c",
-   "width": 960,
-   "height": 745,
-   "title": "Halo halo1",
-   "author": "bingbing from Quezon City, Philippines",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo_halo1.jpg"
-  },
-  {
-   "file": "halo-1.webp",
-   "sha256": "16f173d2ab62f669361569025bb5d0f7e26bbf39aacddbdb6645a7ef1583905c",
-   "thumb": "halo-1-t.webp",
-   "thumbSha256": "04357d5865376f5a88ae3dddcc276e66f03b9bc2e2e7b054cf5bec8c24322c55",
-   "width": 1200,
-   "height": 1600,
-   "title": "Halo-Halo",
-   "author": "Herbertkikoy",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
-  },
-  {
-   "file": "halo-6.webp",
-   "sha256": "42e8fb56e7479e5b998f1abb9488e4448a81fce3073f08972d081e4863493bfd",
-   "thumb": "halo-6-t.webp",
-   "thumbSha256": "3db6c792b4f2d084e2de8f2025e12d894b4697619ab49b35e7fb0551476568f3",
-   "width": 1600,
-   "height": 1267,
-   "title": "Halo-Halo in Taichung (1)",
-   "author": "Ralff Nestor Nacor",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_in_Taichung_(1).jpg"
-  },
-  {
-   "file": "halo-5.webp",
-   "sha256": "df56563f9f27f55dc2cce34ffc27ee3049848d0063829b4fa7cf8545be2acf8e",
-   "thumb": "halo-5-t.webp",
-   "thumbSha256": "cddd6d68c81d1271815755ac51c7749227bca2f868212159c05071a6a7db8901",
-   "width": 1201,
-   "height": 1600,
-   "title": "Halo-Halo at mang inasal",
-   "author": "Chammy17",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_at_mang_inasal.jpg"
-  }
- ],
  "aglio": [
   {
    "file": "aglio-6.webp",
@@ -717,6 +637,86 @@
    "license": "CC BY-SA 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Poached_pears_(6276216866).jpg"
+  }
+ ],
+ "halo": [
+  {
+   "file": "halo-1.webp",
+   "sha256": "324decd469177c6a90d96aed235fddd2d9a2c5bb8cc06991df61be69de63c3ea",
+   "thumb": "halo-1-t.webp",
+   "thumbSha256": "f789480083a8811354101061c3140825619e7834bf2b1317b6700569cc448db6",
+   "width": 1600,
+   "height": 1200,
+   "title": "Halu-halo",
+   "author": "Daragang Nagueña",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halu-halo.jpg"
+  },
+  {
+   "file": "halo-2.webp",
+   "sha256": "1bc402a7e37755b9e9e689b51a0a2e26243335e476d77a9af22ec7d809d392ab",
+   "thumb": "halo-2-t.webp",
+   "thumbSha256": "d8c56046aa2172ffbbd7e821906dbaa887182bc398b082838c88aefe04e684ec",
+   "width": 1423,
+   "height": 1600,
+   "title": "Halo-halo special",
+   "author": "Arthrob1",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-halo_special.jpg"
+  },
+  {
+   "file": "halo-3.webp",
+   "sha256": "65654ac2af1794e6d8266404d49084f185fa884c592fd97e937af2abfd217006",
+   "thumb": "halo-3-t.webp",
+   "thumbSha256": "fefbae16f6dff35b395f8e7f638703871412f90984326af30a1a78255a670ab3",
+   "width": 1600,
+   "height": 1067,
+   "title": "Famous Halo-Halo from the Philippines",
+   "author": "Elmer B. Domingo",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Famous_Halo-Halo_from_the_Philippines.jpg"
+  },
+  {
+   "file": "halo-4.webp",
+   "sha256": "e03458a359738b78da9175f7e4eee7f9c31c05435fb38f5d364002f800fe6181",
+   "thumb": "halo-4-t.webp",
+   "thumbSha256": "8e33693c1ab07b5840eb698fa32dacaf9e2ec544e25a1fbea0bb93ac6c66729c",
+   "width": 960,
+   "height": 745,
+   "title": "Halo halo1",
+   "author": "bingbing from Quezon City, Philippines",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo_halo1.jpg"
+  },
+  {
+   "file": "halo-5.webp",
+   "sha256": "16f173d2ab62f669361569025bb5d0f7e26bbf39aacddbdb6645a7ef1583905c",
+   "thumb": "halo-5-t.webp",
+   "thumbSha256": "04357d5865376f5a88ae3dddcc276e66f03b9bc2e2e7b054cf5bec8c24322c55",
+   "width": 1200,
+   "height": 1600,
+   "title": "Halo-Halo",
+   "author": "Herbertkikoy",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
+  },
+  {
+   "file": "halo-6.webp",
+   "sha256": "42e8fb56e7479e5b998f1abb9488e4448a81fce3073f08972d081e4863493bfd",
+   "thumb": "halo-6-t.webp",
+   "thumbSha256": "3db6c792b4f2d084e2de8f2025e12d894b4697619ab49b35e7fb0551476568f3",
+   "width": 1600,
+   "height": 1267,
+   "title": "Halo-Halo in Taichung (1)",
+   "author": "Ralff Nestor Nacor",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_in_Taichung_(1).jpg"
   }
  ]
 }
