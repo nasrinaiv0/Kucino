@@ -14,8 +14,10 @@ import io
 import json
 import re
 import sys
+import time
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
@@ -25,6 +27,9 @@ PICKS = ROOT / "tools" / "photos" / "picks.json"
 HOSTS = {"commons.wikimedia.org", "upload.wikimedia.org"}
 AGENT = "recipe-app-photo-fetch/1.0"
 MAX_BYTES = 25 * 1024 * 1024
+# Wikimedia throttles bursts, so requests are spaced and refusals are waited out.
+PAUSE = 1.0
+ATTEMPTS = 6
 LICENSE = re.compile(r"^(?:CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$")
 SEARCHES = {
     "adobo": "chicken adobo dish",
@@ -83,13 +88,31 @@ def record(page):
     }
 
 
-def read(url):
-    if not allowed(url):
-        raise ValueError(f"Refusing to read {url}")
+def retry_delay(header, attempt):
+    """Seconds to wait after a refusal: what the server asks, else a doubling wait."""
+    asked = int(header) if header and header.isdigit() else 5 * 2**attempt
+    return min(max(asked, 1), 120)
+
+
+def fetch(url):
     with urlopen(Request(url, headers={"User-Agent": AGENT}), timeout=60) as response:
         if not allowed(response.geturl()):
             raise ValueError(f"Redirected away from Wikimedia: {response.geturl()}")
-        data = response.read(MAX_BYTES + 1)
+        return response.read(MAX_BYTES + 1)
+
+
+def read(url):
+    if not allowed(url):
+        raise ValueError(f"Refusing to read {url}")
+    for attempt in range(ATTEMPTS):
+        time.sleep(PAUSE)
+        try:
+            data = fetch(url)
+            break
+        except HTTPError as error:
+            if error.code not in (429, 503) or attempt == ATTEMPTS - 1:
+                raise
+            time.sleep(retry_delay(error.headers.get("Retry-After"), attempt))
     if len(data) > MAX_BYTES:
         raise ValueError(f"Too large: {url}")
     return data
@@ -116,8 +139,10 @@ def candidates(directory):
 
     directory.mkdir(parents=True, exist_ok=True)
     for recipe, search in SEARCHES.items():
+        if (directory / f"{recipe}.json").exists():
+            continue
         pages = query(
-            480, generator="search", gsrsearch=f"{search} filetype:bitmap", gsrnamespace=6, gsrlimit=40
+            500, generator="search", gsrsearch=f"{search} filetype:bitmap", gsrnamespace=6, gsrlimit=40
         )
         found = [(page["title"], facts) for page in pages if (facts := record(page))][:24]
         sheet = Image.new("RGB", (6 * 320, 4 * 340), "white")
@@ -160,7 +185,7 @@ def publish():
             raise ValueError(f"Bad recipe id {recipe}")
         manifest[recipe] = []
         for number, title in enumerate(titles, 1):
-            facts = next((r for page in query(1600, titles=title) if (r := record(page))), None)
+            facts = next((r for page in query(1920, titles=title) if (r := record(page))), None)
             if not facts:
                 raise ValueError(f"{title} is missing or not openly licensed")
             image = decode(read(facts.pop("image")))

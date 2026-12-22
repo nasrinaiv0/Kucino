@@ -25,6 +25,12 @@ def page(license_name="CC BY-SA 4.0", **info):
 
 
 class FetchTest(unittest.TestCase):
+    def test_refusals_are_waited_out_within_limits(self):
+        self.assertEqual(fetch.retry_delay("30", 0), 30)
+        self.assertEqual(fetch.retry_delay(None, 2), 20)
+        self.assertEqual(fetch.retry_delay("900", 0), 120)
+        self.assertEqual(fetch.retry_delay("Wed, 23 Dec 2026", 1), 10)
+
     def test_credit_is_plain_text_with_secure_links(self):
         facts = fetch.record(page())
         self.assertEqual(facts["author"], "A. Cook")
