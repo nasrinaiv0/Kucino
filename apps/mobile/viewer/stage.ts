@@ -242,12 +242,13 @@ export class Stage {
     cancelAnimationFrame(this.#raf)
     clearTimeout(this.#calm)
     this.#framing = true
+    // At once, not with the next frame: until then the picture shown is already out of date.
+    this.#mark(false)
     this.#raf = requestAnimationFrame(this.#frame)
   }
   #frame = (at: number) => {
     this.#raf = 0
     this.#framing = false
-    this.#mark(false)
     const ms = this.#last ? at - this.#last : 0
     this.#last = at
     if (this.#events.reduced()) this.timeline.target(this.timeline.open, true)

@@ -29,21 +29,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:20190831SM0645_(48684503978).jpg"
   }
  ],
- "bottura": [
-  {
-   "file": "bottura-1.webp",
-   "sha256": "0940cd480e6902bf29840a73315ff5e1b7faba4a5b2c8c16f9e2ba1e8d578b21",
-   "thumb": "bottura-1-t.webp",
-   "thumbSha256": "dc3f73e637036549618665ba32da39a269a5c16dfc67e78c0c13d67ccc6fc510",
-   "width": 1600,
-   "height": 1418,
-   "title": "Massimo Bottura Rimini",
-   "author": "Pietro Luca Cassarino",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Massimo_Bottura_Rimini.jpg"
-  }
- ],
  "crenn": [
   {
    "file": "crenn-1.webp",
@@ -162,6 +147,21 @@
    "license": "CC BY 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gordon_Ramsay.jpg"
+  }
+ ],
+ "bottura": [
+  {
+   "file": "bottura-1.webp",
+   "sha256": "55e3ec5560aab7ee29a20c01fe0ec94fb0d90a3e279ee6f2a4bd563d834f5e69",
+   "thumb": "bottura-1-t.webp",
+   "thumbSha256": "f8c20c404cb9619cbd39e85f766557ddff0a16cd0ab241c197f6d5f3f42a9e29",
+   "width": 1600,
+   "height": 1067,
+   "title": "Massimo Bottura, from World's 50 Best Restaurants Awards 2012",
+   "author": "Alice.jessica.north",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Massimo_Bottura,_from_World%27s_50_Best_Restaurants_Awards_2012.JPG"
   }
  ]
 }

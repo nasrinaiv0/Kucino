@@ -29,7 +29,7 @@
   }
   .chef-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.6rem, 21vw)), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.6rem, min(26vw, 15rem))), 1fr));
     gap: 22px 12px;
   }
 

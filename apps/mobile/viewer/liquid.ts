@@ -8,14 +8,16 @@ vec2 speck( vec2 p ) {
   q += dot( q, q.yzx + 33.33 );
   return fract( ( q.xx + q.yz ) * q.zy );
 }
+float swell( vec2 p ) { return sin( p.x * 1.7 + sin( p.y * 1.1 ) * 1.3 ) * sin( p.y * 1.9 + sin( p.x * .8 ) ); }
 // Flat drops of fat: one at most per cell. Returns its slope, and how much it covers.
+// They drift together, so most of the surface is clear and a few patches are crowded.
 vec3 drops( vec2 p, float most ) {
   vec2 cell = floor( p );
   vec3 found = vec3( 0. );
   for ( int y = -1; y <= 1; y++ ) for ( int x = -1; x <= 1; x++ ) {
     vec2 at = cell + vec2( x, y );
     vec2 lot = speck( at );
-    float size = most * lot.x * lot.x;
+    float size = most * lot.x * lot.x * lot.x * smoothstep( -.1, .75, swell( at * .34 + most * 9. ) );
     if ( size < .05 ) continue;
     vec2 away = p - at - .5 - ( speck( at + 19.7 ) - .5 ) * .7;
     float d = length( away ) / size;
@@ -24,18 +26,17 @@ vec3 drops( vec2 p, float most ) {
     if ( inside > found.z ) found = vec3( away / max( length( away ), 1e-4 ) * edge, inside );
   }
   return found;
-}
-float swell( vec2 p ) { return sin( p.x * 1.7 + sin( p.y * 1.1 ) * 1.3 ) * sin( p.y * 1.9 + sin( p.x * .8 ) ); }`
+}`
 const surface = /* glsl */ `
   vec2 at = vFood.xz;
-  vec3 fat = drops( at * 118., .46 ) * uFat;
-  vec3 fine = drops( at * 260. + 7.3, .4 ) * uFat;
+  vec3 fat = drops( at * 96., .6 ) * uFat;
+  vec3 fine = drops( at * 230. + 7.3, .5 ) * uFat;
   vec2 slope = fat.xy * .34 + fine.xy * .26 * ( 1. - fat.z );
   slope += .02 * vec2( swell( at * 210. ), swell( at.yx * 190. + 4. ) );
   float oil = max( fat.z, fine.z );
   float cloud = .5 + .5 * swell( at * 74. + 2.1 ) * swell( at * 31. );
-  diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .72, .47, .2 ), oil * .4 );
-  diffuseColor.a = clamp( opacity * ( .7 + .6 * cloud ) + oil * .17, 0., 1. );`
+  diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .72, .47, .2 ), oil * .3 );
+  diffuseColor.a = clamp( opacity * ( .7 + .6 * cloud ) + oil * .1, 0., 1. );`
 
 /**
  * The surface of a clear stock: reflections at full strength over almost no body,
