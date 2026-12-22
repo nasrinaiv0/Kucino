@@ -37,6 +37,8 @@ import {
   showInList,
   t,
 } from './ui.ts'
+import { videoSection } from './videos/player.ts'
+import { videosFor } from './videos/videos.ts'
 import { Viewer } from './viewer/index.ts'
 
 type Actions = {
@@ -245,7 +247,13 @@ export class Detail {
     this.#renderRows()
     this.#renderSteps()
     this.#portions()
-    const method = el('div', 'column method', this.#prep(), this.#steps())
+    const method = el(
+      'div',
+      'column method',
+      videoSection(videosFor(data.recipe.id), card.preview?.url),
+      this.#prep(),
+      this.#steps(),
+    )
     const notes = el('div', 'notes', warnings(data.recipe), provenance(data.recipe))
     this.#sections = [pantry, method, notes]
     this.#sectionNav()

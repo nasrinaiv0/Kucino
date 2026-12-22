@@ -1,0 +1,47 @@
+{
+  "adobo": [
+    { "id": "FWjp0ieChzs", "title": "Filipino Chicken Adobo Traditional Recipe", "channel": null },
+    { "id": "mtyULaM6RfQ", "title": "Easy Chicken Adobo", "channel": null },
+    { "id": "aoc1_LwKaUg", "title": "Best \"Killer\" Chicken Adobo", "channel": null }
+  ],
+  "aglio": [
+    { "id": "GqTrjTq6v1w", "title": "Spaghetti Aglio, Olio e Peperoncino", "channel": null },
+    { "id": "BiAbaEc5YKM", "title": "Great Pasta Doesn't Need Much: Aglio, Olio e Peperoncino", "channel": null },
+    { "id": "gZw0LAN2KQs", "title": "10-Minute Italian Classic: Aglio e Olio e Peperoncino", "channel": null }
+  ],
+  "gelato": [
+    { "id": "LLvwVMHtP_s", "title": "3 Ingredient Lemon Sorbet: Water, Lemon and Sugar", "channel": null },
+    { "id": "5RglrCcyXH8", "title": "Make Your Own Lemon Sorbet", "channel": null },
+    { "id": "dBzD78w3Z2w", "title": "How To Make Fresh Lemon Sorbet", "channel": null }
+  ],
+  "halo": [
+    { "id": "FVcxi4YKBZg", "title": "Simple Filipino Halo-Halo Recipe", "channel": null },
+    { "id": "wxakdun-gUc", "title": "How to Make Filipino Summer Dessert Halo-Halo", "channel": null },
+    { "id": "-2qZJ95Cv-s", "title": "How To Make Halo-Halo", "channel": null }
+  ],
+  "kare": [
+    { "id": "ll0lufTkGq4", "title": "How to Cook Oxtail Kare-Kare", "channel": null },
+    { "id": "Na6JTwQ66H0", "title": "Easy Oxtail Kare-Kare Recipe", "channel": null },
+    { "id": "aswqe2g47a4", "title": "How to Make Kare-Kare, Filipino Oxtail Stew", "channel": null }
+  ],
+  "pancit": [
+    { "id": "Xqs0ljKSRoU", "title": "Easy Filipino Pancit Bihon Guisado", "channel": null },
+    { "id": "T4E62_03_D0", "title": "Easy Pancit Bihon Guisado", "channel": null },
+    { "id": "c-8utqI6czc", "title": "The Best Pancit Bihon Guisado Recipe", "channel": null }
+  ],
+  "pears": [
+    { "id": "U3AfrJW5k1Q", "title": "Stewed Pears", "channel": null },
+    { "id": "hjT1DYjNcFQ", "title": "Simple Pear Compote", "channel": null },
+    { "id": "JkGwJw5AY7k", "title": "How To Make Poached Pears", "channel": null }
+  ],
+  "sinigang": [
+    { "id": "uRP16i5jN_k", "title": "How to Cook Pork Sinigang", "channel": null },
+    { "id": "nxRKEEgsyec", "title": "Pork Sinigang Recipe", "channel": null },
+    { "id": "LWH_KCB_exA", "title": "Sinigang na Baboy", "channel": null }
+  ],
+  "tinola": [
+    { "id": "ZnySXYxTToE", "title": "Classic Tinolang Manok", "channel": null },
+    { "id": "Tv9frx6g0ms", "title": "Tinolang Manok the Classic and Simple Way", "channel": null },
+    { "id": "JNHRifTfuGo", "title": "The Best Chicken Tinola", "channel": null }
+  ]
+}

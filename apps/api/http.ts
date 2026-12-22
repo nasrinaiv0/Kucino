@@ -18,7 +18,8 @@ export function guard(req: IncomingMessage, res: ServerResponse) {
       "base-uri 'none'",
       "form-action 'none'",
       "object-src 'none'",
-      "frame-src 'none'",
+      // Only the video tutorial player, loaded after a press.
+      'frame-src https://www.youtube-nocookie.com',
       "frame-ancestors 'none'",
       "script-src 'self' 'wasm-unsafe-eval'",
       "worker-src 'self'",

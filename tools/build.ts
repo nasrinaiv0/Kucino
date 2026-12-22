@@ -4,6 +4,7 @@ import { basename } from 'node:path'
 import { build } from 'esbuild'
 import { prepareAssets } from './assets.ts'
 import { photoLibrary } from './photos.ts'
+import { videoLibrary } from './videos.ts'
 
 const dest = 'build/web'
 const stamp = (data: Buffer | string) => createHash('sha256').update(data).digest('hex').slice(0, 16)
@@ -24,6 +25,7 @@ if (!process.argv.includes('--web')) await prepareAssets()
 await mkdir(dest, { recursive: true })
 // Photos load on demand, so they stay out of the offline shell.
 const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
+const videos = await videoLibrary('content/videos.json')
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
   bundle: true,
@@ -38,7 +40,7 @@ const js = await build({
   write: false,
   legalComments: 'inline',
   metafile: true,
-  define: { __PHOTOS__: JSON.stringify(photos) },
+  define: { __PHOTOS__: JSON.stringify(photos), __VIDEOS__: JSON.stringify(videos) },
 })
 let main = ''
 for (const item of js.outputFiles) {

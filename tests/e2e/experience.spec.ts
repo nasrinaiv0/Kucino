@@ -214,3 +214,25 @@ test('guide warns about a clock jump without claiming completion', async ({ page
   await expect(dialog.locator('.timer-row .time')).not.toContainText('Time’s up')
   expect(await historyFor(page)).toEqual([])
 })
+
+test('a video tutorial asks nothing of YouTube until it is played', async ({ page }) => {
+  const outside: string[] = []
+  await page.route(/youtube|ytimg|googlevideo/, async (route) => {
+    outside.push(route.request().url())
+    await route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>stub</title>' })
+  })
+  await page.goto('/#/recipe/adobo')
+  const videos = page.locator('.videos')
+  await expect(videos.getByRole('button', { name: /^Play video:/ })).toBeVisible()
+  expect(outside).toEqual([])
+  const other = videos.getByRole('button', { name: 'Easy Chicken Adobo' })
+  // Its title must be on screen, not only announced.
+  await expect(other).toHaveText('Easy Chicken Adobo')
+  await other.click()
+  const frame = videos.locator('iframe')
+  await expect(frame).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/mtyULaM6RfQ\?/)
+  await expect(frame).toHaveAttribute('title', 'Easy Chicken Adobo')
+  await expect.poll(() => outside.length).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  await expect(videos.locator('iframe')).toHaveCount(0)
+})
