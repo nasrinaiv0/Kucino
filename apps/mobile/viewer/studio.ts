@@ -190,12 +190,13 @@ export class Studio {
     const depth = cooked ? span * (0.09 + 0.9 * Math.sin(pitch * degrees)) : Math.min(b.h * 0.6, span * 0.35)
     obj.visible = true
     obj.material.opacity = (cooked ? 0.7 : 0.46) * strength
-    obj.scale.set(span, depth, 1)
-    obj.position.set(
-      b.x + b.w * (cooked ? 0.538 : 0.51) - this.#width / 2,
-      this.#height / 2 - b.y - b.h + depth * (cooked ? 0.336 : 0.22),
-      -1500,
-    )
+    // The falloff is clear at the quad's edges. Ending the quad at the bottom of
+    // the canvas lets the shadow fade out there instead of being sliced off.
+    const centre = this.#height / 2 - b.y - b.h + depth * (cooked ? 0.336 : 0.22)
+    const low = Math.max(centre - depth / 2, -this.#height / 2)
+    const high = centre + depth / 2
+    obj.scale.set(span, high - low, 1)
+    obj.position.set(b.x + b.w * (cooked ? 0.538 : 0.51) - this.#width / 2, (low + high) / 2, -1500)
   }
   draw() {
     this.renderer.render(this.scene, this.camera)

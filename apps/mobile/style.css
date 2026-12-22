@@ -360,6 +360,8 @@
   .preview,
   .track {
     pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
+    mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
   }
   .preview img,
   .neighbor {
@@ -485,17 +487,29 @@
     height: 44px;
     color: var(--ink);
     background: color-mix(in srgb, var(--lift) 82%, transparent);
-    box-shadow: 0 4px 18px #3b261d14;
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     font-size: 0.84rem;
   }
+  /* Icon and words only. A halo of the page colour keeps them readable over
+     the plate without drawing a shape, and the 44px target stays. */
   .explode {
-    right: var(--gutter);
+    position: absolute;
+    right: calc(var(--gutter) - 6px);
     bottom: var(--edge);
-    width: auto;
-    padding: 0 15px 0 12px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 6px;
+    gap: 5px;
+    color: var(--ink);
+    background: none;
+    font-size: 0.75rem;
     white-space: nowrap;
+    filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 7px var(--paper));
+  }
+  .explode svg {
+    width: 16px;
+    height: 16px;
   }
   @container (max-width: 359px) {
     .explode {
@@ -562,6 +576,10 @@
     padding: 0;
     width: 44px;
   }
+  .viewer.spread .explode svg {
+    width: 18px;
+    height: 18px;
+  }
   .viewer.spread .explode span {
     display: none;
   }
@@ -622,7 +640,6 @@
   }
   .title-row,
   .metadata,
-  .metadata span,
   .primary,
   .secondary,
   .small-action,
@@ -663,24 +680,18 @@
     fill: currentColor;
     animation: pop 0.45s var(--snap);
   }
+  /* Plain words, set apart by space and by the cuisine's colour. */
   .metadata {
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-    font-size: 0.8rem;
+    gap: 2px 14px;
+    margin-top: 8px;
+    font-size: 0.86rem;
     font-weight: 600;
     color: var(--muted);
   }
-  .metadata span {
-    gap: 0.35rem;
-    background: var(--soft);
-    border-radius: var(--round);
-    padding: 3px 11px;
-  }
   .metadata .cuisine {
-    background: var(--cinnamon);
-    color: #fff;
-    font-weight: 700;
+    color: var(--sub);
+    font-weight: 750;
   }
   .lede {
     font-size: 0.95rem;
@@ -819,14 +830,20 @@
     color: var(--muted);
   }
   .stepper {
+    max-width: 100%;
     background: var(--soft);
     border-radius: var(--round);
     font-size: 0.86rem;
     font-weight: 700;
   }
+  /* With very large text the unit drops under the number instead of pushing
+     the plus button off screen. */
   .amount-field {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: baseline;
+    min-width: 0;
     gap: 0.35rem;
     padding-inline-end: 4px;
     cursor: text;
@@ -1908,6 +1925,9 @@
   }
 }
 @media (prefers-contrast: more) {
+  .explode {
+    background: var(--lift);
+  }
   .circle,
   .primary,
   .secondary,

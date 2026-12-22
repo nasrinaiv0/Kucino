@@ -1,9 +1,7 @@
 import {
   Bookmark,
   BookOpen,
-  ChartNoAxesColumnIncreasing,
   CircleAlert,
-  Clock3,
   CookingPot,
   Ellipsis,
   LayoutGrid,
@@ -290,21 +288,11 @@ export class Detail {
       'div',
       'metadata',
       el('span', 'cuisine', tradition(recipe)),
-      level && el('span', '', icon(ChartNoAxesColumnIncreasing, 15), level),
+      level && el('span', '', level),
       !!recipe.prepMinutes &&
-        el(
-          'span',
-          '',
-          icon(Clock3, 15),
-          `${t('Prep', 'Paghahanda', 'Preparazione')} ${minutes(recipe.prepMinutes)}`,
-        ),
+        el('span', '', `${t('Prep', 'Paghahanda', 'Preparazione')} ${minutes(recipe.prepMinutes)}`),
       !!recipe.cookMinutes &&
-        el(
-          'span',
-          '',
-          icon(CookingPot, 15),
-          `${t('Cook', 'Luto', 'Cottura')} ${minutes(recipe.cookMinutes)}`,
-        ),
+        el('span', '', `${t('Cook', 'Luto', 'Cottura')} ${minutes(recipe.cookMinutes)}`),
     )
     return el(
       'header',

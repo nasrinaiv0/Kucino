@@ -99,7 +99,7 @@ export class Viewer {
     this.#notice.setAttribute('role', 'status')
     this.#pager.setAttribute('aria-hidden', 'true')
     this.#explode = button(
-      'glass explode',
+      'explode',
       explore(),
       () => this.toggle(!this.expanded),
       icon(Box, 19),
