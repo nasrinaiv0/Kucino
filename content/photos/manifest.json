@@ -638,5 +638,85 @@
    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Pansit_Bihon_in_white_tray.jpg"
   }
+ ],
+ "pears": [
+  {
+   "file": "pears-1.webp",
+   "sha256": "2a26e781fc621bbee970c6a555f0b7db32b07c6d8fce03f88fcf7b373f57d45c",
+   "thumb": "pears-1-t.webp",
+   "thumbSha256": "fa93656d43ca2238d90d5b114a0bcea15b9544f270cc252fab9d22e3c9edd006",
+   "width": 960,
+   "height": 676,
+   "title": "Birnenkompott",
+   "author": "User:MarkusHagenlocher",
+   "license": "CC BY-SA 3.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Birnenkompott.jpg"
+  },
+  {
+   "file": "pears-2.webp",
+   "sha256": "c488190eb1939f5890a220377eade0119fc848590b76905360e70f70c32067dd",
+   "thumb": "pears-2-t.webp",
+   "thumbSha256": "0a38c622da7a560f970f1567ae885e7f4e2c3e75bb20ba83dfcdb4d6350ff4dc",
+   "width": 1200,
+   "height": 1600,
+   "title": "Poire au romarin, caramel beurre salé et sablé au thé matcha - 2012-09-30 (8043868839)",
+   "author": "Frédérique Voisin-Demery from Grenoble, France",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Poire_au_romarin,_caramel_beurre_sal%C3%A9_et_sabl%C3%A9_au_th%C3%A9_matcha_-_2012-09-30_(8043868839).jpg"
+  },
+  {
+   "file": "pears-3.webp",
+   "sha256": "01222b0bbecbeaeb4b2da9e4e6a4908c2cfdda68620ecda3bb0798f3081bcde1",
+   "thumb": "pears-3-t.webp",
+   "thumbSha256": "841a1fd3245304e40a120f6ecdc81f8b8793cc08bb03607534c9710a4f7b4244",
+   "width": 1600,
+   "height": 1067,
+   "title": "Konstam at The Prince Albert, St Pancras, London (4262243170)",
+   "author": "Ewan Munro from London, UK",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Konstam_at_The_Prince_Albert,_St_Pancras,_London_(4262243170).jpg"
+  },
+  {
+   "file": "pears-4.webp",
+   "sha256": "c9769b6ea28263d1f25c2ab8b710fd68953398915ab315a9b3cbbd44da60be0c",
+   "thumb": "pears-4-t.webp",
+   "thumbSha256": "20973b71da835b26b28c1f86c9390c85c4ef383d0f880cd3d19e520c9dd9b466",
+   "width": 1600,
+   "height": 1067,
+   "title": "William Angliss Desserts - Poached Pears w- Chocolate Basket and Creme Anglais (5844365225)",
+   "author": "Rexness",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:William_Angliss_Desserts_-_Poached_Pears_w-_Chocolate_Basket_and_Creme_Anglais_(5844365225).jpg"
+  },
+  {
+   "file": "pears-5.webp",
+   "sha256": "48d60ede31fc65139ebcb72038f2629702dc761d7eee36aead7314a248754d19",
+   "thumb": "pears-5-t.webp",
+   "thumbSha256": "86e600843eccc54a15ef02cbbe61d95ae287cd0d2b0dad86ef069af73ad5300c",
+   "width": 1443,
+   "height": 1600,
+   "title": "Poached pears (6276216866)",
+   "author": "Rexness",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Poached_pears_(6276216866).jpg"
+  },
+  {
+   "file": "pears-6.webp",
+   "sha256": "4d622a68d4ce26f6174f1a42a55af4c57264d9feca8e1852396e9319f117c949",
+   "thumb": "pears-6-t.webp",
+   "thumbSha256": "c8bfcad86aa578809b08b43a9e2e27d273f518285cb765b28d3ecce6af1a0502",
+   "width": 1600,
+   "height": 1070,
+   "title": "Hazelnut chocolate truffles, saffron poached pear with lime yoghurt, grapefruit jelly and sahleb - Gigibaba AUD8 per person",
+   "author": "Alpha",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hazelnut_chocolate_truffles,_saffron_poached_pear_with_lime_yoghurt,_grapefruit_jelly_and_sahleb_-_Gigibaba_AUD8_per_person.jpg"
+  }
  ]
 }
