@@ -79,86 +79,6 @@
    "source": "https://commons.wikimedia.org/wiki/File:Homemade_chicken_adobo_1.JPG"
   }
  ],
- "aglio": [
-  {
-   "file": "aglio-1.webp",
-   "sha256": "170300b80a6c07e3a9b64437825bd837dd76512f03a6f2998f03263df8a65c2a",
-   "thumb": "aglio-1-t.webp",
-   "thumbSha256": "4bfae1f80329ce39ca241a87950c5a5216e9a712eff25c6db528d72b8c0dd35d",
-   "width": 1600,
-   "height": 1200,
-   "title": "Spaghetti aglio e olio KB",
-   "author": "Bairuilong",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
-  },
-  {
-   "file": "aglio-2.webp",
-   "sha256": "3c5029af20340fa44c88177c055ba77600294b66333e4b9c491de9c371644451",
-   "thumb": "aglio-2-t.webp",
-   "thumbSha256": "9befdf8561e7d99082d47c337758f8198cd8ecda7374c14fc48c584cbd1770b1",
-   "width": 1600,
-   "height": 1067,
-   "title": "Spaghetti Aglio e Olio Acciuga",
-   "author": "Schellenberg",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_Aglio_e_Olio_Acciuga.jpg"
-  },
-  {
-   "file": "aglio-3.webp",
-   "sha256": "3607ba77417893de9f75de5d2bc67540815da8cc17dc13d2d190867457f890cc",
-   "thumb": "aglio-3-t.webp",
-   "thumbSha256": "c2b4a00780a6973a6f4484e7f88c1ed345c67659870e61aae927a34381fa833f",
-   "width": 1280,
-   "height": 1280,
-   "title": "Spaghetti aglio, olio e peperoncino (16284859030)",
-   "author": "Vee Satayamas from Bangkok, Thailand",
-   "license": "CC BY 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio,_olio_e_peperoncino_(16284859030).jpg"
-  },
-  {
-   "file": "aglio-4.webp",
-   "sha256": "99bc253f4e5ea810add62a8150f9f8c37e5c960dadb0d2d5da495b7669c7fbcb",
-   "thumb": "aglio-4-t.webp",
-   "thumbSha256": "e70f01a7c454bddbf19163fba6be07012158188e714174c0882bd64ec6d508d3",
-   "width": 1280,
-   "height": 1157,
-   "title": "Aglio e olio",
-   "author": "Spaghetti_aglio_olio_e_peperoncino_by_matsuyuki_retouched.jpg derivative work: Jbarta (talk)",
-   "license": "CC BY-SA 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio.jpg"
-  },
-  {
-   "file": "aglio-5.webp",
-   "sha256": "728a4f51a233fe68022befacdec404a4716f2e5afbf2b1eb2769c0302ea99318",
-   "thumb": "aglio-5-t.webp",
-   "thumbSha256": "a3abb42213cf7be69e95f6524177499bf140b9a0535badafd148cec68c172944",
-   "width": 1600,
-   "height": 1200,
-   "title": "Spaghetti aglio olio e peperoncino by matsuyuki",
-   "author": "matsuyuki",
-   "license": "CC BY-SA 2.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_olio_e_peperoncino_by_matsuyuki.jpg"
-  },
-  {
-   "file": "aglio-6.webp",
-   "sha256": "0a84e4bda3bfd85c02a68f216d0e0bfbb94da77016e5f81949fadc94d1eb6776",
-   "thumb": "aglio-6-t.webp",
-   "thumbSha256": "6499c16f0de67ee987be973a566e80e358077fa308ec1ad44d924882b6b3f508",
-   "width": 1600,
-   "height": 1067,
-   "title": "Aglio e olio e prezzemolo",
-   "author": "Schellenberg",
-   "license": "CC BY-SA 4.0",
-   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
-   "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio_e_prezzemolo.jpg"
-  }
- ],
  "gelato": [
   {
    "file": "gelato-1.webp",
@@ -237,6 +157,166 @@
    "license": "CC BY 2.0",
    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Lebanese_lemonade_sorbet_with_pistachio_nougat_(357601020).jpg"
+  }
+ ],
+ "halo": [
+  {
+   "file": "halo-1.webp",
+   "sha256": "16f173d2ab62f669361569025bb5d0f7e26bbf39aacddbdb6645a7ef1583905c",
+   "thumb": "halo-1-t.webp",
+   "thumbSha256": "04357d5865376f5a88ae3dddcc276e66f03b9bc2e2e7b054cf5bec8c24322c55",
+   "width": 1200,
+   "height": 1600,
+   "title": "Halo-Halo",
+   "author": "Herbertkikoy",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
+  },
+  {
+   "file": "halo-2.webp",
+   "sha256": "324decd469177c6a90d96aed235fddd2d9a2c5bb8cc06991df61be69de63c3ea",
+   "thumb": "halo-2-t.webp",
+   "thumbSha256": "f789480083a8811354101061c3140825619e7834bf2b1317b6700569cc448db6",
+   "width": 1600,
+   "height": 1200,
+   "title": "Halu-halo",
+   "author": "Daragang Nagueña",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halu-halo.jpg"
+  },
+  {
+   "file": "halo-3.webp",
+   "sha256": "e03458a359738b78da9175f7e4eee7f9c31c05435fb38f5d364002f800fe6181",
+   "thumb": "halo-3-t.webp",
+   "thumbSha256": "8e33693c1ab07b5840eb698fa32dacaf9e2ec544e25a1fbea0bb93ac6c66729c",
+   "width": 960,
+   "height": 745,
+   "title": "Halo halo1",
+   "author": "bingbing from Quezon City, Philippines",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo_halo1.jpg"
+  },
+  {
+   "file": "halo-4.webp",
+   "sha256": "1bc402a7e37755b9e9e689b51a0a2e26243335e476d77a9af22ec7d809d392ab",
+   "thumb": "halo-4-t.webp",
+   "thumbSha256": "d8c56046aa2172ffbbd7e821906dbaa887182bc398b082838c88aefe04e684ec",
+   "width": 1423,
+   "height": 1600,
+   "title": "Halo-halo special",
+   "author": "Arthrob1",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-halo_special.jpg"
+  },
+  {
+   "file": "halo-5.webp",
+   "sha256": "df56563f9f27f55dc2cce34ffc27ee3049848d0063829b4fa7cf8545be2acf8e",
+   "thumb": "halo-5-t.webp",
+   "thumbSha256": "cddd6d68c81d1271815755ac51c7749227bca2f868212159c05071a6a7db8901",
+   "width": 1201,
+   "height": 1600,
+   "title": "Halo-Halo at mang inasal",
+   "author": "Chammy17",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_at_mang_inasal.jpg"
+  },
+  {
+   "file": "halo-6.webp",
+   "sha256": "42e8fb56e7479e5b998f1abb9488e4448a81fce3073f08972d081e4863493bfd",
+   "thumb": "halo-6-t.webp",
+   "thumbSha256": "3db6c792b4f2d084e2de8f2025e12d894b4697619ab49b35e7fb0551476568f3",
+   "width": 1600,
+   "height": 1267,
+   "title": "Halo-Halo in Taichung (1)",
+   "author": "Ralff Nestor Nacor",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo_in_Taichung_(1).jpg"
+  }
+ ],
+ "aglio": [
+  {
+   "file": "aglio-1.webp",
+   "sha256": "170300b80a6c07e3a9b64437825bd837dd76512f03a6f2998f03263df8a65c2a",
+   "thumb": "aglio-1-t.webp",
+   "thumbSha256": "4bfae1f80329ce39ca241a87950c5a5216e9a712eff25c6db528d72b8c0dd35d",
+   "width": 1600,
+   "height": 1200,
+   "title": "Spaghetti aglio e olio KB",
+   "author": "Bairuilong",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
+  },
+  {
+   "file": "aglio-2.webp",
+   "sha256": "3c5029af20340fa44c88177c055ba77600294b66333e4b9c491de9c371644451",
+   "thumb": "aglio-2-t.webp",
+   "thumbSha256": "9befdf8561e7d99082d47c337758f8198cd8ecda7374c14fc48c584cbd1770b1",
+   "width": 1600,
+   "height": 1067,
+   "title": "Spaghetti Aglio e Olio Acciuga",
+   "author": "Schellenberg",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_Aglio_e_Olio_Acciuga.jpg"
+  },
+  {
+   "file": "aglio-3.webp",
+   "sha256": "3607ba77417893de9f75de5d2bc67540815da8cc17dc13d2d190867457f890cc",
+   "thumb": "aglio-3-t.webp",
+   "thumbSha256": "c2b4a00780a6973a6f4484e7f88c1ed345c67659870e61aae927a34381fa833f",
+   "width": 1280,
+   "height": 1280,
+   "title": "Spaghetti aglio, olio e peperoncino (16284859030)",
+   "author": "Vee Satayamas from Bangkok, Thailand",
+   "license": "CC BY 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio,_olio_e_peperoncino_(16284859030).jpg"
+  },
+  {
+   "file": "aglio-4.webp",
+   "sha256": "17bb5b10673564e5b906e2b999b4c3a3a781199c56d1371c7c0c07e6bc14efdb",
+   "thumb": "aglio-4-t.webp",
+   "thumbSha256": "9eff6e11a0f463ca314da38e8c2a039757345dc3eefa90715720a9d90874e819",
+   "width": 1600,
+   "height": 1200,
+   "title": "Spaghetti agll' aglio, olio e peperoncino by matsuyuki",
+   "author": "matsuyuki",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_agll%27_aglio,_olio_e_peperoncino_by_matsuyuki.jpg"
+  },
+  {
+   "file": "aglio-5.webp",
+   "sha256": "728a4f51a233fe68022befacdec404a4716f2e5afbf2b1eb2769c0302ea99318",
+   "thumb": "aglio-5-t.webp",
+   "thumbSha256": "a3abb42213cf7be69e95f6524177499bf140b9a0535badafd148cec68c172944",
+   "width": 1600,
+   "height": 1200,
+   "title": "Spaghetti aglio olio e peperoncino by matsuyuki",
+   "author": "matsuyuki",
+   "license": "CC BY-SA 2.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_olio_e_peperoncino_by_matsuyuki.jpg"
+  },
+  {
+   "file": "aglio-6.webp",
+   "sha256": "0a84e4bda3bfd85c02a68f216d0e0bfbb94da77016e5f81949fadc94d1eb6776",
+   "thumb": "aglio-6-t.webp",
+   "thumbSha256": "6499c16f0de67ee987be973a566e80e358077fa308ec1ad44d924882b6b3f508",
+   "width": 1600,
+   "height": 1067,
+   "title": "Aglio e olio e prezzemolo",
+   "author": "Schellenberg",
+   "license": "CC BY-SA 4.0",
+   "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Aglio_e_olio_e_prezzemolo.jpg"
   }
  ]
 }
