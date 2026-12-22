@@ -24,7 +24,7 @@ MM = 0.001
 # Light theme: buttercream limestone with caramel linen, close to the app paper
 # colour so the still dissolves into the page. Values are scene-linear RGB.
 PALETTES = {
-    "": {"stone": ((0.011, 0.0055, 0.0032), (0.048, 0.024, 0.013)),
+    "": {"stone": ((0.010, 0.0048, 0.0028), (0.084, 0.043, 0.023)),
          "yarn": ((0.085, 0.026, 0.012), (0.29, 0.095, 0.042)),
          "sky": (0.165, 0.14, 0.122), "exposure": 0.0},
     "-light": {"stone": ((0.72, 0.62, 0.49), (0.92, 0.85, 0.74)),
