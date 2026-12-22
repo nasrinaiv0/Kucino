@@ -1,4 +1,4 @@
-"""Check the three shipped backgrounds with Python 3 and Pillow."""
+"""Check the shipped dark and light backgrounds with Python 3 and Pillow."""
 
 import unittest
 from pathlib import Path
@@ -28,13 +28,26 @@ class StudioTest(unittest.TestCase):
                     pad = round((width - 1.55 * height) / 2)
                     center = frame.crop((pad, 0, width - pad, height))
                     red, green, blue = ImageStat.Stat(center).mean
-                    self.assertGreater(green, red + 12)
-                    self.assertGreater(green, blue + 3)
+                    self.assertGreater(red, green + 8)
+                    self.assertGreater(green, blue + 2)
                     lightness = center.convert("L")
                     low, high = lightness.getextrema()
                     self.assertGreater(low, 4)
                     self.assertLess(high, 132)
                     self.assertGreater(ImageStat.Stat(lightness).stddev[0], 4)
+
+    def test_light_backgrounds(self):
+        for name, size in SIZES.items():
+            with self.subTest(name=name):
+                path = ASSETS / f"{name}-light.webp"
+                with Image.open(path) as frame:
+                    self.assertEqual((frame.format, frame.mode, frame.size), ("WEBP", "RGB", size))
+                    self.assertFalse(frame.info.keys() & {"exif", "xmp"})
+                    self.assertLess(path.stat().st_size, 200 * 1024)
+                    red, green, blue = ImageStat.Stat(frame).mean
+                    self.assertGreater(red, green)
+                    self.assertGreater(green, blue)
+                    self.assertGreater(ImageStat.Stat(frame.convert("L")).mean[0], 165)
 
 
 if __name__ == "__main__":

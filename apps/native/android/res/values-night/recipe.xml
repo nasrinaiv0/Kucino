@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="surface">#142D25</color>
+    <color name="surface">#231610</color>
     <style name="Recipe" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/surface</item>
-        <item name="android:colorAccent">#DCC89D</item>
+        <item name="android:colorAccent">#E6B15B</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>

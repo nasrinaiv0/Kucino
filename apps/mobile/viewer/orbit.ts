@@ -9,7 +9,15 @@ type Input = {
   page: (delta: number) => void
   reduced: () => boolean
   expanded: () => boolean
+  slide: (dx: number) => void
+  release: (dx: number, velocity: number) => void
 }
+// A single finger travelling sideways picks a dish (or a page of ingredients).
+// Rotation uses two fingers, Shift with a mouse, a mostly vertical drag, or keys.
+type Gesture = 'undecided' | 'swipe' | 'rotate' | 'ignore'
+// Leave the screen edges to the iOS and Android system back gestures.
+const EDGE = 24
+const INTRO_TURN = 26
 const span = (points: Map<number, Point>) => {
   const [a, b] = points.values()
   return a && b ? Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)) : 1
@@ -25,11 +33,14 @@ export class Orbit {
   #points = new Map<number, Point>()
   #intent = new PointerIntent()
   #v = 0
-  #reset: { yaw: number; pitch: number; zoom: number; at: number } | null = null
+  #reset: { yaw: number; pitch: number; zoom: number; at: number; ms: number } | null = null
   #pending: Point | null = null
   #delay = 0
   #events = new AbortController()
-  #swipe: Point | null = null
+  #gesture: Gesture = 'undecided'
+  #origin: Point | null = null
+  #travel = 0
+  #speed = 0
   constructor(surface: HTMLCanvasElement, config: Scene['camera'], input: Input) {
     this.#surface = surface
     this.#defaults = config
@@ -110,8 +121,15 @@ export class Orbit {
     clearTimeout(this.#delay)
     this.#pending = null
     this.#v = 0
-    this.#swipe = null
+    this.#drop()
     this.#reset = null
+  }
+  #drop() {
+    if (this.#gesture === 'swipe') this.#input.release(0, 0)
+    this.#gesture = 'undecided'
+    this.#origin = null
+    this.#travel = 0
+    this.#speed = 0
   }
   dispose() {
     this.cancel()
@@ -127,35 +145,58 @@ export class Orbit {
     this.#surface.setPointerCapture(event.pointerId)
     this.#intent.start(event.pointerId, p.x, p.y, p.at)
     this.#points.set(event.pointerId, p)
-    this.#swipe =
-      this.#points.size === 1 && this.#input.expanded() && p.y > this.#surface.clientHeight * 0.67 ? p : null
     this.#v = 0
     this.#reset = null
     if (this.#points.size > 1) {
-      this.#swipe = null
+      this.#drop()
+      this.#gesture = 'rotate'
       clearTimeout(this.#delay)
       this.#pending = null
+      return
     }
+    this.#gesture = event.shiftKey ? 'rotate' : 'undecided'
+    this.#origin = { x: event.clientX, y: event.clientY, at: p.at }
+    this.#travel = 0
+    this.#speed = 0
+  }
+  #classify(event: PointerEvent) {
+    const from = this.#origin
+    if (!from) return 'rotate'
+    const x = Math.abs(event.clientX - from.x)
+    if (x <= Math.abs(event.clientY - from.y) * 1.15) return 'rotate'
+    return from.x < EDGE || from.x > window.innerWidth - EDGE ? 'ignore' : 'swipe'
+  }
+  #centre() {
+    let sum = 0
+    for (const point of this.#points.values()) sum += point.x
+    return sum / this.#points.size
   }
   #drag = (event: PointerEvent) => {
     const point = this.#points.get(event.pointerId)
     if (!point) return
     const next = this.#point(event)
     const before = span(this.#points)
+    const middle = this.#centre()
     this.#points.set(event.pointerId, next)
     this.#intent.move(event.pointerId, next.x, next.y)
     if (!this.#intent.moved) return
     clearTimeout(this.#delay)
     this.#pending = null
+    const turn = 270 / Math.max(300, Math.min(540, this.#surface.clientWidth))
     if (this.#points.size >= 2) {
-      this.adjust(0, 0, span(this.#points) / before)
+      this.adjust((this.#centre() - middle) * turn, 0, span(this.#points) / before)
       return
     }
-    if (this.#swipe) {
-      if (Math.abs(next.y - this.#swipe.y) < 30) return
-      this.#swipe = null
+    if (this.#gesture === 'undecided') this.#gesture = this.#classify(event)
+    if (this.#gesture === 'ignore') return
+    if (this.#gesture === 'swipe' && this.#origin) {
+      const travel = event.clientX - this.#origin.x
+      this.#speed = mix(this.#speed, (travel - this.#travel) / Math.max(7, next.at - point.at), 0.6)
+      this.#travel = travel
+      if (!this.#input.expanded()) this.#input.slide(travel)
+      return
     }
-    const dx = ((next.x - point.x) * 270) / Math.max(300, Math.min(540, this.#surface.clientWidth))
+    const dx = (next.x - point.x) * turn
     const v = clamp(dx / Math.max(7, next.at - point.at), -0.45, 0.45)
     this.#v = this.#input.reduced() ? 0 : mix(this.#v, v, 0.48)
     this.adjust(dx, (next.y - point.y) * 0.32)
@@ -167,9 +208,14 @@ export class Orbit {
     if (!old) return
     if (next.at - old.at > 70) this.#v = 0
     const tap = this.#intent.end(event.pointerId, next.x, next.y, next.at)
-    if (this.#swipe && Math.abs(next.x - this.#swipe.x) > 38)
-      this.#input.page(Math.sign(this.#swipe.x - next.x))
-    this.#swipe = null
+    if (this.#gesture === 'swipe') {
+      const travel = this.#travel
+      // A pause before lifting the finger is not a flick.
+      const speed = next.at - old.at > 90 ? 0 : this.#speed
+      this.#gesture = 'undecided'
+      if (!this.#input.expanded()) this.#input.release(travel, speed)
+      else if (Math.abs(travel) > 38) this.#input.page(Math.sign(-travel))
+    }
     if (!tap) {
       this.#input.redraw()
       return
@@ -194,6 +240,14 @@ export class Orbit {
     this.zoom = clamp(this.zoom * z, this.#defaults.minZoom, this.#defaults.maxZoom)
     this.#input.redraw()
   }
+  /** Settle into the authored camera from a slight turn when a dish first appears. */
+  intro() {
+    if (this.#input.reduced()) return
+    const config = this.#defaults
+    this.yaw = config.yaw - INTRO_TURN
+    this.#reset = { yaw: this.yaw, pitch: config.elevation + 7, zoom: 0.94, at: performance.now(), ms: 900 }
+    this.#input.redraw()
+  }
   reset() {
     this.cancel()
     const config = this.#defaults
@@ -203,7 +257,13 @@ export class Orbit {
       this.pitch = config.elevation
       this.zoom = 1
     } else
-      this.#reset = { yaw: config.yaw + delta, pitch: this.pitch, zoom: this.zoom, at: performance.now() }
+      this.#reset = {
+        yaw: config.yaw + delta,
+        pitch: this.pitch,
+        zoom: this.zoom,
+        at: performance.now(),
+        ms: 360,
+      }
     this.#input.redraw()
   }
   get dragging() {
@@ -212,7 +272,7 @@ export class Orbit {
   advance(ms: number, at: number) {
     const reset = this.#reset
     if (reset) {
-      const t = ramp(at - reset.at, 0, 360)
+      const t = ramp(at - reset.at, 0, reset.ms)
       this.yaw = mix(reset.yaw, this.#defaults.yaw, t)
       this.pitch = mix(reset.pitch, this.#defaults.elevation, t)
       this.zoom = mix(reset.zoom, 1, t)

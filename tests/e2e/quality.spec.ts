@@ -41,7 +41,8 @@ test('responsive layouts keep settled objects, labels, controls and the article 
       [scale * 100, scale > 1] as const,
     )
     await expect
-      .poll(async () => Math.abs((await root.boundingBox())?.height ?? 0) - 0.3 * (height - 20))
+      // The top inset pads the app; the floating dock absorbs the bottom one.
+      .poll(async () => Math.abs((await root.boundingBox())?.height ?? 0) - 0.3 * (height - 12))
       .toBeCloseTo(0, 0)
     await expect.poll(async () => (await frame(page)).frames).toBeGreaterThan(old)
     const state = await settled(page)
@@ -52,6 +53,10 @@ test('responsive layouts keep settled objects, labels, controls and the article 
     const next = await settled(page)
     expect(next.labels).toEqual(state.labels)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    const spill = await page.locator('.scroll').evaluate((el) => el.scrollWidth - el.clientWidth)
+    expect(spill, `sideways scroll at ${width}px`).toBeLessThanOrEqual(0)
+    const dock = await page.locator('.dock .primary').boundingBox()
+    expect(height - ((dock?.y ?? height) + (dock?.height ?? 0))).toBeGreaterThanOrEqual(8)
   }
 })
 

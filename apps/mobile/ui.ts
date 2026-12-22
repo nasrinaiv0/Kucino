@@ -40,8 +40,10 @@ export function local(value: Local) {
 const systemDark = matchMedia('(prefers-color-scheme: dark)')
 function updateAppearance() {
   const root = document.documentElement
-  root.dataset.appearance =
-    root.dataset.theme === 'system' ? (systemDark.matches ? 'dark' : 'light') : root.dataset.theme
+  const dark = root.dataset.theme === 'dark' || (root.dataset.theme === 'system' && systemDark.matches)
+  root.dataset.appearance = dark ? 'dark' : 'light'
+  // Match the native launch surfaces so the status bar never flashes another tone.
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#231610' : '#fbf7f2')
 }
 systemDark.addEventListener('change', updateAppearance)
 export function applyTheme(theme?: Theme) {
@@ -93,6 +95,11 @@ export function button(
 export function action(label: string, glyph: Glyph, onclick: (event: MouseEvent) => void, cls = 'primary') {
   return button(cls, label, onclick, icon(glyph), el('span', '', label))
 }
+/** One idea per line makes a method easier to follow while cooking. Wording is unchanged. */
+export function sentences(text: string) {
+  const parts = new Intl.Segmenter(language, { granularity: 'sentence' }).segment(text)
+  return Array.from(parts, (part) => part.segment.trim()).filter(Boolean)
+}
 export function pressed(node: HTMLElement, on: boolean) {
   node.setAttribute('aria-pressed', String(on))
 }
@@ -124,9 +131,10 @@ export function picture(src: string, alt = '', cls = '') {
 export function showInList(node: HTMLElement, scroll: HTMLElement) {
   const row = node.getBoundingClientRect(),
     panel = scroll.getBoundingClientRect()
-  if (row.y < panel.y + 18 || row.bottom > panel.bottom - 18)
+  // Stay clear of the sticky section switcher above and the action dock below.
+  if (row.y < panel.y + 68 || row.bottom > panel.bottom - 88)
     scroll.scrollTo({
-      top: Math.max(0, scroll.scrollTop + row.y - panel.y - 28),
+      top: Math.max(0, scroll.scrollTop + row.y - panel.y - 76),
       behavior: motion() ? 'smooth' : 'instant',
     })
 }

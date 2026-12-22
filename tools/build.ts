@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { build } from 'esbuild'
 import { prepareAssets } from './assets.ts'
+import { photoLibrary } from './photos.ts'
 
 const dest = 'build/web'
 const stamp = (data: Buffer | string) => createHash('sha256').update(data).digest('hex').slice(0, 16)
@@ -21,6 +22,8 @@ async function resource(path: string) {
 
 if (!process.argv.includes('--web')) await prepareAssets()
 await mkdir(dest, { recursive: true })
+// Photos load on demand, so they stay out of the offline shell.
+const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
   bundle: true,
@@ -35,6 +38,7 @@ const js = await build({
   write: false,
   legalComments: 'inline',
   metafile: true,
+  define: { __PHOTOS__: JSON.stringify(photos) },
 })
 let main = ''
 for (const item of js.outputFiles) {
@@ -45,15 +49,15 @@ for (const item of js.outputFiles) {
 }
 if (!main) throw new Error('Missing entry module')
 await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
-const fonts = ['playfair-display', 'manrope']
+const fonts = { fraunces: 'soft', nunito: 'wght' }
 let style = await readFile('apps/mobile/style.css', 'utf8')
-for (const font of fonts) {
+for (const [font, axes] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
-  const url = await resource(`${packageDir}files/${font}-latin-wght-normal.woff2`)
+  const url = await resource(`${packageDir}files/${font}-latin-${axes}-normal.woff2`)
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
   style = style.replaceAll(`@${font}@`, url)
 }
-for (const shape of ['wide', 'phone', 'mid']) {
+for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light']) {
   const path = await resource(`content/studio/${shape}.webp`)
   style = style.replaceAll(`@${shape}@`, path)
 }

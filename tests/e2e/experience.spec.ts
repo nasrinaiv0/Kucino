@@ -30,11 +30,15 @@ test('30% viewer, gestures, reversible real geometry and list synchronization', 
   expect(bounds.height).toBeCloseTo(844 * 0.3, 0)
   const x = bounds.width / 2,
     y = bounds.height / 2
+  // A sideways drag now changes dish, so turning takes Shift (or two fingers).
+  await page.keyboard.down('Shift')
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x - 90, y + 26, { steps: 10 })
   await page.mouse.up()
+  await page.keyboard.up('Shift')
   await expect(viewer).toHaveAttribute('data-state', 'ASSEMBLED')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chicken Adobo')
   await expect.poll(() => viewer.getAttribute('data-yaw')).not.toBe('0')
   await canvas.tap({ position: { x, y } })
   await expect(viewer).toHaveAttribute('data-state', 'DECONSTRUCTED')
@@ -45,13 +49,73 @@ test('30% viewer, gestures, reversible real geometry and list synchronization', 
   await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('4 cloves')
   await page.getByRole('button', { name: 'Increase quantity' }).click()
   await expect(viewer.locator('button.label[aria-pressed=true]')).toContainText('6 cloves')
-  await page.getByRole('button', { name: 'Reassemble', exact: true }).click()
+  await page.getByRole('button', { name: 'Back to dish', exact: true }).click()
   await expect(viewer).toHaveAttribute('data-state', 'ASSEMBLED')
   await expect(page.locator('[data-line=rice]')).toContainText('As needed')
   await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Cooking instructions' })).toBeAttached()
   expect(await historyFor(page)).toEqual([])
 })
+test('swiping or tapping the next dish changes recipe without stacking history', async ({ page }) => {
+  await open(page)
+  const title = page.getByRole('heading', { level: 1 })
+  const viewer = page.locator('.viewer')
+  await expect(viewer).toHaveAttribute('data-state', 'ASSEMBLED', { timeout: 25_000 })
+  const length = () => page.evaluate(() => history.length)
+  const before = await length()
+  const bounds = await viewer.boundingBox()
+  if (!bounds) throw new Error('No viewer')
+  const y = bounds.height / 2
+  await page.mouse.move(bounds.width * 0.8, y)
+  await page.mouse.down()
+  await page.mouse.move(bounds.width * 0.2, y, { steps: 8 })
+  await page.mouse.up()
+  await expect(title).not.toHaveText('Chicken Adobo')
+  await page.getByRole('button', { name: 'Previous dish: Chicken Adobo' }).click()
+  await expect(title).toHaveText('Chicken Adobo')
+  expect(await length()).toBe(before)
+})
+
+test('typed servings are tidied, bounded and recalculated by the server', async ({ page }) => {
+  await open(page, '/#/recipe/aglio')
+  const field = page.getByRole('textbox', { name: 'Number of servings' })
+  const spaghetti = page.locator('[data-line] .amount').first()
+  for (const [typed, shown, amount] of [
+    ['7', '7', '560 g'],
+    ['99', '24', '1920 g'],
+    ['many', '24', '1920 g'],
+    ['3', '3', '240 g'],
+  ] as const) {
+    await field.fill(typed)
+    await field.press('Enter')
+    await expect(field).toHaveValue(shown)
+    await expect(spaghetti).toHaveText(amount)
+  }
+})
+
+test('photos enlarge on a cylinder that turns both ways and closes', async ({ page }) => {
+  await open(page)
+  const shots = page.locator('.shot')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  test.skip((await shots.count()) === 0, 'No licensed photos are bundled in this build')
+  expect(await shots.count()).toBeGreaterThan(5)
+  const total = await shots.count()
+  await shots.nth(1).click()
+  const dialog = page.getByRole('dialog')
+  const title = dialog.getByRole('heading')
+  await expect(title).toHaveText(`2 / ${total}`)
+  await expect(dialog.locator('.credit a').first()).toHaveAttribute('href', /^https:/)
+  await page.keyboard.press('ArrowRight')
+  await expect(title).toHaveText(`3 / ${total}`)
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('ArrowLeft')
+  await expect(title).toHaveText(`${total} / ${total}`)
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(shots.nth(1)).toBeFocused()
+})
+
 test.describe('Media failure injection', () => {
   // A controlling worker can bypass Playwright request routing on WebKit.
   // Block its installation only in these transport fault fixtures.

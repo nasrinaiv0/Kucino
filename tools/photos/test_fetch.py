@@ -1,0 +1,53 @@
+"""Offline checks of which photos the fetcher will accept. Standard library only."""
+
+import importlib.util
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("fetch", Path(__file__).with_name("fetch.py"))
+fetch = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(fetch)
+
+
+def page(license_name="CC BY-SA 4.0", **info):
+    meta = {
+        "LicenseShortName": {"value": license_name},
+        "LicenseUrl": {"value": "http://creativecommons.org/licenses/by-sa/4.0/"},
+        "Artist": {"value": '<a href="//commons.wikimedia.org/wiki/User:Cook">A.  Cook</a>'},
+    }
+    base = {
+        "extmetadata": meta,
+        "mime": "image/jpeg",
+        "thumburl": "https://upload.wikimedia.org/a.jpg",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:A.jpg",
+    }
+    return {"title": "File:A.jpg", "imageinfo": [{**base, **info}]}
+
+
+class FetchTest(unittest.TestCase):
+    def test_credit_is_plain_text_with_secure_links(self):
+        facts = fetch.record(page())
+        self.assertEqual(facts["author"], "A. Cook")
+        self.assertTrue(facts["licenseURL"].startswith("https://"))
+
+    def test_only_open_licences(self):
+        for name in ("CC0", "Public domain", "CC BY 2.0", "CC BY-SA 3.0 de"):
+            self.assertIsNotNone(fetch.record(page(name)), name)
+        for name in ("CC BY-NC 4.0", "CC BY-ND 2.0", "CC BY-NC-SA 3.0", "GFDL", "Fair use", ""):
+            self.assertIsNone(fetch.record(page(name)), name)
+
+    def test_only_wikimedia_hosts_and_bitmaps(self):
+        for info in (
+            {"thumburl": "https://example.org/a.jpg"},
+            {"thumburl": "http://upload.wikimedia.org/a.jpg"},
+            {"thumburl": "https://upload.wikimedia.org.example.org/a.jpg"},
+            {"descriptionurl": "javascript:alert(1)"},
+            {"mime": "image/svg+xml"},
+        ):
+            self.assertIsNone(fetch.record(page(**info)), info)
+        with self.assertRaises(ValueError):
+            fetch.read("https://example.org/")
+
+
+if __name__ == "__main__":
+    unittest.main()

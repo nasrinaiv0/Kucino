@@ -12,7 +12,8 @@ import type { Packed } from '../packages/contracts/scene.ts'
 const index: Record<string, Packed> = JSON.parse(await readFile('build/library/index.json', 'utf8'))
 const job = process.argv.slice(2)
 const size = Number(process.env.SIZE ?? 940)
-const output = process.env.OUTPUT ?? 'content/previews'
+// Shipped stills come from tools/studio/portraits.py; this is a runtime-look check.
+const output = process.env.OUTPUT ?? 'build/previews'
 await mkdir(output, { recursive: true })
 const source = await build({
   stdin: {

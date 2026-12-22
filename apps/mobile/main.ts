@@ -1,7 +1,6 @@
 import {
   BookOpen,
   Check,
-  ChevronRight,
   History,
   Languages,
   RefreshCw,
@@ -44,6 +43,34 @@ const excluded = new Set<string>()
 const recipes = () => t('Recipes', 'Mga resipe', 'Ricette')
 const options = () => t('Recipe options', 'Mga opsiyon', 'Opzioni ricetta')
 const recipeUrl = (card: RecipeCard) => `#/recipe/${card.id}/${card.version}`
+const spoken = el('p', 'sr')
+spoken.setAttribute('role', 'status')
+const shelf = () => kitchen.cards.filter((c) => !c.ingredients.some((i) => excluded.has(i.ingredientId)))
+// The dishes either side of this one, in collection order, honouring ingredient filters.
+function surroundings(card: RecipeCard, arrival: number) {
+  const cards = shelf().some((c) => c.id === card.id) ? shelf() : kitchen.cards
+  const index = Math.max(
+    0,
+    cards.findIndex((c) => c.id === card.id),
+  )
+  const at = (delta: number) =>
+    cards.length > 1 ? (cards[(index + delta + cards.length) % cards.length] ?? null) : null
+  return { previous: at(-1), next: at(1), index, total: cards.length, arrival }
+}
+function step(delta: number) {
+  if (!current || modalOpen()) return
+  const around = surroundings(current, delta)
+  const card = delta > 0 ? around.next : around.previous
+  if (!card) return
+  const focused = document.activeElement?.classList.contains('peek')
+  // Browsing sideways replaces the address, so Back still leaves in one step.
+  history.replaceState(null, '', recipeUrl(card))
+  void route(undefined, delta).then(() => {
+    if (current?.id !== card.id) return
+    spoken.textContent = local(card.title)
+    if (focused) active?.focusPeek(delta)
+  })
+}
 function afterClose(panel: Sheet, fn: () => void) {
   if (history.state?.sheet) {
     window.addEventListener('popstate', fn, { once: true })
@@ -78,7 +105,7 @@ function failure() {
 function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
-async function route(portions?: string) {
+async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const [, kind, id, version] = location.hash.split('/')
   const card =
@@ -93,11 +120,16 @@ async function route(portions?: string) {
     const data = await kitchen.detail(card, portions)
     if (token !== revision) return
     const before = active
-    const next = new Detail(kitchen, data, card, { cook, browse, settings })
+    const next = new Detail(kitchen, data, card, surroundings(card, arrival), {
+      cook,
+      browse,
+      settings,
+      step,
+    })
     current = card
     active = next
     before?.dispose()
-    app.replaceChildren(next.root)
+    app.replaceChildren(next.root, spoken)
     document.title = `${local(card.title)} · Kucino`
     if (location.hash !== recipeUrl(card)) history.replaceState(null, '', recipeUrl(card))
   } catch {
@@ -176,7 +208,7 @@ function browse() {
             } else if (location.hash !== recipeUrl(card)) location.hash = recipeUrl(card)
             else if (!active) void route()
           }),
-        el('span', 'mini', card.preview ? picture(card.preview.url) : icon(BookOpen)),
+        el('span', 'mini', card.preview ? picture(card.preview.url) : icon(BookOpen, 28)),
         el(
           'span',
           '',
@@ -192,8 +224,9 @@ function browse() {
                   : card.author),
           ),
         ),
-        current?.id === card.id ? icon(Check, 18) : icon(ChevronRight, 18),
+        current?.id === card.id && el('span', 'here', icon(Check, 14)),
       )
+      row.style.setProperty('--i', String(results.childElementCount))
       results.append(row)
     }
     if (!cards.length)
@@ -219,9 +252,9 @@ function browse() {
       'p',
       'quiet',
       t(
-        'Your choices stay in this tab. Always verify ingredients and possible cross-contact.',
-        'Para sa tab na ito lang. Suriin pa rin lahat ng sangkap.',
-        'Le scelte restano in questa scheda. Verifica ingredienti e contaminazione crociata.',
+        'Only for this tab. Still check every label.',
+        'Sa tab na ito lang. Suriin pa rin ang etiketa.',
+        'Solo in questa scheda. Controlla le etichette.',
       ),
     ),
   )
@@ -361,9 +394,9 @@ function settings() {
       'p',
       'quiet',
       t(
-        'This demo uses a temporary local profile. No location is required. Only explicitly confirmed meals enter your history.',
-        'Pansamantalang profile ang gamit. Hindi kailangan ang lokasyon. Kumpirmadong luto lang ang itatala.',
-        'Questo esempio usa un profilo locale temporaneo. La posizione non è richiesta. Solo i piatti confermati entrano nella cronologia.',
+        'Temporary demo profile. No location. Only meals you confirm are saved.',
+        'Pansamantalang profile. Walang lokasyon. Kumpirmadong luto lang ang itatala.',
+        'Profilo demo temporaneo. Nessuna posizione. Salviamo solo i piatti confermati.',
       ),
     ),
     el(

@@ -14,6 +14,8 @@ type Events = {
   missing: (index: number) => void
   error: () => void
   reduced: () => boolean
+  slide: (dx: number) => void
+  release: (dx: number, velocity: number) => void
 }
 type Part = { node: Object3D; start: Vector3; scale: Vector3; center: Vector3 }
 type Item = { figure: Figure; index: number }
@@ -105,8 +107,11 @@ export class Stage {
       page: events.page,
       reduced: events.reduced,
       expanded: () => this.timeline.open,
+      slide: events.slide,
+      release: events.release,
     })
     surface.addEventListener('webglcontextlost', this.#lost)
+    this.orbit.intro()
     this.redraw()
   }
   #lost = (event: Event) => {
@@ -256,7 +261,7 @@ export class Stage {
     const view = this.#view
     const lite = this.#scene.quality === 'lite'
     const ratio =
-      Math.min(devicePixelRatio || 1, lite ? 1.5 : 2.5, Math.sqrt((lite ? 580000 : 1450000) / (w * h))) *
+      Math.min(devicePixelRatio || 1, lite ? 2 : 2.5, Math.sqrt((lite ? 900000 : 1450000) / (w * h))) *
       (active ? this.#resolution : 1)
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72

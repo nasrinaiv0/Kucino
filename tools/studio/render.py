@@ -20,6 +20,18 @@ DISTANCE = 1.04
 FIELD = 0.216
 SUN = Vector((-0.88, 0.62, 1))
 MM = 0.001
+# Cozy Bakery palette. Dark theme: a roasted stone counter with cinnamon linen.
+# Light theme: buttercream limestone with caramel linen, close to the app paper
+# colour so the still dissolves into the page. Values are scene-linear RGB.
+PALETTES = {
+    "": {"stone": ((0.011, 0.0055, 0.0032), (0.048, 0.024, 0.013)),
+         "yarn": ((0.085, 0.026, 0.012), (0.29, 0.095, 0.042)),
+         "sky": (0.165, 0.14, 0.122), "exposure": 0.0},
+    "-light": {"stone": ((0.72, 0.62, 0.49), (0.92, 0.85, 0.74)),
+               "yarn": ((0.38, 0.2, 0.072), (0.68, 0.42, 0.17)),
+               "sky": (0.168, 0.142, 0.124), "exposure": 0.24},
+}
+PALETTE = PALETTES[""]
 
 
 def mesh(name, points, faces, material=None, uv=None):
@@ -108,7 +120,7 @@ class Surface:
 
 
 def counter():
-    # Fine-grained honed green soapstone with broad mineral clouds.
+    # Fine-grained honed stone with broad mineral clouds.
     mat = Surface("Stone_Forest", 0.81)
     mat.set("Specular IOR Level", 0.11)
     clouds = mat.noise(39, 7, 0.69)
@@ -116,7 +128,7 @@ def counter():
     variation = mat.math("MULTIPLY_ADD", grain, 1.3, clouds)
     value = mat.math("MULTIPLY", variation, 0.5)
     mat.set("Base Color", mat.ramp(value, 0.42, 0.72,
-                                    (0.004, 0.017, 0.012), (0.017, 0.058, 0.041)))
+                                    *PALETTE["stone"]))
     mat.bump(grain, 0.00047)
     mesh("Honed slab", [(-2, -1, 0), (2, -1, 0), (2, 1, 0), (-2, 1, 0)],
          [(0, 1, 2, 3)], mat.material)
@@ -133,7 +145,7 @@ def cloth():
                   for axis, freq in enumerate((6300, 7300))]
     weave = flax.math("MULTIPLY_ADD", flax.math("MULTIPLY", warp, weft), 0.22, fiber)
     mask = flax.math("MULTIPLY_ADD", flax.noise(40, 4, 0.65, "UV"), 0.28, weave)
-    yarn = flax.ramp(mask, 0.28, 1, (0.065, 0.098, 0.073), (0.21, 0.265, 0.19))
+    yarn = flax.ramp(mask, 0.28, 1, *PALETTE["yarn"])
 
     # Two changes of yarn in the weft just above the turned hem.
     def stripe(pos, width):
@@ -275,7 +287,7 @@ def photograph(shot):
     scene = bpy.context.scene
     world = bpy.data.worlds.new("Studio")
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.128, 0.142, 0.168, 1)
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (*PALETTE["sky"], 1)
     scene.world = world
     lights = bpy.data.collections.new("COL_Lights")
     scene.collection.children.link(lights)
@@ -340,9 +352,10 @@ def render(shot, proof):
     scene.render.image_settings.quality = 88
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
+    scene.view_settings.exposure = PALETTE["exposure"]
     path = proof.resolve() if proof else ASSETS
     path.mkdir(parents=True, exist_ok=True)
-    scene.render.filepath = str(path / f"{shot}.webp")
+    scene.render.filepath = str(path / f"{shot}{THEME}.webp")
     counter()
     setting(shot)
     photograph(shot)
@@ -353,6 +366,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--shot", choices=SIZES)
     parser.add_argument("--proof", type=Path)
+    parser.add_argument("--light", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    THEME = "-light" if args.light else ""
+    PALETTE = PALETTES[THEME]
     for key in [args.shot] if args.shot else SIZES:
         render(key, args.proof)

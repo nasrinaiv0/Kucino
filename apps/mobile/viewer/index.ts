@@ -1,4 +1,4 @@
-import { Bookmark, Box, ChevronLeft, ChevronRight, Layers2, RotateCcw, Utensils } from 'lucide'
+import { Box, ChevronLeft, ChevronRight, Layers2, Utensils } from 'lucide'
 import type { Scaled } from '../../../packages/contracts/cooking.ts'
 import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
 import { announce, button, el, icon, local, modalOpen, picture, pressed, reduced, t } from '../ui.ts'
@@ -6,20 +6,27 @@ import type { Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
 import type { Stage } from './stage.ts'
 
+type Dish = { title: string; image: string | null }
 type Options = {
-  browse: () => void
-  save: () => void
   select: (index: number, fromViewer: boolean) => void
-  fallback: (reason: string) => void
+  fallback: (message: string) => void
+  step: (delta: number) => void
+  previous: Dish | null
+  next: Dish | null
+  position: { index: number; total: number }
 }
+// A dish changes after a deliberate drag or a quick flick.
+const COMMIT_SHARE = 0.22
+const FLICK = 0.35
+const SETTLE_MS = 300
 const unavailable = () => t('3D unavailable', 'Walang 3D', '3D non disponibile')
-const explore = () => t('Deconstruct', 'Paghiwa-hiwalayin', 'Scomponi')
-const reassemble = () => t('Reassemble', 'Buuin muli', 'Ricomponi')
+const explore = () => t('Ingredients', 'Mga sangkap', 'Ingredienti')
+const reassemble = () => t('Back to dish', 'Ibalik ang putahe', 'Torna al piatto')
 const instructions = () =>
   t(
-    'Drag to rotate. Pinch to zoom. Tap to see ingredients. Use the arrow keys, plus, minus or Enter.',
-    'I-drag para umikot. Ipagsapit ang mga daliri para paliitin. I-tap para sa sangkap. Gamitin ang mga arrow, plus, minus o Enter.',
-    'Trascina per ruotare. Pizzica per ingrandire. Tocca per vedere gli ingredienti. Usa i tasti freccia, più, meno o Invio.',
+    'Swipe sideways for another dish. Drag with two fingers to rotate and pinch to zoom. Tap to see ingredients. Keyboard: arrows, plus, minus, Enter.',
+    'Mag-swipe pakaliwa o pakanan para sa ibang putahe. Dalawang daliri para umikot at mag-zoom. I-tap para sa sangkap. Keyboard: mga arrow, plus, minus, Enter.',
+    'Scorri di lato per un altro piatto. Con due dita ruota e ingrandisci. Tocca per gli ingredienti. Tastiera: frecce, più, meno, Invio.',
   )
 const place = (node: HTMLElement, box: Rect) => {
   node.style.width = `${box.w}px`
@@ -53,9 +60,11 @@ export class Viewer {
   #pager = el('div', 'pages')
   #controls = el('div', 'viewer-controls')
   #notice = el('div', 'viewer-notice')
-  #back: HTMLButtonElement
-  #save: HTMLButtonElement
-  #reset: HTMLButtonElement
+  #track: { side: number; image: HTMLElement }[] = []
+  #peeks: HTMLButtonElement[] = []
+  #position = el('div', 'position')
+  #moving = 0
+  #touch: { x: number; y: number } | null = null
   #explode: HTMLButtonElement
   #prev: HTMLButtonElement
   #next: HTMLButtonElement
@@ -80,7 +89,7 @@ export class Viewer {
   #sheet = false
   #timer = 0
 
-  constructor(data: Scaled, preview: FileRef | null, saved: boolean, options: Options) {
+  constructor(data: Scaled, preview: FileRef | null, options: Options) {
     this.#options = options
     this.#scaled = data
     this.#fallback = thumb(preview, local(data.recipe.title))
@@ -89,27 +98,12 @@ export class Viewer {
     root.setAttribute('aria-label', t('Interactive dish', 'Pagkain sa 3D', 'Piatto interattivo'))
     this.#notice.setAttribute('role', 'status')
     this.#pager.setAttribute('aria-hidden', 'true')
-    this.#back = button(
-      'glass back',
-      t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette'),
-      options.browse,
-      icon(ChevronLeft, 24),
-      el('span', '', t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette')),
-    )
-    this.#save = button('glass save', '', options.save, icon(Bookmark, 21))
-    this.saved(saved)
-    this.#reset = button(
-      'glass reset',
-      t('Reset camera', 'Ibalik ang anggulo', 'Ripristina vista'),
-      () => this.#stage?.orbit.reset(),
-      icon(RotateCcw, 19),
-    )
     this.#explode = button(
       'glass explode',
       explore(),
       () => this.toggle(!this.expanded),
-      icon(Box, 22),
-      el('span', '', t('Explore ingredients', 'Tuklasin ang mga sangkap', 'Esplora gli ingredienti')),
+      icon(Box, 19),
+      el('span', '', explore()),
     )
     this.#prev = button(
       'glass prev',
@@ -123,8 +117,40 @@ export class Viewer {
       () => this.#turn(1),
       icon(ChevronRight, 24),
     )
-    this.#controls.append(this.#back, this.#save, this.#reset, this.#explode, this.#prev, this.#next)
-    root.append(this.#fallback, this.#canvas, this.#hud, this.#pager, this.#controls, this.#notice)
+    this.#controls.append(this.#explode, this.#prev, this.#next)
+    const stage = el('div', 'track')
+    for (const side of [-1, 1]) {
+      const dish = side < 0 ? options.previous : options.next
+      if (!dish) continue
+      const image = el('div', `neighbor ${side < 0 ? 'before' : 'after'}`)
+      image.setAttribute('aria-hidden', 'true')
+      if (dish.image) image.append(picture(dish.image))
+      stage.append(image)
+      this.#track.push({ side, image })
+      const name =
+        side < 0
+          ? t('Previous dish', 'Naunang putahe', 'Piatto precedente')
+          : t('Next dish', 'Susunod na putahe', 'Piatto successivo')
+      const peek = button(`peek ${side < 0 ? 'before' : 'after'}`, `${name}: ${dish.title}`, () =>
+        this.#commit(side),
+      )
+      this.#peeks.push(peek)
+      this.#controls.append(peek)
+    }
+    this.#position.setAttribute('aria-hidden', 'true')
+    for (let i = 0; i < options.position.total; i++)
+      this.#position.append(el('i', i === options.position.index ? 'current' : ''))
+    root.append(
+      stage,
+      this.#fallback,
+      this.#canvas,
+      this.#hud,
+      this.#pager,
+      this.#position,
+      this.#controls,
+      this.#notice,
+    )
+    this.#swipeWhileLoading()
     const description = el('span', 'sr', instructions())
     description.id = 'view-controls'
     this.#canvas.setAttribute('aria-describedby', description.id)
@@ -164,6 +190,72 @@ export class Viewer {
     )
     reduced.addEventListener('change', () => this.#stage?.redraw(), { signal })
     document.fonts.addEventListener('loadingdone', () => this.#arrange(), { signal })
+  }
+  // Until the 3D stage takes over, the still image can already be swiped.
+  #swipeWhileLoading() {
+    const { signal } = this.#abort
+    const canvas = this.#canvas
+    canvas.addEventListener(
+      'pointerdown',
+      (e) => {
+        this.#touch = this.#stage || !e.isPrimary ? null : { x: e.clientX, y: e.clientY }
+      },
+      { signal },
+    )
+    canvas.addEventListener(
+      'pointerup',
+      (e) => {
+        const from = this.#touch
+        this.#touch = null
+        if (!from || this.#stage) return
+        const dx = e.clientX - from.x
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(e.clientY - from.y) * 1.15)
+          this.#commit(Math.sign(-dx))
+      },
+      { signal },
+    )
+  }
+  #offset(dx: number) {
+    const width = this.root.clientWidth
+    if (!width) return
+    const shift = Math.max(-width, Math.min(width, dx))
+    this.#canvas.style.translate = `${shift}px 0`
+    this.#fallback.style.translate = `${shift}px 0`
+    const fade = String(1 - Math.min(0.85, Math.abs(shift) / width))
+    this.#canvas.style.filter = shift ? `opacity(${fade})` : ''
+    for (const { side, image } of this.#track) {
+      const near = Math.max(0, Math.min(1, (-side * shift) / width))
+      image.style.setProperty('--near', String(near))
+    }
+  }
+  #slide = (dx: number) => {
+    if (this.#moving || reduced.matches) return
+    this.root.classList.add('dragging')
+    // Resist where there is no dish to reach.
+    const blocked = !this.#track.some(({ side }) => side === Math.sign(-dx))
+    this.#offset(blocked ? dx * 0.18 : dx)
+  }
+  #release = (dx: number, velocity: number) => {
+    if (this.#moving) return
+    this.root.classList.remove('dragging')
+    const side = Math.sign(-dx)
+    const far = Math.abs(dx) > this.root.clientWidth * COMMIT_SHARE
+    const flick = Math.abs(velocity) > FLICK && Math.sign(velocity) === Math.sign(dx) && Math.abs(dx) > 24
+    if (side && (far || flick) && this.#track.some((n) => n.side === side)) this.#commit(side)
+    else this.#offset(0)
+  }
+  #commit(side: number) {
+    if (this.#moving || this.#abort.signal.aborted) return
+    if (reduced.matches) {
+      this.#options.step(side)
+      return
+    }
+    this.#moving = window.setTimeout(() => {
+      this.#moving = 0
+      if (!this.#abort.signal.aborted) this.#options.step(side)
+    }, SETTLE_MS)
+    this.root.classList.remove('dragging')
+    this.#offset(-side * this.root.clientWidth)
   }
   #hide = () => this.#stage?.pause(true)
   #visibility = () => {
@@ -246,6 +338,8 @@ export class Viewer {
           page: (delta) => this.#turn(delta),
           state: this.#state,
           reduced: () => reduced.matches,
+          slide: this.#slide,
+          release: this.#release,
           missing: (index) => {
             this.#missing.add(index)
             this.#paint()
@@ -315,24 +409,24 @@ export class Viewer {
     const { rails, slots } = layout(grid, this.#page)
     this.root.classList.toggle('spread', open)
     this.root.classList.toggle('compact', grid.h < 140)
-    this.#back.hidden = open
-    this.#save.hidden = open
+    for (const peek of this.#peeks) peek.hidden = open
+    this.#position.hidden = open
     this.#prev.hidden = !open || grid.pages < 2
     this.#next.hidden = !open || grid.pages < 2
-    this.#reset.hidden = !this.#stage
     this.#explode.hidden = this.#unavailable
     if (open) {
-      const buttons = [this.#reset, this.#explode, this.#prev, this.#next]
+      // The first rail stays empty so the ingredient grid keeps its balance.
+      const buttons = [this.#explode, this.#prev, this.#next]
       buttons.forEach((button, i) => {
-        const r = rails[i]
+        const r = rails[i + 1]
         if (r) place(button, r)
       })
     } else {
-      for (const b of [this.#reset, this.#explode, this.#prev, this.#next]) b.removeAttribute('style')
+      for (const b of [this.#explode, this.#prev, this.#next]) b.removeAttribute('style')
     }
     pin(this.#explode, open ? reassemble() : explore())
     this.#explode.replaceChildren(
-      icon(open ? Layers2 : Box, 22),
+      icon(open ? Layers2 : Box, 19),
       el('span', '', open ? reassemble() : explore()),
     )
     if (!ready) return
@@ -387,15 +481,6 @@ export class Viewer {
   get unavailable() {
     return this.#unavailable
   }
-  saved(value: boolean) {
-    pin(
-      this.#save,
-      value
-        ? t('Remove bookmark', 'Alisin sa naka-save', 'Rimuovi dai preferiti')
-        : t('Save recipe', 'I-save ang resipe', 'Salva ricetta'),
-    )
-    pressed(this.#save, value)
-  }
   select(index: number, fromViewer = false) {
     const grid = this.#grid
     if (index < 0 || index >= this.#scaled.lines.length) return
@@ -425,6 +510,7 @@ export class Viewer {
   dispose() {
     clearTimeout(this.#timer)
     clearTimeout(this.#expires)
+    clearTimeout(this.#moving)
     this.#abort.abort()
     this.#stage?.dispose()
     this.#observer.disconnect()

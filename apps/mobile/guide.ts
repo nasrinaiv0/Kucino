@@ -13,7 +13,21 @@ import {
 import type { Finish, Progress, Scaled, Session, Timer } from '../../packages/contracts/cooking.ts'
 import type { Kitchen } from './data.ts'
 import { list, portionLabel, warnings } from './detail.ts'
-import { action, alertText, announce, button, checking, el, icon, language, local, sheet, t } from './ui.ts'
+import {
+  action,
+  alertText,
+  announce,
+  button,
+  checking,
+  el,
+  icon,
+  language,
+  local,
+  picture,
+  sentences,
+  sheet,
+  t,
+} from './ui.ts'
 
 function remain(timer: Timer, now: number) {
   return Math.max(
@@ -30,6 +44,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   const snapshot = resume?.snapshot ?? data
   const recipe = snapshot.recipe
   const title = local(recipe.title)
+  const card = kitchen.cards.find((c) => c.id === recipe.id && c.version === recipe.version)
   const panel = sheet(title, 'guided', () => void kitchen.refresh())
   const { body } = panel
   let busy = false,
@@ -238,14 +253,27 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     if (ticks.length) clock = window.setInterval(tick, 400)
   }
   function quantities(ids: string[]) {
-    const items = el('ul', 'items ingredients-total')
+    const items = el('ul', 'gather ingredients-total')
     for (const id of ids) {
-      const line = snapshot.lines.find((l) => l.id === id)
+      const at = snapshot.lines.findIndex((l) => l.id === id)
+      const line = snapshot.lines[at]
       if (!line) continue
       const note = [line.optional ? t('Optional', 'Opsiyonal', 'Facoltativo') : '', local(line.prep)]
         .filter(Boolean)
-        .join(' · ')
-      items.append(el('li', '', [line.label, line.measurement, note].filter(Boolean).join(' · ')))
+        .join('. ')
+      const image = card?.thumbnails[at]
+      items.append(
+        el(
+          'li',
+          '',
+          image ? picture(image.url) : null,
+          el('span', 'name', line.label),
+          ' ',
+          el('b', '', line.measurement),
+          ' ',
+          el('small', '', note),
+        ),
+      )
     }
     return items
   }
@@ -265,11 +293,10 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     const n = i + 1,
       total = recipe.steps.length
     const status = t(`Step ${n} of ${total}`, `Hakbang ${n} sa ${total}`, `Passaggio ${n} di ${total}`)
-    const bar = el('progress', '')
-    bar.value = n
-    bar.max = total
-    bar.setAttribute('aria-label', status)
-    const prep = el('p', '', local(current.instruction))
+    const bar = el('div', 'trail')
+    bar.setAttribute('aria-hidden', 'true')
+    for (let at = 1; at <= total; at++) bar.append(el('i', at < n ? 'done' : at === n ? 'now' : ''))
+    const prep = el('div', 'say', ...sentences(local(current.instruction)).map((line) => el('p', '', line)))
     const items = quantities(current.lines)
     const checkText = current.critical
       ? t(
@@ -339,7 +366,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       })
     if (current.seconds) {
       const seconds = current.seconds
-      tools.append(action(duration(seconds * 1000), TimerIcon, () => makeTimer(seconds), 'small-action'))
+      tools.append(
+        action(duration(seconds * 1000), TimerIcon, () => makeTimer(seconds), 'small-action start'),
+      )
     }
     const input = el('input', 'seconds')
     input.type = 'number'
@@ -365,7 +394,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       'plain',
     )
     render(
-      el('div', 'overline', status),
+      el('div', 'count', status),
       bar,
       el('h3', 'step-title', local(current.title)),
       prep,
@@ -374,11 +403,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
             el(
               'h4',
               '',
-              t(
-                'Recipe totals · Use the portion in this step',
-                'Kabuuan sa resipe · Sundin ang dami sa hakbang',
-                'Totali della ricetta · Usa la quota indicata nel passaggio',
-              ),
+              t('Amounts for the whole recipe', 'Dami para sa buong resipe', 'Dosi per l’intera ricetta'),
             ),
             items,
           ]
@@ -387,8 +412,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       tools,
       edit,
       timers,
-      el('div', 'step-actions', previous, advance),
       pause,
+      el('div', 'step-actions', previous, advance),
     )
     updateTimers()
   }
@@ -399,9 +424,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         'p',
         '',
         t(
-          'Saved once to your cooking history. No pantry items changed.',
-          'Naitala sa kasaysayan. Walang binawas sa imbakan.',
-          'Salvato nella cronologia. Nessuna modifica alla dispensa.',
+          'Saved to your history. Pantry unchanged.',
+          'Naitala na. Walang binawas sa imbakan.',
+          'Salvato. Dispensa invariata.',
         ),
       ),
       action(t('Done', 'Tapos', 'Fine'), Check, panel.close),
@@ -440,9 +465,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         'p',
         '',
         t(
-          'Confirm only after cooking. This ends all timers and adds one entry to history. Your pantry stays unchanged.',
-          'Kumpirmahin lamang kapag luto na. Titigil ang mga timer at maitatala ito. Walang ibabawas sa imbakan.',
-          'Conferma solo dopo la cottura. I timer si fermeranno e verrà aggiunta una voce alla cronologia. La dispensa non cambia.',
+          'Confirm after cooking. Timers stop and one meal is saved.',
+          'Kumpirmahin kapag luto na. Titigil ang mga timer at itatala.',
+          'Conferma dopo la cottura. I timer si fermano e il piatto viene salvato.',
         ),
       ),
       warnings(recipe),
@@ -480,25 +505,29 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     start.disabled = !resume && kitchen.disconnected
     render(
       el('h3', 'step-title', t('Before you start', 'Bago magsimula', 'Prima di iniziare')),
-      el('p', '', `${portionLabel(snapshot)} · ${recipe.version}`),
+      el(
+        'p',
+        'quiet',
+        `${portionLabel(snapshot)}, ${t('version', 'bersiyon', 'versione')} ${recipe.version}`,
+      ),
       start,
       el(
         'p',
         'quiet',
         start.disabled
-          ? t('Reconnect to start a new session.', 'Kumonekta para magsimula.', 'Riconnettiti per iniziare.')
+          ? t('Reconnect to start.', 'Kumonekta para magsimula.', 'Riconnettiti per iniziare.')
           : t(
-              'Timers keep running when you pause. Check doneness separately.',
-              'Tuloy ang oras kahit huminto ka. Suriin ang luto.',
-              'I timer proseguono durante le pause. Verifica la cottura.',
+              'Timers keep running when you pause.',
+              'Tuloy ang timer kahit huminto.',
+              'I timer continuano in pausa.',
             ),
       ),
       warnings(recipe),
-      el('h3', '', t('Recipe totals', 'Kabuuan sa resipe', 'Totali della ricetta')),
+      el('h3', '', t('Gather', 'Ihanda', 'Procurati')),
       quantities(snapshot.lines.map((line) => line.id)),
       el('h3', '', t('Equipment', 'Kagamitan', 'Utensili')),
-      list(recipe.equipment),
-      el('h3', '', t('Preparation', 'Paghahanda', 'Preparazione')),
+      el('ul', 'tags', ...recipe.equipment.map((e) => el('li', '', local(e)))),
+      el('h3', '', t('Get ready', 'Maghanda', 'Prepara')),
       list(recipe.preparation, true),
       timers,
     )

@@ -1,12 +1,12 @@
 import {
+  Bookmark,
   BookOpen,
   ChartNoAxesColumnIncreasing,
-  ChefHat,
-  ChevronRight,
   CircleAlert,
   Clock3,
   CookingPot,
   Ellipsis,
+  LayoutGrid,
   Minus,
   Play,
   Plus,
@@ -14,9 +14,13 @@ import {
   Timer,
   Utensils,
 } from 'lucide'
+import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import type { Kitchen } from './data.ts'
+import { photosFor } from './gallery/photos.ts'
+import { photoStrip } from './gallery/strip.ts'
+import { portionRange, readPortions } from './portions.ts'
 import {
   action,
   alertText,
@@ -28,34 +32,52 @@ import {
   language,
   link,
   local,
+  motion,
   picture,
   pressed,
+  sentences,
   showInList,
   t,
 } from './ui.ts'
 import { Viewer } from './viewer/index.ts'
 
-type Actions = { browse: () => void; settings: () => void; cook: (data: Scaled, resume?: Session) => void }
+type Actions = {
+  browse: () => void
+  settings: () => void
+  cook: (data: Scaled, resume?: Session) => void
+  step: (delta: number) => void
+}
+export type Surroundings = {
+  previous: RecipeCard | null
+  next: RecipeCard | null
+  index: number
+  total: number
+  /** Which way the dish arrived: -1 from the left, 1 from the right, 0 otherwise. */
+  arrival: number
+}
+const dish = (card: RecipeCard | null) =>
+  card && { title: local(card.title), image: card.preview?.url ?? null }
+const SECTION_GAP = 80
 export const portionLabel = (data: Scaled, count = data.portions) =>
   quantityLabel(data.recipe.servings, count)
-export function quantityLabel(servings: number | null, count: string) {
+const shown = (count: string) => count.replace('.5', '½').replace(/^0½/, '½')
+function unitLabel(servings: number | null, count: string) {
   const one = count === '1'
-  const number = count.replace('.5', '½').replace('0½', '½')
-  const serving = one ? t('serving', 'hain', 'porzione') : t('servings', 'hain', 'porzioni')
-  const batch = one || count === '0.5' ? t('batch', 'luto', 'dose') : t('batches', 'luto', 'dosi')
-  return `${number} ${servings !== null ? serving : batch}`
+  if (servings !== null) return one ? t('serving', 'hain', 'porzione') : t('servings', 'hain', 'porzioni')
+  return one || count === '0.5' ? t('batch', 'luto', 'dose') : t('batches', 'luto', 'dosi')
+}
+export function quantityLabel(servings: number | null, count: string) {
+  return `${shown(count)} ${unitLabel(servings, count)}`
 }
 export function origin(country: string) {
   return new Intl.DisplayNames([language, 'en'], { type: 'region' }).of(country) ?? country
 }
 function tradition(recipe: Recipe) {
-  const cuisine =
-    recipe.cuisine === 'Italian'
-      ? t('Italian', 'Italyano', 'Italiana')
-      : recipe.cuisine === 'Filipino'
-        ? t('Filipino', 'Pilipino', 'Filippina')
-        : t('British cookbook', 'Aklat-luto mula sa Britanya', 'Ricettario britannico')
-  return `${cuisine} · ${origin(recipe.country)}`
+  return recipe.cuisine === 'Italian'
+    ? t('Italian', 'Italyano', 'Italiana')
+    : recipe.cuisine === 'Filipino'
+      ? t('Filipino', 'Pilipino', 'Filippina')
+      : t('British cookbook', 'Aklat-luto mula sa Britanya', 'Ricettario britannico')
 }
 export function minutes(value: number) {
   return `${new Intl.NumberFormat(language).format(value)} ${t('min', 'min', 'min')}`
@@ -82,20 +104,15 @@ export function warnings(r: Recipe) {
     el('h3', '', icon(ShieldCheck, 20), t('Food safety', 'Kaligtasan sa pagkain', 'Sicurezza alimentare')),
     el('p', '', local(r.safety)),
     link(r.safetyURL, t('Safety guidance', 'Patnubay sa kaligtasan', 'Indicazioni di sicurezza')),
-    el(
-      'h3',
-      '',
-      icon(CircleAlert, 19),
-      t('Ingredients to check', 'Suriin ang mga sangkap', 'Ingredienti da controllare'),
-    ),
-    el('p', '', r.allergens.map(local).join(' · ')),
+    el('h3', '', icon(CircleAlert, 19), t('Allergens to check', 'Mga allergen', 'Allergeni da controllare')),
+    el('ul', 'tags', ...r.allergens.map((a) => el('li', '', local(a)))),
     el(
       'p',
       'quiet',
       t(
-        'Check labels and possible cross-contact. This list may be incomplete.',
-        'Suriin ang mga etiketa at panganib ng paghahalo. Maaaring may kulang sa talaan.',
-        'Controlla le etichette e il possibile contatto incrociato. Questo elenco può essere incompleto.',
+        'Check labels and cross-contact. The list may be incomplete.',
+        'Suriin ang etiketa at paghahalo. Maaaring may kulang.',
+        'Controlla etichette e contaminazioni. L’elenco può essere incompleto.',
       ),
     ),
   )
@@ -109,33 +126,25 @@ function provenance(recipe: Recipe) {
     !recipe.servings && t('servings', 'dami ng hain', 'porzioni'),
   ].filter((v): v is string => typeof v === 'string')
   return el(
-    'footer',
+    'details',
     'credits',
-    el('h3', '', icon(BookOpen, 19), t('About this version', 'Tungkol sa bersiyong ito', 'Questa versione')),
-    el(
-      'p',
-      '',
-      source.author,
-      ' · ',
-      link(source.url, source.title),
-      ' · ',
-      link(source.licenseURL, source.license),
-    ),
+    el('summary', '', icon(BookOpen, 18), `${t('Recipe by', 'Resipe ni', 'Ricetta di')} ${source.author}`),
+    el('p', '', link(source.url, source.title), ', ', link(source.licenseURL, source.license)),
     el('p', '', local(source.changes)),
     el(
       'p',
       'quiet',
       t(
-        'This is one interpretation. Techniques can vary by region and household. 3D shows ingredients, not their amounts.',
-        'Isang paraan lang ito. Maaaring iba ang pagluto sa bawat rehiyon o tahanan. Sangkap ang ipinapakita sa 3D, hindi dami.',
-        'Una delle possibili interpretazioni. Le tecniche variano tra regioni e famiglie. Il 3D illustra gli ingredienti, non le quantità.',
+        'One version of many. 3D shows ingredients, not amounts.',
+        'Isa sa maraming paraan. Sangkap ang nasa 3D, hindi dami.',
+        'Una versione tra tante. Il 3D mostra gli ingredienti, non le dosi.',
       ),
     ),
     unspecified.length > 0 &&
       el(
         'p',
         'quiet',
-        t('The source does not specify ', 'Walang nakasaad na ', 'La fonte non specifica '),
+        t('Not stated by the source: ', 'Wala sa pinagkunan: ', 'Non indicato dalla fonte: '),
         new Intl.ListFormat(language).format(unspecified),
         '.',
       ),
@@ -144,8 +153,8 @@ function provenance(recipe: Recipe) {
       'quiet',
       t(
         'No verified cost or nutrition estimate.',
-        'Walang napagtibay na tantiya ng halaga o nutrisyon.',
-        'Nessuna stima verificata per costo o valori nutrizionali.',
+        'Walang napagtibay na halaga o nutrisyon.',
+        'Nessuna stima verificata di costo o nutrizione.',
       ),
     ),
     el('small', 'version', version),
@@ -154,11 +163,18 @@ function provenance(recipe: Recipe) {
 export class Detail {
   readonly root = el('main', 'recipe')
   #scroll = el('article', 'scroll')
-  #quantity = el('output', '')
+  #quantity = el('input', 'quantity')
+  #unit = el('span', 'unit')
+  #spoken = el('span', 'sr')
   #plus: HTMLButtonElement
   #minus: HTMLButtonElement
   #guide = el('div', 'guide-actions')
+  #save: HTMLButtonElement
   #viewer: Viewer
+  #nav = el('nav', 'sections')
+  #sections: HTMLElement[] = []
+  #method = el('ol', 'instructions')
+  #frame = 0
   #data: Scaled
   #card: RecipeCard
   #kitchen: Kitchen
@@ -177,15 +193,17 @@ export class Detail {
   #active = ''
   #requested = ''
 
-  constructor(kitchen: Kitchen, data: Scaled, card: RecipeCard, actions: Actions) {
+  constructor(kitchen: Kitchen, data: Scaled, card: RecipeCard, around: Surroundings, actions: Actions) {
     this.#data = data
     this.#card = card
     this.#kitchen = kitchen
     this.#actions = actions
     this.#requested = data.portions
-    this.#viewer = new Viewer(data, card.preview, kitchen.bookmarked(card.id, card.version), {
-      browse: actions.browse,
-      save: () => this.#save(),
+    this.#viewer = new Viewer(data, card.preview, {
+      step: actions.step,
+      previous: dish(around.previous),
+      next: dish(around.next),
+      position: around,
       select: (i, from) => this.#select(i, from),
       fallback: (msg) => {
         this.#tip.textContent =
@@ -205,53 +223,59 @@ export class Detail {
     this.#minus = button(
       'decrease',
       t('Decrease quantity', 'Bawasan ang dami', 'Diminuisci quantità'),
-      () => this.#scale(-1),
+      () => this.#step(-1),
       icon(Minus, 19),
     )
     this.#plus = button(
       'increase',
       t('Increase quantity', 'Dagdagan ang dami', 'Aumenta quantità'),
-      () => this.#scale(1),
+      () => this.#step(1),
       icon(Plus, 19),
     )
     const heading = el('h2', '', t('Ingredients', 'Mga sangkap', 'Ingredienti'))
-    const control = el('div', 'stepper', this.#minus, this.#quantity, this.#plus)
-    const rows = el(
+    const field = el('label', 'amount-field', this.#quantity, this.#unit)
+    const control = el('div', 'stepper', this.#minus, field, this.#plus, this.#spoken)
+    const pantry = el(
       'section',
       'column pantry',
-      el('div', 'section-header', heading, control),
-      el(
-        'div',
-        'list-caption',
-        this.#count,
-        button(
-          'plain inspect',
-          null,
-          () => {
-            this.#viewer.toggle(true)
-          },
-          t('View in 3D', 'Tingnan sa 3D', 'Vedi in 3D'),
-          icon(ChevronRight, 15),
-        ),
-      ),
+      el('div', 'section-header', el('div', 'section-title', heading, this.#count), control),
       this.#list,
       this.#equipment(),
     )
+    this.#save = button('circle save', '', () => this.#bookmark(), icon(Bookmark, 20))
+    this.#field()
     this.#renderRows()
+    this.#renderSteps()
     this.#portions()
-    const method = el('div', 'column method', this.#prep(), this.#steps(), warnings(data.recipe))
-    this.#scroll.append(
-      el(
-        'div',
-        'content',
-        this.#status,
-        this.#tip,
-        this.#heading(),
-        el('div', 'columns', rows, method),
-        provenance(data.recipe),
-      ),
+    const method = el('div', 'column method', this.#prep(), this.#steps())
+    const notes = el('div', 'notes', warnings(data.recipe), provenance(data.recipe))
+    this.#sections = [pantry, method, notes]
+    this.#sectionNav()
+    const content = el(
+      'div',
+      'content enter',
+      this.#status,
+      this.#tip,
+      this.#heading(),
+      photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
+      this.#nav,
+      el('div', 'columns', pantry, method),
+      notes,
     )
-    this.root.append(this.#viewer.root, this.#scroll)
+    if (around.arrival) content.dataset.from = around.arrival > 0 ? 'right' : 'left'
+    this.#scroll.append(content)
+    // Entrance motion plays once; later list updates must not replay it.
+    window.setTimeout(() => content.classList.remove('enter'), 1100)
+    this.#scroll.addEventListener('scroll', () => this.#follow(), { passive: true })
+    const library = t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette')
+    const dock = el(
+      'nav',
+      'dock',
+      button('circle shelf', library, actions.browse, icon(LayoutGrid, 21)),
+      this.#guide,
+    )
+    dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
+    this.root.append(this.#viewer.root, this.#scroll, dock)
     this.#unsubscribe = kitchen.listen(() => this.refresh())
     this.refresh()
   }
@@ -261,91 +285,141 @@ export class Detail {
     title.id = 'title'
     const level = skill(recipe)
     const label = t('Recipe options', 'Mga opsiyon', 'Opzioni ricetta')
-    const options = button('options circle', label, this.#actions.settings, icon(Ellipsis))
-    const attrs = el(
+    const options = button('circle options', label, this.#actions.settings, icon(Ellipsis))
+    const facts = el(
       'div',
       'metadata',
-      el('span', 'byline', icon(ChefHat, 18), recipe.source.author),
-      level && el('span', 'level', icon(ChartNoAxesColumnIncreasing, 17), level),
+      el('span', 'cuisine', tradition(recipe)),
+      level && el('span', '', icon(ChartNoAxesColumnIncreasing, 15), level),
       !!recipe.prepMinutes &&
         el(
           'span',
           '',
-          icon(Clock3, 16),
+          icon(Clock3, 15),
           `${t('Prep', 'Paghahanda', 'Preparazione')} ${minutes(recipe.prepMinutes)}`,
         ),
       !!recipe.cookMinutes &&
         el(
           'span',
           '',
-          icon(CookingPot, 17),
+          icon(CookingPot, 15),
           `${t('Cook', 'Luto', 'Cottura')} ${minutes(recipe.cookMinutes)}`,
         ),
     )
     return el(
       'header',
       'intro',
-      el(
-        'div',
-        'summary',
-        el('div', 'overline', tradition(recipe)),
-        title,
-        attrs,
-        el('p', 'lede', local(recipe.description)),
-      ),
-      el('div', 'commands', this.#guide, options),
+      el('div', 'title-row', title, this.#save, options),
+      facts,
+      el('p', 'lede', local(recipe.description)),
     )
+  }
+  #sectionNav() {
+    const names = [
+      t('Ingredients', 'Mga sangkap', 'Ingredienti'),
+      t('Method', 'Paraan', 'Metodo'),
+      t('Safety', 'Kaligtasan', 'Sicurezza'),
+    ]
+    this.#nav.setAttribute('aria-label', t('Recipe sections', 'Mga bahagi', 'Sezioni'))
+    this.#nav.append(el('span', 'indicator'))
+    for (const [i, name] of names.entries()) {
+      const tab = button('tab', null, () => {
+        const target = this.#sections[i]
+        if (!target) return
+        const top =
+          target.getBoundingClientRect().top - this.#scroll.getBoundingClientRect().top - SECTION_GAP
+        this.#scroll.scrollBy({ top, behavior: motion() ? 'smooth' : 'instant' })
+      })
+      tab.textContent = name
+      this.#nav.append(tab)
+    }
+    this.#mark(0)
+  }
+  #mark(index: number) {
+    this.#nav.style.setProperty('--at', String(index))
+    this.#nav.querySelectorAll('.tab').forEach((tab, i) => {
+      if (i === index) tab.setAttribute('aria-current', 'true')
+      else tab.removeAttribute('aria-current')
+    })
+  }
+  #follow() {
+    if (this.#frame) return
+    this.#frame = requestAnimationFrame(() => {
+      this.#frame = 0
+      const top = this.#scroll.getBoundingClientRect().top + SECTION_GAP + 40
+      const end = this.#scroll.scrollTop + this.#scroll.clientHeight >= this.#scroll.scrollHeight - 4
+      let current = 0
+      this.#sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= top) current = i
+      })
+      this.#mark(end ? this.#sections.length - 1 : current)
+      this.#nav.classList.toggle('stuck', this.#nav.getBoundingClientRect().top <= top - SECTION_GAP)
+    })
   }
   #equipment() {
     return el(
       'section',
       'equipment',
-      el('h2', '', icon(Utensils, 20), t('Equipment', 'Kagamitan', 'Utensili')),
-      list(this.#data.recipe.equipment),
+      el('h3', '', icon(Utensils, 18), t('Equipment', 'Kagamitan', 'Utensili')),
+      el('ul', 'tags', ...this.#data.recipe.equipment.map((e) => el('li', '', local(e)))),
     )
   }
   #prep() {
     return el(
       'section',
       'preparation',
-      el('h2', '', t('Preparation', 'Paghahanda', 'Preparazione')),
+      el('h2', '', t('Get ready', 'Maghanda', 'Prepara')),
       list(this.#data.recipe.preparation, true),
     )
   }
   #steps() {
-    const { lines, recipe } = this.#data
     return el(
       'section',
       'directions',
       el('h2', '', t('Cooking instructions', 'Paraan ng pagluto', 'Procedimento')),
-      el(
-        'ol',
-        'instructions',
-        ...recipe.steps.map((step, i) => {
-          const names = step.lines.map((id) => lines.find((line) => line.id === id)?.label).join(', ')
-          const row = el(
+      this.#method,
+    )
+  }
+  #renderSteps() {
+    const { lines, recipe } = this.#data
+    this.#method.replaceChildren(
+      ...recipe.steps.map((step, i) => {
+        const used = step.lines.flatMap((id) => {
+          const at = lines.findIndex((line) => line.id === id)
+          const line = lines[at]
+          if (!line) return []
+          const image = this.#card.thumbnails[at]
+          const chip = el(
             'li',
-            '',
-            el('span', 'number', String(i + 1)),
-            el(
-              'div',
-              '',
-              el('h3', '', local(step.title)),
-              el('p', '', local(step.instruction)),
-              !!step.seconds &&
-                el(
-                  'span',
-                  'duration',
-                  icon(Timer, 16),
-                  step.seconds % 60 === 0 ? minutes(step.seconds / 60) : `${step.seconds} s`,
-                ),
-              names && el('span', 'step-lines', names),
-            ),
+            'chip',
+            image ? picture(image.url) : null,
+            el('span', '', line.label),
+            el('b', '', line.measurement),
           )
-          if (step.critical) row.dataset.critical = 'true'
-          return row
-        }),
-      ),
+          return [chip]
+        })
+        const row = el(
+          'li',
+          '',
+          el('span', 'number', String(i + 1)),
+          el(
+            'div',
+            'body',
+            el('h3', '', local(step.title)),
+            ...sentences(local(step.instruction)).map((line) => el('p', 'line', line)),
+            used.length > 0 && el('ul', 'chips', ...used),
+            !!step.seconds &&
+              el(
+                'span',
+                'duration',
+                icon(Timer, 15),
+                step.seconds % 60 === 0 ? minutes(step.seconds / 60) : `${step.seconds} s`,
+              ),
+          ),
+        )
+        if (step.critical) row.dataset.critical = 'true'
+        return row
+      }),
     )
   }
   #select(index: number, fromViewer: boolean) {
@@ -364,25 +438,22 @@ export class Detail {
   #renderRows() {
     this.#rows = this.#data.lines.map((line, i) => {
       const image = this.#card.thumbnails[i]
-      const thumb = image ? picture(image.url, '', 'thumb') : el('span', 'thumb', icon(Utensils, 18))
+      const thumb = image ? picture(image.url, '', 'thumb') : el('span', 'thumb', icon(Utensils, 24))
       if (thumb instanceof HTMLImageElement) thumb.loading = 'lazy'
-      const row = el('li', '')
+      const row = el('li', 'tile')
+      row.style.setProperty('--i', String(i))
       const select = button(
         'select',
         null,
         () => this.#viewer.select(i),
         thumb,
+        el('span', 'amount', line.measurement),
+        el('strong', 'name', line.label),
         el(
           'span',
-          'ingredient',
-          el('strong', '', line.label),
-          el(
-            'span',
-            'hint',
-            (line.optional ? `${t('Optional', 'Opsiyonal', 'Facoltativo')} · ` : '') + local(line.prep),
-          ),
+          'hint',
+          (line.optional ? `${t('Optional', 'Opsiyonal', 'Facoltativo')}. ` : '') + local(line.prep),
         ),
-        el('span', 'amount', line.measurement),
       )
       row.dataset.line = line.id
       const checked = this.#checked.has(line.id)
@@ -400,16 +471,66 @@ export class Detail {
     this.#select(this.#selected, false)
     this.#tally()
   }
-  #portions() {
-    const servings = this.#data.recipe.servings !== null
-    this.#quantity.textContent = portionLabel(this.#data)
-    this.#minus.disabled = Number(this.#requested) <= (servings ? 1 : 0.5) || this.#kitchen.disconnected
-    this.#plus.disabled = Number(this.#requested) >= (servings ? 24 : 8) || this.#kitchen.disconnected
+  // Type any amount the recipe supports, or step through them.
+  #field() {
+    const input = this.#quantity
+    const { servings } = this.#data.recipe
+    input.type = 'text'
+    input.inputMode = servings === null ? 'decimal' : 'numeric'
+    input.enterKeyHint = 'done'
+    input.autocomplete = 'off'
+    input.maxLength = 12
+    this.#spoken.setAttribute('role', 'status')
+    input.setAttribute(
+      'aria-label',
+      servings === null
+        ? t('Number of batches', 'Dami ng luto', 'Numero di dosi')
+        : t('Number of servings', 'Dami ng hain', 'Numero di porzioni'),
+    )
+    input.addEventListener('focus', () => input.select())
+    input.addEventListener('change', () => this.#typed())
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') input.value = shown(this.#requested)
+      if (event.key === 'Enter' || event.key === 'Escape') {
+        event.preventDefault()
+        input.blur()
+      }
+    })
   }
-  async #scale(direction: number) {
+  #typed() {
+    const { servings } = this.#data.recipe
+    const read = readPortions(this.#quantity.value, servings)
+    const { min, max } = portionRange(servings)
+    const range = `${shown(String(min))}–${max} ${unitLabel(servings, String(max))}`
+    if (!read) {
+      this.#quantity.value = shown(this.#requested)
+      announce(`${t('Enter a number', 'Maglagay ng numero', 'Inserisci un numero')}: ${range}`)
+      return
+    }
+    this.#quantity.value = shown(read.value)
+    if (read.adjusted)
+      announce(
+        `${t('Changed to', 'Ginawang', 'Modificato in')} ${quantityLabel(servings, read.value)} (${range})`,
+      )
+    this.#scale(read.value)
+  }
+  #step(direction: number) {
+    const { step } = portionRange(this.#data.recipe.servings)
+    this.#scale(String(Number(this.#requested) + direction * step))
+  }
+  #portions() {
+    const { servings } = this.#data.recipe
+    const { min, max } = portionRange(servings)
+    this.#quantity.value = shown(this.#requested)
+    this.#quantity.disabled = this.#kitchen.disconnected
+    this.#unit.textContent = unitLabel(servings, this.#requested)
+    this.#minus.disabled = Number(this.#requested) <= min || this.#kitchen.disconnected
+    this.#plus.disabled = Number(this.#requested) >= max || this.#kitchen.disconnected
+  }
+  async #scale(portions: string) {
     if (this.#disposed) return
-    const factor = this.#data.recipe.servings === null ? 0.5 : 1
-    this.#requested = String(Number(this.#requested) + direction * factor)
+    const direction = Math.sign(Number(portions) - Number(this.#requested))
+    this.#requested = portions
     this.#portions()
     if (this.#hold) return
     this.#hold = true
@@ -424,7 +545,10 @@ export class Detail {
         this.#data = next
         this.#portions()
         this.#renderRows()
+        this.#renderSteps()
         this.#viewer.update(next)
+        this.#roll(direction)
+        this.#spoken.textContent = portionLabel(next)
       }
     } catch {
       this.#requested = this.#data.portions
@@ -436,7 +560,18 @@ export class Detail {
       this.#guide.inert = false
     }
   }
-  async #save() {
+  // New amounts roll in from the direction of the change.
+  #roll(direction: number) {
+    if (!motion()) return
+    const from = `translateY(${direction > 0 ? 9 : -9}px)`
+    for (const node of [this.#quantity, ...this.#list.querySelectorAll<HTMLElement>('.amount')])
+      animate(
+        node,
+        { transform: [from, 'translateY(0px)'], opacity: [0, 1] },
+        { duration: 0.34, ease: [0.16, 1, 0.3, 1] },
+      )
+  }
+  async #bookmark() {
     if (this.#saving) return
     this.#saving = true
     try {
@@ -461,7 +596,7 @@ export class Detail {
   refresh() {
     const kitchen = this.#kitchen
     const { id, version } = this.#card
-    this.#viewer.saved(kitchen.bookmarked(id, version))
+    this.#saved(kitchen.bookmarked(id, version))
     this.#status.textContent = kitchen.disconnected
       ? t(
           'Offline · Showing your last available recipe.',
@@ -482,7 +617,19 @@ export class Detail {
     const start = action(label, active ? Play : CookingPot, () => this.#actions.cook(this.#data, active))
     this.#guide.replaceChildren(start)
   }
+  #saved(value: boolean) {
+    const label = value
+      ? t('Remove bookmark', 'Alisin sa naka-save', 'Rimuovi dai preferiti')
+      : t('Save recipe', 'I-save ang resipe', 'Salva ricetta')
+    this.#save.setAttribute('aria-label', label)
+    this.#save.title = label
+    pressed(this.#save, value)
+  }
+  focusPeek(side: number) {
+    this.#viewer.root.querySelector<HTMLButtonElement>(`.peek.${side < 0 ? 'before' : 'after'}`)?.focus()
+  }
   dispose() {
+    cancelAnimationFrame(this.#frame)
     this.#disposed = true
     this.#unsubscribe()
     this.#viewer.dispose()

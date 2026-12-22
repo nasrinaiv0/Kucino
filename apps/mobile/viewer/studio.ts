@@ -97,7 +97,7 @@ export class Studio {
   constructor(canvas: HTMLCanvasElement, small: boolean, capture = false) {
     const context = canvas.getContext('webgl2', {
       alpha: true,
-      antialias: !small,
+      antialias: true,
       preserveDrawingBuffer: capture,
       powerPreference: 'default',
       stencil: false,
@@ -107,7 +107,7 @@ export class Studio {
       canvas,
       context,
       alpha: true,
-      antialias: !small,
+      antialias: true,
       preserveDrawingBuffer: capture,
     })
     this.renderer = renderer
