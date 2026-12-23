@@ -115,7 +115,7 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Owner request: a guide for reviewing agents, [review-request.md](review-request.md).
 - Fixed a faint line above the recipe tabs, where a sliver of the card behind them showed through at fractional pixel sizes.
 
-### 23 December 2026, Claude: brief for AI recipe pictures
+## 23 December, brief for AI recipe pictures (Claude)
 
 - The owner asked for five original, realistic pictures per recipe, made by Codex only. Added [the brief](recipe-pictures.md) with 45 shots drawn from the nine published recipes, and a row in AGENTS.md.
 - Prepared the app: a new "AI image" credit in the photo list, the enlarged view and the strip's caption, and `tools/pictures.ts`, which checks a batch, puts shots 1 to 5 first and records each prompt in `content/photos/made.json`.
