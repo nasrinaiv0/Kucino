@@ -137,6 +137,32 @@ public final class RecipeActivityTest {
     }
 
     @Test
+    public void videoPlaysOnlyInsideTheRecipePage() {
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup()) {
+            WebView web = (WebView) frame(controller.get()).getChildAt(0);
+            WebViewClient client = shadowOf(web).getWebViewClient();
+            String player = "https://www.youtube-nocookie.com/embed/FWjp0ieChzs?autoplay=1";
+            Request inside = new Request(player, false, false, false, "GET");
+            Request instead = new Request(player, true, false, true, "GET");
+            Request media = new Request("https://rr4---sn-a.googlevideo.com/videoplayback",
+                    false, false, false, "POST");
+            Request fake = new Request("https://a.googlevideo.com.evil.invalid/", false, false, false, "GET");
+            assertNull(client.shouldInterceptRequest(web, inside));
+            assertNull(client.shouldInterceptRequest(web, media));
+            assertFalse(client.shouldOverrideUrlLoading(web, inside));
+            // The player may not replace the page, and a lookalike host gets nothing.
+            assertEquals(403, client.shouldInterceptRequest(web, instead).getStatusCode());
+            assertTrue(client.shouldOverrideUrlLoading(web, instead));
+            assertEquals(403, client.shouldInterceptRequest(web, fake).getStatusCode());
+            // The offline worker belongs to the recipes and has no business with video.
+            assertEquals(403, Workers.client.shouldInterceptRequest(inside).getStatusCode());
+            assertEquals(403, Workers.client.shouldInterceptRequest(media).getStatusCode());
+            assertNull(ShadowAlertDialog.getLatestAlertDialog());
+        }
+    }
+
+    @Test
     public void sourceNeedsTapAndNativeConfirmation() {
         try (ActivityController<RecipeActivity> controller =
                 Robolectric.buildActivity(RecipeActivity.class).setup()) {

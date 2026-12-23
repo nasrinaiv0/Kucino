@@ -38,6 +38,23 @@ python3 -B tests/native/host/run.py --tools "$KUCINO_ANDROID_TOOLS"
 
 At c56ebe7f93f8811f34504f8688b094630223a195 the Android API 35 build produced a 14,271-byte unsigned APK matching the earlier repeat build. SHA-256 `ba66497d598b3f9eac2f58dd4a775af456ff3291702fcf8e721386f096b7b72d`. The shell loads loopback assets on demand, so this number excludes downloaded content and the system WebView. The archive check inspected the manifest, DEX, resource alignment and lack of signatures. All ten host checks passed, including Java and Swift policies over 65 allowed or denied URL cases each, language and manifest consistency, iOS syntax and collection transfer restrictions. Swift syntax checks on Linux cannot type-check UIKit. An expanded Android back callback test then found a missing initial navigation fixture. See the change journal for the rerun.
 
+## Video tutorials
+
+On 22 December 2026 the owner asked for YouTube tutorials to play in both apps and assigned the change to Claude. Everything outside the local server was blocked before.
+
+- One address can open in a frame: `https://www.youtube-nocookie.com/embed/` and an 11-character video id. It cannot replace the recipe page or open a window.
+- Eleven named hosts serve that player. iOS allows them for child frames only (`Network.json`). Android does not report the frame, so the page's `frame-src` and `default-src` policy keeps the recipe page away from them. Offline workers get none of them.
+- Nothing is requested until the viewer presses play. Third-party cookies stay off on Android. Media still needs a tap, so the player may ask for a second one. Android has no full-screen button because the app creates no `WebChromeClient`.
+
+`tests/native/check.py` runs both policies and the iOS rules over allowed and lookalike addresses. WebKit's own rule compiler can be checked on Ubuntu 24.04 with network access to YouTube:
+
+```sh
+sudo apt-get install gir1.2-webkit-6.0 xvfb
+xvfb-run -a /usr/bin/python3.12 -B tests/native/webkit_rules.py
+```
+
+In a container without user namespaces, WebKitGTK also needs `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`. Use it for this test only. This is not a test of the iOS app, which needs a Mac.
+
 ## Platform runtime gate
 
 Use `npm run dev` on a development host. The server listens only on 127.0.0.1 port 4173. A simulator shares the Mac loopback. On Android, an already authorized connected test device can reverse the port using `adb reverse tcp:4173 tcp:4173`. The device must already have an authorized development container capable of accessing it. Android requires a signed installed package for an actual Activity launch. No debug or release signing was authorized. Never reconfigure this evaluation as a publicly accessible cleartext service.

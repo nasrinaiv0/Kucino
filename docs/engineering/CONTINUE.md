@@ -1,5 +1,7 @@
 # Kucino handoff for coding agents
 
+**Review wanted:** [redesign, photo console and in-app video](review-request.md), pull request #3. Not yet independently reviewed.
+
 Start with [AGENTS.md](../../AGENTS.md) and the [scope and ownership record](immersive-recipes.md). Use [the running journal](change-log.md), [frontend acceptance](../design/frontend-quality.md), [worldwide gates](worldwide.md), [native](native-recipes.md), [storage](session-store.md), [offline](offline.md) and [recipe rights](../../content/recipes/README.md). This is an isolated technical evaluation. Codex was assigned this entire feature by the owner. No production approval, credentials, signing, store submission, deployment, merge, paid compute, destructive migrations or real user information.
 
 ## Missing and unverified

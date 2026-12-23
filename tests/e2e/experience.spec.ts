@@ -233,6 +233,9 @@ test('a video tutorial asks nothing of YouTube until it is played', async ({ pag
   await expect(frame).toHaveAttribute('src', /^https:\/\/www\.youtube-nocookie\.com\/embed\/mtyULaM6RfQ\?/)
   await expect(frame).toHaveAttribute('title', 'Easy Chicken Adobo')
   await expect.poll(() => outside.length).toBeGreaterThan(0)
+  // YouTube's terms ask for a player of at least 200 by 200 pixels.
+  await page.setViewportSize({ width: 320, height: 568 })
+  expect((await frame.boundingBox())?.height).toBeGreaterThanOrEqual(200)
   await page.getByRole('button', { name: 'Start cooking' }).click()
   await expect(videos.locator('iframe')).toHaveCount(0)
 })

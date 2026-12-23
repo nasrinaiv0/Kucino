@@ -3,6 +3,7 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
 import { dishPhoto } from '../home/deck.ts'
 import { photoCard } from '../shell/card.ts'
+import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
 import { button, el, icon, language, local, picture, pressed, t } from '../ui.ts'
@@ -124,13 +125,18 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
   })
   const kinds = categories(kitchen.cards, choice)
   const note = el(
-    'p',
-    'quiet',
-    t(
-      'Kucino’s own picks to cook first.',
-      'Mga pili ng Kucino na unang lutuin.',
-      'Scelti da Kucino per iniziare.',
+    'div',
+    'fine',
+    el(
+      'p',
+      '',
+      t(
+        'Kucino’s own picks. No chef made or approved them.',
+        'Mga pili ng Kucino. Walang chef na gumawa o nag-apruba.',
+        'Scelti da Kucino. Nessuno chef li ha creati o approvati.',
+      ),
     ),
+    recipeNotice(),
   )
   const names: readonly (readonly [Shelf, string])[] = [
     ['all', t('Recipes', 'Mga resipe', 'Ricette')],

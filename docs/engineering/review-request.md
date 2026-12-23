@@ -1,0 +1,88 @@
+# Review request: redesign, photo console and in-app video
+
+For Codex or another authorized agent that did not write this code. Nobody has independently reviewed it. Read [AGENTS.md](../../AGENTS.md) first.
+
+- Pull request: [#3](https://github.com/nasrinaiv0/Kucino/pull/3), draft, branch `claude/wonderful-newton-7jushj` into `feature/immersive-recipes`. Review the current head and record its SHA.
+- Author: Claude, frontend lead. The owner asked for the redesign and, on 22 December 2026, told Claude to make the native video change, which is normally Codex's.
+- History and reasons: [change journal](change-log.md), from the first Claude entry on.
+- Rules: report findings, do not merge, deploy, sign, publish or push to this branch without the owner's word.
+
+## Set up
+
+Node 24.22 or later. Run these from a clean checkout.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm run check
+npm run test:e2e -- --project=chromium --trace off
+python3 -I tools/photos/test_fetch.py
+```
+
+The end-to-end tests stub YouTube. Requests they cannot reach outside are harmless.
+
+## 1. Changed pictures and models (please confirm)
+
+`content/bindings.json` pins every file the app may show. This pull request changes 98 pins: 9 dish pictures, 83 ingredient pictures and 6 dish models (adobo, aglio, kare, pancit, sinigang, tinola). No recipe text or raw ingredient model changed. The author accepted these pins, so they need a second person.
+
+List them:
+
+```sh
+git diff origin/feature/immersive-recipes...HEAD --stat -- content/bindings.json content/previews content/cooked
+```
+
+Compare one, old then new:
+
+```sh
+git show origin/feature/immersive-recipes:content/previews/adobo.webp > /tmp/adobo-before.webp
+```
+
+- [ ] `node tools/bindings.ts` after a build writes `build/bindings.candidate.json` identical in content to `content/bindings.json`.
+- [ ] Each dish picture shows the dish and only ingredients its recipe lists. Meat looks cooked.
+- [ ] Each ingredient picture shows that ingredient, whole and not cropped.
+- [ ] The six models differ from the base only by the removed painted plate rim.
+- [ ] Dish pictures come from `tools/previews.ts`. The live 3D dish lands in the same place when it replaces the picture.
+
+## 2. Photo console (security)
+
+`npm run console` serves a page on this computer where the owner changes dish photos. Code: `apps/console`, shared checks in `tools/photos.ts`, tests in `tests/unit/console.test.ts`. It writes to `content/photos` and can run one fixed build command.
+
+- [ ] It listens on 127.0.0.1 only and is not reachable from the app or its API.
+- [ ] Every API call needs the start-up key. The key stays in the address fragment and out of logs and requests to other sites.
+- [ ] Host and Origin checks stop another website, including by DNS rebinding.
+- [ ] Uploads: size, pixel and type limits hold, metadata is stripped, and bad files leave nothing behind.
+- [ ] File names, dish names and the manifest cannot escape the photo folder.
+- [ ] Photos can be read on this computer without the key. Decide whether that is acceptable.
+- [ ] Two uploads at once, or a crash mid-write, cannot lose the list.
+
+## 3. YouTube in the iPhone and Android apps (security, privacy, stores)
+
+Before, both apps blocked all outside content. Now the tutorial player may load inside its own frame. Code: `apps/native/ios/{App,Navigation}.swift`, `apps/native/ios/Network.json`, `apps/native/android/{Navigation,RecipeActivity}.java`. Tests and commands: [native notes](native-recipes.md#video-tutorials).
+
+- [ ] Only `www.youtube-nocookie.com/embed/<11-character id>` can open in a frame, and it can never replace the recipe page.
+- [ ] The eleven allowed hosts are right. They come from watching the player's requests. Two serve advertising, kept because hiding YouTube's adverts is believed to break its terms. Please check the current terms.
+- [ ] Android cannot tell which frame asks for a file, so there the page's own content policy (`apps/api/http.ts`) is what keeps the recipe page away from those hosts. Decide whether that is enough.
+- [ ] Offline workers still get no outside access.
+- [ ] YouTube asks apps to identify themselves in the Referer header ([rules](https://developers.google.com/youtube/terms/required-minimum-functionality)). The demo sends its local address. Choose the production value.
+- [ ] Apple's privacy details and Google's data safety form must cover YouTube before release. `PrivacyInfo.xcprivacy` is unchanged.
+- [ ] On real devices: a video plays, stops when the app goes to the background, and Back works. Playback may need a second tap, and Android has no full-screen button.
+
+## 4. Chefs, picks and recipe credit (rights, facts)
+
+- [ ] Names and portraits need legal clearance. An open photo licence covers the photo, not the person's name or likeness.
+- [ ] An editor checks every statement in `content/chefs/chefs.json`, in all three languages, against a reliable source.
+- [ ] The app says the chefs are not affiliated and none of the recipes are theirs. It says recipes are not original and are recreated from the published source credited on each page. Check the wording in `apps/mobile/shell/notice.ts`, `chefs/pages.ts`, `explore/explore.ts` and `detail.ts`.
+- [ ] No recipe is described as a chef's own. The sources are Wikibooks, Pellegrino Artusi and Alexis Soyer.
+- [ ] Chef's specials are Kucino's picks: adobo, halo-halo, kare-kare and sinigang (`content/shelves.json`).
+- [ ] Every photo in `content/photos/manifest.json` has the right author, licence and link, and shows the named dish.
+- [ ] A Filipino and an Italian speaker read the new text.
+
+## 5. Not verified by the author
+
+- Nothing ran on an iPhone, iPad or Android device, or in Safari.
+- The iOS app code was checked for syntax, not compiled, because that needs a Mac.
+- Speed was measured only in a software renderer. Adobo is the heaviest dish.
+
+## Report back
+
+Add a dated entry to the [change journal](change-log.md) or a review on the pull request with: reviewer and tool, SHA reviewed, commands and results, then findings as `file:line`, what goes wrong, how to reproduce it, and severity (blocks release, should fix, minor). State which boxes above you checked and which you could not. An unchecked box is not a pass.

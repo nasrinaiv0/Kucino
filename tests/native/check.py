@@ -66,14 +66,23 @@ class TestNative(unittest.TestCase):
 
     def test_network_rules(self):
         rules = json.loads((IOS / "Network.json").read_text())
+        ours = {"page", "local"}
+        # The video hosts answer the player's own frame and never the recipe page.
+        expected = {"top-frame": ours, "child-frame": ours | {"player", "video"}}
+        for rule in rules:
+            # WebKit refuses the whole list over syntax that Python accepts.
+            self.assertNotRegex(rule["trigger"]["url-filter"], r"[|{}\\]")
         with tempfile.TemporaryDirectory() as directory:
             for row in cases(directory).read_text().splitlines():
                 category, url = row.split(" ", 1)
-                allowed = True
-                for rule in rules:
-                    if re.search(rule["trigger"]["url-filter"], url, re.IGNORECASE):
-                        allowed = rule["action"]["type"] == "ignore-previous-rules"
-                self.assertEqual(allowed, category in {"page", "local"}, row)
+                for context, categories in expected.items():
+                    allowed = True
+                    for rule in rules:
+                        trigger = rule["trigger"]
+                        if context in trigger.get("load-context", [context]) and re.search(
+                                trigger["url-filter"], url, re.IGNORECASE):
+                            allowed = rule["action"]["type"] == "ignore-previous-rules"
+                    self.assertEqual(allowed, category in categories, f"{context} {row}")
 
     def test_ios_configuration(self):
         info = plistlib.loads((IOS / "Info.plist").read_bytes())

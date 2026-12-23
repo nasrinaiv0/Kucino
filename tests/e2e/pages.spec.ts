@@ -8,6 +8,8 @@ const overflow = (page: Page) =>
     return Math.max(inner, document.documentElement.scrollWidth - innerWidth)
   })
 
+const NOT_ORIGINAL = 'Recipes here are not original. Each is recreated from the published recipe'
+
 test('home turns through the dishes and opens the one in front', async ({ page }) => {
   await page.goto('/')
   const name = page.getByRole('heading', { level: 1 })
@@ -80,6 +82,7 @@ test('categories and filters narrow the dishes and stay in the address', async (
   await expect(tiles).toHaveCount(2)
   await page.getByRole('link', { name: 'Chef’s specials' }).click()
   await expect(page.getByText('Kucino’s own picks')).toBeVisible()
+  await expect(page.getByText(NOT_ORIGINAL)).toBeVisible()
   await expect(tiles).toHaveCount(4)
 })
 
@@ -95,6 +98,17 @@ test('chefs can be narrowed by country and by cooking', async ({ page }) => {
   await expect(tiles).toHaveCount(0)
   await page.getByRole('button', { name: 'Show 0 chefs' }).click()
   await expect(page.getByText('No chefs match.')).toBeVisible()
+})
+
+test('a recipe says it is recreated and links to the one it follows', async ({ page }) => {
+  await page.goto('/?quality=lite#/recipe/adobo')
+  await page.locator('.credits summary').click()
+  const credits = page.locator('.credits')
+  await expect(credits.getByText('Not an original recipe. Recreated from')).toBeVisible()
+  await expect(credits.getByRole('link', { name: 'Adobo Chicken' })).toHaveAttribute(
+    'href',
+    /^https:\/\/en\.wikibooks\.org\//,
+  )
 })
 
 test('steam drifts over a hot dish and can be turned off', async ({ page }) => {
@@ -113,10 +127,13 @@ test('chef profiles credit the photograph and claim no endorsement', async ({ pa
   await page.goto('/#/chefs')
   const tiles = page.locator('.chef-tile')
   await expect.poll(() => tiles.count()).toBeGreaterThan(5)
+  await expect(page.getByText('These chefs are not affiliated with Kucino')).toBeVisible()
+  await expect(page.getByText(NOT_ORIGINAL)).toBeVisible()
   const name = await tiles.first().locator('strong').innerText()
   await tiles.first().click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
   await expect(page.getByText('Not affiliated with Kucino')).toBeVisible()
+  await expect(page.getByText(NOT_ORIGINAL)).toBeVisible()
   await expect(page.locator('.fine a').first()).toHaveAttribute(
     'href',
     /^https:\/\/commons\.wikimedia\.org\//,

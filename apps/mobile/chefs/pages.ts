@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide'
+import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
 import { el, icon, link, local, picture, t } from '../ui.ts'
@@ -40,6 +41,21 @@ export function chefsPage(origin: Origin): Page {
       chefs.length
         ? grid
         : el('p', 'quiet', t('No profiles yet.', 'Wala pang profile.', 'Ancora nessun profilo.')),
+      chefs.length > 0 &&
+        el(
+          'footer',
+          'fine',
+          el(
+            'p',
+            '',
+            t(
+              'These chefs are not affiliated with Kucino. None of the recipes are theirs.',
+              'Walang kaugnayan sa Kucino ang mga chef na ito. Hindi sa kanila ang mga resipe.',
+              'Questi chef non hanno legami con Kucino. Nessuna ricetta è loro.',
+            ),
+          ),
+          recipeNotice(),
+        ),
     ),
     tabBar('chefs'),
   )
@@ -91,6 +107,7 @@ export function chefPage(chef: Chef, origin: Origin): Page {
               'Nessun legame con Kucino. Le ricette qui non sono sue.',
             ),
           ),
+          recipeNotice(),
         ),
       ),
     ),

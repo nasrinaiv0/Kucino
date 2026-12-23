@@ -723,6 +723,9 @@
   }
   .stage {
     aspect-ratio: 16 / 9;
+    /* YouTube's smallest permitted player. The width is set so the ratio cannot widen it to match. */
+    width: 100%;
+    min-height: 200px;
     overflow: hidden;
     border-radius: var(--large);
     background: #170e0a;
@@ -867,7 +870,8 @@
   .sections::before {
     content: "";
     position: absolute;
-    inset: 0 -0.75rem -14px;
+    /* Up past the edge, or fractional pixels let the text behind show as a line. */
+    inset: -2px -0.75rem -14px;
     z-index: -2;
     background: var(--paper);
     -webkit-mask-image: linear-gradient(#000 76%, #0000);

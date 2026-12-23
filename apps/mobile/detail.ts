@@ -130,6 +130,15 @@ function provenance(recipe: Recipe) {
     'credits',
     el('summary', '', icon(BookOpen, 18), `${t('Recipe by', 'Resipe ni', 'Ricetta di')} ${source.author}`),
     el('p', '', link(source.url, source.title), ', ', link(source.licenseURL, source.license)),
+    el(
+      'p',
+      '',
+      t(
+        'Not an original recipe. Recreated from the one linked above, with these changes:',
+        'Hindi orihinal na resipe. Ginaya sa naka-link sa itaas, na may mga pagbabagong ito:',
+        'Non è una ricetta originale. Ricreata da quella indicata sopra, con queste modifiche:',
+      ),
+    ),
     el('p', '', local(source.changes)),
     el(
       'p',

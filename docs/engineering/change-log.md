@@ -106,3 +106,11 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - The viewer now withdraws its "picture finished" flag as soon as a redraw is requested instead of with the next frame, which one browser test had caught as a race.
 - The fat on the broth was too even and dense beside the real photos. Drops now gather in patches over a mostly clear surface. The sinigang and tinola stills were re-rendered to match and only those two image digests changed. This needs Codex or owner confirmation.
 - Not measured on real devices. Adobo draws about 254,000 triangles at full quality, up from the doubled rice. At lite quality in the software renderer used for tests, an adobo frame takes about 40% longer than before this section and sinigang about 6% longer.
+
+## 22 December, native video, credits and review guide (Claude)
+
+- Owner request: let the iPhone and Android apps play the YouTube tutorials, with the work assigned to Claude although native code is Codex's. One player address may open in a frame and eleven hosts may serve it; see [native notes](native-recipes.md#video-tutorials). In WebKitGTK 2.52 the old rules blocked the player and the new ones load it in its frame while still refusing the same hosts to the page. The iOS app itself was not compiled and no device was used.
+- YouTube asks for a player of at least 200 by 200 pixels. Ours was 166 high on a 320-pixel phone and is now never under 200.
+- Owner request: say that recipes are not original. Chefs, chef profiles and Chef's specials now say so, and each recipe's credit says it is recreated from the linked source. The owner's wording was that recipes replicate the chefs' own. None of the nine do, so the text credits the real sources and says no recipe is a chef's.
+- Owner request: a guide for reviewing agents, [review-request.md](review-request.md).
+- Fixed a faint line above the recipe tabs, where a sliver of the card behind them showed through at fractional pixel sizes.

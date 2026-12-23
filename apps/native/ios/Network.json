@@ -14,5 +14,49 @@
   {
     "trigger": { "url-filter": "^data:image/" },
     "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://www[.]youtube-nocookie[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://www[.]youtube[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://[a-z0-9-]+[.]googlevideo[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://i[.]ytimg[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://yt3[.]ggpht[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://jnn-pa[.]googleapis[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://www[.]google[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://www[.]gstatic[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://fonts[.]gstatic[.]com/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://static[.]doubleclick[.]net/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
+  },
+  {
+    "trigger": { "url-filter": "^https://googleads[.]g[.]doubleclick[.]net/", "load-context": ["child-frame"] },
+    "action": { "type": "ignore-previous-rules" }
   }
 ]

@@ -73,6 +73,9 @@
     font-size: 0.84rem;
     color: var(--muted);
   }
+  .chefs .fine {
+    margin-top: 24px;
+  }
   .back {
     position: absolute;
     top: 12px;

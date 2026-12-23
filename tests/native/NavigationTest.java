@@ -20,9 +20,15 @@ public final class NavigationTest {
             boolean page = outcome.equals("page");
             boolean source = outcome.equals("source");
             boolean resource = page || outcome.equals("local");
+            boolean player = outcome.equals("player");
+            boolean video = player || outcome.equals("video");
+            Navigation.Action inner = player ? Navigation.Action.PLAYER : Navigation.Action.BLOCK;
 
             if (Navigation.isPage(url) != page || Navigation.isResource(url) != resource
-                    || policy.decide(url, false, true, true) != Navigation.Action.BLOCK
+                    || Navigation.isVideo(url) != video
+                    || policy.decide(url, false, true, true) != inner
+                    || policy.decide(url, false, true, false) != inner
+                    || policy.decide(url, false, false, true) != Navigation.Action.BLOCK
                     || policy.decide(url, true, false, true) != Navigation.Action.BLOCK
                     || policy.decide(url, true, true, false) !=
                         (page ? Navigation.Action.PAGE : Navigation.Action.BLOCK)

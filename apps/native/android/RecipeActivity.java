@@ -90,11 +90,20 @@ public final class RecipeActivity extends Activity {
         return sources;
     }
 
-    private static WebResourceResponse filter(WebResourceRequest request) {
+    private static boolean isLocal(WebResourceRequest request) {
         String url = request.getUrl().toString();
-        if (request.isForMainFrame()
+        return request.isForMainFrame()
                 ? "GET".equals(request.getMethod()) && Navigation.isPage(url)
-                : Navigation.isResource(url)) return null;
+                : Navigation.isResource(url);
+    }
+
+    // Android does not say which frame asks. The page's own content policy keeps
+    // the video hosts to the player's frame.
+    private static boolean isVideo(WebResourceRequest request) {
+        return !request.isForMainFrame() && Navigation.isVideo(request.getUrl().toString());
+    }
+
+    private static WebResourceResponse blocked() {
         return new WebResourceResponse("text/plain", "UTF-8", 403, "Blocked",
                 Collections.emptyMap(), new ByteArrayInputStream(new byte[0]));
     }
@@ -108,7 +117,7 @@ public final class RecipeActivity extends Activity {
         workers.setServiceWorkerClient(new ServiceWorkerClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
-                return filter(request);
+                return isLocal(request) ? null : blocked();
             }
         });
     }
@@ -154,12 +163,12 @@ public final class RecipeActivity extends Activity {
                     "GET".equals(request.getMethod()), request.hasGesture()
                         && !request.isRedirect() && Navigation.isPage(view.getUrl()));
             if (action == Navigation.Action.SOURCE) confirmExternal(uri);
-            return action != Navigation.Action.PAGE;
+            return action != Navigation.Action.PAGE && action != Navigation.Action.PLAYER;
         }
 
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-            return filter(request);
+            return isLocal(request) || isVideo(request) ? null : blocked();
         }
 
         @Override

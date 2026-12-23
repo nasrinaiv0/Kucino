@@ -141,13 +141,24 @@ final class RecipeController: UIViewController, WKNavigationDelegate {
             tapped: action.navigationType == .linkActivated && action.sourceFrame.isMainFrame
                 && Navigation.isPage(webView.url?.absoluteString ?? "")
         )
-        if decision == .source { confirmExternal(url) }
-        return decision == .page ? .allow : .cancel
+        switch decision {
+        case .page: return .allow
+        // Without a target frame this would be a new window, which the app does not open.
+        case .player: return action.targetFrame == nil ? .cancel : .allow
+        case .source:
+            confirmExternal(url)
+            return .cancel
+        case .block: return .cancel
+        }
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async
         -> WKNavigationResponsePolicy {
-        guard webView === page, response.isForMainFrame else { return .cancel }
+        guard webView === page else { return .cancel }
+        guard response.isForMainFrame else {
+            let url = response.response.url?.absoluteString ?? ""
+            return Navigation.isPlayer(url) && response.canShowMIMEType ? .allow : .cancel
+        }
         guard let http = response.response as? HTTPURLResponse,
               Navigation.isPage(http.url?.absoluteString ?? ""),
               (200..<300).contains(http.statusCode),
