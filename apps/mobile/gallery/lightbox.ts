@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide'
 import { button, el, icon, link, motion, picture, sheet, t } from '../ui.ts'
 import { type Motion, offset, place, settle, spring } from './drum.ts'
-import type { Photo } from './photos.ts'
+import { AI_IMAGE, type Photo } from './photos.ts'
 
 // Degrees between neighbouring photos on the cylinder.
 const STEP = 40
@@ -50,7 +50,13 @@ export function openPhotos(photos: Photo[], start: number, origin: HTMLElement, 
     if (!photo) return
     view.title.textContent = `${index + 1} / ${total}`
     const by = `${t('Photo by', 'Larawan ni', 'Foto di')} `
-    if (!photo.source) credit.replaceChildren(by, photo.author)
+    if (photo.license === AI_IMAGE)
+      credit.textContent = t(
+        'AI image made for Kucino',
+        'Larawang gawa ng AI para sa Kucino',
+        'Immagine creata con l’IA per Kucino',
+      )
+    else if (!photo.source) credit.replaceChildren(by, photo.author)
     else
       credit.replaceChildren(
         by,

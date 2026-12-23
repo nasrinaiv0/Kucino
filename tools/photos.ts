@@ -12,13 +12,16 @@ import { toneOf } from './tone.ts'
 
 /** The owner's own pictures have no licence page or source address to link to. */
 export const OWN = 'Own photo'
+/** Pictures made by an image model for this app. They are always credited as such. */
+export const MADE = 'AI image'
+const UNSOURCED: readonly string[] = [OWN, MADE]
 const name = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\.webp$/)
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 const https = z.url({ protocol: /^https$/ })
 // Public domain and attribution licences only: no NonCommercial or NoDerivatives.
 const license = z
   .string()
-  .regex(/^(?:Own photo|CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$/)
+  .regex(/^(?:Own photo|AI image|CC0(?: 1\.0)?|Public domain|CC BY(?:-SA)? [1-4]\.\d(?: [a-z]{2})?)$/)
 const fields = z.strictObject({
   file: name,
   sha256,
@@ -32,9 +35,12 @@ const fields = z.strictObject({
   licenseURL: https.nullable(),
   source: https.nullable(),
 })
-export const photoEntry = fields.refine((photo) => photo.source !== null || photo.license === OWN, {
-  message: 'A photo from elsewhere needs its source address',
-})
+export const photoEntry = fields.refine(
+  (photo) => photo.source !== null || UNSOURCED.includes(photo.license),
+  {
+    message: 'A photo from elsewhere needs its source address',
+  },
+)
 export type PhotoEntry = z.infer<typeof photoEntry>
 export const MAX_PHOTOS = 24
 export const photoManifest = z.record(z.string().regex(/^[a-z]+$/), z.array(photoEntry).max(MAX_PHOTOS))

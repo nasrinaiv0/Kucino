@@ -114,3 +114,9 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Owner request: say that recipes are not original. Chefs, chef profiles and Chef's specials now say so, and each recipe's credit says it is recreated from the linked source. The owner's wording was that recipes replicate the chefs' own. None of the nine do, so the text credits the real sources and says no recipe is a chef's.
 - Owner request: a guide for reviewing agents, [review-request.md](review-request.md).
 - Fixed a faint line above the recipe tabs, where a sliver of the card behind them showed through at fractional pixel sizes.
+
+### 23 December 2026, Claude: brief for AI recipe pictures
+
+- The owner asked for five original, realistic pictures per recipe, made by Codex only. Added [the brief](recipe-pictures.md) with 45 shots drawn from the nine published recipes, and a row in AGENTS.md.
+- Prepared the app: a new "AI image" credit in the photo list, the enlarged view and the strip's caption, and `tools/pictures.ts`, which checks a batch, puts shots 1 to 5 first and records each prompt in `content/photos/made.json`.
+- No pictures were generated. Next: Codex follows the brief on its own branch.

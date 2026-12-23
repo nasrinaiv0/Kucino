@@ -8,13 +8,17 @@ export type Photo = {
   author: string
   license: string
   licenseURL: string | null
-  /** Null only for the owner's own pictures, which have nowhere to link to. */
+  /** Null only for the owner's own and AI pictures, which have nowhere to link to. */
   source: string | null
   /** The photo's own lower colour, dark enough for white text. */
   tone: string
 }
 
 declare const __PHOTOS__: unknown
+
+/** Pictures made by an image model. The app always says so. */
+export const AI_IMAGE = 'AI image'
+const UNSOURCED: readonly unknown[] = ['Own photo', AI_IMAGE]
 
 const local = /^\/[a-zA-Z0-9_-]+\.webp$/
 const hex = /^#[0-9a-f]{6}$/
@@ -38,7 +42,7 @@ function isPhoto(value: unknown): value is Photo {
     text(photo.tone) &&
     hex.test(photo.tone) &&
     (photo.licenseURL === null || secure(photo.licenseURL)) &&
-    (secure(photo.source) || (photo.source === null && photo.license === 'Own photo'))
+    (secure(photo.source) || (photo.source === null && UNSOURCED.includes(photo.license)))
   )
 }
 
