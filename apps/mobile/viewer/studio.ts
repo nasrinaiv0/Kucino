@@ -24,7 +24,6 @@ import {
 import { Develop, halton, SAMPLES } from './develop.ts'
 import { degrees, type Pose } from './figure.ts'
 import type { Rect } from './space.ts'
-import { Table } from './table.ts'
 
 // Original linear HDR studio. Large rectangular windows for reflected detail in
 // glaze and narrow rim highlights on oil and ceramic. Prefilter just once per view.
@@ -89,7 +88,7 @@ const KEY_INTENSITY = 2.32
 const HEMISPHERE = 1
 // At rest, part of the flat fill is replaced by light sampled over a dome, which
 // the dish itself can block. That is what darkens the gaps between pieces.
-const REST = { key: 2.2, dome: 1.9, hemisphere: 0.18, softness: 1.15, blob: 0.35 } as const
+const REST = { key: 2.2, dome: 1.9, hemisphere: 0.18, softness: 1.15 } as const
 export class Studio {
   readonly renderer: WebGLRenderer
   readonly scene = new Scene()
@@ -104,9 +103,7 @@ export class Studio {
   // gaps that leaves in an array crashed the next frame.
   #shadows = new Map<number, Mesh<PlaneGeometry, MeshBasicMaterial>>()
   #develop: Develop | null = null
-  #ground = new Table()
   #small: boolean
-  #tabled = true
   #pitch = 0
   #fill = HEMISPHERE
   #width = 0
@@ -151,7 +148,12 @@ export class Studio {
         this.#environment = studioMap(renderer, small)
         this.scene.environment = this.#environment.texture
         this.scene.environmentIntensity = 0.44
-        if (!capture) this.#develop = new Develop(renderer, small ? SAMPLES.lite : SAMPLES.full)
+        // Pictures made in the build have no frame rate to keep, so they always finish.
+        this.#develop = new Develop(
+          renderer,
+          small ? SAMPLES.lite : SAMPLES.full,
+          capture ? Number.POSITIVE_INFINITY : undefined,
+        )
       } else {
         this.#fill = 1.72
       }
@@ -159,7 +161,6 @@ export class Studio {
       this.#fill = 1.72
     }
     this.bounce.intensity = this.#fill
-    this.scene.add(this.#ground)
   }
   resize(w: number, h: number, ratio: number) {
     if (this.#width === w && this.#height === h && this.#ratio === ratio) return
@@ -230,16 +231,6 @@ export class Studio {
   draw() {
     this.renderer.render(this.scene, this.camera)
   }
-  /** Lays the table the resting dish throws its real shadow on. */
-  table(pose: Pose, shown: boolean) {
-    this.#tabled = shown
-    this.#ground.position
-      .set(0, -pose.base * pose.scale, 0)
-      .applyAxisAngle(axis, this.#pitch)
-      .add({ x: pose.x - this.#width / 2, y: this.#height / 2 - pose.y, z: 0 })
-    this.#ground.rotation.x = this.#pitch - Math.PI / 2
-    this.#ground.fit(this.#light, this.#height * this.#ratio * 0.16)
-  }
   get canDevelop() {
     return !!this.#develop && this.key.castShadow
   }
@@ -291,9 +282,6 @@ export class Studio {
     this.key.position.applyAxisAngle(axis, this.#pitch).multiplyScalar(this.#light)
     this.key.intensity = 2 * (dome ? REST.dome : REST.key)
     this.bounce.intensity = REST.hemisphere
-    // Laid-out pieces share no table, so each keeps its own soft contact shadow.
-    this.#ground.visible = this.#tabled
-    if (this.#tabled) for (const shadow of this.#shadows.values()) shadow.material.opacity *= REST.blob
     const x = halton(index + 1, 2) - 0.5
     const y = halton(index + 1, 3) - 0.5
     this.camera.setViewOffset(
@@ -309,8 +297,6 @@ export class Studio {
     this.camera.clearViewOffset()
     this.key.intensity = KEY_INTENSITY
     this.bounce.intensity = this.#fill
-    this.#ground.visible = false
-    if (this.#tabled) for (const shadow of this.#shadows.values()) shadow.material.opacity /= REST.blob
   }
   dispose() {
     if (this.#dispose) return
@@ -319,7 +305,6 @@ export class Studio {
     this.#environment?.dispose()
     this.key.shadow.dispose()
     this.#develop?.dispose()
-    this.#ground.dispose()
     this.#plane.dispose()
     this.#texture.dispose()
     for (const obj of this.#shadows.values()) obj.material.dispose()

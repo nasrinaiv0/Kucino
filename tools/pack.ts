@@ -3,6 +3,9 @@ import sharp from 'sharp'
 import { z } from 'zod'
 import { encodeGlb, type Kind, parseGlb, validateUpload } from './validate.ts'
 
+/** Small phones get this share of a model, and never more than this many triangles. */
+const LITE = { share: 0.43, most: 42_000 }
+
 type AuthoringFile = Awaited<ReturnType<typeof validateUpload>>
 async function mip({ doc, bin }: AuthoringFile) {
   const copy = structuredClone(doc)
@@ -45,7 +48,7 @@ const packed = z.object({
   meshes: z.array(z.object({ primitives: z.array(z.object({ indices: z.number() })) })),
   accessors: z.array(z.object({ count: z.number() })),
 })
-async function optimize(data: Buffer, texels: number, lite: boolean) {
+async function optimize(data: Buffer, texels: number, share: number) {
   let bytes: Buffer | undefined
   function output(path: string, value: Uint8Array) {
     if (path !== 'packed.glb') throw new Error('Unexpected output')
@@ -62,7 +65,8 @@ async function optimize(data: Buffer, texels: number, lite: boolean) {
       '-vtf',
       '-kn',
       '-km',
-      ...(lite ? ['-si', '0.43', '-se', '0.026'] : []),
+      '-ke',
+      ...(share < 1 ? ['-si', share.toFixed(3), '-se', '0.026'] : []),
     ],
     {
       read(path) {
@@ -94,8 +98,8 @@ async function optimize(data: Buffer, texels: number, lite: boolean) {
 export async function compile(data: Buffer, kind: Kind) {
   const source = await validateUpload(data, kind)
   const lower = await mip(source)
-  const full = await optimize(data, source.texels, false)
-  const lite = await optimize(lower.data, lower.texels, true)
+  const full = await optimize(data, source.texels, 1)
+  const lite = await optimize(lower.data, lower.texels, Math.min(LITE.share, LITE.most / source.triangles))
   for (const model of [full, lite]) {
     if (source.doc.nodes.some((n) => !model.nodes.includes(n.name)) || model.triangles > source.triangles)
       throw new Error('Lost an authored node or exceeded the source geometry')

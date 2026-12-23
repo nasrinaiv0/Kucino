@@ -1,4 +1,5 @@
 import { Box3, Group, type Material, Mesh, type Object3D, Texture, Vector3 } from 'three'
+import { Ground } from './ground.ts'
 import { center, type Rect } from './space.ts'
 
 export type Pose = {
@@ -20,6 +21,8 @@ export class Figure {
   readonly extent = new Box3()
   readonly mid = new Vector3()
   readonly radius: number
+  /** The food's own traced shadow, if it came with one. */
+  readonly ground: Ground | null
   #rings = new Float64Array(64)
   #world = new Box3()
   constructor(asset: Group) {
@@ -47,6 +50,8 @@ export class Figure {
     })
     this.radius = Math.max(...this.#rings)
     if (!Number.isFinite(this.radius) || this.radius <= 0) throw new Error('Invalid bounds')
+    this.ground = Ground.under(asset, this.extent.min, this.extent.max)
+    if (this.ground) asset.add(this.ground)
     asset.position.sub(this.mid)
     this.pivot.add(asset)
   }

@@ -1,6 +1,7 @@
 """Bundles of leaves, sliced beans, green papaya, cabbage and banana flower."""
 
 import numpy as np
+from anatomy import lid, papaya_face, papaya_height, papaya_seeds, peel
 from leaf import blade, leaf_material
 from studio import (
     TAU,
@@ -130,7 +131,7 @@ def beans(model):
                 0.978,
             ]
         )
-        w = 0.062 + 0.006 * np.cos(7.58 * i)
+        w = 0.047 + 0.004 * np.cos(7.58 * i)
         phase = 1.146 * i
         path = vec(
             length * (d - 0.5), 0.014 * np.sin(TAU * d + phase), 0.041 * np.sin(np.pi * d + phase)
@@ -160,82 +161,47 @@ def beans(model):
 
 
 def papaya(model):
-    skin = rind("green_papaya", 0.37, 0.84)
-    u, v = rings(29, 35)
-    pigment = mix(
-        "39803b",
-        "a1ca4c",
-        0.48 + 0.23 * np.sin(u * 5 + v * 2.3) + 0.29 * v + 0.084 * np.cos(13 * u + v),
-    )
+    skin = peel("green_papaya", 0.3, ("4a8436", "79a848", "c3d48a"), streaks=0.22, dots=0.45, bumps=0.1)
 
     def shape(p, u, v):
-        radius = 0.9 + 0.132 * np.cos(v * np.pi) + 0.036 * np.cos(5 * u) + 0.03 * np.cos(u * 7 + 0.4)
-        return vec(p[..., 0] * radius, p[..., 1], p[..., 2] * radius)
+        # Five shallow ribs run from stem to tip, and the neck is narrower than the belly.
+        ribs = 1 + 0.018 * np.cos(5 * u + 0.4) * np.sin(np.pi * v) ** 0.6
+        belly = 0.93 - 0.17 * np.cos(np.pi * (1 - v)) * -1 * 0.55
+        return vec(p[..., 0] * ribs * belly, p[..., 1], p[..., 2] * ribs * belly)
 
-    whole = oval((0, 0, 0), (0.421, 0.846, 0.412), pigment, 35, 28, deform=shape)
+    whole = oval((0, 0, 0), (0.43, 0.846, 0.42), "ffffff", 50, 36, deform=shape)
     whole.transform((-0.023, 0, -0.377), (0.28, 0.025, 1.53)).ground()
     model.add(skin, whole)
-    stem_pos = whole.points[whole.uv[:, 1] == 1][0]
+    tip = whole.points[whole.uv[:, 1] == 1][0]
     model.add(
-        skin,
+        Finish("papaya_stem", 0.6),
         tube(
-            [
-                [-0.093, 0.018, 0.017, 0],
-                [-0.086, 0.013, 0.018, 0.038],
-                [0, 0, 0, 0.063],
-                [0.053, 0.003, 0, 0],
-            ],
-            "809646",
-            10,
+            [[-0.07, 0.01, 0.012, 0], [-0.062, 0.008, 0.012, 0.045], [0, 0, 0, 0.056], [0.03, 0.002, 0, 0]],
+            "8a9a55",
+            12,
             7,
-        ).transform(stem_pos),
+        ).transform(tip),
     )
-    cut = rind("papaya_flesh", 0.39, 0.58)
-    rows = [
-        (0, -0.385),
-        (0.26, -0.367),
-        (0.534, -0.321),
-        (0.772, -0.251),
-        (0.942, -0.159),
-        (0.997, -0.078),
-        (1, -0.019),
-        (0.988, -0.006),
-        (0.958, 0),
-        (0.864, 0),
-        (0.713, 0),
-        (0.659, -0.008),
-        (0.621, -0.039),
-        (0.568, -0.092),
-        (0.406, -0.151),
-        (0.208, -0.192),
-        (0, -0.201),
-    ]
-    u, v = rings(len(rows), 42)
-    tone = mix("739f3e", "e7edb7", (v - 0.375) * 7.2)
-    tone = mix(tone, "efdfa0", (v - 0.569) * 6)
-    center = np.array([0.105, 0.384, 0.275])
-    angles = (-0.164, 0.442, 0.073)
+    centre, angles = np.array([0.105, 0.384, 0.275]), (-0.164, 0.442, 0.073)
 
     def half(p, u, v):
-        y = p[..., 1] + 0.005 * np.cos(3 * u + 0.5) * np.sin(np.pi * v)
-        return vec(p[..., 0] * 0.82, y, p[..., 2] * (0.404 + 0.071 * p[..., 0]))
+        ribs = 1 + 0.018 * np.cos(5 * u + 0.4)
+        return vec(p[..., 0] * 0.82 * ribs, p[..., 1], p[..., 2] * (0.404 + 0.06 * p[..., 0]) * ribs)
 
-    model.add(cut, lathe(rows, tone, 42, half).transform(center, angles))
-    seed = Finish("unripe_seeds", 0.325)
-    for i in range(72):
-        r = np.sqrt((i + 0.5) / 72) * 0.943
-        a = i * 2.3999632
-        x, z = r * 0.474 * np.cos(a), r * 0.232 * np.sin(a)
-        y = -0.176 + 0.119 * r * r + model.random.uniform(-0.012, 0.012)
-        kernel = oval(
-            (x, y, z),
-            (0.035, 0.042, 0.032),
-            shade("efe4ba", model.random.uniform(0.83, 1.053)),
-            6,
-            4,
-            (a, 0.38, 0.4),
-        )
-        model.add(seed, kernel.transform(center, angles))
+    rows = [(0, -0.375), (0.3, -0.357), (0.55, -0.312), (0.78, -0.236), (0.92, -0.146), (0.985, -0.066)]
+    rows += [(1, -0.026), (0.997, -0.012), (0.985, -0.008), (0.96, -0.03), (0.85, -0.17), (0.5, -0.29), (0, -0.33)]
+    model.add(skin, lathe(rows, "ffffff", 56, half).transform(centre, angles))
+
+    def outline(turn, share):
+        r = share * 0.985 * (1 + 0.018 * np.cos(5 * turn + 0.4))
+        x = r * np.cos(turn)
+        return x, -r * np.sin(turn) * (0.4927 + 0.0732 * x)
+
+    face = lid(outline, papaya_height, rows=30, sides=76, under=0.02)
+    for part in (face, *(seeds := papaya_seeds(model.random))):
+        part.transform(centre, angles, (0.82, 1, 0.82))
+    model.add(papaya_face(), face)
+    model.add(Finish("unripe_seeds", 0.22), *seeds)
     return 248
 
 

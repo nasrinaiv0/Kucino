@@ -9,9 +9,9 @@ The [raw library](../../tools/raw/README.md) indexes inputs by stable canonical 
 ## Authoring and verification
 
 1. Confirm rights, attribution, cultural context, translation, yield, method and safety. Start a new version on any change to published content. Check the saved source against ingredient lines, including unmeasured oil, spices, liquids and garnishes. New versions with ambiguous measurements are blocked from automatic substitution.
-2. Use [cooked authoring](../../tools/cooked/README.md) and raw build scripts. Keep geometry Y-up and name independent components `food_<id>`, `vessel` or `vessel_*`. Model liquids and powders in a vessel. Merged cooked components (for example dissolved seasonings) may share the sauce mesh. Use original art only. The model library uses actual geometry, authored materials, normal and color variation, ambient visibility and roughness effects. The HDR window environment and soft key and contact shadows are runtime features. Transparent broth and glass retain their material opacity.
+2. Use [cooked authoring](../../tools/cooked/README.md) and raw build scripts, then finish the models with the [food forge](../../tools/forge/README.md). Keep geometry Y-up and name independent components `food_<id>`, `vessel` or `vessel_*`. Model liquids and powders in a vessel. Merged cooked components (for example dissolved seasonings) may share the sauce mesh. Use original art only. The model library uses actual geometry, authored materials, normal and color variation, ambient visibility and roughness effects. The HDR window environment and soft key and contact shadows are runtime features. Transparent broth and glass retain their material opacity.
 3. `node tools/assets.ts` validates uploads offline. No HTTP import endpoint. One binary glTF 2.0 scene, single embedded buffer, independent uniquely named indexed triangle meshes, embedded JPEG or PNG under the per-image pixel cap. No external URIs, scripts, extension input, nested nodes, sparse attributes, animation tracks or skeletons. Reject corrupt lengths, offsets, mismatched image signatures, dimensions, over-budget complexity and glTF errors. Sharp validates images. gltfpack applies meshopt, keeps named nodes and materials, and generates a decimated tier. Revalidate generated bindings. Keep compressed output and file cache under ignored build/library.
-4. Shipped ingredient stills in content/previews are path traced from the original models with `blender -b --factory-startup --python-exit-code 1 -P tools/studio/portraits.py -- raw/garlic` (one or more targets). Shipped dish stills come from `node tools/previews.ts cooked`, which uses the live materials and camera; copy them from build/previews and copy shapes.json to content/stills.json. Verify food, vessel, roughness, highlights and shadows at multiple views in both tiers. `node tools/bindings.ts` emits a proposed digest file. Compare it against the checked-in publication before accepting changes. Preserve attribution for each source. Force a new version for a recipe change. Keep the original version available until its sessions and rights policy are resolved. The demo loads one current version per dish and stores immutable snapshots of active sessions. A production historical publication registry remains open.
+4. Shipped stills come from `node tools/previews.ts`, which uses the live materials, light and camera, so a still matches the 3D view that replaces it. Name targets such as `raw/garlic` or `cooked` to make some of them. Copy them from build/previews to content/previews, and copy shapes.json to content/stills.json when you render every dish. `tools/studio/portraits.py` can still path trace a model in Blender for comparison. Verify food, vessel, roughness, highlights and shadows at multiple views in both tiers. `node tools/bindings.ts` emits a proposed digest file. Compare it against the checked-in publication before accepting changes. Preserve attribution for each source. Force a new version for a recipe change. Keep the original version available until its sessions and rights policy are resolved. The demo loads one current version per dish and stores immutable snapshots of active sessions. A production historical publication registry remains open.
 5. Validate with `npm run review`. A successful local import is not visual approval. Confirm labels and supported media at each dimension, on real handheld devices and with assistive technology.
 
 ## Scene schema 1
@@ -36,19 +36,19 @@ The orthographic frustum uses CSS-pixel world units. A 64-band radial support en
 
 ## Measured payloads and provisional caps
 
-Byte counts and triangles from the packed library after the adobo and kare-kare rice update on 21 December 2026. Primitive counts exclude shadow and contact passes. Actual frame counters are separate.
+Byte counts and triangles from the packed library after the food forge pass on 23 December 2026. The lite tier keeps 43% of a model and at most 42,000 triangles. Primitive counts exclude shadow and contact passes. Actual frame counters are separate.
 
 | Dish | Lite bytes | Full bytes | Lite triangles | Full triangles | Full primitives |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Chicken Adobo | 1,520,176 | 3,467,956 | 37,124 | 86,364 | 12 |
-| Aglio | 952,252 | 1,377,276 | 33,044 | 76,860 | 5 |
-| Gelato | 669,160 | 926,936 | 14,934 | 34,732 | 2 |
-| Halo-Halo | 811,152 | 1,154,356 | 22,750 | 52,940 | 13 |
-| Kare-Kare | 1,026,416 | 1,472,080 | 27,622 | 64,276 | 15 |
-| Pancit | 1,393,756 | 1,991,012 | 39,436 | 91,744 | 13 |
-| Pears | 621,952 | 870,704 | 14,924 | 34,712 | 4 |
-| Sinigang | 812,900 | 1,125,236 | 16,924 | 39,468 | 15 |
-| Tinola | 1,131,672 | 1,492,976 | 16,656 | 38,760 | 13 |
+| Chicken Adobo | 1,467,232 | 3,608,604 | 42,008 | 129,698 | 12 |
+| Aglio | 928,100 | 1,340,160 | 33,966 | 79,004 | 5 |
+| Gelato | 752,168 | 1,076,152 | 21,778 | 50,648 | 2 |
+| Halo-Halo | 970,964 | 1,592,540 | 41,964 | 111,642 | 13 |
+| Kare-Kare | 1,093,000 | 1,816,940 | 41,962 | 123,098 | 15 |
+| Pancit | 1,389,428 | 2,169,288 | 41,940 | 120,846 | 13 |
+| Pears | 761,904 | 1,154,632 | 30,042 | 69,874 | 4 |
+| Sinigang | 1,006,504 | 1,519,092 | 36,556 | 85,102 | 15 |
+| Tinola | 1,252,872 | 1,741,456 | 28,536 | 66,398 | 13 |
 
 Offline source limits are 12 MiB, 140,000 triangles, 64 primitives and 10 Mi texels for a dish. Per ingredient they are 3 MiB, 25,000 triangles, 16 primitives and 2 Mi texels. At four bytes per texel and 4/3 mip overhead, the 10 Mi texel bound alone can approach 53.3 MiB. This is an estimate, excluding decode buffers, driver memory and targets. The runtime limits the visible group, uses smaller textures on lite, and targets 16.7 and 33.3 ms frame intervals. These are initial engineering limits. Field budgets require real device profiles for GPU time, thermal load, input latency, battery, memory and visual quality.
 

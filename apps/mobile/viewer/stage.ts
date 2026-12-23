@@ -32,6 +32,8 @@ function separate(figure: Figure, names: string[]): Part[] {
 }
 
 const CALM = 380
+/** Shadows thin out over this share of the canvas height at its edges, so they never end in a line. */
+const FADE = 0.12
 function saving() {
   const nav: Navigator & { connection?: { saveData: boolean } } = navigator
   return !!nav.connection?.saveData
@@ -349,8 +351,9 @@ export class Stage {
     this.#dishBounds = cooked
     const apart = p === 1
     view.light(pose, bounds, (p < 0.32 || apart) && !active, apart)
-    view.table(pose, !apart)
-    view.contact(0, cooked, pitch, 1 - 0.43 * shrink, true)
+    const laid = 1 - 0.43 * shrink
+    if (this.#dish.ground) this.#dish.ground.lay(laid, w * ratio, h * ratio, h * ratio * FADE)
+    else view.contact(0, cooked, pitch, laid, true)
 
     // Move authored nodes about their own centers. No accumulated transforms,
     // unbounded physics or inferred changes to the published recipe.
@@ -417,7 +420,8 @@ export class Stage {
       boxes.push(box)
       projected.push(projectedBox)
       visible?.push(index)
-      view.contact(boxes.length - 1, projectedBox, pitch, travel * 0.72)
+      if (figure.ground) figure.ground.lay(travel, w * ratio, h * ratio, h * ratio * FADE)
+      else view.contact(boxes.length - 1, projectedBox, pitch, travel * 0.72)
     }
     view.draw()
     this.#frames++

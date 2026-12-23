@@ -224,8 +224,10 @@ def occlusion(p, n, faces):
 
 
 class Model:
-    def __init__(self, name, seed):
+    def __init__(self, name, seed, bare=False):
         self.name = name
+        # The forge works out better light later, so it asks for models without any.
+        self.bare = bare
         self.random = np.random.default_rng(seed)
         self.surfaces = {}
 
@@ -254,7 +256,8 @@ class Model:
         n, t = normals_and_tangents(p, uv, faces)
         srgb = np.clip(color / 255, 0, 1)
         linear = np.where(srgb <= 0.04045, srgb / 12.92, ((srgb + 0.055) / 1.055) ** 2.4)
-        linear *= occlusion(p, n, faces)[:, None]
+        if not self.bare:
+            linear *= occlusion(p, n, faces)[:, None]
         rgba = np.column_stack([linear, np.ones(len(linear))])
         for finish, triangles in groups:
             i, indices = np.unique(triangles, return_inverse=True)

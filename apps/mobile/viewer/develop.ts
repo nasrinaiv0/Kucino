@@ -78,8 +78,10 @@ export class Develop {
   #count = 0
   #started = 0
   readonly #samples: number
+  readonly #slowest: number
 
-  constructor(renderer: WebGLRenderer, samples: number) {
+  constructor(renderer: WebGLRenderer, samples: number, slowest = SLOWEST_SAMPLE) {
+    this.#slowest = slowest
     this.#renderer = renderer
     this.#samples = samples
     const { part } = this.#add.uniforms
@@ -95,7 +97,7 @@ export class Develop {
   }
   /** True when this device needs too long per sample; the plain frame then stays. */
   tooSlow(now: number) {
-    return this.#count === TRIAL && (now - this.#started) / TRIAL > SLOWEST_SAMPLE
+    return this.#count === TRIAL && (now - this.#started) / TRIAL > this.#slowest
   }
   #pass(material: ShaderMaterial, target: WebGLRenderTarget | null) {
     this.#quad.material = material

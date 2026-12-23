@@ -54,57 +54,44 @@ def sweet_beans(model):
 def syrup_fruit(model):
     palm = model.name == "kaong"
     vessel(model, "548179" if palm else "7d9895")
-    liquid(model, "c6a355" if palm else "cfbd93", "fee1a3", level=0.399, rough=0.086)
+    liquid(model, "d9c48a" if palm else "dcd6bd", "f6ecc8", level=0.41, rough=0.06, opacity=0.6)
     rng = model.random
-    glazed = rind("palm_fruit" if palm else "coconut_gel", 0.144, 0.38)
+    glazed = rind("palm_fruit" if palm else "coconut_gel", 0.09, 0.22)
     if palm:
-        for i in range(29):
+        # Sugar palm fruit: soft, half clear ovals with a flat side, piled in syrup.
+        for i in range(31):
             a = i * 2.39996323
-            r = np.sqrt((i + 0.5) / 29) * 0.721
-            scale = rng.uniform(0.899, 1.115)
-            pos = (r * np.cos(a), 0.527 - 0.184 * r * r + rng.uniform(-0.054, 0.024), r * np.sin(a))
-            u, v = rings(8, 14)
-            tone = mix(
-                "dab37b", "f7e7b9", 0.31 + 0.46 * v + 0.122 * np.cos(3 * u) + 0.21 * rng.random()
-            )
-            angles = (a + 0.67, rng.uniform(-0.6, 0.6), rng.uniform(-0.348, 0.235))
+            r = np.sqrt((i + 0.5) / 31) * 0.71
+            size = rng.uniform(0.86, 1.1)
+            place = (r * np.cos(a), 0.5 - 0.15 * r * r + rng.uniform(-0.05, 0.03), r * np.sin(a))
+            u, v = rings(13, 20)
+            tone = mix("cfc3a4", "efe9d4", 0.4 + 0.25 * np.cos(2 * u) + 0.25 * rng.random())
             piece = oval(
-                pos,
-                np.array([0.238, 0.119, 0.114]) * scale,
+                place,
+                np.array([0.205, 0.104, 0.122]) * size,
                 tone,
-                14,
-                7,
-                angles,
+                20,
+                12,
+                (a + rng.uniform(0, 3), rng.uniform(-0.45, 0.45), rng.uniform(-0.3, 0.3)),
                 deform=lambda p, u, v: vec(
-                    p[..., 0], p[..., 1] + 0.27 * p[..., 0] ** 2, p[..., 2] * (1 + 0.26 * p[..., 0])
+                    p[..., 0], np.where(p[..., 1] < 0, 0.72, 1) * p[..., 1], p[..., 2] * (1 + 0.12 * p[..., 0])
                 ),
             )
             model.add(glazed, piece)
     else:
-        for i, (x, z, y) in enumerate(
-            [
-                (-0.55, -0.346, 0.403),
-                (-0.202, -0.587, 0.407),
-                (0.169, -0.584, 0.428),
-                (0.54, -0.348, 0.401),
-                (-0.652, 0.003, 0.417),
-                (-0.258, -0.088, 0.455),
-                (0.192, -0.084, 0.409),
-                (0.597, 0.016, 0.408),
-                (-0.502, 0.351, 0.414),
-                (-0.104, 0.415, 0.429),
-                (0.371, 0.432, 0.42),
-                (-0.219, 0.056, 0.616),
-                (0.141, -0.11, 0.647),
-                (0.189, 0.224, 0.61),
-            ]
+        # Coconut gel: wet, half clear cubes. Knife-cut, so the sides are flat and the edges soft.
+        for i, (x, z) in enumerate(
+            [(0.0, 0.02), (-0.36, -0.12), (0.34, -0.14), (0.02, -0.4), (-0.02, 0.4), (-0.4, 0.27), (0.4, 0.25)]
+            + [(-0.66, 0.04), (0.67, 0.03), (-0.36, -0.5), (0.36, -0.52), (-0.3, 0.6), (0.31, 0.6)]
+            + [(-0.17, -0.2), (0.2, 0.14), (-0.16, 0.2), (0.19, -0.27)]
         ):
-            u, v = rings(18, 16)
-            pigment = mix("dcd6b9", "fffcf0", 0.221 + 0.563 * v + 0.207 * np.cos(4 * u))
-            part = block(rng.uniform(0.13, 0.182, 3), pigment, i, power=6, warp=0.062, sides=16)
+            above = i > 12
+            side = rng.uniform(0.128, 0.162, 3)
+            tone = mix("d2cec4", "ebe7dd", 0.4 + 0.4 * rng.random())
+            part = block(side, tone, i, power=9, warp=0.016, sides=24)
             part.transform(
-                (0.962 * x, y, 0.963 * z),
-                (rng.uniform(-0.64, 0.64), rng.uniform(-0.381, 0.514), rng.uniform(-0.345, 0.375)),
+                (x, (0.63 if above else 0.42) + rng.uniform(-0.02, 0.03), z),
+                (rng.uniform(-1.5, 1.5), rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)),
             )
             model.add(glazed, part)
     return 93

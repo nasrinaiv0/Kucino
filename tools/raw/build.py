@@ -32,6 +32,7 @@ def main():
     parser.add_argument("models", nargs="*", metavar="ingredient")
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[2] / "content/raw")
     parser.add_argument("--seed", type=int, default=27)
+    parser.add_argument("--bare", action="store_true", help="leave out baked shade, for tools/forge.ts")
     args = parser.parse_args()
     models = args.models or list(RECIPES)
     for name in models:
@@ -39,7 +40,7 @@ def main():
             parser.error(f"Unknown ingredient {name!r}")
     args.out.mkdir(exist_ok=True, parents=True)
     for name in models:
-        model = Model(name, args.seed + int.from_bytes(name.encode(), "little"))
+        model = Model(name, args.seed + int.from_bytes(name.encode(), "little"), args.bare)
         width = RECIPES[name](model)
         model.write(args.out / f"{name}.glb", width)
 

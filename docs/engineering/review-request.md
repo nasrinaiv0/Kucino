@@ -23,12 +23,14 @@ The end-to-end tests stub YouTube. Requests they cannot reach outside are harmle
 
 ## 1. Changed pictures and models (please confirm)
 
-`content/bindings.json` pins every file the app may show. This pull request changes 98 pins: 9 dish pictures, 83 ingredient pictures and 6 dish models (adobo, aglio, kare, pancit, sinigang, tinola). No recipe text or raw ingredient model changed. The author accepted these pins, so they need a second person.
+`content/bindings.json` pins every file the app may show. This pull request changes all 184 model and picture pins: the models and pictures of 9 dishes and of 83 ingredient lines, which share 56 ingredient files. No recipe text or version pin changed. The author accepted these pins, so they need a second person.
+
+The models come from the [C++ food forge](../../tools/forge/README.md), added on 23 December.
 
 List them:
 
 ```sh
-git diff origin/feature/immersive-recipes...HEAD --stat -- content/bindings.json content/previews content/cooked
+git diff origin/feature/immersive-recipes...HEAD --stat -- content/bindings.json content/previews content/cooked content/raw
 ```
 
 Compare one, old then new:
@@ -40,8 +42,11 @@ git show origin/feature/immersive-recipes:content/previews/adobo.webp > /tmp/ado
 - [ ] `node tools/bindings.ts` after a build writes `build/bindings.candidate.json` identical in content to `content/bindings.json`.
 - [ ] Each dish picture shows the dish and only ingredients its recipe lists. Meat looks cooked.
 - [ ] Each ingredient picture shows that ingredient, whole and not cropped.
-- [ ] The six models differ from the base only by the removed painted plate rim.
-- [ ] Dish pictures come from `tools/previews.ts`. The live 3D dish lands in the same place when it replaces the picture.
+- [ ] `node tools/forge.ts --verify` reports that all 65 models match, or explain the difference in compiler or processor.
+- [ ] No ingredient was added, removed or renamed in a dish, and `python3 -B tests/asset-raw/test_raw.py` and `python3 -B tests/asset-cooked/test_cooked.py` pass.
+- [ ] The nine foods sculpted again look right to someone who cooks with them: tomato, green papaya, garlic, prawns, poached chicken, green beans, sugar palm fruit, nata de coco and milk.
+- [ ] `tools/forge/main.cpp` rejects bad input before using it. It runs only on the build machine and reads only files from this repository.
+- [ ] All pictures come from `tools/previews.ts`. The live 3D dish lands in the same place when it replaces the picture.
 
 ## 2. Photo console (security)
 

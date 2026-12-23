@@ -3,41 +3,41 @@
     "version": "wikibooks.4630209.1",
     "recipe": "7966af04854b58b4ca979df7b2abfca15714f37c7960217460f162efdd56f87c",
     "dish": {
-      "source": "18311d3176527ea8f98c29f059441a3094f2089765a4f570f56062e9a617c79e",
-      "image": "d7ee8374f7a701cb8166ba0b3149ddb0b101066e5784df63494cda562cd1f3fa"
+      "source": "38a0272ee954825f5d6fc4a13db57085ec417ab1b9301a827fa71459ccb656d2",
+      "image": "30ad32a2b2a8236680dcebc7abdea0acbd70443d3d9af5005d52f1e099633955"
     },
     "ingredients": {
       "chicken": {
-        "source": "ca73282ace736199601c41c3871ebd2fd38c350f39042840ee56df70abd6cb3e",
-        "image": "aa5ccf13b11ab65308f333f93e550be5604f87f4404ad7d8bbee6d94dfec1254"
+        "source": "4e124f5de7a0426d6785f92ff6446d9c9e52e8b82562ded539795368d65bca0a",
+        "image": "37cda8769664a7da4bf2862b61c3e04870ec590c18a2a01716eda1ccfe071be4"
       },
       "vinegar": {
-        "source": "eed254168b1a83ac8da55dd0e78a45245486c7463672d38bdfb7714e1c74c2a6",
-        "image": "f2549a4d9d492762ea37fcbd1c88c430dccd99f0b2671e36eaa171397c5bddd2"
+        "source": "b5e8226a96947b1e1f43b01f8807da896877b20dd74d96366914f02062bd7e4c",
+        "image": "f0b841ed3d81848734578ba98b1529a0e4fa2f823300d82e681e143bfcf15f4a"
       },
       "soy": {
-        "source": "6f8d1c0874aa5a8702c37247308cf46c75ab4c63132e40241b8b33a1549f15eb",
-        "image": "5b3897ce3903a63f46f4b3423c2f6e0d685d637acc54fcd913f89d164c92dbc8"
+        "source": "48d6c93630db71b4b532070271eca19d727c6b045e2fad2476d485fe5891d9e2",
+        "image": "a7385308b20e1253e2d1e6a15c0196d83e869a856f29440bae32a18f5ce86dc6"
       },
       "garlic": {
-        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
-        "image": "e1e678772db16808a5643d1059206b17c98f695efd432cf6e23ef6277d1ab120"
+        "source": "1ccfc02779e97d6704f7e28a8d80e57cf154f3328268704541027db24b8aecf3",
+        "image": "aa8c1170ca262804e8230af1661e2287c9afe851a1c2aa6793726304e3c518cd"
       },
       "bay": {
-        "source": "f807c24b3e6007808b86286f858a6204ddcf04abe5e8fc42ca05f09c456897e7",
-        "image": "c373fe146b5620057278d088f21ffcf5288efa037dc9523cc3052e95cb4c3587"
+        "source": "89b61e91fde9fd3147e0a0884199f35c6594574f01a4511080ee9bff61165615",
+        "image": "c4ad777fce6527b596708a25ae9d55d543157212d64d558b68a5cd148a29bab8"
       },
       "pepper": {
-        "source": "bc47370af3b45893133807610e19c3561642e7af9ed1ea9af90dea39a4feec60",
-        "image": "30e48162393ebc5d58dcc49e5068f02132a9001c4a81024e80b07b912259d4ba"
+        "source": "75a459212f998078b4668a6cc0279cabb4f46841cc6cf649f5a8c3848789eb55",
+        "image": "c151dbf3a3336917dfe47a07395ff650481422a7980690d0faf8c7d81417bc1e"
       },
       "oil": {
-        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
-        "image": "37e7c5b7ac0ee75df56c4dbe92eae4f1d88e6883d808607f780f77fef5213d15"
+        "source": "f2842fc5214f1843b4d28cdb10d0a33108afaa7b9f91599ae20331fc55556017",
+        "image": "d912ece77f3fe82a2837c24b15ae10f0025b5e84238cda16c2f644491ad70dc5"
       },
       "rice": {
-        "source": "5f546cf4d23c1ab13775742dbf17f00af5aeddb1ef7c182295da380bd5af4e1c",
-        "image": "da0ac41640a5f7167886df11225492a37d8c747f49bff8edf152b429d8805071"
+        "source": "388673f7c7bb5b2a5eb6e7caa69c83704a4c4fe8caf33f15163a971ff14bf7f4",
+        "image": "d53f5801bd2eee51d67c5bd132f3c4df020acd6604197f1da09992da8eb19960"
       }
     }
   },
@@ -45,65 +45,65 @@
     "version": "wikibooks.4605288.1",
     "recipe": "b0fa115a7a70cf4b899687553c0d6061fb47aabb79b2219c47ef012c4a7f10e0",
     "dish": {
-      "source": "2f6218fdf11896fcd105855f75018a5de1ca5f76dce31c5defd2e4b4ab79bd0d",
-      "image": "c7de850a8aa1a05cad98819f0ef9a18654dd26d53a9c66b7a0ba7a30b44fe33e"
+      "source": "1b0c405b7c24055117dc4f8d57d1c11a1d66218ff7f5df65700957d4c75fb16e",
+      "image": "420d1db7dc2bdb1c45b701414e7061bc97b4076852a26e90f45fff308e78f352"
     },
     "ingredients": {
       "tamarind": {
-        "source": "03fbe6b3f76251c326ecee6fc93b8350cc530e7791cc4d70f4225ce731f102a2",
-        "image": "5db4c64024a20fa7b7441e35501bf7939d066645bb5475bf14fc552e2f8085c7"
+        "source": "9391922c0c69123b6e263e7779fbf95bb6890ad76737d63d9961077e73fc42d2",
+        "image": "e8a7622deed47de945fb25fb9becd419bf34395d580dd846bf099f9b3e7e37d4"
       },
       "onion": {
-        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
-        "image": "2724114d60efb17ccba3ba0f0261cbbda259312ad5625f18343e9d0046f1773f"
+        "source": "5aa3e214d66fbad845dc0bc997720b8de92b49e10b34b7be38540605b495562f",
+        "image": "20a65f2931a22bf32a38aa63b0f37f6c4800432e3cb99a107185689e7e9ed6ef"
       },
       "tomato": {
-        "source": "06472e14a9b64175603c6afa2466475b1cd46b482c983932c8688da2e3d2f770",
-        "image": "20d45a3079c151157e8f87eaf82bcdcc754701dc4794f6681f44099baedbeb43"
+        "source": "ddce85c5af29c8d493f16c712b02dfdf1bf39cbade41e76aaaada7bf03ba0e29",
+        "image": "3628fdf0a9d92ef85a5c4a664b1ebb48acf335ffa909a4e375ac95a77625c955"
       },
       "pork": {
-        "source": "e4a17e4acad0025b9f3463033512d2f883d720eeee0f6e3d2d12d2cd34913fed",
-        "image": "9529c55bcb9b465e1f3ea8b77cb03657b0377c669333417d8f51e7947e90652f"
+        "source": "006cd79fecdefac51d268e92d4f63aec5721a85e8673a513222b07384f10b2a9",
+        "image": "fa319d62fd3ec609c8f917f0c540246b2607a3623a744ca67e32b2929ee15e45"
       },
       "taro": {
-        "source": "36122c7eb0a49119db756bcce7b1c57f2e892502e7477135a5571e1f9a515967",
-        "image": "aad2cb69515c2c9695a96f396fe099b072426e311a0c66ae7524e28a43e5e40f"
+        "source": "f7f28169d971b4d0710528baad2b5bf2352e288cc483e0f4ccdfa6c21a6e238b",
+        "image": "ff18144c893a6beaec6fe8a034eba3afa8c00020ed3fb475e4114ea6099c04ce"
       },
       "horseradish": {
-        "source": "94d1eda8ce34cacaab3461d5d389c342417b134457d5987ddd29f0709c949980",
-        "image": "e479889c5b2180b0eb3289d791025f30f5a838a8ab2f7a9107b8366a1159ff27"
+        "source": "2c5c2722a2dbdbf41f2e773e61b5e8e7df99de9b8117bdf81521d690c092aa8d",
+        "image": "d5b7f4613089b6dca1450f45e61af62024d5a2ac71c0b680d5aadf849a10fb3b"
       },
       "beans": {
-        "source": "00d73907426cadcc2a7f5d8f4fabbeea27d0622f1242470733eaf2d6bf59d78c",
-        "image": "03b709fdbbd72f64c2bd6e1ebc8b7db1a884566eec3272757254a95c36ef011f"
+        "source": "51f1487eb9303ab22f50921f7ef325b3e7be554b795a0eb5ace3bfff035a9b7c",
+        "image": "e729bde411077f6875e3a835403d9b7044ef09b7553a04d768ca4aa26c8da592"
       },
       "kangkong": {
-        "source": "f8568e71f3ee12791d85536c17827505f5977b13617f5f6c6f8bbaab7c559716",
-        "image": "30a8f68ba4701d4ff21044d7940b37620463cb54a5c44f2706999ef661ce1ece"
+        "source": "2467119e8bdfc42200a1b4dcf0c845a6f753f0cdbd6ebadb22e9d0a21f0c2da4",
+        "image": "25415f51caac1c52be241b897acb175bf93023f9c771f201520957a9f9ddee8d"
       },
       "fish_sauce": {
-        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
-        "image": "e34d46b0e96fc42b26e9649a9ffe3bde277d99b156ef572fbe67eee2cdbce3ed"
+        "source": "324f64e148f60602da52bb0d431737a0ca0ecd341e6d06a8913c484cdbafd24d",
+        "image": "2af8f950625d6c237c852c23a1b95515397c8436433811647a7964fe3fae8ae7"
       },
       "salt": {
-        "source": "91125e87e1b185fdce9ae320f877c5f92dbd8b53a2d73705ccc1de4a6a91aaae",
-        "image": "0a9fdd288a0a1ee79f66e9eceb512223f056babba4522f4163bb73fe0902a0e6"
+        "source": "31e9a9233a243fa598363a55fbce63e5801a98e8b6f5ea94886f73d31081edb6",
+        "image": "c67cff875cb72135caeca32dbe209efdd46c6f8463d9c821e797c89fd1357c8b"
       },
       "pepper": {
-        "source": "bc47370af3b45893133807610e19c3561642e7af9ed1ea9af90dea39a4feec60",
-        "image": "30e48162393ebc5d58dcc49e5068f02132a9001c4a81024e80b07b912259d4ba"
+        "source": "75a459212f998078b4668a6cc0279cabb4f46841cc6cf649f5a8c3848789eb55",
+        "image": "c151dbf3a3336917dfe47a07395ff650481422a7980690d0faf8c7d81417bc1e"
       },
       "msg": {
-        "source": "a49ed697222fa00a8761ae54aad40f4c3dd404388e96680400d257fc574c0261",
-        "image": "8ad58a486d49a300626364edaebb60a8ca761c0c4436e7a12d0d4d3df17745f4"
+        "source": "53541855f5a01aece8d13ca15ff0ba56c44160fbca011e4a8fbbf7963392f741",
+        "image": "76d32e6945c44e8b2bdf97dd917f957705df1993328aa7c103e4b30bdcd1c777"
       },
       "chili": {
-        "source": "4097b9d8cf064e817438f07688fab79276457a7bc6b2b1a7ac8a8b2bb268092d",
-        "image": "9828ec25992306b4f86411fe7b21362239fe22ff873bce6381c8ce73764750a8"
+        "source": "e6a74ad74dd0da39b51f91cf2bea2ef5dd9ef1e8bd2f6530bb17d618506d946b",
+        "image": "9c067622218a4586160643c4babdf1d6b677f3a9198bd5d9189630b72d71c5ff"
       },
       "water": {
-        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
-        "image": "581fe6aa5eac39467eba2637b3905c7f36926cf25972c5851bea0a6baa42a366"
+        "source": "8247f575e07294bf66c5f7e0aead8523b80ed83664034ca05231bf4a4f14e704",
+        "image": "3f9a3ec2cb1b5f8742152870e0ba7714206a0b73d446c112383150b6e4b0bd27"
       }
     }
   },
@@ -111,69 +111,69 @@
     "version": "wikibooks.27877.1",
     "recipe": "6fdd36ddf18bff48dc1247182156887c87cfbaec48752368ba930dacc0bc0c55",
     "dish": {
-      "source": "b224920ce9b362b52c354b6314f444e58a256b10cab11c68393fe4f6c73a6913",
-      "image": "c865dc8766fcd085a90b00046268a1e9047d53bc780aa20da8c0a05a874ea054"
+      "source": "6346cf193e25862263931d9649a07627c7626260d1b4cc07ea72699e8a5e9084",
+      "image": "6d5655acc7032260b129d8e323b9f647e0e681b31c2e8279bfd7a5720c2303be"
     },
     "ingredients": {
       "oil": {
-        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
-        "image": "37e7c5b7ac0ee75df56c4dbe92eae4f1d88e6883d808607f780f77fef5213d15"
+        "source": "f2842fc5214f1843b4d28cdb10d0a33108afaa7b9f91599ae20331fc55556017",
+        "image": "d912ece77f3fe82a2837c24b15ae10f0025b5e84238cda16c2f644491ad70dc5"
       },
       "garlic": {
-        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
-        "image": "e1e678772db16808a5643d1059206b17c98f695efd432cf6e23ef6277d1ab120"
+        "source": "1ccfc02779e97d6704f7e28a8d80e57cf154f3328268704541027db24b8aecf3",
+        "image": "aa8c1170ca262804e8230af1661e2287c9afe851a1c2aa6793726304e3c518cd"
       },
       "onion": {
-        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
-        "image": "2724114d60efb17ccba3ba0f0261cbbda259312ad5625f18343e9d0046f1773f"
+        "source": "5aa3e214d66fbad845dc0bc997720b8de92b49e10b34b7be38540605b495562f",
+        "image": "20a65f2931a22bf32a38aa63b0f37f6c4800432e3cb99a107185689e7e9ed6ef"
       },
       "poached_chicken": {
-        "source": "6a0e86d6d75744e2134533aed3a93a5ba8936b0690bb7693a02c34266c72ebc9",
-        "image": "4467f217000a5d0d5fd7583d0620606e3c580786bb7fcf2528cffa362b5163f1"
+        "source": "32861345a1f8589eedb97c2b200552b7144fcfdeddd0c3d973f1f9b271aebf7a",
+        "image": "2603ee49dc5e9baa1a13b45ea4367d65f38c95c17a580be6c230c83d71c305f9"
       },
       "shrimp": {
-        "source": "7941e01b1de5845f5d09936a82acf963911bae6566c4c55945a2f33edbe11ef2",
-        "image": "f4f28a9dc0de7eada1b464cd2e8f803e62d03841c31161b489c769d0d6898b48"
+        "source": "53a228ccb6d3f392b446a3da0cb6c2aa75d4388ae25e64e1c3d9e8bf28c7cc36",
+        "image": "375c8ad106057ebdaa64b0cada1e75760fa73a4a166fcc50b4033a6795662048"
       },
       "soy": {
-        "source": "6f8d1c0874aa5a8702c37247308cf46c75ab4c63132e40241b8b33a1549f15eb",
-        "image": "5b3897ce3903a63f46f4b3423c2f6e0d685d637acc54fcd913f89d164c92dbc8"
+        "source": "48d6c93630db71b4b532070271eca19d727c6b045e2fad2476d485fe5891d9e2",
+        "image": "a7385308b20e1253e2d1e6a15c0196d83e869a856f29440bae32a18f5ce86dc6"
       },
       "pepper": {
-        "source": "bc47370af3b45893133807610e19c3561642e7af9ed1ea9af90dea39a4feec60",
-        "image": "30e48162393ebc5d58dcc49e5068f02132a9001c4a81024e80b07b912259d4ba"
+        "source": "75a459212f998078b4668a6cc0279cabb4f46841cc6cf649f5a8c3848789eb55",
+        "image": "c151dbf3a3336917dfe47a07395ff650481422a7980690d0faf8c7d81417bc1e"
       },
       "carrot": {
-        "source": "cbf9d958fb4cc14c5dc35830b935549a2056e59d63b3846ecbebdb610ef12692",
-        "image": "252cc6dd83b1b98a5565e4f22738e6360b24849c1677cc396f50bce373884965"
+        "source": "0b3ff80ba8a7a9fde3b7e221330e47d5fced0f8dd282b1f51889b2bf861b9b73",
+        "image": "2fa49ab66613d55275f588fe6b8c2bcfc60c64ea2651e76646e348e75330deb0"
       },
       "cabbage": {
-        "source": "003d084e2907cff202d6f89b344e5d38aee249db101dfe380dbeaa2444b352d7",
-        "image": "b6bcfbf834781548ba6f8de0fcc2bfb3f48abdd69d2c6b88676b59952c7f1386"
+        "source": "829b31c90b75304641daf964cc6366f0ca5b63c11878a9f7d3eba51e2f1fda0e",
+        "image": "247bb17e150c4e43a3a9a674c41f1efee358ebb3bb491b1be05df4e97c710539"
       },
       "beans": {
-        "source": "00d73907426cadcc2a7f5d8f4fabbeea27d0622f1242470733eaf2d6bf59d78c",
-        "image": "03b709fdbbd72f64c2bd6e1ebc8b7db1a884566eec3272757254a95c36ef011f"
+        "source": "51f1487eb9303ab22f50921f7ef325b3e7be554b795a0eb5ace3bfff035a9b7c",
+        "image": "e729bde411077f6875e3a835403d9b7044ef09b7553a04d768ca4aa26c8da592"
       },
       "stock": {
-        "source": "5c1b8e83adb90bd8fb5896d5c55910597f7407a07a01de7b792a2d1ef5d6ad84",
-        "image": "75121d49380392c4145a841001289ccad7bf5ec6aea8d33077ae8f00033f3c6e"
+        "source": "8bd429d2ae0f392db7725616310baa3f863c41816b9d68ac2dd3fab1c2f4ab89",
+        "image": "2e93e0eddc447a84f3d09c678698b8c73a268ec654f7f0bf227005a4f905b003"
       },
       "bihon": {
-        "source": "77833df02b9b2e4db3567fda29000d000e0005e7ce9e95d75a2a81fc830c0b03",
-        "image": "a6317306067d567ea92ca4329f5c42b7b1e8f8f25b59a04083c8b5d22a3e115b"
+        "source": "2247b268489dd08910038f048cb92b77e22f16bf122daa41e194436d05297151",
+        "image": "d45c2c66757306681e358026d2d30f88402fb9aa4d8a17740c8ee2ce99aeda49"
       },
       "water": {
-        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
-        "image": "581fe6aa5eac39467eba2637b3905c7f36926cf25972c5851bea0a6baa42a366"
+        "source": "8247f575e07294bf66c5f7e0aead8523b80ed83664034ca05231bf4a4f14e704",
+        "image": "3f9a3ec2cb1b5f8742152870e0ba7714206a0b73d446c112383150b6e4b0bd27"
       },
       "fish_sauce": {
-        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
-        "image": "e34d46b0e96fc42b26e9649a9ffe3bde277d99b156ef572fbe67eee2cdbce3ed"
+        "source": "324f64e148f60602da52bb0d431737a0ca0ecd341e6d06a8913c484cdbafd24d",
+        "image": "2af8f950625d6c237c852c23a1b95515397c8436433811647a7964fe3fae8ae7"
       },
       "calamansi": {
-        "source": "c98d7b82cd55044ebe03accd14f72190ff77d74239c8741a2cd40a8662e826c6",
-        "image": "7e398a8d0e905c21a864dc9cd9fd633b48ba1a38fb810433c7f54ab0fc45dd07"
+        "source": "8dd11d93f252c26f80966940b390dd230db69747c08eae7048733d6697a6dfe8",
+        "image": "3bd7d9ea69f4016ee5d5d1f3cbe7375a5ed2a7083755b7ecb7c6664223fa544e"
       }
     }
   },
@@ -181,45 +181,45 @@
     "version": "wikibooks.28055.1",
     "recipe": "a0bccd9ac5533d22cd47cda291154a85f5f1676a9329dfdb65bf43a92c587aae",
     "dish": {
-      "source": "ed6fdd4d54646007203ba22c320da71080cc73bfdcaad6b31f101106e9bafff7",
-      "image": "d30769a0ce28efbbf5c920f6b347dfab2d1b1223c84e11b6ed95a0c0f9649360"
+      "source": "07098541474e1c297c34346263e0e569bfde9fc6fdad55f276ea4f18906cdeb7",
+      "image": "8e035e91ef9c68d968d53f218eef00d8146ba846ba4046ae6a84a1066380168d"
     },
     "ingredients": {
       "chicken": {
-        "source": "ca73282ace736199601c41c3871ebd2fd38c350f39042840ee56df70abd6cb3e",
-        "image": "aa5ccf13b11ab65308f333f93e550be5604f87f4404ad7d8bbee6d94dfec1254"
+        "source": "4e124f5de7a0426d6785f92ff6446d9c9e52e8b82562ded539795368d65bca0a",
+        "image": "37cda8769664a7da4bf2862b61c3e04870ec590c18a2a01716eda1ccfe071be4"
       },
       "oil": {
-        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
-        "image": "37e7c5b7ac0ee75df56c4dbe92eae4f1d88e6883d808607f780f77fef5213d15"
+        "source": "f2842fc5214f1843b4d28cdb10d0a33108afaa7b9f91599ae20331fc55556017",
+        "image": "d912ece77f3fe82a2837c24b15ae10f0025b5e84238cda16c2f644491ad70dc5"
       },
       "garlic": {
-        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
-        "image": "e1e678772db16808a5643d1059206b17c98f695efd432cf6e23ef6277d1ab120"
+        "source": "1ccfc02779e97d6704f7e28a8d80e57cf154f3328268704541027db24b8aecf3",
+        "image": "aa8c1170ca262804e8230af1661e2287c9afe851a1c2aa6793726304e3c518cd"
       },
       "ginger": {
-        "source": "bdb59aadee1b60934422ace537b46087a3cf538cb3681cbdf16bfb3df6dceeb0",
-        "image": "a63c4d68d050f4d014e55c7840387fa66d3166ea40faf5fed2710506a85afeeb"
+        "source": "fa95c19fe2d51494bb7c120855c54e67202397d3a825cb0b454a7f2dea55bb8b",
+        "image": "c93cc0d3f2882e04ccc85b8e0776387288ca30413e436b89d1e44aef3ab77479"
       },
       "onion": {
-        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
-        "image": "2724114d60efb17ccba3ba0f0261cbbda259312ad5625f18343e9d0046f1773f"
+        "source": "5aa3e214d66fbad845dc0bc997720b8de92b49e10b34b7be38540605b495562f",
+        "image": "20a65f2931a22bf32a38aa63b0f37f6c4800432e3cb99a107185689e7e9ed6ef"
       },
       "fish_sauce": {
-        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
-        "image": "e34d46b0e96fc42b26e9649a9ffe3bde277d99b156ef572fbe67eee2cdbce3ed"
+        "source": "324f64e148f60602da52bb0d431737a0ca0ecd341e6d06a8913c484cdbafd24d",
+        "image": "2af8f950625d6c237c852c23a1b95515397c8436433811647a7964fe3fae8ae7"
       },
       "rice_wash": {
-        "source": "5231d3a3cad4109ceb8a66f0d79efac354c306af654c72c8bc8010dde52eb647",
-        "image": "d26077b7980e696308beb6e402abd27ac5cb7ad382a92a9a73b6260bc4b95e4e"
+        "source": "02f64e6432d927d6e16e996bdc051b7df4ce62d849548e6b5bf00a6602549e35",
+        "image": "595cb55a1bec3e3daa3f6f12b5587232f685dfad93a748c81ae276fa9c2b51b9"
       },
       "papaya": {
-        "source": "2e1be7afc59e76544d4cfbbb8fac7bc3e6f108d395beae16832a45079cb6e223",
-        "image": "24cb577fe2956e1dabe012b40372276cfaacec765ca9d96d9b0ee9c222ac3c51"
+        "source": "09d3225c880b4476c7d6bf9322acdcec587895a2665f6470183bc8c72c42619a",
+        "image": "8d014b16a1a81708c934d02ec024045c73c2712438754279c56020e44ef673eb"
       },
       "chili_leaves": {
-        "source": "2e74d3e2cb77bb127a50354b246914128a84accf2466f48f91d25b7949f904de",
-        "image": "9dcdb10f7f425bdbc3c7ce008995b8aaa8c3368b8498d2fa15e5784c802b9d26"
+        "source": "e27abbc6596b41242a7c909c29d0c7ec3b1b89dcd4b0394e405e7f0551ecaeee",
+        "image": "59a65024a7165ff2080262891a776d934aa762ab3b0e21b0cfbe98bb6261269d"
       }
     }
   },
@@ -227,65 +227,65 @@
     "version": "wikibooks.4629624.1",
     "recipe": "6808779e7cabd10d6cf869a7a99de17852a9d94100b4b0c3feadd64190481112",
     "dish": {
-      "source": "c421f025d3a3d441dea328fd2f04170222567db0d1b86206ca667b71db556526",
-      "image": "0ef64e4ab0ee0b14199739002962a766c98b09dc9a934a2032162fcf7d299181"
+      "source": "e0776aae159d7be9159e5dc1719c6540b3be1d40c1be0581c97f49230ca57649",
+      "image": "334001ec6af1f3e93b609dd97dbd82dffce6134eeda1db5d98c14448157cb457"
     },
     "ingredients": {
       "oxtail": {
-        "source": "63dc16c235d102aa2ca552159ab59428e0360432bcfda60e988a9cea98d114a2",
-        "image": "dbc86905622ad8649a12bf154e89d39670747f8bf56320b5a7c8c58d374a1973"
+        "source": "6de2859a179a5856d2b8aef982c3bb2f206bca3bb387b9f94df81a6ebfd5c11c",
+        "image": "99d31ed48091b08027eda34d978ca4dce4d2075aff20fd7c05456d116ac26fd8"
       },
       "water": {
-        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
-        "image": "581fe6aa5eac39467eba2637b3905c7f36926cf25972c5851bea0a6baa42a366"
+        "source": "8247f575e07294bf66c5f7e0aead8523b80ed83664034ca05231bf4a4f14e704",
+        "image": "3f9a3ec2cb1b5f8742152870e0ba7714206a0b73d446c112383150b6e4b0bd27"
       },
       "annatto": {
-        "source": "097b32fb8747d2783c605ec1bfd994508ed8229e3d913a1405c8a7b518f1cd07",
-        "image": "bce83a67581e2f97dab67ef02b3955866f53cec20417d6a57ef09f59c237a6a1"
+        "source": "34b703cea8221561599874e6824d779af26b7fe02767508443e141f5e8d0bb3c",
+        "image": "5cd47d97fba315f36327fde78f0d8d94dc78b19d7482c49aa1c5efee584789d0"
       },
       "eggplant": {
-        "source": "6c760233d2a325daa2d810f3d24c7f883b56860494a4f0bc60c557b78781ad87",
-        "image": "379edb712eefe707e22a2e296497fd1ffbad4e1ecaf3b1739ff1f811ce40204b"
+        "source": "771037fbaa86261c00b5f0dbbabc78b594ac6793c566a68b67f5af480acfc9a1",
+        "image": "ef7efd454cb2fa3ec1802d8d12652e8544bea9bf5c87ecd843d0fbd0a2fa5602"
       },
       "beans": {
-        "source": "00d73907426cadcc2a7f5d8f4fabbeea27d0622f1242470733eaf2d6bf59d78c",
-        "image": "03b709fdbbd72f64c2bd6e1ebc8b7db1a884566eec3272757254a95c36ef011f"
+        "source": "51f1487eb9303ab22f50921f7ef325b3e7be554b795a0eb5ace3bfff035a9b7c",
+        "image": "e729bde411077f6875e3a835403d9b7044ef09b7553a04d768ca4aa26c8da592"
       },
       "blossom": {
-        "source": "ce4e500c1a5fef18d21cc658f0dc45700c2ffcd73e49c6362c6fb1d9a4e0535f",
-        "image": "78fc0054a411e3b0899bf38fc511979fcbe476d645e1815ee374fdbd91ff74f2"
+        "source": "0616e0dc906825294ddf7dac1fbf10e5487f23ec1c6aa220e3179e7dcfcb508a",
+        "image": "11385ad1da1d7953c1370fd588c9f64fc808ae8defd1a42c37199db71597e1c1"
       },
       "garlic": {
-        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
-        "image": "e1e678772db16808a5643d1059206b17c98f695efd432cf6e23ef6277d1ab120"
+        "source": "1ccfc02779e97d6704f7e28a8d80e57cf154f3328268704541027db24b8aecf3",
+        "image": "aa8c1170ca262804e8230af1661e2287c9afe851a1c2aa6793726304e3c518cd"
       },
       "onion": {
-        "source": "8f3c797c1a79556240be60cecdc7d20ee49c0ba862f615f986a7a2e6e047b5a5",
-        "image": "2724114d60efb17ccba3ba0f0261cbbda259312ad5625f18343e9d0046f1773f"
+        "source": "5aa3e214d66fbad845dc0bc997720b8de92b49e10b34b7be38540605b495562f",
+        "image": "20a65f2931a22bf32a38aa63b0f37f6c4800432e3cb99a107185689e7e9ed6ef"
       },
       "oil": {
-        "source": "878d8ea714516ed6ae364112b1fa625e7a99c118619ad6d150f65ff770a773f0",
-        "image": "37e7c5b7ac0ee75df56c4dbe92eae4f1d88e6883d808607f780f77fef5213d15"
+        "source": "f2842fc5214f1843b4d28cdb10d0a33108afaa7b9f91599ae20331fc55556017",
+        "image": "d912ece77f3fe82a2837c24b15ae10f0025b5e84238cda16c2f644491ad70dc5"
       },
       "peanuts": {
-        "source": "ecf6f777c67eb31028cd39fe5c397a7b7c3f4ef7efbb41731382767c654339e7",
-        "image": "54cc87e9bd9b2ff6aba955f790065771ebcfb28421af4ef21c88ceb07b02bf7c"
+        "source": "7360b05182dba8ef01fb1b4b37782b70564908193c1ad4298b44439af0c0da1f",
+        "image": "9fd273b7155819995c724306f1911715cdbab1ef2ed02541df90d2568ed1ace1"
       },
       "ground_rice": {
-        "source": "1aafff2b85c6d50df40e3ed12399e3fa159c34b067beda067b71584c92f331d0",
-        "image": "38082261e43dff886a81286418d38cb3e86c158839283c1b1457fc189bd51842"
+        "source": "36a84c2b3dfc353d902a4461297a4a3e1bdfa904ca9ea5ff1661b1a81f2709b0",
+        "image": "ef5aa2ffbd3a0af169be3899cd69c526409121c047ae4bb1eaf0480801a4e184"
       },
       "fish_sauce": {
-        "source": "8ec325599a97518ff829f5998352973eb5540afd2b6cc3ddf5ab3123770542ba",
-        "image": "e34d46b0e96fc42b26e9649a9ffe3bde277d99b156ef572fbe67eee2cdbce3ed"
+        "source": "324f64e148f60602da52bb0d431737a0ca0ecd341e6d06a8913c484cdbafd24d",
+        "image": "2af8f950625d6c237c852c23a1b95515397c8436433811647a7964fe3fae8ae7"
       },
       "rice": {
-        "source": "5f546cf4d23c1ab13775742dbf17f00af5aeddb1ef7c182295da380bd5af4e1c",
-        "image": "da0ac41640a5f7167886df11225492a37d8c747f49bff8edf152b429d8805071"
+        "source": "388673f7c7bb5b2a5eb6e7caa69c83704a4c4fe8caf33f15163a971ff14bf7f4",
+        "image": "d53f5801bd2eee51d67c5bd132f3c4df020acd6604197f1da09992da8eb19960"
       },
       "bagoong": {
-        "source": "a5dcf4ea34fe4c35effecbe21bc90df9daf9eafe7ec42141893faf0e5dba0252",
-        "image": "73735f72d0d8a3588c2b4a4e74b001fff85dd4b8e9420bf939abba2be06f4453"
+        "source": "500fe818ee508171c2c87d1367f951134332d480d975cdedf81a9a99360bfeae",
+        "image": "1b15d414c144e87e45eef48d12d20378ecfdf73af37cd4f54faee521e60b9ae1"
       }
     }
   },
@@ -293,49 +293,49 @@
     "version": "wikibooks.4630693.1",
     "recipe": "73007f9f8abfc94706e245860888f0a204bcbb2ee2521ab1ed07d18b79520d80",
     "dish": {
-      "source": "3ed1b6a7d06deb52eaf7a65c83a30b348b4cd8953299bcb8f0c4f04c80351026",
-      "image": "960af86a4c7e7a26e2de00dfd798ccd05875d708f4de705466fcde068eb29e80"
+      "source": "c22887cbd274adc1585019e5a23134f73c41564c0b42d279be9929f40a91f700",
+      "image": "c4515accde9f425a6b8631d8d34b7a8ce07cf47153bed4c17c9d3d0004c81b16"
     },
     "ingredients": {
       "ice": {
-        "source": "099271f193cb0c7ef737c4849ab85c434bd85b009aeb60d2193b7f8617073319",
-        "image": "ab11938c6f890f00282c68e067a33f3bced80743e95b5048e15c86cec27c8581"
+        "source": "241275fc4764bedb3d9b96fe3eb9a2a62814d333daf8e9a6f124a879790eb7c6",
+        "image": "e0e7f557c7c17f87cf9c7c91e76bfcad9d994a07fe57a0f97f18c445033fbbfd"
       },
       "chickpeas": {
-        "source": "cc3943580cd4b961e48becf9a79adb766a6ecbb58d619d31ca60f28610867f5d",
-        "image": "1f2ba3183a8252a0b2ddf1d2f996db509dcc4ddf7947a11cfd32db70d40a9222"
+        "source": "2d8ecc076a23ade1f26b4dfd028eec4943b9e622c2ab74e337ab1c8d7293be12",
+        "image": "2243c9161e1a7bd95d49e4d118709b948c65ccccd319bfd1a2fbe66965f3c796"
       },
       "mung": {
-        "source": "4c747343a7491f04a6c7fc2596578adbdd5571178b8d77b83fd08196ecff1e03",
-        "image": "f462a80ebc909b276be8550c42e23580ba3fadfb0ca94f799641e08b448211bb"
+        "source": "6756ce079be83971e14f2f5994506ecd09051b035484481e399d81b84947c3d9",
+        "image": "af7f42aafcbe92f941e83b424c18f68063644a362216e6d881b1deaeaa12bda2"
       },
       "nata": {
-        "source": "3567f24b6423f59e5bdec2bc70ef155f9a801a961c3034dca4e7645c09aa88ce",
-        "image": "0ddcd040a66dc56e40888db536410f9f93fa97b7202378ac395ef711ac63ef27"
+        "source": "2c41b6fd1f103d6b3f9594a3eb9d352555a5b42493e5bb83689f827da4294255",
+        "image": "2a19975a47c3adec564ec048cde6b6f97f84690a2e4ab6841e54bff5754cb3ed"
       },
       "kaong": {
-        "source": "3f38f46a69d54a3552c84d04de464b7fa822236cd8b50a2ebb734f37042d850f",
-        "image": "348b8639f70f394056a532c0f29e50fb06ea3bf7a4f7395bf83a7dbbf7490108"
+        "source": "e7c22c34aff228f77cb50148df63f3b9c73d3ef1b9147076e7caa7db091a6b65",
+        "image": "7ad7c4d2ec33d25e85951ac08d0fcab30db761833af6c47752d76e5be683a4de"
       },
       "ube_jam": {
-        "source": "89d2f77618c7429fccfeb4dbae702df6882c707eab1ceda4f4c8f07a6d4f1ee3",
-        "image": "e76e520be3b4197c632f4b3302cce0bd8cca63a7d62fabf90bc624f3abf325fd"
+        "source": "8b78aeab6062ec263cc3580068103659407ab33f14f11e079a70cc25b7d2285c",
+        "image": "4dba51aa7663da42216dc504db74cae911c26aa74797359e76c7b20aef8c1298"
       },
       "ube_ice": {
-        "source": "2f295dfc3656ea077e9805a48c33544f4382cbde2efb18e639866bceb67da2b7",
-        "image": "ea4c20da852607a670838f021215edb56d758cadc321a452cb655be9a6935caf"
+        "source": "a7d4bd7d5ca3e0077114e95d34d15a19335d11dac8ed2ff317897a83576e2876",
+        "image": "ebc95b3911ce0bc8b5c45803b0047e5e23eb7c56b39de918f32a62b741da6237"
       },
       "flan": {
-        "source": "3e668d4b8f987f0a1e09e695cf5fc5e771c43ccd9195256b94b50f09efe8e02f",
-        "image": "1c3adc8cf9d00d67643a66b1d6b8df8863f3b62e9b17b24b4f5c6ddc30b11c5c"
+        "source": "80cb83330628f8967637cb2e8a66c52f72d8ee25cab5ab2567fcde3251329d87",
+        "image": "9780cde21069b2717421fb7ea0e53dce2bb50fc98210c20ba8d1babf0878ceac"
       },
       "milk": {
-        "source": "b9a1e182f3e22c9af906e1041ea0e984e6f4d6e838a492a068667a8ff4b0bd36",
-        "image": "06792e1d7fbf67322c72ef8baa115802016def959a790d5a7a8d11bd99d8d0c6"
+        "source": "76ca4600db741f552a74a1808b9af2bc4d0d353691fe517342e075ea9ce6cd08",
+        "image": "151635b64dccd4752e648286d05a0824da935e91fb2755fa46a059c1247bf544"
       },
       "pinipig": {
-        "source": "eb94f33370a2889183bf1f1647c0bb05174e7e72254727170ebb8e492230a387",
-        "image": "5c7d8aeca03b9b073c6a78e5b2fd914d4d4e7e83a969f3a77c6737969d11db5c"
+        "source": "f9209c03e379f338bebbc9d03752862982ac7beb691630b1aa142c380381ad19",
+        "image": "962e52f5476828dbe0c29163f1e74d35775b2716cc6e3c707601f0573d6f78d9"
       }
     }
   },
@@ -343,33 +343,33 @@
     "version": "wikibooks.384730.1",
     "recipe": "b9f0ea8358dcaedb9edbb6ff8b408c348e6a996b8dd3743be19cb6660911f8ad",
     "dish": {
-      "source": "c3ffe744e4f32d78fbe5f70ec0046123c1983c6376b2e5e00ce30133f9e745ab",
-      "image": "5254b7c083e4d805fdc4d1c94a4e54e80c1e555822461d248e283862f5c395cb"
+      "source": "2e7eb7c9d8b850d39f1bf7826786598bb73e94b979cad60d51c5e8236c9d16b7",
+      "image": "7c4a3056c00204099d3274b3300492303e5f33a19a52509aa69ce3d4ed5831b1"
     },
     "ingredients": {
       "spaghetti": {
-        "source": "757a7c719e6b23a2bf09d17bba7a3557511d3c109701f9a7ff8c971c0fd83dcb",
-        "image": "12206bc905e748fd750d5e84b200222d357c85ee9573d1f167b2d16349553dea"
+        "source": "a576e47bce316caec9603be1fe0c789239ce42c85a8d0b3114ea4551f277a285",
+        "image": "12833effc76704dd16e1eb47743bcbb6ef40cc24b6cfa83b8bd9ae632d09eb98"
       },
       "water": {
-        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
-        "image": "581fe6aa5eac39467eba2637b3905c7f36926cf25972c5851bea0a6baa42a366"
+        "source": "8247f575e07294bf66c5f7e0aead8523b80ed83664034ca05231bf4a4f14e704",
+        "image": "3f9a3ec2cb1b5f8742152870e0ba7714206a0b73d446c112383150b6e4b0bd27"
       },
       "garlic": {
-        "source": "79255ff8e95f5509211e92dc770b3d20f32d71e7a7d54fd047d04ea38f71c2d5",
-        "image": "e1e678772db16808a5643d1059206b17c98f695efd432cf6e23ef6277d1ab120"
+        "source": "1ccfc02779e97d6704f7e28a8d80e57cf154f3328268704541027db24b8aecf3",
+        "image": "aa8c1170ca262804e8230af1661e2287c9afe851a1c2aa6793726304e3c518cd"
       },
       "peperoncino": {
-        "source": "169786947646eda7c1c2379ecc3eed4ed79cd28011f59e65d12c5daaf8a7218d",
-        "image": "f2f25b7179df72c4ab1069ffca91ababcc12341428308c390204fd67911a58c1"
+        "source": "0a1f59fecd458a4017de836ae35c47a4569394c89f0da3e51bc9532583fe657e",
+        "image": "b10cb0559acc5bf9e6eec1881305a156e0c28d1b68777247df19c3088813d877"
       },
       "salt": {
-        "source": "91125e87e1b185fdce9ae320f877c5f92dbd8b53a2d73705ccc1de4a6a91aaae",
-        "image": "0a9fdd288a0a1ee79f66e9eceb512223f056babba4522f4163bb73fe0902a0e6"
+        "source": "31e9a9233a243fa598363a55fbce63e5801a98e8b6f5ea94886f73d31081edb6",
+        "image": "c67cff875cb72135caeca32dbe209efdd46c6f8463d9c821e797c89fd1357c8b"
       },
       "olive_oil": {
-        "source": "50df9421c4f6d054621e42edd76845dc651c9665efc2d98f7a16ddb76c3ccb3f",
-        "image": "19613f3019c6901a307beb849f7f8d1639bbba27c701722918440f9649bb162c"
+        "source": "5dfbab4ba8f995d59e54b8845250fff6913732bf14decd0b2784e94f5d4198a7",
+        "image": "99f0c92aced2164875a39436a8b2c7a1a2a3f1e097a357699ddd20101a7da359"
       }
     }
   },
@@ -377,25 +377,25 @@
     "version": "gutenberg.41899.1",
     "recipe": "cbd51c4c7644a9468ecbf14beb496865a76cf3a40d863a97f166a1acd497135c",
     "dish": {
-      "source": "b2e88cb692c3d6538b807ebb71c19f92ea12851215e992430bad4af507b94f95",
-      "image": "a56556c8002b772c7379e3f4f402cc9905c66f228009e124edd88d342dd42a49"
+      "source": "3e8cbda74feaea0ddd41802ac039dc932255df794710201c8ffe01316b1da508",
+      "image": "98011ac11b795b0c096fccc994e4cff6b4f55153b52e92ad7a35079299454111"
     },
     "ingredients": {
       "pear": {
-        "source": "818ed6ceb3c6cdba3cc2203608540e302db5aff5160527170ae563e759bceb36",
-        "image": "e7c2074f11c18d2c7d235afe11e4f695965c4530776d3b3a43c9c9e6b003229e"
+        "source": "cdbd8e1e707570e09b02ee4c6f8e0089c45a2df2d2fdae56d82513e7eb34e86c",
+        "image": "e6b549da8c998cd5fb0115ae132a6f5d0d8cedb3ec37de7d88f3dbdff519b2f6"
       },
       "powdered_sugar": {
-        "source": "12159bf81dffa0a150b75e48001db7de00824f8dbf7798187a5588d4fc28ab7c",
-        "image": "ed2b2b7df37383c6b5e2c25694a754b4fcd9a9819f5e550c47f005d0e8e3d1f5"
+        "source": "d2e1d08a0743a135ac57960f5922ef9176b9f6f047cfdbef37be705f8a6b18bb",
+        "image": "3216c537b3432a611011832d04ef5d0dc19ec72fdaffccb2092e2da51e1e0938"
       },
       "lemon": {
-        "source": "1e6ba111587e4f1845c9afcfe5f88372845dd1c06434518b6206786ca6e25141",
-        "image": "09047dbc02914aaed5bd9bb6b3a14cfc1229c8883f90f3a286805b825adc0224"
+        "source": "a588fb3815c99910ea31b46e980a4a97adfbc2f174869e0471d8c8f3d578f511",
+        "image": "f1df89af282eb59974c405bf856a67b7231631e446905ac51cd05805bea360a4"
       },
       "water": {
-        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
-        "image": "581fe6aa5eac39467eba2637b3905c7f36926cf25972c5851bea0a6baa42a366"
+        "source": "8247f575e07294bf66c5f7e0aead8523b80ed83664034ca05231bf4a4f14e704",
+        "image": "3f9a3ec2cb1b5f8742152870e0ba7714206a0b73d446c112383150b6e4b0bd27"
       }
     }
   },
@@ -403,21 +403,21 @@
     "version": "gutenberg.59047.1",
     "recipe": "381d9a2f7fa614980334771236df7957de84bd3d9c2f5da26470ef98aca84b09",
     "dish": {
-      "source": "0f420749cf956e697db9f8377937690163fcef4a76868d4619911d6e60544b49",
-      "image": "cd2a147c779271c0fe93a59c59e9637668b4310a0db619b51e484544d013d192"
+      "source": "190536c073225fafd80cb4a7e378db74811e2d0ccccbd833c40a4af00b13a9e4",
+      "image": "9228a77f53ee356abbd082c5f07b39b94327085018bf4bf765990658db9971d1"
     },
     "ingredients": {
       "sugar": {
-        "source": "70075af0d6632259cbf604edeff7aa1949c91b093236bcced9606442cb6087e5",
-        "image": "74c95fd01c9cb92d550d31c1330dc1d50e9b74859ed788178664e61366b6c105"
+        "source": "dc905e43850b8b4dcb3da5f14f7142ca2e0b1e1dc0664abdf2c13d8a676a5fc6",
+        "image": "816a54ccc4ef1a9d0b183fd0adbd788097308e171a9bd65a3676427baab3b009"
       },
       "water": {
-        "source": "e8ae6784fa7a45b44f7148dba4dfe87330588064b32345be54867757bf85ca7d",
-        "image": "581fe6aa5eac39467eba2637b3905c7f36926cf25972c5851bea0a6baa42a366"
+        "source": "8247f575e07294bf66c5f7e0aead8523b80ed83664034ca05231bf4a4f14e704",
+        "image": "3f9a3ec2cb1b5f8742152870e0ba7714206a0b73d446c112383150b6e4b0bd27"
       },
       "lemon": {
-        "source": "1e6ba111587e4f1845c9afcfe5f88372845dd1c06434518b6206786ca6e25141",
-        "image": "09047dbc02914aaed5bd9bb6b3a14cfc1229c8883f90f3a286805b825adc0224"
+        "source": "a588fb3815c99910ea31b46e980a4a97adfbc2f174869e0471d8c8f3d578f511",
+        "image": "f1df89af282eb59974c405bf856a67b7231631e446905ac51cd05805bea360a4"
       }
     }
   }

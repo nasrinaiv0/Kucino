@@ -120,3 +120,14 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - The owner asked for five original, realistic pictures per recipe, made by Codex only. Added [the brief](recipe-pictures.md) with 45 shots drawn from the nine published recipes, and a row in AGENTS.md.
 - Prepared the app: a new "AI image" credit in the photo list, the enlarged view and the strip's caption, and `tools/pictures.ts`, which checks a batch, puts shots 1 to 5 first and records each prompt in `content/photos/made.json`.
 - No pictures were generated. Next: Codex follows the brief on its own branch.
+
+## 23 December, C++ food forge and new ingredient sculpts (Claude)
+
+- Owner request: use C++ to make the dishes and ingredients look real. The owner also rejected the green papaya and tomato renders for looking like plastic.
+- New [food forge](../../tools/forge/README.md), a C++ program that runs on the build machine. It rounds and refines the models, heaps real grains of rice, and traces how light moves around and through each food. Phones receive finished models. It adds no dependency and opens no files or connections.
+- Sculpted again from real anatomy: tomato, green papaya, garlic, prawns, poached chicken, green beans, sugar palm fruit, nata de coco and milk. The others keep their shapes and gain finer detail and traced light.
+- Shadows under food are now traced with each model instead of one grey oval, and they stay in place while food turns. The shadow table drawn only at rest is gone (`viewer/table.ts`), which removes the steps it left.
+- Glass, stock and syrup are clearer. Bowls of liquid catch one soft gleam. The owner asked for a reflection of light and not of a window.
+- Ingredient pictures are now made by `tools/previews.ts` like the dish pictures, so they match the live view. Before, Blender made them.
+- All 9 dish models and all 56 ingredient models changed, with their pictures: 184 pins. This needs Codex or owner confirmation; recipe text, names, node names and quantities did not change.
+- The lite tier keeps at most 42,000 triangles per dish, so older phones do not pay for the detail.

@@ -6,19 +6,20 @@ Codex (GPT-6) authored the geometry, textures and exporter for this isolated dem
 
 ## Rebuild and check
 
-Run from the repository root. The tested Linux authoring environment used Python 3.12.14, NumPy 2.3.5 and Pillow 13.0.0. The app reads the exported assets directly. The source checks use only the Python standard library.
+These scripts sculpt the shapes and textures. The shipped files in `content/raw` then pass through the [food forge](../forge/README.md), which refines them and traces their light, so use this to rebuild what the app ships:
 
 ```sh
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B tools/raw/build.py
+node tools/forge.ts raw
 python3 -B tests/asset-raw/test_raw.py
 ```
 
-The first command replaces the matching GLBs. To work in a separate directory, pass an output path and optional ingredient IDs.
+Run from the repository root. The tested Linux authoring environment used Python 3.12.14, NumPy 2.3.5 and Pillow 13.0.0. The app reads the exported assets directly. The source checks use only the Python standard library.
+
+To look at the sculptures alone, build them in a separate directory with an output path and optional ingredient IDs. Without `--out`, the script overwrites the shipped files with unfinished ones.
 
 ```sh
 python3 -B tools/raw/build.py --out /tmp/kucino-fruit lemon pear sugar powdered_sugar
 python3 -B tools/raw/build.py --out /tmp/kucino-ingredients
-diff -qr content/raw /tmp/kucino-ingredients
 ```
 
 The default seed is 27. Each ingredient gets its own random sequence derived from its ID, so selecting a subset does not change its output. Use `--seed` with a nonnegative integer to explore variants in a separate directory. Review and retest any variant. The verified files use the default seed. Floating-point implementations and JPEG encoders can vary across environments.
@@ -37,6 +38,7 @@ LITE=1 YAW=135 ANGLE=28 RAW_SIZE=240 OUTPUT=/tmp/kucino-lite node tools/previews
 - [texture.py](texture.py) builds tileable pigment, tangent-space normal and roughness maps. Surface colour also carries a local visibility estimate sampled from the mesh in 48 directions. Lighting and shadows on the surrounding scene come from the viewer. Each GLB embeds its images and geometry in one buffer.
 - [kitchen.py](kitchen.py) supplies the curved ceramic walls, foot rings, pouring lips, menisci and bubbles. Water, vinegar and selected oils or sauces use alpha blending to show the glaze below. This approximates translucency. It does not simulate refraction or moving liquid.
 - [adobo.py](adobo.py) models a drumstick, folded wing, garlic with crushed edges, veined bay leaves, cracked peppercorns and individual steamed rice grains. [leaf.py](leaf.py) also supplies curved leaf blades for fresh greens.
+- [anatomy.py](anatomy.py) shapes cut fruit from its real parts: seed chambers, gel, core and a domed cut face for the tomato, and a seed-lined hollow for the papaya.
 - [produce.py](produce.py), [roots.py](roots.py) and [greens.py](greens.py) cover vegetables and fruit, including cut interiors, seeds, growth rings, branching roots, overlapping cabbage leaves and banana bracts.
 - [proteins.py](proteins.py) covers layered pork belly, oxtail cross sections, segmented peeled shrimp, torn poached chicken and soaked bihon strands. [aglio.py](aglio.py) adds straight durum spaghetti and fresh red peperoncino. Olive oil has its own colour and pourer in [kitchen.py](kitchen.py).
 - [seasonings.py](seasonings.py) scatters irregular grains over measured mound heights. It covers salt, MSG, annatto, peanuts, toasted rice, pinipig, shaved ice and three pastes. [halo.py](halo.py) adds sweet beans, fruit and gel in syrup, caramel custard and two textured ube ice cream scoops.
@@ -44,15 +46,15 @@ LITE=1 YAW=135 ANGLE=28 RAW_SIZE=240 OUTPUT=/tmp/kucino-lite node tools/previews
 
 ## Verification and limits
 
-All 56 ingredient IDs across the nine source recipes have matching files. Two independent local rebuilds using the versions above matched the source GLBs byte for byte. The median source model uses 6,867 triangles. The largest model, steamed rice, has 19,236 triangles and 1,159,536 bytes. Materials sharing a finish are batched into one primitive. Each file requires one to four primitives. The exporter caps an ingredient at 25,000 triangles, eight primitives, 3,000,000 bytes and 1,024 pixels per image axis.
+All 56 ingredient IDs across the nine source recipes have matching files. The median source model uses 11,064 triangles. The largest, `rice`, has 19,236. Materials sharing a finish are batched into one primitive. Each file requires one to five primitives. The exporter caps an ingredient at 25,000 triangles, eight primitives, 3,000,000 bytes and 1,024 pixels per image axis.
 
 The local validation and packing run produced the following totals. Each recipe loads a subset.
 
 | Variant | Files | Total bytes | Total triangles | Largest file in bytes |
 | --- | ---: | ---: | ---: | ---: |
-| Source | 56 | 26,735,200 | 449,454 | 1,159,536 |
-| Packed full | 56 | 12,714,628 | 449,454 | 780,644 |
-| Packed lite | 56 | 8,994,112 | 193,774 | 443,708 |
+| Source | 56 | 33,473,160 | 621,356 | 1,339,504 |
+| Packed full | 56 | 14,751,068 | 621,356 | 856,732 |
+| Packed lite | 56 | 10,281,264 | 267,566 | 446,084 |
 
 [The five source checks](../../tests/asset-raw/test_raw.py) cover the ingredient registry, the adobo assets, the remaining recipes, bowl clearance and distinct sugar finishes. They check the GLB structure, bounds, normals, tangent frames, indexed geometry, positive volume per material, opposite edges across seams and embedded textures. The bowl test compares the vertices of the contents with the exterior profile. It caught and helped fix pieces piercing the ceramic. It cannot detect every possible overlap between individual pieces of food.
 

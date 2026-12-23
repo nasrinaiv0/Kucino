@@ -1,4 +1,4 @@
-import { Box3, type Mesh, Quaternion, Vector3 } from 'three'
+import { type Mesh, Vector3 } from 'three'
 
 // How pieces sit in a served dish, in metres. The published models rest most of the
 // food on top of its liquid; real food sinks until only its upper part shows.
@@ -45,16 +45,6 @@ const RULES: readonly Rule[] = [
 ]
 const nameOf = (mesh: Mesh) => (Array.isArray(mesh.material) ? '' : mesh.material.name)
 
-/** Fills the gaps in a mound by laying a turned copy of its grains among them. */
-function thicken(grains: Mesh, bed: Mesh) {
-  const middle = new Box3().setFromObject(bed).getCenter(new Vector3())
-  const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), 2.45)
-  const copy = grains.clone()
-  copy.quaternion.premultiply(turn)
-  copy.position.sub(middle).applyQuaternion(turn).add(middle)
-  copy.position.y -= 0.0004
-  grains.parent?.add(copy)
-}
 export function arrange(meshes: Mesh[]) {
   const rule = RULES.find(({ liquid }) => meshes.some((mesh) => liquid.test(nameOf(mesh))))
   for (const mesh of meshes) {
@@ -67,7 +57,4 @@ export function arrange(meshes: Mesh[]) {
       mesh.position.y += PLATE * (1 - move.deepen)
     }
   }
-  const grains = meshes.find((mesh) => /^steamed rice/i.test(nameOf(mesh)))
-  const bed = meshes.find((mesh) => /^milled grains/i.test(nameOf(mesh)))
-  if (grains && bed) thicken(grains, bed)
 }

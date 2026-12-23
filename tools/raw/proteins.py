@@ -13,7 +13,7 @@ from studio import (
     tube,
     vec,
 )
-from texture import Field, maps, rind
+from texture import Field, fibre, maps, rind
 
 
 def block(radii, color, phase, power=8, warp=0.028, sides=24):
@@ -214,101 +214,122 @@ def oxtail(model):
 
 def shrimp(model):
     f = Field(320, 384, seed=55)
-    cloud = f.fbm(7)
+    cloud, fine = f.fbm(7), f.noise(119, 17)
     u, v = TAU * f.x, f.y
-    segment = 6.31 * v**1.07 + 0.117 * np.cos(u) + 0.027 * cloud
-    bands = np.exp(-((np.sin(np.pi * segment) / 0.364) ** 2))
-    vein = np.exp(-(((np.cos(u) - 1) / 0.057) ** 2)) * np.exp(-(((v - 0.51) / 0.362) ** 4))
-    pigment = mix("817f7a", "f9e8d5", 0.539 + 0.178 * cloud + 0.09 * np.sin(3 * u + v))
-    pigment = mix(pigment, "b47b60", 0.589 * bands + 0.213 * v**3)
-    pigment = mix(pigment, "5c534f", 0.74 * vein)
-    fine = f.noise(119, 17, x=f.x + 0.006 * cloud)
-    pigment = shade(pigment, 1 + 0.035 * fine)
-    flesh = maps(
-        "peeled_prawn",
-        pigment,
-        0.26 * cloud + 0.078 * fine + 0.05 * f.grit() - 0.92 * bands,
-        0.251 + 0.061 * cloud,
-    )
+    # Six segments, each tucked under the one before, so every step has a crisp back edge.
+    segment = 6.4 * v**1.04 + 0.1 * np.cos(u)
+    step = segment % 1
+    band = np.exp(-(((step - 0.9) / 0.12) ** 2)) + 0.5 * np.exp(-((step / 0.1) ** 2))
+    outer = 0.5 + 0.5 * np.cos(u)
+    vein = np.exp(-(((np.cos(u) - 1) / 0.02) ** 2)) * np.exp(-(((v - 0.42) / 0.36) ** 4))
+    pigment = mix("b9b3a8", "efe4d6", 0.55 + 0.17 * cloud + 0.05 * fine)
+    pigment = mix(pigment, "c98d74", 0.62 * band * (0.35 + 0.65 * outer))
+    pigment = mix(pigment, "f3d9cb", 0.45 * (1 - outer))
+    pigment = mix(pigment, "4f463f", 0.55 * vein)
+    flesh = maps("peeled_prawn", pigment, 0.3 * cloud + 0.1 * fine + 0.05 * f.grit() - 0.7 * band, 0.2)
+    shell = fibre("tail_fan", 0.24, 1.2)
     for i, (x, z, r, yaw, roll) in enumerate(
         [
-            (-0.53, 0.145, 0.31, -1.616, 0.23),
-            (0.273, 0.308, 0.326, 0.578, -0.123),
-            (-0.058, -0.435, 0.33, 1.81, 0.19),
-            (0.661, -0.287, 0.258, -0.729, 0.12),
+            (-0.5, 0.1, 0.33, -1.5, 0.1),
+            (0.3, 0.33, 0.34, 0.5, -0.08),
+            (-0.02, -0.42, 0.33, 1.9, 0.12),
+            (0.7, -0.26, 0.3, -0.7, 0.06),
         ]
     ):
-        u, v = rings(42, 22)
-        angle = (v - 0.5) * (4.676 + 0.257 * i)
-        ring = r * (1 + 0.094 * np.sin(v * 7 + 1.1 * i) - 0.188 * v**4)
-        section = (0.164 - 0.093 * v - 0.021 * v * v) * np.maximum(0, np.sin(np.pi * v)) ** 0.18
-        segment = 6.31 * v**1.07 + 0.117 * np.cos(u)
-        crease = np.exp(-((np.sin(np.pi * segment) / 0.438) ** 2))
-        section *= 1 - 0.176 * crease + 0.056 * np.cos(u * 3)
-        radius = ring + section * np.cos(u)
-        p = vec(
+        u, v = rings(44, 24)
+        angle = (v - 0.5) * (4.1 + 0.2 * i)
+        ring = r * (1 + 0.05 * np.sin(v * 5 + i) - 0.1 * v**3)
+        ends = np.maximum(0, np.sin(np.pi * np.clip(v * 0.985 + 0.012, 0, 1))) ** 0.24
+        thick = (0.192 - 0.04 * v - 0.085 * v**2.2) * ends
+        step = (6.4 * v**1.04 + 0.1 * np.cos(u)) % 1
+        thick *= 0.955 + 0.07 * step**1.6
+        # The belly is flatter than the back.
+        side = np.where(np.cos(u) < 0, 0.84, 1.0)
+        radius = ring + thick * side * np.cos(u)
+        points = vec(
             radius * np.cos(angle),
-            section * np.sin(u) + 0.038 * np.cos(angle * 2) + 0.013 * np.sin(v * 21),
+            thick * 1.04 * np.sin(u) + 0.02 * np.cos(angle * 2),
             radius * np.sin(angle),
         )
-        tone = mix("fff7f2", "e6cfb6", 0.22 + 0.14 * np.sin(u * 5 + v * 3))
-        piece = grid(p, tone, (u / TAU, v))
-        model.add(flesh, piece.transform((x, 0, z), (yaw, 0.111 * i, roll)).ground(0.037 * (i % 2)))
+        parts = [grid(points, mix("fffaf6", "f3e2d3", 0.3 + 0.2 * np.sin(u * 3 + v * 4)), (u / TAU, v))]
+        # Five shell blades fan out from the last segment.
+        end = 0.5 * (4.1 + 0.2 * i)
+        base = np.array([ring[-1, 0] * np.cos(end), 0.0, ring[-1, 0] * np.sin(end)])
+        heading = np.arctan2(-np.cos(end), -np.sin(end))
+        fan = []
+        for j in range(5):
+            spread = (j - 2) * 0.3
+            fan.append(
+                oval(
+                    (0.105, 0.012 * abs(j - 2), 0),
+                    (0.135 - 0.012 * abs(j - 2), 0.011, 0.043),
+                    mix("d98a63", "8d8f8b", np.linspace(0, 1, 7)[:, None] * 0.8),
+                    12,
+                    6,
+                    deform=lambda p, u, v: vec(
+                        p[..., 0], p[..., 1] - 0.9 * p[..., 0] ** 2, p[..., 2] * (1 + 0.3 * p[..., 0])
+                    ),
+                ).transform((0, 0, 0), (spread, 0, 0))
+            )
+        for blade_ in fan:
+            blade_.transform(base * 0.985, (heading, 0, 0.1))
+        lift = 0.012 * i
+        turned = [part.transform((x, 0, z), (yaw, 0.0, roll)) for part in (*parts, *fan)]
+        low = min(part.points[:, 1].min() for part in turned)
+        for part in turned:
+            part.points[:, 1] += lift - low
+        model.add(flesh, turned[0])
+        model.add(shell, *turned[1:])
     return 114
 
 
 def poached_chicken(model):
     rng = model.random
-    f = Field(192, 256, seed=83)
+    f = Field(384, 256, seed=83)
     cloud = f.fbm(5, 4, 0.54)
-    fiber = f.noise(64, 6, x=f.x + 0.009 * cloud)
-    fray = np.abs(f.noise(39, 4, x=f.x + 0.016 * cloud))
-    pigment = mix("b78458", "fff9ed", 0.867 + 0.149 * fiber - 0.046 * cloud - 0.084 * fray)
-    finish = maps("poached_fibre", pigment, 0.172 * cloud + 0.218 * fiber + 0.131 * fray, 0.481)
-    # Fibres separate along the grain. Attach narrow ribbons to alternating
-    # sides of each larger strip and curl their ends away from the torn face.
-    for i in range(43):
-        a = i * 2.3999632
-        r = 0.664 * np.sqrt((i + 0.5) / 43)
-        x, z = r * np.cos(a), r * np.sin(a) * 0.781
-        height = 0.045 + 0.32 * (1 - r / 0.664) ** 0.67
-        length = rng.uniform(0.121, 0.385)
-        width = rng.uniform(0.025, 0.059)
-        amount = rng.uniform(-0.114, 0.123)
-        hue = mix("d6a784", "fff3d4", rng.uniform(0.583, 0.966))
-        path = [
-            [-length, 0, 0, 0],
-            [-length * 0.897, 0.021, amount * 0.24, width * 0.75],
-            [-length * 0.247, 0.035, amount * 0.46, width * 0.86],
-            [0.252 * length, 0.029, amount * 0.271, width],
-            [0.849 * length, 0.009, -amount * 0.21, width * 0.72],
-            [length, 0.014, -amount * 0.51, 0],
-        ]
-        yaw = rng.uniform(-1.116, 1.136)
-        angle = (yaw, rng.uniform(-0.673, 0.672), rng.uniform(-0.197, 0.197))
-        piece = tube(
-            path,
-            hue,
-            10,
-            10,
-            aspect=rng.uniform(1.22, 1.819),
-            deform=lambda p, u, v: (
-                p * (1 + 0.273 * np.cos(u * 4 + v) + 0.162 * np.sin(u * 7 + v * 3))[..., None]
-            ),
-        )
-        model.add(finish, piece.transform((x, height, z), angle))
+    # Muscle comes apart in bundles, and each bundle is made of finer threads.
+    bundle = f.noise(22, 2, x=f.x + 0.012 * cloud)
+    thread = f.noise(86, 4, x=f.x + 0.008 * cloud)
+    gap = np.clip(-bundle - 0.5, 0, 1)
+    pigment = mix("efe2d2", "fffdf8", 0.6 + 0.12 * cloud + 0.14 * thread)
+    pigment = mix(pigment, "dcc0a6", 0.5 * gap)
+    finish = maps("poached_fibre", pigment, 0.3 * cloud + 0.5 * bundle + 0.3 * thread - 0.6 * gap, 0.38)
+    count = 25
+    for i in range(count):
+        # Torn pieces lie flat and droop over the heap, so they follow its slope.
+        a, r = i * 2.3999632, 0.6 * np.sqrt((i + 0.4) / count)
+        x, z = r * np.cos(a), r * np.sin(a) * 0.82
+        length, width = rng.uniform(0.2, 0.42), rng.uniform(0.062, 0.1)
+        bend, sag = rng.uniform(-0.16, 0.16), rng.uniform(0.02, 0.09)
+        yaw = a + np.pi / 2 + rng.normal(0, 0.75)
+        height = 0.07 + 0.3 * (1 - (r / 0.62) ** 2)
+        t = np.linspace(-1, 1, 15)
+        path = vec(length * t, -sag * t**2 * (0.5 + r), bend * (t**2 - 0.4) + 0.02 * np.sin(t * 4 + i))
+        # One end is blunt where it was cut, the other pulls out thin.
+        shape = np.clip(1.06 - np.abs(t) ** 5, 0, 1) * (0.86 - 0.14 * t + 0.1 * np.sin(t * 5 + i))
+        shape[[0, -1]] = 0
+        ridge = rng.uniform(0, TAU)
+
+        def torn(p, u, v, ridge=ridge):
+            grain = 1 + 0.16 * np.cos(5 * u + ridge + v) + 0.1 * np.cos(9 * u - v * 2) + 0.05 * np.cos(14 * u)
+            return p * grain[..., None]
+
+        tone = mix("f0e4d6", "ffffff", rng.uniform(0.3, 1.0))
+        piece = sweep(path, width * shape * 0.62, tone, 20, deform=torn, aspect=1.75)
+        angles = (yaw, rng.normal(0, 0.12), rng.normal(0, 0.1))
+        parts = [piece]
         for j in range(2):
-            start = rng.uniform(0.98, 1.215)
-            offset = (0.91 - 1.8 * j) * width
-            shreds = [
-                [-length * start, 0.044, offset * 1.48, 0],
-                [-length * 0.78, width * 0.79, offset + 0.24 * amount, 0.012],
-                [0, width * 0.84 + 0.017, offset + 0.355 * amount, 0.015],
-                [length * 0.776, 0.023, offset - 0.18 * amount, 0.009],
-                [length * 1.075, 0.014, offset * 0.385 - amount * 0.56, 0],
+            # Loose threads stay on the piece and only lift at its thin end.
+            side = (2 * j - 1) * width * 0.82
+            controls = [
+                [-length * 0.5, 0.02, side * 0.9 + bend * -0.2, 0],
+                [0.1 * length, 0.02, side - bend * 0.35, 0.017],
+                [length * 0.7, -sag * 0.36, side * 1.1 + bend * 0.12, 0.014],
+                [length * rng.uniform(0.92, 1.06), -sag * 0.75, side * 1.35 + bend * 0.5, 0],
             ]
-            thread = tube(shreds, "f7e2c7", 5, 6, aspect=1.21)
-            model.add(finish, thread.transform((x, height, z), angle))
+            parts.append(tube(controls, "fdf6ec", 5, 7))
+        for part in parts:
+            model.add(finish, part.transform((x, height, z), angles))
     return 139
 
 

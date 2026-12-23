@@ -1,6 +1,16 @@
-import { Color, type Material, type Matrix4, Mesh, MeshStandardMaterial, type Object3D, Vector3 } from 'three'
+import {
+  Box3,
+  Color,
+  type Material,
+  type Matrix4,
+  Mesh,
+  MeshStandardMaterial,
+  type Object3D,
+  Vector3,
+} from 'three'
 import { arrange } from './arrange.ts'
 import { type Bath, FoodMaterial } from './food.ts'
+import { GlassMaterial } from './glass.ts'
 import { LiquidMaterial } from './liquid.ts'
 
 // How light meets each food. The authored colour, normal and roughness maps stay
@@ -26,13 +36,22 @@ type Finish = {
 const WET = { coat: 0.8, coatRoughness: 0.12 } as const
 const FINISHES: readonly (readonly [RegExp, Finish])[] = [
   [/porcelain|stoneware/i, { coat: 0.7, coatRoughness: 0.14, pores: 0.02, patches: 0.05, tint: '#eceffb' }],
+  [/^MAT_liquid/i, { coat: 1, coatRoughness: 0.05, relief: 0.8 }],
+  // Papery, earthy skins have no shine at all.
+  [/^MAT_(?:taro|ginger|horseradish)_skin/i, { soft: 0.5, patches: 0.2, relief: 1.3 }],
   [/glaze|soy|sauce|caramel|syrup|oil|liquid|droplet/i, { coat: 1, coatRoughness: 0.07, patches: 0.12 }],
+  [/egg custard/i, { coat: 0.5, coatRoughness: 0.24, soft: 0.8, blur: 3, relief: 0.4, pores: 0.03 }],
   [/custard|leche|yam jam|jam_paste|bagoong|tamarind_paste/i, { coat: 0.55, coatRoughness: 0.2, soft: 0.6 }],
+  [
+    /coconut_gel|palm_fruit/i,
+    { coat: 1, coatRoughness: 0.06, soft: 1, glow: 0.12, patches: 0.1, relief: 0.4 },
+  ],
   [/nata|kaong|gel|palm_fruit|sacs|mung|chickpea|MAT_bean/i, { ...WET, soft: 0.9, glow: 0.06, patches: 0.2 }],
   [
     /churned|gelato/i,
     { soft: 1, glow: 0.05, relief: 0.28, blur: 2.4, pores: 0.1, patches: 0.12, vivid: 0.4, tint: '#fff7ec' },
   ],
+  [/^shaved ice/i, { soft: 1, pores: 0.1, relief: 0.35, blur: 3, vivid: 0.25, tint: '#f3f8ff', lift: 1.4 }],
   [/ice|frozen/i, { soft: 1, glow: 0.05, pores: 0.12, relief: 0.75, vivid: 0.92 }],
   [
     /^steamed rice|steamed_grain/i,
@@ -73,6 +92,11 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
     /chile|chili|aubergine|eggplant|calamansi|citrus|lemon/i,
     { ...WET, soft: 0.45, patches: 0.4, vivid: 0.88 },
   ],
+  // Boiled roots turn pale, with a faint cool cast against the warm stock.
+  [
+    /^taro|^sliced roots/i,
+    { ...WET, soft: 1, patches: 0.3, pores: 0.05, vivid: 0.6, tint: '#f7f2f4', lift: 1.1, relief: 0.5 },
+  ],
   [/papaya/i, { ...WET, soft: 1, glow: 0.03, patches: 0.6, pores: 0.05, vivid: 0.62, tint: '#fdf6dc' }],
   [
     /pear/i,
@@ -95,6 +119,24 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
     /taro|onion|garlic|ginger|root|marrow|cabbage|fat/i,
     { coat: 0.5, coatRoughness: 0.2, soft: 1, glow: 0.03, patches: 0.45, pores: 0.06, vivid: 0.88 },
   ],
+  [
+    /poached_fibre/i,
+    {
+      soft: 1,
+      coat: 0.35,
+      coatRoughness: 0.3,
+      patches: 0.25,
+      vivid: 0.7,
+      tint: '#fcf4ea',
+      lift: 1.04,
+      blur: 0.2,
+      relief: 1.6,
+    },
+  ],
+  [
+    /clove/i,
+    { soft: 1, coat: 0.35, coatRoughness: 0.28, patches: 0.2, vivid: 0.42, tint: '#fffaf3', lift: 1.12 },
+  ],
   [/shrimp|prawn/i, { ...WET, soft: 1, patches: 0.4, pores: 0.05, vivid: 0.82 }],
   [
     /^pork belly/i,
@@ -103,11 +145,11 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
       soft: 1,
       patches: 0.5,
       pores: 0.06,
-      vivid: 0.95,
-      tint: '#ffeadc',
-      lift: 1.2,
-      blur: 2.6,
-      relief: 0.4,
+      vivid: 0.86,
+      tint: '#ffe9e2',
+      lift: 1.12,
+      blur: 4,
+      relief: 0.2,
     },
   ],
   [
@@ -118,7 +160,7 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
       patches: 0.5,
       pores: 0.08,
       vivid: 0.9,
-      tint: '#fff0dc',
+      tint: '#fcf4ea',
       lift: 1.16,
       blur: 1.6,
       relief: 0.7,
@@ -135,6 +177,8 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
 ]
 /** Vegetables that keep their own strong colour under the stock. */
 const COLOURFUL = /tomato|chile|greens|stem|bean/i
+/** An open bowl of liquid in the ingredient set. */
+const BOWLFUL = /^MAT_liquid/
 const PLAIN: Finish = { soft: 0.4, patches: 0.25, pores: 0.05 }
 const finishFor = (name: string) => FINISHES.find(([pattern]) => pattern.test(name))?.[1] ?? PLAIN
 
@@ -149,6 +193,8 @@ type Stock = {
   body: number
   /** Share of floating fat drops. A sugar syrup has none. */
   fat: number
+  /** Light the walls of its dish send back in. */
+  walls: number
 }
 const STOCKS: readonly Stock[] = [
   {
@@ -158,11 +204,20 @@ const STOCKS: readonly Stock[] = [
     density: [19, 23, 30],
     body: 0.3,
     fat: 1,
+    walls: 1,
   },
-  { surface: /^lemon syrup/i, hidden: /^$/, color: '#80603c', density: [22, 28, 38], body: 0.2, fat: 0 },
+  {
+    surface: /^lemon syrup/i,
+    hidden: /^$/,
+    color: '#b57a38',
+    density: [18, 30, 52],
+    body: 0.2,
+    fat: 0,
+    walls: 0.15,
+  },
 ]
 
-function upgrade(source: MeshStandardMaterial, place: Matrix4, bath: Bath | null) {
+function upgrade(source: MeshStandardMaterial, place: Matrix4, bath: Bath | null, gleam: number) {
   const finish = finishFor(source.name)
   const next = new FoodMaterial(
     {
@@ -174,6 +229,7 @@ function upgrade(source: MeshStandardMaterial, place: Matrix4, bath: Bath | null
       tint: new Color(finish.tint ?? '#ffffff').multiplyScalar(finish.lift ?? 1),
       blur: finish.blur ?? 0,
       steeped: COLOURFUL.test(source.name) ? 0.12 : 0.62,
+      gleam,
     },
     place,
     bath,
@@ -216,7 +272,7 @@ function painted(parts: Part[], stock: Stock) {
   const one = new Color()
   for (let i = 0; i < colors.count; i++) sum.add(one.fromBufferAttribute(colors, i))
   sum.multiplyScalar(1 / colors.count)
-  return sum.lerp(new Color('#cbb394'), 0.5).multiplyScalar(0.5)
+  return sum.lerp(new Color('#d9bb8a'), 0.6).multiplyScalar(0.54)
 }
 function bathFor(parts: Part[]) {
   for (const stock of STOCKS) {
@@ -227,6 +283,7 @@ function bathFor(parts: Part[]) {
       level,
       color: painted(parts, stock) ?? new Color(stock.color),
       vessel: false,
+      walls: stock.walls,
       density: new Color().fromArray(stock.density),
     }
     return { stock, surface, bath }
@@ -256,8 +313,18 @@ export function dress(root: Object3D) {
       mesh.visible = false
       continue
     }
+    // The liquid draws its own drops of fat, lit as part of its surface.
+    if (found && /^floating oil/i.test(source.name)) {
+      mesh.visible = false
+      continue
+    }
+    if (/glass/i.test(source.name) && source.transparent) {
+      mesh.material = new GlassMaterial(/thick/i.test(source.name))
+      continue
+    }
     if (mesh === found?.surface.mesh) {
-      const surface = new LiquidMaterial(found.stock.body, mesh.matrixWorld.clone(), found.stock.fat)
+      const edge = new Box3().setFromObject(mesh).max.x
+      const surface = new LiquidMaterial(found.stock.body, mesh.matrixWorld.clone(), found.stock.fat, edge)
       surface.color.copy(found.bath.color)
       mesh.material = surface
       mesh.renderOrder = 1
@@ -265,7 +332,14 @@ export function dress(root: Object3D) {
     }
     // Two meshes may share a material but sit in different places.
     const key = `${source.uuid}${mesh.matrixWorld.elements.join()}`
-    const next = done.get(key) ?? upgrade(source, mesh.matrixWorld.clone(), soak(found?.bath, source))
+    const next =
+      done.get(key) ??
+      upgrade(
+        source,
+        mesh.matrixWorld.clone(),
+        soak(found?.bath, source),
+        BOWLFUL.test(source.name) ? new Box3().setFromObject(mesh).max.x : 0,
+      )
     done.set(key, next)
     mesh.material = next
   }

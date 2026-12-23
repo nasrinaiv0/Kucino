@@ -107,7 +107,7 @@ def liquid(model, color, edge, *, bubbles=0, oil=False, level=FILL, rough=0.115,
         finish = maps("liquid", vec(base, base, base) * 255, ripple, rough)
         finish.opacity = opacity
     else:
-        finish = Finish("liquid", rough)
+        finish = Finish("liquid", rough, opacity=opacity)
     foam = Finish("bubbles", 0.13)
 
     def surface(p, u, v):
@@ -152,7 +152,7 @@ LIQUIDS = {
     "stock": ("bc7734", "ffdc72", "e7e0ce", 0, 9, 0.821),
     "water": ("98bcc5", "f7fbff", "86a7a5", 0.95, 12, 0.37),
     "rice_wash": ("dedac2", "f9f1dd", "6a9690", 0.9, 16, 0.865),
-    "milk": ("fff1bf", "fffbe5", "93a6a2", 1, 22, 1),
+    "milk": ("fbf3e2", "fffdf6", "93a6a2", 1, 22, 1),
 }
 
 

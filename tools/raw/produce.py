@@ -1,6 +1,7 @@
 """Fresh fruit, alliums and cut vegetables. Cross sections use continuous UVs."""
 
 import numpy as np
+from anatomy import lid, peel, sepals, smooth, tomato_face, tomato_height, tomato_seeds
 from studio import (
     TAU,
     Finish,
@@ -33,15 +34,6 @@ def cut_finish(kind):
             "fff9ea", "853260", 0.19 * r + 0.6 * skin + 0.2 * np.maximum(0, np.sin(layer * 47))
         )
         bump -= 0.63 * skin
-    elif kind == "tomato":
-        chambers = np.abs(np.cos(a * 1.5 + 0.063 * cloud))
-        gel = np.clip((chambers - 0.37) * 8, 0, 1) * np.clip(
-            1 - (abs(radial - 0.522) / 0.31) ** 4, 0, 1
-        )
-        core = np.clip(1 - (r / 0.218) ** 2, 0, 1)
-        albedo = mix("ed4f2c", "b11d13", 0.65 * gel + 0.43 * radial + 0.068 * cloud)
-        albedo = mix(albedo, "ffd09c", 0.86 * core + 0.43 * np.clip(1 - chambers * 5, 0, 1) * (1 - r))
-        bump -= 1.6 * gel
     elif kind == "calamansi":
         wedge = np.exp(-((np.sin(a * 4.5 + 0.06 * cloud) / 0.128) ** 2))
         pith = np.clip((radial - 0.837) * 27, 0, 1)
@@ -162,44 +154,65 @@ def crown(model, pos, radius, color="55701e", count=6):
 
 
 def tomato(model):
-    skin = rind("tomato_peel", 0.246, 0.65)
-    u, v = rings(25, 36)
-    shade_in = shade(
-        mix("ce2f19", "f15319", v * 0.61 + 0.15 * np.sin(5 * u)), 0.97 + 0.04 * np.cos(u * 8 + 0.2)
-    )
-    top = np.exp(-(((v - 1) / 0.09) ** 2))
+    skin = peel("tomato_peel", 0.15, ("c3200f", "dc3a1c", "f0a04a"), streaks=0.35, dots=0.35, bumps=0.07)
+    centre, radii = np.array((-0.365, 0.488, -0.095)), (0.574, 0.462, 0.56)
 
-    def shape(p, u, v):
-        r = 1 + np.sin(np.pi * v) * (
-            0.049 * np.sin(u * 5 + 0.37) + 0.025 * np.cos(u * 3) + 0.043 * (v - 0.36)
-        )
-        return vec(
-            p[..., 0] * r,
-            p[..., 1] - 0.136 * top + 0.03 * np.sin(5 * u) * np.sin(np.pi * v),
-            p[..., 2] * r,
-        )
+    def whole(p, u, v):
+        # Round, a touch uneven, with soft shoulders that sink to the stem.
+        near = np.exp(-(((v - 0.9) / 0.1) ** 2))
+        r = 1 + 0.012 * np.sin(2 * u + 0.4) + 0.009 * np.cos(3 * u) + 0.028 * near * np.cos(5 * u + 0.8)
+        dip = 0.2 * np.exp(-(((v - 1) / 0.105) ** 2)) + 0.05 * np.exp(-((v / 0.08) ** 2)) * -1
+        flat = np.sign(p[..., 1]) * np.abs(p[..., 1]) ** 0.93
+        return vec(p[..., 0] * r, flat - dip, p[..., 2] * r)
 
+    u, v = rings(37, 52)
+    # Ripening is slowest round the stem.
+    tone = mix("ffffff", "ffd9a0", 0.55 * smooth(v, 0.86, 1.0))
+    model.add(skin, oval(centre, radii, tone, 52, 36, deform=whole))
+    stem = centre + [0, radii[1] * 0.8, 0]
+    sepals(model, stem, 0.36)
     model.add(
-        skin, oval((-0.365, 0.488, -0.095), (0.574, 0.494, 0.548), shade_in, 36, 24, deform=shape)
+        Finish("tomato_stem", 0.55),
+        tube(
+            [
+                [0, -0.05, 0, 0],
+                [0, 0.03, 0, 0.062],
+                [0.02, 0.17, 0.01, 0.043],
+                [0.075, 0.29, 0, 0.05],
+                [0.09, 0.32, 0, 0],
+            ],
+            "6c8b3a",
+            10,
+            10,
+            up=(1, 0, 0),
+        ).transform(stem, scale=0.42),
     )
-    crown(model, (-0.365, 0.935, -0.095), 0.608)
-    cut = cut_finish("tomato")
-    face = (
-        section("d72e13", lobes=0.98)
-        .transform(angles=(0.17, 0.61, -0.134), scale=(0.469, 0.48, 0.443))
-        .ground()
-    )
-    center = np.array([0.419, 0, 0.215])
-    h = face.points[face.uv[:, 1] == 1][0, 1]
-    model.add(cut, face.transform(center))
-    seed = Finish("tomato_seed", 0.24)
-    for i in range(3):
-        for j in range(8):
-            a = i * TAU / 3 + model.random.uniform(-0.476, 0.476)
-            r = model.random.uniform(0.38, 0.72)
-            spot = (0.469 * r * np.cos(a), -0.003, -0.443 * r * np.sin(a))
-            part = oval(spot, (0.017, 0.008, 0.032), "fcd06d", 7, 4, (a + 0.63, 0, 0))
-            model.add(seed, part.transform(center + [0, h, 0], (0.17, 0.61, -0.134)))
+    place, angles, size = np.array([0.43, 0.0, 0.24]), (0.17, 0.66, -0.16), np.array([0.47, 0.47, 0.452])
+
+    def rim(u):
+        return 1 + 0.014 * np.sin(2 * u) + 0.012 * np.cos(3 * u + 1) + 0.008 * np.cos(5 * u)
+
+    def half(p, u, v):
+        return vec(p[..., 0] * rim(u), p[..., 1], p[..., 2] * rim(u))
+
+    rows = [(0, -0.9), (0.3, -0.875), (0.55, -0.775), (0.76, -0.605), (0.9, -0.41), (0.975, -0.22), (1, -0.07)]
+    rows += [(0.998, -0.03), (0.985, -0.012), (0.95, -0.03), (0.7, -0.12), (0, -0.14)]
+    body = lathe(rows, "ffffff", 52, half)
+
+    def outline(turn, share):
+        r = share * 0.985 * rim(turn)
+        return r * np.cos(turn), -r * np.sin(turn)
+
+    face = lid(outline, tomato_height, sides=72)
+    seeds = tomato_seeds(model.random)
+    drop = -body.transform((0, 0, 0), angles, size).points[:, 1].min()
+    for part in (face, *seeds):
+        part.transform((0, 0, 0), angles, size)
+    for part in (body, face, *seeds):
+        part.points += place + [0, drop, 0]
+    model.add(skin, body)
+    model.add(tomato_face(), face)
+    model.add(Finish("tomato_seed", 0.2), *seeds)
     return 117
 
 

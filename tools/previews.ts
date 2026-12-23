@@ -12,8 +12,8 @@ import type { Packed } from '../packages/contracts/scene.ts'
 const index: Record<string, Packed> = JSON.parse(await readFile('build/library/index.json', 'utf8'))
 const job = process.argv.slice(2)
 const size = Number(process.env.SIZE ?? 940)
-// Shipped dish stills are made here, so they match the live view they hand over to.
-// Shipped ingredient stills come from tools/studio/portraits.py.
+const rawSize = Number(process.env.RAW_SIZE ?? 320)
+// Shipped stills are made here, so they match the live view they hand over to.
 const output = process.env.OUTPUT ?? 'build/previews'
 await mkdir(output, { recursive: true })
 const shapes: Record<string, number> = {}
@@ -34,8 +34,13 @@ const source = await build({
   const pose=figure.pose({x:0,y:0,w:dim,h:dim},yaw,elevation,cooked?.8:.93)
   const bounds=figure.apply(pose,dim,dim)
   studio.light(pose,bounds,cooked)
-  studio.contact(0,inspect(bounds,dim,dim),elevation,cooked?.91:.54,cooked)
-  studio.draw()
+  if(figure.ground)figure.ground.lay(1,dim,dim,cooked?1:dim*.16)
+  else studio.contact(0,inspect(bounds,dim,dim),elevation,cooked?.91:.54,cooked)
+  if(studio.canDevelop){
+   // The same soft light food gathers when it rests in the app.
+   studio.startDevelop()
+   while(!studio.developStep()){}
+  }else studio.draw()
   const data=canvas.toDataURL()
   clearModel(figure.pivot)
   return {data,shape:2*figure.radius/(pose.bounds.max.y-pose.bounds.min.y)}
@@ -75,7 +80,8 @@ try {
   for (const [key, entry] of Object.entries(index)) {
     if (job.length && !job.includes(key) && !job.includes(key.split('/')[0] ?? '')) continue
     const cooked = key.startsWith('cooked/'),
-      id = key.slice(key.indexOf('/') + 1)
+      id = key.slice(key.indexOf('/') + 1),
+      width = cooked ? size : rawSize
     const { data, shape } = await page.evaluate(
       async (vars) => {
         const capture = window as unknown as {
@@ -93,13 +99,13 @@ try {
         sha: entry[process.env.LITE ? 'lite' : 'full'].sha256,
         cooked,
         elevation: Number(process.env.ANGLE ?? (cooked ? (cameraDefaults[id] ?? 40) : 43)),
-        dim: cooked ? size * 2 : Math.min(size, Number(process.env.RAW_SIZE ?? 200)),
+        dim: width * 2,
         yaw: Number(process.env.YAW ?? 0),
       },
     )
     const bytes = Buffer.from(data.split(',')[1] ?? '', 'base64')
     // Drawn at twice the size, so fine grains and noodles stay smooth.
-    const raster = cooked ? sharp(bytes).resize(size, size) : sharp(bytes)
+    const raster = sharp(bytes).resize(width, width)
     if (cooked) shapes[id] = Number(shape.toFixed(4))
     const webp = await raster.webp({ quality: cooked ? 91 : 87, effort: 5 }).toBuffer()
     await writeFile(`${output}/${cooked ? '' : 'raw_'}${id}.webp`, webp)
