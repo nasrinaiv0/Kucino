@@ -17,6 +17,7 @@ Claude Code is the primary frontend, UI/UX, design, animation/motion, frontend o
 
 ## Frontend execution mandate
 
+- Default UI kit for web and Android web views: [ui-kit.md](docs/design/ui-kit.md).
 - Design a premium, calm and accessible food/lifestyle experience using the forest/gold/cream/sage/charcoal concept; final brand and trademark still require approval. Implement reusable semantic tokens and components, typed clients, strict TypeScript, accessible native/web interactions. Preserve five destinations Home, Explore, AI Plan, Chefs and Rewards; My Kitchen contains Saved, Collections, History, Continue cooking, Pantry and Shopping. No invented generic replacement navigation without owner approval.
 - Recreate approved interaction structure using the gallery, not by rasterizing mockups as app UI. Keep actual visual captures distinct from reconstructed concepts. Report missing original reference and screen/device/theme. Do not claim original pixel-perfect match or final design approval.
 - Build complete loading, empty, permission-denied, error, offline, stale, conflict, expired offer and entitlement states. The map has an accessible synchronized list and manual region fallback. All controls must be truthful, usable, labeled and functional or explicitly unavailable.
