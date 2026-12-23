@@ -1,10 +1,12 @@
-import { Box3, type Group, type Object3D, Vector3 } from 'three'
+import { Box3, type Group, Vector3 } from 'three'
 import type { ModelRef, Scene } from '../../../packages/contracts/scene.ts'
-import { clearModel, Figure, inspect } from './figure.ts'
+import { contentsOf, Tide } from './contents.ts'
+import { clearModel, degrees, Figure, inspect, type Part, seen } from './figure.ts'
 import { loadModel, modelBytes } from './load.ts'
 import { mix, ramp, Transition } from './motion.ts'
 import { Orbit } from './orbit.ts'
 import { contains, type Grid, layout, overlaps, type Rect } from './space.ts'
+import { Spill } from './spill.ts'
 import { Studio } from './studio.ts'
 
 type Events = {
@@ -17,7 +19,6 @@ type Events = {
   slide: (dx: number) => void
   release: (dx: number, velocity: number) => void
 }
-type Part = { node: Object3D; start: Vector3; scale: Vector3; center: Vector3 }
 type Item = { figure: Figure; index: number }
 const inside = (point: { x: number; y: number }, b: Rect) => contains(b, { ...point, w: 0, h: 0 })
 function separate(figure: Figure, names: string[]): Part[] {
@@ -27,13 +28,24 @@ function separate(figure: Figure, names: string[]): Part[] {
     const node = figure.asset.getObjectByName(name)
     if (!node || node.parent !== figure.asset) throw new Error('Invalid assembly tree')
     const center = new Box3().setFromObject(node, true).getCenter(new Vector3()).applyMatrix4(inverse)
-    return { node, center, start: node.position.clone(), scale: node.scale.clone() }
+    return {
+      node,
+      center,
+      start: node.position.clone(),
+      scale: node.scale.clone(),
+      turn: node.quaternion.clone(),
+    }
   })
 }
 
 const CALM = 380
 /** Shadows thin out over this share of the canvas height at its edges, so they never end in a line. */
 const FADE = 0.12
+/** Spilt drops may come close to the edge, but never end there. */
+const DROP_FADE = 14
+const DROPS = { lite: 70, full: 150 } as const
+/** A dish glides to where a finger let it go, in step with the picture sliding on the page. */
+const GLIDE = 65
 function saving() {
   const nav: Navigator & { connection?: { saveData: boolean } } = navigator
   return !!nav.connection?.saveData
@@ -71,6 +83,12 @@ export class Stage {
   #warmed = new Map<string, Promise<ArrayBuffer | null>>()
   #leaving = new AbortController()
   #dishBounds: Rect = { x: 0, y: 0, w: 0, h: 0 }
+  #tide: Tide
+  #spill: Spill
+  /** Where the page has moved the dish, in CSS pixels, and where it is heading. */
+  #place = { at: 0, to: 0, held: false, pull: 0 }
+  /** Whether a finger set the food moving. The app's own turns never spill anything. */
+  #handled = false
 
   static async open(
     canvas: HTMLCanvasElement,
@@ -110,6 +128,10 @@ export class Stage {
       dish,
       scene.finished.nodes.filter((n) => !scene.vessel.includes(n)),
     )
+    const contents = contentsOf(dish.asset, this.#parts, dish.extent, dish.mid)
+    this.#tide = new Tide(contents, this.#parts)
+    this.#spill = new Spill(contents.color, contents.body, contents.rim, DROPS[scene.quality])
+    dish.pivot.add(this.#spill.root)
     studio.scene.add(dish.pivot)
     this.orbit = new Orbit(surface, scene.camera, {
       tap: (x, y) => this.#tap(x, y),
@@ -148,6 +170,38 @@ export class Stage {
     if (next === this.#state) return
     this.#state = next
     this.#events.state(next, this.timeline.open)
+  }
+  /**
+   * The page moves the whole picture. The stage only needs to know, so the food can react:
+   * `pull` is how far past a normal swipe the finger went, from -1 to 1.
+   */
+  carry(to: number, held: boolean, pull = 0) {
+    this.#place.to = to
+    this.#place.held = held
+    this.#place.pull = pull
+    if (held) this.#place.at = to
+    this.redraw()
+  }
+  /** Moves the food and any drops. Returns true while something still swings or falls. */
+  #swing(ms: number) {
+    const place = this.#place
+    const { sway } = this.#tide
+    if (this.#events.reduced() || this.timeline.open || this.timeline.moving) {
+      sway.calm()
+      sway.release()
+      this.#spill.clear()
+      return false
+    }
+    place.at = mix(place.to, place.at, Math.exp(-ms / GLIDE))
+    if (Math.abs(place.at - place.to) < 0.2) place.at = place.to
+    const scale = this.#dish.pivot.scale.x || 1
+    sway.advance(ms, { x: place.at / scale, yaw: this.orbit.yaw, tip: place.pull })
+    if (this.orbit.dragging || place.held) this.#handled = true
+    else if (!sway.moving) this.#handled = false
+    const { amount, side } = this.#tide.over
+    if (amount > 0 && this.#handled) this.#spill.pour(amount, side, ms, sway.lean)
+    this.#spill.advance(ms)
+    return sway.moving || this.#spill.drops > 0 || place.at !== place.to
   }
   toggle(open: boolean) {
     this.timeline.target(open, this.#events.reduced())
@@ -256,7 +310,9 @@ export class Stage {
     if (this.#events.reduced()) this.timeline.target(this.timeline.open, true)
     this.timeline.advance(ms)
     const inertia = this.orbit.advance(ms, at)
-    const moving = this.timeline.moving || inertia || this.orbit.dragging
+    const swinging = this.#swing(ms)
+    const held = this.orbit.dragging || this.#place.held
+    const moving = this.timeline.moving || inertia || held || swinging
     const tracking = this.#movedAt && at - this.#movedAt < 160
     if (tracking && ms > 0 && ms < 300) {
       this.#slow = ms > 25 ? this.#slow + 1 : 0
@@ -282,8 +338,8 @@ export class Stage {
       this.#events.error()
       return
     }
-    if (this.timeline.moving || inertia) this.redraw()
-    else if (!this.orbit.dragging) {
+    if (this.timeline.moving || inertia || swinging) this.redraw()
+    else if (!held) {
       this.#last = 0
       if (!moving && !tracking) this.#beginDevelop()
     }
@@ -346,7 +402,8 @@ export class Stage {
       y: mix(main.y, small.y, shrink),
       scale: mix(main.scale * (1 - 0.024 * Math.sin(ramp(p, 0, 0.16) * Math.PI)), small.scale, shrink),
     }
-    const bounds = this.#dish.apply(pose, w, h)
+    const { sway } = this.#tide
+    const bounds = this.#dish.apply(pose, w, h, sway.lean)
     const cooked = inspect(bounds, w, h)
     this.#dishBounds = cooked
     const apart = p === 1
@@ -369,6 +426,8 @@ export class Stage {
       node.position.z += (center.z - this.#dish.mid.z) * lift * 0.22
       node.position.y += lift * 0.24 * radius
     }
+    this.#tide.apply(yaw * degrees, 1)
+    this.#spill.lay(w * ratio, h * ratio, DROP_FADE * ratio)
     const boxes = [bounds]
     const projected = [cooked]
     const visible = this.#debug ? ([] as number[]) : null
@@ -384,11 +443,7 @@ export class Stage {
       const binding = this.#scene.ingredients[index]
       const part = this.#parts.find((x) => binding?.cookedNodes.includes(x.node.name))
       const start = part
-        ? part.center
-            .clone()
-            .sub(this.#dish.mid)
-            .applyEuler(this.#dish.pivot.rotation)
-            .multiplyScalar(main.scale * 0.77)
+        ? seen(part.center.clone().sub(this.#dish.mid), yaw, pitch).multiplyScalar(main.scale * 0.77)
         : new Vector3()
       const travel = ramp(p, 0.23 + 0.04 * (index % 3), 0.94)
       const scale = ramp(p, 0.2, 0.64)
@@ -449,6 +504,8 @@ export class Stage {
         triangles: render.triangles,
         memory,
         failed: [...this.#failed],
+        swaying: sway.moving,
+        drops: this.#spill.drops,
       })
     }
   }
@@ -462,6 +519,7 @@ export class Stage {
     this.#surface.removeEventListener('webglcontextlost', this.#lost)
     this.orbit.dispose()
     this.#clear()
+    this.#spill.dispose()
     clearModel(this.#dish.pivot)
     this.#view.dispose()
   }

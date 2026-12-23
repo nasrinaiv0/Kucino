@@ -1,8 +1,11 @@
 """The exposed skin, torn edges and grains of Filipino chicken adobo."""
 
 import numpy as np
+from carve import carve
 from kitchen import vessel
 from leaf import blade, leaf_material
+from physics import settle
+from sculpts import CLOVE, POULTRY
 from studio import (
     TAU,
     Finish,
@@ -112,7 +115,7 @@ def chicken(model):
         aspect=data[:, 4],
         deform=lambda p, a, t: p * (variance - line + lobes - groove)[..., None],
     )
-    model.add(skin, leg.ground())
+    cuts = [leg.ground()]
     # Bony joint ends overlap the skin. Connective tissue trails into the muscle.
     for dz, y, scale in ((0.047, 0.189, 1), (-0.044, 0.144, 0.9)):
         model.add(bone, oval((0.881, y, 0.08 + dz), (0.065, 0.066 * scale, 0.059), "f3d3b8", 13, 8))
@@ -177,7 +180,8 @@ def chicken(model):
                 p * (1 + 0.083 * np.sin(3 * a + 2 * t) + 0.044 * np.cos(7 * a + 9 * t))[..., None]
             ),
         )
-        model.add(skin, part.transform((0.176, 0.007, -0.071), (-0.083, 0, 0.049)))
+        cuts.append(part.transform((0.176, 0.007, -0.071), (-0.083, 0, 0.049)))
+    model.add(*carve(skin, cuts, POULTRY))
     return 183
 
 
@@ -206,6 +210,7 @@ def garlic(model):
         [0.331, 0.022, -0.04, 0.027],
         [0.347, 0.026, -0.048, 0],
     ]
+    bodies = []
     for i, (x, z, scale, angle, crush) in enumerate(
         [
             (-0.28, -0.141, 1.08, 0.52, 0.19),
@@ -236,20 +241,12 @@ def garlic(model):
 
         bulb = sweep(data[:, :3], data[:, 3], pigment, 26, aspect=1.09, deform=flatten)
         bulb.transform((x, 0, z), (angle, 0.17 * np.cos(i), 0), scale).ground()
-        model.add(flesh, bulb)
         # Derive the centre and plane of each scar from the transformed root.
         root = bulb.points[bulb.uv[:, 1] == 0][0]
-        model.add(
-            base,
-            oval(
-                root,
-                np.array([0.016, 0.075 * (1 - crush), 0.079]) * scale,
-                "c79757",
-                14,
-                6,
-                angles=(angle, 0.1, 0),
-            ),
-        )
+        dims = np.array([0.016, 0.075 * (1 - crush), 0.079]) * scale
+        scar = oval(root, dims, "c79757", 14, 6, angles=(angle, 0.1, 0))
+        model.add(base, scar)
+        bodies.append([bulb, scar])
     for i in range(5):
         x, z = model.random.uniform(-0.54, 0.579), model.random.uniform(0.271, 0.552)
         size = model.random.uniform(0.026, 0.072)
@@ -262,7 +259,9 @@ def garlic(model):
             angles=(0.21 * i, 0.15, 0.142),
             deform=lambda p, u, v: p * (1 + 0.23 * np.cos(3 * u + v * 2))[..., None],
         )
-        model.add(flesh, splinter.ground())
+        bodies.append([splinter.ground()])
+    settle(bodies, pen=0.56)
+    model.add(*carve(flesh, [body[0] for body in bodies], CLOVE))
     return 70
 
 

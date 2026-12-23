@@ -131,3 +131,13 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Ingredient pictures are now made by `tools/previews.ts` like the dish pictures, so they match the live view. Before, Blender made them.
 - All 9 dish models and all 56 ingredient models changed, with their pictures: 184 pins. This needs Codex or owner confirmation; recipe text, names, node names and quantities did not change.
 - The lite tier keeps at most 42,000 triangles per dish, so older phones do not pay for the detail.
+
+## 23 December, other meats, Blender sculpts and spills (Claude)
+
+- Owner request: let people who do not eat pork cook the pork dishes. Sinigang is the only recipe with pork. It now has beef, chicken and lamb versions with their own ingredients, steps, safety notes, 3D bowls and tutorials. The recipe and safety text needs Codex and an editor to check it.
+- A small "Change meat" button sits on the line of facts of any dish that has versions. It opens a sheet with the four meats. The choice is remembered on the device, applies on Home and Explore, and can be changed in recipe options. Hiding pork in Explore now shows a version without it instead of dropping the dish. Lists show one card per dish.
+- The sheet says that Kucino does not check for halal or kosher. No recipe claims to be either.
+- Owner request: use Blender with the C++ forge. Blender now sculpts fifteen ingredients and the meat in the four sinigangs, and pours loose foods into their bowls ([how](../../tools/raw/README.md#sculpted-in-blender)). This includes the cut papaya half, which the owner had rejected.
+- Owner request: food moves when the dish moves. Soup tilts and swings in its bowl, pieces shift a little, and a dish that is pulled or spun too hard spills drops that land on the table, dry and fade. An ordinary swipe never spills, and neither does the app's own opening turn: a finger has to do it. The bowl itself tips when it is pulled past a swipe. Code: `viewer/sway.ts` (motion, no drawing), `contents.ts`, `spill.ts`. With reduced motion nothing sways or spills.
+- 52 existing pins changed and 96 were added. This needs Codex or owner confirmation; no existing recipe text changed.
+- The packed full-quality ingredient models grew from 14.8 to 23.0 MB in total, and the lite ones from 10.3 to 11.9 MB. A recipe loads only its own.

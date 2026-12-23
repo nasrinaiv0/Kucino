@@ -1,4 +1,4 @@
-import { BookOpen, History, Languages, RefreshCw, Settings2, Trash2, Wind } from 'lucide'
+import { Beef, BookOpen, History, Languages, RefreshCw, Settings2, Trash2, Wind } from 'lucide'
 import type { Locale, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { chefById } from './chefs/chefs.ts'
@@ -8,6 +8,9 @@ import { Detail, origin, quantityLabel } from './detail.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
+import { chosenMeat, rememberMeat } from './meats/choice.ts'
+import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
+import { meatPicker } from './meats/swap.ts'
 import { morph } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
 import {
@@ -47,10 +50,19 @@ const options = () => t('Recipe options', 'Mga opsiyon', 'Opzioni ricetta')
 const recipeUrl = (card: RecipeCard) => `#/recipe/${card.id}/${card.version}`
 const spoken = el('p', 'sr')
 spoken.setAttribute('role', 'status')
-const shelf = () => kitchen.cards.filter((c) => !c.ingredients.some((i) => excluded.has(i.ingredientId)))
+/** Each dish once, in the version this person cooks, without anything they avoid. */
+const shelf = () =>
+  gather(
+    kitchen.cards.filter((c) => !c.ingredients.some((i) => excluded.has(i.ingredientId))),
+    chosenMeat(),
+  )
 // The dishes either side of this one, in collection order, honouring ingredient filters.
 function surroundings(card: RecipeCard, arrival: number) {
-  const cards = shelf().some((c) => c.id === card.id) ? shelf() : kitchen.cards
+  const family = familyOf(card.id)
+  const same = (c: RecipeCard) => familyOf(c.id) === family
+  const pool = shelf().some(same) ? shelf() : gather(kitchen.cards, chosenMeat())
+  // The version on screen stands in for its dish, whichever one is remembered.
+  const cards = pool.map((c) => (same(c) ? card : c))
   const index = Math.max(
     0,
     cards.findIndex((c) => c.id === card.id),
@@ -71,6 +83,21 @@ function step(delta: number) {
     if (current?.id !== card.id) return
     spoken.textContent = local(card.title)
     if (focused) active?.focusPeek(delta)
+  })
+}
+/** Remembers the meat, and shows the dish on screen cooked with it. */
+function swap(meat: Meat, portions?: string) {
+  rememberMeat(meat)
+  const version = active && current && versionsOf(kitchen.cards, current.id).find((v) => v.meat === meat)
+  if (!version) {
+    void route()
+    return
+  }
+  history.replaceState(null, '', recipeUrl(version.card))
+  void route(portions).then(() => {
+    if (current?.id !== version.card.id) return
+    spoken.textContent = local(version.card.title)
+    active?.focusSwap()
   })
 }
 function afterClose(panel: Sheet, fn: () => void) {
@@ -175,6 +202,7 @@ async function route(portions?: string, arrival = 0) {
       browse,
       settings,
       step,
+      swap,
     })
     const place = () => {
       active?.dispose()
@@ -282,6 +310,13 @@ function settings() {
   body.append(
     el('h3', '', icon(Languages), t('Language', 'Wika', 'Lingua')),
     picker,
+    el(
+      'h3',
+      '',
+      icon(Beef),
+      t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
+    ),
+    meatPicker((meat) => afterClose(dialog, () => swap(meat))),
     el('h3', '', icon(Settings2), t('Appearance', 'Hitsura', 'Aspetto')),
     themes,
     el('h3', '', icon(Wind), t('Steam and mist', 'Usok at singaw', 'Vapore e nebbia')),

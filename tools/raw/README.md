@@ -1,19 +1,19 @@
 # Kucino ingredient models
 
-This directory builds the 56 ingredient models in [content/raw](../../content/raw). Each filename and its single top-level node use the ingredient ID. The same asset can appear in several recipes. **The models illustrate ingredients.** The [recipe data](../../content/recipes) supplies quantities, preparation, serving sizes, substitutions and safety instructions. Visible counts are illustrative. For example, the same lemon represents a recipe line for one lemon or three, and the pear study shows two specimens.
+This directory builds the 58 ingredient models in [content/raw](../../content/raw). Each filename and its single top-level node use the ingredient ID. The same asset can appear in several recipes. **The models illustrate ingredients.** The [recipe data](../../content/recipes) supplies quantities, preparation, serving sizes, substitutions and safety instructions. Visible counts are illustrative. For example, the same lemon represents a recipe line for one lemon or three, and the pear study shows two specimens.
 
-Codex (GPT-6) authored the geometry, textures and exporter for this isolated demo. The generator uses mathematical surfaces, hand-shaped profiles and seeded material patterns. All art is generated locally. It uses no external models, photographs, scanned food, copied textures or purchased assets. See [the recipe sources](../../content/recipes/README.md) for recipe attribution. Public-domain status of a source text does not determine the rights to these models. Human culinary, visual and rights review remain open.
+Codex (GPT-6) authored the first geometry, textures and exporter for this isolated demo. Claude resculpted the foods listed under [Sculpted in Blender](#sculpted-in-blender). The generator uses mathematical surfaces, hand-shaped profiles and seeded material patterns. All art is generated locally. It uses no external models, photographs, scanned food, copied textures or purchased assets. See [the recipe sources](../../content/recipes/README.md) for recipe attribution. Public-domain status of a source text does not determine the rights to these models. Human culinary, visual and rights review remain open.
 
 ## Rebuild and check
 
 These scripts sculpt the shapes and textures. The shipped files in `content/raw` then pass through the [food forge](../forge/README.md), which refines them and traces their light, so use this to rebuild what the app ships:
 
 ```sh
-node tools/forge.ts raw
+PYTHON=/path/to/python node tools/forge.ts raw
 python3 -B tests/asset-raw/test_raw.py
 ```
 
-Run from the repository root. The tested Linux authoring environment used Python 3.12.14, NumPy 2.3.5 and Pillow 13.0.0. The app reads the exported assets directly. The source checks use only the Python standard library.
+Run from the repository root. The Python named in `PYTHON` needs NumPy, SciPy, Pillow and Blender as a module (`pip install bpy scipy pillow`). The sculpts were made with bpy 5.3.1 in a separate environment. Poached chicken needs about 10 GB of memory, so the forge sculpts it alone. Another version of these tools can change the bytes slightly. The app reads the exported assets directly. The source checks use only the Python standard library.
 
 To look at the sculptures alone, build them in a separate directory with an output path and optional ingredient IDs. Without `--out`, the script overwrites the shipped files with unfinished ones.
 
@@ -32,6 +32,14 @@ RAW_SIZE=360 OUTPUT=/tmp/kucino-full node tools/previews.ts raw
 LITE=1 YAW=135 ANGLE=28 RAW_SIZE=240 OUTPUT=/tmp/kucino-lite node tools/previews.ts raw
 ```
 
+## Sculpted in Blender
+
+These foods looked like clay or plastic when built from formulas alone, so Blender shapes them: beef, lamb, pork, chicken, oxtail, poached chicken, garlic, ginger, taro, papaya, tamarind, bagoong, ube jam, ube ice cream and flan. Beans, kaong, mung beans, nata and chickpeas are poured into their bowls with Blender's rigid bodies, so they lie the way loose food does.
+
+- [carve.py](carve.py) cuts a piece into up to 1.5 million facets, shapes it with geometry nodes, and bakes the detail into textures on a light copy that phones can draw.
+- [nodes.py](nodes.py) is a short way to write those node fields as sums. [sculpts.py](sculpts.py) holds one recipe per food: fibres, pores, folds, bark, scars.
+- [physics.py](physics.py) drops loose pieces and waits for them to settle.
+
 ## How the models are built
 
 - [build.py](build.py) registers each ingredient. [studio.py](studio.py) sweeps elliptical sections along curved spines, revolves profiles, closes seams and end caps, computes normals and tangent frames, and exports indexed glTF 2.0 binaries. It centres the bounds and converts the longest dimension from millimetres to metres. Positive Y is up. The primary view looks in from positive Z.
@@ -46,15 +54,15 @@ LITE=1 YAW=135 ANGLE=28 RAW_SIZE=240 OUTPUT=/tmp/kucino-lite node tools/previews
 
 ## Verification and limits
 
-All 56 ingredient IDs across the nine source recipes have matching files. The median source model uses 11,064 triangles. The largest, `rice`, has 19,236. Materials sharing a finish are batched into one primitive. Each file requires one to five primitives. The exporter caps an ingredient at 25,000 triangles, eight primitives, 3,000,000 bytes and 1,024 pixels per image axis.
+All 58 ingredient IDs across the twelve recipes have matching files. The median model uses 11,804 triangles. The largest, `papaya`, has 24,244. Materials sharing a finish are batched into one primitive. Each file requires one to five primitives. The exporter caps an ingredient at 25,000 triangles, eight primitives, 3,000,000 bytes and 1,024 pixels per image axis.
 
 The local validation and packing run produced the following totals. Each recipe loads a subset.
 
 | Variant | Files | Total bytes | Total triangles | Largest file in bytes |
 | --- | ---: | ---: | ---: | ---: |
-| Source | 56 | 33,473,160 | 621,356 | 1,339,504 |
-| Packed full | 56 | 14,751,068 | 621,356 | 856,732 |
-| Packed lite | 56 | 10,281,264 | 267,566 | 446,084 |
+| Source | 58 | 44,197,844 | 656,274 | 1,949,580 |
+| Packed full | 58 | 23,047,968 | 656,274 | 1,297,928 |
+| Packed lite | 58 | 11,895,064 | 282,600 | 464,116 |
 
 [The five source checks](../../tests/asset-raw/test_raw.py) cover the ingredient registry, the adobo assets, the remaining recipes, bowl clearance and distinct sugar finishes. They check the GLB structure, bounds, normals, tangent frames, indexed geometry, positive volume per material, opposite edges across seams and embedded textures. The bowl test compares the vertices of the contents with the exterior profile. It caught and helped fix pieces piercing the ceramic. It cannot detect every possible overlap between individual pieces of food.
 

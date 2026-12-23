@@ -50,6 +50,9 @@ CATEGORIES = {
     "pancit": ("Pancit bihon", "Pancit"),
     "pears": ("Pear compote", "Poached pears"),
     "sinigang": ("Sinigang na baboy", "Sinigang"),
+    "sinigang_beef": ("Sinigang na baka", "Sinigang"),
+    "sinigang_chicken": ("Sinigang na manok", "Sinigang"),
+    "sinigang_lamb": ("Sinigang",),
     "tinola": ("Tinola",),
 }
 SEARCHES = {
@@ -61,6 +64,9 @@ SEARCHES = {
     "pancit": ("pancit bihon",),
     "pears": ("pear compote", "poached pears"),
     "sinigang": ("sinigang na baboy", "pork sinigang"),
+    "sinigang_beef": ("sinigang na baka", "beef sinigang", "sinigang bulalo"),
+    "sinigang_chicken": ("sinigang na manok", "chicken sinigang"),
+    "sinigang_lamb": ("lamb sinigang", "sinigang na tupa"),
     "tinola": ("chicken tinola",),
 }
 
@@ -271,8 +277,9 @@ def publish(source=PICKS, output=None):
     listing = output / "manifest.json"
     manifest = json.loads(listing.read_text()) if listing.exists() else {}
     for recipe, titles in picks.items():
-        if not re.fullmatch(r"[a-z]+", recipe):
+        if not re.fullmatch(r"[a-z_]+", recipe):
             raise ValueError(f"Bad recipe id {recipe}")
+        stem = recipe.replace("_", "-")
         # A dish that already has photos is left alone: the owner may have changed them.
         if manifest.get(recipe):
             continue
@@ -283,8 +290,8 @@ def publish(source=PICKS, output=None):
             if not facts:
                 raise ValueError(f"{title} is missing or not openly licensed")
             image = decode(download(facts.pop("image")))
-            file, sha256, (width, height) = save(image, 1600, 80, f"{recipe}-{number}", output)
-            thumb, thumb_sha256, _ = save(image, 420, 76, f"{recipe}-{number}-t", output)
+            file, sha256, (width, height) = save(image, 1600, 80, f"{stem}-{number}", output)
+            thumb, thumb_sha256, _ = save(image, 420, 76, f"{stem}-{number}-t", output)
             entries.append(
                 dict(file=file, sha256=sha256, thumb=thumb, thumbSha256=thumb_sha256,
                      width=width, height=height, **facts)

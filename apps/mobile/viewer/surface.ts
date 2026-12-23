@@ -7,6 +7,7 @@ import {
   MeshStandardMaterial,
   type Object3D,
   Vector3,
+  Vector4,
 } from 'three'
 import { arrange } from './arrange.ts'
 import { type Bath, FoodMaterial } from './food.ts'
@@ -138,19 +139,10 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
     { soft: 1, coat: 0.35, coatRoughness: 0.28, patches: 0.2, vivid: 0.42, tint: '#fffaf3', lift: 1.12 },
   ],
   [/shrimp|prawn/i, { ...WET, soft: 1, patches: 0.4, pores: 0.05, vivid: 0.82 }],
+  // Sculpted meat brings its own colour and relief, so little is added: a thin wet film.
   [
-    /^pork belly/i,
-    {
-      ...WET,
-      soft: 1,
-      patches: 0.5,
-      pores: 0.06,
-      vivid: 0.86,
-      tint: '#ffe9e2',
-      lift: 1.12,
-      blur: 4,
-      relief: 0.2,
-    },
+    /^pork belly|^simmered/i,
+    { coat: 0.42, coatRoughness: 0.27, soft: 0.9, patches: 0.35, pores: 0.05, vivid: 0.96 },
   ],
   [
     /^poached skin/i,
@@ -285,6 +277,7 @@ function bathFor(parts: Part[]) {
       vessel: false,
       walls: stock.walls,
       density: new Color().fromArray(stock.density),
+      tide: new Vector4(),
     }
     return { stock, surface, bath }
   }
@@ -324,7 +317,9 @@ export function dress(root: Object3D) {
     }
     if (mesh === found?.surface.mesh) {
       const edge = new Box3().setFromObject(mesh).max.x
-      const surface = new LiquidMaterial(found.stock.body, mesh.matrixWorld.clone(), found.stock.fat, edge)
+      const { stock, bath } = found
+      const place = mesh.matrixWorld.clone()
+      const surface = new LiquidMaterial(stock.body, place, stock.fat, edge, bath.level, bath.tide)
       surface.color.copy(found.bath.color)
       mesh.material = surface
       mesh.renderOrder = 1

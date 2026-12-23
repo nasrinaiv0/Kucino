@@ -1,8 +1,11 @@
 """Syrup, sweet beans and the two toppings in the halo-halo source."""
 
 import numpy as np
+from carve import carve
 from kitchen import liquid, vessel
+from physics import settle
 from proteins import block
+from sculpts import CUSTARD, SCOOP
 from studio import TAU, Finish, grid, mix, oval, rings, vec
 from texture import Field, maps, rind
 
@@ -14,7 +17,8 @@ def sweet_beans(model):
     rng = model.random
     skin = rind("bean", 0.214, 0.907)
     hilum = Finish("seed_scar", 0.312)
-    count = 101 if red else 53
+    count = 84 if red else 50
+    bodies = []
     for i in range(count):
         a = i * 2.399963 + rng.uniform(-0.034, 0.034)
         radius = np.sqrt((i + 0.5) / count) * 0.783
@@ -32,9 +36,12 @@ def sweet_beans(model):
                 5,
                 deform=lambda p, u, v: vec(p[..., 0], p[..., 1] + 0.28 * p[..., 0] ** 2, p[..., 2]),
             )
-            model.add(skin, bean.transform(pos, angles, scale))
+            bean.transform(pos, angles, scale)
+            model.add(skin, bean)
             spot = oval((0, 0.071, 0), (0.052, 0.006, 0.012), "e3ba93", 6, 3)
-            model.add(hilum, spot.transform(pos, angles, scale))
+            spot.transform(pos, angles, scale)
+            model.add(hilum, spot)
+            bodies.append([bean, spot])
         else:
 
             def beak(p, u, v):
@@ -44,10 +51,10 @@ def sweet_beans(model):
                 return vec(q[..., 0] + 0.267 * bulge, q[..., 1] + 0.269 * bulge, q[..., 2])
 
             pigment = mix("c97c2c", "fed57a", rng.uniform(0.168, 0.98))
-            model.add(
-                skin,
-                oval(pos, np.array([0.146, 0.121, 0.109]) * scale, pigment, 11, 7, angles, deform=beak),
-            )
+            pea = oval(pos, np.array([0.146, 0.121, 0.109]) * scale, pigment, 14, 9, angles, deform=beak)
+            model.add(skin, pea)
+            bodies.append([pea])
+    settle(bodies, bowl=0.29 if red else 0.2)
     return 103
 
 
@@ -57,6 +64,7 @@ def syrup_fruit(model):
     liquid(model, "d9c48a" if palm else "dcd6bd", "f6ecc8", level=0.41, rough=0.06, opacity=0.6)
     rng = model.random
     glazed = rind("palm_fruit" if palm else "coconut_gel", 0.09, 0.22)
+    bodies = []
     if palm:
         # Sugar palm fruit: soft, half clear ovals with a flat side, piled in syrup.
         for i in range(31):
@@ -78,6 +86,7 @@ def syrup_fruit(model):
                 ),
             )
             model.add(glazed, piece)
+            bodies.append([piece])
     else:
         # Coconut gel: wet, half clear cubes. Knife-cut, so the sides are flat and the edges soft.
         for i, (x, z) in enumerate(
@@ -94,6 +103,8 @@ def syrup_fruit(model):
                 (rng.uniform(-1.5, 1.5), rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3)),
             )
             model.add(glazed, part)
+            bodies.append([part])
+    settle(bodies, bowl=0.1)
     return 93
 
 
@@ -111,68 +122,38 @@ def custard(model):
     tint = mix(custard, amber, top)
     height = 0.114 * cloud * cap - (1 - top) * (0.834 * pores + 0.061 * f.grit())
     finish = maps("leche_flan", tint, height, 0.331 - 0.181 * top)
+    parts = []
     for i, (x, z, yaw) in enumerate([(-0.443, -0.079, 0.23), (0.431, 0.057, -0.14)]):
         dims = (0.369, 0.314, 0.377)
         piece = block(dims, "fffbf6", 0.967 * i, power=9, warp=0.018, sides=38)
-        piece.transform((x, 0, z), (yaw, 0, 0)).ground(0.006)
-        model.add(finish, piece)
+        parts.append(piece.transform((x, 0, z), (yaw, 0, 0)).ground(0.006))
+    model.add(*carve(finish, parts, CUSTARD))
 
     return 117
 
 
 def scoop(model):
-    f = Field(512, 384, seed=19)
-    cloud = f.fbm(7)
-    t = f.y + 0.009 * cloud + 0.025 * np.sin(f.x * TAU * 4)
-    ridges = f.noise(11, 137, y=t)
-    cracks = np.maximum(0, f.noise(29, 56, y=t) + 0.56 * cloud - 0.89)
-    grit = f.grit()
-    color = mix(
-        "662a88", "c68cdb", 0.534 + 0.106 * cloud + 0.048 * ridges - 0.106 * cracks + 0.032 * grit
-    )
-    normal = 0.79 * cloud + 0.135 * grit + 0.31 * ridges - 0.69 * cracks
-    finish = maps("purple_yam_ice_cream", color, normal, 0.465 + 0.05 * cloud - 0.021 * grit)
-    shavings = rind("frozen_curls", 0.45, 2.49)
     rng = model.random
+    parts = []
     for i, (x, z, scale) in enumerate([(-0.44, -0.088, 1.021), (0.439, 0.072, 0.955)]):
         u, v = rings(29, 46)
         a = np.pi * v
         y = -np.cos(a)
-        rough = rng.uniform(-1, 1, u.shape)
-        foot = np.exp(-(((v - 0.324) / 0.093) ** 2))
-        lip = np.sin(13 * u + 0.32 * i) + 0.44 * np.sin(19 * u)
-        radius = np.sin(a) * (
-            1
-            + 0.021 * np.sin(7 * u + v * 29)
-            + 0.023 * rough
-            + 0.018 * np.cos(3 * u + v * 5)
-            + foot * (0.114 + 0.049 * lip + 0.037 * rough)
-        )
         y = np.where(y < -0.569, -0.562 + 0.101 * (y + 0.562), y)
-        y += np.sin(a) * (0.024 * rough + 0.024 * np.sin(3 * u + v * 8))
-        p = vec(np.cos(u) * radius, y, -np.sin(u) * radius)
-        part = (
-            grid(p, "fffafe", (u / TAU, v))
-            .transform((x, 0, z), (0.49 * i, 0.04, 0.012), 0.491 * scale)
-            .ground()
-        )
-        model.add(finish, part)
-        for j in range(32):
-            theta = TAU * j / 32 + rng.uniform(-0.091, 0.091)
-            r = rng.uniform(0.411, 0.458) * scale
-            pos = (x + r * np.cos(theta), rng.uniform(0.045, 0.128), z - r * np.sin(theta))
-            dims = rng.uniform([0.03, 0.034, 0.056], [0.074, 0.089, 0.121])
-            tone = mix("8c4ca5", "c58cd4", rng.random())
-            part = oval(
-                pos,
-                dims,
-                tone,
-                8,
-                5,
-                (theta, rng.uniform(-0.76, 0.76), 0.429),
-                deform=lambda p, u, v: p * (1 + 0.221 * np.cos(3 * u + v * 5))[..., None],
-            )
-            model.add(shavings, part)
+        skirt = 1 + 0.05 * np.exp(-(((v - 0.324) / 0.093) ** 2))
+        p = vec(np.cos(u) * np.sin(a) * skirt, y, -np.sin(u) * np.sin(a) * skirt)
+        dome = grid(p, "ffffff", (u / TAU, v))
+        parts.append(dome.transform((x, 0, z), (0.49 * i, 0.04, 0.012), 0.491 * scale).ground())
+        for j in range(22):
+            # Cream squeezed out from under the scoop clings round its foot.
+            theta = TAU * j / 22 + rng.uniform(-0.14, 0.14)
+            r = rng.uniform(0.4, 0.46) * scale
+            dims = rng.uniform([0.04, 0.03, 0.08], [0.085, 0.055, 0.15])
+            pos = (x + r * np.cos(theta), dims[1] * rng.uniform(0.7, 1.3), z - r * np.sin(theta))
+            turn = (theta, rng.uniform(-0.5, 0.5), rng.uniform(-0.4, 0.4))
+            parts.append(oval(pos, dims, "ffffff", 10, 6, turn))
+    finish = Finish("purple_yam_ice_cream", 0.5)
+    model.add(*carve(finish, parts, SCOOP))
     return 116
 
 

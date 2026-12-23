@@ -38,6 +38,9 @@ export const cameraDefaults: Record<string, number> = { adobo: 39, halo: 25 }
 const mixed: Record<string, string> = {
   adobo: 'soy',
   sinigang: 'tamarind',
+  sinigang_beef: 'tamarind',
+  sinigang_chicken: 'tamarind',
+  sinigang_lamb: 'tamarind',
   tinola: 'rice_wash',
   pancit: 'bihon',
   kare: 'peanuts',

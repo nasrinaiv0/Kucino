@@ -7,5 +7,26 @@
   "pancit": { "type": "noodles", "main": ["chicken", "seafood"], "served": "hot", "special": false },
   "pears": { "type": "dessert", "main": ["fruit"], "served": null, "special": false },
   "sinigang": { "type": "soup", "main": ["pork"], "served": "hot", "special": true },
+  "sinigang_beef": {
+    "type": "soup",
+    "main": ["beef"],
+    "served": "hot",
+    "special": true,
+    "of": "sinigang"
+  },
+  "sinigang_chicken": {
+    "type": "soup",
+    "main": ["chicken"],
+    "served": "hot",
+    "special": true,
+    "of": "sinigang"
+  },
+  "sinigang_lamb": {
+    "type": "soup",
+    "main": ["lamb"],
+    "served": "hot",
+    "special": true,
+    "of": "sinigang"
+  },
   "tinola": { "type": "soup", "main": ["chicken"], "served": "hot", "special": false }
 }

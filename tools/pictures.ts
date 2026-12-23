@@ -20,7 +20,7 @@ const MAX_BYTES = 40 * 1024 * 1024
 
 const shot = z.union(SHOTS.map((n) => z.literal(n)))
 const line = z.strictObject({
-  recipe: z.string().regex(/^[a-z]+$/),
+  recipe: z.string().regex(/^[a-z_]+$/),
   shot,
   // A plain name, so nothing outside the given folder can be read.
   file: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*\.(?:png|jpg|webp)$/),

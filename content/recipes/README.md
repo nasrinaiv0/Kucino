@@ -1,6 +1,6 @@
 # Recipe sources and adaptations
 
-Seven of these nine JSON files contain recipe adaptations for the isolated Kucino demonstration. The original texts are by **Wikibooks contributors**. The adaptations, including the English, Filipino and [Italian recipe texts](../locales/it.json), are shared under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). Keep the credit, edition link, license and change notice when sharing. Further adaptations must retain the same or a compatible license. No Wikibooks images were copied. No endorsement or warranty is implied.
+Ten of these twelve JSON files contain recipe adaptations for the isolated Kucino demonstration. The original texts are by **Wikibooks contributors**. The adaptations, including the English, Filipino and [Italian recipe texts](../locales/it.json), are shared under [Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). Keep the credit, edition link, license and change notice when sharing. Further adaptations must retain the same or a compatible license. No Wikibooks images were copied. No endorsement or warranty is implied.
 
 ## Editions
 
@@ -10,6 +10,7 @@ The six Filipino collection sources were checked on 20 December 2026 UTC and the
 | --- | --- | --- | --- |
 | [adobo.json](adobo.json) | [Cookbook:Adobo Chicken (Philippine)](https://en.wikibooks.org/w/index.php?title=Cookbook:Adobo_Chicken_(Philippine)&oldid=4630209) | 12 April 2026 | [History](https://en.wikibooks.org/w/index.php?title=Cookbook:Adobo_Chicken_(Philippine)&action=history) |
 | [sinigang.json](sinigang.json) | [Cookbook:Sinigang (Philippine Sour Soup)](https://en.wikibooks.org/w/index.php?title=Cookbook:Sinigang_(Philippine_Sour_Soup)&oldid=4605288) | 4 December 2025 | [History](https://en.wikibooks.org/w/index.php?title=Cookbook:Sinigang_(Philippine_Sour_Soup)&action=history) |
+| [sinigang_beef.json](sinigang_beef.json), [sinigang_chicken.json](sinigang_chicken.json), [sinigang_lamb.json](sinigang_lamb.json) | The same edition as sinigang.json, with the pork replaced | 4 December 2025 | As above |
 | [pancit.json](pancit.json) | [Pagluluto:Pansit Bihon](https://tl.wikibooks.org/w/index.php?title=Pagluluto:Pansit_Bihon&oldid=27877) | 2 May 2021 | [History](https://tl.wikibooks.org/w/index.php?title=Pagluluto:Pansit_Bihon&action=history) |
 | [tinola.json](tinola.json) | [Pagluluto:Tinolang Manok](https://tl.wikibooks.org/w/index.php?title=Pagluluto:Tinolang_Manok&oldid=28055) | 3 May 2021 | [History](https://tl.wikibooks.org/w/index.php?title=Pagluluto:Tinolang_Manok&action=history) |
 | [kare.json](kare.json) | [Cookbook:Kare-Kare (Oxtail and Vegetables in Peanut Sauce)](https://en.wikibooks.org/w/index.php?title=Cookbook:Kare-Kare_(Oxtail_and_Vegetables_in_Peanut_Sauce)&oldid=4629624) | 8 April 2026 | [History](https://en.wikibooks.org/w/index.php?title=Cookbook:Kare-Kare_(Oxtail_and_Vegetables_in_Peanut_Sauce)&action=history) |
@@ -17,6 +18,8 @@ The six Filipino collection sources were checked on 20 December 2026 UTC and the
 | [aglio.json](aglio.json) | [Libro di cucina/Ricette/Spaghetti aglio, olio e peperoncino](https://it.wikibooks.org/w/index.php?title=Libro_di_cucina/Ricette/Spaghetti_aglio,_olio_e_peperoncino&oldid=384730) | 25 September 2020 | [History](https://it.wikibooks.org/w/index.php?title=Libro_di_cucina/Ricette/Spaghetti_aglio,_olio_e_peperoncino&action=history) |
 
 ## Editorial choices
+
+Claude adapted `sinigang_beef`, `sinigang_chicken` and `sinigang_lamb` from `sinigang` on 23 December 2026, so people who do not eat pork can cook the dish. Only the meat, the steps and equipment that depend on it, the descriptions and the safety notes changed. Temperatures follow [FoodSafety.gov](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures). Nobody has cooked them or reviewed them, and they make no halal or kosher claim.
 
 Codex translated and reorganized the methods, named equipment, separated preparation from cooking, identified the ingredients used at each step and added safety reminders. The recipes have yet to undergo human culinary, language, food safety and rights review. The cuisine and country fields group the demonstration recipes. No exclusive historical origin or chef attribution is inferred.
 

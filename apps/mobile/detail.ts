@@ -18,6 +18,8 @@ import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import type { Kitchen } from './data.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
+import type { Meat } from './meats/family.ts'
+import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
 import {
   action,
@@ -46,6 +48,8 @@ type Actions = {
   settings: () => void
   cook: (data: Scaled, resume?: Session) => void
   step: (delta: number) => void
+  /** Cooks the same dish with another meat, for the amount already chosen. */
+  swap: (meat: Meat, portions: string) => void
 }
 export type Surroundings = {
   previous: RecipeCard | null
@@ -179,6 +183,7 @@ export class Detail {
   #minus: HTMLButtonElement
   #guide = el('div', 'guide-actions')
   #save: HTMLButtonElement
+  #swap: HTMLButtonElement | null
   #viewer: Viewer
   #nav = el('nav', 'sections')
   #sections: HTMLElement[] = []
@@ -253,6 +258,7 @@ export class Detail {
       this.#equipment(),
     )
     this.#save = button('circle save', '', () => this.#bookmark(), icon(Bookmark, 20))
+    this.#swap = swapButton(kitchen.cards, card, (meat) => actions.swap(meat, this.#requested))
     this.#field()
     this.#renderRows()
     this.#renderSteps()
@@ -311,6 +317,7 @@ export class Detail {
         el('span', '', `${t('Prep', 'Paghahanda', 'Preparazione')} ${minutes(recipe.prepMinutes)}`),
       !!recipe.cookMinutes &&
         el('span', '', `${t('Cook', 'Luto', 'Cottura')} ${minutes(recipe.cookMinutes)}`),
+      this.#swap,
     )
     return el(
       'header',
@@ -630,6 +637,9 @@ export class Detail {
     this.#save.setAttribute('aria-label', label)
     this.#save.title = label
     pressed(this.#save, value)
+  }
+  focusSwap() {
+    this.#swap?.focus({ preventScroll: true })
   }
   focusPeek(side: number) {
     this.#viewer.root.querySelector<HTMLButtonElement>(`.peek.${side < 0 ? 'before' : 'after'}`)?.focus()

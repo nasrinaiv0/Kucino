@@ -1,11 +1,13 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { dishPhoto } from '../home/deck.ts'
+import { gather } from '../meats/family.ts'
 import { el, picture, t } from '../ui.ts'
 import { address, type Choice, TYPES, valuesOf } from './facets.ts'
 import { valueName } from './labels.ts'
 
 /** Round photo links for each kind of dish, the owner's specials first. */
-export function categories(cards: RecipeCard[], choice?: Choice) {
+export function categories(all: RecipeCard[], choice?: Choice) {
+  const cards = gather(all, null)
   const links = new Map<string, HTMLAnchorElement>()
   const taken = new Set<string>()
   const items = ['special', ...TYPES].flatMap((type) => {

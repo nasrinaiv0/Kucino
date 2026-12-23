@@ -39,6 +39,19 @@
     { "id": "nxRKEEgsyec", "title": "PORK SINIGANG RECIPE (Sinigang Na Baboy)", "channel": "Yummy Kitchen" },
     { "id": "LWH_KCB_exA", "title": "Sinigang na Baboy", "channel": "Chef Ron Bilaro" }
   ],
+  "sinigang_beef": [
+    { "id": "KOTFW1OYe2o", "title": "How to Cook Beef Ribs Sinigang (Beef Soup or Sinigang na Baka)", "channel": "Panlasang Pinoy" },
+    { "id": "gRk3hDa2J5c", "title": "How to Cook Authentic Beef Sinigang | Filipino Sour Soup!", "channel": "Jingle Butler" },
+    { "id": "b_XqoQ5eVN8", "title": "BEEF SINIGANG | SINIGANG NA BAKA", "channel": "JM Simple-Cooking" }
+  ],
+  "sinigang_chicken": [
+    { "id": "OV3UDW53S3Q", "title": "How to Cook Sinigang na Manok | Chicken Sinigang | Chicken Recipe", "channel": "JEAN cooking" },
+    { "id": "gPbagTlwQ50", "title": "Sinigang na Manok Recipe", "channel": "Nina Bacani" }
+  ],
+  "sinigang_lamb": [
+    { "id": "6YtjCAzTMeI", "title": "HOW TO COOK SINIGANG NA LAMB / BY GRACE ZULUETA LUTO NI MANAY", "channel": "Grace Zulueta" },
+    { "id": "hC8UkO0XMiU", "title": "#17th Series #MY SINIGANG NA TUPA (LAMB STEW)", "channel": "Abner Yalung" }
+  ],
   "tinola": [
     { "id": "ZnySXYxTToE", "title": "Classic Tinolang Manok | The Best Chicken Tinola Recipe", "channel": "GetRecipe" },
     { "id": "Tv9frx6g0ms", "title": "How to Cook Tinolang Manok the Classic and Simple Way | Chicken Tinola | Easy Chicken Recipe", "channel": "Hello Munchy" },

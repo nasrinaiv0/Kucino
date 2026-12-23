@@ -1,8 +1,10 @@
 """Carrot, ginger, gabi and horseradish. Scars, bark and growth rings."""
 
 import numpy as np
+from carve import carve
 from produce import cut_finish, section
-from studio import TAU, mix, oval, rings, shade, tube
+from sculpts import CORM, RHIZOME
+from studio import TAU, Finish, mix, oval, rings, shade, tube
 from texture import Field, fibre, maps
 
 
@@ -175,7 +177,7 @@ def horseradish(model):
 
 
 def taro(model):
-    bark = root_skin("taro")
+    bark, corms = Finish("taro_skin", 0.8), []
     hair = fibre("taro_fibre", 0.73)
     for x, z, scale, yaw in [(-0.337, -0.016, 1, 0.187), (0.313, -0.386, 0.728, -0.084)]:
         u, v = rings(33, 31)
@@ -200,7 +202,7 @@ def taro(model):
             ),
         )
         corm.transform((x, 0, z), (yaw, 0.03, -1.448), scale).ground()
-        model.add(bark, corm)
+        corms.append(corm)
         for _ in range(23):
             idx = model.random.integers(len(corm.points))
             origin = corm.points[idx]
@@ -218,6 +220,7 @@ def taro(model):
                 5,
             ).transform(origin, (model.random.uniform(0, TAU), 0, 0))
             model.add(hair, strand)
+    model.add(*carve(bark, corms, CORM))
     cut = cut_finish("taro")
     for i, (x, z) in enumerate([(0.265, 0.293), (0.543, 0.19)]):
         model.add(
@@ -230,7 +233,7 @@ def taro(model):
 
 
 def ginger(model):
-    skin = root_skin("ginger")
+    skin = Finish("ginger_skin", 0.6)
     branches = [
         [
             [-0.852, 0.13, -0.04, 0],
@@ -278,32 +281,21 @@ def ginger(model):
             [-0.252, 0.458, 0.198, 0],
         ],
     ]
+    knobs = []
     for branch in branches:
         count = 27 if len(branch) > 7 else 17
         u, v = rings(count + 1, 19)
         tone = shade("e9cb96", 0.947 + 0.059 * np.cos(34 * v + 1.23 * np.sin(3 * u)))
-        model.add(
-            skin,
-            tube(
-                branch,
-                tone,
-                19,
-                count,
-                deform=lambda p, u, v: (
-                    p
-                    * (1 + 0.046 * np.sin(4 * u + v * 11) + 0.044 * np.cos(34 * v + np.sin(3 * u)))[
-                        ..., None
-                    ]
-                ),
-            ),
-        )
+        ribs = (1 + 0.046 * np.sin(4 * u + v * 11) + 0.044 * np.cos(34 * v + np.sin(3 * u)))[..., None]
+        knobs.append(tube(branch, tone, 19, count, deform=lambda p, u, v, ribs=ribs: p * ribs))
     for center, scale in [
         ((-0.688, 0.269, -0.58), 0.105),
         ((0.291, 0.386, -0.468), 0.116),
         ((0.593, 0.261, -0.127), 0.069),
         ((-0.353, 0.409, 0.127), 0.079),
     ]:
-        model.add(skin, oval(center, (scale, scale * 1.17, scale * 0.82), "e6bf83", 12, 7))
+        knobs.append(oval(center, (scale, scale * 1.17, scale * 0.82), "e6bf83", 12, 7))
+    model.add(*carve(skin, knobs, RHIZOME))
     rounds(
         model,
         "b58452",

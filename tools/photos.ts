@@ -43,7 +43,7 @@ export const photoEntry = fields.refine(
 )
 export type PhotoEntry = z.infer<typeof photoEntry>
 export const MAX_PHOTOS = 24
-export const photoManifest = z.record(z.string().regex(/^[a-z]+$/), z.array(photoEntry).max(MAX_PHOTOS))
+export const photoManifest = z.record(z.string().regex(/^[a-z_]+$/), z.array(photoEntry).max(MAX_PHOTOS))
 
 export async function photoLibrary(directory: string, emit: (file: string, data: Buffer) => Promise<string>) {
   const text = await readFile(join(directory, 'manifest.json'), 'utf8').catch(

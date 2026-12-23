@@ -6,7 +6,20 @@ import { approvedSources, type SceneLock, textMatches } from './bindings.ts'
 import { digest, librarySchema, Media } from './media.ts'
 import { StoreError } from './store.ts'
 
-const ids = ['adobo', 'sinigang', 'pancit', 'tinola', 'kare', 'halo', 'aglio', 'pears', 'gelato']
+const ids = [
+  'adobo',
+  'sinigang',
+  'sinigang_beef',
+  'sinigang_chicken',
+  'sinigang_lamb',
+  'pancit',
+  'tinola',
+  'kare',
+  'halo',
+  'aglio',
+  'pears',
+  'gelato',
+]
 export function readCandidates() {
   const italian: Record<string, string> = JSON.parse(readFileSync('content/locales/it.json', 'utf8'))
   return ids.map((id) => {

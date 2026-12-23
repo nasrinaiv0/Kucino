@@ -3,11 +3,13 @@
 A C++ program that finishes the food models on the build machine, so phones receive the result and do none of the work. It adds no dependency: `tools/forge.ts` compiles it with the system's C++20 compiler and checks everything that goes in and comes out.
 
 ```sh
-node tools/forge.ts                      # every model, about two minutes on four cores
+PYTHON=/path/to/python node tools/forge.ts   # every model
 node tools/forge.ts raw/tomato           # one model
 node tools/forge.ts cooked --verify      # compare content/ with a fresh build, change nothing
 node tools/assets.ts                     # then pack for the app
 ```
+
+Sculpting ingredients needs a Python with Blender's `bpy` module and SciPy ([setup](../raw/README.md#rebuild-and-check)). Finishing dishes needs neither.
 
 `CXX`, `PYTHON` and `OUTPUT` choose the compiler, the interpreter and another output folder. `DETAIL=1` prints each part's triangle count before and after.
 
@@ -25,7 +27,7 @@ node tools/assets.ts                     # then pack for the app
 ## Where the inputs come from
 
 - Ingredients are sculpted fresh by `tools/raw/build.py --bare`, which leaves out the older, rougher shading.
-- Dishes come from the commit named in `AUTHORED` in `tools/forge.ts`, the last one that holds them as the [cooked studio](../cooked/README.md) wrote them. Keep that commit reachable. After changing a dish in the studio, commit it and move `AUTHORED` to that commit.
+- Dishes come from the commits named at the top of `tools/forge.ts`, which hold them as the [cooked studio](../cooked/README.md) wrote them: `RESCULPTED` for the four sinigangs and `AUTHORED` for the rest. Keep both commits reachable. After changing a dish in the studio, commit it first and name that commit for it.
 
 ## Where the light is kept
 

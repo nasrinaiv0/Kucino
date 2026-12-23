@@ -6,7 +6,7 @@ const languageKey = 'kucino-ui-lang'
 const themeKey = 'kucino-ui-theme'
 const steamKey = 'kucino-ui-steam'
 type Theme = 'system' | 'light' | 'dark'
-function stored(key: string) {
+export function stored(key: string) {
   try {
     return localStorage.getItem(key)
   } catch {

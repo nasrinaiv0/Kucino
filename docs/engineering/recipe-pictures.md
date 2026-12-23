@@ -2,7 +2,7 @@
 
 **Codex only.** The owner gave this job to Codex on 23 December 2026. Claude and other agents do not generate, edit or replace these pictures. Read [AGENTS.md](../../AGENTS.md) first.
 
-**The result:** 45 pictures, five for each of the nine recipes, that look like photos from one real shoot. Kucino should look like it cooked and photographed its own food.
+**The result:** 60 pictures, five for each of the twelve recipes, that look like photos from one real shoot. Kucino should look like it cooked and photographed its own food.
 
 The app is ready for them. It already accepts AI images, puts them ahead of a dish's other photos and credits them as "AI image made for Kucino".
 
@@ -139,6 +139,18 @@ Leave out: eggplant, okra, pak choi, prawns, whole tamarind pods, noodles.
 4. Raw pork belly alone on its own board. Apart from it: tomatoes, onions, taro, horseradish roots, string beans, water spinach, green chillies, tamarind paste, fish sauce, salt, pepper, MSG in a small bowl, a jug of water.
 5. The soup simmering in a large pot just after the water spinach goes in.
 
+### sinigang_beef, sinigang_chicken and sinigang_lamb: the same soup without pork
+
+These are for people who do not eat pork, so **no pork may appear in any of these fifteen pictures.** Use the five sinigang shots above, with the same bowl and vegetables, and change only the meat.
+
+| Recipe | Cooked, in shots 1, 2, 3 and 5 | Raw, in shot 4 |
+| --- | --- | --- |
+| sinigang_beef | Fork-tender chunks of beef, brown-grey, with visible long fibres and soft connective tissue | Cubes of red beef with a little white fat |
+| sinigang_chicken | Chicken pieces on the bone, pale and opaque, skin soft and not browned | Chicken pieces, skin on |
+| sinigang_lamb | Smaller tender chunks of lamb, grey-brown, with a thin edge of fat | Cubes of dark pink lamb with a little white fat |
+
+Do not add halal or kosher marks, or any words about religion.
+
 ### tinola: Chicken Tinola
 
 Leave out: carrots, potatoes, chayote, moringa leaves, spring onion, coriander.
@@ -200,4 +212,4 @@ npm run test:e2e -- --project=chromium --trace off
 
 ## Hand over
 
-In the pull request, show a sheet of all 45 pictures and app screenshots at 390 and 834 pixels wide. State the image model, its terms on commercial use, the cost, how many tries you rejected and anything still wrong. Ask someone other than Codex to compare the pictures with the recipes. Do not merge or deploy.
+In the pull request, show a sheet of all 60 pictures and app screenshots at 390 and 834 pixels wide. State the image model, its terms on commercial use, the cost, how many tries you rejected and anything still wrong. Ask someone other than Codex to compare the pictures with the recipes. Do not merge or deploy.

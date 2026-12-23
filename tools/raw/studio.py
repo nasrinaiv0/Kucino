@@ -79,6 +79,9 @@ class Surface:
     uv: np.ndarray
     color: np.ndarray
     faces: np.ndarray
+    # Set only by Blender's steps: the place before the piece fell, and baked normals.
+    rest: np.ndarray | None = None
+    normal: np.ndarray | None = None
 
     def transform(self, position=(0, 0, 0), angles=(0, 0, 0), scale=1):
         self.points = (self.points * scale) @ rotation(*angles).T + position
@@ -254,6 +257,14 @@ class Model:
         if len(faces) > 25000 or len(groups) > 8:
             raise ValueError(f"{self.name} has {len(faces)} triangles and {len(groups)} draws")
         n, t = normals_and_tangents(p, uv, faces)
+        # Baked relief only fits the exact normals it was baked against.
+        first = 0
+        for part in parts:
+            if part.normal is not None:
+                n[first : first + len(part.points)] = unit(part.normal)
+            first += len(part.points)
+        if any(part.normal is not None for part in parts):
+            t = unit(t - (n * t).sum(-1, keepdims=True) * n)
         srgb = np.clip(color / 255, 0, 1)
         linear = np.where(srgb <= 0.04045, srgb / 12.92, ((srgb + 0.055) / 1.055) ** 2.4)
         if not self.bare:

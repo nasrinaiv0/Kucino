@@ -141,61 +141,6 @@ def tomato_seeds(rng):
     return seeds
 
 
-# Green papaya: pale firm flesh round a hollow lined with rows of soft white seeds.
-def papaya_hollow(x, z):
-    """Share of the way across the hollow: 0 in its middle, 1 at its lip."""
-    a = np.arctan2(z / 0.5, x)
-    lip = 0.6 + 0.03 * np.cos(5 * a + 0.6) + 0.018 * np.sin(3 * a)
-    return np.hypot(x + 0.01, z / (0.485 + 0.07 * x)) / lip
-
-
-def papaya_height(x, z):
-    h = papaya_hollow(x, z)
-    bowl = -0.2 * (1 - np.clip(h, 0, 1.0) ** 2.6)
-    return bowl - 0.012 * np.exp(-(((h - 1) / 0.05) ** 2))
-
-
-def papaya_face():
-    f, x, z = canvas(seed=23)
-    cloud, fine, grit = f.fbm(5, 5), f.fbm(42, 3), f.grit()
-    h = papaya_hollow(x, z) + 0.008 * cloud
-    rim = np.hypot(x, z / (0.485 + 0.07 * x))
-    flesh = mix("e0e8b8", "eef1d0", 0.5 + 0.1 * cloud + 0.08 * fine)
-    # Greener under the skin, with a ring of fine vessels just inside it.
-    flesh = mix(flesh, "a9c878", smooth(rim, 0.84, 0.99) * 0.85)
-    a = np.arctan2(z / 0.5, x)
-    vessels = smooth(np.sin(a * 58 + 3 * cloud), 0.72, 0.98) * np.exp(-(((rim - 0.86) / 0.025) ** 2))
-    flesh = mix(flesh, "c3d693", 0.6 * vessels)
-    lining = mix("e9e6bd", "f7f4dc", 0.5 + 0.2 * cloud + 0.22 * f.noise(16, 120))
-    albedo = mix(lining, flesh, smooth(h, 0.97, 1.05))
-    wet = 0.2 + 0.07 * fine + 0.05 * cloud
-    return flat("papaya_flesh", shade(albedo, 1 + 0.01 * grit), 0.6 * cloud + 0.4 * fine + 0.1 * grit, wet)
-
-
-def papaya_seeds(rng):
-    seeds = []
-    # The lowest layer covers the floor, then more crowd the walls they grow from.
-    for low, high, count, gap, lift in [(0, 0.94, 104, 0.06, 0.016), (0.42, 0.92, 58, 0.066, 0.05)]:
-        inside = lambda x, z: abs(z) < 0.4 and low < papaya_hollow(x, z) < high  # noqa: B023, E731
-        for x, z in scatter(rng, inside, count, gap, box=0.7):
-            size = rng.uniform(0.6, 1.08)
-            y = papaya_height(x, z) + lift + rng.uniform(-0.008, 0.008)
-            out = np.arctan2(-z, x)
-            tone = shade(mix("e8e8c4", "fdfbee", rng.uniform(0, 1)), np.array(rng.uniform(0.94, 1.0)))
-            seeds.append(
-                oval(
-                    (x, y, z),
-                    np.array([0.043, 0.034, 0.035]) * size,
-                    tone,
-                    8,
-                    5,
-                    (out + rng.normal(0, 0.5), rng.normal(0, 0.3), rng.uniform(-0.2, 0.7)),
-                    deform=plump,
-                )
-            )
-    return seeds
-
-
 def peel(name, rough, colors, streaks=0.3, dots=0.4, bumps=0.1, seed=3):
     """Fruit skin: colour that drifts in bands from stem to tip, with fine pale pores."""
     f = Field(384, 384, seed=seed)

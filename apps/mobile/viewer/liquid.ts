@@ -1,4 +1,4 @@
-import { type Matrix4, MeshPhysicalMaterial } from 'three'
+import { type Matrix4, MeshPhysicalMaterial, type Vector4 } from 'three'
 import { swap } from './food.ts'
 
 const head = /* glsl */ `
@@ -50,10 +50,19 @@ const surface = /* glsl */ `
 export class LiquidMaterial extends MeshPhysicalMaterial {
   readonly #place: Matrix4
   readonly #fat: number
-  readonly #edge: number
-  constructor(body: number, place: Matrix4, fat: number, edge: number) {
+  /** Radius of the surface, and the height it rests at. */
+  readonly edge: number
+  readonly level: number
+  /** A soup moves freely in its bowl. A spoonful of syrup stays where it was poured. */
+  readonly soup: boolean
+  /** Slope in both directions, change of height at the middle, and how far spinning hollows it. */
+  readonly tide: Vector4
+  constructor(body: number, place: Matrix4, fat: number, edge: number, level: number, tide: Vector4) {
     super()
-    this.#edge = edge
+    this.edge = edge
+    this.level = level
+    this.soup = fat > 0
+    this.tide = tide
     this.#fat = fat
     this.#place = place
     this.transparent = true
@@ -67,16 +76,21 @@ export class LiquidMaterial extends MeshPhysicalMaterial {
   override onBeforeCompile(shader: Parameters<MeshPhysicalMaterial['onBeforeCompile']>[0]) {
     shader.uniforms.uPlace = { value: this.#place }
     shader.uniforms.uFat = { value: this.#fat }
-    shader.uniforms.uEdge = { value: this.#edge }
+    shader.uniforms.uEdge = { value: this.edge }
+    shader.uniforms.uTide = { value: this.tide }
     shader.vertexShader = swap(
       swap(
         shader.vertexShader,
         '#include <common>',
-        '#include <common>\nuniform mat4 uPlace; varying vec3 vFood; varying vec3 vAcross; varying vec3 vAlong;',
+        '#include <common>\nuniform mat4 uPlace; uniform vec4 uTide; uniform float uEdge; varying vec3 vFood; varying vec3 vAcross; varying vec3 vAlong;',
       ),
       '#include <project_vertex>',
-      `#include <project_vertex>
-  vFood = ( uPlace * vec4( transformed, 1. ) ).xyz;
+      `vFood = ( uPlace * vec4( transformed, 1. ) ).xyz;
+  // Spinning hollows the middle and lifts the edge, by as much as each other. The edge
+  // reaches a little further out, because the bowl widens there.
+  float hollow = uTide.w * ( dot( vFood.xz, vFood.xz ) - .5 * uEdge * uEdge );
+  transformed += inverse( mat3( uPlace ) ) * vec3( vFood.x * hollow / uEdge, hollow, vFood.z * hollow / uEdge );
+  #include <project_vertex>
   vAcross = normalMatrix * vec3( uPlace[0][0], uPlace[1][0], uPlace[2][0] );
   vAlong = normalMatrix * vec3( uPlace[0][2], uPlace[1][2], uPlace[2][2] );`,
     )

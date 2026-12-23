@@ -4,6 +4,8 @@ import { chefs } from '../chefs/chefs.ts'
 import { chefTile } from '../chefs/tile.ts'
 import type { Kitchen } from '../data.ts'
 import { categories } from '../explore/categories.ts'
+import { chosenMeat } from '../meats/choice.ts'
+import { familyOf, gather } from '../meats/family.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
 import { action, button, el, icon, local, picture, t } from '../ui.ts'
@@ -29,9 +31,10 @@ function row(card: RecipeCard, note: string, open: () => void) {
   )
 }
 export function homePage(kitchen: Kitchen, actions: Actions): Page {
-  const { cards } = kitchen
+  const { cards: all } = kitchen
+  const cards = gather(all, chosenMeat())
   // A dish on either side shows at once that the counter turns.
-  const last = cards.findIndex((c) => c.id === actions.last?.id)
+  const last = cards.findIndex((c) => actions.last && familyOf(c.id) === familyOf(actions.last.id))
   const start = last >= 0 ? last : Math.min(1, cards.length - 1)
   const name = el('h1', '')
   const place = el('p', 'place')
@@ -53,9 +56,9 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const refresh = () => {
     const busy = kitchen.active.flatMap((session) => {
       const { id, version } = session.snapshot.recipe
-      return cards.filter((c) => c.id === id && c.version === version)
+      return all.filter((c) => c.id === id && c.version === version)
     })
-    const kept = cards.filter((c) => kitchen.bookmarked(c.id, c.version) && !busy.includes(c))
+    const kept = all.filter((c) => kitchen.bookmarked(c.id, c.version) && !busy.includes(c))
     mine.replaceChildren(
       ...[...new Set(busy)].map((c) =>
         row(c, t('Still cooking', 'Niluluto pa', 'In preparazione'), () => actions.open(c)),

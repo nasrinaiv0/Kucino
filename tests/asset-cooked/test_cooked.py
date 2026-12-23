@@ -1,4 +1,4 @@
-"""Read the nine cooked GLBs directly, independently of the generator and viewer."""
+"""Read every cooked GLB directly, independently of the generator and viewer."""
 
 import json
 import math
@@ -14,6 +14,9 @@ GROUPS = {
     "pears": "pear lemon powdered_sugar",
     "adobo": "chicken rice soy pepper garlic bay",
     "sinigang": "tamarind pork tomato onion taro horseradish beans kangkong chili",
+    "sinigang_beef": "tamarind beef tomato onion taro horseradish beans kangkong chili",
+    "sinigang_chicken": "tamarind chicken tomato onion taro horseradish beans kangkong chili",
+    "sinigang_lamb": "tamarind lamb tomato onion taro horseradish beans kangkong chili",
     "tinola": "rice_wash chicken papaya chili_leaves ginger onion garlic",
     "kare": "peanuts oxtail eggplant beans blossom rice bagoong onion garlic",
     "pancit": "bihon beans carrot cabbage poached_chicken shrimp calamansi onion garlic pepper",
@@ -21,6 +24,9 @@ GROUPS = {
 }
 TRANSLUCENT = {
     "sinigang": {"food_tamarind"},
+    "sinigang_beef": {"food_tamarind"},
+    "sinigang_chicken": {"food_tamarind"},
+    "sinigang_lamb": {"food_tamarind"},
     "tinola": {"food_rice_wash"},
     "pears": {"food_powdered_sugar"},
     "halo": {"vessel"},
@@ -117,7 +123,7 @@ class CookedAssets(unittest.TestCase):
                 if dish == "halo" and node["name"] != "vessel":
                     self.assertTrue(all(math.hypot(x, z) < .0632 for x, y, z in points
                                         if y < .111), node["name"])
-                if dish in {"sinigang", "tinola"} and not node["name"].startswith("vessel"):
+                if dish.startswith(("sinigang", "tinola")) and not node["name"].startswith("vessel"):
                     self.assertTrue(all(math.hypot(x, z) < .098 for x, y, z in points
                                         if y < .066), node["name"])
                 self.assertTrue(all(abs(math.hypot(*n) - 1) < .0001

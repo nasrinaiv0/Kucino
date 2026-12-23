@@ -1,4 +1,4 @@
-import { Box3, Group, type Material, Mesh, type Object3D, Texture, Vector3 } from 'three'
+import { Box3, Group, type Material, Mesh, type Object3D, type Quaternion, Texture, Vector3 } from 'three'
 import { Ground } from './ground.ts'
 import { center, type Rect } from './space.ts'
 
@@ -11,18 +11,27 @@ export type Pose = {
   bounds: Box3
   base: number
 }
+/** A piece of the dish as it was made, so it can always be put back exactly. */
+export type Part = { node: Object3D; start: Vector3; scale: Vector3; turn: Quaternion; center: Vector3 }
 export const degrees = Math.PI / 180
+const UP = new Vector3(0, 1, 0)
+const ACROSS = new Vector3(1, 0, 0)
 
 // Cylindrical support intervals use the actual mesh vertices. Projecting rotated
 // cuboids alone makes flat dishes appear to breathe on every quarter turn.
 export class Figure {
+  /** The table: where the figure stands and how it is seen. Things that lie beside it go here. */
   readonly pivot = new Group()
+  readonly #body = new Group()
+  readonly #floor = new Group()
   readonly asset: Group
   readonly extent = new Box3()
   readonly mid = new Vector3()
   readonly radius: number
   /** The food's own traced shadow, if it came with one. */
   readonly ground: Ground | null
+  /** Half the width of the foot it stands on, and tips over. */
+  readonly foot: number
   #rings = new Float64Array(64)
   #world = new Box3()
   constructor(asset: Group) {
@@ -49,11 +58,17 @@ export class Figure {
       }
     })
     this.radius = Math.max(...this.#rings)
+    this.foot = Math.max(...this.#rings.subarray(0, 4))
     if (!Number.isFinite(this.radius) || this.radius <= 0) throw new Error('Invalid bounds')
     this.ground = Ground.under(asset, this.extent.min, this.extent.max)
-    if (this.ground) asset.add(this.ground)
     asset.position.sub(this.mid)
-    this.pivot.add(asset)
+    this.#body.add(asset)
+    this.pivot.add(this.#body)
+    if (this.ground) {
+      this.ground.position.sub(this.mid)
+      this.#floor.add(this.ground)
+      this.pivot.add(this.#floor)
+    }
   }
   #bounds(pitch: number) {
     const cos = Math.cos(pitch * degrees),
@@ -92,17 +107,29 @@ export class Figure {
       base: this.extent.max.y - this.mid.y,
     }
   }
-  apply(pose: Pose, w: number, h: number) {
+  /** `lean` rolls the figure over the edge of its foot, as if a hand tipped it. Its shadow stays. */
+  apply(pose: Pose, w: number, h: number, lean = 0) {
     const { x, y, scale, yaw, pitch, bounds } = pose
     const { pivot } = this
     pivot.position.set(x - w / 2, h / 2 - y, 0)
-    pivot.rotation.set(pitch * degrees, yaw * degrees, 0, 'XYZ')
+    pivot.rotation.set(pitch * degrees, 0, 0)
     pivot.scale.setScalar(scale)
+    // Turned on the table first, then tipped over one side of the foot.
+    this.#floor.rotation.y = yaw * degrees
+    this.#body.rotation.set(0, yaw * degrees, lean, 'ZYX')
+    const edge = -Math.sign(lean) * this.foot
+    const low = this.extent.min.y - this.mid.y
+    const [cos, sin] = [Math.cos(lean), Math.sin(lean)]
+    this.#body.position.set(edge - edge * cos + low * sin, low - edge * sin - low * cos, 0)
     this.#world.copy(bounds)
     this.#world.min.multiplyScalar(scale)
     this.#world.max.multiplyScalar(scale)
     return this.#world.translate(pivot.position)
   }
+}
+/** Moves a direction on the figure to where it points on screen. */
+export function seen(point: Vector3, yaw: number, pitch: number) {
+  return point.applyAxisAngle(UP, yaw * degrees).applyAxisAngle(ACROSS, pitch * degrees)
 }
 export function inspect(bounds: Box3, w: number, h: number): Rect {
   const { min, max } = bounds

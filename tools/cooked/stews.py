@@ -7,6 +7,7 @@ from kitchen import blade, rice, scatter, serveware, soup
 from model import TAU, UP, direction, loft, mix, noise, oval, randomize, signed, tint, turn, uv
 from produce import allium, bean, disc, green_chili, tomato
 import paint
+from resculpt import SIMMERED, resculpt
 
 
 def broth(dish, group, hue):
@@ -54,15 +55,41 @@ def pork(dish, pos, angles, scale, seed):
     local = np.stack((x, y, z), -1) * scale
     local = randomize(local, .108, .643, seed + 4)
     local = randomize(local, .061, .21, seed + 7)
-    cuts = mix("af724a", "e1b083", .45 + .26 * noise(local, .43, seed))
-    marbling = .32 * np.sin(local[..., 0] * 2 + seed) + .68 * noise(local, .17, seed)
-    fat = tint("ffe2a8", .94 + .126 * marbling)
-    cuts[6:8] = fat[6:8] * .91
-    cuts[12:14] = fat[12:14] * .95
-    cuts[15:18] = fat[15:18]
-    cuts[18:] = mix(fat[18:], "b87942", .39)
-    mat = dish.glaze("Pork belly", .94, paint.skin("meat"), .72)
-    dish.add("pork", mat, turn(local, *angles) + pos, cuts, (.63 * x + .38 * z, .41 * y - .31 * z))
+    mat = dish.glaze("Pork belly", .94)
+    dish.add("pork", mat, turn(local, *angles) + pos, rest=local)
+
+
+GLAZES = {"pork": "Pork belly", "chicken": "Poached skin", "beef": "Simmered beef", "lamb": "Simmered lamb"}
+
+
+def simmered(dish, pos, angles, scale, seed, kind):
+    """A shoulder cube whose edges have gone soft. Its fibres come from resculpt.py."""
+    u, _ = uv(23, 24)
+    a = TAU * u
+    h = np.sin(np.linspace(-np.pi / 2, np.pi / 2, 24))[:, None]
+    r = np.maximum(0., 1. - np.abs(h) ** 3.4) ** .27
+    x = r * signed(np.cos(a), .56)
+    y = r * signed(np.sin(a), .6)
+    z = h + .09 * np.sin(x * 2.6 + seed) + .1 * np.sin(2.2 * y + seed * .7)
+    local = np.stack((x, y, z), -1) * scale
+    local = randomize(local, .17, .72, seed + 3)
+    local = randomize(local, .06, .2, seed + 9)
+    mat = dish.glaze(f"Simmered {kind}", .94)
+    dish.add(kind, mat, turn(local, *angles) + pos, rest=local)
+
+
+def poached_pieces(dish):
+    """Bone-in chicken in the places the pork takes in the original bowl."""
+    # Registered plain first: with its own pictures this bowl would pass the texture limit.
+    dish.glaze("Stock tendons", .95)
+    drum(dish, (-3.3, -2.5, 6.2), 16, 2., 418, .74, roasted=False, roll=6)
+    wing(dish, (3.1, -.7, 6.1), 34, 8., 60, .8, roasted=False, roll=10)
+    wing(dish, (.9, 4.1, 5.9), -28, 8., 27, .84, roasted=False, roll=-12)
+    for i, (pos, angles) in enumerate([((-5.7, 2.1, 5.62), (22, -11, 13)), ((6.1, .9, 5.5), (-34, -11, 24))]):
+        shape = randomize(oval(16, 21, .69) * (1.72, 1.16, 1.42), .169, .52, i + 10)
+        shape = randomize(shape, .091, .186, i + 31)
+        hues = tint("fff2d4", .961 + .11 * noise(shape, .52, i))
+        dish.add("chicken", "Poached skin", turn(shape, *angles) + pos, hues)
 
 
 def roots(dish, pos, angles, size, seed):
@@ -84,11 +111,13 @@ def greens(dish, group, leaves):
               wrinkles=.21, rows=16, cols=14, stem=.17, matte=True)
 
 
-def sinigang(dish):
+def sinigang(dish, meat="pork"):
     serveware(dish, 6.73, "456e65", 10.15)
     hue = "b2782f"
     broth(dish, "tamarind", hue)
-    for i, (location, rotation, size) in enumerate((
+    if meat == "chicken":
+        poached_pieces(dish)
+    for i, (location, rotation, size) in enumerate(() if meat == "chicken" else (
         ((-3.08, -3.12, 6.14), (-23, -11, -12), (1.91, 1.15, 1.41)),
         ((2.17, -1.57, 6.23), (21, 22, -5), (1.65, 1.42, 1.44)),
         ((-4.95, 2.1, 5.64), (121, 24, 31), (1.61, 1.33, 1.23)),
@@ -96,13 +125,17 @@ def sinigang(dish):
         ((6.1, .76, 5.41), (-87, 16, 44), (1.51, 1.16, 1.09)),
         ((-6.8, -.44, 5.13), (25, 33, 12), (1.34, 1.2, 1.12)),
     )):
-        pork(dish, location, rotation, size, 50 + i)
+        if meat == "pork":
+            pork(dish, location, rotation, size, 50 + i)
+        else:
+            simmered(dish, location, rotation, np.array(size) * 1.06, 50 + i, meat)
     for i, (location, rotation, size) in enumerate((
         ((.05, -5.79, 6.55), (12, -8, -8), .977), ((-6.43, -3.66, 5.97), (-53, 4, 53), .81),
         ((4.77, 3.92, 6.14), (57, -6, 44), 1.06), ((-4.01, 5.78, 5.87), (21, 20, -77), .93),
         ((6.42, -3.25, 5.64), (82, 12, -33), .821),
     )):
         tomato(dish, location, *rotation, size, 20+i)
+    resculpt(dish, GLAZES[meat], SIMMERED[meat])
     roots(dish, (-.5, -2.72, 5.78), (4, 19, 6), (.92, 1.09, .82), 14)
     roots(dish, (3.3, -5.13, 5.69), (58, -11, -7), (1.18, 1.03, 1.04), 25)
     roots(dish, (1.27, 6.41, 5.72), (87, 16, -11), (.99, 1.13, .96), 16)
@@ -135,6 +168,18 @@ def sinigang(dish):
     green_chili(dish, (2.98, 1.39, 7.09), 59, -9, 8.81, 5, "738419")
     green_chili(dish, (-3.05, .87, 7.22), -39, -4, 8.55, 35, "a6a72d")
     steep(dish, "tamarind", hue)
+
+
+def sinigang_beef(dish):
+    sinigang(dish, "beef")
+
+
+def sinigang_chicken(dish):
+    sinigang(dish, "chicken")
+
+
+def sinigang_lamb(dish):
+    sinigang(dish, "lamb")
 
 
 def papaya(dish, position, angles, seed, scale=1.):

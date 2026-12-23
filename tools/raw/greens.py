@@ -1,8 +1,11 @@
 """Bundles of leaves, sliced beans, green papaya, cabbage and banana flower."""
 
 import numpy as np
-from anatomy import lid, papaya_face, papaya_height, papaya_seeds, peel
+from anatomy import peel, plump
+from carve import carve
 from leaf import blade, leaf_material
+from physics import settle
+from sculpts import PAPAYA
 from studio import (
     TAU,
     Finish,
@@ -15,6 +18,7 @@ from studio import (
     shade,
     sweep,
     tube,
+    unit,
     vec,
 )
 from texture import fibre, rind
@@ -79,6 +83,7 @@ def beans(model):
         (-0.566, 0.046, 0.412, 0.41, 0.04),
         (0.262, 0.051, 0.439, 0.542, 0.162),
     ]
+    bodies = []
     for i, (x, y, z, length, yaw) in enumerate(pieces):
         u, v = rings(21, 12)
         n = np.array(
@@ -153,15 +158,24 @@ def beans(model):
                 p * (1 + 0.061 * np.cos(4 * u + phase) + 0.045 * np.sin(v * 29 + phase))[..., None]
             ),
         )
-        model.add(
-            skin,
-            part.transform((x, 0, z), (yaw, 0.075 * i, 0.12 * np.cos(i))).ground(max(0, y - 0.071)),
-        )
+        part.transform((x, 0, z), (yaw, 0.075 * i, 0.12 * np.cos(i))).ground(max(0, y - 0.071))
+        model.add(skin, part)
+        bodies.append([part])
+    settle(bodies, pen=0.6)
     return 83
 
 
+# A half papaya from the middle of its back, over the rim and across the cut to the
+# floor of its hollow: share of the half width, height, and colour.
+HALF = [(np.sin(t), -0.4 * np.cos(t), "4f8a35") for t in np.linspace(0, 1.5, 15)]
+HALF += [(1.0, -0.014, "5b963c"), (0.993, -0.003, "8bb75c"), (0.978, 0.0, "b9d38a"), (0.94, 0.0, "dbe6b4")]
+HALF += [(0.88, 0.0, "e8eecb"), (0.8, 0.0, "eff2d8"), (0.73, 0.0, "f1f2da"), (0.695, -0.004, "eeeccb")]
+HALF += [(0.675, -0.02, "e6dfb4"), (0.655, -0.06, "ddd3a2"), (0.62, -0.12, "d8cc9a"), (0.54, -0.18, "d6ca99")]
+HALF += [(0.42, -0.215, "dbd0a3"), (0.22, -0.235, "e0d6ac"), (0, -0.24, "e2d9b0")]
+
+
 def papaya(model):
-    skin = peel("green_papaya", 0.3, ("4a8436", "79a848", "c3d48a"), streaks=0.22, dots=0.45, bumps=0.1)
+    skin = peel("green_papaya", 0.34, ("356f29", "6d9f3f", "c3d48a"), streaks=0.3, dots=0.4, bumps=0.1)
 
     def shape(p, u, v):
         # Five shallow ribs run from stem to tip, and the neck is narrower than the belly.
@@ -169,39 +183,56 @@ def papaya(model):
         belly = 0.93 - 0.17 * np.cos(np.pi * (1 - v)) * -1 * 0.55
         return vec(p[..., 0] * ribs * belly, p[..., 1], p[..., 2] * ribs * belly)
 
-    whole = oval((0, 0, 0), (0.43, 0.846, 0.42), "ffffff", 50, 36, deform=shape)
-    whole.transform((-0.023, 0, -0.377), (0.28, 0.025, 1.53)).ground()
-    model.add(skin, whole)
+    whole = oval((0, 0, 0), (0.41, 0.82, 0.4), "ffffff", 50, 36, deform=shape)
+    whole.transform((-0.16, 0, -0.43), (0.24, 0.025, 1.53)).ground()
     tip = whole.points[whole.uv[:, 1] == 1][0]
-    model.add(
-        Finish("papaya_stem", 0.6),
-        tube(
-            [[-0.07, 0.01, 0.012, 0], [-0.062, 0.008, 0.012, 0.045], [0, 0, 0, 0.056], [0.03, 0.002, 0, 0]],
-            "8a9a55",
-            12,
-            7,
-        ).transform(tip),
-    )
-    centre, angles = np.array([0.105, 0.384, 0.275]), (-0.164, 0.442, 0.073)
+    stem = tube(
+        [[-0.07, 0.01, 0.012, 0], [-0.062, 0.008, 0.012, 0.045], [0, 0, 0, 0.056], [0.03, 0.002, 0, 0]],
+        "8a9a55",
+        12,
+        7,
+    ).transform(tip)
 
-    def half(p, u, v):
-        ribs = 1 + 0.018 * np.cos(5 * u + 0.4)
-        return vec(p[..., 0] * 0.82 * ribs, p[..., 1], p[..., 2] * (0.404 + 0.06 * p[..., 0]) * ribs)
+    share = np.array([row[0] for row in HALF])
+    lip = len(HALF) - 9
 
-    rows = [(0, -0.375), (0.3, -0.357), (0.55, -0.312), (0.78, -0.236), (0.92, -0.146), (0.985, -0.066)]
-    rows += [(1, -0.026), (0.997, -0.012), (0.985, -0.008), (0.96, -0.03), (0.85, -0.17), (0.5, -0.29), (0, -0.33)]
-    model.add(skin, lathe(rows, "ffffff", 56, half).transform(centre, angles))
+    def boat(p, u, v):
+        # The hollow follows the five parts of the flower, so its lip is never a plain oval.
+        inner = np.clip(np.rint(v * (len(HALF) - 1)) - lip + 2, 0, 1)
+        lobes = 1 + inner * (0.05 * np.cos(5 * u + 0.6) + 0.03 * np.sin(3 * u)) + 0.014 * np.cos(5 * u + 0.4)
+        x = p[..., 0] * lobes
+        return vec(x * 0.79, p[..., 1], p[..., 2] * lobes * (0.39 + 0.05 * x))
 
-    def outline(turn, share):
-        r = share * 0.985 * (1 + 0.018 * np.cos(5 * turn + 0.4))
-        x = r * np.cos(turn)
-        return x, -r * np.sin(turn) * (0.4927 + 0.0732 * x)
-
-    face = lid(outline, papaya_height, rows=30, sides=76, under=0.02)
-    for part in (face, *(seeds := papaya_seeds(model.random))):
-        part.transform(centre, angles, (0.82, 1, 0.82))
-    model.add(papaya_face(), face)
-    model.add(Finish("unripe_seeds", 0.22), *seeds)
+    tones = np.array([rgb(row[2]) for row in HALF])[:, None]
+    half = lathe([row[:2] for row in HALF], tones, 72, boat)
+    rng, seeds = model.random, []
+    walls, depth = share[lip:][::-1], np.array([row[1] for row in HALF])[lip:][::-1]
+    while len(seeds) < 150:
+        # Seeds hang from the walls in crowded rows and leave the middle nearly bare.
+        a, r = rng.uniform(0, TAU), 0.655 * rng.uniform(0, 1) ** 0.42
+        size = rng.uniform(0.024, 0.035)
+        lobes = 1 + 0.05 * np.cos(5 * a + 0.6) + 0.03 * np.sin(3 * a)
+        x = r * lobes * np.cos(a)
+        at = np.array([x * 0.79, np.interp(r, walls, depth), -r * lobes * np.sin(a) * (0.39 + 0.05 * x)])
+        slope = np.interp(r + 0.02, walls, depth) - np.interp(r - 0.02, walls, depth)
+        out = unit(np.array([-np.cos(a) * slope * 10, 0.4, np.sin(a) * slope * 10]))
+        at += out * size * 0.55
+        if any(np.linalg.norm(at - other) < 1.45 * (size + s) for other, s, _ in seeds):
+            size *= 0.8
+            if any(np.linalg.norm(at - other) < 1.1 * (size + s) for other, s, _ in seeds):
+                continue
+        tone = mix("ece6c6", "fffdf2", rng.uniform(0, 1))
+        turn = (rng.uniform(0, TAU), rng.normal(0, 0.4), rng.normal(0, 0.4))
+        dims = np.array([1.16, 0.95, 0.95]) * size
+        seeds.append((at, size, oval(at, dims, tone, 8, 6, turn, deform=plump)))
+    cut = [half, *(seed for _, _, seed in seeds)]
+    for part in cut:
+        part.transform((0.12, 0.42, 0.42), (-0.2, 0.0, 0.0))
+    settle([[whole, stem], cut])
+    model.add(skin, whole)
+    model.add(Finish("papaya_stem", 0.6), stem)
+    model.add(*carve(Finish("papaya_half", 0.3), [half], PAPAYA))
+    model.add(Finish("unripe_seeds", 0.2), *cut[1:])
     return 248
 
 

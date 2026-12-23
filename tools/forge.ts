@@ -12,8 +12,12 @@ import { close, type Finished, type Mesh, meshOf, open, paintOf, partsOf, RETURN
 import { HEAPED, HEAPS, type Heap, workFor } from './forge/recipes.ts'
 import { validateUpload } from './validate.ts'
 
-/** The last commit that holds the dishes exactly as the Python studio wrote them. */
+/** The commits that hold the dishes exactly as the Python studio wrote them. */
 const AUTHORED = '3a13e9a69b2c6c5a3fd41aedc63cf4a2095f6c2a'
+const RESCULPTED = 'd1ac02c8975ca6c1661a81e9b66c0e8c82a4ab25'
+const studioOf = (key: string) => (key.startsWith('cooked/sinigang') ? RESCULPTED : AUTHORED)
+/** These need most of a 16 GB machine in Blender, so nothing else is sculpted beside them. */
+const HEAVY = new Set(['poached_chicken'])
 /** Shadow grids: spots along each side, and reach as a share of the food's width. */
 const TABLE = { cooked: { size: 64, span: 0.64 }, raw: { size: 40, span: 0.64 } } as const
 const run = promisify(execFile)
@@ -77,20 +81,22 @@ async function finish(tool: string, key: string, source: Buffer) {
   return close(model, meshes, { forge: 1, source: digest }, { ...table, values: shade }, raw)
 }
 const dish = (key: string) =>
-  execFileSync('git', ['show', `${AUTHORED}:content/${key}.glb`], { maxBuffer: 16 * 1024 ** 2 })
-/** Sculpts the raw foods afresh, without the studio's own rough shade. */
+  execFileSync('git', ['show', `${studioOf(key)}:content/${key}.glb`], { maxBuffer: 16 * 1024 ** 2 })
+/**
+ * Sculpts the raw foods afresh, without the studio's own rough shade. Needs a Python with
+ * Blender's `bpy` and scipy: name it in PYTHON.
+ */
 async function sculpt(keys: string[]) {
   const folder = await mkdtemp(join(tmpdir(), 'kucino-raw-'))
   const names = keys.map((key) => key.slice(key.indexOf('/') + 1))
-  if (names.length)
-    await run(process.env.PYTHON ?? 'python3', [
-      '-B',
-      'tools/raw/build.py',
-      '--bare',
-      '--out',
-      folder,
-      ...names,
-    ])
+  const build = async (some: string[]) => {
+    if (!some.length) return
+    const words = ['-B', 'tools/raw/build.py', '--bare', '--out', folder, ...some]
+    await run(process.env.PYTHON ?? 'python3', words, { maxBuffer: 64 * 1024 ** 2 })
+  }
+  const light = names.filter((name) => !HEAVY.has(name))
+  for (const name of names) if (HEAVY.has(name)) await build([name])
+  await Promise.all([0, 1].map((half) => build(light.filter((_, i) => i % 2 === half))))
   return folder
 }
 

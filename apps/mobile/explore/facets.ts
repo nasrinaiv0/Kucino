@@ -1,7 +1,7 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 
 export const TYPES = ['soup', 'rice', 'noodles', 'dessert'] as const
-export const MAINS = ['chicken', 'pork', 'beef', 'seafood', 'pasta', 'fruit'] as const
+export const MAINS = ['chicken', 'pork', 'beef', 'lamb', 'seafood', 'pasta', 'fruit'] as const
 export const SERVED = ['hot', 'cold'] as const
 export type Shelving = {
   type: (typeof TYPES)[number]
@@ -9,6 +9,8 @@ export type Shelving = {
   served: (typeof SERVED)[number] | null
   /** The owner's pick. It says nothing about any chef. */
   special: boolean
+  /** The dish this is another version of, cooked with a different meat. */
+  of?: string | undefined
   level: 'easy' | 'medium' | 'hard' | null
 }
 export const FACETS = ['type', 'country', 'main', 'level', 'served'] as const
@@ -17,7 +19,7 @@ export type Choice = Record<Facet, Set<string>>
 
 // Written by tools/shelves.ts, which validates every field before the build succeeds.
 declare const __SHELVES__: Record<string, Shelving>
-const shelves: Record<string, Shelving> = typeof __SHELVES__ === 'undefined' ? {} : __SHELVES__
+export const shelves: Record<string, Shelving> = typeof __SHELVES__ === 'undefined' ? {} : __SHELVES__
 
 /** What a dish can be found under. `special` sits with the kinds of dish. */
 export function valuesOf(card: Pick<RecipeCard, 'id' | 'country'>, all = shelves): Record<Facet, string[]> {

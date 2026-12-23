@@ -23,7 +23,7 @@ The end-to-end tests stub YouTube. Requests they cannot reach outside are harmle
 
 ## 1. Changed pictures and models (please confirm)
 
-`content/bindings.json` pins every file the app may show. This pull request changes all 184 model and picture pins: the models and pictures of 9 dishes and of 83 ingredient lines, which share 56 ingredient files. No recipe text or version pin changed. The author accepted these pins, so they need a second person.
+`content/bindings.json` pins every file the app may show. This pull request changes all 184 model and picture pins that existed: the models and pictures of 9 dishes and of 83 ingredient lines. It adds 96 pins for three new recipes (section 2). No existing recipe text or version pin changed. The author accepted these pins, so they need a second person.
 
 The models come from the [C++ food forge](../../tools/forge/README.md), added on 23 December.
 
@@ -42,13 +42,25 @@ git show origin/feature/immersive-recipes:content/previews/adobo.webp > /tmp/ado
 - [ ] `node tools/bindings.ts` after a build writes `build/bindings.candidate.json` identical in content to `content/bindings.json`.
 - [ ] Each dish picture shows the dish and only ingredients its recipe lists. Meat looks cooked.
 - [ ] Each ingredient picture shows that ingredient, whole and not cropped.
-- [ ] `node tools/forge.ts --verify` reports that all 65 models match, or explain the difference in compiler or processor.
+- [ ] `node tools/forge.ts --verify` reports that all 70 models match, or explain the difference in compiler, processor or Blender version. Dishes and ingredients can be checked apart: `cooked --verify` needs no Blender.
 - [ ] No ingredient was added, removed or renamed in a dish, and `python3 -B tests/asset-raw/test_raw.py` and `python3 -B tests/asset-cooked/test_cooked.py` pass.
-- [ ] The nine foods sculpted again look right to someone who cooks with them: tomato, green papaya, garlic, prawns, poached chicken, green beans, sugar palm fruit, nata de coco and milk.
+- [ ] The foods sculpted again look right to someone who cooks with them: tomato, prawns and milk, and everything listed in [Sculpted in Blender](../../tools/raw/README.md#sculpted-in-blender).
 - [ ] `tools/forge/main.cpp` rejects bad input before using it. It runs only on the build machine and reads only files from this repository.
 - [ ] All pictures come from `tools/previews.ts`. The live 3D dish lands in the same place when it replaces the picture.
 
-## 2. Photo console (security)
+## 2. Sinigang without pork (food safety, content, server)
+
+The owner asked for beef, chicken and lamb in place of pork, to respect culture and belief. The author wrote the recipe and safety text, which is normally Codex's.
+
+- [ ] `content/recipes/sinigang_{beef,chicken,lamb}.json`: amounts, steps, allergens and safety notes are right in all three languages. Beef and lamb say 63°C (145°F) and a 3 minute rest, chicken 74°C (165°F).
+- [ ] The pork recipe is unchanged. Compare its pins with the base branch.
+- [ ] The source credit is still true: the text says Kucino replaced the pork.
+- [ ] `apps/api/catalog.ts` and `apps/api/media.ts` (Codex's files): the three ids are registered next to sinigang and nothing else changed.
+- [ ] The sheet says "Kucino does not check for halal or kosher. Look for it on the label." Decide whether that wording is enough. Fish sauce, tamarind paste and MSG are not checked either.
+- [ ] The chosen meat stays on the device (`apps/mobile/meats/choice.ts`). It can hint at religion, so it must never be sent or logged.
+- [ ] The seven new tutorials in `content/videos.json` show the named meat and no pork. The author checked titles, channels and that embedding is allowed, and did not watch them.
+
+## 3. Photo console (security)
 
 `npm run console` serves a page on this computer where the owner changes dish photos. Code: `apps/console`, shared checks in `tools/photos.ts`, tests in `tests/unit/console.test.ts`. It writes to `content/photos` and can run one fixed build command.
 
@@ -60,7 +72,7 @@ git show origin/feature/immersive-recipes:content/previews/adobo.webp > /tmp/ado
 - [ ] Photos can be read on this computer without the key. Decide whether that is acceptable.
 - [ ] Two uploads at once, or a crash mid-write, cannot lose the list.
 
-## 3. YouTube in the iPhone and Android apps (security, privacy, stores)
+## 4. YouTube in the iPhone and Android apps (security, privacy, stores)
 
 Before, both apps blocked all outside content. Now the tutorial player may load inside its own frame. Code: `apps/native/ios/{App,Navigation}.swift`, `apps/native/ios/Network.json`, `apps/native/android/{Navigation,RecipeActivity}.java`. Tests and commands: [native notes](native-recipes.md#video-tutorials).
 
@@ -72,7 +84,7 @@ Before, both apps blocked all outside content. Now the tutorial player may load 
 - [ ] Apple's privacy details and Google's data safety form must cover YouTube before release. `PrivacyInfo.xcprivacy` is unchanged.
 - [ ] On real devices: a video plays, stops when the app goes to the background, and Back works. Playback may need a second tap, and Android has no full-screen button.
 
-## 4. Chefs, picks and recipe credit (rights, facts)
+## 5. Chefs, picks and recipe credit (rights, facts)
 
 - [ ] Names and portraits need legal clearance. An open photo licence covers the photo, not the person's name or likeness.
 - [ ] An editor checks every statement in `content/chefs/chefs.json`, in all three languages, against a reliable source.
@@ -82,7 +94,7 @@ Before, both apps blocked all outside content. Now the tutorial player may load 
 - [ ] Every photo in `content/photos/manifest.json` has the right author, licence and link, and shows the named dish.
 - [ ] A Filipino and an Italian speaker read the new text.
 
-## 5. Not verified by the author
+## 6. Not verified by the author
 
 - Nothing ran on an iPhone, iPad or Android device, or in Safari.
 - The iOS app code was checked for syntax, not compiled, because that needs a Mac.

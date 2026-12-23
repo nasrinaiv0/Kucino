@@ -47,7 +47,10 @@ Byte counts and triangles from the packed library after the food forge pass on 2
 | Kare-Kare | 1,093,000 | 1,816,940 | 41,962 | 123,098 | 15 |
 | Pancit | 1,389,428 | 2,169,288 | 41,940 | 120,846 | 13 |
 | Pears | 761,904 | 1,154,632 | 30,042 | 69,874 | 4 |
-| Sinigang | 1,006,504 | 1,519,092 | 36,556 | 85,102 | 15 |
+| Sinigang | 1,106,800 | 2,212,920 | 33,872 | 78,874 | 15 |
+| Beef Sinigang | 1,125,524 | 2,260,728 | 33,904 | 78,874 | 15 |
+| Chicken Sinigang | 1,184,948 | 2,413,200 | 37,720 | 87,752 | 15 |
+| Lamb Sinigang | 1,129,192 | 2,274,828 | 33,904 | 78,874 | 15 |
 | Tinola | 1,252,872 | 1,741,456 | 28,536 | 66,398 | 13 |
 
 Offline source limits are 12 MiB, 140,000 triangles, 64 primitives and 10 Mi texels for a dish. Per ingredient they are 3 MiB, 25,000 triangles, 16 primitives and 2 Mi texels. At four bytes per texel and 4/3 mip overhead, the 10 Mi texel bound alone can approach 53.3 MiB. This is an estimate, excluding decode buffers, driver memory and targets. The runtime limits the visible group, uses smaller textures on lite, and targets 16.7 and 33.3 ms frame intervals. These are initial engineering limits. Field budgets require real device profiles for GPU time, thermal load, input latency, battery, memory and visual quality.

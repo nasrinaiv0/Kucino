@@ -1,6 +1,9 @@
 """Irregular cuts, natural fat and connective tissue, seafood and fine noodles."""
 
 import numpy as np
+from carve import carve
+from physics import settle
+from sculpts import BEEF, BELLY, CHUNKS, POACHED
 from studio import (
     TAU,
     grid,
@@ -84,6 +87,7 @@ def pork(model):
         0.31 * cloud + 0.34 * fat + 0.06 * grit + 0.109 * fibre_ * (1 - fat) - 0.482 * skin * pits
     ) * cap
     belly = maps("belly", tint, height, 0.357 + 0.053 * cloud * cap - 0.073 * fat)
+    bodies = []
     for i, (x, z, yaw, roll, h) in enumerate(
         [
             (-0.562, 0.152, 0.421, 0.055, 0),
@@ -99,7 +103,9 @@ def pork(model):
         part.uv[:, 0] += 0.17 * i
         # A few cuts rest rind-down or on their sides.
         angles = (yaw, (0, 0.145, -1.52, 0.18, 1.579, 0.09)[i], roll)
-        model.add(belly, part.transform((x, 0, z), angles).ground(h))
+        bodies.append([part.transform((x, 0, z), angles).ground(h)])
+    settle(bodies, pen=0.74)
+    model.add(*carve(belly, [part for (part,) in bodies], BELLY))
     return 113
 
 
@@ -126,10 +132,43 @@ def beef():
     )
 
 
+def stew_cut(kind):
+    """Lean and fat as they run through a shoulder: seams between muscles, and a cap."""
+    lamb = kind == "lamb"
+    f = Field(512, 256, seed=61 if lamb else 47)
+    cloud, fine, grit = f.fbm(5), f.noise(70, 22), f.grit()
+    seam = np.exp(-(((f.noise(5, 4) + 0.35 * cloud) / 0.13) ** 2)) * np.clip(0.5 + 0.8 * f.noise(6, 5), 0, 1)
+    vein = np.clip((np.abs(f.noise(15, 13, y=f.y + 0.02 * cloud)) - 1.45) * 1.5, 0, 1)
+    cap = np.clip((f.y - (0.72 if lamb else 0.86) + 0.035 * cloud) * 26, 0, 1)
+    fat = np.maximum.reduce([0.9 * seam, 0.55 * vein, cap])
+    lean = mix(*(("8f2f33", "d3696a") if lamb else ("6d1a1d", "b93b37")), 0.5 + 0.17 * cloud + 0.07 * fine)
+    tallow = mix("ecd2c0", "fff4e8", 0.55 + 0.2 * cloud) if lamb else mix("e6c3a0", "fbe8cc", 0.5 + 0.2 * cloud)
+    ease = np.clip(np.minimum(1 - f.y, f.y) * 6, 0, 1)
+    color = mix(mix("a8474a" if lamb else "8a2726", mix(lean, tallow, fat), ease), "ffffff", 0.02)
+    height = (0.4 * cloud + 0.35 * fat + 0.12 * fine * (1 - fat) + 0.05 * grit) * ease
+    return maps(f"{kind}_cut", color, height, 0.33 + 0.04 * cloud * ease)
+
+
+def chunks(model):
+    """Boneless shoulder, cut by hand into large uneven cubes for a long simmer."""
+    finish, rng, bodies = stew_cut(model.name), model.random, []
+    for i in range(7):
+        a, r = i * 2.399963, 0.5 * np.sqrt((i + 0.3) / 7)
+        dims = rng.uniform([0.2, 0.16, 0.18], [0.3, 0.235, 0.27])
+        part = block(dims, shade("ffffff", rng.uniform(0.9, 1.0)), i * 1.31 + 0.4, power=5.5, warp=0.075)
+        part.uv[:, 0] += 0.23 * i
+        turn = (rng.uniform(0, TAU), rng.uniform(-0.35, 0.35), rng.choice([0, 0, 1.45, -1.5]))
+        bodies.append([part.transform((r * np.cos(a), 0, r * np.sin(a)), turn).ground()])
+    settle(bodies, pen=0.78)
+    model.add(*carve(finish, [part for (part,) in bodies], CHUNKS))
+    return 118
+
+
 def oxtail(model):
     flesh = beef()
     bone = rind("vertebra", 0.501, 1.68)
     marrow = rind("marrow", 0.432, 1.375)
+    cuts = []
     for i, (x, z, size, yaw, pitch) in enumerate(
         [
             (-0.408, 0.119, 0.457, 0.28, 0.276),
@@ -206,9 +245,10 @@ def oxtail(model):
         angles = (yaw, pitch, 0.107 * i)
         section.transform((x, 0, z), angles, size)
         y = -section.points[:, 1].min()
-        model.add(flesh, section.transform((0, y, 0)))
+        cuts.append(section.transform((0, y, 0)))
         model.add(bone, vertebra.transform((x, y, z), angles, size))
         model.add(marrow, core.transform((x, y, z), angles, size))
+    model.add(*carve(flesh, cuts, BEEF))
     return 174
 
 
@@ -295,6 +335,7 @@ def poached_chicken(model):
     pigment = mix(pigment, "dcc0a6", 0.5 * gap)
     finish = maps("poached_fibre", pigment, 0.3 * cloud + 0.5 * bundle + 0.3 * thread - 0.6 * gap, 0.38)
     count = 25
+    torn_parts = []
     for i in range(count):
         # Torn pieces lie flat and droop over the heap, so they follow its slope.
         a, r = i * 2.3999632, 0.6 * np.sqrt((i + 0.4) / count)
@@ -328,8 +369,8 @@ def poached_chicken(model):
                 [length * rng.uniform(0.92, 1.06), -sag * 0.75, side * 1.35 + bend * 0.5, 0],
             ]
             parts.append(tube(controls, "fdf6ec", 5, 7))
-        for part in parts:
-            model.add(finish, part.transform((x, height, z), angles))
+        torn_parts += [part.transform((x, height, z), angles) for part in parts]
+    model.add(*carve(finish, torn_parts, POACHED))
     return 139
 
 
@@ -357,4 +398,12 @@ def bihon(model):
     return 178
 
 
-PROTEINS = dict(pork=pork, oxtail=oxtail, shrimp=shrimp, poached_chicken=poached_chicken, bihon=bihon)
+PROTEINS = dict(
+    pork=pork,
+    beef=chunks,
+    lamb=chunks,
+    oxtail=oxtail,
+    shrimp=shrimp,
+    poached_chicken=poached_chicken,
+    bihon=bihon,
+)

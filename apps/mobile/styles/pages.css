@@ -689,4 +689,48 @@
       outline: 1px solid var(--ink);
     }
   }
+
+  /* Another meat for the same dish: words first, no fill, and a full touch target. */
+  .swap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    /* Sits on the line of facts without pushing it apart. */
+    margin: -11px -8px;
+    padding-inline: 8px;
+    font-size: inherit;
+    font-weight: 750;
+    color: var(--brand);
+  }
+  .meat-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .meat {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 4px 12px;
+    border-radius: 20px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: transform 0.18s var(--ease);
+  }
+  .meat img {
+    width: 100%;
+    max-width: 8rem;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .meat[aria-pressed="true"] {
+    background: var(--soft);
+    color: var(--brand);
+  }
+  .meat:active {
+    transform: scale(0.97);
+  }
 }

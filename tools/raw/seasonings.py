@@ -1,7 +1,9 @@
 """Pourable grains, crushed nuts and pastes in individual stoneware dishes."""
 
 import numpy as np
+from carve import carve
 from kitchen import vessel
+from sculpts import BAGOONG, JAM, PULP
 from studio import TAU, Finish, lathe, mix, oval, rings, shade, vec
 from texture import Field, maps, rind
 
@@ -33,7 +35,7 @@ def grain_finish(kind):
     return maps(kind + "_grains", pigment, bump, rough)
 
 
-def mound(model, material, peak, color, roughness, side_count=43):
+def mound(model, material, peak, color, roughness, side_count=43, plan=None):
     """Loose fill with a slight offset and a rough, continuously closed base."""
     layers = 31 if model.name in PASTES else 16
     profile = [(0, 0.12), (0.57, 0.155), (0.812, 0.327), (0.887, 0.402)]
@@ -42,20 +44,14 @@ def mound(model, material, peak, color, roughness, side_count=43):
     u, v = rings(len(profile), side_count)
     amp = roughness * np.sin(np.pi * v) ** 0.33 * np.clip((v - v[4, 0]) * 9, 0, 1)
     relief = model.random.uniform(-0.82, 0.82, u.shape) + 0.62 * np.sin(u * 5 + v * 13)
-    if model.name in ("ube_jam", "tamarind"):
-        # The stroke of a spoon leaves a scoop-shaped depression with raised
-        # edges. Its position and arc are independent of the vessel wall.
-        radius = np.array(profile)[:, 0, None]
-        x, z = radius * np.cos(u), radius * np.sin(u)
-        track = z - 0.278 * np.sin((x + 0.229) * 3.37)
-        scoop = np.exp(-(((track - 0.115) / 0.189) ** 2))
-        lip = np.exp(-(((track + 0.163) / 0.09) ** 2))
-        relief += (1.938 * lip - 2.377 * scoop) * np.exp(-(((x + 0.073) / 0.652) ** 4))
-        relief += 0.148 * np.sin(107 * track) * scoop
     y = np.array(profile)[:, 1, None] + amp * relief
     y[:, -1] = y[:, 0]
     y[-1] = y[-1, 0]
-    model.add(material, lathe(profile, color, side_count, lambda p, u, v: vec(p[..., 0], y, p[..., 2])))
+    heap = lathe(profile, color, side_count, lambda p, u, v: vec(p[..., 0], y, p[..., 2]))
+    if plan:
+        model.add(*carve(material, [heap], plan))
+    else:
+        model.add(material, heap)
 
     def surface(x, z):
         """Interpolate the two ring heights so loose flakes touch the mound."""
@@ -147,53 +143,17 @@ def grain_bowl(model):
 
 
 PASTES = {
-    "tamarind": ("e8dac3", "32100a", "91351a", 0.271, 0.272),
-    "bagoong": ("d3d7c1", "641d28", "b85044", 0.263, 0.157),
-    "ube_jam": ("eee1c8", "491453", "903b83", 0.316, 0.261),
+    "tamarind": ("e8dac3", 0.3, 0.1, PULP),
+    "bagoong": ("d3d7c1", 0.46, 0.07, BAGOONG),
+    "ube_jam": ("eee1c8", 0.34, 0.09, JAM),
 }
 
 
 def paste(model):
     kind = model.name
-    glaze, dark, light, rough, rise = PASTES[kind]
+    glaze, rough, rise, plan = PASTES[kind]
     vessel(model, glaze)
-    f = Field(384, 256, seed=41)
-    pulp = f.fbm(17)
-    streaks = f.noise(102, 24)
-    coarse = kind != "ube_jam"
-    pigment = mix(dark, light, 0.397 + 0.158 * pulp + 0.067 * streaks + 0.087 * f.grit())
-    finish = maps(
-        kind + "_paste",
-        pigment,
-        (0.873 * pulp + 0.327 * streaks) * (0.81 if coarse else 0.39),
-        rough + 0.062 * pulp,
-    )
-    peak = 0.548 + rise
-    surface = mound(model, finish, peak, "fffefe", 0.069 if coarse else 0.037, 55)
-    rng = model.random
-    if coarse:
-        flecks = Finish(kind + "_flecks", rough)
-        for i in range(164):
-            r = np.sqrt((i + 0.5) / 164) * 0.862
-            a = i * 2.39996
-            x, z = r * np.cos(a), r * np.sin(a)
-            y = surface(x, z) + rng.uniform(-0.014, 0.004)
-            radius = rng.uniform(0.016, 0.044)
-            tint = mix(dark, light, rng.uniform(0.122, 0.963))
-            if kind == "bagoong" and i % 4 == 0:
-                tint = mix(tint, "faaf8f", 0.46)
-            model.add(
-                flecks,
-                oval(
-                    (x, y, z),
-                    (radius * 1.516, radius * 0.612, radius * 0.832),
-                    tint,
-                    6,
-                    3,
-                    (a, a, 0.139),
-                    deform=lambda p, u, v: vec(p[..., 0], p[..., 1] + 0.54 * np.cos(u * 3), p[..., 2]),
-                ),
-            )
+    mound(model, Finish(kind + "_paste", rough), 0.52 + rise, "ffffff", 0.0, 55, plan)
     return 69
 
 

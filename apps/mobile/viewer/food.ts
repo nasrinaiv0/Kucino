@@ -8,6 +8,7 @@ import {
   RepeatWrapping,
   RGBAFormat,
   ShaderChunk,
+  type Vector4,
 } from 'three'
 
 /** How a food looks beyond its painted maps. Every share runs from 0 to 1. */
@@ -37,6 +38,8 @@ export type Bath = {
   vessel: boolean
   /** How much light the walls send back in: 1 for a deep bowl, near 0 for a plate. */
   walls: number
+  /** How the surface leans and hollows as the bowl moves. See LiquidMaterial. */
+  tide: Vector4
 }
 
 const CELLS = 32
@@ -101,7 +104,8 @@ float foodWeb( vec2 p ) {
 }`
 const sunken = /* glsl */ `
   // The outside of the bowl is below the level too, but it is dry.
-  float under = ( uLevel - vFood.y ) * mix( 1., smoothstep( 0., .12, vFoodSide.y ), uVessel );
+  float tide = uLevel + dot( uTide.xy, vFood.xz ) + uTide.z + uTide.w * dot( vFood.xz, vFood.xz );
+  float under = ( mix( uLevel, tide, uVessel ) - vFood.y ) * mix( 1., smoothstep( 0., .12, vFoodSide.y ), uVessel );
   float seen = 1.;
   if ( under > 0. ) {
     float slant = max( .4, abs( dot( normalize( vFoodUp ), vec3( 0., 0., 1. ) ) ) );
@@ -176,6 +180,7 @@ export class FoodMaterial extends MeshPhysicalMaterial {
       uGleam: { value: nature.gleam },
       ...(bath && {
         uLevel: { value: bath.level },
+        uTide: { value: bath.tide },
         uWalls: { value: bath.walls },
         uBath: { value: bath.color },
         uVessel: { value: bath.vessel ? 1 : 0 },
@@ -208,7 +213,7 @@ export class FoodMaterial extends MeshPhysicalMaterial {
       `#include <common>
 precision highp sampler3D;
 uniform sampler3D uPores; uniform float uPores2, uGrain, uPatches, uVivid, uSoft, uThin, uBlur, uGleam; uniform vec3 uTint; varying vec3 vGleam;
-${bath ? 'uniform float uLevel, uVessel, uSteeped, uWalls; uniform vec3 uBath, uDensity;' : ''}
+${bath ? 'uniform float uLevel, uVessel, uSteeped, uWalls; uniform vec3 uBath, uDensity; uniform vec4 uTide;' : ''}
 varying vec3 vFood; varying vec3 vFoodUp; varying vec3 vFoodSide; vec3 foodSmooth; float foodCarry = 0.;
 ${bath ? web : ''}`,
     )

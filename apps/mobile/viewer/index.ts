@@ -2,7 +2,7 @@ import { Box, ChevronLeft, ChevronRight, Layers2, Utensils } from 'lucide'
 import type { Scaled } from '../../../packages/contracts/cooking.ts'
 import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
 import { announce, button, el, icon, local, modalOpen, pressed, reduced, steamWanted, t } from '../ui.ts'
-import type { Transition } from './motion.ts'
+import { ramp, type Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
 import type { Stage } from './stage.ts'
 import { type Air, Steam } from './steam.ts'
@@ -38,7 +38,17 @@ const place = (node: HTMLElement, box: Rect) => {
 }
 /** What rises or falls from each dish. A visual cue, never a sign that food is safe. */
 const AIR = new Map<string, Air>([
-  ...['adobo', 'aglio', 'kare', 'pancit', 'sinigang', 'tinola'].map((id) => [id, 'hot'] as const),
+  ...[
+    'adobo',
+    'aglio',
+    'kare',
+    'pancit',
+    'sinigang',
+    'sinigang_beef',
+    'sinigang_chicken',
+    'sinigang_lamb',
+    'tinola',
+  ].map((id) => [id, 'hot'] as const),
   ['gelato', 'cold'],
   ['halo', 'cold'],
 ])
@@ -266,19 +276,24 @@ export class Viewer {
     this.#canvas.style.translate = `${shift}px 0`
     if (this.#steam) this.#steam.root.style.translate = `${shift}px 0`
     this.#fallback.style.translate = `${shift}px 0`
-    const fade = String(1 - Math.min(0.85, Math.abs(shift) / width))
+    // The dish stays clear while it is held, so what happens in it can be seen.
+    const fade = String(1 - 0.85 * ramp(Math.abs(shift) / width, 0.3, 1))
     this.#canvas.style.filter = shift ? `opacity(${fade})` : ''
     for (const { side, image } of this.#track) {
       const near = Math.max(0, Math.min(1, (-side * shift) / width))
       image.style.setProperty('--near', String(near))
     }
   }
+  /** The broth and food feel every move. Pulled past a swipe, the dish tips. */
   #slide = (dx: number) => {
     if (this.#moving || reduced.matches) return
     this.root.classList.add('dragging')
     // Resist where there is no dish to reach.
     const blocked = !this.#track.some(({ side }) => side === Math.sign(-dx))
-    this.#offset(blocked ? dx * 0.18 : dx)
+    const shift = blocked ? dx * 0.18 : dx
+    this.#offset(shift)
+    const pull = Math.abs(dx) / Math.max(1, this.root.clientWidth)
+    this.#stage?.carry(shift, true, Math.sign(dx) * ramp(pull, COMMIT_SHARE * 1.4, 0.72))
   }
   #release = (dx: number, velocity: number) => {
     if (this.#moving) return
@@ -287,7 +302,10 @@ export class Viewer {
     const far = Math.abs(dx) > this.root.clientWidth * COMMIT_SHARE
     const flick = Math.abs(velocity) > FLICK && Math.sign(velocity) === Math.sign(dx) && Math.abs(dx) > 24
     if (side && (far || flick) && this.#track.some((n) => n.side === side)) this.#commit(side)
-    else this.#offset(0)
+    else {
+      this.#offset(0)
+      this.#stage?.carry(0, false)
+    }
   }
   #commit(side: number) {
     if (this.#moving || this.#abort.signal.aborted) return
@@ -301,6 +319,7 @@ export class Viewer {
     }, SETTLE_MS)
     this.root.classList.remove('dragging')
     this.#offset(-side * this.root.clientWidth)
+    this.#stage?.carry(-side * this.root.clientWidth, false)
   }
   #hide = () => this.#stage?.pause(true)
   #visibility = () => {

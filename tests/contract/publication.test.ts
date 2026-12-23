@@ -32,7 +32,7 @@ test('each checked-in publication binds to both levels, all source lines and onl
       )
     }
   }
-  assert.equal(total, 84)
+  assert.equal(total, 129)
 })
 
 test('a same-version translation change cannot enter cards, detail or a session snapshot', () => {

@@ -39,6 +39,9 @@ test('adobo keeps both ranges, metric liquids, unmeasured frying oil and rice', 
 const wikibooks = {
   adobo: ['Cookbook:Adobo Chicken (Philippine)', 4630209, 'medium'],
   sinigang: ['Cookbook:Sinigang (Philippine Sour Soup)', 4605288, 'medium'],
+  sinigang_beef: ['Cookbook:Sinigang (Philippine Sour Soup)', 4605288, 'medium'],
+  sinigang_chicken: ['Cookbook:Sinigang (Philippine Sour Soup)', 4605288, 'medium'],
+  sinigang_lamb: ['Cookbook:Sinigang (Philippine Sour Soup)', 4605288, 'medium'],
   pancit: ['Pagluluto:Pansit Bihon', 27877, null],
   tinola: ['Pagluluto:Tinolang Manok', 28055, null],
   kare: ['Cookbook:Kare-Kare (Oxtail and Vegetables in Peanut Sauce)', 4629624, 'medium'],
@@ -64,11 +67,11 @@ const recipeIds = [...Object.keys(wikibooks), ...Object.keys(historical)]
 
 test('unmeasured lines stay explicit and only MSG and pinipig are optional', () => {
   const lines = recipeIds.flatMap((id) => readRecipe(id).ingredients)
-  assert.equal(lines.length, 84)
-  assert.equal(lines.filter((line) => line.amount === null).length, 15)
+  assert.equal(lines.length, 129)
+  assert.equal(lines.filter((line) => line.amount === null).length, 30)
   assert.deepEqual(
     lines.filter((line) => line.optional).map((line) => line.id),
-    ['msg', 'pinipig'],
+    ['msg', 'msg', 'msg', 'msg', 'pinipig'],
   )
   for (const { amount } of lines) {
     if (amount === null) continue
@@ -108,6 +111,9 @@ test('sourced ingredients have bilingual allergen cautions without dietary guara
   const warnings = {
     adobo: ['soy', 'wheat', 'coconut'],
     sinigang: ['fish'],
+    sinigang_beef: ['fish'],
+    sinigang_chicken: ['fish'],
+    sinigang_lamb: ['fish'],
     pancit: ['shrimp', 'soy', 'fish', 'wheat'],
     tinola: ['fish'],
     kare: ['peanut', 'fish', 'shrimp'],
@@ -143,7 +149,15 @@ test('sourced ingredients have bilingual allergen cautions without dietary guara
   }
 })
 
-const timedSteps: Record<string, number[]> = { sinigang: [120], kare: [300], aglio: [30], gelato: [600] }
+const timedSteps: Record<string, number[]> = {
+  sinigang: [120],
+  sinigang_beef: [120],
+  sinigang_chicken: [120],
+  sinigang_lamb: [120],
+  kare: [300],
+  aglio: [30],
+  gelato: [600],
+}
 
 for (const [id, [title, revision, difficulty]] of Object.entries(wikibooks)) {
   test(`${id} credits the pinned edition and preserves source times and yield`, () => {
@@ -224,6 +238,26 @@ for (const id of recipeIds) {
     }
     const timers = recipe.steps.flatMap((step) => (step.seconds === undefined ? [] : [step.seconds]))
     assert.deepEqual(timers, timedSteps[id] ?? [])
+  })
+}
+
+const swaps = { beef: '63°C (145°F)', chicken: '74°C (165°F)', lamb: '63°C (145°F)' } as const
+for (const [meat, temperature] of Object.entries(swaps)) {
+  test(`sinigang with ${meat} changes the meat and nothing else in the pot`, () => {
+    const original = readRecipe('sinigang')
+    const version = readRecipe(`sinigang_${meat}`)
+    assert.deepEqual(
+      amounts(version),
+      amounts(original).map((line) => line.replace(/^pork/, meat)),
+    )
+    // Only the credits may mention what was replaced.
+    const { source, ...rest } = version
+    assert.doesNotMatch(JSON.stringify(rest), /pork|baboy/i)
+    assert.match(source.changes.en, /pork/i)
+    assert.match(source.changes.fil, /baboy/i)
+    assert.ok(version.steps.some((step) => step.critical && step.instruction.en.includes(temperature)))
+    assert.match(version.safetyURL, /safe-minimum-internal-temperatures$/)
+    assert.doesNotMatch(JSON.stringify(rest), /halal|kosher/i)
   })
 }
 

@@ -2,6 +2,8 @@ import { BookOpen, Search } from 'lucide'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
 import { dishPhoto } from '../home/deck.ts'
+import { chosenMeat } from '../meats/choice.ts'
+import { gather } from '../meats/family.ts'
 import { photoCard } from '../shell/card.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
@@ -95,7 +97,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
         const note = [time, amount(card.servings, meal.actualPortions), meal.version].join(' · ')
         return [{ card, note, portions: meal.actualPortions }]
       })
-    return cards
+    // Saved recipes stay exactly as saved. Browsing shows each dish once.
+    return (shelf === 'all' ? gather(cards, chosenMeat()) : cards)
       .filter((c) => shelf === 'all' || kitchen.bookmarked(c.id, c.version))
       .map((card) => ({
         card,

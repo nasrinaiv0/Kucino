@@ -121,9 +121,11 @@ class Surface:
     color: np.ndarray
     uv: np.ndarray
     indices: np.ndarray
+    # Each point's place in the piece before it was turned, for resculpt.py.
+    rest: np.ndarray | None = None
 
 
-def grid(pos, color, coords, invert):
+def grid(pos, color, coords, invert, rest=None):
     """Create an indexed, wrapped solid with shared normals on its UV split."""
     pos = np.asarray(pos, dtype=float).copy()
     rows, cols = np.array(pos.shape[:2]) - 1
@@ -155,7 +157,8 @@ def grid(pos, color, coords, invert):
     if coords is None:
         coords = uv(rows, cols)
     st = np.stack(np.broadcast_arrays(*coords), -1).reshape(-1, 2)
-    return Surface(pts[used], unit(norms[used]), colors[used], st[used], remap.reshape(-1, 3))
+    rest = None if rest is None else np.asarray(rest, dtype=float).reshape(-1, 3)[used]
+    return Surface(pts[used], unit(norms[used]), colors[used], st[used], remap.reshape(-1, 3), rest)
 
 
 def join(parts):
@@ -245,7 +248,7 @@ class Dish:
             self.materials[name] = Material(rough, texture, bump, alpha, ao)
         return name
 
-    def add(self, node, material, pos, color="ffffff", coords=None, invert=False):
+    def add(self, node, material, pos, color="ffffff", coords=None, invert=False, rest=None):
         if not node.startswith("vessel"):
             node = f"food_{node}"
         assert material in self.materials
@@ -267,7 +270,7 @@ class Dish:
             excess = np.maximum(0., r - max_r + .132)
             adjusted = r - excess + .132 * excess / (.132 + excess)
             pos[..., :2] *= (adjusted / np.maximum(r, .001))[..., None]
-        self.parts.setdefault((node, material), []).append(grid(pos, color, coords, invert))
+        self.parts.setdefault((node, material), []).append(grid(pos, color, coords, invert, rest))
 
     def tree(self, group=None):
         from mathutils.bvhtree import BVHTree

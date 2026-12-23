@@ -25,6 +25,7 @@ export function valueName(value: string): string {
     chicken: t('Chicken', 'Manok', 'Pollo'),
     pork: t('Pork', 'Baboy', 'Maiale'),
     beef: t('Beef', 'Baka', 'Manzo'),
+    lamb: t('Lamb', 'Tupa', 'Agnello'),
     seafood: t('Seafood', 'Pagkaing-dagat', 'Pesce'),
     pasta: t('Pasta', 'Pasta', 'Pasta'),
     fruit: t('Fruit', 'Prutas', 'Frutta'),

@@ -10,6 +10,12 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+try:
+    # Blender installed as a Python package offers mathutils only once bpy is loaded.
+    import bpy  # noqa: F401
+except ImportError:
+    pass
+
 from model import Dish
 
 DISHES = {
@@ -17,6 +23,7 @@ DISHES = {
     "kare": "stews", "pancit": "pancit", "halo": "dessert",
     "aglio": "aglio",
     "gelato": "historical", "pears": "historical",
+    "sinigang_beef": "stews", "sinigang_chicken": "stews", "sinigang_lamb": "stews",
 }
 
 

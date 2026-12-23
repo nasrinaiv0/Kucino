@@ -8,7 +8,7 @@ const video = z.strictObject({
   title: z.string().min(1).max(120),
   channel: z.string().min(1).max(100).nullable(),
 })
-const list = z.record(z.string().regex(/^[a-z]+$/), z.array(video).max(6))
+const list = z.record(z.string().regex(/^[a-z_]+$/), z.array(video).max(6))
 
 export async function videoLibrary(file: string): Promise<Record<string, Video[]>> {
   return list.parse(JSON.parse(await readFile(file, 'utf8')))

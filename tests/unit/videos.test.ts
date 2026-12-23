@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
+import { readdir } from 'node:fs/promises'
 import test from 'node:test'
 import { embedURL, videosFor } from '../../apps/mobile/videos/videos.ts'
 import { videoLibrary } from '../../tools/videos.ts'
 
 test('every recipe has video tutorials with well formed, unrepeated identifiers', async () => {
   const library = await videoLibrary('content/videos.json')
-  const recipes = ['adobo', 'aglio', 'gelato', 'halo', 'kare', 'pancit', 'pears', 'sinigang', 'tinola']
+  const files = await readdir('content/recipes')
+  const recipes = files.flatMap((file) => (file.endsWith('.json') ? [file.slice(0, -5)] : [])).sort()
   assert.deepEqual(Object.keys(library).sort(), recipes)
   const ids = Object.values(library).flatMap((videos) => videos.map((video) => video.id))
   assert.equal(new Set(ids).size, ids.length)

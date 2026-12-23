@@ -17,7 +17,7 @@ const RULES: readonly Rule[] = [
     liquid: /^consomme/i,
     moves: [
       [/^consomme|^floating oil/i, { y: 0.0048, spread: 1.006 }],
-      [/^pork belly|^poached skin/i, { y: -0.0085 }],
+      [/^pork belly|^simmered|^poached skin/i, { y: -0.0085 }],
       [/^stock tendons|^green papaya/i, { y: -0.0065 }],
       [/^sour tomato|^tomato seed|^taro|^sliced roots|^ginger|^green chile/i, { y: -0.0035 }],
       [/^garlic fragments/i, { y: -0.006 }],
