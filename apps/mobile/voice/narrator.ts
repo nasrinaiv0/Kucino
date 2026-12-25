@@ -5,7 +5,7 @@
 import type { Voice } from './driver.ts'
 
 export type Telling = { state: 'idle' | 'speaking' | 'paused'; line: number; rate: number }
-export const RATES = [0.85, 1, 1.2] as const
+export const RATES: readonly number[] = [0.85, 1, 1.2]
 const NORMAL = 1
 
 export function narrator(voice: Voice, show: (telling: Telling) => void) {
