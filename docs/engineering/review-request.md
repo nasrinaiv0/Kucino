@@ -57,7 +57,7 @@ The owner asked for beef, chicken and lamb in place of pork, to respect culture 
 - [ ] The source credit is still true: the text says Kucino replaced the pork.
 - [ ] `apps/api/catalog.ts` and `apps/api/media.ts` (Codex's files): the three ids are registered next to sinigang and nothing else changed.
 - [ ] The sheet says "Kucino does not check for halal or kosher. Look for it on the label." Decide whether that wording is enough. Fish sauce, tamarind paste and MSG are not checked either.
-- [ ] The chosen meat stays on the device (`apps/mobile/meats/choice.ts`). It can hint at religion, so it must never be sent or logged.
+- [ ] The chosen meat is kept on the device (`apps/mobile/meats/choice.ts`). It can hint at religion. Since the planner it is sent with each plan request so the right version is priced (`apps/mobile/plan/wish.ts`); the server must not store or log it. Decide whether that is acceptable or whether the planner should price pork dishes another way.
 - [ ] The seven new tutorials in `content/videos.json` show the named meat and no pork. The author checked titles, channels and that embedding is allowed, and did not watch them.
 
 ## 3. Photo console (security)
@@ -93,6 +93,17 @@ Before, both apps blocked all outside content. Now the tutorial player may load 
 - [ ] Chef's specials are Kucino's picks: adobo, halo-halo, kare-kare and sinigang (`content/shelves.json`).
 - [ ] Every photo in `content/photos/manifest.json` has the right author, licence and link, and shows the named dish.
 - [ ] A Filipino and an Italian speaker read the new text.
+
+## 7. Meal planner (calculations, prices, privacy, safety)
+
+The owner asked Claude for a planner that suggests dishes from a budget. Its maths, its endpoint and its price file are Codex's areas.
+
+- [ ] `packages/calculation/plan.ts`: whole-centavo sums with exact fractions, packs rounded up, a child as half an adult portion, a range at its larger end. Check the rounding and the ranking (fits first, then how many it feeds, then price).
+- [ ] `apps/api/plans.ts` and `packages/contracts/plan.ts`: input limits, the 8 KB body cap, the demo session check, and that a typed line is read and thrown away, never stored or logged.
+- [ ] `content/prices.json`: 35 ingredients have a price with publisher, date and link; 7 have none. Prices come from different weeks and some from one shop. Choose a proper source before release.
+- [ ] `content/meals.json`: which meal each dish suits and how many it feeds are Kucino's estimates.
+- [ ] `packages/domain/ask.ts`: an allergy with no food named stops every suggestion; "halal" and "kosher" only leave pork out and say nothing is certified. Decide whether that wording and behaviour are safe enough.
+- [ ] The plan and the person's wishes (budget, household size, foods avoided) stay in the browser's storage until "Start over". Decide whether that needs a notice or a shorter life.
 
 ## 6. Not verified by the author
 

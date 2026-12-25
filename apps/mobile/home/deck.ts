@@ -13,7 +13,7 @@ export function deck(
   label: string,
   chosen: (index: number) => void,
   open: (card: RecipeCard) => void,
-  origin: (country: string) => string,
+  note: (card: RecipeCard) => string,
 ) {
   const root = el('ul', 'deck')
   root.setAttribute('aria-label', label)
@@ -34,7 +34,7 @@ export function deck(
       image,
       tone: photo?.tone,
       title: local(card.title),
-      note: origin(card.country),
+      note: note(card),
     })
     face.addEventListener('focus', () => {
       if (face.matches(':focus-visible')) centre(item, true)
@@ -67,6 +67,11 @@ export function deck(
     settle() {
       const item = items[start]
       if (item) centre(item, false)
+    },
+    /** Turns the counter until this dish faces the front. */
+    show(index: number) {
+      const item = items[index]
+      if (item) centre(item, true)
     },
     dispose: () => cancelAnimationFrame(frame),
   }

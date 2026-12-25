@@ -50,9 +50,9 @@
     position: absolute;
     inset: auto 0 calc(12px + var(--bottom));
     margin-inline: auto;
-    width: min(340px, calc(100% - 32px));
+    width: min(400px, calc(100% - 24px));
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: 5px;
     border-radius: 26px;
     view-transition-name: tabs;

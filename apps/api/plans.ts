@@ -21,10 +21,12 @@ const people = z.int().min(0).max(PEOPLE)
 const country = z.string().regex(/^[A-Z]{2}$/)
 const request = z
   .strictObject({
-    budget: z.strictObject({
-      amount_minor: z.int().min(BUDGET.min).max(BUDGET.max),
-      currency: z.literal('PHP'),
-    }),
+    budget: z
+      .strictObject({
+        amount_minor: z.int().min(BUDGET.min).max(BUDGET.max),
+        currency: z.literal('PHP'),
+      })
+      .nullable(),
     adults: people,
     kids: people,
     meal: z.enum(['auto', ...MEALS]),
@@ -151,11 +153,12 @@ export class Planner {
   #merge(asked: Omit<PlanRequest, 'text'>, read: Understood | null) {
     const home = asked.home ?? this.prices.home
     if (!read) return { ...asked, home }
+    const amount = read.budget === undefined ? asked.budget?.amount_minor : within(read.budget, 0, BUDGET)
     const adults = within(read.adults, asked.adults, { min: 0, max: PEOPLE })
     const kids = within(read.kids, asked.kids, { min: 0, max: PEOPLE })
     return {
       ...asked,
-      budget: { ...asked.budget, amount_minor: within(read.budget, asked.budget.amount_minor, BUDGET) },
+      budget: amount === undefined ? null : { amount_minor: amount, currency: 'PHP' as const },
       ...(adults + kids > 0 ? { adults, kids } : {}),
       meal: read.meal ?? asked.meal,
       origin: read.origin ?? asked.origin,
@@ -185,13 +188,13 @@ export class Planner {
       const serving = this.#servings[recipe.id]
       return serving ? [{ recipe, serving }] : []
     }
-    const wish = { ...asked, meal }
+    // Without a budget there is nothing to fit dishes to, so the reply asks for one.
+    const wish = asked.budget ? { ...asked, budget: asked.budget, meal } : null
     // A message about an allergy nobody could place needs an answer before any dish.
     const unclear = Boolean(read?.allergy && read.unknown?.length)
     const local_ = allowed.filter(({ country: from }) => origin === 'any' || from === origin)
-    const dishes = unclear
-      ? []
-      : suggest(this.#pick(local_, asked.meat).flatMap(candidate), wish, this.prices)
+    const dishes =
+      unclear || !wish ? [] : suggest(this.#pick(local_, asked.meat).flatMap(candidate), wish, this.prices)
     // "Plan my whole day" starts from the best dish and the meals the budget still covers.
     const [best] = dishes
     const whole = read?.day && best && !Object.keys(asked.menu).length
@@ -205,7 +208,7 @@ export class Planner {
       const recipe = allowed.find(({ id }) => id === chosen[one])
       return recipe ? candidate(recipe).map((found) => ({ meal: one, candidate: found })) : []
     })
-    const menu = unclear ? null : menuOf(picks, wish, this.prices)
+    const menu = unclear || !wish ? null : menuOf(picks, wish, this.prices)
     const used = new Set(
       [...dishes, ...(menu ? [menu] : [])].flatMap(({ groceries }) => groceries.map(({ source }) => source)),
     )

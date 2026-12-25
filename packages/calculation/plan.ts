@@ -8,6 +8,7 @@ import {
   MEALS,
   type Meal,
   type Menu,
+  type Money,
   type PlanRequest,
   type Serving,
 } from '../contracts/plan.ts'
@@ -31,7 +32,8 @@ export type Price = {
 export type Book = { free: string[]; items: Record<string, Price> }
 export type Feeds = { meals: Meal[]; feeds: number | null }
 export type Candidate = { recipe: Recipe; serving: Feeds }
-export type Wish = Pick<PlanRequest, 'budget' | 'adults' | 'kids' | 'prices' | 'locale' | 'sort'> & {
+export type Wish = Pick<PlanRequest, 'adults' | 'kids' | 'prices' | 'locale' | 'sort'> & {
+  budget: Money
   meal: Meal
   home: string[]
 }
@@ -131,7 +133,7 @@ function basket(needs: Needs, book: Book, wish: Wish): Basket {
       ingredientId,
       name,
       needs: texts,
-      buy: { count, size: item.step, unit: item.unit },
+      buy: { count, size: item.step, unit: item.unit, per: item.size },
       price: each === null ? null : { amount_minor: each, size: item.size },
       cost_minor: home ? 0 : cost,
       home,

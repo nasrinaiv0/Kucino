@@ -11,6 +11,7 @@ import { homePage } from './home/home.ts'
 import { chosenMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
+import { planPage } from './plan/page.ts'
 import { morph } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
 import {
@@ -159,6 +160,8 @@ function pageFor(kind: string | undefined, id: string | undefined): Page | null 
       return kitchen.cards.length ? homePage(kitchen, { open, settings, origin, last: current }) : null
     case 'explore':
       return explorePage(kitchen, { open, origin, amount: quantityLabel, excluded })
+    case 'plan':
+      return planPage(kitchen, { open, settings, origin })
     case 'chefs': {
       const chef = chefById(id)
       return chef ? chefPage(chef, origin) : chefsPage(origin)
@@ -186,7 +189,8 @@ async function route(portions?: string, arrival = 0) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     lastChef = chef
     show(page, chef ? `chef-${chef}` : (active && current?.id) || null)
-    if (kind === 'explore') void kitchen.refresh().then(() => screen === page && page.refresh?.())
+    if (kind === 'explore' || kind === 'plan')
+      void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
   }
   const card = kitchen.cards.find((c) => c.id === id && (!version || c.version === version))

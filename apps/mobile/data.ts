@@ -7,10 +7,13 @@ import type {
   Scaled,
   Session,
 } from '../../packages/contracts/cooking.ts'
+import type { Plan, PlanRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
 import { Offline } from './offline.ts'
 import { language } from './ui.ts'
 
+/** A plan, when it was worked out, and whether it is an old copy shown while offline. */
+export type Answer = { plan: Plan; at: number; old: boolean }
 export class ApiError extends Error {
   status: number
   code: string
@@ -26,8 +29,12 @@ export async function request<T>(
   value?: object,
   key?: string,
   expected?: string,
+  /** Lets a newer request call this one off. */
+  signal?: AbortSignal,
 ): Promise<T> {
   const timeout = new AbortController()
+  signal?.addEventListener('abort', () => timeout.abort(), { once: true })
+  if (signal?.aborted) timeout.abort()
   const handle = window.setTimeout(() => timeout.abort(), 10000)
   try {
     const headers: Record<string, string> = { 'X-Kucino': 'recipe' }
@@ -88,11 +95,17 @@ export class Kitchen {
       if (e.persisted) location.reload()
     })
   }
-  async #request<T>(path: string, method = 'GET', value?: object, key?: string): Promise<T> {
+  async #request<T>(
+    path: string,
+    method = 'GET',
+    value?: object,
+    key?: string,
+    signal?: AbortSignal,
+  ): Promise<T> {
     if (this.denied) throw new ApiError(401, 'changed_profile')
     const account = this.#account
     try {
-      const result = await request<T>(path, method, value, key, account)
+      const result = await request<T>(path, method, value, key, account, signal)
       if (this.denied || this.#account !== account) throw new ApiError(401, 'changed_profile')
       return result
     } catch (error) {
@@ -306,6 +319,26 @@ export class Kitchen {
       const cached = await this.#read<Scaled>(key)
       if (cached?.recipe.id === card.id && cached.recipe.version === card.version && cached.locale === locale)
         return cached
+      throw e
+    }
+  }
+  /**
+   * Dishes for a budget. The server works the money out each time and keeps nothing. Offline, the
+   * last answer comes back marked `old`, because it cannot be worked out again here.
+   */
+  async plan(wish: PlanRequest, signal: AbortSignal): Promise<Answer> {
+    try {
+      if (this.disconnected || !navigator.onLine) throw new TypeError('offline')
+      const plan = await this.#request<Plan>('plans/generate', 'POST', wish, undefined, signal)
+      const answer = { plan, at: this.now() }
+      await this.#cache('plan', answer)
+      return { ...answer, old: false }
+    } catch (e) {
+      if (e instanceof ApiError || signal.aborted) throw e
+      this.disconnected = true
+      this.#notify()
+      const kept = await this.#read<{ plan: Plan; at: number }>('plan')
+      if (kept) return { ...kept, old: true }
       throw e
     }
   }

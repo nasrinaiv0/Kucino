@@ -134,6 +134,11 @@ function matches(words: string, name: string, whole: boolean) {
   if (!want.length || !want.every((word) => have.includes(word))) return false
   return !whole || have.filter(Boolean).every((word) => want.includes(word))
 }
+// A list of foods ends where the person moves on to a meal, a country, a diet or the price.
+const MOVES_ON = new RegExp(
+  `^(?:${[...Object.values(MEAL_WORDS), DAY, CHEAPER, NEXT, 'halal|haram|kosher', ...Object.values(ORIGINS)].join('|')})(?![\\p{L}])`,
+  'u',
+)
 /** The foods listed after each opening, such as "no" or "I have", matched against what is known. */
 function listed(text: string, opening: string, known: Nameable[], whole = false) {
   const starts = [...text.matchAll(new RegExp(`(?<![\\p{L}\\d])${opening}\\s`, 'gu'))]
@@ -147,7 +152,7 @@ function listed(text: string, opening: string, known: Nameable[], whole = false)
       const words = part
         .replace(/\s(?:for|para|per|with|please|budget|dish(?:es)?|na ako|na kami)\b.*$/u, '')
         .trim()
-      if (!words || /\d/.test(words)) break
+      if (!words || /\d/.test(words) || MOVES_ON.test(words)) break
       const ids = [
         ...new Set(
           known

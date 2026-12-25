@@ -150,6 +150,20 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - 102 pins changed (22 ingredient models in two tiers, and their pictures). This needs Codex or owner confirmation; no recipe text, name or quantity changed.
 - Owner request: a planner that suggests dishes from a budget. This entry covers its server; the screen follows. `POST /v1/plans/generate` takes a budget in centavos, adults and children, a meal or "auto", a country or "auto", things to avoid, things already at home and the cook's own prices. It returns up to five dishes with a shopping list in whole packs, the till total, the part the cooking uses, what is left, and which other meals of the day the budget still covers. It stores nothing.
 - Money is added in whole centavos with exact fractions (`packages/calculation/plan.ts`). A child counts as half an adult portion. A range in a recipe counts at its larger end. Where a recipe does not say how many it feeds, `content/meals.json` holds Kucino's estimate and the answer is marked as estimated.
-- Prices are in `content/prices.json`, each with its publisher, date and link: 37 ingredients have one and 7 have none (lamb, bay leaves, peppercorns, MSG, annatto, chicken stock, dried chili). A missing price is shown as missing and the dish is marked "not sure", never as fitting. Nothing is guessed. Prices are Metro Manila figures from different weeks, some from single shops; the owner should choose a proper source before release.
+- Prices are in `content/prices.json`, each with its publisher, date and link: 35 ingredients have one and 7 have none (lamb, bay leaves, peppercorns, MSG, annatto, chicken stock, dried chili). A missing price is shown as missing and the dish is marked "not sure", never as fitting. Nothing is guessed. Prices are Metro Manila figures from different weeks, some from single shops; the owner should choose a proper source before release.
 - Typed requests are read by fixed rules in English, Filipino and Italian (`packages/domain/ask.ts`). No language model is called and nothing leaves the server. An allergy that cannot be matched to a food stops all suggestions until the person says what it is. "Halal" and "kosher" leave pork out and say that Kucino cannot certify anything.
 - Calculations, the endpoint and the price file are Codex's areas. The owner asked Claude for the feature, so they are built here and listed for Codex in the [review request](review-request.md).
+
+## 25 December, planner screen (Claude)
+
+- The planner's screen is the third tab, AI Plan (`apps/mobile/plan/`). A person types one line, for example "500 for 2 adults and 1 child, dinner", and gets up to five dishes on the same swipe counter as Home, best first, with "Next dish" under it.
+- The request is shown back as one sentence. Tapping any part of it opens one short form: budget, adults, children, meal and food from. The form asks the server once, when it closes.
+- Under the dish: whether it fits, what the other meals of the day would add, and the shopping list with each ingredient's own 3D still. A row opens the price, its source and date, a field for the cook's own price, and "I already have this".
+- "Whole day" builds one menu for breakfast, lunch and dinner with one shopping list. A meal can be taken off or put back.
+- Every number on the screen comes from the server. The screen adds nothing up; a browser test checks that the printed total equals the sum of the printed lines.
+- The last plan is kept on the device and shown, marked as old, when there is no connection. "Start over" clears it.
+- A list of foods in a typed line now stops at the next wish, so "allergic to peanuts, halal, 900" no longer takes "halal" for an unknown food (`packages/domain/ask.ts`).
+- The request's budget may be empty while the first message, which may name it, is still to be read. Nothing is suggested without a budget.
+- The planner sends the chosen meat with each request, so the right version is priced. It is not stored or logged. This changes an earlier rule and is listed for Codex.
+- Checked in a desktop browser with software drawing: 9 planner tests at 320, 390 and 834 wide, light and dark, with accessibility checks; 192 unit and integration tests. Not checked: the keyboard over the typing box on a real phone, Filipino and Italian wording by a native reader.
+

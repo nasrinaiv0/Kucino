@@ -50,7 +50,9 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     void facing.offsetWidth // Restarts the short fade for the new name.
     facing.classList.add('fresh')
   }
-  const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open, actions.origin)
+  const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open, (card) =>
+    actions.origin(card.country),
+  )
   face(start)
   const mine = el('section', 'mine')
   const refresh = () => {

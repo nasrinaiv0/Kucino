@@ -7,7 +7,8 @@ export type Money = { amount_minor: number; currency: 'PHP' }
 /** `unsure`: the budget covers every price known, and some are not known. */
 export type Fit = 'fits' | 'unsure' | 'over'
 export type PlanRequest = {
-  budget: Money
+  /** Nothing while the first message, which may name it, is still to be read. */
+  budget: Money | null
   adults: number
   kids: number
   meal: Meal | 'auto'
@@ -60,8 +61,8 @@ export type Grocery = {
   name: Local
   /** As the recipe measures it, once for each line that uses it. */
   needs: string[]
-  /** What to buy: so many of a size. Nothing for what costs nothing, such as water. */
-  buy: { count: number; size: number; unit: string } | null
+  /** What to buy: so many of a size, and the size its price is quoted `per`. Nothing for what is free. */
+  buy: { count: number; size: number; unit: string; per: number } | null
   /** The price used, for `size` of the unit. Nothing where none is known: it is never guessed. */
   price: { amount_minor: number; size: number } | null
   cost_minor: number | null

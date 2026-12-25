@@ -198,6 +198,9 @@ test('an allergy is never passed over, and a certified diet is never claimed', a
   })
   assert.deepEqual(read('I have an allergy'), { allergy: true, unknown: [''] })
   assert.deepEqual(read('no cilantro'), { unknown: ['cilantro'] })
+  // A list of foods stops at the next wish, which is never taken for a food nobody knows.
+  assert.deepEqual(read('allergic to peanuts, halal, 900 for dinner').unknown, undefined)
+  assert.deepEqual(read('no pork, dinner, italian').unknown, undefined)
   const halal = read('halal dinner')
   assert.deepEqual([halal.uncertified, halal.avoid?.[0]?.word], [true, 'pork'])
   const vague = await plan({ text: 'my son has an allergy' })
@@ -208,11 +211,22 @@ test('an allergy is never passed over, and a certified diet is never claimed', a
 })
 test('a message changes only what it mentions, inside the planner limits', async () => {
   const found = await plan({ text: 'make it 999999 for 40 people, whole day' })
-  assert.equal(found.request.budget.amount_minor, 10_000_000)
+  assert.equal(found.request.budget?.amount_minor, 10_000_000)
   assert.deepEqual([found.request.adults, found.request.kids], [12, 0])
   assert.equal(found.request.meal, 'dinner')
   assert.ok(found.menu && found.menu.courses.length >= 2)
   assert.deepEqual(Object.keys(found.request.menu).sort(), found.menu.courses.map(({ meal }) => meal).sort())
   assert.equal((await plan({ text: 'cheaper please' })).request.sort, 'cheapest')
   assert.equal(found.reader, 'rules')
+})
+test('a first message may bring the budget, and without one nothing is suggested', async () => {
+  const waiting = await plan({ budget: null })
+  assert.deepEqual([waiting.request.budget, waiting.dishes, waiting.menu], [null, [], null])
+  const named = await plan({ budget: null, text: '800 for 4, lunch' })
+  assert.deepEqual(named.request.budget, { amount_minor: 80_000, currency: 'PHP' })
+  assert.ok(named.dishes.length > 0)
+  // The size a price is quoted for travels with every line, priced or not.
+  for (const line of named.dishes.flatMap((dish) => dish.groceries))
+    if (line.buy)
+      assert.ok(line.buy.per >= line.buy.size && (line.price?.size ?? line.buy.per) === line.buy.per)
 })
