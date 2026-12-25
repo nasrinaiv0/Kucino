@@ -5,8 +5,8 @@
     position: relative;
     background: var(--paper);
     --edge: clamp(16px, 4.5vw, 56px);
-    /* The field, the row of tabs and the space around them. */
-    --tabs: calc(126px + var(--bottom));
+    /* The row of tabs and the fade above it. */
+    --tabs: calc(64px + var(--bottom));
   }
   .page-scroll {
     height: 100%;
@@ -61,7 +61,7 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: var(--gap);
-    padding: 28px 12px var(--foot);
+    padding: 20px 12px var(--foot);
     isolation: isolate;
     /* The fade above the field lets a touch through to the page. */
     pointer-events: none;
@@ -81,8 +81,16 @@
     background: color-mix(in srgb, var(--paper) 78%, transparent);
     -webkit-backdrop-filter: blur(20px) saturate(1.6);
     backdrop-filter: blur(20px) saturate(1.6);
-    -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 64px), #0000);
-    mask-image: linear-gradient(to top, #000 calc(100% - 64px), #0000);
+    -webkit-mask-image: linear-gradient(to top, #000 calc(100% - var(--fade, 40px)), #0000);
+    mask-image: linear-gradient(to top, #000 calc(100% - var(--fade, 40px)), #0000);
+  }
+  /* The planner's page: the field sits above the tabs, so the fade starts higher. */
+  .dock.composing {
+    --fade: 64px;
+    padding-top: 28px;
+  }
+  .page:has(.dock.composing) {
+    --tabs: calc(126px + var(--bottom));
   }
   .ask {
     display: flex;
@@ -177,7 +185,7 @@
   }
   .deck {
     /* Whatever height the name, button and tab bar leave, at four to five. */
-    --card: max(170px, min(74vw, (100svh - 392px) * 0.8, 430px));
+    --card: max(170px, min(74vw, (100svh - 330px) * 0.8, 430px));
     list-style: none;
     display: flex;
     gap: 14px;

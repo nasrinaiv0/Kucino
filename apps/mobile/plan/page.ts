@@ -8,7 +8,6 @@ import { action, button, el, icon, language, local, t } from '../ui.ts'
 import { brief } from './brief.ts'
 import { day } from './day.ts'
 import { dishes } from './dishes.ts'
-import { take } from './door.ts'
 import { placesOf, planForm } from './form.ts'
 import { type Change, groceries } from './groceries.ts'
 import { thread } from './thread.ts'
@@ -256,9 +255,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     root,
     title: `${t('AI Plan', 'AI Plan', 'Piano AI')} · Kucino`,
     attached() {
-      const typed = take()
-      if (typed) void ask(wish, typed)
-      else if (wish.budget !== null) void ask(wish)
+      if (wish.budget !== null) void ask(wish)
     },
     refresh() {
       const stale = stage.status === 'failed' || (stage.status === 'ready' && stage.answer.old)

@@ -11,8 +11,6 @@ import { Bone, BookOpen, Contrast, History, Languages, Palette, Refresh, Trash, 
 import { chosenMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
-import { doorway } from './plan/door.ts'
-import { placesOf } from './plan/form.ts'
 import { planPage } from './plan/page.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
 import { dock } from './shell/dock.ts'
@@ -236,7 +234,7 @@ function browse() {
   location.hash = EXPLORE
 }
 /** The foot of a tab page that is not the planner: its field and its plus lead there. */
-const bar = (tab: Tab) => dock(tab, doorway(placesOf(kitchen, origin))).root
+const bar = (tab: Tab) => dock(tab).root
 function settings() {
   const dialog = sheet(options())
   const body = dialog.body

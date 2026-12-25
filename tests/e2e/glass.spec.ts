@@ -23,11 +23,12 @@ test('the iPhone app is offered every sheet, bar and field, and may replace each
   page,
 }) => {
   const orders = await phone(page, 'filled')
-  await page.goto('/#/explore')
+  await page.goto('/#/plan')
   await expect(page.locator('.ask')).toHaveClass(/native/)
+  expect(await frost(page, '.ask')).toBe('none')
+  await page.goto('/#/explore')
   await expect(page.locator('.search label')).toHaveClass(/native/)
   await expect(page.locator('.filter-button')).toHaveClass(/native/)
-  expect(await frost(page, '.ask')).toBe('none')
   await page.getByRole('button', { name: 'Filters' }).click()
   await expect(page.locator('.sheet-panel')).toHaveClass(/native/)
   // Each box really overflows, by its own amount, which is how the app finds it.
@@ -56,7 +57,7 @@ test('the iPhone app is offered every sheet, bar and field, and may replace each
 for (const answer of ['missing', 'broken'] as const) {
   test(`the page keeps its own glass when the app's is ${answer}`, async ({ page }) => {
     const orders = await phone(page, answer)
-    await page.goto('/#/explore')
+    await page.goto('/#/plan')
     await expect.poll(() => orders.length).toBeGreaterThan(0)
     await page.evaluate(() => {
       for (let i = 0; i < 9; i++) document.dispatchEvent(new Event('glass-lost'))
@@ -68,7 +69,7 @@ for (const answer of ['missing', 'broken'] as const) {
   })
 }
 test('a browser gets glass without any extra parts', async ({ page }) => {
-  await page.goto('/#/explore')
+  await page.goto('/#/plan')
   await expect(page.locator('.ask')).toBeVisible()
   await expect(page.locator('.pane')).toHaveCount(0)
   expect(await frost(page, '.ask')).toContain('blur')

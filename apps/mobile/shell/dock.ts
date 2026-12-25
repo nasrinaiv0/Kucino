@@ -8,10 +8,18 @@ export type Ask = { ask(text: string): void; more(): void }
 const LONGEST = 300
 
 /**
- * The foot of every tab page: a field for asking Kucino, and the tabs under it. There is no
- * bar. The page melts into a soft blur behind both.
+ * The foot of every tab page: the tabs, with no bar. The page melts into a soft blur behind
+ * them. The planner's page also gets the field for talking to Kucino, and no other page does.
  */
-export function dock(current: Tab, { ask, more }: Ask) {
+type Foot = { root: HTMLElement }
+type Composer = Foot & { ask(text: string): void; dispose(): void }
+export function dock(current: Tab): Foot
+export function dock(current: Tab, composer: Ask): Composer
+export function dock(current: Tab, composer?: Ask): Foot | Composer {
+  const veil = el('span', 'veil')
+  veil.setAttribute('aria-hidden', 'true')
+  if (!composer) return { root: el('div', 'dock', veil, tabRow(current)) }
+  const { ask, more } = composer
   const field = el('input', '')
   field.type = 'text'
   field.maxLength = LONGEST
@@ -32,9 +40,7 @@ export function dock(current: Tab, { ask, more }: Ask) {
   const go = button('circle send', t('Send', 'Ipadala', 'Invia'), () => submit(), icon(ArrowUp, 19))
   go.disabled = true
   const form = glass(el('form', 'ask', plus, field, go))
-  const veil = el('span', 'veil')
-  veil.setAttribute('aria-hidden', 'true')
-  const root = el('div', 'dock', veil, form, tabRow(current))
+  const root = el('div', 'dock composing', veil, form, tabRow(current))
   function submit() {
     const text = field.value.trim()
     if (!text) return

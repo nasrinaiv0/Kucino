@@ -50,6 +50,7 @@ test('keyboard focus is a soft glow, never a ring, and never in the accent colou
   // A blur with no hard edge: the third length of the shadow is the blur.
   expect(look.glow).toMatch(/0px 0px 14px 5px/)
   // Typing shows a caret and no glow at all.
+  await page.goto('/#/plan')
   await page.getByRole('textbox', { name: 'Tell Kucino what you need' }).click()
   expect(await page.locator('.ask input').evaluate((node) => getComputedStyle(node).boxShadow)).toBe('none')
   expect(await page.locator('.ask').evaluate((node) => getComputedStyle(node).boxShadow)).not.toMatch(
