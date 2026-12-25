@@ -41,7 +41,8 @@
     <string>Kucino uses the microphone only while voice control is on, to hear words like “pause” and “continue” as you cook. What it hears stays on this device.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
     <string>Kucino turns what you say into words on this device, to follow commands like “pause” and “continue”. Nothing you say is sent anywhere.</string>
-    <key>UILaunchScreen</key><dict/>
+    <!-- The first screen's own colours, light and dark, so nothing flashes. -->
+    <key>UILaunchScreen</key><dict><key>UIColorName</key><string>Launch</string></dict>
     <key>UISupportedInterfaceOrientations</key>
     <array>
         <string>UIInterfaceOrientationPortrait</string>

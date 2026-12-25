@@ -59,6 +59,8 @@ function open(port: MessagePort) {
     configurable: true,
     value: { post: (order: string) => say(order) },
   })
+  // Only the Android app opens this channel. Its guidance asks for larger touch areas.
+  document.documentElement.dataset.phone = 'android'
   last = ''
   look()
   say('edges')
@@ -78,6 +80,11 @@ export function followPhone() {
   document.addEventListener('scroll-top', toTop)
   new MutationObserver(look).observe(document.documentElement, {
     attributeFilter: ['data-theme', 'data-appearance', 'data-palette', 'data-accent'],
+  })
+  // Dark mode can come by itself in the evening, without a change on the page.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    last = ''
+    look()
   })
   look()
 }

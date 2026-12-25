@@ -43,12 +43,16 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class RecipeActivity extends Activity {
+    private static final String PLACE = "place";
+
     private FrameLayout frame;
     private WebView page;
     private Navigation policy;
     private Shell shell;
     private Voice voice;
     private boolean linked;
+    /** The page to open. After dark mode, text size or low memory restarts the app, the one left. */
+    private String place = Navigation.HOME;
     /** Kept registered only while the page can go back, so Android can show its own way home. */
     private OnBackInvokedCallback back;
 
@@ -63,7 +67,17 @@ public final class RecipeActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false);
         // Never take an initial URL, script, session or file from the launching intent.
         policy = new Navigation(sourceLinks());
+        // Android hands back only what this app itself had put aside.
+        String left = savedInstanceState == null ? null : savedInstanceState.getString(PLACE);
+        if (Navigation.isPage(left)) place = left;
         startPage();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        String shown = page == null ? null : page.getUrl();
+        if (Navigation.isPage(shown)) state.putString(PLACE, shown);
     }
 
     /** Hands one event to the page itself. The video player's frame does not see it. */
@@ -163,7 +177,7 @@ public final class RecipeActivity extends Activity {
         page.setDownloadListener((url, agent, disposition, type, size) -> {});
         page.setWebViewClient(new Client());
         frame.addView(page);
-        page.loadUrl(Navigation.HOME);
+        page.loadUrl(place);
     }
 
     private final class Client extends WebViewClient {

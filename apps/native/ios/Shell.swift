@@ -21,7 +21,9 @@ final class Shell: NSObject, WKScriptMessageHandler {
         switch order {
         case .touch(.tick): tick(page)
         case .touch(.tap): tap(page)
+        case .touch(.done): done(page)
         case let .look(theme, accent): dress(page.window, theme, accent)
+        case let .awake(on): UIApplication.shared.isIdleTimerDisabled = on
         }
     }
 
@@ -29,6 +31,7 @@ final class Shell: NSObject, WKScriptMessageHandler {
     // itself where there is no motor or the person turned this off.
     private var ticker: UISelectionFeedbackGenerator?
     private var tapper: UIImpactFeedbackGenerator?
+    private var teller: UINotificationFeedbackGenerator?
 
     private func tick(_ page: UIView) {
         if ticker == nil {
@@ -44,6 +47,14 @@ final class Shell: NSObject, WKScriptMessageHandler {
             else { tapper = UIImpactFeedbackGenerator(style: .light) }
         }
         tapper?.impactOccurred()
+    }
+
+    private func done(_ page: UIView) {
+        if teller == nil {
+            if #available(iOS 17.5, *) { teller = UINotificationFeedbackGenerator(view: page) }
+            else { teller = UINotificationFeedbackGenerator() }
+        }
+        teller?.notificationOccurred(.success)
     }
 
     private func dress(_ window: UIWindow?, _ theme: ShellOrder.Theme, _ accent: UInt32) {

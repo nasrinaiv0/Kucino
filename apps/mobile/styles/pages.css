@@ -201,7 +201,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    min-height: 44px;
+    min-height: var(--tap);
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -286,7 +286,7 @@
   }
   .chosen-row button {
     flex: none;
-    min-height: 44px;
+    min-height: var(--tap);
     padding-inline: 8px;
     gap: 6px;
     color: var(--sub);
@@ -413,7 +413,7 @@
   .filter-find {
     display: block;
     width: calc(100% - 28px);
-    min-height: 44px;
+    min-height: var(--tap);
     margin: 6px 14px 4px;
     padding-inline: 16px;
     border: 0;
@@ -557,7 +557,7 @@
   /* Words only, with room around them for a thumb. */
   .filter-done .plain {
     flex: none;
-    min-height: 44px;
+    min-height: var(--tap);
     padding-inline: 14px;
     white-space: nowrap;
   }
@@ -803,7 +803,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 44px;
+    min-height: var(--tap);
     /* Sits on the line of facts without pushing it apart. */
     margin: -11px -8px;
     padding-inline: 8px;

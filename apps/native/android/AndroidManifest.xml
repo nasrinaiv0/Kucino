@@ -13,6 +13,7 @@
 
     <application
         android:label="Kucino Demo"
+        android:icon="@mipmap/ic_launcher"
         android:theme="@style/Recipe"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction"

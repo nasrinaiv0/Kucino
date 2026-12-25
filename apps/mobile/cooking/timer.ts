@@ -13,6 +13,9 @@ export function duration(ms: number) {
   const s = Math.ceil(ms / 1000)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
+/** A timer that ended says to look, never that the food is done. */
+export const timeUp = () =>
+  t('Time’s up. Check the food.', 'Tapos na. Suriin ang luto.', 'Tempo scaduto. Controlla il cibo.')
 /** "5 min", or "1:30" when it is not a whole number of minutes. */
 const length = (seconds: number) =>
   seconds % MINUTE

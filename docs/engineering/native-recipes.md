@@ -177,7 +177,7 @@ A step gets its secrets by name and deletes the files it makes from them. Both a
 **Still in the way of a store.** Codex and the owner decide these.
 
 - Both apps open `http://127.0.0.1:4173`. On anyone's phone they would say that recipes are unavailable. They need a hosted, secure address first.
-- There is no app icon, and the name still says "Demo". The Android version code is always 1.
+- The owner's icon is in both apps, not yet seen on a device. The name still says "Demo". The Android version code is always 1.
 - Google Play asks for Android 16 (API 36) as the target of new apps since 31 August 2026. The app targets 35.
 - App Review may refuse an app that is only a website in a frame (guideline 4.2).
 

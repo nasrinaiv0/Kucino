@@ -1,8 +1,11 @@
 import type { Finish, Progress, Scaled, Session } from '../../packages/contracts/cooking.ts'
-import { duration, timerTools } from './cooking/timer.ts'
+import { backAt, leftWith } from './cooking/away.ts'
+import { readyBell, ring } from './cooking/bell.ts'
+import { duration, timerTools, timeUp } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, portionLabel, warnings } from './detail.ts'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
+import { awake } from './shell/awake.ts'
 import {
   action,
   alertText,
@@ -44,6 +47,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   // Whether a step is on the screen, rather than what comes before the first or after the last.
   let cooking = false
   const timers = el('div', 'timers')
+  // The timers seen running here. One that had already ended before does not ring.
+  const counting = new Set<string>()
   const clockWarning = el('p', 'network')
   clockWarning.setAttribute('role', 'status')
   const warning = el('p', 'network')
@@ -80,7 +85,10 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     unsubscribe()
     spoken?.dispose()
     clearInterval(clock)
+    awake(false)
+    if (session) leftWith(kitchen, session)
   })
+  if (session) backAt(session.id)
   const left = t('Back', 'Bumalik', 'Indietro')
   const finishText = t('Finish', 'Tapusin', 'Termina')
   function render(...nodes: HTMLElement[]) {
@@ -90,6 +98,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     if (!onStep) spoken?.rest()
     cooking = onStep
     onStep = false
+    awake(cooking)
     // Restore interaction before trying to focus descendants of an inert body.
     body.inert = false
     body.replaceChildren(warning, ...nodes)
@@ -212,14 +221,12 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
           uncertain && timer.state !== 'paused'
             ? t('Check time', 'Suriin ang oras', 'Verifica il tempo')
             : value === 0
-              ? t(
-                  'Time’s up. Check the food.',
-                  'Tapos na. Suriin ang luto.',
-                  'Tempo scaduto. Controlla il cibo.',
-                )
+              ? timeUp()
               : duration(value)
         if (text.textContent !== label) text.textContent = label
         toggle.hidden = !value
+        if (value && running) counting.add(timer.id)
+        else if (!value && !uncertain && counting.delete(timer.id)) void ring()
         if (!value && !sent && !uncertain) {
           announce(`${timer.label} · ${label}`)
           sent = true
@@ -441,6 +448,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       resume ? t('Resume', 'Ituloy', 'Riprendi') : t('Start', 'Simulan', 'Inizia'),
       Play,
       () => {
+        readyBell()
         void perform(async () => {
           if (!session) session = await kitchen.begin(snapshot)
           else if (session.state === 'paused') session = await kitchen.update(session, { kind: 'resume' })

@@ -16,6 +16,10 @@ mkdir "$app"
 plutil -lint Info.plist PrivacyInfo.xcprivacy *.lproj/*.strings
 cp Info.plist PrivacyInfo.xcprivacy Network.json ../assets/sources.txt "$app/"
 cp -R *.lproj "$app/"
+xcrun actool Assets.xcassets --compile "$app" --platform iphonesimulator --minimum-deployment-target 17.0 \
+    --app-icon AppIcon --target-device iphone --target-device ipad \
+    --output-partial-info-plist "$output/assets.plist" > /dev/null
+/usr/libexec/PlistBuddy -c "Merge $output/assets.plist" "$app/Info.plist"
 xcrun --sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -Onone \
     -sdk "$sdk" -target "$arch-apple-ios17.0-simulator" -module-name KucinoDemo \
     -framework UIKit -framework WebKit -framework AVFAudio -framework Speech -Xlinker -no_adhoc_codesign \

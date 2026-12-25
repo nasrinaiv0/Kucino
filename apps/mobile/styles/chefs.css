@@ -62,7 +62,7 @@
   }
   .chef-text > a {
     justify-self: start;
-    min-height: 44px;
+    min-height: var(--tap);
     display: inline-flex;
     align-items: center;
     font-weight: 700;

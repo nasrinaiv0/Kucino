@@ -227,8 +227,8 @@
   }
   .shop-photo {
     flex: none;
-    width: 44px;
-    height: 44px;
+    width: var(--tap);
+    height: var(--tap);
   }
   .shop-photo img {
     width: 100%;
@@ -290,7 +290,7 @@
   .plan-sources summary {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: var(--tap);
     font-weight: 700;
     color: var(--sub);
     cursor: pointer;
@@ -345,8 +345,10 @@
     }
   }
   /* Rows of the short forms: a name on one side, its value or control on the other. */
+  /* With very large text the control goes under its name, so the name stays in one piece. */
   .plan-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
@@ -359,8 +361,9 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    min-width: 0;
+    min-width: min-content;
     font-weight: 650;
+    overflow-wrap: break-word;
   }
   .plan-label svg {
     flex: none;
@@ -388,10 +391,11 @@
   }
   /* A picture over its word: sunrise, sun and moon are known before they are read. */
   .plan-fields .drawn {
-    flex-wrap: nowrap;
+    display: grid;
+    /* Four in a row, or two and two where the text is so large that four would not fit. */
+    grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (16rem - 100%) * 999, 46%), 1fr));
   }
   .plan-fields .drawn button {
-    flex: 1 1 0;
     flex-direction: column;
     gap: 3px;
     min-width: 0;

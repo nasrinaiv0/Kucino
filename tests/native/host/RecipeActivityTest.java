@@ -170,6 +170,32 @@ public final class RecipeActivityTest {
         buttons.get(0).performClick();
     }
 
+    private static String opened(ActivityController<RecipeActivity> controller) {
+        return shadowOf((WebView) frame(controller.get()).getChildAt(0)).getLastLoadedUrl();
+    }
+
+    @Test
+    public void comesBackToThePageThatWasLeft() {
+        String recipe = Navigation.HOME + "#/recipe/adobo";
+        Bundle state = new Bundle();
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup()) {
+            assertEquals(Navigation.HOME, opened(controller));
+            shadowOf((WebView) frame(controller.get()).getChildAt(0)).pushEntryToHistory(recipe);
+            controller.saveInstanceState(state);
+        }
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup(state)) {
+            assertEquals(recipe, opened(controller));
+        }
+        // Anything but a page of Kucino's own is left aside.
+        state.putString("place", "https://evil.invalid/#/recipe/adobo");
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup(state)) {
+            assertEquals(Navigation.HOME, opened(controller));
+        }
+    }
+
     @Test
     public void unsupportedProviderFailsClosed() {
         Workers.exists = false;
@@ -385,6 +411,12 @@ public final class RecipeActivityTest {
             assertEquals(HapticFeedbackConstants.SEGMENT_TICK, page.lastHapticFeedbackPerformed());
             page.port.say("touch:tap");
             assertEquals(HapticFeedbackConstants.CONTEXT_CLICK, page.lastHapticFeedbackPerformed());
+            page.port.say("touch:done");
+            assertEquals(HapticFeedbackConstants.CONFIRM, page.lastHapticFeedbackPerformed());
+            page.port.say("awake:on");
+            assertTrue(web.getKeepScreenOn());
+            page.port.say("awake:off");
+            assertFalse(web.getKeepScreenOn());
         }
     }
 

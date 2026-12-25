@@ -206,8 +206,9 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         guard webView === page else { return }
-        // A page that loads again knows nothing of what was being said.
+        // A page that loads again knows nothing of what was being said or cooked.
         voice?.close()
+        UIApplication.shared.isIdleTimerDisabled = false
         status?.removeFromSuperview()
         status = nil
         UIAccessibility.post(notification: .screenChanged, argument: nil)
@@ -242,6 +243,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     }
 
     private func unavailable() {
+        UIApplication.shared.isIdleTimerDisabled = false
         voice?.close()
         voice = nil
         page?.navigationDelegate = nil

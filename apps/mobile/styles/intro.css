@@ -89,7 +89,7 @@
     font-size: 1.05rem;
   }
   .intro-skip {
-    min-block-size: 44px;
+    min-block-size: var(--tap);
     padding-inline: 1.1rem;
     color: var(--muted);
     font-size: 0.94rem;
@@ -235,8 +235,8 @@
     justify-content: space-between;
   }
   .intro-hold {
-    inline-size: 44px;
-    block-size: 44px;
+    inline-size: var(--tap);
+    block-size: var(--tap);
     background: color-mix(in srgb, var(--butter) 13%, transparent);
     color: var(--butter);
   }

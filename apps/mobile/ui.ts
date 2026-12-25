@@ -210,6 +210,10 @@ export function alertText() {
 }
 const toast = el('div', 'toast')
 toast.setAttribute('role', 'status')
+const LEAST_SEEN = 5000
+const PER_LETTER = 120
+const hush = () => toast.classList.remove('visible')
+toast.addEventListener('click', hush)
 let timer = 0
 export function announce(message: string) {
   if (!toast.isConnected) document.body.append(toast)
@@ -218,7 +222,8 @@ export function announce(message: string) {
   toast.textContent = message
   toast.classList.add('visible')
   clearTimeout(timer)
-  timer = window.setTimeout(() => toast.classList.remove('visible'), 3600)
+  // Long enough to be read slowly. A tap puts it away sooner.
+  timer = window.setTimeout(hush, Math.max(LEAST_SEEN, message.length * PER_LETTER))
 }
 export function notice() {
   return t('Unavailable', 'Hindi magagamit', 'Non disponibile')

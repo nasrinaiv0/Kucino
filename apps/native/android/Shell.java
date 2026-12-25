@@ -81,6 +81,7 @@ final class Shell {
     void unlink() {
         if (port != null) port.close();
         port = null;
+        if (page != null) page.setKeepScreenOn(false);
         page = null;
         edges = false;
         frame.requestApplyInsets();
@@ -103,6 +104,9 @@ final class Shell {
             case TICK -> page.performHapticFeedback(Build.VERSION.SDK_INT >= 34
                     ? HapticFeedbackConstants.SEGMENT_TICK : HapticFeedbackConstants.CLOCK_TICK);
             case TAP -> page.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+            case DONE -> page.performHapticFeedback(HapticFeedbackConstants.CONFIRM);
+            case ON -> page.setKeepScreenOn(true);
+            case OFF -> page.setKeepScreenOn(false);
             case EDGES -> {
                 edges = true;
                 frame.requestApplyInsets();

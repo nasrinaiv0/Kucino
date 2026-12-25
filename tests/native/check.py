@@ -3,6 +3,7 @@ import argparse
 import json
 import plistlib
 import re
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -42,6 +43,14 @@ class TestNative(unittest.TestCase):
         for recipe in (ROOT / "content/recipes").glob("*.json"):
             data = json.loads(recipe.read_text())
             expected.update((data["source"]["url"], data["source"]["licenseURL"], data["safetyURL"]))
+        for name in ("photos", "chefs"):
+            for photos in json.loads((ROOT / f"content/{name}/manifest.json").read_text()).values():
+                for photo in photos:
+                    expected.update(filter(None, (photo["source"], photo.get("licenseURL"))))
+        expected.update(chef["source"] for chef in json.loads((ROOT / "content/chefs/chefs.json").read_text()))
+        prices = json.loads((ROOT / "content/prices.json").read_text())
+        expected.update(source["url"] for source in prices["sources"].values())
+        # After a change of content: node tools/links.ts
         self.assertEqual(sorted(sources()), sorted(expected))
         self.assertTrue(all(url.startswith("https://") for url in expected))
 
@@ -171,6 +180,34 @@ class TestNative(unittest.TestCase):
         privacy = plistlib.loads((IOS / "PrivacyInfo.xcprivacy").read_bytes())
         self.assertFalse(privacy["NSPrivacyTracking"])
         self.assertEqual(privacy["NSPrivacyCollectedDataTypes"], [])
+
+    def test_app_icons(self):
+        """The owner's icon in the forms each shop asks for. How it looks needs a device."""
+        def header(path):
+            width, height, depth, colour = struct.unpack(">IIBB", path.read_bytes()[16:26])
+            return width, height, depth, colour
+        catalog = IOS / "Assets.xcassets"
+        images = json.loads((catalog / "AppIcon.appiconset/Contents.json").read_text())["images"]
+        looks = {image.get("appearances", [{"value": "any"}])[0]["value"]: image["filename"] for image in images}
+        self.assertEqual(set(looks), {"any", "dark", "tinted"})
+        # Apple refuses a see-through main icon (colour type 2 has none), and wants the others so.
+        for look, colour in (("any", 2), ("dark", 6), ("tinted", 6)):
+            self.assertEqual(header(catalog / "AppIcon.appiconset" / looks[look]), (1024, 1024, 8, colour))
+        app = xml.parse(ANDROID / "AndroidManifest.xml").find("application")
+        self.assertEqual(app.get(ATTR + "icon"), "@mipmap/ic_launcher")
+        for density, size in (("mdpi", 108), ("hdpi", 162), ("xhdpi", 216), ("xxhdpi", 324), ("xxxhdpi", 432)):
+            layer = ANDROID / f"res/mipmap-{density}/ic_launcher_foreground.png"
+            self.assertEqual(header(layer), (size, size, 8, 6))
+
+    def test_launch_colours(self):
+        """Both apps open on the first page's own background, so nothing flashes."""
+        launch = json.loads((IOS / "Assets.xcassets/Launch.colorset/Contents.json").read_text())["colors"]
+        self.assertEqual(plistlib.loads((IOS / "Info.plist").read_bytes())["UILaunchScreen"],
+                         {"UIColorName": "Launch"})
+        for folder, colour in zip(("values", "values-night"), launch, strict=True):
+            parts = colour["color"]["components"]
+            surface = xml.parse(ANDROID / f"res/{folder}/recipe.xml").find("color[@name='surface']").text
+            self.assertEqual("#" + "".join(parts[part][2:] for part in ("red", "green", "blue")), surface)
 
     def test_native_languages(self):
         base = xml.parse(ANDROID / "res/values/strings.xml")

@@ -4,6 +4,26 @@ Checked on 25 December 2026 against commit `6e2fc43`, with line numbers from the
 
 **This is a design checklist, not legal advice.** It does not say that Kucino complies with any store rule or law. It says what was read, what was checked and what was seen. Store and legal decisions belong to Codex, the backend agent, and to qualified people. Apple and Google make their own decisions when they review an app.
 
+## What has been closed since
+
+Written on 26 December 2026. The rest of this page is kept as it was found, so that a reader can check each point. Line numbers below have moved.
+
+| Point | Now |
+| --- | --- |
+| 2, 3, 4, 9 in "Fix these first" | Closed on 25 December. The iCloud copy leaves out the planner and the meat choice, and "Forget this profile" clears both. |
+| 6: outside links did nothing in the phone apps | Closed. `node tools/links.ts` lists every link in recipes, photos, chefs and prices, 122 in all. A test fails if the list is out of date. Each still asks before it opens the browser. |
+| 8: Back and screen edges on Android | Closed on 25 December. |
+| 10: touch areas on Android | Closed for buttons: 48 in the Android app, 44 elsewhere (`--tap` in `style.css`). Links have more to press above and below the words, about 36 high. Those inside a sentence stay smaller, which both guides allow. |
+| A finished timer was silent | Closed. It rings a soft bell and knocks in the hand, also after the cook has left the recipe for another page. It cannot ring while the app is in the background: that needs phone notifications, which are not built. |
+| Nothing kept the screen awake | Closed. The screen stays on while a step is shown, and may sleep again after. |
+| No app icon, plain launch screen | Closed. The owner's icon is in both apps in the forms each shop asks for, and the launch screen has the colour of the first page. |
+| Android restarted at Home after dark mode or text size changed | Closed. It comes back to the page that was left. |
+| 200 percent text broke words | Closed on the recipe and the planner, with a test. |
+| Text under 12 | Closed. |
+| Messages vanished after 3.6 seconds | Better. They stay at least 5 seconds, longer for long ones, and a tap puts them away. |
+
+Still open: 1 and 7 (Codex), 5 (needs the legal text), and everything marked "Codex or legal" or "Could not check".
+
 ## How to read it
 
 - **Meets it**: what we could see matches this one sentence of guidance. It is not a pass for the whole app.

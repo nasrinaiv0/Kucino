@@ -324,3 +324,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
 ## 26 December, five sweeter ingredients (Claude)
 
 - **Mung beans, chickpeas, kaong, nata de coco and ube jam** in halo-halo are fresh builds of their sources. The stored files were older than the generator: the red mung beans were almost only syrup, and now there are beans to see. Two separate builds gave the same bytes. Ten pins changed in `content/bindings.json`, the five models and their five pictures, and need a second person ([review section 1](review-request.md)).
+
+## 26 December, a bell for the timer, and gaps from the store checklist (Claude)
+
+- **A finished timer rings.** Until now only the words on the screen changed. It is a soft two-note bell made in the page, so there is no sound file, with a knock in the hand. It rings once, and also when the cook has left the recipe for another page (`apps/mobile/cooking/{bell,away}.ts`). It still says "Check the food", never that the food is done. It cannot ring while the app is in the background, which needs phone notifications.
+- **The screen stays on while a step is shown** (`apps/mobile/shell/awake.ts`), with two new orders to the phone apps, `touch:done` and `awake:on` or `awake:off`.
+- **App icons.** The owner's icon pack is in both apps in the forms each shop asks for, and the launch screens have the colour of the first page. The iPhone part compiles its icons on a Mac, which has not been tried.
+- **Links work in the phone apps.** They open only listed addresses, and the list had 13 of 122. `node tools/links.ts` now writes it from the recipes, photos, chefs and prices, and a test fails when it is out of date.
+- **Android comes back to the page that was left** after dark mode, text size or low memory restarts the app. It accepts only Kucino's own pages.
+- **Very large text keeps words whole.** At double size "Budget" stood letter under letter. Controls now go below their names when both do not fit.
+- **Smaller things:** touch areas of 48 in the Android app, no text under 12, links that are easier to press, and short messages that stay at least 5 seconds and go away with a tap.
+- What was closed and what is open: [platform checklist](platform-checklist.md#what-has-been-closed-since).
+- **Tests:** `tests/e2e/alarm.spec.ts`, a large-text case in `tests/e2e/phone.spec.ts`, icons, launch colours and links in `tests/native/check.py`, and a return to the last page in the Android host tests.

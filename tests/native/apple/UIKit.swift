@@ -16,6 +16,7 @@ extension UIApplicationDelegate { public static func main() {} }
 @MainActor open class UIApplication: UIResponder {
     public enum State: Int { case active, inactive, background }
     open var applicationState: State { .active }
+    open var isIdleTimerDisabled: Bool { get { false } set {} }
     public struct OpenExternalURLOptionsKey: Hashable, Sendable {}
     public static var shared: UIApplication { UIApplication() }
     open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:],
@@ -144,6 +145,10 @@ open class UIColor: NSObject, @unchecked Sendable {
 }
 @MainActor open class UISelectionFeedbackGenerator: UIFeedbackGenerator {
     open func selectionChanged() {}
+}
+@MainActor open class UINotificationFeedbackGenerator: UIFeedbackGenerator {
+    public enum FeedbackType: Int { case success, warning, error }
+    open func notificationOccurred(_ notificationType: FeedbackType) {}
 }
 @MainActor open class UIImpactFeedbackGenerator: UIFeedbackGenerator {
     public enum FeedbackStyle: Int { case light, medium, heavy, soft, rigid }

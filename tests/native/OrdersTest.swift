@@ -5,7 +5,11 @@ struct OrdersTest {
         precondition(ShellOrder("touch:tap") == .touch(.tap))
         precondition(ShellOrder("look:dark:#9e472a") == .look(.dark, accent: 0x9e472a))
         precondition(ShellOrder("look:system:#FFFFFF") == .look(.system, accent: 0xffffff))
+        precondition(ShellOrder("touch:done") == .touch(.done))
+        precondition(ShellOrder("awake:on") == .awake(true))
+        precondition(ShellOrder("awake:off") == .awake(false))
         let refused: [Any] = [
+            "awake", "awake:", "awake:yes", "awake:on:off",
             "", ":", "touch", "touch:", "touch:buzz", "touch:tick:tick", "look:dark", "look:dim:#9e472a",
             "look:dark:9e472a", "look:dark:#9e47", "look:dark:#+e472a", "look:dark:#zzzzzz",
             "look:dark:#９９", "edges", " touch:tick", 7, ["touch": "tick"],

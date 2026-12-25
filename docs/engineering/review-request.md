@@ -214,3 +214,14 @@ The owner asked for a halal mark on every halal dish. The mark says **"Halal-fri
 ## Report back
 
 Add a dated entry to the [change journal](change-log.md) or a review on the pull request with: reviewer and tool, SHA reviewed, commands and results, then findings as `file:line`, what goes wrong, how to reproduce it, and severity (blocks release, should fix, minor). State which boxes above you checked and which you could not. An unchecked box is not a pass.
+
+## 18. Phone apps: icons, links and new orders (native build, security)
+
+Added on 26 December.
+
+- [ ] `apps/native/assets/sources.txt` grew from 13 to 122 addresses, written by `tools/links.ts` from the content files. The apps compare whole addresses and ask before opening the browser, as before. Please confirm that every price and photo source may be opened from the app.
+- [ ] Two new orders from the page: `touch:done` and `awake:on|off` (`ShellOrder.swift`, `ShellOrder.java`). Each app lets the screen sleep again when its page reloads or fails.
+- [ ] Android keeps the address of the page that was left in its saved state, and opens it only if `Navigation.isPage` accepts it.
+- [ ] iPhone: `Assets.xcassets` is new in the Xcode project and in `build.sh` (`actool`, then a merge into `Info.plist`). It was written without a Mac, so it is unproven.
+- [ ] Still yours: Android target level 36, and web files inside the apps.
+

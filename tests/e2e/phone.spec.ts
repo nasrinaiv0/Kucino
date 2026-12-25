@@ -142,3 +142,36 @@ test('a browser has no app to talk to', async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem('kucino-cloud'))).toBeNull()
   expect(await page.evaluate(() => 'KucinoVoice' in window)).toBe(false)
 })
+test('very large text keeps every word whole and nothing runs off the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const [path, words] of [
+    ['/#/recipe/adobo', '.title-row h1'],
+    ['/#/plan', '.plan-label, .drawn button'],
+  ] as const) {
+    await page.goto(path)
+    await expect(page.locator(words).first()).toBeVisible()
+    await page.evaluate(() => {
+      const root = document.documentElement
+      root.style.fontSize = `${Number.parseFloat(getComputedStyle(root).fontSize) * 2}px`
+    })
+    // A word broken in two lies on two lines.
+    const broken = await page.locator(words).evaluateAll((nodes) =>
+      nodes.flatMap((node) => {
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+        const found: string[] = []
+        for (let text = walker.nextNode(); text; text = walker.nextNode())
+          for (const { 0: word, index } of (text.textContent ?? '').matchAll(/\S+/g)) {
+            const range = document.createRange()
+            range.setStart(text, index)
+            range.setEnd(text, index + word.length)
+            if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1)
+              found.push(word)
+          }
+        return found
+      }),
+    )
+    expect(broken, path).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(390)
+    await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
+  }
+})
