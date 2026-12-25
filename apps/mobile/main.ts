@@ -1,4 +1,4 @@
-import type { Locale, Scaled, Session } from '../../packages/contracts/cooking.ts'
+import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { chefById } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
@@ -7,7 +7,18 @@ import { Detail, origin, quantityLabel } from './detail.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
-import { Bone, BookOpen, Contrast, History, Languages, Palette, Refresh, Trash, Wind } from './icons.ts'
+import {
+  Bone,
+  BookOpen,
+  ChevronRight,
+  Contrast,
+  History,
+  Languages,
+  Palette,
+  Refresh,
+  Trash,
+  Wind,
+} from './icons.ts'
 import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
@@ -15,9 +26,11 @@ import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
 import { dock } from './shell/dock.ts'
+import { languageSheet } from './shell/language.ts'
 import { morph } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
 import type { Tab } from './shell/tabs.ts'
+import { TONGUES } from './shell/tongues.ts'
 import {
   action,
   announce,
@@ -26,16 +39,16 @@ import {
   dismissSheet,
   el,
   icon,
-  language,
   local,
-  locale,
   modalOpen,
   pressed,
   type Sheet,
   setSteam,
   sheet,
+  speak,
   steamWanted,
   t,
+  tongue,
 } from './ui.ts'
 
 const app = document.querySelector('#app') as HTMLElement
@@ -239,23 +252,25 @@ const bar = (tab: Tab) => dock(tab).root
 function settings() {
   const dialog = sheet(options())
   const body = dialog.body
-  const picker = el('div', 'segments')
-  for (const lang of ['en', 'fil', 'it'] as Locale[]) {
-    const label = { en: 'English', fil: 'Filipino', it: 'Italiano' }[lang]
-    const b = button(
-      '',
-      label,
-      () =>
-        afterClose(dialog, () => {
-          locale(lang)
-          void route()
-        }),
-      label,
-    )
-    b.lang = lang
-    pressed(b, language === lang)
-    picker.append(b)
-  }
+  const now = TONGUES.find(({ tag }) => tag === tongue)
+  const mine = el('span', 'own', now?.own ?? 'English')
+  mine.lang = tongue
+  // One row for all the languages: the list is long, so it opens as a sheet of its own.
+  const picker = button(
+    'choice',
+    null,
+    () =>
+      afterClose(dialog, () => {
+        const panel = languageSheet((tag) =>
+          afterClose(panel, () => {
+            void speak(tag).then(() => route())
+          }),
+        )
+      }),
+    mine,
+    icon(ChevronRight, 18),
+  )
+  picker.setAttribute('aria-label', `${t('Language', 'Wika', 'Lingua')}: ${mine.textContent}`)
   const themes = el('div', 'segments')
   for (const style of ['system', 'light', 'dark'] as const) {
     const label = {
@@ -370,7 +385,6 @@ function disconnected() {
 }
 applyTheme()
 applyAccent()
-locale(language, false)
 if (history.state?.sheet) history.replaceState(null, '', location.href)
 window.addEventListener('hashchange', () => void route())
 window.addEventListener('offline', disconnected)
@@ -387,7 +401,9 @@ kitchen.listen(() => {
 })
 if ('serviceWorker' in navigator)
   void navigator.serviceWorker.register('/worker.js', { updateViaCache: 'none' }).catch(() => {})
-void kitchen
-  .init()
+// The words of the chosen language come first, so the first screen is not drawn in English
+// and then again. For the three written languages nothing is fetched.
+void speak(tongue, false)
+  .then(() => kitchen.init())
   .then(() => route())
   .catch(failure)

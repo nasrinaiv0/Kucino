@@ -29,7 +29,6 @@ import {
   checking,
   el,
   icon,
-  language,
   link,
   local,
   motion,
@@ -38,6 +37,7 @@ import {
   sentences,
   showInList,
   t,
+  writing,
 } from './ui.ts'
 import { videoSection } from './videos/player.ts'
 import { videosFor } from './videos/videos.ts'
@@ -74,7 +74,7 @@ export function quantityLabel(servings: number | null, count: string) {
   return `${shown(count)} ${unitLabel(servings, count)}`
 }
 export function origin(country: string) {
-  return new Intl.DisplayNames([language, 'en'], { type: 'region' }).of(country) ?? country
+  return new Intl.DisplayNames([writing, 'en'], { type: 'region' }).of(country) ?? country
 }
 function tradition(recipe: Recipe) {
   return recipe.cuisine === 'Italian'
@@ -84,7 +84,7 @@ function tradition(recipe: Recipe) {
       : t('British cookbook', 'Aklat-luto mula sa Britanya', 'Ricettario britannico')
 }
 export function minutes(value: number) {
-  return `${new Intl.NumberFormat(language).format(value)} ${t('min', 'min', 'min')}`
+  return `${new Intl.NumberFormat(writing).format(value)} ${t('min', 'min', 'min')}`
 }
 function skill(recipe: Recipe) {
   switch (recipe.difficulty) {
@@ -163,7 +163,7 @@ function provenance(recipe: Recipe) {
         'p',
         'quiet',
         t('Not stated by the source: ', 'Wala sa pinagkunan: ', 'Non indicato dalla fonte: '),
-        new Intl.ListFormat(language).format(unspecified),
+        new Intl.ListFormat(writing).format(unspecified),
         '.',
       ),
     el(

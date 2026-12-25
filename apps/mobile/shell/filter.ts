@@ -1,5 +1,5 @@
 import { Faders, X } from '../icons.ts'
-import { button, el, icon, language, sheet, t } from '../ui.ts'
+import { button, el, icon, language, fill as put, sheet, t } from '../ui.ts'
 import { type Group, row } from './filter-row.ts'
 
 export type { Group }
@@ -91,7 +91,8 @@ export function filterButton({ groups, changed, settled, results, counted }: Opt
             group.chosen.delete(option.value)
             changed()
           })
-          return button('', t(`Remove ${word}`, `Alisin: ${word}`, `Togli ${word}`), leave, word, icon(X, 11))
+          const label = put(t('Remove {word}', 'Alisin: {word}', 'Togli {word}'), { word })
+          return button('', label, leave, word, icon(X, 11))
         }),
     )
     words.replaceChildren(...items.map((item) => el('li', '', item)))

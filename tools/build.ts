@@ -37,6 +37,10 @@ const stills = z
   .record(z.string(), z.number().min(0.3).max(3))
   .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
 const videos = await videoLibrary('content/videos.json')
+// A language is offered only when its words are there to fetch.
+const catalogues = (await readdir('apps/mobile/locales'))
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => file.slice(0, -5))
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
   bundle: true,
@@ -57,6 +61,7 @@ const js = await build({
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
     __STILLS__: JSON.stringify(stills),
+    __TONGUES__: JSON.stringify(catalogues),
   },
 })
 let main = ''
@@ -103,6 +108,14 @@ function include(name: string) {
 }
 include(dest + main)
 for (const name of needed) cache.push(`/${basename(name)}`)
+// A language's words are fetched when it is chosen and kept from then on, so that the app
+// still opens in that language with no connection. The other languages are never fetched.
+const languages = entries
+  .filter(([, output]) => {
+    const inputs = Object.keys(output.inputs)
+    return inputs.length > 0 && inputs.every((input) => input.startsWith('apps/mobile/locales/'))
+  })
+  .map(([name]) => `/${basename(name)}`)
 cache.push(stylesheet)
 const shell = await readFile('apps/mobile/index.html', 'utf8')
 const html = shell.replace('@style@', stylesheet).replace('@entry@', main)
@@ -113,6 +126,7 @@ await emit(
   'worker.js',
   worker
     .replace('CACHE_KEY', JSON.stringify(`kucino-shell-${version}`))
-    .replace('PRECACHE', JSON.stringify([...cache, '/'])),
+    .replace('PRECACHE', JSON.stringify([...cache, '/']))
+    .replace('KEEP_ON_USE', JSON.stringify(languages)),
 )
 console.log('Shell', version)

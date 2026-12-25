@@ -4,9 +4,9 @@
  * Listening is off until someone turns it on, and is never remembered between visits.
  */
 import { Microphone, Pause, Play, Speaker } from '../icons.ts'
-import { action, button, el, icon, language, pressed, t } from '../ui.ts'
+import { action, button, el, fill, icon, language, pressed, t, writing } from '../ui.ts'
 import { type Voice, type VoiceEvent, voiceFor } from './driver.ts'
-import { type Command, commandIn, grown } from './heard.ts'
+import { type Command, commandIn, grown, sayable } from './heard.ts'
 import { narrator, type Telling } from './narrator.ts'
 
 export type StepMoves = {
@@ -17,7 +17,7 @@ export type StepMoves = {
 /** A command said twice inside this time is taken for one. Speech arrives in growing pieces. */
 const ONCE_MS = 2000
 const speedText = (rate: number) =>
-  `${new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(rate)}×`
+  `${new Intl.NumberFormat(writing, { maximumFractionDigits: 2 }).format(rate)}×`
 
 export function cookVoice(voice: Voice | null = voiceFor(language)) {
   if (!voice) return null
@@ -55,11 +55,9 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
     speed.textContent = speedText(rate)
     speed.setAttribute(
       'aria-label',
-      t(
-        `Reading speed ${speedText(rate)}`,
-        `Bilis ng pagbasa ${speedText(rate)}`,
-        `Velocità di lettura ${speedText(rate)}`,
-      ),
+      fill(t('Reading speed {speed}', 'Bilis ng pagbasa {speed}', 'Velocità di lettura {speed}'), {
+        speed: speedText(rate),
+      }),
     )
     // The line being read is marked, so the words can be followed with the sound off.
     for (const [i, node] of lines.entries()) node.classList.toggle('saying', state !== 'idle' && i === line)
@@ -79,12 +77,13 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
       voice?.listen()
     } else if (asked) voice?.deafen()
   }
+  // The words to say are in the language the recipe is read in, whatever the app is set to.
   const hint = () =>
-    t(
-      'Listening. Say “pause”, “continue”, “repeat”, “next” or “back”.',
-      'Nakikinig. Sabihin ang “hinto”, “tuloy”, “ulitin”, “susunod” o “balik”.',
-      'In ascolto. Di’ “pausa”, “continua”, “ripeti”, “avanti” o “indietro”.',
-    )
+    fill(t('Listening. Say {words}.', 'Nakikinig. Sabihin ang {words}.', 'In ascolto. Di’ {words}.'), {
+      words: new Intl.ListFormat(writing, { type: 'disjunction' }).format(
+        sayable(language).map((word) => `“${word}”`),
+      ),
+    })
   const obey = (command: Command) => {
     if (command === 'pause') teller.pause()
     else if (command === 'continue') press()

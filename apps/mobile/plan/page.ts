@@ -4,7 +4,7 @@ import { type Answer, ApiError, type Kitchen } from '../data.ts'
 import { Ellipsis, Refresh, WifiOff } from '../icons.ts'
 import { dock } from '../shell/dock.ts'
 import type { Page } from '../shell/page.ts'
-import { action, button, el, icon, language, local, t } from '../ui.ts'
+import { action, button, el, icon, local, t, writing } from '../ui.ts'
 import { brief } from './brief.ts'
 import { day } from './day.ts'
 import { dishes } from './dishes.ts'
@@ -47,7 +47,7 @@ const greeting = () =>
     'Dimmi il budget e chi mangia. Trovo i piatti che ci stanno e scrivo la lista della spesa.',
   )
 const clock = (at: number) =>
-  new Intl.DateTimeFormat(language, { hour: 'numeric', minute: '2-digit' }).format(at)
+  new Intl.DateTimeFormat(writing, { hour: 'numeric', minute: '2-digit' }).format(at)
 
 export function planPage(kitchen: Kitchen, actions: Actions): Page {
   let wish = readWish()

@@ -1,4 +1,4 @@
-import { language, t } from '../ui.ts'
+import { fill, inSentence, t, tn, writing } from '../ui.ts'
 import type { Facet } from './facets.ts'
 
 export function facetName(facet: Facet) {
@@ -54,18 +54,18 @@ export function valueName(value: string): string {
 }
 /** "3 dishes", for a count that stands on its own. */
 export const dishCount = (found: number) =>
-  found === 1
-    ? t('1 dish', '1 putahe', '1 piatto')
-    : t(`${found} dishes`, `${found} putahe`, `${found} piatti`)
+  tn(found, ['{n} dish', '{n} putahe', '{n} piatto'], ['{n} dishes', '{n} putahe', '{n} piatti'])
 /** Names set inside a sentence: "salads, bread and drinks". */
 export function listed(names: string[]) {
-  const lower = names.map((name) => name.toLocaleLowerCase(language))
-  return new Intl.ListFormat(language, { type: 'conjunction' }).format(lower)
+  return new Intl.ListFormat(writing, { type: 'conjunction' }).format(names.map(inSentence))
 }
 /** Kinds of dish Kucino sorts by but has no recipe for. Words only: there is nothing to open. */
 export const notYet = (kinds: readonly string[]) =>
-  t(
-    `Not in the collection yet: ${listed(kinds.map(valueName))}.`,
-    `Wala pa sa koleksiyon: ${listed(kinds.map(valueName))}.`,
-    `Non ancora nella raccolta: ${listed(kinds.map(valueName))}.`,
+  fill(
+    t(
+      'Not in the collection yet: {kinds}.',
+      'Wala pa sa koleksiyon: {kinds}.',
+      'Non ancora nella raccolta: {kinds}.',
+    ),
+    { kinds: listed(kinds.map(valueName)) },
   )

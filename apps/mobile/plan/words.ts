@@ -1,9 +1,9 @@
 import type { Basket, Grocery, Meal, Plan } from '../../../packages/contracts/plan.ts'
-import { language, t } from '../ui.ts'
+import { t, writing } from '../ui.ts'
 
 /** Pesos from centavos. A budget reads better without ".00"; a list needs every line alike. */
 export function peso(minor: number, round = false) {
-  return new Intl.NumberFormat(language, {
+  return new Intl.NumberFormat(writing, {
     style: 'currency',
     currency: 'PHP',
     currencyDisplay: 'narrowSymbol',
@@ -28,7 +28,7 @@ export function people(adults: number, kids: number) {
   if (!adults) return small
   return `${grown} ${t('and', 'at', 'e')} ${small}`
 }
-const plain = (value: number) => new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(value)
+const plain = (value: number) => new Intl.NumberFormat(writing, { maximumFractionDigits: 2 }).format(value)
 /** "750 g", "1.5 kg", "350 ml", "2 bundles". */
 export function amount(size: number, unit: string) {
   switch (unit) {
@@ -83,7 +83,7 @@ export const fitWord = (fits: Basket['fits']) =>
     : fits === 'over'
       ? t('over', 'sobra', 'oltre')
       : t('not sure', 'di tiyak', 'incerto')
-const listed = (words: string[]) => new Intl.ListFormat(language, { type: 'conjunction' }).format(words)
+const listed = (words: string[]) => new Intl.ListFormat(writing, { type: 'conjunction' }).format(words)
 
 /** Kucino's answer in words. It repeats what the server worked out and adds no number of its own. */
 export function reply(plan: Plan, typed: string | null, title: (recipeId: string) => string): string[] {

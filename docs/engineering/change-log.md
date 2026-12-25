@@ -210,3 +210,13 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - **Checks:** `npm run check` passes with 210 tests. Chromium: pages, profile, connectivity and accent 20 of 20; glass 9 of 9.
 - **Not done:** no native speaker has read the new Filipino and Italian words. Not run in Safari or on a device.
 
+## 25 December, groundwork for every store language (Claude)
+
+- **What is in:** the app's language is now separate from the language recipes are written in. `apps/mobile/shell/tongues.ts` lists the 74 languages that cover every App Store and Google Play listing language, each with its own name and direction. A test holds the list against both stores' lists.
+- **Words:** a language other than English, Filipino and Italian reads its words from one file in `apps/mobile/locales`, fetched only when chosen and kept for use offline. `tools/locales.ts` reads the English text out of every `t(` call, so a text nobody translated is found by a test and not by a user.
+- **Numbers inside texts:** texts are written with named gaps (`Step {n} of {total}`), and counts use `tn()`, which picks the plural form the language has. Languages with more forms than English keep them under `#few`, `#many`, `#two`, `#zero`.
+- **Settings:** language is one row that opens a list with a search field. Each name is in its own language. Only languages whose words came with the build are offered, so today the list still has three.
+- **Direction:** Arabic, Hebrew, Persian and Urdu set the page right to left.
+- **Recipes stay in English** in a language other than the three written ones, and the picker says so. Numbers, dates and lists follow the chosen language.
+- **Not done yet:** the translated word files, the planner's texts, extra letters in the fonts, and a right-to-left pass over every screen.
+

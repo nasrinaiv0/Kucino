@@ -31,6 +31,11 @@ const WORDS: Record<Tongue, Record<Command, readonly string[]>> = {
   },
 }
 const ORDER: readonly Command[] = ['pause', 'continue', 'next', 'back', 'repeat']
+/** One word for each command, to tell people what they can say. */
+export const sayable = (tongue: Tongue) =>
+  (['pause', 'continue', 'repeat', 'next', 'back'] as const).flatMap(
+    (command) => WORDS[tongue][command][0] ?? [],
+  )
 
 /** Lower case, no accents, no punctuation, one space between words. */
 export function words(text: string) {

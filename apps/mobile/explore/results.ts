@@ -2,7 +2,7 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { dishPhoto } from '../home/deck.ts'
 import { BookOpen } from '../icons.ts'
 import { photoCard } from '../shell/card.ts'
-import { button, el, icon, language, local, picture, t } from '../ui.ts'
+import { button, el, fill, icon, language, local, picture, t } from '../ui.ts'
 import { valueName } from './labels.ts'
 
 export type Entry = { card: RecipeCard; note: string; portions?: string }
@@ -55,10 +55,13 @@ export function nothing({ shelf, words, narrowed, missing, reset }: Nothing) {
     words.length > 2 &&
     missing.find((one) => words.includes(one) || valueName(one).toLocaleLowerCase(language).includes(words))
   const message = kind
-    ? t(
-        `${valueName(kind)}: not in the collection yet.`,
-        `${valueName(kind)}: wala pa sa koleksiyon.`,
-        `${valueName(kind)}: non ancora nella raccolta.`,
+    ? fill(
+        t(
+          '{kind}: not in the collection yet.',
+          '{kind}: wala pa sa koleksiyon.',
+          '{kind}: non ancora nella raccolta.',
+        ),
+        { kind: valueName(kind) },
       )
     : t('Nothing matches.', 'Walang tumugma.', 'Nessun risultato.')
   const label =

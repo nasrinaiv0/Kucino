@@ -9,6 +9,7 @@ import {
   button,
   checking,
   el,
+  fill,
   icon,
   local,
   picture,
@@ -279,7 +280,10 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     if (!current) return
     const n = i + 1,
       total = recipe.steps.length
-    const status = t(`Step ${n} of ${total}`, `Hakbang ${n} sa ${total}`, `Passaggio ${n} di ${total}`)
+    const status = fill(t('Step {n} of {total}', 'Hakbang {n} sa {total}', 'Passaggio {n} di {total}'), {
+      n,
+      total,
+    })
     const bar = el('div', 'trail')
     bar.setAttribute('aria-hidden', 'true')
     for (let at = 1; at <= total; at++) bar.append(el('i', at < n ? 'done' : at === n ? 'now' : ''))

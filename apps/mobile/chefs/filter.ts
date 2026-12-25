@@ -1,5 +1,5 @@
 import { choices, filterButton } from '../shell/filter.ts'
-import { t } from '../ui.ts'
+import { t, tn } from '../ui.ts'
 import { type Chef, type ChefChoice, type Cuisine, chefAddress, readChefChoice, suits } from './chefs.ts'
 
 function cuisineName(cuisine: Cuisine) {
@@ -20,7 +20,7 @@ function cuisineName(cuisine: Cuisine) {
   return names[cuisine]
 }
 const chefCount = (found: number) =>
-  found === 1 ? '1 chef' : t(`${found} chefs`, `${found} chef`, `${found} chef`)
+  tn(found, ['{n} chef', '{n} chef', '{n} chef'], ['{n} chefs', '{n} chef', '{n} chef'])
 
 /**
  * Narrows the chefs by country and by what they cook, from the facts in their profiles.
@@ -66,9 +66,11 @@ export function chefFilter(
     settled: () => history.replaceState(history.state, '', chefAddress(choice)),
     counted: chefCount,
     results: (found) =>
-      found === 1
-        ? t('Show 1 chef', 'Ipakita ang 1 chef', 'Mostra 1 chef')
-        : t(`Show ${found} chefs`, `Ipakita ang ${found} chef`, `Mostra ${found} chef`),
+      tn(
+        found,
+        ['Show {n} chef', 'Ipakita ang {n} chef', 'Mostra {n} chef'],
+        ['Show {n} chefs', 'Ipakita ang {n} chef', 'Mostra {n} chef'],
+      ),
   })
   changed()
   return filter

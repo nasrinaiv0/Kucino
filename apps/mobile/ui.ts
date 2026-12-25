@@ -3,6 +3,8 @@ import type { Local, Locale } from '../../packages/contracts/cooking.ts'
 import { Check, type Glyph, X } from './icons.ts'
 import { draw } from './shell/draw.ts'
 import { glass } from './shell/material.ts'
+import { closest, formatTag, TONGUES, type Tongue, WRITTEN } from './shell/tongues.ts'
+import { fill, type Words, wordsFor } from './shell/words.ts'
 
 const languageKey = 'kucino-ui-lang'
 const themeKey = 'kucino-ui-theme'
@@ -29,21 +31,74 @@ export function forget(key: string) {
     /* Nothing was kept where storage is closed. */
   }
 }
-export function preferredLocale(): Locale {
-  const lang = (stored(languageKey) ?? navigator.language).split('-')[0]
-  if (lang === 'it') return 'it'
-  if (lang === 'fil' || lang === 'tl') return 'fil'
-  return 'en'
+declare const __TONGUES__: string[]
+const device = () => navigator.languages ?? [navigator.language]
+/** The languages on offer: the three written ones, and each one whose words came with the build. */
+const translated = typeof __TONGUES__ === 'undefined' ? [] : __TONGUES__
+export const offered = TONGUES.filter(({ tag }) => WRITTEN.includes(tag) || translated.includes(tag))
+/** Recipes are written in three languages. Every other language reads them in English. */
+const recipesIn = (tag: string): Locale => (tag === 'it' ? 'it' : tag === 'fil' ? 'fil' : 'en')
+let chosen: Tongue = closest([stored(languageKey) ?? '', ...device()], offered)
+let words: Words | null = null
+let turn = 0
+/** The language the app is read in. */
+export let tongue = chosen.tag
+/** The language recipes are read in, which the server knows. */
+export let language: Locale = recipesIn(chosen.tag)
+/** How numbers, dates and lists are written: the app's language, in the device's region. */
+export let writing = formatTag(chosen, device())
+export const preferredLocale = (): Locale => language
+/**
+ * Changes the language of the app. It is done once that language's words are there; where
+ * they cannot be had, English stands in.
+ */
+export async function speak(tag: string, persist = true) {
+  const mine = ++turn
+  const next = closest([tag], offered)
+  const loaded = WRITTEN.includes(next.tag) ? null : await wordsFor(next.tag)
+  // A later choice made while these words were on their way wins.
+  if (mine !== turn) return
+  chosen = next
+  words = loaded
+  tongue = next.tag
+  language = recipesIn(next.tag)
+  writing = formatTag(next, device())
+  document.documentElement.lang = next.tag
+  document.documentElement.dir = next.rtl ? 'rtl' : 'ltr'
+  if (persist) preference(languageKey, next.tag)
 }
-export let language: Locale = preferredLocale()
-export function locale(value: Locale, persist = true) {
-  language = value
-  document.documentElement.lang = value
-  if (persist) preference(languageKey, value)
-}
+/** Whether the words on screen were written by a person in this language. */
+export const written = () => WRITTEN.includes(tongue)
+const pick = (en: string, fil: string, it: string) =>
+  language === 'it' ? it : language === 'fil' ? fil : (words?.[en] ?? en)
+/**
+ * A text of the app in the language in use. The English text must be a plain string, written
+ * out in the call, because `tools/locales.ts` reads it there to know what to translate.
+ */
 export function t(en: string, fil: string, it: string) {
-  return language === 'it' ? it : language === 'fil' ? fil : en
+  return pick(en, fil, it)
 }
+/** One text in the three written languages. */
+type Texts = readonly [en: string, fil: string, it: string]
+/**
+ * A text about a count, such as "{n} dishes", in the form the language in use has for that
+ * number. English has two forms. A language with more keeps them in its catalogue under the
+ * second text followed by `#few`, `#many`, `#two` or `#zero`.
+ */
+export function tn(
+  n: number,
+  one: Texts,
+  other: Texts,
+  more: Readonly<Record<string, string | number>> = {},
+) {
+  const kind = written() ? (n === 1 ? 'one' : 'other') : new Intl.PluralRules(tongue).select(n)
+  const plain = pick(...(kind === 'one' ? one : other))
+  const text = kind === 'one' || kind === 'other' ? plain : (words?.[`${other[0]}#${kind}`] ?? plain)
+  return fill(text, { n: new Intl.NumberFormat(writing).format(n), ...more })
+}
+/** A name set inside a sentence. Only the written languages are known to lower its first letter. */
+export const inSentence = (name: string) => (written() ? name.toLocaleLowerCase(language) : name)
+export { fill }
 export function local(value: Local) {
   return value[language] ?? value.en
 }

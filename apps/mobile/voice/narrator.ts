@@ -81,7 +81,7 @@ export function narrator(voice: Voice, show: (telling: Telling) => void) {
       } else say()
     },
     faster() {
-      rate = RATES[(RATES.findIndex((one) => one === rate) + 1) % RATES.length] ?? NORMAL
+      rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length] ?? NORMAL
       tell()
     },
     stop() {

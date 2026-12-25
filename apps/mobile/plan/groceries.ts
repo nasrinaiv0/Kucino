@@ -1,14 +1,12 @@
 import type { Basket, Grocery, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { append, button, checking, el, language, link, local, picture, sheet, t } from '../ui.ts'
+import { append, button, checking, el, link, local, picture, sheet, t, writing } from '../ui.ts'
 import { amount, peso, toBuy } from './words.ts'
 
 export type Change = { ingredientId: string; home?: boolean; price?: number | null }
 type Options = { cards: () => RecipeCard[]; change: (change: Change) => void }
 const day = (date: string) =>
-  new Intl.DateTimeFormat(language, { day: 'numeric', month: 'short', year: 'numeric' }).format(
-    new Date(date),
-  )
+  new Intl.DateTimeFormat(writing, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date))
 const noPrice = () => t('no price yet', 'wala pang presyo', 'ancora senza prezzo')
 const atHome = () => t('at home', 'nasa bahay', 'in casa')
 

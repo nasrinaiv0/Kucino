@@ -1,7 +1,7 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { gather } from '../meats/family.ts'
 import { choices, filterButton, type Group } from '../shell/filter.ts'
-import { language, local, t } from '../ui.ts'
+import { fill, inSentence, local, t, tn } from '../ui.ts'
 import { type Choice, FACETS, type Facet, limits, missingKinds, TYPES, unsaid, valuesOf } from './facets.ts'
 import { dishCount, facetName, notYet, valueName } from './labels.ts'
 
@@ -39,10 +39,18 @@ function aside(facet: Facet, silent: number) {
         '1 piatto non lo indica: scegliendo qui resta fuori.',
       ),
     silent > 1 &&
-      t(
-        `${silent} dishes do not say, so a choice here leaves them out.`,
-        `Hindi sinasabi ng ${silent} putahe, kaya hindi sila lalabas kapag pumili rito.`,
-        `${silent} piatti non lo indicano: scegliendo qui restano fuori.`,
+      tn(
+        silent,
+        [
+          '{n} dish does not say, so a choice here leaves it out.',
+          'Hindi sinasabi ng {n} putahe, kaya hindi ito lalabas kapag pumili rito.',
+          '{n} piatto non lo indica: scegliendo qui resta fuori.',
+        ],
+        [
+          '{n} dishes do not say, so a choice here leaves them out.',
+          'Hindi sinasabi ng {n} putahe, kaya hindi sila lalabas kapag pumili rito.',
+          '{n} piatti non lo indicano: scegliendo qui restano fuori.',
+        ],
       ),
   ]
   return parts.filter((part) => part !== false).join(' ') || undefined
@@ -101,8 +109,7 @@ function avoiding({ cards, excluded }: Options): Group[] {
         'Nasconde i piatti che li elencano, solo per questa visita. Non è un controllo per le allergie né una garanzia: leggi ogni etichetta.',
       ),
       word: (label) => {
-        const name = label.toLocaleLowerCase(language)
-        return t(`No ${name}`, `Walang ${name}`, `Senza ${name}`)
+        return fill(t('No {name}', 'Walang {name}', 'Senza {name}'), { name: inSentence(label) })
       },
     },
   ]
@@ -114,8 +121,10 @@ export function dishFilter(options: Options) {
     settled: options.settled,
     counted: dishCount,
     results: (found) =>
-      found === 1
-        ? t('Show 1 dish', 'Ipakita ang 1 putahe', 'Mostra 1 piatto')
-        : t(`Show ${found} dishes`, `Ipakita ang ${found} putahe`, `Mostra ${found} piatti`),
+      tn(
+        found,
+        ['Show {n} dish', 'Ipakita ang {n} putahe', 'Mostra {n} piatto'],
+        ['Show {n} dishes', 'Ipakita ang {n} putahe', 'Mostra {n} piatti'],
+      ),
   })
 }
