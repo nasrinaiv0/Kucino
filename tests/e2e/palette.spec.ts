@@ -33,6 +33,7 @@ test('a theme changes the whole look at once, is kept, and an accent still goes 
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', olive)
   await accents.getByRole('button', { name: 'Plum' }).click()
   await page.keyboard.press('Escape')
+  await expect(page.locator('dialog')).toHaveCount(0)
   await page.reload()
   await expect(root(page)).toHaveAttribute('data-palette', 'olive')
   await expect(root(page)).toHaveAttribute('data-accent', 'plum')

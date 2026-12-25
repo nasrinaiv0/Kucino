@@ -444,6 +444,16 @@
     .plan .deck {
       --card: max(200px, min(30vw, (100svh - 440px) * 0.8, 340px));
     }
+    /* Before the first answer there is one column, standing over the field it belongs to. */
+    .plan[data-stage="asking"] .page-scroll > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
+      width: 420px;
+      margin-inline: auto;
+    }
+    .plan[data-stage="asking"] .plan-title {
+      margin-top: clamp(10px, 9svh, 120px);
+      padding-inline-end: 0;
+      font-size: 2.4rem;
+    }
   }
   @media (prefers-contrast: more) {
     .sums,

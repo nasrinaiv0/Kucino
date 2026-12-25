@@ -1889,14 +1889,16 @@
     transform: none;
   }
   /* Accent colours to choose from: each dot is its own colour, the chosen one shows a tick. */
+  /* Always one row: on the narrowest phone the dots close up, down to a thumb's 44px. */
   .swatches {
     display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
+    justify-content: space-between;
+    max-width: 308px;
     margin: 6px -6px 0;
   }
   .swatch {
-    width: 48px;
+    flex: 0 1 48px;
+    min-width: 44px;
     height: 48px;
     display: grid;
     place-items: center;

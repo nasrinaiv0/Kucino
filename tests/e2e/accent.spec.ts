@@ -21,6 +21,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
   await expect(accents.getByRole('button', { name: 'Sage' })).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(token('--action'))).not.toBe(before)
   await page.keyboard.press('Escape')
+  await expect(page.locator('dialog')).toHaveCount(0)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'sage')
   // The accent is in the open tab's icon. The pill behind it is a shade of the ink, not of the accent.
