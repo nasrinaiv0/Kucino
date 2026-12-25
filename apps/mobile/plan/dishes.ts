@@ -1,7 +1,7 @@
-import { Check, CircleHelp, CookingPot, TriangleAlert } from 'lucide'
 import type { Dish, Menu, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { deck } from '../home/deck.ts'
+import { Check, CookingPot, Help, Warning } from '../icons.ts'
 import { action, button, el, icon, local, t } from '../ui.ts'
 import { fitLine, fitWord, peso } from './words.ts'
 
@@ -12,7 +12,7 @@ type Options = {
   turned: (dish: Dish) => void
 }
 const half = (count: number) => (Number.isInteger(count) ? String(count) : `${Math.floor(count) || ''}½`)
-const GLYPH = { fits: Check, unsure: CircleHelp, over: TriangleAlert } as const
+const GLYPH = { fits: Check, unsure: Help, over: Warning } as const
 
 /** Up to five dishes on the turning counter, and what the one in front costs. */
 export function dishes({ open, turned }: Options) {

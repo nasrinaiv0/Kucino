@@ -167,3 +167,12 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - The planner sends the chosen meat with each request, so the right version is priced. It is not stored or logged. This changes an earlier rule and is listed for Codex.
 - Checked in a desktop browser with software drawing: 9 planner tests at 320, 390 and 834 wide, light and dark, with accessibility checks; 192 unit and integration tests. Not checked: the keyboard over the typing box on a real phone, Filipino and Italian wording by a native reader.
 
+## 25 December, bottom bar, accent colours and soft icons (Claude)
+
+- Owner request, with a picture: a new bottom bar. Every tab page now ends in a field, "Ask Kucino…", with a round plus on its left, and a row of icon-only tabs under it (`apps/mobile/shell/dock.ts`, `tabs.ts`). There is no bar: the page melts into a soft blur behind both. A line typed on any tab goes to the planner; the plus opens the planner's short form.
+- Owner request: the open tab is told by its icon alone, solid and in the accent colour. There is no pill under it. Each tab still carries its name for screen readers and as a tooltip.
+- Owner request: an accent colour can be chosen in the options: Caramel, Raspberry, Sage, Sea, Plum or Charcoal (`apps/mobile/shell/accent.ts`, tokens in `style.css`). Each set was checked for contrast in light and dark: white on the button colour and the accent text on paper at 4.5:1 or more. Paper and ink never change. The choice is kept on the device.
+- Owner request: no rings or borders in the accent colour. Keyboard focus is now a soft neutral glow with no line. A field being typed in shows only its caret. People who ask their device for more contrast still get a plain outline.
+- Owner request: no star shapes, and softer icons. All icons now come from Phosphor Icons (MIT): two-tone for things, bold for small marks, solid for the open tab. `tools/icons.ts` writes `apps/mobile/icons.ts` with only the shapes in use. The `lucide` package is removed; `@phosphor-icons/core` is a development dependency. See [credits](credits.md). A new dependency is Codex's to confirm.
+- Checked: 192 unit and integration tests; planner, glass, pages and accent browser tests at phone and tablet widths. Not checked on a phone: the field riding above the keyboard, and the blur behind the bar on older Android phones.
+

@@ -1,6 +1,6 @@
-import { Box, ChevronLeft, ChevronRight, Layers2, Utensils } from 'lucide'
 import type { Scaled } from '../../../packages/contracts/cooking.ts'
 import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
+import { ChevronLeft, ChevronRight, Cube, ForkKnife, Stack } from '../icons.ts'
 import { glass } from '../shell/material.ts'
 import { announce, button, el, icon, local, modalOpen, pressed, reduced, steamWanted, t } from '../ui.ts'
 import { ramp, type Transition } from './motion.ts'
@@ -122,7 +122,7 @@ export class Viewer {
       'explode',
       explore(),
       () => this.toggle(!this.expanded),
-      icon(Box, 19),
+      icon(Cube, 19),
       el('span', '', explore()),
     )
     this.#prev = button(
@@ -444,7 +444,7 @@ export class Viewer {
     this.#canvas.tabIndex = -1
     this.#hud.replaceChildren()
     this.#pager.replaceChildren()
-    this.#notice.replaceChildren(icon(Utensils, 17), unavailable())
+    this.#notice.replaceChildren(icon(ForkKnife, 17), unavailable())
     this.#options.fallback(unavailable())
     this.#paint()
   }
@@ -494,7 +494,7 @@ export class Viewer {
     }
     pin(this.#explode, open ? reassemble() : explore())
     this.#explode.replaceChildren(
-      icon(open ? Layers2 : Box, 19),
+      icon(open ? Stack : Cube, 19),
       el('span', '', open ? reassemble() : explore()),
     )
     if (!ready) return
@@ -510,7 +510,7 @@ export class Viewer {
         this.#hud.append(ring)
       }
       if (this.#missing.has(index)) {
-        const marker = el('span', 'missing', icon(Utensils, 18), el('span', '', unavailable()))
+        const marker = el('span', 'missing', icon(ForkKnife, 18), el('span', '', unavailable()))
         place(marker, model)
         this.#hud.append(marker)
       }

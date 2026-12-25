@@ -1,5 +1,5 @@
-import { Plus, X } from 'lucide'
 import { type Dish, MEALS, type Meal, type Plan } from '../../../packages/contracts/plan.ts'
+import { Plus, X } from '../icons.ts'
 import { button, el, icon, t } from '../ui.ts'
 import { fitWord, mealName, peso } from './words.ts'
 

@@ -1,5 +1,6 @@
 /** One dish's photos: reorder by dragging or with the arrows, replace, remove. */
-import { ChevronLeft, ChevronRight, createElement, ImagePlus, RefreshCw, Trash2 } from 'lucide'
+import { ChevronLeft, ChevronRight, type Glyph, Picture, Refresh, Trash } from '../../mobile/icons.ts'
+import { draw } from '../../mobile/shell/draw.ts'
 import type { Dish, Photo } from './api.ts'
 
 export type Actions = {
@@ -10,12 +11,8 @@ export type Actions = {
   drop: (files: File[]) => void
 }
 
-const icon = (node: Parameters<typeof createElement>[0]) => {
-  const made = createElement(node)
-  made.setAttribute('aria-hidden', 'true')
-  return made
-}
-function tool(label: string, node: Parameters<typeof createElement>[0], run: () => void) {
+const icon = (glyph: Glyph) => draw(glyph, 20)
+function tool(label: string, node: Glyph, run: () => void) {
   const made = document.createElement('button')
   made.type = 'button'
   made.title = label
@@ -54,8 +51,8 @@ function tile(photo: Photo, index: number, files: string[], dish: Dish, actions:
   tools.append(
     earlier,
     later,
-    tool('Replace', RefreshCw, () => actions.replace(photo.file)),
-    tool('Remove', Trash2, () => actions.remove(photo.file)),
+    tool('Replace', Refresh, () => actions.replace(photo.file)),
+    tool('Remove', Trash, () => actions.remove(photo.file)),
   )
   item.append(figure, tools)
   return item
@@ -66,7 +63,7 @@ function addTile(actions: Actions) {
   item.className = 'add'
   const button = document.createElement('button')
   button.type = 'button'
-  button.append(icon(ImagePlus), 'Add photos')
+  button.append(icon(Picture), 'Add photos')
   button.addEventListener('click', actions.pick)
   item.append(button)
   return item

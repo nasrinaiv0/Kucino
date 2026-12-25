@@ -1,4 +1,4 @@
-import { ChevronDown, SlidersHorizontal } from 'lucide'
+import { ChevronDown, Faders } from '../icons.ts'
 import { button, checking, el, icon, language, sheet, t } from '../ui.ts'
 
 export type Group = {
@@ -85,7 +85,7 @@ export function filterButton({ groups, changed, closed, results }: Options) {
     const done = button('primary', null, panel.close, found)
     panel.body.append(rows, el('div', 'filter-done', clear, done))
   }
-  const root = button('circle filter-button', name, open, icon(SlidersHorizontal, 19), badge)
+  const root = button('circle filter-button', name, open, icon(Faders, 19), badge)
   return {
     root,
     /** Called with the number shown after every change. */

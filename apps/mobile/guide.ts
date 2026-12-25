@@ -1,3 +1,6 @@
+import type { Finish, Progress, Scaled, Session, Timer } from '../../packages/contracts/cooking.ts'
+import type { Kitchen } from './data.ts'
+import { list, portionLabel, warnings } from './detail.ts'
 import {
   ArrowLeft,
   ArrowRight,
@@ -5,14 +8,11 @@ import {
   Clock,
   Pause,
   Play,
-  RotateCcw,
+  Speaker,
   Timer as TimerIcon,
-  Volume2,
+  Undo,
   X,
-} from 'lucide'
-import type { Finish, Progress, Scaled, Session, Timer } from '../../packages/contracts/cooking.ts'
-import type { Kitchen } from './data.ts'
-import { list, portionLabel, warnings } from './detail.ts'
+} from './icons.ts'
 import {
   action,
   alertText,
@@ -125,7 +125,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       ),
       action(
         t('Reload saved steps', 'I-reload ang mga hakbang', 'Ricarica passaggi'),
-        RotateCcw,
+        Undo,
         () =>
           void perform(async () => {
             if (session) session = await kitchen.latest(session)
@@ -162,7 +162,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
               'La cronologia si aggiorna dopo la conferma del server.',
             ),
           ),
-          action(t('Retry sync', 'Subukang muli', 'Riprova'), RotateCcw, () => {
+          action(t('Retry sync', 'Subukang muli', 'Riprova'), Undo, () => {
             if (!navigator.onLine) return announce(warning.textContent || alertText())
             void kitchen.reconnect().catch(() => {
               if (alive && finishing) announce(alertText())
@@ -206,7 +206,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         'circle',
         t('Reset timer', 'Ulitin', 'Riavvia'),
         () => send({ kind: 'timer_reset', timerId: timer.id }),
-        icon(RotateCcw, 17),
+        icon(Undo, 17),
       )
       const cancel = button(
         'circle',
@@ -335,18 +335,18 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       const narration = t('Read aloud', 'Basahin', 'Ascolta')
       const speak = action(
         narration,
-        Volume2,
+        Speaker,
         () => {
           if (voice) {
             stop()
-            speak.replaceChildren(icon(Volume2), narration)
+            speak.replaceChildren(icon(Speaker), narration)
             return
           }
           voice = new SpeechSynthesisUtterance(local(current.instruction))
           voice.voice = voiceFor
           voice.onend = voice.onerror = () => {
             voice = null
-            speak.replaceChildren(icon(Volume2), narration)
+            speak.replaceChildren(icon(Speaker), narration)
           }
           speak.replaceChildren(icon(Pause), t('Stop', 'Ihinto', 'Ferma'))
           speechSynthesis.speak(voice)

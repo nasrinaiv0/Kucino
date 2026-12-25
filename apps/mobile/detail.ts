@@ -1,23 +1,23 @@
-import {
-  Bookmark,
-  BookOpen,
-  CircleAlert,
-  CookingPot,
-  Ellipsis,
-  LayoutGrid,
-  Minus,
-  Play,
-  Plus,
-  ShieldCheck,
-  Timer,
-  Utensils,
-} from 'lucide'
 import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import type { Kitchen } from './data.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
+import {
+  Bookmark,
+  BookOpen,
+  CookingPot,
+  Ellipsis,
+  ForkKnife,
+  Grid,
+  Minus,
+  Play,
+  Plus,
+  ShieldCheck,
+  Timer,
+  WarningCircle,
+} from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
@@ -108,7 +108,12 @@ export function warnings(r: Recipe) {
     el('h3', '', icon(ShieldCheck, 20), t('Food safety', 'Kaligtasan sa pagkain', 'Sicurezza alimentare')),
     el('p', '', local(r.safety)),
     link(r.safetyURL, t('Safety guidance', 'Patnubay sa kaligtasan', 'Indicazioni di sicurezza')),
-    el('h3', '', icon(CircleAlert, 19), t('Allergens to check', 'Mga allergen', 'Allergeni da controllare')),
+    el(
+      'h3',
+      '',
+      icon(WarningCircle, 19),
+      t('Allergens to check', 'Mga allergen', 'Allergeni da controllare'),
+    ),
     el('ul', 'tags', ...r.allergens.map((a) => el('li', '', local(a)))),
     el(
       'p',
@@ -293,7 +298,7 @@ export class Detail {
     const dock = el(
       'nav',
       'dock',
-      button('circle shelf', library, actions.browse, icon(LayoutGrid, 21)),
+      button('circle shelf', library, actions.browse, icon(Grid, 21)),
       this.#guide,
     )
     dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
@@ -373,7 +378,7 @@ export class Detail {
     return el(
       'section',
       'equipment',
-      el('h3', '', icon(Utensils, 18), t('Equipment', 'Kagamitan', 'Utensili')),
+      el('h3', '', icon(ForkKnife, 18), t('Equipment', 'Kagamitan', 'Utensili')),
       el('ul', 'tags', ...this.#data.recipe.equipment.map((e) => el('li', '', local(e)))),
     )
   }
@@ -451,7 +456,7 @@ export class Detail {
   #renderRows() {
     this.#rows = this.#data.lines.map((line, i) => {
       const image = this.#card.thumbnails[i]
-      const thumb = image ? picture(image.url, '', 'thumb') : el('span', 'thumb', icon(Utensils, 24))
+      const thumb = image ? picture(image.url, '', 'thumb') : el('span', 'thumb', icon(ForkKnife, 24))
       if (thumb instanceof HTMLImageElement) thumb.loading = 'lazy'
       const row = el('li', 'tile')
       row.style.setProperty('--i', String(i))

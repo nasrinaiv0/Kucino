@@ -36,9 +36,13 @@
     --action: #a0672a;
     --button: #ffffff;
     --chosen: #f6e4c4;
-    --outline: var(--cinnamon);
+    --focus: 0 0 14px 5px color-mix(in srgb, var(--ink) 34%, transparent);
+    /* For what fills a box that clips: the glow turns inward. */
+    --focus-in: inset 0 0 26px 2px color-mix(in srgb, var(--ink) 30%, transparent);
     --brand: var(--roast);
     --warm: #fbecd4;
+    /* The accent for small text on glass, which may have anything behind it. */
+    --deep: #8a3c22;
     --shade: 0 6px 20px #3b261d12;
     --round: 999px;
     --large: 24px;
@@ -111,10 +115,89 @@
     --muted: #d9c5b4;
     --sub: var(--gold);
     --chosen: #5a3b28;
-    --outline: var(--gold);
     --brand: var(--butter);
     --warm: #4a2f1e;
     --shade: 0 6px 20px #00000033;
+  }
+  /*
+   * Other accents (shell/accent.ts). Each replaces the five accent colours and their tints and
+   * leaves paper and ink alone. All were checked like the first: white on --action and
+   * --cinnamon on paper at 4.5:1 or more, --gold on the dark paper at 9:1 or more. A swatch in
+   * the settings carries the attribute too, so it shows its own colours.
+   */
+  [data-accent="caramel"] {
+    --caramel: #c68b45;
+    --gold: #e6b15b;
+    --cinnamon: #9e472a;
+    --action: #a0672a;
+    --chosen: #f6e4c4;
+    --warm: #fbecd4;
+    --deep: #8a3c22;
+  }
+  [data-accent="berry"] {
+    --caramel: #cf6f8c;
+    --gold: #f2a7b8;
+    --cinnamon: #a02c56;
+    --action: #a83560;
+    --chosen: #f8dde5;
+    --warm: #fbe8ed;
+    --deep: #861f45;
+  }
+  :root[data-appearance="dark"][data-accent="berry"] {
+    --chosen: #5c2a3b;
+    --warm: #4a2231;
+  }
+  [data-accent="sage"] {
+    --caramel: #8aa65c;
+    --gold: #b9d08f;
+    --cinnamon: #476428;
+    --action: #51702c;
+    --chosen: #e2ecd0;
+    --warm: #edf3e0;
+    --deep: #3a531f;
+  }
+  :root[data-appearance="dark"][data-accent="sage"] {
+    --chosen: #3a4a2b;
+    --warm: #303d24;
+  }
+  [data-accent="sea"] {
+    --caramel: #4fa79d;
+    --gold: #8fd3ca;
+    --cinnamon: #176660;
+    --action: #1b6f68;
+    --chosen: #d3ece8;
+    --warm: #e3f3f0;
+    --deep: #11504b;
+  }
+  :root[data-appearance="dark"][data-accent="sea"] {
+    --chosen: #214a46;
+    --warm: #1c3d3a;
+  }
+  [data-accent="plum"] {
+    --caramel: #8b7ed6;
+    --gold: #c0b8f2;
+    --cinnamon: #5646a6;
+    --action: #5e4eb2;
+    --chosen: #e3dff8;
+    --warm: #edeafb;
+    --deep: #44378a;
+  }
+  :root[data-appearance="dark"][data-accent="plum"] {
+    --chosen: #3c3468;
+    --warm: #312b57;
+  }
+  [data-accent="graphite"] {
+    --caramel: #9a8d82;
+    --gold: #d2c7ba;
+    --cinnamon: #4d423b;
+    --action: #4d423b;
+    --chosen: #e8e1d8;
+    --warm: #f0ebe4;
+    --deep: #3b322c;
+  }
+  :root[data-appearance="dark"][data-accent="graphite"] {
+    --chosen: #4c4039;
+    --warm: #3e342e;
   }
   @supports (font: -apple-system-body) {
     html {
@@ -208,9 +291,17 @@
     text-underline-offset: 0.2em;
     overflow-wrap: anywhere;
   }
+  /*
+   * Keyboard focus is a soft glow around the control. There is no ring and no line, and it
+   * never takes the accent colour. People who ask for more contrast get a plain outline back.
+   */
   :focus-visible {
-    outline: 3px solid var(--outline);
-    outline-offset: 2px;
+    outline: none;
+    box-shadow: var(--focus);
+  }
+  /* A field being typed in shows its caret; the glow is for things that are pressed. */
+  input:not([type="checkbox"], [type="range"]):focus-visible {
+    box-shadow: none;
   }
   h1,
   h2,
@@ -407,7 +498,6 @@
   .turntable {
     cursor: grab;
     touch-action: none;
-    outline-offset: -4px;
   }
   .turntable,
   .preview {
@@ -470,8 +560,10 @@
   .peek.after {
     right: 0;
   }
-  .peek:focus-visible {
-    outline-offset: -3px;
+  .peek:focus-visible,
+  .turntable:focus-visible,
+  .scroll:focus-visible {
+    box-shadow: var(--focus-in);
   }
   .position {
     position: absolute;
@@ -639,7 +731,6 @@
     overflow: auto;
     overscroll-behavior: contain;
     min-width: 0;
-    outline-offset: -3px;
     scrollbar-width: none;
     scroll-padding-block: 72px 100px;
   }
@@ -686,8 +777,11 @@
   .save[aria-pressed="true"] {
     background: var(--warm);
   }
+  /* Saved: the soft half of the bookmark fills in. */
+  .save[aria-pressed="true"] svg path {
+    opacity: 1;
+  }
   .save[aria-pressed="true"] svg {
-    fill: currentColor;
     animation: pop 0.45s var(--snap);
   }
   /* Plain words, set apart by space and by the cuisine's colour. */
@@ -1084,6 +1178,12 @@
     transition:
       background-color 0.25s var(--ease),
       color 0.25s var(--ease);
+  }
+  .checkbox input:focus-visible {
+    box-shadow: none;
+  }
+  .checkbox input:focus-visible + span {
+    box-shadow: var(--focus);
   }
   .checkbox input:checked + span {
     background: var(--action);
@@ -1486,6 +1586,53 @@
     background: var(--lift);
     color: var(--brand);
     box-shadow: 0 2px 8px #3b261d14;
+  }
+  /* Accent colours to choose from: each dot is its own colour, the chosen one shows a tick. */
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 -6px;
+  }
+  .swatch {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--button);
+  }
+  .swatch::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--action);
+    transition: transform 0.4s var(--spring);
+  }
+  .swatch svg {
+    grid-area: 1 / 1;
+    position: relative;
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      transform 0.4s var(--spring),
+      opacity 0.2s var(--ease);
+  }
+  /* On dark paper the light member of each accent is the one that shows. */
+  :root[data-appearance="dark"] .swatch {
+    color: var(--roast);
+  }
+  :root[data-appearance="dark"] .swatch::before {
+    background: var(--gold);
+  }
+  .swatch[aria-pressed="true"]::before {
+    transform: scale(1.16);
+  }
+  .swatch[aria-pressed="true"] svg {
+    opacity: 1;
+    transform: none;
   }
   .search {
     gap: 8px;
@@ -1948,8 +2095,17 @@
   input:not([type="checkbox"]) {
     outline: 1px solid var(--ink);
   }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
 }
 @media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
   button,
   .checkbox span {
     border: 1px solid ButtonText;

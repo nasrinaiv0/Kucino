@@ -19,7 +19,7 @@
   }
   .material {
     --muted: #5c473c;
-    --sub: #8a3c22;
+    --sub: var(--deep);
     isolation: isolate;
     background: var(--glass);
     -webkit-backdrop-filter: var(--frost);

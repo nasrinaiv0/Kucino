@@ -1,15 +1,17 @@
-import { Ellipsis, RefreshCw, WifiOff } from 'lucide'
 import type { Dish, Meal, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { type Answer, ApiError, type Kitchen } from '../data.ts'
+import { Ellipsis, Refresh, WifiOff } from '../icons.ts'
+import { dock } from '../shell/dock.ts'
 import type { Page } from '../shell/page.ts'
-import { tabBar } from '../shell/tabs.ts'
 import { action, button, el, icon, language, local, t } from '../ui.ts'
 import { brief } from './brief.ts'
 import { day } from './day.ts'
 import { dishes } from './dishes.ts'
+import { take } from './door.ts'
+import { placesOf, planForm } from './form.ts'
 import { type Change, groceries } from './groceries.ts'
-import { composer, thread } from './thread.ts'
+import { thread } from './thread.ts'
 import { adopt, asRequest, fresh, keepWish, readWish, type Wish } from './wish.ts'
 import { reply } from './words.ts'
 
@@ -60,15 +62,15 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     return card ? local(card.title) : recipeId
   }
   const talk = thread()
-  const sentence = brief({
-    countries: [...new Set(kitchen.cards.map(({ country }) => country))].sort(),
-    origin: actions.origin,
-    change: (next) => ask(next),
-  })
+  const places = placesOf(kitchen, actions.origin)
+  const sentence = brief({ places, change: (next) => ask(next) })
   const row = dishes({ open: actions.open, turned })
   const meals = day({ title, pin })
   const shop = groceries({ cards: () => kitchen.cards, change: edit })
-  const box = composer((text) => ask(wish, text))
+  const box = dock('plan', {
+    ask: (text) => ask(wish, text),
+    more: () => planForm(wish, places, (next) => ask(next)),
+  })
   const note = el('p', 'plan-note')
   note.setAttribute('role', 'status')
   const examples = el(
@@ -94,10 +96,10 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     'plain',
     null,
     () => ask(wish),
-    icon(RefreshCw, 16),
+    icon(Refresh, 16),
     el('span', '', t('Try again', 'Subukan muli', 'Riprova')),
   )
-  const over = action(t('Start over', 'Magsimula muli', 'Ricomincia'), RefreshCw, restart, 'plain')
+  const over = action(t('Start over', 'Magsimula muli', 'Ricomincia'), Refresh, restart, 'plain')
   const how = el(
     'p',
     'quiet',
@@ -129,7 +131,6 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
       el('div', 'plan-grid', body, side),
     ),
     box.root,
-    tabBar('plan'),
   )
   const answerOf = (): Answer | null =>
     stage.status === 'ready' ? stage.answer : stage.status === 'asking' ? null : stage.before
@@ -255,7 +256,9 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     root,
     title: `${t('AI Plan', 'AI Plan', 'Piano AI')} · Kucino`,
     attached() {
-      if (wish.budget !== null) void ask(wish)
+      const typed = take()
+      if (typed) void ask(wish, typed)
+      else if (wish.budget !== null) void ask(wish)
     },
     refresh() {
       const stale = stage.status === 'failed' || (stage.status === 'ready' && stage.answer.old)

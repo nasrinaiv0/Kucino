@@ -1,10 +1,7 @@
 /* The planner: a request in one sentence, dishes on the counter, and what to buy. */
 @layer plan {
-  .plan {
-    --composer: 60px;
-  }
   .plan .page-scroll {
-    padding-bottom: calc(var(--tabs) + var(--composer) + 28px);
+    padding-bottom: calc(var(--tabs) + 28px);
   }
   .plan-title {
     margin-top: 10px;
@@ -309,50 +306,6 @@
       opacity: 0.45;
     }
   }
-  /* The box for typing rides just above the tab bar, on the same glass. */
-  .composer {
-    position: absolute;
-    inset: auto 0 calc(var(--tabs) + 2px);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    width: min(400px, calc(100% - 24px));
-    margin-inline: auto;
-    padding: 4px 4px 4px 18px;
-    border-radius: 28px;
-    transition: transform 0.3s var(--ease);
-  }
-  /* With the keyboard up the tab bar is behind it, so the box drops to sit on the keys. */
-  .composer.typing {
-    transform: translateY(calc(var(--tabs) - 10px - var(--keyboard, 0px)));
-  }
-  .composer input {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    outline: 0;
-    background: none;
-    /* Sixteen pixels or more keeps iOS from zooming the page when the field is focused. */
-    font-size: 1rem;
-  }
-  /* While typing, a soft ring in the accent colour, drawn outside the glass. */
-  .composer:focus-within {
-    box-shadow:
-      var(--gleam),
-      var(--float),
-      0 0 0 2px color-mix(in srgb, var(--outline) 60%, transparent);
-  }
-  .send {
-    background: var(--action);
-    color: var(--button);
-  }
-  .send:disabled {
-    background: none;
-    color: var(--muted);
-    opacity: 0.7;
-  }
   /* Rows of the short forms: a name on one side, its value or control on the other. */
   .plan-row {
     display: flex;
@@ -427,7 +380,6 @@
     }
   }
   @media (prefers-contrast: more) {
-    .composer,
     .sums,
     .step-value {
       outline: 1px solid var(--ink);

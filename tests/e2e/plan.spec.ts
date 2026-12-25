@@ -74,6 +74,41 @@ test('a typed budget brings dishes, a shopping list and a total that is the sum 
   await expect(page.locator('.brief')).toContainText('₱500')
   await expect(page.locator('.plan-count')).toHaveText('1 / 5')
 })
+test('the field and the plus at the foot of every tab lead to the planner', async ({ page }) => {
+  await page.goto('/#/')
+  // Icons only, so each tab says its name to a screen reader.
+  await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText([
+    'Home',
+    'Explore',
+    'AI Plan',
+    'Chefs',
+  ])
+  // The arrow is there only while there is something to send.
+  const send = page.getByRole('button', { name: 'Send' })
+  await expect(send).toBeDisabled()
+  await page.getByRole('textbox', { name: 'Tell Kucino what you need' }).fill('450 for 2, lunch')
+  await expect(send).toBeEnabled()
+  await send.click()
+  await expect(page).toHaveURL(/#\/plan$/)
+  await expect(page.locator('.you-said')).toHaveText('450 for 2, lunch')
+  await expect(page.locator('.brief')).toContainText('₱450 for 2 adults. Lunch')
+  await page.getByRole('button', { name: 'Start over' }).click()
+  // Looking at the form and leaving commits to nothing.
+  await page.goto('/#/explore')
+  await page.getByRole('button', { name: 'Set budget, people and meal' }).click()
+  const form = page.getByRole('dialog', { name: 'Your plan' })
+  await form.getByRole('button', { name: 'More: Adults' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page).toHaveURL(/#\/explore/)
+  expect(await page.evaluate(() => localStorage.getItem('kucino-plan'))).toContain('"budget":null')
+  await page.getByRole('button', { name: 'Set budget, people and meal' }).click()
+  await form.getByRole('button', { name: 'More: Adults' }).click()
+  await form.getByRole('button', { name: 'Dinner' }).click()
+  await form.getByRole('button', { name: 'Show dishes' }).click()
+  await expect(page).toHaveURL(/#\/plan$/)
+  await expect(page.locator('.brief')).toContainText('₱500 for 3 adults. Dinner')
+  await expect(page.locator('.plan-count')).toBeVisible()
+})
 test('the sentence opens one short form, which asks once when it closes', async ({ page }) => {
   await page.goto('/#/plan')
   await say(page, '500 for 2, dinner')
@@ -205,7 +240,7 @@ for (const [width, height] of [
     expect((await new AxeBuilder({ page }).include('dialog').analyze()).violations).toEqual([])
     // Every control is big enough for a thumb.
     const small = await page
-      .locator('.plan button:visible, .plan a:visible, dialog button:visible')
+      .locator('.plan button:visible:enabled, .plan a:visible, dialog button:visible')
       .evaluateAll(
         (all) =>
           all

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide'
+import { ChevronLeft, ChevronRight } from '../icons.ts'
 import { button, el, icon, link, motion, picture, sheet, t } from '../ui.ts'
 import { type Motion, offset, place, settle, spring } from './drum.ts'
 import { AI_IMAGE, type Photo } from './photos.ts'

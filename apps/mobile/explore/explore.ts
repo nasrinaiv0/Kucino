@@ -1,14 +1,14 @@
-import { BookOpen, Search } from 'lucide'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
 import { dishPhoto } from '../home/deck.ts'
+import { BookOpen, Search } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
 import { photoCard } from '../shell/card.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
-import { tabBar } from '../shell/tabs.ts'
+import type { Tab } from '../shell/tabs.ts'
 import { button, el, icon, language, local, picture, pressed, t } from '../ui.ts'
 import { categories } from './categories.ts'
 import { address, matches, readChoice, valuesOf } from './facets.ts'
@@ -17,6 +17,7 @@ import { dishFilter } from './filter.ts'
 type Actions = {
   open: (card: RecipeCard, portions?: string) => void
   origin: (country: string) => string
+  bar: (tab: Tab) => HTMLElement
   amount: (servings: number | null, portions: string) => string
   excluded: Set<string>
 }
@@ -177,7 +178,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
       offline,
       results,
     ),
-    tabBar('explore'),
+    actions.bar('explore'),
   )
   show()
   return { root, title: `${title} · Kucino`, refresh: show, attached: kinds.reveal }

@@ -1,4 +1,3 @@
-import { Beef, BookOpen, History, Languages, RefreshCw, Settings2, Trash2, Wind } from 'lucide'
 import type { Locale, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { chefById } from './chefs/chefs.ts'
@@ -8,12 +7,18 @@ import { Detail, origin, quantityLabel } from './detail.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
+import { Bone, BookOpen, Contrast, History, Languages, Palette, Refresh, Trash, Wind } from './icons.ts'
 import { chosenMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
+import { doorway } from './plan/door.ts'
+import { placesOf } from './plan/form.ts'
 import { planPage } from './plan/page.ts'
+import { accentPicker, applyAccent } from './shell/accent.ts'
+import { dock } from './shell/dock.ts'
 import { morph } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
+import type { Tab } from './shell/tabs.ts'
 import {
   action,
   announce,
@@ -129,7 +134,7 @@ function failure() {
           'Ricetta non disponibile. Controlla la connessione o scegline un’altra.',
         ),
       ),
-      action(t('Try again', 'Subukan muli', 'Riprova'), RefreshCw, () => location.reload()),
+      action(t('Try again', 'Subukan muli', 'Riprova'), Refresh, () => location.reload()),
       kitchen.cards.length > 0 && action(recipes(), BookOpen, browse, 'secondary'),
     ),
   )
@@ -157,14 +162,14 @@ function pageFor(kind: string | undefined, id: string | undefined): Page | null 
   switch (kind) {
     case undefined:
     case '':
-      return kitchen.cards.length ? homePage(kitchen, { open, settings, origin, last: current }) : null
+      return kitchen.cards.length ? homePage(kitchen, { open, settings, origin, bar, last: current }) : null
     case 'explore':
-      return explorePage(kitchen, { open, origin, amount: quantityLabel, excluded })
+      return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded })
     case 'plan':
       return planPage(kitchen, { open, settings, origin })
     case 'chefs': {
       const chef = chefById(id)
-      return chef ? chefPage(chef, origin) : chefsPage(origin)
+      return chef ? chefPage(chef, origin) : chefsPage(origin, bar)
     }
     default:
       return null
@@ -230,6 +235,8 @@ async function route(portions?: string, arrival = 0) {
 function browse() {
   location.hash = EXPLORE
 }
+/** The foot of a tab page that is not the planner: its field and its plus lead there. */
+const bar = (tab: Tab) => dock(tab, doorway(placesOf(kitchen, origin))).root
 function settings() {
   const dialog = sheet(options())
   const body = dialog.body
@@ -286,7 +293,7 @@ function settings() {
   }
   const clear = action(
     t('Forget this profile', 'Alisin ang profile', 'Dimentica questo profilo'),
-    Trash2,
+    Trash,
     () => {
       const warn = el(
         'p',
@@ -297,7 +304,7 @@ function settings() {
           'Perderai l’accesso locale alle ricette e ai progressi non sincronizzati.',
         ),
       )
-      const confirm = action(t('Confirm reset', 'Kumpirmahin', 'Conferma'), Trash2, async () => {
+      const confirm = action(t('Confirm reset', 'Kumpirmahin', 'Conferma'), Trash, async () => {
         confirm.disabled = true
         try {
           await kitchen.leave()
@@ -317,12 +324,14 @@ function settings() {
     el(
       'h3',
       '',
-      icon(Beef),
+      icon(Bone),
       t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
     ),
     meatPicker((meat) => afterClose(dialog, () => swap(meat))),
-    el('h3', '', icon(Settings2), t('Appearance', 'Hitsura', 'Aspetto')),
+    el('h3', '', icon(Contrast), t('Appearance', 'Hitsura', 'Aspetto')),
     themes,
+    el('h3', '', icon(Palette), t('Accent colour', 'Kulay ng diin', 'Colore d’accento')),
+    accentPicker(),
     el('h3', '', icon(Wind), t('Steam and mist', 'Usok at singaw', 'Vapore e nebbia')),
     steam,
     el('h3', '', icon(History), t('Cooking and privacy', 'Pagluluto at privacy', 'Cucina e privacy')),
@@ -359,6 +368,7 @@ function disconnected() {
   screen?.refresh?.()
 }
 applyTheme()
+applyAccent()
 locale(language, false)
 if (history.state?.sheet) history.replaceState(null, '', location.href)
 window.addEventListener('hashchange', () => void route())

@@ -1,6 +1,6 @@
-import { ArrowLeftRight } from 'lucide'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { valueName } from '../explore/labels.ts'
+import { ArrowLeftRight } from '../icons.ts'
 import { button, el, icon, picture, pressed, sheet, t } from '../ui.ts'
 import { chosenMeat } from './choice.ts'
 import { MEATS, type Meat, versionsOf } from './family.ts'

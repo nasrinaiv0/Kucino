@@ -1,4 +1,4 @@
-import { Play } from 'lucide'
+import { Play } from '../icons.ts'
 import { announce, button, el, icon, picture, pressed, t } from '../ui.ts'
 import { embedURL, type Video } from './videos.ts'
 

@@ -5,7 +5,8 @@
     position: relative;
     background: var(--paper);
     --edge: clamp(16px, 4.5vw, 56px);
-    --tabs: calc(84px + var(--bottom));
+    /* The field, the row of tabs and the space around them. */
+    --tabs: calc(126px + var(--bottom));
   }
   .page-scroll {
     height: 100%;
@@ -45,49 +46,120 @@
     margin-inline-end: -10px;
   }
 
-  /* The tab bar floats clear of the page, which fades out beneath it. */
-  .tabs {
+  /*
+   * The foot of a tab page. No bar: the page melts into a soft blur, and on it sit the field
+   * for asking and the row of tabs.
+   */
+  .dock {
+    --row: 48px;
+    --gap: 10px;
+    --foot: calc(8px + var(--bottom));
     position: absolute;
-    inset: auto 0 calc(12px + var(--bottom));
-    margin-inline: auto;
-    width: min(400px, calc(100% - 24px));
+    inset: auto 0 0;
+    display: grid;
+    /* One column as wide as the screen allows, whatever the field would like to be. */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--gap);
+    padding: 28px 12px var(--foot);
+    isolation: isolate;
+    /* The fade above the field lets a touch through to the page. */
+    pointer-events: none;
+    view-transition-name: tabs;
+  }
+  .dock > * {
+    pointer-events: auto;
+    width: min(420px, 100%);
+  }
+  .dock .veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: auto;
+    pointer-events: none;
+    /* Enough of the page's own colour that the icons keep 3:1 with anything behind them. */
+    background: color-mix(in srgb, var(--paper) 78%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 64px), #0000);
+    mask-image: linear-gradient(to top, #000 calc(100% - 64px), #0000);
+  }
+  .ask {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    /* Half its height, so the round button inside sits concentric with the end. */
+    border-radius: 26px;
+    transition: transform 0.3s var(--ease);
+  }
+  .ask input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    outline: 0;
+    background: none;
+    /* Sixteen pixels or more keeps iOS from zooming the page when the field is focused. */
+    font-size: 1rem;
+  }
+  .ask .ask-more {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .ask .send {
+    background: var(--action);
+    color: var(--button);
+    transition:
+      transform 0.35s var(--spring),
+      opacity 0.2s var(--ease);
+  }
+  .ask .send:disabled {
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+  }
+  /* While typing the glass clears to paper. No ring is drawn. */
+  .ask:focus-within {
+    --glass: color-mix(in srgb, var(--paper) 94%, transparent);
+  }
+  /* With the keyboard up the tabs are behind it, so the field drops to sit on the keys. */
+  .dock.typing .ask {
+    transform: translateY(calc(var(--row) + var(--gap) + var(--foot) - 8px - var(--keyboard, 0px)));
+  }
+  .tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    padding: 5px;
-    border-radius: 26px;
-    view-transition-name: tabs;
   }
   .tab-link {
     display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 1px;
-    min-height: 52px;
-    border-radius: 21px;
-    text-decoration: none;
+    place-items: center;
+    min-height: var(--row);
     color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1.3;
     transition: transform 0.4s var(--snap);
     position: relative;
   }
   .tab-link:active {
-    transform: scale(0.95);
+    transform: scale(0.94);
   }
   .tab-link > * {
     position: relative;
   }
+  /* The open tab is told by its icon alone: solid, and in the accent colour. */
   .tab-link[aria-current] {
-    color: var(--ink);
+    color: var(--sub);
   }
-  .tab-link[aria-current]::before {
+  /* The glow keeps to a pill inside the row. */
+  .tab-link:focus-visible {
+    box-shadow: none;
+  }
+  .tab-link:focus-visible::before {
     content: "";
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--chosen);
-    view-transition-name: tab-here;
+    inset: 4px max(4px, calc(50% - 36px));
+    border-radius: 20px;
+    box-shadow: var(--focus);
   }
 
   /* Dishes on a turning counter. Depth follows the finger, on the compositor. */
@@ -96,7 +168,7 @@
   }
   .deck {
     /* Whatever height the name, button and tab bar leave, at four to five. */
-    --card: max(170px, min(74vw, (100svh - 348px) * 0.8, 430px));
+    --card: max(170px, min(74vw, (100svh - 392px) * 0.8, 430px));
     list-style: none;
     display: flex;
     gap: 14px;
@@ -655,27 +727,28 @@
     object-fit: cover;
     overflow: clip;
   }
-  ::view-transition-group(tab-here) {
-    animation-duration: 0.4s;
-    animation-timing-function: var(--spring);
-    z-index: 2;
-  }
   ::view-transition-group(tabs) {
     z-index: 1;
     /* The snapshot would otherwise carry the blur as a hard rectangle. */
     backdrop-filter: none;
   }
   /* A frosted bar cannot fade as a snapshot, so on its own it simply goes. */
-  ::view-transition-old(tabs):only-child,
-  ::view-transition-old(tab-here):only-child {
+  ::view-transition-old(tabs):only-child {
     display: none;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 0.24s;
   }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .dock .veil {
+      background: var(--paper);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
   @media (prefers-contrast: more) {
-    .tabs,
+    .ask,
     .row,
     .explore .search input {
       outline: 1px solid var(--ink);

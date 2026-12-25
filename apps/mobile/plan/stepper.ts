@@ -1,4 +1,4 @@
-import { Minus, Plus } from 'lucide'
+import { Minus, Plus } from '../icons.ts'
 import { button, el, icon, t } from '../ui.ts'
 
 type Options = {

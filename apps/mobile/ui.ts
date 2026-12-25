@@ -1,6 +1,7 @@
-import { Check, createElement, type IconNode, X } from 'lucide'
 import { animate } from 'motion/mini'
 import type { Local, Locale } from '../../packages/contracts/cooking.ts'
+import { Check, type Glyph, X } from './icons.ts'
+import { draw } from './shell/draw.ts'
 import { glass } from './shell/material.ts'
 
 const languageKey = 'kucino-ui-lang'
@@ -75,16 +76,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(type: K, cls = '', ...
   append(node, ...kids)
   return node
 }
-export type Glyph = IconNode
-export function icon(glyph: Glyph, size = 21) {
-  return createElement(glyph, {
-    width: size,
-    height: size,
-    'stroke-width': 1.8,
-    focusable: 'false',
-    'aria-hidden': 'true',
-  })
-}
+export type { Glyph }
+export const icon = (glyph: Glyph, size = 21) => draw(glyph, size)
 export function button(
   cls: string,
   label: string | null,

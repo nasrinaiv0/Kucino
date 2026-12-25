@@ -1,13 +1,13 @@
-import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from 'lucide'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { chefs } from '../chefs/chefs.ts'
 import { chefTile } from '../chefs/tile.ts'
 import type { Kitchen } from '../data.ts'
 import { categories } from '../explore/categories.ts'
+import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
 import type { Page } from '../shell/page.ts'
-import { tabBar } from '../shell/tabs.ts'
+import type { Tab } from '../shell/tabs.ts'
 import { action, button, el, icon, local, picture, t } from '../ui.ts'
 import { deck, dishPhoto } from './deck.ts'
 
@@ -16,6 +16,7 @@ type Actions = {
   open: (card: RecipeCard) => void
   settings: () => void
   origin: (country: string) => string
+  bar: (tab: Tab) => HTMLElement
   /** The dish last looked at, so coming back finds it in front. */
   last: RecipeCard | null
 }
@@ -119,7 +120,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
           ),
         ),
     ),
-    tabBar('home'),
+    actions.bar('home'),
   )
   return { root, title: 'Kucino', attached: dishes.settle, refresh, dispose: dishes.dispose }
 }

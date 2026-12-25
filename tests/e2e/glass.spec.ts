@@ -24,10 +24,10 @@ test('the iPhone app is offered every sheet, bar and field, and may replace each
 }) => {
   const orders = await phone(page, 'filled')
   await page.goto('/#/explore')
-  await expect(page.locator('.tabs')).toHaveClass(/native/)
+  await expect(page.locator('.ask')).toHaveClass(/native/)
   await expect(page.locator('.search label')).toHaveClass(/native/)
   await expect(page.locator('.filter-button')).toHaveClass(/native/)
-  expect(await frost(page, '.tabs')).toBe('none')
+  expect(await frost(page, '.ask')).toBe('none')
   await page.getByRole('button', { name: 'Filters' }).click()
   await expect(page.locator('.sheet-panel')).toHaveClass(/native/)
   // Each box really overflows, by its own amount, which is how the app finds it.
@@ -61,15 +61,15 @@ for (const answer of ['missing', 'broken'] as const) {
     await page.evaluate(() => {
       for (let i = 0; i < 9; i++) document.dispatchEvent(new Event('glass-lost'))
     })
-    await expect(page.locator('.tabs')).not.toHaveClass(/native/)
-    expect(await frost(page, '.tabs')).toContain('blur')
+    await expect(page.locator('.ask')).not.toHaveClass(/native/)
+    expect(await frost(page, '.ask')).toContain('blur')
     // It stops asking instead of trying for ever.
     expect(orders.length).toBeLessThanOrEqual(4 * (await page.locator('.pane').count()))
   })
 }
 test('a browser gets glass without any extra parts', async ({ page }) => {
   await page.goto('/#/explore')
-  await expect(page.locator('.tabs')).toBeVisible()
+  await expect(page.locator('.ask')).toBeVisible()
   await expect(page.locator('.pane')).toHaveCount(0)
-  expect(await frost(page, '.tabs')).toContain('blur')
+  expect(await frost(page, '.ask')).toContain('blur')
 })

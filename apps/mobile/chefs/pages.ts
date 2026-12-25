@@ -1,8 +1,8 @@
-import { ArrowLeft } from 'lucide'
+import { ArrowLeft } from '../icons.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
-import { tabBar } from '../shell/tabs.ts'
+import type { Tab } from '../shell/tabs.ts'
 import { el, icon, link, local, picture, t } from '../ui.ts'
 import { type Chef, chefs } from './chefs.ts'
 import { chefFilter } from './filter.ts'
@@ -10,7 +10,7 @@ import { chefTile } from './tile.ts'
 
 type Origin = (country: string) => string
 
-export function chefsPage(origin: Origin): Page {
+export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page {
   const title = t('Chefs', 'Mga chef', 'Chef')
   const grid = el('ul', 'chef-grid')
   const none = el('p', 'quiet', t('No chefs match.', 'Walang tugmang chef.', 'Nessuno chef corrisponde.'))
@@ -58,7 +58,7 @@ export function chefsPage(origin: Origin): Page {
           recipeNotice(),
         ),
     ),
-    tabBar('chefs'),
+    bar('chefs'),
   )
   return { root, title: `${title} · Kucino` }
 }
