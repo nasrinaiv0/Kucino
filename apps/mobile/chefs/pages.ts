@@ -3,7 +3,7 @@ import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { button, el, icon, link, local, picture, t } from '../ui.ts'
+import { button, el, icon, link, local, picture, pieces, t } from '../ui.ts'
 import { type Chef, chefs } from './chefs.ts'
 import { chefFilter } from './filter.ts'
 import { chefTile } from './tile.ts'
@@ -101,11 +101,14 @@ export function chefPage(chef: Chef, origin: Origin): Page {
           el(
             'p',
             '',
-            t('Photo: ', 'Larawan: ', 'Foto: '),
-            photo.source ? link(photo.source, photo.author) : photo.author,
-            ', ',
-            license,
-            t(', resized.', ', binago ang laki.', ', ridimensionata.'),
+            ...pieces<string | Node>(
+              t(
+                'Photo: {author}, {license}, resized.',
+                'Larawan: {author}, {license}, binago ang laki.',
+                'Foto: {author}, {license}, ridimensionata.',
+              ),
+              { author: photo.source ? link(photo.source, photo.author) : photo.author, license },
+            ),
           ),
           el(
             'p',

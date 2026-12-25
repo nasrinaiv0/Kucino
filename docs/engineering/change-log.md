@@ -251,3 +251,12 @@ Two second sessions did this work, one for each part, and it was merged here aft
 
 **Still looks made, not photographed:** the gelato scoops, the pears, the evenly cut meat cubes and the plain shapes in broth. Those are the models, not the light.
 
+## 25 December, stills under the new light, whole sentences, and two tests that looked too soon (Claude)
+
+- **Stills:** all 70 pictures in `content/previews` were rendered again under the new light. 137 picture pins in `content/bindings.json` changed with them, and no model pin did. These pins need Codex's or the owner's confirmation.
+- **Whole sentences:** texts that were glued from pieces ("Photo: " + name + ", resized.") are now one text with named gaps, so another language can put the words in its own order. A sentence that holds a link uses `pieces()`. Amounts ("2 servings", "½ batch") pick the plural form the language has.
+- **Right to left:** arrows that mean back, onward or "more" turn round, and three corner positions follow the reading direction. The arrows beside the dish and the photos do not turn: those follow the hand. Swiping between dishes is not mirrored yet.
+- **Dates and searching in a filter** follow the app's language.
+- **Tests:** the profile reset test looked at the device before the reset had finished, and the chefs filter test measured contrast while the words were still fading in. Both now wait for the end state they are about. Neither check was loosened.
+- **Checks:** `npm run check` passes with 229 tests. Chromium: experience, quality, connectivity, pages, profile and language 30 of 32 before the two test fixes; the two then pass on their own, 3 and 5 times running.
+

@@ -72,7 +72,10 @@ test.describe('Profile lifecycle', () => {
     })
     await recipe(page)
     const reset = await resetPrompt(page)
+    // The reset ends by loading the page again. Looking sooner would look while it still works.
+    const again = page.waitForEvent('load')
     await reset.click()
+    await again
     await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
     await expect(page.getByRole('dialog')).toHaveCount(0)
     expect(

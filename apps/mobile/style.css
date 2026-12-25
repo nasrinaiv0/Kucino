@@ -597,7 +597,7 @@
      the plate without drawing a shape, and the 44px target stays. */
   .explode {
     position: absolute;
-    right: calc(var(--gutter) - 6px);
+    inset-inline-end: calc(var(--gutter) - 6px);
     bottom: var(--edge);
     min-width: 44px;
     height: 44px;
@@ -1193,7 +1193,7 @@
   .ingredients .checkbox {
     position: absolute;
     top: 0;
-    right: 0;
+    inset-inline-end: 0;
     z-index: 1;
     justify-content: center;
   }
@@ -1606,7 +1606,11 @@
     flex: none;
     color: var(--muted);
   }
-  [dir="rtl"] .choice svg {
+  /* Arrows that mean back, onward or "more this way" point the other way where reading
+     runs right to left. The arrows beside the dish and the photos stay: those follow the
+     hand, not the text. */
+  [dir="rtl"] :is(.choice, .back, .more, .row) > svg,
+  [dir="rtl"] svg.way {
     transform: scaleX(-1);
   }
   /* Every language by its own name. Two columns where the sheet is wide enough. */

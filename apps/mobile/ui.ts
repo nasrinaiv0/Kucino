@@ -1,10 +1,10 @@
 import { animate } from 'motion/mini'
 import type { Local, Locale } from '../../packages/contracts/cooking.ts'
-import { Check, type Glyph, X } from './icons.ts'
+import { ArrowLeft, ArrowRight, Check, type Glyph, X } from './icons.ts'
 import { draw } from './shell/draw.ts'
 import { glass } from './shell/material.ts'
 import { closest, formatTag, TONGUES, type Tongue, WRITTEN } from './shell/tongues.ts'
-import { fill, type Words, wordsFor } from './shell/words.ts'
+import { fill, pieces, type Words, wordsFor } from './shell/words.ts'
 
 const languageKey = 'kucino-ui-lang'
 const themeKey = 'kucino-ui-theme'
@@ -98,7 +98,7 @@ export function tn(
 }
 /** A name set inside a sentence. Only the written languages are known to lower its first letter. */
 export const inSentence = (name: string) => (written() ? name.toLocaleLowerCase(language) : name)
-export { fill }
+export { fill, pieces }
 export function local(value: Local) {
   return value[language] ?? value.en
 }
@@ -156,7 +156,10 @@ export function button(
   return node
 }
 export function action(label: string, glyph: Glyph, onclick: (event: MouseEvent) => void, cls = 'primary') {
-  return button(cls, label, onclick, icon(glyph), el('span', '', label))
+  const drawn = icon(glyph)
+  // An arrow on a button says which way the reading goes on, so it turns with the text.
+  if (glyph === ArrowLeft || glyph === ArrowRight) drawn.classList.add('way')
+  return button(cls, label, onclick, drawn, el('span', '', label))
 }
 /** One idea per line makes a method easier to follow while cooking. Wording is unchanged. */
 export function sentences(text: string) {

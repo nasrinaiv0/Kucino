@@ -27,6 +27,16 @@ export async function wordsFor(tag: string): Promise<Words | null> {
     return null
   }
 }
+/**
+ * A text with named gaps, cut at the gaps and with each gap filled, in the order of the text.
+ * For a sentence that holds a link: every language can put the link where its grammar wants.
+ */
+export function pieces<T>(text: string, values: Readonly<Record<string, T>>): (string | T)[] {
+  return text
+    .split(/(\{\w+\})/)
+    .filter(Boolean)
+    .map((part) => values[/^\{(\w+)\}$/.exec(part)?.[1] ?? ''] ?? part)
+}
 /** A text with named gaps, filled in: `fill('Step {n} of {total}', { n: 2, total: 6 })`. */
 export function fill(text: string, values: Readonly<Record<string, string | number>>) {
   return text.replace(/\{(\w+)\}/g, (gap, name: string) => (name in values ? String(values[name]) : gap))

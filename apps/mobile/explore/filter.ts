@@ -32,13 +32,7 @@ function aside(facet: Facet, silent: number) {
     facet === 'time' &&
       t('Preparing and cooking together.', 'Paghahanda at pagluluto.', 'Preparazione e cottura insieme.'),
     // Dishes that say nothing can never be found here, and people should know how many.
-    silent === 1 &&
-      t(
-        '1 dish does not say, so a choice here leaves it out.',
-        'Hindi sinasabi ng 1 putahe, kaya hindi ito lalabas kapag pumili rito.',
-        '1 piatto non lo indica: scegliendo qui resta fuori.',
-      ),
-    silent > 1 &&
+    silent > 0 &&
       tn(
         silent,
         [

@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from '../icons.ts'
-import { button, el, icon, link, motion, picture, sheet, t } from '../ui.ts'
+import { button, el, fill, icon, link, motion, picture, pieces, sheet, t } from '../ui.ts'
 import { type Motion, offset, place, settle, spring } from './drum.ts'
 import { AI_IMAGE, type Photo } from './photos.ts'
 
@@ -27,9 +27,15 @@ export function openPhotos(photos: Photo[], start: number, origin: HTMLElement, 
   const credit = el('p', 'credit')
   credit.setAttribute('aria-live', 'polite')
   drum.setAttribute('role', 'group')
-  drum.setAttribute('aria-label', `${t('Photos of', 'Mga larawan ng', 'Foto di')} ${dish}`)
+  drum.setAttribute(
+    'aria-label',
+    fill(t('Photos of {dish}', 'Mga larawan ng {dish}', 'Foto di {dish}'), { dish }),
+  )
   const slides = photos.map((photo, i) => {
-    const image = picture('', `${dish}, ${t('photo', 'larawan', 'foto')} ${i + 1}`)
+    const image = picture(
+      '',
+      fill(t('{dish}, photo {n}', '{dish}, larawan {n}', '{dish}, foto {n}'), { dish, n: i + 1 }),
+    )
     image.removeAttribute('src')
     image.width = photo.width
     image.height = photo.height
@@ -49,20 +55,25 @@ export function openPhotos(photos: Photo[], start: number, origin: HTMLElement, 
     const photo = photos[index]
     if (!photo) return
     view.title.textContent = `${index + 1} / ${total}`
-    const by = `${t('Photo by', 'Larawan ni', 'Foto di')} `
     if (photo.license === AI_IMAGE)
       credit.textContent = t(
         'AI image made for Kucino',
         'Larawang gawa ng AI para sa Kucino',
         'Immagine creata con l’IA per Kucino',
       )
-    else if (!photo.source) credit.replaceChildren(by, photo.author)
+    else if (!photo.source)
+      credit.textContent = fill(t('Photo by {author}', 'Larawan ni {author}', 'Foto di {author}'), {
+        author: photo.author,
+      })
     else
       credit.replaceChildren(
-        by,
-        link(photo.source, photo.author),
-        ', ',
-        photo.licenseURL ? link(photo.licenseURL, photo.license) : photo.license,
+        ...pieces<string | Node>(
+          t('Photo by {author}, {license}', 'Larawan ni {author}, {license}', 'Foto di {author}, {license}'),
+          {
+            author: link(photo.source, photo.author),
+            license: photo.licenseURL ? link(photo.licenseURL, photo.license) : photo.license,
+          },
+        ),
       )
   }
   function render() {

@@ -1,5 +1,5 @@
 import { ChevronDown } from '../icons.ts'
-import { checking, el, icon, language, motion, t } from '../ui.ts'
+import { checking, el, icon, motion, t, writing } from '../ui.ts'
 
 export type Group = {
   name: string
@@ -30,7 +30,7 @@ function finder(name: string, list: HTMLElement) {
   const none = el('p', 'quiet')
   none.setAttribute('role', 'status')
   field.addEventListener('input', () => {
-    const words = field.value.trim().toLocaleLowerCase(language)
+    const words = field.value.trim().toLocaleLowerCase(writing)
     let shown = 0
     for (const option of list.children) {
       if (!(option instanceof HTMLElement)) continue
@@ -60,7 +60,7 @@ export function row(group: Group, changed: () => void, counted: (found: number) 
       tally()
       changed()
     })
-    option.dataset.label = label.toLocaleLowerCase(language)
+    option.dataset.label = label.toLocaleLowerCase(writing)
     option.append(label)
     if (count) {
       // The number is for the eye. A screen reader hears it in words, after the name.

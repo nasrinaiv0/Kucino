@@ -226,6 +226,8 @@ test('chefs can be narrowed by country and by cooking', async ({ page }) => {
     'France',
     'Japanese',
   ])
+  // The words fade in, and contrast is judged on what stays, not on a frame of the fade.
+  await page.locator('.chosen').evaluate((row) => Promise.all(row.getAnimations().map((one) => one.finished)))
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
   // One way out of an empty page.

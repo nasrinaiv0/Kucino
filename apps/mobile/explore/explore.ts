@@ -7,7 +7,7 @@ import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { button, el, icon, language, local, pressed, t } from '../ui.ts'
+import { button, el, icon, language, local, pressed, t, writing } from '../ui.ts'
 import { categories } from './categories.ts'
 import { address, type Choice, type Facet, matches, missingKinds, readChoice, valuesOf } from './facets.ts'
 import { dishFilter } from './filter.ts'
@@ -60,7 +60,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
       return kitchen.history.flatMap((meal) => {
         const card = cards.find((c) => c.id === meal.recipeId && c.version === meal.version)
         if (!card) return []
-        const time = new Date(meal.completedAt).toLocaleString(language, {
+        const time = new Date(meal.completedAt).toLocaleString(writing, {
           dateStyle: 'medium',
           timeStyle: 'medium',
         })

@@ -28,6 +28,7 @@ import {
   button,
   checking,
   el,
+  fill,
   icon,
   link,
   local,
@@ -37,6 +38,7 @@ import {
   sentences,
   showInList,
   t,
+  tn,
   writing,
 } from './ui.ts'
 import { videoSection } from './videos/player.ts'
@@ -65,13 +67,29 @@ const SECTION_GAP = 80
 export const portionLabel = (data: Scaled, count = data.portions) =>
   quantityLabel(data.recipe.servings, count)
 const shown = (count: string) => count.replace('.5', '½').replace(/^0½/, '½')
+// Half a batch reads as one thing, so it takes the form a language keeps for one.
+const counted = (count: string) => (count === '0.5' ? 1 : Number(count))
+/** The unit alone, beside the field the number is typed in. */
 function unitLabel(servings: number | null, count: string) {
-  const one = count === '1'
-  if (servings !== null) return one ? t('serving', 'hain', 'porzione') : t('servings', 'hain', 'porzioni')
-  return one || count === '0.5' ? t('batch', 'luto', 'dose') : t('batches', 'luto', 'dosi')
+  return servings !== null
+    ? tn(counted(count), ['serving', 'hain', 'porzione'], ['servings', 'hain', 'porzioni'])
+    : tn(counted(count), ['batch', 'luto', 'dose'], ['batches', 'luto', 'dosi'])
 }
-export function quantityLabel(servings: number | null, count: string) {
-  return `${shown(count)} ${unitLabel(servings, count)}`
+/** "2 servings", "½ batch", "1–12 servings": an amount and its unit as one text. */
+export function quantityLabel(servings: number | null, count: string, amount = shown(count)) {
+  return servings !== null
+    ? tn(
+        counted(count),
+        ['{amount} serving', '{amount} hain', '{amount} porzione'],
+        ['{amount} servings', '{amount} hain', '{amount} porzioni'],
+        { amount },
+      )
+    : tn(
+        counted(count),
+        ['{amount} batch', '{amount} luto', '{amount} dose'],
+        ['{amount} batches', '{amount} luto', '{amount} dosi'],
+        { amount },
+      )
 }
 export function origin(country: string) {
   return new Intl.DisplayNames([writing, 'en'], { type: 'region' }).of(country) ?? country
@@ -84,7 +102,7 @@ function tradition(recipe: Recipe) {
       : t('British cookbook', 'Aklat-luto mula sa Britanya', 'Ricettario britannico')
 }
 export function minutes(value: number) {
-  return `${new Intl.NumberFormat(writing).format(value)} ${t('min', 'min', 'min')}`
+  return fill(t('{n} min', '{n} min', '{n} min'), { n: new Intl.NumberFormat(writing).format(value) })
 }
 function skill(recipe: Recipe) {
   switch (recipe.difficulty) {
@@ -132,12 +150,17 @@ function provenance(recipe: Recipe) {
     !recipe.prepMinutes && t('prep time', 'paghahanda', 'preparazione'),
     !recipe.cookMinutes && t('cooking time', 'pagluluto', 'cottura'),
     !recipe.difficulty && t('difficulty', 'antas', 'difficoltà'),
-    !recipe.servings && t('servings', 'dami ng hain', 'porzioni'),
+    !recipe.servings && t('number of servings', 'dami ng hain', 'numero di porzioni'),
   ].filter((v): v is string => typeof v === 'string')
   return el(
     'details',
     'credits',
-    el('summary', '', icon(BookOpen, 18), `${t('Recipe by', 'Resipe ni', 'Ricetta di')} ${source.author}`),
+    el(
+      'summary',
+      '',
+      icon(BookOpen, 18),
+      fill(t('Recipe by {author}', 'Resipe ni {author}', 'Ricetta di {author}'), { author: source.author }),
+    ),
     el('p', '', link(source.url, source.title), ', ', link(source.licenseURL, source.license)),
     el(
       'p',
@@ -162,9 +185,14 @@ function provenance(recipe: Recipe) {
       el(
         'p',
         'quiet',
-        t('Not stated by the source: ', 'Wala sa pinagkunan: ', 'Non indicato dalla fonte: '),
-        new Intl.ListFormat(writing).format(unspecified),
-        '.',
+        fill(
+          t(
+            'Not stated by the source: {list}.',
+            'Wala sa pinagkunan: {list}.',
+            'Non indicato dalla fonte: {list}.',
+          ),
+          { list: new Intl.ListFormat(writing).format(unspecified) },
+        ),
       ),
     el(
       'p',
@@ -451,7 +479,13 @@ export class Detail {
     })
   }
   #tally() {
-    this.#count.textContent = `${this.#checked.size} / ${this.#data.lines.length} ${t('ready', 'handa', 'pronti')}`
+    this.#count.textContent = fill(
+      t('{done} / {total} ready', '{done} / {total} handa', '{done} / {total} pronti'),
+      {
+        done: this.#checked.size,
+        total: this.#data.lines.length,
+      },
+    )
   }
   #renderRows() {
     this.#rows = this.#data.lines.map((line, i) => {
@@ -476,12 +510,16 @@ export class Detail {
       row.dataset.line = line.id
       const checked = this.#checked.has(line.id)
       row.classList.toggle('checked', checked)
-      const check = checking(`${t('Ready', 'Handa', 'Pronto')} · ${line.label}`, checked, (value) => {
-        if (value) this.#checked.add(line.id)
-        else this.#checked.delete(line.id)
-        row.classList.toggle('checked', value)
-        this.#tally()
-      })
+      const check = checking(
+        fill(t('Ready · {name}', 'Handa · {name}', 'Pronto · {name}'), { name: line.label }),
+        checked,
+        (value) => {
+          if (value) this.#checked.add(line.id)
+          else this.#checked.delete(line.id)
+          row.classList.toggle('checked', value)
+          this.#tally()
+        },
+      )
       row.append(check, select)
       return row
     })
@@ -519,7 +557,7 @@ export class Detail {
     const { servings } = this.#data.recipe
     const read = readPortions(this.#quantity.value, servings)
     const { min, max } = portionRange(servings)
-    const range = `${shown(String(min))}–${max} ${unitLabel(servings, String(max))}`
+    const range = quantityLabel(servings, String(max), `${shown(String(min))}–${max}`)
     if (!read) {
       this.#quantity.value = shown(this.#requested)
       announce(`${t('Enter a number', 'Maglagay ng numero', 'Inserisci un numero')}: ${range}`)
@@ -528,7 +566,17 @@ export class Detail {
     this.#quantity.value = shown(read.value)
     if (read.adjusted)
       announce(
-        `${t('Changed to', 'Ginawang', 'Modificato in')} ${quantityLabel(servings, read.value)} (${range})`,
+        fill(
+          t(
+            'Changed to {amount} ({range})',
+            'Ginawang {amount} ({range})',
+            'Modificato in {amount} ({range})',
+          ),
+          {
+            amount: quantityLabel(servings, read.value),
+            range,
+          },
+        ),
       )
     this.#scale(read.value)
   }
