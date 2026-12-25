@@ -61,6 +61,14 @@ class TestNative(unittest.TestCase):
                 IOS / "Navigation.swift", HERE / "main.swift", "-o", binary)
             run(binary, LINKS, cases(directory))
 
+    def test_swift_glass_orders(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "test"
+            run("swiftc", "-j", "2", "-module-cache-path", directory, "-parse-as-library",
+                "-swift-version", "5", "-warnings-as-errors",
+                IOS / "GlassOrder.swift", HERE / "GlassOrderTest.swift", "-o", binary)
+            run(binary)
+
     def test_swift_syntax(self):
         run("swiftc", "-frontend", "-parse", *sorted(IOS.glob("*.swift")))
 

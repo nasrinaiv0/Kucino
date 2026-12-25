@@ -5,6 +5,7 @@ import { dishPhoto } from '../home/deck.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
 import { photoCard } from '../shell/card.ts'
+import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
@@ -169,7 +170,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
       'div',
       'page-scroll',
       el('header', 'page-head', el('h1', '', title)),
-      el('div', 'search', el('label', '', icon(Search, 18), query), filter.root),
+      el('div', 'search', glass(el('label', '', icon(Search, 18), query)), glass(filter.root)),
       shelves,
       kinds.root,
       note,

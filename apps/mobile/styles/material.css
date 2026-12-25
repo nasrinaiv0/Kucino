@@ -1,0 +1,108 @@
+/*
+ * One glass for sheets, bars and fields. Colour and light come from what lies behind it.
+ * There is no border: the light caught at the edge fades inward. Things inside a sheet use
+ * clear tints instead of more glass, so glass never lies on glass.
+ */
+@layer materials {
+  :root {
+    /* Text keeps 4.5:1 on this even with black behind it, or white in the dark theme. */
+    --glass: color-mix(in srgb, var(--paper) 78%, transparent);
+    --frost: blur(26px) saturate(2.4) brightness(1.08);
+    --gleam: inset 0 0 18px #ffffff80, inset 0 14px 22px -16px #ffffffd9;
+    --float: 0 12px 40px #3b261d29;
+  }
+  :root[data-appearance="dark"] {
+    --glass: color-mix(in srgb, #35241b 76%, transparent);
+    --frost: blur(26px) saturate(2.2) brightness(0.72);
+    --gleam: inset 0 0 20px #fbf7f212, inset 0 14px 22px -16px #fbf7f247;
+    --float: 0 12px 40px #00000059;
+  }
+  .material {
+    --muted: #5c473c;
+    --sub: #8a3c22;
+    isolation: isolate;
+    background: var(--glass);
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+    box-shadow: var(--gleam), var(--float);
+  }
+  :root[data-appearance="dark"] .material {
+    --muted: #e0cfc0;
+    --sub: var(--gold);
+  }
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  /* The box that the iPhone app fills with Apple's own glass (shell/material.ts). */
+  .pane {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: scroll;
+    scrollbar-width: none;
+    border-radius: inherit;
+    pointer-events: none;
+    /* Apple's glass already evens out what is behind it, so it needs less of our colour. */
+    color: color-mix(in srgb, var(--paper) 55%, transparent);
+  }
+  .pane i {
+    display: block;
+    width: 1px;
+  }
+  .material.native {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  /* A native view is missing from the picture that travels between screens. */
+  html:active-view-transition .material.native {
+    background: var(--glass);
+  }
+
+  .sheet:not(.gallery) .sheet-panel {
+    --soft: color-mix(in srgb, var(--ink) 8%, transparent);
+    --card: color-mix(in srgb, #ffffff 62%, transparent);
+    --chosen: color-mix(in srgb, var(--gold) 34%, transparent);
+  }
+  :root[data-appearance="dark"] .sheet:not(.gallery) .sheet-panel {
+    --card: color-mix(in srgb, #ffffff 8%, transparent);
+    --lift: color-mix(in srgb, #ffffff 17%, transparent);
+  }
+  /* What scrolls under the buttons of a sheet melts away instead of meeting a panel. */
+  .sheet .step-actions::before {
+    background: color-mix(in srgb, var(--paper) 18%, transparent);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  .sheet.gallery .sheet-panel {
+    --glass: #170e0ad6;
+    --frost: blur(40px) saturate(1.4) brightness(0.6);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .material,
+    .material.native {
+      --glass: var(--lift);
+      background: var(--glass);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: var(--float);
+    }
+    .sheet .sheet-panel {
+      --glass: var(--paper);
+    }
+    .sheet.gallery .sheet-panel {
+      --glass: #170e0a;
+    }
+    .sheet .step-actions::before {
+      background: var(--paper);
+      backdrop-filter: none;
+    }
+    .pane {
+      display: none;
+    }
+  }
+}

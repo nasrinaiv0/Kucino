@@ -69,7 +69,7 @@ for (const item of js.outputFiles) {
 if (!main) throw new Error('Missing entry module')
 await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
 const fonts = { fraunces: 'soft', nunito: 'wght' }
-const sheets = ['style', 'styles/pages', 'styles/chefs', 'styles/steam']
+const sheets = ['style', 'styles/pages', 'styles/chefs', 'styles/steam', 'styles/material']
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 for (const [font, axes] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`

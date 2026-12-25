@@ -89,6 +89,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate {
         config.websiteDataStore = .default()
         config.limitsNavigationsToAppBoundDomains = true
         config.userContentController.add(rules)
+        config.userContentController.addScriptMessageHandler(Glass(), contentWorld: .page, name: Glass.name)
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         config.allowsInlineMediaPlayback = true
         config.allowsAirPlayForMediaPlayback = false

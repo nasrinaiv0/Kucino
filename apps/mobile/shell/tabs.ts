@@ -1,5 +1,6 @@
 import { ChefHat, House, Search } from 'lucide'
 import { el, type Glyph, icon, t } from '../ui.ts'
+import { glass } from './material.ts'
 
 export type Tab = 'home' | 'explore' | 'chefs'
 const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string }[] = [
@@ -14,7 +15,7 @@ export function tabBar(current: Tab) {
     if (tab === current) anchor.setAttribute('aria-current', 'page')
     return anchor
   })
-  const nav = el('nav', 'tabs', ...links)
+  const nav = glass(el('nav', 'tabs', ...links))
   nav.setAttribute('aria-label', t('Main', 'Pangunahin', 'Principale'))
   return nav
 }

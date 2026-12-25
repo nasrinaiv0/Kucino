@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide'
+import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import { tabBar } from '../shell/tabs.ts'
@@ -68,7 +69,7 @@ export function chefPage(chef: Chef, origin: Origin): Page {
   portrait.style.objectPosition = chef.focus
   const frame = el('div', 'chef-portrait', portrait)
   frame.dataset.subject = `chef-${chef.id}`
-  const back = el('a', 'circle back', icon(ArrowLeft, 21))
+  const back = glass(el('a', 'circle back', icon(ArrowLeft, 21)))
   back.href = '#/chefs'
   back.setAttribute('aria-label', t('All chefs', 'Lahat ng chef', 'Tutti gli chef'))
   const license = photo.licenseURL ? link(photo.licenseURL, photo.license) : photo.license

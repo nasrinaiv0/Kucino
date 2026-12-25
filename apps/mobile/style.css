@@ -1,4 +1,4 @@
-@layer typography, viewer, detail, sheets;
+@layer typography, viewer, detail, sheets, materials;
 /*
  * Surfaces are separated by tone, space and soft fades. There are no borders,
  * rims or colour gradients; masks are used only to dissolve one surface into
@@ -499,9 +499,6 @@
     width: 44px;
     height: 44px;
     color: var(--ink);
-    background: color-mix(in srgb, var(--lift) 82%, transparent);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
     font-size: 0.84rem;
   }
   /* Icon and words only. A halo of the page colour keeps them readable over
@@ -1416,20 +1413,17 @@
     color: var(--ink);
     overflow: visible;
   }
+  /* Dim, not blurred: the glass needs something to show. */
   .sheet::backdrop {
-    background: #1c0f088c;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: #1c0f0852;
     animation: fade 0.3s var(--ease);
   }
   .sheet-panel {
     display: flex;
     flex-direction: column;
+    position: relative;
     max-height: min(90dvh, 960px);
-    background: var(--paper);
-    border-radius: 32px;
-    overflow: hidden;
-    box-shadow: 0 24px 80px #1c0f0845;
+    border-radius: 34px;
   }
   .sheet-header {
     padding: 12px 18px 4px;
@@ -1440,7 +1434,9 @@
     font-size: 1.5rem;
   }
   .sheet-body {
-    padding: 8px 18px calc(24px + var(--bottom));
+    padding: 8px 18px 24px;
+    /* The panel cannot clip, or it would cut the glass, so its contents follow the corner. */
+    border-radius: 0 0 34px 34px;
     overflow: auto;
     overscroll-behavior: contain;
     scroll-padding-bottom: 90px;
@@ -1543,7 +1539,6 @@
     height: 100dvh;
     max-height: 100dvh;
     border-radius: 0;
-    background: #170e0a;
     color: var(--butter);
     padding: var(--top) var(--right) var(--bottom) var(--left);
   }
@@ -1817,12 +1812,16 @@
     opacity: 1;
   }
   @media (max-width: 640px) {
+    /* Floats just clear of the edges, like the sheets of iOS. */
     .sheet {
-      margin: auto 0 0;
+      width: calc(100% - 16px);
+      margin: auto auto 8px;
     }
     .sheet-panel {
-      max-height: calc(96dvh - var(--top));
-      border-radius: 30px 30px 0 0;
+      max-height: calc(100dvh - var(--top) - 32px);
+    }
+    .sheet-body {
+      padding-bottom: calc(18px + max(0px, var(--bottom) - 8px));
     }
     .sheet-header {
       padding-top: 0;
@@ -1926,14 +1925,12 @@
   }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .glass,
   .label:not([aria-pressed="true"]) {
     background: var(--lift);
     backdrop-filter: none;
   }
   .sheet::backdrop {
     background: #1c0f08;
-    backdrop-filter: none;
   }
 }
 @media (prefers-contrast: more) {

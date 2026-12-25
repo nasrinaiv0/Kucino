@@ -1,6 +1,7 @@
 import { Box, ChevronLeft, ChevronRight, Layers2, Utensils } from 'lucide'
 import type { Scaled } from '../../../packages/contracts/cooking.ts'
 import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
+import { glass } from '../shell/material.ts'
 import { announce, button, el, icon, local, modalOpen, pressed, reduced, steamWanted, t } from '../ui.ts'
 import { ramp, type Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
@@ -136,7 +137,7 @@ export class Viewer {
       () => this.#turn(1),
       icon(ChevronRight, 24),
     )
-    this.#controls.append(this.#explode, this.#prev, this.#next)
+    this.#controls.append(this.#explode, glass(this.#prev), glass(this.#next))
     const stage = el('div', 'track')
     for (const side of [-1, 1]) {
       const dish = side < 0 ? options.previous : options.next

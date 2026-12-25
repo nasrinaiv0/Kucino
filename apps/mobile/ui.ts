@@ -1,6 +1,7 @@
 import { Check, createElement, type IconNode, X } from 'lucide'
 import { animate } from 'motion/mini'
 import type { Local, Locale } from '../../packages/contracts/cooking.ts'
+import { glass } from './shell/material.ts'
 
 const languageKey = 'kucino-ui-lang'
 const themeKey = 'kucino-ui-theme'
@@ -187,7 +188,7 @@ export function sheet(title: string, kind = '', onClose?: () => void): Sheet {
   const back = button('circle close', t('Close', 'Isara', 'Chiudi'), () => close(), icon(X, 19))
   const grip = el('div', 'grip', el('span'))
   const header = el('header', 'sheet-header', heading, back)
-  const panel = el('section', 'sheet-panel', grip, header, body)
+  const panel = glass(el('section', 'sheet-panel', grip, header, body))
   dialog.setAttribute('aria-labelledby', heading.id)
   dialog.append(panel)
   let cleanup: () => void = () => {}
@@ -269,8 +270,9 @@ export function sheet(title: string, kind = '', onClose?: () => void): Sheet {
   if (motion())
     animate(
       panel,
-      { transform: ['translateY(34px)', 'translateY(0px)'], opacity: [0.3, 1] },
-      { duration: 0.32, ease: [0.16, 0.84, 0.24, 1] },
+      // Moves without fading, because glass cannot be seen through a fade.
+      { transform: ['translateY(min(100%, 60dvh))', 'translateY(0%)'] },
+      { duration: 0.42, ease: [0.16, 1, 0.3, 1] },
     )
   return api
 }

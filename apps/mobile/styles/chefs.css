@@ -85,8 +85,6 @@
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--lift) 86%, transparent);
-    backdrop-filter: blur(14px);
     color: var(--ink);
   }
   @media (min-width: 640px) and (orientation: landscape) {

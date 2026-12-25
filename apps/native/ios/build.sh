@@ -19,7 +19,7 @@ cp -R *.lproj "$app/"
 xcrun --sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -Onone \
     -sdk "$sdk" -target "$arch-apple-ios17.0-simulator" -module-name KucinoDemo \
     -framework UIKit -framework WebKit -Xlinker -no_adhoc_codesign \
-    Navigation.swift App.swift -o "$app/KucinoDemo"
+    Navigation.swift GlassOrder.swift Glass.swift App.swift -o "$app/KucinoDemo"
 xcrun otool -l "$app/KucinoDemo" > "$output/load-commands.txt"
 if grep -q LC_CODE_SIGNATURE "$output/load-commands.txt"; then
     echo "Unexpected signature in simulator executable." >&2
