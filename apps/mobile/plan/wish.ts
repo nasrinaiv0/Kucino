@@ -1,6 +1,6 @@
 import { MEALS, type Meal, type Plan, type PlanRequest } from '../../../packages/contracts/plan.ts'
 import { chosenMeat } from '../meats/choice.ts'
-import { language, preference, stored } from '../ui.ts'
+import { forget, language, preference, stored } from '../ui.ts'
 
 /** What this person asked for. It stays on the device between visits. */
 export type Wish = {
@@ -23,6 +23,8 @@ export type Wish = {
 export const BUDGET = { least: 2_000, most: 10_000_000, step: 5_000 } as const
 export const PEOPLE = 12
 const KEY = 'kucino-plan'
+/** Budget, household and what is avoided leave the device with the profile. */
+export const forgetWish = () => forget(KEY)
 // Only where the collection has dishes. Anywhere else the language's home country stands in.
 const ZONES: Record<string, string> = { 'Asia/Manila': 'PH', 'Europe/Rome': 'IT', 'Europe/London': 'GB' }
 

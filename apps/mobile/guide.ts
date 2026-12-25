@@ -1,18 +1,7 @@
 import type { Finish, Progress, Scaled, Session, Timer } from '../../packages/contracts/cooking.ts'
 import type { Kitchen } from './data.ts'
 import { list, portionLabel, warnings } from './detail.ts'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Clock,
-  Pause,
-  Play,
-  Speaker,
-  Timer as TimerIcon,
-  Undo,
-  X,
-} from './icons.ts'
+import { ArrowLeft, ArrowRight, Check, Clock, Pause, Play, Timer as TimerIcon, Undo, X } from './icons.ts'
 import {
   action,
   alertText,
@@ -21,13 +10,13 @@ import {
   checking,
   el,
   icon,
-  language,
   local,
   picture,
   sentences,
   sheet,
   t,
 } from './ui.ts'
+import { cookVoice } from './voice/controls.ts'
 
 function remain(timer: Timer, now: number) {
   return Math.max(
@@ -50,18 +39,14 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   let busy = false,
     alive = true,
     clock = 0
-  let voice: SpeechSynthesisUtterance | null = null
+  // Reading aloud, and in the phone apps the spoken commands. Its pause is not a cooking pause.
+  const spoken = cookVoice()
+  let onStep = false
   const timers = el('div', 'timers')
   const clockWarning = el('p', 'network')
   clockWarning.setAttribute('role', 'status')
   const warning = el('p', 'network')
   warning.setAttribute('role', 'status')
-  const stop = () => {
-    if (voice) {
-      speechSynthesis.cancel()
-      voice = null
-    }
-  }
   let finishing: string | undefined
   const reconcileFinish = async () => {
     const id = finishing
@@ -92,7 +77,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   panel.setCleanup(() => {
     alive = false
     unsubscribe()
-    stop()
+    spoken?.dispose()
     clearInterval(clock)
   })
   const left = t('Previous', 'Bumalik', 'Indietro')
@@ -100,7 +85,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   function render(...nodes: HTMLElement[]) {
     if (!alive) return
     clearInterval(clock)
-    stop()
+    // Only a step is read. Any other screen ends the reading.
+    if (!onStep) spoken?.rest()
+    onStep = false
     // Restore interaction before trying to focus descendants of an inert body.
     body.inert = false
     body.replaceChildren(warning, ...nodes)
@@ -296,7 +283,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     const bar = el('div', 'trail')
     bar.setAttribute('aria-hidden', 'true')
     for (let at = 1; at <= total; at++) bar.append(el('i', at < n ? 'done' : at === n ? 'now' : ''))
-    const prep = el('div', 'say', ...sentences(local(current.instruction)).map((line) => el('p', '', line)))
+    const lines = sentences(local(current.instruction)).map((line) => el('p', '', line))
+    const prep = el('div', 'step-lines', ...lines)
     const items = quantities(current.lines)
     const checkText = current.critical
       ? t(
@@ -328,32 +316,32 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     })
     advance.disabled = current.critical && !done
     const tools = el('div', 'step-tools')
-    const voiceFor = window.speechSynthesis
-      ?.getVoices()
-      .find((v) => v.localService && v.lang.toLowerCase().split('-')[0] === language)
-    if (voiceFor) {
-      const narration = t('Read aloud', 'Basahin', 'Ascolta')
-      const speak = action(
-        narration,
-        Speaker,
-        () => {
-          if (voice) {
-            stop()
-            speak.replaceChildren(icon(Speaker), narration)
-            return
-          }
-          voice = new SpeechSynthesisUtterance(local(current.instruction))
-          voice.voice = voiceFor
-          voice.onend = voice.onerror = () => {
-            voice = null
-            speak.replaceChildren(icon(Speaker), narration)
-          }
-          speak.replaceChildren(icon(Pause), t('Stop', 'Ihinto', 'Ferma'))
-          speechSynthesis.speak(voice)
-        },
-        'small-action',
+    if (spoken) {
+      tools.append(
+        spoken.step(current.id, lines, {
+          // A spoken "next" obeys the button's rules: it never passes an unconfirmed safety
+          // step and never finishes the recipe.
+          next() {
+            if (!next)
+              announce(
+                t('This is the last step.', 'Ito na ang huling hakbang.', 'Questo è l’ultimo passaggio.'),
+              )
+            else if (current.critical && !done)
+              announce(
+                t(
+                  'Confirm the safety step first.',
+                  'Kumpirmahin muna ang hakbang pangkaligtasan.',
+                  'Conferma prima il controllo di sicurezza.',
+                ),
+              )
+            else send({ kind: 'step', stepId: next.id })
+          },
+          back() {
+            if (prev) send({ kind: 'step', stepId: prev.id })
+          },
+        }),
       )
-      tools.append(speak)
+      onStep = true
     }
     const makeTimer = (seconds: number) =>
       send({

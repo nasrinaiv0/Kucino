@@ -8,10 +8,11 @@ import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
 import { Bone, BookOpen, Contrast, History, Languages, Palette, Refresh, Trash, Wind } from './icons.ts'
-import { chosenMeat, rememberMeat } from './meats/choice.ts'
+import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
 import { planPage } from './plan/page.ts'
+import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
 import { dock } from './shell/dock.ts'
 import { morph } from './shell/morph.ts'
@@ -306,6 +307,8 @@ function settings() {
         confirm.disabled = true
         try {
           await kitchen.leave()
+          forgetWish()
+          forgetMeat()
           location.reload()
         } catch {
           confirm.disabled = false

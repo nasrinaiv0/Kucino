@@ -5,6 +5,13 @@ import { z } from 'zod'
 import { digest } from './media.ts'
 import { StoreError } from './store.ts'
 
+/**
+ * The one stylesheet the glass kit (@moerat/liquid-glass 0.1.0) writes into the page, named by
+ * the hash of its exact text. No other style written into the page is allowed. The browser
+ * tests fail if the installed kit stops matching it, so an upgrade cannot widen this unseen.
+ */
+const GLASS_STYLE = 'sha256-9CHabLG2hoIOO6WdFXUPvuabcCS8uHb4NXfTfkrp/5I='
+
 export function guard(req: IncomingMessage, res: ServerResponse) {
   res.setHeader('Cache-Control', 'private, no-store')
   res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -22,9 +29,10 @@ export function guard(req: IncomingMessage, res: ServerResponse) {
       'frame-src https://www.youtube-nocookie.com',
       "frame-ancestors 'none'",
       "script-src 'self' 'wasm-unsafe-eval'",
-      "worker-src 'self'",
+      // The glass kit draws in a worker that it builds from its own code (GLASS_STYLE below).
+      "worker-src 'self' blob:",
       "connect-src 'self' blob:",
-      "style-src 'self'",
+      `style-src 'self' '${GLASS_STYLE}'`,
       "style-src-attr 'unsafe-inline'",
       "img-src 'self' blob: data:",
     ].join('; '),

@@ -1820,16 +1820,45 @@
   .step-title {
     font-size: 1.7rem;
   }
-  .say p {
+  .step-lines p {
     font-size: 1.16rem;
     line-height: 1.5;
   }
-  .say p + p {
+  .step-lines p + p {
     margin-top: 8px;
   }
-  .say,
+  .step-lines,
   .step-title {
     animation: rise 0.4s var(--ease) both;
+  }
+  /* The line being read aloud stays full strength; the others step back, still readable. */
+  .step-lines p {
+    transition: opacity 0.3s var(--ease);
+  }
+  .step-lines:has(.saying) p:not(.saying) {
+    opacity: 0.72;
+  }
+  /* Its buttons sit in the row of step tools as if they were written there. */
+  .voice {
+    display: contents;
+  }
+  .voice .speed {
+    min-width: 56px;
+    padding-inline: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .voice [aria-pressed="true"] {
+    background: var(--chosen);
+    font-weight: 800;
+  }
+  .voice-note {
+    flex-basis: 100%;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .voice-note:empty {
+    display: none;
   }
   .gather {
     display: grid;

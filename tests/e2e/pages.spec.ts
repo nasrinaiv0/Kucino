@@ -155,7 +155,8 @@ test('every main screen fits and passes an accessibility scan', async ({ page })
       [390, 844],
     ] as const) {
       await page.setViewportSize({ width, height })
-      expect(await overflow(page), `${path} at ${width}`).toBeLessThanOrEqual(0)
+      // The glass kit resizes its drawing a frame after the window changes.
+      await expect.poll(() => overflow(page), { message: `${path} at ${width}` }).toBeLessThanOrEqual(0)
     }
     await page.emulateMedia({ colorScheme: i % 2 ? 'dark' : 'light' })
     const { violations } = await new AxeBuilder({ page }).analyze()

@@ -1,4 +1,4 @@
-import { preference, stored } from '../ui.ts'
+import { forget, preference, stored } from '../ui.ts'
 import { isMeat, type Meat } from './family.ts'
 
 const KEY = 'kucino-ui-meat'
@@ -8,3 +8,4 @@ export function chosenMeat(): Meat | null {
   return isMeat(value) ? value : null
 }
 export const rememberMeat = (meat: Meat) => preference(KEY, meat)
+export const forgetMeat = () => forget(KEY)

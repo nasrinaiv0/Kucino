@@ -1,4 +1,5 @@
-import { expect, type Page, test } from '@playwright/test'
+import { chromium, expect, type Page, test } from '@playwright/test'
+import sharp from 'sharp'
 
 type Order = { height: number; radius: number; dark: boolean; tint: number[] }
 type Answer = 'filled' | 'missing' | 'broken'
@@ -16,6 +17,7 @@ async function phone(page: Page, answer: Answer) {
   }, answer)
   return orders
 }
+const hex = (color: string) => [1, 3, 5].map((at) => Number.parseInt(color.trim().slice(at, at + 2), 16))
 const frost = (page: Page, selector: string) =>
   page.locator(selector).evaluate((node) => getComputedStyle(node).backdropFilter)
 
@@ -68,9 +70,101 @@ for (const answer of ['missing', 'broken'] as const) {
     expect(orders.length).toBeLessThanOrEqual(4 * (await page.locator('.pane').count()))
   })
 }
-test('a browser gets glass without any extra parts', async ({ page }) => {
+test('a browser gets the glass kit, inside the security policy', async ({ page }) => {
+  const refused: string[] = []
+  page.on('console', (line) => {
+    if (line.text().includes('Content Security Policy')) refused.push(line.text())
+  })
+  await page.goto('/#/plan')
+  const field = page.locator('.ask')
+  await expect(field).toBeVisible()
+  await expect(page.locator('.pane')).toHaveCount(0)
+  // Until the kit has drawn, the page's own glass is there. After, it steps aside.
+  await expect(field).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
+  expect(await frost(page, '.ask')).toBe('none')
+  await expect(field.locator('canvas[data-lg-canvas]')).toHaveCount(1)
+  // A sheet is glass too, and letting go of it leaves nothing behind.
+  await page.goto('/#/explore')
+  await page.getByRole('button', { name: 'Filters' }).click()
+  await expect(page.locator('.sheet-panel')).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog')).toHaveCount(0)
+  expect(refused).toEqual([])
+})
+const light = (c: number) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4)
+const weight = ([r = 0, g = 0, b = 0]: number[]) => 0.2126 * light(r) + 0.7152 * light(g) + 0.0722 * light(b)
+const rgb = (color: string) => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)
+for (const [scheme, behind] of [
+  ['light', '#000'],
+  ['dark', '#fff'],
+] as const) {
+  test(`text on the kit's glass stays readable in the ${scheme} theme with ${behind} behind it`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto('/#/explore')
+    await page.getByRole('button', { name: 'Filters' }).click()
+    const panel = page.locator('.sheet-panel')
+    await expect(panel).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
+    // The worst thing that can lie behind a sheet is one flat colour.
+    await page.evaluate((color) => {
+      const wall = document.createElement('div')
+      wall.style.cssText = `position:fixed;inset:0;z-index:5;background:${color}`
+      document.querySelector('.page')?.append(wall)
+    }, behind)
+    const ink = await panel.locator('h2').evaluate((node) => getComputedStyle(node).color)
+    const quiet = await panel.evaluate((node) => getComputedStyle(node).getPropertyValue('--muted'))
+    const box = await panel.boundingBox()
+    if (!box) throw new Error('no sheet')
+    // The strip between the handle and the title holds glass and nothing else.
+    const clip = {
+      x: Math.round(box.x + box.width / 2 - 60),
+      y: Math.round(box.y + 22),
+      width: 40,
+      height: 6,
+    }
+    await expect
+      .poll(
+        async () => {
+          const { data } = await sharp(await page.screenshot({ clip }))
+            .raw()
+            .toBuffer({ resolveWithObject: true })
+          const glass = weight([...data.subarray(0, 3)])
+          const against = (text: number[]) => {
+            const [more = 0, less = 0] = [glass, weight(text)].sort((a, b) => b - a)
+            return (more + 0.05) / (less + 0.05)
+          }
+          return Math.min(against(rgb(ink)), against(hex(quiet)))
+        },
+        { timeout: 20_000 },
+      )
+      .toBeGreaterThanOrEqual(4.5)
+  })
+}
+test('where the kit cannot draw, the page keeps its own glass', async ({ baseURL }, info) => {
+  // A browser with no 3D drawing at all, which is how an old Android web view fails.
+  const browser = await chromium.launch({
+    executablePath: info.project.use.launchOptions?.executablePath,
+    args: ['--disable-gpu', '--disable-software-rasterizer', '--disable-webgl', '--disable-webgl2'],
+  })
+  try {
+    const page = await browser.newPage({ baseURL })
+    await page.goto('/#/explore')
+    const field = page.locator('.search label.material')
+    await expect(field).toHaveAttribute('data-lg-fallback', '', { timeout: 20_000 })
+    await expect(field).not.toHaveAttribute('data-lg-entered')
+    expect(await frost(page, '.search label.material')).toContain('blur')
+    await page.getByRole('button', { name: 'Filters' }).click()
+    await expect(page.locator('.sheet-panel')).toBeVisible()
+    expect(await frost(page, '.sheet-panel')).toContain('blur')
+  } finally {
+    await browser.close()
+  }
+})
+test('the page keeps its own glass where the kit is turned off', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kucino-ui-glass', 'drawn'))
   await page.goto('/#/plan')
   await expect(page.locator('.ask')).toBeVisible()
-  await expect(page.locator('.pane')).toHaveCount(0)
+  await expect(page.locator('[data-lg-canvas]')).toHaveCount(0)
   expect(await frost(page, '.ask')).toContain('blur')
 })

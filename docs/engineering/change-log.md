@@ -176,3 +176,25 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Owner request: no star shapes, and softer icons. All icons now come from Phosphor Icons (MIT): two-tone for things, bold for small marks, solid for the open tab. `tools/icons.ts` writes `apps/mobile/icons.ts` with only the shapes in use. The `lucide` package is removed; `@phosphor-icons/core` is a development dependency. See [credits](credits.md). A new dependency is Codex's to confirm.
 - Checked: 192 unit and integration tests; planner, glass, pages and accent browser tests at phone and tablet widths. Not checked on a phone: the field riding above the keyboard, and the blur behind the bar on older Android phones.
 
+## 25 December, the field moves to the planner, the glass kit, and first fixes from the store checklist (Claude)
+
+- Owner request: the "Ask Kucino…" field is now on the planner page only. Home, Explore and Chefs end in the row of tabs alone (`apps/mobile/shell/dock.ts`). The doorway that carried a typed line from other tabs to the planner is removed.
+- Owner request: use the glass kit recorded in [ui-kit.md](../design/ui-kit.md), `@moerat/liquid-glass` 0.1.0, for the web and Android. It now draws the glass under the planner's field, the search field, the filter button and every sheet (`apps/mobile/shell/liquid.ts`, called from `shell/material.ts`). The iPhone app keeps Apple's own glass and never starts the kit.
+- How it differs from the owner's note: Kucino has no React, so it uses the kit's plain entry, not its React components, and the wrapper lives in `apps/mobile/shell/`, where the app's other shell parts are. The kit's code is fetched after the first screen is up, so it adds nothing to the first load.
+- The kit's glass is tinted with the page's own glass colour. With the kit's bare glass, text over a black or a white background measured as low as 1.3:1; tinted it stays above 4.5:1 in light and dark, and a test holds it there.
+- The page's own frosted glass remains underneath until the kit has drawn, and stays for good where the kit cannot draw (no 3D drawing in workers), where a person asks for less transparency or more contrast, and when `kucino-ui-glass` is set to `drawn` in storage. All three are tested.
+- The live 3D dish is not passed to the kit. Copying it out each frame stalled the drawing in the test browser, and behind frosted glass the difference cannot be seen.
+- Security policy: `worker-src` now allows `blob:` and `style-src` allows one stylesheet by hash. Both are for the kit and both are listed for Codex in the [review request](review-request.md).
+- A new [checklist against Apple's and Google's interface and store rules](platform-checklist.md), written by a second Claude session (Opus). It is a design checklist, not legal advice. Two of its findings are fixed here: cooking steps no longer split into two narrow columns (the guide and the planner shared a style name), and "Forget this profile" now also forgets the budget, household, foods avoided and chosen meat kept on the device. The rest are open and listed in the checklist by owner.
+- Checked in Chromium with software drawing: see the pull request for counts. Not checked: any phone, Safari, and the kit's speed on Android.
+
+## 25 December, voice while cooking, page side (Claude)
+
+- Owner request: spoken instructions while cooking that stop on "pause" and go on from the same place on "continue".
+- The guide's "Read aloud" button now reads a step one sentence at a time and marks the sentence being read, so it can be followed with the sound off. The button becomes "Pause reading", then "Continue reading". A small speed button (0.85×, 1×, 1.2×) shows while reading. Once reading is on, each new step is read by itself; a pause stays a pause across steps.
+- In the iPhone and Android apps a second button, "Voice commands", turns on listening. The words are "pause", "continue", "repeat", "next" and "back", with Filipino and Italian equivalents. In the apps a pause holds its place inside the sentence; in a browser the sentence starts again, because browsers on Android do not hold a pause.
+- What the feature will not do: listen before it is asked, remember that it was asked, listen in a browser, keep or send what it hears, pause a cooking timer, pass an unticked safety step, or finish a recipe.
+- "Apple Intelligence" has no public way for an app to do this. The app side uses Apple's on-device speech (and Android's), which is the system feature built for it. That code is in `apps/native` and has not run on a device.
+- Files: `apps/mobile/voice/` (`heard.ts` finds a command, `driver.ts` talks to the app or the browser's voice, `narrator.ts` keeps the place, `controls.ts` is the buttons), a small change in `apps/mobile/guide.ts`. `apps/mobile/shell/native.ts` reads the iPhone app's handlers without assuming any is there.
+- Checked in Chromium with a stand-in for the app: 7 unit tests and 3 browser tests. Not checked: any real voice, microphone or phone, and the Filipino and Italian command words by a native speaker.
+

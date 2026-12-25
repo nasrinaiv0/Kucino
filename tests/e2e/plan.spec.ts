@@ -171,6 +171,9 @@ test('what is already at home costs nothing, and a typed price replaces a missin
   expect(after.lines).toBe(after.till)
 })
 test('a whole day is one menu with one shopping list, and a meal can be taken off it', async ({ page }) => {
+  // Six in the evening in Manila, so the meal at hand is dinner whatever the hour the test runs
+  // at, and breakfast and lunch are the two that can be taken off.
+  await page.clock.setFixedTime(new Date('2026-12-25T10:00:00Z'))
   await page.goto('/#/plan')
   await say(page, '1500 for a family of 5, whole day')
   await expect(page.locator('.kucino-says').nth(1)).toContainText('For the whole day:')

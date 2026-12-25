@@ -60,6 +60,28 @@ test.describe('Profile lifecycle', () => {
     await page.getByRole('button', { name: 'Resume', exact: true }).click()
     await expect(page.getByText('Step 2 of 6')).toBeVisible()
   })
+  test('a confirmed reset also forgets the household, what it avoids and the meat it chose', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      // Only on the first load: the reload after the reset must find what the reset left.
+      if (sessionStorage.getItem('seeded')) return
+      sessionStorage.setItem('seeded', 'yes')
+      localStorage.setItem('kucino-plan', JSON.stringify({ budget: 50_000, avoid: ['peanut'] }))
+      localStorage.setItem('kucino-ui-meat', 'beef')
+    })
+    await recipe(page)
+    const reset = await resetPrompt(page)
+    await reset.click()
+    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    expect(
+      await page.evaluate(() => [
+        localStorage.getItem('kucino-plan'),
+        localStorage.getItem('kucino-ui-meat'),
+      ]),
+    ).toEqual([null, null])
+  })
   test('a confirmed reset dismisses the other tab and only the new profile can save', async ({
     page,
     context,

@@ -43,6 +43,7 @@ const ICONS: readonly (readonly [name: string, file: string, weight: Weight])[] 
   ['Languages', 'translate', 'duotone'],
   ['Minus', 'minus', 'bold'],
   ['Palette', 'palette', 'duotone'],
+  ['Microphone', 'microphone', 'duotone'],
   ['Pause', 'pause', 'fill'],
   ['Play', 'play', 'fill'],
   ['Plus', 'plus', 'bold'],

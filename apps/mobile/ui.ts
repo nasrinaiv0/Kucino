@@ -22,6 +22,13 @@ export function preference(key: string, value: string) {
     /* Private mode may prohibit persistence. */
   }
 }
+export function forget(key: string) {
+  try {
+    localStorage.removeItem(key)
+  } catch {
+    /* Nothing was kept where storage is closed. */
+  }
+}
 export function preferredLocale(): Locale {
   const lang = (stored(languageKey) ?? navigator.language).split('-')[0]
   if (lang === 'it') return 'it'

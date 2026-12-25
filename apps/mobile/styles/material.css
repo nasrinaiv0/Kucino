@@ -56,6 +56,13 @@
     backdrop-filter: none;
     box-shadow: none;
   }
+  /* The kit's glass has drawn itself under this surface (shell/liquid.ts). */
+  .material[data-lg-entered]:not([data-lg-fallback]) {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
   /* A native view is missing from the picture that travels between screens. */
   html:active-view-transition .material.native {
     background: var(--glass);

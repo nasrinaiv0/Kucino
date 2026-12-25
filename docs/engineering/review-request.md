@@ -105,6 +105,29 @@ The owner asked Claude for a planner that suggests dishes from a budget. Its mat
 - [ ] `packages/domain/ask.ts`: an allergy with no food named stops every suggestion; "halal" and "kosher" only leave pork out and say nothing is certified. Decide whether that wording and behaviour are safe enough.
 - [ ] The plan and the person's wishes (budget, household size, foods avoided) stay in the browser's storage until "Start over". Decide whether that needs a notice or a shorter life.
 
+## 8. Glass kit and a looser security policy (security, dependencies)
+
+The owner chose `@moerat/liquid-glass` 0.1.0 as the glass kit for the web and Android ([ui-kit.md](../design/ui-kit.md)). Claude added it. Two of its needs touch the security policy that Codex owns, so both changes are small and both need a yes or a no.
+
+- [ ] `apps/api/http.ts`: `worker-src` went from `'self'` to `'self' blob:`. The kit builds its drawing worker from its own code as a blob. This also lets any script already running on the page start a worker from a blob. `script-src` is unchanged, so no new script can be loaded.
+- [ ] `apps/api/http.ts`: `style-src` now also allows one stylesheet by its SHA-256 hash, the one the kit writes into the page. `'unsafe-inline'` was not added. `tests/e2e/glass.spec.ts` fails if the browser reports any policy violation, so a changed kit cannot pass unseen.
+- [ ] The package: one maintainer, first published 19 December 2026, no dependencies of its own. Claude read the built code for network calls, `eval` and storage use and found none; it checked the download against the registry's hash. That is a reading, not an audit. The version is pinned exactly.
+- [ ] `apps/mobile/shell/liquid.ts` is the only file that imports the kit. If the answer is no, removing the one call in `shell/material.ts` returns every surface to the glass the page draws itself, and both policy lines can go back.
+- [ ] `@phosphor-icons/core` (icons, development only) was added in the same week and also needs confirming.
+
+Known limits: the kit's drawing catches up one frame after the window is resized; text on its glass was measured at 4.5:1 or more over black and over white, in Chromium only; nothing was measured on an Android phone, where speed is the open question.
+
+## 9. Voice while cooking (privacy, permissions, safety)
+
+The owner asked for spoken instructions that obey "pause" and "continue". Claude built the page side. The app side (speech and listening on the device) is in `apps/native` and is listed with the native work.
+
+- [ ] `apps/mobile/voice/driver.ts`: the page sends orders to the app (`speak`, `pause`, `resume`, `stop`, `listen`, `deafen`) and reads its reports from a `kucino-voice` event. Every report is checked field by field before use. Text heard is capped at 80 characters, compared with short word lists and dropped. It is not stored, logged or sent to the server. Please confirm nothing else on the page can read it.
+- [ ] Listening starts only when a person presses "Voice commands", is never remembered for the next visit, and is switched off when the guide closes. The web page still may not use the microphone (`Permissions-Policy: microphone=()` is unchanged), so a browser reads aloud but never listens.
+- [ ] The app must do speech-to-text on the device only. If a phone can only do it by sending audio away, the app should report `unavailable` and the page then says so. This is the app's promise to keep, so please check the native code against it.
+- [ ] `apps/mobile/voice/controls.ts`: a spoken "next" follows the button's rules. It cannot pass a safety step that is not ticked, and it cannot finish a recipe. A spoken "pause" pauses the reading only, never a cooking timer. Tests: `tests/e2e/voice.spec.ts`, `tests/unit/voice.test.ts`.
+- [ ] `apps/mobile/voice/heard.ts`: while the app is reading, only "pause" is obeyed, and command words that are in the sentence being read are ignored, so the app's own voice cannot command it. The Filipino and Italian command words were written by a non-native speaker.
+- [ ] Store forms and permission texts for the microphone and speech recognition are Codex's and legal's to write.
+
 ## 6. Not verified by the author
 
 - Nothing ran on an iPhone, iPad or Android device, or in Safari.

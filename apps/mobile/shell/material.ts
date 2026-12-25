@@ -1,9 +1,16 @@
 /**
- * Glass under sheets, bars and fields. The page draws its own frosted glass everywhere. On
- * iOS 26 the app offers Apple's material instead (apps/native/ios/Glass.swift): the page puts
- * a scrolling box under the surface, WebKit shows that box as a native view, and the app
- * fills it. The page keeps its own glass until the app answers that the box is filled.
+ * Glass under sheets, bars and fields. The page draws its own frosted glass everywhere, and
+ * something better takes over where it can. On iOS 26 the app offers Apple's material
+ * (apps/native/ios/Glass.swift): the page puts a scrolling box under the surface, WebKit shows
+ * that box as a native view, and the app fills it. In browsers and the Android app the owner's
+ * glass kit draws it (liquid.ts). Either way the page keeps its own glass until the other one
+ * is really there.
  */
+import { channels } from './colour.ts'
+import { liquid } from './liquid.ts'
+
+export { channels }
+
 type Order = { height: number; radius: number; dark: boolean; tint: number[] }
 type Bridge = { postMessage(order: Order): Promise<unknown> }
 declare global {
@@ -22,13 +29,6 @@ let made = 0
 let watching = false
 const orders = new WeakMap<Element, () => void>()
 
-/** Red, green, blue and opacity from 0 to 1, out of a computed colour. */
-export function channels(color: string) {
-  const numbers = (color.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []).map(Number)
-  const top = color.startsWith('rgb') ? 255 : 1
-  const [red = 0, green = 0, blue = 0, opacity = 1] = numbers
-  return [red / top, green / top, blue / top, opacity]
-}
 function watch() {
   if (watching) return
   watching = true
@@ -78,5 +78,6 @@ export function glass<Surface extends HTMLElement>(surface: Surface): Surface {
   surface.classList.add('material')
   const bridge = window.webkit?.messageHandlers?.glass
   if (bridge) lay(surface, bridge)
+  else liquid(surface)
   return surface
 }
