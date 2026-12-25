@@ -4,14 +4,22 @@ This page lists outside work that ships inside the app, with its licence. Photos
 
 ## Icons
 
-The icons are from [Phosphor Icons](https://phosphoricons.com), MIT licence, copyright 2023 Phosphor Icons. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts`; the package itself is needed only to run that tool. The licence text is in `node_modules/@phosphor-icons/core/LICENSE` and must go into the app's licence screen before release.
+The four marks of the bottom bar (house, tiles, chat bubbles and chef hat) were traced from pictures the owner supplied on 25 December 2026. In the tiles, the first quadrant is a pot, drawn for Kucino at the owner's request. **The owner still has to confirm the right to use the four pictures they came from.**
 
-Kucino uses the two-tone weight for things, the bold weight for small marks such as arrows and ticks, and the solid weight for the tab that is open. No star or sparkle shape is used anywhere, by owner direction (25 December 2026).
+The filter icon, two spoons lying opposite ways, was also drawn for Kucino.
+
+Every other icon is the solid style of [MingCute Icon](https://github.com/Richard9394/MingCute), Apache Licence 2.0, read from the `@iconify-json/mingcute` 1.2.10 package. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts` unchanged; the package itself is needed only to run that tool. The licence text must go into the app's licence screen before release.
+
+There is one weight, solid, and no star or sparkle shape anywhere, by owner direction (25 December 2026).
+
+## The halal mark
+
+The halal mark (the word in Arabic letters over "HALAL") was traced from a picture the owner supplied on 25 December 2026 and is kept as one outline in `apps/mobile/halal/mark.ts`. **Its author and licence are not known. The owner has to confirm the right to use it before release.**
 
 ## Glass
 
-In browsers and the Android app, the glass under sheets, fields and floating buttons is drawn by [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) 0.1.0, MIT licence, the kit the owner chose in [ui-kit.md](../design/ui-kit.md). It ships inside the app. The licence text is in `node_modules/@moerat/liquid-glass/LICENSE`. The iPhone app uses Apple's own glass instead and does not load the kit's drawing.
+In browsers and the Android app, the glass under sheets, fields and floating buttons is drawn by [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) 0.1.0, MIT licence, the kit the owner chose in [ui-kit.md](../design/ui-kit.md). It ships inside the app. The licence text is in `node_modules/@moerat/liquid-glass/LICENSE`. The iPhone app uses Apple's own glass instead and does not load the kit's drawing. `tools/build.ts` changes one thing in the kit as it is bundled: the strength of the dark and bright lines it draws around a surface is set to zero.
 
 ## Fonts
 
-Fraunces and Nunito, both under the SIL Open Font Licence 1.1, from the `@fontsource-variable` packages.
+[Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) 6.0.0, with its roundness axis at 100, sets every word. Nunito 5.3.1, as round, supplies what it has no letters for: Cyrillic, and a few signs such as the peso. Both are under the SIL Open Font Licence 1.1, from the `@fontsource-variable` packages. Other alphabets use the device's own font, its rounded one where there is one.

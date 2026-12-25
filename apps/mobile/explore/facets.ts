@@ -1,5 +1,6 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import type { Buying } from '../../../packages/domain/halal.ts'
 import { addressOf, picker } from './address.ts'
 
 /** Every kind of dish Kucino sorts by. A kind is offered only once a recipe is shelved under it. */
@@ -31,8 +32,10 @@ export type Shelving = {
   meals?: Meal[]
   /** Preparing and cooking together. Null unless the recipe publishes both. */
   minutes?: number | null
+  /** What to buy with care when a dish can be cooked halal. Null when it cannot, or nobody knows. */
+  halal?: Buying | null
 }
-export const FACETS = ['type', 'country', 'meal', 'main', 'time', 'level', 'served'] as const
+export const FACETS = ['type', 'country', 'meal', 'main', 'diet', 'time', 'level', 'served'] as const
 export type Facet = (typeof FACETS)[number]
 export type Choice = Record<Facet, Set<string>>
 export type Found = Record<Facet, string[]>
@@ -50,6 +53,7 @@ export function valuesOf(card: Pick<RecipeCard, 'id' | 'country'>, all = shelves
     country: [card.country],
     meal: shelf?.meals ?? [],
     main: shelf?.main ?? [],
+    diet: shelf?.halal ? ['halal'] : [],
     // A quick dish is also ready within every longer limit. An unknown time fits none.
     time: minutes === null ? [] : TIMES.filter((limit) => minutes <= limit).map(String),
     level: shelf?.level ? [shelf.level] : [],
@@ -85,6 +89,7 @@ export function readChoice(hash: string): Choice {
     country: pick('country'),
     meal: pick('meal'),
     main: pick('main'),
+    diet: pick('diet'),
     time: pick('time'),
     level: pick('level'),
     served: pick('served'),

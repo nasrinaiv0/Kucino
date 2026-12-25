@@ -5,13 +5,11 @@
     position: relative;
     background: var(--paper);
     --edge: clamp(16px, 4.5vw, 56px);
-    /* The row of tabs and the fade above it. */
-    --tabs: calc(64px + var(--bottom));
   }
   .page-scroll {
     height: 100%;
     overflow: hidden auto;
-    padding: 0 0 calc(var(--tabs) + 12px);
+    padding: var(--top) 0 calc(var(--foot) + 24px);
     overscroll-behavior: contain;
     scrollbar-width: none;
   }
@@ -19,7 +17,7 @@
     margin-inline: var(--edge);
   }
   .page-head {
-    padding-top: 28px;
+    padding-top: 20px;
     margin-bottom: 18px;
   }
   .page-head h1 {
@@ -33,150 +31,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    /* As tall as the floating buttons beside it, so the name sits level with them. */
     padding-top: 8px;
+    min-height: 52px;
   }
   .wordmark {
-    font: 600 1.35rem / 1 var(--serif);
-    font-variation-settings: "SOFT" 100;
+    font-weight: 700;
+    font-size: 1.4rem;
+    line-height: 1;
     letter-spacing: -0.03em;
     color: var(--brand);
-  }
-  .bar .circle {
-    background: none;
-    margin-inline-end: -10px;
-  }
-
-  /*
-   * The foot of a tab page. No bar: the page melts into a soft blur, and on it sit the field
-   * for asking and the row of tabs.
-   */
-  .dock {
-    --row: 48px;
-    --gap: 10px;
-    --foot: calc(8px + var(--bottom));
-    position: absolute;
-    inset: auto 0 0;
-    display: grid;
-    /* One column as wide as the screen allows, whatever the field would like to be. */
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: var(--gap);
-    padding: 20px 12px var(--foot);
-    isolation: isolate;
-    /* The fade above the field lets a touch through to the page. */
-    pointer-events: none;
-    view-transition-name: tabs;
-  }
-  .dock > * {
-    pointer-events: auto;
-    width: min(420px, 100%);
-  }
-  .dock .veil {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    width: auto;
-    pointer-events: none;
-    /* Enough of the page's own colour that the icons keep 3:1 with anything behind them. */
-    background: color-mix(in srgb, var(--paper) 78%, transparent);
-    -webkit-backdrop-filter: blur(20px) saturate(1.6);
-    backdrop-filter: blur(20px) saturate(1.6);
-    -webkit-mask-image: linear-gradient(to top, #000 calc(100% - var(--fade, 40px)), #0000);
-    mask-image: linear-gradient(to top, #000 calc(100% - var(--fade, 40px)), #0000);
-  }
-  /* The planner's page: the field sits above the tabs, so the fade starts higher. */
-  .dock.composing {
-    --fade: 64px;
-    padding-top: 28px;
-  }
-  .page:has(.dock.composing) {
-    --tabs: calc(126px + var(--bottom));
-  }
-  .ask {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px;
-    /* Half its height, so the round button inside sits concentric with the end. */
-    border-radius: 26px;
-    transition: transform 0.3s var(--ease);
-  }
-  .ask input {
-    flex: 1;
-    min-width: 0;
-    min-height: 44px;
-    padding: 0 4px;
-    border: 0;
-    outline: 0;
-    background: none;
-    /* Sixteen pixels or more keeps iOS from zooming the page when the field is focused. */
-    font-size: 1rem;
-  }
-  .ask .ask-more {
-    background: var(--soft);
-    color: var(--ink);
-  }
-  .ask .send {
-    background: var(--action);
-    color: var(--button);
-    transition:
-      transform 0.35s var(--spring),
-      opacity 0.2s var(--ease);
-  }
-  .ask .send:disabled {
-    opacity: 0;
-    transform: scale(0.6);
-    pointer-events: none;
-  }
-  /* While typing the glass clears to paper. No ring is drawn. */
-  .ask:focus-within {
-    --glass: color-mix(in srgb, var(--paper) 94%, transparent);
-  }
-  /* With the keyboard up the tabs are behind it, so the field drops to sit on the keys. */
-  .dock.typing .ask {
-    transform: translateY(calc(var(--row) + var(--gap) + var(--foot) - 8px - var(--keyboard, 0px)));
-  }
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .tab-link {
-    display: grid;
-    place-items: center;
-    min-height: var(--row);
-    color: var(--muted);
-    transition: transform 0.4s var(--snap);
-    position: relative;
-  }
-  .tab-link:active {
-    transform: scale(0.94);
-  }
-  .tab-link > * {
-    position: relative;
-  }
-  /* The open tab is told by its icon alone: solid, and in the accent colour. */
-  .tab-link[aria-current] {
-    color: var(--sub);
-  }
-  /* Its icon lands with a small spring when the page arrives. */
-  .tab-link[aria-current] > svg {
-    animation: tab-arrive 0.5s var(--spring) backwards;
-  }
-  @keyframes tab-arrive {
-    from {
-      transform: scale(0.76);
-    }
-  }
-  /* The glow keeps to a pill inside the row. */
-  .tab-link:focus-visible {
-    box-shadow: none;
-  }
-  .tab-link:focus-visible::before {
-    content: "";
-    position: absolute;
-    inset: 4px max(4px, calc(50% - 36px));
-    border-radius: 20px;
-    box-shadow: var(--focus);
   }
 
   /* Dishes on a turning counter. Depth follows the finger, on the compositor. */
@@ -197,6 +61,19 @@
     scrollbar-width: none;
     perspective: 900px;
     overscroll-behavior-x: contain;
+    /* The counter turns the way the hand moves it, in every language, like the dish and the
+       photos. Only what is written on a card follows the reading direction. */
+    direction: ltr;
+  }
+  /* As wide as the screen, its own glow would be two straight lines. The cards glow instead. */
+  .deck:focus-visible {
+    box-shadow: none;
+  }
+  .deck:focus-visible .face.photo-card {
+    box-shadow: var(--focus);
+  }
+  [dir="rtl"] .deck .face {
+    direction: rtl;
   }
   .deck li {
     flex: 0 0 var(--card);
@@ -335,7 +212,7 @@
     display: flex;
     flex-wrap: nowrap;
     position: sticky;
-    top: 8px;
+    top: calc(8px + var(--top));
     z-index: 2;
   }
   .explore .search input {
@@ -360,12 +237,6 @@
   .filter-button {
     position: relative;
   }
-  .page-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
   /* Out of the flow even when empty, or it would push the icon off centre. */
   .badge {
     position: absolute;
@@ -377,7 +248,9 @@
     border-radius: 10px;
     background: var(--action);
     color: var(--button);
-    font: 700 0.75rem / 20px var(--sans, inherit);
+    font-weight: 700;
+    font-size: max(11px, 0.75rem);
+    line-height: 20px;
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
@@ -604,9 +477,18 @@
     padding: 4px var(--edge);
     overflow: auto hidden;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #0000, #000 var(--edge), #000 calc(100% - 32px), #0000);
-    mask-image: linear-gradient(90deg, #0000, #000 var(--edge), #000 calc(100% - 32px), #0000);
+    -webkit-mask-image: linear-gradient(
+      var(--far, 90deg),
+      #0000,
+      #000 var(--edge),
+      #000 calc(100% - 32px),
+      #0000
+    );
+    mask-image: linear-gradient(var(--far, 90deg), #0000, #000 var(--edge), #000 calc(100% - 32px), #0000);
     list-style: none;
+  }
+  .categories:dir(rtl) {
+    --far: 270deg;
   }
   .categories li {
     flex: 0 0 var(--cell);
@@ -746,12 +628,39 @@
   }
   .photo-card strong {
     margin-top: -1.9rem;
-    font: 550 1.12rem / 1.2 var(--serif);
-    font-variation-settings: "SOFT" 100;
+    font-weight: 640;
+    font-size: 1.1rem;
+    line-height: 1.2;
   }
   .photo-card small {
     margin-top: 2px;
     color: #ffffffd9;
+  }
+  /* The halal mark: words alone in the corner of the plain fill, clear of the food. White
+     here, since the fill is dark in both themes. */
+  .halal {
+    position: absolute;
+    inset-inline-end: 11px;
+    bottom: 8px;
+    color: #fff;
+  }
+  .halal svg {
+    display: block;
+    width: auto;
+    height: 1.6rem;
+  }
+  .photo-card:has(.halal) small {
+    padding-inline-end: 38px;
+  }
+  .face .halal {
+    inset-inline-end: 18px;
+    bottom: 18px;
+  }
+  .face .halal svg {
+    height: 2rem;
+  }
+  .face:has(.halal) small {
+    padding-inline: 52px;
   }
   .face.photo-card {
     width: 100%;
@@ -782,9 +691,6 @@
     .catalog-item:hover img,
     .chef-tile:hover img {
       transform: scale(1.04);
-    }
-    .tab-link:hover {
-      color: var(--ink);
     }
   }
 
@@ -873,13 +779,6 @@
   ::view-transition-new(root) {
     animation-duration: 0.24s;
   }
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    .dock .veil {
-      background: var(--paper);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-  }
   @media (prefers-contrast: more) {
     .ask,
     .row,
@@ -900,6 +799,22 @@
     font-size: inherit;
     font-weight: 750;
     color: var(--brand);
+  }
+  .halal-about p:first-child {
+    font-weight: 600;
+  }
+  .halal-about dl {
+    display: grid;
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .halal-about dt {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .halal-about dd {
+    margin: 0;
+    font-weight: 650;
   }
   .meat-options {
     display: grid;

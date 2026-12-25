@@ -14,6 +14,7 @@
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { TONGUES, WRITTEN } from '../apps/mobile/shell/tongues.ts'
 
 /** `counts` marks the second text of a `tn(` call, which languages may need more forms of. */
 export type Found = { english: string; file: string; line: number; counts?: true }
@@ -256,6 +257,11 @@ async function main() {
     for (const name of (await readdir(from)).filter((file) => file.endsWith('.tsv')).sort()) {
       if (name === 'english.tsv') continue
       const tag = name.slice(0, -4)
+      // Other lists may lie beside the sheets. Only a language the app can offer is taken.
+      if (WRITTEN.includes(tag) || !TONGUES.some((one) => one.tag === tag)) {
+        console.log(`${name}: skipped, not a language to translate`)
+        continue
+      }
       const { words, wrong } = sheet(await readFile(`${from}/${name}`, 'utf8'), given)
       // A sheet may hold only the texts that are new: what the catalogue has already is kept.
       const before: Record<string, string> = JSON.parse(

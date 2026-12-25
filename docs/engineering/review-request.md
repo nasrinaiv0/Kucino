@@ -56,7 +56,7 @@ The owner asked for beef, chicken and lamb in place of pork, to respect culture 
 - [ ] The pork recipe is unchanged. Compare its pins with the base branch.
 - [ ] The source credit is still true: the text says Kucino replaced the pork.
 - [ ] `apps/api/catalog.ts` and `apps/api/media.ts` (Codex's files): the three ids are registered next to sinigang and nothing else changed.
-- [ ] The sheet says "Kucino does not check for halal or kosher. Look for it on the label." Decide whether that wording is enough. Fish sauce, tamarind paste and MSG are not checked either.
+- [ ] The sheet says "If you eat halal or kosher, buy meat with that mark on its label. Kucino cannot check it." Decide whether that wording is enough. Fish sauce, tamarind paste and MSG are not checked either.
 - [ ] The chosen meat is kept on the device (`apps/mobile/meats/choice.ts`). It can hint at religion. Since the planner it is sent with each plan request so the right version is priced (`apps/mobile/plan/wish.ts`); the server must not store or log it. Decide whether that is acceptable or whether the planner should price pork dishes another way.
 - [ ] The seven new tutorials in `content/videos.json` show the named meat and no pork. The author checked titles, channels and that embedding is allowed, and did not watch them.
 
@@ -113,7 +113,8 @@ The owner chose `@moerat/liquid-glass` 0.1.0 as the glass kit for the web and An
 - [ ] `apps/api/http.ts`: `style-src` now also allows one stylesheet by its SHA-256 hash, the one the kit writes into the page. `'unsafe-inline'` was not added. `tests/e2e/glass.spec.ts` fails if the browser reports any policy violation, so a changed kit cannot pass unseen.
 - [ ] The package: one maintainer, first published 19 December 2026, no dependencies of its own. Claude read the built code for network calls, `eval` and storage use and found none; it checked the download against the registry's hash. That is a reading, not an audit. The version is pinned exactly.
 - [ ] `apps/mobile/shell/liquid.ts` is the only file that imports the kit. If the answer is no, removing the one call in `shell/material.ts` returns every surface to the glass the page draws itself, and both policy lines can go back.
-- [ ] `@phosphor-icons/core` (icons, development only) was added in the same week and also needs confirming.
+- [ ] `tools/build.ts` changes the kit as it is bundled: six numbers in its scene file are set to zero so it draws no line around a surface (owner direction: no rims or borders). The build stops if a new version words them differently.
+- [ ] `@iconify-json/mingcute` 1.2.10 (icons, development only, Apache 2.0) replaced `@phosphor-icons/core`, and `@fontsource-variable/google-sans-flex` 6.0.0 (OFL 1.1) replaced Fraunces. Both need confirming.
 
 Known limits: the kit's drawing catches up one frame after the window is resized; text on its glass was measured at 4.5:1 or more over black and over white, in Chromium only; nothing was measured on an Android phone, where speed is the open question.
 
@@ -121,8 +122,8 @@ Known limits: the kit's drawing catches up one frame after the window is resized
 
 The owner asked for spoken instructions that obey "pause" and "continue". Claude built the page side. The app side (speech and listening on the device) is in `apps/native` and is listed with the native work.
 
-- [ ] `apps/mobile/voice/driver.ts`: the page sends orders to the app (`speak`, `pause`, `resume`, `stop`, `listen`, `deafen`) and reads its reports from a `kucino-voice` event. Every report is checked field by field before use. Text heard is capped at 80 characters, compared with short word lists and dropped. It is not stored, logged or sent to the server. Please confirm nothing else on the page can read it.
-- [ ] Listening starts only when a person presses "Voice commands", is never remembered for the next visit, and is switched off when the guide closes. The web page still may not use the microphone (`Permissions-Policy: microphone=()` is unchanged), so a browser reads aloud but never listens.
+- [ ] `apps/mobile/voice/driver.ts`: the page sends orders to the app (`speak`, `pause`, `resume`, `stop`, `listen`, `deafen`) and reads its reports from a `kucino-voice` event. Every report is checked field by field before use. Text heard is capped at 80 characters, compared with short word lists and dropped; the last question stays on the screen beside its answer until the next one or the next step. It is not stored, logged or sent to the server. Please confirm nothing else on the page can read it.
+- [ ] Listening starts only when a person presses "Talk to Kucino", is never remembered for the next visit, and is switched off when the guide closes. The web page still may not use the microphone (`Permissions-Policy: microphone=()` is unchanged), so a browser reads aloud but never listens.
 - [ ] The app must do speech-to-text on the device only. If a phone can only do it by sending audio away, the app should report `unavailable` and the page then says so. This is the app's promise to keep, so please check the native code against it.
 - [ ] `apps/mobile/voice/controls.ts`: a spoken "next" follows the button's rules. It cannot pass a safety step that is not ticked, and it cannot finish a recipe. A spoken "pause" pauses the reading only, never a cooking timer. Tests: `tests/e2e/voice.spec.ts`, `tests/unit/voice.test.ts`.
 - [ ] `apps/mobile/voice/heard.ts`: while the app is reading, only "pause" is obeyed, and command words that are in the sentence being read are ignored, so the app's own voice cannot command it. The Filipino and Italian command words were written by a non-native speaker.
@@ -166,6 +167,27 @@ Claude wrote these at the owner's direct request. Native build configuration, pe
 - [ ] Recipes, chef pages and planner prices are in English, Filipino and Italian only. In any other language the app's words change and the recipe text stays English.
 - [ ] Right to left: back and onward arrows turn round and corner positions follow the reading direction. Swiping between dishes and the photo carousel is not mirrored.
 - [ ] Names filled into a sentence (a dish, a filter word) are not inflected, which reads oddly in languages with cases.
+
+## 14. The halal mark (content, law, religion)
+
+The owner asked for a halal mark on every halal dish. The mark says **"Halal-friendly"**, never "certified", and it is Kucino's own drawing. The rule and the list are Claude's and need a knowledgeable person's yes before release.
+
+- [ ] `content/halal.json` gives each ingredient one word: `fine`, `certified` (meat and stock: buy it certified), `label` (soy sauce, fish sauce, vinegar, MSG, tamarind paste, ube jam, ube ice cream and leche flan: check for alcohol or gelatin), `differs` (shrimp and shrimp paste: not every school allows them) or `never` (pork). **A Muslim scholar or a halal authority should read this list.** So far nobody has.
+- [ ] `packages/domain/halal.ts`: a dish gets the mark only when every ingredient is listed and none is `never`. A new ingredient that nobody has listed stops the build. The published result is 11 of 12 editions: all but the pork sinigang.
+- [ ] The owner supplied the mark and chose its place: the words alone, white on dark and green on light, in the lower right corner of a dish's card and the lower left of the dish on its page, with "Halal-friendly" among the facts. **On a card it says "HALAL" with nothing beside it, so it can be read as a certificate.** Legal and a halal authority should decide whether that is acceptable in each market. The picture's author and licence are not known.
+- [ ] Pressing the mark on the recipe says what the recipe lists, what to buy certified, which labels to check, and that this is not a certificate.
+- [ ] Photos and videos are by other cooks. The titles of the photos of marked dishes name no pork, and the pork sinigang's photos are never shown with a marked version. What is in the pancit photos cannot be told from their titles.
+- [ ] Law: the Philippine Halal Logo belongs to the Halal Board (Republic Act 10817), and other countries have rules of their own on using the word. Legal should confirm "Halal-friendly" is allowed in each market and store listing.
+- [ ] Kosher has no mark. It also depends on mixing meat and milk, on fish and on supervision, which an ingredient list cannot show.
+
+## 15. Talking with Kucino while cooking (safety, privacy, AI)
+
+- [ ] `apps/mobile/voice/{ask,answer,talk,scene}.ts`: spoken questions are matched against short word lists on the page and answered from the recipe, the current step and the timers. There is no language model, no network request and no stored speech. The answer to "is it cooked" or "what temperature" is always the recipe's own safety text after "I cannot see your food". It never says that food is done, safe or free of an allergen.
+- [ ] A spoken order can start a timer, only for a length that was clearly said or that the recipe gives. It cannot stop one. "Timer started" is said after the server has it.
+- [ ] Amounts are the server's own measurements, read out. Where a name fits two ingredients, both are read.
+- [ ] iOS: the recognition hint in `Voice.swift` changed from `.confirmation` to `.dictation`, since whole questions are now expected. Untested without a device.
+- [ ] The Filipino and Italian questions and answers were written by a non-native speaker.
+- [ ] **PersonaPlex was asked for by the owner and is not connected.** See [the note on it](personaplex.md) for why, what it would cost to try, and what has to be true first.
 
 ## 6. Not verified by the author
 

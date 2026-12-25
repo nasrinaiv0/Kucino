@@ -1,4 +1,5 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { halalBadge } from '../halal/mark.ts'
 import { dishPhoto } from '../home/deck.ts'
 import { BookOpen } from '../icons.ts'
 import { photoCard } from '../shell/card.ts'
@@ -16,7 +17,14 @@ export function tile({ card, note, portions }: Entry, open: (card: RecipeCard, p
       ? picture(card.preview.url, '', 'model')
       : icon(BookOpen, 28)
   const node = button('catalog-item', null, () => open(card, portions))
-  return photoCard(node, { subject: card.id, image, tone: photo?.tone, title: local(card.title), note })
+  return photoCard(node, {
+    subject: card.id,
+    image,
+    tone: photo?.tone,
+    title: local(card.title),
+    note,
+    mark: halalBadge(card.id),
+  })
 }
 function emptyShelf(shelf: Shelf) {
   switch (shelf) {

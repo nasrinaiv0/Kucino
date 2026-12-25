@@ -6,16 +6,17 @@
  * contrast preferences restore outlines.
  */
 @layer typography {
+  /* One round family for everything. Nunito, as round, has the letters it lacks. */
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url(@google-sans-flex@) format("woff2");
+    font-weight: 1 1000;
+    font-display: swap;
+  }
   @font-face {
     font-family: Nunito;
     src: url(@nunito@) format("woff2");
     font-weight: 200 1000;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: Fraunces;
-    src: url(@fraunces@) format("woff2");
-    font-weight: 100 900;
     font-display: swap;
   }
   :root {
@@ -40,6 +41,8 @@
     /* For what fills a box that clips: the glow turns inward. */
     --focus-in: inset 0 0 26px 2px color-mix(in srgb, var(--ink) 30%, transparent);
     --brand: var(--roast);
+    /* Green on light, white on dark. */
+    --halal: #14653a;
     --warm: #fbecd4;
     /* The accent for small text on glass, which may have anything behind it. */
     --deep: #8a3c22;
@@ -47,7 +50,7 @@
     --round: 999px;
     --large: 24px;
     --medium: 18px;
-    --serif: Fraunces, Georgia, serif;
+    --type: "Google Sans Flex", Nunito, ui-rounded, -apple-system, blinkmacsystemfont, system-ui, sans-serif;
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
     --spring: var(--ease);
     --snap: var(--ease);
@@ -112,6 +115,7 @@
     --card: var(--roast);
     --lift: #4e3427;
     --ink: var(--butter);
+    --halal: #fff;
     --muted: #d9c5b4;
     --sub: var(--gold);
     --chosen: #5a3b28;
@@ -199,14 +203,35 @@
     --chosen: #4c4039;
     --warm: #3e342e;
   }
+  /* Every size in the app is given in rem, so this line fits all of its words to the screen:
+     16px on an ordinary phone, a tenth less on a small or a short one, a little more on a
+     tablet. The percentages are the reader's own text size, which goes on counting. */
+  html {
+    font-size: clamp(90%, min(50% + 2.06vw, 50% + 1.05svh), 112%);
+  }
+  /* On Apple's devices the reader's text size only reaches a page through these two names, so
+     there it is one step and not a slope. */
   @supports (font: -apple-system-body) {
     html {
       /* biome-ignore lint/a11y/useGenericFontNames: The Apple Dynamic Type shorthand supplies a scalable root size and requires this exact value. */
       font: -apple-system-body;
     }
+    @media (max-width: 374px) or (max-height: 700px) {
+      html {
+        /* biome-ignore lint/a11y/useGenericFontNames: As above, one text style smaller. */
+        font: -apple-system-subheadline;
+      }
+    }
   }
   * {
     box-sizing: border-box;
+  }
+  /* Every stroke ends round. Said of everything, because a `font` rule sets it back. */
+  *,
+  ::before,
+  ::after,
+  ::placeholder {
+    font-variation-settings: "ROND" 100;
   }
   html,
   body,
@@ -216,12 +241,9 @@
   }
   body {
     background: var(--paper);
-    font:
-      500 1rem / 1.6 Nunito,
-      -apple-system,
-      BlinkMacSystemFont,
-      system-ui,
-      sans-serif;
+    font: 450 1rem / 1.6 var(--type);
+    /* Figures of one width, so an amount that changes does not move what is beside it. */
+    font-variant-numeric: tabular-nums;
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -247,6 +269,11 @@
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     color: inherit;
+  }
+  /* Anything smaller makes iOS zoom the page when the field is touched. */
+  input,
+  select {
+    font-size: max(16px, 1rem);
   }
   button {
     min-height: 44px;
@@ -316,12 +343,10 @@
   h2,
   .step-title,
   .launch strong {
-    font-family: var(--serif);
-    font-variation-settings: "SOFT" 100;
-    font-weight: 500;
+    font-weight: 640;
     color: var(--brand);
     line-height: 1.12;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.028em;
   }
   h1 {
     font-size: clamp(1.9rem, 4.4vw, 3rem);
@@ -388,6 +413,8 @@
   #app {
     height: 100dvh;
     padding: var(--top) var(--right) 0 var(--left);
+    /* Shadows reach past the edge. Read from right to left, that would let the page slide. */
+    overflow: clip;
   }
   .recipe {
     height: 100%;
@@ -605,13 +632,32 @@
     gap: 5px;
     color: var(--ink);
     background: none;
-    font-size: 0.75rem;
+    font-size: max(11px, 0.75rem);
     white-space: nowrap;
     filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 7px var(--paper));
   }
   .explode svg {
     width: 16px;
     height: 16px;
+  }
+  /* The halal mark sits level with "Ingredients", in the other corner. */
+  .halal-mark {
+    position: absolute;
+    inset-inline-start: calc(var(--gutter) - 4px);
+    bottom: var(--edge);
+    padding: 0 4px;
+    min-width: 44px;
+    height: 44px;
+    color: var(--halal);
+    background: none;
+    transition: transform 0.3s var(--spring);
+  }
+  .halal-mark svg {
+    width: auto;
+    height: 2.1rem;
+  }
+  .halal-mark:active {
+    transform: scale(0.94);
   }
   @container (max-width: 359px) {
     .explode {
@@ -1143,7 +1189,7 @@
   }
   .hint {
     font-weight: 500;
-    font-size: 0.74rem;
+    font-size: max(11px, 0.74rem);
     line-height: 1.3;
     text-wrap: balance;
   }
@@ -1377,7 +1423,7 @@
     margin-bottom: 10px;
   }
 
-  /* One primary action, floating over a soft fade of the page itself. */
+  /* One primary action, floating over the page, which runs on under it. */
   .dock {
     position: absolute;
     left: 0;
@@ -1391,15 +1437,6 @@
     padding: 20px 16px calc(12px + var(--bottom));
     pointer-events: none;
     isolation: isolate;
-  }
-  .dock::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--paper);
-    -webkit-mask-image: linear-gradient(#0000, #000 62%);
-    mask-image: linear-gradient(#0000, #000 62%);
   }
   .dock button {
     pointer-events: auto;
@@ -1494,7 +1531,7 @@
       width: calc(100% - 1.5rem);
     }
     .metadata {
-      font-size: 0.76rem;
+      font-size: max(11px, 0.76rem);
     }
     .tab {
       font-size: 0.82rem;
@@ -1605,6 +1642,14 @@
   .choice svg {
     flex: none;
     color: var(--muted);
+  }
+  /* Recipes and names may be in English inside a page that reads right to left. Each piece
+     keeps its own direction, so a full stop ends its sentence, and still lines up with the rest. */
+  [dir="rtl"] body {
+    text-align: right;
+  }
+  [dir="rtl"] :is(p, li, .hint) {
+    unicode-bidi: plaintext;
   }
   /* Arrows that mean back, onward or "more this way" point the other way where reading
      runs right to left. The arrows beside the dish and the photos stay: those follow the
@@ -1769,11 +1814,9 @@
   }
   .gallery h2 {
     color: var(--butter);
-    font:
-      700 1rem / 1 Nunito,
-      system-ui,
-      sans-serif;
-    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
   }
   .gallery .circle {
     background: #fbf7f21f;
@@ -1923,14 +1966,34 @@
     background: var(--chosen);
     font-weight: 800;
   }
+  /* What Kucino hears and answers floats above the buttons, so it is in sight from the stove
+     wherever the step has been scrolled to. */
   .voice-note {
-    flex-basis: 100%;
+    position: sticky;
+    bottom: calc(46px + var(--bottom));
+    z-index: 1;
+    padding: 12px 18px 13px;
+    border-radius: 24px;
+    background: var(--spoken);
+    box-shadow: var(--float);
     font-size: 0.88rem;
     line-height: 1.45;
     color: var(--muted);
   }
   .voice-note:empty {
     display: none;
+  }
+  .voice-note > span {
+    display: block;
+    animation: rise 0.4s var(--ease) both;
+  }
+  .voice-said {
+    margin-top: 2px;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    font-weight: 560;
+    color: var(--ink);
+    text-wrap: pretty;
   }
   .gather {
     display: grid;
@@ -1964,7 +2027,7 @@
     font-size: 0.8rem;
   }
   .gather small {
-    font-size: 0.72rem;
+    font-size: max(11px, 0.72rem);
   }
   .confirm {
     width: 100%;

@@ -25,6 +25,7 @@ import { meatPicker } from './meats/swap.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
+import { chrome } from './shell/chrome.ts'
 import { followCloud, forgetCloud } from './shell/cloud.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
@@ -168,6 +169,7 @@ function show(page: Page, subject: string | null) {
     screen?.dispose?.()
     screen = page
     app.replaceChildren(page.root, spoken)
+    chrome(page.root)
     page.attached?.()
     document.title = page.title
     page.root.querySelector('.page-scroll')?.scrollTo(0, places.get(shownAt) ?? 0)

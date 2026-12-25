@@ -151,14 +151,15 @@ export async function assets(): Promise<Record<string, Asset>> {
     format: 'esm',
     target: ['chrome120', 'safari17', 'firefox120'],
   })
-  const font = (name: string, axes: string) =>
-    readFile(`node_modules/@fontsource-variable/${name}/files/${name}-latin-${axes}-normal.woff2`)
+  const font = 'google-sans-flex'
   return {
     '/': { type: 'text/html; charset=utf-8', data: await readFile('apps/console/ui/index.html') },
     '/console.css': { type: 'text/css', data: await readFile('apps/console/ui/style.css') },
     '/console.js': { type: 'text/javascript', data: Buffer.from(script.outputFiles[0]?.contents ?? []) },
-    '/nunito.woff2': { type: 'font/woff2', data: await font('nunito', 'wght') },
-    '/fraunces.woff2': { type: 'font/woff2', data: await font('fraunces', 'soft') },
+    '/font.woff2': {
+      type: 'font/woff2',
+      data: await readFile(`node_modules/@fontsource-variable/${font}/files/${font}-latin-rond-normal.woff2`),
+    },
   }
 }
 

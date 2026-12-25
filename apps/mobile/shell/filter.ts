@@ -1,4 +1,4 @@
-import { Faders, X } from '../icons.ts'
+import { Spoons, X } from '../icons.ts'
 import { button, el, icon, language, fill as put, sheet, t } from '../ui.ts'
 import { type Group, row } from './filter-row.ts'
 
@@ -61,7 +61,7 @@ export function filterButton({ groups, changed, settled, results, counted }: Opt
     const done = button('primary', null, panel.close, found)
     panel.body.append(rows, el('div', 'filter-done', clear, done))
   }
-  const root = button('circle filter-button', name, open, icon(Faders, 19), badge)
+  const root = button('circle filter-button', name, open, icon(Spoons, 22), badge)
   root.hidden = !groups.length
   // What is narrowing the page, as plain words on one line. Each one leaves when it is pressed.
   const words = el('ul', 'chosen')

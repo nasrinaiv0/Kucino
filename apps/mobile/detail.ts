@@ -4,23 +4,26 @@ import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import type { Kitchen } from './data.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
+import { halalMark } from './halal/about.ts'
+import { buying, halalName } from './halal/mark.ts'
 import {
   Bookmark,
   BookOpen,
   CookingPot,
   Ellipsis,
   ForkKnife,
-  Grid,
   Minus,
   Play,
   Plus,
   ShieldCheck,
+  Tiles,
   Timer,
   WarningCircle,
 } from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
+import { glass } from './shell/material.ts'
 import {
   action,
   alertText,
@@ -258,6 +261,7 @@ export class Detail {
       previous: dish(around.previous),
       next: dish(around.next),
       position: around,
+      mark: halalMark(card),
       select: (i, from) => this.#select(i, from),
       fallback: (msg) => {
         this.#tip.textContent = fill(
@@ -333,7 +337,7 @@ export class Detail {
     const dock = el(
       'nav',
       'dock',
-      button('circle shelf', library, actions.browse, icon(Grid, 21)),
+      glass(button('circle shelf', library, actions.browse, icon(Tiles, 22))),
       this.#guide,
     )
     dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
@@ -367,6 +371,8 @@ export class Detail {
           '',
           fill(t('Cook {time}', 'Luto {time}', 'Cottura {time}'), { time: minutes(recipe.cookMinutes) }),
         ),
+      // The mark beside the dish says one word. Here it is said in full.
+      buying(this.#card.id) && el('span', '', halalName()),
       this.#swap,
     )
     return el(

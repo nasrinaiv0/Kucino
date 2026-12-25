@@ -1,3 +1,4 @@
+import { halalName } from '../halal/mark.ts'
 import { fill, inSentence, t, tn, writing } from '../ui.ts'
 import type { Facet } from './facets.ts'
 
@@ -11,6 +12,8 @@ export function facetName(facet: Facet) {
       return t('Meal', 'Kainan', 'Pasto')
     case 'main':
       return t('Main ingredient', 'Pangunahing sangkap', 'Ingrediente principale')
+    case 'diet':
+      return t('Diet', 'Pagkain ayon sa paniniwala', 'Dieta')
     case 'time':
       return t('Time', 'Oras', 'Tempo')
     case 'level':
@@ -41,6 +44,7 @@ export function valueName(value: string): string {
     seafood: t('Seafood', 'Pagkaing-dagat', 'Pesce'),
     pasta: t('Pasta', 'Pasta', 'Pasta'),
     fruit: t('Fruit', 'Prutas', 'Frutta'),
+    halal: halalName(),
     15: t('15 minutes or less', '15 minuto o mas maikli', '15 minuti o meno'),
     30: t('30 minutes or less', '30 minuto o mas maikli', '30 minuti o meno'),
     60: t('1 hour or less', '1 oras o mas maikli', '1 ora o meno'),

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
-import { build } from 'esbuild'
+import { build, type Plugin } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
@@ -41,8 +41,32 @@ const videos = await videoLibrary('content/videos.json')
 const catalogues = (await readdir('apps/mobile/locales'))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.slice(0, -5))
+/**
+ * The glass kit draws a dark line outside every surface and a bright one inside it, and has no
+ * setting for either. Kucino has no lines around things, so their strength is set to nothing on
+ * the way into the bundle. If a new version of the kit words this differently the build stops,
+ * rather than bring the lines back.
+ */
+const LINES = /\b(hairline|shine): (?:i \? \.\d+ : )?\.\d+/g
+const LINES_IN_KIT = 6
+const noLine: Plugin = {
+  name: 'glass-without-a-line',
+  setup(made) {
+    let found = 0
+    made.onLoad({ filter: /liquid-glass.dist.chunks.scene-[\w-]+\.js$/ }, async ({ path }) => {
+      const kit = await readFile(path, 'utf8')
+      found = kit.match(LINES)?.length ?? 0
+      return { contents: kit.replace(LINES, '$1: 0'), loader: 'js' }
+    })
+    made.onEnd(() => {
+      if (found !== LINES_IN_KIT)
+        throw new Error(`The glass kit changed: ${found} lines, not ${LINES_IN_KIT}`)
+    })
+  },
+}
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
+  plugins: [noLine],
   bundle: true,
   outdir: dest,
   format: 'esm',
@@ -73,13 +97,26 @@ for (const item of js.outputFiles) {
 }
 if (!main) throw new Error('Missing entry module')
 await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
-const fonts = { fraunces: 'soft', nunito: 'wght' }
-const sheets = ['style', 'styles/pages', 'styles/chefs', 'styles/plan', 'styles/steam', 'styles/material']
+/** Each font's axes, and which of its files to take. The first is asked first, so the second
+ * only ever supplies what the first has no letters for: Cyrillic, and signs such as the peso. */
+const fonts = {
+  'google-sans-flex': { axes: 'rond', scripts: ['latin', 'latin-ext', 'vietnamese'] },
+  nunito: { axes: 'wght', scripts: ['latin-ext', 'cyrillic', 'cyrillic-ext'] },
+}
+const sheets = [
+  'style',
+  'styles/pages',
+  'styles/bars',
+  'styles/chefs',
+  'styles/plan',
+  'styles/steam',
+  'styles/material',
+]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the letters of other alphabets, and
 // further down the words of each language.
 const onUse: string[] = []
-for (const [font, axes] of Object.entries(fonts)) {
+for (const [font, { axes, scripts }] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
   // The package says which letters each of its files holds. Latin is in the offline shell;
@@ -92,6 +129,7 @@ for (const [font, axes] of Object.entries(fonts)) {
   if (!written) throw new Error(`Missing @font-face for ${font}`)
   let rules = ''
   for (const [, file = '', letters = ''] of faces) {
+    if (!scripts.some((script) => file === `${font}-${script}-${axes}-normal.woff2`)) continue
     const data = await readFile(`${packageDir}files/${file}`)
     const url = await emit(file.replace('.woff2', `-${stamp(data)}.woff2`), data)
     ;(file.includes('-latin-') && !file.includes('-ext-') ? cache : onUse).push(url)

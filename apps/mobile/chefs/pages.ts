@@ -1,4 +1,5 @@
 import { ArrowLeft } from '../icons.ts'
+import { head } from '../shell/chrome.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
@@ -34,7 +35,7 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
       el(
         'header',
         'page-head',
-        el('div', 'page-title', el('h1', '', title), filter?.root),
+        el('h1', '', title),
         el(
           'p',
           'lede',
@@ -66,6 +67,7 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
           recipeNotice(),
         ),
     ),
+    head(title, filter && glass(filter.root)),
     bar('chefs'),
   )
   return { root, title: `${title} · Kucino` }

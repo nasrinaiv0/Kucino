@@ -20,11 +20,16 @@
   .material {
     --muted: #5c473c;
     --sub: var(--deep);
+    /* Nothing until a glass button has the keyboard's focus, whoever draws the glass. */
+    --glow: 0 0 #0000;
     isolation: isolate;
     background: var(--glass);
     -webkit-backdrop-filter: var(--frost);
     backdrop-filter: var(--frost);
-    box-shadow: var(--gleam), var(--float);
+    box-shadow: var(--glow), var(--gleam), var(--float);
+  }
+  .material:focus-visible {
+    --glow: var(--focus);
   }
   :root[data-appearance="dark"] .material {
     --muted: #e0cfc0;
@@ -54,14 +59,14 @@
     background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: none;
+    box-shadow: var(--glow);
   }
   /* The kit's glass has drawn itself under this surface (shell/liquid.ts). */
   .material[data-lg-entered]:not([data-lg-fallback], [data-glass-resizing]) {
     background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    box-shadow: none;
+    box-shadow: var(--glow);
   }
   /* The kit's glass is still the old size while a surface grows or shrinks: the page's own
      glass, above, stands in until the kit has caught up. */
@@ -82,6 +87,13 @@
     --card: color-mix(in srgb, #ffffff 8%, transparent);
     --lift: color-mix(in srgb, #ffffff 17%, transparent);
   }
+  /* Nearly solid: words read from across a kitchen do not sit on glass. */
+  .sheet {
+    --spoken: color-mix(in srgb, #ffffff 94%, var(--gold));
+  }
+  :root[data-appearance="dark"] .sheet {
+    --spoken: #4a3226;
+  }
   /* What scrolls under the buttons of a sheet melts away instead of meeting a panel. */
   .sheet .step-actions::before {
     background: color-mix(in srgb, var(--paper) 18%, transparent);
@@ -101,7 +113,7 @@
       background: var(--glass);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
-      box-shadow: var(--float);
+      box-shadow: var(--glow), var(--float);
     }
     .sheet .sheet-panel {
       --glass: var(--paper);

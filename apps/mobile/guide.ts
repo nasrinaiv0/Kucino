@@ -1,4 +1,4 @@
-import type { Finish, Progress, Scaled, Session, Timer } from '../../packages/contracts/cooking.ts'
+import type { Finish, Progress, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, portionLabel, warnings } from './detail.ts'
 import { ArrowLeft, ArrowRight, Check, Clock, Pause, Play, Timer as TimerIcon, Undo, X } from './icons.ts'
@@ -18,13 +18,8 @@ import {
   t,
 } from './ui.ts'
 import { cookVoice } from './voice/controls.ts'
+import { remain, sceneOf } from './voice/scene.ts'
 
-function remain(timer: Timer, now: number) {
-  return Math.max(
-    0,
-    timer.deadline !== null ? Math.min(timer.remainingMs, timer.deadline - now) : timer.remainingMs,
-  )
-}
 function duration(ms: number) {
   const s = Math.ceil(ms / 1000)
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
@@ -303,6 +298,19 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     safety.classList.add('confirm')
     const next = recipe.steps[i + 1],
       prev = recipe.steps[i - 1]
+    const makeTimer = (seconds: number, after = step) =>
+      send(
+        {
+          kind: 'timer_start',
+          timerId: crypto.randomUUID(),
+          stepId: current.id,
+          label: local(current.title).slice(0, 80),
+          durationMs: seconds * 1000,
+          elapsedMs: 0,
+        },
+        after,
+      )
+    const at = session
     const previous = action(
       left,
       ArrowLeft,
@@ -341,19 +349,16 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
           back() {
             if (prev) send({ kind: 'step', stepId: prev.id })
           },
+          scene: () => sceneOf(kitchen, session ?? at, snapshot),
+          timer: (seconds, started) =>
+            makeTimer(seconds, () => {
+              step()
+              started()
+            }),
         }),
       )
       onStep = true
     }
-    const makeTimer = (seconds: number) =>
-      send({
-        kind: 'timer_start',
-        timerId: crypto.randomUUID(),
-        stepId: current.id,
-        label: local(current.title).slice(0, 80),
-        durationMs: seconds * 1000,
-        elapsedMs: 0,
-      })
     if (current.seconds) {
       const seconds = current.seconds
       tools.append(
@@ -403,6 +408,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       edit,
       timers,
       pause,
+      ...(spoken ? [spoken.note] : []),
       el('div', 'step-actions', previous, advance),
     )
     updateTimers()

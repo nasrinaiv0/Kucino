@@ -15,7 +15,7 @@ test('a pork dish can be cooked with another meat, keeping the amount and the wa
   await swap.click()
   const sheet = page.getByRole('dialog', { name: 'Change meat' })
   await expect(sheet.getByRole('button', { name: 'Pork' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(sheet.getByText('does not check for halal or kosher')).toBeVisible()
+  await expect(sheet.getByText('buy meat with that mark on its label')).toBeVisible()
   const results = await new AxeBuilder({ page }).include('dialog').analyze()
   expect(results.violations).toEqual([])
   await sheet.getByRole('button', { name: 'Chicken' }).click()

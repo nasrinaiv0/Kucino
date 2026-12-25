@@ -1,12 +1,7 @@
 @font-face {
-  font-family: Nunito;
-  src: url(/nunito.woff2) format("woff2");
-  font-weight: 200 1000;
-}
-@font-face {
-  font-family: Fraunces;
-  src: url(/fraunces.woff2) format("woff2");
-  font-weight: 100 900;
+  font-family: "Google Sans Flex";
+  src: url(/font.woff2) format("woff2");
+  font-weight: 1 1000;
 }
 :root {
   --paper: #fbf7f2;
@@ -31,13 +26,14 @@
 }
 * {
   box-sizing: border-box;
+  font-variation-settings: "ROND" 100;
 }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font:
-    15px / 1.55 Nunito,
+    15px / 1.55 "Google Sans Flex",
     ui-rounded,
     system-ui,
     sans-serif;
@@ -45,7 +41,7 @@ body {
 }
 h1,
 h2 {
-  font-family: Fraunces, ui-serif, serif;
+  font-weight: 640;
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0;

@@ -29,10 +29,18 @@ function aside(facet: Facet, silent: number) {
         'Mga pili ng Kucino ang espesyal ng chef. Walang chef na gumawa o nag-apruba.',
         'Le specialità dello chef sono scelte di Kucino. Nessuno chef le ha create o approvate.',
       ),
+    facet === 'diet' &&
+      t(
+        'The recipe lists no pork and no alcohol. This is not a halal certificate.',
+        'Walang nakalistang baboy o alak sa recipe. Hindi ito sertipiko ng halal.',
+        'La ricetta non elenca maiale né alcol. Non è un certificato halal.',
+      ),
     facet === 'time' &&
       t('Preparing and cooking together.', 'Paghahanda at pagluluto.', 'Preparazione e cottura insieme.'),
-    // Dishes that say nothing can never be found here, and people should know how many.
+    // Dishes that say nothing can never be found here, and people should know how many. For a
+    // diet that silence is the answer.
     silent > 0 &&
+      facet !== 'diet' &&
       tn(
         silent,
         [

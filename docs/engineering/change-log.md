@@ -276,3 +276,28 @@ Owner asked for native iOS behaviour, iCloud as a second store, Apple's speech f
 
 The first six translators found texts still glued together in code. "Prep 20 min", "Optional. Peeled", "Recipe version 3", "Enlarge photo 2 / 5, Adobo", "Play video: …", "Next dish: …", "Language: …", "Find: …", "Enter a number: …" and the note after a 3D problem are now one text each. The English on screen is unchanged.
 
+## 25 December, floating bars, the owner's icons and a round font (Claude)
+
+- **No more bar at the bottom.** Owner request: "remove this white bar thing, follow how the ios 27 works for bottom and header". The page used to melt into a cream blur behind the tabs and behind Start cooking. Both fades are gone. The tabs now float on one piece of glass and the page runs on under them to the edge of the screen (`apps/mobile/styles/bars.css`).
+- **Folding tabs and a moving title.** Scrolling down folds the tabs into a round button with the open tab's mark; scrolling up, a tap or keyboard focus opens them. The large title moves into a small glass pill at the top once it has scrolled away (`apps/mobile/shell/chrome.ts`). This follows Apple's current published guidelines for tab bars and toolbars. Nothing on Apple's pages was found that is specific to iOS 27.
+- **Icons.** The four tabs use the owner's own pictures, with a pot as Explore's first tile. The other 42 icons are MingCute's solid set, in place of Phosphor, so everything has the same weight and round corners.
+- **Font.** Google Sans Flex with its strokes fully rounded replaces Fraunces and Nunito. Nunito stays for Cyrillic and the peso sign. The offline copy holds one font file (68 KB) instead of two.
+- **No lines around glass.** The glass kit drew a thin dark line outside and a bright one inside each surface. The build now sets both to nothing.
+- **Right to left.** The Home counter, the categories and names on cards were off in Arabic, and the kit's shadow let a page slide sideways. All fixed.
+- **Tests:** `tests/e2e/bars.spec.ts` covers what is behind the tabs, folding by scroll, tap and keyboard, the moving title, and sliding in right-to-left.
+
+## 25 December, a halal mark (Claude)
+
+- Owner request: "Add mark or icon of halal watermark for all halal menu". Every dish whose ingredients can all be halal carries the mark the owner supplied: the words alone, white on photos and dark screens, green on light ones. It is at the lower right of a card and the lower left of the dish on its page, with "Halal-friendly" among its facts. Pressing it on the page says what to buy certified, which labels to check and that it is not a certificate. Explore can show only these dishes (`#/explore?diet=halal`).
+- The pork sinigang has no mark. It earns one when the cook changes its meat to beef, chicken or lamb.
+- The rule fails safe: an ingredient that nobody has judged stops the build. The list needs a scholar's or halal authority's reading, see [review section 14](review-request.md#14-the-halal-mark-content-law-religion).
+
+## 25 December, talking with Kucino, and text that fits the screen (Claude)
+
+- **Talk to Kucino.** Owner request: "I want that users can continue to talk to kucino for cooking instructions". The button that listened for five words now holds a conversation. A cook can ask "how much soy sauce?", "and the vinegar?", "how long?", "what do I need?", "what's next?", "is it cooked?", "which pan?" or "set a timer for ten minutes", in English, Filipino or Italian. The answer is spoken and stands in large type above the buttons. A question may cut into the reading, which then goes on where it stopped. Listening stays on from step to step until it is switched off.
+- Answers come from the recipe and the timers only, on the device, so none can be invented and no voice leaves the phone. "Is it cooked?" is always answered with the recipe's own check.
+- **PersonaPlex** is not connected. It needs a rented graphics server and speaks freely, so it could make up a cooking temperature. The facts found and the way to try it are in [personaplex.md](personaplex.md).
+- **Text that fits the screen.** Owner request: "the fonts will auto adjust its size if the screen ratio is small". All text now follows the width and height of the screen: a tenth smaller on a small or short phone, normal on an ordinary one, larger on a tablet. A reader's own text size still counts. On Apple devices this is one step instead of a slope, because Dynamic Type allows no more.
+- **Filter icon.** Owner request: "more premium not common". The usual sliders became two spoons lying opposite ways, drawn for Kucino.
+- **Fixed on the way:** glass buttons had lost their keyboard glow, the photo console still asked for a removed font, and tabs could fold away from under the keyboard's focus.
+- **Tests:** `tests/unit/voice-talk.test.ts` and a new conversation in `tests/e2e/voice.spec.ts`.

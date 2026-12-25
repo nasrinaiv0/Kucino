@@ -30,6 +30,8 @@ type Options = {
   previous: Dish | null
   next: Dish | null
   position: { index: number; total: number }
+  /** Something to press in the corner across from "Ingredients", while the dish is whole. */
+  mark: HTMLElement | null
 }
 // A dish changes after a deliberate drag or a quick flick.
 const COMMIT_SHARE = 0.22
@@ -162,6 +164,7 @@ export class Viewer {
       icon(ChevronRight, 24),
     )
     this.#controls.append(this.#explode, glass(this.#prev), glass(this.#next))
+    if (options.mark) this.#controls.append(options.mark)
     const stage = this.#neighbours
     for (const side of [-1, 1]) {
       const dish = side < 0 ? options.previous : options.next
@@ -545,6 +548,7 @@ export class Viewer {
     this.root.classList.toggle('compact', grid.h < 140)
     for (const peek of this.#peeks) peek.hidden = open
     this.#position.hidden = open || state === 'REASSEMBLING'
+    if (this.#options.mark) this.#options.mark.hidden = open
     this.#prev.hidden = !open || grid.pages < 2
     this.#next.hidden = !open || grid.pages < 2
     this.#explode.hidden = this.#unavailable

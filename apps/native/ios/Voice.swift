@@ -3,7 +3,7 @@ import Speech
 import UIKit
 import WebKit
 
-/// Reads a cooking step aloud and hears short commands such as "pause", with Apple's speech
+/// Reads a cooking step aloud and hears short commands and questions, with Apple's speech
 /// synthesis and on-device recognition. The page decides what to say and what a word means.
 ///
 /// Recognition runs on the device or not at all, so no sound leaves it. Two things keep the
@@ -283,7 +283,8 @@ final class Voice: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDelegate
         request.requiresOnDeviceRecognition = true
         request.shouldReportPartialResults = true
         request.addsPunctuation = false
-        request.taskHint = .confirmation
+        // Questions as well as single words: "how much soy sauce" and "pause".
+        request.taskHint = .dictation
         ear.request = request
         task = recognizer.recognitionTask(with: request) { @Sendable [weak self] result, error in
             let text = result?.bestTranscription.formattedString

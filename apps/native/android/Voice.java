@@ -25,7 +25,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /**
- * Reads a cooking step aloud and hears short commands such as "pause". The page decides what to
+ * Reads a cooking step aloud and hears short commands and questions. The page decides what to
  * say and what a word means.
  *
  * <p>Only Android's on-device recognizer is used, so no sound leaves the phone. That recognizer

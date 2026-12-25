@@ -48,7 +48,7 @@ test('a step is read line by line, and "pause" and "continue" keep the place whi
   await expect.poll(() => spoken(orders)).toEqual([lines[0], lines[1]])
   await expect(dialog.locator('.step-lines p').nth(1)).toHaveClass(/saying/)
 
-  const ears = dialog.getByRole('button', { name: 'Voice commands' })
+  const ears = dialog.getByRole('button', { name: 'Talk to Kucino' })
   await expect(ears).toHaveAttribute('aria-pressed', 'false')
   await ears.click()
   await expect.poll(() => orders.at(-1)).toMatchObject({ do: 'listen', language: 'en-US' })
@@ -88,14 +88,71 @@ test('a step is read line by line, and "pause" and "continue" keep the place whi
   await dialog.getByRole('button', { name: 'Close' }).click()
   await expect.poll(() => orders.slice(-2).map((order) => order.do)).toEqual(['deafen', 'stop'])
 })
+test('a cook can go on talking: questions are answered from the recipe, aloud and on the screen', async ({
+  page,
+}) => {
+  const { orders, says } = await phone(page)
+  const dialog = await cooking(page)
+  await dialog.getByRole('button', { name: 'Talk to Kucino' }).click()
+  await says({ event: 'listening', on: true })
+  const note = dialog.locator('.voice-note')
+  await expect(note).toContainText('Ask “how much chicken?”')
+
+  // Speech comes in pieces. The answer waits for the whole question, and is given once.
+  for (const text of ['how', 'how much', 'how much soy', 'how much soy sauce'])
+    await says({ event: 'heard', text })
+  await expect(note.locator('.voice-said')).toHaveText('Soy sauce: 60 ml, for the whole recipe.')
+  await expect(note.locator('.voice-heard')).toHaveText('“how much soy sauce”')
+  expect(spoken(orders)).toEqual(['Soy sauce: 60 ml, for the whole recipe.'])
+  await says({ event: 'spoken' })
+  // Another ingredient needs only its name.
+  await says({ event: 'heard', text: 'and the vinegar' })
+  await expect(note.locator('.voice-said')).toContainText(/^[^:]*vinegar: /i)
+  await says({ event: 'spoken' })
+
+  // A question cuts into the reading, which then goes on from the line it stopped in.
+  const lines = await dialog.locator('.step-lines p').allTextContents()
+  await dialog.getByRole('button', { name: 'Read aloud' }).click()
+  await expect.poll(() => spoken(orders).at(-1)).toBe(lines[0])
+  await says({ event: 'heard', text: 'is it cooked' })
+  await expect.poll(() => orders.at(-1)?.do).toBe('pause')
+  await expect(note.locator('.voice-said')).toContainText('I cannot see your food.')
+  await expect(note.locator('.voice-said')).toContainText('74°C')
+  await expect(dialog.locator('.step-lines .saying')).toHaveCount(0)
+  await says({ event: 'spoken' })
+  await expect.poll(() => spoken(orders).at(-1)).toBe(lines[0])
+  await expect(dialog.locator('.step-lines p').first()).toHaveClass(/saying/)
+  await says({ event: 'heard', text: 'pause' })
+
+  // Asking what is next does not go there. A timer is on the screen before it is spoken of.
+  await says({ event: 'heard', text: "what's next" })
+  await expect(note.locator('.voice-said')).toContainText('Next: ')
+  await expect(dialog.getByText('Step 1 of 6')).toBeVisible()
+  await says({ event: 'spoken' })
+  await says({ event: 'heard', text: 'set a timer for 10 minutes' })
+  await expect(note.locator('.voice-said')).toHaveText('Timer started for 10 minutes.')
+  await expect(dialog.locator('.timer-row .time')).toHaveText(/^(10:00|9:5\d)$/)
+  await says({ event: 'spoken' })
+  await says({ event: 'heard', text: 'how much time is left' })
+  await expect(note.locator('.voice-said')).toContainText('10 minutes left.')
+  await says({ event: 'spoken' })
+
+  // The talk goes on in the next step, without pressing anything again.
+  await page.waitForTimeout(2100)
+  await says({ event: 'heard', text: 'next step' })
+  await expect(dialog.getByText('Step 2 of 6')).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Talk to Kucino' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(note).toContainText('Listening. Ask')
+  expect(orders.filter((order) => order.do === 'listen')).toHaveLength(1)
+})
 test('a refusal is said plainly and the buttons go on working', async ({ page }) => {
   const { orders, says } = await phone(page)
   const dialog = await cooking(page)
-  await dialog.getByRole('button', { name: 'Voice commands' }).click()
+  await dialog.getByRole('button', { name: 'Talk to Kucino' }).click()
   await says({ event: 'refused', what: 'microphone' })
   await expect(dialog.locator('.voice-note')).toContainText('not allowed to listen')
   await expect(dialog.locator('.voice-note')).toHaveAttribute('role', 'status')
-  await expect(dialog.getByRole('button', { name: 'Voice commands' })).toHaveAttribute(
+  await expect(dialog.getByRole('button', { name: 'Talk to Kucino' })).toHaveAttribute(
     'aria-pressed',
     'false',
   )
@@ -111,7 +168,7 @@ test('a refusal is said plainly and the buttons go on working', async ({ page })
 })
 test('a browser never offers the microphone', async ({ page }) => {
   const dialog = await cooking(page)
-  await expect(dialog.getByRole('button', { name: 'Voice commands' })).toHaveCount(0)
+  await expect(dialog.getByRole('button', { name: 'Talk to Kucino' })).toHaveCount(0)
   const policy = (await page.request.get('/')).headers()['permissions-policy'] ?? ''
   expect(policy).toContain('microphone=()')
 })

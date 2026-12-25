@@ -6,6 +6,8 @@ import { categories } from '../explore/categories.ts'
 import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
+import { head } from '../shell/chrome.ts'
+import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
 import { action, button, el, icon, local, picture, t } from '../ui.ts'
@@ -80,12 +82,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     el(
       'div',
       'page-scroll',
-      el(
-        'header',
-        'bar',
-        el('span', 'wordmark', 'Kucino'),
-        button('circle', settings, actions.settings, icon(Ellipsis)),
-      ),
+      el('header', 'bar', el('span', 'wordmark', 'Kucino')),
       el(
         'section',
         'counter',
@@ -120,6 +117,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
           ),
         ),
     ),
+    head('Kucino', glass(button('circle', settings, actions.settings, icon(Ellipsis)))),
     actions.bar('home'),
   )
   return { root, title: 'Kucino', attached: dishes.settle, refresh, dispose: dishes.dispose }
