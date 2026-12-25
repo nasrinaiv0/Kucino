@@ -150,6 +150,15 @@
   .tab-link[aria-current] {
     color: var(--sub);
   }
+  /* Its icon lands with a small spring when the page arrives. */
+  .tab-link[aria-current] > svg {
+    animation: tab-arrive 0.5s var(--spring) backwards;
+  }
+  @keyframes tab-arrive {
+    from {
+      transform: scale(0.76);
+    }
+  }
   /* The glow keeps to a pill inside the row. */
   .tab-link:focus-visible {
     box-shadow: none;
