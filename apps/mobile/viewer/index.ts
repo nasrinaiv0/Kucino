@@ -2,7 +2,19 @@ import type { Scaled } from '../../../packages/contracts/cooking.ts'
 import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
 import { ChevronLeft, ChevronRight, Cube, ForkKnife, Stack } from '../icons.ts'
 import { glass } from '../shell/material.ts'
-import { announce, button, el, icon, local, modalOpen, pressed, reduced, steamWanted, t } from '../ui.ts'
+import {
+  announce,
+  button,
+  el,
+  fill,
+  icon,
+  local,
+  modalOpen,
+  pressed,
+  reduced,
+  steamWanted,
+  t,
+} from '../ui.ts'
 import { arrive, leave } from './cue.ts'
 import { ramp, type Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
@@ -159,13 +171,13 @@ export class Viewer {
       if (dish.image) image.append(still(dish.id, dish.image))
       stage.append(image)
       this.#track.push({ side, image })
-      const name =
+      const name = fill(
         side < 0
-          ? t('Previous dish', 'Naunang putahe', 'Piatto precedente')
-          : t('Next dish', 'Susunod na putahe', 'Piatto successivo')
-      const peek = button(`peek ${side < 0 ? 'before' : 'after'}`, `${name}: ${dish.title}`, () =>
-        this.#commit(side),
+          ? t('Previous dish: {dish}', 'Naunang putahe: {dish}', 'Piatto precedente: {dish}')
+          : t('Next dish: {dish}', 'Susunod na putahe: {dish}', 'Piatto successivo: {dish}'),
+        { dish: dish.title },
       )
+      const peek = button(`peek ${side < 0 ? 'before' : 'after'}`, name, () => this.#commit(side))
       this.#peeks.push(peek)
       this.#controls.append(peek)
     }

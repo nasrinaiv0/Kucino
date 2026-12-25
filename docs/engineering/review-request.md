@@ -145,6 +145,28 @@ The owner asked for spoken instructions that obey "pause" and "continue". Claude
 - [ ] `apps/mobile/viewer/glass.ts`: `thinly()` stops glass flashing white while turning and may cost about 3% of a frame on the heaviest dish. Measured only in a software renderer.
 - [ ] Under reduced motion a second canvas (hidden from assistive technology, no pointer events) sits after the 3D canvas for under a second while the two states cross-fade.
 
+## 12. The apps around the page: behaviour, voice, iCloud, build workflow (native build, privacy, CI)
+
+Claude wrote these at the owner's direct request. Native build configuration, permissions, CI and store compliance are Codex's, so please treat all of it as a proposal. Details are in [native recipes](native-recipes.md).
+
+- [ ] **Nothing was compiled for iOS, run on a device, signed or uploaded.** The Swift was type-checked against stand-in modules in `tests/native/apple`, which are not Apple's SDK. The Android APK and bundle compiled here and bundletool accepted the bundle.
+- [ ] `.github/workflows/native-build.yml`: started by a person only, read-only token, unsigned unless `sign` is chosen. **It has never run.** The two action commit ids were read with `git ls-remote` by the helper that wrote the file; the author could not check them again from this session. `ubuntu-24.04` and its Java 21 are from memory, and `macos-26` from a GitHub issue. Please verify all four before the first run, and decide who may start a signed run (a protected environment is suggested).
+- [ ] New permissions: Android `RECORD_AUDIO` and a `<queries>` entry for speech; iOS `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`. Speech is recognised on the device only; please confirm that on each platform, and the wording of the two iOS reasons.
+- [ ] `apps/native/ios/Cloud.swift`, `CloudOrder.swift`, `apps/mobile/shell/cloud.ts`: iCloud key-value copy of saved recipe ids, language, theme and accent. Off until a build carries the entitlement and the `KucinoCloud` key. **Nothing of the planner (budget, household, foods to avoid) and not the meat choice may go in**; the Swift side refuses any other key. Please check this against App Review guideline 5.1.3 and the privacy answers for the stores.
+- [ ] `apps/native/android/Shell.java` and `apps/mobile/shell/phone.ts`: the Android app hands the page one private message port. The page accepts it only when the message has no window and no origin. Please review the sender check on both sides.
+- [ ] `apps/native/android/sign.sh`, `apps/native/ios/archive.sh`: secrets arrive by name, are written to a private temporary folder and removed on exit. Please review before any real key is used.
+- [ ] Deprecated calls the Swift uses because nothing newer could be compiled here: `SFSpeechRecognizer` with `installTap`, and Android's `createOnDeviceSpeechRecognizer` needs Android 12.
+- [ ] Still open from the [platform checklist](platform-checklist.md): both apps open `http://127.0.0.1:4173`, the Android target is 35 (36 is expected by the stores), the outside-link list in `apps/native/assets/sources.txt`, and the Android version code is always 1.
+- [ ] The apps list three languages (`CFBundleLocalizations`, `knownRegions`, Android `res/values-*`), while the page now offers more. The store listing and the permission texts need the same languages.
+
+## 13. Languages (content, fonts, right to left)
+
+- [ ] `apps/mobile/locales/*.json` are **machine translations** that no native reader has checked. English, Filipino and Italian are written by hand and stay in the code. A language appears in the picker only when its file is complete.
+- [ ] Words for a language are fetched when it is chosen, and so are the letters for alphabets beyond Latin (`tools/build.ts`, by `unicode-range`). Both are kept for offline use after the first use, not before.
+- [ ] Recipes, chef pages and planner prices are in English, Filipino and Italian only. In any other language the app's words change and the recipe text stays English.
+- [ ] Right to left: back and onward arrows turn round and corner positions follow the reading direction. Swiping between dishes and the photo carousel is not mirrored.
+- [ ] Names filled into a sentence (a dish, a filter word) are not inflected, which reads oddly in languages with cases.
+
 ## 6. Not verified by the author
 
 - Nothing ran on an iPhone, iPad or Android device, or in Safari.

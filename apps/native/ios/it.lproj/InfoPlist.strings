@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Kucino usa il microfono solo mentre il controllo vocale è attivo, per sentire parole come “pausa” e “continua” mentre cucini. Ciò che sente resta su questo dispositivo.";
+"NSSpeechRecognitionUsageDescription" = "Kucino trasforma in parole ciò che dici su questo dispositivo, per seguire comandi come “pausa” e “continua”. Nulla di ciò che dici viene inviato altrove.";

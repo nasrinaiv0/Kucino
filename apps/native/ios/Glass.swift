@@ -16,10 +16,7 @@ final class Glass: NSObject, WKScriptMessageHandlerWithReply {
 
     func userContentController(_ controller: WKUserContentController,
                                didReceive message: WKScriptMessage) async -> (Any?, String?) {
-        // The video player's frame can see this handler too, and gets nothing from it.
-        guard message.frameInfo.isMainFrame,
-              Navigation.isPage(message.frameInfo.request.url?.absoluteString ?? ""),
-              let order = GlassOrder(message.body), let page = message.webView
+        guard message.isFromPage, let order = GlassOrder(message.body), let page = message.webView
         else { return (false, nil) }
         #if compiler(>=6.2)
         if #available(iOS 26.0, *) {

@@ -37,6 +37,10 @@
             </array>
         </dict>
     </dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Kucino uses the microphone only while voice control is on, to hear words like “pause” and “continue” as you cook. What it hears stays on this device.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Kucino turns what you say into words on this device, to follow commands like “pause” and “continue”. Nothing you say is sent anywhere.</string>
     <key>UILaunchScreen</key><dict/>
     <key>UISupportedInterfaceOrientations</key>
     <array>

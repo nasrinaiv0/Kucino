@@ -260,3 +260,19 @@ Two second sessions did this work, one for each part, and it was merged here aft
 - **Tests:** the profile reset test looked at the device before the reset had finished, and the chefs filter test measured contrast while the words were still fading in. Both now wait for the end state they are about. Neither check was loosened.
 - **Checks:** `npm run check` passes with 229 tests. Chromium: experience, quality, connectivity, pages, profile and language 30 of 32 before the two test fixes; the two then pass on their own, 3 and 5 times running.
 
+## 25 December, the apps around the page: native behaviour, voice, iCloud and a build workflow (Claude, with an Opus helper)
+
+Owner asked for native iOS behaviour, iCloud as a second store, Apple's speech features while cooking, and a GitHub workflow for the iOS IPA and the Android AAB. These are Codex's areas, so everything here is a proposal for [review](review-request.md#12-the-apps-around-the-page-behaviour-voice-icloud-build-workflow-native-build-privacy-ci).
+
+- **iOS (Swift, UIKit):** the status bar and text cursor follow the page's theme and accent, a tap on the status bar scrolls to the top, taps give haptic feedback, steps are read with `AVSpeechSynthesizer`, and "pause" and "continue" are heard with on-device `SFSpeechRecognizer`. "Apple Intelligence" has no public API for this, so Apple's own on-device speech is used.
+- **Android (Java):** the Back gesture closes what is open, the page learns the size of the system bars, and speech uses the platform's on-device recogniser (Android 12 or later).
+- **iCloud:** a small key-value copy of saved recipe ids, language, theme and accent. Off until a build carries the entitlement. Claude removed the planner from the helper's version: budget, household and foods to avoid never leave the device, and neither does the meat choice. The Swift side refuses any other key.
+- **Build workflow:** `.github/workflows/native-build.yml`, started by hand only, unsigned by default, read-only token. It has never run and costs nothing until someone starts it.
+- **Page:** `apps/mobile/shell/{phone,haptics,cloud,copy}.ts`. In a browser none of them do anything.
+- **Checks:** `npm run check` 234 pass. `tests/native/check.py` 16 pass (Swift against stand-in modules, not Apple's SDK). Chromium: phone, voice, profile and language 16 of 16.
+- **Not done:** nothing compiled for iOS or run on a device; no native tab bar or share sheet; no Android equivalent of the iCloud copy; the apps still list three languages; Android target is still 35.
+
+## 25 December, more whole sentences (Claude)
+
+The first six translators found texts still glued together in code. "Prep 20 min", "Optional. Peeled", "Recipe version 3", "Enlarge photo 2 / 5, Adobo", "Play video: …", "Next dish: …", "Language: …", "Find: …", "Enter a number: …" and the note after a 3D problem are now one text each. The English on screen is unchanged.
+

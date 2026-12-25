@@ -1,0 +1,66 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		4B5500000000000000000001 /* App.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000002; };
+		4B5500000000000000000003 /* Cloud.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000004; };
+		4B5500000000000000000005 /* CloudOrder.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000006; };
+		4B5500000000000000000007 /* Glass.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000008; };
+		4B5500000000000000000009 /* GlassOrder.swift */ = {isa = PBXBuildFile; fileRef = 4B550000000000000000000A; };
+		4B550000000000000000000B /* Navigation.swift */ = {isa = PBXBuildFile; fileRef = 4B550000000000000000000C; };
+		4B550000000000000000000D /* Shell.swift */ = {isa = PBXBuildFile; fileRef = 4B550000000000000000000E; };
+		4B550000000000000000000F /* ShellOrder.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000010; };
+		4B5500000000000000000011 /* Voice.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000012; };
+		4B5500000000000000000013 /* VoiceOrder.swift */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000014; };
+		4B5500000000000000000015 /* PrivacyInfo.xcprivacy */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000016; };
+		4B5500000000000000000017 /* Network.json */ = {isa = PBXBuildFile; fileRef = 4B5500000000000000000018; };
+		4B5500000000000000000019 /* sources.txt */ = {isa = PBXBuildFile; fileRef = 4B550000000000000000001A; };
+		4B550000000000000000001B /* InfoPlist.strings */ = {isa = PBXBuildFile; fileRef = 4B550000000000000000001C; };
+		4B5500000000000000000002 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		4B5500000000000000000004 /* Cloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		4B5500000000000000000006 /* CloudOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudOrder.swift; sourceTree = "<group>"; };
+		4B5500000000000000000008 /* Glass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glass.swift; sourceTree = "<group>"; };
+		4B550000000000000000000A /* GlassOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassOrder.swift; sourceTree = "<group>"; };
+		4B550000000000000000000C /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		4B550000000000000000000E /* Shell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shell.swift; sourceTree = "<group>"; };
+		4B5500000000000000000010 /* ShellOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellOrder.swift; sourceTree = "<group>"; };
+		4B5500000000000000000012 /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		4B5500000000000000000014 /* VoiceOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceOrder.swift; sourceTree = "<group>"; };
+		4B5500000000000000000016 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		4B5500000000000000000018 /* Network.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = Network.json; path = Network.json; sourceTree = "<group>"; };
+		4B550000000000000000001A /* sources.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = sources.txt; path = ../assets/sources.txt; sourceTree = "<group>"; };
+		4B550000000000000000001D /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		4B550000000000000000001E /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		4B550000000000000000001F /* KucinoDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KucinoDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B550000000000000000001C /* InfoPlist.strings */ = {isa = PBXVariantGroup; children = (4B550000000000000000001D, 4B550000000000000000001E); name = InfoPlist.strings; sourceTree = "<group>"; };
+		4B5500000000000000000021 = {isa = PBXGroup; children = (4B5500000000000000000002, 4B5500000000000000000004, 4B5500000000000000000006, 4B5500000000000000000008, 4B550000000000000000000A, 4B550000000000000000000C, 4B550000000000000000000E, 4B5500000000000000000010, 4B5500000000000000000012, 4B5500000000000000000014, 4B5500000000000000000016, 4B5500000000000000000018, 4B550000000000000000001A, 4B550000000000000000001C, 4B5500000000000000000020); sourceTree = "<group>"; };
+		4B5500000000000000000020 /* Products */ = {isa = PBXGroup; children = (4B550000000000000000001F); name = Products; sourceTree = "<group>"; };
+		4B5500000000000000000022 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (4B5500000000000000000001, 4B5500000000000000000003, 4B5500000000000000000005, 4B5500000000000000000007, 4B5500000000000000000009, 4B550000000000000000000B, 4B550000000000000000000D, 4B550000000000000000000F, 4B5500000000000000000011, 4B5500000000000000000013); runOnlyForDeploymentPostprocessing = 0; };
+		4B5500000000000000000023 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (4B5500000000000000000015, 4B5500000000000000000017, 4B5500000000000000000019, 4B550000000000000000001B); runOnlyForDeploymentPostprocessing = 0; };
+		4B5500000000000000000024 /* KucinoDemo */ = {isa = PBXNativeTarget; buildConfigurationList = 4B5500000000000000000025; buildPhases = (4B5500000000000000000022, 4B5500000000000000000023); buildRules = (); dependencies = (); name = KucinoDemo; productName = KucinoDemo; productReference = 4B550000000000000000001F; productType = "com.apple.product-type.application"; };
+		4B5500000000000000000026 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = 4B5500000000000000000027; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, fil, it, Base); mainGroup = 4B5500000000000000000021; productRefGroup = 4B5500000000000000000020; projectDirPath = ""; projectRoot = ""; targets = (4B5500000000000000000024); };
+		4B5500000000000000000028 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+			SDKROOT = iphoneos;
+			SWIFT_COMPILATION_MODE = wholemodule;
+			SWIFT_OPTIMIZATION_LEVEL = "-O";
+			SWIFT_VERSION = 5.0;
+			VALIDATE_PRODUCT = YES;
+		}; name = Release; };
+		4B5500000000000000000029 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+			CODE_SIGN_STYLE = Manual;
+			GENERATE_INFOPLIST_FILE = NO;
+			INFOPLIST_FILE = build/Info.plist;
+			LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+			PRODUCT_BUNDLE_IDENTIFIER = "";
+			PRODUCT_NAME = KucinoDemo;
+			TARGETED_DEVICE_FAMILY = "1,2";
+		}; name = Release; };
+		4B5500000000000000000027 = {isa = XCConfigurationList; buildConfigurations = (4B5500000000000000000028); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		4B5500000000000000000025 = {isa = XCConfigurationList; buildConfigurations = (4B5500000000000000000029); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 4B5500000000000000000026 /* Project object */;
+}

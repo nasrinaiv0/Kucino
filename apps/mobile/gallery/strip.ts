@@ -1,4 +1,4 @@
-import { button, el, picture, t } from '../ui.ts'
+import { button, el, fill, picture, t } from '../ui.ts'
 import { openPhotos } from './lightbox.ts'
 import { AI_IMAGE, type Photo } from './photos.ts'
 
@@ -42,7 +42,14 @@ export function photoStrip(photos: Photo[], dish: string) {
     const item = el('li', '', open)
     open.setAttribute(
       'aria-label',
-      `${t('Enlarge photo', 'Palakihin ang larawan', 'Ingrandisci foto')} ${photos.indexOf(photo) + 1} / ${photos.length}, ${dish}`,
+      fill(
+        t(
+          'Enlarge photo {n} / {total}, {dish}',
+          'Palakihin ang larawan {n} / {total}, {dish}',
+          'Ingrandisci foto {n} / {total}, {dish}',
+        ),
+        { n: photos.indexOf(photo) + 1, total: photos.length, dish },
+      ),
     )
     // A photo that cannot load is removed rather than shown as an empty tile.
     image.addEventListener('error', () => {

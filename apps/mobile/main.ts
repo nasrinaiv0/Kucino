@@ -25,10 +25,13 @@ import { meatPicker } from './meats/swap.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
+import { followCloud, forgetCloud } from './shell/cloud.ts'
 import { dock } from './shell/dock.ts'
+import { feel } from './shell/haptics.ts'
 import { languageSheet } from './shell/language.ts'
 import { morph } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
+import { followPhone } from './shell/phone.ts'
 import type { Tab } from './shell/tabs.ts'
 import { TONGUES } from './shell/tongues.ts'
 import {
@@ -38,6 +41,7 @@ import {
   button,
   dismissSheet,
   el,
+  fill,
   icon,
   local,
   modalOpen,
@@ -270,7 +274,10 @@ function settings() {
     mine,
     icon(ChevronRight, 18),
   )
-  picker.setAttribute('aria-label', `${t('Language', 'Wika', 'Lingua')}: ${mine.textContent}`)
+  picker.setAttribute(
+    'aria-label',
+    fill(t('Language: {name}', 'Wika: {name}', 'Lingua: {name}'), { name: mine.textContent }),
+  )
   const themes = el('div', 'segments')
   for (const style of ['system', 'light', 'dark'] as const) {
     const label = {
@@ -324,6 +331,7 @@ function settings() {
           await kitchen.leave()
           forgetWish()
           forgetMeat()
+          await forgetCloud()
           location.reload()
         } catch {
           confirm.disabled = false
@@ -385,6 +393,8 @@ function disconnected() {
 }
 applyTheme()
 applyAccent()
+followPhone()
+feel()
 if (history.state?.sheet) history.replaceState(null, '', location.href)
 window.addEventListener('hashchange', () => void route())
 window.addEventListener('offline', disconnected)
@@ -405,5 +415,8 @@ if ('serviceWorker' in navigator)
 // and then again. For the three written languages nothing is fetched.
 void speak(tongue, false)
   .then(() => kitchen.init())
-  .then(() => route())
+  .then(() => {
+    followCloud(kitchen, () => void route())
+    return route()
+  })
   .catch(failure)

@@ -1,0 +1,11 @@
+6e45503a965ec00acd7c3b15df3c0fdad2a25d87d00b4ae380030c3ce6b526f4 com.android.tools.build:aapt2-proto:7.3.0-alpha07-8248216 jar
+ccad18514fd97db010856b2bbed40f481f8ba9349368c97ae54d72e3567d0171 com.android.tools.build:bundletool:1.18.3 jar
+d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e com.google.code.gson:gson:2.8.9 jar
+f1dd23f8ae34a8e91366723991ead0d6499d1a3e9163ce550c200b02d76a872b com.google.dagger:dagger:2.28.3 jar
+a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26 com.google.guava:failureaccess:1.0.1 jar
+b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c com.google.guava:guava:33.7.2-jre jar
+c615f76879dc5c303e4df5b94a6afa39534058c7545db2d483fd95d9f63c8bfe com.google.protobuf:protobuf-java-util:3.22.3 jar
+59d388ea6a2d2d76ae8efff7fd4d0c60c6f0f464c3d3ab9be8e5add092975708 com.google.protobuf:protobuf-java:3.22.3 jar
+91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff javax.inject:javax.inject:1 jar
+808fb3166f3e67dad9811c331029ab1681242fd52b735bc3f33f281167fcc72e org.bitbucket.b_c:jose4j:0.9.5 jar
+cdba07964d1bb40a0761485c6b1e8c2f8fd9eb1d19c53928ac0d7f9510105c57 org.slf4j:slf4j-api:1.7.30 jar

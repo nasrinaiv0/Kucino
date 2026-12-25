@@ -48,11 +48,25 @@ def check_tools(directory, fetch, artifacts=TOOLS):
             raise SystemExit(f"Missing or unverified build tool {path}")
 
 
+def locked(path):
+    """Reads a lock file: one digest, Maven coordinate and kind on each line."""
+    artifacts = {}
+    for row in path.read_text().splitlines():
+        expected, coordinate, kind = row.split()
+        group, name, version = coordinate.split(":")
+        base = ("https://dl.google.com/dl/android/maven2" if group.startswith(("androidx.", "com.android."))
+                else "https://repo.maven.apache.org/maven2")
+        filename = f"{name}-{version}.{kind}"
+        artifacts[filename] = f"{base}/{group.replace('.', '/')}/{name}/{version}/{filename}", expected
+    return artifacts
+
+
 def run(*args):
     subprocess.run(args, check=True)
 
 
-def assemble(tools, work):
+def assemble(tools, work, *, bundle=False):
+    """Builds the package. A bundle needs the resources in Google Play's own form."""
     aapt = work / "aapt2"
     with zipfile.ZipFile(tools / "aapt2.jar") as archive:
         aapt.write_bytes(archive.read("aapt2"))
@@ -64,18 +78,21 @@ def assemble(tools, work):
     apk = work / "base.apk"
     run(aapt, "compile", "--dir", HERE / "res", "-o", resources)
     run(aapt, "link", "-I", framework, "--manifest", HERE / "AndroidManifest.xml",
-        "-A", HERE.parent / "assets", "--java", generated, "-o", apk, resources)
+        "-A", HERE.parent / "assets", "--java", generated, "-o", apk,
+        *(["--proto-format"] if bundle else []), resources)
     run(*JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-Xlint:all,-classfile",
         "-Werror", "-cp", framework, "-d", classes, *sorted(HERE.glob("*.java")),
         *sorted(generated.rglob("R.java")))
     # android-all supplies the Android framework. The JDK supplies java.lang et al.
     java_home = Path(shutil.which("java")).resolve().parent.parent
-    run(*JAVA, "-cp", tools / "r8.jar", "com.android.tools.r8.D8", "--debug", "--min-api", "30",
+    run(*JAVA, "-cp", tools / "r8.jar", "com.android.tools.r8.D8",
+        "--release" if bundle else "--debug", "--min-api", "30",
         "--lib", framework, "--lib", java_home, "--output", work, *sorted(classes.rglob("*.class")))
     with zipfile.ZipFile(apk, "a") as package:
         package.writestr(zipfile.ZipInfo("classes.dex"), (work / "classes.dex").read_bytes(),
                          compress_type=zipfile.ZIP_DEFLATED)
-    run(aapt, "dump", "badging", apk)
+    if not bundle:
+        run(aapt, "dump", "badging", apk)
     return apk
 
 

@@ -4,8 +4,8 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
-import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -13,7 +13,6 @@ import android.util.AndroidRuntimeException;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowInsets;
 import android.webkit.CookieManager;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ServiceWorkerClient;
@@ -31,6 +30,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.ScrollView;
 import android.widget.Toast;
+import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
 import java.io.BufferedReader;
@@ -46,6 +46,11 @@ public final class RecipeActivity extends Activity {
     private FrameLayout frame;
     private WebView page;
     private Navigation policy;
+    private Shell shell;
+    private Voice voice;
+    private boolean linked;
+    /** Kept registered only while the page can go back, so Android can show its own way home. */
+    private OnBackInvokedCallback back;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,29 +58,36 @@ public final class RecipeActivity extends Activity {
         frame = new FrameLayout(this);
         frame.setBackgroundColor(getColor(R.color.surface));
         setContentView(frame);
-        fitWindow();
-        if (Build.VERSION.SDK_INT >= 33) {
-            setRecentsScreenshotEnabled(false);
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> {
-                        if (!goBack()) moveTaskToBack(true);
-                    });
-        }
+        voice = new Voice(this, this::tellPage);
+        shell = new Shell(this, frame, voice::receive);
+        if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false);
         // Never take an initial URL, script, session or file from the launching intent.
         policy = new Navigation(sourceLinks());
         startPage();
     }
 
-    @SuppressWarnings("deprecation") // Android 15 enforces edge-to-edge automatically.
-    private void fitWindow() {
-        if (Build.VERSION.SDK_INT < 35) getWindow().setDecorFitsSystemWindows(false);
-        frame.setOnApplyWindowInsetsListener((view, insets) -> {
-            Insets edges = insets.getInsets(WindowInsets.Type.systemBars()
-                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-            view.setPadding(edges.left, edges.top, edges.right, edges.bottom);
-            return WindowInsets.CONSUMED;
-        });
-        frame.requestApplyInsets();
+    /** Hands one event to the page itself. The video player's frame does not see it. */
+    private void tellPage(String detail) {
+        if (page != null && Navigation.isPage(page.getUrl())) {
+            page.evaluateJavascript("window.dispatchEvent(new CustomEvent('kucino-voice', { detail: "
+                    + detail + " }))", null);
+        }
+    }
+
+    private void followHistory() {
+        if (Build.VERSION.SDK_INT < 33) return;
+        boolean wanted = page != null && page.canGoBack();
+        if (wanted == (back != null)) return;
+        if (wanted) {
+            back = () -> {
+                if (!goBack()) moveTaskToBack(true);
+            };
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, back);
+        } else {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(back);
+            back = null;
+        }
     }
 
     private Set<String> sourceLinks() {
@@ -173,10 +185,26 @@ public final class RecipeActivity extends Activity {
 
         @Override
         public void onPageStarted(WebView view, String url, Bitmap icon) {
+            linked = false;
+            // A page that loads again knows nothing of what was being said.
+            voice.close();
             if (!Navigation.isPage(url)) {
                 view.stopLoading();
                 fail(view);
             }
+        }
+
+        // Also called for each step within the page, which keeps the channel it has.
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            if (view != page || linked || !Navigation.isPage(url)) return;
+            linked = true;
+            shell.link(view);
+        }
+
+        @Override
+        public void doUpdateVisitedHistory(WebView view, String url, boolean reload) {
+            if (view == page) followHistory();
         }
 
         @Override
@@ -243,10 +271,13 @@ public final class RecipeActivity extends Activity {
     }
 
     private void disposePage() {
+        voice.close();
         if (page == null) return;
+        shell.unlink();
         frame.removeView(page);
         page.destroy();
         page = null;
+        followHistory();
     }
 
     private boolean goBack() {
@@ -273,6 +304,21 @@ public final class RecipeActivity extends Activity {
         super.onResume();
         if (page != null) page.onResume();
         frame.setVisibility(View.VISIBLE);
+    }
+
+    /** The app is out of sight. A permission question alone does not come here. */
+    @Override
+    protected void onStop() {
+        voice.leave();
+        super.onStop();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        if (request == Voice.PERMISSION) {
+            voice.answer(results.length == 1 && results[0] == PackageManager.PERMISSION_GRANTED);
+        }
     }
 
     @Override

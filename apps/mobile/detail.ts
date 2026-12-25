@@ -101,6 +101,13 @@ function tradition(recipe: Recipe) {
       ? t('Filipino', 'Pilipino', 'Filippina')
       : t('British cookbook', 'Aklat-luto mula sa Britanya', 'Ricettario britannico')
 }
+/** What to know about one ingredient: that it may be left out, and how it is prepared. */
+export function optional(may: boolean | undefined, note: string) {
+  if (!may) return note
+  return note
+    ? fill(t('Optional. {note}', 'Opsiyonal. {note}', 'Facoltativo. {note}'), { note })
+    : t('Optional', 'Opsiyonal', 'Facoltativo')
+}
 export function minutes(value: number) {
   return fill(t('{n} min', '{n} min', '{n} min'), { n: new Intl.NumberFormat(writing).format(value) })
 }
@@ -253,14 +260,14 @@ export class Detail {
       position: around,
       select: (i, from) => this.#select(i, from),
       fallback: (msg) => {
-        this.#tip.textContent =
-          msg +
-          ' · ' +
+        this.#tip.textContent = fill(
           t(
-            'You can still follow the full recipe.',
-            'Magagamit pa rin ang buong resipe.',
-            'Puoi comunque seguire tutta la ricetta.',
-          )
+            '{problem} · You can still follow the full recipe.',
+            '{problem} · Magagamit pa rin ang buong resipe.',
+            '{problem} · Puoi comunque seguire tutta la ricetta.',
+          ),
+          { problem: msg },
+        )
       },
     })
     this.#viewer.root.dataset.subject = card.id
@@ -347,9 +354,19 @@ export class Detail {
       el('span', 'cuisine', tradition(recipe)),
       level && el('span', '', level),
       !!recipe.prepMinutes &&
-        el('span', '', `${t('Prep', 'Paghahanda', 'Preparazione')} ${minutes(recipe.prepMinutes)}`),
+        el(
+          'span',
+          '',
+          fill(t('Prep {time}', 'Paghahanda {time}', 'Preparazione {time}'), {
+            time: minutes(recipe.prepMinutes),
+          }),
+        ),
       !!recipe.cookMinutes &&
-        el('span', '', `${t('Cook', 'Luto', 'Cottura')} ${minutes(recipe.cookMinutes)}`),
+        el(
+          'span',
+          '',
+          fill(t('Cook {time}', 'Luto {time}', 'Cottura {time}'), { time: minutes(recipe.cookMinutes) }),
+        ),
       this.#swap,
     )
     return el(
@@ -501,11 +518,7 @@ export class Detail {
         thumb,
         el('span', 'amount', line.measurement),
         el('strong', 'name', line.label),
-        el(
-          'span',
-          'hint',
-          (line.optional ? `${t('Optional', 'Opsiyonal', 'Facoltativo')}. ` : '') + local(line.prep),
-        ),
+        el('span', 'hint', optional(line.optional, local(line.prep))),
       )
       row.dataset.line = line.id
       const checked = this.#checked.has(line.id)
@@ -560,7 +573,11 @@ export class Detail {
     const range = quantityLabel(servings, String(max), `${shown(String(min))}–${max}`)
     if (!read) {
       this.#quantity.value = shown(this.#requested)
-      announce(`${t('Enter a number', 'Maglagay ng numero', 'Inserisci un numero')}: ${range}`)
+      announce(
+        fill(t('Enter a number: {range}', 'Maglagay ng numero: {range}', 'Inserisci un numero: {range}'), {
+          range,
+        }),
+      )
       return
     }
     this.#quantity.value = shown(read.value)

@@ -1,0 +1,2 @@
+"NSMicrophoneUsageDescription" = "Ginagamit lang ng Kucino ang mikropono habang naka-on ang voice control, para marinig ang mga salitang tulad ng “pause” at “continue” habang nagluluto ka. Hindi umaalis sa device na ito ang naririnig nito.";
+"NSSpeechRecognitionUsageDescription" = "Ginagawang salita ng Kucino ang sinasabi mo sa mismong device na ito, para masunod ang mga utos tulad ng “pause” at “continue”. Walang ipinapadala kahit saan sa mga sinasabi mo.";

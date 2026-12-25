@@ -1,6 +1,6 @@
 import type { Finish, Progress, Scaled, Session, Timer } from '../../packages/contracts/cooking.ts'
 import type { Kitchen } from './data.ts'
-import { list, portionLabel, warnings } from './detail.ts'
+import { list, optional, portionLabel, warnings } from './detail.ts'
 import { ArrowLeft, ArrowRight, Check, Clock, Pause, Play, Timer as TimerIcon, Undo, X } from './icons.ts'
 import {
   action,
@@ -246,9 +246,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       const at = snapshot.lines.findIndex((l) => l.id === id)
       const line = snapshot.lines[at]
       if (!line) continue
-      const note = [line.optional ? t('Optional', 'Opsiyonal', 'Facoltativo') : '', local(line.prep)]
-        .filter(Boolean)
-        .join('. ')
+      const note = optional(line.optional, local(line.prep))
       const image = card?.thumbnails[at]
       items.append(
         el(
@@ -521,7 +519,10 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       el(
         'small',
         'version quiet',
-        `${t('Recipe version', 'Bersiyon ng recipe', 'Versione della ricetta')} ${recipe.version}`,
+        fill(
+          t('Recipe version {version}', 'Bersiyon ng recipe {version}', 'Versione della ricetta {version}'),
+          { version: recipe.version },
+        ),
       ),
     )
     updateTimers()

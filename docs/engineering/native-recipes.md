@@ -55,6 +55,132 @@ xvfb-run -a /usr/bin/python3.12 -B tests/native/webkit_rules.py
 
 In a container without user namespaces, WebKitGTK also needs `WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1`. Use it for this test only. This is not a test of the iOS app, which needs a Mac.
 
+## Glass
+
+The iPhone app puts Apple's own glass behind the page's sheets, bars and fields. The page still draws everything else, so there is one design and one set of controls.
+
+- The page puts an empty box, `.pane`, behind each surface (`apps/mobile/shell/material.ts`). WebKit gives a scrolling box a native scroll view of its own, and `Glass.swift` fills that view with a `UIVisualEffectView` holding a `UIGlassEffect`, on iOS 26 and later. Before iOS 26 the page keeps the glass that it draws.
+- The page asks for each box and waits for a yes. If the answer is no, late or an error, the page keeps its own glass. Finding a box's native view depends on how WebKit is built, which Apple does not promise, so this fallback matters.
+- `GlassOrder.swift` checks the size, corner, shade and tint of each request. Anything else is refused.
+- Android has no system glass for a web view. There, and in browsers, the page draws the glass itself. The kit the owner chose for that is described in [the UI kit](../design/ui-kit.md).
+
+Look at it on a real iPhone before accepting it: under scrolling pictures, in both themes, with Reduce Transparency and Increase Contrast, and after the web process was restarted.
+
+## Native behaviour
+
+The page works fully without an app. In an app it asks for a few things that a web page cannot do. Each request is one short word that the app checks. An unknown one is ignored.
+
+| What | iPhone | Android |
+| --- | --- | --- |
+| A knock on a tab, a switch or a step, and on sending | Selection and light impact feedback | `SEGMENT_TICK` (Android 14) or `CLOCK_TICK`, and `CONTEXT_CLICK` |
+| Status bar follows the theme chosen in Kucino | Yes, with the accent for the text cursor and selection | Yes, bars and window colour |
+| A tap on the status bar goes back to the top | Yes | Not an Android habit |
+| Page behind the system bars | WebKit's own safe areas | The app sends the size of the bars, because older web views do not |
+| Going back | Edge swipe | System gesture. The app takes it only while the page can go back, so Android can show its own way home |
+
+- iPhone: `ShellOrder.swift` and `Shell.swift`, handler `shell`. Android: `ShellOrder.java` and `Shell.java`. Page: `phone.ts` and `haptics.ts` in `apps/mobile/shell`.
+- Android passes the page a private message channel after each load. `addJavascriptInterface` would open the app to every frame, the video player's included.
+- The bottom bar stays in the page. A second, native one would show the same tabs twice.
+- Not built: a share sheet, because the page has nothing to share but a loopback address.
+
+## Voice
+
+The page decides what to read and what a word means (`apps/mobile/voice`). The app speaks and listens (`Voice.swift` and `VoiceOrder.swift`, `Voice.java` and `VoiceOrder.java`).
+
+"Apple Intelligence" has no public interface for this. What Apple opens to apps under that name is text generation (Foundation Models) and actions for Siri (App Intents). Neither one listens for a word during cooking. So the app uses Apple's speech frameworks:
+
+- `AVSpeechSynthesizer` reads the step. It really pauses, and goes on from the same word.
+- `SFSpeechRecognizer` hears the commands, with `requiresOnDeviceRecognition`. If the device cannot do that for the language, the page is told so. Sound is never sent to a server.
+- The newer `SpeechAnalyzer` (iOS 26) is not used. Apple says that its dictation module uses the same models as on-device `SFSpeechRecognizer`. It also has to download them first, and could not be compiled here. It is the likely next step once a Mac is available.
+
+On Android, `TextToSpeech` reads and `SpeechRecognizer.createOnDeviceSpeechRecognizer` hears, on Android 12 and later. Older Android says that it cannot listen. Android cannot pause speech, so the app remembers the word and reads the rest from there. A voice that needs a server is refused.
+
+**The app must not obey itself.** On iPhone, voice processing takes the speaker's sound out of the microphone. On both, words that the app is saying at that moment are dropped from what was heard (`Heard`). Android's recognizer holds the microphone itself, so there the second guard is the only one. While the step being read says "pause", a cook's "pause" may be dropped too, and has to be repeated.
+
+Messages from the page, as an object on iPhone (`webkit.messageHandlers.voice`) and as JSON text on Android (`KucinoVoice.post`):
+
+| Order | Limits |
+| --- | --- |
+| `{do: "speak", text, language, rate}` | 1 to 2,000 characters, a language tag, rate 0.5 to 2 |
+| `{do: "pause"}`, `{do: "resume"}`, `{do: "stop"}` | nothing else allowed |
+| `{do: "listen", language}` | asks for permission the first time |
+| `{do: "deafen"}` | |
+
+The app answers with a `kucino-voice` event on `window`: `spoken`, `interrupted`, `listening` (`on`), `heard` (`text`, at most 80 characters, in small letters), `refused` (`what`) or `unavailable` (`why`).
+
+- `interrupted` means that something other than the page cut speech off, such as a call or leaving the app. `resume` still goes on from the same word.
+- One phrase is sent several times while it grows. A page that acts on every message must not act twice on one word.
+- Leaving the app closes the microphone. Coming back does not open it again by itself.
+- Kitchen timers belong to the page and the server. Nothing here touches them.
+
+On-device recognition covers fewer languages than speech does, and Filipino is probably not among them. The screen buttons must always do the same job.
+
+## iCloud
+
+A second place for a few small choices, so a new or reset iPhone has them again. The encrypted offline store stays the first one, and the server still decides what is saved. It is **off** until a build carries the entitlement.
+
+| Key | What | Limit |
+| --- | --- | --- |
+| `saved` | Ids and versions of saved recipes, when each was changed, and removals | 64 KB, 400 recipes |
+| `language`, `theme`, `accent` | The choice in settings | 1 KB each |
+
+Apple keeps this store unencrypted on the device and says not to put personal or sensitive information in it. App Review forbids health information in iCloud. So these never go in: anything of the planner (budget, household, foods to avoid), the meat a person chose, prices, pantry, cooking sessions, history, profile ids and tokens. The iPhone app refuses any key outside its short list, so the page cannot put them there by mistake.
+
+- For each recipe and each choice the latest change wins. A removal is kept as a removal, so another device does not bring the recipe back.
+- "Forget this profile" also empties the copy, and other devices cannot fill it again with older saves.
+- When another Apple account signs in, nothing from before that moment is given to it.
+- When iCloud is full, the app stops writing until the next start. The page does not depend on it.
+- Files: `Cloud.swift`, `CloudOrder.swift`, `Cloud.entitlements`, and `cloud.ts` and `copy.ts` in `apps/mobile/shell`.
+
+Android has no iCloud. A Google equivalent would need its own decision.
+
+## Build workflow
+
+`.github/workflows/native-build.yml` builds when a person presses **Run workflow** in GitHub's Actions tab. It appears there once the file is on the default branch. It never starts by itself and uploads nothing to a store. Files are kept with the run for 7 days.
+
+| Choice | Android | iOS |
+| --- | --- | --- |
+| Not signed (default) | `Kucino-unsigned.aab` | `Kucino-unsigned.xcarchive.zip` |
+| Signed | `Kucino-signed.aab` | `Kucino-signed.ipa` |
+
+**An unsigned IPA cannot be installed on an iPhone**, so none is made. The unsigned archive only shows that the app compiles for a device. A signed run stops with the name of the missing secret if one is not there.
+
+The same builds run by hand:
+
+```sh
+python3 -B apps/native/android/bundle.py --tools "$KUCINO_ANDROID_TOOLS" --fetch
+sh apps/native/ios/archive.sh unsigned   # on a Mac with Xcode 26 or later
+```
+
+Secrets, under Settings, Secrets and variables, Actions. Files go in as Base64 text.
+
+| Secret | What |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore |
+| `ANDROID_KEYSTORE_PASSWORD` | Its password |
+| `ANDROID_KEY_ALIAS` | The name of the upload key in it |
+| `ANDROID_KEY_PASSWORD` | The password of that key |
+| `IOS_TEAM_ID` | The Apple team |
+| `IOS_CERTIFICATE_BASE64` | An Apple Distribution certificate with its private key, as `.p12` |
+| `IOS_CERTIFICATE_PASSWORD` | The password of the `.p12` |
+| `IOS_PROFILE_BASE64` | An App Store provisioning profile for the app and that certificate |
+
+| Variable | What |
+| --- | --- |
+| `IOS_BUNDLE_ID` | The registered bundle identifier. Without it, only the unsigned build works |
+| `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability |
+
+A step gets its secrets by name and deletes the files it makes from them. Both actions are pinned to a commit. GitHub bills Mac minutes at many times the price of Linux ones, so iOS is never the default. Look up the current price before the first run.
+
+**What was checked, 25 December 2026, on Linux.** The Android app and bundle were compiled, and Google's bundletool accepted the bundle. The Android screen ran in Robolectric. The Swift was type-checked against small stand-ins for Apple's frameworks (`tests/native/apple`), written from Apple's documentation. The Xcode project was read back by the `xcodeproj` library. Nothing was compiled for iOS, run on a phone or simulator, signed, or uploaded, and the workflow has never run.
+
+**Still in the way of a store.** Codex and the owner decide these.
+
+- Both apps open `http://127.0.0.1:4173`. On anyone's phone they would say that recipes are unavailable. They need a hosted, secure address first.
+- There is no app icon, and the name still says "Demo". The Android version code is always 1.
+- Google Play asks for Android 16 (API 36) as the target of new apps since 31 August 2026. The app targets 35.
+- App Review may refuse an app that is only a website in a frame (guideline 4.2).
+
 ## Platform runtime gate
 
 Use `npm run dev` on a development host. The server listens only on 127.0.0.1 port 4173. A simulator shares the Mac loopback. On Android, an already authorized connected test device can reverse the port using `adb reverse tcp:4173 tcp:4173`. The device must already have an authorized development container capable of accessing it. Android requires a signed installed package for an actual Activity launch. No debug or release signing was authorized. Never reconfigure this evaluation as a publicly accessible cleartext service.

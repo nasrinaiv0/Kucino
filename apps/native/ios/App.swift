@@ -31,14 +31,19 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
-        (window?.rootViewController as? RecipeController)?.pauseMedia()
+        (window?.rootViewController as? RecipeController)?.leave()
     }
 }
 
-final class RecipeController: UIViewController, WKNavigationDelegate {
+final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelegate {
     private var policy = Navigation(sources: [])
     private var page: WKWebView?
+    private var voice: Voice?
     private var status: UIContentUnavailableView?
+    private lazy var statusTap = StatusTap { [weak self] in
+        self?.page?.evaluateJavaScript("document.dispatchEvent(new Event('scroll-top'))",
+                                       completionHandler: nil)
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -90,27 +95,42 @@ final class RecipeController: UIViewController, WKNavigationDelegate {
         config.limitsNavigationsToAppBoundDomains = true
         config.userContentController.add(rules)
         config.userContentController.addScriptMessageHandler(Glass(), contentWorld: .page, name: Glass.name)
+        config.userContentController.add(Shell(), name: Shell.name)
+        let voice = Voice()
+        config.userContentController.add(voice, name: Voice.name)
+        let cloud = Cloud.isOffered ? Cloud() : nil
+        if let cloud {
+            config.userContentController.addScriptMessageHandler(cloud, contentWorld: .page, name: Cloud.name)
+        }
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         config.allowsInlineMediaPlayback = true
         config.allowsAirPlayForMediaPlayback = false
         config.mediaTypesRequiringUserActionForPlayback = .all
         let web = WKWebView(frame: view.bounds, configuration: config)
         web.navigationDelegate = self
+        web.uiDelegate = self
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         web.underPageBackgroundColor = .systemBackground
         // The recipe viewport uses viewport-fit=cover and CSS safe-area insets.
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.scrollView.keyboardDismissMode = .interactive
+        web.scrollView.scrollsToTop = false
         web.allowsLinkPreview = false
         web.allowsBackForwardNavigationGestures = true
         web.isInspectable = false
         page = web
+        cloud?.watch(web)
+        voice.serve(web)
+        self.voice = voice
         view.insertSubview(web, at: 0)
+        statusTap.frame = view.bounds
+        view.insertSubview(statusTap, belowSubview: web)
         web.load(URLRequest(url: home, timeoutInterval: 15))
     }
 
-    func pauseMedia() {
+    func leave() {
         // A return to the app must never restart audio or change a timer.
+        voice?.leave()
         page?.pauseAllMediaPlayback(completionHandler: nil)
     }
 
@@ -186,6 +206,8 @@ final class RecipeController: UIViewController, WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         guard webView === page else { return }
+        // A page that loads again knows nothing of what was being said.
+        voice?.close()
         status?.removeFromSuperview()
         status = nil
         UIAccessibility.post(notification: .screenChanged, argument: nil)
@@ -211,7 +233,17 @@ final class RecipeController: UIViewController, WKNavigationDelegate {
         if webView === page { unavailable() }
     }
 
+    /// Only the app's own voice control uses the microphone. No web page may, the video
+    /// player's included.
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                 decisionHandler: @escaping @MainActor @Sendable (WKPermissionDecision) -> Void) {
+        decisionHandler(.deny)
+    }
+
     private func unavailable() {
+        voice?.close()
+        voice = nil
         page?.navigationDelegate = nil
         page?.removeFromSuperview()
         page = nil

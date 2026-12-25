@@ -13,13 +13,13 @@ output=$(mktemp -d "$PWD/build/simulator.XXXXXX")
 app="$output/KucinoDemo.app"
 mkdir "$app"
 
-plutil -lint Info.plist PrivacyInfo.xcprivacy *.lproj/Localizable.strings
+plutil -lint Info.plist PrivacyInfo.xcprivacy *.lproj/*.strings
 cp Info.plist PrivacyInfo.xcprivacy Network.json ../assets/sources.txt "$app/"
 cp -R *.lproj "$app/"
 xcrun --sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -Onone \
     -sdk "$sdk" -target "$arch-apple-ios17.0-simulator" -module-name KucinoDemo \
-    -framework UIKit -framework WebKit -Xlinker -no_adhoc_codesign \
-    Navigation.swift GlassOrder.swift Glass.swift App.swift -o "$app/KucinoDemo"
+    -framework UIKit -framework WebKit -framework AVFAudio -framework Speech -Xlinker -no_adhoc_codesign \
+    *.swift -o "$app/KucinoDemo"
 xcrun otool -l "$app/KucinoDemo" > "$output/load-commands.txt"
 if grep -q LC_CODE_SIGNATURE "$output/load-commands.txt"; then
     echo "Unexpected signature in simulator executable." >&2

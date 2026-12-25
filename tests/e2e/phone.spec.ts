@@ -1,0 +1,144 @@
+import { expect, type Page, test } from '@playwright/test'
+
+type Copies = Record<string, string>
+/** Stands in for the iPhone app and the person's iCloud, which this browser cannot reach. */
+async function phone(page: Page, copies: Copies = {}, broken = false) {
+  const orders: unknown[] = []
+  await page.exposeFunction('noteOrder', (order: unknown) => void orders.push(order))
+  await page.exposeFunction('askCloud', (order: { do: string; key: string; value: string }) => {
+    if (order.do === 'read') return { ...copies }
+    copies[order.key] = order.value
+    return true
+  })
+  await page.addInitScript((fails) => {
+    const answer = (name: string) => ({
+      postMessage(order: unknown) {
+        if (fails) throw new Error('No answer')
+        return Reflect.get(window, name)(order)
+      },
+    })
+    const messageHandlers = { shell: answer('noteOrder'), cloud: answer('askCloud') }
+    Object.defineProperty(window, 'webkit', { value: { messageHandlers } })
+  }, broken)
+  return { orders, copies }
+}
+const root = (page: Page, side: string) =>
+  page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), side)
+
+test('the iPhone app hears the look of the page and feels what is tapped', async ({ page }) => {
+  const { orders } = await phone(page)
+  await page.goto('/#/explore')
+  await expect.poll(() => orders[0]).toMatch(/^look:system:#[0-9a-f]{6}$/i)
+  await page.locator('.tab-link:not([aria-current])').first().click()
+  await expect.poll(() => orders).toContain('touch:tick')
+  const taps = orders.filter((order) => order === 'touch:tick').length
+  await page.locator('.tab-link[aria-current]').click()
+  expect(orders.filter((order) => order === 'touch:tick')).toHaveLength(taps)
+  await page.evaluate(() => {
+    document.documentElement.dataset.theme = 'dark'
+  })
+  await expect.poll(() => orders.at(-1)).toMatch(/^look:dark:/)
+})
+test('a tap on the status bar brings the page back to its top', async ({ page }) => {
+  await phone(page)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/explore')
+  const box = page.locator('.page-scroll').first()
+  await expect(page.locator('.search')).toBeVisible()
+  await box.evaluate((node) => node.scrollTo(0, 500))
+  await expect.poll(() => box.evaluate((node) => node.scrollTop)).toBeGreaterThan(0)
+  await page.evaluate(() => document.dispatchEvent(new Event('scroll-top')))
+  await expect.poll(() => box.evaluate((node) => node.scrollTop)).toBe(0)
+})
+test('an app that fails leaves the page as it is', async ({ page }) => {
+  const errors: Error[] = []
+  page.on('pageerror', (error) => errors.push(error))
+  await phone(page, {}, true)
+  await page.goto('/#/explore')
+  await page.locator('.tab-link:not([aria-current])').first().click()
+  await expect(page.locator('.tab-link[aria-current]')).toBeVisible()
+  expect(errors).toEqual([])
+})
+test('a second device takes over the saved recipes and choices, and adds its own', async ({ page }) => {
+  const at = Date.now() - 1000
+  const [first] = await page.request.get('/v1/recipes').then((reply) => reply.json())
+  const saves: string[] = []
+  page.on('request', (request) => {
+    if (/bookmarks\/./.test(request.url()))
+      saves.push(`${request.method()} ${request.url().split('/').at(-1)}`)
+  })
+  const items = { [first.id]: { version: first.version, at, on: true } }
+  const { copies } = await phone(page, {
+    saved: JSON.stringify({ since: 0, items }),
+    language: JSON.stringify({ at, value: 'it' }),
+    theme: JSON.stringify({ at, value: 'dark' }),
+    accent: JSON.stringify({ at, value: 'not a colour' }),
+  })
+  await page.goto('/#/explore')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect.poll(() => saves).toEqual([`PUT ${first.id}`])
+  // The person changes their mind here, and the copy follows.
+  await page.goto(`/#/recipe/${first.id}`)
+  await page.getByRole('button', { name: 'Rimuovi dai preferiti' }).first().click()
+  await expect.poll(() => JSON.parse(copies.saved ?? '{}').items?.[first.id]?.on).toBe(false)
+})
+test('forgetting the profile also empties the copy, and it does not come back', async ({ page }) => {
+  const [first] = await page.request.get('/v1/recipes').then((reply) => reply.json())
+  const items = { [first.id]: { version: first.version, at: Date.now() - 1000, on: true } }
+  const { copies } = await phone(page, { saved: JSON.stringify({ since: 0, items }) })
+  await page.goto(`/#/recipe/${first.id}`)
+  await expect(page.getByRole('button', { name: 'Remove bookmark' })).toBeVisible()
+  await page.getByRole('button', { name: 'Recipe options' }).click()
+  await page.getByRole('button', { name: 'Forget this profile' }).click()
+  await page.getByRole('button', { name: 'Confirm reset' }).click()
+  await expect.poll(() => JSON.parse(copies.saved ?? '{}').items).toEqual({})
+  await expect(page.getByRole('button', { name: 'Save recipe', exact: true })).toBeVisible()
+  await page.waitForTimeout(2000)
+  await expect(page.getByRole('button', { name: 'Save recipe', exact: true })).toBeVisible()
+})
+test('nothing of the planner or the meat choice ever reaches iCloud', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('kucino-plan', JSON.stringify({ avoid: ['peanut'], budget: 437, adults: 3 }))
+    localStorage.setItem('kucino-ui-meat', 'beef')
+    localStorage.setItem('kucino-ui-theme', 'dark')
+  })
+  const { copies } = await phone(page)
+  await page.goto('/')
+  // The theme does go, which shows the copy ran and what it chose to leave behind.
+  await expect.poll(() => copies.theme).toBeTruthy()
+  expect(Object.keys(copies).sort()).toEqual(['theme'])
+  for (const kept of ['peanut', '437', 'beef', 'adults']) expect(JSON.stringify(copies)).not.toContain(kept)
+})
+test('the Android app gives the page its edges over a private channel', async ({ page }) => {
+  await page.goto('/#/explore')
+  // A window or a frame that uses the same words is not the app.
+  await page.evaluate(() => {
+    window.postMessage('kucino-shell', '*', [new MessageChannel().port2])
+  })
+  await expect.poll(() => page.evaluate(() => 'KucinoVoice' in window)).toBe(false)
+  await page.evaluate(() => {
+    const { port1, port2 } = new MessageChannel()
+    const said: unknown[] = []
+    port1.onmessage = ({ data }) => {
+      said.push(data)
+      if (data === 'edges') {
+        port1.postMessage('edges:0.00,24.00,0.00,oops')
+        port1.postMessage('edges:0.00,31.50,0.00,16.00')
+      }
+    }
+    Object.defineProperty(window, 'said', { value: said })
+    // What Android's postWebMessage looks like to the page: no window and no origin.
+    window.dispatchEvent(new MessageEvent('message', { data: 'kucino-shell', ports: [port2] }))
+  })
+  await expect.poll(() => root(page, '--top')).toBe('31.50px')
+  expect(await root(page, '--bottom')).toBe('16.00px')
+  await page.evaluate(() => window.KucinoVoice?.post('{"do":"pause"}'))
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'said'))).toContain('{"do":"pause"}')
+})
+test('a browser has no app to talk to', async ({ page }) => {
+  await page.goto('/#/explore')
+  await page.locator('.tab-link:not([aria-current])').first().click()
+  expect(await page.evaluate(() => localStorage.getItem('kucino-cloud'))).toBeNull()
+  expect(await page.evaluate(() => 'KucinoVoice' in window)).toBe(false)
+})

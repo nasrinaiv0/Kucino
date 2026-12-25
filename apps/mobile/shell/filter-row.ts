@@ -1,5 +1,5 @@
 import { ChevronDown } from '../icons.ts'
-import { checking, el, icon, motion, t, writing } from '../ui.ts'
+import { checking, el, fill, icon, motion, t, writing } from '../ui.ts'
 
 export type Group = {
   name: string
@@ -25,7 +25,7 @@ function finder(name: string, list: HTMLElement) {
   const field = el('input', 'filter-find')
   field.type = 'search'
   field.placeholder = t('Find', 'Hanapin', 'Trova')
-  field.setAttribute('aria-label', `${field.placeholder}: ${name}`)
+  field.setAttribute('aria-label', fill(t('Find: {name}', 'Hanapin: {name}', 'Trova: {name}'), { name }))
   field.autocomplete = 'off'
   const none = el('p', 'quiet')
   none.setAttribute('role', 'status')

@@ -11,22 +11,9 @@ sys.path.insert(0, str(HERE.parents[2]))
 from apps.native.android import build
 
 
-def libraries():
-    artifacts = {}
-    for row in (HERE / "dependencies.lock").read_text().splitlines():
-        digest, coordinate, kind = row.split()
-        group, name, version = coordinate.split(":")
-        base = ("https://dl.google.com/dl/android/maven2" if group.startswith("androidx.")
-                else "https://repo.maven.apache.org/maven2")
-        filename = f"{name}-{version}.{kind}"
-        url = f"{base}/{group.replace('.', '/')}/{name}/{version}/{filename}"
-        artifacts[filename] = url, digest
-    return artifacts
-
-
 def run(tools, work, fetch):
     deps = tools / "host-deps"
-    files = libraries()
+    files = build.locked(HERE / "dependencies.lock")
     build.check_tools(tools, fetch)
     build.check_tools(deps, fetch, files)
     apk = build.assemble(tools, work)

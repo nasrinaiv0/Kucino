@@ -1,5 +1,5 @@
 import { Play } from '../icons.ts'
-import { announce, button, el, icon, picture, pressed, t } from '../ui.ts'
+import { announce, button, el, fill, icon, picture, pressed, t } from '../ui.ts'
 import { embedURL, type Video } from './videos.ts'
 
 // A sheet covers the page, so whatever is playing behind it goes back to its cover.
@@ -40,7 +40,9 @@ export function videoSection(videos: Video[], poster: string | undefined) {
     )
     start.setAttribute(
       'aria-label',
-      `${t('Play video', 'I-play ang video', 'Riproduci video')}: ${chosen.title}`,
+      fill(t('Play video: {title}', 'I-play ang video: {title}', 'Riproduci video: {title}'), {
+        title: chosen.title,
+      }),
     )
     stage.replaceChildren(start)
   }

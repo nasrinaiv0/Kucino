@@ -4,7 +4,8 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 final class Navigation {
-    static final String HOME = "http://127.0.0.1:4173/";
+    static final String ORIGIN = "http://127.0.0.1:4173";
+    static final String HOME = ORIGIN + "/";
     enum Action { PAGE, PLAYER, SOURCE, BLOCK }
 
     // YouTube's privacy-enhanced player, one named video at a time.

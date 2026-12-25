@@ -53,6 +53,38 @@ class TestNative(unittest.TestCase):
             run(*JAVA, "-cp", directory, "dev.kucino.recipes.demo.NavigationTest",
                 LINKS, cases(directory))
 
+    def test_xcode_project(self):
+        project = (IOS / "Kucino.xcodeproj/project.pbxproj").read_text()
+        for source in IOS.glob("*.swift"):
+            # Once as a file, once in what is compiled.
+            self.assertRegex(project, rf"PBXFileReference;[^\n]+path = {source.name};")
+            self.assertRegex(project, rf"/\* {source.name} \*/ = {{isa = PBXBuildFile;")
+        entitlements = plistlib.loads((IOS / "Cloud.entitlements").read_bytes())
+        self.assertEqual(entitlements, {"com.apple.developer.ubiquity-kvstore-identifier":
+                                        "$(TeamIdentifierPrefix)$(CFBundleIdentifier)"})
+
+    def test_build_workflow(self):
+        folder = ANDROID.parents[2] / ".github/workflows"
+        text = (folder / "native-build.yml").read_text()
+        # Started by a person only, with no right to change the repository.
+        self.assertEqual(re.findall(r"^on:\n  (\w+):", text, re.MULTILINE), ["workflow_dispatch"])
+        self.assertNotRegex(text, r"(?m)^\s*(push|pull_request\w*|schedule|release|workflow_run):")
+        self.assertEqual(re.findall(r"(?m)^\s*permissions:\n((?:\s+\S+: \w+\n)+)", text), ["  contents: read\n"])
+        for action in re.findall(r"uses: (\S+)", text):
+            self.assertRegex(action, r"^actions/[a-z-]+@[0-9a-f]{40}$")
+        guide = (ANDROID.parents[2] / "docs/engineering/native-recipes.md").read_text()
+        for name in set(re.findall(r"(?:secrets|vars)\.(\w+)", text)):
+            self.assertIn(f"`{name}`", guide)
+            # A secret only ever enters a step by name, never inside a command.
+            self.assertRegex(text, rf"(?m)^\s+{name}: \${{{{ (?:secrets|vars)\.{name} }}}}$")
+
+    def test_android_orders(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run(*JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main",
+                "-Xlint:all", "-Werror", "-d", directory, ANDROID / "ShellOrder.java",
+                ANDROID / "Heard.java", HERE / "OrdersTest.java")
+            run(*JAVA, "-cp", directory, "dev.kucino.recipes.demo.OrdersTest")
+
     def test_swift_navigation(self):
         with tempfile.TemporaryDirectory() as directory:
             binary = Path(directory) / "test"
@@ -68,6 +100,31 @@ class TestNative(unittest.TestCase):
                 "-swift-version", "5", "-warnings-as-errors",
                 IOS / "GlassOrder.swift", HERE / "GlassOrderTest.swift", "-o", binary)
             run(binary)
+
+    def test_swift_orders(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "test"
+            run("swiftc", "-j", "2", "-module-cache-path", directory, "-parse-as-library",
+                "-swift-version", "5", "-warnings-as-errors", IOS / "ShellOrder.swift",
+                IOS / "CloudOrder.swift", IOS / "VoiceOrder.swift", HERE / "OrdersTest.swift", "-o", binary)
+            run(binary)
+
+    def test_swift_types(self):
+        """Checks the whole app against stand-ins for its frameworks. This is not Apple's SDK."""
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ["-module-cache-path", directory, "-swift-version", "5"]
+            for name in ("UIKit", "WebKit", "AVFAudio", "Speech"):
+                run("swiftc", *cache, "-parse-as-library", "-emit-module", "-I", directory,
+                    "-module-name", name, "-o", Path(directory) / f"{name}.swiftmodule",
+                    HERE / f"apple/{name}.swift")
+            copies = []
+            for source in sorted(IOS.glob("*.swift")):
+                # Linux Swift has no Objective-C, so its two words are taken out of the copy.
+                text = re.sub(r"#selector\((\w+)\)", r'Selector("\1")', source.read_text())
+                copies.append(Path(directory) / source.name)
+                copies[-1].write_text(text.replace("@objc ", ""))
+            run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
+                "-module-name", "KucinoDemo", "-I", directory, *copies)
 
     def test_swift_syntax(self):
         run("swiftc", "-frontend", "-parse", *sorted(IOS.glob("*.swift")))
@@ -104,6 +161,13 @@ class TestNative(unittest.TestCase):
         self.assertEqual(info["CFBundleDevelopmentRegion"], "en")
         self.assertEqual(set(info["CFBundleLocalizations"]), {"en", "fil", "it"})
         self.assertFalse(info.get("UIBackgroundModes"))
+        # Offered only by a build that carries the entitlement.
+        self.assertNotIn("KucinoCloud", info)
+        reasons = {key for key in info if key.endswith("UsageDescription")}
+        self.assertEqual(reasons, {"NSMicrophoneUsageDescription", "NSSpeechRecognitionUsageDescription"})
+        for language in ("fil", "it"):
+            text = (IOS / f"{language}.lproj/InfoPlist.strings").read_text()
+            self.assertEqual(set(re.findall(r'^"([^"]+)" = "[^"]+";$', text, re.MULTILINE)), reasons)
         privacy = plistlib.loads((IOS / "PrivacyInfo.xcprivacy").read_bytes())
         self.assertFalse(privacy["NSPrivacyTracking"])
         self.assertEqual(privacy["NSPrivacyCollectedDataTypes"], [])
@@ -134,7 +198,10 @@ class TestNative(unittest.TestCase):
         manifest = xml.parse(ANDROID / "AndroidManifest.xml")
         self.assertEqual(manifest.getroot().get("package"), "dev.kucino.recipes.demo")
         self.assertEqual([node.get(ATTR + "name") for node in manifest.findall("uses-permission")],
-                         ["android.permission.INTERNET"])
+                         ["android.permission.INTERNET", "android.permission.RECORD_AUDIO"])
+        self.assertEqual([(node.get(ATTR + "name"), node.get(ATTR + "required"))
+                          for node in manifest.findall("uses-feature")],
+                         [("android.hardware.microphone", "false")])
         app = manifest.find("application")
         self.assertEqual(app.get(ATTR + "allowBackup"), "false")
         self.assertEqual(app.get(ATTR + "hardwareAccelerated"), "true")
