@@ -3,7 +3,7 @@ import { halalBadge } from '../halal/mark.ts'
 import { dishPhoto } from '../home/deck.ts'
 import { BookOpen } from '../icons.ts'
 import { photoCard } from '../shell/card.ts'
-import { button, el, fill, icon, language, local, picture, t } from '../ui.ts'
+import { button, el, fill, icon, inSentence, language, local, picture, t } from '../ui.ts'
 import { valueName } from './labels.ts'
 
 export type Entry = { card: RecipeCard; note: string; portions?: string }
@@ -29,17 +29,9 @@ export function tile({ card, note, portions }: Entry, open: (card: RecipeCard, p
 function emptyShelf(shelf: Shelf) {
   switch (shelf) {
     case 'history':
-      return t(
-        'No confirmed meals here yet.',
-        'Wala pang nakumpirmang luto.',
-        'Ancora nessun piatto confermato.',
-      )
+      return t('Nothing cooked yet.', 'Wala pang naluto.', 'Ancora niente di cucinato.')
     case 'saved':
-      return t(
-        'Nothing saved yet. Tap the bookmark on a recipe.',
-        'Wala pang naka-save. Pindutin ang bookmark sa resipe.',
-        'Ancora niente. Tocca il segnalibro in una ricetta.',
-      )
+      return t('Nothing saved yet.', 'Wala pang naka-save.', 'Ancora niente di salvato.')
     default:
       return t('No recipes here yet.', 'Wala pang resipe rito.', 'Ancora nessuna ricetta.')
   }
@@ -63,19 +55,14 @@ export function nothing({ shelf, words, narrowed, missing, reset }: Nothing) {
     words.length > 2 &&
     missing.find((one) => words.includes(one) || valueName(one).toLocaleLowerCase(language).includes(words))
   const message = kind
-    ? fill(
-        t(
-          '{kind}: not in the collection yet.',
-          '{kind}: wala pa sa koleksiyon.',
-          '{kind}: non ancora nella raccolta.',
-        ),
-        { kind: valueName(kind) },
-      )
+    ? fill(t('No {kind} yet.', 'Wala pang {kind}.', 'Ancora niente {kind}.'), {
+        kind: inSentence(valueName(kind)),
+      })
     : t('Nothing matches.', 'Walang tumugma.', 'Nessun risultato.')
   const label =
     shelf === 'all'
       ? t('Show all dishes', 'Ipakita lahat ng putahe', 'Mostra tutti i piatti')
-      : t('Clear search and filters', 'Alisin ang hanap at salaan', 'Azzera ricerca e filtri')
+      : t('Show everything', 'Ipakita lahat', 'Mostra tutto')
   const out = button('small-action', null, reset, label)
   const text = el('p', 'quiet', message)
   text.setAttribute('role', 'status')

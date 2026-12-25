@@ -1,5 +1,5 @@
 import { Minus, Plus } from '../icons.ts'
-import { button, el, icon, t } from '../ui.ts'
+import { button, el, fill, icon, t } from '../ui.ts'
 
 type Options = {
   /** Names the number for screen readers: "Adults", "Budget". */
@@ -13,7 +13,7 @@ type Options = {
   read?: (text: string) => number | null
   change: (value: number) => void
 }
-/** A number with a button either side. */
+/** A number with a button either side. A press goes to the next round amount, whatever was typed. */
 export function stepper({ label, least, most, step, show, read, change, ...start }: Options) {
   let value = start.value
   const typed = read ? el('input', 'step-value') : null
@@ -21,14 +21,14 @@ export function stepper({ label, least, most, step, show, read, change, ...start
   shown.setAttribute('aria-label', label)
   const less = button(
     'circle',
-    t(`Less: ${label}`, `Bawasan: ${label}`, `Meno: ${label}`),
-    () => set(value - step),
+    fill(t('Less: {label}', 'Bawasan: {label}', 'Meno: {label}'), { label }),
+    () => set((Math.ceil(value / step) - 1) * step),
     icon(Minus, 18),
   )
   const more = button(
     'circle',
-    t(`More: ${label}`, `Dagdagan: ${label}`, `Più: ${label}`),
-    () => set(value + step),
+    fill(t('More: {label}', 'Dagdagan: {label}', 'Più: {label}'), { label }),
+    () => set((Math.floor(value / step) + 1) * step),
     icon(Plus, 18),
   )
   function paint() {

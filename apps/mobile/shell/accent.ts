@@ -3,14 +3,15 @@ import { button, el, icon, preference, pressed, stored, t } from '../ui.ts'
 
 /**
  * The colour that buttons, links and the open tab take. Each set is defined in style.css for
- * light and dark, and each was checked for contrast there; paper and ink never change.
+ * light and dark, and each was checked for contrast there; paper and ink never change. The first
+ * is the theme's own: caramel, black or olive (shell/palette.ts).
  */
-export const ACCENTS = ['caramel', 'berry', 'sage', 'sea', 'plum', 'graphite'] as const
+export const ACCENTS = ['own', 'berry', 'sage', 'sea', 'plum', 'graphite'] as const
 export type Accent = (typeof ACCENTS)[number]
 const KEY = 'kucino-ui-accent'
 const isAccent = (value: string | null): value is Accent => ACCENTS.some((accent) => accent === value)
 const NAMES: Record<Accent, () => string> = {
-  caramel: () => t('Caramel', 'Karamelo', 'Caramello'),
+  own: () => t('Theme colour', 'Kulay ng tema', 'Colore del tema'),
   berry: () => t('Raspberry', 'Raspberry', 'Lampone'),
   sage: () => t('Sage', 'Sage', 'Salvia'),
   sea: () => t('Sea', 'Dagat', 'Mare'),
@@ -19,7 +20,7 @@ const NAMES: Record<Accent, () => string> = {
 }
 export const chosenAccent = (): Accent => {
   const kept = stored(KEY)
-  return isAccent(kept) ? kept : 'caramel'
+  return isAccent(kept) ? kept : 'own'
 }
 /** Without an argument it restores the saved choice, which is what the app does as it starts. */
 export function applyAccent(accent?: Accent) {
@@ -30,7 +31,7 @@ export function applyAccent(accent?: Accent) {
 export function accentPicker() {
   const row = el('div', 'swatches')
   row.setAttribute('role', 'group')
-  row.setAttribute('aria-label', t('Accent colour', 'Kulay ng diin', 'Colore d’accento'))
+  row.setAttribute('aria-label', t('Colour', 'Kulay', 'Colore'))
   const options = ACCENTS.map((accent) => {
     const option = button(
       'swatch',
@@ -47,5 +48,11 @@ export function accentPicker() {
     return option
   })
   row.append(...options)
-  return row
+  return {
+    row,
+    /** Marks the accent in use again, after something else changed it. */
+    mark() {
+      for (const option of options) pressed(option, option.dataset.accent === chosenAccent())
+    },
+  }
 }

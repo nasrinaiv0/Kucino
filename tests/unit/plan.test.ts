@@ -5,7 +5,7 @@ import { readCandidates } from '../../apps/api/catalog.ts'
 import { mealAt, Planner } from '../../apps/api/plans.ts'
 import { StoreError } from '../../apps/api/store.ts'
 import { enough, halves } from '../../packages/calculation/plan.ts'
-import type { Basket, PlanRequest } from '../../packages/contracts/plan.ts'
+import type { Basket, Plan, PlanRequest } from '../../packages/contracts/plan.ts'
 import { type Nameable, readRequest } from '../../packages/domain/ask.ts'
 
 const planner = new Planner(readCandidates)
@@ -152,8 +152,8 @@ test('every price names where and when it was published, and every dish can be c
 const pantry: Nameable[] = [
   { ids: ['pork'], names: ['pork', 'Pork belly', 'Liyempo'] },
   { ids: ['peanuts', 'dish_kare'], names: ['Peanuts', 'Mani', 'Arachidi'] },
-  { ids: ['rice'], names: ['rice', 'Steamed rice', 'Kanin'] },
-  { ids: ['bihon'], names: ['bihon', 'Rice noodles'] },
+  { ids: ['rice'], names: ['rice', 'Steamed rice', 'Kanin', 'Riso al vapore'] },
+  { ids: ['bihon'], names: ['bihon', 'Rice noodles', 'Spaghettini di riso (bihon)'] },
   { ids: ['dish_sinigang'], names: ['pork', 'baboy', 'maiale'] },
 ]
 const read = (text: string) => readRequest(text, pantry)
@@ -190,6 +190,10 @@ test('having rice is not having rice noodles', () => {
   assert.deepEqual(read('I have rice').home, [{ word: 'rice', ids: ['rice'] }])
   // Money and people after "I have" are not food.
   assert.equal(read('I have 500 pesos and two kids').home, undefined)
+  // The little words inside a name are not asked of the cook: "riso al vapore" is the whole name.
+  assert.deepEqual(read('ho riso al vapore').home, [{ word: 'riso al vapore', ids: ['rice'] }])
+  // A word that is only part of a name names nothing, so nothing is taken to be at home by a guess.
+  assert.equal(read('ho riso').home, undefined)
 })
 test('an allergy is never passed over, and a certified diet is never claimed', async () => {
   assert.deepEqual(read('allergic to peanuts'), {
@@ -229,4 +233,157 @@ test('a first message may bring the budget, and without one nothing is suggested
   for (const line of named.dishes.flatMap((dish) => dish.groceries))
     if (line.buy)
       assert.ok(line.buy.per >= line.buy.size && (line.price?.size ?? line.buy.per) === line.buy.per)
+})
+
+const ids = (found: Plan) => found.dishes.map((one) => one.recipeId)
+const kinds = (found: Plan) => found.suggestions.map((step) => step.kind)
+const atHome = ['salt', 'pepper', 'msg', 'chicken', 'rice', 'garlic']
+test('what is at home ranks the dishes, and each says how much of it is there', async () => {
+  const found = await plan({ text: 'I have chicken, rice and garlic' })
+  assert.equal(found.request.sort, 'home')
+  assert.deepEqual(ids(found).slice(0, 3), ['adobo', 'aglio', 'tinola'])
+  for (const dish of found.dishes) {
+    sound(dish, 50_000)
+    // The server counts what is there, so the screen has nothing to add up.
+    const bought = dish.groceries.filter((line) => line.buy)
+    assert.deepEqual(dish.stocked, { have: bought.filter((line) => line.home).length, of: bought.length })
+  }
+  // Among dishes the budget covers, none has a smaller share at home than the one after it.
+  const within = found.dishes.filter((dish) => dish.fits !== 'over')
+  for (const [at, dish] of within.entries()) {
+    const next = within[at + 1]
+    if (next) assert.ok(dish.stocked.have * next.stocked.of >= next.stocked.have * dish.stocked.of)
+  }
+  assert.deepEqual(found.dishes[0]?.stocked, { have: 4, of: 8 })
+  // A dish that is nearly all at home still comes after every dish the budget covers.
+  const tight = await plan({ ...budget(20_000), home: atHome, sort: 'home' })
+  const fits = tight.dishes.map((dish) => dish.fits !== 'over')
+  assert.deepEqual(
+    fits,
+    [...fits].sort((a, b) => Number(b) - Number(a)),
+  )
+})
+test('asking to use what is at home changes nothing until Kucino knows what that is', async () => {
+  const empty = await plan({ text: 'use what I have' })
+  assert.deepEqual([empty.understood, empty.request.sort], [{ stock: true }, 'value'])
+  const known = await plan({ home: atHome, text: 'gamitin kung ano ang meron' })
+  assert.deepEqual([known.understood, known.request.sort], [{ stock: true }, 'home'])
+  assert.equal(readRequest('usa quello che abbiamo', pantry).stock, true)
+})
+test('one more person is one more, never a new head count', async () => {
+  assert.deepEqual(read('for one more person'), { more: 'adult' })
+  assert.deepEqual(read('isa pang bata'), { more: 'child' })
+  assert.deepEqual(read("un'altra persona"), { more: 'adult' })
+  // "Another" by itself still asks for another dish.
+  assert.deepEqual(read('another one'), { next: true })
+  const grown = await plan({ text: 'one more adult' })
+  assert.deepEqual([grown.request.adults, grown.request.kids, grown.eaters], [3, 1, 3.5])
+  const small = await plan({ text: 'another kid' })
+  assert.deepEqual([small.request.adults, small.request.kids], [2, 2])
+  const full = await plan({ adults: 12, kids: 0, text: 'one more person' })
+  assert.deepEqual([full.request.adults, full.request.kids], [12, 0])
+})
+test('a menu for the day says what one shop saves, from its own totals', async () => {
+  const wide = { ...budget(150_000), adults: 5, kids: 0 }
+  const { menu } = await plan({ ...wide, text: 'whole day' })
+  assert.ok(menu && menu.courses.length === 3)
+  sound(menu, 150_000)
+  // Each dish shopped for by itself, as the same server costs it.
+  let apart = 0
+  for (const { meal, recipeId } of menu.courses) {
+    const alone = (await plan({ ...wide, meal, menu: { [meal]: recipeId } })).menu
+    assert.ok(alone)
+    apart += alone.total_minor
+  }
+  assert.equal(menu.apart_minor, apart)
+  assert.equal(menu.saved_minor, apart - menu.total_minor)
+  assert.ok(menu.saved_minor > 0 && menu.shared.length > 0)
+  for (const name of menu.shared) assert.ok(name.en && name.fil && name.it)
+  const one = (await plan({ menu: { dinner: 'tinola' } })).menu
+  assert.deepEqual([one?.saved_minor, one?.apart_minor, one?.shared], [0, one?.total_minor, []])
+})
+test('a next step is offered only where it would change the plan', async () => {
+  const first = await plan()
+  assert.ok(first.suggestions.length > 0 && first.suggestions.length <= 4)
+  // Cheapest first is the order already, the budget fits, and nothing beyond the usual is at home.
+  assert.deepEqual(ids(await plan({ sort: 'cheapest' })), ids(first))
+  for (const kind of ['cheaper', 'home', 'value', 'budget', 'day'] as const)
+    assert.ok(!kinds(first).includes(kind), kind)
+  // Every step offered, sent back as it is, gives another plan.
+  for (const step of first.suggestions) {
+    const next = await plan(step.change)
+    assert.notDeepEqual([next.dishes, next.menu, next.eaters], [first.dishes, first.menu, first.eaters])
+  }
+  const more = first.suggestions.find((step) => step.kind === 'more')
+  assert.deepEqual(more?.change, { adults: 3 })
+  assert.ok(!kinds(await plan({ adults: 12, kids: 0, ...budget(500_000) })).includes('more'))
+  const without = first.suggestions.find((step) => step.kind === 'without')
+  assert.ok(without?.kind === 'without' && without.food === 'chicken')
+  const left = await plan(without.change)
+  assert.ok(
+    left.dishes.length > 0 && !left.dishes.some((dish) => dish.recipeId === first.dishes[0]?.recipeId),
+  )
+  assert.deepEqual(ids(left), ids(await plan({ text: 'no chicken' })))
+  // Nothing is suggested while an allergy is unplaced or no budget is named.
+  assert.deepEqual((await plan({ text: 'I have an allergy' })).suggestions, [])
+  assert.deepEqual((await plan({ budget: null })).suggestions, [])
+})
+test('a budget too small offers the smallest one that reaches a dish', async () => {
+  const short = await plan({ ...budget(20_000), adults: 4, kids: 0 })
+  assert.ok(short.dishes.every((dish) => dish.fits === 'over'))
+  // While nothing fits, the budget is the only step worth offering: no other would bring a dish.
+  assert.deepEqual(kinds(short), ['budget'])
+  const [step] = short.suggestions
+  assert.ok(step?.kind === 'budget')
+  const cheapest = Math.min(...short.dishes.map((dish) => dish.total_minor))
+  const raised = step.change.budget.amount_minor
+  // Whole tens of pesos, and no more of them than the cheapest dish needs.
+  assert.ok(raised % 1000 === 0 && raised >= cheapest && raised - cheapest < 1000)
+  const after = await plan({ adults: 4, kids: 0, ...step.change })
+  assert.notEqual(after.dishes[0]?.fits, 'over')
+  assert.ok(!kinds(after).includes('budget'))
+})
+test('a day that outgrows the budget offers the budget that covers it, and nothing else', async () => {
+  const two = { ...budget(90_000), adults: 2, kids: 0 }
+  const day = (await plan(two)).suggestions.find((step) => step.kind === 'day')
+  assert.ok(day?.kind === 'day')
+  // One more at the table, and the same three meals no longer fit.
+  const three = await plan({ ...two, adults: 3, ...day.change })
+  assert.ok(three.menu?.fits === 'over' && three.dishes[0]?.fits !== 'over')
+  assert.deepEqual(kinds(three), ['budget'])
+  const [step] = three.suggestions
+  assert.ok(step?.kind === 'budget')
+  const raised = step.change.budget.amount_minor
+  assert.ok(raised % 1000 === 0 && raised >= three.menu.total_minor && raised - three.menu.total_minor < 1000)
+  const after = await plan({ ...two, adults: 3, ...day.change, ...step.change })
+  assert.notEqual(after.menu?.fits, 'over')
+  assert.deepEqual(after.menu?.total_minor, three.menu.total_minor)
+})
+test('a food the cook says is at home is never the one Kucino offers to leave out', async () => {
+  const usual = await plan()
+  const left = usual.suggestions.find((step) => step.kind === 'without')
+  assert.ok(left?.kind === 'without' && left.food === 'chicken')
+  assert.ok(!kinds(await plan({ home: atHome })).includes('without'))
+  assert.ok(!kinds(await plan({ text: 'I have chicken, rice and garlic' })).includes('without'))
+})
+test('the whole day and another order are offered as the same change a typed line makes', async () => {
+  const wide = { ...budget(150_000), adults: 5, kids: 0 }
+  const day = (await plan(wide)).suggestions.find((step) => step.kind === 'day')
+  assert.ok(day?.kind === 'day')
+  const typed = await plan({ ...wide, text: 'whole day' })
+  assert.deepEqual(day.change.menu, typed.request.menu)
+  assert.deepEqual((await plan({ ...wide, ...day.change })).menu, typed.menu)
+  assert.ok(!kinds(typed).includes('day'))
+  // With things at home the orders differ, so another order is offered, and never the same one twice.
+  const value = await plan({ home: atHome })
+  const home = await plan({ home: atHome, sort: 'home' })
+  assert.notDeepEqual(ids(value), ids(home))
+  assert.ok(kinds(value).includes('home') && !kinds(value).includes('value'))
+  assert.ok(!kinds(home).includes('home'))
+  const orders = [ids(home).join()]
+  for (const step of home.suggestions)
+    if (step.kind === 'cheaper' || step.kind === 'value')
+      orders.push(ids(await plan({ home: atHome, ...step.change })).join())
+  assert.ok(orders.length > 1 && new Set(orders).size === orders.length)
+  assert.ok(orders.includes(ids(value).join()))
 })

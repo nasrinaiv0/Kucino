@@ -7,7 +7,7 @@ async function recipe(page: Page) {
 async function guide(page: Page) {
   await page.getByRole('button', { name: 'Start cooking' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
+  await dialog.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(dialog.getByText('Step 1 of 6')).toBeVisible()
   return dialog
 }
@@ -22,7 +22,7 @@ test.describe('Edition and profile transport faults', () => {
     await page.route('**/v1/cooking-sessions/*/events', (route) =>
       route.fulfill({ status: 404, json: { code: 'unavailable' } }),
     )
-    await dialog.getByRole('button', { name: 'Next step' }).click()
+    await dialog.getByRole('button', { name: 'Next', exact: true }).click()
     await expect(dialog).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
     await page.getByRole('button', { name: 'Recipes', exact: true }).click()
@@ -32,9 +32,9 @@ test.describe('Edition and profile transport faults', () => {
 })
 
 async function resetPrompt(page: Page) {
-  await page.getByRole('button', { name: 'Recipe options' }).click()
-  await page.getByRole('button', { name: 'Forget this profile' }).click()
-  return page.getByRole('button', { name: 'Confirm reset' })
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('button', { name: 'Erase my data' }).click()
+  return page.getByRole('button', { name: 'Yes, erase it' })
 }
 
 test.describe('Profile lifecycle', () => {
@@ -46,13 +46,13 @@ test.describe('Profile lifecycle', () => {
     await recipe(page)
     const dialog = await guide(page)
     await page.route('**/v1/cooking-sessions/*/events', (r) => r.abort())
-    await dialog.getByRole('button', { name: 'Next step' }).click()
+    await dialog.getByRole('button', { name: 'Next', exact: true }).click()
     await expect(dialog.getByText('Step 2 of 6')).toBeVisible()
     await dialog.getByRole('button', { name: 'Close' }).click()
     const reset = await resetPrompt(page)
     await context.setOffline(true)
     await reset.click()
-    await expect(page.getByText('Please reconnect and retry.')).toBeVisible()
+    await expect(page.getByText('No connection. Try again.')).toBeVisible()
     await expect(reset).toBeEnabled()
     await context.setOffline(false)
     await page.reload()
@@ -68,6 +68,7 @@ test.describe('Profile lifecycle', () => {
       if (sessionStorage.getItem('seeded')) return
       sessionStorage.setItem('seeded', 'yes')
       localStorage.setItem('kucino-plan', JSON.stringify({ budget: 50_000, avoid: ['peanut'] }))
+      localStorage.setItem('kucino-plan-reader', 'anthropic')
       localStorage.setItem('kucino-ui-meat', 'beef')
     })
     await recipe(page)
@@ -81,9 +82,10 @@ test.describe('Profile lifecycle', () => {
     expect(
       await page.evaluate(() => [
         localStorage.getItem('kucino-plan'),
+        localStorage.getItem('kucino-plan-reader'),
         localStorage.getItem('kucino-ui-meat'),
       ]),
-    ).toEqual([null, null])
+    ).toEqual([null, null, null])
   })
   test('a confirmed reset dismisses the other tab and only the new profile can save', async ({
     page,

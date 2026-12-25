@@ -119,9 +119,9 @@ function skill(recipe: Recipe) {
     case 'easy':
       return t('Easy', 'Madali', 'Facile')
     case 'medium':
-      return t('Intermediate', 'Katamtaman', 'Intermedia')
+      return t('Medium', 'Katamtaman', 'Media')
     case 'hard':
-      return t('Advanced', 'Mahirap', 'Avanzata')
+      return t('Hard', 'Mahirap', 'Difficile')
     default:
       return null
   }
@@ -147,9 +147,9 @@ export function warnings(r: Recipe) {
       'p',
       'quiet',
       t(
-        'Check labels and cross-contact. The list may be incomplete.',
-        'Suriin ang etiketa at paghahalo. Maaaring may kulang.',
-        'Controlla etichette e contaminazioni. L’elenco può essere incompleto.',
+        'Always check the label. This list may miss some.',
+        'Suriin lagi ang label. Maaaring may kulang dito.',
+        'Controlla sempre l’etichetta. Qui può mancare qualcosa.',
       ),
     ),
   )
@@ -171,14 +171,15 @@ function provenance(recipe: Recipe) {
       icon(BookOpen, 18),
       fill(t('Recipe by {author}', 'Resipe ni {author}', 'Ricetta di {author}'), { author: source.author }),
     ),
+    el('p', '', local(recipe.description)),
     el('p', '', link(source.url, source.title), ', ', link(source.licenseURL, source.license)),
     el(
       'p',
       '',
       t(
-        'Not an original recipe. Recreated from the one linked above, with these changes:',
-        'Hindi orihinal na resipe. Ginaya sa naka-link sa itaas, na may mga pagbabagong ito:',
-        'Non è una ricetta originale. Ricreata da quella indicata sopra, con queste modifiche:',
+        'Not original: recreated from the recipe above, with changes.',
+        'Hindi orihinal: ginaya sa resipe sa itaas, na may pagbabago.',
+        'Non originale: ricreata dalla ricetta qui sopra, con modifiche.',
       ),
     ),
     el('p', '', local(source.changes)),
@@ -186,9 +187,9 @@ function provenance(recipe: Recipe) {
       'p',
       'quiet',
       t(
-        'One version of many. 3D shows ingredients, not amounts.',
-        'Isa sa maraming paraan. Sangkap ang nasa 3D, hindi dami.',
-        'Una versione tra tante. Il 3D mostra gli ingredienti, non le dosi.',
+        '3D shows ingredients, not amounts.',
+        'Sangkap ang nasa 3D, hindi dami.',
+        'Il 3D mostra gli ingredienti, non le dosi.',
       ),
     ),
     unspecified.length > 0 &&
@@ -266,9 +267,9 @@ export class Detail {
       fallback: (msg) => {
         this.#tip.textContent = fill(
           t(
-            '{problem} · You can still follow the full recipe.',
-            '{problem} · Magagamit pa rin ang buong resipe.',
-            '{problem} · Puoi comunque seguire tutta la ricetta.',
+            '{problem} The recipe still works.',
+            '{problem} Magagamit pa rin ang resipe.',
+            '{problem} La ricetta funziona lo stesso.',
           ),
           { problem: msg },
         )
@@ -350,7 +351,7 @@ export class Detail {
     const title = el('h1', '', local(recipe.title))
     title.id = 'title'
     const level = skill(recipe)
-    const label = t('Recipe options', 'Mga opsiyon', 'Opzioni ricetta')
+    const label = t('Settings', 'Mga setting', 'Impostazioni')
     const options = button('circle options', label, this.#actions.settings, icon(Ellipsis))
     const facts = el(
       'div',
@@ -375,18 +376,12 @@ export class Detail {
       buying(this.#card.id) && el('span', '', halalName()),
       this.#swap,
     )
-    return el(
-      'header',
-      'intro',
-      el('div', 'title-row', title, this.#save, options),
-      facts,
-      el('p', 'lede', local(recipe.description)),
-    )
+    return el('header', 'intro', el('div', 'title-row', title, this.#save, options), facts)
   }
   #sectionNav() {
     const names = [
       t('Ingredients', 'Mga sangkap', 'Ingredienti'),
-      t('Method', 'Paraan', 'Metodo'),
+      t('Steps', 'Hakbang', 'Passaggi'),
       t('Safety', 'Kaligtasan', 'Sicurezza'),
     ]
     this.#nav.setAttribute('aria-label', t('Recipe sections', 'Mga bahagi', 'Sezioni'))
@@ -429,7 +424,7 @@ export class Detail {
     return el(
       'section',
       'equipment',
-      el('h3', '', icon(ForkKnife, 18), t('Equipment', 'Kagamitan', 'Utensili')),
+      el('h3', '', icon(ForkKnife, 18), t('Tools', 'Kagamitan', 'Utensili')),
       el('ul', 'tags', ...this.#data.recipe.equipment.map((e) => el('li', '', local(e)))),
     )
   }
@@ -442,12 +437,7 @@ export class Detail {
     )
   }
   #steps() {
-    return el(
-      'section',
-      'directions',
-      el('h2', '', t('Cooking instructions', 'Paraan ng pagluto', 'Procedimento')),
-      this.#method,
-    )
+    return el('section', 'directions', el('h2', '', t('Steps', 'Mga hakbang', 'Passaggi')), this.#method)
   }
   #renderSteps() {
     const { lines, recipe } = this.#data
@@ -673,9 +663,9 @@ export class Detail {
     } catch {
       announce(
         t(
-          'Reconnect to update saved recipes.',
-          'Kumonekta upang mag-save.',
-          'Riconnettiti per aggiornare le ricette salvate.',
+          'No connection. Try again later.',
+          'Walang koneksyon. Subukan mamaya.',
+          'Nessuna connessione. Riprova più tardi.',
         ),
       )
     } finally {
@@ -688,9 +678,9 @@ export class Detail {
     this.#saved(kitchen.bookmarked(id, version))
     this.#status.textContent = kitchen.disconnected
       ? t(
-          'Offline · Showing your last available recipe.',
-          'Offline · Huling nakuhang resipe ang ipinapakita.',
-          'Offline · Ultima ricetta disponibile.',
+          'Offline. This is your saved copy.',
+          'Offline. Ito ang naka-save mong kopya.',
+          'Offline. Questa è la copia salvata.',
         )
       : ''
     this.#portions()

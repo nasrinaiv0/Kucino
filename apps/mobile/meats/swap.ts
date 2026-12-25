@@ -8,9 +8,9 @@ import { MEATS, type Meat, versionsOf } from './family.ts'
 /** Food rules are personal, so the app says plainly what it has not checked. */
 const labelNote = () =>
   t(
-    'If you eat halal or kosher, buy meat with that mark on its label. Kucino cannot check it.',
-    'Kung halal o kosher ang kinakain mo, bumili ng karneng may ganoong tatak. Hindi ito masusuri ng Kucino.',
-    'Se mangi halal o kosher, compra carne con quel marchio in etichetta. Kucino non può verificarlo.',
+    'Halal or kosher? Look for the mark. Kucino cannot check it.',
+    'Halal o kosher? Hanapin ang tatak. Hindi ito masusuri ng Kucino.',
+    'Halal o kosher? Cerca il marchio. Kucino non può verificarlo.',
   )
 function portrait(card: RecipeCard, meat: Meat) {
   const at = card.ingredients.findIndex((line) => line.ingredientId === meat)

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { setTimer } from './timer.ts'
 
 async function historyFor(page: Page) {
   const origin = new URL(page.url()).origin
@@ -53,7 +54,7 @@ test('30% viewer, gestures, reversible real geometry and list synchronization', 
   await expect(viewer).toHaveAttribute('data-state', 'ASSEMBLED')
   await expect(page.locator('[data-line=rice]')).toContainText('As needed')
   await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Cooking instructions' })).toBeAttached()
+  await expect(page.getByRole('heading', { name: 'Steps', level: 2 })).toBeAttached()
   expect(await historyFor(page)).toEqual([])
 })
 test('swiping or tapping the next dish changes recipe without stacking history', async ({ page }) => {
@@ -143,9 +144,9 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
   await expect(page.getByRole('button', { name: 'Remove bookmark' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Start cooking' }).click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.ingredients-total li')).toHaveCount(await page.locator('[data-line]').count())
-  await expect(dialog.locator('.ingredients-total')).toContainText('4 cloves')
-  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
+  await expect(dialog.locator('.gather li')).toHaveCount(await page.locator('[data-line]').count())
+  await expect(dialog.locator('.gather')).toContainText('4 cloves')
+  await dialog.getByRole('button', { name: 'Start', exact: true }).click()
   for (let i = 0; i < 6; i++) {
     await expect(dialog.getByText(`Step ${i + 1} of 6`)).toBeVisible()
     const heading = dialog.locator('h3.step-title')
@@ -155,12 +156,12 @@ test('guided cooking, save, explicit safety checks and idempotent history', asyn
       await check.check()
       await expect(heading).toBeFocused()
     }
-    await dialog.getByRole('button', { name: i === 5 ? 'Review and finish' : 'Next step' }).click()
+    await dialog.getByRole('button', { name: i === 5 ? 'Finish' : 'Next', exact: true }).click()
   }
   expect(await historyFor(page)).toEqual([])
-  await dialog.getByRole('combobox', { name: 'Batches cooked' }).selectOption('1.5')
-  await dialog.getByRole('button', { name: 'Confirm cooked' }).click()
-  await expect(dialog.getByRole('heading', { name: 'Cooking complete' })).toBeVisible()
+  await dialog.getByRole('combobox', { name: 'How much?' }).selectOption('1.5')
+  await dialog.getByRole('button', { name: 'Yes, I cooked it' }).click()
+  await expect(dialog.getByRole('heading', { name: 'Enjoy your meal!' })).toBeVisible()
   const saved = await historyFor(page)
   expect(saved).toHaveLength(1)
   expect(saved[0].actualPortions).toBe('1.5')
@@ -203,14 +204,13 @@ test('guide warns about a clock jump without claiming completion', async ({ page
   await open(page)
   await page.getByRole('button', { name: 'Start cooking' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
-  await dialog.getByRole('spinbutton', { name: 'Seconds' }).fill('45')
-  await dialog.getByRole('button', { name: 'Add timer' }).click()
+  await dialog.getByRole('button', { name: 'Start', exact: true }).click()
+  await setTimer(dialog, '0:45')
   await expect(dialog.locator('.timer-row .time')).toContainText('0:')
   await page.evaluate(() => {
     window.dispatchEvent(new Event('jump-clock'))
   })
-  await expect(dialog.getByRole('status').filter({ hasText: 'Clock changed' })).toBeVisible()
+  await expect(dialog.getByRole('status').filter({ hasText: 'Your clock changed' })).toBeVisible()
   await expect(dialog.locator('.timer-row .time')).not.toContainText('Time’s up')
   expect(await historyFor(page)).toEqual([])
 })

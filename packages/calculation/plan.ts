@@ -11,6 +11,7 @@ import {
   type Money,
   type PlanRequest,
   type Serving,
+  type Sort,
 } from '../contracts/plan.ts'
 import { rational, scaleRecipe, validPortions } from './scale.ts'
 
@@ -143,6 +144,7 @@ function basket(needs: Needs, book: Book, wish: Wish): Basket {
   const total = groceries.reduce((sum, one) => sum + (one.cost_minor ?? 0), 0)
   const unpriced = groceries.filter((one) => one.cost_minor === null).length
   const budget = wish.budget.amount_minor
+  const sold = groceries.filter((one) => one.buy)
   return {
     groceries,
     total_minor: total,
@@ -150,6 +152,7 @@ function basket(needs: Needs, book: Book, wish: Wish): Basket {
     unpriced,
     left_minor: budget - total,
     fits: fit(total, unpriced, budget),
+    stocked: { have: sold.filter((one) => one.home).length, of: sold.length },
   }
 }
 
@@ -214,28 +217,38 @@ function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book
   }
   return MEALS.flatMap((one) => courses.get(one) ?? [])
 }
-/**
- * The best dishes for this request, at most `limit`: first those the budget covers, then those
- * that leave room for more of the day's meals, then the cheapest. Money is whole centavos.
- */
-export function suggest(candidates: Candidate[], wish: Wish, book: Book, limit = 5): Dish[] {
+/** Every dish that can feed these people at this meal, with its shop worked out, in no order yet. */
+export function costed(candidates: Candidate[], wish: Wish, book: Book): Dish[] {
   const all = candidates.flatMap((candidate) => size(candidate, wish, book) ?? [])
-  const reach = ({ day }: Dish) => day.filter(({ fits }) => fits !== 'over').length
-  // A missing price is said on the card. It does not push a cheap dish behind a dear one.
-  const within = ({ fits }: Dish) => Number(fits !== 'over')
   return all
     .filter(({ serving }) => serving.meals.includes(wish.meal))
     .map((one): Dish => {
       const own = basket(one.needs, book, wish)
       return { ...servingOf(one), ...own, day: dayFrom(one, own, all, wish, book) }
     })
+}
+/**
+ * The best of these dishes, at most `limit`. By value: first those the budget covers, then
+ * those that leave room for more of the day's meals, then the cheapest. By what is at home:
+ * those the budget covers, then the dish with the largest share already there.
+ */
+export function ranked(dishes: Dish[], sort: Sort, limit = 5): Dish[] {
+  const reach = ({ day }: Dish) => day.filter(({ fits }) => fits !== 'over').length
+  // A missing price is said on the card. It does not push a cheap dish behind a dear one.
+  const within = ({ fits }: Dish) => Number(fits !== 'over')
+  // Two shares are compared by multiplying across, so nothing is divided or rounded.
+  const there = (a: Dish, b: Dish) => b.stocked.have * a.stocked.of - a.stocked.have * b.stocked.of
+  const cheaper = (a: Dish, b: Dish) => a.total_minor - b.total_minor
+  return [...dishes]
     .sort((a, b) =>
-      wish.sort === 'cheapest'
-        ? a.total_minor - b.total_minor
-        : within(b) - within(a) || reach(b) - reach(a) || a.total_minor - b.total_minor,
+      sort === 'cheapest'
+        ? cheaper(a, b)
+        : within(b) - within(a) || (sort === 'home' ? there(a, b) : reach(b) - reach(a)) || cheaper(a, b),
     )
     .slice(0, limit)
 }
+export const suggest = (candidates: Candidate[], wish: Wish, book: Book, limit = 5) =>
+  ranked(costed(candidates, wish, book), wish.sort, limit)
 /** One shopping list for the dishes picked for the day. Picks that cannot feed everyone drop out. */
 export function menuOf(picks: { meal: Meal; candidate: Candidate }[], wish: Wish, book: Book): Menu | null {
   const sized = picks.flatMap(({ meal, candidate }) => {
@@ -243,8 +256,21 @@ export function menuOf(picks: { meal: Meal; candidate: Candidate }[], wish: Wish
     return one ? [{ meal, one }] : []
   })
   if (!sized.length) return null
+  const shop = basket(together(sized.map(({ one }) => one.needs)), book, wish)
+  // What each line costs when every dish is shopped for by itself, to set beside the one shop.
+  const alone = new Map<string, number>()
+  for (const { one } of sized)
+    for (const line of basket(one.needs, book, wish).groceries)
+      alone.set(line.ingredientId, (alone.get(line.ingredientId) ?? 0) + (line.cost_minor ?? 0))
+  const apart = [...alone.values()].reduce((sum, cost) => sum + cost, 0)
   return {
-    ...basket(together(sized.map(({ one }) => one.needs)), book, wish),
+    ...shop,
     courses: sized.map(({ meal, one }) => ({ meal, ...servingOf(one) })),
+    apart_minor: apart,
+    // Packs are rounded up once instead of once a dish, so together is never the dearer way.
+    saved_minor: apart - shop.total_minor,
+    shared: shop.groceries
+      .filter((line) => (alone.get(line.ingredientId) ?? 0) > (line.cost_minor ?? 0))
+      .map(({ name }) => name),
   }
 }

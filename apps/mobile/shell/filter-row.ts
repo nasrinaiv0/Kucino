@@ -7,6 +7,8 @@ export type Group = {
   chosen: Set<string>
   /** Shown while nothing is chosen. */
   none?: string
+  /** Waits behind "More" until it is asked for, or until something in it is chosen. */
+  rare?: boolean
   /** Said above the choices. */
   note?: string | undefined
   /** Said under the choices, about what cannot be chosen yet. */

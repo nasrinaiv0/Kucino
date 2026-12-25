@@ -32,20 +32,7 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
     el(
       'div',
       'page-scroll',
-      el(
-        'header',
-        'page-head',
-        el('h1', '', title),
-        el(
-          'p',
-          'lede',
-          t(
-            'Cooks who changed how the world eats.',
-            'Mga kusinerong nagbago sa pagkain ng mundo.',
-            'Cuochi che hanno cambiato il modo di mangiare.',
-          ),
-        ),
-      ),
+      el('header', 'page-head', el('h1', '', title)),
       filter?.summary,
       filter && none,
       chefs.length
@@ -59,9 +46,9 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
             'p',
             '',
             t(
-              'These chefs are not affiliated with Kucino. None of the recipes are theirs.',
-              'Walang kaugnayan sa Kucino ang mga chef na ito. Hindi sa kanila ang mga resipe.',
-              'Questi chef non hanno legami con Kucino. Nessuna ricetta è loro.',
+              'Not affiliated with Kucino. Not their recipes.',
+              'Walang kaugnayan sa Kucino. Hindi nila resipe ang mga ito.',
+              'Nessun legame con Kucino. Le ricette non sono loro.',
             ),
           ),
           recipeNotice(),
@@ -96,7 +83,7 @@ export function chefPage(chef: Chef, origin: Origin): Page {
         el('h1', '', chef.name),
         el('p', 'place', `${chef.city}, ${origin(chef.country)}`),
         el('p', 'summary', local(chef.summary)),
-        link(chef.source, t('Read more on Wikipedia', 'Magbasa pa sa Wikipedia', 'Continua su Wikipedia')),
+        link(chef.source, t('Read more', 'Magbasa pa', 'Leggi di più')),
         el(
           'footer',
           'fine',
@@ -116,9 +103,9 @@ export function chefPage(chef: Chef, origin: Origin): Page {
             'p',
             '',
             t(
-              'Not affiliated with Kucino. The recipes here are not theirs.',
-              'Walang kaugnayan sa Kucino. Hindi sa kanila ang mga resipe rito.',
-              'Nessun legame con Kucino. Le ricette qui non sono sue.',
+              'Not affiliated with Kucino. Not their recipes.',
+              'Walang kaugnayan sa Kucino. Hindi nila resipe ang mga ito.',
+              'Nessun legame con Kucino. Le ricette non sono loro.',
             ),
           ),
           recipeNotice(),

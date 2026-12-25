@@ -11,6 +11,7 @@ import {
   writeChoice,
   writeSaves,
 } from './copy.ts'
+import { applyPalette, chosenPalette, PALETTES } from './palette.ts'
 import { bridge as find, type Handler } from './phone.ts'
 
 /**
@@ -29,7 +30,7 @@ type Setting = {
   /** Takes a choice from another device, or says that it cannot. */
   take(value: string, starting: boolean): boolean
 }
-type Name = 'language' | 'theme' | 'accent'
+type Name = 'language' | 'theme' | 'palette' | 'accent'
 type Kept = Choice & { seen: string | null }
 /** What this device last knew. Changes no later than `fence` belong to another Apple account. */
 type Journal = { fence: number; saves: Saves; choices: Partial<Record<Name, Kept>> }
@@ -64,6 +65,14 @@ const SETTINGS: Record<Name, Setting> = {
       return true
     },
   },
+  palette: {
+    now: () => chosen('kucino-ui-palette', chosenPalette),
+    take(value) {
+      const palette = PALETTES.find((one) => one === value)
+      if (palette) applyPalette(palette)
+      return true
+    },
+  },
   accent: {
     now: () => chosen('kucino-ui-accent', chosenAccent),
     take(value) {
@@ -73,7 +82,7 @@ const SETTINGS: Record<Name, Setting> = {
     },
   },
 }
-const NAMES: readonly Name[] = ['language', 'theme', 'accent']
+const NAMES: readonly Name[] = ['language', 'theme', 'palette', 'accent']
 
 function readJournal(): Journal {
   const journal: Journal = { fence: 0, saves: noSaves(), choices: {} }

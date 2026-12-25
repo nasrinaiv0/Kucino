@@ -49,9 +49,9 @@ export function languageSheet(choose: (tag: string) => void) {
       'p',
       'quiet',
       t(
-        'English, Filipino and Italiano were written by people. The other languages were translated by a machine and no native speaker has checked them yet. In those, recipes and safety notes stay in English.',
-        'Isinulat ng tao ang English, Filipino at Italiano. Isinalin ng makina ang ibang wika at wala pang katutubong nagsasalita ang sumuri. Sa mga iyon, nananatiling English ang mga resipe at paalala sa kaligtasan.',
-        'English, Filipino e Italiano sono stati scritti da persone. Le altre lingue sono tradotte da una macchina e nessun madrelingua le ha ancora controllate. In quelle lingue, ricette e note di sicurezza restano in inglese.',
+        'Other languages are machine translated. Their recipes and safety notes stay in English.',
+        'Isinalin ng makina ang ibang wika. Nananatiling English ang mga resipe at paalala sa kaligtasan nila.',
+        'Le altre lingue sono tradotte da una macchina. Ricette e note di sicurezza restano in inglese.',
       ),
     ),
     list,

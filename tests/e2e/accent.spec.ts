@@ -5,12 +5,12 @@ const token = (name: string) =>
 
 test('an accent chosen in the options colours the app at once and is kept', async ({ page }) => {
   await page.goto('/#/')
-  await expect(page.locator('html')).toHaveAttribute('data-accent', 'caramel')
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'own')
   const before = await page.evaluate(token('--action'))
-  await page.getByRole('button', { name: 'App options' }).click()
-  const accents = page.getByRole('group', { name: 'Accent colour' })
+  await page.getByRole('button', { name: 'Settings' }).click()
+  const accents = page.getByRole('group', { name: 'Colour' })
   await expect(accents.getByRole('button')).toHaveCount(6)
-  await expect(accents.getByRole('button', { name: 'Caramel' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(accents.getByRole('button', { name: 'Theme colour' })).toHaveAttribute('aria-pressed', 'true')
   // Every dot shows its own colour, whichever accent is on.
   const dots = await accents
     .getByRole('button')
@@ -23,9 +23,14 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
   await page.keyboard.press('Escape')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'sage')
-  // The open tab is told by its icon's colour alone: there is no pill under it.
+  // The accent is in the open tab's icon. The pill behind it is a shade of the ink, not of the accent.
   const tab = page.locator('.tab-link[aria-current]')
-  expect(await tab.evaluate((link) => getComputedStyle(link, '::before').content)).toBe('none')
+  const pill = () => page.locator('.tab-pill').evaluate((node) => getComputedStyle(node).backgroundColor)
+  const shade = await pill()
+  await page.evaluate(() => {
+    document.documentElement.dataset.accent = 'berry'
+  })
+  expect(await pill()).toBe(shade)
   expect(await tab.evaluate((link) => getComputedStyle(link).color)).not.toBe(
     await page
       .locator('.tab-link:not([aria-current])')
@@ -36,7 +41,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
 test('keyboard focus is a soft glow, never a ring, and never in the accent colour', async ({ page }) => {
   await page.goto('/#/')
   // Focus that arrives by keyboard, as it does for people who do not touch the screen.
-  const focused = page.getByRole('button', { name: 'App options' })
+  const focused = page.getByRole('button', { name: 'Settings' })
   await focused.focus()
   await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')

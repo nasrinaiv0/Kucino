@@ -21,19 +21,21 @@ const ORDER: Partial<Record<Facet, readonly string[]>> = {
   meal: ['breakfast', 'lunch', 'dinner'],
   level: ['easy', 'medium', 'hard'],
 }
+/** What most people look for first. The other groups wait behind "More". */
+const COMMON: readonly Facet[] = ['type', 'country', 'meal', 'diet']
 function aside(facet: Facet, silent: number) {
   const parts = [
     facet === 'type' &&
       t(
-        'Chef’s specials are Kucino’s own picks. No chef made or approved them.',
-        'Mga pili ng Kucino ang espesyal ng chef. Walang chef na gumawa o nag-apruba.',
-        'Le specialità dello chef sono scelte di Kucino. Nessuno chef le ha create o approvate.',
+        'Chef’s specials are Kucino’s picks, not a chef’s.',
+        'Pili ng Kucino ang espesyal ng chef, hindi ng chef.',
+        'Le specialità dello chef le sceglie Kucino, non uno chef.',
       ),
     facet === 'diet' &&
       t(
-        'The recipe lists no pork and no alcohol. This is not a halal certificate.',
-        'Walang nakalistang baboy o alak sa recipe. Hindi ito sertipiko ng halal.',
-        'La ricetta non elenca maiale né alcol. Non è un certificato halal.',
+        'No pork, no alcohol. Not a halal certificate.',
+        'Walang baboy, walang alak. Hindi ito sertipiko ng halal.',
+        'Senza maiale né alcol. Non è un certificato halal.',
       ),
     facet === 'time' &&
       t('Preparing and cooking together.', 'Paghahanda at pagluluto.', 'Preparazione e cottura insieme.'),
@@ -43,16 +45,8 @@ function aside(facet: Facet, silent: number) {
       facet !== 'diet' &&
       tn(
         silent,
-        [
-          '{n} dish does not say, so a choice here leaves it out.',
-          'Hindi sinasabi ng {n} putahe, kaya hindi ito lalabas kapag pumili rito.',
-          '{n} piatto non lo indica: scegliendo qui resta fuori.',
-        ],
-        [
-          '{n} dishes do not say, so a choice here leaves them out.',
-          'Hindi sinasabi ng {n} putahe, kaya hindi sila lalabas kapag pumili rito.',
-          '{n} piatti non lo indicano: scegliendo qui restano fuori.',
-        ],
+        ['{n} dish does not say.', 'Hindi ito sinasabi ng {n} putahe.', '{n} piatto non lo indica.'],
+        ['{n} dishes do not say.', 'Hindi ito sinasabi ng {n} putahe.', '{n} piatti non lo indicano.'],
       ),
   ]
   return parts.filter((part) => part !== false).join(' ') || undefined
@@ -84,6 +78,7 @@ function facetGroups({ cards, choice, origin, count }: Options): Group[] {
     return [
       {
         name: facetName(facet),
+        rare: !COMMON.includes(facet),
         options,
         chosen: choice[facet],
         note: aside(facet, unsaid(dishes, facet)),
@@ -104,11 +99,12 @@ function avoiding({ cards, excluded }: Options): Group[] {
       name: t('Hide ingredients', 'Itago ang sangkap', 'Nascondi ingredienti'),
       options: choices([...names.keys()], (id) => names.get(id) ?? id),
       chosen: excluded,
+      rare: true,
       none: t('None', 'Wala', 'Nessuno'),
       note: t(
-        'Hides dishes that list these, for this visit only. This is not an allergy check and not a guarantee: read every label.',
-        'Itinatago ang mga putaheng may ganito, sa pagbisitang ito lang. Hindi ito pagsusuri sa allergy at hindi garantiya: basahin ang bawat etiketa.',
-        'Nasconde i piatti che li elencano, solo per questa visita. Non è un controllo per le allergie né una garanzia: leggi ogni etichetta.',
+        'Not an allergy check. Always read the label.',
+        'Hindi ito pagsusuri sa allergy. Basahin lagi ang label.',
+        'Non è un controllo per le allergie. Leggi sempre l’etichetta.',
       ),
       word: (label) => {
         return fill(t('No {name}', 'Walang {name}', 'Senza {name}'), { name: inSentence(label) })
@@ -118,7 +114,9 @@ function avoiding({ cards, excluded }: Options): Group[] {
 }
 export function dishFilter(options: Options) {
   return filterButton({
-    groups: [...facetGroups(options), ...avoiding(options)],
+    groups: [...facetGroups(options), ...avoiding(options)].sort(
+      (a, b) => Number(!!a.rare) - Number(!!b.rare),
+    ),
     changed: options.changed,
     settled: options.settled,
     counted: dishCount,

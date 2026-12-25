@@ -189,6 +189,22 @@ The owner asked for a halal mark on every halal dish. The mark says **"Halal-fri
 - [ ] The Filipino and Italian questions and answers were written by a non-native speaker.
 - [ ] **PersonaPlex was asked for by the owner and is not connected.** See [the note on it](personaplex.md) for why, what it would cost to try, and what has to be true first.
 
+## 16. The planner's second version and the optional model reader (calculations, privacy, AI)
+
+- [ ] `packages/calculation/plan.ts`: a day's menu shares one shopping list, so packs are rounded up once for all dishes. "One shop saves" is the difference between that and buying for each dish alone. Check the sums, and the new orders `cheapest` and `home`.
+- [ ] `packages/contracts/plan.ts` changed: `budget` may be `null` until the first message is read, and `home`, `sort` and `allow` are new. `POST /v1/plans/generate` is still in memory only, still needs the demo session, and still stores nothing. **There is no limit on how often one session may call it.** With a paid model behind it, that has to be added first.
+- [ ] `apps/api/{reader,model-reader}.ts`: the model is off unless `KUCINO_READER=model`, `ANTHROPIC_API_KEY` and `KUCINO_READER_MODEL` are all set. None is set anywhere, no request was ever made to a real model, and the tests use a stand-in for the network. What is sent is the typed line and the names of foods Kucino knows. What comes back must fit a strict schema, a food must be one that was sent, and anything else falls back to the rules.
+- [ ] The model may add an allergy, a food to avoid or a halal question. It cannot take one away, and cannot set a budget, a price or an amount. Check `joined` in `reader.ts`.
+- [ ] Privacy: nothing is sent before the person presses "Allow" for that company by name, and Settings of the planner can take it back. The provider's own retention terms need a legal reading and a line in the privacy policy.
+- [ ] Dependency: `@anthropic-ai/sdk` 1.25.0 and eight packages under it, on the server only. One of them, `fast-sha256`, is under the Unlicense.
+
+## 17. The welcome, simpler screens and themes (content, sessions)
+
+- [ ] `apps/mobile/intro`: the lines are spoken by the device's own voice after a press. The Filipino and Italian lines were written by a non-native speaker.
+- [ ] `apps/mobile/guide.ts`: closing the cooking sheet in the middle of a step now sends `pause`. Timers go on running, and Home offers to continue. Confirm that this fits the session rules.
+- [ ] Shorter warnings: please read the allergy, temperature, halal, chef and privacy texts as they are now. Their meaning was meant to stay the same. The old wording is in the diff.
+- [ ] `apps/native/ios/CloudOrder.swift`: `palette` joins the closed list of what may be kept in iCloud. It holds one of three words. The launch screens and the Android window behind the page stay in Cozy's colours whichever theme is chosen.
+
 ## 6. Not verified by the author
 
 - Nothing ran on an iPhone, iPad or Android device, or in Safari.

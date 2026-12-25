@@ -11,14 +11,14 @@ import {
   Bone,
   BookOpen,
   ChevronRight,
-  Contrast,
-  History,
   Languages,
   Palette,
   Refresh,
+  ShieldCheck,
   Trash,
   Wind,
 } from './icons.ts'
+import { welcome, welcomeRow } from './intro/index.ts'
 import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
@@ -32,6 +32,7 @@ import { feel } from './shell/haptics.ts'
 import { languageSheet } from './shell/language.ts'
 import { morph } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
+import { applyPalette, palettePicker } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
 import type { Tab } from './shell/tabs.ts'
 import { TONGUES } from './shell/tongues.ts'
@@ -69,7 +70,7 @@ const places = new Map<string, number>()
 const EXPLORE = '#/explore'
 const excluded = new Set<string>()
 const recipes = () => t('Recipes', 'Mga resipe', 'Ricette')
-const options = () => t('Recipe options', 'Mga opsiyon', 'Opzioni ricetta')
+const options = () => t('Settings', 'Mga setting', 'Impostazioni')
 const recipeUrl = (card: RecipeCard) => `#/recipe/${card.id}/${card.version}`
 const spoken = el('p', 'sr')
 spoken.setAttribute('role', 'status')
@@ -145,11 +146,7 @@ function failure() {
       el(
         'p',
         '',
-        t(
-          'This recipe isn’t available. Check your connection or choose another recipe.',
-          'Hindi makuha ang resipe. Suriin ang koneksiyon o pumili ng iba.',
-          'Ricetta non disponibile. Controlla la connessione o scegline un’altra.',
-        ),
+        t('This did not open. Try again.', 'Hindi ito nabuksan. Subukan muli.', 'Non si è aperta. Riprova.'),
       ),
       action(t('Try again', 'Subukan muli', 'Riprova'), Refresh, () => location.reload()),
       kitchen.cards.length > 0 && action(recipes(), BookOpen, browse, 'secondary'),
@@ -281,9 +278,12 @@ function settings() {
     fill(t('Language: {name}', 'Wika: {name}', 'Lingua: {name}'), { name: mine.textContent }),
   )
   const themes = el('div', 'segments')
+  themes.setAttribute('role', 'group')
+  themes.setAttribute('aria-label', t('Light or dark', 'Maliwanag o madilim', 'Chiaro o scuro'))
+  const accents = accentPicker()
   for (const style of ['system', 'light', 'dark'] as const) {
     const label = {
-      system: t('System', 'Sistema', 'Sistema'),
+      system: t('Auto', 'Awto', 'Auto'),
       light: t('Light', 'Maliwanag', 'Chiaro'),
       dark: t('Dark', 'Madilim', 'Scuro'),
     }[style]
@@ -315,19 +315,19 @@ function settings() {
     steam.append(b)
   }
   const clear = action(
-    t('Forget this profile', 'Alisin ang profile', 'Dimentica questo profilo'),
+    t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati'),
     Trash,
     () => {
       const warn = el(
         'p',
         '',
         t(
-          'You will lose local access to saved recipes and any unsynced cooking progress.',
-          'Mawawala ang access sa mga resipe at hindi pa na-sync na gawain.',
-          'Perderai l’accesso locale alle ricette e ai progressi non sincronizzati.',
+          'You will lose your saved recipes and history.',
+          'Mawawala ang mga naka-save mong resipe at kasaysayan.',
+          'Perderai le ricette salvate e la cronologia.',
         ),
       )
-      const confirm = action(t('Confirm reset', 'Kumpirmahin', 'Conferma'), Trash, async () => {
+      const confirm = action(t('Yes, erase it', 'Oo, burahin', 'Sì, cancella'), Trash, async () => {
         confirm.disabled = true
         try {
           await kitchen.leave()
@@ -337,7 +337,13 @@ function settings() {
           location.reload()
         } catch {
           confirm.disabled = false
-          announce(t('Please reconnect and retry.', 'Kumonekta at subukan muli.', 'Riconnettiti e riprova.'))
+          announce(
+            t(
+              'No connection. Try again.',
+              'Walang koneksyon. Subukan muli.',
+              'Nessuna connessione. Riprova.',
+            ),
+          )
         }
       })
       clear.replaceWith(warn, confirm)
@@ -354,20 +360,22 @@ function settings() {
       t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
     ),
     meatPicker((meat) => afterClose(dialog, () => swap(meat))),
-    el('h3', '', icon(Contrast), t('Appearance', 'Hitsura', 'Aspetto')),
+    // The three belong together, so one name and one look over all of them is enough.
+    el('h3', '', icon(Palette), t('Theme', 'Tema', 'Tema')),
+    palettePicker(accents.mark),
     themes,
-    el('h3', '', icon(Palette), t('Accent colour', 'Kulay ng diin', 'Colore d’accento')),
-    accentPicker(),
-    el('h3', '', icon(Wind), t('Steam and mist', 'Usok at singaw', 'Vapore e nebbia')),
+    accents.row,
+    el('h3', '', icon(Wind), t('Steam', 'Singaw', 'Vapore')),
     steam,
-    el('h3', '', icon(History), t('Cooking and privacy', 'Pagluluto at privacy', 'Cucina e privacy')),
+    welcomeRow(kitchen, (then) => afterClose(dialog, then)),
+    el('h3', '', icon(ShieldCheck), t('Privacy', 'Privacy', 'Privacy')),
     el(
       'p',
       'quiet',
       t(
-        'Temporary demo profile. No location. Only meals you confirm are saved.',
-        'Pansamantalang profile. Walang lokasyon. Kumpirmadong luto lang ang itatala.',
-        'Profilo demo temporaneo. Nessuna posizione. Salviamo solo i piatti confermati.',
+        'No account. No location. Your data here is temporary.',
+        'Walang account. Walang lokasyon. Pansamantala ang datos mo rito.',
+        'Nessun account. Nessuna posizione. I tuoi dati qui sono temporanei.',
       ),
     ),
     el(
@@ -375,14 +383,14 @@ function settings() {
       'quiet',
       kitchen.recovery?.persistent
         ? t(
-            'Encrypted offline recovery for up to 24 hours.',
-            'Naka-encrypt na pag-recover hanggang 24 na oras.',
-            'Ripristino offline cifrato fino a 24 ore.',
+            'Works offline for up to 24 hours.',
+            'Gumagana nang offline hanggang 24 na oras.',
+            'Funziona offline fino a 24 ore.',
           )
         : t(
-            'Offline recovery unavailable.',
-            'Walang offline recovery.',
-            'Ripristino offline non disponibile.',
+            'This device cannot keep things for offline use.',
+            'Hindi makapag-imbak ang device para sa offline.',
+            'Questo dispositivo non conserva nulla per l’uso offline.',
           ),
     ),
     clear,
@@ -393,7 +401,7 @@ function disconnected() {
   active?.refresh()
   screen?.refresh?.()
 }
-applyTheme()
+applyPalette()
 applyAccent()
 followPhone()
 feel()
@@ -416,7 +424,11 @@ if ('serviceWorker' in navigator)
 // The words of the chosen language come first, so the first screen is not drawn in English
 // and then again. For the three written languages nothing is fetched.
 void speak(tongue, false)
-  .then(() => kitchen.init())
+  .then(() => {
+    // A first visit is welcomed at once. The dishes go on loading behind the welcome.
+    welcome(kitchen)
+    return kitchen.init()
+  })
   .then(() => {
     followCloud(kitchen, () => void route())
     return route()

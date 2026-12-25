@@ -1,7 +1,8 @@
 import type { Finish, Progress, Scaled, Session } from '../../packages/contracts/cooking.ts'
+import { duration, timerTools } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, portionLabel, warnings } from './detail.ts'
-import { ArrowLeft, ArrowRight, Check, Clock, Pause, Play, Timer as TimerIcon, Undo, X } from './icons.ts'
+import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
 import {
   action,
   alertText,
@@ -20,17 +21,19 @@ import {
 import { cookVoice } from './voice/controls.ts'
 import { remain, sceneOf } from './voice/scene.ts'
 
-function duration(ms: number) {
-  const s = Math.ceil(ms / 1000)
-  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
-}
 export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   let session = resume
   const snapshot = resume?.snapshot ?? data
   const recipe = snapshot.recipe
   const title = local(recipe.title)
   const card = kitchen.cards.find((c) => c.id === recipe.id && c.version === recipe.version)
-  const panel = sheet(title, 'guided', () => void kitchen.refresh())
+  const panel = sheet(title, 'guided', () => {
+    // Leaving is pausing: the place is kept, the timers run on, and "Continue cooking" waits on
+    // the recipe. Nothing is lost if it cannot be noted, so a failure needs no word to anyone.
+    const left = cooking && !busy && session?.state === 'in_progress' ? session : null
+    const noted = left ? kitchen.update(left, { kind: 'pause' }).catch(() => {}) : Promise.resolve()
+    void noted.then(() => kitchen.refresh())
+  })
   const { body } = panel
   let busy = false,
     alive = true,
@@ -38,6 +41,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   // Reading aloud, and in the phone apps the spoken commands. Its pause is not a cooking pause.
   const spoken = cookVoice()
   let onStep = false
+  // Whether a step is on the screen, rather than what comes before the first or after the last.
+  let cooking = false
   const timers = el('div', 'timers')
   const clockWarning = el('p', 'network')
   clockWarning.setAttribute('role', 'status')
@@ -76,13 +81,14 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     spoken?.dispose()
     clearInterval(clock)
   })
-  const left = t('Previous', 'Bumalik', 'Indietro')
-  const finishText = t('Review and finish', 'Suriin at tapusin', 'Rivedi e termina')
+  const left = t('Back', 'Bumalik', 'Indietro')
+  const finishText = t('Finish', 'Tapusin', 'Termina')
   function render(...nodes: HTMLElement[]) {
     if (!alive) return
     clearInterval(clock)
     // Only a step is read. Any other screen ends the reading.
     if (!onStep) spoken?.rest()
+    cooking = onStep
     onStep = false
     // Restore interaction before trying to focus descendants of an inert body.
     body.inert = false
@@ -96,18 +102,18 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   }
   function conflict() {
     render(
-      el('h3', '', t('Progress changed', 'Nagbago ang progreso', 'Progressi modificati')),
+      el('h3', '', t('Steps changed', 'Nagbago ang mga hakbang', 'Passaggi cambiati')),
       el(
         'p',
         '',
         t(
-          'Another session changed these steps. Reload to discard conflicting local changes.',
-          'May nagbago sa ibang sesyon. I-reload upang alisin ang lokal na pagbabago.',
-          'Modifiche da un’altra sessione. Ricarica per scartare le modifiche locali in conflitto.',
+          'These steps changed on another device.',
+          'Nagbago ang mga hakbang sa ibang device.',
+          'Questi passaggi sono cambiati su un altro dispositivo.',
         ),
       ),
       action(
-        t('Reload saved steps', 'I-reload ang mga hakbang', 'Ricarica passaggi'),
+        t('Get the latest', 'Kunin ang bago', 'Aggiorna'),
         Undo,
         () =>
           void perform(async () => {
@@ -127,25 +133,25 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       const unsynced = await kitchen.recovery?.pending()
       warning.textContent = unsynced
         ? t(
-            'Saved on this device. Reconnect to sync.',
-            'Nasa device ang datos. Kumonekta para mai-sync.',
-            'Salvato sul dispositivo. Riconnettiti per sincronizzare.',
+            'Offline. Saved on this device.',
+            'Offline. Naka-save sa device.',
+            'Offline. Salvato sul dispositivo.',
           )
         : ''
       if (pending) {
         finishing = pending === 'finish' ? session?.id : undefined
         render(
-          el('h3', '', t('Awaiting sync', 'Naghihintay ng sync', 'In attesa di sincronizzazione')),
+          el('h3', '', t('Saved here for now', 'Naka-save muna rito', 'Salvato qui per ora')),
           el(
             'p',
             '',
             t(
-              'History updates after the server confirms.',
-              'Ia-update ang tala kapag nakumpirma na.',
-              'La cronologia si aggiorna dopo la conferma del server.',
+              'It joins your history once you are online.',
+              'Mapupunta ito sa kasaysayan mo kapag online ka na.',
+              'Entrerà nella cronologia quando sarai online.',
             ),
           ),
-          action(t('Retry sync', 'Subukang muli', 'Riprova'), Undo, () => {
+          action(t('Try again', 'Subukan muli', 'Riprova'), Undo, () => {
             if (!navigator.onLine) return announce(warning.textContent || alertText())
             void kitchen.reconnect().catch(() => {
               if (alive && finishing) announce(alertText())
@@ -207,9 +213,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
             ? t('Check time', 'Suriin ang oras', 'Verifica il tempo')
             : value === 0
               ? t(
-                  'Time’s up · Check the food',
-                  'Tapos na · Suriin ang luto',
-                  'Tempo scaduto · Controlla il cibo',
+                  'Time’s up. Check the food.',
+                  'Tapos na. Suriin ang luto.',
+                  'Tempo scaduto. Controlla il cibo.',
                 )
               : duration(value)
         if (text.textContent !== label) text.textContent = label
@@ -224,9 +230,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       const uncertain = !!ticks.length && !!kitchen.recovery?.uncertain()
       const message = uncertain
         ? t(
-            'Clock changed. Check the food and each timer manually.',
-            'Nagbago ang oras. Suriin ang pagkain at bawat timer.',
-            'L’orologio è cambiato. Verifica il cibo e ogni timer manualmente.',
+            'Your clock changed. Check the food.',
+            'Nagbago ang oras. Suriin ang luto.',
+            'L’orologio è cambiato. Controlla il cibo.',
           )
         : ''
       if (clockWarning.textContent !== message) clockWarning.textContent = message
@@ -235,8 +241,9 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     tick()
     if (ticks.length) clock = window.setInterval(tick, 400)
   }
-  function quantities(ids: string[]) {
-    const items = el('ul', 'gather ingredients-total')
+  /** The ingredients as pictures. How each is prepared is said once, before the first step. */
+  function quantities(ids: string[], notes = false) {
+    const items = el('ul', notes ? 'gather' : 'gather used')
     for (const id of ids) {
       const at = snapshot.lines.findIndex((l) => l.id === id)
       const line = snapshot.lines[at]
@@ -252,7 +259,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
           ' ',
           el('b', '', line.measurement),
           ' ',
-          el('small', '', note),
+          notes && note ? el('small', '', note) : null,
         ),
       )
     }
@@ -284,12 +291,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     const prep = el('div', 'step-lines', ...lines)
     const items = quantities(current.lines)
     const checkText = current.critical
-      ? t(
-          'I completed this safety step',
-          'Nagawa ko ang hakbang pangkaligtasan',
-          'Ho completato questo controllo',
-        )
-      : t('Step complete', 'Tapos na', 'Fatto')
+      ? t('I checked this', 'Nasuri ko na ito', 'Ho controllato')
+      : t('Done', 'Tapos na', 'Fatto')
     const done = session.completedSteps.includes(current.id)
     const safety = checking(checkText, done, (value) =>
       send({ kind: 'check', stepId: current.id, done: value }),
@@ -320,7 +323,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       'secondary',
     )
     previous.disabled = !prev
-    const advance = action(next ? t('Next step', 'Susunod', 'Avanti') : finishText, ArrowRight, () => {
+    const advance = action(next ? t('Next', 'Susunod', 'Avanti') : finishText, ArrowRight, () => {
       if (next) send({ kind: 'step', stepId: next.id })
       else review()
     })
@@ -337,13 +340,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
                 t('This is the last step.', 'Ito na ang huling hakbang.', 'Questo è l’ultimo passaggio.'),
               )
             else if (current.critical && !done)
-              announce(
-                t(
-                  'Confirm the safety step first.',
-                  'Kumpirmahin muna ang hakbang pangkaligtasan.',
-                  'Conferma prima il controllo di sicurezza.',
-                ),
-              )
+              announce(t('Check the food first.', 'Suriin muna ang luto.', 'Prima controlla il cibo.'))
             else send({ kind: 'step', stepId: next.id })
           },
           back() {
@@ -357,57 +354,23 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
             }),
         }),
       )
-      onStep = true
     }
-    if (current.seconds) {
-      const seconds = current.seconds
-      tools.append(
-        action(duration(seconds * 1000), TimerIcon, () => makeTimer(seconds), 'small-action start'),
-      )
-    }
-    const input = el('input', 'seconds')
-    input.type = 'number'
-    input.step = '1'
-    input.min = '1'
-    input.max = '86400'
-    input.required = true
-    input.placeholder = t('Seconds', 'Segundo', 'Secondi')
-    input.setAttribute('aria-label', input.placeholder)
-    const add = action(
-      t('Add timer', 'Magdagdag ng oras', 'Aggiungi timer'),
-      Clock,
-      () => {
-        if (input.reportValidity()) makeTimer(input.valueAsNumber)
-      },
-      'small-action',
-    )
-    const edit = el('div', 'custom-timer', input, add)
-    const pause = action(
-      t('Pause cooking', 'Huminto muna', 'Pausa ricetta'),
-      Pause,
-      () => send({ kind: 'pause' }, () => panel.close()),
-      'plain',
-    )
+    onStep = true
+    const timer = timerTools(current.seconds, makeTimer)
+    tools.append(...timer.tools)
     render(
       el('div', 'count', status),
       bar,
       el('h3', 'step-title', local(current.title)),
-      prep,
+      // What goes in is seen before anything is read.
       ...(items.children.length
-        ? [
-            el(
-              'h4',
-              '',
-              t('Amounts for the whole recipe', 'Dami para sa buong resipe', 'Dosi per l’intera ricetta'),
-            ),
-            items,
-          ]
+        ? [items, el('p', 'quiet', t('Total amounts', 'Kabuuang dami', 'Dosi totali'))]
         : []),
+      prep,
       ...(current.critical ? [safety] : []),
       tools,
-      edit,
+      timer.row,
       timers,
-      pause,
       ...(spoken ? [spoken.note] : []),
       el('div', 'step-actions', previous, advance),
     )
@@ -415,16 +378,8 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   }
   function complete() {
     render(
-      el('h3', 'step-title', t('Cooking complete', 'Tapos na ang pagluluto', 'Preparazione completata')),
-      el(
-        'p',
-        '',
-        t(
-          'Saved to your history. Pantry unchanged.',
-          'Naitala na. Walang binawas sa imbakan.',
-          'Salvato. Dispensa invariata.',
-        ),
-      ),
+      el('h3', 'step-title', t('Enjoy your meal!', 'Kain na!', 'Buon appetito!')),
+      el('p', '', t('Saved to your history.', 'Naitala na sa kasaysayan mo.', 'Salvato nella cronologia.')),
       action(t('Done', 'Tapos', 'Fine'), Check, panel.close),
     )
     void kitchen.refresh()
@@ -434,9 +389,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     const missing = recipe.steps.find((s) => s.critical && !session?.completedSteps.includes(s.id))
     const batches = recipe.servings === null
     const actual = el('select', 'cooked-quantity')
-    const label = batches
-      ? t('Batches cooked', 'Dami ng niluto', 'Dosi preparate')
-      : t('Servings cooked', 'Mga inihandang hain', 'Porzioni preparate')
+    const label = batches ? t('How much?', 'Gaano karami?', 'Quanto?') : t('How many?', 'Ilan?', 'Quante?')
     const choices = batches ? 16 : 24
     for (let n = 1; n <= choices; n++) {
       const value = String(batches ? n / 2 : n)
@@ -445,28 +398,26 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       actual.append(option)
     }
     actual.value = snapshot.portions
-    const confirm = action(
-      t('Confirm cooked', 'Kumpirmahin ang pagluto', 'Conferma preparazione'),
-      Check,
-      () => {
-        send({ confirmCooked: true, actualPortions: actual.value, consumePantry: false }, complete)
-      },
-    )
+    const confirm = action(t('Yes, I cooked it', 'Oo, niluto ko', 'Sì, l’ho cucinato'), Check, () => {
+      send({ confirmCooked: true, actualPortions: actual.value, consumePantry: false }, complete)
+    })
     confirm.disabled = !!missing
     render(
       el('h3', 'step-title', finishText),
       el('p', '', `${title} · ${portionLabel(snapshot)}`),
       el('label', 'cooked-choice', label, actual),
+      el('p', '', t('This stops the timers.', 'Titigil ang mga timer.', 'Questo ferma i timer.')),
       el(
-        'p',
-        '',
-        t(
-          'Confirm after cooking. Timers stop and one meal is saved.',
-          'Kumpirmahin kapag luto na. Titigil ang mga timer at itatala.',
-          'Conferma dopo la cottura. I timer si fermano e il piatto viene salvato.',
+        'details',
+        'credits',
+        el(
+          'summary',
+          '',
+          icon(ShieldCheck, 18),
+          t('Food safety', 'Kaligtasan sa pagkain', 'Sicurezza alimentare'),
         ),
+        warnings(recipe),
       ),
-      warnings(recipe),
       timers,
       el(
         'div',
@@ -487,9 +438,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   }
   function preflight() {
     const start = action(
-      resume
-        ? t('Resume', 'Ituloy', 'Riprendi')
-        : t('Begin step 1', 'Simulan ang unang hakbang', 'Inizia dal primo passaggio'),
+      resume ? t('Resume', 'Ituloy', 'Riprendi') : t('Start', 'Simulan', 'Inizia'),
       Play,
       () => {
         void perform(async () => {
@@ -500,36 +449,22 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     )
     start.disabled = !resume && kitchen.disconnected
     render(
-      el('h3', 'step-title', t('Before you start', 'Bago magsimula', 'Prima di iniziare')),
+      el('h3', 'step-title', t('Get ready', 'Maghanda', 'Prepara')),
       el('p', 'quiet', portionLabel(snapshot)),
-      start,
-      el(
-        'p',
-        'quiet',
-        start.disabled
-          ? t('Reconnect to start.', 'Kumonekta para magsimula.', 'Riconnettiti per iniziare.')
-          : t(
-              'Timers keep running when you pause.',
-              'Tuloy ang timer kahit huminto.',
-              'I timer continuano in pausa.',
-            ),
+      quantities(
+        snapshot.lines.map((line) => line.id),
+        true,
       ),
       warnings(recipe),
-      el('h3', '', t('Gather', 'Ihanda', 'Procurati')),
-      quantities(snapshot.lines.map((line) => line.id)),
-      el('h3', '', t('Equipment', 'Kagamitan', 'Utensili')),
-      el('ul', 'tags', ...recipe.equipment.map((e) => el('li', '', local(e)))),
-      el('h3', '', t('Get ready', 'Maghanda', 'Prepara')),
+      el('h3', '', t('Do this first', 'Gawin muna ito', 'Prima di tutto')),
       list(recipe.preparation, true),
+      el('h3', '', t('Tools', 'Kagamitan', 'Utensili')),
+      el('ul', 'tags', ...recipe.equipment.map((e) => el('li', '', local(e)))),
       timers,
-      el(
-        'small',
-        'version quiet',
-        fill(
-          t('Recipe version {version}', 'Bersiyon ng recipe {version}', 'Versione della ricetta {version}'),
-          { version: recipe.version },
-        ),
-      ),
+      ...(start.disabled
+        ? [el('p', 'quiet', t('No connection.', 'Walang koneksyon.', 'Nessuna connessione.'))]
+        : []),
+      el('div', 'step-actions', start),
     )
     updateTimers()
     if (resume)

@@ -1,0 +1,375 @@
+import { AxeBuilder } from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
+
+// Every other test starts as a device that has seen the welcome (playwright.config.ts).
+// These start as one that has not.
+test.use({ storageState: { cookies: [], origins: [] } })
+
+const SEEN = 'kucino-intro-seen'
+const LINES = [
+  'Come in. The kitchen is warm.',
+  'Every dish begins as simple things: rice, garlic, a little patience.',
+  'Here I will show you each one. Open a dish, and see what goes in it.',
+  'Tell me who is eating and what you can spend, and we will plan it together.',
+  'Now wash your hands. Let us cook.',
+]
+const welcome = (page: Page) => page.getByRole('dialog', { name: 'Welcome to Kucino' })
+/** The film's own Skip. For a moment the door, and its Skip, can still be seen through the film. */
+const skipFilm = (page: Page) => page.locator('.intro-film').getByRole('button', { name: 'Skip' })
+/** The words of the line on screen that have been said so far. */
+const said = (page: Page) =>
+  page
+    .locator('.intro-line:not(.gone) .intro-word:not(.later)')
+    .allTextContents()
+    .then((words) => words.join(' '))
+/** The device forgets the welcome, as a new one would never have seen it. */
+async function fresh(page: Page) {
+  await page.evaluate((key) => localStorage.removeItem(key), SEEN)
+  await page.reload()
+}
+/** Animations of the welcome that move something, and those of them still running. */
+const travelling = (page: Page) =>
+  page.evaluate(() => {
+    const all = document.querySelector('.intro-screen')?.getAnimations({ subtree: true }) ?? []
+    const moves = (run: Animation) =>
+      run.effect instanceof KeyframeEffect && run.effect.getKeyframes().some((frame) => 'transform' in frame)
+    return {
+      moving: all.filter(moves).length,
+      running: all.filter((run) => run.playState === 'running').length,
+    }
+  })
+const sight = (page: Page, hidden: boolean) =>
+  page.evaluate((value) => {
+    Object.defineProperty(document, 'hidden', { value, configurable: true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, hidden)
+
+type Order = { do: string; text?: string; language?: string; rate?: number }
+/** Stands in for the phone app, which speaks where this browser has no voice. */
+async function phone(page: Page) {
+  const orders: Order[] = []
+  await page.exposeFunction('noteVoice', (order: Order) => void orders.push(order))
+  await page.addInitScript(() => {
+    const postMessage = (order: unknown) => void Reflect.get(window, 'noteVoice')(order)
+    Object.defineProperty(window, 'webkit', { value: { messageHandlers: { voice: { postMessage } } } })
+  })
+  const says = (detail: object) =>
+    page.evaluate(
+      (sent) => void window.dispatchEvent(new CustomEvent('kucino-voice', { detail: sent })),
+      detail,
+    )
+  const spoken = () => orders.filter((order) => order.do === 'speak').map((order) => order.text)
+  return { orders, says, spoken }
+}
+
+test('a first visit meets a still door with Come in and Skip, and nothing plays before a press', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const door = welcome(page)
+  await expect(door).toBeVisible()
+  await expect(door).toHaveAccessibleDescription(/It may speak aloud/)
+  for (const name of ['Come in', 'Skip']) {
+    const box = await door.getByRole('button', { name }).boundingBox()
+    expect(box?.height).toBeGreaterThanOrEqual(44)
+    expect(box?.width).toBeGreaterThanOrEqual(44)
+  }
+  // The app loads behind the door. The door neither waits for it nor holds it up.
+  await expect(page.locator('#app .home')).toBeAttached()
+  // It stays a door: no film starts by itself and no sound is asked for.
+  await page.waitForTimeout(2500)
+  await expect(page.locator('.intro-film')).toHaveCount(0)
+  expect(await page.evaluate(() => speechSynthesis.speaking || speechSynthesis.pending)).toBe(false)
+  expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBeNull()
+  const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
+  expect(violations).toEqual([])
+})
+
+test('Come in plays five captioned lines in about half a minute, then the app, and is remembered', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const film = welcome(page)
+  const began = Date.now()
+  await film.getByRole('button', { name: 'Come in' }).click()
+  // This browser has no voice. The captions keep their own time, and a screen reader is
+  // given each line whole.
+  const heard = film.locator('.intro-words .sr')
+  await expect(heard).toHaveAttribute('aria-live', 'polite')
+  for (const [at, line] of LINES.entries()) {
+    await expect(heard).toHaveText(line, { timeout: 15000 })
+    await expect.poll(() => said(page), { timeout: 10000 }).toBe(line)
+    // Each line has its own picture, from what the app already holds.
+    const shot = film.locator('.intro-shot').last()
+    if (at === 0 || at === 4) {
+      await expect(shot.locator('.intro-photo img')).toHaveCount(1)
+      await expect(film.locator('.intro-credit')).toHaveText(/Photo by .+|AI image made for Kucino/)
+    } else {
+      await expect(shot.locator('.intro-table img').first()).toBeAttached()
+      await expect(film.locator('.intro-credit')).toHaveText('')
+    }
+    if (at === 2) expect(await shot.locator('.intro-part').count()).toBeGreaterThan(3)
+  }
+  await expect(film).toBeHidden({ timeout: 15000 })
+  const took = Date.now() - began
+  expect(took).toBeGreaterThan(20000)
+  expect(took).toBeLessThan(45000)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  // Once is enough.
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.locator('dialog')).toHaveCount(0)
+})
+
+test('Skip leaves at once from the door and from the film, and so does Escape', async ({ page }) => {
+  await page.goto('/')
+  await welcome(page).getByRole('button', { name: 'Skip' }).click()
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+  // The app is there and can be used.
+  await page.getByRole('link', { name: 'Explore' }).click()
+  await expect(page.locator('.catalog-item').first()).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.catalog-item').first()).toBeVisible()
+  await expect(page.locator('dialog')).toHaveCount(0)
+
+  await fresh(page)
+  await welcome(page).getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(() => said(page)).toBe('Come in.')
+  // A page that changes behind the welcome must not take the press.
+  await page.evaluate(() => void document.startViewTransition?.(() => {}))
+  // The door under the film can no longer be pressed or tabbed to.
+  expect(await page.evaluate(() => document.querySelector<HTMLElement>('.intro-door')?.inert ?? true)).toBe(
+    true,
+  )
+  await skipFilm(page).click()
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+  expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBe('1')
+
+  await fresh(page)
+  await expect(welcome(page)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+  expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBe('1')
+})
+
+test('Pause holds the words and the pictures, and Continue goes on from there', async ({ page }) => {
+  await page.goto('/')
+  const film = welcome(page)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(() => said(page)).toBe('Come in.')
+  expect((await travelling(page)).moving).toBeGreaterThan(0)
+  const pause = film.getByRole('button', { name: 'Pause' })
+  expect((await pause.boundingBox())?.width).toBeGreaterThanOrEqual(44)
+  await pause.click()
+  const go = film.getByRole('button', { name: 'Continue' })
+  await expect(go).toBeVisible()
+  // Left alone, the next words would have come within two seconds.
+  await page.waitForTimeout(3500)
+  expect(await said(page)).toBe('Come in.')
+  expect((await travelling(page)).running).toBe(0)
+  await expect(film).toBeVisible()
+  await go.click()
+  await expect.poll(() => said(page), { timeout: 5000 }).toBe(LINES[0])
+  await expect(film.getByRole('button', { name: 'Pause' })).toBeVisible()
+  // Out of sight, it waits, and it does not start again by itself.
+  await sight(page, true)
+  await expect(go).toBeVisible()
+  await sight(page, false)
+  await page.waitForTimeout(3500)
+  await expect(go).toBeVisible()
+  expect(await said(page)).toBe(LINES[0])
+})
+
+test('the phone reads each line after the press, and the captions follow the voice', async ({ page }) => {
+  const { orders, says, spoken } = await phone(page)
+  await page.goto('/')
+  const film = welcome(page)
+  await expect(film.getByRole('button', { name: 'Come in' })).toBeVisible()
+  await page.waitForTimeout(1000)
+  // Not a sound before the press.
+  expect(orders).toEqual([])
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(spoken).toEqual(['Come in.'])
+  expect(orders.at(-1)).toMatchObject({ do: 'speak', language: 'en-US', rate: 1 })
+  // The voice is heard, so a screen reader does not say the line as well.
+  await expect(film.locator('.intro-words .sr')).toHaveAttribute('aria-live', 'off')
+  // The captions wait for the voice, not for a clock.
+  await page.waitForTimeout(3000)
+  expect(await said(page)).toBe('Come in.')
+  await says({ event: 'spoken' })
+  await expect.poll(spoken).toEqual(['Come in.', 'The kitchen is warm.'])
+  await expect.poll(() => said(page)).toBe(LINES[0])
+
+  // Another app comes to the front: the voice is paused, and waits to be asked on.
+  await sight(page, true)
+  await expect.poll(() => orders.at(-1)?.do).toBe('pause')
+  await sight(page, false)
+  const go = film.getByRole('button', { name: 'Continue' })
+  await expect(go).toBeVisible()
+  await go.click()
+  await expect.poll(() => orders.at(-1)?.do).toBe('resume')
+  await says({ event: 'spoken' })
+  await expect.poll(spoken, { timeout: 5000 }).toHaveLength(3)
+  expect(spoken().at(-1)).toBe('Every dish begins as simple things:')
+
+  // The voice fails part-way. The captions carry on by themselves.
+  await says({ event: 'unavailable', why: 'device' })
+  await expect.poll(() => orders.at(-1)?.do).toBe('stop')
+  await expect(film.locator('.intro-words .sr')).toHaveAttribute('aria-live', 'polite')
+  await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[1])
+  expect(spoken()).toHaveLength(3)
+})
+
+test('skipping while the phone is speaking stops the voice', async ({ page }) => {
+  const { orders, spoken } = await phone(page)
+  await page.goto('/')
+  await welcome(page).getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(spoken).toEqual(['Come in.'])
+  await skipFilm(page).click()
+  await expect.poll(() => orders.at(-1)?.do).toBe('stop')
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+  expect(spoken()).toEqual(['Come in.'])
+})
+
+test('with reduced motion nothing travels: words and pictures only fade', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const film = welcome(page)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
+  await expect(film.locator('.intro-photo img')).toBeVisible()
+  expect((await travelling(page)).moving).toBe(0)
+  await expect.poll(() => said(page), { timeout: 12000 }).toBe(LINES[1])
+  await expect(film.locator('.intro-table img').first()).toBeVisible()
+  expect((await travelling(page)).moving).toBe(0)
+})
+
+test('the keyboard reaches everything, and the film passes an accessibility scan', async ({ page }) => {
+  await page.goto('/')
+  const film = welcome(page)
+  await expect(film).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(film.getByRole('button', { name: 'Come in' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  // The button pressed is gone, and focus did not go with it.
+  await expect(film.getByRole('button', { name: 'Pause' })).toBeFocused()
+  await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
+  await page.keyboard.press('Space')
+  await expect(film.getByRole('button', { name: 'Continue' })).toBeFocused()
+  const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
+  expect(violations).toEqual([])
+  await page.keyboard.press('Tab')
+  await expect(film.getByRole('button', { name: 'Skip' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+})
+
+test('the options show the welcome again, from its door', async ({ page }) => {
+  await page.goto('/?quality=lite#/recipe/adobo')
+  await welcome(page).getByRole('button', { name: 'Skip' }).click()
+  await expect(page.locator('dialog')).toHaveCount(0)
+  const options = page.getByRole('button', { name: 'Settings' })
+  await options.click()
+  await page.getByRole('button', { name: 'Watch the intro' }).click()
+  // One surface at a time: the options close, and the welcome starts from its still door.
+  await expect(welcome(page).getByRole('button', { name: 'Come in' })).toBeVisible()
+  await expect(page.locator('dialog')).toHaveCount(1)
+  await expect(page.locator('.intro-film')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog')).toHaveCount(0)
+  await expect(options).toBeFocused()
+  // The page is where it was, one step of history deep.
+  expect(page.url()).toContain('#/recipe/adobo')
+  await expect(page.locator('.viewer')).toBeVisible()
+})
+
+for (const { width, height } of [
+  { width: 320, height: 568 },
+  { width: 568, height: 320 },
+  { width: 834, height: 1112 },
+]) {
+  test(`the door and the film fit a ${width} by ${height} screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    const film = welcome(page)
+    const inside = async (name: string) => {
+      const box = await film.getByRole('button', { name }).boundingBox()
+      expect(box?.x).toBeGreaterThanOrEqual(0)
+      expect(box?.y).toBeGreaterThanOrEqual(0)
+      expect((box?.x ?? 0) + (box?.width ?? width)).toBeLessThanOrEqual(width)
+      expect((box?.y ?? 0) + (box?.height ?? height)).toBeLessThanOrEqual(height)
+    }
+    await inside('Come in')
+    await inside('Skip')
+    const door = page.locator('.intro-door')
+    expect(await door.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(0)
+    await film.getByRole('button', { name: 'Come in' }).click()
+    await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
+    // The door is switched off at once, and leaves when the film has covered it.
+    await expect(page.locator('.intro-door')).toHaveCount(0)
+    await inside('Pause')
+    await inside('Skip')
+    // The words stand clear of the controls and do not need scrolling.
+    const words = page.locator('.intro-words')
+    expect(await words.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(0)
+    const line = await page.locator('.intro-line:not(.gone)').boundingBox()
+    const foot = await page.locator('.intro-foot').boundingBox()
+    expect(line?.y).toBeGreaterThanOrEqual(0)
+    expect((line?.y ?? 0) + (line?.height ?? height)).toBeLessThanOrEqual(foot?.y ?? 0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+      0,
+    )
+  })
+}
+
+test('the longest line in Filipino fits the smallest phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.addInitScript(() => localStorage.setItem('kucino-ui-lang', 'fil'))
+  await page.goto('/')
+  const film = page.getByRole('dialog', { name: 'Maligayang pagdating sa Kucino' })
+  await film.getByRole('button', { name: 'Tuloy' }).click()
+  await expect(page.locator('.intro-words')).toHaveAttribute('lang', 'fil')
+  await expect.poll(() => said(page), { timeout: 25000 }).toContain('ang kaya mong gastusin,')
+  const words = page.locator('.intro-words')
+  expect(await words.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(0)
+  const line = await page.locator('.intro-line:not(.gone)').boundingBox()
+  const foot = await page.locator('.intro-foot').boundingBox()
+  expect(line?.y).toBeGreaterThanOrEqual(0)
+  expect((line?.y ?? 0) + (line?.height ?? 568)).toBeLessThanOrEqual(foot?.y ?? 0)
+  await expect(film.getByRole('button', { name: 'Laktawan' })).toBeVisible()
+})
+
+test('on slow data the door does not wait for the dishes, and the film starts with its words', async ({
+  page,
+}) => {
+  let release = () => {}
+  const held = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/v1/**', async (route) => {
+    await held
+    await route.continue()
+  })
+  await page.goto('/')
+  const film = welcome(page)
+  await expect(film.getByRole('button', { name: 'Come in' })).toBeVisible()
+  await expect(page.locator('#app .home')).toHaveCount(0)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
+  await expect(film.locator('.intro-shot')).toHaveCount(0)
+  // The dishes arrive part-way. The app loads behind, and the next line has its picture.
+  release()
+  await expect(page.locator('#app .home')).toBeAttached()
+  await expect(film.locator('.intro-shot img').first()).toBeAttached({ timeout: 12000 })
+})
+
+test('a device that has seen it, and a measuring run, are not shown the welcome', async ({ page }) => {
+  await page.goto('/?probe=1')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.locator('dialog')).toHaveCount(0)
+  expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBeNull()
+  await page.evaluate((key) => localStorage.setItem(key, '1'), SEEN)
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.locator('dialog')).toHaveCount(0)
+})

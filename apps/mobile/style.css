@@ -20,33 +20,6 @@
     font-display: swap;
   }
   :root {
-    /* Cozy Bakery palette. White on caramel is only 2.9:1, so anything that
-       carries white text uses a deeper caramel at 4.7:1. */
-    --caramel: #c68b45;
-    --gold: #e6b15b;
-    --cinnamon: #9e472a;
-    --roast: #3b261d;
-    --butter: #fbf7f2;
-    --paper: var(--butter);
-    --soft: #f3ebe1;
-    --card: #ffffff;
-    --lift: #ffffff;
-    --ink: var(--roast);
-    --muted: #6f584c;
-    --sub: var(--cinnamon);
-    --action: #a0672a;
-    --button: #ffffff;
-    --chosen: #f6e4c4;
-    --focus: 0 0 14px 5px color-mix(in srgb, var(--ink) 34%, transparent);
-    /* For what fills a box that clips: the glow turns inward. */
-    --focus-in: inset 0 0 26px 2px color-mix(in srgb, var(--ink) 30%, transparent);
-    --brand: var(--roast);
-    /* Green on light, white on dark. */
-    --halal: #14653a;
-    --warm: #fbecd4;
-    /* The accent for small text on glass, which may have anything behind it. */
-    --deep: #8a3c22;
-    --shade: 0 6px 20px #3b261d12;
     --round: 999px;
     --large: 24px;
     --medium: 18px;
@@ -58,7 +31,112 @@
     --right: env(safe-area-inset-right, 0px);
     --top: env(safe-area-inset-top, 0px);
     --bottom: env(safe-area-inset-bottom, 0px);
+    --focus: 0 0 14px 5px color-mix(in srgb, var(--ink) 34%, transparent);
+    /* For what fills a box that clips: the glow turns inward. */
+    --focus-in: inset 0 0 26px 2px color-mix(in srgb, var(--ink) 30%, transparent);
+    --shade: 0 6px 20px color-mix(in srgb, var(--roast) 7%, transparent);
+  }
+  /*
+   * The themes (shell/palette.ts): paper, ink and the tones between, then the theme's own accent.
+   * Cozy is the bakery palette; mono has no colour at all; olive is oil and leaves. A sample in
+   * the settings carries the attribute too, so it shows its own colours. All were checked for
+   * contrast like the accents below, on paper, on soft and on glass.
+   */
+  :root,
+  [data-palette="cozy"] {
+    /* White on caramel is only 2.9:1, so anything that carries white text uses a deeper
+       caramel at 4.7:1. */
+    --own: #a0672a;
+    --own-gold: #e6b15b;
+    --own-button: #ffffff;
+    --caramel: #c68b45;
+    --gold: var(--own-gold);
+    --cinnamon: #9e472a;
+    --roast: #3b261d;
+    --butter: #fbf7f2;
+    /* The dark behind a photo or a video, and quiet words on it. */
+    --night: #170e0a;
+    --haze: #d9c5b4;
+    --paper: #fbf7f2;
+    --soft: #f3ebe1;
+    --card: #ffffff;
+    --lift: #ffffff;
+    --ink: #3b261d;
+    --muted: #6f584c;
+    /* Quiet words on glass, which may have anything behind it. */
+    --mist: #5c473c;
+    --sub: var(--cinnamon);
+    --action: var(--own);
+    --button: var(--own-button);
+    --chosen: #f6e4c4;
+    --brand: #3b261d;
+    /* Green on light, white on dark. */
+    --halal: #14653a;
+    --warm: #fbecd4;
+    /* The accent for small text on glass. */
+    --deep: #8a3c22;
+    /* How the table under a dish is toned. Deeper and warmer makes food look richer and lets
+       steam be seen. */
+    --table: grayscale(1) sepia(0.5) hue-rotate(-14deg) saturate(1.25) brightness(0.72);
+    /* How much of its photo's own tone the foot of a card keeps. */
+    --own-tone: 100%;
     color-scheme: light;
+  }
+  [data-palette="mono"] {
+    --own: #1b1c1e;
+    --own-gold: #f1f1f3;
+    --own-button: #ffffff;
+    --caramel: #8b8c91;
+    --gold: var(--own-gold);
+    --cinnamon: #17181a;
+    --roast: #1d1e20;
+    --butter: #fafafa;
+    --night: #0c0c0d;
+    --haze: #c6c7cb;
+    --paper: #f8f8f9;
+    --soft: #ececee;
+    --card: #ffffff;
+    --lift: #ffffff;
+    --ink: #17181a;
+    --muted: #5a5b60;
+    --mist: #47484c;
+    --sub: var(--cinnamon);
+    --action: var(--own);
+    --button: var(--own-button);
+    --chosen: #dedfe2;
+    --brand: #17181a;
+    --warm: #e9e9ec;
+    --deep: #17181a;
+    --table: grayscale(1) brightness(0.8);
+    --own-tone: 0%;
+  }
+  [data-palette="olive"] {
+    --own: #656a2c;
+    --own-gold: #d3d592;
+    --own-button: #ffffff;
+    --caramel: #a3a65a;
+    --gold: var(--own-gold);
+    --cinnamon: #565b22;
+    --roast: #2c301b;
+    --butter: #f9f8ef;
+    --night: #11130a;
+    --haze: #cccfb5;
+    --paper: #f8f7ec;
+    --soft: #ecebd8;
+    --card: #fffefa;
+    --lift: #fffefa;
+    --ink: #2b2e1a;
+    --muted: #5a5d43;
+    --mist: #4a4d35;
+    --sub: var(--cinnamon);
+    --action: var(--own);
+    --button: var(--own-button);
+    --chosen: #e1e2bb;
+    --brand: #2b2e1a;
+    --warm: #eeedcd;
+    --deep: #474b1b;
+    --table: grayscale(1) sepia(0.5) hue-rotate(24deg) saturate(1.05) brightness(0.74);
+    --own-tone: 40%;
   }
   @supports (animation-timing-function: linear(0, 1)) {
     :root {
@@ -109,40 +187,71 @@
     }
   }
   :root[data-appearance="dark"] {
-    color-scheme: dark;
-    --paper: #231610;
-    --soft: #33221a;
-    --card: var(--roast);
-    --lift: #4e3427;
-    --ink: var(--butter);
-    --halal: #fff;
-    --muted: #d9c5b4;
-    --sub: var(--gold);
-    --chosen: #5a3b28;
-    --brand: var(--butter);
-    --warm: #4a2f1e;
     --shade: 0 6px 20px #00000033;
   }
+  :root[data-appearance="dark"],
+  :root[data-appearance="dark"] .look {
+    color-scheme: dark;
+    --sub: var(--gold);
+    --halal: #fff;
+    --table: none;
+  }
+  :root[data-appearance="dark"],
+  :root[data-appearance="dark"] .look[data-palette="cozy"] {
+    --paper: #231610;
+    --soft: #33221a;
+    --card: #3b261d;
+    --lift: #4e3427;
+    --ink: #fbf7f2;
+    --muted: #d9c5b4;
+    --mist: #e0cfc0;
+    --chosen: #5a3b28;
+    --brand: #fbf7f2;
+    --warm: #4a2f1e;
+  }
+  :root[data-appearance="dark"][data-palette="mono"],
+  :root[data-appearance="dark"] .look[data-palette="mono"] {
+    --paper: #131315;
+    --soft: #202124;
+    --card: #27282b;
+    --lift: #3c3d41;
+    --ink: #f5f5f6;
+    --muted: #bcbdc2;
+    --mist: #d3d4d8;
+    --chosen: #3f4044;
+    --brand: #f5f5f6;
+    --warm: #303135;
+    /* Black on white, turned over: the one button is the brightest thing on the page. */
+    --own: #f1f1f3;
+    --own-button: #17181a;
+    --table: grayscale(1);
+  }
+  :root[data-appearance="dark"][data-palette="olive"],
+  :root[data-appearance="dark"] .look[data-palette="olive"] {
+    --paper: #1a1c10;
+    --soft: #272a19;
+    --card: #2e321f;
+    --lift: #444a2d;
+    --ink: #f9f8ef;
+    --muted: #cccfb5;
+    --mist: #d8dac4;
+    --chosen: #474c29;
+    --brand: #f9f8ef;
+    --warm: #393d22;
+    --table: grayscale(1) sepia(0.45) hue-rotate(24deg);
+  }
   /*
-   * Other accents (shell/accent.ts). Each replaces the five accent colours and their tints and
-   * leaves paper and ink alone. All were checked like the first: white on --action and
+   * Other accents (shell/accent.ts). Each replaces the theme's own accent colours and their tints
+   * and leaves paper and ink alone. All were checked like the first: white on --action and
    * --cinnamon on paper at 4.5:1 or more, --gold on the dark paper at 9:1 or more. A swatch in
    * the settings carries the attribute too, so it shows its own colours.
    */
-  [data-accent="caramel"] {
-    --caramel: #c68b45;
-    --gold: #e6b15b;
-    --cinnamon: #9e472a;
-    --action: #a0672a;
-    --chosen: #f6e4c4;
-    --warm: #fbecd4;
-    --deep: #8a3c22;
-  }
   [data-accent="berry"] {
     --caramel: #cf6f8c;
     --gold: #f2a7b8;
     --cinnamon: #a02c56;
     --action: #a83560;
+    --button: #ffffff;
     --chosen: #f8dde5;
     --warm: #fbe8ed;
     --deep: #861f45;
@@ -156,6 +265,7 @@
     --gold: #b9d08f;
     --cinnamon: #476428;
     --action: #51702c;
+    --button: #ffffff;
     --chosen: #e2ecd0;
     --warm: #edf3e0;
     --deep: #3a531f;
@@ -169,6 +279,7 @@
     --gold: #8fd3ca;
     --cinnamon: #176660;
     --action: #1b6f68;
+    --button: #ffffff;
     --chosen: #d3ece8;
     --warm: #e3f3f0;
     --deep: #11504b;
@@ -182,6 +293,7 @@
     --gold: #c0b8f2;
     --cinnamon: #5646a6;
     --action: #5e4eb2;
+    --button: #ffffff;
     --chosen: #e3dff8;
     --warm: #edeafb;
     --deep: #44378a;
@@ -195,6 +307,7 @@
     --gold: #d2c7ba;
     --cinnamon: #4d423b;
     --action: #4d423b;
+    --button: #ffffff;
     --chosen: #e8e1d8;
     --warm: #f0ebe4;
     --deep: #3b322c;
@@ -445,8 +558,7 @@
     inset: 0;
     z-index: -1;
     background: url(@phone-light@) center / cover no-repeat;
-    /* A deeper, warmer table makes food look richer and lets steam be seen. */
-    filter: grayscale(1) sepia(0.5) hue-rotate(-14deg) saturate(1.25) brightness(0.72);
+    filter: var(--table);
     -webkit-mask-image: linear-gradient(#000 52%, #0000 98%);
     mask-image: linear-gradient(#000 52%, #0000 98%);
     pointer-events: none;
@@ -458,7 +570,6 @@
     background-image: url(@wide-light@);
   }
   :root[data-appearance="dark"] .viewer::before {
-    filter: none;
     background-image: url(@phone@);
   }
   :root[data-appearance="dark"] .viewer[data-shape="mid"]::before {
@@ -654,7 +765,7 @@
   }
   .halal-mark svg {
     width: auto;
-    height: 2.1rem;
+    height: 1.6rem;
   }
   .halal-mark:active {
     transform: scale(0.94);
@@ -797,7 +908,7 @@
   .step-tools,
   .step-actions,
   .timer-row,
-  .custom-timer,
+  .timer-set,
   .search,
   .sheet-header,
   .segments {
@@ -865,7 +976,7 @@
     min-height: 200px;
     overflow: hidden;
     border-radius: var(--large);
-    background: #170e0a;
+    background: var(--night);
   }
   .stage .embed {
     display: block;
@@ -1035,7 +1146,7 @@
     width: calc((100% - 8px) / 3);
     border-radius: var(--round);
     background: var(--lift);
-    box-shadow: 0 2px 8px #3b261d14;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--roast) 8%, transparent);
     transform: translateX(calc(var(--at) * 100%));
     transition: transform 0.5s var(--spring);
   }
@@ -1463,7 +1574,7 @@
     color: var(--button);
   }
   .dock .primary {
-    box-shadow: 0 8px 24px #3b261d29;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--roast) 16%, transparent);
   }
   .secondary,
   .small-action {
@@ -1552,7 +1663,7 @@
   }
   /* Dim, not blurred: the glass needs something to show. */
   .sheet::backdrop {
-    background: #1c0f0852;
+    background: color-mix(in srgb, var(--night) 34%, transparent);
     animation: fade 0.3s var(--ease);
   }
   .sheet-panel {
@@ -1622,7 +1733,35 @@
   .segments button[aria-pressed="true"] {
     background: var(--lift);
     color: var(--brand);
-    box-shadow: 0 2px 8px #3b261d14;
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--roast) 8%, transparent);
+  }
+  .step {
+    flex: none;
+    gap: 2px;
+    padding: 2px;
+  }
+  .step .circle {
+    background: none;
+  }
+  .step-value {
+    width: 5.4rem;
+    min-height: 40px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--lift);
+    color: inherit;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  output.step-value {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    background: none;
   }
   /* A setting with too many answers for a row of buttons: it names the answer in use and
      opens the list. */
@@ -1704,12 +1843,57 @@
       background: var(--soft);
     }
   }
+  /* The themes to choose from: each tile is paper, ink and accent of its own. The chosen one
+     shows a tick. Three samples sit in a row on the narrowest phone. */
+  .looks {
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .look {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 14px 4px 12px;
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: var(--shade);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .look-dot {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--button);
+    transition: transform 0.4s var(--spring);
+  }
+  .look svg {
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      transform 0.4s var(--spring),
+      opacity 0.2s;
+  }
+  .look[aria-pressed="true"] .look-dot {
+    transform: scale(1.16);
+  }
+  .look[aria-pressed="true"] svg {
+    opacity: 1;
+    transform: none;
+  }
   /* Accent colours to choose from: each dot is its own colour, the chosen one shows a tick. */
   .swatches {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    margin: 0 -6px;
+    margin: 6px -6px 0;
   }
   .swatch {
     width: 48px;
@@ -1718,6 +1902,14 @@
     place-items: center;
     border-radius: 50%;
     color: var(--button);
+  }
+  .swatch[data-accent="own"] {
+    --action: var(--own);
+    --gold: var(--own-gold);
+  }
+  /* The theme's own accent may be white, so its tick takes the colour made for it. */
+  :root .swatch[data-accent="own"] {
+    color: var(--own-button);
   }
   .swatch::before {
     content: "";
@@ -1766,9 +1958,6 @@
     position: absolute;
     margin-inline-start: 0.9rem;
     pointer-events: none;
-  }
-  .custom-timer input {
-    flex: 1 1 96px;
   }
   .sheet input:not([type="checkbox"]),
   .cooked-quantity {
@@ -1819,7 +2008,7 @@
     line-height: 1;
   }
   .gallery .circle {
-    background: #fbf7f21f;
+    background: color-mix(in srgb, var(--butter) 12%, transparent);
     color: var(--butter);
   }
   .gallery .sheet-body {
@@ -1872,7 +2061,7 @@
     padding: 8px 20px 18px;
     text-align: center;
     font-size: 0.82rem;
-    color: #d9c5b4;
+    color: var(--haze);
   }
   .credit a {
     color: var(--gold);
@@ -1883,7 +2072,7 @@
     top: 45%;
     width: 44px;
     height: 44px;
-    background: #170e0acc;
+    background: color-mix(in srgb, var(--night) 80%, transparent);
     color: var(--butter);
     opacity: 0;
     z-index: 200;
@@ -1958,13 +2147,12 @@
     display: contents;
   }
   .voice .speed {
-    min-width: 56px;
-    padding-inline: 0.8rem;
+    min-width: 48px;
+    min-height: 56px;
+    align-self: flex-start;
+    font-size: 1rem;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-  }
-  .voice [aria-pressed="true"] {
-    background: var(--chosen);
-    font-weight: 800;
   }
   /* What Kucino hears and answers floats above the buttons, so it is in sight from the stove
      wherever the step has been scrolled to. */
@@ -2029,6 +2217,18 @@
   .gather small {
     font-size: max(11px, 0.72rem);
   }
+  /* What goes into one step: a line of pictures to know at a glance. */
+  .gather.used {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .gather.used li {
+    flex: 0 1 5.4rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
   .confirm {
     width: 100%;
     border-radius: var(--medium);
@@ -2038,10 +2238,46 @@
   }
   .step-tools,
   .step-actions,
-  .custom-timer,
+  .timer-set,
   .timer-row {
     gap: 8px;
     flex-wrap: wrap;
+  }
+  /* Tools a cook taps without reading: a round picture as wide as a thumb, one word under it. */
+  .step-tools {
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px 14px;
+    padding-block: 4px;
+  }
+  .tool {
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 72px;
+    padding: 0;
+    border-radius: 20px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .tool-face {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--brand);
+  }
+  .tool:is(.ready, [aria-pressed="true"], [aria-expanded="true"]) .tool-face {
+    background: var(--chosen);
+  }
+  .timer-set {
+    justify-content: center;
+    animation: rise 0.3s var(--ease) both;
   }
   .step-tools:empty,
   .timers:empty {
@@ -2116,7 +2352,7 @@
       opacity 0.25s var(--ease),
       transform 0.45s var(--spring);
     z-index: 4;
-    box-shadow: 0 8px 24px #3b261d29;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--roast) 16%, transparent);
   }
   .toast.visible {
     transform: translate(-50%, 0);
@@ -2241,7 +2477,7 @@
     backdrop-filter: none;
   }
   .sheet::backdrop {
-    background: #1c0f08;
+    background: var(--night);
   }
 }
 @media (prefers-contrast: more) {

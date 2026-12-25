@@ -49,8 +49,8 @@ export function valueName(value: string): string {
     30: t('30 minutes or less', '30 minuto o mas maikli', '30 minuti o meno'),
     60: t('1 hour or less', '1 oras o mas maikli', '1 ora o meno'),
     easy: t('Easy', 'Madali', 'Facile'),
-    medium: t('Intermediate', 'Katamtaman', 'Media'),
-    hard: t('Advanced', 'Mahirap', 'Difficile'),
+    medium: t('Medium', 'Katamtaman', 'Media'),
+    hard: t('Hard', 'Mahirap', 'Difficile'),
     hot: t('Hot', 'Mainit', 'Caldo'),
     cold: t('Cold', 'Malamig', 'Freddo'),
   }

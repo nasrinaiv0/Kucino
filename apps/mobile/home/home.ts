@@ -7,6 +7,7 @@ import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
 import { head } from '../shell/chrome.ts'
+import { logo } from '../shell/logo.ts'
 import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
@@ -14,6 +15,7 @@ import { action, button, el, icon, local, picture, t } from '../ui.ts'
 import { deck, dishPhoto } from './deck.ts'
 
 const CHEFS_SHOWN = 8
+const LOGO = 34
 type Actions = {
   open: (card: RecipeCard) => void
   settings: () => void
@@ -75,14 +77,14 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   refresh()
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   more.href = '#/chefs'
-  const settings = t('App options', 'Mga opsiyon', 'Opzioni app')
+  const settings = t('Settings', 'Mga setting', 'Impostazioni')
   const root = el(
     'main',
     'page home',
     el(
       'div',
       'page-scroll',
-      el('header', 'bar', el('span', 'wordmark', 'Kucino')),
+      el('header', 'bar', el('span', 'wordmark', logo(LOGO), 'Kucino')),
       el(
         'section',
         'counter',

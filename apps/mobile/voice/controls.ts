@@ -5,7 +5,8 @@
  * Listening is off until someone turns it on, and is never remembered between visits.
  */
 import { Microphone, Pause, Play, Speaker } from '../icons.ts'
-import { action, button, el, fill, icon, language, pressed, t, writing } from '../ui.ts'
+import { retool, tool } from '../shell/tool.ts'
+import { button, el, fill, language, pressed, t, writing } from '../ui.ts'
 import { answer, example, further, type Scene } from './answer.ts'
 import { type Voice, type VoiceEvent, voiceFor } from './driver.ts'
 import { type Command, sayable } from './heard.ts'
@@ -36,27 +37,33 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
   // Whether a question cut into the reading, which then goes on after the answer.
   let cut = false
 
-  const read = action('', Speaker, () => press(), 'small-action')
-  const speed = button('small-action speed', null, () => teller.faster())
-  const ears = action(
-    t('Talk to Kucino', 'Kausapin si Kucino', 'Parla con Kucino'),
-    Microphone,
-    () => hear(!listening),
-    'small-action',
-  )
+  const read = tool(Speaker, '', () => press())
+  const speed = button('plain speed', null, () => teller.faster())
+  const ears = tool(Microphone, t('Talk', 'Kausapin', 'Parla'), () => hear(!listening))
+  ears.setAttribute('aria-label', t('Talk to Kucino', 'Kausapin si Kucino', 'Parla con Kucino'))
   const note = el('p', 'voice-note')
   note.setAttribute('role', 'status')
-  const root = el('div', 'voice', read, speed, ...(voice.hears ? [ears] : []))
+  const root = el('div', 'voice', read, ...(voice.hears ? [ears] : []), speed)
   pressed(ears, false)
 
   const draw = ({ state, line, rate, aside }: Telling) => {
-    const [glyph, label] =
+    // One word for the eye. The name says what is paused, since a timer can be paused too.
+    const [glyph, word, name] =
       state === 'speaking'
-        ? [Pause, t('Pause reading', 'Ihinto ang pagbasa', 'Pausa lettura')]
+        ? [Pause, t('Pause', 'Ihinto', 'Pausa'), t('Pause reading', 'Ihinto ang pagbasa', 'Pausa lettura')]
         : state === 'paused'
-          ? [Play, t('Continue reading', 'Ituloy ang pagbasa', 'Continua lettura')]
-          : [Speaker, t('Read aloud', 'Basahin', 'Ascolta')]
-    read.replaceChildren(icon(glyph), label)
+          ? [
+              Play,
+              t('Continue', 'Ituloy', 'Continua'),
+              t('Continue reading', 'Ituloy ang pagbasa', 'Continua lettura'),
+            ]
+          : [
+              Speaker,
+              t('Listen', 'Pakinggan', 'Ascolta'),
+              t('Listen to this step', 'Pakinggan ang hakbang', 'Ascolta il passaggio'),
+            ]
+    retool(read, glyph, word)
+    read.setAttribute('aria-label', name)
     speed.hidden = state === 'idle'
     speed.textContent = speedText(rate)
     speed.setAttribute(
@@ -88,15 +95,13 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
   const hint = () =>
     fill(
       t(
-        'Listening. Ask “{question}” or say {words}.',
-        'Nakikinig. Itanong ang “{question}” o sabihin ang {words}.',
-        'In ascolto. Chiedi “{question}” o di’ {words}.',
+        'Listening. Say “{word}” or ask “{question}”',
+        'Nakikinig. Sabihin ang “{word}” o itanong ang “{question}”',
+        'In ascolto. Di’ “{word}” o chiedi “{question}”',
       ),
       {
         question: moves ? example(language, moves.scene()) : '',
-        words: new Intl.ListFormat(writing, { type: 'disjunction' }).format(
-          sayable(language).map((word) => `“${word}”`),
-        ),
+        word: sayable(language)[0] ?? '',
       },
     )
   const rest = () => note.replaceChildren(listening && moves ? hint() : '')
@@ -144,20 +149,20 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
       note.textContent =
         event.event === 'refused'
           ? t(
-              'Kucino is not allowed to listen. You can allow it in the device settings. The buttons work as before.',
-              'Hindi pinapayagang makinig ang Kucino. Mapapayagan ito sa settings ng device. Gumagana pa rin ang mga button.',
-              'Kucino non ha il permesso di ascoltare. Puoi darlo nelle impostazioni del dispositivo. I pulsanti funzionano come prima.',
+              'Turn on the microphone in your device settings.',
+              'Buksan ang mikropono sa settings ng device mo.',
+              'Attiva il microfono nelle impostazioni del dispositivo.',
             )
           : event.why === 'language'
             ? t(
-                'This device cannot listen in this language. The buttons work as before.',
-                'Hindi makapakinig ang device sa wikang ito. Gumagana pa rin ang mga button.',
-                'Questo dispositivo non può ascoltare in questa lingua. I pulsanti funzionano come prima.',
+                'Talking does not work in this language yet.',
+                'Hindi pa gumagana ang pakikipag-usap sa wikang ito.',
+                'Parlare non funziona ancora in questa lingua.',
               )
             : t(
-                'This device cannot listen without sending your voice away, so Kucino does not listen. The buttons work as before.',
-                'Hindi makapakinig ang device nang hindi ipinapadala ang boses mo, kaya hindi nakikinig ang Kucino. Gumagana pa rin ang mga button.',
-                'Questo dispositivo non può ascoltare senza inviare la tua voce altrove, quindi Kucino non ascolta. I pulsanti funzionano come prima.',
+                'This device cannot listen privately, so talking is off.',
+                'Hindi makapakinig nang pribado ang device, kaya naka-off ang pakikipag-usap.',
+                'Questo dispositivo non può ascoltare in privato, quindi la voce è spenta.',
               )
     }
   })

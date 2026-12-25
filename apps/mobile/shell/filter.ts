@@ -1,4 +1,4 @@
-import { Spoons, X } from '../icons.ts'
+import { ChevronDown, Spoons, X } from '../icons.ts'
 import { button, el, icon, language, fill as put, sheet, t } from '../ui.ts'
 import { type Group, row } from './filter-row.ts'
 
@@ -49,7 +49,25 @@ export function filterButton({ groups, changed, settled, results, counted }: Opt
     t('Clear', 'Alisin', 'Azzera'),
   )
   const rows = el('div', 'filter-rows')
-  const fill = () => rows.replaceChildren(...groups.map((group) => row(group, changed, counted)))
+  const drawn = (group: Group) => row(group, changed, counted)
+  const fill = () => {
+    const rare = groups.filter((group) => group.rare)
+    const all = !rare.length || rare.some((group) => group.chosen.size)
+    if (all) return rows.replaceChildren(...groups.map(drawn))
+    const more = button(
+      'plain filter-more',
+      null,
+      () => {
+        const shown = rare.map(drawn)
+        more.replaceWith(...shown)
+        // The button is gone, so the keyboard goes on with the first row it brought.
+        shown[0]?.querySelector('summary')?.focus()
+      },
+      t('More', 'Iba pa', 'Altro'),
+      icon(ChevronDown, 17),
+    )
+    rows.replaceChildren(...groups.filter((group) => !group.rare).map(drawn), more)
+  }
   const open = () => {
     const panel = sheet(name, 'filters', () => {
       if (!settled) return

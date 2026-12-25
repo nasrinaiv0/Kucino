@@ -9,16 +9,16 @@
     --glass: color-mix(in srgb, var(--paper) 78%, transparent);
     --frost: blur(26px) saturate(2.4) brightness(1.08);
     --gleam: inset 0 0 18px #ffffff80, inset 0 14px 22px -16px #ffffffd9;
-    --float: 0 12px 40px #3b261d29;
+    --float: 0 12px 40px color-mix(in srgb, var(--roast) 16%, transparent);
   }
   :root[data-appearance="dark"] {
-    --glass: color-mix(in srgb, #35241b 76%, transparent);
+    --glass: color-mix(in srgb, color-mix(in srgb, var(--card) 80%, var(--paper)) 76%, transparent);
     --frost: blur(26px) saturate(2.2) brightness(0.72);
     --gleam: inset 0 0 20px #fbf7f212, inset 0 14px 22px -16px #fbf7f247;
     --float: 0 12px 40px #00000059;
   }
   .material {
-    --muted: #5c473c;
+    --muted: var(--mist);
     --sub: var(--deep);
     /* Nothing until a glass button has the keyboard's focus, whoever draws the glass. */
     --glow: 0 0 #0000;
@@ -32,7 +32,6 @@
     --glow: var(--focus);
   }
   :root[data-appearance="dark"] .material {
-    --muted: #e0cfc0;
     --sub: var(--gold);
   }
   ::placeholder {
@@ -61,12 +60,19 @@
     backdrop-filter: none;
     box-shadow: var(--glow);
   }
-  /* The kit's glass has drawn itself under this surface (shell/liquid.ts). */
-  .material[data-lg-entered]:not([data-lg-fallback], [data-glass-resizing]) {
-    background: none;
+  /* The kit's glass has drawn itself under this surface (shell/liquid.ts). The page's colour
+     stays beneath it: a phone may take the graphics away at any moment, the kit does not say
+     so, and words must never be left standing on a photo. */
+  .material[data-glass-shown]:not([data-lg-fallback], [data-glass-resizing]) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: var(--glow);
+  }
+  /* For the one frame before the kit gives its drawing a size: a bare canvas is 300px wide and
+     would push a narrow page sideways. */
+  .material > canvas {
+    width: 100%;
+    height: 100%;
   }
   /* The kit's glass is still the old size while a surface grows or shrinks: the page's own
      glass, above, stands in until the kit has caught up. */
@@ -92,7 +98,7 @@
     --spoken: color-mix(in srgb, #ffffff 94%, var(--gold));
   }
   :root[data-appearance="dark"] .sheet {
-    --spoken: #4a3226;
+    --spoken: color-mix(in srgb, #ffffff 8%, var(--card));
   }
   /* What scrolls under the buttons of a sheet melts away instead of meeting a panel. */
   .sheet .step-actions::before {
@@ -101,7 +107,7 @@
     backdrop-filter: blur(16px);
   }
   .sheet.gallery .sheet-panel {
-    --glass: #170e0ad6;
+    --glass: color-mix(in srgb, var(--night) 84%, transparent);
     --frost: blur(40px) saturate(1.4) brightness(0.6);
     box-shadow: none;
   }
@@ -119,7 +125,7 @@
       --glass: var(--paper);
     }
     .sheet.gallery .sheet-panel {
-      --glass: #170e0a;
+      --glass: var(--night);
     }
     .sheet .step-actions::before {
       background: var(--paper);

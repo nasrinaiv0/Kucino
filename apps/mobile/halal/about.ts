@@ -23,9 +23,9 @@ export function halalMark(card: RecipeCard) {
         'p',
         '',
         t(
-          'The recipe lists no pork and no alcohol.',
-          'Walang nakalistang baboy o alak sa recipe.',
-          'La ricetta non elenca maiale né alcol.',
+          'No pork and no alcohol in the recipe.',
+          'Walang baboy at alak sa resipe.',
+          'Niente maiale né alcol nella ricetta.',
         ),
       ),
       el(
@@ -39,9 +39,9 @@ export function halalMark(card: RecipeCard) {
         'p',
         'quiet',
         t(
-          'Kucino read the ingredient list. This is not a halal certificate. Photos and videos come from other cooks and may show other ingredients.',
-          'Binasa ng Kucino ang listahan ng sangkap. Hindi ito sertipiko ng halal. Galing sa ibang kusinero ang mga larawan at video at maaaring iba ang sangkap.',
-          'Kucino ha letto la lista degli ingredienti. Non è un certificato halal. Foto e video sono di altri cuochi e possono mostrare altri ingredienti.',
+          'Not a halal certificate. Photos and videos may show other ingredients.',
+          'Hindi ito sertipiko ng halal. Maaaring iba ang sangkap sa mga larawan at video.',
+          'Non è un certificato halal. Foto e video possono mostrare altri ingredienti.',
         ),
       ),
     )

@@ -25,7 +25,8 @@ export const GROUPS: { main?: string[]; ids?: string[]; words: string[] }[] = [
   { ids: ['flan', 'ube_ice'], words: ['egg', 'eggs', 'itlog', 'uova', 'uovo'] },
 ]
 
-const plain = (text: string) =>
+/** Lower case, no accents, one kind of apostrophe: how every word is compared. */
+export const plain = (text: string) =>
   text
     .toLowerCase()
     .normalize('NFD')
@@ -79,6 +80,12 @@ const HAVE =
 const CHEAPER =
   '(?:cheaper|cheapest|less expensive|mas mura|pinakamura|tipid|piu economic[oa]|meno car[oa]|economic[oa])'
 const NEXT = '(?:next|another|something else|iba(?:ng)?|sunod|susunod|altro|altra|prossim[ao])'
+const STOCK =
+  "(?:what (?:i|we) have|what(?:'s| is) (?:at home|in (?:my|our|the) (?:kitchen|pantry|fridge))|kung ano(?: ang)? (?:meron|mayroon)|ang nasa bahay|(?:quello|cio) che (?:ho|abbiamo))"
+// One more at the table. "Another" alone asks for another dish, so a person must follow it.
+const ONE_MORE = "(?:(?:one|1) more|another|isa pang|un(?:'| )altr[oa])"
+const GROWN = '(?:people|person|adult|grown-?up|tao|katao|matanda|persona|adult[oa])'
+const SMALL = '(?:kid|child|toddler|bata|bambin[oa]|figli[oa])'
 /** Small words that say nothing about which food is meant. */
 const FILLER = new Set(['the', 'any', 'some', 'ang', 'mga', 'del', 'della', 'gli', 'una', 'uno', 'more'])
 
@@ -124,15 +131,42 @@ function people(text: string, read: Understood) {
 const stem = (word: string) => word.replace(/ies$/, 'y').replace(/(?:es|s)$/, '')
 /** Every word asked for is in the name. With `whole`, the name has no other word either. */
 function matches(words: string, name: string, whole: boolean) {
+  // The little words count on neither side: "riso al vapore" is asked for without its "al".
+  const telling = (text: string) =>
+    text
+      .split(/[^\p{L}]+/u)
+      .filter((word) => word.length > 2 && !FILLER.has(word))
+      .map(stem)
   const have = plain(name)
     .split(/[^\p{L}]+/u)
     .map(stem)
-  const want = words
-    .split(/[^\p{L}]+/u)
-    .filter((word) => word.length > 2 && !FILLER.has(word))
-    .map(stem)
+  const want = telling(words)
   if (!want.length || !want.every((word) => have.includes(word))) return false
-  return !whole || have.filter(Boolean).every((word) => want.includes(word))
+  return !whole || telling(plain(name)).every((word) => want.includes(word))
+}
+/** Everything known that these words name. */
+const idsOf = (words: string, known: Nameable[], whole: boolean) => [
+  ...new Set(
+    known.filter(({ names }) => names.some((name) => matches(words, name, whole))).flatMap(({ ids }) => ids),
+  ),
+]
+/** Only single ingredients can be "at home": a group such as "meat" names dishes too. */
+export const singles = (pantry: Nameable[]) =>
+  pantry.filter(({ ids }) => ids.every((id) => !id.startsWith('dish_')))
+/**
+ * What each of these words stands for, matched the way a typed line is. A word that names
+ * nothing known is left out. With `whole`, a name must match in full: rice is not rice noodles.
+ */
+export function naming(words: string[], known: Nameable[], whole = false): Named[] {
+  return words.flatMap((word) => {
+    const ids = idsOf(plain(word), known, whole)
+    return ids.length ? [{ word, ids }] : []
+  })
+}
+/** Pork, for a diet that forbids it. Kucino can leave it out, and can certify nothing. */
+export function porkOf(pantry: Nameable[]): Named | null {
+  const ids = [...new Set(pantry.filter(({ names }) => names.includes('pork')).flatMap((one) => one.ids))]
+  return ids.length ? { word: 'pork', ids } : null
 }
 // A list of foods ends where the person moves on to a meal, a country, a diet or the price.
 const MOVES_ON = new RegExp(
@@ -153,13 +187,7 @@ function listed(text: string, opening: string, known: Nameable[], whole = false)
         .replace(/\s(?:for|para|per|with|please|budget|dish(?:es)?|na ako|na kami)\b.*$/u, '')
         .trim()
       if (!words || /\d/.test(words) || MOVES_ON.test(words)) break
-      const ids = [
-        ...new Set(
-          known
-            .filter(({ names }) => names.some((name) => matches(words, name, whole)))
-            .flatMap(({ ids }) => ids),
-        ),
-      ]
+      const ids = idsOf(words, known, whole)
       if (ids.length) found.set(words, ids)
       else unknown.add(words.slice(0, 40))
     }
@@ -177,7 +205,14 @@ export function readRequest(input: string, pantry: Nameable[]): Understood {
   const read: Understood = {}
   const budget = money(text)
   if (budget !== undefined) read.budget = budget
-  people(text, read)
+  const extra = first(text, `${ONE_MORE}\\s${SMALL}`)
+    ? 'child'
+    : first(text, `${ONE_MORE}\\s${GROWN}`)
+      ? 'adult'
+      : null
+  // "For one more person" is one more, not a household of one.
+  if (extra) read.more = extra
+  else people(text, read)
   for (const meal of MEALS) if (first(text, MEAL_WORDS[meal])) read.meal = meal
   if (first(text, DAY)) read.day = true
   for (const [origin, words] of Object.entries(ORIGINS)) if (first(text, words)) read.origin = origin
@@ -192,17 +227,16 @@ export function readRequest(input: string, pantry: Nameable[]): Understood {
   const diet = first(text, '(halal|haram|kosher)')
   if (diet) {
     read.uncertified = true
-    const ids = [...new Set(pantry.filter(({ names }) => names.includes('pork')).flatMap((one) => one.ids))]
-    if (ids.length && !avoid.some(({ word }) => word === 'pork')) avoid.push({ word: 'pork', ids })
+    const pork = porkOf(pantry)
+    if (pork && !avoid.some(({ word }) => word === 'pork')) avoid.push(pork)
   }
   if (avoid.length) read.avoid = avoid
   if (unknown.length) read.unknown = unknown
-  // Only single ingredients can be "at home": a group such as "meat" names dishes too.
-  const single = pantry.filter(({ ids }) => ids.every((id) => !id.startsWith('dish_')))
   // Having rice is not having rice noodles, so here a name must match as a whole.
-  const home = listed(text, HAVE, single, true).named
+  const home = listed(text, HAVE, singles(pantry), true).named
   if (home.length) read.home = home
+  if (first(text, STOCK)) read.stock = true
   if (first(text, CHEAPER)) read.cheaper = true
-  if (first(text, NEXT)) read.next = true
+  if (first(text, NEXT) && !extra) read.next = true
   return read
 }

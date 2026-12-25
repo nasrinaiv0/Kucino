@@ -77,7 +77,7 @@ export function followPhone() {
   })
   document.addEventListener('scroll-top', toTop)
   new MutationObserver(look).observe(document.documentElement, {
-    attributeFilter: ['data-theme', 'data-appearance', 'data-accent'],
+    attributeFilter: ['data-theme', 'data-appearance', 'data-palette', 'data-accent'],
   })
   look()
 }

@@ -91,6 +91,46 @@ test('a browser gets the glass kit, inside the security policy', async ({ page }
   await expect(page.locator('dialog')).toHaveCount(0)
   expect(refused).toEqual([])
 })
+test('a surface keeps its own colour under the kit’s glass, in case the graphics are taken away', async ({
+  page,
+}) => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/#/explore')
+    await page.getByRole('button', { name: 'Filters' }).click()
+    const panel = page.locator('.sheet-panel')
+    await expect(panel).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
+    // Words on this much of the page's own colour stay readable with any photo behind them.
+    const cover = await panel.evaluate((node) =>
+      Number(/\/ ([\d.]+)\)$/.exec(getComputedStyle(node).backgroundColor)?.[1] ?? 1),
+    )
+    expect(cover).toBeGreaterThan(0.7)
+    await page.keyboard.press('Escape')
+    await expect(page.locator('dialog')).toHaveCount(0)
+  }
+})
+test('the page keeps its own glass until the kit’s picture is on the screen', async ({ page }) => {
+  await page.goto('/')
+  // Looks at the middle of the bar in the very moment the page lets go of its own glass.
+  const solid = await page.locator('.tabs').evaluate(
+    (bar) =>
+      new Promise<number>((done) => {
+        const look = () => {
+          if (!bar.hasAttribute('data-glass-shown')) return
+          watch.disconnect()
+          const canvas = bar.querySelector<HTMLCanvasElement>(':scope > canvas')
+          const pen = new OffscreenCanvas(1, 1).getContext('2d')
+          if (!canvas || !pen) return done(-1)
+          pen.drawImage(canvas, canvas.width / 2, canvas.height / 2, 1, 1, 0, 0, 1, 1)
+          done(pen.getImageData(0, 0, 1, 1).data[3] ?? -1)
+        }
+        const watch = new MutationObserver(look)
+        watch.observe(bar, { attributeFilter: ['data-glass-shown'] })
+        look()
+      }),
+  )
+  expect(solid).toBe(255)
+})
 test('glass never sits at an old size while a sheet grows', async ({ page }) => {
   await page.setViewportSize({ width: 834, height: 1112 })
   await page.goto('/#/explore')

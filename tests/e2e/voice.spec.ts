@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { setTimer } from './timer.ts'
 
 type Order = { do: string; text?: string; language?: string; rate?: number }
 /** Stands in for the phone app, which speaks and listens where this browser cannot. */
@@ -20,7 +21,7 @@ async function cooking(page: Page) {
   await page.goto('/#/recipe/adobo')
   await page.getByRole('button', { name: 'Start cooking' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('button', { name: 'Begin step 1' }).click()
+  await dialog.getByRole('button', { name: 'Start', exact: true }).click()
   await expect(dialog.getByText('Step 1 of 6')).toBeVisible()
   return dialog
 }
@@ -33,14 +34,13 @@ test('a step is read line by line, and "pause" and "continue" keep the place whi
   const dialog = await cooking(page)
   const lines = await dialog.locator('.step-lines p').allTextContents()
   expect(lines.length).toBeGreaterThan(1)
-  await dialog.getByRole('spinbutton', { name: 'Seconds' }).fill('300')
-  await dialog.getByRole('button', { name: 'Add timer' }).click()
+  await setTimer(dialog, '5:00')
   const time = dialog.locator('.timer-row .time')
   await expect(time).toContainText(':')
 
   // Nothing is said and nothing listens until it is asked for.
   expect(orders).toEqual([])
-  await dialog.getByRole('button', { name: 'Read aloud' }).click()
+  await dialog.getByRole('button', { name: 'Listen to this step' }).click()
   await expect.poll(() => spoken(orders)).toEqual([lines[0]])
   expect(orders.at(-1)).toMatchObject({ do: 'speak', language: 'en-US', rate: 1 })
   await expect(dialog.locator('.step-lines p').first()).toHaveClass(/saying/)
@@ -96,7 +96,7 @@ test('a cook can go on talking: questions are answered from the recipe, aloud an
   await dialog.getByRole('button', { name: 'Talk to Kucino' }).click()
   await says({ event: 'listening', on: true })
   const note = dialog.locator('.voice-note')
-  await expect(note).toContainText('Ask “how much chicken?”')
+  await expect(note).toContainText('ask “how much chicken?”')
 
   // Speech comes in pieces. The answer waits for the whole question, and is given once.
   for (const text of ['how', 'how much', 'how much soy', 'how much soy sauce'])
@@ -112,7 +112,7 @@ test('a cook can go on talking: questions are answered from the recipe, aloud an
 
   // A question cuts into the reading, which then goes on from the line it stopped in.
   const lines = await dialog.locator('.step-lines p').allTextContents()
-  await dialog.getByRole('button', { name: 'Read aloud' }).click()
+  await dialog.getByRole('button', { name: 'Listen to this step' }).click()
   await expect.poll(() => spoken(orders).at(-1)).toBe(lines[0])
   await says({ event: 'heard', text: 'is it cooked' })
   await expect.poll(() => orders.at(-1)?.do).toBe('pause')
@@ -142,7 +142,7 @@ test('a cook can go on talking: questions are answered from the recipe, aloud an
   await says({ event: 'heard', text: 'next step' })
   await expect(dialog.getByText('Step 2 of 6')).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'Talk to Kucino' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(note).toContainText('Listening. Ask')
+  await expect(note).toContainText('Listening. Say')
   expect(orders.filter((order) => order.do === 'listen')).toHaveLength(1)
 })
 test('a refusal is said plainly and the buttons go on working', async ({ page }) => {
@@ -150,13 +150,13 @@ test('a refusal is said plainly and the buttons go on working', async ({ page })
   const dialog = await cooking(page)
   await dialog.getByRole('button', { name: 'Talk to Kucino' }).click()
   await says({ event: 'refused', what: 'microphone' })
-  await expect(dialog.locator('.voice-note')).toContainText('not allowed to listen')
+  await expect(dialog.locator('.voice-note')).toContainText('Turn on the microphone in your device settings.')
   await expect(dialog.locator('.voice-note')).toHaveAttribute('role', 'status')
   await expect(dialog.getByRole('button', { name: 'Talk to Kucino' })).toHaveAttribute(
     'aria-pressed',
     'false',
   )
-  await dialog.getByRole('button', { name: 'Read aloud' }).click()
+  await dialog.getByRole('button', { name: 'Listen to this step' }).click()
   await expect.poll(() => spoken(orders).length).toBe(1)
   await dialog.getByRole('button', { name: 'Pause reading' }).click()
   await dialog.getByRole('button', { name: 'Reading speed 1×' }).click()

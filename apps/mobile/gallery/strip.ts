@@ -5,22 +5,17 @@ import { AI_IMAGE, type Photo } from './photos.ts'
 /** Says what kind of pictures these are, so an AI image never passes for a photo. */
 function origin(photos: Photo[]) {
   const made = photos.filter((photo) => photo.license === AI_IMAGE).length
-  if (!made)
-    return t(
-      'Real dishes by other cooks. Yours may look different.',
-      'Totoong luto ng iba. Maaaring iba ang sa iyo.',
-      'Piatti veri di altri cuochi. Il tuo può essere diverso.',
-    )
+  if (!made) return t('Real dishes by other cooks', 'Totoong luto ng iba', 'Piatti veri di altri cuochi')
   if (made === photos.length)
     return t(
-      'AI images of this recipe. Yours may look different.',
-      'Mga larawang gawa ng AI para sa resiping ito. Maaaring iba ang sa iyo.',
-      'Immagini di questa ricetta create con l’IA. Il tuo può essere diverso.',
+      'AI images of this recipe',
+      'Mga larawang gawa ng AI para sa resiping ito',
+      'Immagini di questa ricetta create con l’IA',
     )
   return t(
-    'AI images and real dishes by other cooks. Yours may look different.',
-    'Mga larawang gawa ng AI at totoong luto ng iba. Maaaring iba ang sa iyo.',
-    'Immagini create con l’IA e piatti veri di altri cuochi. Il tuo può essere diverso.',
+    'AI images and real dishes by other cooks',
+    'Mga larawang gawa ng AI at totoong luto ng iba',
+    'Immagini create con l’IA e piatti veri di altri cuochi',
   )
 }
 

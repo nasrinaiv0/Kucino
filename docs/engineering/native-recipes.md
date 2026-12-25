@@ -122,7 +122,7 @@ A second place for a few small choices, so a new or reset iPhone has them again.
 | Key | What | Limit |
 | --- | --- | --- |
 | `saved` | Ids and versions of saved recipes, when each was changed, and removals | 64 KB, 400 recipes |
-| `language`, `theme`, `accent` | The choice in settings | 1 KB each |
+| `language`, `theme`, `palette`, `accent` | The choice in settings | 1 KB each |
 
 Apple keeps this store unencrypted on the device and says not to put personal or sensitive information in it. App Review forbids health information in iCloud. So these never go in: anything of the planner (budget, household, foods to avoid), the meat a person chose, prices, pantry, cooking sessions, history, profile ids and tokens. The iPhone app refuses any key outside its short list, so the page cannot put them there by mistake.
 

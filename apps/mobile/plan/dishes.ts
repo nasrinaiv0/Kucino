@@ -2,8 +2,8 @@ import type { Dish, Menu, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { deck } from '../home/deck.ts'
 import { Check, CookingPot, Help, Warning } from '../icons.ts'
-import { action, button, el, icon, local, t } from '../ui.ts'
-import { fitLine, fitWord, peso } from './words.ts'
+import { action, button, el, fill, icon, local, t } from '../ui.ts'
+import { count as figure, fitLine, people, priced } from './words.ts'
 
 type Shown = { dish: Dish; card: RecipeCard }
 type Options = {
@@ -11,7 +11,6 @@ type Options = {
   /** The dish facing the person changed, by a swipe or by "Next dish". */
   turned: (dish: Dish) => void
 }
-const half = (count: number) => (Number.isInteger(count) ? String(count) : `${Math.floor(count) || ''}½`)
 const GLYPH = { fits: Check, unsure: Help, over: Warning } as const
 
 /** Up to five dishes on the turning counter, and what the one in front costs. */
@@ -33,8 +32,8 @@ export function dishes({ open, turned }: Options) {
   let shown: Shown[] = []
   let at = 0
   let key = ''
-  let budget = 0
   let eaters = 0
+  let who = ''
   let menu: Menu | null = null
   let current: ReturnType<typeof deck> | null = null
   function face(index: number, tell = true) {
@@ -45,22 +44,28 @@ export function dishes({ open, turned }: Options) {
     name.textContent = local(card.title)
     // With a menu for the day, the budget is spent by all of it, not by this dish alone.
     const basket = menu ?? dish
-    const line = fitLine(basket, budget)
-    const whole = t(`For the day: ${line}`, `Sa buong araw: ${line}`, `Per la giornata: ${line}`)
+    const line = fitLine(basket)
+    const whole = fill(t('For the day: {line}', 'Sa buong araw: {line}', 'Per la giornata: {line}'), { line })
     fit.replaceChildren(icon(GLYPH[basket.fits], 17), el('span', '', menu ? whole : line))
     fit.dataset.fits = basket.fits
-    const portions = t(
-      `Cooks about ${half(dish.makes)} adult portions. You need ${half(eaters)}.`,
-      `Mga ${half(dish.makes)} bahaging pangmatanda ang maluluto. ${half(eaters)} ang kailangan mo.`,
-      `Circa ${half(dish.makes)} porzioni da adulto. Te ne servono ${half(eaters)}.`,
+    // What the recipe feeds is Kucino's estimate where its author did not say.
+    const enough = dish.makes >= eaters
+    makes.textContent = fill(
+      enough
+        ? dish.guessed
+          ? t(
+              'Enough for {who}, we think',
+              'Kasya sa {who}, sa tantiya namin',
+              'Basta per {who}, secondo noi',
+            )
+          : t('Enough for {who}', 'Kasya sa {who}', 'Basta per {who}')
+        : t('A little less than {who} need', 'Medyo kulang para sa {who}', 'Un po’ poco per {who}'),
+      { who },
     )
-    const estimate = t(
-      'Kucino’s estimate: the recipe does not say how many it feeds.',
-      'Tantiya ng Kucino: hindi sinasabi ng resipe kung ilan ang mapapakain.',
-      'Stima di Kucino: la ricetta non dice per quanti è.',
-    )
-    makes.textContent = dish.guessed ? `${portions} ${estimate}` : portions
-    count.textContent = `${index + 1} / ${shown.length}`
+    count.textContent = fill(t('{n} / {total}', '{n} / {total}', '{n} / {total}'), {
+      n: figure(index + 1),
+      total: figure(shown.length),
+    })
     facing.classList.remove('fresh')
     void facing.offsetWidth // Restarts the short fade for the new name.
     facing.classList.add('fresh')
@@ -83,8 +88,8 @@ export function dishes({ open, turned }: Options) {
         const card = cards.find((c) => c.id === dish.recipeId && c.version === dish.version)
         return card ? [{ dish, card }] : []
       })
-      budget = plan.request.budget?.amount_minor ?? 0
       eaters = plan.eaters
+      who = people(plan.request.adults, plan.request.kids)
       root.hidden = !shown.length
       next.hidden = count.hidden = shown.length < 2
       // The counter is rebuilt only when what stands on it changed, so a new price does not spin it.
@@ -95,9 +100,7 @@ export function dishes({ open, turned }: Options) {
         key = now
         current?.dispose()
         current?.root.remove()
-        const prices = new Map(
-          shown.map(({ dish, card }) => [card.id, `${peso(dish.total_minor)}, ${fitWord(dish.fits)}`]),
-        )
+        const prices = new Map(shown.map(({ dish, card }) => [card.id, priced(dish.total_minor, dish.fits)]))
         current = deck(
           shown.map(({ card }) => card),
           start,

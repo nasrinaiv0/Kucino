@@ -1,4 +1,12 @@
-import { MEALS, type Meal, type Plan, type PlanRequest } from '../../../packages/contracts/plan.ts'
+import {
+  MEALS,
+  type Meal,
+  type Plan,
+  type PlanRequest,
+  type Provider,
+  SORTS,
+  type Sort,
+} from '../../../packages/contracts/plan.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { forget, language, preference, stored } from '../ui.ts'
 
@@ -17,14 +25,19 @@ export type Wish = {
   /** What this person pays, in centavos, where they said so. */
   prices: Record<string, number>
   menu: Partial<Record<Meal, string>>
-  sort: 'value' | 'cheapest'
+  sort: Sort
 }
 /** What the fields allow. The server has the last word on all of it. */
 export const BUDGET = { least: 2_000, most: 10_000_000, step: 5_000 } as const
 export const PEOPLE = 12
 const KEY = 'kucino-plan'
-/** Budget, household and what is avoided leave the device with the profile. */
-export const forgetWish = () => forget(KEY)
+/** Where the answer to "may a model read what I type" is kept. */
+export const READER_KEY = 'kucino-plan-reader'
+/** Budget, household, what is avoided and that answer leave the device with the profile. */
+export const forgetWish = () => {
+  forget(KEY)
+  forget(READER_KEY)
+}
 // Only where the collection has dishes. Anywhere else the language's home country stands in.
 const ZONES: Record<string, string> = { 'Asia/Manila': 'PH', 'Europe/Rome': 'IT', 'Europe/London': 'GB' }
 
@@ -40,13 +53,25 @@ export const fresh = (): Wish => ({
   menu: {},
   sort: 'value',
 })
-const isRecord = (value: unknown): value is Record<string, unknown> =>
+// The page checks by hand what it is given: the schema library stays on the server.
+export const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
-const whole = (value: unknown, least: number, most: number): value is number =>
+export const whole = (value: unknown, least: number, most: number): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= least && value <= most
 const slug = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9_]{1,64}$/.test(value)
 const isMeal = (value: unknown): value is Meal => MEALS.some((meal) => meal === value)
-const slugs = (value: unknown) => (Array.isArray(value) ? value.filter(slug) : [])
+export const isSort = (value: unknown): value is Sort => SORTS.some((sort) => sort === value)
+export const slugs = (value: unknown) => (Array.isArray(value) ? value.filter(slug) : [])
+/** The dishes pinned to meals, from anything that claims to be that. */
+export function menuFrom(value: unknown): Wish['menu'] {
+  const pinned = isRecord(value) ? value : {}
+  const menu: Wish['menu'] = {}
+  for (const meal of MEALS) {
+    const id = pinned[meal]
+    if (slug(id)) menu[meal] = id
+  }
+  return menu
+}
 
 /** Reads what was kept. Anything that is not what this app wrote falls back to the default. */
 export function readWish(raw: string | null = stored(KEY)): Wish {
@@ -59,12 +84,6 @@ export function readWish(raw: string | null = stored(KEY)): Wish {
   }
   if (!isRecord(kept)) return base
   const prices = isRecord(kept.prices) ? kept.prices : {}
-  const pinned = isRecord(kept.menu) ? kept.menu : {}
-  const menu: Wish['menu'] = {}
-  for (const meal of MEALS) {
-    const id = pinned[meal]
-    if (slug(id)) menu[meal] = id
-  }
   const adults = whole(kept.adults, 0, PEOPLE) ? kept.adults : base.adults
   const kids = whole(kept.kids, 0, PEOPLE) ? kept.kids : base.kids
   return {
@@ -81,8 +100,8 @@ export function readWish(raw: string | null = stored(KEY)): Wish {
         (entry): entry is [string, number] => slug(entry[0]) && whole(entry[1], 0, BUDGET.most),
       ),
     ),
-    menu,
-    sort: kept.sort === 'cheapest' ? 'cheapest' : 'value',
+    menu: menuFrom(kept.menu),
+    sort: isSort(kept.sort) ? kept.sort : 'value',
   }
 }
 export const keepWish = (wish: Wish) => preference(KEY, JSON.stringify(wish))
@@ -99,7 +118,8 @@ export function adopt({ request }: Plan): Wish {
     home,
     prices,
     menu,
-    sort,
+    // An answer kept from an older version may name an order this one does not have.
+    sort: isSort(sort) ? sort : 'value',
   }
 }
 /** The country the device is set to, from its time zone or language. Never a location reading. */
@@ -115,7 +135,8 @@ export function placeOf(
     return null
   }
 }
-export function asRequest(wish: Wish, text?: string): PlanRequest {
+/** `allow` goes only with a typed line: it names the company this person lets read it. */
+export function asRequest(wish: Wish, text?: string, allow?: Provider): PlanRequest {
   const { budget, home, ...rest } = wish
   return {
     ...rest,
@@ -126,5 +147,6 @@ export function asRequest(wish: Wish, text?: string): PlanRequest {
     locale: language,
     meat: chosenMeat(),
     ...(text ? { text } : {}),
+    ...(text && allow ? { allow } : {}),
   }
 }

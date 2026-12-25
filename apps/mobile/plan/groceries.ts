@@ -1,6 +1,6 @@
-import type { Basket, Grocery, Plan } from '../../../packages/contracts/plan.ts'
+import type { Basket, Grocery, Plan, Source } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { append, button, checking, el, link, local, picture, sheet, t, writing } from '../ui.ts'
+import { append, button, checking, el, fill, link, local, picture, pieces, sheet, t, writing } from '../ui.ts'
 import { amount, peso, toBuy } from './words.ts'
 
 export type Change = { ingredientId: string; home?: boolean; price?: number | null }
@@ -9,6 +9,12 @@ const day = (date: string) =>
   new Intl.DateTimeFormat(writing, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date))
 const noPrice = () => t('no price yet', 'wala pang presyo', 'ancora senza prezzo')
 const atHome = () => t('at home', 'nasa bahay', 'in casa')
+/** A price list by name, with the day it was published. The name is the link. */
+const cited = ({ url, title, date }: Source) =>
+  pieces<Node | string>(t('{source}, {date}', '{source}, {date}', '{source}, {date}'), {
+    source: link(url, title),
+    date: day(date),
+  })
 
 /** The shopping list for the dish in front, or for the whole day once a menu is chosen. */
 export function groceries({ cards, change }: Options) {
@@ -50,10 +56,13 @@ export function groceries({ cards, change }: Options) {
     field.placeholder = '₱'
     field.setAttribute(
       'aria-label',
-      t(
-        `Your price for ${per}, in pesos`,
-        `Presyo mo sa ${per}, sa piso`,
-        `Il tuo prezzo per ${per}, in pesos`,
+      fill(
+        t(
+          'Your price for {size}, in pesos',
+          'Presyo mo sa {size}, sa piso',
+          'Il tuo prezzo per {size}, in pesos',
+        ),
+        { size: per },
       ),
     )
     if (line.source === 'own' && line.price) field.value = String(line.price.amount_minor / 100)
@@ -77,29 +86,26 @@ export function groceries({ cards, change }: Options) {
         fact(
           t('Price', 'Presyo', 'Prezzo'),
           line.price
-            ? t(
-                `${peso(line.price.amount_minor)} for ${per}`,
-                `${peso(line.price.amount_minor)} sa ${per}`,
-                `${peso(line.price.amount_minor)} per ${per}`,
-              )
+            ? fill(t('{price} for {size}', '{price} sa {size}', '{price} per {size}'), {
+                price: peso(line.price.amount_minor),
+                size: per,
+              })
             : noPrice(),
         ),
-      source && el('p', 'quiet', link(source.url, source.title), `, ${day(source.date)}`),
+      source && el('p', 'quiet', ...cited(source)),
       line.source === 'own' &&
-        el(
-          'p',
-          'quiet',
-          t(
-            'This is the price you typed.',
-            'Ito ang presyong inilagay mo.',
-            'Questo è il prezzo che hai scritto.',
-          ),
-        ),
+        el('p', 'quiet', t('Your own price.', 'Sarili mong presyo.', 'Il tuo prezzo.')),
       line.buy &&
         el(
           'label',
           'plan-row',
-          el('span', '', t(`What you pay for ${per}`, `Bayad mo sa ${per}`, `Quanto paghi per ${per}`)),
+          el(
+            'span',
+            '',
+            fill(t('Your price for {size}', 'Presyo mo sa {size}', 'Il tuo prezzo per {size}'), {
+              size: per,
+            }),
+          ),
           field,
         ),
       line.buy && have,
@@ -136,41 +142,47 @@ export function groceries({ cards, change }: Options) {
       if (!basket) return
       sources = plan.sources
       heading.textContent = whole
-        ? t('Shopping list for the day', 'Listahan para sa buong araw', 'Lista della spesa per la giornata')
+        ? t('Shopping for the day', 'Bibilhin sa buong araw', 'Spesa della giornata')
         : t('Shopping list', 'Listahan ng bibilhin', 'Lista della spesa')
       list.replaceChildren(...basket.groceries.filter((line) => line.buy).map(row))
       const short = basket.left_minor < 0
       sums.replaceChildren(
-        ...sum(t('At the till', 'Sa kahera', 'Alla cassa'), peso(basket.total_minor), 'total'),
+        ...sum(t('To pay', 'Babayaran', 'Da pagare'), peso(basket.total_minor), 'total'),
         ...sum(
-          t('Used in the cooking', 'Magagamit sa pagluluto', 'Usato in cucina'),
-          peso(basket.used_minor),
-        ),
-        ...sum(
-          short ? t('Short by', 'Kulang ng', 'Mancano') : t('Left', 'Matitira', 'Restano'),
+          // Each label stands by itself beside its amount, so it reads in any word order.
+          short ? t('Over budget', 'Sobra sa badyet', 'Oltre il budget') : t('Left over', 'Tira', 'Resto'),
           peso(Math.abs(basket.left_minor)),
           short ? 'short' : '',
         ),
         ...(basket.unpriced
-          ? sum(t('Without a price', 'Walang presyo', 'Senza prezzo'), String(basket.unpriced), 'short')
+          ? sum(t('Prices missing', 'Walang presyo', 'Prezzi mancanti'), String(basket.unpriced), 'short')
           : []),
       )
-      const listed = Object.values(plan.sources).map(({ url, title, date }) =>
-        el('li', '', link(url, title), `, ${day(date)}`),
-      )
+      const listed = Object.values(plan.sources).map((source) => el('li', '', ...cited(source)))
       where.replaceChildren(
+        el('summary', '', t('About the prices', 'Tungkol sa presyo', 'Sui prezzi')),
         el(
-          'summary',
-          '',
-          t('Where these prices come from', 'Saan galing ang mga presyo', 'Da dove vengono i prezzi'),
+          'p',
+          'quiet',
+          fill(
+            t(
+              'Estimates for {area}. Your market will differ. You pay for whole packs.',
+              'Tantiya para sa {area}. Mag-iiba sa palengke mo. Buong pakete ang binabayaran.',
+              'Stime per {area}. Al tuo mercato cambiano. Si pagano confezioni intere.',
+            ),
+            { area: local(plan.area) },
+          ),
         ),
         el(
           'p',
           'quiet',
-          t(
-            `Estimates for ${local(plan.area)} from published price lists. Your market, the day and the brand will differ. You pay for whole packs, so the till is more than the cooking uses.`,
-            `Tantiya para sa ${local(plan.area)} mula sa mga inilathalang listahan ng presyo. Mag-iiba sa palengke mo, sa araw at sa tatak. Buong pakete ang binabayaran, kaya mas malaki ang sa kahera kaysa sa magagamit.`,
-            `Stime per ${local(plan.area)} da listini pubblicati. Mercato, giorno e marca cambiano. Si pagano confezioni intere, quindi alla cassa si spende più di quanto si usa.`,
+          fill(
+            t(
+              'The cooking uses {used} of it.',
+              '{used} nito ang magagamit sa pagluluto.',
+              'In cucina se ne usano {used}.',
+            ),
+            { used: peso(basket.used_minor) },
           ),
         ),
         el('ul', 'quiet', ...listed),

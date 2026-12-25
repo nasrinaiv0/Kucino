@@ -35,9 +35,9 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
     'p',
     'quiet',
     t(
-      'Offline. Only recipes you have opened are available.',
-      'Offline. Mga nabuksan na lang ang makikita.',
-      'Offline. Sono disponibili solo le ricette già aperte.',
+      'Offline. You can open recipes you saw before.',
+      'Offline. Mabubuksan ang mga resiping nakita mo na.',
+      'Offline. Puoi aprire le ricette già viste.',
     ),
   )
   const cooking = (card: RecipeCard) =>
@@ -120,9 +120,9 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
       'p',
       '',
       t(
-        'Kucino’s own picks. No chef made or approved them.',
-        'Mga pili ng Kucino. Walang chef na gumawa o nag-apruba.',
-        'Scelti da Kucino. Nessuno chef li ha creati o approvati.',
+        'Kucino’s picks, not a chef’s.',
+        'Pili ng Kucino, hindi ng isang chef.',
+        'Scelti da Kucino, non da uno chef.',
       ),
     ),
     recipeNotice(),

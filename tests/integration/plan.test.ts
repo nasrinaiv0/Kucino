@@ -59,6 +59,23 @@ test('the planner answers a signed-in tab from this origin, and nobody else', as
     'prices',
     'sort',
   ])
+  // Next steps come with the plan, each with the change to the request that it stands for.
+  assert.ok(Array.isArray(plan.suggestions) && plan.suggestions.length <= 4)
+  for (const step of plan.suggestions) assert.ok(typeof step.kind === 'string' && step.change)
+  for (const dish of plan.dishes) assert.ok(dish.stocked.have <= dish.stocked.of)
+  // This server runs no language model, so none is offered, whatever the tab says it allows.
+  assert.equal('model' in plan, false)
+  const allowed = await post(
+    '/v1/plans/generate',
+    { ...wish, text: '700 for 3', allow: 'anthropic' },
+    { cookie },
+  )
+  assert.equal(allowed.status, 200)
+  const read = await allowed.json()
+  assert.deepEqual([read.reader, 'model' in read, read.request.budget.amount_minor], ['rules', false, 70_000])
+  assert.ok(!('allow' in read.request) && !('text' in read.request))
+  assert.equal((await post('/v1/plans/generate', { ...wish, allow: 'someone' }, { cookie })).status, 400)
+  assert.equal((await post('/v1/plans/generate', { ...wish, sort: 'home' }, { cookie })).status, 200)
   assert.equal(
     (await post('/v1/plans/generate', wish, { cookie, origin: 'https://untrusted.invalid' })).status,
     403,

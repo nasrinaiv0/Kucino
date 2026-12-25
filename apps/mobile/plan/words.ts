@@ -1,5 +1,5 @@
-import type { Basket, Grocery, Meal, Plan } from '../../../packages/contracts/plan.ts'
-import { t, writing } from '../ui.ts'
+import type { Basket, Fit, Grocery, Meal } from '../../../packages/contracts/plan.ts'
+import { fill, inSentence, t, tn, writing } from '../ui.ts'
 
 /** Pesos from centavos. A budget reads better without ".00"; a list needs every line alike. */
 export function peso(minor: number, round = false) {
@@ -20,28 +20,41 @@ export function mealName(meal: Meal) {
       return t('Dinner', 'Hapunan', 'Cena')
   }
 }
-const some = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
+/** A meal named in the middle of a sentence. */
+export const mealIn = (meal: Meal) => inSentence(mealName(meal))
+const grown = (count: number) =>
+  tn(count, ['{n} adult', '{n} matanda', '{n} adulto'], ['{n} adults', '{n} matanda', '{n} adulti'])
+const small = (count: number) =>
+  tn(count, ['{n} child', '{n} bata', '{n} bambino'], ['{n} children', '{n} bata', '{n} bambini'])
 export function people(adults: number, kids: number) {
-  const grown = some(adults, t('adult', 'matanda', 'adulto'), t('adults', 'matanda', 'adulti'))
-  const small = some(kids, t('child', 'bata', 'bambino'), t('children', 'bata', 'bambini'))
-  if (!kids) return grown
-  if (!adults) return small
-  return `${grown} ${t('and', 'at', 'e')} ${small}`
+  if (!kids) return grown(adults)
+  if (!adults) return small(kids)
+  return fill(t('{adults} and {children}', '{adults} at {children}', '{adults} e {children}'), {
+    adults: grown(adults),
+    children: small(kids),
+  })
 }
-const plain = (value: number) => new Intl.NumberFormat(writing, { maximumFractionDigits: 2 }).format(value)
-/** "750 g", "1.5 kg", "350 ml", "2 bundles". */
+export const count = (value: number) => new Intl.NumberFormat(writing).format(value)
+// The device writes a weight or a volume the way its language does: "750 g", "1.5 kg", "350 mL".
+const measure = (value: number, unit: 'gram' | 'kilogram' | 'milliliter' | 'liter') =>
+  new Intl.NumberFormat(writing, { style: 'unit', unit, maximumFractionDigits: 2 }).format(value)
+/** How much of something: a weight, a volume, or so many bundles, packs or pieces. */
 export function amount(size: number, unit: string) {
   switch (unit) {
     case 'g':
-      return size >= 1000 ? `${plain(size / 1000)} kg` : `${plain(size)} g`
+      return size >= 1000 ? measure(size / 1000, 'kilogram') : measure(size, 'gram')
     case 'ml':
-      return size >= 1000 ? `${plain(size / 1000)} L` : `${plain(size)} ml`
+      return size >= 1000 ? measure(size / 1000, 'liter') : measure(size, 'milliliter')
     case 'bundle':
-      return some(size, t('bundle', 'tali', 'mazzo'), t('bundles', 'tali', 'mazzi'))
+      return tn(size, ['{n} bundle', '{n} tali', '{n} mazzo'], ['{n} bundles', '{n} tali', '{n} mazzi'])
     case 'pack':
-      return some(size, t('pack', 'pakete', 'confezione'), t('packs', 'pakete', 'confezioni'))
+      return tn(
+        size,
+        ['{n} pack', '{n} pakete', '{n} confezione'],
+        ['{n} packs', '{n} pakete', '{n} confezioni'],
+      )
     default:
-      return some(size, t('piece', 'piraso', 'pezzo'), t('pieces', 'piraso', 'pezzi'))
+      return tn(size, ['{n} piece', '{n} piraso', '{n} pezzo'], ['{n} pieces', '{n} piraso', '{n} pezzi'])
   }
 }
 /** What to put in the basket: whole bottles and packets as a count, loose food as a weight. */
@@ -49,148 +62,47 @@ export function toBuy({ buy }: Grocery) {
   if (!buy) return ''
   const packed = buy.per === buy.size && (buy.unit === 'g' || buy.unit === 'ml')
   return packed && buy.count > 1
-    ? `${buy.count} × ${amount(buy.size, buy.unit)}`
+    ? fill(t('{count} × {size}', '{count} × {size}', '{count} × {size}'), {
+        count: count(buy.count),
+        size: amount(buy.size, buy.unit),
+      })
     : amount(buy.count * buy.size, buy.unit)
 }
-export function fitLine({ fits, left_minor, total_minor, unpriced }: Basket, budget: number) {
-  const mine = peso(budget, true)
-  if (fits === 'over') {
-    const short = peso(-left_minor)
-    return t(
-      `${short} over your ${mine}`,
-      `Kulang ng ${short} ang ${mine} mo`,
-      `${short} oltre i tuoi ${mine}`,
+export function fitLine({ fits, left_minor, total_minor, unpriced }: Basket) {
+  if (fits === 'over')
+    return fill(t('{short} over', 'Sobra ng {short}', '{short} oltre'), { short: peso(-left_minor) })
+  if (fits === 'unsure')
+    return tn(
+      unpriced,
+      [
+        '{known} or more. {n} price missing',
+        '{known} o higit pa. {n} ang walang presyo',
+        '{known} o più. Manca {n} prezzo',
+      ],
+      [
+        '{known} or more. {n} prices missing',
+        '{known} o higit pa. {n} ang walang presyo',
+        '{known} o più. Mancano {n} prezzi',
+      ],
+      { known: peso(total_minor) },
     )
-  }
-  if (fits === 'unsure') {
-    const known = peso(total_minor)
-    return t(
-      `${known} so far. ${some(unpriced, 'item has', 'items have')} no price yet`,
-      `${known} sa ngayon. ${unpriced} ang wala pang presyo`,
-      `${known} finora. ${some(unpriced, 'voce è', 'voci sono')} senza prezzo`,
-    )
-  }
-  const left = peso(left_minor)
-  return t(
-    `Fits. ${left} left of your ${mine}`,
-    `Kasya. May ${left} pang tira sa ${mine} mo`,
-    `Ci sta. Restano ${left} dei tuoi ${mine}`,
-  )
+  return fill(t('Fits. {left} left', 'Kasya. May {left} pang tira', 'Ci sta. Restano {left}'), {
+    left: peso(left_minor),
+  })
 }
-export const fitWord = (fits: Basket['fits']) =>
-  fits === 'fits'
-    ? t('fits', 'kasya', 'ci sta')
-    : fits === 'over'
-      ? t('over', 'sobra', 'oltre')
-      : t('not sure', 'di tiyak', 'incerto')
-const listed = (words: string[]) => new Intl.ListFormat(writing, { type: 'conjunction' }).format(words)
-
-/** Kucino's answer in words. It repeats what the server worked out and adds no number of its own. */
-export function reply(plan: Plan, typed: string | null, title: (recipeId: string) => string): string[] {
-  const { understood: read, request, dishes, menu } = plan
-  if (plan.unclear)
-    return [
-      t(
-        'Which food is the allergy to? Tell me, for example “allergic to peanuts”. I will not suggest a dish until I know.',
-        'Sa anong pagkain ang allergy? Sabihin, halimbawa “allergic sa mani”. Hindi muna ako magmumungkahi ng putahe.',
-        'A quale alimento è l’allergia? Scrivi, per esempio, “allergia alle arachidi”. Fino ad allora non propongo piatti.',
-      ),
-    ]
-  if (!request.budget)
-    return [
-      t(
-        'What is your budget for this meal? For example “500 for 2 adults and 1 child”.',
-        'Magkano ang badyet mo sa kainang ito? Halimbawa “500 para sa 2 matanda at 1 bata”.',
-        'Qual è il tuo budget per questo pasto? Per esempio “500 per 2 adulti e 1 bambino”.',
-      ),
-    ]
-  const lines: string[] = []
-  if (typed && read && Object.keys(read).length === 0)
-    lines.push(
-      t(
-        'I did not find a budget, people or a meal in that. Try “800 for 4, dinner, no pork”.',
-        'Wala akong nakitang badyet, tao o kainan doon. Subukan ang “800 para sa 4, hapunan, walang baboy”.',
-        'Non ho trovato budget, persone o pasto. Prova “800 per 4, cena, senza maiale”.',
-      ),
-    )
-  const [best] = dishes
-  const meal = mealName(plan.meal).toLowerCase()
-  const budget = peso(request.budget.amount_minor, true)
-  const who = people(request.adults, request.kids)
-  if (!best)
-    lines.push(
-      t(
-        `I have no ${meal} dish that matches yet. Try another country, or leave less out.`,
-        `Wala pa akong putaheng pang-${meal} na tugma. Subukan ang ibang bansa, o bawasan ang iniiwasan.`,
-        `Non ho ancora un piatto per ${meal} che corrisponda. Prova un altro paese, o escludi meno.`,
-      ),
-    )
-  else if (best.fits === 'over')
-    lines.push(
-      t(
-        `Nothing fits ${budget} for ${who} yet. ${title(best.recipeId)} comes closest.`,
-        `Wala pang kasya sa ${budget} para sa ${who}. Pinakamalapit ang ${title(best.recipeId)}.`,
-        `Niente rientra in ${budget} per ${who}. ${title(best.recipeId)} è il più vicino.`,
-      ),
-    )
-  else
-    lines.push(
-      t(
-        `${budget} for ${who}, ${meal}. ${some(dishes.length, 'dish', 'dishes')}, best first.`,
-        `${budget} para sa ${who}, ${meal}. ${dishes.length} putahe, pinakamainam muna.`,
-        `${budget} per ${who}, ${meal}. ${some(dishes.length, 'piatto', 'piatti')}, il migliore per primo.`,
-      ),
-    )
-  if (read?.day && menu) {
-    const courses = listed(
-      menu.courses.map((course) => `${title(course.recipeId)} (${mealName(course.meal).toLowerCase()})`),
-    )
-    const till = peso(menu.total_minor)
-    lines.push(
-      t(
-        `For the whole day: ${courses}. ${till} at the till.`,
-        `Sa buong araw: ${courses}. ${till} sa kahera.`,
-        `Per tutta la giornata: ${courses}. ${till} alla cassa.`,
-      ),
-    )
-  }
-  const left = read?.avoid?.map(({ word }) => word) ?? []
-  if (read?.uncertified)
-    lines.push(
-      t(
-        'I left out pork. Kucino cannot check halal or kosher: look for the mark on each label.',
-        'Inalis ko ang baboy. Hindi masusuri ng Kucino ang halal o kosher: hanapin ang tatak sa bawat label.',
-        'Ho escluso il maiale. Kucino non può verificare halal o kosher: cerca il marchio su ogni etichetta.',
-      ),
-    )
-  else if (read?.allergy && left.length)
-    lines.push(
-      t(
-        `I left out every dish that lists ${listed(left)}. Read each label too: I cannot promise a food is free of it.`,
-        `Inalis ko ang bawat putaheng may ${listed(left)}. Basahin din ang bawat label: hindi ko maipapangako na wala nito.`,
-        `Ho escluso ogni piatto che elenca ${listed(left)}. Leggi anche le etichette: non posso garantirne l’assenza.`,
-      ),
-    )
-  else if (left.length)
-    lines.push(t(`Left out: ${listed(left)}.`, `Inalis: ${listed(left)}.`, `Esclusi: ${listed(left)}.`))
-  const unknown = read?.unknown?.filter(Boolean) ?? []
-  if (unknown.length)
-    lines.push(
-      t(
-        `I do not know “${unknown.join('”, “')}”, so I could not leave it out. Check each recipe.`,
-        `Hindi ko kilala ang “${unknown.join('”, “')}”, kaya hindi ko naalis. Tingnan ang bawat resipe.`,
-        `Non conosco “${unknown.join('”, “')}”, quindi non ho potuto escluderlo. Controlla ogni ricetta.`,
-      ),
-    )
-  const home = read?.home?.map(({ word }) => word) ?? []
-  if (home.length)
-    lines.push(
-      t(
-        `Counted as already at home: ${listed(home)}.`,
-        `Itinuring na nasa bahay na: ${listed(home)}.`,
-        `Considerati già in casa: ${listed(home)}.`,
-      ),
-    )
-  if (read?.cheaper) lines.push(t('Cheapest first now.', 'Pinakamura muna ngayon.', 'Ora dal più economico.'))
-  return lines
+/** A price, and a word only when the budget does not cover it or a price is missing. */
+export function priced(minor: number, fits: Fit) {
+  const price = peso(minor)
+  if (fits === 'fits') return price
+  if (fits === 'over') return fill(t('{price}, over', '{price}, sobra', '{price}, oltre'), { price })
+  return fill(t('{price} or more', '{price} o higit pa', '{price} o più'), { price })
 }
+/** What one more dish would add to the shop, and whether the budget still covers it. */
+export function adding(minor: number, fits: Fit) {
+  const price = peso(minor)
+  if (fits === 'fits') return fill(t('+{price}', '+{price}', '+{price}'), { price })
+  if (fits === 'over') return fill(t('+{price}, over', '+{price}, sobra', '+{price}, oltre'), { price })
+  return fill(t('+{price} or more', '+{price} o higit pa', '+{price} o più'), { price })
+}
+/** "a, b and c", joined the way the language in use joins a list. */
+export const listed = (words: string[]) => new Intl.ListFormat(writing, { type: 'conjunction' }).format(words)

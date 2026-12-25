@@ -6,6 +6,12 @@ export type Meal = (typeof MEALS)[number]
 export type Money = { amount_minor: number; currency: 'PHP' }
 /** `unsure`: the budget covers every price known, and some are not known. */
 export type Fit = 'fits' | 'unsure' | 'over'
+/** What comes first: the best fit, the lowest till, or the dish most of which is already at home. */
+export const SORTS = ['value', 'cheapest', 'home'] as const
+export type Sort = (typeof SORTS)[number]
+/** Companies whose language model may read a typed message, once the owner and the person agree. */
+export const PROVIDERS = ['anthropic'] as const
+export type Provider = (typeof PROVIDERS)[number]
 export type PlanRequest = {
   /** Nothing while the first message, which may name it, is still to be read. */
   budget: Money | null
@@ -29,9 +35,11 @@ export type PlanRequest = {
   meat: string | null
   /** Dishes already chosen for the day, for one shared shopping list. */
   menu: Partial<Record<Meal, string>>
-  sort: 'value' | 'cheapest'
+  sort: Sort
   /** What the person typed, if anything. */
   text?: string | undefined
+  /** The person agreed that this company's model may read `text`. Without it the fixed rules do. */
+  allow?: Provider | undefined
 }
 /** Words a person used, and the ingredients or dishes they stand for. */
 export type Named = { word: string; ids: string[] }
@@ -54,6 +62,10 @@ export type Understood = {
   unknown?: string[]
   cheaper?: boolean
   next?: boolean
+  /** They asked to cook from what is at home, without saying what that is. */
+  stock?: boolean
+  /** They asked to feed one more than before. Never a count: the server adds the one. */
+  more?: 'adult' | 'child'
 }
 export type Source = { title: string; date: string; url: string }
 export type Grocery = {
@@ -81,6 +93,8 @@ export type Basket = {
   /** Below zero when the budget does not reach. */
   left_minor: number
   fits: Fit
+  /** Of the things this cooking takes from a shop, how many are already at home. */
+  stocked: { have: number; of: number }
 }
 /** One meal of the day, and what it would add to the shopping. */
 export type Course = {
@@ -101,9 +115,27 @@ export type Serving = {
   guessed: boolean
 }
 export type Dish = Serving & Basket & { day: Course[] }
-export type Menu = Basket & { courses: (Serving & { meal: Meal })[] }
+export type Menu = Basket & {
+  courses: (Serving & { meal: Meal })[]
+  /** What the same dishes cost at the till when each is shopped for by itself. */
+  apart_minor: number
+  /** What one shop for all of them saves against that. Never below zero. */
+  saved_minor: number
+  /** The ingredients that saving comes from: several dishes use them, so fewer packs are bought. */
+  shared: Local[]
+}
+/**
+ * A next step Kucino offers under its answer, and the part of the request it changes. Only
+ * steps that would change this plan are offered. Taking one sends no typed text.
+ */
+export type Suggestion =
+  | { kind: 'budget'; change: { budget: Money } }
+  | { kind: 'day'; change: { menu: PlanRequest['menu'] } }
+  | { kind: 'cheaper' | 'home' | 'value'; change: { sort: Sort } }
+  | { kind: 'without'; food: string; change: { avoid: string[] } }
+  | { kind: 'more'; change: { adults: number } }
 export type Plan = {
-  request: Omit<PlanRequest, 'text' | 'place' | 'hour' | 'home'> & { home: string[] }
+  request: Omit<PlanRequest, 'text' | 'allow' | 'place' | 'hour' | 'home'> & { home: string[] }
   /** What `auto` turned into. */
   meal: Meal
   origin: string
@@ -114,8 +146,16 @@ export type Plan = {
   understood: Understood | null
   /** An allergy was mentioned that could not be placed, so nothing is suggested yet. */
   unclear: boolean
+  /** At most four next steps, the most useful first. */
+  suggestions: Suggestion[]
   /** Who read the typed message: fixed rules in the app, or a language model. */
   reader: 'rules' | 'model'
+  /**
+   * Only where the owner has switched a language model on: who runs it, and so who receives a
+   * typed line once the person agrees. `failed`: it was asked to read this message and gave no
+   * usable answer, so the fixed rules read it. The line had been sent all the same.
+   */
+  model?: { provider: Provider; failed: boolean }
   sources: Record<string, Source>
   area: Local
 }

@@ -23,6 +23,7 @@
     "review": "node tools/review.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@fontsource-variable/google-sans-flex": "6.0.0",
     "@fontsource-variable/nunito": "5.3.1",
     "@moerat/liquid-glass": "0.1.0",

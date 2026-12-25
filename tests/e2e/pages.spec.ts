@@ -8,7 +8,7 @@ const overflow = (page: Page) =>
     return Math.max(inner, document.documentElement.scrollWidth - innerWidth)
   })
 
-const NOT_ORIGINAL = 'Recipes here are not original. Each is recreated from the published recipe'
+const NOT_ORIGINAL = 'Recipes are recreated, not original. Each page credits its source.'
 
 test('home turns through the dishes and opens the one in front', async ({ page }) => {
   await page.goto('/')
@@ -40,9 +40,10 @@ test('explore searches, hides an ingredient and explains an empty shelf', async 
   await page.getByRole('searchbox').fill('')
   await page.getByRole('button', { name: 'Filters' }).click()
   const sheet = page.getByRole('dialog', { name: 'Filters' })
+  await sheet.getByRole('button', { name: 'More' }).click()
   await sheet.getByText('Hide ingredients').click()
   // Hiding an ingredient is a convenience, and the sheet says it is not an allergy check.
-  await expect(sheet.getByText('not an allergy check and not a guarantee')).toBeVisible()
+  await expect(sheet.getByText('Not an allergy check. Always read the label.')).toBeVisible()
   // A long list can be narrowed by typing, and what is typed unticks nothing.
   await sheet.getByRole('searchbox', { name: 'Find: Hide ingredients' }).fill('garl')
   await expect(sheet.getByRole('checkbox', { name: 'Chicken', exact: true })).toBeHidden()
@@ -71,9 +72,10 @@ test('categories and filters narrow the dishes and stay in the address', async (
   await sheet.getByRole('checkbox', { name: 'Philippines' }).check()
   await expect(tiles).toHaveText([/Halo-Halo/])
   // Opening another row closes the first, so one list shows at a time.
+  await sheet.getByRole('button', { name: 'More' }).click()
   await sheet.getByText('Difficulty').click()
   await expect(sheet.getByRole('checkbox', { name: 'Philippines' })).toBeHidden()
-  await expect(sheet.getByText('5 dishes do not say, so a choice here leaves them out')).toBeVisible()
+  await expect(sheet.getByText('5 dishes do not say.')).toBeVisible()
   await sheet.getByText('Country').click()
   const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
   expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
@@ -92,7 +94,7 @@ test('categories and filters narrow the dishes and stay in the address', async (
   await page.getByRole('button', { name: 'Show 2 dishes' }).click()
   await expect(tiles).toHaveCount(2)
   await page.getByRole('link', { name: 'Chef’s specials' }).click()
-  await expect(page.getByText('Kucino’s own picks')).toBeVisible()
+  await expect(page.getByText('Kucino’s picks, not a chef’s.', { exact: true })).toBeVisible()
   await expect(page.getByText(NOT_ORIGINAL)).toBeVisible()
   await expect(tiles).toHaveCount(4)
 })
@@ -115,7 +117,7 @@ test('kinds of dish with no recipe are named in words and never offered', async 
   ).toBeVisible()
   await expect(sheet.getByRole('checkbox', { name: 'Pastries' })).toHaveCount(0)
   // The specials can be chosen here too, so the sheet repeats that no chef is behind them.
-  await expect(sheet.getByText('No chef made or approved them.')).toBeVisible()
+  await expect(sheet.getByText('Chef’s specials are Kucino’s picks, not a chef’s.')).toBeVisible()
   await sheet.getByRole('checkbox', { name: 'Soups' }).check()
   await sheet.getByRole('checkbox', { name: 'Desserts' }).check()
   // The sheet and the photo row are two views of one choice.
@@ -124,7 +126,7 @@ test('kinds of dish with no recipe are named in words and never offered', async 
   await expect(page.locator('.category[aria-current]')).toHaveText(['Soups', 'Desserts'])
   // Someone who types a kind that is missing is told so, with one way back.
   await page.getByRole('searchbox').fill('pastry')
-  await expect(page.getByText('Pastries: not in the collection yet.')).toBeVisible()
+  await expect(page.getByText('No pastries yet.')).toBeVisible()
   await page.getByRole('button', { name: 'Show all dishes' }).click()
   await expect(page.locator('.catalog-item')).toHaveCount(9)
   await expect(page.getByRole('searchbox')).toHaveValue('')
@@ -189,6 +191,7 @@ test('the filter sheet fits a small phone in the dark, with every target big eno
   await page.goto('/#/explore?type=dessert&country=PH')
   await page.getByRole('button', { name: 'Filters, 2' }).click()
   const sheet = page.getByRole('dialog', { name: 'Filters' })
+  await sheet.getByRole('button', { name: 'More' }).click()
   await sheet.getByText('Hide ingredients').click()
   await sheet.getByRole('checkbox', { name: 'Garlic', exact: true }).check()
   expect(await overflow(page)).toBeLessThanOrEqual(0)
@@ -244,7 +247,7 @@ test('a recipe says it is recreated and links to the one it follows', async ({ p
   await page.goto('/?quality=lite#/recipe/adobo')
   await page.locator('.credits summary').click()
   const credits = page.locator('.credits')
-  await expect(credits.getByText('Not an original recipe. Recreated from')).toBeVisible()
+  await expect(credits.getByText('Not original: recreated from the recipe above')).toBeVisible()
   await expect(credits.getByRole('link', { name: 'Adobo Chicken' })).toHaveAttribute(
     'href',
     /^https:\/\/en\.wikibooks\.org\//,
@@ -254,8 +257,8 @@ test('a recipe says it is recreated and links to the one it follows', async ({ p
 test('steam drifts over a hot dish and can be turned off', async ({ page }) => {
   await page.goto('/?quality=lite#/recipe/adobo')
   await expect(page.locator('canvas.steam')).toBeAttached()
-  await page.getByRole('button', { name: 'Recipe options' }).click()
-  const steam = page.getByRole('heading', { name: 'Steam and mist' }).locator('+ .segments')
+  await page.getByRole('button', { name: 'Settings' }).click()
+  const steam = page.getByRole('heading', { name: 'Steam' }).locator('+ .segments')
   await steam.getByRole('button', { name: 'Off' }).click()
   await expect(page.locator('canvas.steam')).toHaveCount(0)
   await page.reload()
@@ -267,12 +270,12 @@ test('chef profiles credit the photograph and claim no endorsement', async ({ pa
   await page.goto('/#/chefs')
   const tiles = page.locator('.chef-tile')
   await expect.poll(() => tiles.count()).toBeGreaterThan(5)
-  await expect(page.getByText('These chefs are not affiliated with Kucino')).toBeVisible()
+  await expect(page.getByText('Not affiliated with Kucino. Not their recipes.')).toBeVisible()
   await expect(page.getByText(NOT_ORIGINAL)).toBeVisible()
   const name = await tiles.first().locator('strong').innerText()
   await tiles.first().click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
-  await expect(page.getByText('Not affiliated with Kucino')).toBeVisible()
+  await expect(page.getByText('Not affiliated with Kucino. Not their recipes.')).toBeVisible()
   await expect(page.getByText(NOT_ORIGINAL)).toBeVisible()
   await expect(page.locator('.fine a').first()).toHaveAttribute(
     'href',
@@ -301,5 +304,23 @@ test('every main screen fits and passes an accessibility scan', async ({ page })
     await page.emulateMedia({ colorScheme: i % 2 ? 'dark' : 'light' })
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.map((v) => `${path} ${v.id} ${v.nodes[0]?.target}`)).toEqual([])
+  }
+})
+test('words are smaller on a small phone and nothing runs past its side', async ({ page }) => {
+  const size = () =>
+    page.evaluate(() => Number.parseFloat(getComputedStyle(document.documentElement).fontSize))
+  await page.goto('/#/plan')
+  const usual = await size()
+  for (const [width, height] of [
+    [320, 568],
+    [360, 640],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await expect.poll(size).toBeLessThan(usual)
+    for (const where of ['', 'explore', 'plan', 'chefs']) {
+      await page.goto(`/#/${where}`)
+      await expect(page.locator('.page')).toBeVisible()
+      expect(await overflow(page), `${where} at ${width}`).toBeLessThanOrEqual(0)
+    }
   }
 })

@@ -108,7 +108,8 @@ function updateAppearance() {
   const dark = root.dataset.theme === 'dark' || (root.dataset.theme === 'system' && systemDark.matches)
   root.dataset.appearance = dark ? 'dark' : 'light'
   // Match the native launch surfaces so the status bar never flashes another tone.
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#231610' : '#fbf7f2')
+  const paper = getComputedStyle(root).getPropertyValue('--paper').trim()
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', paper)
 }
 systemDark.addEventListener('change', updateAppearance)
 export function applyTheme(theme?: Theme) {

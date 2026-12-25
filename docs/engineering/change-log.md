@@ -301,3 +301,21 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Filter icon.** Owner request: "more premium not common". The usual sliders became two spoons lying opposite ways, drawn for Kucino.
 - **Fixed on the way:** glass buttons had lost their keyboard glow, the photo console still asked for a removed font, and tabs could fold away from under the keyboard's focus.
 - **Tests:** `tests/unit/voice-talk.test.ts` and a new conversation in `tests/e2e/voice.spec.ts`.
+
+## 25 December, planner that plans a day, a welcome, and far fewer words (Claude, with two helpers)
+
+- **Planner.** One message can now ask for a whole day, name what is already at home and say who will eat. The answer gives up to five dishes, a day's menu, one shopping list for all of it with whole packs, what one shop saves because dishes share foods, and what costs nothing. Every sum is still done by the server with fixed rules (`packages/calculation/plan.ts`). The rules read the message too.
+- **A language model can help read messages, and is off.** It runs only where the owner has set a switch, a key and a model's name on the server, and only for a person who pressed "Allow". It returns words from a closed list. It never sees or sets a price, a budget or an amount, and it can add a caution but never remove one. See [review section 16](review-request.md#16-the-planners-second-version-and-the-optional-model-reader-calculations-privacy-ai).
+- **A welcome.** The first visit opens on a door with "Come in" and "Skip". Come in plays half a minute of the dishes with five captioned lines, read aloud by the phone's own voice where there is one. No recorded voice was made, because that costs money. It never starts by itself, does not come back, and can be watched again from Settings (`apps/mobile/intro`).
+- **Tap and look first, read last.** Owner requests: "make it more simple and less texts" and "friendly for non techy and who don't like to read to much".
+  - The planner opens on four things to tap (budget, people, meal, country) and one button, in place of a greeting with examples to type.
+  - While cooking, each step starts with pictures of what it uses. Listening, talking and the timer are three round pictures in one row. A recipe's own time is one tap.
+  - The recipe page starts with the dish and its facts; the description, the credit and the notes are one fold below.
+  - The filter sheet shows four groups, and "More" shows the rest.
+  - 85 texts were shortened in the three languages. Texts of seven words or more went from 84 to 43. Warnings about allergies, cooking temperature, halal, chefs and privacy are shorter and all still there.
+- **Themes.** Owner request: "Add option for monochrome theme, and olive theme". Settings has one Theme heading with three samples: Cozy (as before), Mono (white, greys and black) and Olive. Each works in light and dark, starts from its own accent, and still takes any other accent. Only the colour tokens change (`apps/mobile/style.css`, `apps/mobile/shell/palette.ts`); photographs and the 3D food keep their colours. The iCloud copy keeps the choice.
+- **A pill behind the open tab.** Owner request: "Add background pill if the tab is active or choses". It is a shade of the ink, so the accent stays in the icon as asked before, it shares its centre with the ends of the glass, and it glides over from the tab before.
+- **The halal mark is smaller** on cards and on the dish (owner request: "make it smaller"). Its touch area on the dish is still 44 px.
+- **The logo.** The owner's chef stands beside the name on Home, as one outline in the colour of the text, with nothing behind it (`apps/mobile/shell/logo.ts`).
+- **Fixed on the way:** sheets could turn see-through when a phone takes the graphics away from the glass kit; words showed through the tabs for a moment before the kit's glass arrived (the page now waits for its first picture instead of a fixed delay); Explore was wider than a small phone for one frame; closing the cooking sheet now pauses the session instead of leaving it running.
+- **Tests:** `tests/e2e/{intro,palette}.spec.ts`, `tests/unit/{intro,plan-reader}.test.ts` and new cases in the planner, glass and page specs. Every main screen in Mono and Olive, light and dark, passes the accessibility scan, contrast included.

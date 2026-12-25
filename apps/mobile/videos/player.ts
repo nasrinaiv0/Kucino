@@ -93,9 +93,9 @@ export function videoSection(videos: Video[], poster: string | undefined) {
       'p',
       'quiet',
       t(
-        'Their ingredients and method may differ. Check allergens.',
-        'Maaaring iba ang sangkap at paraan nila. Suriin ang allergen.',
-        'Ingredienti e metodo possono differire. Controlla gli allergeni.',
+        'These may differ. Check allergens.',
+        'Maaaring iba ang mga ito. Suriin ang allergen.',
+        'Possono differire. Controlla gli allergeni.',
       ),
     ),
   )

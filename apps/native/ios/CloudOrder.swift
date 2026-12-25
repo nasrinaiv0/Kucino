@@ -1,7 +1,7 @@
 /// What the page may ask of the copy in iCloud. Everything else is refused.
 enum CloudOrder: Equatable {
     /// The whole store. A new key needs a reason to be in someone's iCloud, so the list is closed.
-    enum Key: String, CaseIterable { case saved, language, theme, accent }
+    enum Key: String, CaseIterable { case saved, language, theme, palette, accent }
 
     case read
     case write(Key, String)

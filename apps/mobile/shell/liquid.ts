@@ -40,9 +40,10 @@ function wanted() {
 async function open() {
   const { createGlassScene } = await import('@moerat/liquid-glass')
   const made = createGlassScene({ root: document.body, appearance: look() })
-  // The theme can be chosen in the app, so the system's own setting is not enough.
+  // Light, dark and the theme's colours are chosen in the app, so the system's own setting is
+  // not enough. Telling the kit also makes it read the surfaces' colours again.
   new MutationObserver(() => made.configure({ appearance: look() })).observe(document.documentElement, {
-    attributeFilter: ['data-appearance'],
+    attributeFilter: ['data-appearance', 'data-palette'],
   })
   return made
 }
@@ -61,6 +62,23 @@ function corners(surface: HTMLElement) {
  * the surface is marked, and the page's own glass stands in at the right size.
  */
 const RESIZING = 'glassResizing'
+/**
+ * The kit says that its glass is there as soon as it has asked for the picture. A busy phone
+ * may need most of a second more to put it on the screen. Until it is there the page's own glass
+ * stays, so words behind a bar never show through it bare. If it never comes, it just stays.
+ */
+const SHOWN = 'glassShown'
+const ENTERED = 'data-lg-entered'
+const LOOK_EVERY = 60
+const LOOK_FOR = 20_000
+/**
+ * Whether a picture has reached the kit's canvas. A canvas drawn from another thread keeps the
+ * size every new canvas has, 300 by 150, until its first picture arrives.
+ */
+function painted(surface: HTMLElement) {
+  const canvas = surface.querySelector<HTMLCanvasElement>(':scope > canvas')
+  return !!canvas && (canvas.width !== 300 || canvas.height !== 150)
+}
 /** Where the kit has put its glass under a surface, as it wrote it. */
 function placed(surface: HTMLElement) {
   const glass = surface.querySelector<HTMLElement>(':scope > [data-lg-canvas]')
@@ -72,13 +90,22 @@ export function liquid(surface: HTMLElement) {
   if (!wanted()) return
   let handle: GlassSurfaceHandle | undefined
   let asked = false
+  let arriving = 0
   let size = ''
   /** The size the kit's glass still has, and where it stood, while the surface waits for it. */
   let stale = { size: '', glass: '' }
   // The kit moves its glass to the new size by writing the canvas's place: that ends the wait.
   const settled = new MutationObserver(() => {
+    if (surface.hasAttribute(ENTERED) && !arriving) arrive(performance.now() + LOOK_FOR)
     if (RESIZING in surface.dataset && placed(surface) !== stale.glass) delete surface.dataset[RESIZING]
   })
+  /** Hands the surface over to the kit in the frame after its first picture. */
+  const arrive = (until: number) => {
+    arriving = window.setTimeout(() => {
+      if (painted(surface)) surface.dataset[SHOWN] = ''
+      else if (performance.now() < until) arrive(until)
+    }, LOOK_EVERY)
+  }
   const place = async () => {
     asked = true
     // Read before the kit takes over: a surface of the photo viewer is dark in either theme.
@@ -102,11 +129,11 @@ export function liquid(surface: HTMLElement) {
       const now = `${surface.offsetWidth}x${surface.offsetHeight}`
       if (!asked) {
         void place()
-        settled.observe(surface, { attributes: true, attributeFilter: ['style'], subtree: true })
+        settled.observe(surface, { attributes: true, attributeFilter: ['style', ENTERED], subtree: true })
       } else {
         handle?.update({ radius: corners(surface) })
         if (now === stale.size) delete surface.dataset[RESIZING]
-        else if (now !== size && surface.hasAttribute('data-lg-entered') && !(RESIZING in surface.dataset)) {
+        else if (now !== size && surface.hasAttribute(ENTERED) && !(RESIZING in surface.dataset)) {
           stale = { size, glass: placed(surface) }
           surface.dataset[RESIZING] = ''
         }
@@ -118,6 +145,9 @@ export function liquid(surface: HTMLElement) {
     handle = undefined
     asked = false
     settled.disconnect()
+    window.clearTimeout(arriving)
+    arriving = 0
+    delete surface.dataset[SHOWN]
     delete surface.dataset[RESIZING]
   }).observe(surface)
 }

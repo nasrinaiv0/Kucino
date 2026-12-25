@@ -36,6 +36,9 @@
     min-height: 52px;
   }
   .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-weight: 700;
     font-size: 1.4rem;
     line-height: 1;
@@ -321,6 +324,14 @@
     -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
     mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
   }
+  .filter-more {
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 54px;
+    padding-inline: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
   .filter-row {
     border-radius: 20px;
     transition: background-color 0.3s var(--ease);
@@ -592,7 +603,7 @@
   .photo-card::before {
     position: absolute;
     inset: 36% 0 0;
-    background: var(--tone, #3b261d);
+    background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
     content: "";
   }
   .photo-card:not(:has(img))::before {
@@ -640,33 +651,33 @@
      here, since the fill is dark in both themes. */
   .halal {
     position: absolute;
-    inset-inline-end: 11px;
-    bottom: 8px;
+    inset-inline-end: 13px;
+    bottom: 13px;
     color: #fff;
   }
   .halal svg {
     display: block;
     width: auto;
-    height: 1.6rem;
+    height: 1.15rem;
   }
   .photo-card:has(.halal) small {
-    padding-inline-end: 38px;
+    padding-inline-end: 28px;
   }
   .face .halal {
-    inset-inline-end: 18px;
-    bottom: 18px;
+    inset-inline-end: 20px;
+    bottom: 22px;
   }
   .face .halal svg {
-    height: 2rem;
+    height: 1.45rem;
   }
   .face:has(.halal) small {
-    padding-inline: 52px;
+    padding-inline: 46px;
   }
   .face.photo-card {
     width: 100%;
     padding-bottom: 22px;
     border-radius: 32px;
-    box-shadow: 0 18px 38px #3b261d2e;
+    box-shadow: 0 18px 38px color-mix(in srgb, var(--roast) 18%, transparent);
   }
   .face .melt {
     border-radius: 32px 32px 0 0;

@@ -96,11 +96,7 @@ test('a translator’s sheet is read by its numbers, and a line that cannot be p
 })
 test('every text of the app can be read, and every catalogue matches the app', async () => {
   const { texts: all, counts, unread } = await english()
-  // The planner's texts are being rewritten in another change and are converted there.
-  assert.deepEqual(
-    unread.filter(({ file }) => !file.startsWith('apps/mobile/plan/')),
-    [],
-  )
+  assert.deepEqual(unread, [])
   assert.ok(all.length > 250)
   for (const text of all) assert.ok(text.trim(), 'an empty text')
   const dir = 'apps/mobile/locales'

@@ -1,7 +1,7 @@
 import { type Dish, MEALS, type Meal, type Plan } from '../../../packages/contracts/plan.ts'
 import { Plus, X } from '../icons.ts'
-import { button, el, icon, t } from '../ui.ts'
-import { fitWord, mealName, peso } from './words.ts'
+import { button, el, fill, icon, t } from '../ui.ts'
+import { adding, mealIn, mealName } from './words.ts'
 
 type Options = {
   title: (recipeId: string) => string
@@ -14,7 +14,7 @@ export function day({ title, pin }: Options) {
   const root = el(
     'section',
     'plan-day',
-    el('h2', '', t('The rest of the day', 'Ang natitirang araw', 'Il resto della giornata')),
+    el('h2', '', t('Rest of the day', 'Natitirang araw', 'Resto della giornata')),
     list,
   )
   return {
@@ -26,10 +26,9 @@ export function day({ title, pin }: Options) {
         const course = chosen.get(meal)
         const name = el('small', '', mealName(meal))
         if (course) {
-          const off = t(
-            `Take ${mealName(meal).toLowerCase()} off the menu`,
-            `Alisin ang ${mealName(meal).toLowerCase()} sa menu`,
-            `Togli ${mealName(meal).toLowerCase()} dal menù`,
+          const off = fill(
+            t('Take {meal} off the menu', 'Alisin ang {meal} sa menu', 'Togli {meal} dal menù'),
+            { meal: mealIn(meal) },
           )
           return el(
             'li',
@@ -48,24 +47,15 @@ export function day({ title, pin }: Options) {
               'span',
               'row-text',
               name,
-              el(
-                'strong',
-                'quiet',
-                t(
-                  'No dish for this meal yet',
-                  'Wala pang putahe para rito',
-                  'Ancora nessun piatto per questo pasto',
-                ),
-              ),
+              el('strong', 'quiet', t('No dish yet', 'Wala pang putahe', 'Ancora nessun piatto')),
             ),
           )
         const { recipeId } = offer
-        const add = t(
-          `Add ${title(recipeId)} for ${mealName(meal).toLowerCase()}`,
-          `Idagdag ang ${title(recipeId)} sa ${mealName(meal).toLowerCase()}`,
-          `Aggiungi ${title(recipeId)} per ${mealName(meal).toLowerCase()}`,
+        const add = fill(
+          t('Add {dish} for {meal}', 'Idagdag ang {dish} sa {meal}', 'Aggiungi {dish} per {meal}'),
+          { dish: title(recipeId), meal: mealIn(meal) },
         )
-        const extra = el('span', 'shop-cost', `+${peso(offer.added_minor)}, ${fitWord(offer.fits)}`)
+        const extra = el('span', 'shop-cost', adding(offer.added_minor, offer.fits))
         extra.dataset.kind = offer.fits === 'over' ? 'open' : 'known'
         return el(
           'li',

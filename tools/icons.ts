@@ -47,6 +47,7 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['BookOpen', 'book-6'],
   ['Bookmark', 'bookmark'],
   ['Check', 'check'],
+  ['Child', 'baby'],
   ['ChevronDown', 'down'],
   ['ChevronLeft', 'left'],
   ['ChevronRight', 'right'],
@@ -56,6 +57,7 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Cube', 'cube'],
   ['Ellipsis', 'more-1'],
   ['ForkKnife', 'fork-knife'],
+  ['Globe', 'earth-2'],
   ['Help', 'question'],
   ['History', 'history-anticlockwise'],
   ['Picture', 'pic'],
@@ -63,7 +65,9 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Minus', 'minimize'],
   ['Palette', 'palette'],
   ['Microphone', 'mic'],
+  ['Moon', 'moon'],
   ['Pause', 'pause'],
+  ['Person', 'user-3'],
   ['Play', 'play'],
   ['Plus', 'add'],
   ['Refresh', 'refresh-2'],
@@ -71,9 +75,12 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['ShieldCheck', 'safety-certificate'],
   ['Speaker', 'volume'],
   ['Stack', 'layers'],
+  ['Sun', 'sun'],
+  ['Sunrise', 'sunrise'],
   ['Timer', 'stopwatch'],
   ['Trash', 'delete-2'],
   ['Undo', 'back-2'],
+  ['Wallet', 'wallet-4'],
   ['Warning', 'alert'],
   ['WarningCircle', 'warning'],
   ['WifiOff', 'wifi-off'],
@@ -102,7 +109,7 @@ const all = [...OWN, ...ICONS.map(([name, file]) => [name, shape(file)] as const
 const lines = all.map(([name, path]) => `export const ${name}: Glyph = '${path}'`)
 const text = `/**
  * Icons, written by tools/icons.ts. Do not edit by hand. House, Tiles, Chats and ChefHat are
- * the owner's. The others are from MingCute Icon (Apache 2.0). Each is one solid shape on a
+ * the owner's, and Spoons was drawn for Kucino. The others are from MingCute Icon (Apache 2.0). Each is one solid shape on a
  * 24-unit square.
  */
 export type Glyph = string
