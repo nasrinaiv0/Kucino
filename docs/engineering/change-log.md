@@ -220,3 +220,34 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - **Recipes stay in English** in a language other than the three written ones, and the picker says so. Numbers, dates and lists follow the chosen language.
 - **Not done yet:** the translated word files, the planner's texts, extra letters in the fonts, and a right-to-left pass over every screen.
 
+## 25 December, a photograph's light, and a dish that comes apart in order (Claude)
+
+Two second sessions did this work, one for each part, and it was merged here after reading both changes, viewing their pictures and running the tests on the two together.
+
+**Light** (`apps/mobile/viewer/studio.ts`, `food.ts`, `glass.ts`, `liquid.ts`, `surface.ts`, `ground.ts`)
+
+- The lamp stands to the left and just behind the food, so food has volume and the rice and the dip bowl cast shadows on the plate.
+- The room the food reflects is made of soft glows only. Nothing in it has an edge, so nothing mirrors as a window or a panel. The hard dot highlights on food are gone.
+- A film-like tone curve keeps detail in white rice and pale plates and makes sauces richer. At rest only: larger, softer shadows and a very slight lens blur.
+- Glass and stock no longer flash white or yellow while a dish is turned. Broth carries a soft, broken reflection of the lamp.
+- The rim light is removed, so there is one light less to pay for in every frame.
+- The still pictures in `content/previews` were rendered again with the new light, so a still hands over to the live dish without a change. The pins for them in `content/bindings.json` changed with them and need Codex's or the owner's confirmation.
+
+**Taking a dish apart** (`apps/mobile/viewer/motion.ts`, `figure.ts`, `stage.ts`, `index.ts`, and new `curves.ts`, `choreo.ts`, `flight.ts`, `depart.ts`, `spread.ts`, `shown.ts`, `fade.ts`, `cue.ts`)
+
+- One clock runs the whole change, and everything shown is worked out from it, so playing it backwards puts the dish back together in the reverse order.
+- Cooked parts leave from the top down: garnish, pieces, then a sauce, then the stock. Stock sinks inside the bowl and a sauce draws back on the plate; neither flies. On the way back the base lands first and the garnish last.
+- Each ingredient is lifted, carried over an arc and set down from above with a small settle. The camera tilts and pulls back a little as the dish opens.
+- A label arrives just after its own ingredient lands, and all labels leave before anything moves back.
+- A tap half way slows the motion, stops it and turns it round. Neighbouring dishes wait until the dish is whole again.
+- Reduced motion is a short cross-fade with nothing travelling.
+- A stalled frame now pauses the motion instead of skipping it, and the motion no longer makes new objects in every frame.
+
+**Checks:** `npm run check` passes with 228 tests. Chromium: experience, sway, quality and meats 17 of 17, with the machine quiet. The three of these that failed earlier in the day under heavy load pass.
+
+**Measured, in a software renderer only:** a turning frame is as fast or faster for adobo and sinigang; for halo-halo at full quality it measured about 3% slower, inside the noise but leaning slower. The return to a whole dish takes less script time per frame than before (sinigang 4.9 ms to 2.3 ms). Opening takes about a fifth longer in wall time on this machine, because the old clock skipped the motion while models loaded and the new one plays it.
+
+**Not verified:** a real phone or GPU, Safari, and any dish but adobo and sinigang in motion. Which cooked part counts as a sauce is judged from its shape; pancit's noodles and kare-kare's peanuts are judged to "draw back on the plate" where "lift" would be truer. A named hint per part would need a change to the scene contract.
+
+**Still looks made, not photographed:** the gelato scoops, the pears, the evenly cut meat cubes and the plain shapes in broth. Those are the models, not the light.
+

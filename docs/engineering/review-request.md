@@ -137,6 +137,14 @@ The owner asked for spoken instructions that obey "pause" and "continue". Claude
 - [ ] Explore has no chef filter, because no recipe is tied to a chef. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
 - [ ] `apps/mobile/explore/address.ts`: filter choices live in the address. Only short plain words are read back, and values that are not on offer are dropped.
 
+## 11. New light and the take-apart motion (performance, contract)
+
+- [ ] `content/bindings.json`: the pins of the stills in `content/previews` changed, because every still was rendered again under the new light. The models themselves did not change in this step.
+- [ ] `apps/mobile/viewer/stage.ts`: the frame clock is capped at 50 ms a frame (`LONGEST_FRAME`). A device steadily under 20 frames a second would see the opening run longer than its 0.9 s. Please judge the cap on a real low-end phone.
+- [ ] `apps/mobile/viewer/depart.ts`: a cooked part is treated as a sauce if it is flat, broad and low. A hint per part in the scene contract would replace this guess; that contract is yours.
+- [ ] `apps/mobile/viewer/glass.ts`: `thinly()` stops glass flashing white while turning and may cost about 3% of a frame on the heaviest dish. Measured only in a software renderer.
+- [ ] Under reduced motion a second canvas (hidden from assistive technology, no pointer events) sits after the 3D canvas for under a second while the two states cross-fade.
+
 ## 6. Not verified by the author
 
 - Nothing ran on an iPhone, iPad or Android device, or in Safari.
