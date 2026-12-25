@@ -7,6 +7,7 @@ import { demoAvailability } from '../../packages/domain/availability.ts'
 import { Catalog } from './catalog.ts'
 import { body, error, guard, Profiles, reply } from './http.ts'
 import { digest } from './media.ts'
+import { Planner } from './plans.ts'
 import * as request from './requests.ts'
 import { Store, StoreError } from './store.ts'
 
@@ -37,6 +38,7 @@ export function app(options: { db: string; catalog?: Catalog }) {
   const catalog = options.catalog ?? new Catalog()
   const profiles = new Profiles(options.db === ':memory:' ? null : `${options.db}.profiles`)
   const store = new Store(options.db, (_, id, version) => catalog.allowed(id, version))
+  const planner = new Planner(() => catalog.recipes())
   let windowStart = 0,
     requests = 0
   const server = createServer(
@@ -124,6 +126,9 @@ export function app(options: { db: string; catalog?: Catalog }) {
           return reply(res, scaleRecipe(recipe, portions, locale))
         }
         if (!actor) throw new StoreError(401, 'sign_in')
+        // Worked out afresh each time. Nothing about the household is kept.
+        if (path === '/v1/plans/generate' && method === 'POST')
+          return reply(res, await planner.plan(await body(req, z.unknown())))
         if (group === 'me' && id === 'bookmarks') {
           if (!action && method === 'GET' && parts(path, 3)) return reply(res, store.bookmarks(actor))
           if (action && parts(path, 4) && (method === 'PUT' || method === 'DELETE')) {

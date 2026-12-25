@@ -1,0 +1,67 @@
+{
+  "adobo": {
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 4
+  },
+  "aglio": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": null
+  },
+  "kare": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 5
+  },
+  "pancit": {
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 8
+  },
+  "sinigang": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 5
+  },
+  "sinigang_beef": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 5
+  },
+  "sinigang_chicken": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 5
+  },
+  "sinigang_lamb": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 5
+  },
+  "tinola": {
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "feeds": 5
+  }
+}

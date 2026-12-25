@@ -84,6 +84,9 @@ export class Catalog {
     if (!recipe || !this.allowed(id, version ?? recipe.version)) throw new StoreError(404, 'unavailable')
     return recipe
   }
+  recipes() {
+    return [...this.#recipes.values()].filter(({ id, version }) => this.allowed(id, version))
+  }
   scene(id: string, version: string, tier: Tier, actor: string): Scene | null {
     const recipe = this.recipe(id, version)
     return this.#media.scene(recipe, tier, actor)
