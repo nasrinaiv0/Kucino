@@ -57,11 +57,16 @@
     box-shadow: none;
   }
   /* The kit's glass has drawn itself under this surface (shell/liquid.ts). */
-  .material[data-lg-entered]:not([data-lg-fallback]) {
+  .material[data-lg-entered]:not([data-lg-fallback], [data-glass-resizing]) {
     background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
+  }
+  /* The kit's glass is still the old size while a surface grows or shrinks: the page's own
+     glass, above, stands in until the kit has caught up. */
+  .material[data-glass-resizing] > [data-lg-canvas] {
+    visibility: hidden;
   }
   /* A native view is missing from the picture that travels between screens. */
   html:active-view-transition .material.native {

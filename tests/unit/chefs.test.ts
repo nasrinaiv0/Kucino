@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { chefAddress, readChefChoice, suits } from '../../apps/mobile/chefs/chefs.ts'
 import { chefLibrary, chefProfiles } from '../../tools/chefs.ts'
 
 const FILE = 'content/chefs/chefs.json'
@@ -40,4 +41,15 @@ test('a profile with an insecure source is refused', () => {
     focus: '50% 25%',
   }
   assert.equal(chefProfiles.safeParse([profile]).success, false)
+})
+test('chefs narrow by country and by cooking, and the choice survives the address', () => {
+  const chef = { country: 'GB', cuisines: ['british', 'french'] } as const
+  const none = readChefChoice('#/chefs')
+  assert.equal(suits(chef, none), true)
+  assert.equal(suits(chef, readChefChoice('#/chefs?country=GB,FR&cooking=french')), true)
+  assert.equal(suits(chef, readChefChoice('#/chefs?country=FR')), false)
+  assert.equal(suits(chef, readChefChoice('#/chefs?country=GB&cooking=japanese')), false)
+  const hash = '#/chefs?country=GB&cooking=mediterranean,modern'
+  assert.equal(chefAddress(readChefChoice(hash)), hash)
+  assert.equal(chefAddress(readChefChoice('#/chefs?country=<b>&cooking=')), '#/chefs')
 })

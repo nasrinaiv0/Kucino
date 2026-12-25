@@ -76,6 +76,10 @@
   .chefs .fine {
     margin-top: 24px;
   }
+  /* The words for what is chosen sit close under the title, clear of the first portraits. */
+  .chefs .chosen-row:has(> .chosen:not([hidden])) {
+    margin-block: -10px 8px;
+  }
   .back {
     position: absolute;
     top: 12px;

@@ -1,93 +1,113 @@
-import { ChevronDown, Faders } from '../icons.ts'
-import { button, checking, el, icon, language, sheet, t } from '../ui.ts'
+import { Faders, X } from '../icons.ts'
+import { button, el, icon, language, sheet, t } from '../ui.ts'
+import { type Group, row } from './filter-row.ts'
 
-export type Group = {
-  name: string
-  options: { value: string; label: string }[]
-  chosen: Set<string>
-  /** Shown while nothing is chosen. */
-  none?: string
-  note?: string
-}
+export type { Group }
+
 type Options = {
   groups: Group[]
   /** Runs after every tap, so the page behind is already right. */
   changed: () => void
-  /** Runs once the sheet has left the history. */
-  closed?: () => void
+  /** Runs once choices rest: when the sheet has left the history, or a word is cleared on the page. */
+  settled?: () => void
   /** Words for the closing button, such as "Show 3 dishes". */
   results: (found: number) => string
+  /** A number of results on its own, such as "3 dishes". */
+  counted: (found: number) => string
 }
-/** Distinct values with their labels, in reading order. */
-export function choices<Value extends string>(values: Value[], label: (value: Value) => string) {
-  return [...new Set(values)]
-    .map((value) => ({ value, label: label(value) }))
-    .sort((a, b) => a.label.localeCompare(b.label, language))
-}
-function row({ name, options, chosen, none, note }: Group, changed: () => void) {
-  const value = el('span', 'filter-value')
-  const describe = () => {
-    const picked = options.filter((option) => chosen.has(option.value)).map((option) => option.label)
-    value.textContent = picked.join(', ') || (none ?? t('Any', 'Kahit ano', 'Qualsiasi'))
-    value.classList.toggle('set', picked.length > 0)
-  }
-  const list = el('div', 'filter-options')
-  for (const { value: key, label } of options) {
-    const option = checking(label, chosen.has(key), (on) => {
-      if (on) chosen.add(key)
-      else chosen.delete(key)
-      describe()
-      changed()
-    })
-    option.append(label)
-    list.append(option)
-  }
-  describe()
-  const fold = el(
-    'details',
-    'filter-row',
-    el('summary', '', el('span', '', name), value, icon(ChevronDown, 17)),
-    note && el('p', 'quiet', note),
-    list,
-  )
-  // Rows sharing a name close each other, so only one list shows at a time.
-  fold.setAttribute('name', 'filter')
-  return fold
+/** Distinct values with their labels: in reading order, or in the order given when that means something. */
+export function choices<Value extends string>(
+  values: readonly Value[],
+  label: (value: Value) => string,
+  sorted = true,
+) {
+  const options = [...new Set(values)].map((value) => ({ value, label: label(value) }))
+  return sorted ? options.sort((a, b) => a.label.localeCompare(b.label, language)) : options
 }
 /** One quiet button. Everything else waits in the sheet it opens. */
-export function filterButton({ groups, changed, closed, results }: Options) {
+export function filterButton({ groups, changed, settled, results, counted }: Options) {
   const name = t('Filters', 'Mga salaan', 'Filtri')
+  // A choice nobody can see could never be cleared, so one that is not on offer is dropped.
+  for (const { chosen, options } of groups)
+    for (const value of [...chosen])
+      if (!options.some((option) => option.value === value)) chosen.delete(value)
   const badge = el('span', 'badge')
   const found = el('span', '')
   found.setAttribute('aria-live', 'polite')
-  const reset = t('Clear', 'Alisin', 'Azzera')
   const active = () => groups.reduce((sum, group) => sum + group.chosen.size, 0)
+  const clearAll = () => {
+    for (const group of groups) group.chosen.clear()
+    changed()
+  }
   const clear = button(
     'plain',
     t('Clear filters', 'Alisin ang mga salaan', 'Azzera filtri'),
     () => {
-      for (const group of groups) group.chosen.clear()
-      changed()
+      clearAll()
       fill()
     },
-    reset,
+    t('Clear', 'Alisin', 'Azzera'),
   )
   const rows = el('div', 'filter-rows')
-  const fill = () => rows.replaceChildren(...groups.map((group) => row(group, changed)))
+  const fill = () => rows.replaceChildren(...groups.map((group) => row(group, changed, counted)))
   const open = () => {
     const panel = sheet(name, 'filters', () => {
-      if (!closed) return
+      if (!settled) return
       // Closing steps back past the sheet's own history entry first.
-      if (history.state?.sheet) window.addEventListener('popstate', closed, { once: true })
-      else closed()
+      if (history.state?.sheet) window.addEventListener('popstate', settled, { once: true })
+      else settled()
     })
     fill()
     const done = button('primary', null, panel.close, found)
     panel.body.append(rows, el('div', 'filter-done', clear, done))
   }
   const root = button('circle filter-button', name, open, icon(Faders, 19), badge)
+  root.hidden = !groups.length
+  // What is narrowing the page, as plain words on one line. Each one leaves when it is pressed.
+  const words = el('ul', 'chosen')
+  words.setAttribute('aria-label', t('Filters in use', 'Mga salaang gamit', 'Filtri attivi'))
+  const heard = el('p', 'sr')
+  heard.setAttribute('role', 'status')
+  const drop = (act: () => void) => () => {
+    act()
+    settled?.()
+    // The word pressed is gone, so the keyboard moves to the next one, or back to the button.
+    ;(words.querySelector('button') ?? root).focus({ preventScroll: true })
+  }
+  const all = button('all', null, drop(clearAll), t('Clear all', 'Alisin lahat', 'Azzera tutto'))
+  const summary = el('div', 'chosen-row', words, all, heard)
+  let said: string | null = null
+  const summarise = () => {
+    // Redrawn only when the words change, so a refresh behind does not take the keyboard's place.
+    const now = groups.map((group) => [...group.chosen].join()).join('|')
+    if (now === said) return
+    said = now
+    const items = groups.flatMap((group) =>
+      group.options
+        .filter((option) => group.chosen.has(option.value))
+        .map((option) => {
+          const word = group.word?.(option.label) ?? option.label
+          const leave = drop(() => {
+            group.chosen.delete(option.value)
+            changed()
+          })
+          return button('', t(`Remove ${word}`, `Alisin: ${word}`, `Togli ${word}`), leave, word, icon(X, 11))
+        }),
+    )
+    words.replaceChildren(...items.map((item) => el('li', '', item)))
+    // The row itself stays, empty, because it also speaks the number of results.
+    words.hidden = !items.length
+    // One word clears itself. Only several need a way to go together.
+    all.hidden = items.length < 2
+  }
   return {
     root,
+    summary,
+    /** For a page's own way out of an empty list: everything goes, and the address follows. */
+    clear() {
+      clearAll()
+      settled?.()
+    },
     /** Called with the number shown after every change. */
     update(count: number) {
       const total = active()
@@ -95,6 +115,9 @@ export function filterButton({ groups, changed, closed, results }: Options) {
       root.setAttribute('aria-label', total ? `${name}, ${total}` : name)
       clear.classList.toggle('idle', !total)
       found.textContent = results(count)
+      // Written only when it changes, so the same number is not read out twice.
+      if (heard.textContent !== counted(count)) heard.textContent = counted(count)
+      summarise()
     },
   }
 }

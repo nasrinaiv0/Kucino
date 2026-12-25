@@ -1,51 +1,118 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { gather } from '../meats/family.ts'
 import { choices, filterButton, type Group } from '../shell/filter.ts'
-import { local, t } from '../ui.ts'
-import { type Choice, FACETS, valuesOf } from './facets.ts'
-import { facetName, valueName } from './labels.ts'
+import { language, local, t } from '../ui.ts'
+import { type Choice, FACETS, type Facet, limits, missingKinds, TYPES, unsaid, valuesOf } from './facets.ts'
+import { dishCount, facetName, notYet, valueName } from './labels.ts'
 
 type Options = {
   cards: RecipeCard[]
   choice: Choice
   excluded: Set<string>
   origin: (country: string) => string
+  /** How many dishes one choice would show, with the other groups as they are. */
+  count: (facet: Facet, value: string) => number
   changed: () => void
-  closed: () => void
+  settled: () => void
 }
-function facetGroups({ cards, choice, origin }: Options): Group[] {
+/** Groups whose choices have an order of their own. The rest read alphabetically. */
+const ORDER: Partial<Record<Facet, readonly string[]>> = {
+  type: ['special', ...TYPES],
+  meal: ['breakfast', 'lunch', 'dinner'],
+  level: ['easy', 'medium', 'hard'],
+}
+function aside(facet: Facet, silent: number) {
+  const parts = [
+    facet === 'type' &&
+      t(
+        'Chef’s specials are Kucino’s own picks. No chef made or approved them.',
+        'Mga pili ng Kucino ang espesyal ng chef. Walang chef na gumawa o nag-apruba.',
+        'Le specialità dello chef sono scelte di Kucino. Nessuno chef le ha create o approvate.',
+      ),
+    facet === 'time' &&
+      t('Preparing and cooking together.', 'Paghahanda at pagluluto.', 'Preparazione e cottura insieme.'),
+    // Dishes that say nothing can never be found here, and people should know how many.
+    silent === 1 &&
+      t(
+        '1 dish does not say, so a choice here leaves it out.',
+        'Hindi sinasabi ng 1 putahe, kaya hindi ito lalabas kapag pumili rito.',
+        '1 piatto non lo indica: scegliendo qui resta fuori.',
+      ),
+    silent > 1 &&
+      t(
+        `${silent} dishes do not say, so a choice here leaves them out.`,
+        `Hindi sinasabi ng ${silent} putahe, kaya hindi sila lalabas kapag pumili rito.`,
+        `${silent} piatti non lo indicano: scegliendo qui restano fuori.`,
+      ),
+  ]
+  return parts.filter((part) => part !== false).join(' ') || undefined
+}
+function facetGroups({ cards, choice, origin, count }: Options): Group[] {
   const found = cards.map((card) => valuesOf(card))
-  // Kinds of dish have their own photo row on the page, so they are not repeated here.
-  return FACETS.filter((facet) => facet !== 'type').flatMap((facet) => {
-    const label = facet === 'country' ? origin : valueName
+  // A dish cooked with several meats is one dish when counting what goes unsaid.
+  const dishes = gather(cards, null).map((card) => valuesOf(card))
+  return FACETS.flatMap((facet) => {
+    const said = facet === 'time' ? limits(found) : found.flatMap((values) => values[facet])
+    const order = ORDER[facet]?.filter((value) => said.includes(value))
     const options = choices(
-      found.flatMap((value) => value[facet]),
-      label,
+      order ?? said,
+      facet === 'country' ? origin : valueName,
+      !order && facet !== 'time',
     )
-    return options.length > 1 ? [{ name: facetName(facet), options, chosen: choice[facet] }] : []
+    // A group earns its row when some choice in it shows fewer dishes, and not none.
+    const narrows = options.some(
+      ({ value }) =>
+        found.some((values) => values[facet].includes(value)) &&
+        found.some((values) => !values[facet].includes(value)),
+    )
+    if (!narrows) {
+      // A choice left in a group that is not shown could never be seen or cleared.
+      choice[facet].clear()
+      return []
+    }
+    const missing = facet === 'type' ? missingKinds(found) : []
+    return [
+      {
+        name: facetName(facet),
+        options,
+        chosen: choice[facet],
+        note: aside(facet, unsaid(dishes, facet)),
+        later: missing.length ? notYet(missing) : undefined,
+        count: (value) => count(facet, value),
+      },
+    ]
   })
 }
 /** Hides dishes by ingredient. This choice stays out of the shareable address. */
-function avoiding({ cards, excluded }: Options): Group {
+function avoiding({ cards, excluded }: Options): Group[] {
   const names = new Map(
     cards.flatMap((card) => card.ingredients.map((i) => [i.ingredientId, local(i.name)] as const)),
   )
-  return {
-    name: t('Hide ingredients', 'Itago ang sangkap', 'Nascondi ingredienti'),
-    options: choices([...names.keys()], (id) => names.get(id) ?? id),
-    chosen: excluded,
-    none: t('None', 'Wala', 'Nessuno'),
-    note: t(
-      'Only for this tab. Still check every label.',
-      'Sa tab na ito lang. Suriin pa rin ang etiketa.',
-      'Solo in questa scheda. Controlla le etichette.',
-    ),
-  }
+  if (!names.size) return []
+  return [
+    {
+      name: t('Hide ingredients', 'Itago ang sangkap', 'Nascondi ingredienti'),
+      options: choices([...names.keys()], (id) => names.get(id) ?? id),
+      chosen: excluded,
+      none: t('None', 'Wala', 'Nessuno'),
+      note: t(
+        'Hides dishes that list these, for this visit only. This is not an allergy check and not a guarantee: read every label.',
+        'Itinatago ang mga putaheng may ganito, sa pagbisitang ito lang. Hindi ito pagsusuri sa allergy at hindi garantiya: basahin ang bawat etiketa.',
+        'Nasconde i piatti che li elencano, solo per questa visita. Non è un controllo per le allergie né una garanzia: leggi ogni etichetta.',
+      ),
+      word: (label) => {
+        const name = label.toLocaleLowerCase(language)
+        return t(`No ${name}`, `Walang ${name}`, `Senza ${name}`)
+      },
+    },
+  ]
 }
 export function dishFilter(options: Options) {
   return filterButton({
-    groups: [...facetGroups(options), avoiding(options)],
+    groups: [...facetGroups(options), ...avoiding(options)],
     changed: options.changed,
-    closed: options.closed,
+    settled: options.settled,
+    counted: dishCount,
     results: (found) =>
       found === 1
         ? t('Show 1 dish', 'Ipakita ang 1 putahe', 'Mostra 1 piatto')

@@ -1,6 +1,6 @@
 import { choices, filterButton } from '../shell/filter.ts'
 import { t } from '../ui.ts'
-import type { Chef, Cuisine } from './chefs.ts'
+import { type Chef, type ChefChoice, type Cuisine, chefAddress, readChefChoice, suits } from './chefs.ts'
 
 function cuisineName(cuisine: Cuisine) {
   const names: Record<Cuisine, string> = {
@@ -19,23 +19,27 @@ function cuisineName(cuisine: Cuisine) {
   }
   return names[cuisine]
 }
-/** Narrows the chefs by country and by what they cook. A chef must match both. */
+const chefCount = (found: number) =>
+  found === 1 ? '1 chef' : t(`${found} chefs`, `${found} chef`, `${found} chef`)
+
+/**
+ * Narrows the chefs by country and by what they cook, from the facts in their profiles.
+ * A chef must match both. The choice lives in the address, so it can be shared and survives a reload.
+ */
 export function chefFilter(
   chefs: readonly Chef[],
   origin: (country: string) => string,
   show: (chefs: readonly Chef[]) => void,
 ) {
-  const countries = new Set<string>()
-  const cuisines = new Set<string>()
+  const choice = readChefChoice(location.hash)
   const changed = () => {
-    const found = chefs.filter(
-      (chef) =>
-        (!countries.size || countries.has(chef.country)) &&
-        (!cuisines.size || chef.cuisines.some((cuisine) => cuisines.has(cuisine))),
-    )
+    const found = chefs.filter((chef) => suits(chef, choice))
     show(found)
     filter.update(found.length)
   }
+  /** How many chefs one choice would show, with the other group as it is. */
+  const count = (group: keyof ChefChoice) => (value: string) =>
+    chefs.filter((chef) => suits(chef, { ...choice, [group]: new Set([value]) })).length
   const filter = filterButton({
     groups: [
       {
@@ -44,7 +48,8 @@ export function chefFilter(
           chefs.map((chef) => chef.country),
           origin,
         ),
-        chosen: countries,
+        chosen: choice.country,
+        count: count('country'),
       },
       {
         name: t('Cooking', 'Lutuin', 'Cucina'),
@@ -52,15 +57,19 @@ export function chefFilter(
           chefs.flatMap((chef) => chef.cuisines),
           cuisineName,
         ),
-        chosen: cuisines,
+        chosen: choice.cooking,
+        count: count('cooking'),
       },
     ],
     changed,
+    // Rewriting the address keeps the view shareable without adding Back steps.
+    settled: () => history.replaceState(history.state, '', chefAddress(choice)),
+    counted: chefCount,
     results: (found) =>
       found === 1
         ? t('Show 1 chef', 'Ipakita ang 1 chef', 'Mostra 1 chef')
         : t(`Show ${found} chefs`, `Ipakita ang ${found} chef`, `Mostra ${found} chef`),
   })
   changed()
-  return filter.root
+  return filter
 }

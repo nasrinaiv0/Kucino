@@ -128,6 +128,15 @@ The owner asked for spoken instructions that obey "pause" and "continue". Claude
 - [ ] `apps/mobile/voice/heard.ts`: while the app is reading, only "pause" is obeyed, and command words that are in the sentence being read are ignored, so the app's own voice cannot command it. The Filipino and Italian command words were written by a non-native speaker.
 - [ ] Store forms and permission texts for the microphone and speech recognition are Codex's and legal's to write.
 
+## 10. Filters and categories (content truth, shelf data)
+
+- [ ] `tools/shelves.ts` now gives each dish `minutes` and `meals`. `minutes` is preparation plus cooking, and only where a recipe publishes both; today one recipe does. It is a way to browse, not a statement about food safety. `meals` is read from the planner's `content/meals.json`, so if that file changes shape the shelf build must follow.
+- [ ] Five kinds of dish (salad, snack, bread, pastry, drink) are in the list with no recipe. They are named once, in words, as "not in the collection yet" and are never a control. Please confirm a recipe shelved under one of them shows up by itself; that path was not exercised.
+- [ ] A dish that does not state a fact is never a match for it, and the group says how many dishes that leaves out. Difficulty is unknown for 5 dishes and "Served" for 1.
+- [ ] "Hide ingredients" matches words in ingredient lists. Its note says it is not an allergy check and not a guarantee. It is kept for the visit only and never written to the address.
+- [ ] Explore has no chef filter, because no recipe is tied to a chef. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
+- [ ] `apps/mobile/explore/address.ts`: filter choices live in the address. Only short plain words are read back, and values that are not on offer are dropped.
+
 ## 6. Not verified by the author
 
 - Nothing ran on an iPhone, iPad or Android device, or in Safari.

@@ -1,4 +1,5 @@
 import type { Local } from '../../../packages/contracts/recipe.ts'
+import { addressOf, picker } from '../explore/address.ts'
 import type { Photo } from '../gallery/photos.ts'
 
 export const CUISINES = [
@@ -34,3 +35,19 @@ export type Chef = {
 declare const __CHEFS__: Chef[]
 export const chefs: readonly Chef[] = typeof __CHEFS__ === 'undefined' ? [] : __CHEFS__
 export const chefById = (id: string | undefined) => chefs.find((chef) => chef.id === id)
+
+/** What the chefs can be narrowed by: where a chef works, and what they are known for cooking. */
+export type ChefChoice = { country: Set<string>; cooking: Set<string> }
+/** Any choice within a group will do, but both groups must agree. */
+export const suits = (chef: { country: string; cuisines: readonly Cuisine[] }, choice: ChefChoice) =>
+  (!choice.country.size || choice.country.has(chef.country)) &&
+  (!choice.cooking.size || chef.cuisines.some((cuisine) => choice.cooking.has(cuisine)))
+export function readChefChoice(hash: string): ChefChoice {
+  const pick = picker(hash)
+  return { country: pick('country'), cooking: pick('cooking') }
+}
+export const chefAddress = (choice: ChefChoice) =>
+  addressOf('#/chefs', [
+    ['country', choice.country],
+    ['cooking', choice.cooking],
+  ])

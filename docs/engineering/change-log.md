@@ -198,3 +198,15 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - Files: `apps/mobile/voice/` (`heard.ts` finds a command, `driver.ts` talks to the app or the browser's voice, `narrator.ts` keeps the place, `controls.ts` is the buttons), a small change in `apps/mobile/guide.ts`. `apps/mobile/shell/native.ts` reads the iPhone app's handlers without assuming any is there.
 - Checked in Chromium with a stand-in for the app: 7 unit tests and 3 browser tests. Not checked: any real voice, microphone or phone, and the Filipino and Italian command words by a native speaker.
 
+## 25 December, filters and categories, and glass that keeps up with a growing sheet (Claude)
+
+- **Filters:** Explore and Chefs each have one filter button and one sheet. Its groups fold, one open at a time: kind of dish, country, meal, main ingredient, time, difficulty, served and hidden ingredients on Explore; country and cooking on Chefs. Every choice shows how many dishes it would find with the other groups as they are, and the closing button says "Show N dishes".
+- **Choices in use** sit as plain words under the header, each removable, with "Clear all" from two up. They are kept in the address, so a filtered view survives a reload and can be shared.
+- **Kinds of dish:** salad, snack, bread, pastry and drink are now known kinds. None has a recipe yet, so they are named once as "not in the collection yet" and cannot be chosen.
+- **Truth:** a dish that does not state a fact never matches it, and the sheet says how many dishes a group leaves out. There is no price filter and no chef filter on dishes, because no recipe is tied to a chef.
+- **Nothing matches** is one sentence and one way out.
+- **Glass:** when a sheet grew, the kit's glass stayed at the old size until it had drawn the new one, which left text on bare background for that time. The page's own glass now stands in while a surface changes size (`apps/mobile/shell/liquid.ts`). A browser test looks at every painted frame after a group opens, and fails with the fix switched off.
+- **Made by:** the filters were built by a second session and merged here after reading the diff and viewing the screens at 320, 390 and 834 points, light and dark.
+- **Checks:** `npm run check` passes with 210 tests. Chromium: pages, profile, connectivity and accent 20 of 20; glass 9 of 9.
+- **Not done:** no native speaker has read the new Filipino and Italian words. Not run in Safari or on a device.
+

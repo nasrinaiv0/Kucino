@@ -5,7 +5,10 @@ import { el, picture, t } from '../ui.ts'
 import { address, type Choice, TYPES, valuesOf } from './facets.ts'
 import { valueName } from './labels.ts'
 
-/** Round photo links for each kind of dish, the owner's specials first. */
+/**
+ * Round photo links for each kind of dish, the owner's specials first. A kind with no recipe
+ * has no photo and no link here: the filter sheet names those in words instead.
+ */
 export function categories(all: RecipeCard[], choice?: Choice) {
   const cards = gather(all, null)
   const links = new Map<string, HTMLAnchorElement>()
@@ -23,16 +26,20 @@ export function categories(all: RecipeCard[], choice?: Choice) {
       el('span', 'category-photo', photo && picture(photo.thumb)),
       el('span', '', valueName(type)),
     )
-    if (choice?.type.has(type)) item.setAttribute('aria-current', 'true')
     links.set(type, item)
     return [el('li', '', item)]
   })
   const root = el('ul', 'categories', ...items)
   root.setAttribute('aria-label', t('Categories', 'Mga kategorya', 'Categorie'))
   // Changing the kind of dish keeps every other filter, and a second tap lets it go.
+  // The filter sheet can change the kind too, so what is current is read again each time.
   const update = () => {
-    for (const [type, link] of links)
-      link.href = address('#/explore', { ...choice, type: choice?.type.has(type) ? [] : [type] })
+    for (const [type, link] of links) {
+      const current = choice?.type.has(type) ?? false
+      link.href = address('#/explore', { ...choice, type: current ? [] : [type] })
+      if (current) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    }
   }
   update()
   return {

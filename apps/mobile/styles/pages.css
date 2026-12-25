@@ -381,7 +381,73 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
   }
-  /* The filter sheet: a few quiet rows, one open at a time, and one button. */
+  /* What is narrowing the list, as plain words on one line. Each one leaves when pressed. */
+  .chosen-row {
+    display: flex;
+    align-items: center;
+  }
+  .chosen {
+    flex: 0 1 auto;
+    display: flex;
+    animation: arrive 0.4s var(--ease) both;
+    column-gap: 4px;
+    min-width: 0;
+    /* Each word has room around it for the keyboard's glow. The first still starts at the page edge. */
+    margin-inline-start: -8px;
+    padding: 0;
+    padding-inline-end: 24px;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    /* More words than fit dissolve at the far edge and scroll, so the line never grows. */
+    --far: 90deg;
+    -webkit-mask-image: linear-gradient(var(--far), #000 calc(100% - 24px), #0000);
+    mask-image: linear-gradient(var(--far), #000 calc(100% - 24px), #0000);
+    list-style: none;
+    white-space: nowrap;
+  }
+  .chosen:dir(rtl) {
+    --far: 270deg;
+  }
+  .chosen-row button {
+    flex: none;
+    min-height: 44px;
+    padding-inline: 8px;
+    gap: 6px;
+    color: var(--sub);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .chosen-row button svg,
+  .chosen-row .all {
+    color: var(--muted);
+  }
+  /* Inside the scrolling line the glow would be cut off, so it sits within the word. */
+  .chosen button:focus-visible {
+    box-shadow: var(--focus-in);
+  }
+  /* Nothing chosen: the row takes no room, yet still speaks the number of results. */
+  .page .page-scroll > .chosen-row:has(> .chosen[hidden]) {
+    margin-block: 0;
+  }
+  /* The filter sheet: a few quiet rows, one open at a time, and one button. The rows
+     scroll and dissolve before they reach the button, which stays where it is. */
+  .filters .sheet-body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .filter-rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    /* Wide enough that the glow of a focused row is not cut off at the sides. */
+    margin-inline: -18px;
+    padding: 0 18px 22px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
+    mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
+  }
   .filter-row {
     border-radius: 20px;
     transition: background-color 0.3s var(--ease);
@@ -431,26 +497,69 @@
   }
   .filter-options {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.4rem), 1fr));
+    /* Wide enough for a name and its number on one line, so a phone gets one column. */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
     padding: 0 14px 10px;
     column-gap: 18px;
   }
   .filter-row[open] .filter-options {
     animation: arrive 0.35s var(--ease) both;
   }
+  /* The name, then how many it finds, then the tick at the far end. */
   .filter-options .checkbox {
-    flex-direction: row-reverse;
-    justify-content: space-between;
+    justify-content: flex-start;
     line-height: 1.25;
+  }
+  .filter-options .checkbox span {
+    order: 1;
+    margin-inline-start: auto;
   }
   /* A tick appears only once chosen, so an unchosen list is just words. */
   .filter-options .checkbox:not(:has(:checked)) span {
     opacity: 0;
   }
-  .filter-done {
-    position: sticky;
-    z-index: 1;
-    bottom: 0;
+  .filter-count {
+    font-size: 0.82rem;
+  }
+  /* A choice that would find nothing right now reads as quietly as its number. */
+  .filter-options .empty {
+    color: var(--muted);
+  }
+  /* Long lists get a field to find a name in. A soft fill, no line around it. */
+  .filter-find {
+    display: block;
+    width: calc(100% - 28px);
+    min-height: 44px;
+    margin: 6px 14px 4px;
+    padding-inline: 16px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--soft);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    appearance: none;
+  }
+  .filter-row .later {
+    padding-bottom: 14px;
+  }
+  @media (prefers-contrast: more) {
+    .filter-find {
+      outline: 1px solid var(--ink);
+    }
+  }
+  /* An empty list says why, with one way back. */
+  .nothing {
+    grid-column: 1 / -1;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding-block: 20px 40px;
+    text-align: center;
+  }
+  .filters .filter-done {
+    flex: none;
+    margin-top: 0;
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -551,6 +660,13 @@
   .plain {
     font-size: 0.88rem;
     color: var(--sub);
+  }
+  /* Words only, with room around them for a thumb. */
+  .filter-done .plain {
+    flex: none;
+    min-height: 44px;
+    padding-inline: 14px;
+    white-space: nowrap;
   }
   .collection {
     display: grid;

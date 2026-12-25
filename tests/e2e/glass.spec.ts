@@ -91,6 +91,48 @@ test('a browser gets the glass kit, inside the security policy', async ({ page }
   await expect(page.locator('dialog')).toHaveCount(0)
   expect(refused).toEqual([])
 })
+test('glass never sits at an old size while a sheet grows', async ({ page }) => {
+  await page.setViewportSize({ width: 834, height: 1112 })
+  await page.goto('/#/explore')
+  await page.getByRole('button', { name: 'Filters' }).click()
+  const panel = page.locator('.sheet-panel')
+  await expect(panel).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
+  await expect(panel).not.toHaveAttribute('data-glass-resizing')
+  const before = (await panel.boundingBox())?.height ?? 0
+  // Opening a group makes the sheet taller at once. The kit's glass follows some frames
+  // later; in every frame between, the page's own glass has to be the one that shows.
+  const wrong = await page.evaluate(
+    () =>
+      new Promise<string[]>((done) => {
+        const sheet = document.querySelector<HTMLElement>('.sheet-panel')
+        const glass = sheet?.querySelector<HTMLElement>(':scope > [data-lg-canvas]')
+        const seen: string[] = []
+        let frames = 0
+        // A frame is looked at after it is laid out and painted, not before: the page marks
+        // the sheet during layout, which comes after a frame's own callbacks.
+        const painted = new MessageChannel()
+        const next = () => requestAnimationFrame(() => painted.port2.postMessage(0))
+        painted.port1.onmessage = () => {
+          if (!sheet || !glass) return done(['no glass'])
+          const own = 'glassResizing' in sheet.dataset
+          const a = sheet.getBoundingClientRect()
+          const b = glass.getBoundingClientRect()
+          const covers = b.top <= a.top + 1 && b.bottom >= a.bottom - 1 && b.height <= a.height + 200
+          if (!own && !covers) seen.push(`frame ${frames}: sheet ${a.height}, glass ${b.height}`)
+          if (own && getComputedStyle(sheet).backgroundColor === 'rgba(0, 0, 0, 0)') seen.push('no stand-in')
+          if (++frames < 45) next()
+          else done(seen)
+        }
+        document.querySelector<HTMLElement>('details.filter-row summary')?.click()
+        next()
+      }),
+  )
+  expect(wrong).toEqual([])
+  expect((await panel.boundingBox())?.height ?? 0).toBeGreaterThan(before + 100)
+  // And the kit's glass comes back once it has caught up.
+  await expect(panel).not.toHaveAttribute('data-glass-resizing', '', { timeout: 20_000 })
+  expect(await frost(page, '.sheet-panel')).toBe('none')
+})
 const light = (c: number) => (c / 255 <= 0.03928 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4)
 const weight = ([r = 0, g = 0, b = 0]: number[]) => 0.2126 * light(r) + 0.7152 * light(g) + 0.0722 * light(b)
 const rgb = (color: string) => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number)

@@ -3,7 +3,7 @@ import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { el, icon, link, local, picture, t } from '../ui.ts'
+import { button, el, icon, link, local, picture, t } from '../ui.ts'
 import { type Chef, chefs } from './chefs.ts'
 import { chefFilter } from './filter.ts'
 import { chefTile } from './tile.ts'
@@ -13,11 +13,18 @@ type Origin = (country: string) => string
 export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page {
   const title = t('Chefs', 'Mga chef', 'Chef')
   const grid = el('ul', 'chef-grid')
-  const none = el('p', 'quiet', t('No chefs match.', 'Walang tugmang chef.', 'Nessuno chef corrisponde.'))
+  const said = el('p', 'quiet', t('No chefs match.', 'Walang tugmang chef.', 'Nessuno chef corrisponde.'))
+  said.setAttribute('role', 'status')
+  // One way out of an empty page: everything the filters were hiding comes back.
+  const all = t('Show all chefs', 'Ipakita lahat ng chef', 'Mostra tutti gli chef')
+  const none = el('div', 'nothing', said)
   const show = (shown: readonly Chef[]) => {
     grid.replaceChildren(...shown.map((chef) => el('li', '', chefTile(chef, origin))))
     none.hidden = shown.length > 0
   }
+  const filter = chefs.length > 1 ? chefFilter(chefs, origin, show) : null
+  if (filter) none.append(button('small-action', null, filter.clear, all))
+  else show(chefs)
   const root = el(
     'main',
     'page chefs',
@@ -27,7 +34,7 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
       el(
         'header',
         'page-head',
-        el('div', 'page-title', el('h1', '', title), chefs.length > 1 && chefFilter(chefs, origin, show)),
+        el('div', 'page-title', el('h1', '', title), filter?.root),
         el(
           'p',
           'lede',
@@ -38,7 +45,8 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
           ),
         ),
       ),
-      chefs.length > 1 && none,
+      filter?.summary,
+      filter && none,
       chefs.length
         ? grid
         : el('p', 'quiet', t('No profiles yet.', 'Wala pang profile.', 'Ancora nessun profilo.')),

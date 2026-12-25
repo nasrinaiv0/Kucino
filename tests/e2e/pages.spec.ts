@@ -39,9 +39,17 @@ test('explore searches, hides an ingredient and explains an empty shelf', async 
   await expect(tiles).toHaveCount(2)
   await page.getByRole('searchbox').fill('')
   await page.getByRole('button', { name: 'Filters' }).click()
-  await page.getByText('Hide ingredients').click()
-  await page.getByRole('checkbox', { name: 'Garlic', exact: true }).check()
+  const sheet = page.getByRole('dialog', { name: 'Filters' })
+  await sheet.getByText('Hide ingredients').click()
+  // Hiding an ingredient is a convenience, and the sheet says it is not an allergy check.
+  await expect(sheet.getByText('not an allergy check and not a guarantee')).toBeVisible()
+  // A long list can be narrowed by typing, and what is typed unticks nothing.
+  await sheet.getByRole('searchbox', { name: 'Find: Hide ingredients' }).fill('garl')
+  await expect(sheet.getByRole('checkbox', { name: 'Chicken', exact: true })).toBeHidden()
+  await sheet.getByRole('checkbox', { name: 'Garlic', exact: true }).check()
   await expect(tiles.filter({ hasText: 'Chicken Adobo' })).toHaveCount(0)
+  await sheet.getByRole('searchbox', { name: 'Find: Hide ingredients' }).fill('zzz')
+  await expect(sheet.getByText('No match.')).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(tiles).toHaveCount(9)
   await page.getByRole('button', { name: 'Show 9 dishes' }).click()
@@ -55,27 +63,30 @@ test('categories and filters narrow the dishes and stay in the address', async (
   const tiles = page.locator('.catalog-item')
   await expect(tiles).toHaveCount(3)
   await expect(page.getByRole('link', { name: 'Desserts' })).toHaveAttribute('aria-current', 'true')
-  await page.getByRole('button', { name: 'Filters' }).click()
+  await page.getByRole('button', { name: 'Filters, 1' }).click()
   const sheet = page.getByRole('dialog', { name: 'Filters' })
   await sheet.getByText('Country').click()
+  // Each choice says how many dishes it would show, in words for a screen reader.
+  await expect(sheet.getByRole('checkbox', { name: 'Italy' })).toHaveAccessibleDescription('1 dish')
   await sheet.getByRole('checkbox', { name: 'Philippines' }).check()
   await expect(tiles).toHaveText([/Halo-Halo/])
   // Opening another row closes the first, so one list shows at a time.
   await sheet.getByText('Difficulty').click()
   await expect(sheet.getByRole('checkbox', { name: 'Philippines' })).toBeHidden()
+  await expect(sheet.getByText('5 dishes do not say, so a choice here leaves them out')).toBeVisible()
   await sheet.getByText('Country').click()
   const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
   expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
   await page.getByRole('button', { name: 'Show 1 dish' }).click()
   await expect(sheet).toBeHidden()
   await expect(page).toHaveURL(/type=dessert&country=PH$/)
-  await expect(page.getByRole('button', { name: 'Filters, 1' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Filters, 2' })).toBeVisible()
   await page.reload()
   await expect(tiles).toHaveText([/Halo-Halo/])
   // Another kind of dish keeps the country.
   await page.getByRole('link', { name: 'Noodles and pasta' }).click()
   await expect(tiles).toHaveText([/Pancit Bihon/])
-  await page.getByRole('button', { name: 'Filters, 1' }).click()
+  await page.getByRole('button', { name: 'Filters, 2' }).click()
   await sheet.getByText('Country').click()
   await sheet.getByRole('checkbox', { name: 'Italy' }).check()
   await page.getByRole('button', { name: 'Show 2 dishes' }).click()
@@ -86,18 +97,145 @@ test('categories and filters narrow the dishes and stay in the address', async (
   await expect(tiles).toHaveCount(4)
 })
 
+test('kinds of dish with no recipe are named in words and never offered', async ({ page }) => {
+  await page.goto('/#/explore')
+  // The photo row links only to kinds that hold a dish.
+  await expect(page.getByRole('list', { name: 'Categories' }).getByRole('link')).toHaveText([
+    'Chef’s specials',
+    'Soups',
+    'With rice',
+    'Noodles and pasta',
+    'Desserts',
+  ])
+  await page.getByRole('button', { name: 'Filters' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Filters' })
+  await sheet.getByText('Kind of dish').click()
+  await expect(
+    sheet.getByText('Not in the collection yet: salads, snacks, bread, pastries, and drinks.'),
+  ).toBeVisible()
+  await expect(sheet.getByRole('checkbox', { name: 'Pastries' })).toHaveCount(0)
+  // The specials can be chosen here too, so the sheet repeats that no chef is behind them.
+  await expect(sheet.getByText('No chef made or approved them.')).toBeVisible()
+  await sheet.getByRole('checkbox', { name: 'Soups' }).check()
+  await sheet.getByRole('checkbox', { name: 'Desserts' }).check()
+  // The sheet and the photo row are two views of one choice.
+  await page.getByRole('button', { name: 'Show 5 dishes' }).click()
+  await expect(page).toHaveURL(/#\/explore\?type=soup,dessert$/)
+  await expect(page.locator('.category[aria-current]')).toHaveText(['Soups', 'Desserts'])
+  // Someone who types a kind that is missing is told so, with one way back.
+  await page.getByRole('searchbox').fill('pastry')
+  await expect(page.getByText('Pastries: not in the collection yet.')).toBeVisible()
+  await page.getByRole('button', { name: 'Show all dishes' }).click()
+  await expect(page.locator('.catalog-item')).toHaveCount(9)
+  await expect(page.getByRole('searchbox')).toHaveValue('')
+  await expect(page).toHaveURL(/#\/explore$/)
+})
+
+test('a meal, a time and a shared address each narrow the dishes truthfully', async ({ page }) => {
+  await page.goto('/#/explore?meal=breakfast')
+  const tiles = page.locator('.catalog-item')
+  await expect(tiles).toHaveText([/Chicken Adobo/, /Pancit Bihon/])
+  // Only one recipe publishes its times, and the sheet says how many do not.
+  await page.goto('/#/explore?time=15')
+  await expect(tiles).toHaveCount(1)
+  await page.getByRole('button', { name: 'Filters, 1' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Filters' })
+  await sheet.getByText('Time', { exact: true }).click()
+  await expect(sheet.getByText('8 dishes do not say')).toBeVisible()
+  await expect(sheet.getByRole('checkbox', { name: '15 minutes or less' })).toBeChecked()
+  // With the time chosen, breakfast would show nothing, and says so before it is tapped.
+  await sheet.getByText('Meal', { exact: true }).click()
+  await expect(sheet.getByRole('checkbox', { name: 'Breakfast' })).toHaveAccessibleDescription('0 dishes')
+  await expect(sheet.getByRole('checkbox', { name: 'Dinner' })).toHaveAccessibleDescription('1 dish')
+  await page.keyboard.press('Escape')
+  await expect(sheet).toBeHidden()
+  // A link naming something Kucino does not sort by is tidied, not shown as an empty page.
+  await page.goto('/#/explore?type=pizza&country=PH')
+  await expect(tiles).toHaveCount(6)
+  await expect(page.getByRole('list', { name: 'Filters in use' }).getByRole('button')).toHaveText([
+    'Philippines',
+  ])
+})
+
+test('filters in use read as words that leave one by one, by touch or keyboard', async ({ page }) => {
+  await page.goto('/#/explore?type=soup&country=IT')
+  const tiles = page.locator('.catalog-item')
+  const words = page.getByRole('list', { name: 'Filters in use' })
+  // Nothing matches: the page says so and offers one way out, beside the words themselves.
+  await expect(page.getByText('Nothing matches.')).toBeVisible()
+  await expect(words.getByRole('button')).toHaveText(['Soups', 'Italy'])
+  for (const control of await page.locator('.chosen-row button, .nothing button').all())
+    expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  await words.getByRole('button', { name: 'Remove Soups' }).click()
+  await expect(tiles).toHaveCount(2)
+  await expect(page).toHaveURL(/#\/explore\?country=IT$/)
+  // One word clears itself, so "Clear all" waits until there are several.
+  await expect(page.getByRole('button', { name: 'Clear all' })).toBeHidden()
+  await expect(words.getByRole('button', { name: 'Remove Italy' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(tiles).toHaveCount(9)
+  await expect(page).toHaveURL(/#\/explore$/)
+  await expect(page.getByRole('button', { name: 'Filters' })).toBeFocused()
+  await page.goto('/#/explore?type=dessert&meal=lunch&level=easy')
+  await expect(page.getByText('Nothing matches.')).toBeVisible()
+  await page.getByRole('button', { name: 'Clear all' }).click()
+  await expect(tiles).toHaveCount(9)
+  await expect(words).toBeHidden()
+})
+
+test('the filter sheet fits a small phone in the dark, with every target big enough', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  await page.goto('/#/explore?type=dessert&country=PH')
+  await page.getByRole('button', { name: 'Filters, 2' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Filters' })
+  await sheet.getByText('Hide ingredients').click()
+  await sheet.getByRole('checkbox', { name: 'Garlic', exact: true }).check()
+  expect(await overflow(page)).toBeLessThanOrEqual(0)
+  const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
+  expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
+  // The closing button stays in reach under a long list.
+  await expect(page.getByRole('button', { name: 'Show 1 dish' })).toBeInViewport({ ratio: 1 })
+  const targets = sheet.locator('summary:visible, .checkbox:visible, button:visible, input:visible')
+  for (const box of await targets.evaluateAll((all) => all.map((one) => one.getBoundingClientRect().height)))
+    expect(box).toBeGreaterThanOrEqual(44)
+  await page.getByRole('button', { name: 'Show 1 dish' }).click()
+  const { violations: behind } = await new AxeBuilder({ page }).analyze()
+  expect(behind.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
+  expect(await overflow(page)).toBeLessThanOrEqual(0)
+})
+
 test('chefs can be narrowed by country and by cooking', async ({ page }) => {
   await page.goto('/#/chefs')
   const tiles = page.locator('.chef-tile')
   await page.getByRole('button', { name: 'Filters' }).click()
   await page.getByText('Country').click()
+  await expect(page.getByRole('checkbox', { name: 'France' })).toHaveAccessibleDescription('1 chef')
   await page.getByRole('checkbox', { name: 'France' }).check()
   await expect(tiles).toHaveText([/Alain Ducasse/])
   await page.getByText('Cooking', { exact: true }).click()
+  await expect(page.getByRole('checkbox', { name: 'Japanese' })).toHaveAccessibleDescription('0 chefs')
   await page.getByRole('checkbox', { name: 'Japanese' }).check()
   await expect(tiles).toHaveCount(0)
   await page.getByRole('button', { name: 'Show 0 chefs' }).click()
   await expect(page.getByText('No chefs match.')).toBeVisible()
+  // The choice is in the address, so it can be shared and survives a reload.
+  await expect(page).toHaveURL(/#\/chefs\?country=FR&cooking=japanese$/)
+  await page.reload()
+  await expect(page.getByRole('list', { name: 'Filters in use' }).getByRole('button')).toHaveText([
+    'France',
+    'Japanese',
+  ])
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
+  // One way out of an empty page.
+  await page.getByRole('button', { name: 'Show all chefs' }).click()
+  await expect.poll(() => tiles.count()).toBeGreaterThan(5)
+  await page.goto('/#/chefs?cooking=french')
+  await expect(tiles).toHaveText([/Dominique Crenn/, /Alain Ducasse/, /Gordon Ramsay/])
+  await page.getByRole('button', { name: 'Remove French' }).click()
+  await expect(page).toHaveURL(/#\/chefs$/)
+  await expect.poll(() => tiles.count()).toBeGreaterThan(5)
 })
 
 test('a recipe says it is recreated and links to the one it follows', async ({ page }) => {

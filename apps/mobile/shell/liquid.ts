@@ -55,11 +55,30 @@ function corners(surface: HTMLElement) {
   const radius = Number.parseFloat(getComputedStyle(surface).borderTopLeftRadius) || 0
   return radius * 2 >= Math.min(surface.offsetWidth, surface.offsetHeight) - 1 ? 'capsule' : radius
 }
+/**
+ * When a surface changes size, the kit leaves its glass at the old size until it has drawn the
+ * new one, which is a few frames on a phone and far longer on a slow machine. For that time
+ * the surface is marked, and the page's own glass stands in at the right size.
+ */
+const RESIZING = 'glassResizing'
+/** Where the kit has put its glass under a surface, as it wrote it. */
+function placed(surface: HTMLElement) {
+  const glass = surface.querySelector<HTMLElement>(':scope > [data-lg-canvas]')
+  return glass ? `${glass.style.width} ${glass.style.height}` : ''
+}
+
 /** Draws the kit's glass under a surface while it is on the page. */
 export function liquid(surface: HTMLElement) {
   if (!wanted()) return
   let handle: GlassSurfaceHandle | undefined
   let asked = false
+  let size = ''
+  /** The size the kit's glass still has, and where it stood, while the surface waits for it. */
+  let stale = { size: '', glass: '' }
+  // The kit moves its glass to the new size by writing the canvas's place: that ends the wait.
+  const settled = new MutationObserver(() => {
+    if (RESIZING in surface.dataset && placed(surface) !== stale.glass) delete surface.dataset[RESIZING]
+  })
   const place = async () => {
     asked = true
     // Read before the kit takes over: a surface of the photo viewer is dark in either theme.
@@ -80,12 +99,25 @@ export function liquid(surface: HTMLElement) {
   // Runs once the surface is on the page, and lets go when it leaves.
   new ResizeObserver(([entry]) => {
     if (entry?.contentRect.width) {
-      if (!asked) void place()
-      else handle?.update({ radius: corners(surface) })
+      const now = `${surface.offsetWidth}x${surface.offsetHeight}`
+      if (!asked) {
+        void place()
+        settled.observe(surface, { attributes: true, attributeFilter: ['style'], subtree: true })
+      } else {
+        handle?.update({ radius: corners(surface) })
+        if (now === stale.size) delete surface.dataset[RESIZING]
+        else if (now !== size && surface.hasAttribute('data-lg-entered') && !(RESIZING in surface.dataset)) {
+          stale = { size, glass: placed(surface) }
+          surface.dataset[RESIZING] = ''
+        }
+      }
+      size = now
       return
     }
     handle?.remove()
     handle = undefined
     asked = false
+    settled.disconnect()
+    delete surface.dataset[RESIZING]
   }).observe(surface)
 }

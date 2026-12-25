@@ -1,7 +1,8 @@
-/** Checks how each recipe is shelved in Explore, and adds its published difficulty. */
+/** Checks how each recipe is shelved in Explore, and adds what its recipe and the planner say. */
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
 import { MAINS, SERVED, type Shelving, TYPES } from '../apps/mobile/explore/facets.ts'
+import { MEALS } from '../packages/contracts/plan.ts'
 
 const shelves = z.record(
   z.string().regex(/^[a-z_]+$/),
@@ -14,15 +15,25 @@ const shelves = z.record(
     of: z.string().optional(),
   }),
 )
-const published = z.object({ difficulty: z.enum(['easy', 'medium', 'hard']).nullable() })
+const minutes = z.int().positive().nullable()
+const published = z.object({
+  difficulty: z.enum(['easy', 'medium', 'hard']).nullable(),
+  prepMinutes: minutes,
+  cookMinutes: minutes,
+})
+/** The planner owns this list and checks the rest of it. Explore only reads the meals. */
+const suited = z.record(z.string(), z.looseObject({ meals: z.array(z.enum(MEALS)) }))
+const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(file, 'utf8'))
 
 /** Every recipe needs a shelf, or people could never find it by category. */
 export async function shelfLibrary(
   file: string,
   recipes: string,
   ids: string[],
+  meals = 'content/meals.json',
 ): Promise<Record<string, Shelving>> {
-  const all = shelves.parse(JSON.parse(await readFile(file, 'utf8')))
+  const all = shelves.parse(await read(file))
+  const suits = suited.parse(await read(meals))
   const unknown = Object.keys(all).filter((id) => !ids.includes(id))
   if (unknown.length) throw new Error(`Shelved but not published: ${unknown.join(', ')}`)
   const strays = Object.entries(all).filter(([, { of }]) => of && (!all[of] || all[of].of))
@@ -30,8 +41,10 @@ export async function shelfLibrary(
   const entries = ids.map(async (id) => {
     const shelf = all[id]
     if (!shelf) throw new Error(`Not shelved: ${id}`)
-    const { difficulty } = published.parse(JSON.parse(await readFile(`${recipes}/${id}.json`, 'utf8')))
-    return [id, { ...shelf, level: difficulty }] as const
+    const { difficulty, prepMinutes, cookMinutes } = published.parse(await read(`${recipes}/${id}.json`))
+    // Half a time would make a slow dish look quick, so both parts must be published.
+    const time = prepMinutes === null || cookMinutes === null ? null : prepMinutes + cookMinutes
+    return [id, { ...shelf, level: difficulty, meals: suits[id]?.meals ?? [], minutes: time }] as const
   })
   return Object.fromEntries(await Promise.all(entries))
 }
