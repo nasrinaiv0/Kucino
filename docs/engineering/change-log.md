@@ -320,3 +320,7 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Fixed on the way:** sheets could turn see-through when a phone takes the graphics away from the glass kit; words showed through the tabs for a moment before the kit's glass arrived (the page now waits for its first picture instead of a fixed delay); Explore was wider than a small phone for one frame; closing the cooking sheet now pauses the session instead of leaving it running.
 - **Tidied after a last look at 320 and 834 px:** the colour dots stay in one row, and on a tablet the planner's first form stands in the middle, above the field it belongs to.
 - **Tests:** `tests/e2e/{intro,palette}.spec.ts`, `tests/unit/{intro,plan-reader}.test.ts` and new cases in the planner, glass and page specs. Every main screen in Mono and Olive, light and dark, passes the accessibility scan, contrast included.
+
+## 26 December, five sweeter ingredients (Claude)
+
+- **Mung beans, chickpeas, kaong, nata de coco and ube jam** in halo-halo are fresh builds of their sources. The stored files were older than the generator: the red mung beans were almost only syrup, and now there are beans to see. Two separate builds gave the same bytes. Ten pins changed in `content/bindings.json`, the five models and their five pictures, and need a second person ([review section 1](review-request.md)).

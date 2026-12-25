@@ -23,7 +23,7 @@ The end-to-end tests stub YouTube. Requests they cannot reach outside are harmle
 
 ## 1. Changed pictures and models (please confirm)
 
-`content/bindings.json` pins every file the app may show. This pull request changes all 184 model and picture pins that existed: the models and pictures of 9 dishes and of 83 ingredient lines. It adds 96 pins for three new recipes (section 2). No existing recipe text or version pin changed. The author accepted these pins, so they need a second person.
+`content/bindings.json` pins every file the app may show. This pull request changes all 184 model and picture pins that existed: the models and pictures of 9 dishes and of 83 ingredient lines. It adds 96 pins for three new recipes (section 2). No existing recipe text or version pin changed. The author accepted these pins, so they need a second person. Five halo-halo ingredients (mung, chickpeas, kaong, nata and ube jam) were rebuilt once more on 26 December, which changed ten of these pins again.
 
 The models come from the [C++ food forge](../../tools/forge/README.md), added on 23 December.
 
