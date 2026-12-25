@@ -1,6 +1,7 @@
 import {
   type Box3,
   CanvasTexture,
+  CustomToneMapping,
   DataTexture,
   DataUtils,
   DirectionalLight,
@@ -10,44 +11,60 @@ import {
   LinearSRGBColorSpace,
   Mesh,
   MeshBasicMaterial,
-  NeutralToneMapping,
   OrthographicCamera,
   PCFShadowMap,
   PlaneGeometry,
   PMREMGenerator,
   RGBAFormat,
   Scene,
+  ShaderChunk,
   Vector3,
   WebGLRenderer,
   type WebGLRenderTarget,
 } from 'three'
 import { Develop, halton, SAMPLES } from './develop.ts'
 import { degrees, type Pose } from './figure.ts'
+import { swap } from './food.ts'
 import type { Rect } from './space.ts'
 
-// Original linear HDR studio. Large rectangular windows for reflected detail in
-// glaze and narrow rim highlights on oil and ceramic. Prefilter just once per view.
-const soften = (n: number) => {
-  const x = Math.max(0, Math.min(1, n))
-  return x * x * (3 - 2 * x)
+/** Where the lamp stands around the table: to the left and just behind, as food is lit. */
+const KEY = new Vector3(-4, 4.7, -0.9)
+const LAMP = KEY.clone().normalize()
+// The room the food reflects, laid out around the table: x to the right, y up, z to the
+// viewer. Every light in it is a glow that fades away on all sides. Anything with an edge
+// shows up in a glaze as a window or a lamp.
+const dim = (n: number) => Math.exp(-n * n)
+function room(x: number, y: number, z: number): [number, number, number] {
+  // The ceiling is brighter than the walls.
+  const up = (1 + y) / 2
+  const fill = 0.13 + 0.38 * up * up
+  // A dark side opposite the lamp is what gives round food its shape.
+  const side = 1 - 0.5 * (0.5 + 0.5 * Math.tanh((x + 0.1) * 2.2))
+  const away = Math.hypot(x - LAMP.x, y - LAMP.y, z - LAMP.z)
+  const lamp = 12 * dim(away / 0.15) + 4.5 * dim(away / 0.3)
+  // A long, low glow behind the food, which is what makes stock and glaze look wet.
+  const behind = z < 0 ? 1.6 * dim((x + 0.3) / 0.3) * dim((y - 0.84) / 0.1) * Math.min(1, -z * 3) : 0
+  // A faint one from the right keeps the dark side from going dead.
+  const edge = 0.9 * dim(Math.hypot(x - 0.8, y - 0.42, z + 0.42) / 0.5)
+  const base = fill * side + edge
+  return [
+    base * 1.07 + lamp + behind,
+    base + lamp * 0.965 + behind * 0.975,
+    base * 0.88 + lamp * 0.89 + behind * 0.93,
+  ]
 }
 function studioMap(renderer: WebGLRenderer, small: boolean) {
   const width = small ? 256 : 512,
     height = width / 2
   const pixels = new Uint16Array(width * height * 4)
-  for (let y = 0; y < height; y++) {
-    const v = (y + 0.5) / height
-    for (let x = 0; x < width; x++) {
-      const u = (x + 0.5) / width
-      const window = (a: number, b: number, w: number, h: number) =>
-        soften((w - Math.abs(u - a)) * 26) * soften((h - Math.abs(v - b)) * 18)
-      const fill = 0.12 + v * v * 0.7
-      const warm = window(0.85, 0.65, 0.064, 0.108) * 6 + window(0.19, 0.71, 0.045, 0.058) * 5
-      const sky = window(0.57, 0.62, 0.027, 0.09) * 2.6 + window(0.43, 0.9, 0.095, 0.04)
-      const i = (y * width + x) * 4
-      pixels[i] = DataUtils.toHalfFloat(fill + warm * 1.05 + sky * 0.84)
-      pixels[i + 1] = DataUtils.toHalfFloat(fill + warm + sky * 0.93)
-      pixels[i + 2] = DataUtils.toHalfFloat(fill + warm * 0.9 + sky)
+  for (let row = 0; row < height; row++) {
+    const tilt = ((row + 0.5) / height - 0.5) * Math.PI
+    for (let column = 0; column < width; column++) {
+      const turn = ((column + 0.5) / width - 0.5) * 2 * Math.PI
+      const out = Math.cos(tilt)
+      const light = room(Math.cos(turn) * out, Math.sin(tilt), Math.sin(turn) * out)
+      const i = (row * width + column) * 4
+      for (const [channel, value] of light.entries()) pixels[i + channel] = DataUtils.toHalfFloat(value)
       pixels[i + 3] = DataUtils.toHalfFloat(1)
     }
   }
@@ -83,19 +100,39 @@ function falloff() {
   return new CanvasTexture(canvas)
 }
 const axis = new Vector3(1, 0, 0)
-const KEY = new Vector3(-3, 5, 3)
-const KEY_INTENSITY = 2.32
-const HEMISPHERE = 1
+const KEY_INTENSITY = 3.8
+const HEMISPHERE = 1.35
 // At rest, part of the flat fill is replaced by light sampled over a dome, which
 // the dish itself can block. That is what darkens the gaps between pieces.
-const REST = { key: 2.2, dome: 1.9, hemisphere: 0.18, softness: 1.15 } as const
+const REST = { key: 4.1, dome: 1.8, hemisphere: 0.38, softness: 1.9 } as const
+/**
+ * Film leaves the middle alone, sinks the darks a little and rolls the brights off slowly,
+ * so white rice and pale plates keep their detail. The same curve is used while turning.
+ */
+ShaderChunk.tonemapping_pars_fragment = swap(
+  ShaderChunk.tonemapping_pars_fragment,
+  'vec3 CustomToneMapping( vec3 color ) { return color; }',
+  `vec3 CustomToneMapping( vec3 color ) {
+  color *= toneMappingExposure;
+  // The faint white film every glossy thing has is taken off, so deep colours stay deep.
+  float film = min( color.r, min( color.g, color.b ) );
+  color -= film < .08 ? film - 6.25 * film * film : .04;
+  float luma = dot( color, vec3( .2126, .7152, .0722 ) );
+  color *= pow( max( luma, 1e-4 ) * 3.8, .14 );
+  float peak = max( color.r, max( color.g, color.b ) );
+  if ( peak < .74 ) return color;
+  float held = 1. - .0676 / ( peak - .48 );
+  return mix( color * held / peak, vec3( held ), 1. - 1. / ( .12 * ( peak - held ) + 1. ) );
+}`,
+)
+/** How far the lens blurs what lies nearer or further than the middle of the dish. */
+const APERTURE = 0.0035
 export class Studio {
   readonly renderer: WebGLRenderer
   readonly scene = new Scene()
   readonly camera = new OrthographicCamera(-1, 1, 1, -1, 1, 10000)
-  readonly key = new DirectionalLight(0xfff7ec, KEY_INTENSITY)
-  readonly rim = new DirectionalLight(0xfff1e0, 2.3)
-  readonly bounce = new HemisphereLight(0xfff8ef, 0xc4b9ad, HEMISPHERE)
+  readonly key = new DirectionalLight(0xfff6ea, KEY_INTENSITY)
+  readonly bounce = new HemisphereLight(0xfff8ef, 0xdccbb8, HEMISPHERE)
   #environment: WebGLRenderTarget | null = null
   #texture = falloff()
   #plane = new PlaneGeometry(1, 1)
@@ -128,7 +165,7 @@ export class Studio {
       preserveDrawingBuffer: capture,
     })
     this.renderer = renderer
-    renderer.toneMapping = NeutralToneMapping
+    renderer.toneMapping = CustomToneMapping
     renderer.toneMappingExposure = 0.91
     renderer.shadowMap.type = PCFShadowMap
     // Small devices cast shadows only while the resting picture is refined.
@@ -139,7 +176,7 @@ export class Studio {
     this.key.shadow.mapSize.set(1024, 1024)
     this.key.shadow.bias = -0.00018
     this.key.shadow.radius = 2
-    this.scene.add(this.key, this.rim, this.bounce)
+    this.scene.add(this.key, this.bounce)
     try {
       if (
         context.getExtension('EXT_color_buffer_float') ||
@@ -179,9 +216,10 @@ export class Studio {
     const rad = pose.pitch * degrees
     this.#pitch = rad
     this.key.position.copy(KEY).applyAxisAngle(axis, rad).multiplyScalar(scale)
-    this.rim.position.set(1, 1.4, -1.6).applyAxisAngle(axis, rad).multiplyScalar(scale)
-    this.bounce.position.set(0, 1, 0).applyAxisAngle(axis, rad)
-    this.scene.environmentRotation.x = rad - 0.64
+    // Tipped towards the viewer, like a white card held in front of the food. It opens up the
+    // shadows on the near side, and unlike a brighter room it leaves no veil on a glaze.
+    this.bounce.position.set(0, 1, 0.7).applyAxisAngle(axis, rad)
+    this.scene.environmentRotation.x = rad
     this.key.castShadow = cast
     if (this.#light !== scale && cast) {
       const side = scale * 1.57
@@ -267,10 +305,13 @@ export class Studio {
     const turn = b * Math.PI * 2
     const distance = KEY.length()
     const dome = index % 2 === 1
+    let shade = 1
     if (dome) {
       // Cosine-weighted, but kept above the horizon where shadows leave the map.
       const out = Math.sqrt(a) * 0.86
       this.key.position.set(Math.cos(turn) * out, Math.sqrt(1 - out * out), Math.sin(turn) * out)
+      // The side away from the lamp stays darker, as in the reflected room.
+      shade -= 0.45 * this.key.position.x
       this.key.position.multiplyScalar(distance)
     } else {
       const out = Math.sqrt(a) * REST.softness
@@ -280,7 +321,7 @@ export class Studio {
       this.key.position.setLength(distance)
     }
     this.key.position.applyAxisAngle(axis, this.#pitch).multiplyScalar(this.#light)
-    this.key.intensity = 2 * (dome ? REST.dome : REST.key)
+    this.key.intensity = 2 * (dome ? REST.dome * shade : REST.key)
     this.bounce.intensity = REST.hemisphere
     const x = halton(index + 1, 2) - 0.5
     const y = halton(index + 1, 3) - 0.5
@@ -292,6 +333,16 @@ export class Studio {
       this.#width,
       this.#height,
     )
+    // Each frame looks through another spot of the lens. Leaning the view about the middle
+    // of the dish leaves that sharp and spreads the rest, which costs nothing extra.
+    const bend = halton(index + 1, 5) * Math.PI * 2
+    const wide = Math.sqrt(halton(index + 1, 7)) * APERTURE
+    const lens = this.camera.projectionMatrix.elements
+    const lean = [Math.cos(bend) * wide, Math.sin(bend) * wide] as const
+    lens[8] = lean[0] * lens[0]
+    lens[9] = lean[1] * lens[5]
+    lens[12] += lens[8] * this.camera.position.z
+    lens[13] += lens[9] * this.camera.position.z
   }
   #unpose() {
     this.camera.clearViewOffset()

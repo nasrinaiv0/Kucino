@@ -1,42 +1,33 @@
-import { Box3, type Group, Vector3 } from 'three'
+import type { Group } from 'three'
 import type { ModelRef, Scene } from '../../../packages/contracts/scene.ts'
 import { contentsOf, Tide } from './contents.ts'
-import { clearModel, degrees, Figure, inspect, type Part, seen } from './figure.ts'
+import { type Fact, separate, survey } from './depart.ts'
+import { Crossfade } from './fade.ts'
+import { clearModel, degrees, Figure, inspect, type Part } from './figure.ts'
 import { loadModel, modelBytes } from './load.ts'
-import { mix, ramp, Transition } from './motion.ts'
+import { mix, Transition } from './motion.ts'
 import { Orbit } from './orbit.ts'
-import { contains, type Grid, layout, overlaps, type Rect } from './space.ts'
+import { Shown } from './shown.ts'
+import { type Grid, layout, type Rect } from './space.ts'
 import { Spill } from './spill.ts'
+import { type Item, type Shot, Spread, tilted } from './spread.ts'
 import { Studio } from './studio.ts'
+import type { Motion } from './sway.ts'
 
 type Events = {
   select: (index: number) => void
   page: (change: number) => void
   state: (name: Transition['state'], open: boolean) => void
+  /** An ingredient is in its place, so its name may appear. */
+  landed: (index: number) => void
   missing: (index: number) => void
   error: () => void
   reduced: () => boolean
   slide: (dx: number) => void
   release: (dx: number, velocity: number) => void
 }
-type Item = { figure: Figure; index: number }
-const inside = (point: { x: number; y: number }, b: Rect) => contains(b, { ...point, w: 0, h: 0 })
-function separate(figure: Figure, names: string[]): Part[] {
-  figure.asset.updateWorldMatrix(true, true)
-  const inverse = figure.asset.matrixWorld.clone().invert()
-  return names.map((name) => {
-    const node = figure.asset.getObjectByName(name)
-    if (!node || node.parent !== figure.asset) throw new Error('Invalid assembly tree')
-    const center = new Box3().setFromObject(node, true).getCenter(new Vector3()).applyMatrix4(inverse)
-    return {
-      node,
-      center,
-      start: node.position.clone(),
-      scale: node.scale.clone(),
-      turn: node.quaternion.clone(),
-    }
-  })
-}
+const inside = (x: number, y: number, b: Rect) => x >= b.x && y >= b.y && x <= b.x + b.w && y <= b.y + b.h
+const blankRect = (): Rect => ({ x: 0, y: 0, w: 0, h: 0 })
 
 const CALM = 380
 /** Shadows thin out over this share of the canvas height at its edges, so they never end in a line. */
@@ -46,6 +37,10 @@ const DROP_FADE = 14
 const DROPS = { lite: 70, full: 150 } as const
 /** A dish glides to where a finger let it go, in step with the picture sliding on the page. */
 const GLIDE = 65
+/** After a stalled frame the motion goes on from where it was, instead of skipping ahead. */
+const LONGEST_FRAME = 50
+/** With reduced motion the old picture waits this long at most for the new one to be complete. */
+const FADE_WAIT = 600
 function saving() {
   const nav: Navigator & { connection?: { saveData: boolean } } = navigator
   return !!nav.connection?.saveData
@@ -55,19 +50,24 @@ export class Stage {
   readonly orbit: Orbit
   #dish: Figure
   #parts: Part[]
+  #facts: Fact[]
   #view: Studio
   #surface: HTMLCanvasElement
   #scene: Scene
   #grid: Grid
+  #laid: ReturnType<typeof layout>
+  #spread: Spread
   #selected = -1
   #page = 0
   #events: Events
   #items: Item[] = []
   #inFlight = new AbortController()
   #loading = ''
+  #awaited = 0
   #state = ''
   #raf = 0
   #last = 0
+  #at = 0
   #paused = false
   #disposed = false
   #resolution = 1
@@ -82,13 +82,25 @@ export class Stage {
   #calm = 0
   #warmed = new Map<string, Promise<ArrayBuffer | null>>()
   #leaving = new AbortController()
-  #dishBounds: Rect = { x: 0, y: 0, w: 0, h: 0 }
+  #dishBounds = blankRect()
   #tide: Tide
   #spill: Spill
+  #fade: Crossfade
+  #fadeBy = 0
+  #fadeTimer = 0
   /** Where the page has moved the dish, in CSS pixels, and where it is heading. */
   #place = { at: 0, to: 0, held: false, pull: 0 }
   /** Whether a finger set the food moving. The app's own turns never spill anything. */
   #handled = false
+  // Kept from frame to frame, so that drawing one makes nothing new.
+  #frameRect = blankRect()
+  #shown = new Shown()
+  #shot: Shot = { w: 0, h: 0, ratio: 1, at: 0, still: false, plain: 1, chosen: 1, selected: -1, fade: 0 }
+  #motions: [Motion, Motion] = [
+    { x: 0, yaw: 0, tip: 0 },
+    { x: 0, yaw: 0, tip: 0 },
+  ]
+  #noted = { yaw: Number.NaN, zoom: Number.NaN, pitch: Number.NaN }
 
   static async open(
     canvas: HTMLCanvasElement,
@@ -124,11 +136,26 @@ export class Stage {
     this.#grid = grid
     this.#debug = new URLSearchParams(location.search).has('probe')
     this.#dish = dish
-    this.#parts = separate(
+    const { parts, sizes } = separate(
       dish,
       scene.finished.nodes.filter((n) => !scene.vessel.includes(n)),
     )
-    const contents = contentsOf(dish.asset, this.#parts, dish.extent, dish.mid)
+    this.#parts = parts
+    const contents = contentsOf(dish.asset, parts, dish.extent, dish.mid)
+    this.#facts = survey(parts, sizes, contents.liquid, dish.extent)
+    this.#laid = layout(grid, 0)
+    this.#spread = new Spread(
+      dish,
+      parts,
+      this.#facts,
+      scene.ingredients,
+      studio,
+      this.#shown,
+      this.#laid,
+      this.#reject,
+    )
+    this.#time()
+    this.#fade = new Crossfade(surface)
     this.#tide = new Tide(contents, this.#parts)
     this.#spill = new Spill(contents.color, contents.body, contents.rim, DROPS[scene.quality])
     dish.pivot.add(this.#spill.root)
@@ -157,14 +184,27 @@ export class Stage {
       return
     }
     if (this.timeline.open) {
-      const slot = layout(this.#grid, this.#page).slots.find((s) => inside({ x, y }, s.model))
-      if (slot) {
+      for (const slot of this.#laid.slots) {
+        if (!inside(x, y, slot.model)) continue
         this.#events.select(slot.index)
         return
       }
       this.toggle(false)
-    } else if (inside({ x, y }, this.#dishBounds)) this.toggle(true)
+    } else if (inside(x, y, this.#dishBounds)) this.toggle(true)
   }
+  /** The motion on this page has its own length. The clock keeps the share it had done. */
+  #time() {
+    const { span, settled } = this.#spread.plan
+    this.timeline.fit(span)
+    this.timeline.settled = settled
+  }
+  /** An ingredient that cannot be shown whole in its place is listed by name instead. */
+  #reject = (index: number) => {
+    if (this.#failed.has(index)) return
+    this.#failed.add(index)
+    this.#events.missing(index)
+  }
+  #call = (index: number) => this.#events.landed(index)
   #publish() {
     const next = this.timeline.state
     if (next === this.#state) return
@@ -195,7 +235,13 @@ export class Stage {
     place.at = mix(place.to, place.at, Math.exp(-ms / GLIDE))
     if (Math.abs(place.at - place.to) < 0.2) place.at = place.to
     const scale = this.#dish.pivot.scale.x || 1
-    sway.advance(ms, { x: place.at / scale, yaw: this.orbit.yaw, tip: place.pull })
+    // The sway keeps the last reading to compare with, so two take turns.
+    this.#motions.reverse()
+    const [now] = this.#motions
+    now.x = place.at / scale
+    now.yaw = this.orbit.yaw
+    now.tip = place.pull
+    sway.advance(ms, now)
     if (this.orbit.dragging || place.held) this.#handled = true
     else if (!sway.moving) this.#handled = false
     const { amount, side } = this.#tide.over
@@ -204,54 +250,84 @@ export class Stage {
     return sway.moving || this.#spill.drops > 0 || place.at !== place.to
   }
   toggle(open: boolean) {
-    this.timeline.target(open, this.#events.reduced())
+    const still = this.#events.reduced()
+    if (still && open !== this.timeline.open) this.#hold()
+    this.timeline.target(open, still)
     if (open) this.#load()
+    else this.#spread.hush()
     this.#publish()
     this.redraw()
   }
+  /** With reduced motion: keeps the picture as it is, to fade it over the one that follows. */
+  #hold() {
+    if (this.#paused || this.#disposed) return
+    try {
+      this.#draw(false)
+      this.#fade.hold()
+      this.#fadeBy = performance.now() + FADE_WAIT
+      clearTimeout(this.#fadeTimer)
+      // Only if models are still on their way by then. A finished fade must not wake the picture.
+      this.#fadeTimer = window.setTimeout(() => {
+        if (this.#fade.holding) this.redraw()
+      }, FADE_WAIT)
+    } catch {
+      this.#fade.drop()
+    }
+  }
   update(grid: Grid, page: number, index: number) {
+    const changed = grid !== this.#grid || page !== this.#page
     this.#grid = grid
     this.#page = page
     this.#selected = index
+    if (changed) {
+      this.#laid = layout(grid, page)
+      this.#spread.lay(this.#laid, this.#items)
+      this.#time()
+    }
     if (this.timeline.open) this.#load()
     this.redraw()
   }
   #clear() {
     this.#inFlight.abort()
     this.#loading = ''
+    this.#awaited = 0
     for (const item of this.#items) clearModel(item.figure.pivot)
     this.#items = []
   }
   #load() {
     if (this.#paused || this.#disposed) return
-    const { slots } = layout(this.#grid, this.#page)
+    const { slots } = this.#laid
     const key = slots.map((s) => s.index).join('.')
     if (this.#loading === key) return
     this.#clear()
     this.#loading = key
+    this.#awaited = slots.length
     this.#inFlight = new AbortController()
     const { signal } = this.#inFlight
-    const queue = slots.slice()
+    const queue = slots.map(({ index }, slot) => ({ index, slot }))
     // Each page is bounded. Limit decoders and texture uploads in flight.
     const next = async () => {
       while (queue.length && !signal.aborted) {
-        const slot = queue.shift()
-        if (!slot) return
-        const { index } = slot
+        const job = queue.shift()
+        if (!job) return
+        const { index, slot } = job
         const ref = this.#scene.ingredients[index]?.raw
         let root: Group | undefined
         try {
           if (!ref || this.#failed.has(index)) throw new Error('Unavailable ingredient')
           root = await this.#fetch(ref, signal)
           const figure = new Figure(root)
-          this.#items.push({ figure, index })
+          this.#items.push({ figure, index, slot, born: performance.now() })
           this.#view.scene.add(figure.pivot)
+          this.#awaited--
           this.redraw()
         } catch {
           if (root) clearModel(root)
           if (!signal.aborted) {
+            this.#awaited--
             this.#failed.add(index)
             this.#events.missing(index)
+            this.redraw()
           }
         }
       }
@@ -285,8 +361,7 @@ export class Stage {
       this.#framing = false
       clearTimeout(this.#calm)
       this.orbit.cancel()
-      if (this.timeline.open && this.#items.length < layout(this.#grid, this.#page).slots.length)
-        this.#clear()
+      if (this.timeline.open && this.#items.length < this.#laid.slots.length) this.#clear()
     } else {
       if (this.timeline.open) this.#load()
       this.redraw()
@@ -307,12 +382,14 @@ export class Stage {
     this.#framing = false
     const ms = this.#last ? at - this.#last : 0
     this.#last = at
-    if (this.#events.reduced()) this.timeline.target(this.timeline.open, true)
-    this.timeline.advance(ms)
+    this.#at = at
+    const still = this.#events.reduced()
+    if (still) this.timeline.target(this.timeline.open, true)
+    this.timeline.advance(Math.min(ms, LONGEST_FRAME))
     const inertia = this.orbit.advance(ms, at)
     const swinging = this.#swing(ms)
     const held = this.orbit.dragging || this.#place.held
-    const moving = this.timeline.moving || inertia || held || swinging
+    const moving = this.timeline.moving || inertia || held || swinging || this.#spread.arriving
     const tracking = this.#movedAt && at - this.#movedAt < 160
     if (tracking && ms > 0 && ms < 300) {
       this.#slow = ms > 25 ? this.#slow + 1 : 0
@@ -333,12 +410,19 @@ export class Stage {
     }
     try {
       this.#draw(moving || !!tracking)
+      if (this.timeline.open) this.#spread.cue(this.timeline.clock, this.#call)
       this.#publish()
     } catch {
       this.#events.error()
       return
     }
-    if (this.timeline.moving || inertia || swinging) this.redraw()
+    // The picture kept for a fade goes once the new one is whole, or has kept it waiting too long.
+    if (
+      this.#fade.holding &&
+      (!this.timeline.open || this.#awaited <= 0 || performance.now() >= this.#fadeBy)
+    )
+      this.#fade.release()
+    if (this.timeline.moving || inertia || swinging || this.#spread.arriving) this.redraw()
     else if (!held) {
       this.#last = 0
       if (!moving && !tracking) this.#beginDevelop()
@@ -376,138 +460,109 @@ export class Stage {
     if (host) host.dataset.still = String(still)
     if (still) this.#warm()
   }
+  // Preserve headroom for the whole pinch range while fitting the dish at every angle.
+  #magnify(base: number, max: number) {
+    const { zoom } = this.orbit
+    return zoom <= 1 ? base * zoom : mix(base, max, (zoom - 1) / (this.#scene.camera.maxZoom - 1))
+  }
   #draw(active: boolean) {
     const { w, h } = this.#grid
-    const { slots, plate, rails } = layout(this.#grid, this.#page)
-    const { pitch, yaw, zoom } = this.orbit
+    const { yaw } = this.orbit
+    const clock = this.timeline.clock
     const p = this.timeline.progress
+    const spread = this.#spread
     const view = this.#view
+    const pitch = tilted(this.orbit.pitch, p)
     const lite = this.#scene.quality === 'lite'
     const ratio =
       Math.min(devicePixelRatio || 1, lite ? 2 : 2.5, Math.sqrt((lite ? 900000 : 1450000) / (w * h))) *
       (active ? this.#resolution : 1)
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72
-    const frame = { x: inset, y: 3, w: w - 2 * inset, h: h - 6 }
-    // Preserve headroom for the whole pinch range while fitting the dish at every angle.
-    const magnify = (base: number, max: number) =>
-      zoom <= 1 ? base * zoom : mix(base, max, (zoom - 1) / (this.#scene.camera.maxZoom - 1))
-    const fill = magnify(0.9, 0.994)
-    const main = this.#dish.pose(frame, yaw, pitch, fill)
-    const small = this.#dish.pose(plate, yaw, pitch, 0.94)
-    const shrink = ramp(p, 0.28, 0.88)
-    const pose = {
-      ...main,
-      x: mix(main.x, small.x, shrink),
-      y: mix(main.y, small.y, shrink),
-      scale: mix(main.scale * (1 - 0.024 * Math.sin(ramp(p, 0, 0.16) * Math.PI)), small.scale, shrink),
-    }
-    const { sway } = this.#tide
-    const bounds = this.#dish.apply(pose, w, h, sway.lean)
-    const cooked = inspect(bounds, w, h)
-    this.#dishBounds = cooked
-    const apart = p === 1
+    const frame = this.#frameRect
+    frame.x = inset
+    frame.y = 3
+    frame.w = w - 2 * inset
+    frame.h = h - 6
+    const pose = spread.stand(frame, yaw, pitch, this.#magnify(0.9, 0.994), clock, h)
+    const bounds = this.#dish.apply(pose, w, h, this.#tide.sway.lean)
+    const cooked = inspect(bounds, w, h, this.#dishBounds)
+    const apart = clock >= spread.plan.span
     view.light(pose, bounds, (p < 0.32 || apart) && !active, apart)
-    const laid = 1 - 0.43 * shrink
+    const laid = 1 - 0.43 * spread.aside
     if (this.#dish.ground) this.#dish.ground.lay(laid, w * ratio, h * ratio, h * ratio * FADE)
     else view.contact(0, cooked, pitch, laid, true)
 
-    // Move authored nodes about their own centers. No accumulated transforms,
-    // unbounded physics or inferred changes to the published recipe.
-    const hide = ramp(p, 0.16, 0.57)
-    const lift = Math.sin(Math.PI * ramp(p, 0.035, 0.57))
-    const radius = this.#dish.radius
-    for (const part of this.#parts) {
-      const { node, start, scale, center } = part
-      node.visible = hide < 0.9999
-      node.scale.copy(scale).multiplyScalar(1 - hide)
-      node.position.copy(start).lerp(center, hide)
-      node.position.x += (center.x - this.#dish.mid.x) * lift * 0.22
-      node.position.z += (center.z - this.#dish.mid.z) * lift * 0.22
-      node.position.y += lift * 0.24 * radius
-    }
+    spread.empty(pose, clock, h)
     this.#tide.apply(yaw * degrees, 1)
     this.#spill.lay(w * ratio, h * ratio, DROP_FADE * ratio)
-    const boxes = [bounds]
-    const projected = [cooked]
-    const visible = this.#debug ? ([] as number[]) : null
-    const labels = slots.flatMap((s) => (s.label ? [s.label] : []))
     // The first frame after idle has zero elapsed time, even when opening.
-    if (!this.timeline.open && p === 0 && this.#loading) this.#clear()
-    for (const { index, figure } of this.#items) {
-      const slot = slots.find((item) => item.index === index)
-      if (!slot || p <= 0.2) {
-        figure.pivot.visible = false
-        continue
-      }
-      const binding = this.#scene.ingredients[index]
-      const part = this.#parts.find((x) => binding?.cookedNodes.includes(x.node.name))
-      const start = part
-        ? seen(part.center.clone().sub(this.#dish.mid), yaw, pitch).multiplyScalar(main.scale * 0.77)
-        : new Vector3()
-      const travel = ramp(p, 0.23 + 0.04 * (index % 3), 0.94)
-      const scale = ramp(p, 0.2, 0.64)
-      const selected = this.#selected === index
-      const raw = figure.pose(slot.model, yaw, pitch, selected ? magnify(0.91, 0.99) : magnify(0.82, 0.95))
-      raw.x = mix(main.x + start.x, raw.x, travel)
-      raw.y = mix(main.y - start.y, raw.y, travel) - Math.sin(travel * Math.PI) * Math.min(h * 0.13, 25)
-      raw.scale *= scale
-      // Each piece tumbles once in flight and lands square, so the labelled view is exact.
-      raw.yaw += (1 - travel) * (index % 2 ? 210 : -210)
-      figure.pivot.visible = true
-      const box = figure.apply(raw, w, h)
-      const projectedBox = inspect(box, w, h)
-      // Orthographic projection is conservative even for rotating, concave
-      // ingredients. Reject occlusion rather than drawing a hidden ingredient.
-      if (
-        p === 1 &&
-        (!contains(slot.model, projectedBox) ||
-          boxes.some((b) => b.intersectsBox(box)) ||
-          [...projected, ...labels, ...rails].some((rect) => overlaps(projectedBox, rect)))
-      ) {
-        figure.pivot.visible = false
-        if (!this.#failed.has(index)) {
-          this.#failed.add(index)
-          this.#events.missing(index)
-        }
-        continue
-      }
-      boxes.push(box)
-      projected.push(projectedBox)
-      visible?.push(index)
-      if (figure.ground) figure.ground.lay(travel, w * ratio, h * ratio, h * ratio * FADE)
-      else view.contact(boxes.length - 1, projectedBox, pitch, travel * 0.72)
-    }
+    if (!this.timeline.open && clock === 0 && this.#loading) this.#clear()
+    this.#shown.count = 0
+    this.#shown.keep(bounds, cooked, -1)
+    const shot = this.#shot
+    shot.w = w
+    shot.h = h
+    shot.ratio = ratio
+    shot.at = this.#at
+    shot.still = this.#events.reduced()
+    shot.plain = this.#magnify(0.82, 0.95)
+    shot.chosen = this.#magnify(0.91, 0.99)
+    shot.selected = this.#selected
+    shot.fade = h * ratio * FADE
+    spread.serve(pose, clock, shot, this.#items)
     view.draw()
     this.#frames++
+    this.#report(ratio)
+  }
+  /** Tells the page where the camera stands. Only what changed is written. */
+  #report(ratio: number) {
     const host = this.#surface.parentElement
     if (!host) return
-    host.dataset.yaw = String(Math.round(yaw))
-    host.dataset.zoom = String(Number(zoom.toFixed(3)))
-    host.dataset.pitch = String(Math.round(pitch))
-    if (this.#debug) {
-      const { render, memory } = view.renderer.info
-      host.dataset.probe = JSON.stringify({
-        projected,
-        visible,
-        page: this.#page,
-        pages: this.#grid.pages,
-        slots: slots.map((s) => s.index),
-        moveText: this.#grid.moveText,
-        progress: p,
-        rails,
-        labels,
-        frames: this.#frames,
-        dpr: ratio,
-        time: performance.now(),
-        calls: render.calls,
-        triangles: render.triangles,
-        memory,
-        failed: [...this.#failed],
-        swaying: sway.moving,
-        drops: this.#spill.drops,
-      })
-    }
+    const { yaw, zoom, pitch } = this.orbit
+    const noted = this.#noted
+    const turn = Math.round(yaw)
+    const size = Number(zoom.toFixed(3))
+    const rise = Math.round(pitch)
+    if (noted.yaw !== turn) host.dataset.yaw = String(turn)
+    if (noted.zoom !== size) host.dataset.zoom = String(size)
+    if (noted.pitch !== rise) host.dataset.pitch = String(rise)
+    noted.yaw = turn
+    noted.zoom = size
+    noted.pitch = rise
+    if (!this.#debug) return
+    const { slots, rails } = this.#laid
+    const { render, memory } = this.#view.renderer.info
+    const shown = this.#shown
+    const plan = this.#spread.plan
+    host.dataset.probe = JSON.stringify({
+      projected: shown.rects.slice(0, shown.count),
+      visible: shown.indexes.slice(0, shown.count).filter((index) => index >= 0),
+      page: this.#page,
+      pages: this.#grid.pages,
+      slots: slots.map((s) => s.index),
+      moveText: this.#grid.moveText,
+      progress: this.timeline.progress,
+      clock: this.timeline.clock,
+      span: plan.span,
+      cast: this.#facts.map(({ kind, height }, i) => ({
+        name: this.#parts[i]?.node.name,
+        kind,
+        height: Number(height.toFixed(4)),
+        start: plan.partStart[i],
+      })),
+      rails,
+      labels: slots.flatMap((s) => (s.label ? [s.label] : [])),
+      frames: this.#frames,
+      dpr: ratio,
+      time: performance.now(),
+      calls: render.calls,
+      triangles: render.triangles,
+      memory,
+      failed: [...this.#failed],
+      swaying: this.#tide.sway.moving,
+      drops: this.#spill.drops,
+    })
   }
   dispose() {
     if (this.#disposed) return
@@ -515,6 +570,8 @@ export class Stage {
     this.#leaving.abort()
     clearTimeout(this.#settle)
     clearTimeout(this.#calm)
+    clearTimeout(this.#fadeTimer)
+    this.#fade.drop()
     cancelAnimationFrame(this.#raf)
     this.#surface.removeEventListener('webglcontextlost', this.#lost)
     this.orbit.dispose()

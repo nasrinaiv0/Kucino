@@ -76,11 +76,29 @@ await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
 const fonts = { fraunces: 'soft', nunito: 'wght' }
 const sheets = ['style', 'styles/pages', 'styles/chefs', 'styles/plan', 'styles/steam', 'styles/material']
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
+// Fetched when first needed and kept from then on: the letters of other alphabets, and
+// further down the words of each language.
+const onUse: string[] = []
 for (const [font, axes] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
-  const url = await resource(`${packageDir}files/${font}-latin-${axes}-normal.woff2`)
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
-  style = style.replaceAll(`@${font}@`, url)
+  // The package says which letters each of its files holds. Latin is in the offline shell;
+  // a browser fetches another file only when a page shows a letter from it.
+  const faces = (await readFile(`${packageDir}${axes}.css`, 'utf8')).matchAll(
+    /url\(\.\/files\/([\w-]+-normal\.woff2)\)[^;]*;\s*unicode-range:\s*([^;]+);/g,
+  )
+  const own = new RegExp(`@font-face \\{[^}]*url\\(@${font}@\\)[^}]*\\}`)
+  const written = own.exec(style)?.[0]
+  if (!written) throw new Error(`Missing @font-face for ${font}`)
+  let rules = ''
+  for (const [, file = '', letters = ''] of faces) {
+    const data = await readFile(`${packageDir}files/${file}`)
+    const url = await emit(file.replace('.woff2', `-${stamp(data)}.woff2`), data)
+    ;(file.includes('-latin-') && !file.includes('-ext-') ? cache : onUse).push(url)
+    rules += `${written.replace(`@${font}@`, url).replace(/\}$/, `unicode-range: ${letters}; }`)}\n`
+  }
+  if (!rules) throw new Error(`No letters listed for ${font}`)
+  style = style.replace(written, rules)
 }
 for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light']) {
   const path = await resource(`content/studio/${shape}.webp`)
@@ -110,12 +128,11 @@ include(dest + main)
 for (const name of needed) cache.push(`/${basename(name)}`)
 // A language's words are fetched when it is chosen and kept from then on, so that the app
 // still opens in that language with no connection. The other languages are never fetched.
-const languages = entries
-  .filter(([, output]) => {
-    const inputs = Object.keys(output.inputs)
-    return inputs.length > 0 && inputs.every((input) => input.startsWith('apps/mobile/locales/'))
-  })
-  .map(([name]) => `/${basename(name)}`)
+for (const [name, output] of entries) {
+  const inputs = Object.keys(output.inputs)
+  if (inputs.length > 0 && inputs.every((input) => input.startsWith('apps/mobile/locales/')))
+    onUse.push(`/${basename(name)}`)
+}
 cache.push(stylesheet)
 const shell = await readFile('apps/mobile/index.html', 'utf8')
 const html = shell.replace('@style@', stylesheet).replace('@entry@', main)
@@ -127,6 +144,6 @@ await emit(
   worker
     .replace('CACHE_KEY', JSON.stringify(`kucino-shell-${version}`))
     .replace('PRECACHE', JSON.stringify([...cache, '/']))
-    .replace('KEEP_ON_USE', JSON.stringify(languages)),
+    .replace('KEEP_ON_USE', JSON.stringify(onUse)),
 )
 console.log('Shell', version)

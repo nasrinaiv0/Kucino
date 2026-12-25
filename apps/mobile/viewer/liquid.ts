@@ -1,5 +1,5 @@
 import { type Matrix4, MeshPhysicalMaterial, type Vector4 } from 'three'
-import { swap } from './food.ts'
+import { lamplit, swap, thinly } from './food.ts'
 
 const head = /* glsl */ `
 varying vec3 vFood; uniform float uFat, uEdge;
@@ -42,6 +42,17 @@ const surface = /* glsl */ `
   float cloud = .5 + .5 * swell( at * 74. + 2.1 ) * swell( at * 31. );
   diffuseColor.rgb = mix( diffuseColor.rgb, vec3( .72, .47, .2 ), oil * .3 );
   diffuseColor.a = clamp( opacity * ( .7 + .6 * cloud ) + oil * .1, 0., 1. );`
+
+// The lamp's soft reflection lying on the stock, back and to the left. It is spread out by
+// the waves and broken by the food standing in it, so it never has a shape of its own.
+const sheen = /* glsl */ `
+  vec3 across = normalize( vAcross ), along = normalize( vAlong );
+  vec3 still = reflect( -geometryViewDir, normalize( cross( along, across ) ) );
+  vec3 mirrored = reflect( -geometryViewDir, normal );
+  vec3 tall = normalize( cross( still, vec3( 1., 0., 0. ) ) );
+  vec3 meets = ( across * at.x + along * at.y ) / uEdge + mirrored * 4.5 / max( .2, dot( mirrored, still ) );
+  vec2 off = vec2( meets.x + .34, dot( meets, tall ) * -sign( tall.y ) - .12 ) * vec2( 2.6, 5.5 );
+  reflectedLight.directSpecular += vec3( 1., .95, .86 ) * ( .15 + .17 * uFat ) * exp( -dot( off, off ) );`
 
 /**
  * The surface of a clear stock: reflections at full strength over almost no body,
@@ -95,7 +106,7 @@ export class LiquidMaterial extends MeshPhysicalMaterial {
   vAlong = normalMatrix * vec3( uPlace[0][2], uPlace[1][2], uPlace[2][2] );`,
     )
     let fragment = swap(
-      shader.fragmentShader,
+      lamplit(shader.fragmentShader),
       '#include <common>',
       `#include <common>\n${head}
 varying vec3 vAcross; varying vec3 vAlong;`,
@@ -111,9 +122,10 @@ varying vec3 vAcross; varying vec3 vAlong;`,
       'vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;',
       'vec3 totalDiffuse = ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) * diffuseColor.a;',
     )
+    fragment = swap(fragment, '#include <lights_fragment_end>', `#include <lights_fragment_end>\n${sheen}`)
     // Reflections must not fade with the body, so the blend is applied by hand.
     fragment = swap(fragment, '#include <premultiplied_alpha_fragment>', '')
-    shader.fragmentShader = fragment
+    shader.fragmentShader = thinly(fragment, 'vec3( .42, .27, .1 )')
   }
   override customProgramCacheKey() {
     return 'liquid'

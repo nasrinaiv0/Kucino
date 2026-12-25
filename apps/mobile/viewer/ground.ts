@@ -17,7 +17,7 @@ import { swap } from './food.ts'
 // The forge traced how much light each food keeps off the table. Laying that under the
 // food seats it: darkest where it touches, gone where light gets round.
 const STRENGTH = 0.66
-const WARM = [46, 27, 16] as const
+const WARM = [56, 32, 17] as const
 const LARGEST = 128
 
 type Shade = { size: number; span: number; data: string }

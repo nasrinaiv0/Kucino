@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { fill, readWords } from '../../apps/mobile/shell/words.ts'
-import { audit, english, forms, gaps, read } from '../../tools/locales.ts'
+import { audit, english, forms, gaps, read, sheet } from '../../tools/locales.ts'
 
 const texts = (source: string) => read(source, 'x.ts').found.map((one) => one.english)
 
@@ -80,6 +80,19 @@ test('a catalogue is checked for missing, unused and broken texts', () => {
       broken: ['{n} dish'],
     },
   )
+})
+test('a translator’s sheet is read by its numbers, and a line that cannot be placed is reported', () => {
+  const all = ['Save', '{n} dishes']
+  assert.deepEqual(sheet('0\tСохранить\n1\t{n} блюд\n1#few\t{n} блюда\n\n', all), {
+    words: { Save: 'Сохранить', '{n} dishes': '{n} блюд', '{n} dishes#few': '{n} блюда' },
+    wrong: [],
+  })
+  assert.deepEqual(sheet('7\tNowhere\n0\t \nno number\n0\tA\n0\tB', all).wrong, [
+    '7\tNowhere',
+    '0\t ',
+    'no number',
+    'twice: 0',
+  ])
 })
 test('every text of the app can be read, and every catalogue matches the app', async () => {
   const { texts: all, counts, unread } = await english()

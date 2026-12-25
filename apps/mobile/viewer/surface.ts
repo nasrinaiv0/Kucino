@@ -52,7 +52,7 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
     /churned|gelato/i,
     { soft: 1, glow: 0.05, relief: 0.28, blur: 2.4, pores: 0.1, patches: 0.12, vivid: 0.4, tint: '#fff7ec' },
   ],
-  [/^shaved ice/i, { soft: 1, pores: 0.1, relief: 0.35, blur: 3, vivid: 0.25, tint: '#f3f8ff', lift: 1.4 }],
+  [/^shaved ice/i, { soft: 1, pores: 0.1, relief: 0.35, blur: 3, vivid: 0.25, tint: '#f6f9ff', lift: 1.75 }],
   [/ice|frozen/i, { soft: 1, glow: 0.05, pores: 0.12, relief: 0.75, vivid: 0.92 }],
   [
     /^steamed rice|steamed_grain/i,
@@ -89,10 +89,9 @@ const FINISHES: readonly (readonly [RegExp, Finish])[] = [
     { soft: 0.8, coat: 0.2, coatRoughness: 0.34, patches: 0.24, pores: 0.04 },
   ],
   [/tomato/i, { ...WET, soft: 0.8, patches: 0.5, pores: 0.03, vivid: 0.86 }],
-  [
-    /chile|chili|aubergine|eggplant|calamansi|citrus|lemon/i,
-    { ...WET, soft: 0.45, patches: 0.4, vivid: 0.88 },
-  ],
+  // One long, even curve. A sharper skin would stretch the lamp into a panel along it.
+  [/aubergine|eggplant/i, { coat: 0.8, coatRoughness: 0.3, soft: 0.45, patches: 0.4, vivid: 0.88 }],
+  [/chile|chili|calamansi|citrus|lemon/i, { ...WET, soft: 0.45, patches: 0.4, vivid: 0.88 }],
   // Boiled roots turn pale, with a faint cool cast against the warm stock.
   [
     /^taro|^sliced roots/i,

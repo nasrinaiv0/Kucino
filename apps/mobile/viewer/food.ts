@@ -67,6 +67,55 @@ function poreTexture() {
   return texture
 }
 
+// A shader sees the lamp as a single point and would mirror it as a hard dot, or as a dozen
+// dots once the resting picture averages many lamps. The reflected room already holds the
+// lamp at its true, soft size, so only that is mirrored. It is also less work per pixel.
+// Devices that cannot store that room keep the dot, as it is all the shine they have.
+const unpointed = [
+  'clearcoatSpecularDirect += ccIrradiance * BRDF_GGX_Clearcoat( directLight.direction, geometryViewDir, geometryClearcoatNormal, material );',
+  'reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;',
+].reduce(
+  (source, dot) => swap(source, dot, `\n#ifndef USE_ENVMAP\n${dot}\n#endif\n`),
+  ShaderChunk.lights_physical_pars_fragment,
+)
+/**
+ * How anything glossy mirrors the room: the lamp at full strength, as film would see it, and
+ * the dim walls held back, or their even veil greys every glaze.
+ */
+export function lamplit(source: string) {
+  const mirrored = (name: string) =>
+    `${name} *= ${name} / ( ${name} + ${VEIL} ) * ( 1. + ${LAMP} * ${name} * ${name} / ( ${name} * ${name} + 1. ) );`
+  return swap(
+    swap(source, '#include <lights_physical_pars_fragment>', unpointed),
+    '#include <lights_fragment_maps>',
+    `#include <lights_fragment_maps>
+  #ifdef RE_IndirectSpecular
+    ${mirrored('radiance')}
+    ${mirrored('clearcoatRadiance')}
+  #endif`,
+  )
+}
+/**
+ * A blend is added to the picture after both have been turned into screen colours, where a
+ * faint film counts for far more than it should: glass and stock lit up like lamps while a
+ * dish was turned. This works out what the film should add over a backdrop like the one it
+ * usually lies on. The resting picture blends in light, and there this changes nothing.
+ */
+export function thinly(source: string, backdrop: string) {
+  return swap(
+    swap(source, '#include <tonemapping_fragment>', ''),
+    '#include <colorspace_fragment>',
+    `vec3 behind = ${backdrop} * ( 1. - gl_FragColor.a );
+  gl_FragColor.rgb += behind;
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  vec3 shown = gl_FragColor.rgb;
+  gl_FragColor.rgb = ${backdrop};
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  gl_FragColor.rgb = max( shown - gl_FragColor.rgb * ( 1. - gl_FragColor.a ), 0. );`,
+  )
+}
 export function swap(source: string, from: string, to: string) {
   if (!source.includes(from)) throw new Error(`Shader changed: ${from}`)
   return source.replace(from, to)
@@ -74,6 +123,10 @@ export function swap(source: string, from: string, to: string) {
 /** Soft light of the room that enters the food from every side. */
 const ROOM = '.42'
 const EDGE = '.4'
+/** How far bright reflections are lifted above what the room map stores. */
+const LAMP = '1.6'
+/** Reflected light about this strong is halved. Anything much brighter is left alone. */
+const VEIL = '.1'
 const DIFFUSE = 'reflectedLight.directDiffuse += irradiance * diffuseBRDF * ( 1.0 - F );'
 // Light wraps furthest in red, which gives flesh its warm edge between lit and dark.
 const softened = /* glsl */ `
@@ -137,11 +190,12 @@ const gleam = /* glsl */ `
     reflectedLight.directSpecular += vec3( 1., .97, .92 ) * shows * .42;
   }`
 // At rest the even fill light gives way to many small ones, and the bowl hides most of
-// them from what lies in the stock. Its pale walls send some of that light back in.
+// them from what lies in the stock. Its pale walls send some of that light back in,
+// and always enough of it to keep the stock warm while the bowl is turned.
 const walls = /* glsl */ `
   #if NUM_HEMI_LIGHTS > 0
-    float dim = saturate( 1. - hemisphereLights[ 0 ].skyColor.g );
-    reflectedLight.indirectDiffuse += ( 1. - seen ) * dim * uWalls * vec3( 3.1, 2.4, 1.05 ) * BRDF_Lambert( diffuseColor.rgb );
+    float dim = max( .34, 1. - hemisphereLights[ 0 ].skyColor.g );
+    reflectedLight.indirectDiffuse += ( 1. - seen ) * dim * uWalls * vec3( 4.3, 3.3, 1.45 ) * BRDF_Lambert( diffuseColor.rgb );
   #endif`
 const dry = /* glsl */ `
   // Wet shine belongs to the surface of the stock, not to what is under it.
@@ -217,11 +271,7 @@ ${bath ? 'uniform float uLevel, uVessel, uSteeped, uWalls; uniform vec3 uBath, u
 varying vec3 vFood; varying vec3 vFoodUp; varying vec3 vFoodSide; vec3 foodSmooth; float foodCarry = 0.;
 ${bath ? web : ''}`,
     )
-    fragment = swap(
-      fragment,
-      '#include <lights_physical_pars_fragment>',
-      swap(ShaderChunk.lights_physical_pars_fragment, DIFFUSE, softened),
-    )
+    fragment = swap(lamplit(fragment), DIFFUSE, softened)
     fragment = swap(
       fragment,
       '#include <map_fragment>',

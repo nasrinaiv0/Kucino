@@ -1,5 +1,5 @@
 import { DoubleSide, MeshPhysicalMaterial } from 'three'
-import { swap } from './food.ts'
+import { lamplit, swap, thinly } from './food.ts'
 
 /**
  * Clear glass: almost nothing face on, a thicker look at the edges, and reflections
@@ -13,20 +13,23 @@ export class GlassMaterial extends MeshPhysicalMaterial {
     this.premultipliedAlpha = true
     this.depthWrite = false
     this.side = DoubleSide
-    this.opacity = thick ? 0.12 : 0.035
+    this.opacity = thick ? 0.09 : 0.022
     this.roughness = 0.04
     this.ior = 1.5
-    this.specularIntensity = 0.55
+    this.specularIntensity = 0.8
   }
   override onBeforeCompile(shader: Parameters<MeshPhysicalMaterial['onBeforeCompile']>[0]) {
     const fragment = swap(
-      shader.fragmentShader,
+      lamplit(shader.fragmentShader),
       'vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;',
-      `diffuseColor.a = mix( opacity, .2, pow( 1. - saturate( dot( normal, geometryViewDir ) ), 3. ) );
+      `diffuseColor.a = mix( opacity, .15, pow( 1. - saturate( dot( normal, geometryViewDir ) ), 3. ) );
   vec3 totalDiffuse = ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) * diffuseColor.a;`,
     )
     // Reflections must not fade with the glass, so the blend is applied by hand.
-    shader.fragmentShader = swap(fragment, '#include <premultiplied_alpha_fragment>', '')
+    shader.fragmentShader = thinly(
+      swap(fragment, '#include <premultiplied_alpha_fragment>', ''),
+      'vec3( .5 )',
+    )
   }
   override customProgramCacheKey() {
     return 'glass'

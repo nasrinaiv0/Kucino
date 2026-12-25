@@ -3,6 +3,7 @@ import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
 import { ChevronLeft, ChevronRight, Cube, ForkKnife, Stack } from '../icons.ts'
 import { glass } from '../shell/material.ts'
 import { announce, button, el, icon, local, modalOpen, pressed, reduced, steamWanted, t } from '../ui.ts'
+import { arrive, leave } from './cue.ts'
 import { ramp, type Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
 import type { Stage } from './stage.ts'
@@ -22,6 +23,10 @@ type Options = {
 const COMMIT_SHARE = 0.22
 const FLICK = 0.35
 const SETTLE_MS = 300
+/** Vapour keeps rising while it fades from a dish that is being taken apart. */
+const STEAM_LEAVES = 420
+/** The neighbouring dishes come back softly once this one is whole again. */
+const NEIGHBOURS = { duration: 260, easing: 'ease-out' } as const
 const unavailable = () => t('3D unavailable', 'Walang 3D', '3D non disponibile')
 const explore = () => t('Ingredients', 'Mga sangkap', 'Ingredienti')
 const reassemble = () => t('Back to dish', 'Ibalik ang putahe', 'Torna al piatto')
@@ -108,6 +113,13 @@ export class Viewer {
   #sheet = false
   #timer = 0
   #steam: Steam | null = null
+  #steamUntil = 0
+  #steamTimer = 0
+  #wasOpen = false
+  #neighbours = el('div', 'track')
+  /** Names on show, by ingredient, and the ingredients that have landed since the dish opened. */
+  #cues = new Map<number, HTMLButtonElement>()
+  #landed = new Set<number>()
 
   constructor(data: Scaled, preview: FileRef | null, options: Options) {
     this.#options = options
@@ -138,7 +150,7 @@ export class Viewer {
       icon(ChevronRight, 24),
     )
     this.#controls.append(this.#explode, glass(this.#prev), glass(this.#next))
-    const stage = el('div', 'track')
+    const stage = this.#neighbours
     for (const side of [-1, 1]) {
       const dish = side < 0 ? options.previous : options.next
       if (!dish) continue
@@ -230,10 +242,11 @@ export class Viewer {
     this.#steam.resize(this.root.clientWidth, this.root.clientHeight)
     this.#breathe()
   }
-  /** Vapour drifts only while the whole dish is on screen. */
+  /** Vapour drifts while the whole dish is on screen, and for a moment as it is taken apart. */
   #breathe() {
-    const shown = this.root.dataset.state === 'ASSEMBLED' && !this.#pending && !this.#away
-    if (shown) this.#steam?.run(!reduced.matches)
+    const whole = this.root.dataset.state === 'ASSEMBLED' && !this.#pending
+    const leaving = performance.now() < this.#steamUntil && !reduced.matches
+    if ((whole || leaving) && !this.#away) this.#steam?.run(!reduced.matches)
     else this.#steam?.stop()
   }
   get #away() {
@@ -404,6 +417,7 @@ export class Viewer {
           select: (index) => this.select(index, true),
           page: (delta) => this.#turn(delta),
           state: this.#state,
+          landed: this.#land,
           reduced: () => reduced.matches,
           slide: this.#slide,
           release: this.#release,
@@ -443,14 +457,24 @@ export class Viewer {
     this.#canvas.hidden = true
     this.#canvas.tabIndex = -1
     this.#hud.replaceChildren()
+    this.#cues.clear()
     this.#pager.replaceChildren()
     this.#notice.replaceChildren(icon(ForkKnife, 17), unavailable())
     this.#options.fallback(unavailable())
     this.#paint()
   }
   #state = (state: Transition['state'], open: boolean) => {
+    const before = this.root.dataset.state
     this.root.dataset.state = state
     this.#pending = open
+    if (open !== this.#wasOpen) {
+      // A puff as the food is lifted. It keeps rising while the vapour fades, then rests.
+      this.#wasOpen = open
+      this.#steam?.puff()
+      this.#steamUntil = open ? performance.now() + STEAM_LEAVES : 0
+      clearTimeout(this.#steamTimer)
+      if (open) this.#steamTimer = window.setTimeout(() => this.#breathe(), STEAM_LEAVES)
+    }
     this.#breathe()
     this.#canvas.tabIndex = 0
     this.#canvas.setAttribute(
@@ -458,27 +482,57 @@ export class Viewer {
       `${local(this.#scaled.recipe.title)}. ${open ? reassemble() : explore()}`,
     )
     if (open) this.#everOpened = true
+    else this.#landed.clear()
+    // Ingredients fly over where the neighbours show, so those wait until the dish is whole.
+    this.#neighbours.style.visibility = state === 'REASSEMBLING' ? 'hidden' : ''
+    if (state === 'ASSEMBLED' && before !== state && this.#everOpened)
+      for (const node of [this.#neighbours, this.#position])
+        node.animate([{ opacity: 0 }, { opacity: 1 }], NEIGHBOURS)
     if (state === 'ASSEMBLED' && this.#everOpened) {
       this.#selected = -1
       this.#page = 0
       this.#options.select(-1, false)
       if (this.#stage && this.#grid) this.#stage.update(this.#grid, 0, -1)
     }
-    this.#paint()
+    this.#paint(true)
   }
-  #paint() {
+  /** An ingredient has reached its place, so its name may arrive. */
+  #land = (index: number) => {
+    if (this.#landed.has(index)) return
+    this.#landed.add(index)
+    if (this.root.dataset.state === 'DECONSTRUCTING') this.#paint(true)
+  }
+  /** The name of one ingredient: the one already on show, or a new one put in reading order. */
+  #cue(index: number, arriving: boolean) {
+    const shown = this.#cues.get(index)
+    if (shown) {
+      pressed(shown, this.#selected === index)
+      return shown
+    }
+    const node = this.#label(index)
+    // The page's own entrance would replay on every repaint. Arrivals are timed here instead.
+    node.style.animation = 'none'
+    let after: HTMLButtonElement | null = null
+    for (const [other, next] of this.#cues)
+      if (other > index && (!after || other < Number(after.dataset.index))) after = next
+    this.#hud.insertBefore(node, after)
+    this.#cues.set(index, node)
+    if (arriving) arrive(node, reduced.matches)
+    return node
+  }
+  /** `arriving` lets names that are new in this painting come in, instead of just being there. */
+  #paint(arriving = false) {
     const grid = this.#grid
     if (!grid) return
     const open = this.expanded
-    const ready = this.root.dataset.state === 'DECONSTRUCTED'
-    const previousFocus = this.#hud.contains(document.activeElement)
-    this.#hud.replaceChildren()
+    const state = this.root.dataset.state
+    const ready = state === 'DECONSTRUCTED'
     this.#pager.replaceChildren()
     const { rails, slots } = layout(grid, this.#page)
     this.root.classList.toggle('spread', open)
     this.root.classList.toggle('compact', grid.h < 140)
     for (const peek of this.#peeks) peek.hidden = open
-    this.#position.hidden = open
+    this.#position.hidden = open || state === 'REASSEMBLING'
     this.#prev.hidden = !open || grid.pages < 2
     this.#next.hidden = !open || grid.pages < 2
     this.#explode.hidden = this.#unavailable
@@ -497,26 +551,37 @@ export class Viewer {
       icon(open ? Stack : Cube, 19),
       el('span', '', open ? reassemble() : explore()),
     )
-    if (!ready) return
-    for (const { index, label, model } of slots) {
-      if (label) {
-        const node = this.#label(index)
-        place(node, label)
-        this.#hud.append(node)
-      }
-      if (index === this.#selected) {
-        const ring = el('span', 'focus-ring')
-        place(ring, model)
-        this.#hud.append(ring)
-      }
-      if (this.#missing.has(index)) {
-        const marker = el('span', 'missing', icon(ForkKnife, 18), el('span', '', unavailable()))
-        place(marker, model)
-        this.#hud.append(marker)
+    // Names stay from one painting to the next, so they keep their focus and never flicker.
+    for (const node of [...this.#hud.children]) if (!node.matches('button')) node.remove()
+    const kept = new Set<number>()
+    if (ready || state === 'DECONSTRUCTING') {
+      for (const { index, label, model } of slots) {
+        if (!ready && !this.#landed.has(index)) continue
+        if (label) {
+          place(this.#cue(index, arriving), label)
+          kept.add(index)
+        }
+        if (!ready) continue
+        if (index === this.#selected) {
+          const ring = el('span', 'focus-ring')
+          place(ring, model)
+          this.#hud.append(ring)
+        }
+        if (this.#missing.has(index)) {
+          const marker = el('span', 'missing', icon(ForkKnife, 18), el('span', '', unavailable()))
+          place(marker, model)
+          this.#hud.append(marker)
+        }
       }
     }
-    if (previousFocus)
-      this.#hud.querySelector<HTMLButtonElement>('button[aria-pressed=true]')?.focus({ preventScroll: true })
+    for (const [index, node] of this.#cues) {
+      if (kept.has(index)) continue
+      this.#cues.delete(index)
+      // They fade ahead of food that is going back. On any other change they are simply replaced.
+      if (state === 'REASSEMBLING') leave(node, reduced.matches)
+      else node.remove()
+    }
+    if (!ready) return
     if (grid.pages > 1 && grid.markers) {
       for (let i = 0; i < grid.pages; i++) this.#pager.append(el('i', i === this.#page ? 'current' : ''))
     }
@@ -533,7 +598,7 @@ export class Viewer {
     this.#selected = -1
     this.#options.select(-1, false)
     this.#stage?.update(grid, this.#page, -1)
-    this.#paint()
+    this.#paint(true)
     const names = layout(grid, this.#page).slots.map(({ index }) => this.#scaled.lines[index]?.label)
     this.#notice.classList.add('sr')
     this.#notice.textContent = `${this.#page + 1} / ${grid.pages}. ${names.join(', ')}`
@@ -567,19 +632,22 @@ export class Viewer {
       announce(unavailable())
       return
     }
-    if (open !== this.#pending) this.#steam?.puff()
     this.#pending = open
     if (this.#stage) this.#stage.toggle(open)
     else this.#paint()
   }
   update(data: Scaled) {
     this.#scaled = data
+    // Amounts have changed, so every name is written again.
+    for (const node of this.#cues.values()) node.remove()
+    this.#cues.clear()
     this.#arrange()
   }
   dispose() {
     clearTimeout(this.#timer)
     clearTimeout(this.#expires)
     clearTimeout(this.#moving)
+    clearTimeout(this.#steamTimer)
     this.#abort.abort()
     this.#steam?.dispose()
     this.#stage?.dispose()

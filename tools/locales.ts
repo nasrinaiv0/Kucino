@@ -2,7 +2,11 @@
  * Finds every text the app can show, by reading each `t(` call for its English words.
  *
  *   node tools/locales.ts            lists what each catalogue is missing or no longer needs
- *   node tools/locales.ts --english  writes build/english.json, the list translators work from
+ *   node tools/locales.ts --english  writes build/english.json and build/english.tsv, the
+ *                                    numbered list translators work from
+ *   node tools/locales.ts --take DIR reads DIR/<tag>.tsv, one numbered translation a line, and
+ *                                    writes or adds to that language's catalogue. DIR/english.tsv
+ *                                    is the list those numbers were given against
  *   node tools/locales.ts --prune    drops texts the app no longer has from every catalogue
  *
  * The reader is a small one written for this job, because the texts are plain string
@@ -203,14 +207,75 @@ export function audit(
 export const gaps = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(([gap]) => gap).sort()
 
 const DIR = 'apps/mobile/locales'
+/**
+ * Reads a translator's sheet: `12<TAB>text` for text 12, and `12#few<TAB>text` for one more form
+ * of a counted text. Numbers keep a long list in step where bare lines would slip by one.
+ */
+export function sheet(lines: string, texts: readonly string[]) {
+  const words: Record<string, string> = {}
+  const wrong: string[] = []
+  for (const line of lines.split('\n')) {
+    if (!line.trim()) continue
+    const [, number = '', kind = '', theirs = ''] = /^(\d+)(#[a-z]+)?\t(.*)$/.exec(line) ?? []
+    const text = number ? texts[Number(number)] : undefined
+    if (!text || !theirs.trim()) wrong.push(line.slice(0, 60))
+    else if (`${text}${kind}` in words) wrong.push(`twice: ${number}${kind}`)
+    else words[`${text}${kind}`] = theirs.trim()
+  }
+  return { words, wrong }
+}
+const save = (tag: string, words: Record<string, string>) =>
+  writeFile(`${DIR}/${tag}.json`, `${JSON.stringify(words, null, 1)}\n`)
 async function main() {
-  const { texts, counts, unread } = await english()
+  const { texts, counts, found, unread } = await english()
   for (const { file, line, why } of unread) console.error(`${file}:${line}: ${why}`)
   if (unread.length) process.exitCode = 1
   if (process.argv.includes('--english')) {
     await mkdir('build', { recursive: true })
     await writeFile('build/english.json', `${JSON.stringify({ texts, counts }, null, 1)}\n`)
-    console.log(`${texts.length} texts, ${counts.length} of them counted, in build/english.json`)
+    // A third column says where a text is used, since "Light" alone could be a weight or a lamp.
+    const where = (text: string) => {
+      const files = found
+        .filter((one) => one.english === text)
+        .map((one) => one.file.replace(/^apps\/mobile\/|\.ts$/g, ''))
+      return (
+        [...new Set(files)].slice(0, 2).join(', ') + (counts.includes(text) ? '; a count, see the brief' : '')
+      )
+    }
+    await writeFile('build/english.tsv', texts.map((text, at) => `${at}\t${text}\t${where(text)}\n`).join(''))
+    console.log(`${texts.length} texts, ${counts.length} of them counted, in build/english.json and .tsv`)
+    return
+  }
+  const from = process.argv[process.argv.indexOf('--take') + 1]
+  if (process.argv.includes('--take') && from) {
+    await mkdir(DIR, { recursive: true })
+    // The numbers belong to the list the translators were given, which the app may have outgrown.
+    const given = (await readFile(`${from}/english.tsv`, 'utf8'))
+      .split('\n')
+      .map((line) => line.split('\t')[1] ?? '')
+    for (const name of (await readdir(from)).filter((file) => file.endsWith('.tsv')).sort()) {
+      if (name === 'english.tsv') continue
+      const tag = name.slice(0, -4)
+      const { words, wrong } = sheet(await readFile(`${from}/${name}`, 'utf8'), given)
+      // A sheet may hold only the texts that are new: what the catalogue has already is kept.
+      const before: Record<string, string> = JSON.parse(
+        await readFile(`${DIR}/${tag}.json`, 'utf8').catch(() => '{}'),
+      )
+      const all = { ...before, ...words }
+      const { missing, extra, broken } = audit(tag, all, texts, counts)
+      for (const text of [...extra, ...broken]) delete all[text]
+      await save(tag, Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1))))
+      const left = [...missing, ...broken]
+      console.log(
+        `${tag}: ${Object.keys(all).length} texts${left.length ? `, ${left.length} still to do` : ''}`,
+      )
+      for (const line of wrong) console.log(`  not read: ${line}`)
+      for (const text of left)
+        console.log(
+          `  to do: ${given.indexOf(text.split('#')[0] ?? '')}${/#.*/.exec(text)?.[0] ?? ''}\t${text}`,
+        )
+      if (left.length || wrong.length) process.exitCode = 1
+    }
     return
   }
   for (const name of (await readdir(DIR)).filter((file) => file.endsWith('.json')).sort()) {
@@ -218,7 +283,7 @@ async function main() {
     const { missing, extra, broken } = audit(name.slice(0, -5), words, texts, counts)
     if (process.argv.includes('--prune') && extra.length) {
       for (const text of extra) delete words[text]
-      await writeFile(`${DIR}/${name}`, `${JSON.stringify(words, null, 1)}\n`)
+      await save(name.slice(0, -5), words)
     }
     if (extra.length || missing.length || broken.length)
       console.log(

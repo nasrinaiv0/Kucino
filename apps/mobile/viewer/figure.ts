@@ -1,6 +1,6 @@
 import { Box3, Group, type Material, Mesh, type Object3D, type Quaternion, Texture, Vector3 } from 'three'
 import { Ground } from './ground.ts'
-import { center, type Rect } from './space.ts'
+import type { Rect } from './space.ts'
 
 export type Pose = {
   x: number
@@ -11,6 +11,8 @@ export type Pose = {
   bounds: Box3
   base: number
 }
+/** An empty pose to be filled in. One is kept for each thing that moves, so no frame makes new ones. */
+export const blankPose = (): Pose => ({ x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, bounds: new Box3(), base: 0 })
 /** A piece of the dish as it was made, so it can always be put back exactly. */
 export type Part = { node: Object3D; start: Vector3; scale: Vector3; turn: Quaternion; center: Vector3 }
 export const degrees = Math.PI / 180
@@ -70,12 +72,13 @@ export class Figure {
       this.pivot.add(this.#floor)
     }
   }
-  #bounds(pitch: number) {
+  #bounds(pitch: number, box: Box3) {
     const cos = Math.cos(pitch * degrees),
       sin = Math.sin(pitch * degrees),
       half = this.extent.max.y - this.mid.y
-    const box = new Box3()
-    for (const [i, r] of this.#rings.entries()) {
+    box.makeEmpty()
+    for (let i = 0; i < this.#rings.length; i++) {
+      const r = this.#rings[i] ?? -1
       if (r < 0) continue
       const lo = half * ((i * 2) / this.#rings.length - 1),
         hi = half * (((i + 1) * 2) / this.#rings.length - 1)
@@ -93,19 +96,17 @@ export class Figure {
     }
     return box
   }
-  pose(frame: Rect, yaw: number, pitch: number, fill: number): Pose {
-    const { x, y } = center(frame),
-      bounds = this.#bounds(pitch)
+  /** Fits the figure into `frame`. Give `into` to fill a pose that already exists. */
+  pose(frame: Rect, yaw: number, pitch: number, fill: number, into: Pose = blankPose()): Pose {
+    const bounds = this.#bounds(pitch, into.bounds)
     const scale = fill * Math.min(frame.w / (2 * this.radius), frame.h / (bounds.max.y - bounds.min.y))
-    return {
-      x,
-      y: y + (scale * (bounds.max.y + bounds.min.y)) / 2,
-      scale,
-      yaw,
-      pitch,
-      bounds,
-      base: this.extent.max.y - this.mid.y,
-    }
+    into.x = frame.x + frame.w / 2
+    into.y = frame.y + frame.h / 2 + (scale * (bounds.max.y + bounds.min.y)) / 2
+    into.scale = scale
+    into.yaw = yaw
+    into.pitch = pitch
+    into.base = this.extent.max.y - this.mid.y
+    return into
   }
   /** `lean` rolls the figure over the edge of its foot, as if a hand tipped it. Its shadow stays. */
   apply(pose: Pose, w: number, h: number, lean = 0) {
@@ -131,9 +132,17 @@ export class Figure {
 export function seen(point: Vector3, yaw: number, pitch: number) {
   return point.applyAxisAngle(UP, yaw * degrees).applyAxisAngle(ACROSS, pitch * degrees)
 }
-export function inspect(bounds: Box3, w: number, h: number): Rect {
+/** The other way round: a direction on screen, as the figure would have to move to follow it. */
+export function unseen(point: Vector3, yaw: number, pitch: number) {
+  return point.applyAxisAngle(ACROSS, -pitch * degrees).applyAxisAngle(UP, -yaw * degrees)
+}
+export function inspect(bounds: Box3, w: number, h: number, into: Rect = { x: 0, y: 0, w: 0, h: 0 }): Rect {
   const { min, max } = bounds
-  return { x: min.x + w / 2, y: h / 2 - max.y, w: max.x - min.x, h: max.y - min.y }
+  into.x = min.x + w / 2
+  into.y = h / 2 - max.y
+  into.w = max.x - min.x
+  into.h = max.y - min.y
+  return into
 }
 export function clearModel(root: Object3D) {
   const resources = new Set<{ dispose: () => void }>()
