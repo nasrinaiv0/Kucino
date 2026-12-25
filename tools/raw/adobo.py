@@ -4,7 +4,8 @@ import numpy as np
 from carve import carve
 from kitchen import vessel
 from leaf import blade, leaf_material
-from physics import settle
+from layout import apart
+from physics import lay
 from sculpts import CLOVE, POULTRY
 from studio import (
     TAU,
@@ -115,10 +116,10 @@ def chicken(model):
         aspect=data[:, 4],
         deform=lambda p, a, t: p * (variance - line + lobes - groove)[..., None],
     )
-    cuts = [leg.ground()]
+    cuts, knuckles = [leg.ground()], []
     # Bony joint ends overlap the skin. Connective tissue trails into the muscle.
     for dz, y, scale in ((0.047, 0.189, 1), (-0.044, 0.144, 0.9)):
-        model.add(bone, oval((0.881, y, 0.08 + dz), (0.065, 0.066 * scale, 0.059), "f3d3b8", 13, 8))
+        knuckles.append(oval((0.881, y, 0.08 + dz), (0.065, 0.066 * scale, 0.059), "f3d3b8", 13, 8))
     # The drumette, flat and tip fold around two slightly protruding joints.
     for key, color, ratio, sides, count in (
         (
@@ -181,7 +182,9 @@ def chicken(model):
             ),
         )
         cuts.append(part.transform((0.176, 0.007, -0.071), (-0.083, 0, 0.049)))
+    apart([[leg, *knuckles], cuts[1:]])
     model.add(*carve(skin, cuts, POULTRY))
+    model.add(bone, *knuckles)
     return 183
 
 
@@ -260,7 +263,7 @@ def garlic(model):
             deform=lambda p, u, v: p * (1 + 0.23 * np.cos(3 * u + v * 2))[..., None],
         )
         bodies.append([splinter.ground()])
-    settle(bodies, pen=0.56)
+    lay(bodies)
     model.add(*carve(flesh, [body[0] for body in bodies], CLOVE))
     return 70
 
@@ -358,9 +361,11 @@ def bay(model):
         b, p = blade(1.66, 0.318, color, phase)
         b.transform((x, 0, z), (yaw, 0.075, 0), size)
         p.transform((x, 0, z), (yaw, 0.075, 0), size)
-        offset = (0.051 if phase > 3 else 0) - b.points[:, 1].min()
+        offset = -b.points[:, 1].min()
         model.add(dry, b.transform((0, offset, 0)))
         model.add(stem, p.transform((0, offset, 0)))
+        model.mark()
+    apart(model.pieces)
     return 86
 
 

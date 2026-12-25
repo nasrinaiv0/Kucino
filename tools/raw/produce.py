@@ -2,6 +2,7 @@
 
 import numpy as np
 from anatomy import lid, peel, sepals, smooth, tomato_face, tomato_height, tomato_seeds
+from layout import apart
 from studio import (
     TAU,
     Finish,
@@ -187,6 +188,7 @@ def tomato(model):
             up=(1, 0, 0),
         ).transform(stem, scale=0.42),
     )
+    model.mark()
     place, angles, size = np.array([0.43, 0.0, 0.24]), (0.17, 0.66, -0.16), np.array([0.47, 0.47, 0.452])
 
     def rim(u):
@@ -213,6 +215,8 @@ def tomato(model):
     model.add(skin, body)
     model.add(tomato_face(), face)
     model.add(Finish("tomato_seed", 0.2), *seeds)
+    model.mark()
+    apart(model.pieces)
     return 117
 
 
@@ -267,12 +271,15 @@ def onion(model):
                 6,
             ).transform(pos, (a, 0, 0)),
         )
+    model.mark()
     cut = (
         section("8c315f", lobes=0.22)
         .transform((0.411, 0, 0.12), (-0.21, 0.65, 0.16), (0.512, 0.464, 0.512))
         .ground()
     )
     model.add(cut_finish("onion"), cut)
+    model.mark()
+    apart(model.pieces)
     return 127
 
 
@@ -296,12 +303,15 @@ def calamansi(model):
             ),
         )
         crown(model, (x, 1.936 * r, z), 0.135, "51621e", 5)
+        model.mark()
     model.add(
         cut_finish("calamansi"),
         section("669117", sides=44)
         .transform((0.411, 0, 0.318), (0.039, 0.502, 0.153), (0.432, 0.409, 0.432))
         .ground(),
     )
+    model.mark()
+    apart(model.pieces)
     return 74
 
 
@@ -359,6 +369,8 @@ def chili(model):
                 deform=lambda p, u, v: p * (1 + 0.099 * np.cos(5 * u))[..., None],
             ).transform(start, (a, 0, 0), s),
         )
+        model.mark()
+    apart(model.pieces)
     return 112
 
 
@@ -427,11 +439,14 @@ def eggplant(model):
                 aspect=3.4,
             ).transform((0, 0.195, -0.154), (0, i * TAU / 5, 0)),
         )
+    model.mark()
     cut = cut_finish("eggplant")
     for i, (x, z) in enumerate([(-0.428, 0.223), (-0.126, 0.302), (0.188, 0.386)]):
         slice_ = section("411d47", 0.5, 30, 0.19, 0.12)
-        slice_.transform((x, 0, z), (0.27, 0.143, 0.193 * i), (0.313, 0.241, 0.224)).ground(0.046 * i)
+        slice_.transform((x, 0, z), (0.27, 0.143, 0.02 * i), (0.313, 0.241, 0.224)).ground()
         model.add(cut, slice_)
+        model.mark()
+    apart(model.pieces)
     return 256
 
 

@@ -1,7 +1,14 @@
 """Rebuild some or all of the isolated recipe demo's source ingredient meshes."""
 
 import argparse
+import os
 from pathlib import Path
+
+# Blender adds numbers up in a different order on every thread, which moves the last bit of a
+# vertex. One core, chosen before Blender loads, makes each food come out the same every time.
+if hasattr(os, "sched_setaffinity"):
+    _cores = sorted(os.sched_getaffinity(0))
+    os.sched_setaffinity(0, {_cores[int(os.environ.get("KUCINO_CORE", "0")) % len(_cores)]})
 
 from adobo import bay, chicken, garlic, pepper, rice
 from aglio import peperoncino, spaghetti

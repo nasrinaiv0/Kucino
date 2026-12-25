@@ -2,6 +2,7 @@
 
 import numpy as np
 from carve import carve
+from layout import apart
 from produce import cut_finish, section
 from sculpts import CORM, RHIZOME
 from studio import TAU, Finish, mix, oval, rings, shade, tube
@@ -38,14 +39,16 @@ def root_skin(root):
 
 
 def rounds(model, color, pieces, size, depth=0.42, ovality=1):
+    """Slices beside the root they were cut from, each lying flat with room around it."""
+    model.mark()
     cut = cut_finish(model.name)
-    for i, (x, z, tilt) in enumerate(pieces):
+    for x, z, tilt in pieces:
         scale = size * model.random.uniform(0.919, 1.027)
         piece = section(color, depth, 26, 0.33, 0.03)
-        piece.transform((x, 0, z), (0.128, 0.196, tilt), (scale, scale, scale * ovality)).ground(
-            0.035 * i
-        )
+        piece.transform((x, 0, z), (0.128, 0.196, 0.2 * tilt), (scale, scale, scale * ovality)).ground()
         model.add(cut, piece)
+        model.mark()
+    apart(model.pieces)
 
 
 def carrot(model):
@@ -177,7 +180,7 @@ def horseradish(model):
 
 
 def taro(model):
-    bark, corms = Finish("taro_skin", 0.8), []
+    bark, pieces = Finish("taro_skin", 0.8), []
     hair = fibre("taro_fibre", 0.73)
     for x, z, scale, yaw in [(-0.337, -0.016, 1, 0.187), (0.313, -0.386, 0.728, -0.084)]:
         u, v = rings(33, 31)
@@ -202,7 +205,7 @@ def taro(model):
             ),
         )
         corm.transform((x, 0, z), (yaw, 0.03, -1.448), scale).ground()
-        corms.append(corm)
+        pieces.append([corm])
         for _ in range(23):
             idx = model.random.integers(len(corm.points))
             origin = corm.points[idx]
@@ -219,16 +222,15 @@ def taro(model):
                 4,
                 5,
             ).transform(origin, (model.random.uniform(0, TAU), 0, 0))
-            model.add(hair, strand)
-    model.add(*carve(bark, corms, CORM))
-    cut = cut_finish("taro")
+            pieces[-1].append(strand)
     for i, (x, z) in enumerate([(0.265, 0.293), (0.543, 0.19)]):
-        model.add(
-            cut,
-            section("d9be98", 0.76, 31, 0.53, 0.067)
-            .transform((x, 0, z), (0.061, 0.45 - 0.17 * i, 0.421 * i), (0.313, 0.328, 0.309))
-            .ground(0.17 * i),
-        )
+        chunk = section("d9be98", 0.76, 31, 0.53, 0.067)
+        chunk.transform((x, 0, z), (0.061, 0.45 - 0.17 * i, 0.05 * i), (0.313, 0.328, 0.309))
+        pieces.append([chunk.ground()])
+    apart(pieces)
+    model.add(*carve(bark, [corm for corm, *_ in pieces[:2]], CORM))
+    model.add(hair, *(strand for _, *strands in pieces[:2] for strand in strands))
+    model.add(cut_finish("taro"), *(chunk for (chunk,) in pieces[2:]))
     return 205
 
 

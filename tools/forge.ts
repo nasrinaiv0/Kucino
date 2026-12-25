@@ -1,6 +1,7 @@
 // Finishes the authored models with the C++ forge: packs grains, rounds facets, raises
 // relief and works out how light moves around and through the food.
 //   node tools/forge.ts [cooked/adobo ...] [--verify]
+// SCULPTED names a folder of raw foods sculpted earlier, to skip Blender while tuning the finish.
 import { execFile, execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -8,7 +9,17 @@ import { availableParallelism, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { type Body, compile, forge } from './forge/engine.ts'
-import { close, type Finished, type Mesh, meshOf, open, paintOf, partsOf, RETURNED } from './forge/model.ts'
+import {
+  close,
+  type Finished,
+  type Mesh,
+  meshOf,
+  open,
+  paintOf,
+  partsOf,
+  RETURNED,
+  SENT,
+} from './forge/model.ts'
 import { HEAPED, HEAPS, type Heap, workFor } from './forge/recipes.ts'
 import { validateUpload } from './validate.ts'
 
@@ -21,6 +32,28 @@ const HEAVY = new Set(['poached_chicken'])
 /** Shadow grids: spots along each side, and reach as a share of the food's width. */
 const TABLE = { cooked: { size: 64, span: 0.64 }, raw: { size: 40, span: 0.64 } } as const
 const run = promisify(execFile)
+/** How far a fresh build may sit from the kept one: a hundredth of a millimetre, and a shade. */
+const HAIR = { place: 1e-3, other: 4e-3 }
+
+/**
+ * Whether two finished models are the same food. Blender's threads can flip the last bit of a
+ * sum, so the bytes may differ where nothing a person could see has moved.
+ */
+function near(kept: Buffer, fresh: Buffer) {
+  const [a, b] = [open(kept), open(fresh)]
+  const [mine, theirs] = [partsOf(a), partsOf(b)]
+  if (mine.length !== theirs.length) return false
+  return mine.every((part, i) => {
+    const other = theirs[i]
+    if (!other || part.material.name !== other.material.name) return false
+    const [m, n] = [meshOf(a, part), meshOf(b, other)]
+    if (m.points.length !== n.points.length || m.faces.length !== n.faces.length) return false
+    if (m.faces.some((corner, k) => corner !== n.faces[k])) return false
+    return m.points.every(
+      (value, k) => Math.abs(value - (n.points[k] ?? Infinity)) <= (k % SENT < 3 ? HAIR.place : HAIR.other),
+    )
+  })
+}
 
 /** Shrinks what a heap covers, so its smooth core never shows between the grains. */
 function tuck(mesh: Mesh, heap: Heap, share: number) {
@@ -89,14 +122,23 @@ const dish = (key: string) =>
 async function sculpt(keys: string[]) {
   const folder = await mkdtemp(join(tmpdir(), 'kucino-raw-'))
   const names = keys.map((key) => key.slice(key.indexOf('/') + 1))
-  const build = async (some: string[]) => {
+  const build = async (some: string[], core = 0) => {
     if (!some.length) return
     const words = ['-B', 'tools/raw/build.py', '--bare', '--out', folder, ...some]
-    await run(process.env.PYTHON ?? 'python3', words, { maxBuffer: 64 * 1024 ** 2 })
+    // One processor core each, so the same food comes out the same every time.
+    const env = { ...process.env, KUCINO_CORE: String(core) }
+    await run(process.env.PYTHON ?? 'python3', words, { maxBuffer: 64 * 1024 ** 2, env })
   }
   const light = names.filter((name) => !HEAVY.has(name))
   for (const name of names) if (HEAVY.has(name)) await build([name])
-  await Promise.all([0, 1].map((half) => build(light.filter((_, i) => i % 2 === half))))
+  await Promise.all(
+    [0, 1].map((half) =>
+      build(
+        light.filter((_, i) => i % 2 === half),
+        half,
+      ),
+    ),
+  )
   return folder
 }
 
@@ -119,7 +161,8 @@ const output = process.env.OUTPUT ?? 'content'
 let drift = 0
 console.log(`Forging on ${availableParallelism()} threads`)
 const chosen = keys.filter((k) => !asked.length || asked.includes(k) || asked.includes(k.split('/')[0] ?? ''))
-const sculpted = await sculpt(chosen.filter((key) => key.startsWith('raw/')))
+const ready = process.env.SCULPTED
+const sculpted = ready ?? (await sculpt(chosen.filter((key) => key.startsWith('raw/'))))
 for (const key of chosen) {
   const started = performance.now()
   const bytes = await finish(
@@ -130,9 +173,11 @@ for (const key of chosen) {
   const { triangles } = await validateUpload(bytes, key.startsWith('cooked/') ? 'cooked' : 'raw')
   const path = `${output}/${key}.glb`
   if (verify) {
-    const same = (await readFile(path)).equals(bytes)
-    if (!same) drift++
-    console.log(key, same ? 'matches' : 'DIFFERS')
+    const kept = await readFile(path)
+    const same = kept.equals(bytes)
+    const close = same || near(kept, bytes)
+    if (!close) drift++
+    console.log(key, same ? 'matches' : close ? 'matches within a hair' : 'DIFFERS')
     continue
   }
   await mkdir(path.slice(0, path.lastIndexOf('/')), { recursive: true })
@@ -147,5 +192,5 @@ for (const key of chosen) {
     'ms',
   )
 }
-await rm(sculpted, { recursive: true })
+if (!ready) await rm(sculpted, { recursive: true })
 if (drift) throw new Error(`${drift} models differ from a fresh build`)

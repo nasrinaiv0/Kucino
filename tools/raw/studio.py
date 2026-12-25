@@ -233,6 +233,13 @@ class Model:
         self.bare = bare
         self.random = np.random.default_rng(seed)
         self.surfaces = {}
+        self.pieces = []
+
+    def mark(self):
+        """Closes a piece: whatever was added since the last one moves together."""
+        known = {id(part) for piece in self.pieces for part in piece}
+        parts = [part for _, some in self.surfaces.values() for part in some if id(part) not in known]
+        self.pieces.append(parts)
 
     def add(self, material, *parts):
         self.surfaces.setdefault(material.name, (material, []))[1].extend(parts)

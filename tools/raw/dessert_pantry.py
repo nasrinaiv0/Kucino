@@ -2,6 +2,7 @@
 
 import numpy as np
 from kitchen import vessel
+from layout import apart
 from seasonings import mound
 from studio import TAU, Finish, lathe, mix, oval, shade, spline, tube, vec
 from texture import Field, fibre, maps
@@ -176,6 +177,8 @@ def pear(model):
             )
             blossom.transform((0.034, -0.003, 0.012), (j * TAU / 5, 0, 0))
             model.add(stalk, blossom.transform(offset, angles, size))
+        model.mark()
+    apart(model.pieces)
     return 202
 
 

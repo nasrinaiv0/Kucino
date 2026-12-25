@@ -2,7 +2,8 @@
 
 import numpy as np
 from carve import carve
-from physics import settle
+from layout import apart
+from physics import lay
 from sculpts import BEEF, BELLY, CHUNKS, POACHED
 from studio import (
     TAU,
@@ -104,7 +105,7 @@ def pork(model):
         # A few cuts rest rind-down or on their sides.
         angles = (yaw, (0, 0.145, -1.52, 0.18, 1.579, 0.09)[i], roll)
         bodies.append([part.transform((x, 0, z), angles).ground(h)])
-    settle(bodies, pen=0.74)
+    lay(bodies)
     model.add(*carve(belly, [part for (part,) in bodies], BELLY))
     return 113
 
@@ -159,7 +160,7 @@ def chunks(model):
         part.uv[:, 0] += 0.23 * i
         turn = (rng.uniform(0, TAU), rng.uniform(-0.35, 0.35), rng.choice([0, 0, 1.45, -1.5]))
         bodies.append([part.transform((r * np.cos(a), 0, r * np.sin(a)), turn).ground()])
-    settle(bodies, pen=0.78)
+    lay(bodies)
     model.add(*carve(finish, [part for (part,) in bodies], CHUNKS))
     return 118
 
@@ -168,7 +169,7 @@ def oxtail(model):
     flesh = beef()
     bone = rind("vertebra", 0.501, 1.68)
     marrow = rind("marrow", 0.432, 1.375)
-    cuts = []
+    pieces = []
     for i, (x, z, size, yaw, pitch) in enumerate(
         [
             (-0.408, 0.119, 0.457, 0.28, 0.276),
@@ -245,10 +246,12 @@ def oxtail(model):
         angles = (yaw, pitch, 0.107 * i)
         section.transform((x, 0, z), angles, size)
         y = -section.points[:, 1].min()
-        cuts.append(section.transform((0, y, 0)))
-        model.add(bone, vertebra.transform((x, y, z), angles, size))
-        model.add(marrow, core.transform((x, y, z), angles, size))
-    model.add(*carve(flesh, cuts, BEEF))
+        vertebra.transform((x, y, z), angles, size)
+        pieces.append([section.transform((0, y, 0)), vertebra, core.transform((x, y, z), angles, size)])
+    apart(pieces)
+    model.add(*carve(flesh, [cut for cut, _, _ in pieces], BEEF))
+    model.add(bone, *(vertebra for _, vertebra, _ in pieces))
+    model.add(marrow, *(core for _, _, core in pieces))
     return 174
 
 
@@ -313,13 +316,14 @@ def shrimp(model):
             )
         for blade_ in fan:
             blade_.transform(base * 0.985, (heading, 0, 0.1))
-        lift = 0.012 * i
         turned = [part.transform((x, 0, z), (yaw, 0.0, roll)) for part in (*parts, *fan)]
         low = min(part.points[:, 1].min() for part in turned)
         for part in turned:
-            part.points[:, 1] += lift - low
+            part.points[:, 1] -= low
         model.add(flesh, turned[0])
         model.add(shell, *turned[1:])
+        model.mark()
+    apart(model.pieces)
     return 114
 
 

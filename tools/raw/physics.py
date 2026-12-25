@@ -5,6 +5,7 @@ Our Y points up and Blender's Z does, so places are turned on the way in and out
 
 import bpy
 import numpy as np
+from layout import apart
 from mathutils import Matrix
 from studio import TAU
 
@@ -49,12 +50,12 @@ def _wall(rows, sides=48):
     return np.array(points), faces
 
 
-def settle(bodies, *, bowl=None, pen=None, gap=0.02):
+def settle(bodies, *, bowl=None, gap=0.02, stacked=True):
     """Moves each body, a list of surfaces that stay together, to where it lands.
 
     `bowl` catches them in a vessel. It is the height of a false floor, so a deep bowl of
-    beans needs no more than the layers that show. `pen` keeps a heap together with an upright ring
-    of that radius, which lifts away before they come to rest.
+    beans needs no more than the layers that show. Pieces that are not `stacked` are already
+    clear of each other and start just above the table.
     """
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -71,12 +72,6 @@ def settle(bodies, *, bowl=None, pen=None, gap=0.02):
         slab = np.array([(x, y, z) for x in (-6, 6) for y in (-6, 6) for z in (-2, 0)], dtype=float)
         sides = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
         _solid(scene, "table", slab, sides, "CONVEX_HULL", active=False)
-    if pen:
-        ring = _solid(scene, "pen", *_wall([(pen, 9), (pen, 0.004)]), "MESH", active=False)
-        ring.rigid_body.kinematic = True
-        for frame, height in ((1, 0), (FRAMES // 3, 0), (FRAMES // 2, 9)):
-            ring.location.z = height
-            ring.keyframe_insert("location", frame=frame)
 
     # Start in the authored layout, each piece clear of every one below it.
     clouds = [np.concatenate([part.points for part in body]) @ TURN.T for body in bodies]
@@ -87,13 +82,13 @@ def settle(bodies, *, bowl=None, pen=None, gap=0.02):
         low, high = cloud.min(0), cloud.max(0)
         home = middle = (low + high) / 2
         reach = np.linalg.norm((high - low)[:2]) / 2
-        edge = 0.9 if bowl is not None else pen
+        edge = 0.9 if bowl is not None else None
         away = np.linalg.norm(middle[:2])
         if edge and away + reach > edge:
             inward = middle * [1, 1, 0] * (1 - max(0.02, edge - reach) / away)
             cloud = clouds[i] = cloud - inward
             low, high, middle = low - inward, high - inward, middle - inward
-        under = [top for xy, r, top in placed if np.linalg.norm(xy - middle[:2]) < r + reach]
+        under = [top for xy, r, top in placed if stacked and np.linalg.norm(xy - middle[:2]) < r + reach]
         lift = max([*under, 0.62 if bowl is not None else 0.0]) + gap - low[2]
         placed.append((middle[:2], reach, high[2] + lift))
         starts = np.cumsum([0, *[len(part.points) for part in bodies[i][:-1]]])
@@ -111,3 +106,11 @@ def settle(bodies, *, bowl=None, pen=None, gap=0.02):
             part.rest = part.points.copy()
             moved = (part.points @ TURN.T - home) @ pose[:3, :3].T + pose[:3, 3]
             part.points = moved @ TURN
+
+
+def lay(bodies):
+    """Sets pieces down one by one, each resting on the table with room around it."""
+    apart(bodies)
+    settle(bodies, stacked=False)
+    # They tip a little as they land.
+    apart(bodies)

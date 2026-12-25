@@ -3,6 +3,7 @@
 import numpy as np
 from carve import carve
 from kitchen import liquid, vessel
+from layout import apart
 from physics import settle
 from proteins import block
 from sculpts import CUSTARD, SCOOP
@@ -127,6 +128,7 @@ def custard(model):
         dims = (0.369, 0.314, 0.377)
         piece = block(dims, "fffbf6", 0.967 * i, power=9, warp=0.018, sides=38)
         parts.append(piece.transform((x, 0, z), (yaw, 0, 0)).ground(0.006))
+    apart([[part] for part in parts])
     model.add(*carve(finish, parts, CUSTARD))
 
     return 117
@@ -152,6 +154,7 @@ def scoop(model):
             pos = (x + r * np.cos(theta), dims[1] * rng.uniform(0.7, 1.3), z - r * np.sin(theta))
             turn = (theta, rng.uniform(-0.5, 0.5), rng.uniform(-0.4, 0.4))
             parts.append(oval(pos, dims, "ffffff", 10, 6, turn))
+    apart([parts[: len(parts) // 2], parts[len(parts) // 2 :]])
     finish = Finish("purple_yam_ice_cream", 0.5)
     model.add(*carve(finish, parts, SCOOP))
     return 116

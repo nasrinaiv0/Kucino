@@ -4,7 +4,8 @@ import numpy as np
 from anatomy import peel, plump
 from carve import carve
 from leaf import blade, leaf_material
-from physics import settle
+from layout import apart
+from physics import lay, settle
 from sculpts import PAPAYA
 from studio import (
     TAU,
@@ -161,7 +162,7 @@ def beans(model):
         part.transform((x, 0, z), (yaw, 0.075 * i, 0.12 * np.cos(i))).ground(max(0, y - 0.071))
         model.add(skin, part)
         bodies.append([part])
-    settle(bodies, pen=0.6)
+    lay(bodies)
     return 83
 
 
@@ -229,6 +230,7 @@ def papaya(model):
     for part in cut:
         part.transform((0.12, 0.42, 0.42), (-0.2, 0.0, 0.0))
     settle([[whole, stem], cut])
+    apart([[whole, stem], cut])
     model.add(skin, whole)
     model.add(Finish("papaya_stem", 0.6), stem)
     model.add(*carve(Finish("papaya_half", 0.3), [half], PAPAYA))
