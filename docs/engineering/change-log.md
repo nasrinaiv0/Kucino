@@ -420,3 +420,26 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Asking for favourites or balance ends "cheapest first",** which pays no heed to them.
 - 27 new texts in Filipino, Italian and the 71 machine-translated languages.
 - **Tests:** `tests/unit/my-food.test.ts`, `tests/unit/food-profile.test.ts`, `tests/e2e/food.spec.ts`.
+
+## 26 December, a natural voice and kitchen in the introduction (Claude)
+
+- **A recorded mother's voice** in English, Filipino and Italian, instead of the device's own. It is synthetic: Kokoro-82M, Apache 2.0, run once by `tools/voice/say.py`. The model is not in the app.
+- **A kitchen that follows the pictures:** a pot simmers under it all, and the door, rice, garlic, plates, tap water and a pan come with their moment (`apps/mobile/intro/cues.ts`). Cut from recordings in the public domain. It steps back while someone speaks.
+- Nothing plays before "Come in". Pause holds every sound in place, and Skip ends it. Captions always stay.
+- **If the recording is missing or late,** the device's voice reads, and after that the captions go on alone. Two voices are never heard at once (`apps/mobile/voice/recorded.ts`).
+- One language and the kitchen are 350 to 398 KB, fetched while the door is shown and kept for offline use.
+- **Fixed: Skip or Escape could seem not to work on a slow start.** The welcome waited for its fade, and a browser draws nothing while the first page is made ready. It now leaves by the clock.
+- **Not heard by anyone yet.** A speech recogniser read back every English and Italian word, and Filipino with about 4% of its letters different, nearly all spelling. Not tried on an iPhone or an Android phone.
+- **Tests:** `tests/unit/intro-sound.test.ts`, and the recorded voice and a slow page in `tests/e2e/intro.spec.ts`.
+
+## 26 December, hearts and the dishes people love most (Claude)
+
+- **One heart on every dish.** It replaces the bookmark: the dish is saved, and it counts for everyone. It fills at the touch and empties again if the server could not be told (`apps/mobile/hearts/heart.ts`).
+- **"Everyone's favourites" on Home:** the three dishes most people love, most people cooked, and most people both cooked and love. The tabs are Most loved, Top cooked and Best choice.
+- **Real numbers only.** They come from hearts and finished meals on the server. A number shows from three people up, and a list shows once it has three dishes. Before that there is no list and no zero. Equal numbers share a place.
+- Versions of a dish count together, so sinigang with beef and with chicken are one dish, and one person counts once.
+- **No names.** The settings say so in one line. "Erase my data" takes your hearts away.
+- **The public site shows no totals yet.** It has no shared database, so each short-lived server would know only a few people. It answers with nothing instead of a wrong number.
+- `GET /v1/popular` reads the two tables that were already there. No table and no migration was added.
+- 12 new texts in Filipino, Italian and the 71 machine-translated languages, and four old ones removed.
+- **Tests:** `tests/storage/popular.test.ts`, `tests/unit/hearts.test.ts`, `tests/e2e/hearts.spec.ts`, and new cases in both API suites.

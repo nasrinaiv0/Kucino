@@ -3,10 +3,10 @@ import { halalBadge } from '../halal/mark.ts'
 import { dishFace } from '../home/face.ts'
 import { BookOpen } from '../icons.ts'
 import { photoCard } from '../shell/card.ts'
-import { button, el, fill, icon, inSentence, language, local, t } from '../ui.ts'
+import { button, type Child, el, fill, icon, inSentence, language, local, t } from '../ui.ts'
 import { valueName } from './labels.ts'
 
-export type Entry = { card: RecipeCard; note: string; portions?: string }
+export type Entry = { card: RecipeCard; note: Child; portions?: string }
 export type Shelf = 'all' | 'saved' | 'history'
 
 export function tile({ card, note, portions }: Entry, open: (card: RecipeCard, portions?: string) => void) {

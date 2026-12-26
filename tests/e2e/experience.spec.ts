@@ -140,8 +140,9 @@ test.describe('Media failure injection', () => {
 })
 test('guided cooking, save, explicit safety checks and idempotent history', async ({ page }) => {
   await open(page)
-  await page.getByRole('button', { name: 'Save recipe', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Remove bookmark' })).toHaveAttribute('aria-pressed', 'true')
+  const heart = page.getByRole('button', { name: 'Love this dish' })
+  await heart.click()
+  await expect(heart).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Start cooking' }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog.locator('.gather li')).toHaveCount(await page.locator('[data-line]').count())

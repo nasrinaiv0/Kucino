@@ -953,16 +953,6 @@
     background: var(--soft);
     color: var(--brand);
   }
-  .save[aria-pressed="true"] {
-    background: var(--warm);
-  }
-  /* Saved: the soft half of the bookmark fills in. */
-  .save[aria-pressed="true"] svg path {
-    opacity: 1;
-  }
-  .save[aria-pressed="true"] svg {
-    animation: pop 0.45s var(--snap);
-  }
   /* Plain words, set apart by space and by the cuisine's colour. */
   .metadata {
     flex-wrap: wrap;

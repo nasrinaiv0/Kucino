@@ -66,7 +66,6 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Basket', 'basket-2'],
   ['Bone', 'bone'],
   ['BookOpen', 'book-6'],
-  ['Bookmark', 'bookmark'],
   ['ChartPie', 'chart-pie'],
   ['Check', 'check'],
   ['Child', 'baby'],

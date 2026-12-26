@@ -9,8 +9,8 @@ import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
 import { halalMark } from './halal/about.ts'
 import { buying, halalName } from './halal/mark.ts'
+import { heart } from './hearts/heart.ts'
 import {
-  Bookmark,
   BookOpen,
   CookingPot,
   Ellipsis,
@@ -194,7 +194,7 @@ export class Detail {
   #plus: HTMLButtonElement
   #minus: HTMLButtonElement
   #guide = el('div', 'guide-actions')
-  #save: HTMLButtonElement
+  #heart: ReturnType<typeof heart>
   #swap: HTMLButtonElement | null
   #viewer: Viewer
   #nav = el('nav', 'sections')
@@ -214,7 +214,6 @@ export class Detail {
   #unsubscribe: () => void
   #disposed = false
   #hold = false
-  #saving = false
   #selected = -1
   #active = ''
   #requested = ''
@@ -271,7 +270,7 @@ export class Detail {
       card.facts?.nutrition && nutritionFacts(card.facts.nutrition, data.lines),
       this.#equipment(),
     )
-    this.#save = button('circle save', '', () => this.#bookmark(), icon(Bookmark, 20))
+    this.#heart = heart(kitchen, () => card)
     this.#swap = swapButton(kitchen.cards, card, (meat) => actions.swap(meat, this.#requested))
     this.#field()
     this.#renderRows()
@@ -347,7 +346,7 @@ export class Detail {
       buying(this.#card.id) && el('span', '', halalName()),
       this.#swap,
     )
-    return el('header', 'intro', el('div', 'title-row', title, this.#save, options), facts)
+    return el('header', 'intro', el('div', 'title-row', title, this.#heart.root, options), facts)
   }
   #sectionNav() {
     const names = [
@@ -624,32 +623,10 @@ export class Detail {
         { duration: 0.34, ease: [0.16, 1, 0.3, 1] },
       )
   }
-  async #bookmark() {
-    if (this.#saving) return
-    this.#saving = true
-    try {
-      const on = await this.#kitchen.save(this.#card)
-      announce(
-        on
-          ? t('Saved to My Kitchen', 'Nai-save sa Aking Kusina', 'Salvata in La mia cucina')
-          : t('Bookmark removed', 'Inalis sa naka-save', 'Rimossa dai preferiti'),
-      )
-    } catch {
-      announce(
-        t(
-          'No connection. Try again later.',
-          'Walang koneksyon. Subukan mamaya.',
-          'Nessuna connessione. Riprova più tardi.',
-        ),
-      )
-    } finally {
-      this.#saving = false
-    }
-  }
   refresh() {
     const kitchen = this.#kitchen
     const { id, version } = this.#card
-    this.#saved(kitchen.bookmarked(id, version))
+    this.#heart.refresh()
     this.#status.textContent = kitchen.disconnected
       ? t(
           'Offline. This is your saved copy.',
@@ -669,14 +646,6 @@ export class Detail {
       : t('Start cooking', 'Simulan ang pagluto', 'Inizia a cucinare')
     const start = action(label, active ? Play : CookingPot, () => this.#actions.cook(this.#data, active))
     this.#guide.replaceChildren(start)
-  }
-  #saved(value: boolean) {
-    const label = value
-      ? t('Remove bookmark', 'Alisin sa naka-save', 'Rimuovi dai preferiti')
-      : t('Save recipe', 'I-save ang resipe', 'Salva ricetta')
-    this.#save.setAttribute('aria-label', label)
-    this.#save.title = label
-    pressed(this.#save, value)
   }
   focusSwap() {
     this.#swap?.focus({ preventScroll: true })

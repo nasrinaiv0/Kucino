@@ -400,6 +400,15 @@ function settings() {
     el(
       'p',
       'quiet',
+      t(
+        'Hearts and cooked dishes are counted, without names.',
+        'Binibilang ang mga puso at nalutong putahe, walang pangalan.',
+        'Cuori e piatti cucinati si contano, senza nomi.',
+      ),
+    ),
+    el(
+      'p',
+      'quiet',
       kitchen.recovery?.persistent
         ? t(
             'Works offline for up to 24 hours.',

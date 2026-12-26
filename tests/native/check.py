@@ -50,6 +50,8 @@ class TestNative(unittest.TestCase):
         expected.update(chef["source"] for chef in json.loads((ROOT / "content/chefs/chefs.json").read_text()))
         prices = json.loads((ROOT / "content/prices.json").read_text())
         expected.update(source["url"] for source in prices["sources"].values())
+        nutrition = json.loads((ROOT / "content/nutrition.json").read_text())
+        expected.update((nutrition["source"]["url"], nutrition["balance"]["source"]["url"]))
         # After a change of content: node tools/links.ts
         self.assertEqual(sorted(sources()), sorted(expected))
         self.assertTrue(all(url.startswith("https://") for url in expected))

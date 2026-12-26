@@ -299,3 +299,23 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 - [ ] Privacy: allergies are health data. They are kept on the device under `kucino-food`, apart from the plan, and never go to iCloud. They travel to Kucino's own server with each request and are not stored or logged there. "Erase my data" and taking them off in the sheet remove them.
 - [ ] If the owner turns the language model on, a typed allergy reaches that company as part of the message. The consent text names the company. Should it name allergies too?
 - [ ] Store forms: both stores ask whether an app handles health data. The answer changes with this.
+
+## 28. The sound of the introduction (licences, and one line on the server)
+
+- [ ] `apps/mobile/voice/recorded.ts`: a late or failed recording must never talk over the device's voice.
+- [ ] `apps/mobile/intro/room.ts`: what happens with a phone call or a hidden page on an iPhone. Only Chromium was tried. The silent switch should mute it.
+- [ ] `apps/api/server.ts` now serves `mp3`, and `tools/build.ts` adds the sounds to the files kept for offline use.
+- [ ] Licences in [credits.md](credits.md). That each kitchen recording is CC0 is the statement of the package it came from. It was not checked file by file at its source.
+- [ ] Does a store or a region ask the app to say that the voice is synthetic? It does not say so on screen.
+- [ ] A native Filipino speaker should listen. The model was never taught Filipino, and its sounds were written by hand.
+
+## 29. Hearts and shared numbers (backend, privacy and storage, Codex's domain)
+
+The owner asked Claude for this directly. It reads existing tables and adds none.
+
+- [ ] `apps/api/storage/popular.ts`: private saves and finished meals become a public total. Product requirements say the library is private and nothing is shared on its own. The totals carry no names, and a number under 3 is not sent. Is 3 enough, and should a change by one be hidden too?
+- [ ] Nobody signs in. Clearing the browser makes a new person, so one person can give a dish many hearts. Before the numbers matter there must be real accounts or another limit.
+- [ ] The count is worked out on each request, after every save and refresh. There is no cache and no limit of its own. It is quick with the demo's data and was not measured with many people.
+- [ ] A hosted copy answers `[]`. Switching this on needs the shared database, its migration and the owner's approval of the cost.
+- [ ] `store.forget`: "Erase my data" now deletes the hearts of that profile. Finished meals stay, tied to a profile nobody can open, and still count. What should erasing do to them?
+- [ ] Store forms: saved and cooked dishes are used for a total that everyone sees.

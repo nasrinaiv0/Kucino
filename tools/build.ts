@@ -10,6 +10,7 @@ import { photoLibrary } from './photos.ts'
 import { shelfLibrary } from './shelves.ts'
 import { toneOfModel } from './tone.ts'
 import { videoLibrary } from './videos.ts'
+import { soundLibrary } from './voice.ts'
 
 const dest = 'build/web'
 /** The page's own first colour, as in apps/mobile/index.html. */
@@ -54,6 +55,8 @@ const stills = Object.fromEntries(
   ),
 )
 const videos = await videoLibrary('content/videos.json')
+// Fetched while the door of the introduction is shown, so they stay out of the offline shell too.
+const sounds = await soundLibrary('content/voice', emit)
 // A language is offered only when its words are there to fetch.
 const catalogues = (await readdir('apps/mobile/locales'))
   .filter((file) => file.endsWith('.json'))
@@ -79,6 +82,7 @@ const js = await build({
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
     __STILLS__: JSON.stringify(stills),
+    __SOUNDS__: JSON.stringify(sounds),
     __TONGUES__: JSON.stringify(catalogues),
   },
 })
@@ -108,12 +112,13 @@ const sheets = [
   'styles/intro',
   'styles/frames',
   'styles/facts',
+  'styles/hearts',
   'styles/shapes',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
-// Fetched when first needed and kept from then on: the letters of other alphabets, and
-// further down the words of each language.
-const onUse: string[] = []
+// Fetched when first needed and kept from then on: the sound of the introduction, the letters
+// of other alphabets, and further down the words of each language.
+const onUse = [sounds.kitchen, ...Object.values(sounds.voices)].map(({ src }) => src)
 for (const [font, { axes, scripts }] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))

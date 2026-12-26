@@ -1,0 +1,224 @@
+/* Hearts: one button on a dish, and the three dishes most people chose. */
+@layer hearts {
+  .people {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .people svg {
+    flex: none;
+  }
+  .circle.heart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: auto;
+    min-width: var(--tap);
+    padding: 0;
+    transition: transform 0.4s var(--snap);
+  }
+  .circle.heart:has(.people-count) {
+    padding-inline: 11px 13px;
+  }
+  .circle.heart:active {
+    transform: scale(0.94);
+  }
+  .heart-mark {
+    position: relative;
+    display: grid;
+    flex: none;
+  }
+  .heart-mark > svg {
+    grid-area: 1 / 1;
+    overflow: visible;
+  }
+  /* Two hearts in one place: the outline waits, and the full one grows out of its middle. */
+  .heart-mark > svg:first-child {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linejoin: round;
+    transform: scale(0.9);
+  }
+  .heart-mark > svg:nth-child(2) {
+    color: var(--action);
+    opacity: 0;
+    transform: scale(0.2);
+    transition:
+      transform 0.45s var(--snap),
+      opacity 0.12s linear;
+  }
+  .heart[aria-pressed="true"] .heart-mark > svg:first-child {
+    opacity: 0;
+  }
+  .heart[aria-pressed="true"] .heart-mark > svg:nth-child(2) {
+    opacity: 1;
+    transform: none;
+  }
+  .heart-drift {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--action);
+    pointer-events: none;
+  }
+  .heart-total {
+    display: inline-flex;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  .heart-total:empty {
+    display: none;
+  }
+  .with-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 7px;
+  }
+  .people-count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* On Home the heart stands beside the one button that opens the dish. That button keeps
+     the middle, so a number that arrives beside it moves nothing. */
+  .counter-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(260px) minmax(max-content, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .counter-actions .primary {
+    grid-column: 2;
+    width: 100%;
+    min-width: min(216px, 54vw);
+  }
+  .counter-actions .heart {
+    justify-self: start;
+    min-width: 52px;
+    height: 52px;
+  }
+
+  .top-dishes {
+    margin-top: 28px;
+  }
+  .top-dishes .section-top {
+    margin-top: 0;
+  }
+  .top-tabs:not(:empty) {
+    margin-top: 10px;
+  }
+  .top-tabs .segments {
+    width: fit-content;
+    max-width: 100%;
+  }
+  .top-tabs .segments button {
+    min-height: var(--tap);
+    padding-inline: clamp(0.4rem, 2.2vw, 0.9rem);
+    font-size: clamp(0.78rem, 3.7vw, 0.88rem);
+  }
+  .top-three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .top-dishes > .quiet {
+    margin-top: 8px;
+  }
+  .top-card.photo-card {
+    width: 100%;
+    padding-bottom: 12px;
+    border-radius: 22px;
+  }
+  .top-card .melt {
+    aspect-ratio: 1;
+    border-radius: 22px 22px 0 0;
+  }
+  .top-card .top-place {
+    position: relative;
+    margin-top: -2.9rem;
+    padding-inline: 9px;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .top-card.photo-card strong {
+    /* Two lines, also for a short name, so that the three places stand level. */
+    min-height: 2lh;
+    margin-top: 4px;
+    font-size: clamp(0.8rem, 3.6vw, 1.05rem);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .top-card.photo-card :is(strong, small) {
+    padding-inline: 10px;
+  }
+  .top-card.photo-card small {
+    margin-top: auto;
+    padding-top: 6px;
+    color: #fff;
+    font-weight: 700;
+  }
+  .top-card .halal {
+    inset-inline-end: 10px;
+    bottom: 12px;
+  }
+  /* A number reaches further than a country does, and must stop short of the halal mark. */
+  .photo-card:has(.halal) small:has(> .with-people > .people) {
+    padding-inline-end: 38px;
+  }
+  /* A long number takes a second line, and the names of a row still start at one height. */
+  .catalog-item:has(.with-people) .melt {
+    flex: none;
+  }
+  @media (min-width: 640px) and (orientation: landscape) {
+    .counter-actions {
+      grid-template-columns: fit-content(260px) auto;
+      justify-content: start;
+    }
+    .counter-actions .primary {
+      grid-column: 1;
+      min-width: 0;
+    }
+  }
+  /* A mark, two icons and a number share one short line on the smallest phones. */
+  @media (max-width: 359px) {
+    .top-card .people {
+      gap: 2px;
+    }
+    .top-card .people svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+  @media (min-width: 640px) {
+    .top-card.photo-card :is(strong, small, .top-place) {
+      padding-inline: 16px;
+    }
+    .top-card.photo-card strong {
+      min-height: 0;
+    }
+    .top-card .halal {
+      inset-inline-end: 16px;
+      bottom: 14px;
+    }
+    .top-three {
+      gap: 14px;
+      max-width: 860px;
+    }
+    .top-card .melt {
+      aspect-ratio: 4 / 3;
+    }
+    .top-card .top-place {
+      margin-top: -3.6rem;
+      font-size: 2.8rem;
+    }
+  }
+}

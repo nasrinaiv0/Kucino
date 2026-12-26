@@ -19,6 +19,7 @@ const types: Record<string, string> = {
   svg: 'image/svg+xml',
   webp: 'image/webp',
   png: 'image/png',
+  mp3: 'audio/mpeg',
   webmanifest: 'application/manifest+json',
   txt: 'text/plain',
 }
@@ -111,6 +112,7 @@ export function app(options: Options) {
             })
           }
           if (method === 'DELETE') {
+            if (actor) store.forget(actor)
             profiles.close(req, res)
             return reply(res, { closed: true })
           }
@@ -139,6 +141,9 @@ export function app(options: Options) {
         // Worked out afresh each time. Nothing about the household is kept.
         if (path === '/v1/plans/generate' && method === 'POST')
           return reply(res, await planner.plan(await body(req, z.unknown())))
+        // A hosted copy knows only the people one short-lived server has met. That is not everyone.
+        if (path === '/v1/popular' && method === 'GET')
+          return reply(res, options.hosts ? [] : store.popular(catalog.kin()))
         if (group === 'me' && id === 'bookmarks') {
           if (!action && method === 'GET' && parts(path, 3)) return reply(res, store.bookmarks(actor))
           if (action && parts(path, 4) && (method === 'PUT' || method === 'DELETE')) {

@@ -4,6 +4,7 @@ import type {
   Bookmark,
   Finish,
   History,
+  Popular,
   Progress,
   Scaled,
   Session,
@@ -12,6 +13,7 @@ import { openDatabase, write } from './storage/database.ts'
 import { StoreError } from './storage/errors.ts'
 import { checkOwner, isUuid } from './storage/identity.ts'
 import { consume } from './storage/pantry.ts'
+import { popular } from './storage/popular.ts'
 import { checkFinish, checkSnapshot, progress } from './storage/progress.ts'
 import { project, serverClock } from './storage/timers.ts'
 
@@ -95,6 +97,19 @@ export class Store {
         .run`INSERT INTO bookmarks(owner,recipe_id,version,saved_at) VALUES(${owner},${recipeId},${version},${this.#now()})
     ON CONFLICT(owner,recipe_id) DO UPDATE SET version=excluded.version,saved_at=excluded.saved_at
     WHERE version!=excluded.version`
+    })
+  }
+
+  /** Numbers of people only. See storage/popular.ts. */
+  popular(kin: Record<string, string>): Popular[] {
+    return popular(this.#sql, kin)
+  }
+
+  /** What somebody loves goes when they erase their data, and with it their part of the numbers. */
+  forget(owner: string): void {
+    checkOwner(owner)
+    write(this.#db, () => {
+      this.#sql.run`DELETE FROM bookmarks WHERE owner=${owner}`
     })
   }
 

@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { z } from 'zod'
 import type { Recipe } from '../../packages/contracts/recipe.ts'
 import type { FileRef, RecipeCard, Scene, Tier } from '../../packages/contracts/scene.ts'
 import { parseRecipe } from '../../packages/domain/catalog.ts'
@@ -21,6 +22,8 @@ const ids = [
   'pears',
   'gelato',
 ]
+const versions = z.record(z.string(), z.looseObject({ of: z.string().optional() }))
+
 export function readCandidates() {
   const italian: Record<string, string> = JSON.parse(readFileSync('content/locales/it.json', 'utf8'))
   return ids.map((id) => {
@@ -43,6 +46,7 @@ export class Catalog {
   #retired = new Set<string>()
   #images = new Map<string, Buffer>()
   #facts = new Facts()
+  #versions = versions.parse(JSON.parse(readFileSync('content/shelves.json', 'utf8')))
   constructor(candidates: Recipe[] = readCandidates(), indexPath = 'build/library/index.json') {
     const assets = existsSync(indexPath)
       ? librarySchema.parse(JSON.parse(readFileSync(indexPath, 'utf8')))
@@ -88,6 +92,10 @@ export class Catalog {
   }
   recipes() {
     return [...this.#recipes.values()].filter(({ id, version }) => this.allowed(id, version))
+  }
+  /** The dish each recipe is a version of. Most are their own. */
+  kin(): Record<string, string> {
+    return Object.fromEntries(this.recipes().map(({ id }) => [id, this.#versions[id]?.of ?? id]))
   }
   scene(id: string, version: string, tier: Tier, actor: string): Scene | null {
     const recipe = this.recipe(id, version)

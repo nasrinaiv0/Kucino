@@ -3,6 +3,8 @@ import { chefs } from '../chefs/chefs.ts'
 import { chefTile } from '../chefs/tile.ts'
 import type { Kitchen } from '../data.ts'
 import { categories } from '../explore/categories.ts'
+import { heart } from '../hearts/heart.ts'
+import { topDishes } from '../hearts/top.ts'
 import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
@@ -59,7 +61,10 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     facing.classList.remove('fresh')
     void facing.offsetWidth // Restarts the short fade for the new name.
     facing.classList.add('fresh')
+    love.refresh()
   }
+  const love = heart(kitchen, () => shown)
+  const top = topDishes(kitchen, cards, actions.open)
   const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open, (card) =>
     actions.origin(card.country),
   )
@@ -78,6 +83,8 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
       ...kept.map((c) => row(c, t('Saved', 'Naka-save', 'Salvata'), () => actions.open(c))),
     )
     mine.hidden = !mine.childElementCount
+    love.refresh()
+    top.refresh()
   }
   refresh()
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
@@ -98,14 +105,20 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
           'div',
           'counter-text',
           facing,
-          action(
-            t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'),
-            CookingPot,
-            () => shown && actions.open(shown),
+          el(
+            'div',
+            'counter-actions',
+            action(
+              t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'),
+              CookingPot,
+              () => shown && actions.open(shown),
+            ),
+            love.root,
           ),
         ),
       ),
       mine,
+      top.root,
       categories(cards).root,
       chefs.length > 0 &&
         el(

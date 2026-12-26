@@ -3,6 +3,7 @@ import type {
   Finish,
   History,
   Locale,
+  Popular,
   Progress,
   Scaled,
   Session,
@@ -74,11 +75,14 @@ export class Kitchen {
   saved: Bookmark[] = []
   history: History[] = []
   active: Session[] = []
+  /** How many people love and cook each dish. Only what the server says, and only while online. */
+  popular: Popular[] = []
   recovery: Offline | null = null
   disconnected = false
   denied = false
   #account = ''
   #expires = 0
+  #counting = 0
   #inFlight: Promise<void> | null = null
   #submit: Map<string, string> = new Map()
   #listeners = new Set<() => void>()
@@ -270,11 +274,24 @@ export class Kitchen {
         live = await this.recovery.sessions()
       }
       this.active = live
+      void this.#count()
     } catch (e) {
       if (e instanceof ApiError && [401, 403].includes(e.status)) await this.purge()
       else if (!(e instanceof ApiError)) this.disconnected = true
     }
     this.#notify()
+  }
+  /** Nice to know, so nothing waits for it, and the last numbers stay where new ones cannot be had. */
+  async #count() {
+    const mine = ++this.#counting
+    try {
+      const popular = await this.#request<Popular[]>('popular')
+      if (mine !== this.#counting || this.denied) return
+      this.popular = popular
+      this.#notify()
+    } catch {
+      // Hearts and lists work without numbers.
+    }
   }
   async purge(broadcast = true) {
     if (this.denied) return
@@ -360,6 +377,7 @@ export class Kitchen {
     )
     await this.#cache('saved', this.saved)
     this.#notify()
+    void this.#count()
     return !remove
   }
   async begin(snapshot: Scaled) {

@@ -7,7 +7,7 @@ type Face = {
   /** The fill, taken from the photo itself. Without one the card is dark roast. */
   tone: string | undefined
   title: string
-  note: string
+  note: Child
   /** Something small to see beside the name. */
   mark?: HTMLElement | null
 }
