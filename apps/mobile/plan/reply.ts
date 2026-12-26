@@ -1,11 +1,13 @@
 import type { Plan } from '../../../packages/contracts/plan.ts'
-import { fill, t } from '../ui.ts'
+import { allergenName } from '../facts/allergy.ts'
+import { fill, inSentence, t } from '../ui.ts'
 import { NAMES, offerOf } from './consent.ts'
 import { dayLines } from './daily.ts'
 import { headline } from './headline.ts'
 import { homeLines } from './larder.ts'
 import type { Step } from './steps.ts'
-import { listed } from './words.ts'
+import { wishLines } from './wishes.ts'
+import { listed, quoted } from './words.ts'
 
 /** What the person just did: typed a line, took a step Kucino offered, or neither. */
 export type Said = {
@@ -13,12 +15,23 @@ export type Said = {
   step: Step | null
   /** How many meals the day's menu held before this answer, where a line or a step led to it. */
   courses: number
+  /** Foods Kucino cannot check, which this person chose to go on without. */
+  unchecked: string[]
 }
 type Title = (recipeId: string) => string
-const quoted = (word: string) => fill(t('“{word}”', '“{word}”', '“{word}”'), { word })
+/** Kucino has looked for eight allergens. Any other food is named, and nothing is promised. */
+const cannotCheck = (words: string[]) =>
+  fill(
+    t(
+      'I cannot check {words}. Read every label.',
+      'Hindi ko masusuri ang {words}. Basahin ang bawat label.',
+      'Non posso verificare {words}. Leggi ogni etichetta.',
+    ),
+    { words: listed(words.map(quoted)) },
+  )
 
 /** What was left out and what could not be, with the cautions that go with each. */
-function leftOut(plan: Plan, { step }: Said) {
+function leftOut(plan: Plan, { step, unchecked }: Said) {
   const read = plan.understood
   const lines: string[] = []
   const named = read?.avoid?.map(({ word }) => word) ?? []
@@ -32,7 +45,21 @@ function leftOut(plan: Plan, { step }: Said) {
     )
   // Pork has just been said. An allergy named beside the diet still gets its own caution.
   const left = read?.uncertified ? named.filter((word) => word !== 'pork') : named
-  if (read?.allergy && left.length)
+  // An allergen stands for every food that holds it, so it goes by its own name.
+  const allergens = read?.allergens?.map((name) => inSentence(allergenName(name))) ?? []
+  // With no dish left, the first line has said it already.
+  if (allergens.length && (plan.dishes.length || plan.unclear || !plan.request.budget))
+    lines.push(
+      fill(
+        t(
+          'I left out dishes that have or may have {foods}. Always read the label.',
+          'Inalis ko ang mga putaheng may o maaaring may {foods}. Basahin lagi ang label.',
+          'Ho tolto i piatti che hanno o possono avere {foods}. Leggi sempre l’etichetta.',
+        ),
+        { foods: listed(allergens) },
+      ),
+    )
+  if (read?.allergy && !allergens.length && left.length)
     lines.push(
       fill(
         t(
@@ -50,7 +77,7 @@ function leftOut(plan: Plan, { step }: Said) {
       }),
     )
   const unknown = read?.unknown?.filter(Boolean) ?? []
-  if (unknown.length)
+  if (unknown.length && !read?.allergy)
     lines.push(
       fill(
         t(
@@ -61,6 +88,8 @@ function leftOut(plan: Plan, { step }: Said) {
         { words: listed(unknown.map(quoted)) },
       ),
     )
+  const cannot = [...(read?.allergy ? unknown : []), ...unchecked]
+  if (cannot.length) lines.push(cannotCheck(cannot))
   return lines
 }
 /** Kucino's answer in words. It repeats what the server worked out and adds no number of its own. */
@@ -83,10 +112,17 @@ export function reply(plan: Plan, said: Said, title: Title): string[] {
   if (plan.unclear)
     return [
       ...lines,
-      t('Allergic to which food?', 'Allergic sa anong pagkain?', 'Allergia a quale alimento?'),
+      ...leftOut(plan, said),
+      ...(read?.unknown?.some(Boolean)
+        ? []
+        : [t('Allergic to which food?', 'Allergic sa anong pagkain?', 'Allergia a quale alimento?')]),
     ]
   if (!request.budget)
-    return [...lines, t('What is your budget?', 'Magkano ang badyet mo?', 'Qual è il tuo budget?')]
+    return [
+      ...lines,
+      ...leftOut(plan, said),
+      t('What is your budget?', 'Magkano ang badyet mo?', 'Qual è il tuo budget?'),
+    ]
   if (said.typed && read && Object.keys(read).length === 0)
     lines.push(
       t(
@@ -100,6 +136,7 @@ export function reply(plan: Plan, said: Said, title: Title): string[] {
     headline(plan, title),
     ...dayLines(plan, said, title),
     ...leftOut(plan, said),
+    ...wishLines(plan),
     ...homeLines(plan, title),
   ]
 }

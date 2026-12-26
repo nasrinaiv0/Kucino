@@ -1,0 +1,32 @@
+{
+  "en": {
+    "voice": { "af_heart": 0.7, "bf_emma": 0.3 },
+    "lines": [
+      { "say": ["kˌʌm ˈɪn.", "ðə kˈɪʧᵊn ɪz wˈɔɹm."], "speed": 0.8, "rest": 0.2 },
+      { "say": ["ˈɛvɹi dˈɪʃ bəɡˈɪnz æz sˈɪmpᵊl θˈɪŋz:", "ɹˈIs, ɡˈɑɹlɪk, ɐ lˈɪTᵊl pˈAʃᵊns."], "speed": 0.83, "rest": 0.1 },
+      { "say": ["hˈɪɹ ˌI wɪl ʃˈO ju ˈiʧ wˈʌn.", "ˈOpᵊn ɐ dˈɪʃ, ænd sˈi wˌʌt ɡˈOz ˈɪn ɪt."], "speed": 0.85, "rest": 0.15 },
+      { "say": ["tˈɛl mi hˌu ɪz ˈiTɪŋ ænd wˌʌt ju kæn spˈɛnd,", "ænd wˌi wɪl plˈæn ɪt təɡˈɛðəɹ."], "speed": 0.85, "rest": 0.1 },
+      { "say": ["nˈW wˈɑʃ jʊɹ hˈændz.", "lˈɛt ʌs kˈʊk."], "speed": 0.8, "rest": 0.7 }
+    ]
+  },
+  "fil": {
+    "voice": { "ef_dora": 0.7, "af_heart": 0.3 },
+    "lines": [
+      { "say": ["tulˈoj ka, anˈak.", "maˈinit ˈinit aŋ kusˈina."], "speed": 0.84, "rest": 0.2 },
+      { "say": ["bˈawat ˈulam aj naɡsˌisimulˈa sa maŋˈa sˈimpleŋ bˈaɡaj:", "biɡˈas, bˈawaŋ, at kauntˈiŋ tiˌjaɡˈa."], "speed": 0.88, "rest": 0.1 },
+      { "say": ["dˈito, ipapakˈita ko sa ijˈo aŋ bˈawat isˈa.", "buksˈan aŋ isˈaŋ ˈulam, at tiŋnˈan aŋ lamˈan nitˈo."], "speed": 0.88, "rest": 0.15 },
+      { "say": ["sabˈihin mo sa ˈakin kuŋ sˈino aŋ kakˈain at maɡkˈano aŋ kˈaja moŋ ɡastusˈin,", "at sabˈaj nˈatiŋ paplanˈuhin."], "speed": 0.9, "rest": 0.1 },
+      { "say": ["ŋajˈon, maɡhˈuːɡas ka mˈuːna naŋ kamˈaj.", "maɡlˈutoʔ na tˈajo."], "speed": 0.83, "rest": 0.7 }
+    ]
+  },
+  "it": {
+    "voice": { "if_sara": 0.4, "af_heart": 0.4, "bf_emma": 0.2 },
+    "lines": [
+      { "say": ["vjˈɛni, ˈentra.", "la kuʧˈina ɛ kˈalda."], "speed": 0.84, "rest": 0.2 },
+      { "say": ["ˈoɲɲi pjˈatːo nˈaʃe da kˈɔze sˈempliʧi:", "rˈizo, ˈaʎʎo, um pˈɔ di patsjˈɛntsa."], "speed": 0.86, "rest": 0.1 },
+      { "say": ["kwˈi te le mˈostro ˌuna per ˈuna.", "ˈapri un pjˈatːo, e ɡwˈarda ke kˈɔza ʧˈɛ dˈentro."], "speed": 0.88, "rest": 0.15 },
+      { "say": ["dˈimmi ki vjˈɛne a tˈavola e kwˈanto pwˈɔi spˈɛndere,", "e lo orɡanidzːjˈamo insjˈɛme."], "speed": 0.88, "rest": 0.1 },
+      { "say": ["adˈɛsso lˈavati le mˈani.", "kuʧinjˈamo."], "speed": 0.84, "rest": 0.7 }
+    ]
+  }
+}

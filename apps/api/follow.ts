@@ -1,4 +1,4 @@
-import { ranked } from '../../packages/calculation/plan.ts'
+import { ranked, type Taste } from '../../packages/calculation/plan.ts'
 import type { Basket, Dish, PlanRequest, Sort, Suggestion } from '../../packages/contracts/plan.ts'
 
 /** The plan as it stands, which the next steps are worked out from. */
@@ -6,6 +6,7 @@ export type Standing = {
   budget: number
   adults: number
   sort: Sort
+  taste: Taste
   /** Every dish that could be cooked for this meal. `shown` is the few on the screen. */
   all: Dish[]
   shown: Dish[]
@@ -37,7 +38,7 @@ export function nextSteps(now: Standing): Suggestion[] {
   // Two orders that come out the same are one step, and the first name for it is the one kept.
   const orders = new Set([order(now.shown)])
   const other = (sort: Sort) => {
-    const next = order(ranked(now.all, sort))
+    const next = order(ranked(now.all, sort, now.taste))
     if (now.sort === sort || orders.has(next)) return false
     orders.add(next)
     return true

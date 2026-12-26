@@ -117,6 +117,11 @@
       grid-area: 4 / 1;
       margin-top: 4px;
     }
+    /* Across both columns, so its button is not pushed down by it. */
+    .plan-start > .food-line {
+      grid-area: 5 / 1 / auto / -1;
+      max-width: none;
+    }
     .plan-fields > :not(.plan-row) {
       grid-column: 2;
     }

@@ -6,7 +6,7 @@ This page lists outside work that ships inside the app, with its licence. Photos
 
 The four marks of the bottom bar (house, tiles, chat bubbles and chef hat) were traced from pictures the owner supplied on 25 December 2026. In the tiles, the first quadrant is a pot, drawn for Kucino at the owner's request. **The owner still has to confirm the right to use the four pictures they came from.**
 
-The filter icon, two spoons lying opposite ways, was also drawn for Kucino.
+The filter icon, two spoons lying opposite ways, was also drawn for Kucino, and so were five of the allergy icons: shrimp, peanut, soy, wheat and coconut.
 
 Every other icon is the solid style of [MingCute Icon](https://github.com/Richard9394/MingCute), Apache Licence 2.0, read from the `@iconify-json/mingcute` 1.2.10 package. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts` unchanged; the package itself is needed only to run that tool. The licence text must go into the app's licence screen before release.
 

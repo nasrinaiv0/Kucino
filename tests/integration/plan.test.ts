@@ -47,10 +47,13 @@ test('the planner answers a signed-in tab from this origin, and nobody else', as
   // Nothing about the household is echoed that the tab did not send, and nothing is stored.
   assert.deepEqual(Object.keys(plan.request).sort(), [
     'adults',
+    'allergies',
     'avoid',
+    'balance',
     'budget',
     'home',
     'kids',
+    'like',
     'locale',
     'meal',
     'meat',

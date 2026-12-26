@@ -60,7 +60,7 @@ test('explore searches, hides an ingredient and explains an empty shelf', async 
   await expect(sheet.getByText('No match.')).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(tiles).toHaveCount(9)
-  await page.getByRole('button', { name: 'Show 117 dishes' }).click()
+  await page.getByRole('button', { name: 'Show 121 dishes' }).click()
   await page.getByRole('button', { name: 'Saved' }).click()
   await expect(page.getByText('Nothing saved yet')).toBeVisible()
 })

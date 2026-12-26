@@ -13,7 +13,8 @@ export const NUTRIENTS = [
   'sodium',
 ] as const
 export type Nutrient = (typeof NUTRIENTS)[number]
-export type Macro = 'protein' | 'carbs' | 'fat'
+export const MACROS = ['protein', 'carbs', 'fat'] as const
+export type Macro = (typeof MACROS)[number]
 /** What one serving holds, or one batch where nobody knows how many it feeds. An estimate. */
 export type Nutrition = {
   amounts: Record<Nutrient, number>
@@ -31,6 +32,26 @@ export type Nutrition = {
   similar: string[]
   /** The food tables the numbers come from. */
   source: { title: string; url: string }
+}
+/** How much of the energy each macro is advised to bring, in percent, and who says so. For adults. */
+export type Balance = {
+  range: Record<Macro, { min: number; max: number }>
+  source: { title: string; url: string }
+}
+/** What one adult serving holds, of one dish or of every dish of the day. An estimate. */
+export type Macros = {
+  /** In grams. */
+  grams: Record<Macro, number>
+  energy: number
+  /** Of the energy, how much each macro brings, in percent. */
+  shares: Record<Macro, number>
+  /** `partly`: something could not be counted, so nobody can say whether it is balanced. */
+  state: 'balanced' | 'off' | 'partly'
+  /** Macros under and over the advised range. Nothing where the state is `partly`. */
+  low: Macro[]
+  high: Macro[]
+  /** Macros there is more of than could be counted. */
+  atLeast: Macro[]
 }
 export type DishFacts = {
   allergens: { contains: Allergen[]; may: Allergen[] }

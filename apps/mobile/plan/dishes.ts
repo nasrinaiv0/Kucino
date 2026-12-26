@@ -2,7 +2,9 @@ import type { Dish, Menu, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { deck } from '../home/deck.ts'
 import { Check, CookingPot, Help, Warning } from '../icons.ts'
-import { action, button, el, fill, icon, local, t } from '../ui.ts'
+import { action, append, button, el, fill, icon, local, t } from '../ui.ts'
+import { likedLine, macroLines } from './facing.ts'
+import { type Find, shownIn } from './pictures.ts'
 import { count as figure, fitLine, people, priced } from './words.ts'
 
 type Shown = { dish: Dish; card: RecipeCard }
@@ -20,7 +22,8 @@ export function dishes({ open, turned }: Options) {
   const fit = el('p', 'plan-fit')
   const makes = el('p', 'quiet')
   const count = el('span', 'plan-count')
-  const facing = el('div', 'plan-facing', name, fit, makes)
+  const wishes = el('div', 'plan-wishes')
+  const facing = el('div', 'plan-facing', name, fit, makes, wishes)
   facing.setAttribute('aria-live', 'polite')
   const next = button('plain', null, () => go(at + 1), t('Next dish', 'Susunod na putahe', 'Prossimo piatto'))
   const see = action(t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'), CookingPot, () => {
@@ -35,6 +38,8 @@ export function dishes({ open, turned }: Options) {
   let eaters = 0
   let who = ''
   let menu: Menu | null = null
+  let find: Find = () => null
+  let balance = false
   let current: ReturnType<typeof deck> | null = null
   function face(index: number, tell = true) {
     const front = shown[index]
@@ -62,6 +67,8 @@ export function dishes({ open, turned }: Options) {
         : t('A little less than {who} need', 'Medyo kulang para sa {who}', 'Un po’ poco per {who}'),
       { who },
     )
+    wishes.replaceChildren()
+    append(wishes, likedLine(dish, find), balance && macroLines((menu ?? dish).macros ?? null, Boolean(menu)))
     count.textContent = fill(t('{n} / {total}', '{n} / {total}', '{n} / {total}'), {
       n: figure(index + 1),
       total: figure(shown.length),
@@ -84,6 +91,8 @@ export function dishes({ open, turned }: Options) {
     update(plan: Plan, cards: RecipeCard[], keep: boolean) {
       const before = keep ? shown[at]?.dish.recipeId : null
       menu = plan.menu
+      find = shownIn(cards)
+      balance = plan.request.balance === true
       shown = plan.dishes.flatMap((dish) => {
         const card = cards.find((c) => c.id === dish.recipeId && c.version === dish.version)
         return card ? [{ dish, card }] : []

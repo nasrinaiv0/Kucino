@@ -1,12 +1,18 @@
 /**
  * The moving parts of the welcome. Only place and opacity ever change, and nothing repeats.
  * It uses the browser's own animations and keeps hold of each one, because a pause has to
- * stop every one of them part-way and let them go on from there.
+ * stop the pictures part-way and let them go on from there. Words already on their way in
+ * are let through, so what is on the screen during a pause can be read.
  */
 import { motion } from '../ui.ts'
 
 export type Change = { opacity?: readonly [number, number]; transform?: readonly [string, string] }
-type How = { wait?: number; ease?: string }
+type How = {
+  wait?: number
+  ease?: string
+  /** Goes on through a pause: a word stopped half-way in is too faint to read. */
+  through?: boolean
+}
 /** Arrives quickly and takes its time to come to rest. */
 export const SETTLE = 'cubic-bezier(0.16, 1, 0.3, 1)'
 /** For slow moves that should never seem to start or stop. */
@@ -41,7 +47,12 @@ export function reel() {
      * it stays as it ends. With reduced motion nothing travels: the thing is put where it
      * would have ended, and only a fade is played.
      */
-    play(node: HTMLElement, change: Change, ms: number, { wait = 0, ease = SETTLE }: How = {}) {
+    play(
+      node: HTMLElement,
+      change: Change,
+      ms: number,
+      { wait = 0, ease = SETTLE, through = false }: How = {},
+    ) {
       const travels = motion() && change.transform
       if (change.transform && !travels) node.style.transform = change.transform[1]
       if (!travels && !change.opacity) return null
@@ -55,6 +66,7 @@ export function reel() {
         easing: ease,
         fill: 'both',
       })
+      if (through) return run
       running.add(run)
       // Kept only while it runs. A change that was cut short has nothing more to say.
       run.finished.then(

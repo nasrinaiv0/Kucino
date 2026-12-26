@@ -286,3 +286,16 @@ The owner asked Claude for these directly. Nobody qualified has checked them.
 - [ ] Every still in `content/previews` was drawn again, larger, from the same models. Their pins in `content/bindings.json` changed with them. No model, recipe or price changed.
 - [ ] `content/menu` grew from 32 to 80 MB. On the web, pictures load only when they come into view. Inside the iOS and Android apps they would all be part of the download. Please decide whether the apps should fetch them from the web instead.
 - [ ] Heat and battery on a real phone with the 3D dish at three pixels for each point (`PIXELS` in `apps/mobile/viewer/stage.ts`).
+
+## 27. Allergies, favourites and balanced macros in the chat (food safety, calculations and privacy, Codex's domain)
+
+The owner asked Claude for this directly. Nobody qualified has checked it. **An error here can hurt someone, so please read this section first.**
+
+- [ ] `packages/domain/said.ts` and `allergens.ts`: how a typed allergy is read, in English, Filipino and Italian. The rule is to leave out too much rather than too little. The tests hold about 90 ways of saying it (`tests/unit/my-food.test.ts`). Please add your own.
+- [ ] A dish is left out when an ingredient has the allergen, may have it, or is not in `content/allergens.json` at all. This runs on the server, on every plan, also for a dish picked before.
+- [ ] Only eight allergens can be checked. Any other food someone is allergic to stops all dishes. They come back when the person says so, and "I cannot check … Read every label." comes with them.
+- [ ] Kucino never calls a dish safe or free of anything. The wording needs a qualified reader in every language.
+- [ ] `packages/calculation/macros.ts`: "balanced" is protein 10–35%, carbs 45–65% and fat 20–35% of the energy, the ranges for adults of the US National Academies. They describe a whole diet, not one dish, and they do not fit children, pregnancy or an illness. A day menu adds one adult serving of each dish. It says "estimated" and "Not medical advice."
+- [ ] Privacy: allergies are health data. They are kept on the device under `kucino-food`, apart from the plan, and never go to iCloud. They travel to Kucino's own server with each request and are not stored or logged there. "Erase my data" and taking them off in the sheet remove them.
+- [ ] If the owner turns the language model on, a typed allergy reaches that company as part of the message. The consent text names the company. Should it name allergies too?
+- [ ] Store forms: both stores ask whether an app handles health data. The answer changes with this.

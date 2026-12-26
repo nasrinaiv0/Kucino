@@ -1,7 +1,10 @@
 import type { Plan } from '../../../packages/contracts/plan.ts'
-import { fill, t, tn } from '../ui.ts'
+import { allergenName } from '../facts/allergy.ts'
+import { fill, inSentence, t, tn, writing } from '../ui.ts'
 import { mealIn, peso } from './words.ts'
 
+/** Some languages put the meal first, and a sentence starts with a capital. */
+const begun = (text: string) => text.replace(/^\p{L}/u, (letter) => letter.toLocaleUpperCase(writing))
 /**
  * How many dishes answer, or why none does. The budget, the people and the meal are not said
  * again: the sentence under this one already shows them (plan/brief.ts).
@@ -9,6 +12,23 @@ import { mealIn, peso } from './words.ts'
 export function headline(plan: Plan, title: (recipeId: string) => string) {
   const { request, dishes } = plan
   const [best] = dishes
+  // Where something else is left out as well, allergies are not the whole reason.
+  if (!best && plan.leftOut > 0 && !request.avoid.length)
+    return begun(
+      fill(
+        t(
+          'Every {meal} dish here has or may have {foods}. Try another meal.',
+          'May o maaaring may {foods} ang lahat ng putaheng pang-{meal} dito. Subukan ang ibang kainan.',
+          'Ogni piatto per {meal} qui ha o può avere {foods}. Prova un altro pasto.',
+        ),
+        {
+          meal: mealIn(plan.meal),
+          foods: new Intl.ListFormat(writing, { type: 'disjunction' }).format(
+            request.allergies.map((name) => inSentence(allergenName(name))),
+          ),
+        },
+      ),
+    )
   if (!best)
     return fill(
       t(

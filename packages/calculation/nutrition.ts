@@ -1,4 +1,4 @@
-import { type Macro, NUTRIENTS, type Nutrient, type Nutrition } from '../contracts/nutrition.ts'
+import { MACROS, type Macro, NUTRIENTS, type Nutrient, type Nutrition } from '../contracts/nutrition.ts'
 import type { Line, Recipe, Unit } from '../contracts/recipe.ts'
 import { rational } from './scale.ts'
 
@@ -78,12 +78,11 @@ function round(name: Nutrient, value: number) {
   return Math.round(value / step) * step
 }
 /** Whole percents that make a hundred, unless there is nothing to share. */
-function shareOut(amounts: Record<Macro, number>): Record<Macro, number> {
-  const macros: Macro[] = ['protein', 'carbs', 'fat']
-  const total = macros.reduce((sum, name) => sum + amounts[name] * ENERGY[name], 0)
+export function shareOut(amounts: Record<Macro, number>): Record<Macro, number> {
+  const total = MACROS.reduce((sum, name) => sum + amounts[name] * ENERGY[name], 0)
   const part = (name: Macro) => (total ? Math.round((amounts[name] * ENERGY[name] * 100) / total) : 0)
   const shares = { protein: part('protein'), carbs: part('carbs'), fat: part('fat') }
-  const largest = macros.reduce((a, b) => (shares[b] > shares[a] ? b : a))
+  const largest = MACROS.reduce<Macro>((a, b) => (shares[b] > shares[a] ? b : a), 'protein')
   if (total) shares[largest] += 100 - shares.protein - shares.carbs - shares.fat
   return shares
 }

@@ -1,4 +1,5 @@
 import type { Recipe, Scaled } from '../contracts/cooking.ts'
+import type { Balance, Macros, Nutrition } from '../contracts/nutrition.ts'
 import {
   type Basket,
   type Course,
@@ -13,6 +14,7 @@ import {
   type Serving,
   type Sort,
 } from '../contracts/plan.ts'
+import { distance, macrosOf } from './macros.ts'
 import { rational, scaleRecipe, validPortions } from './scale.ts'
 
 type Ratio = [bigint, bigint]
@@ -32,11 +34,19 @@ export type Price = {
 }
 export type Book = { free: string[]; items: Record<string, Price> }
 export type Feeds = { meals: Meal[]; feeds: number | null }
-export type Candidate = { recipe: Recipe; serving: Feeds }
+export type Candidate = {
+  recipe: Recipe
+  serving: Feeds
+  /** The favourites in it, and what a serving holds, where anyone knows. */
+  liked?: string[] | undefined
+  nutrition?: Nutrition | null | undefined
+}
 export type Wish = Pick<PlanRequest, 'adults' | 'kids' | 'prices' | 'locale' | 'sort'> & {
   budget: Money
   meal: Meal
   home: string[]
+  balance: boolean
+  range: Balance['range']
 }
 
 const times = ([a, b]: Ratio, [c, d]: Ratio): Ratio => [a * c, b * d]
@@ -170,6 +180,13 @@ function size(candidate: Candidate, wish: Wish, book: Book): Sized | null {
     needs: needsOf(scaleRecipe(recipe, found.portions, wish.locale), found.makes, book),
   }
 }
+const macrosFor = (dishes: Candidate[], wish: Wish) =>
+  macrosOf(
+    dishes.map(({ nutrition }) => nutrition ?? null),
+    wish.range,
+  )
+// A missing price is said on the card. It does not push a cheap dish behind a dear one.
+const within = ({ fits }: Pick<Basket, 'fits'>) => Number(fits !== 'over')
 const servingOf = ({ recipeId, version, portions, makes, guessed }: Sized): Serving => ({
   recipeId,
   version,
@@ -177,7 +194,17 @@ const servingOf = ({ recipeId, version, portions, makes, guessed }: Sized): Serv
   makes,
   guessed,
 })
-/** The other meals of the day, each with the dish that adds least to one shared shop. */
+/** Nobody can say how balanced a dish without numbers is, so it comes after all that have them. */
+const away = (macros: Macros | null, range: Balance['range']) =>
+  macros ? distance(macros, range) : Number.POSITIVE_INFINITY
+/** Infinity less infinity is no number, so two unknowns are told apart from a difference first. */
+const nearer = (a: number, b: number) => (a === b ? 0 : a - b)
+const likes = (a: { liked?: string[] | undefined }, b: { liked?: string[] | undefined }) =>
+  (b.liked?.length ?? 0) - (a.liked?.length ?? 0)
+/**
+ * The other meals of the day. Each gets the dish that adds least to one shared shop, after
+ * whatever this person asked to come first: a balanced day, then their favourites.
+ */
 function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book): Course[] {
   const { meal } = wish
   const courses = new Map<Meal, Course>([
@@ -196,13 +223,24 @@ function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book
   let spent = own.total_minor
   for (const other of MEALS) {
     if (other === meal) continue
-    let best: { dish: Sized; shop: Basket } | null = null
-    for (const dish of all) {
-      // Nobody wants the same dish twice in a day.
-      if (!dish.serving.meals.includes(other) || chosen.includes(dish)) continue
-      const shop = basket(together([...chosen, dish].map((one) => one.needs)), book, wish)
-      if (!best || shop.total_minor < best.shop.total_minor) best = { dish, shop }
-    }
+    // Nobody wants the same dish twice in a day.
+    const [best] = all
+      .filter((dish) => dish.serving.meals.includes(other) && !chosen.includes(dish))
+      .map((dish) => {
+        const day = [...chosen, dish]
+        return {
+          dish,
+          shop: basket(together(day.map((one) => one.needs)), book, wish),
+          off: wish.balance ? away(macrosFor(day, wish), wish.range) : 0,
+        }
+      })
+      .sort(
+        (a, b) =>
+          within(b.shop) - within(a.shop) ||
+          nearer(a.off, b.off) ||
+          likes(a.dish, b.dish) ||
+          a.shop.total_minor - b.shop.total_minor,
+      )
     courses.set(other, {
       meal: other,
       recipeId: best?.dish.recipeId ?? null,
@@ -224,31 +262,44 @@ export function costed(candidates: Candidate[], wish: Wish, book: Book): Dish[] 
     .filter(({ serving }) => serving.meals.includes(wish.meal))
     .map((one): Dish => {
       const own = basket(one.needs, book, wish)
-      return { ...servingOf(one), ...own, day: dayFrom(one, own, all, wish, book) }
+      return {
+        ...servingOf(one),
+        ...own,
+        day: dayFrom(one, own, all, wish, book),
+        liked: one.liked ?? [],
+        macros: macrosFor([one], wish),
+      }
     })
 }
+/** What this person asked to come first, beside the order. */
+export type Taste = { balance: boolean; range: Balance['range'] }
 /**
- * The best of these dishes, at most `limit`. By value: first those the budget covers, then
- * those that leave room for more of the day's meals, then the cheapest. By what is at home:
- * those the budget covers, then the dish with the largest share already there.
+ * The best of these dishes, at most `limit`. By value: first those the budget covers, then what
+ * this person asked for (balanced dishes, then their favourites), then those that leave room for
+ * more of the day's meals, then the cheapest. By what is at home: those the budget covers, then
+ * the dish with the largest share already there. Cheapest first is only that.
  */
-export function ranked(dishes: Dish[], sort: Sort, limit = 5): Dish[] {
+export function ranked(dishes: Dish[], sort: Sort, taste: Taste, limit = 5): Dish[] {
   const reach = ({ day }: Dish) => day.filter(({ fits }) => fits !== 'over').length
-  // A missing price is said on the card. It does not push a cheap dish behind a dear one.
-  const within = ({ fits }: Dish) => Number(fits !== 'over')
   // Two shares are compared by multiplying across, so nothing is divided or rounded.
   const there = (a: Dish, b: Dish) => b.stocked.have * a.stocked.of - a.stocked.have * b.stocked.of
   const cheaper = (a: Dish, b: Dish) => a.total_minor - b.total_minor
+  const balanced = ({ macros }: Dish) => Number(taste.balance && macros?.state === 'balanced')
+  const off = ({ macros }: Dish) => (taste.balance ? away(macros, taste.range) : 0)
+  // A balanced dish leads. Among the rest a favourite counts for more than a few points of percent.
+  const asked = (a: Dish, b: Dish) => balanced(b) - balanced(a) || likes(a, b) || nearer(off(a), off(b)) || 0
   return [...dishes]
     .sort((a, b) =>
       sort === 'cheapest'
         ? cheaper(a, b)
-        : within(b) - within(a) || (sort === 'home' ? there(a, b) : reach(b) - reach(a)) || cheaper(a, b),
+        : within(b) - within(a) ||
+          (sort === 'home' ? there(a, b) || asked(a, b) : asked(a, b) || reach(b) - reach(a)) ||
+          cheaper(a, b),
     )
     .slice(0, limit)
 }
 export const suggest = (candidates: Candidate[], wish: Wish, book: Book, limit = 5) =>
-  ranked(costed(candidates, wish, book), wish.sort, limit)
+  ranked(costed(candidates, wish, book), wish.sort, wish, limit)
 /** One shopping list for the dishes picked for the day. Picks that cannot feed everyone drop out. */
 export function menuOf(picks: { meal: Meal; candidate: Candidate }[], wish: Wish, book: Book): Menu | null {
   const sized = picks.flatMap(({ meal, candidate }) => {
@@ -265,6 +316,10 @@ export function menuOf(picks: { meal: Meal; candidate: Candidate }[], wish: Wish
   const apart = [...alone.values()].reduce((sum, cost) => sum + cost, 0)
   return {
     ...shop,
+    macros: macrosFor(
+      sized.map(({ one }) => one),
+      wish,
+    ),
     courses: sized.map(({ meal, one }) => ({ meal, ...servingOf(one) })),
     apart_minor: apart,
     // Packs are rounded up once instead of once a dish, so together is never the dearer way.

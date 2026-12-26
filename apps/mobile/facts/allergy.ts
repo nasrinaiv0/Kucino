@@ -2,7 +2,8 @@ import type { Allergen, DishFacts } from '../../../packages/contracts/nutrition.
 import { WarningCircle } from '../icons.ts'
 import { el, icon, t, writing } from '../ui.ts'
 
-function named(allergen: Allergen) {
+/** The name of an allergen, wherever one is shown. */
+export function allergenName(allergen: Allergen) {
   switch (allergen) {
     case 'milk':
       return t('Milk', 'Gatas', 'Latte')
@@ -28,9 +29,16 @@ const row = (label: string, allergens: Allergen[]) =>
     'div',
     '',
     el('dt', '', label),
-    el('dd', '', new Intl.ListFormat(writing, { type: 'unit' }).format(allergens.map(named))),
+    el('dd', '', new Intl.ListFormat(writing, { type: 'unit' }).format(allergens.map(allergenName))),
   )
 
+/** What a list of allergens can never promise. It is said wherever one is shown or chosen. */
+export const labelNote = () =>
+  t(
+    'Always check the label. This list may miss some.',
+    'Suriin lagi ang label. Maaaring may kulang dito.',
+    'Controlla sempre l’etichetta. Qui può mancare qualcosa.',
+  )
 /** What the dish can set off, before anything else about it. */
 export function allergyNotice({ contains, may }: DishFacts['allergens']) {
   const title = el('h2', '', icon(WarningCircle, 18), t('Allergy notice', 'Paalala sa allergy', 'Allergie'))
@@ -47,15 +55,7 @@ export function allergyNotice({ contains, may }: DishFacts['allergens']) {
         row(t('Contains', 'Mayroong', 'Contiene'), contains),
         row(t('May contain', 'Maaaring may', 'Può contenere'), may),
       ),
-    el(
-      'p',
-      'quiet',
-      t(
-        'Always check the label. This list may miss some.',
-        'Suriin lagi ang label. Maaaring may kulang dito.',
-        'Controlla sempre l’etichetta. Qui può mancare qualcosa.',
-      ),
-    ),
+    el('p', 'quiet', labelNote()),
   )
   note.setAttribute('aria-labelledby', title.id)
   return note

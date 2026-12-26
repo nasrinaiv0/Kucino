@@ -407,3 +407,16 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **"Coming soon" opens with 24 finished dishes from many countries,** taking turns, instead of a long scroll of one region. "Show all dishes" brings the rest.
 - **Tests:** a picture kept too small is brought in again, countries take turns (`tests/unit/menu.test.ts`), and the first eight dishes come from eight countries (`tests/e2e/menu.spec.ts`).
 - **Android's larger touch size on the smallest phones.** At 320 pixels the round back button and "Saved" were under 48. `tests/e2e/phone.spec.ts` now checks every control on six pages.
+
+## 26 December, the chat knows what you can and like to eat (Claude)
+
+- **Allergies, favourites and balanced macros,** by typing or by tapping pictures. One line on the chat page shows them and opens one sheet: eight allergies, 23 foods and one switch (`apps/mobile/plan/food-sheet.ts`).
+- **An allergy takes out every dish that has it or may have it,** and every dish with an ingredient nobody has looked at. An allergy Kucino has no list for stops the dishes until the person decides. No dish is ever called safe, and "Always read the label" stays in view.
+- **Favourites come first** among the dishes the budget covers, and never bring back what an allergy leaves out. A favourite is no longer offered as something to leave out.
+- **Balanced macros** puts dishes closest to published ranges for adults first and shows protein, carbs and fat for one adult. A whole day is added up. It is an estimate, and the page says so and links the source.
+- **The chat reads more ways of saying things:** "no milk or eggs, I'm allergic to both", "I love chicken but not pork", in English, Filipino and Italian (`packages/domain/said.ts`).
+- **They are kept on the device apart from the plan,** so "Start over" does not forget an allergy. They are not copied to iCloud.
+- **With no connection,** an old plan is taken off the screen when it does not keep to an allergy that was just set. A typed line that was never read is said to be unread.
+- **Asking for favourites or balance ends "cheapest first",** which pays no heed to them.
+- 27 new texts in Filipino, Italian and the 71 machine-translated languages.
+- **Tests:** `tests/unit/my-food.test.ts`, `tests/unit/food-profile.test.ts`, `tests/e2e/food.spec.ts`.

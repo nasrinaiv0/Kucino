@@ -1,16 +1,30 @@
 import { readFileSync } from 'node:fs'
 import { z } from 'zod'
-import { type FoodBook, nutritionOf } from '../../packages/calculation/nutrition.ts'
-import { ALLERGENS, type DishFacts, NUTRIENTS } from '../../packages/contracts/nutrition.ts'
+import { nutritionOf } from '../../packages/calculation/nutrition.ts'
+import {
+  ALLERGENS,
+  type Allergen,
+  type Balance,
+  type DishFacts,
+  NUTRIENTS,
+} from '../../packages/contracts/nutrition.ts'
 import type { Recipe } from '../../packages/contracts/recipe.ts'
-import { allergensOf } from '../../packages/domain/allergens.ts'
+import { allergensOf, mayHold } from '../../packages/domain/allergens.ts'
 import { slug } from '../../packages/domain/catalog.ts'
 
 const value = z.number().nonnegative()
 const maybe = value.nullable()
 const listed = z.array(slug)
+const named = z.strictObject({ title: z.string(), url: z.url({ protocol: /^https$/ }) })
+const range = z
+  .strictObject({ min: z.int().min(0), max: z.int().max(100) })
+  .refine(({ min, max }) => min < max)
 export const foodBook = z.strictObject({
-  source: z.strictObject({ title: z.string(), url: z.url({ protocol: /^https$/ }) }),
+  source: named,
+  balance: z.strictObject({
+    source: named,
+    range: z.strictObject({ protein: range, carbs: range, fat: range }),
+  }),
   nothing: listed,
   discarded: z.record(slug, listed),
   instead: z.record(slug, z.record(slug, slug)),
@@ -51,10 +65,18 @@ const load = (name: string): unknown => JSON.parse(readFileSync(`content/${name}
 
 /** What a dish may set off, and an estimate of what a serving holds. Both follow the recipe alone. */
 export class Facts {
-  #foods: FoodBook = foodBook.parse(load('nutrition'))
+  #foods = foodBook.parse(load('nutrition'))
   #allergens = allergenBook.parse(load('allergens'))
   #sizes = sizes.parse(load('prices')).items
   #meals = meals.parse(load('meals'))
+  /** What "balanced" means, and who says so. */
+  get balance(): Balance {
+    return this.#foods.balance
+  }
+  /** Whether these ingredients have, or may have, something a person is allergic to. */
+  risks(ingredients: readonly string[], allergies: readonly Allergen[]) {
+    return mayHold(ingredients, allergies, this.#allergens)
+  }
   of(recipe: Recipe): DishFacts {
     return {
       allergens: allergensOf(

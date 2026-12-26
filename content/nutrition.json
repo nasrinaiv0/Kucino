@@ -3,6 +3,26 @@
     "title": "USDA National Nutrient Database, Release 28",
     "url": "https://fdc.nal.usda.gov/"
   },
+  "balance": {
+    "source": {
+      "title": "Acceptable Macronutrient Distribution Ranges for adults, US National Academies",
+      "url": "https://www.nationalacademies.org/read/27957"
+    },
+    "range": {
+      "protein": {
+        "min": 10,
+        "max": 35
+      },
+      "carbs": {
+        "min": 45,
+        "max": 65
+      },
+      "fat": {
+        "min": 20,
+        "max": 35
+      }
+    }
+  },
   "nothing": [
     "bay",
     "ice",

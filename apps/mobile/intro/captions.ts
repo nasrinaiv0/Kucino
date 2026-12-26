@@ -29,7 +29,7 @@ export function captions(lines: readonly (readonly string[])[], reel: Reel) {
       // It fades where it stood, out of the way of the line that takes its place.
       old.classList.add('gone')
       const clear = () => old.remove()
-      const fade = reel.play(old, { opacity: [1, 0] }, CLEAR, { ease: 'ease-in' })
+      const fade = reel.play(old, { opacity: [1, 0] }, CLEAR, { ease: 'ease-in', through: true })
       if (fade) void fade.finished.then(clear, clear)
       else clear()
     }
@@ -61,6 +61,7 @@ export function captions(lines: readonly (readonly string[])[], reel: Reel) {
         word.classList.remove('later')
         reel.play(word, { opacity: [0, 1], transform: ['translateY(0.5em)', 'none'] }, 900, {
           wait: wait + (reel.moves ? i * STAGGER : 0),
+          through: true,
         })
       }
       // Where very large text makes the words scroll, the phrase being said is kept in view.

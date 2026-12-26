@@ -4,6 +4,7 @@ import { Child, Clock, Globe, type Glyph, Moon, Person, Sun, Sunrise, Wallet } f
 import { segmented } from '../shell/segments.ts'
 import { stepper } from '../shell/stepper.ts'
 import { button, el, icon, pressed, sheet, t } from '../ui.ts'
+import { foodIn } from './food.ts'
 import { BUDGET, PEOPLE, type Wish } from './wish.ts'
 import { mealName, peso } from './words.ts'
 
@@ -135,19 +136,24 @@ export function planFields(draft: Wish, { countries, origin }: Places) {
     ),
   )
 }
-const showDishes = () => t('Show dishes', 'Ipakita ang mga putahe', 'Mostra i piatti')
+export const showDishes = () => t('Show dishes', 'Ipakita ang mga putahe', 'Mostra i piatti')
 
-/** The first thing on the page: the fields themselves, and one button. */
-export function planStart(places: Places, change: (next: Wish) => void) {
+/** The first thing on the page: the fields themselves, what this person eats, and one button. */
+export function planStart(places: Places, food: HTMLElement, change: (next: Wish) => void) {
   const root = el('section', 'plan-start')
+  let draft: Wish | null = null
   return {
     root,
+    /** What has been tapped so far. A budget counts only once it is asked for. */
+    draft: (wish: Wish): Wish => (draft ? { ...draft, ...foodIn(wish), budget: wish.budget } : wish),
     /** Shows what is known so far, such as people named in a message that left the budget out. */
     update(wish: Wish) {
-      const draft = drafted(wish)
+      const mine = drafted(wish)
+      draft = mine
       root.replaceChildren(
-        planFields(draft, places),
-        button('primary', null, () => change(draft), showDishes()),
+        planFields(mine, places),
+        food,
+        button('primary', null, () => change(mine), showDishes()),
       )
     },
   }

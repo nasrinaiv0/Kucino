@@ -256,6 +256,8 @@ test('the keyboard reaches everything, and the film passes an accessibility scan
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
   await page.keyboard.press('Space')
   await expect(film.getByRole('button', { name: 'Continue' })).toBeFocused()
+  // Words on their way in when the film was paused still arrive whole, so they can be read.
+  await expect.poll(async () => (await travelling(page)).running).toBe(0)
   const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
   expect(violations).toEqual([])
   await page.keyboard.press('Tab')
@@ -311,7 +313,10 @@ for (const { width, height } of [
     await inside('Skip')
     // The words stand clear of the controls and do not need scrolling.
     const words = page.locator('.intro-words')
-    expect(await words.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(0)
+    // Measured at rest: a word on its way up counts as lower than it will stand.
+    await expect
+      .poll(() => words.evaluate((node) => node.scrollHeight - node.clientHeight))
+      .toBeLessThanOrEqual(0)
     const line = await page.locator('.intro-line:not(.gone)').boundingBox()
     const foot = await page.locator('.intro-foot').boundingBox()
     expect(line?.y).toBeGreaterThanOrEqual(0)
