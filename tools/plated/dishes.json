@@ -39,13 +39,13 @@
   "prawn_ghee_roast": { "photo": "102", "air": "hot", "circle": [805, 807, 378], "radius": 10, "vessel": "bowl", "food": 0.88, "rise": 1.9 },
   "mas_huni": { "photo": "103", "circle": [794, 798, 398], "radius": 10.5, "vessel": "bowl", "food": 0.84, "rise": 2.1 },
   "ema_datshi": { "photo": "104", "air": "hot", "circle": [801, 810, 394], "radius": 10.5, "vessel": "bowl", "food": 0.86, "rise": 1.2, "soup": true },
-  "galouti_kebab": { "photo": "105", "air": "hot", "circle": [809, 815, 400], "radius": 12, "vessel": "plate", "food": 0.76, "rise": 1.8 },
+  "galouti_kebab": { "photo": "105", "air": "hot", "circle": [809, 815, 400], "radius": 12, "vessel": "plate", "food": 0.76, "rise": 1.0 },
   "mango_sticky_rice": { "photo": "106", "circle": [794, 804, 478], "radius": 13, "vessel": "plate", "food": 0.84, "rise": 2.4 },
   "gulab_jamun": { "photo": "107", "circle": [800, 799, 416], "radius": 11, "vessel": "bowl", "food": 0.74, "rise": 2.2, "soup": true },
   "kunefe": { "photo": "109", "air": "hot", "circle": [798, 802, 374], "radius": 12, "vessel": "pan", "food": 0.92, "rise": 2 },
   "matcha_anmitsu": { "photo": "110", "air": "cold", "circle": [792, 808, 444], "radius": 11, "vessel": "bowl", "food": 0.8, "rise": 2.1, "lip": 0.92 },
   "cendol": { "photo": "111", "air": "cold", "circle": [798, 812, 446], "radius": 10.5, "vessel": "bowl", "food": 0.72, "rise": 2 },
-  "mango_pomelo_sago": { "photo": "112", "air": "cold", "circle": [797, 804, 290], "radius": 8.5, "vessel": "bowl", "food": 0.92, "rise": 1, "soup": true },
+  "mango_pomelo_sago": { "photo": "112", "air": "cold", "circle": [797, 804, 290], "radius": 8.5, "vessel": "bowl", "food": 0.92, "rise": 0.55, "soup": true },
   "bastani_sonnati": { "photo": "114", "air": "cold", "circle": [797, 802, 408], "radius": 11, "vessel": "bowl", "food": 0.72, "rise": 2.8 },
   "rasmalai": { "photo": "115", "circle": [799, 802, 450], "radius": 11.5, "vessel": "bowl", "food": 0.74, "rise": 1.4, "soup": true }
 }

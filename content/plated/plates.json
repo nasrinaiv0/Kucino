@@ -1,8 +1,983 @@
 {
+ "bastani_sonnati": {
+  "photo": "6dfa1dd5573b8ef5f886705c8acde7aaf4a878d1916ef76fa07c527f10132660",
+  "full": {
+   "sha256": "ad813d1dde3920c70be93a50c90f845213197806f295abe54999df00d3acfb71",
+   "bytes": 1194796,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "7722d0c5a6160bed54b390f33064ed3146d8ccebcc9fe62f68a777df1dc8a41a",
+   "bytes": 491952,
+   "triangles": 27482,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "27f30dd2e6b4c4f525997f895c30ff870b5e2a71a639ed486569bad9ca4ce6dc",
+  "shape": 1.4595,
+  "yaw": 0,
+  "air": "cold"
+ },
+ "bibimbap": {
+  "photo": "31484d0040a8e949e397cb6cc1246b3f04892eff2146d0d51eb5a247936f71ed",
+  "full": {
+   "sha256": "f04248aea51d9d3cd1dcbb9fd881240dc47fab1889c8a1b0ae08f182c0bb96db",
+   "bytes": 1312336,
+   "triangles": 65935,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "f9948bd3327bde03bd07bfa41544870cf483c20fa630ff6013d9e7b2fab7ebfb",
+   "bytes": 543804,
+   "triangles": 28349,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "c828dc69a702059b94332aaec2a511dd8e432c9435784bf17ff90ffb983dab38",
+  "shape": 1.2958,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "cendol": {
+  "photo": "b9e87f6ec3faf16ab6cdc687f7b8a9808192d6bd4f6a0cc04205179ec3286d99",
+  "full": {
+   "sha256": "9805ba5a968c4281b2a08018f5fef92d9b8f2bb2b2897b4f5dbb307f423c769c",
+   "bytes": 1162080,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "24f23fdb13e2b683409022c5a21866c3ca0c8f8b1a126e4c1ee2a37c0daafc92",
+   "bytes": 480024,
+   "triangles": 27484,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "b2b0a83e6dd51f2fe60a26f99e9390c00bd977c767e3bea2dbc4fc96db40b9ca",
+  "shape": 1.4581,
+  "yaw": 0,
+  "air": "cold"
+ },
+ "chapli_kebab": {
+  "photo": "894bf8cdde098b1f56ecca3c21876762e0d5776ad3d4d1788c34502be55eec3b",
+  "full": {
+   "sha256": "d72c3de7041c4b41443dab05abf88438fce1611ebbc8b355649575e235fd0458",
+   "bytes": 1246952,
+   "triangles": 63247,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "1eeeaf026113bf0df55e7dea6c6a05222992af121accce8d264235b25f300054",
+   "bytes": 495784,
+   "triangles": 27194,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "ed874753378de529874370387ac4eddb2e5ee69557d1b5874e8e651461fb1822",
+  "shape": 1.5471,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "chettinad_chicken": {
+  "photo": "7dd30912d8e4d31b37cf89365439bac6a77dbcc3f8d090c6d23f3bae473d8435",
+  "full": {
+   "sha256": "fd384b8a73d52795017930571da5862b4838542667da58e385b5f30d93d77648",
+   "bytes": 1150272,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "9468f67b99d87b9338eb32a007cf010e88a26013890bfcba10143fd832e0d362",
+   "bytes": 468252,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "1088b539ad9ab2dc711583a9392f39fe7d475d76e7a8a41cf622af3fef8e65ed",
+  "shape": 1.4859,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "dan_dan_noodles": {
+  "photo": "56e7f347661d48cf551e553c3e95e1c7e41534bd63b7ee306fe2068a5196a1b5",
+  "full": {
+   "sha256": "67116e200a44fe04d6ed2c900de65c496cb8087b7d929c08544800a2a2be40c3",
+   "bytes": 1263588,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "9eedeec86322ecea3f2809951b3a54c7fb5dda007db4a14f2aae994d4dac29d2",
+   "bytes": 529744,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "de92322d64dac239021c799205b72ee66b9873355633ad3dab54f57a77e14fc9",
+  "shape": 1.4666,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "egg_hopper": {
+  "photo": "42c361986a4b6a6178b43f5dc74bac5663fffc1d93b6d282019dbd595b861bef",
+  "full": {
+   "sha256": "f7c059a26539bb866d41961bfb99f043fbc6c15d77495a4385a5f726e8eb24c5",
+   "bytes": 1011928,
+   "triangles": 63247,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "63bdebed5f47de1e131d0794c2c7e785373838df48f4441d4fcbab6f5bed067f",
+   "bytes": 425504,
+   "triangles": 27193,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "bf35a28e5448a57547152d250d605fff9572f49065876d08cccaea4219b9966f",
+  "shape": 1.5431,
+  "yaw": 0,
+  "air": null
+ },
+ "ema_datshi": {
+  "photo": "9b33ead5c03bbcca33707035e79a240454b38009172047c4906008e9c2f91137",
+  "full": {
+   "sha256": "d842ca11b17b40c1961264b5110f0a916cb30f4a02c4089ffe67eeaeab05dbe4",
+   "bytes": 1084376,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "644d2031c18938fecd1b539fa63a9d4db57699f6d76b06259921dc3806ad8c20",
+   "bytes": 459624,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "d46057d1c32c5f71e2c2cf5395dc63db3e1b66dc8094c2ee3a5e2f654106856a",
+  "shape": 1.4881,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "galbi": {
+  "photo": "03b9dea96ab540084b11c85827f4c3f1ded8410e150ec919506e720109b44882",
+  "full": {
+   "sha256": "af996a6affe702d8f23d0ad5654283b8e3b63b79c2c834d96ca9569bb9592b37",
+   "bytes": 1134564,
+   "triangles": 63248,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "3ed7baa0409917cd4a8487c9644b1f50b993c339b1eb9ed292eda70884683f69",
+   "bytes": 460772,
+   "triangles": 27194,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "457bc20ed12d8ff36afa40abd4df88ea1df94a93308ae7a1f68788372a4babb5",
+  "shape": 1.5442,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "galouti_kebab": {
+  "photo": "2d0069a1dd8c72ab9bb74bb04bfb6931fbdf1b596d6a98e9a7be41a423b91f52",
+  "full": {
+   "sha256": "26bc2573e71bc9a8757dcded2389c75f0d5cfef3d64498544918f6db3f861fbf",
+   "bytes": 1223152,
+   "triangles": 63247,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "9a140623518033afd432808ea358161b33f0bd0030ce89dca56fdb9625741603",
+   "bytes": 488308,
+   "triangles": 27192,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "5b3588a668b6a978cfac7c50250a9559ae149291e4d18cb57281c97ddc59b4dc",
+  "shape": 1.5411,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "gulab_jamun": {
+  "photo": "6619c0af2e4908e876a8725f5b0b0b85632bb08427612cc286f915b5c1874981",
+  "full": {
+   "sha256": "d74d50e429d0f41288ec84571b4217fd17837831fbe88cfc8a842b99c9d902c3",
+   "bytes": 1138360,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "9ca25fe5c7000c3662b9bb77913ab0e7c5216564abf1928356e10d4beba4b012",
+   "bytes": 461020,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "e733140ff928b8ae1d2151340e13207e1a5cac4eeaafe58eec169bbb5591c212",
+  "shape": 1.4637,
+  "yaw": 0,
+  "air": null
+ },
+ "haleem": {
+  "photo": "a3a153358be8d2c3898eb70b05f1a9da3e0f3e03f7ce0ece35a79edbe2f5550f",
+  "full": {
+   "sha256": "c5c2ca1b3651042b887bff655ecc8dfd92ad0d9fe9ec16366d440375afbbe661",
+   "bytes": 1167556,
+   "triangles": 63248,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "70f1948d4afab02346a4aa828390e462b5eff10cc29874d268bf32838fe0a72e",
+   "bytes": 482512,
+   "triangles": 27193,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "aa7ed9e7b54ada98d9865236b94f9732fbd97ede28c044f3a0d9239e2bf586d2",
+  "shape": 1.5393,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "jaffna_crab_curry": {
+  "photo": "8132991da826eccf6f07289c09f783c913ea4ad062bef1f423bff3afee654913",
+  "full": {
+   "sha256": "3cde1bcc31c44cd202a0427a8e9025cbca5ccc17a4723f248da6c278cf3b7381",
+   "bytes": 1179448,
+   "triangles": 65936,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "04f019aa319541434432029a238c86ebe94efe205ab83165599b45bb2f0034df",
+   "bytes": 485528,
+   "triangles": 28351,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "628226f3aab9961a53bd95196ff9f287bccb3edb92028821d630a9b1ea00d95c",
+  "shape": 1.284,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "japchae": {
+  "photo": "78c7c6492b86a15e8f72efa770646fcd84b13eba7c7c574a00a5f9e10688938d",
+  "full": {
+   "sha256": "dd00b31955220024e5c8d6f5a459f1b8df5bc98c6e22bab2ea207c68afb04ac9",
+   "bytes": 1139220,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "66ef6b899f46990c164caf38262786b81ba08d49665830c857e5e608f328f355",
+   "bytes": 468760,
+   "triangles": 27484,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "7313c2992c24f79ae1a34ee9b8ae4702a882af0dd1233f9ec9355744c9111a15",
+  "shape": 1.4741,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "jhol_momo": {
+  "photo": "907ccdb9de81f947c9e7361cc502fcc1697e0ebdd1f8a2ba6cb6ae6b872b0688",
+  "full": {
+   "sha256": "75d5571c1b2dbcb5b8a232a3cb684a5d9f06fd4c00acedcb81c8d2821b4a53bb",
+   "bytes": 1041776,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "3a3eaf0e22bb53f8c5969e7ab959e2524fdc3060fefc64db2043a93a1b9b4ee5",
+   "bytes": 438488,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "baa83894da71c71059b48a28c44bcc16a523ec369f2a36ad0aed5d2ea98292b9",
+  "shape": 1.4939,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "kimchi_jjigae": {
+  "photo": "634b69a8ed7aef9b7a3f620d1d69f3e8d63d26597e2f1cfc7ab209ce357bd34a",
+  "full": {
+   "sha256": "9b94578ccc9097a76f1ffcd788accfef56e25a62867fabc0bce008424ba84171",
+   "bytes": 1143904,
+   "triangles": 65936,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "b25f31d234faade454a1b200db147b6d5fe86d0bf6bb7c2e5797639bcfdf2004",
+   "bytes": 473552,
+   "triangles": 28350,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "26dad9f7d058ec3a0173ef6b3dbc54b077c17a87a2d57f73f351cd1d8657c78d",
+  "shape": 1.2481,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "kosha_mangsho": {
+  "photo": "dffbd96f80d28f239dc2242e39f3fcf6ffc143373ec77e67005f37af78b83ce0",
+  "full": {
+   "sha256": "58d0db760e5ddc6d40005614e4976b8a7a4d3e77d631607b6b4178605a5ac510",
+   "bytes": 1082972,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "108f34dad32f4d1928c97f5c067611099249b7f778ae6e6bab80a723ad7c5490",
+   "bytes": 454524,
+   "triangles": 27482,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "5c58eb75bae6baa5386f1d1ce1d9ebeadd112db6adf2ba3fb89ba36fd79580a8",
+  "shape": 1.4871,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "kunefe": {
+  "photo": "3f9e114daff22aed78413a76111259bdcd1c2b0917362974df20c07406419b92",
+  "full": {
+   "sha256": "b557d64298d9aa18afb9dccdc82e26806f39dd2760488d793f76176812d26a40",
+   "bytes": 1214404,
+   "triangles": 65935,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "175cc1e917953a786f7e959769e84e11e3af21df63a391a04c0874ea624c6286",
+   "bytes": 506952,
+   "triangles": 28351,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "86ab3fe6accc17a1f9897bb18b18ed936f62e6856ae66a3408eb13bc579b8272",
+  "shape": 1.4136,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "kung_pao_chicken": {
+  "photo": "03fb12ca4baca13c2dcef7847c863e1b68d22714fb681107156fad12480bdf18",
+  "full": {
+   "sha256": "4740489ef19dea9a518e475497a3b1c1499736f246d192d1bbb2ba38fdaaceb6",
+   "bytes": 1071896,
+   "triangles": 63248,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "65236279c89d382fea4863ef32df10a0eb0467b0cd5c9e0f4681f81d7e09f3f5",
+   "bytes": 449676,
+   "triangles": 27194,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "8c010d27fab73c548645c5d6c8c321492d868b554e8a7a6f8a7a48273643ba32",
+  "shape": 1.5367,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "laal_maas": {
+  "photo": "fb9f14abf16dd26e3f94d2b52bcc84dfb494e2bb7ffd5ffce431763e15fd2bb2",
+  "full": {
+   "sha256": "7a51c34295408a7205d96901729a49349e3e6eeb418b24bbc2cdbb3e501c8427",
+   "bytes": 1068284,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "6d7174459362a47d815cac38c17d0055dc830e99e77e01faf1c65d573883fe44",
+   "bytes": 448972,
+   "triangles": 27482,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "eec8731b9df2a48a46472f404f180f62344865255f107a0ec552c7501b075d47",
+  "shape": 1.5042,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "lamb_karahi": {
+  "photo": "c977cd2b7f0e156064b4d1a78df72275a95c4fdbb0c9c3b5d2a9ec19215c8ef7",
+  "full": {
+   "sha256": "05fa025af1b5cd14313d59f3296f121227e3787be755ca1a61854e512fe06c61",
+   "bytes": 1167632,
+   "triangles": 65935,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "5d88af7267585f60e25589e0a970a7cf33e480db66b8a8c5ced7dca9ea2910d5",
+   "bytes": 476748,
+   "triangles": 28350,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "0de3b56ea1a54c1e05a5b2abadf068fea4aff89b3a50ba0a43e44deb1a6954f6",
+  "shape": 1.351,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "lanzhou_beef_noodles": {
+  "photo": "edd9cab131f75121b80645679299f4fed7806b7312305d9405cda2f20cd52e31",
+  "full": {
+   "sha256": "72b23ec0266dc9ec94ff79245598650849a64b104f82afe4a39fa7bc2c93d548",
+   "bytes": 1258736,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "0bfbd73bf848e6f40ff355e964b362f9fa7fe218d239a6c7237d3a4f459acffc",
+   "bytes": 523136,
+   "triangles": 27484,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "f41e9ee52ed298a1015ca8c6f145d54540c68c7c1eb900d414afc67276e5242a",
+  "shape": 1.3419,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "lu_rou_fan": {
+  "photo": "a2f38699416f80639faf8356902491ca818cbc6123cdb935fe1612f8ea987b52",
+  "full": {
+   "sha256": "c0e7bd61f11499333cd6c2161db182a828611c236abb6ff0fec2c2a2cfc6fd85",
+   "bytes": 1155644,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "13a08b469a218f05a07ea14d0ea7ad57e3b4c0ce267a90268710a33654aac6d6",
+   "bytes": 487864,
+   "triangles": 27482,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "724f0c9a8d8c3588551f4d289d366ebd138dc3b6ba58d87b5569eb14a8525783",
+  "shape": 1.4782,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "mango_pomelo_sago": {
+  "photo": "80a2d2aa6fbaa4e796b19fdda5baef48705bdeaf6685e939cda77a545de40190",
+  "full": {
+   "sha256": "bd544243b5d87bf077a6027f5cc86a6fd5f8e3022ddec6d509e20c53551ea9c0",
+   "bytes": 780016,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "5b050cda2c93f96b64992781aea6e5e783bc4352c85adcc01839fbce65bff08f",
+   "bytes": 363764,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "712a2c4aaab51a19cdea96dd046084dbccb3fc5b148c2c323539227ab2f518cd",
+  "shape": 1.5003,
+  "yaw": 0,
+  "air": "cold"
+ },
+ "mango_sticky_rice": {
+  "photo": "99d865c3a51c63f5434dd64460c13957e1d83031a2e746ca8c7d35e4a2763149",
+  "full": {
+   "sha256": "947f935a02de36c2f6f99c29b164d3fd503b74ee55a66523258148af058bcad5",
+   "bytes": 927876,
+   "triangles": 63247,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "8777baa031b4d8481536fac8724c8dd285a5716d43b232adcaaa26b0c7cbd25a",
+   "bytes": 388196,
+   "triangles": 27194,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "a6b4e5d574e986a819031e3b080bbeea65eb7086cbc6959924cc3c4a999adc41",
+  "shape": 1.5436,
+  "yaw": 0,
+  "air": null
+ },
+ "mapo_tofu": {
+  "photo": "58da2c061baff2b0f1aca8baded6eac829f121cc457cacd5287cca1690cecf4a",
+  "full": {
+   "sha256": "4ff5af6e8db3e14e62420d265f7f9bb986ac1c613cdc3d50c413b43715d49532",
+   "bytes": 1138768,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "43cec701714918b5616a246dce7fd70d2c83ff1225a3c70283919b2cb19b2bf8",
+   "bytes": 475164,
+   "triangles": 27485,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "c32e4c7d04005ef41ca16b20971e85c7105b59ae057ce5ca72a8829947a39c6b",
+  "shape": 1.4742,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "mas_huni": {
+  "photo": "f4f3fe02921cb9c0975c691e28f4eacd6c4f395f781c1b506939e06976f2b8e9",
+  "full": {
+   "sha256": "28096d9b72a98f788e364b513a8d04c19ea9702bd0be0ffe0ad3a4ff4d7a5423",
+   "bytes": 1221544,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "e4d93a8746f3410cf020bf8cc416c98f1ca10390d7def5a3f28928c7bef5b97e",
+   "bytes": 513092,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "f2276b75e5b4c72d5e72e2354f4ea8682c3cbf33109dc14527ad98825ebf4e48",
+  "shape": 1.4883,
+  "yaw": 0,
+  "air": null
+ },
+ "matcha_anmitsu": {
+  "photo": "64b0827a4aa44067193f80793f2fbd840e7ea5f6d6378fead2accb66d258da81",
+  "full": {
+   "sha256": "eead2ad0b57067a1ab359320804075941920b30e75c1a5cb1a78b3bbfd36951e",
+   "bytes": 989344,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "c5f57c5e074994fb0bf75fde22a5ea70b63035742c09375f4dc943c35cc2514e",
+   "bytes": 404452,
+   "triangles": 27485,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "3f2178ef4be3402d725bff71cf3e412947d094bc32640bc875094121d794f460",
+  "shape": 1.5013,
+  "yaw": 0,
+  "air": "cold"
+ },
+ "misal_pav": {
+  "photo": "0646d3306b05dd4d99051cb4e43781760f6c54510b023610f3f5216bc79f30d6",
+  "full": {
+   "sha256": "e2de819d6bbea8fcefdfeb9035f3ea438d899e230387123c5b826c1a0cfa96a9",
+   "bytes": 1168680,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "b69cb6aed1a1e8508b8f3ac86a5c296216c399472747932abbb7e7ac4e9e3274",
+   "bytes": 503356,
+   "triangles": 27481,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "786564768266def72589d345d3baef7d4b2b0a76fc8f452af98fcdd56f5cd8a7",
+  "shape": 1.4878,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "nalli_nihari": {
+  "photo": "1d4d3aea8e97f9de60e7470eb44a7de1c6400466ace9397b40114f66774a48fa",
+  "full": {
+   "sha256": "5157d97f6ea0616cf80155a64ce7b9534cf3d601e1270089ac21321ba1992ca6",
+   "bytes": 1117940,
+   "triangles": 63247,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "600d241e918ccea1bc19ab4a0e96e5cd4235074994492c51558e42c2fcc99136",
+   "bytes": 455900,
+   "triangles": 27193,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "43536f3a27d1bda0e16692425451dff10002af952e40c927fe73f005a17dc97c",
+  "shape": 1.5407,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "pork_vindaloo": {
+  "photo": "10a3b25e50f69900942d460caa2331a94d79761b9f97221072e4b0de8025c9f8",
+  "full": {
+   "sha256": "a652549b253f93cee40eaad1ff780bc5c0b318db05b38c64364d700ac5249609",
+   "bytes": 1105108,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "611f5d1a5e8d1ffb730a5e904dd2b2d25549fc6b55cc1543866a030112b260d7",
+   "bytes": 459636,
+   "triangles": 27485,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "899c4a96742451ec90c08858dbc6f468992ae703eab88426c8b533f075b398a9",
+  "shape": 1.508,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "prawn_ghee_roast": {
+  "photo": "32c22f763d530097df5050cde5271771c66c0f51fc02eb92b8f557f0b3b543c4",
+  "full": {
+   "sha256": "569e815402708868353a99fda3bc559c891b1cb08233a0540f2100cd736b0b04",
+   "bytes": 1191696,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "fc9b75993b868628a7aca852107ed26ac52bd8cb8e9a13c03f16f8994bae119b",
+   "bytes": 495124,
+   "triangles": 27482,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "0ddad2e27c572cc141ecf6357a1d04f963a318b608ed12d940c4b21310644782",
+  "shape": 1.4922,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "rasmalai": {
+  "photo": "ed8a125fbf283c8d23abf69b2d5fcb0b71f4563a2f1bc7e73ff541348f08c3fb",
+  "full": {
+   "sha256": "89d5542fe87c41fa1d411c439081689ed0d7fbd0efddae9223a96cc32a3e4f16",
+   "bytes": 1147788,
+   "triangles": 63920,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "f45efd74fc00554a52a2701da96ac392c1832b49a5d9ebd39beed3b9bc1d36a6",
+   "bytes": 468152,
+   "triangles": 27483,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "831460910d562309084968d4fc8fc99aeb0dafa1d6187a53cfc4e7e3089e3849",
+  "shape": 1.465,
+  "yaw": 0,
+  "air": null
+ },
+ "rogan_josh": {
+  "photo": "fbe089890a08283de6080cc0a138dcac0fa03de6808f27897344e695c996525e",
+  "full": {
+   "sha256": "247024ebe454b26f073cc31e1d16e59799bf434102983d94fb54b9ecffe15136",
+   "bytes": 1193548,
+   "triangles": 63247,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "f5dd145e329f23eb9b5f0dfb423dfa82510c5cc496c2e0c0280b34358156d87a",
+   "bytes": 477160,
+   "triangles": 27193,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "8153544f291f1a16761cb994c7b060decdd2ca8e926d51b8260aac4e033c50be",
+  "shape": 1.5398,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "samgyetang": {
+  "photo": "d6b2ac31bba7e33ac1f1b7fcf78cbab72e28bad2767b313c1a079e1a0a772dc8",
+  "full": {
+   "sha256": "88ff0c31367fb3ace7a0808b6e7ce8c4726924198afae970d151fa03127e8a9c",
+   "bytes": 1069184,
+   "triangles": 65936,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "950d650806e244e1b9ad9143996a8061ada399fbf456ee99efbbe47b9da12374",
+   "bytes": 451632,
+   "triangles": 28349,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "da9993e8b57a96b479317242e16ab38677c5fcbc6dae5ea89b4f194d171526fd",
+  "shape": 1.2733,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "shorshe_ilish": {
+  "photo": "e5401a290b0ad18a892127af44005621a7f55ebc6dd80ae300e496c9eb750f86",
+  "full": {
+   "sha256": "a0da7ec26bfb5a81bb85ebb372fd9b6071a2a74f92c92d64d0009d765baad088",
+   "bytes": 1128296,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "a85606f6fe3f8ff2e34ecf45a20dc5ccc5865bb07384cedeb22d001fcf74a22f",
+   "bytes": 463732,
+   "triangles": 27482,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "d019f61b2e59a91934463233e8054ec55e5a6a93aeb2670b37ffd74b42f4d9d0",
+  "shape": 1.4895,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "sukiyaki": {
+  "photo": "5e45de57832e172bfd5eb1e260e74887acc151642d4f5881fedce2a37fb9d194",
+  "full": {
+   "sha256": "5360f7c5f85292fa60329fb03b189cda7a03c61bc1add152cd30ef01a1f1258e",
+   "bytes": 1155244,
+   "triangles": 65936,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "f9c62cca0296c23e90af5b4c5b5c76f638111a0c4f9fead7b5ea4c0f531e554f",
+   "bytes": 485416,
+   "triangles": 28351,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "b8584a347bcfd8578904041bf3e1d846ef95f7dad13916f6e3ca6f2edb646979",
+  "shape": 1.4119,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "taiwanese_beef_noodles": {
+  "photo": "2c925706549a08db5de6b2c0881eb3d2d80664fc7f57ef971724b2cad5628329",
+  "full": {
+   "sha256": "4be49f344714b915605c01dfdca09fd5e1b5531f5ab248fee545bf1e860e06ea",
+   "bytes": 1193352,
+   "triangles": 63919,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "36ffaa9af51a64ea31da5b5e4ffab2737ca5362bfa6a96b27344907b747326bc",
+   "bytes": 493012,
+   "triangles": 27481,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "418b1af5983fd815b8106c3628420260a243f3a9e143d8a80559211c84d4e3d8",
+  "shape": 1.3627,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "tonkatsu": {
+  "photo": "3544c150d6dbf03a67cad3fb98af03a60ff44784795a5ec3602052eda181f1ae",
+  "full": {
+   "sha256": "9456013cdb2214d1d16fbaf47c0cd2dd89bf17c8d6234752e4719205221572c5",
+   "bytes": 1266724,
+   "triangles": 63248,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "65c935a3f828ec17f6a713790c02289c4e70420af67f7f8dd45bd4b3061a2465",
+   "bytes": 515840,
+   "triangles": 27194,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "285394f097a32c77e33e6838d8766e94534394ffad5fee58402c5778454cac83",
+  "shape": 1.5425,
+  "yaw": 0,
+  "air": "hot"
+ },
  "tonkotsu_ramen": {
   "photo": "6f055967bb558e816616ac2ad417d5206be030c04645429b2248428781d8a37f",
   "full": {
-   "sha256": "7ba051835327e133e139ffe511cbcc4fa3366bbd6bc3e14a0b59007316272ae9",
+   "sha256": "3c82b495f4937e6502523b41502230698afd78b7dfcfd0cce26e8445da6ed6c5",
    "bytes": 1552356,
    "triangles": 92214,
    "nodes": [
@@ -13,7 +988,7 @@
    ]
   },
   "lite": {
-   "sha256": "6b18aa308a5fe564fee76242ee19c32f1a54020261d812682fab3435e468b616",
+   "sha256": "bbcdc2f150555dddb517652140209ad967e998c87af10f8d3ecb8e3e8b8979e8",
    "bytes": 639376,
    "triangles": 39647,
    "nodes": [
@@ -23,9 +998,59 @@
     "food_egg"
    ]
   },
-  "still": "3f44f6841df7d07d4344e99d3950edf1d79bf03a9621a36493c60874dccd4fe9",
+  "still": "41515c06ca5111ed51047cc5534a40ce300a6b70016c2425f30d0f2d534d0d58",
   "shape": 1.3357,
+  "yaw": -25,
+  "air": "hot"
+ },
+ "tteokbokki": {
+  "photo": "feb9ac1da9a8c6101e07105f1e72eb21b51ac9985821ee1a5259ebdfd20c4351",
+  "full": {
+   "sha256": "9705431f2a806540f19f8a93da0a10a8d1dab373396f17283ab73442db87e140",
+   "bytes": 1124944,
+   "triangles": 65935,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "362c9d12d9b240eadc8581e8d1ffdf2db1dd29645c113802247109eaaa3dbe6b",
+   "bytes": 477616,
+   "triangles": 28349,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "9b2a37819f78326665d6c0427c41d931de6b2cea8dd3138b5f8d8c702746bcc5",
+  "shape": 1.3882,
   "yaw": 0,
-  "air": null
+  "air": "hot"
+ },
+ "xiaolongbao": {
+  "photo": "f3cd375917ce36697aba243a90621dc6a34deccd48e2ec248f96cbebe90b49f6",
+  "full": {
+   "sha256": "1574a1595dd46da34077070043f8f464dbd5f922875e10b5fec2fd8639858216",
+   "bytes": 1085428,
+   "triangles": 65935,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "lite": {
+   "sha256": "0fae13b0f6badfef612a0ad1200ed8cb19023a8c00d4cd4514f14ed5c74f11c0",
+   "bytes": 444876,
+   "triangles": 28349,
+   "nodes": [
+    "vessel",
+    "food_bed"
+   ]
+  },
+  "still": "0286a59d5f1d38360d9e255cde30354f4f7458891af2d476da3ea14a9943ec3a",
+  "shape": 1.171,
+  "yaw": 0,
+  "air": "hot"
  }
 }

@@ -90,7 +90,11 @@ test('forgetting the profile also empties the copy, and it does not come back', 
   const items = { [first.id]: { version: first.version, at: Date.now() - 1000, on: true } }
   const { copies } = await phone(page, { saved: JSON.stringify({ since: 0, items }) })
   await page.goto(`/#/recipe/${first.id}`)
-  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true')
+  // Without a graphics chip the 3D dish holds the page up while it starts, and the heart is drawn
+  // after it. The server has the save long before that.
+  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true', {
+    timeout: 30_000,
+  })
   await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: 'Erase my data' }).click()
   await page.getByRole('button', { name: 'Yes, erase it' }).click()

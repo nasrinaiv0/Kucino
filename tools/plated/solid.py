@@ -49,7 +49,10 @@ def normals(points, faces):
 
 def surface(points, faces, spots, tone=None):
     white = np.full((len(points), 3), 255.) if tone is None else tone
-    return Surface(points, normals(points, faces), white, spots / SIZE, faces)
+    facing = normals(points, faces)
+    # Thinning can leave a corner that no face with an area touches. It faces up, like the food.
+    facing[np.linalg.norm(facing, axis=1) < .5] = (0, 0, 1)
+    return Surface(points, facing, white, spots / SIZE, faces)
 
 
 def lighter(points, faces, most):

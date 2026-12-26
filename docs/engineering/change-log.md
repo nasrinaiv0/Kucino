@@ -477,3 +477,18 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - With reduced motion the pictures only fade.
 - The words on the pictures say they were made by AI, on the door and in every line.
 - **Tests:** `tests/unit/intro.test.ts`, `tests/unit/intro-sound.test.ts`, `tests/unit/intro-room.test.ts`, `tests/e2e/intro.spec.ts`. The music was measured (pitch, loudness, its seam) but nobody has listened to it yet.
+
+## 26 December, dishes in 3D from the owner's photos (Claude)
+
+- **42 dishes still to come stand on their page in 3D.** Each is raised from the owner's own overhead photograph: the bowl or plate, what lies in it, and the larger pieces as shapes of their own. A sideways drag turns the dish, two fingers bring it closer, the arrow keys do both, and the page still scrolls under the finger. Hot food steams and cold food mists. The five photos stay below.
+- **Layer by layer.** `tools/plated/see.py` measures depth and outlines on the photograph. `make.py` builds the vessel on a lathe, the bed of food, the liquid and each piece with Blender's geometry tools, takes the baked-in light out of the picture and adds fine grain and shine. The C++ forge (`tools/forge`) then rounds edges and works out how light gathers in the hollows. Three.js lights and draws it. How to add one is in [tools/plated/README.md](../../tools/plated/README.md).
+- **The first picture is a finished one.** Every dish has a sharp still, made by the same renderer, that is there while the model loads and stays if it cannot. The model takes its place without a jump.
+- A lighter model goes to phones with little memory. Both are only fetched on that dish's page.
+- **What is guessed.** One photograph from above cannot show the outside of a bowl, its underside or the far side of a piece. Those are worked out from the kind of vessel and the edge colours.
+- **If a photo is changed later,** the dish falls back to pictures until its model is made again. The build compares the two.
+- Fourteen dishes are not round or have several plates (sushi, dim sum, dosa and others) and keep their photos for now.
+- The dishes in 3D come first among those still to come in Explore.
+- `tools/forge.ts` and `tools/previews.ts` now share their finishing and picture-taking with this (`tools/forge/finish.ts`, `tools/stills.ts`). `node tools/forge.ts cooked/adobo --verify` still matches byte for byte.
+- **The server tells a file's length** for models, which the app checks before it unpacks one (`apps/api/server.ts`, `viewer/load.ts`).
+- **Tests:** `tests/unit/plates.test.ts`, `tests/e2e/plated.spec.ts`.
+

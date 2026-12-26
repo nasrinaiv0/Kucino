@@ -24,6 +24,10 @@ The halal mark (the word in Arabic letters over "HALAL") was traced from a pictu
 
 In browsers and the Android app, the glass under sheets, fields and floating buttons is drawn by [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) 0.1.0, MIT licence, the kit the owner chose in [ui-kit.md](../design/ui-kit.md). It ships inside the app. The licence text is in `node_modules/@moerat/liquid-glass/LICENSE`. The iPhone app uses Apple's own glass instead and does not load the kit's drawing. `tools/build.ts` changes one thing in the kit as it is bundled: the strength of the dark and bright lines it draws around a surface is set to zero.
 
+## Dishes in 3D from the owner's photos
+
+The 3D dishes in `content/plated` are raised from the owner's own overhead photographs. Three tools were used while making them, and none of them ships with the app: [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small) to measure depth (Apache 2.0, from the `img-auto-parallax` package), [MobileSAM](https://github.com/ChaoningZhang/MobileSAM) to outline pieces (Apache 2.0, from the `@geti-ui/smart-tools` package) and [OpenCV](https://opencv.org) (Apache 2.0). The shapes were built with [Blender](https://www.blender.org)'s Python module.
+
 ## The voice and the sounds of the introduction
 
 The mother's voice is made by a computer, not recorded from a person and not copied from one. It was spoken once by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, Apache Licence 2.0, with its own published voices blended (`af_heart`, `bf_emma`, `if_sara`, `ef_dora`), and ships as three MP3 files. The model is not in the app.

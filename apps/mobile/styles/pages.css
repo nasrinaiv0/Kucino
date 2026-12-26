@@ -615,6 +615,11 @@
   .dish .plate .turntable {
     touch-action: pan-y;
   }
+  /* The dish stands in the middle here, so its steam is thin over the food and shows above it. */
+  .dish .plate .steam {
+    -webkit-mask-image: linear-gradient(to top, #0003 30%, #0008 56%, #000d 76%);
+    mask-image: linear-gradient(to top, #0003 30%, #0008 56%, #000d 76%);
+  }
   .dish .plate + .chef-text {
     margin-top: -40px;
   }
@@ -622,9 +627,13 @@
      of words that scrolls past a dish that stays. */
   @media (orientation: landscape) and (min-width: 640px) {
     .dish .plate {
+      --away: to right;
       position: sticky;
       top: 0;
       height: calc(100dvh - var(--top));
+    }
+    [dir="rtl"] .dish .plate {
+      --away: to left;
     }
     .dish .plate + .chef-text {
       margin-top: 0;

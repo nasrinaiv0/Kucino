@@ -340,3 +340,15 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 - [ ] No dish in the welcome has pork as a main ingredient in `content/menu/dishes.json`; a unit test holds it to that. The welcome makes no halal claim.
 - [ ] What one person downloads for the welcome's sound is now up to 800 KB instead of 450 KB. It is fetched while the door is shown, after the app's own files.
 - [ ] `apps/mobile/intro/sounds.ts`: after the last line the chord goes on for 2.6 seconds over the app. On an iPhone, check that the sound stops with a phone call and with the silent switch.
+
+## 32. Dishes in 3D from photographs (rights, download size and serving, Codex's domain)
+
+- [ ] **Rights.** The surfaces of these models are the owner's photographs, which look made by AI. The question in section 23 about how they were made now covers the models too.
+- [ ] **What is shown but was never seen.** The outside of bowls and the far side of food are inferred. Is a line about it needed beside "AI image made for Kucino", which stays on the page?
+- [ ] **App size.** `content/plated` adds about 75 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
+- [ ] `apps/api/server.ts`: `.glb` is served as a plain static file with its length, under the same hashed names and cache rule as the pictures.
+- [ ] `apps/mobile/viewer/load.ts` accepts a reply without `Content-Length`, because a proxy may drop it. The SHA-256 from the build is still checked before a model is used.
+- [ ] `content/plated/plates.json` pins each file and the photograph it came from. It is not part of `content/bindings.json`, which holds only dishes with a recipe.
+- [ ] The tools that measure a photo, Depth Anything V2 Small and MobileSAM (both Apache 2.0) and OpenCV (Apache 2.0), run only when a dish is made. Nothing of them is in the app.
+- [ ] Speed and heat on real phones were not measured. Here everything was drawn without a graphics chip.
+
