@@ -1,4 +1,5 @@
-import { button, el, pressed, t, tn } from '../ui.ts'
+import { count } from '../plan/words.ts'
+import { button, el, fill, pressed, t } from '../ui.ts'
 import { SPAN } from './days.ts'
 import { dayNumber, dayShort } from './names.ts'
 
@@ -31,11 +32,9 @@ export function strip(choose: (index: number) => void) {
       const focused = days.findIndex((day) => day === document.activeElement)
       days = week.map(({ date, meals }, index) => {
         const dots = Array.from({ length: Math.min(MOST, meals) }, () => el('i', ''))
-        const said = tn(
-          meals,
-          ['{n} meal', '{n} kainan', '{n} pasto'],
-          ['{n} meals', '{n} kainan', '{n} pasti'],
-        )
+        const said = fill(t('Meals planned: {n}', 'Nakaplanong kainan: {n}', 'Pasti in programma: {n}'), {
+          n: count(meals),
+        })
         return button(
           'strip-day',
           null,

@@ -2,10 +2,11 @@ import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Caution } from '../facts/caution.ts'
 import { ArrowLeftRight, CookingPot, Trash } from '../icons.ts'
+import { mealIn } from '../plan/words.ts'
 import { afterClose } from '../shell/after.ts'
 import { action, el, icon, local, sheet, t } from '../ui.ts'
 import { dishPicture, warning } from './meals.ts'
-import { LIGHT, mealName } from './names.ts'
+import { LIGHT } from './names.ts'
 
 type Options = {
   card: RecipeCard
@@ -24,7 +25,7 @@ export function plannedMeal({ card, meal, day, caution, see, change, remove }: O
   if (tone) frame.style.setProperty('--fill', tone)
   panel.body.append(
     frame,
-    el('p', 'slot-when', icon(LIGHT[meal], 20), el('span', '', `${day}, ${mealName(meal)}`)),
+    el('p', 'slot-when', icon(LIGHT[meal], 20), el('span', '', `${day}, ${mealIn(meal)}`)),
   )
   if (caution) panel.body.append(warning(caution))
   panel.body.append(

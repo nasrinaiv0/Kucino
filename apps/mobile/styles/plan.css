@@ -418,10 +418,16 @@
   }
   .plan-next {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 12px;
     margin-top: -6px;
+  }
+  .plan-turn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
   }
   .plan-count {
     font-size: 0.86rem;

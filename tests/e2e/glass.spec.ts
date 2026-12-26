@@ -324,7 +324,7 @@ test('a finger lifts the lens off the open tab, slides it, and opens the tab it 
   await page.mouse.move(...(await middle(page.locator('.tab-link').nth(0))))
   await page.mouse.down()
   await expect(tabs).toHaveClass(/lifted/)
-  await page.mouse.move(...(await middle(page.locator('.tab-link').nth(3))), { steps: 6 })
+  await page.mouse.move(...(await middle(page.locator('.tab-link').last())), { steps: 6 })
   expect(page.url()).not.toContain('chefs')
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/chefs$/)

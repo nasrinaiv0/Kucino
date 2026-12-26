@@ -63,7 +63,7 @@ test('folded tabs are still there for a screen reader, and open for a keyboard',
   await drag(page, 400)
   await shown(page, '.tabs').toBe(0)
   const links = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
-  await expect(links).toHaveCount(4)
+  await expect(links).toHaveCount(5)
   await links.first().focus()
   await shown(page, '.tabs').toBe(1)
 })

@@ -16,6 +16,13 @@ type Options = {
   /** The open meals are being chosen. */
   waiting: boolean
 }
+/** Seven rows are seen at once, so their pictures are not left for later. */
+function near(card: RecipeCard) {
+  const { frame } = dishPicture(card)
+  const image = frame.querySelector('img')
+  if (image) image.loading = 'eager'
+  return frame
+}
 /** The whole week as pictures: a row for each day, a column for each meal. */
 export function weekTable({ dates, meals, at, press, waiting }: Options) {
   const corner = el('th', '', el('span', 'sr', t('Day', 'Araw', 'Giorno')))
@@ -36,7 +43,7 @@ export function weekTable({ dates, meals, at, press, waiting }: Options) {
         card ? 'week-dish' : waiting ? 'week-dish ghost' : 'week-dish',
         `${said}. ${caution ? `${cautionLine(caution)}. ` : ''}${where}`,
         () => press(day, meal),
-        card ? dishPicture(card).frame : waiting ? null : icon(Plus, 20),
+        card ? near(card) : waiting ? null : icon(Plus, 20),
         caution && icon(Warning, 18),
       )
       node.dataset.cell = `${day} ${meal}`

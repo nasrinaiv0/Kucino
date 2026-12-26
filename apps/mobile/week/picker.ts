@@ -4,7 +4,8 @@ import { shelves } from '../explore/facets.ts'
 import { cautionOf } from '../facts/caution.ts'
 import { Check } from '../icons.ts'
 import type { Food } from '../plan/food.ts'
-import { button, el, icon, local, pressed, sheet, t, tn } from '../ui.ts'
+import { count } from '../plan/words.ts'
+import { button, el, fill, icon, local, pressed, sheet, t } from '../ui.ts'
 import { dishPicture } from './meals.ts'
 
 type Options = {
@@ -55,19 +56,7 @@ export function chooseDish({ cards, meal, title, food, now, choose }: Options) {
       el(
         'p',
         'quiet',
-        tn(
-          out,
-          [
-            '{n} dish is not shown. You do not eat it.',
-            '{n} putahe ang hindi ipinakita. Hindi mo ito kinakain.',
-            '{n} piatto non è mostrato. Non lo mangi.',
-          ],
-          [
-            '{n} dishes are not shown. You do not eat them.',
-            '{n} putahe ang hindi ipinakita. Hindi mo kinakain ang mga ito.',
-            '{n} piatti non sono mostrati. Non li mangi.',
-          ],
-        ),
+        fill(t('Left out for you: {n}', 'Inalis para sa iyo: {n}', 'Esclusi per te: {n}'), { n: count(out) }),
       ),
   ]
   for (const part of parts) if (part) panel.body.append(part)

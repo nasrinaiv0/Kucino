@@ -10,7 +10,7 @@ import { cautionOf } from '../facts/caution.ts'
 import { CalendarHeart, ChevronDown, Refresh } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
-import { announce, button, el, fill, icon, t, tn } from '../ui.ts'
+import { announce, button, el, fill, icon, t } from '../ui.ts'
 import { weekRequest } from '../week/ask.ts'
 import {
   caughtUp,
@@ -32,7 +32,7 @@ import { type Spend, weekForm } from './people.ts'
 import type { Choice } from './thread.ts'
 import { weekTable } from './week-table.ts'
 import { adopt, asRequest, BUDGET, type Wish } from './wish.ts'
-import { mealIn, people, peso, priced } from './words.ts'
+import { count, mealIn, people, peso, priced } from './words.ts'
 
 type Host = {
   kitchen: Kitchen
@@ -240,13 +240,7 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
           ]
         : []),
       ...(open
-        ? [
-            tn(
-              open,
-              ['{n} meal is still open.', '{n} kainan ang bakante pa.', '{n} pasto è ancora libero.'],
-              ['{n} meals are still open.', '{n} kainan ang bakante pa.', '{n} pasti sono ancora liberi.'],
-            ),
-          ]
+        ? [fill(t('Still open: {n}', 'Bakante pa: {n}', 'Ancora liberi: {n}'), { n: count(open) })]
         : []),
     ]
   }
