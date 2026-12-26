@@ -210,19 +210,39 @@
     {"shot":5,"from":"3ebfc74afe9f7377c0d8f766812439ba9d587c1dfd445ead78528b07caa92387","sha256":"c9aeaac77c71757adf6a53d1a4d4ff2a37215a703ecc4376a24fd9085675856a","width":1600,"height":900,"focus":[0.42,0.68,1.5]}
   ],
   "khorkhog": [
-    {"shot":1,"from":"0c96feaf2901d2124d3855abed6922eeb74a1eaac7c311379e06d1218b0e6368","sha256":"aeef56d5513c1a2fd6ded3dd7c8481657136af8d9e68633f3d7bff3cc14b039b","width":1600,"height":1200,"focus":[0.33,0.58,1.15]}
+    {"shot":1,"from":"0c96feaf2901d2124d3855abed6922eeb74a1eaac7c311379e06d1218b0e6368","sha256":"aeef56d5513c1a2fd6ded3dd7c8481657136af8d9e68633f3d7bff3cc14b039b","width":1600,"height":1200,"focus":[0.33,0.58,1.15]},
+    {"shot":2,"from":"cbc30ca8db3811a71e9de471de92c748336e1b8fcc1892840de32452a9365e68","sha256":"da0ab7a28558b1343d3728ea0907e7f26dd3f1adfb662147269c1cde267cf91b","width":1360,"height":1360,"focus":[0.5,0.46,1.45]},
+    {"shot":3,"from":"b89a424a89411460c68b9e02a4681c7869c43cab6c00bfa0f94c39e4523703d9","sha256":"583a1282c6d9532c0d5ab87fab3c9169d6a9975d5ad19579dda66a790c35958c","width":1360,"height":1020,"focus":[0.6,0.42,1]},
+    {"shot":4,"from":"07383704f62413a6c3a7e42a98072867c2074f0d8dc1862c6bbc81595aea3e83","sha256":"587436694115bdc356a97012efd66bbefb434a760e28dd5aee40608417a027e6","width":1360,"height":765,"focus":[0.42,0.62,1.4]},
+    {"shot":5,"from":"b4b4b4f3621821367a22e123aefce3a329910efb85fd2097526b23c7c167a17f","sha256":"0af2bf5e921c5b5c290199a1815a21f3a6d59b2fcab71f4625d0b856e18ffa3f","width":1360,"height":765,"focus":[0.42,0.6,1.5]}
   ],
   "pho_bo": [
-    {"shot":1,"from":"0f9b356c9e451c283c9bc90889d01a0044c4068f50fa781fcfddcfba68b5d09d","sha256":"ce97cbe57816557ea4801e9bd6fe05777fb2e13cfc3e3117a3ff5d3595fb429a","width":1600,"height":1200,"focus":[0.33,0.6,1.1]}
+    {"shot":1,"from":"0f9b356c9e451c283c9bc90889d01a0044c4068f50fa781fcfddcfba68b5d09d","sha256":"ce97cbe57816557ea4801e9bd6fe05777fb2e13cfc3e3117a3ff5d3595fb429a","width":1600,"height":1200,"focus":[0.33,0.6,1.1]},
+    {"shot":2,"from":"a8c2778c498e05ba05eb24fc3e463b51cd431f591c8113ac94207200b4c5e7f6","sha256":"ccf96b04f9d59b111b2e7d5134f53c35512f07a296de8f8f206de449c3d7fa57","width":1360,"height":1360,"focus":[0.5,0.5,1.6]},
+    {"shot":3,"from":"fa3d8dd5d0f3e0729ec0d300bfbff40474e995ca4f4c638ad12d68844ca6dba6","sha256":"b1036eb2af8ca05b553f8738ad2ba47e5daa00d0d84c9ddb9ad35db74893f414","width":1360,"height":1020,"focus":[0.42,0.47,1]},
+    {"shot":4,"from":"6c3bdc7502b950391a3afb298c1dbc9b54ebea30462015cdc9e89bed24364494","sha256":"9d35e8cecab949327bd52e2eb65beb2bc048cb0f5b56a78fb1d1968cff4182e4","width":1360,"height":765,"focus":[0.55,0.8,1.5]},
+    {"shot":5,"from":"0840a365d33af26a4cdff45efa66452271da887fab405994b5797068cbf40589","sha256":"70c664d148f2d52a6075de0816d42f2863730d0bb2795c727029aeb0b01558e2","width":1360,"height":765,"focus":[0.55,0.6,1.6]}
   ],
   "pad_thai": [
-    {"shot":1,"from":"13034db494740a74b7235ca555fc3d9c0b024b817e740092923370f8481e194f","sha256":"843f0ad407252733cbcd87f514977dca6471c3339d0d6252fbc9f8c92ebb679c","width":1600,"height":1200,"focus":[0.35,0.5,1.05]}
+    {"shot":1,"from":"13034db494740a74b7235ca555fc3d9c0b024b817e740092923370f8481e194f","sha256":"843f0ad407252733cbcd87f514977dca6471c3339d0d6252fbc9f8c92ebb679c","width":1600,"height":1200,"focus":[0.35,0.5,1.05]},
+    {"shot":2,"from":"a71822f8defccc193cc283e32f2e6895e364adf514b7cbecac7a3c4a27db1b48","sha256":"733714d3478164fedda2d714e38e7416916ecad8cee7ce4d0faa713eda076966","width":1360,"height":1360,"focus":[0.5,0.51,1.3]},
+    {"shot":3,"from":"b47fadf8b5535e29c99b51a5ab04be4a34d021588e46f60bf65109ea87eec04b","sha256":"025b755f5562e434ebe3c00854abc10540eb496f84175e751271c8815560da6c","width":1360,"height":1020,"focus":[0.4,0.42,1.05]},
+    {"shot":4,"from":"fb669de992925771b8ae98ab65722fb7a94878756c6fb882ed00aea3ad87536e","sha256":"66a65aa35a821917909c42a9f59199977d45794aa7a7e2d86bb2e87ca986597b","width":1360,"height":765,"focus":[0.48,0.62,1.4]},
+    {"shot":5,"from":"96eb583c461c28d3e82527acc7f1604bccb472411748d0a35098eed532967f17","sha256":"81221f93f6553aa61a2e356580ce820121d3932d7a8de6911c4a90550dbb8795","width":1360,"height":765,"focus":[0.5,0.74,1.5]}
   ],
   "beef_rendang": [
-    {"shot":1,"from":"1e603234086ee494b9b9c83834c06efe74711cc17b8d8de2b38ebe86ba4bb345","sha256":"9a7ac832030fef35d9cd883cdb4f576517bba85c32c6f4bfcf9287dfd317a8ea","width":1600,"height":1200,"focus":[0.32,0.6,1.15]}
+    {"shot":1,"from":"1e603234086ee494b9b9c83834c06efe74711cc17b8d8de2b38ebe86ba4bb345","sha256":"9a7ac832030fef35d9cd883cdb4f576517bba85c32c6f4bfcf9287dfd317a8ea","width":1600,"height":1200,"focus":[0.32,0.6,1.15]},
+    {"shot":2,"from":"587a110f43a901fce00a3b2e719aeb34ea28a038fd152f1e585066c93d886fd5","sha256":"2e46503f344a642659e64ad8705ec79caaa524f6a0b6feffbdf4eed8d90f89c5","width":1360,"height":1360,"focus":[0.5,0.51,1.55]},
+    {"shot":3,"from":"cad3353f281101083dd120ff7b6174be4941921b94ea0d3918cdad79a3293305","sha256":"2bec41283c983e36bf66c4507113e02fa94197fbab95ec06dd40afa471c73086","width":1360,"height":1020,"focus":[0.5,0.48,1]},
+    {"shot":4,"from":"a630508a14eb96be47d76d42c4d13c6fb77a78ff4272f56dd21f7b1d2b48d371","sha256":"08958c2c564e71fff11b5805afbb81d5b444c09f10318d3aea2fb88bdf5911b9","width":1360,"height":765,"focus":[0.48,0.66,1.4]},
+    {"shot":5,"from":"71ab1f63393e5dd02d5b4ec6fe559c9f34ad3b3bcbe08a3f4403c6b2946c12d8","sha256":"1d6b5907a2a9b02cd8e4ea3f1c2c0284d36753ce78088ce07c10973933fedb33","width":1360,"height":765,"focus":[0.5,0.68,1.5]}
   ],
   "hainanese_chicken_rice": [
-    {"shot":1,"from":"0d27c9fbc7a0a22e6e4c646be63a93d706326efdb6f35af119effbcd94fc8167","sha256":"f725bb33d2bda6f499a70f9563da322e250fd0251bdd8773555b8062e1b5ea4e","width":1600,"height":1200,"focus":[0.32,0.5,1.1]}
+    {"shot":1,"from":"0d27c9fbc7a0a22e6e4c646be63a93d706326efdb6f35af119effbcd94fc8167","sha256":"f725bb33d2bda6f499a70f9563da322e250fd0251bdd8773555b8062e1b5ea4e","width":1600,"height":1200,"focus":[0.32,0.5,1.1]},
+    {"shot":2,"from":"b9d5b1143b87d397e732664e7252c833b4cd9560c9ab1aabcfded1a1b90f8742","sha256":"d4ea8e932b071de73f6205521952ce780e3f976e7a81b90f9b7b74cee3667751","width":1360,"height":1360,"focus":[0.5,0.5,1.5]},
+    {"shot":3,"from":"16d708b5e6b9f04ce7b9d1ea7fc6272c021df44c03ba5f7c91807d80224e5c5b","sha256":"913d906b8ebbc76f0a187b7b843b2b2b7c55304f41ad821fc04582953dbd22b8","width":1360,"height":1020,"focus":[0.45,0.45,1]},
+    {"shot":4,"from":"4dd4e89c66075e987cf3dd3644d14a3e1487027eaf81b2f30d2afa7de1b04c76","sha256":"559afaadc739e94280d4e5eae260831ed1d95ffd059d6b1ccad69b8c1f606938","width":1360,"height":765,"focus":[0.4,0.78,1.6]},
+    {"shot":5,"from":"715027405a19be7da9b743320e3555e9ff234e292649e1578aa2e8cd6bb8c843","sha256":"23a55bae1660392e1f7871ce0b524e385a703c5607bfd6229157ded31a02f38f","width":1360,"height":765,"focus":[0.53,0.66,1.5]}
   ],
   "assam_laksa": [
     {"shot":1,"from":"a4497641b7626b4aa2812b2100181fcd242c6d8e726ff57bd59863ce38c8b0f6","sha256":"626119e9a2508d5828d8d9be6bacb9bfa8fc67114f3b7ca8353b79b61ada55c4","width":1600,"height":1200,"focus":[0.4,0.5,1.05]}

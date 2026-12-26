@@ -29,8 +29,8 @@ export const dishes = z.record(
   id,
   z
     .strictObject({
-      /** The dish's number in the owner's library. */
-      library: z.string().regex(/^\d{3}[AB]?$/),
+      /** The dish's number in the owner's library; those of the European set begin with an e. */
+      library: z.string().regex(/^(?:\d{3}[AB]?|e\d{3})$/),
       name: z.string().min(1).max(60),
       country: z
         .array(z.string().regex(/^[A-Z]{2}$/))

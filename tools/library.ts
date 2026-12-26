@@ -14,11 +14,12 @@ import { type Dishes, fileOf, type Pictures, records, type Shot } from './menu.t
 
 /** The longest side that is kept: a phone with a sharp screen shows about this many pixels. */
 const LARGE = 1600
-const LEAST = 900
+/** Of the shorter side. A phone 390 points wide with a sharp screen shows about this many. */
+const LEAST = 750
 const MAX_BYTES = 40 * 1024 * 1024
 const MAX_PIXELS = 60_000_000
-const FOLDER = /^(\d{3}[AB]?)_[a-z0-9_]+$/
-const PICTURE = /^0([1-5])_[a-z_]+\.(?:jpg|jpeg|png|webp)$/
+const FOLDER = /^(\d{3}[AB]?|e\d{3})_[a-z0-9_]+$/
+const PICTURE = /^0([1-5])_[a-z_]+\.(?:jpg|jpeg|png|webp|avif)$/
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 const isShot = (value: number): value is Shot => value >= 1 && value <= 5
 
