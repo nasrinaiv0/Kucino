@@ -1,0 +1,309 @@
+{
+  "id": "aglio",
+  "version": "wikibooks.384730.1",
+  "title": {
+    "en": "Spaghetti aglio, olio e peperoncino",
+    "fil": "Spaghetti aglio, olio e peperoncino"
+  },
+  "description": {
+    "en": "The spaghetti glistens with extra virgin olive oil infused with garlic and peperoncino.",
+    "fil": "Kumakapit sa bawat hibla ng spaghetti ang lasa ng bawang, anghang ng peperoncino at bango ng langis ng oliba."
+  },
+  "cuisine": "Italian",
+  "country": "IT",
+  "difficulty": null,
+  "servings": 2,
+  "prepMinutes": 2,
+  "cookMinutes": 10,
+  "source": {
+    "url": "https://it.wikibooks.org/w/index.php?title=Libro_di_cucina/Ricette/Spaghetti_aglio,_olio_e_peperoncino&oldid=384730",
+    "title": "Libro di cucina/Ricette/Spaghetti aglio, olio e peperoncino",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Translated from Italian. We chose sliced garlic and a whole chile, omitted the optional parsley and added a washing reminder. The times are estimates.",
+      "fil": "Isinalin mula sa Italyano. Pinili ang hiniwang bawang at buong sili. Hindi isinama ang opsiyonal na perehil. Nagdagdag ng paalala sa paghuhugas. Tantiya ang mga oras."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Durum wheat in spaghetti",
+      "fil": "Trigong durum sa spaghetti"
+    },
+    {
+      "en": "Check the pasta label for other allergens",
+      "fil": "Suriin ang etiketa ng pasta para sa iba pang sanhi ng alerhiya"
+    }
+  ],
+  "safety": {
+    "en": "Rinse the fresh chile under running water. Turn off the heat before adding drained pasta to the pan. Hot oil can splatter.",
+    "fil": "Banlawan ang sariwang sili sa dumadaloy na tubig. Patayin ang apoy bago ilagay sa kawali ang pasta matapos salain. Maaaring tumalsik ang mainit na langis."
+  },
+  "safetyURL": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+  "equipment": [
+    {
+      "en": "Large pot",
+      "fil": "Malaking kaldero"
+    },
+    {
+      "en": "Frying pan",
+      "fil": "Kawali"
+    },
+    {
+      "en": "Knife and cutting board",
+      "fil": "Kutsilyo at sangkalan"
+    },
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Measuring jug",
+      "fil": "Panukat ng tubig"
+    },
+    {
+      "en": "Colander",
+      "fil": "Salaan"
+    },
+    {
+      "en": "Tongs",
+      "fil": "Sipit"
+    },
+    {
+      "en": "Warm plates",
+      "fil": "Mga pinainit na plato"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "spaghetti",
+      "ingredientId": "spaghetti",
+      "name": {
+        "en": "Spaghetti",
+        "fil": "Spaghetti"
+      },
+      "amount": {
+        "min": "160",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "Dry pasta made from durum wheat",
+        "fil": "Tuyong pasta mula sa trigong durum"
+      }
+    },
+    {
+      "id": "water",
+      "ingredientId": "water",
+      "name": {
+        "en": "Water",
+        "fil": "Tubig"
+      },
+      "amount": {
+        "min": "2000",
+        "unit": "ml"
+      },
+      "prep": {
+        "en": "For boiling the spaghetti",
+        "fil": "Pampakulo ng spaghetti"
+      }
+    },
+    {
+      "id": "garlic",
+      "ingredientId": "garlic",
+      "name": {
+        "en": "Garlic",
+        "fil": "Bawang"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "clove"
+      },
+      "prep": {
+        "en": "Peel and slice into rounds",
+        "fil": "Balatan at hiwain nang pabilog"
+      }
+    },
+    {
+      "id": "peperoncino",
+      "ingredientId": "peperoncino",
+      "name": {
+        "en": "Hot chile",
+        "fil": "Maanghang na sili"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Fresh peperoncino, whole when possible",
+        "fil": "Sariwang peperoncino, buo kung maaari"
+      }
+    },
+    {
+      "id": "salt",
+      "ingredientId": "salt",
+      "name": {
+        "en": "Coarse salt",
+        "fil": "Magaspang na asin"
+      },
+      "amount": {
+        "min": "10",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "For the boiling water",
+        "fil": "Para sa kumukulong tubig"
+      }
+    },
+    {
+      "id": "olive_oil",
+      "ingredientId": "olive_oil",
+      "name": {
+        "en": "Extra virgin olive oil",
+        "fil": "Extra virgin na langis ng oliba"
+      },
+      "amount": {
+        "min": "21",
+        "unit": "g"
+      },
+      "prep": {
+        "en": "Half for the garlic, half to finish",
+        "fil": "Kalahati para sa bawang, kalahati para sa huling paghahalo"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Check the package for the al dente cooking time.",
+      "fil": "Tingnan sa pakete ang oras ng pagluto para maging al dente ang pasta."
+    },
+    {
+      "en": "Rinse the chile under running water. The heat varies from chile to chile.",
+      "fil": "Banlawan ang sili sa dumadaloy na tubig. Iba-iba ang anghang ng sili."
+    },
+    {
+      "en": "Weigh the oil and divide it equally for the garlic and the final toss.",
+      "fil": "Timbangin ang langis at hatiin nang pantay para sa bawang at sa huling paghahalo."
+    }
+  ],
+  "steps": [
+    {
+      "id": "boil",
+      "title": {
+        "en": "Bring the water to a boil",
+        "fil": "Pakuluin ang tubig"
+      },
+      "instruction": {
+        "en": "Bring the water to a boil in a large pot. While it heats, peel the garlic and slice it into rounds.",
+        "fil": "Pakuluin ang tubig sa malaking kaldero. Habang umiinit ito, balatan ang bawang at hiwain nang pabilog."
+      },
+      "lines": [
+        "water",
+        "garlic"
+      ],
+      "critical": false
+    },
+    {
+      "id": "garlic",
+      "title": {
+        "en": "Lightly brown the garlic",
+        "fil": "Igisa ang bawang"
+      },
+      "instruction": {
+        "en": "Warm half the olive oil in the pan. Gently fry the garlic slices just until pale gold, taking care to avoid burning them.",
+        "fil": "Igisa ang bawang sa kalahati ng langis ng oliba sa kawali. Bantayan para maging mapusyaw na ginto lang ang kulay at hindi masunog."
+      },
+      "lines": [
+        "garlic",
+        "olive_oil"
+      ],
+      "critical": false
+    },
+    {
+      "id": "infuse",
+      "title": {
+        "en": "Infuse the oil",
+        "fil": "Palasahin ang langis"
+      },
+      "instruction": {
+        "en": "Warm the peperoncino briefly in the oil to release its aroma and heat. Turn off the heat and remove the chile. Leave the garlic in the pan.",
+        "fil": "Painitin sandali ang peperoncino sa langis para lumabas ang bango at anghang. Patayin ang apoy at alisin ang sili. Iwan ang bawang sa kawali."
+      },
+      "lines": [
+        "peperoncino",
+        "garlic",
+        "olive_oil"
+      ],
+      "critical": false
+    },
+    {
+      "id": "drain",
+      "title": {
+        "en": "Cook just short of al dente",
+        "fil": "Lutuin ang spaghetti"
+      },
+      "instruction": {
+        "en": "Salt the boiling water and add the spaghetti. Drain just before it reaches al dente, about a minute before the time on the package.",
+        "fil": "Asinan ang kumukulong tubig at ilagay ang spaghetti. Salain bago pa maging al dente, mga isang minuto bago ang oras na nakasaad sa pakete."
+      },
+      "lines": [
+        "water",
+        "salt",
+        "spaghetti"
+      ],
+      "critical": false
+    },
+    {
+      "id": "transfer",
+      "title": {
+        "en": "Keep the heat off",
+        "fil": "Panatilihing patay ang apoy"
+      },
+      "instruction": {
+        "en": "With the heat still off, carefully transfer the drained spaghetti to the pan. Moisture on the pasta can make the hot oil splatter.",
+        "fil": "Habang patay pa ang apoy, dahan-dahang ilipat sa kawali ang spaghetti matapos salain. Maaaring tumalsik ang mainit na langis dahil sa tubig na naiwan sa pasta."
+      },
+      "lines": [
+        "spaghetti",
+        "olive_oil"
+      ],
+      "critical": true
+    },
+    {
+      "id": "finish",
+      "title": {
+        "en": "Finish in the pan",
+        "fil": "Tapusin ang pagluto sa kawali"
+      },
+      "instruction": {
+        "en": "Turn the heat back on. Toss the spaghetti with the garlic for about 30 seconds, adding the remaining oil. The pasta should be al dente, firm to the bite.",
+        "fil": "Muling sindihan ang kalan. Haluin ang spaghetti at bawang nang mga 30 segundo habang idinaragdag ang natitirang langis. Dapat al dente ang pasta, may kaunting tigas pa sa kagat."
+      },
+      "lines": [
+        "spaghetti",
+        "garlic",
+        "olive_oil"
+      ],
+      "critical": false,
+      "seconds": 30
+    },
+    {
+      "id": "serve",
+      "title": {
+        "en": "Serve immediately",
+        "fil": "Ihain agad"
+      },
+      "instruction": {
+        "en": "Serve immediately on warm plates, without cheese.",
+        "fil": "Ihain agad sa mga pinainit na plato. Huwag lagyan ng keso."
+      },
+      "lines": [
+        "spaghetti",
+        "garlic",
+        "olive_oil"
+      ],
+      "critical": false
+    }
+  ]
+}

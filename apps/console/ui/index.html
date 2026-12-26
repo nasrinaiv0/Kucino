@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Photo console</title>
+<link rel="stylesheet" href="/console.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Photo console</h1>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <button id="publish" class="publish" type="button">Update app</button>
+</header>
+<div class="layout">
+  <nav id="dishes" class="dishes" aria-label="Dishes"></nav>
+  <main>
+    <h2 id="dish"></h2>
+    <p id="hint" class="hint"></p>
+    <ol id="grid" class="grid" aria-busy="true"></ol>
+  </main>
+</div>
+<dialog id="details" aria-labelledby="details-title">
+  <form id="form">
+    <h2 id="details-title"></h2>
+    <ul id="chosen" class="chosen"></ul>
+    <fieldset class="whose">
+      <legend>Whose photos are these?</legend>
+      <label><input type="radio" name="whose" value="mine" checked><span>Mine</span></label>
+      <label><input type="radio" name="whose" value="other"><span>Someone else's, openly licensed</span></label>
+    </fieldset>
+    <label class="field">Photographer<input name="author" required maxlength="200" autocomplete="name"></label>
+    <fieldset id="licence" class="licence" hidden disabled>
+      <label class="field">Licence
+        <select name="license">
+          <option>CC0 1.0</option><option>Public domain</option>
+          <option>CC BY 4.0</option><option>CC BY-SA 4.0</option><option>CC BY 3.0</option>
+          <option>CC BY-SA 3.0</option><option>CC BY 2.0</option><option>CC BY-SA 2.0</option>
+        </select>
+      </label>
+      <label class="field">Where you found it<input name="source" type="url" required pattern="https://.+" placeholder="https://"></label>
+    </fieldset>
+    <label class="rights"><input type="checkbox" name="rights" required><span>I have the right to use these photos in the app.</span></label>
+    <p id="problem" class="problem" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="cancel" class="quiet">Cancel</button>
+      <button type="submit" id="save" class="primary">Add photos</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<input id="picker" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<script type="module" src="/console.js"></script>
+</body>
+</html>

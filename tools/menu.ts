@@ -1,0 +1,117 @@
+/**
+ * The owner's picture library: every dish it names, and the pictures of each. Dishes with a
+ * recipe show these pictures ahead of their other photos. The rest are listed as coming soon.
+ */
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import sharp from 'sharp'
+import { z } from 'zod'
+import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
+import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
+import type { Packed } from '../apps/mobile/menu/dishes.ts'
+import { toneOf } from './tone.ts'
+
+/** What each picture of a dish shows, by its number in the library. */
+export const SHOTS = { ingredients: 1, above: 2, close: 3, cooking: 4, table: 5 } as const
+/** The food itself comes first, and the raw ingredients last. */
+export const ORDER = [SHOTS.close, SHOTS.table, SHOTS.above, SHOTS.cooking, SHOTS.ingredients] as const
+const LARGEST = 400 * 1024
+
+const shot = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
+export type Shot = z.infer<typeof shot>
+const id = z.string().regex(/^[a-z]+(?:_[a-z]+)*$/)
+const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
+export const dishes = z.record(
+  id,
+  z
+    .strictObject({
+      /** The dish's number in the owner's library. */
+      library: z.string().regex(/^\d{3}[AB]?$/),
+      name: z.string().min(1).max(60),
+      country: z
+        .array(z.string().regex(/^[A-Z]{2}$/))
+        .min(1)
+        .max(3),
+      /** Null when no kind of dish fits. */
+      type: z.enum(TYPES).nullable(),
+      main: z.array(z.enum(MAINS)),
+      /** The pictures that may be used. Left out, all of them may. */
+      shots: z.array(shot).optional(),
+      /** Why some pictures are not used. */
+      why: z.string().optional(),
+    })
+    .refine((dish) => !dish.shots === !dish.why, 'Say why pictures are left out'),
+)
+export type Dishes = z.infer<typeof dishes>
+export const pictures = z.record(
+  id,
+  z.array(
+    z.strictObject({
+      shot,
+      /** Digest of the picture in the library, so a changed one is noticed. */
+      from: sha256,
+      sha256,
+      thumbSha256: sha256,
+      width: z.int().positive().max(4096),
+      height: z.int().positive().max(4096),
+    }),
+  ),
+)
+export type Pictures = z.infer<typeof pictures>
+export const fileOf = (dish: string, number: number, small = false) =>
+  `${dish.replaceAll('_', '-')}-${number}${small ? '-t' : ''}.webp`
+const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(file, 'utf8'))
+export async function records(directory: string) {
+  return {
+    known: dishes.parse(await read(join(directory, 'dishes.json'))),
+    held: pictures.parse(await read(join(directory, 'pictures.json'))),
+  }
+}
+
+export async function menuLibrary(
+  directory: string,
+  recipes: readonly string[],
+  emit: (file: string, data: Buffer) => Promise<string>,
+) {
+  const { known, held } = await records(directory)
+  const stray = Object.keys(held).filter((one) => !known[one])
+  if (stray.length) throw new Error(`Pictures of an unknown dish: ${stray.join(', ')}`)
+  async function publish(file: string, digest: string) {
+    const data = await readFile(join(directory, file))
+    if (createHash('sha256').update(data).digest('hex') !== digest)
+      throw new Error(`Picture ${file} does not match its recorded digest`)
+    if (data.toString('ascii', 8, 12) !== 'WEBP' || data.length > LARGEST)
+      throw new Error(`Picture ${file} must be a WebP of at most ${LARGEST / 1024} KiB`)
+    return { url: await emit(file.replace('.webp', `-${digest.slice(0, 16)}.webp`), data), data }
+  }
+  const cooked: Record<string, Photo[]> = {}
+  const soon: Packed[] = []
+  for (const [dish, { name, country, type, main, shots }] of Object.entries(known)) {
+    const shown = (held[dish] ?? []).filter((one) => !shots || shots.includes(one.shot))
+    shown.sort((a, b) => ORDER.indexOf(a.shot) - ORDER.indexOf(b.shot))
+    if (!shown.length) continue
+    const photos = await Promise.all(
+      shown.map(async (one) => {
+        const file = fileOf(dish, one.shot)
+        const large = await publish(file, one.sha256)
+        const { width, height } = await sharp(large.data).metadata()
+        if (width !== one.width || height !== one.height)
+          throw new Error(`Picture ${file} is ${width} by ${height}, not the size recorded`)
+        const small = await publish(fileOf(dish, one.shot, true), one.thumbSha256)
+        return { ...one, src: large.url, thumb: small.url, tone: await toneOf(small.data) }
+      }),
+    )
+    if (recipes.includes(dish))
+      cooked[dish] = photos.map(({ src, thumb, width, height, tone }) => ({
+        ...{ src, thumb, width, height, tone, title: name },
+        ...{ author: 'Kucino', license: AI_IMAGE, licenseURL: null, source: null },
+      }))
+    else
+      soon.push({
+        ...{ id: dish, name, country, type, main },
+        shots: photos.map((one) => [one.shot, one.src, one.thumb, one.width, one.height, one.tone]),
+      })
+  }
+  return { cooked, soon }
+}

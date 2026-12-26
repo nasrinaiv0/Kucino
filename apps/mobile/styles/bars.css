@@ -1,0 +1,251 @@
+/*
+ * What floats over a page. There is no bar at the top or the bottom: the page runs to every
+ * edge of the screen, and its tabs, its name and its buttons are pieces of glass above it.
+ */
+@layer pages {
+  .page {
+    --mark: var(--cinnamon);
+    /* The row of tabs, and how far it floats above the edge. It may sit a little into the room
+       kept for the home indicator, as the system's own does. */
+    --row: 60px;
+    --lifted: max(14px, calc(var(--bottom) - 8px));
+    --foot: calc(var(--row) + var(--lifted));
+    /* Under the status bar as well. What must stay clear of it adds --top itself. */
+    margin-top: calc(-1 * var(--top));
+    height: calc(100% + var(--top));
+  }
+  :root[data-appearance="dark"] .page {
+    --mark: var(--gold);
+  }
+  .page:has(.composing) {
+    --foot: calc(var(--row) + var(--lifted) + 62px);
+  }
+  /* Only behind the clock and battery, and only where a phone has them there. */
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+    height: calc(var(--top) * 1.2);
+    pointer-events: none;
+    background: color-mix(in srgb, var(--paper) 40%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(#000 60%, #0000);
+    mask-image: linear-gradient(#000 60%, #0000);
+  }
+
+  /* The head: buttons in the corner, and the page's name once the large one has left. */
+  .top {
+    position: absolute;
+    inset: calc(8px + var(--top)) var(--edge) auto;
+    z-index: 3;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    height: var(--tap);
+    pointer-events: none;
+  }
+  .top > button {
+    pointer-events: auto;
+  }
+  .top-name {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.45s var(--spring);
+  }
+  .top-name > .material {
+    padding: 0 20px;
+    border-radius: 22px;
+    font-weight: 660;
+    font-size: 1.02rem;
+    line-height: var(--tap);
+    letter-spacing: -0.015em;
+  }
+  .named .top-name {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The foot. */
+  .page .dock {
+    display: grid;
+    /* One column as wide as the screen allows, whatever the field would like to be. */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 10px;
+    padding: 0 max(16px, var(--edge)) var(--lifted);
+    pointer-events: none;
+  }
+  .page .dock > * {
+    pointer-events: auto;
+    width: min(420px, 100%);
+  }
+  .page .dock > .seat {
+    position: relative;
+    width: min(332px, 100%);
+    height: var(--row);
+    pointer-events: none;
+  }
+  .tabs,
+  .fold {
+    /* A little clearer than a sheet: it carries marks, not words. */
+    --glass: color-mix(in srgb, var(--paper) 72%, transparent);
+    transition:
+      opacity 0.22s var(--ease),
+      transform 0.5s var(--spring);
+  }
+  .tabs {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: 6px;
+    border-radius: 30px;
+    pointer-events: auto;
+    transform-origin: left center;
+  }
+  .fold {
+    position: absolute;
+    inset: 2px auto 2px 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    color: var(--mark);
+    opacity: 0;
+    transform: translateX(60px) scale(0.7);
+    pointer-events: none;
+  }
+  .folded .tabs {
+    opacity: 0;
+    transform: scale(0.42, 0.86);
+    pointer-events: none;
+  }
+  .folded .fold {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  [dir="rtl"] .tabs {
+    transform-origin: right center;
+  }
+  [dir="rtl"] .fold {
+    inset: 2px 0 2px auto;
+  }
+  [dir="rtl"] .page:not(.folded) .fold {
+    transform: translateX(-60px) scale(0.7);
+  }
+  .tab-link {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    border-radius: 24px;
+    transition: transform 0.4s var(--snap);
+    position: relative;
+  }
+  .tab-link:active {
+    transform: scale(0.92);
+  }
+  /* Behind the open tab: a quiet shade of the ink, as far from the glass on every side, so the
+     two round ends share a centre. The accent stays in the mark. */
+  .tab-pill {
+    position: absolute;
+    inset-block: 6px;
+    inset-inline-start: calc(6px + var(--at) * var(--wide));
+    --wide: calc((100% - 12px) / 4);
+    width: var(--wide);
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    pointer-events: none;
+    animation: tab-glide 0.5s var(--spring) backwards;
+  }
+  [dir="rtl"] .tab-pill {
+    --way: -1;
+  }
+  @keyframes tab-glide {
+    from {
+      transform: translateX(calc(var(--from, 0) * var(--way, 1) * 100%));
+    }
+  }
+  :root[data-appearance="dark"] .tab-pill {
+    background: color-mix(in srgb, var(--ink) 15%, transparent);
+  }
+  .tab-link[aria-current] {
+    color: var(--mark);
+  }
+  .tab-link[aria-current] > svg {
+    transform: scale(1.12);
+    animation: tab-arrive 0.5s var(--spring) backwards;
+  }
+  @keyframes tab-arrive {
+    from {
+      transform: scale(0.8);
+    }
+  }
+  /* The glow keeps inside the glass. */
+  .tab-link:focus-visible {
+    box-shadow: none;
+  }
+  .tab-link:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 6px 0;
+    border-radius: 24px;
+    box-shadow: var(--focus-in);
+  }
+  @media (hover: hover) {
+    .tab-link:not([aria-current]):hover {
+      color: var(--ink);
+    }
+  }
+
+  .ask {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    /* Half its height, so the round button inside sits concentric with the end. */
+    border-radius: 26px;
+    transition: transform 0.3s var(--ease);
+  }
+  .ask input {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--tap);
+    padding: 0 4px;
+    border: 0;
+    outline: 0;
+    background: none;
+    font-size: max(16px, 1rem);
+  }
+  .ask .ask-more {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .ask .send {
+    background: var(--action);
+    color: var(--button);
+    transition:
+      transform 0.35s var(--spring),
+      opacity 0.2s var(--ease);
+  }
+  .ask .send:disabled {
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+  }
+  /* While typing the glass clears to paper. No ring is drawn. */
+  .ask:focus-within {
+    --glass: color-mix(in srgb, var(--paper) 94%, transparent);
+  }
+  /* With the keyboard up the tabs are behind it, so the field drops to sit on the keys. */
+  .dock.typing .ask {
+    transform: translateY(calc(var(--row) + 10px + var(--lifted) - 8px - var(--keyboard, 0px)));
+  }
+}

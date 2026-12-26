@@ -1,0 +1,2549 @@
+@layer typography, viewer, detail, sheets, materials;
+/*
+ * Surfaces are separated by tone, space and soft fades. There are no borders,
+ * rims or colour gradients; masks are used only to dissolve one surface into
+ * the next. Focus rings remain for keyboard and switch users, and higher
+ * contrast preferences restore outlines.
+ */
+@layer typography {
+  /* One round family for everything. Nunito, as round, has the letters it lacks. */
+  @font-face {
+    font-family: "Google Sans Flex";
+    src: url(@google-sans-flex@) format("woff2");
+    font-weight: 1 1000;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Nunito;
+    src: url(@nunito@) format("woff2");
+    font-weight: 200 1000;
+    font-display: swap;
+  }
+  :root {
+    /* The least a finger can press: 44 on iPhone and iPad, 48 in the Android app. */
+    --tap: 44px;
+    --round: 999px;
+    --large: 24px;
+    --medium: 18px;
+    --type: "Google Sans Flex", Nunito, ui-rounded, -apple-system, blinkmacsystemfont, system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --spring: var(--ease);
+    --snap: var(--ease);
+    --left: env(safe-area-inset-left, 0px);
+    --right: env(safe-area-inset-right, 0px);
+    --top: env(safe-area-inset-top, 0px);
+    --bottom: env(safe-area-inset-bottom, 0px);
+    --focus: 0 0 14px 5px color-mix(in srgb, var(--ink) 34%, transparent);
+    /* For what fills a box that clips: the glow turns inward. */
+    --focus-in: inset 0 0 26px 2px color-mix(in srgb, var(--ink) 30%, transparent);
+    --shade: 0 6px 20px color-mix(in srgb, var(--roast) 7%, transparent);
+  }
+  :root[data-phone="android"] {
+    --tap: 48px;
+  }
+  /*
+   * The themes (shell/palette.ts): paper, ink and the tones between, then the theme's own accent.
+   * Cozy is the bakery palette; mono has no colour at all; olive is oil and leaves. A sample in
+   * the settings carries the attribute too, so it shows its own colours. All were checked for
+   * contrast like the accents below, on paper, on soft and on glass.
+   */
+  :root,
+  [data-palette="cozy"] {
+    /* White on caramel is only 2.9:1, so anything that carries white text uses a deeper
+       caramel at 4.7:1. */
+    --own: #a0672a;
+    --own-gold: #e6b15b;
+    --own-button: #ffffff;
+    --caramel: #c68b45;
+    --gold: var(--own-gold);
+    --cinnamon: #9e472a;
+    --roast: #3b261d;
+    --butter: #fbf7f2;
+    /* The dark behind a photo or a video, and quiet words on it. */
+    --night: #170e0a;
+    --haze: #d9c5b4;
+    --paper: #fbf7f2;
+    --soft: #f3ebe1;
+    --card: #ffffff;
+    --lift: #ffffff;
+    --ink: #3b261d;
+    --muted: #6f584c;
+    /* Quiet words on glass, which may have anything behind it. */
+    --mist: #5c473c;
+    --sub: var(--cinnamon);
+    --action: var(--own);
+    --button: var(--own-button);
+    --chosen: #f6e4c4;
+    --brand: #3b261d;
+    /* Green on light, white on dark. */
+    --halal: #14653a;
+    --warm: #fbecd4;
+    /* The accent for small text on glass. */
+    --deep: #8a3c22;
+    /* How the table under a dish is toned. Deeper and warmer makes food look richer and lets
+       steam be seen. */
+    --table: grayscale(1) sepia(0.5) hue-rotate(-14deg) saturate(1.25) brightness(0.72);
+    /* How much of its photo's own tone the foot of a card keeps. */
+    --own-tone: 100%;
+    color-scheme: light;
+  }
+  [data-palette="mono"] {
+    --own: #1b1c1e;
+    --own-gold: #f1f1f3;
+    --own-button: #ffffff;
+    --caramel: #8b8c91;
+    --gold: var(--own-gold);
+    --cinnamon: #17181a;
+    --roast: #1d1e20;
+    --butter: #fafafa;
+    --night: #0c0c0d;
+    --haze: #c6c7cb;
+    --paper: #f8f8f9;
+    --soft: #ececee;
+    --card: #ffffff;
+    --lift: #ffffff;
+    --ink: #17181a;
+    --muted: #5a5b60;
+    --mist: #47484c;
+    --sub: var(--cinnamon);
+    --action: var(--own);
+    --button: var(--own-button);
+    --chosen: #dedfe2;
+    --brand: #17181a;
+    --warm: #e9e9ec;
+    --deep: #17181a;
+    --table: grayscale(1) brightness(0.8);
+    --own-tone: 0%;
+  }
+  [data-palette="olive"] {
+    --own: #656a2c;
+    --own-gold: #d3d592;
+    --own-button: #ffffff;
+    --caramel: #a3a65a;
+    --gold: var(--own-gold);
+    --cinnamon: #565b22;
+    --roast: #2c301b;
+    --butter: #f9f8ef;
+    --night: #11130a;
+    --haze: #cccfb5;
+    --paper: #f8f7ec;
+    --soft: #ecebd8;
+    --card: #fffefa;
+    --lift: #fffefa;
+    --ink: #2b2e1a;
+    --muted: #5a5d43;
+    --mist: #4a4d35;
+    --sub: var(--cinnamon);
+    --action: var(--own);
+    --button: var(--own-button);
+    --chosen: #e1e2bb;
+    --brand: #2b2e1a;
+    --warm: #eeedcd;
+    --deep: #474b1b;
+    --table: grayscale(1) sepia(0.5) hue-rotate(24deg) saturate(1.05) brightness(0.74);
+    --own-tone: 40%;
+  }
+  @supports (animation-timing-function: linear(0, 1)) {
+    :root {
+      /* Sampled from springs: stiffness 300 damping 28, and 450/32/0.8. */
+      --spring: linear(
+        0,
+        0.054,
+        0.176,
+        0.324,
+        0.473,
+        0.608,
+        0.721,
+        0.812,
+        0.88,
+        0.931,
+        0.965,
+        0.988,
+        1.002,
+        1.009,
+        1.013,
+        1.013,
+        1.012,
+        1.009,
+        1.005,
+        1.002,
+        1
+      );
+      --snap: linear(
+        0,
+        0.063,
+        0.2,
+        0.361,
+        0.515,
+        0.649,
+        0.757,
+        0.84,
+        0.901,
+        0.943,
+        0.971,
+        0.989,
+        0.999,
+        1.007,
+        1.007,
+        1.004,
+        1.002,
+        1
+      );
+    }
+  }
+  :root[data-appearance="dark"] {
+    --shade: 0 6px 20px #00000033;
+  }
+  :root[data-appearance="dark"],
+  :root[data-appearance="dark"] .look {
+    color-scheme: dark;
+    --sub: var(--gold);
+    --halal: #fff;
+    --table: none;
+  }
+  :root[data-appearance="dark"],
+  :root[data-appearance="dark"] .look[data-palette="cozy"] {
+    --paper: #231610;
+    --soft: #33221a;
+    --card: #3b261d;
+    --lift: #4e3427;
+    --ink: #fbf7f2;
+    --muted: #d9c5b4;
+    --mist: #e0cfc0;
+    --chosen: #5a3b28;
+    --brand: #fbf7f2;
+    --warm: #4a2f1e;
+  }
+  :root[data-appearance="dark"][data-palette="mono"],
+  :root[data-appearance="dark"] .look[data-palette="mono"] {
+    --paper: #131315;
+    --soft: #202124;
+    --card: #27282b;
+    --lift: #3c3d41;
+    --ink: #f5f5f6;
+    --muted: #bcbdc2;
+    --mist: #d3d4d8;
+    --chosen: #3f4044;
+    --brand: #f5f5f6;
+    --warm: #303135;
+    /* Black on white, turned over: the one button is the brightest thing on the page. */
+    --own: #f1f1f3;
+    --own-button: #17181a;
+    --table: grayscale(1);
+  }
+  :root[data-appearance="dark"][data-palette="olive"],
+  :root[data-appearance="dark"] .look[data-palette="olive"] {
+    --paper: #1a1c10;
+    --soft: #272a19;
+    --card: #2e321f;
+    --lift: #444a2d;
+    --ink: #f9f8ef;
+    --muted: #cccfb5;
+    --mist: #d8dac4;
+    --chosen: #474c29;
+    --brand: #f9f8ef;
+    --warm: #393d22;
+    --table: grayscale(1) sepia(0.45) hue-rotate(24deg);
+  }
+  /*
+   * Other accents (shell/accent.ts). Each replaces the theme's own accent colours and their tints
+   * and leaves paper and ink alone. All were checked like the first: white on --action and
+   * --cinnamon on paper at 4.5:1 or more, --gold on the dark paper at 9:1 or more. A swatch in
+   * the settings carries the attribute too, so it shows its own colours.
+   */
+  [data-accent="berry"] {
+    --caramel: #cf6f8c;
+    --gold: #f2a7b8;
+    --cinnamon: #a02c56;
+    --action: #a83560;
+    --button: #ffffff;
+    --chosen: #f8dde5;
+    --warm: #fbe8ed;
+    --deep: #861f45;
+  }
+  :root[data-appearance="dark"][data-accent="berry"] {
+    --chosen: #5c2a3b;
+    --warm: #4a2231;
+  }
+  [data-accent="sage"] {
+    --caramel: #8aa65c;
+    --gold: #b9d08f;
+    --cinnamon: #476428;
+    --action: #51702c;
+    --button: #ffffff;
+    --chosen: #e2ecd0;
+    --warm: #edf3e0;
+    --deep: #3a531f;
+  }
+  :root[data-appearance="dark"][data-accent="sage"] {
+    --chosen: #3a4a2b;
+    --warm: #303d24;
+  }
+  [data-accent="sea"] {
+    --caramel: #4fa79d;
+    --gold: #8fd3ca;
+    --cinnamon: #176660;
+    --action: #1b6f68;
+    --button: #ffffff;
+    --chosen: #d3ece8;
+    --warm: #e3f3f0;
+    --deep: #11504b;
+  }
+  :root[data-appearance="dark"][data-accent="sea"] {
+    --chosen: #214a46;
+    --warm: #1c3d3a;
+  }
+  [data-accent="plum"] {
+    --caramel: #8b7ed6;
+    --gold: #c0b8f2;
+    --cinnamon: #5646a6;
+    --action: #5e4eb2;
+    --button: #ffffff;
+    --chosen: #e3dff8;
+    --warm: #edeafb;
+    --deep: #44378a;
+  }
+  :root[data-appearance="dark"][data-accent="plum"] {
+    --chosen: #3c3468;
+    --warm: #312b57;
+  }
+  [data-accent="graphite"] {
+    --caramel: #9a8d82;
+    --gold: #d2c7ba;
+    --cinnamon: #4d423b;
+    --action: #4d423b;
+    --button: #ffffff;
+    --chosen: #e8e1d8;
+    --warm: #f0ebe4;
+    --deep: #3b322c;
+  }
+  :root[data-appearance="dark"][data-accent="graphite"] {
+    --chosen: #4c4039;
+    --warm: #3e342e;
+  }
+  /* Every size in the app is given in rem, so this line fits all of its words to the screen:
+     16px on an ordinary phone, a tenth less on a small or a short one, a little more on a
+     tablet. The percentages are the reader's own text size, which goes on counting. */
+  html {
+    font-size: clamp(90%, min(50% + 2.06vw, 50% + 1.05svh), 112%);
+  }
+  /* On Apple's devices the reader's text size only reaches a page through these two names, so
+     there it is one step and not a slope. */
+  @supports (font: -apple-system-body) {
+    html {
+      /* biome-ignore lint/a11y/useGenericFontNames: The Apple Dynamic Type shorthand supplies a scalable root size and requires this exact value. */
+      font: -apple-system-body;
+    }
+    @media (max-width: 374px) or (max-height: 700px) {
+      html {
+        /* biome-ignore lint/a11y/useGenericFontNames: As above, one text style smaller. */
+        font: -apple-system-subheadline;
+      }
+    }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  /* Every stroke ends round. Said of everything, because a `font` rule sets it back. */
+  *,
+  ::before,
+  ::after,
+  ::placeholder {
+    font-variation-settings: "ROND" 100;
+  }
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+  }
+  body {
+    background: var(--paper);
+    font: 450 1rem / 1.6 var(--type);
+    /* Figures of one width, so an amount that changes does not move what is beside it. */
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  button,
+  span {
+    overflow-wrap: anywhere;
+  }
+  /* Korean reads in words, though it may break anywhere. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
+  button,
+  a,
+  input,
+  select,
+  summary {
+    font: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    color: inherit;
+  }
+  /* Anything smaller makes iOS zoom the page when the field is touched. */
+  input,
+  select {
+    font-size: max(16px, 1rem);
+  }
+  button {
+    min-height: var(--tap);
+    min-width: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    appearance: none;
+    cursor: pointer;
+    position: relative;
+    text-align: center;
+    font-weight: 650;
+    border: 0;
+    background: none;
+    padding: 0;
+    border-radius: var(--round);
+    transition:
+      background-color 0.25s var(--ease),
+      transform 0.4s var(--snap),
+      opacity 0.25s var(--ease);
+    line-height: 1.35;
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
+  }
+  button > *,
+  svg {
+    pointer-events: none;
+  }
+  svg {
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+  a {
+    color: var(--sub);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  /* More to press above and below the words. The lines stay where they are. */
+  .source {
+    padding-block: 0.5rem;
+  }
+  /*
+   * Keyboard focus is a soft glow around the control. There is no ring and no line, and it
+   * never takes the accent colour. People who ask for more contrast get a plain outline back.
+   */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+  }
+  /* A field being typed in shows its caret; the glow is for things that are pressed. */
+  input:not([type="checkbox"], [type="range"]):focus-visible {
+    box-shadow: none;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol {
+    margin: 0;
+  }
+  h1,
+  h2,
+  .step-title,
+  .launch strong {
+    font-weight: 640;
+    color: var(--brand);
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  }
+  h3 {
+    font-size: 1.04rem;
+    line-height: 1.35;
+    font-weight: 750;
+    letter-spacing: -0.008em;
+  }
+  h3 svg {
+    margin-inline-end: 0.5rem;
+    color: var(--sub);
+  }
+  h4 {
+    font-size: 0.84rem;
+    font-weight: 650;
+    color: var(--muted);
+  }
+  p {
+    line-height: 1.6;
+  }
+  .quiet,
+  .hint,
+  small {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  b,
+  output,
+  .amount,
+  .time,
+  .number,
+  .metadata {
+    font-variant-numeric: tabular-nums;
+  }
+  .launch {
+    height: 100%;
+    display: grid;
+    justify-items: center;
+    place-content: center;
+    gap: 1.25rem;
+    text-align: center;
+    padding: 2rem;
+  }
+  .launch h1,
+  .launch strong {
+    font-size: 2.6rem;
+  }
+  progress {
+    height: 4px;
+    appearance: none;
+    border: 0;
+    border-radius: 99px;
+    background: var(--soft);
+    accent-color: var(--sub);
+    width: min(12rem, 60vw);
+    display: block;
+  }
+  #app {
+    height: 100dvh;
+    padding: var(--top) var(--right) 0 var(--left);
+    /* Shadows reach past the edge. Read from right to left, that would let the page slide. */
+    overflow: clip;
+  }
+  .recipe {
+    height: 100%;
+    background: var(--paper);
+    display: grid;
+    grid-template-rows: 30% minmax(0, 1fr);
+    isolation: isolate;
+    position: relative;
+  }
+}
+@layer viewer {
+  /* The dish stage. Its backdrop dissolves into the page below it. */
+  .viewer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    contain: layout paint;
+    container-type: size;
+    background: var(--paper);
+    --edge: 10px;
+    --gutter: max(14px, (100% - 1120px) / 2);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .viewer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url(@phone-light@) center / cover no-repeat;
+    filter: var(--table);
+    -webkit-mask-image: linear-gradient(#000 52%, #0000 98%);
+    mask-image: linear-gradient(#000 52%, #0000 98%);
+    pointer-events: none;
+  }
+  .viewer[data-shape="mid"]::before {
+    background-image: url(@mid-light@);
+  }
+  .viewer[data-shape="wide"]::before {
+    background-image: url(@wide-light@);
+  }
+  :root[data-appearance="dark"] .viewer::before {
+    background-image: url(@phone@);
+  }
+  :root[data-appearance="dark"] .viewer[data-shape="mid"]::before {
+    background-image: url(@mid@);
+  }
+  :root[data-appearance="dark"] .viewer[data-shape="wide"]::before {
+    background-image: url(@wide@);
+  }
+  .turntable,
+  .hud,
+  .viewer-controls,
+  .preview,
+  .track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .preview,
+  .track {
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
+    mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
+  }
+  /* The same sum as the live camera: the dish fills 90% of the space between the
+     margins, and 80% of its still. See viewer/stage.ts and tools/previews.ts. */
+  .preview img,
+  .neighbor img {
+    --margin: clamp(27px, 10.5cqw, 46px);
+    --photo: calc(
+      1.125 *
+      min((100cqw - 2 * var(--margin)) * var(--wide, 1), (100cqh - 6px) * var(--tall, 1))
+    );
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--photo);
+    height: var(--photo);
+    max-width: none;
+    translate: -50% -50%;
+    object-fit: contain;
+  }
+  @container (min-width: 600px) {
+    .preview img,
+    .neighbor img {
+      --margin: 72px;
+    }
+  }
+  .neighbor {
+    position: absolute;
+    inset: 0;
+  }
+  .neighbor {
+    --near: 0;
+    transform: translateX(calc(var(--side) * 52cqw * (1 - var(--near)))) scale(calc(0.4 + 0.6 * var(--near)));
+    opacity: calc(0.7 + 0.3 * var(--near));
+  }
+  .neighbor.before {
+    --side: -1;
+  }
+  .neighbor.after {
+    --side: 1;
+  }
+  .turntable {
+    cursor: grab;
+    touch-action: none;
+  }
+  .turntable,
+  .preview {
+    transition:
+      opacity 0.35s var(--ease),
+      translate 0.3s var(--ease),
+      filter 0.3s var(--ease),
+      visibility 0s;
+  }
+  .neighbor {
+    transition:
+      transform 0.3s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+  .turntable:active {
+    cursor: grabbing;
+  }
+  .viewer[data-state="LOADING"] .turntable {
+    opacity: 0;
+  }
+  .viewer:not([data-state="LOADING"], [data-state="UNAVAILABLE"]) .preview {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s var(--ease),
+      visibility 0s 0.2s;
+  }
+  .viewer.dragging :is(.turntable, .preview, .neighbor) {
+    transition: none;
+  }
+  .viewer.spread .track {
+    display: none;
+  }
+  .viewer-controls,
+  .hud,
+  .pages,
+  .position,
+  .viewer-notice {
+    pointer-events: none;
+  }
+  .viewer button {
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  .viewer [hidden] {
+    display: none;
+  }
+  /* The neighbouring dishes are also tap targets, for people who do not swipe. */
+  .peek {
+    position: absolute;
+    top: 14%;
+    bottom: 14%;
+    width: max(var(--tap), 11cqw);
+    max-width: 96px;
+    border-radius: var(--large);
+  }
+  .peek.before {
+    left: 0;
+  }
+  .peek.after {
+    right: 0;
+  }
+  .peek:focus-visible,
+  .turntable:focus-visible,
+  .scroll:focus-visible {
+    box-shadow: var(--focus-in);
+  }
+  .position {
+    position: absolute;
+    top: var(--edge);
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    gap: 5px;
+    z-index: 1;
+  }
+  .position i,
+  .pages i {
+    width: 5px;
+    height: 5px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--ink) 26%, transparent);
+  }
+  .position .current,
+  .pages .current {
+    width: 16px;
+    background: var(--action);
+  }
+  .glass {
+    position: absolute;
+    width: var(--tap);
+    height: var(--tap);
+    color: var(--ink);
+    font-size: 0.84rem;
+  }
+  /* Icon and words only. A halo of the page colour keeps them readable over
+     the plate without drawing a shape, and the 44px target stays. */
+  .explode {
+    position: absolute;
+    inset-inline-end: calc(var(--gutter) - 6px);
+    bottom: var(--edge);
+    min-width: var(--tap);
+    height: var(--tap);
+    padding: 0 6px;
+    gap: 5px;
+    color: var(--ink);
+    background: none;
+    font-size: max(11px, 0.75rem);
+    white-space: nowrap;
+    filter: drop-shadow(0 0 2px var(--paper)) drop-shadow(0 0 7px var(--paper));
+  }
+  .explode svg {
+    width: 16px;
+    height: 16px;
+  }
+  /* The halal mark sits level with "Ingredients", in the other corner. */
+  .halal-mark {
+    position: absolute;
+    inset-inline-start: calc(var(--gutter) - 4px);
+    bottom: var(--edge);
+    padding: 0 4px;
+    min-width: var(--tap);
+    height: var(--tap);
+    color: var(--halal);
+    background: none;
+    transition: transform 0.3s var(--spring);
+  }
+  .halal-mark svg {
+    width: auto;
+    height: 1.6rem;
+  }
+  .halal-mark:active {
+    transform: scale(0.94);
+  }
+  @container (max-width: 359px) {
+    .explode {
+      width: var(--tap);
+      padding: 0;
+    }
+    .explode span {
+      display: none;
+    }
+  }
+  .size-probe {
+    visibility: hidden;
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+  .measure {
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  :where(.measure) .label {
+    width: 100%;
+    pointer-events: none;
+  }
+  .hud > * {
+    position: absolute;
+  }
+  .label {
+    font-size: 0.87rem;
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    gap: 0.09rem;
+    align-items: center;
+    font-weight: 650;
+    padding: 2px 5px;
+    border-radius: 13px;
+    background: color-mix(in srgb, var(--lift) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: appear 0.35s var(--ease) both;
+  }
+  .label strong {
+    font-weight: 700;
+  }
+  .label span {
+    font-size: 0.94em;
+    font-weight: 750;
+    color: var(--sub);
+    font-variant-numeric: tabular-nums;
+  }
+  .label[aria-pressed="true"] {
+    color: var(--button);
+    background: var(--action);
+  }
+  .label[aria-pressed="true"] span {
+    color: var(--button);
+  }
+  .viewer.spread .explode {
+    padding: 0;
+    width: var(--tap);
+  }
+  .viewer.spread .explode svg {
+    width: 18px;
+    height: 18px;
+  }
+  .viewer.spread .explode span {
+    display: none;
+  }
+  .focus-ring {
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sub) 16%, transparent);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  .pages {
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    gap: 5px;
+    max-width: 50%;
+    overflow: hidden;
+  }
+  .viewer-notice:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    inset: auto auto 10px var(--gutter);
+    background: color-mix(in srgb, var(--lift) 90%, transparent);
+    padding: 6px 12px;
+    border-radius: var(--round);
+    font-size: 0.82rem;
+  }
+  .missing {
+    display: flex;
+    gap: 0.25rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    font-size: 0.82rem;
+    text-align: center;
+  }
+  .viewer.compact {
+    --edge: 4px;
+  }
+}
+@layer detail {
+  .scroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-width: 0;
+    scrollbar-width: none;
+    scroll-padding-block: 72px 100px;
+  }
+  .content {
+    width: min(100% - clamp(2rem, 6vw, 5rem), 1080px);
+    margin: auto;
+    padding: 6px 0 calc(112px + var(--bottom));
+  }
+  .title-row,
+  .metadata,
+  .primary,
+  .secondary,
+  .small-action,
+  .section-header,
+  .section-title,
+  .stepper,
+  .guide-actions,
+  .step-tools,
+  .step-actions,
+  .timer-row,
+  .timer-set,
+  .search,
+  .sheet-header,
+  .segments {
+    display: flex;
+    align-items: center;
+  }
+  /* A word is never broken to make room for the buttons. With very large text they drop below. */
+  .title-row {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .title-row h1 {
+    flex: 1 1 0;
+    min-width: min-content;
+    padding-top: 2px;
+    overflow-wrap: break-word;
+  }
+  .circle {
+    width: var(--tap);
+    height: var(--tap);
+    flex-shrink: 0;
+    background: var(--soft);
+    color: var(--brand);
+  }
+  .save[aria-pressed="true"] {
+    background: var(--warm);
+  }
+  /* Saved: the soft half of the bookmark fills in. */
+  .save[aria-pressed="true"] svg path {
+    opacity: 1;
+  }
+  .save[aria-pressed="true"] svg {
+    animation: pop 0.45s var(--snap);
+  }
+  /* Plain words, set apart by space and by the cuisine's colour. */
+  .metadata {
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin-top: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .metadata .cuisine {
+    color: var(--sub);
+    font-weight: 750;
+  }
+  .lede {
+    font-size: 0.95rem;
+    margin-top: 10px;
+    max-width: 60ch;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  /* One player at a time, opened by a press. No frames around it. */
+  .videos {
+    margin-block: 6px 20px;
+  }
+  .videos h2 {
+    margin-bottom: 10px;
+  }
+  .stage {
+    aspect-ratio: 16 / 9;
+    /* YouTube's smallest permitted player. The width is set so the ratio cannot widen it to match. */
+    width: 100%;
+    min-height: 200px;
+    overflow: hidden;
+    border-radius: var(--large);
+    background: var(--night);
+  }
+  .stage .embed {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .stage .play {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    background: none;
+  }
+  .cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0.82;
+  }
+  .play-badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--button);
+  }
+  .video-title {
+    margin-top: 10px;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .video-list {
+    display: grid;
+    gap: 2px;
+    list-style: none;
+    margin-block: 10px;
+    padding: 0;
+  }
+  .video-row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 8px 12px 8px 8px;
+    border-radius: var(--medium);
+    background: none;
+    text-align: start;
+    color: var(--muted);
+  }
+  .video-row[aria-pressed="true"] {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .video-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--soft);
+  }
+  .video-row[aria-pressed="true"] .video-mark {
+    background: var(--action);
+    color: var(--button);
+  }
+  .video-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.87rem;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .video-row small {
+    display: block;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Photographs of the dish, edge to edge, with no frames. */
+  .photos {
+    margin-top: 16px;
+  }
+  .photos h2 {
+    font-size: 1.25rem;
+  }
+  .strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -0.75rem;
+    padding: 10px 0.75rem 6px;
+    scroll-padding-inline: 0.75rem;
+    list-style: none;
+  }
+  .strip li {
+    flex: 0 0 clamp(96px, 30%, 150px);
+    scroll-snap-align: start;
+  }
+  .shot {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--medium);
+    background: var(--soft);
+    box-shadow: var(--shade);
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--spring);
+  }
+
+  /* Section switcher that stays in reach and tracks the reading position. */
+  .sections {
+    --at: 0;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 12px 4px;
+    margin-block: 4px 2px;
+    isolation: isolate;
+  }
+  .sections::before {
+    content: "";
+    position: absolute;
+    /* Up past the edge, or fractional pixels let the text behind show as a line. */
+    inset: -2px -0.75rem -14px;
+    z-index: -2;
+    background: var(--paper);
+    -webkit-mask-image: linear-gradient(#000 76%, #0000);
+    mask-image: linear-gradient(#000 76%, #0000);
+    opacity: 0;
+    transition: opacity 0.25s var(--ease);
+  }
+  .sections.stuck::before {
+    opacity: 1;
+  }
+  .sections::after {
+    content: "";
+    position: absolute;
+    inset: 8px 0;
+    z-index: -1;
+    border-radius: var(--round);
+    background: var(--soft);
+  }
+  .indicator {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 4px;
+    width: calc((100% - 8px) / 3);
+    border-radius: var(--round);
+    background: var(--lift);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--roast) 8%, transparent);
+    transform: translateX(calc(var(--at) * 100%));
+    transition: transform 0.5s var(--spring);
+  }
+  [dir="rtl"] .indicator {
+    left: auto;
+    right: 4px;
+    transform: translateX(calc(var(--at) * -100%));
+  }
+  .tab {
+    min-height: var(--tap);
+    /* The three parts are equal, so the longest word of the language sets the size of all three. */
+    font-size: clamp(0.69rem, (100vw - 56px) / 3 / (var(--letters, 1) * 0.62), 0.9rem);
+    color: var(--muted);
+    z-index: 1;
+    padding-inline: 2px;
+    overflow-wrap: normal;
+  }
+  .tab[aria-current] {
+    color: var(--brand);
+    font-weight: 750;
+  }
+
+  .columns {
+    display: block;
+  }
+  .column {
+    min-width: 0;
+  }
+  .column section + section,
+  .method,
+  .notes {
+    margin-top: 1.9rem;
+  }
+  .section-header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block: 6px 12px;
+  }
+  .section-title {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .tally {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .stepper {
+    max-width: 100%;
+    background: var(--soft);
+    border-radius: var(--round);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+  /* With very large text the unit drops under the number instead of pushing
+     the plus button off screen. */
+  .amount-field {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    min-width: 0;
+    gap: 0.35rem;
+    padding-inline-end: 4px;
+    cursor: text;
+  }
+  .amount-field .unit {
+    min-width: 3.6rem;
+    color: var(--muted);
+  }
+  /* 1rem or larger keeps iOS from zooming the page when the field is focused. */
+  .stepper .amount-field .quantity {
+    appearance: none;
+    border: 0;
+    color: inherit;
+    font-family: inherit;
+    width: 3.4rem;
+    min-height: 36px;
+    padding: 0 4px;
+    border-radius: 12px;
+    background: var(--lift);
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The raw ingredients laid out like a mise en place board. */
+  .ingredients {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.4rem), 1fr));
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+  .ingredients li {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    background: var(--card);
+    box-shadow: var(--shade);
+    border-radius: var(--large);
+    transition:
+      background-color 0.3s var(--ease),
+      transform 0.4s var(--snap);
+  }
+  .tile:has(.select:active) {
+    transform: scale(0.97);
+  }
+  .ingredients li.chosen {
+    background: var(--chosen);
+  }
+  .select {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1px;
+    padding: 10px 6px 12px;
+    border-radius: var(--large);
+  }
+  .select:active:not(:disabled) {
+    transform: none;
+  }
+  .thumb {
+    display: grid;
+    place-items: center;
+    object-fit: contain;
+    width: min(100%, 7rem);
+    aspect-ratio: 1.12;
+    height: auto;
+    margin-bottom: 2px;
+    color: var(--muted);
+    transition:
+      opacity 0.3s var(--ease),
+      transform 0.5s var(--spring);
+  }
+  .chosen .thumb {
+    transform: scale(1.08);
+  }
+  .amount {
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--brand);
+  }
+  .name {
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .hint {
+    font-weight: 500;
+    font-size: max(12px, 0.74rem);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  /* Recipes are written in Italian too, where "grossolanamente" is wider than a tile. */
+  :lang(it) .hint {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 4 4;
+  }
+  .checkbox {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    cursor: pointer;
+    gap: 0.6rem;
+  }
+  .checkbox input {
+    appearance: none;
+    margin: 0;
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--medium);
+  }
+  .checkbox span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--muted);
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+  .checkbox input:focus-visible {
+    box-shadow: none;
+  }
+  .checkbox input:focus-visible + span {
+    box-shadow: var(--focus);
+  }
+  .checkbox input:checked + span {
+    background: var(--action);
+    color: var(--button);
+    animation: pop 0.45s var(--snap);
+  }
+  .ingredients .checkbox {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    justify-content: center;
+  }
+  .checked .thumb {
+    opacity: 0.35;
+  }
+  .checked .name {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .tags,
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+  }
+  .tags {
+    margin-top: 10px;
+  }
+  .tags li,
+  .duration {
+    background: var(--soft);
+    border-radius: var(--round);
+    padding: 4px 12px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .items {
+    padding: 0;
+    margin-top: 12px;
+    display: grid;
+    gap: 6px;
+    list-style: none;
+    counter-reset: item;
+  }
+  .items li {
+    counter-increment: item;
+    display: flex;
+    gap: 10px;
+    background: var(--card);
+    box-shadow: var(--shade);
+    border-radius: var(--medium);
+    padding: 10px 14px;
+    font-size: 0.94rem;
+  }
+  .items li::before {
+    content: counter(item);
+    font-weight: 800;
+    color: var(--sub);
+    min-width: 1ch;
+  }
+  .instructions {
+    padding: 0;
+    list-style: none;
+    margin-top: 12px;
+    display: grid;
+    gap: 8px;
+  }
+  .instructions > li {
+    display: flex;
+    gap: 12px;
+    padding: 16px 14px;
+    background: var(--card);
+    box-shadow: var(--shade);
+    border-radius: var(--large);
+  }
+  .instructions .body {
+    min-width: 0;
+    flex: 1;
+  }
+  .instructions h3 {
+    padding-top: 3px;
+    margin-bottom: 4px;
+  }
+  .instructions p {
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+  .instructions .line + .line {
+    margin-top: 5px;
+  }
+  .number {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--brand);
+    font-size: 0.86rem;
+    font-weight: 800;
+  }
+  .instructions li[data-critical] .number {
+    background: var(--cinnamon);
+    color: #fff;
+  }
+  .chips {
+    margin-top: 10px;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    background: var(--soft);
+    border-radius: var(--round);
+    padding: 2px 12px 2px 5px;
+    font-size: 0.8rem;
+    line-height: 1.25;
+  }
+  .chip img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .chip b {
+    color: var(--sub);
+    font-weight: 750;
+  }
+  .duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    background: var(--soft);
+    color: var(--sub);
+  }
+  .safety,
+  .credits {
+    border-radius: var(--large);
+    background: var(--soft);
+    padding: 18px;
+    font-size: 0.93rem;
+  }
+  .safety {
+    background: var(--warm);
+  }
+  .safety .tags li {
+    background: var(--lift);
+  }
+  .safety h3:not(:first-child) {
+    margin-top: 1.2rem;
+  }
+  .safety p {
+    margin-top: 6px;
+  }
+  .safety .quiet {
+    margin-top: 10px;
+  }
+  .credits {
+    margin-top: 8px;
+    padding-block: 6px;
+  }
+  .credits summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--tap);
+    cursor: pointer;
+    font-weight: 650;
+    border-radius: var(--medium);
+  }
+  .credits p {
+    margin-top: 6px;
+  }
+  .version {
+    display: block;
+    margin-block: 10px;
+  }
+  .network:not(:empty),
+  .fallback:not(:empty) {
+    font-size: 0.86rem;
+    color: var(--sub);
+    background: var(--soft);
+    border-radius: var(--medium);
+    padding: 8px 14px;
+    margin-bottom: 10px;
+  }
+
+  /* One primary action, floating over the page, which runs on under it. */
+  .dock {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px calc(12px + var(--bottom));
+    pointer-events: none;
+    isolation: isolate;
+  }
+  .dock button {
+    pointer-events: auto;
+  }
+  .shelf {
+    width: 52px;
+    height: 52px;
+  }
+  .guide-actions {
+    flex: 0 1 420px;
+  }
+  .guide-actions button {
+    flex: 1;
+  }
+  .primary,
+  .secondary,
+  .small-action {
+    padding: 0.7rem 1.3rem;
+    min-height: 52px;
+    font-size: 0.98rem;
+  }
+  .primary {
+    background: var(--action);
+    color: var(--button);
+  }
+  .dock .primary {
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--roast) 16%, transparent);
+  }
+  .secondary,
+  .small-action {
+    background: var(--soft);
+    color: var(--brand);
+  }
+  .small-action {
+    min-height: var(--tap);
+    padding: 0.45rem 1rem;
+    font-size: 0.88rem;
+  }
+  .plain {
+    font-size: 0.88rem;
+    color: var(--sub);
+  }
+
+  .content.enter > .intro,
+  .content.enter > .sections {
+    animation: rise 0.55s var(--ease) both;
+  }
+  .content.enter > .sections {
+    animation-delay: 0.05s;
+  }
+  .content.enter .ingredients li {
+    animation: rise 0.55s var(--ease) both;
+    animation-delay: min(calc(90ms + var(--i) * 35ms), 420ms);
+  }
+  .content.enter[data-from="right"] {
+    animation: from-right 0.5s var(--ease) both;
+  }
+  .content.enter[data-from="left"] {
+    animation: from-left 0.5s var(--ease) both;
+  }
+  .content.enter[data-from] :is(.intro, .sections) {
+    animation: none;
+  }
+
+  @media (min-width: 760px) {
+    .sections {
+      display: none;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(24px, 4vw, 52px);
+      margin-top: 20px;
+      align-items: start;
+    }
+    .method {
+      margin-top: 0;
+    }
+    .intro .title-row {
+      align-items: center;
+    }
+    .notes {
+      display: grid;
+      gap: 10px;
+    }
+    .credits {
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 359px) {
+    .content {
+      width: calc(100% - 1.5rem);
+    }
+    .metadata {
+      font-size: max(11px, 0.76rem);
+    }
+    .tab {
+      font-size: 0.82rem;
+    }
+  }
+}
+@layer sheets {
+  /* One native modal surface per navigation state. */
+  .sheet {
+    width: min(100%, 600px);
+    max-width: 100%;
+    max-height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    overflow: visible;
+  }
+  /* Dim, not blurred: the glass needs something to show. */
+  .sheet::backdrop {
+    background: color-mix(in srgb, var(--night) 34%, transparent);
+    animation: fade 0.3s var(--ease);
+  }
+  .sheet-panel {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    max-height: min(90dvh, 960px);
+    border-radius: 34px;
+  }
+  .sheet-header {
+    padding: 12px 18px 4px;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  .sheet-header h2 {
+    font-size: 1.5rem;
+  }
+  .sheet-body {
+    padding: 8px 18px 24px;
+    /* The panel cannot clip, or it would cut the glass, so its contents follow the corner. */
+    border-radius: 0 0 34px 34px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-bottom: 90px;
+    scrollbar-width: none;
+  }
+  .sheet-body > * + * {
+    margin-top: 12px;
+  }
+  .sheet-body > h3:not(:first-child) {
+    margin-top: 22px;
+  }
+  .sheet-body > h3:focus {
+    outline: none;
+  }
+  .sheet-body > .primary {
+    width: 100%;
+  }
+  .grip {
+    touch-action: none;
+    display: none;
+    height: 22px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+  .grip span {
+    width: 40px;
+    height: 5px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+  }
+  .segments {
+    background: var(--soft);
+    padding: 4px;
+    border-radius: 20px;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .segments button {
+    flex: 1 1 auto;
+    padding: 3px 0.6rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-radius: 16px;
+  }
+  .segments button[aria-pressed="true"] {
+    background: var(--lift);
+    color: var(--brand);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--roast) 8%, transparent);
+  }
+  .step {
+    flex: none;
+    gap: 2px;
+    padding: 2px;
+  }
+  .step .circle {
+    background: none;
+  }
+  .step-value {
+    width: 5.4rem;
+    min-height: 40px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--lift);
+    color: inherit;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  output.step-value {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    background: none;
+  }
+  /* A setting with too many answers for a row of buttons: it names the answer in use and
+     opens the list. */
+  .choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding-inline: 16px 12px;
+    border-radius: 24px;
+    background: var(--soft);
+    font-weight: 700;
+    text-align: start;
+  }
+  .choice svg {
+    flex: none;
+    color: var(--muted);
+  }
+  /* Recipes and names may be in English inside a page that reads right to left. Each piece
+     keeps its own direction, so a full stop ends its sentence, and still lines up with the rest. */
+  [dir="rtl"] body {
+    text-align: right;
+  }
+  [dir="rtl"] :is(p, li, .hint) {
+    unicode-bidi: plaintext;
+  }
+  /* Arrows that mean back, onward or "more this way" point the other way where reading
+     runs right to left. The arrows beside the dish and the photos stay: those follow the
+     hand, not the text. */
+  [dir="rtl"] :is(.choice, .back, .more, .row) > svg,
+  [dir="rtl"] svg.way {
+    transform: scaleX(-1);
+  }
+  /* Every language by its own name. Two columns where the sheet is wide enough. */
+  .language-sheet .filter-find {
+    width: 100%;
+    margin: 0;
+  }
+  .languages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 2px 12px;
+    margin: 12px -10px 0;
+    padding: 0;
+    list-style: none;
+  }
+  .language {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 10px;
+    border-radius: 16px;
+    text-align: start;
+  }
+  .language .own {
+    font-weight: 700;
+  }
+  .language .english {
+    flex: 1;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .language svg {
+    flex: none;
+    align-self: center;
+    margin-inline-start: auto;
+    color: var(--brand);
+  }
+  .language[aria-current="true"] {
+    background: var(--chosen);
+  }
+  @media (hover: hover) {
+    .language:hover {
+      background: var(--soft);
+    }
+  }
+  /* The themes to choose from: each tile is paper, ink and accent of its own. The chosen one
+     shows a tick. Three samples sit in a row on the narrowest phone. */
+  .looks {
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
+    gap: 8px;
+  }
+  .look {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 14px 4px 12px;
+    border-radius: 22px;
+    background: var(--paper);
+    box-shadow: var(--shade);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .look span {
+    overflow-wrap: normal;
+  }
+  .look-dot {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--button);
+    transition: transform 0.4s var(--spring);
+  }
+  .look svg {
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      transform 0.4s var(--spring),
+      opacity 0.2s;
+  }
+  .look[aria-pressed="true"] .look-dot {
+    transform: scale(1.16);
+  }
+  .look[aria-pressed="true"] svg {
+    opacity: 1;
+    transform: none;
+  }
+  /* Accent colours to choose from: each dot is its own colour, the chosen one shows a tick. */
+  /* Always one row: on the narrowest phone the dots close up, down to a thumb's 44px. */
+  .swatches {
+    display: flex;
+    justify-content: space-between;
+    max-width: 308px;
+    margin: 6px -6px 0;
+  }
+  .swatch {
+    flex: 0 1 48px;
+    min-width: 44px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--button);
+  }
+  .swatch[data-accent="own"] {
+    --action: var(--own);
+    --gold: var(--own-gold);
+  }
+  /* The theme's own accent may be white, so its tick takes the colour made for it. */
+  :root .swatch[data-accent="own"] {
+    color: var(--own-button);
+  }
+  .swatch::before {
+    content: "";
+    grid-area: 1 / 1;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--action);
+    transition: transform 0.4s var(--spring);
+  }
+  .swatch svg {
+    grid-area: 1 / 1;
+    position: relative;
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      transform 0.4s var(--spring),
+      opacity 0.2s var(--ease);
+  }
+  /* On dark paper the light member of each accent is the one that shows. */
+  :root[data-appearance="dark"] .swatch {
+    color: var(--roast);
+  }
+  :root[data-appearance="dark"] .swatch::before {
+    background: var(--gold);
+  }
+  .swatch[aria-pressed="true"]::before {
+    transform: scale(1.16);
+  }
+  .swatch[aria-pressed="true"] svg {
+    opacity: 1;
+    transform: none;
+  }
+  .search {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search label {
+    display: flex;
+    align-items: center;
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+  .search :where(label) svg {
+    color: var(--muted);
+    position: absolute;
+    margin-inline-start: 0.9rem;
+    pointer-events: none;
+  }
+  .sheet input:not([type="checkbox"]),
+  .cooked-quantity {
+    min-height: 48px;
+    appearance: none;
+    border: 0;
+    border-radius: var(--medium);
+    background: var(--soft);
+    color: var(--ink);
+    padding-inline: 0.9rem;
+    min-width: 0;
+    width: 100%;
+  }
+  .sheet input[type="search"] {
+    padding-inline-start: 2.6rem;
+  }
+  .cooked-choice {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 650;
+  }
+
+  /* Enlarged photographs turning on a cylinder. */
+  .sheet.gallery {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+  }
+  .gallery .sheet-panel {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    color: var(--butter);
+    padding: var(--top) var(--right) var(--bottom) var(--left);
+  }
+  .gallery .grip {
+    display: none;
+  }
+  .gallery .sheet-header {
+    padding-top: 10px;
+  }
+  .gallery h2 {
+    color: var(--butter);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+  }
+  .gallery .circle {
+    background: color-mix(in srgb, var(--butter) 12%, transparent);
+    color: var(--butter);
+  }
+  .gallery .sheet-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .drum {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    perspective: 1400px;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.25s var(--ease);
+  }
+  .drum:active {
+    cursor: grabbing;
+    transition: none;
+  }
+  .slide {
+    position: absolute;
+    top: 3%;
+    bottom: 3%;
+    left: 50%;
+    width: min(78%, 680px);
+    translate: -50% 0;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    backface-visibility: hidden;
+  }
+  .slide img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--large);
+    pointer-events: none;
+  }
+  .credit {
+    padding: 8px 20px 18px;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--haze);
+  }
+  .credit a {
+    color: var(--gold);
+  }
+  /* Swiping is the main gesture. These serve keyboards, mice and screen readers. */
+  .gallery .turn {
+    position: absolute;
+    top: 45%;
+    width: var(--tap);
+    height: var(--tap);
+    background: color-mix(in srgb, var(--night) 80%, transparent);
+    color: var(--butter);
+    opacity: 0;
+    z-index: 200;
+  }
+  .gallery .turn.before {
+    left: 10px;
+    pointer-events: none;
+  }
+  .gallery .turn.after {
+    right: 10px;
+    pointer-events: none;
+  }
+  .gallery .turn:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .gallery .turn.before,
+    .gallery .turn.after {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Guided cooking */
+  .count {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .trail {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .trail i {
+    flex: 1;
+    height: 5px;
+    border-radius: 5px;
+    background: var(--soft);
+  }
+  .trail .done {
+    background: color-mix(in srgb, var(--sub) 55%, var(--soft));
+  }
+  .trail .now {
+    background: var(--action);
+    transform-origin: left;
+    animation: grow 0.5s var(--ease);
+  }
+  .step-title {
+    font-size: 1.7rem;
+  }
+  .step-lines p {
+    font-size: 1.16rem;
+    line-height: 1.5;
+  }
+  .step-lines p + p {
+    margin-top: 8px;
+  }
+  .step-lines,
+  .step-title {
+    animation: rise 0.4s var(--ease) both;
+  }
+  /* The line being read aloud stays full strength; the others step back, still readable. */
+  .step-lines p {
+    transition: opacity 0.3s var(--ease);
+  }
+  .step-lines:has(.saying) p:not(.saying) {
+    opacity: 0.72;
+  }
+  /* Its buttons sit in the row of step tools as if they were written there. */
+  .voice {
+    display: contents;
+  }
+  .voice .speed {
+    min-width: 48px;
+    min-height: 56px;
+    align-self: flex-start;
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  /* What Kucino hears and answers floats above the buttons, so it is in sight from the stove
+     wherever the step has been scrolled to. */
+  .voice-note {
+    position: sticky;
+    bottom: calc(46px + var(--bottom));
+    z-index: 1;
+    padding: 12px 18px 13px;
+    border-radius: 24px;
+    background: var(--spoken);
+    box-shadow: var(--float);
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .voice-note:empty {
+    display: none;
+  }
+  .voice-note > span {
+    display: block;
+    animation: rise 0.4s var(--ease) both;
+  }
+  .voice-said {
+    margin-top: 2px;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    font-weight: 560;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .gather {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.8rem), 1fr));
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+  }
+  .gather li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.25;
+    background: var(--card);
+    box-shadow: var(--shade);
+    border-radius: var(--medium);
+    padding: 6px 5px 9px;
+  }
+  .gather img {
+    width: 100%;
+    max-width: 5rem;
+    aspect-ratio: 1.2;
+    object-fit: contain;
+  }
+  .gather b {
+    font-size: 0.9rem;
+    color: var(--brand);
+  }
+  .gather .name {
+    font-size: 0.8rem;
+  }
+  .gather small {
+    font-size: max(11px, 0.72rem);
+  }
+  /* What goes into one step: a line of pictures to know at a glance. */
+  .gather.used {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .gather.used li {
+    flex: 0 1 5.4rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .confirm {
+    width: 100%;
+    border-radius: var(--medium);
+    padding: 8px 14px;
+    background: var(--warm);
+    font-weight: 700;
+  }
+  .step-tools,
+  .step-actions,
+  .timer-set,
+  .timer-row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  /* Tools a cook taps without reading: a round picture as wide as a thumb, one word under it. */
+  .step-tools {
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px 14px;
+    padding-block: 4px;
+  }
+  .tool {
+    flex: 0 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 72px;
+    padding: 0;
+    border-radius: 20px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .tool-face {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--brand);
+  }
+  .tool:is(.ready, [aria-pressed="true"], [aria-expanded="true"]) .tool-face {
+    background: var(--chosen);
+  }
+  .timer-set {
+    justify-content: center;
+    animation: rise 0.3s var(--ease) both;
+  }
+  .step-tools:empty,
+  .timers:empty {
+    display: none;
+  }
+  .start {
+    background: var(--chosen);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-row {
+    padding: 8px 10px 8px 14px;
+    border-radius: var(--medium);
+    background: var(--soft);
+    margin-top: 8px;
+  }
+  .timer-row .circle {
+    background: var(--lift);
+  }
+  .timer-row > span {
+    flex: 1 1 100px;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+  .timer-row .time {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--brand);
+  }
+  .step-actions {
+    position: sticky;
+    bottom: calc(-24px - var(--bottom));
+    z-index: 1;
+    padding-block: 14px calc(12px + var(--bottom));
+    margin-bottom: calc(-24px - var(--bottom));
+    isolation: isolate;
+  }
+  .step-actions::before {
+    content: "";
+    position: absolute;
+    inset: 0 -18px;
+    z-index: -1;
+    background: var(--paper);
+    -webkit-mask-image: linear-gradient(#0000, #000 30%);
+    mask-image: linear-gradient(#0000, #000 30%);
+  }
+  .step-actions button {
+    flex: auto;
+    padding-inline: 1rem;
+  }
+  .step-actions .primary {
+    flex-grow: 2;
+  }
+  .toast {
+    position: fixed;
+    pointer-events: none;
+    cursor: pointer;
+    bottom: calc(84px + var(--bottom));
+    left: 50%;
+    transform: translate(-50%, 12px);
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 650;
+    border-radius: var(--round);
+    padding: 0.7rem 1.2rem;
+    background: var(--action);
+    color: var(--button);
+    opacity: 0;
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.45s var(--spring);
+    z-index: 4;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--roast) 16%, transparent);
+  }
+  .toast.visible {
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  @media (max-width: 640px) {
+    /* Floats just clear of the edges, like the sheets of iOS. */
+    .sheet {
+      width: calc(100% - 16px);
+      margin: auto auto 8px;
+    }
+    .sheet-panel {
+      max-height: calc(100dvh - var(--top) - 32px);
+    }
+    .sheet-body {
+      padding-bottom: calc(18px + max(0px, var(--bottom) - 8px));
+    }
+    .sheet-header {
+      padding-top: 0;
+    }
+    .grip {
+      display: flex;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.7);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0.2);
+  }
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+[hidden] {
+  display: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (hover: hover) {
+  .primary:hover {
+    filter: brightness(1.14);
+  }
+  .plain:hover,
+  .source:hover {
+    text-decoration: underline;
+  }
+  .ingredients li:hover {
+    background: var(--chosen);
+  }
+  .shot:hover img {
+    transform: scale(1.05);
+  }
+  .circle:hover,
+  .secondary:hover,
+  .small-action:hover {
+    background: var(--chosen);
+  }
+  .glass:hover,
+  .label:hover {
+    background: var(--lift);
+  }
+  .label[aria-pressed="true"]:hover {
+    background: var(--action);
+  }
+}
+/* Important is deliberate: an accessibility preference outranks every rule. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win. */
+    transition: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: reduced motion must win. */
+    animation: none !important;
+    scroll-behavior: auto;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .label:not([aria-pressed="true"]) {
+    background: var(--lift);
+    backdrop-filter: none;
+  }
+  .sheet::backdrop {
+    background: var(--night);
+  }
+}
+@media (prefers-contrast: more) {
+  .explode {
+    background: var(--lift);
+  }
+  .circle,
+  .primary,
+  .secondary,
+  .small-action,
+  .glass,
+  .ingredients li,
+  .instructions > li,
+  .checkbox span,
+  input:not([type="checkbox"]) {
+    outline: 1px solid var(--ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+  button,
+  .checkbox span {
+    border: 1px solid ButtonText;
+  }
+  .checkbox input:checked + span {
+    border: 4px solid Highlight;
+  }
+  .indicator {
+    outline: 2px solid Highlight;
+  }
+}

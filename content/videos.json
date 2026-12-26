@@ -1,0 +1,60 @@
+{
+  "adobo": [
+    { "id": "FWjp0ieChzs", "title": "Filipino Chicken Adobo Traditional Recipe", "channel": "Panlasang Pinoy" },
+    { "id": "mtyULaM6RfQ", "title": "Easy Chicken Adobo", "channel": "Panlasang Pinoy" },
+    { "id": "aoc1_LwKaUg", "title": "BEST \"Killer\" CHICKEN ADOBO | Panlasang Pinoy | Filipino Chicken Recipe", "channel": "Panlasang Pinoy" }
+  ],
+  "aglio": [
+    { "id": "GqTrjTq6v1w", "title": "Spaghetti Aglio, Olio e Peperoncino [English]", "channel": "Stefano Patara" },
+    { "id": "BiAbaEc5YKM", "title": "Great Pasta Doesn’t Need Much — Aglio, Olio e Peperoncino", "channel": "Denis Prokopyev" },
+    { "id": "gZw0LAN2KQs", "title": "10-Minute Italian Classic: Authentic Aglio e Olio e Peperoncino!", "channel": "Denis Prokopyev" }
+  ],
+  "gelato": [
+    { "id": "LLvwVMHtP_s", "title": "Delicious & Easy DIY Lemon Sorbet Recipe - 3 Ingredients (water, lemon and sugar)", "channel": "KENetic DIY" },
+    { "id": "5RglrCcyXH8", "title": "Make Your Own Lemon Sorbet - Crumbs", "channel": "Crumbs Food" },
+    { "id": "dBzD78w3Z2w", "title": "How To Make Fresh Lemon Sorbet / Lemon Sorbet Recipe", "channel": "Katherine Accettura" }
+  ],
+  "halo": [
+    { "id": "FVcxi4YKBZg", "title": "Simple Filipino Halo-Halo Recipe", "channel": "alwayshungry" },
+    { "id": "wxakdun-gUc", "title": "How to make Filipino summer dessert halo-halo", "channel": "CBC" },
+    { "id": "-2qZJ95Cv-s", "title": "How To Make Halo-halo (Filipino Style Dessert Recipe)", "channel": "Geoffreview (PinoyFoodie)" }
+  ],
+  "kare": [
+    { "id": "ll0lufTkGq4", "title": "How to Cook Oxtail Kare Kare", "channel": "Panlasang Pinoy" },
+    { "id": "Na6JTwQ66H0", "title": "Easy Oxtail Kare-Kare Recipe l Mel's Kitchen", "channel": "Mel’s Kitchen" },
+    { "id": "aswqe2g47a4", "title": "How to Make KARE KARE Oxtail Filipino BEEF Stew Recipe | Easy Version", "channel": "Abbey’s Joy of Cooking" }
+  ],
+  "pancit": [
+    { "id": "Xqs0ljKSRoU", "title": "Easy and delicious Filipino \"Pancit Bihon Guisado\" Recipe", "channel": "Khin's Kitchen" },
+    { "id": "T4E62_03_D0", "title": "Easy Pancit Bihon Guisado | Chicken & Vegetables (No Soggy Noodles!)", "channel": "KTJ kitchen" },
+    { "id": "c-8utqI6czc", "title": "The BEST Pancit Bihon Guisado Recipe | Filipino-Style", "channel": "Pinoy Taste Recipes" }
+  ],
+  "pears": [
+    { "id": "U3AfrJW5k1Q", "title": "Stewed Pears", "channel": "Golubka Kitchen" },
+    { "id": "hjT1DYjNcFQ", "title": "Simple Pear Compote", "channel": "Midwest Nice" },
+    { "id": "JkGwJw5AY7k", "title": "How To Make Poached Pears | Pear Compote Recipe", "channel": "CookingBoom" }
+  ],
+  "sinigang": [
+    { "id": "uRP16i5jN_k", "title": "Sinigang na Baboy Recipe | How to Cook The Best Pork Sinigang", "channel": "Pinoy Taste Recipes" },
+    { "id": "nxRKEEgsyec", "title": "PORK SINIGANG RECIPE (Sinigang Na Baboy)", "channel": "Yummy Kitchen" },
+    { "id": "LWH_KCB_exA", "title": "Sinigang na Baboy", "channel": "Chef Ron Bilaro" }
+  ],
+  "sinigang_beef": [
+    { "id": "KOTFW1OYe2o", "title": "How to Cook Beef Ribs Sinigang (Beef Soup or Sinigang na Baka)", "channel": "Panlasang Pinoy" },
+    { "id": "gRk3hDa2J5c", "title": "How to Cook Authentic Beef Sinigang | Filipino Sour Soup!", "channel": "Jingle Butler" },
+    { "id": "b_XqoQ5eVN8", "title": "BEEF SINIGANG | SINIGANG NA BAKA", "channel": "JM Simple-Cooking" }
+  ],
+  "sinigang_chicken": [
+    { "id": "OV3UDW53S3Q", "title": "How to Cook Sinigang na Manok | Chicken Sinigang | Chicken Recipe", "channel": "JEAN cooking" },
+    { "id": "gPbagTlwQ50", "title": "Sinigang na Manok Recipe", "channel": "Nina Bacani" }
+  ],
+  "sinigang_lamb": [
+    { "id": "6YtjCAzTMeI", "title": "HOW TO COOK SINIGANG NA LAMB / BY GRACE ZULUETA LUTO NI MANAY", "channel": "Grace Zulueta" },
+    { "id": "hC8UkO0XMiU", "title": "#17th Series #MY SINIGANG NA TUPA (LAMB STEW)", "channel": "Abner Yalung" }
+  ],
+  "tinola": [
+    { "id": "ZnySXYxTToE", "title": "Classic Tinolang Manok | The Best Chicken Tinola Recipe", "channel": "GetRecipe" },
+    { "id": "Tv9frx6g0ms", "title": "How to Cook Tinolang Manok the Classic and Simple Way | Chicken Tinola | Easy Chicken Recipe", "channel": "Hello Munchy" },
+    { "id": "JNHRifTfuGo", "title": "The best Chicken Tinola | Cooking guide for beginners", "channel": "Delightfood" }
+  ]
+}

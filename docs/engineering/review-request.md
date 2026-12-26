@@ -1,0 +1,258 @@
+# Review request: redesign, photo console and in-app video
+
+For Codex or another authorized agent that did not write this code. Nobody has independently reviewed it. Read [AGENTS.md](../../AGENTS.md) first.
+
+- Pull request: [#3](https://github.com/nasrinaiv0/Kucino/pull/3), draft, branch `claude/wonderful-newton-7jushj` into `feature/immersive-recipes`. Review the current head and record its SHA.
+- Author: Claude, frontend lead. The owner asked for the redesign and, on 22 December 2026, told Claude to make the native video change, which is normally Codex's.
+- History and reasons: [change journal](change-log.md), from the first Claude entry on.
+- Rules: report findings, do not merge, deploy, sign, publish or push to this branch without the owner's word.
+
+## Set up
+
+Node 24.22 or later. Run these from a clean checkout.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+npm run check
+npm run test:e2e -- --project=chromium --trace off
+python3 -I tools/photos/test_fetch.py
+```
+
+The end-to-end tests stub YouTube. Requests they cannot reach outside are harmless.
+
+## 1. Changed pictures and models (please confirm)
+
+`content/bindings.json` pins every file the app may show. This pull request changes all 184 model and picture pins that existed: the models and pictures of 9 dishes and of 83 ingredient lines. It adds 96 pins for three new recipes (section 2). No existing recipe text or version pin changed. The author accepted these pins, so they need a second person. Five halo-halo ingredients (mung, chickpeas, kaong, nata and ube jam) were rebuilt once more on 26 December, which changed ten of these pins again.
+
+The models come from the [C++ food forge](../../tools/forge/README.md), added on 23 December.
+
+List them:
+
+```sh
+git diff origin/feature/immersive-recipes...HEAD --stat -- content/bindings.json content/previews content/cooked content/raw
+```
+
+Compare one, old then new:
+
+```sh
+git show origin/feature/immersive-recipes:content/previews/adobo.webp > /tmp/adobo-before.webp
+```
+
+- [ ] `node tools/bindings.ts` after a build writes `build/bindings.candidate.json` identical in content to `content/bindings.json`.
+- [ ] Each dish picture shows the dish and only ingredients its recipe lists. Meat looks cooked.
+- [ ] Each ingredient picture shows that ingredient, whole and not cropped.
+- [ ] `node tools/forge.ts --verify` reports that all 70 models match, or explain the difference in compiler, processor or Blender version. Dishes and ingredients can be checked apart: `cooked --verify` needs no Blender.
+- [ ] No ingredient was added, removed or renamed in a dish, and `python3 -B tests/asset-raw/test_raw.py` and `python3 -B tests/asset-cooked/test_cooked.py` pass.
+- [ ] The foods sculpted again look right to someone who cooks with them: tomato, prawns and milk, and everything listed in [Sculpted in Blender](../../tools/raw/README.md#sculpted-in-blender).
+- [ ] `tools/forge/main.cpp` rejects bad input before using it. It runs only on the build machine and reads only files from this repository.
+- [ ] All pictures come from `tools/previews.ts`. The live 3D dish lands in the same place when it replaces the picture.
+
+## 2. Sinigang without pork (food safety, content, server)
+
+The owner asked for beef, chicken and lamb in place of pork, to respect culture and belief. The author wrote the recipe and safety text, which is normally Codex's.
+
+- [ ] `content/recipes/sinigang_{beef,chicken,lamb}.json`: amounts, steps, allergens and safety notes are right in all three languages. Beef and lamb say 63°C (145°F) and a 3 minute rest, chicken 74°C (165°F).
+- [ ] The pork recipe is unchanged. Compare its pins with the base branch.
+- [ ] The source credit is still true: the text says Kucino replaced the pork.
+- [ ] `apps/api/catalog.ts` and `apps/api/media.ts` (Codex's files): the three ids are registered next to sinigang and nothing else changed.
+- [ ] The sheet says "If you eat halal or kosher, buy meat with that mark on its label. Kucino cannot check it." Decide whether that wording is enough. Fish sauce, tamarind paste and MSG are not checked either.
+- [ ] The chosen meat is kept on the device (`apps/mobile/meats/choice.ts`). It can hint at religion. Since the planner it is sent with each plan request so the right version is priced (`apps/mobile/plan/wish.ts`); the server must not store or log it. Decide whether that is acceptable or whether the planner should price pork dishes another way.
+- [ ] The seven new tutorials in `content/videos.json` show the named meat and no pork. The author checked titles, channels and that embedding is allowed, and did not watch them.
+
+## 3. Photo console (security)
+
+`npm run console` serves a page on this computer where the owner changes dish photos. Code: `apps/console`, shared checks in `tools/photos.ts`, tests in `tests/unit/console.test.ts`. It writes to `content/photos` and can run one fixed build command.
+
+- [ ] It listens on 127.0.0.1 only and is not reachable from the app or its API.
+- [ ] Every API call needs the start-up key. The key stays in the address fragment and out of logs and requests to other sites.
+- [ ] Host and Origin checks stop another website, including by DNS rebinding.
+- [ ] Uploads: size, pixel and type limits hold, metadata is stripped, and bad files leave nothing behind.
+- [ ] File names, dish names and the manifest cannot escape the photo folder.
+- [ ] Photos can be read on this computer without the key. Decide whether that is acceptable.
+- [ ] Two uploads at once, or a crash mid-write, cannot lose the list.
+
+## 4. YouTube in the iPhone and Android apps (security, privacy, stores)
+
+Before, both apps blocked all outside content. Now the tutorial player may load inside its own frame. Code: `apps/native/ios/{App,Navigation}.swift`, `apps/native/ios/Network.json`, `apps/native/android/{Navigation,RecipeActivity}.java`. Tests and commands: [native notes](native-recipes.md#video-tutorials).
+
+- [ ] Only `www.youtube-nocookie.com/embed/<11-character id>` can open in a frame, and it can never replace the recipe page.
+- [ ] The eleven allowed hosts are right. They come from watching the player's requests. Two serve advertising, kept because hiding YouTube's adverts is believed to break its terms. Please check the current terms.
+- [ ] Android cannot tell which frame asks for a file, so there the page's own content policy (`apps/api/http.ts`) is what keeps the recipe page away from those hosts. Decide whether that is enough.
+- [ ] Offline workers still get no outside access.
+- [ ] YouTube asks apps to identify themselves in the Referer header ([rules](https://developers.google.com/youtube/terms/required-minimum-functionality)). The demo sends its local address. Choose the production value.
+- [ ] Apple's privacy details and Google's data safety form must cover YouTube before release. `PrivacyInfo.xcprivacy` is unchanged.
+- [ ] On real devices: a video plays, stops when the app goes to the background, and Back works. Playback may need a second tap, and Android has no full-screen button.
+
+## 5. Chefs, picks and recipe credit (rights, facts)
+
+- [ ] Names and portraits need legal clearance. An open photo licence covers the photo, not the person's name or likeness.
+- [ ] An editor checks every statement in `content/chefs/chefs.json`, in all three languages, against a reliable source.
+- [ ] The app says the chefs are not affiliated and none of the recipes are theirs. It says recipes are not original and are recreated from the published source credited on each page. Check the wording in `apps/mobile/shell/notice.ts`, `chefs/pages.ts`, `explore/explore.ts` and `detail.ts`.
+- [ ] No recipe is described as a chef's own. The sources are Wikibooks, Pellegrino Artusi and Alexis Soyer.
+- [ ] Chef's specials are Kucino's picks: adobo, halo-halo, kare-kare and sinigang (`content/shelves.json`).
+- [ ] Every photo in `content/photos/manifest.json` has the right author, licence and link, and shows the named dish.
+- [ ] A Filipino and an Italian speaker read the new text.
+
+## 7. Meal planner (calculations, prices, privacy, safety)
+
+The owner asked Claude for a planner that suggests dishes from a budget. Its maths, its endpoint and its price file are Codex's areas.
+
+- [ ] `packages/calculation/plan.ts`: whole-centavo sums with exact fractions, packs rounded up, a child as half an adult portion, a range at its larger end. Check the rounding and the ranking (fits first, then how many it feeds, then price).
+- [ ] `apps/api/plans.ts` and `packages/contracts/plan.ts`: input limits, the 8 KB body cap, the demo session check, and that a typed line is read and thrown away, never stored or logged.
+- [ ] `content/prices.json`: 35 ingredients have a price with publisher, date and link; 7 have none. Prices come from different weeks and some from one shop. Choose a proper source before release.
+- [ ] `content/meals.json`: which meal each dish suits and how many it feeds are Kucino's estimates.
+- [ ] `packages/domain/ask.ts`: an allergy with no food named stops every suggestion; "halal" and "kosher" only leave pork out and say nothing is certified. Decide whether that wording and behaviour are safe enough.
+- [ ] The plan and the person's wishes (budget, household size, foods avoided) stay in the browser's storage until "Start over". Decide whether that needs a notice or a shorter life.
+
+## 8. Glass kit and a looser security policy (security, dependencies)
+
+The owner chose `@moerat/liquid-glass` 0.1.0 as the glass kit for the web and Android ([ui-kit.md](../design/ui-kit.md)). Claude added it. Two of its needs touch the security policy that Codex owns, so both changes are small and both need a yes or a no.
+
+- [ ] `apps/api/http.ts`: `worker-src` went from `'self'` to `'self' blob:`. The kit builds its drawing worker from its own code as a blob. This also lets any script already running on the page start a worker from a blob. `script-src` is unchanged, so no new script can be loaded.
+- [ ] `apps/api/http.ts`: `style-src` now also allows one stylesheet by its SHA-256 hash, the one the kit writes into the page. `'unsafe-inline'` was not added. `tests/e2e/glass.spec.ts` fails if the browser reports any policy violation, so a changed kit cannot pass unseen.
+- [ ] The package: one maintainer, first published 19 December 2026, no dependencies of its own. Claude read the built code for network calls, `eval` and storage use and found none; it checked the download against the registry's hash. That is a reading, not an audit. The version is pinned exactly.
+- [ ] `apps/mobile/shell/liquid.ts` is the only file that imports the kit. If the answer is no, removing the one call in `shell/material.ts` returns every surface to the glass the page draws itself, and both policy lines can go back.
+- [ ] `tools/build.ts` changes the kit as it is bundled: six numbers in its scene file are set to zero so it draws no line around a surface (owner direction: no rims or borders). The build stops if a new version words them differently.
+- [ ] `@iconify-json/mingcute` 1.2.10 (icons, development only, Apache 2.0) replaced `@phosphor-icons/core`, and `@fontsource-variable/google-sans-flex` 6.0.0 (OFL 1.1) replaced Fraunces. Both need confirming.
+
+Known limits: the kit's drawing catches up one frame after the window is resized; text on its glass was measured at 4.5:1 or more over black and over white, in Chromium only; nothing was measured on an Android phone, where speed is the open question.
+
+## 9. Voice while cooking (privacy, permissions, safety)
+
+The owner asked for spoken instructions that obey "pause" and "continue". Claude built the page side. The app side (speech and listening on the device) is in `apps/native` and is listed with the native work.
+
+- [ ] `apps/mobile/voice/driver.ts`: the page sends orders to the app (`speak`, `pause`, `resume`, `stop`, `listen`, `deafen`) and reads its reports from a `kucino-voice` event. Every report is checked field by field before use. Text heard is capped at 80 characters, compared with short word lists and dropped; the last question stays on the screen beside its answer until the next one or the next step. It is not stored, logged or sent to the server. Please confirm nothing else on the page can read it.
+- [ ] Listening starts only when a person presses "Talk to Kucino", is never remembered for the next visit, and is switched off when the guide closes. The web page still may not use the microphone (`Permissions-Policy: microphone=()` is unchanged), so a browser reads aloud but never listens.
+- [ ] The app must do speech-to-text on the device only. If a phone can only do it by sending audio away, the app should report `unavailable` and the page then says so. This is the app's promise to keep, so please check the native code against it.
+- [ ] `apps/mobile/voice/controls.ts`: a spoken "next" follows the button's rules. It cannot pass a safety step that is not ticked, and it cannot finish a recipe. A spoken "pause" pauses the reading only, never a cooking timer. Tests: `tests/e2e/voice.spec.ts`, `tests/unit/voice.test.ts`.
+- [ ] `apps/mobile/voice/heard.ts`: while the app is reading, only "pause" is obeyed, and command words that are in the sentence being read are ignored, so the app's own voice cannot command it. The Filipino and Italian command words were written by a non-native speaker.
+- [ ] Store forms and permission texts for the microphone and speech recognition are Codex's and legal's to write.
+
+## 10. Filters and categories (content truth, shelf data)
+
+- [ ] `tools/shelves.ts` now gives each dish `minutes` and `meals`. `minutes` is preparation plus cooking, and only where a recipe publishes both; today one recipe does. It is a way to browse, not a statement about food safety. `meals` is read from the planner's `content/meals.json`, so if that file changes shape the shelf build must follow.
+- [ ] Five kinds of dish (salad, snack, bread, pastry, drink) are in the list with no recipe. They are named once, in words, as "not in the collection yet" and are never a control. Please confirm a recipe shelved under one of them shows up by itself; that path was not exercised.
+- [ ] A dish that does not state a fact is never a match for it, and the group says how many dishes that leaves out. Difficulty is unknown for 5 dishes and "Served" for 1.
+- [ ] "Hide ingredients" matches words in ingredient lists. Its note says it is not an allergy check and not a guarantee. It is kept for the visit only and never written to the address.
+- [ ] Explore has no chef filter, because no recipe is tied to a chef. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
+- [ ] `apps/mobile/explore/address.ts`: filter choices live in the address. Only short plain words are read back, and values that are not on offer are dropped.
+
+## 11. New light and the take-apart motion (performance, contract)
+
+- [ ] `content/bindings.json`: the pins of the stills in `content/previews` changed, because every still was rendered again under the new light. The models themselves did not change in this step.
+- [ ] `apps/mobile/viewer/stage.ts`: the frame clock is capped at 50 ms a frame (`LONGEST_FRAME`). A device steadily under 20 frames a second would see the opening run longer than its 0.9 s. Please judge the cap on a real low-end phone.
+- [ ] `apps/mobile/viewer/depart.ts`: a cooked part is treated as a sauce if it is flat, broad and low. A hint per part in the scene contract would replace this guess; that contract is yours.
+- [ ] `apps/mobile/viewer/glass.ts`: `thinly()` stops glass flashing white while turning and may cost about 3% of a frame on the heaviest dish. Measured only in a software renderer.
+- [ ] Under reduced motion a second canvas (hidden from assistive technology, no pointer events) sits after the 3D canvas for under a second while the two states cross-fade.
+
+## 12. The apps around the page: behaviour, voice, iCloud, build workflow (native build, privacy, CI)
+
+Claude wrote these at the owner's direct request. Native build configuration, permissions, CI and store compliance are Codex's, so please treat all of it as a proposal. Details are in [native recipes](native-recipes.md).
+
+- [ ] **Nothing was compiled for iOS, run on a device, signed or uploaded.** The Swift was type-checked against stand-in modules in `tests/native/apple`, which are not Apple's SDK. The Android APK and bundle compiled here and bundletool accepted the bundle.
+- [ ] `.github/workflows/native-build.yml`: started by a person only, read-only token, unsigned unless `sign` is chosen. **It has never run.** The two action commit ids were read with `git ls-remote` by the helper that wrote the file; the author could not check them again from this session. `ubuntu-24.04` and its Java 21 are from memory, and `macos-26` from a GitHub issue. Please verify all four before the first run, and decide who may start a signed run (a protected environment is suggested).
+- [ ] New permissions: Android `RECORD_AUDIO` and a `<queries>` entry for speech; iOS `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription`. Speech is recognised on the device only; please confirm that on each platform, and the wording of the two iOS reasons.
+- [ ] `apps/native/ios/Cloud.swift`, `CloudOrder.swift`, `apps/mobile/shell/cloud.ts`: iCloud key-value copy of saved recipe ids, language, theme and accent. Off until a build carries the entitlement and the `KucinoCloud` key. **Nothing of the planner (budget, household, foods to avoid) and not the meat choice may go in**; the Swift side refuses any other key. Please check this against App Review guideline 5.1.3 and the privacy answers for the stores.
+- [ ] `apps/native/android/Shell.java` and `apps/mobile/shell/phone.ts`: the Android app hands the page one private message port. The page accepts it only when the message has no window and no origin. Please review the sender check on both sides.
+- [ ] `apps/native/android/sign.sh`, `apps/native/ios/archive.sh`: secrets arrive by name, are written to a private temporary folder and removed on exit. Please review before any real key is used.
+- [ ] Deprecated calls the Swift uses because nothing newer could be compiled here: `SFSpeechRecognizer` with `installTap`, and Android's `createOnDeviceSpeechRecognizer` needs Android 12.
+- [ ] Still open from the [platform checklist](platform-checklist.md): both apps open `http://127.0.0.1:4173`, the Android target is 35 (36 is expected by the stores), the outside-link list in `apps/native/assets/sources.txt`, and the Android version code is always 1.
+- [ ] The apps list three languages (`CFBundleLocalizations`, `knownRegions`, Android `res/values-*`), while the page now offers more. The store listing and the permission texts need the same languages.
+
+## 13. Languages (content, fonts, right to left)
+
+- [ ] `apps/mobile/locales/*.json` are **machine translations** that no native reader has checked. English, Filipino and Italian are written by hand and stay in the code. A language appears in the picker only when its file is complete.
+- [ ] Words for a language are fetched when it is chosen, and so are the letters for alphabets beyond Latin (`tools/build.ts`, by `unicode-range`). Both are kept for offline use after the first use, not before.
+- [ ] Recipes, chef pages and planner prices are in English, Filipino and Italian only. In any other language the app's words change and the recipe text stays English.
+- [ ] Right to left: back and onward arrows turn round and corner positions follow the reading direction. Swiping between dishes and the photo carousel is not mirrored.
+- [ ] Names filled into a sentence (a dish, a filter word) are not inflected, which reads oddly in languages with cases.
+
+## 14. The halal mark (content, law, religion)
+
+The owner asked for a halal mark on every halal dish. The mark says **"Halal-friendly"**, never "certified", and it is Kucino's own drawing. The rule and the list are Claude's and need a knowledgeable person's yes before release.
+
+- [ ] `content/halal.json` gives each ingredient one word: `fine`, `certified` (meat and stock: buy it certified), `label` (soy sauce, fish sauce, vinegar, MSG, tamarind paste, ube jam, ube ice cream and leche flan: check for alcohol or gelatin), `differs` (shrimp and shrimp paste: not every school allows them) or `never` (pork). **A Muslim scholar or a halal authority should read this list.** So far nobody has.
+- [ ] `packages/domain/halal.ts`: a dish gets the mark only when every ingredient is listed and none is `never`. A new ingredient that nobody has listed stops the build. The published result is 11 of 12 editions: all but the pork sinigang.
+- [ ] The owner supplied the mark and chose its place: the words alone, white on dark and green on light, in the lower right corner of a dish's card and the lower left of the dish on its page, with "Halal-friendly" among the facts. **On a card it says "HALAL" with nothing beside it, so it can be read as a certificate.** Legal and a halal authority should decide whether that is acceptable in each market. The picture's author and licence are not known.
+- [ ] Pressing the mark on the recipe says what the recipe lists, what to buy certified, which labels to check, and that this is not a certificate.
+- [ ] Photos and videos are by other cooks. The titles of the photos of marked dishes name no pork, and the pork sinigang's photos are never shown with a marked version. What is in the pancit photos cannot be told from their titles.
+- [ ] Law: the Philippine Halal Logo belongs to the Halal Board (Republic Act 10817), and other countries have rules of their own on using the word. Legal should confirm "Halal-friendly" is allowed in each market and store listing.
+- [ ] Kosher has no mark. It also depends on mixing meat and milk, on fish and on supervision, which an ingredient list cannot show.
+
+## 15. Talking with Kucino while cooking (safety, privacy, AI)
+
+- [ ] `apps/mobile/voice/{ask,answer,talk,scene}.ts`: spoken questions are matched against short word lists on the page and answered from the recipe, the current step and the timers. There is no language model, no network request and no stored speech. The answer to "is it cooked" or "what temperature" is always the recipe's own safety text after "I cannot see your food". It never says that food is done, safe or free of an allergen.
+- [ ] A spoken order can start a timer, only for a length that was clearly said or that the recipe gives. It cannot stop one. "Timer started" is said after the server has it.
+- [ ] Amounts are the server's own measurements, read out. Where a name fits two ingredients, both are read.
+- [ ] iOS: the recognition hint in `Voice.swift` changed from `.confirmation` to `.dictation`, since whole questions are now expected. Untested without a device.
+- [ ] The Filipino and Italian questions and answers were written by a non-native speaker.
+- [ ] **PersonaPlex was asked for by the owner and is not connected.** See [the note on it](personaplex.md) for why, what it would cost to try, and what has to be true first.
+
+## 16. The planner's second version and the optional model reader (calculations, privacy, AI)
+
+- [ ] `packages/calculation/plan.ts`: a day's menu shares one shopping list, so packs are rounded up once for all dishes. "One shop saves" is the difference between that and buying for each dish alone. Check the sums, and the new orders `cheapest` and `home`.
+- [ ] `packages/contracts/plan.ts` changed: `budget` may be `null` until the first message is read, and `home`, `sort` and `allow` are new. `POST /v1/plans/generate` is still in memory only, still needs the demo session, and still stores nothing. **There is no limit on how often one session may call it.** With a paid model behind it, that has to be added first.
+- [ ] `apps/api/{reader,model-reader}.ts`: the model is off unless `KUCINO_READER=model`, `ANTHROPIC_API_KEY` and `KUCINO_READER_MODEL` are all set. None is set anywhere, no request was ever made to a real model, and the tests use a stand-in for the network. What is sent is the typed line and the names of foods Kucino knows. What comes back must fit a strict schema, a food must be one that was sent, and anything else falls back to the rules.
+- [ ] The model may add an allergy, a food to avoid or a halal question. It cannot take one away, and cannot set a budget, a price or an amount. Check `joined` in `reader.ts`.
+- [ ] Privacy: nothing is sent before the person presses "Allow" for that company by name, and Settings of the planner can take it back. The provider's own retention terms need a legal reading and a line in the privacy policy.
+- [ ] Dependency: `@anthropic-ai/sdk` 1.25.0 and eight packages under it, on the server only. One of them, `fast-sha256`, is under the Unlicense.
+
+## 17. The welcome, simpler screens and themes (content, sessions)
+
+- [ ] `apps/mobile/intro`: the lines are spoken by the device's own voice after a press. The Filipino and Italian lines were written by a non-native speaker.
+- [ ] `apps/mobile/guide.ts`: closing the cooking sheet in the middle of a step now sends `pause`. Timers go on running, and Home offers to continue. Confirm that this fits the session rules.
+- [ ] Shorter warnings: please read the allergy, temperature, halal, chef and privacy texts as they are now. Their meaning was meant to stay the same. The old wording is in the diff.
+- [ ] `apps/native/ios/CloudOrder.swift`: `palette` joins the closed list of what may be kept in iCloud. It holds one of three words. The launch screens and the Android window behind the page stay in Cozy's colours whichever theme is chosen.
+
+## 6. Not verified by the author
+
+- Nothing ran on an iPhone, iPad or Android device, or in Safari.
+- The iOS app code was checked for syntax, not compiled, because that needs a Mac.
+- Speed was measured only in a software renderer. Adobo is the heaviest dish.
+
+## Report back
+
+Add a dated entry to the [change journal](change-log.md) or a review on the pull request with: reviewer and tool, SHA reviewed, commands and results, then findings as `file:line`, what goes wrong, how to reproduce it, and severity (blocks release, should fix, minor). State which boxes above you checked and which you could not. An unchecked box is not a pass.
+
+## 18. Phone apps: icons, links and new orders (native build, security)
+
+Added on 26 December.
+
+- [ ] `apps/native/assets/sources.txt` grew from 13 to 122 addresses, written by `tools/links.ts` from the content files. The apps compare whole addresses and ask before opening the browser, as before. Please confirm that every price and photo source may be opened from the app.
+- [ ] Two new orders from the page: `touch:done` and `awake:on|off` (`ShellOrder.swift`, `ShellOrder.java`). Each app lets the screen sleep again when its page reloads or fails.
+- [ ] Android keeps the address of the page that was left in its saved state, and opens it only if `Navigation.isPage` accepts it.
+- [ ] iPhone: `Assets.xcassets` is new in the Xcode project and in `build.sh` (`actool`, then a merge into `Info.plist`). It was written without a Mac, so it is unproven.
+- [ ] Still yours: Android target level 36, and web files inside the apps.
+
+## 19. Languages (content safety, legal)
+
+- [ ] 71 machine-made catalogues in `apps/mobile/locales`. Native readers are needed before any is offered in a shop, beginning with the allergy, temperature, halal, consent and price lines.
+- [ ] Recipes and safety notes appear in English inside those languages. Decide whether a market may be opened with that.
+- [ ] `t()` puts catalogue text on the page as text, never as HTML. Please confirm.
+
+
+## 20. The owner's picture library (rights, content)
+
+- [ ] The pictures look made by an image model, and nothing in the library says how, by whom or under what terms. The app calls them "AI image made for Kucino" on the owner's word. The owner confirms their origin and the right to publish them: they are in this public repository.
+- [ ] Names, countries and main ingredients of 108 dishes in `content/menu/dishes.json` were written from general knowledge and the pictures. An editor checks them, first those with more than one country.
+- [ ] No coming dish carries a halal mark, a price, a time or a recipe. `tests/unit/menu.test.ts` keeps the pork pictures off adobo and kare-kare.
+- [ ] Some of the pictures show a cook's face. If they are not of real people, nothing is needed; if any is, their consent is.
+
+## 21. Layers on the 3D food (please confirm)
+
+- [ ] The twelve cooked models and their stills changed, and with them their pins in `content/bindings.json`. `node tools/forge.ts cooked --verify` rebuilds them to the same bytes.
+- [ ] `tests/asset-cooked/test_cooked.py` now names which foods wear drops. Its limits for size, overlap and watertight parts are as they were.
+
+## 22. The hosted copy (security, privacy, architecture)
+
+The owner asked to see Kucino in a browser. A merge to `main` publishes to `kucino.nasrinai.com` through the Vercel project that was already connected. It is a demonstration, not the production service of `docs/architecture.md`.
+
+- [ ] `guard()` in `apps/api/http.ts` accepts a list of host names for the hosted copy, and requires `https` for their origin. On a computer nothing changed.
+- [ ] `HostedProfiles`: the profile id is a hash of the random 256-bit key in the person's cookie, so any server can answer and none keeps a list. Leaving clears the cookie but cannot cancel a copied key. Any well-formed key opens an empty profile.
+- [ ] A cooking session another server started gives 503, not 404, because the app drops a dish that is gone.
+- [ ] Data is in memory and is lost at a restart. Real users need the database first, and a privacy policy.
+- [ ] The request limit counts per server, not per person.
+- [ ] Models and stills are public files with content digests as names. `retire()` does not reach them: withdrawing a dish needs a new deployment.
+- [ ] `modelBytes()` accepts a packed answer. Size and SHA-256 are still checked on what arrives.
+- [ ] Chef names and portraits, the halal mark and all food-safety text can now be read by anyone with the address, before the reviews in sections 2, 5 and 14.

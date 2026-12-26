@@ -20,6 +20,7 @@ This charter applies the same responsibility allocation as [Vayad AGENTS.md](htt
 | Frontend React/TypeScript, mobile/web UI/UX, design system, typography, spacing, layout, branding, responsive behavior and accessibility | Claude |
 | Animation, motion, transitions, micro-interactions, interaction design, visual effects and native/web user-facing experience | Claude |
 | Frontend optimization: rendering, bundle size, UI caching, asset delivery, frame pacing, loading states, input responsiveness and visual regression | Claude |
+| AI-made recipe pictures, five per recipe, in `content/photos` (owner direction, 23 December 2026) | Codex only, following [the brief](docs/engineering/recipe-pictures.md) |
 | Debugging, testing and defect resolution | Both within assigned domain |
 | All other implementation work not explicitly assigned to Codex | Claude, provided Codex's reserved boundaries are not overridden |
 

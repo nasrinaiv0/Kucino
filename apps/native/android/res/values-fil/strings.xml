@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline">Hindi mabuksan ang demo ng mga resipe. Suriin ang server at koneksiyon sa USB.</string>
+    <string name="retry">Subukan muli</string>
+    <string name="source">Buksan ang sanggunian sa browser?</string>
+    <string name="open">Buksan</string>
+    <string name="missing_browser">Walang magagamit na browser para sa sanggunian.</string>
+    <string name="viewer">Hindi magamit ang Android WebView. Suriin ang mga setting ng browser.</string>
+</resources>

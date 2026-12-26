@@ -1,0 +1,14 @@
+node_modules/
+build/
+.vercel/
+dist/
+.cache/
+.env*
+*.sqlite*
+artifacts/
+playwright-report/
+test-results/
+*.log
+__pycache__/
+*.pyc
+.DS_Store

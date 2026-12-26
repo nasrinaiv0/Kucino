@@ -1,0 +1,357 @@
+# Kucino implementation journal
+
+This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
+
+## 20–21 December 2026, foundation
+
+- Inspected both upstream branch trees, merged architecture PR #1 and the complete design and requirements set. Baseline e19b8b7eb57f364e2c4b6b4ccb9cfb948685ebc2. Scoped Codex ownership was explicitly authorized. No application code existed. Added the isolated Node 24 TypeScript workspace, exact dependency lock, formatter, strict compiler settings, build exclusions and contract tests. No project secrets or production endpoints.
+- Built immutable catalog validation, exact fractional and ranged ingredient scaling, English and Filipino measurements, recipe and cooking contracts, ownership-scoped SQLite migrations, durable sessions, optimistic revisions, independent timers, idempotent completion, bookmarks, pantry safeguards and tests. Details in [session store](session-store.md). A pre-integration run passed 65 tests. This earlier run does not cover following revisions.
+- Added local HTTP service, disposable synthetic profiles, request validation and isolation, public and per-actor restricted media authorization, integrity, takedown and scene binding. Implemented offline GLB import validation, simplification, embedded images, meshopt compression and content-addressed delivery.
+- Imported six versioned Filipino adaptations and one Italian adaptation, with source and changes in [recipe credits](../../content/recipes/README.md). The owner chose an open-license demonstration. Additional request for historical public-domain chef content is pending separate source verification. No inference of endorsement or chef license.
+- Created original ingredient, dish and studio assets in content with procedural tools and model tests. Added native UIKit and Android viewer evaluation projects and [native evidence notes](native-recipes.md). No signing or production deployment.
+- Owner clarified worldwide access includes France. Any earlier exclusion is superseded. Added worldwide policy tests and [market guidance](worldwide.md). Local cultural and legal review remain necessary. Owner requested iOS behavior, frontend-quality.md, fewer repetitive reviews and persistent documentation. Added a single project reviewer specification, checksum inventory and fixture test covering changed, staged, new, deleted and linked files. No review has been granted.
+
+## 21 December, interactive rendering in progress
+
+- Implemented measured slot layout, viewport and label separation checks, reversible 1080 ms motion, multi-pointer intent, geometry support bounds, on-device integrity checks and resource cleanup helpers in apps/mobile/viewer. Tested the pure geometry, intent, viewport and handoff fixtures. The WebGL 2 studio uses Three.js r187, generated linear HDR environment, PBR, key shadows and soft contact shadow textures. tools/previews.ts uses the same renderer to generate local stills.
+- At the 14:49 UTC workspace resumption, confirmed restored files and branch. The first Playwright renderer check ran in Chromium with software WebGL 2. Scratch outputs for adobo, chicken, garlic and soy were inspected. A sandbox-only Chromium crash was resolved by running the approved local browser process with IPC. Six cooked dishes and 52 raw ingredients exist at this point.
+- Next steps at this checkpoint include an interactive application, Italian API integration, pinned media binding, chef-source audit, browser and platform evidence, review and fresh checks. See later entries for completion status. Use the exact final report for acceptance.
+
+## 21 December, additional catalog and working components
+
+- Added multilingual recipe names and server-formatted units in Italian, including the sourced two-serving aglio method. Added historical editions of Artusi and Soyer with an exact source and version guard. Gastronomic context is independent of the visitor's location. No demographic or belief inference.
+- Added separate cooked models and raw lemon, pear and sugars. Full set now has nine dishes, 56 indexed ingredient models and 84 lines. Integrated static WebP previews, SHA-bound thumbnails, model integrity checks, gesture controls, adaptive rendering, camera-facing groups, measured labels, geometry bounds, collision rejection and viewport-aware state. Compared AgX, ACES and Neutral with the actual assets. Selected Neutral for more natural sauce and skin color.
+- Implemented DOM components and detail view, ingredients, recipe method, edition credits, localization, accessibility controls, session client, encrypted IndexedDB recovery with pending revisions and short grants, public shell cache, build script, platform policies and browser test contracts. Scoped host checks included two matching unsigned Android builds. No signed app or successful iOS or Android device acceptance. Further work is tracked in CONTINUE.md.
+- At 22:23 UTC restored the working tree. The owner requested commits, PRs and transferable handoffs. Preserve all scoped paths, omit personal records, artifacts, credentials and shared toolkit files. The development branch remains in review.
+
+- Draft PR #2 now contains the initial handoff. Connected the public shell to a pinned recipe hash, server data, language and theme settings, ingredient exclusions held only in memory, saved recipes and confirmed history in apps/mobile/main.ts. Browser startup still needs the guide and style modules. Recorded the owner’s 5% checkpoint instruction in CONTINUE.md.
+
+- apps/mobile/guide.ts connects recipe preflight, critical safety checks, local-only narration where available, independent timers, pause/resume, conflict recovery and explicit confirmation. TypeScript passed. Importer validated 65 models and rebuilt 24 raw assets after the final authoring pass. Browser verification follows styling.
+
+- Added the 30% safe-area viewer, editorial typography, theme and layout rules, floating controls, guided sheets and thumbnails regenerated from the final raw models. First Chromium exercise reached synchronized 1½ batches (6 cloves of garlic). An ambiguous test matched the canvas and the dedicated Reassemble button. Changed the test to exact accessible name and started a full rerun.
+
+- Captured the actual light Chromium views and measured projection data at b9d5afe in docs/evidence/b9d5afe. All 106 Node tests and six Chromium flows passed. WebKit passed three encryption tests, while the three full UI tests initially failed because WebKit received HTTP 403 on the same-origin bootstrap. Preserve strict origin validation and resolve client header behavior.
+
+- Catalog now verifies the reviewed recipe, source, raw model and preview digests via content/bindings.json. Normal builds never rewrite these pins. tests/contract/publication.test.ts passed for 84 lines across nine editions and both quality levels. TypeScript passed. Changing Referrer-Policy to same-origin restored a real WebKit origin and HTTP 200 during bootstrap. The API still rejects opaque and foreign origins.
+
+- Added npm run review, lock integrity and secret-pattern checks, SBOM generation, native build details, runnable handoff and README. The scoped HTTP 404 fallback fixture now explicitly blocks service workers so Playwright intercepts media. Both browser reruns passed. Unsigned Android build and 10 native static and policy checks pass. Robolectric’s system Back fixture has been expanded to track real history entries, with the final task-background assertion under investigation. npm audit reported zero vulnerabilities.
+
+- Robolectric was using the platform default handler. Mirrored the manifest predictive-Back flag in the synthetic application and asserted the dispatcher is active. All 6 Android host tests then passed on API 35. The consumer now tracks live system dark appearance. Applied the project formatter and fixed lint errors and warnings, including optional test fixture checks, CSS cascade and callback returns. Full exact-commit review follows.
+
+- Independent Codex review of 6f3acf8 found the first normal-motion opening could cancel its own downloads. Reproduced one projected object instead of three. Clear raw models only at the closed endpoint. The regression passed in Linux Chromium and WebKit. Zoom now maps the full gesture range to the available frame, two-finger gestures cancel pending swipes and drag samples inform adaptive resolution.
+
+- Reproduced the loss of elapsed time before server receipt. Timer intents now carry a bounded observation time through the queue, API and domain logic. Eight clock and timer tests passed including lost requests, duplicate acknowledgements, later pauses and future dates. Guide preflight shows scaled totals, optional status and preparation. Step headings regain focus after asynchronous changes. Guide and clock-change tests passed in Linux Chromium and WebKit after the clock fixture began injecting its wall clock before page initialization. See offline.md.
+
+- Separated candidate parsing from publication in the catalog and proposal tool. Cards, detail and session authorization require the pinned multilingual digest. A verified still survives missing geometry and respects retirement. Both new regressions failed before the fix. All three publication tests, proposal byte comparison and typecheck passed. Linked the renderer evaluation, schema, reproducible authoring commands, measured caps and agent entry point. Rebuilding adobo identified a difference between the earlier rice mesh and the latest generator. Comparing local candidates before updating any source pins.
+
+- Rebuilt all nine cooked dishes using Blender 4.3.2 with 64 ambient directions. Seven matched byte-for-byte. Accepted the two seeded rice refinements after side-by-side inspection, reimported both tiers, rendered fresh adobo and kare-kare stills, and reviewed the four isolated asset and image digest changes. Updated measured budgets. Cooked asset checks and three publication tests passed with zero importer warnings. Added a --verify authoring mode to check for future binary drift in temporary storage. Its full second rebuild is in progress.
+
+- The read-only Blender rebuild matched all nine published dish files. For recovery, tested the previously destructive 404 queue response and the active guide retaining a retired recipe. Narrowed removal to that edition, continued sync of the other drafts, checked missing sessions separately, and removed stale views. All four new cases across Linux Chromium and WebKit passed. Typecheck passed. Follow-up covers account changes across tabs and failed reset requests.
+
+- Reproduced a stale tab receiving 200 instead of 401, offline reset discarding retry state and an open guide surviving reset in a second tab. Require the cookie and matching profile precondition on private API requests, reject mismatches, broadcast confirmed resets, check restored pages, clear only the matching vault and allow retry on failure. Updated the HTTP, security and offline handoffs. Typecheck, the integration journey and six guided or reset flows across Chromium and WebKit passed.
+
+- Cards now expose the source yield. Guided confirmation records the selected whole servings or half batches. History names and shows the date, time, amount and edition. Opening a meal retrieves matching scaled lines without putting quantities or session IDs in URLs. Both Chromium and WebKit guided cooking runs passed, including recording 1½ batches and reopening six cloves of garlic. Typecheck and build passed. The CPU Android test image stopped during boot and yielded no app capture.
+
+- Reorganized CONTINUE.md at the owner’s request. It distinguishes unimplemented capabilities from existing work awaiting evidence. Each gap points to an action, starting files, acceptance evidence or required external authority. Removed the obsolete initial task list. Browser quality changes are being tested separately.
+
+- Added projection diagnostics and independent screen-space assertions for every visible model and control. Tested phones, landscape, tablet, desktop, safe-area offsets, RTL stress, enlarged text, full-turn label stability, zoom, interruption, idle and context loss. The first axe run caught redundant names conflicting with visible labels. Use the visible button contents and a single shared control name. Both engines passed the focused rerun including automated WCAG rules in light, dark and guide states. Multi-touch injection is Chromium only. Updated frontend-quality.md.
+
+- Added npm run evidence and its reproduction guide. The script checks a clean revision, isolates the API and captures catalog pages, authoritative labels, on-screen bounds, JS heap, Three.js allocations, submission intervals and normal-motion video. Typecheck and formatting passed. Running against this new revision next.
+
+- Updated docs/product-requirements.md, docs/delivery-roadmap.md and docs/engineering/immersive-recipes.md to connect the 30% viewer, versioned labels, native testing, regional respect including Italy and availability including France to the explicit release gates. Marked the original pre-push scope as historical. Rechecked Markdown paths and Git whitespace. No runtime change.
+
+- apps/mobile/guide.ts and tests/e2e/connectivity.spec.ts — With the real worker and encrypted store, Chromium and WebKit both restored offline text and session progress yet failed to leave Awaiting sync after server acceptance. Listen for the precise confirmed session, recipe and edition, handle conflicts and retry, and release listeners on close. Typecheck, web build and both browser tests passed with exactly one history entry after reconnect and reload. Separate conflict test follows.
+
+- tests/e2e/connectivity.spec.ts and docs/engineering/offline.md — A second client advances an active gelato session before the original client queues an offline finish. Chromium and WebKit both showed Progress changed, restored the authoritative step only on explicit request and returned an empty history. Formatting and typecheck passed.
+
+## 22 December, mobile experience redesign (Claude)
+
+- Owner requests, lead Claude for UI, motion and frontend. Based on feature/immersive-recipes f9488fd. Compact borderless layout for phones and iPad, swipe between dishes (replacing the four round controls), shorter instructions with unchanged recipe wording, typed servings, a photo gallery on a swipeable cylinder, softer type (Fraunces and Nunito) and the Cozy Bakery palette supplied by the owner. The palette supersedes the earlier forest and gold concept and still needs brand approval. Text on caramel is Dark Roast because white on #C68B45 is 2.9:1.
+- One-finger sideways drag now changes dish. Turning uses two fingers, Shift-drag, a mostly vertical drag or the arrow keys. The 24px screen edges stay free for system back.
+- Servings are only tidied on the client (apps/mobile/portions.ts) and are still validated and scaled by the server.
+- Photos: tools/photos/fetch.py takes CC0, public domain, CC BY and CC BY-SA files from Wikimedia Commons chosen by a person in tools/photos/picks.json, strips metadata and records credit. The build verifies digests and licences (tools/photos.ts). Rights review of each chosen photo is still required before release.
+- Needs Codex or owner review: cooked GLB serving lips changed, stills re-rendered and content/bindings.json re-pinned; Android launch colours changed; lite-tier antialiasing and pixel budget raised without hardware measurement. Not tested on iOS, Android or iPad hardware, nor in WebKit.
+- Checkpoint, not a finished result: this commit carries the code, tests and the six new backdrops. The new dish and ingredient stills, the rebuilt cooked GLBs with their generator change and content/bindings.json follow together. No real photos are bundled yet, so the gallery is hidden: Wikimedia hosts are not yet allowed in the authoring environment. The full browser suite has not been rerun since the last fixes.
+- Re-rendered all 65 dish and ingredient stills and reviewed them on light and dark. Accepted the candidate bindings: only six dish source digests (the cooked models without the painted rim) and preview image digests changed. No recipe text, raw model or language digest changed. This needs Codex or owner confirmation.
+- Owner feedback on the preview: the Ingredients control is smaller with no fill (a page-colour halo keeps it legible; high-contrast mode restores a fill). Removed the hard line under the dish: the contact shadow was sliced at the canvas edge (a 60-level step on iPad), so its quad now ends inside the canvas, and stills fade out at the bottom.
+- Further owner feedback: cuisine, difficulty and times are plain text with no fill or icons. Also removed the arrow buttons' drop shadow, which left a faint edge in the ingredients view, and fixed a 31px sideways overflow of the servings stepper at 320px with doubled text. On this state `npm run check` passed 124 of 124 and Chromium browser tests passed 20 with the photo gallery case skipped because no photos are bundled.
+- Owner request: video tutorials. Each dish lists reviewed videos from content/videos.json in a single player at the top of Method. Nothing is requested from YouTube until play is pressed; the player is youtube-nocookie.com, sandboxed, and closes when a sheet opens. The server policy now allows that one host in frame-src. Identifiers came from web search. On 2026-12-22 all 27 were confirmed through YouTube oEmbed to exist and allow embedding, and titles and channel names were taken from it. Playback, regional or age restrictions and rights have not been checked. The iOS and Android shells still block all outside content, so videos do not play in the native apps. Needs Codex review (policy change) and owner and rights review of the chosen videos.
+- Fixed a crash that predates this work: after a slow frame the ingredient shadows were stored with gaps, the next frame threw, and the 3D view froze partway through opening. Shadows are now keyed by slot. The affected browser test failed about 1 run in 6 before and passed 30 of 30 after.
+- The photo fetcher now reads curated Commons categories first and retries when Wikimedia reports that it is busy, which it had been treating as no results.
+- Owner request: a console to change dish photos. `npm run console` starts it on this computer only (127.0.0.1) and prints a link holding a one-time key. Photos can be added, replaced, reordered and removed, with undo. Uploads are re-encoded, which strips camera and location data, and need a confirmation of rights. "Update app" rebuilds the web app; installed apps receive changes with their next build. It is not part of the app API and is not hosted. The server, upload handling and new "Own photo" licence value need Codex security review; changing photos live for all users would need sign-in, hosting and storage, which are not built.
+- Premium polish: whole dish thumbnails (shadows no longer cropped), video choices as titled rows, one left edge on wide screens, shorter search hint, recipe version moved to the foot of the start screen.
+- Photos: six openly licensed Wikimedia Commons pictures per dish, chosen by eye and listed in `tools/photos/picks.json`, with author and licence in `content/photos/manifest.json` and shown in the app. The pear compote set is the weakest match: plain compote pictures are scarce, so five are poached pears with garnishes the recipe does not have. No rights review has been done. The fetcher asks Wikimedia for ready-made thumbnail widths and keeps downloads in `.cache/photos`.
+
+## 22 December, full redesign (Claude)
+
+- Owner request: redesign everything, more realistic 3D and motion, famous chefs, free high-resolution pictures. The palette, the 30% recipe stage, recipe text, scaling, safety content and cooking flow are unchanged.
+- New screens: Home (a swipeable counter of dishes that turns in depth, current and saved recipes, chefs), Explore (search, ingredient filter, saved, history; it replaces the collection sheet) and Chefs (grid and profile). They share a floating tab bar. The approved AI Plan and Rewards destinations are not built yet, so they are not shown; they still belong in this bar.
+- 3D: food materials gained clearcoat, sheen and a little carried light by name (`viewer/surface.ts`). A still dish is averaged from 48 differently lit frames (24 on the lite tier), alternating a soft key light and a sky dome, which gives soft shadows and contact shading (`viewer/develop.ts`). It starts 380 ms after movement ends, stops when finished, and gives up on devices slower than 45 ms per sample. The published models are unchanged.
+- Motion: view transitions carry a dish or portrait between screens, the counter uses scroll-driven animation, ingredients tumble once in flight, and hot dishes steam for a few seconds. Each has a still fallback and respects reduced motion.
+- Chefs: profiles in `content/chefs/chefs.json` with an English, Filipino and Italian summary, a source link, photo credit and a no-affiliation line. René Redzepi is left out after his March 2026 resignation from Noma over abuse allegations. Some facts were checked by web search and the rest are from general knowledge; all need an editor's check. A free photo licence does not clear a person's name or likeness for promotion, so publicity rights need legal review before release. The Filipino and Italian texts need a native reader.
+
+## 22 December, realism, steam and categories (Claude)
+
+- Owner request: more realistic and more appetising 3D, smoke effects, white text on dark buttons, better rice, meat and vegetables under the soup, filters and categories.
+- Soup: the stock is now a clear liquid. Pieces below its surface are tinted by depth (`viewer/food.ts`), the surface carries reflections and floating fat (`viewer/liquid.ts`), and pieces are lowered to sit in it (`viewer/arrange.ts`). Rice is drawn with twice the grains. All of this happens on the device after the pinned models are verified, so no model file changed. Food light is softer and the backdrop deeper and warmer.
+- Steam: a small shader layer over six hot dishes and a cold mist over two desserts (`viewer/steam.ts`). It leans with touch and swipes, stops when the page is hidden, shows one still frame under reduced motion, and can be turned off in settings.
+- The nine dish stills are now made by `tools/previews.ts` with the viewer's own materials and camera sum, and `content/stills.json` records each dish's shape. A still therefore sits where the live dish will: measured at 390 and 834 wide, top and sides agree within 1 px. Before, stills were up to 14 px off on a phone and about 19% too small on a tablet (the tablet figure is calculated). Accepted the candidate bindings: only the nine dish image digests changed. This needs Codex or owner confirmation.
+- White text needs a darker caramel. White on #C68B45 is 2.9:1, so filled controls use #A0672A, where it is 4.7:1.
+- Categories: photo links for specials, soups, rice dishes, noodles and desserts on Home and Explore. Filters: country, main ingredient, difficulty and served hot or cold, combined with hidden ingredients. Choices live in the address, except hidden ingredients, which can reveal health details. `content/shelves.json` holds the sorting and the build fails if a recipe is missing. "Chef's specials" are picks made here for the owner to confirm; the page says they are Kucino's own and no chef is implied. Difficulty shows only where the recipe publishes one.
+- Chefs can be narrowed by country and cooking. Eleven have a clear, openly licensed portrait and are shown. Six are written but hidden for lack of one: Anand, Arzak, Child, Forés, Puck and Smyth.
+- Owner request: fewer buttons. The filter panel and chip rows became one icon beside search (and beside the Chefs title) that opens a sheet. Each group is a row showing its current value, one row opens at a time, and one button closes the sheet and states how many results there are (`shell/filter.ts`). Recipes, Saved and History are plain text tabs.
+- Owner request: blend each photo with its name. Dish and chef cards dissolve into a flat fill taken from the photo itself, with the name in white on it (`shell/card.ts`). `tools/tone.ts` works the fill out at build time darkens it until white text reaches 8:1, then leans it towards Dark Roast so white plates and grey portraits do not melt into cold grey. The build now also decodes every photo and stops if its size differs from the manifest.
+- Owner request: check every photo. All 54 dish photos and 11 portraits were reviewed side by side for sharpness, clutter and dish. The order changed so the cleanest true picture of each dish leads; the first photo is used on Home, Explore and categories. Two blurred or dark tinola photos, one cluttered pear photo, one dim halo-halo photo and the crowd shot of Massimo Bottura were replaced. Most openly licensed poached pears are cooked in red wine, which this recipe does not use, so they were passed over.
+- Double tap to reset the zoom could be read as two single taps when a slow frame held up the first one. The wait now counts from when the app saw the first tap. In a repeated browser run it went from 3 misses in 12 to none in 12.
+- The viewer now withdraws its "picture finished" flag as soon as a redraw is requested instead of with the next frame, which one browser test had caught as a race.
+- The fat on the broth was too even and dense beside the real photos. Drops now gather in patches over a mostly clear surface. The sinigang and tinola stills were re-rendered to match and only those two image digests changed. This needs Codex or owner confirmation.
+- Not measured on real devices. Adobo draws about 254,000 triangles at full quality, up from the doubled rice. At lite quality in the software renderer used for tests, an adobo frame takes about 40% longer than before this section and sinigang about 6% longer.
+
+## 22 December, native video, credits and review guide (Claude)
+
+- Owner request: let the iPhone and Android apps play the YouTube tutorials, with the work assigned to Claude although native code is Codex's. One player address may open in a frame and eleven hosts may serve it; see [native notes](native-recipes.md#video-tutorials). In WebKitGTK 2.52 the old rules blocked the player and the new ones load it in its frame while still refusing the same hosts to the page. The iOS app itself was not compiled and no device was used.
+- YouTube asks for a player of at least 200 by 200 pixels. Ours was 166 high on a 320-pixel phone and is now never under 200.
+- Owner request: say that recipes are not original. Chefs, chef profiles and Chef's specials now say so, and each recipe's credit says it is recreated from the linked source. The owner's wording was that recipes replicate the chefs' own. None of the nine do, so the text credits the real sources and says no recipe is a chef's.
+- Owner request: a guide for reviewing agents, [review-request.md](review-request.md).
+- Fixed a faint line above the recipe tabs, where a sliver of the card behind them showed through at fractional pixel sizes.
+
+## 23 December, brief for AI recipe pictures (Claude)
+
+- The owner asked for five original, realistic pictures per recipe, made by Codex only. Added [the brief](recipe-pictures.md) with 45 shots drawn from the nine published recipes, and a row in AGENTS.md.
+- Prepared the app: a new "AI image" credit in the photo list, the enlarged view and the strip's caption, and `tools/pictures.ts`, which checks a batch, puts shots 1 to 5 first and records each prompt in `content/photos/made.json`.
+- No pictures were generated. Next: Codex follows the brief on its own branch.
+
+## 23 December, C++ food forge and new ingredient sculpts (Claude)
+
+- Owner request: use C++ to make the dishes and ingredients look real. The owner also rejected the green papaya and tomato renders for looking like plastic.
+- New [food forge](../../tools/forge/README.md), a C++ program that runs on the build machine. It rounds and refines the models, heaps real grains of rice, and traces how light moves around and through each food. Phones receive finished models. It adds no dependency and opens no files or connections.
+- Sculpted again from real anatomy: tomato, green papaya, garlic, prawns, poached chicken, green beans, sugar palm fruit, nata de coco and milk. The others keep their shapes and gain finer detail and traced light.
+- Shadows under food are now traced with each model instead of one grey oval, and they stay in place while food turns. The shadow table drawn only at rest is gone (`viewer/table.ts`), which removes the steps it left.
+- Glass, stock and syrup are clearer. Bowls of liquid catch one soft gleam. The owner asked for a reflection of light and not of a window.
+- Ingredient pictures are now made by `tools/previews.ts` like the dish pictures, so they match the live view. Before, Blender made them.
+- All 9 dish models and all 56 ingredient models changed, with their pictures: 184 pins. This needs Codex or owner confirmation; recipe text, names, node names and quantities did not change.
+- The lite tier keeps at most 42,000 triangles per dish, so older phones do not pay for the detail.
+
+## 23 December, other meats, Blender sculpts and spills (Claude)
+
+- Owner request: let people who do not eat pork cook the pork dishes. Sinigang is the only recipe with pork. It now has beef, chicken and lamb versions with their own ingredients, steps, safety notes, 3D bowls and tutorials. The recipe and safety text needs Codex and an editor to check it.
+- A small "Change meat" button sits on the line of facts of any dish that has versions. It opens a sheet with the four meats. The choice is remembered on the device, applies on Home and Explore, and can be changed in recipe options. Hiding pork in Explore now shows a version without it instead of dropping the dish. Lists show one card per dish.
+- The sheet says that Kucino does not check for halal or kosher. No recipe claims to be either.
+- Owner request: use Blender with the C++ forge. Blender now sculpts fifteen ingredients and the meat in the four sinigangs, and pours loose foods into their bowls ([how](../../tools/raw/README.md#sculpted-in-blender)). This includes the cut papaya half, which the owner had rejected.
+- Owner request: food moves when the dish moves. Soup tilts and swings in its bowl, pieces shift a little, and a dish that is pulled or spun too hard spills drops that land on the table, dry and fade. An ordinary swipe never spills, and neither does the app's own opening turn: a finger has to do it. The bowl itself tips when it is pulled past a swipe. Code: `viewer/sway.ts` (motion, no drawing), `contents.ts`, `spill.ts`. With reduced motion nothing sways or spills.
+- 52 existing pins changed and 96 were added. This needs Codex or owner confirmation; no existing recipe text changed.
+- The packed full-quality ingredient models grew from 14.8 to 23.0 MB in total, and the lite ones from 10.3 to 11.9 MB. A recipe loads only its own.
+
+## 25 December, native glass, food laid apart, planner server (Claude)
+
+- Owner request: use the native iOS glass for sheets and for the surfaces that hold controls. One helper, `apps/mobile/shell/material.ts`, marks the tab bar, search box, filter button, round buttons and every sheet. In the iOS app on iOS 26 and later a native glass view is placed behind each one (`apps/native/ios/Glass.swift`); everywhere else the page draws matching frosted glass (`styles/material.css`), and falls back to a plain fill when the person asks for less transparency or more contrast. See [native notes](native-recipes.md#glass). The Swift was type-checked against stand-in modules on Linux. It was not compiled with Xcode and has not run on a device.
+- Owner request: check every 3D model for pieces that overlap or cut into each other. In 22 ingredients a piece hid or crossed another, most visibly the onion and tomato halves under the whole ones. `tools/raw/layout.py` now moves pieces apart as the app's camera sees them, and slices lie flat. A new test, `tests/unit/spacing.test.ts`, counts the separate pieces in every ingredient's outline. The 12 dishes were looked at one by one and needed no change.
+- Blender's threads could flip the last bit of a vertex between runs. Each sculpt now runs on one processor core, and `node tools/forge.ts --verify` accepts a model that sits within a hundredth of a millimetre of the kept one, saying so.
+- 102 pins changed (22 ingredient models in two tiers, and their pictures). This needs Codex or owner confirmation; no recipe text, name or quantity changed.
+- Owner request: a planner that suggests dishes from a budget. This entry covers its server; the screen follows. `POST /v1/plans/generate` takes a budget in centavos, adults and children, a meal or "auto", a country or "auto", things to avoid, things already at home and the cook's own prices. It returns up to five dishes with a shopping list in whole packs, the till total, the part the cooking uses, what is left, and which other meals of the day the budget still covers. It stores nothing.
+- Money is added in whole centavos with exact fractions (`packages/calculation/plan.ts`). A child counts as half an adult portion. A range in a recipe counts at its larger end. Where a recipe does not say how many it feeds, `content/meals.json` holds Kucino's estimate and the answer is marked as estimated.
+- Prices are in `content/prices.json`, each with its publisher, date and link: 35 ingredients have one and 7 have none (lamb, bay leaves, peppercorns, MSG, annatto, chicken stock, dried chili). A missing price is shown as missing and the dish is marked "not sure", never as fitting. Nothing is guessed. Prices are Metro Manila figures from different weeks, some from single shops; the owner should choose a proper source before release.
+- Typed requests are read by fixed rules in English, Filipino and Italian (`packages/domain/ask.ts`). No language model is called and nothing leaves the server. An allergy that cannot be matched to a food stops all suggestions until the person says what it is. "Halal" and "kosher" leave pork out and say that Kucino cannot certify anything.
+- Calculations, the endpoint and the price file are Codex's areas. The owner asked Claude for the feature, so they are built here and listed for Codex in the [review request](review-request.md).
+
+## 25 December, planner screen (Claude)
+
+- The planner's screen is the third tab, AI Plan (`apps/mobile/plan/`). A person types one line, for example "500 for 2 adults and 1 child, dinner", and gets up to five dishes on the same swipe counter as Home, best first, with "Next dish" under it.
+- The request is shown back as one sentence. Tapping any part of it opens one short form: budget, adults, children, meal and food from. The form asks the server once, when it closes.
+- Under the dish: whether it fits, what the other meals of the day would add, and the shopping list with each ingredient's own 3D still. A row opens the price, its source and date, a field for the cook's own price, and "I already have this".
+- "Whole day" builds one menu for breakfast, lunch and dinner with one shopping list. A meal can be taken off or put back.
+- Every number on the screen comes from the server. The screen adds nothing up; a browser test checks that the printed total equals the sum of the printed lines.
+- The last plan is kept on the device and shown, marked as old, when there is no connection. "Start over" clears it.
+- A list of foods in a typed line now stops at the next wish, so "allergic to peanuts, halal, 900" no longer takes "halal" for an unknown food (`packages/domain/ask.ts`).
+- The request's budget may be empty while the first message, which may name it, is still to be read. Nothing is suggested without a budget.
+- The planner sends the chosen meat with each request, so the right version is priced. It is not stored or logged. This changes an earlier rule and is listed for Codex.
+- Checked in a desktop browser with software drawing: 9 planner tests at 320, 390 and 834 wide, light and dark, with accessibility checks; 192 unit and integration tests. Not checked: the keyboard over the typing box on a real phone, Filipino and Italian wording by a native reader.
+
+## 25 December, bottom bar, accent colours and soft icons (Claude)
+
+- Owner request, with a picture: a new bottom bar. Every tab page now ends in a field, "Ask Kucino…", with a round plus on its left, and a row of icon-only tabs under it (`apps/mobile/shell/dock.ts`, `tabs.ts`). There is no bar: the page melts into a soft blur behind both. A line typed on any tab goes to the planner; the plus opens the planner's short form.
+- Owner request: the open tab is told by its icon alone, solid and in the accent colour. There is no pill under it. Each tab still carries its name for screen readers and as a tooltip.
+- Owner request: an accent colour can be chosen in the options: Caramel, Raspberry, Sage, Sea, Plum or Charcoal (`apps/mobile/shell/accent.ts`, tokens in `style.css`). Each set was checked for contrast in light and dark: white on the button colour and the accent text on paper at 4.5:1 or more. Paper and ink never change. The choice is kept on the device.
+- Owner request: no rings or borders in the accent colour. Keyboard focus is now a soft neutral glow with no line. A field being typed in shows only its caret. People who ask their device for more contrast still get a plain outline.
+- Owner request: no star shapes, and softer icons. All icons now come from Phosphor Icons (MIT): two-tone for things, bold for small marks, solid for the open tab. `tools/icons.ts` writes `apps/mobile/icons.ts` with only the shapes in use. The `lucide` package is removed; `@phosphor-icons/core` is a development dependency. See [credits](credits.md). A new dependency is Codex's to confirm.
+- Checked: 192 unit and integration tests; planner, glass, pages and accent browser tests at phone and tablet widths. Not checked on a phone: the field riding above the keyboard, and the blur behind the bar on older Android phones.
+
+## 25 December, the field moves to the planner, the glass kit, and first fixes from the store checklist (Claude)
+
+- Owner request: the "Ask Kucino…" field is now on the planner page only. Home, Explore and Chefs end in the row of tabs alone (`apps/mobile/shell/dock.ts`). The doorway that carried a typed line from other tabs to the planner is removed.
+- Owner request: use the glass kit recorded in [ui-kit.md](../design/ui-kit.md), `@moerat/liquid-glass` 0.1.0, for the web and Android. It now draws the glass under the planner's field, the search field, the filter button and every sheet (`apps/mobile/shell/liquid.ts`, called from `shell/material.ts`). The iPhone app keeps Apple's own glass and never starts the kit.
+- How it differs from the owner's note: Kucino has no React, so it uses the kit's plain entry, not its React components, and the wrapper lives in `apps/mobile/shell/`, where the app's other shell parts are. The kit's code is fetched after the first screen is up, so it adds nothing to the first load.
+- The kit's glass is tinted with the page's own glass colour. With the kit's bare glass, text over a black or a white background measured as low as 1.3:1; tinted it stays above 4.5:1 in light and dark, and a test holds it there.
+- The page's own frosted glass remains underneath until the kit has drawn, and stays for good where the kit cannot draw (no 3D drawing in workers), where a person asks for less transparency or more contrast, and when `kucino-ui-glass` is set to `drawn` in storage. All three are tested.
+- The live 3D dish is not passed to the kit. Copying it out each frame stalled the drawing in the test browser, and behind frosted glass the difference cannot be seen.
+- Security policy: `worker-src` now allows `blob:` and `style-src` allows one stylesheet by hash. Both are for the kit and both are listed for Codex in the [review request](review-request.md).
+- A new [checklist against Apple's and Google's interface and store rules](platform-checklist.md), written by a second Claude session (Opus). It is a design checklist, not legal advice. Two of its findings are fixed here: cooking steps no longer split into two narrow columns (the guide and the planner shared a style name), and "Forget this profile" now also forgets the budget, household, foods avoided and chosen meat kept on the device. The rest are open and listed in the checklist by owner.
+- Checked in Chromium with software drawing: see the pull request for counts. Not checked: any phone, Safari, and the kit's speed on Android.
+
+## 25 December, voice while cooking, page side (Claude)
+
+- Owner request: spoken instructions while cooking that stop on "pause" and go on from the same place on "continue".
+- The guide's "Read aloud" button now reads a step one sentence at a time and marks the sentence being read, so it can be followed with the sound off. The button becomes "Pause reading", then "Continue reading". A small speed button (0.85×, 1×, 1.2×) shows while reading. Once reading is on, each new step is read by itself; a pause stays a pause across steps.
+- In the iPhone and Android apps a second button, "Voice commands", turns on listening. The words are "pause", "continue", "repeat", "next" and "back", with Filipino and Italian equivalents. In the apps a pause holds its place inside the sentence; in a browser the sentence starts again, because browsers on Android do not hold a pause.
+- What the feature will not do: listen before it is asked, remember that it was asked, listen in a browser, keep or send what it hears, pause a cooking timer, pass an unticked safety step, or finish a recipe.
+- "Apple Intelligence" has no public way for an app to do this. The app side uses Apple's on-device speech (and Android's), which is the system feature built for it. That code is in `apps/native` and has not run on a device.
+- Files: `apps/mobile/voice/` (`heard.ts` finds a command, `driver.ts` talks to the app or the browser's voice, `narrator.ts` keeps the place, `controls.ts` is the buttons), a small change in `apps/mobile/guide.ts`. `apps/mobile/shell/native.ts` reads the iPhone app's handlers without assuming any is there.
+- Checked in Chromium with a stand-in for the app: 7 unit tests and 3 browser tests. Not checked: any real voice, microphone or phone, and the Filipino and Italian command words by a native speaker.
+
+## 25 December, filters and categories, and glass that keeps up with a growing sheet (Claude)
+
+- **Filters:** Explore and Chefs each have one filter button and one sheet. Its groups fold, one open at a time: kind of dish, country, meal, main ingredient, time, difficulty, served and hidden ingredients on Explore; country and cooking on Chefs. Every choice shows how many dishes it would find with the other groups as they are, and the closing button says "Show N dishes".
+- **Choices in use** sit as plain words under the header, each removable, with "Clear all" from two up. They are kept in the address, so a filtered view survives a reload and can be shared.
+- **Kinds of dish:** salad, snack, bread, pastry and drink are now known kinds. None has a recipe yet, so they are named once as "not in the collection yet" and cannot be chosen.
+- **Truth:** a dish that does not state a fact never matches it, and the sheet says how many dishes a group leaves out. There is no price filter and no chef filter on dishes, because no recipe is tied to a chef.
+- **Nothing matches** is one sentence and one way out.
+- **Glass:** when a sheet grew, the kit's glass stayed at the old size until it had drawn the new one, which left text on bare background for that time. The page's own glass now stands in while a surface changes size (`apps/mobile/shell/liquid.ts`). A browser test looks at every painted frame after a group opens, and fails with the fix switched off.
+- **Made by:** the filters were built by a second session and merged here after reading the diff and viewing the screens at 320, 390 and 834 points, light and dark.
+- **Checks:** `npm run check` passes with 210 tests. Chromium: pages, profile, connectivity and accent 20 of 20; glass 9 of 9.
+- **Not done:** no native speaker has read the new Filipino and Italian words. Not run in Safari or on a device.
+
+## 25 December, groundwork for every store language (Claude)
+
+- **What is in:** the app's language is now separate from the language recipes are written in. `apps/mobile/shell/tongues.ts` lists the 74 languages that cover every App Store and Google Play listing language, each with its own name and direction. A test holds the list against both stores' lists.
+- **Words:** a language other than English, Filipino and Italian reads its words from one file in `apps/mobile/locales`, fetched only when chosen and kept for use offline. `tools/locales.ts` reads the English text out of every `t(` call, so a text nobody translated is found by a test and not by a user.
+- **Numbers inside texts:** texts are written with named gaps (`Step {n} of {total}`), and counts use `tn()`, which picks the plural form the language has. Languages with more forms than English keep them under `#few`, `#many`, `#two`, `#zero`.
+- **Settings:** language is one row that opens a list with a search field. Each name is in its own language. Only languages whose words came with the build are offered, so today the list still has three.
+- **Direction:** Arabic, Hebrew, Persian and Urdu set the page right to left.
+- **Recipes stay in English** in a language other than the three written ones, and the picker says so. Numbers, dates and lists follow the chosen language.
+- **Not done yet:** the translated word files, the planner's texts, extra letters in the fonts, and a right-to-left pass over every screen.
+
+## 25 December, a photograph's light, and a dish that comes apart in order (Claude)
+
+Two second sessions did this work, one for each part, and it was merged here after reading both changes, viewing their pictures and running the tests on the two together.
+
+**Light** (`apps/mobile/viewer/studio.ts`, `food.ts`, `glass.ts`, `liquid.ts`, `surface.ts`, `ground.ts`)
+
+- The lamp stands to the left and just behind the food, so food has volume and the rice and the dip bowl cast shadows on the plate.
+- The room the food reflects is made of soft glows only. Nothing in it has an edge, so nothing mirrors as a window or a panel. The hard dot highlights on food are gone.
+- A film-like tone curve keeps detail in white rice and pale plates and makes sauces richer. At rest only: larger, softer shadows and a very slight lens blur.
+- Glass and stock no longer flash white or yellow while a dish is turned. Broth carries a soft, broken reflection of the lamp.
+- The rim light is removed, so there is one light less to pay for in every frame.
+- The still pictures in `content/previews` were rendered again with the new light, so a still hands over to the live dish without a change. The pins for them in `content/bindings.json` changed with them and need Codex's or the owner's confirmation.
+
+**Taking a dish apart** (`apps/mobile/viewer/motion.ts`, `figure.ts`, `stage.ts`, `index.ts`, and new `curves.ts`, `choreo.ts`, `flight.ts`, `depart.ts`, `spread.ts`, `shown.ts`, `fade.ts`, `cue.ts`)
+
+- One clock runs the whole change, and everything shown is worked out from it, so playing it backwards puts the dish back together in the reverse order.
+- Cooked parts leave from the top down: garnish, pieces, then a sauce, then the stock. Stock sinks inside the bowl and a sauce draws back on the plate; neither flies. On the way back the base lands first and the garnish last.
+- Each ingredient is lifted, carried over an arc and set down from above with a small settle. The camera tilts and pulls back a little as the dish opens.
+- A label arrives just after its own ingredient lands, and all labels leave before anything moves back.
+- A tap half way slows the motion, stops it and turns it round. Neighbouring dishes wait until the dish is whole again.
+- Reduced motion is a short cross-fade with nothing travelling.
+- A stalled frame now pauses the motion instead of skipping it, and the motion no longer makes new objects in every frame.
+
+**Checks:** `npm run check` passes with 228 tests. Chromium: experience, sway, quality and meats 17 of 17, with the machine quiet. The three of these that failed earlier in the day under heavy load pass.
+
+**Measured, in a software renderer only:** a turning frame is as fast or faster for adobo and sinigang; for halo-halo at full quality it measured about 3% slower, inside the noise but leaning slower. The return to a whole dish takes less script time per frame than before (sinigang 4.9 ms to 2.3 ms). Opening takes about a fifth longer in wall time on this machine, because the old clock skipped the motion while models loaded and the new one plays it.
+
+**Not verified:** a real phone or GPU, Safari, and any dish but adobo and sinigang in motion. Which cooked part counts as a sauce is judged from its shape; pancit's noodles and kare-kare's peanuts are judged to "draw back on the plate" where "lift" would be truer. A named hint per part would need a change to the scene contract.
+
+**Still looks made, not photographed:** the gelato scoops, the pears, the evenly cut meat cubes and the plain shapes in broth. Those are the models, not the light.
+
+## 25 December, stills under the new light, whole sentences, and two tests that looked too soon (Claude)
+
+- **Stills:** all 70 pictures in `content/previews` were rendered again under the new light. 137 picture pins in `content/bindings.json` changed with them, and no model pin did. These pins need Codex's or the owner's confirmation.
+- **Whole sentences:** texts that were glued from pieces ("Photo: " + name + ", resized.") are now one text with named gaps, so another language can put the words in its own order. A sentence that holds a link uses `pieces()`. Amounts ("2 servings", "½ batch") pick the plural form the language has.
+- **Right to left:** arrows that mean back, onward or "more" turn round, and three corner positions follow the reading direction. The arrows beside the dish and the photos do not turn: those follow the hand. Swiping between dishes is not mirrored yet.
+- **Dates and searching in a filter** follow the app's language.
+- **Tests:** the profile reset test looked at the device before the reset had finished, and the chefs filter test measured contrast while the words were still fading in. Both now wait for the end state they are about. Neither check was loosened.
+- **Checks:** `npm run check` passes with 229 tests. Chromium: experience, quality, connectivity, pages, profile and language 30 of 32 before the two test fixes; the two then pass on their own, 3 and 5 times running.
+
+## 25 December, the apps around the page: native behaviour, voice, iCloud and a build workflow (Claude, with an Opus helper)
+
+Owner asked for native iOS behaviour, iCloud as a second store, Apple's speech features while cooking, and a GitHub workflow for the iOS IPA and the Android AAB. These are Codex's areas, so everything here is a proposal for [review](review-request.md#12-the-apps-around-the-page-behaviour-voice-icloud-build-workflow-native-build-privacy-ci).
+
+- **iOS (Swift, UIKit):** the status bar and text cursor follow the page's theme and accent, a tap on the status bar scrolls to the top, taps give haptic feedback, steps are read with `AVSpeechSynthesizer`, and "pause" and "continue" are heard with on-device `SFSpeechRecognizer`. "Apple Intelligence" has no public API for this, so Apple's own on-device speech is used.
+- **Android (Java):** the Back gesture closes what is open, the page learns the size of the system bars, and speech uses the platform's on-device recogniser (Android 12 or later).
+- **iCloud:** a small key-value copy of saved recipe ids, language, theme and accent. Off until a build carries the entitlement. Claude removed the planner from the helper's version: budget, household and foods to avoid never leave the device, and neither does the meat choice. The Swift side refuses any other key.
+- **Build workflow:** `.github/workflows/native-build.yml`, started by hand only, unsigned by default, read-only token. It has never run and costs nothing until someone starts it.
+- **Page:** `apps/mobile/shell/{phone,haptics,cloud,copy}.ts`. In a browser none of them do anything.
+- **Checks:** `npm run check` 234 pass. `tests/native/check.py` 16 pass (Swift against stand-in modules, not Apple's SDK). Chromium: phone, voice, profile and language 16 of 16.
+- **Not done:** nothing compiled for iOS or run on a device; no native tab bar or share sheet; no Android equivalent of the iCloud copy; the apps still list three languages; Android target is still 35.
+
+## 25 December, more whole sentences (Claude)
+
+The first six translators found texts still glued together in code. "Prep 20 min", "Optional. Peeled", "Recipe version 3", "Enlarge photo 2 / 5, Adobo", "Play video: …", "Next dish: …", "Language: …", "Find: …", "Enter a number: …" and the note after a 3D problem are now one text each. The English on screen is unchanged.
+
+## 25 December, floating bars, the owner's icons and a round font (Claude)
+
+- **No more bar at the bottom.** Owner request: "remove this white bar thing, follow how the ios 27 works for bottom and header". The page used to melt into a cream blur behind the tabs and behind Start cooking. Both fades are gone. The tabs now float on one piece of glass and the page runs on under them to the edge of the screen (`apps/mobile/styles/bars.css`).
+- **Folding tabs and a moving title.** Scrolling down folds the tabs into a round button with the open tab's mark; scrolling up, a tap or keyboard focus opens them. The large title moves into a small glass pill at the top once it has scrolled away (`apps/mobile/shell/chrome.ts`). This follows Apple's current published guidelines for tab bars and toolbars. Nothing on Apple's pages was found that is specific to iOS 27.
+- **Icons.** The four tabs use the owner's own pictures, with a pot as Explore's first tile. The other 42 icons are MingCute's solid set, in place of Phosphor, so everything has the same weight and round corners.
+- **Font.** Google Sans Flex with its strokes fully rounded replaces Fraunces and Nunito. Nunito stays for Cyrillic and the peso sign. The offline copy holds one font file (68 KB) instead of two.
+- **No lines around glass.** The glass kit drew a thin dark line outside and a bright one inside each surface. The build now sets both to nothing.
+- **Right to left.** The Home counter, the categories and names on cards were off in Arabic, and the kit's shadow let a page slide sideways. All fixed.
+- **Tests:** `tests/e2e/bars.spec.ts` covers what is behind the tabs, folding by scroll, tap and keyboard, the moving title, and sliding in right-to-left.
+
+## 25 December, a halal mark (Claude)
+
+- Owner request: "Add mark or icon of halal watermark for all halal menu". Every dish whose ingredients can all be halal carries the mark the owner supplied: the words alone, white on photos and dark screens, green on light ones. It is at the lower right of a card and the lower left of the dish on its page, with "Halal-friendly" among its facts. Pressing it on the page says what to buy certified, which labels to check and that it is not a certificate. Explore can show only these dishes (`#/explore?diet=halal`).
+- The pork sinigang has no mark. It earns one when the cook changes its meat to beef, chicken or lamb.
+- The rule fails safe: an ingredient that nobody has judged stops the build. The list needs a scholar's or halal authority's reading, see [review section 14](review-request.md#14-the-halal-mark-content-law-religion).
+
+## 25 December, talking with Kucino, and text that fits the screen (Claude)
+
+- **Talk to Kucino.** Owner request: "I want that users can continue to talk to kucino for cooking instructions". The button that listened for five words now holds a conversation. A cook can ask "how much soy sauce?", "and the vinegar?", "how long?", "what do I need?", "what's next?", "is it cooked?", "which pan?" or "set a timer for ten minutes", in English, Filipino or Italian. The answer is spoken and stands in large type above the buttons. A question may cut into the reading, which then goes on where it stopped. Listening stays on from step to step until it is switched off.
+- Answers come from the recipe and the timers only, on the device, so none can be invented and no voice leaves the phone. "Is it cooked?" is always answered with the recipe's own check.
+- **PersonaPlex** is not connected. It needs a rented graphics server and speaks freely, so it could make up a cooking temperature. The facts found and the way to try it are in [personaplex.md](personaplex.md).
+- **Text that fits the screen.** Owner request: "the fonts will auto adjust its size if the screen ratio is small". All text now follows the width and height of the screen: a tenth smaller on a small or short phone, normal on an ordinary one, larger on a tablet. A reader's own text size still counts. On Apple devices this is one step instead of a slope, because Dynamic Type allows no more.
+- **Filter icon.** Owner request: "more premium not common". The usual sliders became two spoons lying opposite ways, drawn for Kucino.
+- **Fixed on the way:** glass buttons had lost their keyboard glow, the photo console still asked for a removed font, and tabs could fold away from under the keyboard's focus.
+- **Tests:** `tests/unit/voice-talk.test.ts` and a new conversation in `tests/e2e/voice.spec.ts`.
+
+## 25 December, planner that plans a day, a welcome, and far fewer words (Claude, with two helpers)
+
+- **Planner.** One message can now ask for a whole day, name what is already at home and say who will eat. The answer gives up to five dishes, a day's menu, one shopping list for all of it with whole packs, what one shop saves because dishes share foods, and what costs nothing. Every sum is still done by the server with fixed rules (`packages/calculation/plan.ts`). The rules read the message too.
+- **A language model can help read messages, and is off.** It runs only where the owner has set a switch, a key and a model's name on the server, and only for a person who pressed "Allow". It returns words from a closed list. It never sees or sets a price, a budget or an amount, and it can add a caution but never remove one. See [review section 16](review-request.md#16-the-planners-second-version-and-the-optional-model-reader-calculations-privacy-ai).
+- **A welcome.** The first visit opens on a door with "Come in" and "Skip". Come in plays half a minute of the dishes with five captioned lines, read aloud by the phone's own voice where there is one. No recorded voice was made, because that costs money. It never starts by itself, does not come back, and can be watched again from Settings (`apps/mobile/intro`).
+- **Tap and look first, read last.** Owner requests: "make it more simple and less texts" and "friendly for non techy and who don't like to read to much".
+  - The planner opens on four things to tap (budget, people, meal, country) and one button, in place of a greeting with examples to type.
+  - While cooking, each step starts with pictures of what it uses. Listening, talking and the timer are three round pictures in one row. A recipe's own time is one tap.
+  - The recipe page starts with the dish and its facts; the description, the credit and the notes are one fold below.
+  - The filter sheet shows four groups, and "More" shows the rest.
+  - 85 texts were shortened in the three languages. Texts of seven words or more went from 84 to 43. Warnings about allergies, cooking temperature, halal, chefs and privacy are shorter and all still there.
+- **Themes.** Owner request: "Add option for monochrome theme, and olive theme". Settings has one Theme heading with three samples: Cozy (as before), Mono (white, greys and black) and Olive. Each works in light and dark, starts from its own accent, and still takes any other accent. Only the colour tokens change (`apps/mobile/style.css`, `apps/mobile/shell/palette.ts`); photographs and the 3D food keep their colours. The iCloud copy keeps the choice.
+- **A pill behind the open tab.** Owner request: "Add background pill if the tab is active or choses". It is a shade of the ink, so the accent stays in the icon as asked before, it shares its centre with the ends of the glass, and it glides over from the tab before.
+- **The halal mark is smaller** on cards and on the dish (owner request: "make it smaller"). Its touch area on the dish is still 44 px.
+- **The logo.** The owner's chef stands beside the name on Home, as one outline in the colour of the text, with nothing behind it (`apps/mobile/shell/logo.ts`).
+- **Fixed on the way:** sheets could turn see-through when a phone takes the graphics away from the glass kit; words showed through the tabs for a moment before the kit's glass arrived (the page now waits for its first picture instead of a fixed delay); Explore was wider than a small phone for one frame; closing the cooking sheet now pauses the session instead of leaving it running.
+- **Tidied after a last look at 320 and 834 px:** the colour dots stay in one row, and on a tablet the planner's first form stands in the middle, above the field it belongs to.
+- **Tests:** `tests/e2e/{intro,palette}.spec.ts`, `tests/unit/{intro,plan-reader}.test.ts` and new cases in the planner, glass and page specs. Every main screen in Mono and Olive, light and dark, passes the accessibility scan, contrast included.
+
+## 26 December, five sweeter ingredients (Claude)
+
+- **Mung beans, chickpeas, kaong, nata de coco and ube jam** in halo-halo are fresh builds of their sources. The stored files were older than the generator: the red mung beans were almost only syrup, and now there are beans to see. Two separate builds gave the same bytes. Ten pins changed in `content/bindings.json`, the five models and their five pictures, and need a second person ([review section 1](review-request.md)).
+
+## 26 December, a bell for the timer, and gaps from the store checklist (Claude)
+
+- **A finished timer rings.** Until now only the words on the screen changed. It is a soft two-note bell made in the page, so there is no sound file, with a knock in the hand. It rings once, and also when the cook has left the recipe for another page (`apps/mobile/cooking/{bell,away}.ts`). It still says "Check the food", never that the food is done. It cannot ring while the app is in the background, which needs phone notifications.
+- **The screen stays on while a step is shown** (`apps/mobile/shell/awake.ts`), with two new orders to the phone apps, `touch:done` and `awake:on` or `awake:off`.
+- **App icons.** The owner's icon pack is in both apps in the forms each shop asks for, and the launch screens have the colour of the first page. The iPhone part compiles its icons on a Mac, which has not been tried.
+- **Links work in the phone apps.** They open only listed addresses, and the list had 13 of 122. `node tools/links.ts` now writes it from the recipes, photos, chefs and prices, and a test fails when it is out of date.
+- **Android comes back to the page that was left** after dark mode, text size or low memory restarts the app. It accepts only Kucino's own pages.
+- **Very large text keeps words whole.** At double size "Budget" stood letter under letter. Controls now go below their names when both do not fit.
+- **Smaller things:** touch areas of 48 in the Android app, no text under 12, links that are easier to press, and short messages that stay at least 5 seconds and go away with a tap.
+- What was closed and what is open: [platform checklist](platform-checklist.md#what-has-been-closed-since).
+- **Tests:** `tests/e2e/alarm.spec.ts`, a large-text case in `tests/e2e/phone.spec.ts`, icons, launch colours and links in `tests/native/check.py`, and a return to the last page in the Android host tests.
+
+## 26 December, 71 more languages (Claude)
+
+- **74 languages.** English, Filipino and Italian were there. The other 71 cover the languages Apple and Google list for shop pages, with regional kinds sharing one text. A phone set to one of them opens Kucino in it, and Settings has the full list to search. Each is one file in `apps/mobile/locales`, fetched only when chosen and kept for use offline.
+- **Recipes, safety notes and what is read aloud stay in English** in those 71. Settings says so.
+- **Written by machine, checked twice by machine, never by a native speaker.** The second look covered the 67 lines where a mistake could hurt someone or break a promise. It corrected 245, for example "Check time" that told the cook to check the food (most languages), a Malay "lamb" that meant goat, a Bulgarian "beef" that meant veal, and a line about left out allergens that could be read as "put in" in ten languages.
+- **Room for long words.** Meal buttons stand two and two, columns grow and the recipe's three tabs get smaller where a word would break. All 74 were measured at 320 wide on six pages: nothing runs off the screen.
+- The phone apps list the same languages for the phone's own settings (`Info.plist`, `res/xml/locales.xml`). The permission texts and native buttons are still in three.
+- **Tests:** `tests/e2e/tongues.spec.ts` (German, Russian, Armenian, Tamil, Arabic and Hebrew at 320, and Japanese offline), `tests/unit/locales.test.ts` (no missing, unused or broken text), and the language lists in `tests/native/check.py`.
+
+## 26 December, the owner's pictures, layers on the food, and a web address (Claude)
+
+- **The owner's picture library is on the menu.** It names 112 dishes and holds 224 of 580 pictures. 108 of the dishes have no recipe in Kucino, so Explore lists them under "Coming soon" with their pictures and their country, and promises nothing else: no recipe, price, time or halal mark. The 27 with a finished plate show first and the 81 with only their ingredients pictured wait behind one button. Search and filters reach them. Hiding an ingredient hides them all, because nobody has said what is in them.
+- **Four dishes were in both.** Halo-halo shows four of the new pictures. The pictures for adobo and kare-kare show pork belly, and Kucino's versions carry the halal mark, so they are not used. The sinigang picture shows okra and eggplant, which the recipe does not have. The reasons are written in `content/menu/dishes.json`.
+- **More can follow without code.** `node tools/library.ts <folder>` takes in new and changed pictures and lists what is still missing ([how](../../content/menu/README.md)).
+- **Three new layers on the 3D food,** laid by the C++ sculptor: sauce that ran down over the meat, crumbs of pepper, garlic and peanut, and clear drops of stock, water and oil (`tools/forge/layers.hpp`, `cover.ts`, `apps/mobile/viewer/dew.ts`). Every dish stays under 140,000 triangles. The stills were drawn again to match.
+- **A web copy on Vercel.** `npm run host` lays the build out for Vercel: pages, pictures and models as files, and the API as one function (`tools/host.ts`, `apps/api/hosted`). Before, every push failed there because Vercel was never told about the API. The copy keeps nothing for long: saved dishes and cooking history are forgotten when its server restarts. Search engines are asked to stay away.
+- **The browser tab and the home screen** have the owner's icon.
+- **Tests:** `tests/unit/menu.test.ts`, `tests/e2e/menu.spec.ts`, `tests/integration/hosted.test.ts`, and the drops in `tests/asset-cooked/test_cooked.py`.

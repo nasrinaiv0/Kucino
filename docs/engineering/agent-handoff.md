@@ -1,5 +1,7 @@
 # Coding-agent handoff / execution record
 
+For the interactive recipe implementation in [PR #2](https://github.com/nasrinaiv0/Kucino/pull/2), start with [the active handoff](CONTINUE.md). The owner assigned this feature to Codex including visual design, motion, models and accessibility. [Change history](change-log.md) and `npm run handoff` cover human decisions and file inventories respectively.
+
 Use this template for each scoped implementation PR. Both agents read root AGENTS.md; Claude reads CLAUDE.md. This is not an assignment to a running agent.
 
 - Objective / issue / owner decision:

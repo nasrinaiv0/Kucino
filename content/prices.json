@@ -1,0 +1,554 @@
+{
+  "currency": "PHP",
+  "country": "PH",
+  "area": {
+    "en": "Metro Manila",
+    "fil": "Metro Manila",
+    "it": "Metro Manila"
+  },
+  "free": [
+    "water",
+    "rice_wash"
+  ],
+  "home": [
+    "salt",
+    "pepper",
+    "msg"
+  ],
+  "sources": {
+    "da_dec20": {
+      "title": "DA Daily Price Index, Metro Manila, reported by Baboy PH",
+      "date": "2026-12-20",
+      "url": "https://baboyph.com/blog/pig-price-today-philippines"
+    },
+    "da_guide": {
+      "title": "DA Noche Buena price guide, reported by PhilNews (middle of the range)",
+      "date": "2026-12-06",
+      "url": "https://philnews.ph/2026/12/09/da-food-prices-december-2026-pork-chicken-and-vegetable-prices-in-metro-manila-markets-ahead-of-christmas"
+    },
+    "da_guide_2": {
+      "title": "DA Noche Buena price guide, reported by The Filipino Times and Panay News (middle of the range)",
+      "date": "2026-12-09",
+      "url": "https://www.panaynews.net/da-releases-noche-buena-price-guide-says-some-food-price-hikes-seen/"
+    },
+    "psa_dec": {
+      "title": "PSA price situationer, first half of December",
+      "date": "2026-12-17",
+      "url": "https://psa.gov.ph/statistics/price-situationer/selected-agri-commodities"
+    },
+    "da_nov": {
+      "title": "DA market reports, collected by AnoMura",
+      "date": "2026-12-01",
+      "url": "https://anomura.today/presyo/sitaw/"
+    },
+    "da_feb": {
+      "title": "DA Daily Price Index, Metro Manila",
+      "date": "2026-02-24",
+      "url": "https://www.da.gov.ph/wp-content/uploads/2026/02/Daily-Price-Index-February-24-2026.pdf"
+    },
+    "da_dec25": {
+      "title": "DA Daily Price Index, Metro Manila",
+      "date": "2025-12-31",
+      "url": "https://www.da.gov.ph/wp-content/uploads/2026/01/Daily-Price-Index-December-31-2025.pdf"
+    },
+    "dti_feb": {
+      "title": "DTI suggested retail prices",
+      "date": "2026-02-02",
+      "url": "https://dtiwebfiles.s3-ap-southeast-1.amazonaws.com/e-Presyo/SRP%20Basic%20Necessities%20and%20Prime%20Commodities/2025/BNPC%20SRP%20BULLETIN.FEBRUARY%202026.FINAL_FINAL%202.pdf"
+    },
+    "numbeo": {
+      "title": "Numbeo shoppers' average",
+      "date": "2026-12-22",
+      "url": "https://www.numbeo.com/supermarket-brand-prices/country_result.jsp?country=Philippines"
+    },
+    "remate": {
+      "title": "Market report by Remate",
+      "date": "2026-03-28",
+      "url": "https://remate.ph/presyo-ng-isda-gulay-nananatiling-stable-sa-paglapit-ng-holy-week/"
+    },
+    "prutas": {
+      "title": "Prutas Lokal price list",
+      "date": "2025-07-26",
+      "url": "https://www.prutaslokal.com/products/53-prutas-lokal-list-products-and-prices"
+    },
+    "sm": {
+      "title": "SM Markets online",
+      "date": "2026-12-23",
+      "url": "https://smmarkets.ph/20542575-market-fresh-ox-tail-500g-550g.html"
+    },
+    "farmyhub": {
+      "title": "FarmyHub summary of DA prices, Metro Manila",
+      "date": "2026-12-02",
+      "url": "https://farmyhub.com/blog/rice-egg-meat-vegetable-prices-philippines"
+    },
+    "shopmetro": {
+      "title": "ShopMetro online",
+      "date": "2026-12-23",
+      "url": "https://shopmetro.ph/product/gf-papaya-green-1kg/"
+    },
+    "safeselect": {
+      "title": "Safe Select online market",
+      "date": "2026-12-23",
+      "url": "https://safeselect.ph/products/dahon-sili"
+    },
+    "shopsuki": {
+      "title": "ShopSuki online",
+      "date": "2026-12-23",
+      "url": "https://shopsuki.ph/collections/spaghetti-pasta"
+    },
+    "shopsuki_mix": {
+      "title": "ShopSuki online, as sinigang mix",
+      "date": "2026-12-23",
+      "url": "https://zbga.shopsuki.ph/collections/knorr"
+    },
+    "kitchen_convenience": {
+      "title": "Kitchen Convenience online",
+      "date": "2026-12-23",
+      "url": "https://kitchenconvenienceph.com/products/barrio-fiesta-bagoong-sauteed-shrimp-paste-regular-250g"
+    },
+    "lazada": {
+      "title": "Lazada",
+      "date": "2026-12-23",
+      "url": "https://www.lazada.com.ph/products/food-stock-raw-peanuts-skinless-250g-500g-1kg-i889352211.html"
+    },
+    "lazada_bihon": {
+      "title": "Lazada",
+      "date": "2026-12-23",
+      "url": "https://brandwiki.lazada.com.ph/super-q/"
+    },
+    "prutas_radish": {
+      "title": "Prutas Lokal price list, as white radish",
+      "date": "2025-07-26",
+      "url": "https://www.prutaslokal.com/products/53-prutas-lokal-list-products-and-prices"
+    }
+  },
+  "items": {
+    "pork": {
+      "price_minor": 37146,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_dec20",
+      "measures": {
+        "kg": "1000"
+      }
+    },
+    "beef": {
+      "price_minor": 46000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_guide",
+      "measures": {
+        "kg": "1000"
+      }
+    },
+    "chicken": {
+      "price_minor": 20000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_guide_2",
+      "measures": {
+        "kg": "1000",
+        "piece": "150"
+      }
+    },
+    "poached_chicken": {
+      "price_minor": 20000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_guide_2",
+      "measures": {
+        "kg": "1500"
+      }
+    },
+    "shrimp": {
+      "price_minor": 54000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_guide",
+      "measures": {
+        "kg": "1000"
+      }
+    },
+    "oxtail": {
+      "price_minor": 45300,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "sm",
+      "measures": {
+        "lb": "454"
+      }
+    },
+    "lamb": {
+      "price_minor": null,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": null,
+      "measures": {
+        "kg": "1000"
+      }
+    },
+    "rice": {
+      "price_minor": 5600,
+      "size": 1000,
+      "unit": "g",
+      "step": 500,
+      "source": "psa_dec",
+      "measures": {},
+      "person": "100"
+    },
+    "onion": {
+      "price_minor": 15000,
+      "size": 1000,
+      "unit": "g",
+      "step": 100,
+      "source": "da_guide",
+      "measures": {
+        "piece": "110",
+        "cup": "160"
+      }
+    },
+    "garlic": {
+      "price_minor": 14500,
+      "size": 1000,
+      "unit": "g",
+      "step": 50,
+      "source": "da_guide",
+      "measures": {
+        "clove": "5",
+        "head": "45",
+        "tsp": "3"
+      }
+    },
+    "tomato": {
+      "price_minor": 10000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_guide",
+      "measures": {
+        "piece": "90"
+      }
+    },
+    "carrot": {
+      "price_minor": 12250,
+      "size": 1000,
+      "unit": "g",
+      "step": 100,
+      "source": "da_guide_2",
+      "measures": {
+        "piece": "120"
+      }
+    },
+    "calamansi": {
+      "price_minor": 9698,
+      "size": 1000,
+      "unit": "g",
+      "step": 100,
+      "source": "psa_dec",
+      "measures": {},
+      "person": "10"
+    },
+    "eggplant": {
+      "price_minor": 7000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_nov",
+      "measures": {
+        "piece": "120"
+      }
+    },
+    "beans": {
+      "price_minor": 6000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "da_nov",
+      "measures": {
+        "g": "1",
+        "lb": "454",
+        "cup": "100"
+      }
+    },
+    "chili": {
+      "price_minor": 23057,
+      "size": 1000,
+      "unit": "g",
+      "step": 50,
+      "source": "da_dec25",
+      "measures": {
+        "piece": "12"
+      }
+    },
+    "cabbage": {
+      "price_minor": 8000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "remate",
+      "measures": {
+        "cup": "90"
+      }
+    },
+    "ginger": {
+      "price_minor": 19250,
+      "size": 1000,
+      "unit": "g",
+      "step": 50,
+      "source": "farmyhub",
+      "measures": {
+        "tbsp": "8"
+      }
+    },
+    "kangkong": {
+      "price_minor": 2500,
+      "size": 250,
+      "unit": "g",
+      "step": 250,
+      "source": "prutas",
+      "measures": {
+        "g": "1"
+      }
+    },
+    "taro": {
+      "price_minor": 16000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "prutas",
+      "measures": {
+        "g": "1"
+      }
+    },
+    "horseradish": {
+      "price_minor": 22000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "prutas_radish",
+      "measures": {
+        "piece": "200"
+      }
+    },
+    "papaya": {
+      "price_minor": 8500,
+      "size": 1000,
+      "unit": "g",
+      "step": 500,
+      "source": "shopmetro",
+      "measures": {
+        "cup": "140"
+      }
+    },
+    "blossom": {
+      "price_minor": 8000,
+      "size": 1000,
+      "unit": "g",
+      "step": 250,
+      "source": "prutas",
+      "measures": {
+        "piece": "400"
+      }
+    },
+    "chili_leaves": {
+      "price_minor": 3500,
+      "size": 1,
+      "unit": "bundle",
+      "step": 1,
+      "source": "safeselect",
+      "measures": {
+        "cup": "1"
+      }
+    },
+    "peperoncino": {
+      "price_minor": null,
+      "size": 1,
+      "unit": "piece",
+      "step": 1,
+      "source": null,
+      "measures": {
+        "piece": "1"
+      }
+    },
+    "bay": {
+      "price_minor": null,
+      "size": 1,
+      "unit": "pack",
+      "step": 1,
+      "source": null,
+      "measures": {
+        "leaf": "0.1"
+      }
+    },
+    "bihon": {
+      "price_minor": 6375,
+      "size": 500,
+      "unit": "g",
+      "step": 500,
+      "source": "lazada_bihon",
+      "measures": {
+        "kg": "1000"
+      }
+    },
+    "spaghetti": {
+      "price_minor": 6070,
+      "size": 500,
+      "unit": "g",
+      "step": 500,
+      "source": "shopsuki",
+      "measures": {
+        "g": "1"
+      }
+    },
+    "tamarind": {
+      "price_minor": 3310,
+      "size": 44,
+      "unit": "g",
+      "step": 44,
+      "source": "shopsuki_mix",
+      "measures": {},
+      "person": "8.8"
+    },
+    "bagoong": {
+      "price_minor": 9100,
+      "size": 250,
+      "unit": "g",
+      "step": 250,
+      "source": "kitchen_convenience",
+      "measures": {},
+      "person": "20"
+    },
+    "peanuts": {
+      "price_minor": 7900,
+      "size": 250,
+      "unit": "g",
+      "step": 250,
+      "source": "lazada",
+      "measures": {
+        "cup": "145"
+      }
+    },
+    "annatto": {
+      "price_minor": null,
+      "size": 50,
+      "unit": "g",
+      "step": 50,
+      "source": null,
+      "measures": {
+        "cup": "160"
+      }
+    },
+    "ground_rice": {
+      "price_minor": 5600,
+      "size": 1000,
+      "unit": "g",
+      "step": 500,
+      "source": "psa_dec",
+      "measures": {
+        "cup": "160"
+      }
+    },
+    "stock": {
+      "price_minor": null,
+      "size": 500,
+      "unit": "ml",
+      "step": 500,
+      "source": null,
+      "measures": {
+        "cup": "240"
+      }
+    },
+    "soy": {
+      "price_minor": 1975,
+      "size": 350,
+      "unit": "ml",
+      "step": 350,
+      "source": "dti_feb",
+      "measures": {
+        "ml": "1",
+        "cup": "240"
+      }
+    },
+    "vinegar": {
+      "price_minor": 1800,
+      "size": 350,
+      "unit": "ml",
+      "step": 350,
+      "source": "dti_feb",
+      "measures": {
+        "ml": "1"
+      }
+    },
+    "fish_sauce": {
+      "price_minor": 2450,
+      "size": 350,
+      "unit": "ml",
+      "step": 350,
+      "source": "dti_feb",
+      "measures": {
+        "tbsp": "15"
+      },
+      "person": "5"
+    },
+    "oil": {
+      "price_minor": 3591,
+      "size": 350,
+      "unit": "ml",
+      "step": 350,
+      "source": "da_feb",
+      "measures": {
+        "cup": "240",
+        "tbsp": "15"
+      },
+      "person": "5"
+    },
+    "olive_oil": {
+      "price_minor": 27850,
+      "size": 250,
+      "unit": "ml",
+      "step": 250,
+      "source": "numbeo",
+      "measures": {
+        "g": "1.1"
+      }
+    },
+    "salt": {
+      "price_minor": 750,
+      "size": 250,
+      "unit": "g",
+      "step": 250,
+      "source": "dti_feb",
+      "measures": {
+        "g": "1"
+      },
+      "person": "3"
+    },
+    "pepper": {
+      "price_minor": null,
+      "size": 1,
+      "unit": "pack",
+      "step": 1,
+      "source": null,
+      "measures": {
+        "tsp": "0.1"
+      },
+      "person": "0.02"
+    },
+    "msg": {
+      "price_minor": null,
+      "size": 1,
+      "unit": "pack",
+      "step": 1,
+      "source": null,
+      "measures": {},
+      "person": "0.1"
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "id": "adobo",
+  "version": "wikibooks.4630209.1",
+  "title": {
+    "en": "Chicken Adobo",
+    "fil": "Adobong Manok"
+  },
+  "description": {
+    "en": "A tangy glaze of coconut vinegar, soy sauce and garlic coats the browned chicken.",
+    "fil": "Balot ang piniritong manok sa malapot na sarsa ng sukang niyog, toyo at bawang."
+  },
+  "cuisine": "Filipino",
+  "country": "PH",
+  "difficulty": "medium",
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Adobo_Chicken_(Philippine)&oldid=4630209",
+    "title": "Cookbook:Adobo Chicken (Philippine)",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Translated and adapted with coconut vinegar. We listed the oil and rice from the method, omitted extra sides and added safety checks.",
+      "fil": "Isinalin at iniangkop gamit ang sukang niyog. Inilista ang mantika at kanin mula sa paraan ng pagluto. Inalis ang ibang mungkahing ipares sa adobo at nagdagdag ng mga paalala sa kaligtasan."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Soy",
+      "fil": "Soya"
+    },
+    {
+      "en": "Check soy sauce for wheat",
+      "fil": "Tingnan kung may trigo ang toyo"
+    },
+    {
+      "en": "Coconut vinegar",
+      "fil": "Sukang niyog"
+    }
+  ],
+  "safety": {
+    "en": "Check the thickest part of each piece with a food thermometer, away from bone. Chicken must reach at least 74°C (165°F).",
+    "fil": "Sukatin ang init sa pinakamakapal na laman ng bawat piraso. Iwasang isayad ang termometro sa buto. Dapat umabot sa 74°C (165°F) ang manok."
+  },
+  "safetyURL": "https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures",
+  "equipment": [
+    {
+      "en": "Measuring cups and spoons",
+      "fil": "Mga panukat na tasa at kutsara"
+    },
+    {
+      "en": "Knife and cutting board",
+      "fil": "Kutsilyo at sangkalan"
+    },
+    {
+      "en": "Cooking pot",
+      "fil": "Kaldero"
+    },
+    {
+      "en": "Colander",
+      "fil": "Salaan"
+    },
+    {
+      "en": "Frying pan with lid",
+      "fil": "Kawaling may takip"
+    },
+    {
+      "en": "Tongs",
+      "fil": "Sipit"
+    },
+    {
+      "en": "Food thermometer",
+      "fil": "Termometro para sa pagkain"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "chicken",
+      "ingredientId": "chicken",
+      "name": {
+        "en": "Chicken",
+        "fil": "Manok"
+      },
+      "amount": {
+        "min": "6",
+        "max": "8",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Drumsticks and wings",
+        "fil": "Mga hita at pakpak"
+      }
+    },
+    {
+      "id": "vinegar",
+      "ingredientId": "vinegar",
+      "name": {
+        "en": "Coconut vinegar",
+        "fil": "Sukang niyog"
+      },
+      "amount": {
+        "min": "80",
+        "unit": "ml"
+      },
+      "prep": {
+        "en": "For the braise",
+        "fil": "Para sa pagpapakulo"
+      }
+    },
+    {
+      "id": "soy",
+      "ingredientId": "soy",
+      "name": {
+        "en": "Soy sauce",
+        "fil": "Toyo"
+      },
+      "amount": {
+        "min": "60",
+        "unit": "ml"
+      },
+      "prep": {
+        "en": "For the braise",
+        "fil": "Para sa pagpapakulo"
+      }
+    },
+    {
+      "id": "garlic",
+      "ingredientId": "garlic",
+      "name": {
+        "en": "Garlic",
+        "fil": "Bawang"
+      },
+      "amount": {
+        "min": "4",
+        "unit": "clove"
+      },
+      "prep": {
+        "en": "Crushed",
+        "fil": "Dinikdik"
+      }
+    },
+    {
+      "id": "bay",
+      "ingredientId": "bay",
+      "name": {
+        "en": "Bay leaves",
+        "fil": "Dahon ng laurel"
+      },
+      "amount": {
+        "min": "1",
+        "max": "2",
+        "unit": "leaf"
+      },
+      "prep": {
+        "en": "Add after browning",
+        "fil": "Idagdag pagkatapos magprito"
+      }
+    },
+    {
+      "id": "pepper",
+      "ingredientId": "pepper",
+      "name": {
+        "en": "Black peppercorns",
+        "fil": "Pamintang itim"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "tsp"
+      },
+      "prep": {
+        "en": "Freshly cracked",
+        "fil": "Bagong dinurog nang magaspang"
+      }
+    },
+    {
+      "id": "oil",
+      "ingredientId": "oil",
+      "name": {
+        "en": "Cooking oil",
+        "fil": "Mantika"
+      },
+      "amount": null,
+      "prep": {
+        "en": "For frying",
+        "fil": "Para sa pagprito"
+      }
+    },
+    {
+      "id": "rice",
+      "ingredientId": "rice",
+      "name": {
+        "en": "Steamed rice",
+        "fil": "Kanin"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Serve hot",
+        "fil": "Ihain nang mainit"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Crush the garlic and crack the peppercorns coarsely.",
+      "fil": "Dikdikin ang bawang at durugin nang magaspang ang paminta."
+    },
+    {
+      "en": "Measure the vinegar and soy sauce. Set the bay leaves aside.",
+      "fil": "Sukatin ang suka at toyo. Itabi muna ang laurel."
+    },
+    {
+      "en": "Keep raw chicken away from cooked food. Wash your hands after handling raw chicken.",
+      "fil": "Ihiwalay ang hilaw na manok sa lutong pagkain. Maghugas ng kamay pagkahawak sa hilaw na manok."
+    }
+  ],
+  "steps": [
+    {
+      "id": "boil",
+      "title": {
+        "en": "Bring to a boil",
+        "fil": "Pakuluin ang manok"
+      },
+      "instruction": {
+        "en": "Put the chicken, garlic and cracked pepper in a pot. Pour in the soy sauce and vinegar and bring to a boil.",
+        "fil": "Ilagay sa kaldero ang manok, bawang at dinurog na paminta. Ibuhos ang toyo at suka at pakuluin."
+      },
+      "lines": [
+        "chicken",
+        "garlic",
+        "pepper",
+        "soy",
+        "vinegar"
+      ],
+      "critical": false
+    },
+    {
+      "id": "check",
+      "title": {
+        "en": "Check the chicken",
+        "fil": "Sukatin ang init ng manok"
+      },
+      "instruction": {
+        "en": "Cook until a food thermometer reads at least 74°C (165°F) in the thickest part of each piece. Keep the probe clear of bone.",
+        "fil": "Lutuin hanggang sa umabot sa 74°C (165°F) ang pinakamakapal na laman ng bawat piraso. Ilayo sa buto ang dulo ng termometro."
+      },
+      "lines": [
+        "chicken"
+      ],
+      "critical": true
+    },
+    {
+      "id": "drain",
+      "title": {
+        "en": "Save the sauce",
+        "fil": "Itabi ang sarsa"
+      },
+      "instruction": {
+        "en": "Lift the chicken into a colander with clean tongs. Let it drain completely and save the pot of sauce.",
+        "fil": "Gamit ang malinis na sipit, ilipat ang manok sa salaan. Patuluin nang husto at itabi ang kalderong may sarsa."
+      },
+      "lines": [
+        "chicken",
+        "soy",
+        "vinegar"
+      ],
+      "critical": false
+    },
+    {
+      "id": "brown",
+      "title": {
+        "en": "Brown all sides",
+        "fil": "Prituhin ang manok"
+      },
+      "instruction": {
+        "en": "Heat the oil in a frying pan over medium heat. Keep a lid handy for splatters. Fry the drained chicken, turning to brown all sides.",
+        "fil": "Painitin ang mantika sa katamtamang apoy. Ihanda ang takip ng kawali sakaling tumalsik ang mantika. Prituhin ang manok at baligtarin hanggang magkulay kayumanggi sa lahat ng panig."
+      },
+      "lines": [
+        "oil",
+        "chicken"
+      ],
+      "critical": true
+    },
+    {
+      "id": "reduce",
+      "title": {
+        "en": "Reduce the sauce",
+        "fil": "Palaputin ang sarsa"
+      },
+      "instruction": {
+        "en": "Return the chicken to the sauce and bring to a simmer. Add the bay leaves and cook until most of the liquid has evaporated.",
+        "fil": "Ibalik ang manok sa sarsa at pakuluin sa mahinang apoy. Idagdag ang laurel at lutuin hanggang sa halos matuyo ang sarsa."
+      },
+      "lines": [
+        "chicken",
+        "bay",
+        "soy",
+        "vinegar"
+      ],
+      "critical": false
+    },
+    {
+      "id": "serve",
+      "title": {
+        "en": "Serve over rice",
+        "fil": "Ihain sa kanin"
+      },
+      "instruction": {
+        "en": "Serve the chicken and its sauce over hot steamed rice.",
+        "fil": "Ihain ang manok at sarsa sa ibabaw ng mainit na kanin."
+      },
+      "lines": [
+        "chicken",
+        "rice"
+      ],
+      "critical": false
+    }
+  ]
+}

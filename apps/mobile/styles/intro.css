@@ -1,0 +1,358 @@
+/*
+ * The welcome (intro/). A still door on the theme's own paper, then a film that is dark in
+ * either theme, like the photo viewer. Nothing has a border or a rim: a photograph dissolves
+ * into a flat fill of its own colour through a mask. Nothing is moved from here;
+ * intro/reel.ts moves place and opacity, so that a pause can hold every part at once.
+ */
+@layer intro {
+  .intro-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    overflow: clip;
+    /* A page that changes behind the welcome is drawn as pictures for a moment
+       (shell/morph.ts). The welcome is its own picture, kept above the tab bar's. */
+    view-transition-name: intro;
+  }
+  .intro-screen::backdrop {
+    background: none;
+  }
+  /* The welcome itself holds focus when it opens, so that a screen reader starts at its
+     name. It fills the screen, and a glow around the screen would say nothing. */
+  .intro-screen:focus-visible {
+    box-shadow: none;
+  }
+  ::view-transition-group(intro) {
+    z-index: 2;
+  }
+  /* Its picture is the welcome as it is now, whole. Fading an old picture of it into a new
+     one would leave it half clear for that moment, and the page behind would show. */
+  ::view-transition-old(intro) {
+    display: none;
+  }
+  ::view-transition-new(intro) {
+    animation: none;
+  }
+  /* Those pictures must not take a press that was meant for Skip. */
+  html:has(.intro-screen)::view-transition {
+    pointer-events: none;
+  }
+  .intro-door {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    /* The greeting keeps its own height, so on a small screen with large text the door
+       scrolls and nothing is laid over anything else. */
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    gap: min(1.5rem, 3vh);
+    padding-block: calc(var(--top) + min(2rem, 4vh)) calc(var(--bottom) + min(1.25rem, 3vh));
+    padding-inline: calc(max(var(--left), var(--right)) + min(1.75rem, 7vw));
+    background: var(--paper);
+    text-align: center;
+    overflow-y: auto;
+  }
+  .intro-greeting {
+    display: grid;
+    align-self: center;
+    justify-items: center;
+    gap: min(1rem, 2vh);
+  }
+  /* A name is never broken across lines, so very large text is held to the screen's width. */
+  .intro-name {
+    font-size: min(clamp(3rem, 15vw, 4.5rem), 19vw);
+    white-space: nowrap;
+  }
+  .intro-hint {
+    max-inline-size: 21rem;
+    color: var(--muted);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .intro-choices {
+    display: grid;
+    justify-items: center;
+    gap: 0.25rem;
+    inline-size: min(100%, 21rem);
+  }
+  .intro-choices .primary {
+    inline-size: 100%;
+    min-block-size: 56px;
+    font-size: 1.05rem;
+  }
+  .intro-skip {
+    min-block-size: var(--tap);
+    padding-inline: 1.1rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+  /* The film keeps its own dark and its own light ink, whichever theme the app is in. */
+  .intro-film {
+    --ink: var(--butter);
+    --muted: var(--haze);
+    --focus: 0 0 14px 5px color-mix(in srgb, var(--butter) 52%, transparent);
+    /* Where a picture dissolves into the fill. A mask, not a colour gradient. */
+    --melt: #0000 2%, #0000001f 12%, #0000006b 24%, #000000b8 36%, #000000eb 46%, #000 56%;
+    /* The size of one still. Every arrangement of stills fits in 1.7 of these across and
+       1.9 down. */
+    --unit: min(56vw, 27vh);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--roast);
+    color: var(--butter);
+    color-scheme: dark;
+  }
+  .intro-shots,
+  .intro-shot {
+    position: absolute;
+    inset: 0;
+  }
+  /* Very large text reaches up over the picture. The picture then steps back, so that
+     every word can still be read (intro/film.ts sets this). */
+  .intro-shots {
+    transition: opacity 0.4s var(--ease);
+  }
+  .crowded .intro-shots {
+    opacity: 0.22;
+  }
+  .intro-shot {
+    background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
+    overflow: clip;
+  }
+  .intro-photo {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 66%;
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(to top, var(--melt));
+    mask-image: linear-gradient(to top, var(--melt));
+  }
+  /* A picture is unseen until it can be drawn whole; then the reel fades it in. */
+  .intro-photo img,
+  .intro-table img {
+    opacity: 0;
+  }
+  .intro-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  /* Centred by margins, because the reel uses its transform. */
+  .intro-table {
+    position: absolute;
+    inset-block-start: 34%;
+    inset-inline-start: 50%;
+    inline-size: var(--unit);
+    block-size: var(--unit);
+    margin-block-start: calc(var(--unit) / -2);
+    margin-inline-start: calc(var(--unit) / -2);
+  }
+  .intro-table img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    object-fit: contain;
+  }
+  .intro-raw,
+  .intro-plate {
+    inline-size: 86%;
+    block-size: 86%;
+  }
+  .intro-dish {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .intro-part {
+    inline-size: 34%;
+    block-size: 34%;
+  }
+  .intro-below {
+    position: relative;
+    display: grid;
+    gap: 0.3rem;
+    inline-size: min(100%, 42rem);
+    margin-block-start: auto;
+    margin-inline: auto;
+    padding-block-end: calc(var(--bottom) + 0.75rem);
+    padding-inline: calc(max(var(--left), var(--right)) + min(1.5rem, 7.5vw));
+  }
+  /* Very large text may not fit under a picture. Then the words scroll, and the controls
+     stay where they are. The space underneath is where a word starts its rise from, so
+     that a word arriving never makes the words scroll. */
+  .intro-words {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    max-block-size: calc(100dvh - var(--top) - var(--bottom) - 8rem);
+    padding-block-end: 0.5em;
+    overflow-y: auto;
+    scrollbar-width: none;
+    font-size: clamp(1.35rem, min(7.2vw, 3.7vh), 2.75rem);
+  }
+  .intro-line {
+    margin-block-start: auto;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  /* The line before fades where it stood while the next one takes its place. */
+  .intro-line.gone {
+    position: absolute;
+    inset-block-end: 0.5em;
+    inset-inline: 0;
+  }
+  .intro-word {
+    display: inline-block;
+  }
+  /* Not said yet. It keeps its room, so the line does not shift when it comes. */
+  .intro-word.later {
+    opacity: 0;
+  }
+  .intro-credit {
+    min-block-size: 1.3em;
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.3;
+  }
+  .intro-foot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .intro-hold {
+    inline-size: var(--tap);
+    block-size: var(--tap);
+    background: color-mix(in srgb, var(--butter) 13%, transparent);
+    color: var(--butter);
+  }
+  .intro-film .intro-skip {
+    /* The word, not the edge of its touch area, lines up with the text above. Enough of
+       the screen is left beside it for an outline when it has focus. */
+    padding-inline: 0.75rem;
+    margin-inline-end: -0.75rem;
+    color: var(--butter);
+  }
+  /* In the middle of the row, whatever the widths of the two controls beside them. */
+  .intro-marks {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    gap: 7px;
+    inline-size: fit-content;
+    margin-inline: auto;
+    pointer-events: none;
+  }
+  .intro-marks i {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--butter) 28%, transparent);
+  }
+  .intro-marks [data-at="past"] {
+    background: color-mix(in srgb, var(--butter) 70%, transparent);
+  }
+  .intro-marks [data-at="now"] {
+    background: var(--gold);
+  }
+  /* In the options the row stands by itself, so it takes a heading's space above it. */
+  .sheet-body > .intro-again {
+    margin-block-start: 22px;
+  }
+  /* A phone on its side: the picture at one end, the words at the other. */
+  @media (orientation: landscape) and (max-height: 560px) {
+    .intro-door {
+      grid-template: none / 1fr 1fr;
+      align-items: center;
+      padding-block-start: calc(var(--top) + 1.25rem);
+    }
+    .intro-name {
+      font-size: 3rem;
+    }
+    .intro-film {
+      --unit: min(27vw, 48vh);
+    }
+    .intro-photo {
+      inset-inline: 0 auto;
+      inline-size: 60%;
+      block-size: 100%;
+      -webkit-mask-image: linear-gradient(to left, var(--melt));
+      mask-image: linear-gradient(to left, var(--melt));
+    }
+    [dir="rtl"] .intro-photo {
+      -webkit-mask-image: linear-gradient(to right, var(--melt));
+      mask-image: linear-gradient(to right, var(--melt));
+    }
+    .intro-table {
+      inset-block-start: 50%;
+      inset-inline-start: 27%;
+    }
+    .intro-below {
+      inline-size: 47%;
+      margin-inline: auto 0;
+    }
+    /* Here the words stand beside the picture, never over it. */
+    .crowded .intro-shots {
+      opacity: 1;
+    }
+    .intro-words {
+      max-block-size: calc(100dvh - var(--top) - var(--bottom) - 6rem);
+      font-size: clamp(1.1rem, min(3.2vw, 6.2vh), 1.9rem);
+    }
+  }
+  @media (hover: hover) {
+    .intro-hold:hover {
+      background: color-mix(in srgb, var(--butter) 22%, transparent);
+    }
+    .intro-skip:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .intro-hold {
+      background: color-mix(in srgb, var(--butter) 16%, var(--roast));
+    }
+  }
+  /* More contrast: the words stand on a plain block, and a picture stops above it. */
+  @media (prefers-contrast: more) {
+    .intro-below {
+      background: var(--night);
+      padding-block-start: 0.75rem;
+    }
+    .intro-credit {
+      color: var(--butter);
+    }
+    .intro-hold {
+      outline: 1px solid var(--ink);
+    }
+  }
+  @media (forced-colors: active) {
+    .intro-door,
+    .intro-film,
+    .intro-shot,
+    .intro-below {
+      background: Canvas;
+    }
+    .intro-marks i {
+      background: GrayText;
+    }
+    .intro-marks [data-at="now"] {
+      background: Highlight;
+    }
+  }
+}

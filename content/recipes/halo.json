@@ -1,0 +1,329 @@
+{
+  "id": "halo",
+  "version": "wikibooks.4630693.1",
+  "title": {
+    "en": "Halo-Halo",
+    "fil": "Halo-Halo"
+  },
+  "description": {
+    "en": "Ube ice cream and leche flan top layers of shaved ice, sweet beans and coconut gel.",
+    "fil": "May sorbetes na ube at leche flan sa ibabaw ng kinayod na yelo, minatamis na munggo, garbansos at nata de coco."
+  },
+  "cuisine": "Filipino",
+  "country": "PH",
+  "difficulty": "easy",
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Halo-Halo_(Filipino_Layered_Dessert)&oldid=4630693",
+    "title": "Cookbook:Halo-Halo (Filipino Layered Dessert)",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Translated and adapted for two glasses per batch. The source gives no serving count. We added a cold storage check.",
+      "fil": "Isinalin at iniangkop para sa dalawang baso bawat timpla. Walang nakasaad kung ilan ang makakakain. Nagdagdag ng paalala sa tamang pagpapalamig."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Milk",
+      "fil": "Gatas"
+    },
+    {
+      "en": "Check flan and ice cream for egg",
+      "fil": "Tingnan kung may itlog ang leche flan at sorbetes"
+    },
+    {
+      "en": "Coconut gel",
+      "fil": "Nata de coco"
+    }
+  ],
+  "safety": {
+    "en": "Keep flan and opened milk refrigerated at 4°C (40°F) or below. Keep the ice cream frozen until assembly.",
+    "fil": "Itago sa refrigerator ang leche flan at nabuksang gatas sa 4°C (40°F) o mas mababa. Iwan sa freezer ang sorbetes hanggang sa gamitin."
+  },
+  "safetyURL": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+  "equipment": [
+    {
+      "en": "Measuring cups and spoons",
+      "fil": "Mga panukat na tasa at kutsara"
+    },
+    {
+      "en": "Serving glasses",
+      "fil": "Mga baso"
+    },
+    {
+      "en": "Ice cream scoop",
+      "fil": "Pansalok ng sorbetes"
+    },
+    {
+      "en": "Spoon",
+      "fil": "Kutsara"
+    },
+    {
+      "en": "Knife and cutting board",
+      "fil": "Kutsilyo at sangkalan"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "ice",
+      "ingredientId": "ice",
+      "name": {
+        "en": "Shaved ice",
+        "fil": "Kinayod na yelo"
+      },
+      "amount": {
+        "min": "1.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "For the base",
+        "fil": "Ilagay sa ilalim"
+      }
+    },
+    {
+      "id": "chickpeas",
+      "ingredientId": "chickpeas",
+      "name": {
+        "en": "Chickpeas",
+        "fil": "Garbansos"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "In syrup",
+        "fil": "Minatamis"
+      }
+    },
+    {
+      "id": "mung",
+      "ingredientId": "mung",
+      "name": {
+        "en": "Red mung beans",
+        "fil": "Pulang munggo"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "In syrup",
+        "fil": "Minatamis"
+      }
+    },
+    {
+      "id": "nata",
+      "ingredientId": "nata",
+      "name": {
+        "en": "Nata de coco",
+        "fil": "Nata de coco"
+      },
+      "amount": {
+        "min": "1/3",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Coconut gel in syrup",
+        "fil": "Minatamis na nata ng niyog"
+      }
+    },
+    {
+      "id": "kaong",
+      "ingredientId": "kaong",
+      "name": {
+        "en": "Kaong",
+        "fil": "Kaong"
+      },
+      "amount": {
+        "min": "0.25",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Palm fruit in syrup",
+        "fil": "Minatamis na bunga ng kaong"
+      }
+    },
+    {
+      "id": "ube_jam",
+      "ingredientId": "ube_jam",
+      "name": {
+        "en": "Ube jam",
+        "fil": "Halayang ube"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "tbsp"
+      },
+      "prep": {
+        "en": "Sweet purple yam paste",
+        "fil": "Minatamis na ube"
+      }
+    },
+    {
+      "id": "ube_ice",
+      "ingredientId": "ube_ice",
+      "name": {
+        "en": "Ube ice cream",
+        "fil": "Sorbetes na ube"
+      },
+      "amount": {
+        "min": "2",
+        "unit": "scoop"
+      },
+      "prep": {
+        "en": "Keep frozen",
+        "fil": "Itago sa freezer"
+      }
+    },
+    {
+      "id": "flan",
+      "ingredientId": "flan",
+      "name": {
+        "en": "Leche flan",
+        "fil": "Leche flan"
+      },
+      "amount": {
+        "min": "2",
+        "unit": "cube"
+      },
+      "prep": {
+        "en": "Cut into 2-inch cubes",
+        "fil": "Hiwain nang pakubo, tig-2 pulgada ang bawat gilid"
+      }
+    },
+    {
+      "id": "milk",
+      "ingredientId": "milk",
+      "name": {
+        "en": "Evaporated milk",
+        "fil": "Gatas na evaporada"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Pour over the layers",
+        "fil": "Ibuhos sa ibabaw"
+      }
+    },
+    {
+      "id": "pinipig",
+      "ingredientId": "pinipig",
+      "name": {
+        "en": "Pinipig",
+        "fil": "Pinipig"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Toasted flattened rice",
+        "fil": "Binusang pinipig"
+      },
+      "optional": true
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Set out two clean serving glasses for each batch.",
+      "fil": "Maghanda ng dalawang malinis na baso sa bawat timpla."
+    },
+    {
+      "en": "Measure the sweetened beans, nata de coco, kaong and ube jam.",
+      "fil": "Sukatin ang minatamis na garbansos at munggo, nata de coco, kaong at halayang ube."
+    },
+    {
+      "en": "Cut the leche flan into 2-inch cubes and refrigerate until needed.",
+      "fil": "Hiwain ang leche flan nang pakubo, tig-2 pulgada ang bawat gilid. Ibalik muna sa refrigerator."
+    }
+  ],
+  "steps": [
+    {
+      "id": "chill",
+      "title": {
+        "en": "Check the cold ingredients",
+        "fil": "Tiyakin ang lamig ng mga sangkap"
+      },
+      "instruction": {
+        "en": "Keep the flan and any opened milk at 4°C (40°F) or below in the refrigerator. Leave the ice cream in the freezer until ready to scoop.",
+        "fil": "Panatilihin sa refrigerator ang leche flan at nabuksang gatas sa 4°C (40°F) o mas mababa. Ilabas lang ang sorbetes sa freezer kapag isasalok na."
+      },
+      "lines": [
+        "flan",
+        "milk",
+        "ube_ice"
+      ],
+      "critical": true
+    },
+    {
+      "id": "ice",
+      "title": {
+        "en": "Start with shaved ice",
+        "fil": "Unahin ang yelo"
+      },
+      "instruction": {
+        "en": "Spread a layer of shaved ice across the bottom of each glass.",
+        "fil": "Maglagay ng isang patong ng kinayod na yelo sa ilalim ng bawat baso."
+      },
+      "lines": [
+        "ice"
+      ],
+      "critical": false
+    },
+    {
+      "id": "layers",
+      "title": {
+        "en": "Layer the sweets",
+        "fil": "Ipatong ang mga minatamis"
+      },
+      "instruction": {
+        "en": "Divide the chickpeas, red mung beans, nata de coco, kaong and ube jam among the glasses, spooning them over the ice.",
+        "fil": "Ipamahagi sa mga baso ang garbansos, pulang munggo, nata de coco, kaong at halayang ube. Ipatong ang mga ito sa yelo."
+      },
+      "lines": [
+        "chickpeas",
+        "mung",
+        "nata",
+        "kaong",
+        "ube_jam"
+      ],
+      "critical": false
+    },
+    {
+      "id": "top",
+      "title": {
+        "en": "Add ice cream and flan",
+        "fil": "Ilagay ang sorbetes at leche flan"
+      },
+      "instruction": {
+        "en": "Top with the ube ice cream and leche flan. Pour the evaporated milk over the layers.",
+        "fil": "Ipatong ang sorbetes na ube at leche flan. Ibuhos ang gatas na evaporada sa ibabaw."
+      },
+      "lines": [
+        "ube_ice",
+        "flan",
+        "milk"
+      ],
+      "critical": false
+    },
+    {
+      "id": "serve",
+      "title": {
+        "en": "Finish with pinipig",
+        "fil": "Budburan ng pinipig"
+      },
+      "instruction": {
+        "en": "Sprinkle with toasted pinipig if using.",
+        "fil": "Budburan ng binusang pinipig kung nais."
+      },
+      "lines": [
+        "pinipig"
+      ],
+      "critical": false
+    }
+  ]
+}

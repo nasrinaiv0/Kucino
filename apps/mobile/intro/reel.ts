@@ -1,0 +1,83 @@
+/**
+ * The moving parts of the welcome. Only place and opacity ever change, and nothing repeats.
+ * It uses the browser's own animations and keeps hold of each one, because a pause has to
+ * stop every one of them part-way and let them go on from there.
+ */
+import { motion } from '../ui.ts'
+
+export type Change = { opacity?: readonly [number, number]; transform?: readonly [string, string] }
+type How = { wait?: number; ease?: string }
+/** Arrives quickly and takes its time to come to rest. */
+export const SETTLE = 'cubic-bezier(0.16, 1, 0.3, 1)'
+/** For slow moves that should never seem to start or stop. */
+export const DRIFT = 'cubic-bezier(0.3, 0.2, 0.4, 1)'
+
+/**
+ * A whole surface coming or going: the door, the film, the welcome itself. It is not part
+ * of the film, so a pause never holds it half-way. Settles when it is over, however it ends.
+ */
+export function fade(node: HTMLElement, from: number, to: number, ms: number) {
+  const run = node.animate([{ opacity: from }, { opacity: to }], {
+    duration: ms,
+    easing: 'ease-in-out',
+    fill: 'both',
+  })
+  return run.finished.then(
+    () => {},
+    () => {},
+  )
+}
+export function reel() {
+  const running = new Set<Animation>()
+  let stilled: Animation[] = []
+  let held = false
+  return {
+    /** Whether things may travel. With reduced motion they only fade. */
+    get moves() {
+      return motion()
+    },
+    /**
+     * Changes one thing over time. While it waits to begin it already shows its start, and
+     * it stays as it ends. With reduced motion nothing travels: the thing is put where it
+     * would have ended, and only a fade is played.
+     */
+    play(node: HTMLElement, change: Change, ms: number, { wait = 0, ease = SETTLE }: How = {}) {
+      const travels = motion() && change.transform
+      if (change.transform && !travels) node.style.transform = change.transform[1]
+      if (!travels && !change.opacity) return null
+      const frame = (end: 0 | 1): Keyframe => ({
+        ...(change.opacity ? { opacity: change.opacity[end] } : {}),
+        ...(travels ? { transform: travels[end] } : {}),
+      })
+      const run = node.animate([frame(0), frame(1)], {
+        duration: ms,
+        delay: wait,
+        easing: ease,
+        fill: 'both',
+      })
+      running.add(run)
+      // Kept only while it runs. A change that was cut short has nothing more to say.
+      run.finished.then(
+        () => running.delete(run),
+        () => running.delete(run),
+      )
+      if (held) {
+        run.pause()
+        stilled.push(run)
+      }
+      return run
+    },
+    hold() {
+      if (held) return
+      held = true
+      stilled = [...running].filter((run) => run.playState === 'running')
+      for (const run of stilled) run.pause()
+    },
+    roll() {
+      held = false
+      for (const run of stilled) run.play()
+      stilled = []
+    },
+  }
+}
+export type Reel = ReturnType<typeof reel>

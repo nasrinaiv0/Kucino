@@ -1,0 +1,219 @@
+import { createHash } from 'node:crypto'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
+import { basename } from 'node:path'
+import { build, type Plugin } from 'esbuild'
+import { z } from 'zod'
+import { prepareAssets } from './assets.ts'
+import { chefLibrary } from './chefs.ts'
+import { menuLibrary } from './menu.ts'
+import { photoLibrary } from './photos.ts'
+import { shelfLibrary } from './shelves.ts'
+import { videoLibrary } from './videos.ts'
+
+const dest = 'build/web'
+/** The page's own first colour, as in apps/mobile/index.html. */
+const LAUNCH = '#231610'
+const stamp = (data: Buffer | string) => createHash('sha256').update(data).digest('hex').slice(0, 16)
+const cache: string[] = []
+const made = new Set<string>()
+async function emit(file: string, data: Buffer | string) {
+  made.add(file)
+  await writeFile(`${dest}/${file}`, data)
+  return `/${file}`
+}
+async function resource(path: string) {
+  const data = await readFile(path)
+  const name = basename(path).replace('.', `-${stamp(data)}.`)
+  const url = await emit(name, data)
+  cache.push(url)
+  return url
+}
+
+if (!process.argv.includes('--web')) await prepareAssets()
+await mkdir(dest, { recursive: true })
+// Photos load on demand, so they stay out of the offline shell.
+const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
+const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit))
+const recipeIds = (await readdir('content/recipes'))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => f.slice(0, -5))
+// The owner's own pictures of a dish come before photos from elsewhere.
+const { cooked, soon } = await menuLibrary('content/menu', recipeIds, emit)
+for (const [dish, own] of Object.entries(cooked)) photos[dish] = [...own, ...(photos[dish] ?? [])]
+const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)
+const stills = z
+  .record(z.string(), z.number().min(0.3).max(3))
+  .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
+const videos = await videoLibrary('content/videos.json')
+// A language is offered only when its words are there to fetch.
+const catalogues = (await readdir('apps/mobile/locales'))
+  .filter((file) => file.endsWith('.json'))
+  .map((file) => file.slice(0, -5))
+/**
+ * The glass kit draws a dark line outside every surface and a bright one inside it, and has no
+ * setting for either. Kucino has no lines around things, so their strength is set to nothing on
+ * the way into the bundle. If a new version of the kit words this differently the build stops,
+ * rather than bring the lines back.
+ */
+const LINES = /\b(hairline|shine): (?:i \? \.\d+ : )?\.\d+/g
+const LINES_IN_KIT = 6
+const noLine: Plugin = {
+  name: 'glass-without-a-line',
+  setup(made) {
+    let found = 0
+    made.onLoad({ filter: /liquid-glass.dist.chunks.scene-[\w-]+\.js$/ }, async ({ path }) => {
+      const kit = await readFile(path, 'utf8')
+      found = kit.match(LINES)?.length ?? 0
+      return { contents: kit.replace(LINES, '$1: 0'), loader: 'js' }
+    })
+    made.onEnd(() => {
+      if (found !== LINES_IN_KIT)
+        throw new Error(`The glass kit changed: ${found} lines, not ${LINES_IN_KIT}`)
+    })
+  },
+}
+const js = await build({
+  entryPoints: ['apps/mobile/main.ts'],
+  plugins: [noLine],
+  bundle: true,
+  outdir: dest,
+  format: 'esm',
+  platform: 'browser',
+  target: ['ios17', 'chrome120', 'safari17'],
+  splitting: true,
+  chunkNames: 'part-[hash]',
+  entryNames: '[name]-[hash]',
+  minify: true,
+  write: false,
+  legalComments: 'inline',
+  metafile: true,
+  define: {
+    __PHOTOS__: JSON.stringify(photos),
+    __MENU__: JSON.stringify(soon),
+    __VIDEOS__: JSON.stringify(videos),
+    __CHEFS__: JSON.stringify(chefs),
+    __SHELVES__: JSON.stringify(shelves),
+    __STILLS__: JSON.stringify(stills),
+    __TONGUES__: JSON.stringify(catalogues),
+  },
+})
+let main = ''
+for (const item of js.outputFiles) {
+  const name = basename(item.path)
+  if (name.startsWith('main-')) main = `/${name}`
+  await emit(name, Buffer.from(item.contents))
+  console.log(name, `${Math.ceil(item.contents.length / 1024)} KiB`)
+}
+if (!main) throw new Error('Missing entry module')
+await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
+/** Each font's axes, and which of its files to take. The first is asked first, so the second
+ * only ever supplies what the first has no letters for: Cyrillic, and signs such as the peso. */
+const fonts = {
+  'google-sans-flex': { axes: 'rond', scripts: ['latin', 'latin-ext', 'vietnamese'] },
+  nunito: { axes: 'wght', scripts: ['latin-ext', 'cyrillic', 'cyrillic-ext'] },
+}
+const sheets = [
+  'style',
+  'styles/pages',
+  'styles/bars',
+  'styles/chefs',
+  'styles/plan',
+  'styles/steam',
+  'styles/material',
+  'styles/intro',
+]
+let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
+// Fetched when first needed and kept from then on: the letters of other alphabets, and
+// further down the words of each language.
+const onUse: string[] = []
+for (const [font, { axes, scripts }] of Object.entries(fonts)) {
+  const packageDir = `node_modules/@fontsource-variable/${font}/`
+  await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))
+  // The package says which letters each of its files holds. Latin is in the offline shell;
+  // a browser fetches another file only when a page shows a letter from it.
+  const faces = (await readFile(`${packageDir}${axes}.css`, 'utf8')).matchAll(
+    /url\(\.\/files\/([\w-]+-normal\.woff2)\)[^;]*;\s*unicode-range:\s*([^;]+);/g,
+  )
+  const own = new RegExp(`@font-face \\{[^}]*url\\(@${font}@\\)[^}]*\\}`)
+  const written = own.exec(style)?.[0]
+  if (!written) throw new Error(`Missing @font-face for ${font}`)
+  let rules = ''
+  for (const [, file = '', letters = ''] of faces) {
+    if (!scripts.some((script) => file === `${font}-${script}-${axes}-normal.woff2`)) continue
+    const data = await readFile(`${packageDir}files/${file}`)
+    const url = await emit(file.replace('.woff2', `-${stamp(data)}.woff2`), data)
+    ;(file.includes('-latin-') && !file.includes('-ext-') ? cache : onUse).push(url)
+    rules += `${written.replace(`@${font}@`, url).replace(/\}$/, `unicode-range: ${letters}; }`)}\n`
+  }
+  if (!rules) throw new Error(`No letters listed for ${font}`)
+  style = style.replace(written, rules)
+}
+for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light']) {
+  const path = await resource(`content/studio/${shape}.webp`)
+  style = style.replaceAll(`@${shape}@`, path)
+}
+const css = await build({
+  stdin: { contents: style, loader: 'css' },
+  write: false,
+  minify: true,
+  target: ['ios17', 'chrome120'],
+})
+const bytes = css.outputFiles[0]?.text
+if (!bytes) throw new Error('Missing styles')
+const stylesheet = await emit(`style-${stamp(bytes)}.css`, bytes)
+// Keep all API, profile and GLB traffic outside Cache Storage. Only the
+// public offline shell and its static resources get a build-specific cache.
+const entries = Object.entries(js.metafile.outputs)
+const needed = new Set<string>()
+function include(name: string) {
+  if (needed.has(name)) return
+  needed.add(name)
+  const entry = entries.find((e) => e[0] === name)?.[1]
+  if (!entry) throw new Error(`Missing entry ${name}`)
+  for (const link of entry.imports) if (link.kind !== 'dynamic-import') include(link.path)
+}
+include(dest + main)
+for (const name of needed) cache.push(`/${basename(name)}`)
+// A language's words are fetched when it is chosen and kept from then on, so that the app
+// still opens in that language with no connection. The other languages are never fetched.
+for (const [name, output] of entries) {
+  const inputs = Object.keys(output.inputs)
+  // The list of coming dishes is kept in the same way. Its pictures are not.
+  if (inputs.includes('apps/mobile/menu/dishes.ts')) onUse.push(`/${basename(name)}`)
+  if (inputs.length > 0 && inputs.every((input) => input.startsWith('apps/mobile/locales/')))
+    onUse.push(`/${basename(name)}`)
+}
+cache.push(stylesheet)
+const shell = await readFile('apps/mobile/index.html', 'utf8')
+// The owner's icon, for the browser's tab and for a phone's home screen.
+const image = async (name: string) => {
+  const data = await readFile(`content/icons/${name}.png`)
+  return emit(`${name}-${stamp(data)}.png`, data)
+}
+const manifest = JSON.stringify({
+  ...{ name: 'Kucino', short_name: 'Kucino', start_url: '/', display: 'standalone' },
+  ...{ background_color: LAUNCH, theme_color: LAUNCH },
+  icons: [
+    { src: await image('app-192'), sizes: '192x192', type: 'image/png' },
+    { src: await image('app-512'), sizes: '512x512', type: 'image/png' },
+  ],
+})
+const html = shell
+  .replace('@style@', stylesheet)
+  .replace('@entry@', main)
+  .replace('@favicon@', await image('favicon'))
+  .replace('@touch@', await image('touch'))
+  .replace('@manifest@', await emit(`app-${stamp(manifest)}.webmanifest`, manifest))
+await emit('index.html', html)
+const worker = await readFile('apps/mobile/worker.js', 'utf8')
+const version = stamp(worker + html + cache.join(','))
+await emit(
+  'worker.js',
+  worker
+    .replace('CACHE_KEY', JSON.stringify(`kucino-shell-${version}`))
+    .replace('PRECACHE', JSON.stringify([...cache, '/']))
+    .replace('KEEP_ON_USE', JSON.stringify(onUse)),
+)
+// Older builds may still lie in the same folder, so what belongs to this one is written down.
+await writeFile('build/files.json', JSON.stringify([...made].sort()))
+console.log('Shell', version)

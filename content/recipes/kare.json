@@ -1,0 +1,454 @@
+{
+  "id": "kare",
+  "version": "wikibooks.4629624.1",
+  "title": {
+    "en": "Kare-Kare",
+    "fil": "Kare-Kare"
+  },
+  "description": {
+    "en": "Ground peanuts and toasted rice thicken the sauce that coats the oxtail, eggplant and banana blossom.",
+    "fil": "Pinapalapot ng giniling na mani at binusang bigas ang sarsa ng buntot ng baka, talong at puso ng saging."
+  },
+  "cuisine": "Filipino",
+  "country": "PH",
+  "difficulty": "medium",
+  "servings": null,
+  "prepMinutes": null,
+  "cookMinutes": null,
+  "source": {
+    "url": "https://en.wikibooks.org/w/index.php?title=Cookbook:Kare-Kare_(Oxtail_and_Vegetables_in_Peanut_Sauce)&oldid=4629624",
+    "title": "Cookbook:Kare-Kare (Oxtail and Vegetables in Peanut Sauce)",
+    "author": "Wikibooks contributors",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": {
+      "en": "Translated and adapted. We counted the ½ cup for annatto within the 6 cups of water, a detail the source leaves open. We listed the sides and seasoning and added safety checks.",
+      "fil": "Isinalin at iniangkop. Ibinilang ang ½ tasang pambabad sa atsuete sa 6 na tasang tubig dahil hindi ito malinaw sa orihinal. Inilista ang kanin, bagoong at patis at nagdagdag ng mga paalala sa kaligtasan."
+    }
+  },
+  "allergens": [
+    {
+      "en": "Peanuts",
+      "fil": "Mani"
+    },
+    {
+      "en": "Fish",
+      "fil": "Isda"
+    },
+    {
+      "en": "Shrimp",
+      "fil": "Hipon"
+    }
+  ],
+  "safety": {
+    "en": "Keep raw beef separate. Check the thickest meat with a food thermometer away from bone, fat and gristle. Follow safe cooking guidance for your cut.",
+    "fil": "Ihiwalay ang hilaw na karne. Sukatin ang init sa pinakamakapal na laman gamit ang termometro, iwas sa buto, taba at litid. Sundin ang gabay sa ligtas na pagluluto ng hiwang ito."
+  },
+  "safetyURL": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+  "equipment": [
+    {
+      "en": "Measuring cups and spoons",
+      "fil": "Mga panukat na tasa at kutsara"
+    },
+    {
+      "en": "Kitchen scale",
+      "fil": "Timbangan"
+    },
+    {
+      "en": "Knife and cutting board",
+      "fil": "Kutsilyo at sangkalan"
+    },
+    {
+      "en": "Cooking pots",
+      "fil": "Mga kaldero"
+    },
+    {
+      "en": "Small bowl",
+      "fil": "Maliit na mangkok"
+    },
+    {
+      "en": "Strainer",
+      "fil": "Salaan"
+    },
+    {
+      "en": "Cooking spoon",
+      "fil": "Sandok"
+    },
+    {
+      "en": "Food thermometer",
+      "fil": "Termometro para sa pagkain"
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "oxtail",
+      "ingredientId": "oxtail",
+      "name": {
+        "en": "Oxtail",
+        "fil": "Buntot ng baka"
+      },
+      "amount": {
+        "min": "1.5",
+        "max": "2",
+        "unit": "lb"
+      },
+      "prep": {
+        "en": "Pack weight",
+        "fil": "Timbang ng pakete"
+      }
+    },
+    {
+      "id": "water",
+      "ingredientId": "water",
+      "name": {
+        "en": "Water",
+        "fil": "Tubig"
+      },
+      "amount": {
+        "min": "6",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "For beef and annatto. Extra for parboiling and adjusting the sauce as needed.",
+        "fil": "Para sa karne at atsuete. Dagdagan para sa pagpapakulo ng gulay at pagtimpla ng lapot ng sarsa kung kailangan."
+      }
+    },
+    {
+      "id": "annatto",
+      "ingredientId": "annatto",
+      "name": {
+        "en": "Annatto seeds",
+        "fil": "Buto ng atsuete"
+      },
+      "amount": {
+        "min": "0.5",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Soak for color",
+        "fil": "Ibabad para makuha ang kulay"
+      }
+    },
+    {
+      "id": "eggplant",
+      "ingredientId": "eggplant",
+      "name": {
+        "en": "Eggplants",
+        "fil": "Talong"
+      },
+      "amount": {
+        "min": "3",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Slice diagonally, ½ inch thick",
+        "fil": "Hiwain nang pahilis, ½ pulgada ang kapal"
+      }
+    },
+    {
+      "id": "beans",
+      "ingredientId": "beans",
+      "name": {
+        "en": "String beans",
+        "fil": "Sitaw"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "lb"
+      },
+      "prep": {
+        "en": "Cut into 3-inch lengths",
+        "fil": "Putulin nang tig-3 pulgada"
+      }
+    },
+    {
+      "id": "blossom",
+      "ingredientId": "blossom",
+      "name": {
+        "en": "Banana blossom",
+        "fil": "Puso ng saging"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Slice diagonally, ½ inch thick",
+        "fil": "Hiwain nang pahilis, ½ pulgada ang kapal"
+      }
+    },
+    {
+      "id": "garlic",
+      "ingredientId": "garlic",
+      "name": {
+        "en": "Garlic",
+        "fil": "Bawang"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "head"
+      },
+      "prep": {
+        "en": "Chopped",
+        "fil": "Tinadtad"
+      }
+    },
+    {
+      "id": "onion",
+      "ingredientId": "onion",
+      "name": {
+        "en": "Onion",
+        "fil": "Sibuyas"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "piece"
+      },
+      "prep": {
+        "en": "Sliced",
+        "fil": "Hiniwa"
+      }
+    },
+    {
+      "id": "oil",
+      "ingredientId": "oil",
+      "name": {
+        "en": "Cooking oil",
+        "fil": "Mantika"
+      },
+      "amount": {
+        "min": "0.25",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "For sautéing",
+        "fil": "Para sa paggisa"
+      }
+    },
+    {
+      "id": "peanuts",
+      "ingredientId": "peanuts",
+      "name": {
+        "en": "Peanuts",
+        "fil": "Mani"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Ground",
+        "fil": "Giniling"
+      }
+    },
+    {
+      "id": "ground_rice",
+      "ingredientId": "ground_rice",
+      "name": {
+        "en": "Ground rice",
+        "fil": "Giniling na bigas"
+      },
+      "amount": {
+        "min": "1",
+        "unit": "cup"
+      },
+      "prep": {
+        "en": "Toasted",
+        "fil": "Binusa"
+      }
+    },
+    {
+      "id": "fish_sauce",
+      "ingredientId": "fish_sauce",
+      "name": {
+        "en": "Fish sauce",
+        "fil": "Patis"
+      },
+      "amount": null,
+      "prep": {
+        "en": "To taste",
+        "fil": "Ayon sa panlasa"
+      }
+    },
+    {
+      "id": "rice",
+      "ingredientId": "rice",
+      "name": {
+        "en": "Steamed rice",
+        "fil": "Kanin"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Serve alongside",
+        "fil": "Ihain sa tabi"
+      }
+    },
+    {
+      "id": "bagoong",
+      "ingredientId": "bagoong",
+      "name": {
+        "en": "Shrimp paste",
+        "fil": "Bagoong alamang"
+      },
+      "amount": null,
+      "prep": {
+        "en": "Serve alongside",
+        "fil": "Ihain sa tabi"
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "en": "Rinse the vegetables. Cut the beans into 3-inch lengths and slice the eggplants and banana blossom diagonally, ½ inch thick.",
+      "fil": "Hugasan ang gulay. Putulin ang sitaw nang tig-3 pulgada. Hiwain nang pahilis ang talong at puso ng saging nang ½ pulgada ang kapal."
+    },
+    {
+      "en": "Chop the garlic and slice the onion. Set out the ground peanuts and toasted ground rice.",
+      "fil": "Tadtarin ang bawang at hiwain ang sibuyas. Ihanda ang giniling na mani at ang binusa at giniling na bigas."
+    },
+    {
+      "en": "Reserve ½ cup out of every 6 cups of water for the annatto seeds.",
+      "fil": "Magtabi ng ½ tasa para sa atsuete mula sa bawat 6 na tasa ng tubig."
+    }
+  ],
+  "steps": [
+    {
+      "id": "boil",
+      "title": {
+        "en": "Tenderize the oxtail",
+        "fil": "Palambutin ang buntot ng baka"
+      },
+      "instruction": {
+        "en": "Boil the oxtail in the remaining water until tender. Use a food thermometer to check the thickest meat against the safe temperature for your cut. Avoid touching bone.",
+        "fil": "Pakuluin ang buntot ng baka sa natitirang tubig hanggang lumambot. Gamit ang termometro, suriin ang pinakamakapal na laman ayon sa gabay para sa hiwang ito. Iwasan ang buto."
+      },
+      "lines": [
+        "oxtail",
+        "water"
+      ],
+      "critical": true
+    },
+    {
+      "id": "soak",
+      "title": {
+        "en": "Draw out the color",
+        "fil": "Kunin ang kulay ng atsuete"
+      },
+      "instruction": {
+        "en": "Soak the annatto seeds in the reserved water. Rub the seeds if needed to release the color.",
+        "fil": "Ibabad ang buto ng atsuete sa itinabing tubig. Kuskusin ang mga buto kung kailangan para lumabas ang kulay."
+      },
+      "lines": [
+        "annatto",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "parboil",
+      "title": {
+        "en": "Parboil the vegetables",
+        "fil": "Banlian ang mga gulay"
+      },
+      "instruction": {
+        "en": "Partly cook the beans, eggplants and banana blossom in boiling water. Drain and set aside.",
+        "fil": "Pakuluan ang sitaw, talong at puso ng saging hanggang bahagyang maluto. Salain at itabi."
+      },
+      "lines": [
+        "beans",
+        "eggplant",
+        "blossom",
+        "water"
+      ],
+      "critical": false
+    },
+    {
+      "id": "saute",
+      "title": {
+        "en": "Sauté the aromatics",
+        "fil": "Igisa ang bawang at sibuyas"
+      },
+      "instruction": {
+        "en": "Heat the oil in a pot and sauté the garlic and onion.",
+        "fil": "Painitin ang mantika sa kaldero at igisa ang bawang at sibuyas."
+      },
+      "lines": [
+        "oil",
+        "garlic",
+        "onion"
+      ],
+      "critical": false
+    },
+    {
+      "id": "color",
+      "title": {
+        "en": "Boil the annatto water",
+        "fil": "Pakuluin ang tubig ng atsuete"
+      },
+      "instruction": {
+        "en": "Strain out the annatto seeds. Pour the colored water into the pot with the garlic and onion. Boil for 5 minutes.",
+        "fil": "Salain ang mga buto ng atsuete. Ibuhos ang kinulayang tubig sa kalderong may bawang at sibuyas. Pakuluin nang 5 minuto."
+      },
+      "lines": [
+        "annatto",
+        "water",
+        "garlic",
+        "onion"
+      ],
+      "critical": false,
+      "seconds": 300
+    },
+    {
+      "id": "sauce",
+      "title": {
+        "en": "Thicken the sauce",
+        "fil": "Palaputin ang sarsa"
+      },
+      "instruction": {
+        "en": "Stir in the ground peanuts and toasted ground rice. Bring to a boil.",
+        "fil": "Ihalo ang giniling na mani at ang binusa at giniling na bigas. Pakuluin."
+      },
+      "lines": [
+        "peanuts",
+        "ground_rice"
+      ],
+      "critical": false
+    },
+    {
+      "id": "combine",
+      "title": {
+        "en": "Coat the oxtail and vegetables",
+        "fil": "Ihalo ang karne at gulay"
+      },
+      "instruction": {
+        "en": "Add the cooked oxtail and vegetables. Add more water if needed, keeping the sauce thick. Season to taste with fish sauce.",
+        "fil": "Ilagay ang lutong buntot ng baka at mga gulay. Dagdagan ng tubig kung kailangan pero panatilihing malapot ang sarsa. Timplahan ng patis ayon sa panlasa."
+      },
+      "lines": [
+        "oxtail",
+        "beans",
+        "eggplant",
+        "blossom",
+        "water",
+        "fish_sauce"
+      ],
+      "critical": false
+    },
+    {
+      "id": "serve",
+      "title": {
+        "en": "Serve with bagoong",
+        "fil": "Ihain kasama ng bagoong"
+      },
+      "instruction": {
+        "en": "Serve the kare-kare with steamed rice and shrimp paste on the side.",
+        "fil": "Ihain ang kare-kare kasama ng kanin at bagoong alamang sa tabi."
+      },
+      "lines": [
+        "rice",
+        "bagoong"
+      ],
+      "critical": false
+    }
+  ]
+}
