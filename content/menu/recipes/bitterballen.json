@@ -1,0 +1,258 @@
+{
+ "id": "bitterballen",
+ "place": {
+  "en": "Dutch brown cafés",
+  "fil": "Mga brown café ng Olandes",
+  "it": "Brown café olandesi"
+ },
+ "about": {
+  "en": "These round croquettes are a staple of Dutch brown cafés. Chilling a stiff beef ragout gives it enough structure to roll while keeping the center creamy when hot.",
+  "fil": "Ang mga bilog na croquette na ito ay hindi nawawala sa mga brown café ng Olandes. Ang pagpapalamig sa matigas na ragout ng baka ang nagbibigay ng tibay para mabilog, habang malinamnam at creamy pa rin ang gitna kapag mainit.",
+  "it": "Queste crocchette tonde sono un classico dei brown café olandesi. Il riposo in frigo rende il ragù di manzo abbastanza sodo da poterlo modellare, mentre il cuore resta cremoso da caldo."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "4 croquettes with mustard",
+  "fil": "4 croquette na may mustard",
+  "it": "4 crocchette con senape"
+ },
+ "minutes": {
+  "total": 75,
+  "wait": 240
+ },
+ "rest": {
+  "en": "4 h in the fridge",
+  "fil": "4 oras sa ref",
+  "it": "4 h in frigo"
+ },
+ "nutrition": {
+  "energy": 327,
+  "protein": 15,
+  "carbs": 20,
+  "fat": 20,
+  "saturated": 7,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked braised beef",
+      "fil": "Lutong nilagang baka (braised)",
+      "it": "Manzo brasato cotto"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "shredded",
+      "fil": "hinimay",
+      "it": "sfilacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "divisa"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Ginadgad na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine breadcrumbs",
+      "fil": "Pinong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral oil",
+      "fil": "Neutral na mantika",
+      "it": "Olio neutro"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Mustard",
+      "fil": "Mustard",
+      "it": "Senape"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Melt the butter in a saucepan. Soften the onion for 5 minutes. Stir in 65 g flour and cook for 2 minutes. Whisk in the stock gradually and simmer until very thick, about 5 minutes.",
+    "fil": "Tunawin ang butter sa kaserola. Palambutin ang sibuyas 5 minuto. Ihalo ang 65 g na harina at lutuin 2 minuto. Unti-unting ibuhos ang stock habang binabati at pakuluan nang mahina hanggang sobrang lapot, mga 5 minuto.",
+    "it": "Sciogliete il burro in un pentolino. Fate appassire la cipolla per 5 minuti. Unite 65 g di farina e cuocete 2 minuti. Versate il brodo poco alla volta mescolando con la frusta e fate sobbollire finché è molto denso, circa 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in beef, parsley, nutmeg and pepper. Spread 2 cm deep in a shallow dish. Cover and refrigerate promptly for at least 4 hours, until firm.",
+    "fil": "Ihalo ang baka, parsley, nutmeg at paminta. Ilatag nang 2 cm ang kapal sa mababaw na lalagyan. Takpan at agad ilagay sa ref nang hindi bababa sa 4 oras, hanggang tumigas.",
+    "it": "Unite manzo, prezzemolo, noce moscata e pepe. Stendete a 2 cm di spessore in un piatto basso. Coprite e mettete subito in frigo per almeno 4 ore, finché è sodo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide into 32 portions. Roll into balls and coat each in the remaining flour, then egg, then crumbs. Patch any bare spots with egg and crumbs. Chill while the oil heats.",
+    "fil": "Hatiin sa 32 bahagi. Bilugin at pahiran isa-isa ng natirang harina, saka itlog, saka breadcrumbs. Takpan ng itlog at breadcrumbs ang anumang bahaging lantad. Palamigin habang umiinit ang mantika.",
+    "it": "Dividete in 32 porzioni. Formate delle palline e passatele una a una nella farina rimasta, poi nell’uovo, poi nel pangrattato. Coprite i punti scoperti con uovo e pangrattato. Tenete in frigo mentre l’olio si scalda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oil to 175°C in a deep pot no more than one-third full. Fry 5 or 6 at a time for 4-5 minutes until deeply golden and 74°C inside.",
+    "fil": "Initin ang mantika sa 175°C sa malalim na kaldero na hindi hihigit sa one-third ang laman. Magprito ng 5 o 6 kada salang, 4-5 minuto hanggang matingkad na ginintuan at 74°C ang loob.",
+    "it": "Scaldate l’olio a 175°C in una pentola profonda riempita non oltre un terzo. Friggete 5 o 6 pezzi alla volta per 4-5 minuti, finché sono ben dorati e a 74°C all’interno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain on a rack. Let the hot filling cool for a few minutes, then serve with mustard.",
+    "fil": "Patuluin sa rack. Hayaang lumamig nang ilang minuto ang mainit na palaman, saka ihain kasama ang mustard.",
+    "it": "Scolate su una griglia. Lasciate intiepidire il ripieno bollente per qualche minuto, poi servite con la senape."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains mustard.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May mustasa.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene senape."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 133
+ },
+ "checked": [],
+ "unsure": "The beef is already braised, so “whole” was left out of safe. 1 liter of oil may be little for a deep pot; depends on pot size. Also holds: mustard."
+}

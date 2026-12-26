@@ -1,0 +1,215 @@
+{
+ "id": "kanelbullar",
+ "place": {
+  "en": "Swedish fika baking",
+  "fil": "Pagbe-bake para sa fika sa Sweden",
+  "it": "Dolci svedesi per la fika"
+ },
+ "about": {
+  "en": "Swedish coffee breaks, or fika, often feature kanelbullar. Cardamom perfumes the dough and pearl sugar stays crunchy on the cinnamon spirals.",
+  "fil": "Madalas may kanelbullar sa coffee break ng mga Swede, na tinatawag na fika. Pinababango ng cardamom ang dough at nananatiling malutong ang pearl sugar sa mga cinnamon swirl.",
+  "it": "Le pause caffè svedesi, o fika, hanno spesso i kanelbullar. Il cardamomo profuma l’impasto e la granella di zucchero resta croccante sulle girelle alla cannella."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 cinnamon bun",
+  "fil": "1 cinnamon bun",
+  "it": "1 girella alla cannella"
+ },
+ "minutes": {
+  "total": 165,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 275,
+  "protein": 5,
+  "carbs": 42,
+  "fat": 9,
+  "saturated": 6,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Strong white flour",
+      "it": "Farina forte"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Fresh yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "240",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cardamom",
+      "fil": "Giniling na cardamom",
+      "it": "Cardamomo macinato"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Soft brown sugar",
+      "fil": "Soft brown sugar",
+      "it": "Zucchero di canna morbido"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cinnamon",
+      "fil": "Giniling na cinnamon",
+      "it": "Cannella in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Pearl sugar",
+      "fil": "Pearl sugar",
+      "it": "Granella di zucchero"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Warm the milk to about 30°C. Crumble in the yeast and stir until dissolved. Add the flour, caster sugar, cardamom and salt. Knead for 5 minutes, then work in 60 g butter. Knead for 8 minutes until elastic.",
+    "fil": "Painitin ang gatas sa mga 30°C. Durugin ang yeast sa gatas at haluin hanggang matunaw. Idagdag ang harina, caster sugar, cardamom at asin. Masahin nang 5 minuto, saka isama ang 60 g butter. Masahin nang 8 minuto hanggang elastic.",
+    "it": "Scaldate il latte a circa 30°C. Sbriciolatevi il lievito e mescolate finché si scioglie. Aggiungete la farina, lo zucchero semolato fine, il cardamomo e il sale. Impastate per 5 minuti, poi incorporate 60 g di burro. Lavorate per 8 minuti, finché l’impasto è elastico."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and let rise in a warm place until doubled, about 60 minutes. Mix the remaining butter with brown sugar and cinnamon to make a soft paste.",
+    "fil": "Takpan at paalsahin sa mainit na lugar hanggang dumoble, mga 60 minuto. Ihalo ang natitirang butter sa brown sugar at cinnamon para maging malambot na paste.",
+    "it": "Coprite e fate lievitare in un luogo tiepido fino al raddoppio, circa 60 minuti. Mescolate il burro rimasto con lo zucchero di canna e la cannella fino a ottenere una crema morbida."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll the dough into a 36 × 30 cm rectangle. Spread evenly with the filling. Roll up snugly from a long edge. Cut into 12 equal rounds and set swirl-side up in paper bun cases on two trays.",
+    "fil": "I-roll ang dough sa 36 × 30 cm na parihaba. Ipahid nang pantay ang filling. I-roll nang masikip mula sa mahabang gilid. Hiwain sa 12 magkakasinlaking bilog at ilagay na nakaharap pataas ang swirl sa paper bun cases sa dalawang tray.",
+    "it": "Stendete l’impasto in un rettangolo di 36 × 30 cm. Spalmate il ripieno in modo uniforme. Arrotolate stretto partendo da un lato lungo. Tagliate 12 rondelle uguali e mettetele con la spirale verso l’alto in pirottini di carta su due teglie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and let puff for 35-45 minutes. Heat the oven to 220°C. Brush with egg and sprinkle with pearl sugar. Bake one tray at a time for 9-12 minutes until golden underneath. Cool on a rack.",
+    "fil": "Takpan at paalsahin nang 35-45 minuto. Painitin ang oven sa 220°C. Pahiran ng itlog at budburan ng pearl sugar. I-bake nang tig-isang tray nang 9-12 minuto hanggang golden ang ilalim. Palamigin sa rack.",
+    "it": "Coprite e fate gonfiare per 35-45 minuti. Scaldate il forno a 220°C. Spennellate con l’uovo e cospargete di granella di zucchero. Cuocete una teglia alla volta per 9-12 minuti, finché il fondo è dorato. Fate raffreddare su una griglia."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 96
+ },
+ "checked": [],
+ "unsure": ""
+}

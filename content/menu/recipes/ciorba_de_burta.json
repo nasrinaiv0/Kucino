@@ -1,0 +1,230 @@
+{
+ "id": "ciorba_de_burta",
+ "place": {
+  "en": "Romanian family restaurants",
+  "fil": "Mga pampamilyang kainan sa Romania",
+  "it": "Trattorie di famiglia romene"
+ },
+ "about": {
+  "en": "Romanian ciorbă de burtă balances a tangy egg and sour cream broth with tender strips of tripe. This home version starts with fully cooked tripe to shorten the simmer.",
+  "fil": "Binabalanse ng ciorbă de burtă ng Romania ang maasim-asim na sabaw na may itlog at sour cream at ang malalambot na hibla ng tuwalya ng baka. Sa bersyong pambahay na ito, lutong tripe na ang gamit para mas maikli ang pagpapakulo.",
+  "it": "La ciorbă de burtă romena bilancia un brodo acidulo con uovo e panna acida e tenere striscioline di trippa. Questa versione casalinga parte da trippa già cotta per accorciare la cottura."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with chili and vinegar",
+  "fil": "1 mangkok na may sili at suka",
+  "it": "1 scodella con peperoncino e aceto"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 298,
+  "protein": 21,
+  "carbs": 9,
+  "fat": 20,
+  "saturated": 8,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fully cooked honeycomb beef tripe",
+      "fil": "Lutong honeycomb na tuwalya ng baka",
+      "it": "Trippa di manzo a nido d’ape già cotta"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Sabaw ng baka",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "1800",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divise"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley root",
+      "fil": "Parsley root",
+      "it": "Radice di prezzemolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg yolks",
+      "fil": "Egg yolk",
+      "it": "Tuorli"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Full-fat sour cream",
+      "fil": "Full-fat na sour cream",
+      "it": "Panna acida intera"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "White wine vinegar",
+      "fil": "Suka ng puting alak",
+      "it": "Aceto di vino bianco"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Long green chilies",
+      "fil": "Mahahabang siling berde",
+      "it": "Peperoncini verdi lunghi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "for serving",
+      "fil": "para sa paghahain",
+      "it": "per servire"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse and drain the cooked tripe. Cut into narrow 5 cm strips. Simmer stock with one sliced carrot and parsley root for 20 minutes, then strain.",
+    "fil": "Banlawan at patuluin ang lutong tripe. Hiwain sa makikitid na strip na 5 cm. Pakuluin nang marahan ang sabaw kasama ang isang hiniwang carrot at parsley root nang 20 minuto, saka salain.",
+    "it": "Sciacquate e scolate la trippa cotta. Tagliatela a striscioline di 5 cm. Fate sobbollire il brodo con una carota a fette e la radice di prezzemolo per 20 minuti, poi filtrate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return broth to the pot. Add tripe and simmer for 25 minutes until hot and tender. Meanwhile, grate the second carrot. Soften in oil for 6 minutes, then strain and reserve the orange oil.",
+    "fil": "Ibalik ang sabaw sa kaldero. Idagdag ang tripe at pakuluin nang marahan nang 25 minuto hanggang mainit at malambot. Samantala, kayurin ang ikalawang carrot. Palambutin sa mantika nang 6 na minuto, saka salain at itabi ang kulay-orange na mantika.",
+    "it": "Rimettete il brodo nella pentola. Aggiungete la trippa e fate sobbollire per 25 minuti finché è calda e tenera. Nel frattempo grattugiate la seconda carota. Fatela appassire nell’olio per 6 minuti, poi filtrate e tenete da parte l’olio arancione."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir garlic into the soup. Whisk yolks with sour cream in a large bowl. Slowly whisk in 500 ml hot broth, a ladleful at a time.",
+    "fil": "Ihalo ang bawang sa sopas. I-whisk ang egg yolk at sour cream sa malaking mangkok. Dahan-dahang i-whisk ang 500 ml na mainit na sabaw, paisa-isang sandok.",
+    "it": "Aggiungete l’aglio alla zuppa. Sbattete i tuorli con la panna acida in una ciotola capiente. Incorporate piano 500 ml di brodo caldo, un mestolo alla volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reduce heat to low. Stir the tempered mixture back into the soup. Heat gently, stirring constantly, until it reaches 71°C and lightly coats a spoon. Keep below boiling.",
+    "fil": "Hinaan ang apoy. Ibalik sa sopas ang na-temper na halo. Initin nang marahan, tuloy-tuloy na hinahalo, hanggang umabot sa 71°C at bahagyang bumalot sa kutsara. Huwag pakuluin.",
+    "it": "Abbassate il fuoco. Versate il composto stemperato nella zuppa. Scaldate dolcemente, mescolando di continuo, finché raggiunge 71°C e vela leggermente il cucchiaio. Non fate bollire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove from heat. Stir in vinegar to taste and drizzle with carrot oil. Serve with chilies and remaining vinegar alongside.",
+    "fil": "Alisin sa apoy. Ihalo ang suka ayon sa panlasa at patakan ng carrot oil. Ihain na may sili at ang natitirang suka sa tabi.",
+    "it": "Togliete dal fuoco. Unite aceto a piacere e irrorate con l’olio alla carota. Servite con i peperoncini e l’aceto rimasto a parte."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 179
+ },
+ "checked": [],
+ "unsure": "No salt is listed. Bought beef stock may contain celery. Also holds: sulphites."
+}

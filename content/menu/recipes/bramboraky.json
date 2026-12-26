@@ -1,0 +1,212 @@
+{
+ "id": "bramboraky",
+ "place": {
+  "en": "Czech potato kitchens",
+  "fil": "Mga kusinang Czech ng patatas",
+  "it": "Cucine ceche della patata"
+ },
+ "about": {
+  "en": "Czech bramboráky owe their savory fragrance to garlic and dried marjoram. Coarse potato shreds spread thinly in hot lard give each pancake a crisp, uneven fringe.",
+  "fil": "Sa bawang at tuyong marjoram galing ang malinamnam na bango ng Czech bramboráky. Ang magaspang na ginadgad na patatas na inilalatag nang manipis sa mainit na lard ang nagbibigay sa bawat pancake ng malutong at di-pantay na gilid.",
+  "it": "I bramboráky cechi devono il loro profumo saporito ad aglio e maggiorana secca. La patata grattugiata grossa, stesa sottile nello strutto caldo, dà a ogni frittella un bordo croccante e frastagliato."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 potato pancakes",
+  "fil": "3 potato pancake",
+  "it": "3 frittelle di patate"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 388,
+  "protein": 10,
+  "carbs": 53,
+  "fat": 16,
+  "saturated": 6,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Peeled starchy potatoes",
+      "fil": "Binalatang starchy na patatas",
+      "it": "Patate farinose pelate"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot whole milk",
+      "fil": "Mainit na whole milk",
+      "it": "Latte intero caldo"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried marjoram",
+      "fil": "Tuyong marjoram",
+      "it": "Maggiorana secca"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Crushed caraway seeds",
+      "fil": "Dinurog na buto ng caraway",
+      "it": "Semi di cumino dei prati pestati"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Mantika ng baboy (lard)",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Grate the potatoes on the coarse side of a box grater. Squeeze small handfuls over a bowl. Let the liquid settle for 5 minutes.",
+    "fil": "Gadgarin ang patatas sa magaspang na parte ng box grater. Pigain nang paunti-unti sa ibabaw ng mangkok. Hayaang tumining ang katas 5 minuto.",
+    "it": "Grattugiate le patate sul lato grosso della grattugia. Strizzatene piccole manciate sopra una ciotola. Lasciate depositare il liquido per 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour off the brown water and scrape the pale starch from the bottom back into the potatoes. Stir in hot milk. Add garlic, eggs, flour, crushed marjoram, caraway, salt and pepper.",
+    "fil": "Itapon ang brown na tubig at kayurin pabalik sa patatas ang maputlang starch sa ilalim. Ihalo ang mainit na gatas. Idagdag ang bawang, itlog, harina, dinurog na marjoram, caraway, asin at paminta.",
+    "it": "Versate via l’acqua scura e raschiate l’amido chiaro dal fondo, rimettendolo nelle patate. Unite il latte caldo. Aggiungete aglio, uova, farina, maggiorana sbriciolata, cumino dei prati, sale e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a spoonful of lard in a wide skillet over medium-high heat. Add three portions of batter, flattening each into a thin 10-12 cm round with a spoon.",
+    "fil": "Magpainit ng isang kutsarang lard sa malapad na kawali sa katamtaman-malakas na apoy. Maglagay ng tatlong bahagi ng batter at pisain ng kutsara ang bawat isa na manipis na bilog na 10-12 cm.",
+    "it": "Scaldate un cucchiaio di strutto in una padella larga a fuoco medio-alto. Versate tre porzioni di pastella e schiacciatele con un cucchiaio in dischi sottili di 10-12 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry for 3-4 minutes per side until crisp and golden with tender centers. Adjust the heat if the edges darken too quickly.",
+    "fil": "Iprito 3-4 minuto bawat panig hanggang malutong at ginintuan, malambot ang gitna. Ayusin ang apoy kung masyadong mabilis umitim ang gilid.",
+    "it": "Friggete 3-4 minuti per lato, finché sono croccanti e dorate con il centro tenero. Regolate il fuoco se i bordi scuriscono troppo in fretta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain on a rack. Stir the batter before each new batch and add lard as needed. Make 12 pancakes and serve straightaway.",
+    "fil": "Patuluin sa rack. Haluin ang batter bago ang bawat bagong salang at magdagdag ng lard kung kailangan. Gumawa ng 12 pancake at ihain agad.",
+    "it": "Scolate su una griglia. Mescolate la pastella prima di ogni nuova cottura e aggiungete strutto se serve. Preparate 12 frittelle e servitele subito."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 147
+ },
+ "checked": [],
+ "unsure": "Shallow-fried, so “oil” (deep-frying) was left out of safe."
+}

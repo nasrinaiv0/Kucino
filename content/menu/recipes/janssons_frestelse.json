@@ -1,0 +1,175 @@
+{
+ "id": "janssons_frestelse",
+ "place": {
+  "en": "Swedish festive tables",
+  "fil": "Mga handaan sa Sweden",
+  "it": "Tavole svedesi delle feste"
+ },
+ "about": {
+  "en": "Swedish ansjovis are sweetly spiced cured sprats. Their aromatic brine seasons the cream in this matchstick potato gratin, a favorite on festive tables.",
+  "fil": "Ang Swedish ansjovis ay sprats na inimbak na may matamis na pampalasa. Ang mabangong brine nito ang nagpapalasa sa cream ng gratin na ito na patatas na hiniwang pa-posporo, paborito sa mga handaan.",
+  "it": "Gli ansjovis svedesi sono spratti marinati con spezie dolci. La loro salamoia aromatica insaporisce la panna di questo gratin di patate a fiammifero, molto amato sulle tavole delle feste."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 side portion, one-sixth of the gratin",
+  "fil": "1 side portion, one-sixth ng gratin",
+  "it": "1 porzione di contorno, un sesto del gratin"
+ },
+ "minutes": {
+  "total": 95,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 440,
+  "protein": 10,
+  "carbs": 36,
+  "fat": 29,
+  "saturated": 18,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettate sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained Swedish ansjovis fillets",
+      "fil": "Pinatulong fillet ng Swedish ansjovis",
+      "it": "Filetti di ansjovis svedesi scolati"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Reserved sprat brine",
+      "fil": "Itinabing brine ng sprats",
+      "it": "Salamoia degli spratti tenuta da parte"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine dry breadcrumbs",
+      "fil": "Pinong tuyong breadcrumbs",
+      "it": "Pangrattato fine secco"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 200°C. Grease a shallow 20 × 28 cm baking dish with 5 g butter. Soften the onions gently in 15 g butter for 8-10 minutes until translucent.",
+    "fil": "Painitin ang oven sa 200°C. Pahiran ang mababaw na 20 × 28 cm baking dish ng 5 g butter. Palambutin nang dahan-dahan ang sibuyas sa 15 g butter nang 8-10 minuto hanggang translucent.",
+    "it": "Scaldate il forno a 200°C. Imburrate con 5 g di burro una pirofila bassa di 20 × 28 cm. Fate appassire dolcemente le cipolle in 15 g di burro per 8-10 minuti, finché diventano trasparenti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the potatoes into matchsticks about 4 mm thick, keeping their starch to bind the cream. Cut the sprats into narrow strips.",
+    "fil": "Hiwain ang patatas na parang posporo na mga 4 mm ang kapal, at huwag alisin ang starch para lumapot ang cream. Hiwain ang sprats sa makikitid na piraso.",
+    "it": "Tagliate le patate a fiammiferi di circa 4 mm, senza sciacquare via l’amido che lega la panna. Tagliate gli spratti a striscioline."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread a third of the potatoes in the dish. Scatter on half the onions and fish. Repeat the layers and cover with the last potatoes. Mix the brine with 250 ml cream and pour evenly over the top.",
+    "fil": "Ilatag ang one-third ng patatas sa dish. Ikalat ang kalahati ng sibuyas at isda. Ulitin ang mga patong at takpan ng huling patatas. Ihalo ang brine sa 250 ml cream at ibuhos nang pantay sa ibabaw.",
+    "it": "Stendete un terzo delle patate nella pirofila. Distribuite metà delle cipolle e del pesce. Ripetete gli strati e coprite con le ultime patate. Mescolate la salamoia con 250 ml di panna e versatela in modo uniforme sulla superficie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scatter with breadcrumbs and dot with the remaining butter. Bake for 30 minutes. Pour the remaining cream around the edges and bake another 25-35 minutes, until a knife slides through easily and the crumbs are golden. Rest for 10 minutes before serving.",
+    "fil": "Budburan ng breadcrumbs at lagyan ng tig-kaunting natitirang butter. I-bake nang 30 minuto. Ibuhos ang natitirang cream sa paligid at i-bake pa nang 25-35 minuto, hanggang madaling tumusok ang kutsilyo at golden ang crumbs. Pagpahingahin nang 10 minuto bago ihain.",
+    "it": "Cospargete di pangrattato e aggiungete fiocchetti del burro rimasto. Cuocete in forno per 30 minuti. Versate la panna rimasta lungo i bordi e cuocete altri 25-35 minuti, finché il coltello affonda facilmente e il pangrattato è dorato. Lasciate riposare 10 minuti prima di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 95
+ },
+ "checked": [],
+ "unsure": "Ansjovis are spiced cured sprats, not anchovies: a shopper must not swap in salted anchovies. No fish safety line, as they are ready cured."
+}

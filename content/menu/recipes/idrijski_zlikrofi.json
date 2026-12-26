@@ -1,0 +1,243 @@
+{
+ "id": "idrijski_zlikrofi",
+ "place": {
+  "en": "Idrija",
+  "fil": "Idrija",
+  "it": "Idrija"
+ },
+ "about": {
+  "en": "Idrija’s small filled pasta pockets are known for their hat shape. Pressing a shallow dimple between two pinched corners creates the characteristic crown of each žlikrof.",
+  "fil": "Kilala sa hugis-sombrero ang maliliit na pasta ng Idrija na may palaman. Ang mababaw na pagdiin sa pagitan ng dalawang kinurot na sulok ang bumubuo sa natatanging korona ng bawat žlikrof.",
+  "it": "I piccoli scrigni di pasta ripiena di Idrija sono famosi per la forma a cappello. Premendo una leggera fossetta tra due angoli pizzicati si crea la tipica corona di ogni žlikrof."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "20 small dumplings in chive butter",
+  "fil": "20 maliliit na dumpling sa chive butter",
+  "it": "20 gnocchetti ripieni al burro ed erba cipollina"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 377,
+  "protein": 11,
+  "carbs": 53,
+  "fat": 13,
+  "saturated": 6,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Mainit-init na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "50",
+      "max": "65",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled floury potatoes",
+      "fil": "Binalatang mealy na patatas",
+      "it": "Patate farinose sbucciate"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwang pakubo",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon",
+      "fil": "Smoked bacon",
+      "it": "Pancetta affumicata"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried marjoram",
+      "fil": "Tuyong marjoram",
+      "it": "Maggiorana secca"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped chives",
+      "fil": "Tinadtad na chives",
+      "it": "Erba cipollina tritata"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divisa"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Knead flour, eggs, half the salt and enough water for a firm, smooth dough, about 10 minutes. Cover and rest for 30 minutes.",
+    "fil": "Masahin ang harina, itlog, kalahati ng asin at sapat na tubig hanggang maging matigas at makinis na masa, mga 10 minuto. Takpan at ipahinga nang 30 minuto.",
+    "it": "Impastate farina, uova, metà del sale e l’acqua sufficiente a ottenere un impasto sodo e liscio, circa 10 minuti. Coprite e lasciate riposare per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil potatoes until tender, about 15 minutes. Drain and mash. Fry bacon and onion until golden. Mix into potatoes with marjoram, half the chives, pepper and remaining salt.",
+    "fil": "Pakuluan ang patatas hanggang lumambot, mga 15 minuto. Salain at durugin. Iprito ang bacon at sibuyas hanggang golden. Ihalo sa patatas kasama ang marjoram, kalahati ng chives, paminta at natitirang asin.",
+    "it": "Lessate le patate finché sono tenere, circa 15 minuti. Scolatele e schiacciatele. Rosolate pancetta e cipolla fino a doratura. Unitele alle patate con maggiorana, metà dell’erba cipollina, pepe e il sale rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cool slightly. Roll filling into 120 small balls, about 2 cm across. Roll dough very thinly in strips about 6 cm wide, keeping unused dough covered.",
+    "fil": "Palamigin nang kaunti. Bilugin ang palaman sa 120 maliliit na bola, mga 2 cm ang lapad. Palaparin ang masa nang napakanipis sa mga strip na mga 6 cm ang lapad, at takpan ang hindi pa ginagamit.",
+    "it": "Fate intiepidire. Formate con il ripieno 120 palline di circa 2 cm. Stendete la pasta molto sottile in strisce larghe circa 6 cm, tenendo coperta quella non usata."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set balls 3-4 cm apart along each strip. Fold dough over them, press out air and pinch between balls. Cut apart. Pinch both ends into ears and press a shallow dimple into each top without piercing it.",
+    "fil": "Ilagay ang mga bola nang 3-4 cm ang pagitan sa bawat strip. Itupi ang masa sa ibabaw, palabasin ang hangin at kurutin sa pagitan ng mga bola. Paghiwa-hiwalayin. Kurutin ang magkabilang dulo na parang tainga at diinan nang mababaw ang ibabaw nang hindi nabubutas.",
+    "it": "Disponete le palline a 3-4 cm di distanza su ogni striscia. Ripiegatevi sopra la pasta, fate uscire l’aria e pizzicate tra una pallina e l’altra. Separate. Pizzicate le due estremità a orecchia e premete una leggera fossetta sopra, senza bucare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil in batches until tender, about 2 minutes after floating. Lift out with a slotted spoon. Toss with melted butter and remaining chives.",
+    "fil": "Pakuluan pa-batch hanggang lumambot, mga 2 minuto pagkalutang. Hanguin gamit ang butas-butas na sandok. Ihalo sa tinunaw na butter at natitirang chives.",
+    "it": "Lessate pochi alla volta finché sono teneri, circa 2 minuti da quando vengono a galla. Tirateli su con la schiumarola. Conditeli con burro fuso e l’erba cipollina rimasta."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 181
+ },
+ "checked": [],
+ "unsure": ""
+}

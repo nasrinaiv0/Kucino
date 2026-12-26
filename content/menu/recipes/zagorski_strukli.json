@@ -1,0 +1,225 @@
+{
+ "id": "zagorski_strukli",
+ "place": {
+  "en": "Hrvatsko Zagorje",
+  "fil": "Hrvatsko Zagorje",
+  "it": "Hrvatsko Zagorje"
+ },
+ "about": {
+  "en": "In Hrvatsko Zagorje, cooks stretch the dough for štrukli over a cloth and seal the parcels with a saucer. Here they bake together beneath a bubbling layer of cream.",
+  "fil": "Sa Hrvatsko Zagorje, binabanat ng mga kusinero ang masa ng štrukli sa ibabaw ng tela at sinasarhan ang mga pakete gamit ang platito. Dito, sabay silang hinuhurno sa ilalim ng kumukulong patong ng cream.",
+  "it": "Nello Hrvatsko Zagorje i cuochi tirano la pasta degli štrukli su un telo e sigillano i fagottini con un piattino. Qui cuociono insieme sotto uno strato di panna che sobbolle."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "2 baked cheese parcels",
+  "fil": "2 inihurnong pakete ng keso",
+  "it": "2 fagottini al formaggio al forno"
+ },
+ "minutes": {
+  "total": 105,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 595,
+  "protein": 25,
+  "carbs": 44,
+  "fat": 36,
+  "saturated": 19,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divise"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Vinegar",
+      "fil": "Suka",
+      "it": "Aceto"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh curd cheese",
+      "fil": "Sariwang curd cheese",
+      "it": "Formaggio fresco tipo quark"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Melted butter",
+      "fil": "Tinunaw na butter",
+      "it": "Burro fuso"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Knead flour, one egg, water, vinegar, half the oil and half the salt for 10 minutes until elastic. Brush with remaining oil and rest covered for 30 minutes.",
+    "fil": "Masahin ang harina, isang itlog, tubig, suka, kalahati ng mantika at kalahati ng asin nang 10 minuto hanggang nababanat. Pahiran ng natitirang mantika at ipahinga nang nakatakip nang 30 minuto.",
+    "it": "Impastate farina, un uovo, acqua, aceto, metà dell’olio e metà del sale per 10 minuti finché l’impasto è elastico. Spennellatelo con l’olio rimasto e lasciatelo riposare coperto per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix cheese with the second egg, sour cream and remaining salt. Heat oven to 200°C. Butter a 23 × 33 cm baking dish.",
+    "fil": "Ihalo ang keso sa ikalawang itlog, sour cream at natitirang asin. Painitin ang oven sa 200°C. Pahiran ng butter ang baking dish na 23 × 33 cm.",
+    "it": "Mescolate il formaggio con il secondo uovo, la panna acida e il sale rimasto. Scaldate il forno a 200°C. Imburrate una pirofila di 23 × 33 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll the dough on a floured cloth. Gently stretch over the backs of your hands to a thin 60 × 80 cm rectangle. Trim any heavy edges and brush with melted butter.",
+    "fil": "Palaparin ang masa sa telang may harina. Dahan-dahang banatin sa likod ng mga kamay hanggang maging manipis na parihabang 60 × 80 cm. Tabasin ang makakapal na gilid at pahiran ng tinunaw na butter.",
+    "it": "Stendete la pasta su un telo infarinato. Tiratela delicatamente sul dorso delle mani fino a un rettangolo sottile di 60 × 80 cm. Rifilate i bordi spessi e spennellate con burro fuso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread filling along one long edge in a broad band. Lift the cloth to roll the pastry over the cheese into a long log.",
+    "fil": "Ikalat ang palaman sa isang mahabang gilid nang malapad na linya. Iangat ang tela para irolyo ang pastry sa keso na parang mahabang troso.",
+    "it": "Distribuite il ripieno in una larga striscia lungo un lato lungo. Sollevate il telo per arrotolare la sfoglia sul formaggio in un lungo rotolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press down between 12 even portions with the edge of a small saucer to cut and seal them. Arrange snugly in the dish.",
+    "fil": "Diinan sa pagitan ng 12 magkakapantay na bahagi gamit ang gilid ng maliit na platito para maputol at masarhan. Iayos nang siksik sa baking dish.",
+    "it": "Premete con il bordo di un piattino per segnare 12 porzioni uguali, tagliandole e sigillandole. Disponetele ben strette nella pirofila."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour over cream. Bake for 35-40 minutes until golden and at least 71°C in the middle. Rest briefly before serving.",
+    "fil": "Buhusan ng cream. Ihurno nang 35-40 minuto hanggang golden at hindi bababa sa 71°C ang gitna. Ipahinga sandali bago ihain.",
+    "it": "Versate sopra la panna. Cuocete per 35-40 minuti finché sono dorati e al centro raggiungono almeno 71°C. Lasciate riposare un momento prima di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 186
+ },
+ "checked": [],
+ "unsure": "Curd cheese may be set with rennet. Also holds: sulphites."
+}

@@ -1,0 +1,145 @@
+{
+ "id": "bistecca_alla_fiorentina",
+ "place": {
+  "en": "Florence, Tuscany",
+  "fil": "Florence, Tuscany",
+  "it": "Firenze, Toscana"
+ },
+ "about": {
+  "en": "Florentine cooks grill a thick T-bone over fierce coals and carve it for the table. The traditional center is rare. This version takes it to 63°C before resting.",
+  "fil": "Iniihaw ng mga taga-Florence ang makapal na T-bone sa matinding baga at hinihiwa ito sa hapag. Tradisyonal na hilaw-hilaw ang gitna. Sa bersiyong ito, pinaaabot muna sa 63°C bago ipahinga.",
+  "it": "I cuochi fiorentini grigliano una spessa T-bone sulla brace viva e la tagliano per la tavola. Per tradizione il cuore è al sangue. Questa versione lo porta a 63°C prima del riposo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "About 170 g cooked steak, off the bone",
+  "fil": "Mga 170 g lutong steak, walang buto",
+  "it": "Circa 170 g di bistecca cotta, senza osso"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 547,
+  "protein": 41,
+  "carbs": 0,
+  "fat": 42,
+  "saturated": 16,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef T-bone",
+      "fil": "T-bone ng baka",
+      "it": "Bistecca di manzo T-bone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1.2",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "5 cm thick",
+      "fil": "5 cm ang kapal",
+      "it": "spessa 5 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse sea salt",
+      "fil": "Magaspang na asin-dagat",
+      "it": "Sale marino grosso"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cracked black pepper",
+      "fil": "Dinurog na itim na paminta",
+      "it": "Pepe nero spezzato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Set up a grill with a very hot side for searing and a cooler side for finishing. For charcoal, bank glowing coals to one side and wait for the flames to die back.",
+    "fil": "Ihanda ang ihawan na may napakainit na bahagi para sa pag-sear at mas malamig na bahagi para tapusin. Kung uling, itabi ang baga sa isang gilid at hintaying humupa ang apoy.",
+    "it": "Preparate la griglia con una zona molto calda per rosolare e una più fresca per finire. Con la carbonella, ammucchiate la brace da un lato e aspettate che le fiamme si spengano."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pat the steak thoroughly dry. Season with salt. Use tongs to lay it across the hot grates. Sear uncovered for 4-5 minutes per side to form a deep crust.",
+    "fil": "Tuyuing mabuti ang steak. Asnan. Gamit ang sipit, ilapag sa mainit na rehas. I-sear nang walang takip nang 4-5 minuto bawat panig hanggang makapal ang pula sa labas.",
+    "it": "Asciugate molto bene la bistecca. Salatela. Con le pinze, adagiatela sulla griglia rovente. Rosolate senza coperchio per 4-5 minuti per lato, fino a formare una crosta intensa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Hold the fatty edge against the grate for 1 minute, then move the steak to the cooler side. Point the smaller tenderloin away from the heat.",
+    "fil": "Idiin ang mataba na gilid sa rehas nang 1 minuto, saka ilipat ang steak sa mas malamig na bahagi. Ilayo sa init ang mas maliit na tenderloin.",
+    "it": "Tenete il bordo grasso contro la griglia per 1 minuto, poi spostate la bistecca nella zona più fresca. Rivolgete il filetto, la parte più piccola, lontano dal calore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and grill for 8-18 minutes more, turning once. Check both muscles away from the bone with a thermometer. Once both reach 63°C, rest on a board for 8 minutes.",
+    "fil": "Takpan at ihawin pa nang 8-18 minuto, baligtarin nang isang beses. Sukatin ng thermometer ang dalawang laman, palayo sa buto. Kapag parehong 63°C na, ipahinga sa sangkalan nang 8 minuto.",
+    "it": "Coprite e grigliate ancora per 8-18 minuti, girando una volta. Controllate con il termometro entrambi i muscoli, lontano dall’osso. Quando entrambi raggiungono 63°C, fate riposare su un tagliere per 8 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut both muscles from the bone, slice across the grain and season with pepper and olive oil.",
+    "fil": "Ihiwalay sa buto ang dalawang laman, hiwain nang pasalungat sa hibla at lagyan ng paminta at olive oil.",
+    "it": "Staccate entrambi i muscoli dall’osso, affettate contro fibra e condite con pepe e olio d’oliva."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 13
+ },
+ "checked": [],
+ "unsure": ""
+}

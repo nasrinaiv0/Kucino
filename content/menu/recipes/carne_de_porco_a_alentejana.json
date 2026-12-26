@@ -1,0 +1,258 @@
+{
+ "id": "carne_de_porco_a_alentejana",
+ "place": {
+  "en": "Southern Portuguese cuisine",
+  "fil": "Lutuing timog ng Portugal",
+  "it": "Cucina del sud del Portogallo"
+ },
+ "about": {
+  "en": "This southern Portuguese dish combines pork seasoned with massa de pimentão, a red pepper paste, and clams. Fried potato cubes catch the wine and shellfish juices.",
+  "fil": "Pinagsasama ng putaheng ito mula sa timog ng Portugal ang baboy na tinimplahan ng massa de pimentão, isang paste ng pulang bell pepper, at halaan. Ang pritong cube ng patatas ang sumasalo sa alak at katas ng kabibe.",
+  "it": "Questo piatto del sud del Portogallo unisce maiale condito con massa de pimentão, una pasta di peperoni rossi, e vongole. I dadi di patate fritte raccolgono il vino e il sugo dei molluschi."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 plate of pork, clams and potatoes",
+  "fil": "1 plato ng baboy, halaan at patatas",
+  "it": "1 piatto di maiale, vongole e patate"
+ },
+ "minutes": {
+  "total": 80,
+  "wait": 120
+ },
+ "rest": {
+  "en": "2 h marinating",
+  "fil": "2 oras na pagbababad",
+  "it": "2 h in marinata"
+ },
+ "nutrition": {
+  "energy": 597,
+  "protein": 42,
+  "carbs": 34,
+  "fat": 31,
+  "saturated": 7,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless pork loin",
+      "fil": "Pork loin na walang buto",
+      "it": "Lonza di maiale disossata"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 3 cm cubes",
+      "fil": "hiniwang cube na 3 cm",
+      "it": "a cubi di 3 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Live small clams",
+      "fil": "Buhay na maliliit na halaan",
+      "it": "Vongole piccole vive"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in shells",
+      "fil": "may kabibe",
+      "it": "con il guscio"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled potatoes",
+      "fil": "Binalatang patatas",
+      "it": "Patate sbucciate"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 2 cm cubes",
+      "fil": "hiniwang cube na 2 cm",
+      "it": "a cubi di 2 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Portuguese red pepper paste",
+      "fil": "Portuguese na paste ng pulang bell pepper",
+      "it": "Pasta di peperoni rossi portoghese"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "pinitpit",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry na white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for searing",
+      "fil": "pang-sear",
+      "it": "per rosolare"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Sariwang wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hiniwa sa apat",
+      "it": "in quarti"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix pork, paste, garlic, wine and bay. Cover and refrigerate 2 hours. Scrub clams under cold water. Discard cracked shells and any that stay open when tapped. Keep chilled.",
+    "fil": "Paghaluin ang baboy, paste, bawang, alak at laurel. Takpan at ilagay sa ref nang 2 oras. Kuskusin ang halaan sa malamig na tubig. Itapon ang may basag at ang nananatiling bukas kapag tinapik. Panatilihing malamig.",
+    "it": "Mescolate maiale, pasta di peperoni, aglio, vino e alloro. Coprite e tenete in frigorifero 2 ore. Spazzolate le vongole sotto l’acqua fredda. Scartate quelle rotte e quelle che restano aperte quando le battete. Tenetele al freddo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dry potatoes thoroughly. Heat frying oil in a deep pot no more than one-third full to 175°C. Fry in batches for 8-10 minutes until golden and tender. Drain.",
+    "fil": "Tuyuing mabuti ang patatas. Painitin ang pamprito sa malalim na kaldero, hanggang one-third lang ang laman, sa 175°C. Iprito nang pa-batch nang 8-10 minuto hanggang ginintuan at malambot. Patuluin.",
+    "it": "Asciugate perfettamente le patate. Scaldate l’olio per friggere a 175°C in una pentola profonda, riempita per non più di un terzo. Friggete in più riprese per 8-10 minuti, finché sono dorate e tenere. Scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain pork, reserving marinade. Pat dry. Heat 2 tbsp oil in a broad pan and brown pork in batches. Remove.",
+    "fil": "Patuluin ang baboy at itabi ang marinade. Tuyuin ang karne. Initin ang 2 tbsp mantika sa malapad na kawali at papulahin ang baboy nang pa-batch. Hanguin.",
+    "it": "Scolate il maiale, tenendo la marinata. Asciugatelo. Scaldate 2 cucchiai di olio in un tegame largo e rosolate il maiale in più riprese. Toglietelo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil marinade in the pan for 3 minutes. Return pork and simmer until 63°C inside. Lift onto a clean plate and rest at least 3 minutes.",
+    "fil": "Pakuluan ang marinade sa kawali nang 3 minuto. Ibalik ang baboy at pakuluin nang mahina hanggang 63°C ang loob. Ilipat sa malinis na plato at pagpahingahin nang hindi bababa sa 3 minuto.",
+    "it": "Fate bollire la marinata nel tegame per 3 minuti. Rimettete il maiale e fate sobbollire fino a 63°C all’interno. Trasferite su un piatto pulito e lasciate riposare almeno 3 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add clams to bubbling sauce, cover and steam until open, then cook 3 minutes more, to at least 63°C. Discard unopened shells and bay. Toss with pork and potatoes. Finish with coriander and lemon.",
+    "fil": "Ilagay ang halaan sa kumukulong sauce, takpan at pasingawan hanggang bumukas, saka lutuin pa nang 3 minuto, hanggang hindi bababa sa 63°C. Itapon ang hindi bumukas at ang laurel. Ihalo sa baboy at patatas. Tapusin ng wansoy at lemon.",
+    "it": "Aggiungete le vongole al sugo che bolle, coprite e cuocete a vapore finché si aprono, poi proseguite 3 minuti, fino ad almeno 63°C. Eliminate quelle chiuse e l’alloro. Unite al maiale e alle patate. Completate con coriandolo e limone."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook fish and shellfish to 63°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang isda at lamang-dagat hanggang 63°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete pesce e frutti di mare fino a 63°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 66
+ },
+ "checked": [],
+ "unsure": "No salt is listed for the pork or potatoes; the pepper paste and clams carry it. Also holds: sulphites."
+}

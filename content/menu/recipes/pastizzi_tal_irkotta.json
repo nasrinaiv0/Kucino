@@ -1,0 +1,182 @@
+{
+ "id": "pastizzi_tal_irkotta",
+ "place": {
+  "en": "Rabat",
+  "fil": "Rabat",
+  "it": "Rabat"
+ },
+ "about": {
+  "en": "In Maltese pastizzerias, a tight spiral of paper-thin dough opens into crisp flakes. The pointed ends distinguish these little ricotta pastries from a simple turnover.",
+  "fil": "Sa mga pastizzeria ng Malta, ang mahigpit na ikid ng napakanipis na masa ay bumubuka sa malulutong na suson. Sa matulis na dulo makikilala ang maliliit na ricotta pastry na ito kumpara sa simpleng turnover.",
+  "it": "Nelle pastizzerie maltesi, una spirale stretta di pasta sottilissima si apre in sfoglie croccanti. Le estremità a punta distinguono questi piccoli salatini alla ricotta da un semplice fagottino."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 ricotta pastry",
+  "fil": "1 ricotta pastry",
+  "it": "1 pastizzo alla ricotta"
+ },
+ "minutes": {
+  "total": 170,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 258,
+  "protein": 7,
+  "carbs": 22,
+  "fat": 15,
+  "saturated": 9,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Puting bread flour",
+      "it": "Farina di grano tenero forte"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "170",
+      "unit": "g"
+     },
+     "how": {
+      "en": "very soft, divided",
+      "fil": "napakalambot, hahatiin ang gamit",
+      "it": "molto morbido, diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Well-drained ricotta",
+      "fil": "Ricotta na pinatulong mabuti",
+      "it": "Ricotta ben scolata"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Knead flour, salt and water for 10 minutes until elastic. Divide in half. Rub with a little butter, cover and rest for 50 minutes.",
+    "fil": "Masahin ang harina, asin at tubig nang 10 minuto hanggang nababanat. Hatiin sa dalawa. Pahiran ng kaunting butter, takpan at ipahinga nang 50 minuto.",
+    "it": "Impastate farina, sale e acqua per 10 minuti, finché l’impasto è elastico. Dividetelo a metà. Ungetelo con un po’ di burro, coprite e lasciate riposare 50 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "On a buttered worktop, roll and stretch one piece into a translucent 40 × 60 cm sheet. Smear with half the remaining butter. Roll tightly from a short edge. Gently compress the log to 24 cm long. Repeat.",
+    "fil": "Sa mesang may butter, padapain at banatin ang isang piraso hanggang maging halos aninag na 40 × 60 cm. Pahiran ng kalahati ng natirang butter. Irolyo nang mahigpit mula sa maikling gilid. Marahang siksikin ang rolyo hanggang 24 cm ang haba. Ulitin.",
+    "it": "Su un piano imburrato, stendete e tirate un pezzo in una sfoglia traslucida di 40 × 60 cm. Spalmatevi metà del burro rimasto. Arrotolate stretto partendo dal lato corto. Compattate delicatamente il rotolo fino a 24 cm di lunghezza. Ripetete."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Chill covered for 35 minutes. Mix ricotta, egg and pepper. Heat oven to 220°C and line a baking sheet.",
+    "fil": "Takpan at palamigin sa ref nang 35 minuto. Paghaluin ang ricotta, itlog at paminta. Painitin ang oven sa 220°C at sapinan ang baking sheet.",
+    "it": "Coprite e tenete in frigo 35 minuti. Mescolate ricotta, uovo e pepe. Scaldate il forno a 220°C e foderate una teglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice each log into six. With buttered thumbs, push out from the center of each cut face to form a thin cup, keeping the layers visible.",
+    "fil": "Hatiin ang bawat rolyo sa anim. Gamit ang hinlalaking may butter, itulak palabas mula sa gitna ng bawat panig na hiniwa para maging manipis na tasa, kita pa ang mga suson.",
+    "it": "Tagliate ogni rotolo in sei. Con i pollici imburrati, spingete dal centro di ogni faccia tagliata formando una coppetta sottile, lasciando visibili gli strati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spoon in the filling. Bring sides together loosely, pinch both ends to points and leave a narrow opening on top.",
+    "fil": "Isandok ang palaman. Maluwag na pagdikitin ang mga gilid, pisilin ang magkabilang dulo nang patulis at mag-iwan ng makitid na bukas sa ibabaw.",
+    "it": "Mettete il ripieno. Avvicinate i lati senza stringere, pizzicate le due estremità a punta e lasciate una stretta apertura in alto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake seam up for 22-30 minutes until deeply golden and the filling reaches 71°C. Rest for 5 minutes.",
+    "fil": "I-bake nang nakaharap pataas ang tahi nang 22-30 minuto hanggang matingkad na ginintuan at umabot sa 71°C ang palaman. Ipahinga nang 5 minuto.",
+    "it": "Cuocete con l’apertura in alto per 22-30 minuti, finché sono ben dorati e il ripieno raggiunge 71°C. Fate riposare 5 minuti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 22
+ },
+ "checked": [],
+ "unsure": ""
+}

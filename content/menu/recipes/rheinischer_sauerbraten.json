@@ -1,0 +1,281 @@
+{
+ "id": "rheinischer_sauerbraten",
+ "place": {
+  "en": "Rhineland",
+  "fil": "Rhineland",
+  "it": "Renania"
+ },
+ "about": {
+  "en": "Rhineland cooks balance a wine and vinegar marinade with raisins and spiced bread. The bread dissolves in the braising liquid, thickening the sweet-sour gravy.",
+  "fil": "Binabalanse ng mga kusinero sa Rhineland ang marinade na wine at suka gamit ang pasas at tinapay na may spices. Natutunaw ang tinapay sa sabaw ng pinalambot na karne, kaya lumalapot ang matamis-maasim na gravy.",
+  "it": "In Renania si bilancia la marinata di vino e aceto con uvetta e pane speziato. Il pane si scioglie nel liquido di cottura e addensa il sugo agrodolce."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "Beef, raisin gravy, 1 dumpling and cabbage",
+  "fil": "Baka, gravy na may pasas, 1 dumpling at repolyo",
+  "it": "Manzo, sugo all’uvetta, 1 canederlo e cavolo"
+ },
+ "minutes": {
+  "total": 210,
+  "wait": 4320
+ },
+ "rest": {
+  "en": "3 days marinating",
+  "fil": "3 araw na pagbababad",
+  "it": "3 giorni in marinata"
+ },
+ "nutrition": {
+  "energy": 705,
+  "protein": 45,
+  "carbs": 62,
+  "fat": 28,
+  "saturated": 11,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless beef chuck roast",
+      "fil": "Walang butong beef chuck",
+      "it": "Reale di manzo disossato"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry red wine",
+      "fil": "Dry na red wine",
+      "it": "Vino rosso secco"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Red wine vinegar",
+      "fil": "Red wine vinegar",
+      "it": "Aceto di vino rosso"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Juniper berries",
+      "fil": "Juniper berries",
+      "it": "Bacche di ginepro"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Cloves",
+      "fil": "Cloves (pampalasa)",
+      "it": "Chiodi di garofano"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Bay leaf",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain German gingerbread",
+      "fil": "Simpleng German gingerbread",
+      "it": "Pan di zenzero tedesco semplice"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Raisins",
+      "fil": "Pasas",
+      "it": "Uvetta"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared potato dumplings",
+      "fil": "Ready-made na potato dumplings",
+      "it": "Canederli di patate pronti"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Braised red cabbage",
+      "fil": "Nilagang pulang repolyo",
+      "it": "Cavolo rosso stufato"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer wine, vinegar, water, onions, carrots, juniper, cloves and bay for 5 minutes. Cool quickly and refrigerate until cold. Submerge the beef in a snug glass dish with the marinade. Cover and refrigerate for 3 days, turning daily.",
+    "fil": "Pakuluan nang marahan ang wine, suka, tubig, sibuyas, carrot, juniper, cloves at bay leaf nang 5 minuto. Palamigin agad at ilagay sa ref hanggang lumamig. Ilubog ang baka sa marinade sa isang lalagyang salamin na sakto ang laki. Takpan at iwan sa ref nang 3 araw, binabaligtad araw-araw.",
+    "it": "Fate sobbollire vino, aceto, acqua, cipolle, carote, ginepro, chiodi di garofano e alloro per 5 minuti. Raffreddate in fretta e mettete in frigo finché è ben freddo. Immergete il manzo nella marinata in una pirofila di vetro di misura. Coprite e lasciate in frigo per 3 giorni, girandolo ogni giorno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Strain the marinade, saving vegetables and liquid. Pat the beef dry, salt it and brown in hot oil on all sides in a casserole. Add the vegetables and enough marinade to reach halfway up the meat. Discard unused liquid.",
+    "fil": "Salain ang marinade at itabi ang gulay at likido. Patuyuin ang baka, asinan at i-brown ang lahat ng panig sa mainit na mantika sa casserole. Idagdag ang gulay at sapat na marinade na aabot sa kalahati ng karne. Itapon ang hindi nagamit na likido.",
+    "it": "Filtrate la marinata, tenendo da parte verdure e liquido. Asciugate il manzo, salatelo e rosolatelo su tutti i lati nell’olio caldo in una casseruola. Aggiungete le verdure e tanta marinata da arrivare a metà della carne. Buttate il liquido avanzato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring to a full boil, then cover and simmer gently for 2½-3 hours, turning occasionally until fork-tender. Remove and rest for 15 minutes.",
+    "fil": "Pakuluin nang todo, saka takpan at pakuluan nang marahan nang 2½-3 oras, binabaligtad paminsan-minsan hanggang lumambot sa tinidor. Hanguin at ipahinga nang 15 minuto.",
+    "it": "Portate a bollore vivace, poi coprite e fate sobbollire dolcemente per 2½-3 ore, girando ogni tanto, finché la carne è tenera alla forchetta. Toglietela e lasciatela riposare per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Strain and skim the juices. Measure 550 ml, topping up with water if needed. Simmer with the crumbled gingerbread and raisins for 10 minutes until glossy, thinning with water if needed. Heat the dumplings and cabbage as directed. Slice beef across the grain and serve with the sauce and sides.",
+    "fil": "Salain ang katas at alisan ng mantika. Sumukat ng 550 ml, dagdagan ng tubig kung kulang. Pakuluan nang marahan kasama ang dinurog na gingerbread at pasas nang 10 minuto hanggang kumintab, palabnawin ng tubig kung kailangan. Initin ang dumplings at repolyo ayon sa instruksyon. Hiwain ang baka nang pasalungat sa hilatsa at ihain kasama ang sarsa at mga side dish.",
+    "it": "Filtrate e sgrassate il fondo. Misuratene 550 ml, aggiungendo acqua se serve. Fatelo sobbollire con il pan di zenzero sbriciolato e l’uvetta per 10 minuti, finché è lucido, allungando con acqua se serve. Scaldate canederli e cavolo come indicato. Affettate il manzo contro fibra e servite con il sugo e i contorni."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 111
+ },
+ "checked": [],
+ "unsure": "Gingerbread may contain rye as well as wheat, depending on the brand. Also holds: sulphites."
+}

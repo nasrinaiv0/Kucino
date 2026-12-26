@@ -1,0 +1,201 @@
+{
+ "id": "shopska_salata",
+ "place": {
+  "en": "Bulgarian summer cuisine",
+  "fil": "Lutuing pantag-init ng Bulgaria",
+  "it": "Cucina estiva bulgara"
+ },
+ "about": {
+  "en": "The hallmark of Bulgaria’s Shopska salad is a generous snowfall of grated sirene. Grate the brined cheese straight from the fridge so it forms separate strands.",
+  "fil": "Tatak ng Shopska salad ng Bulgaria ang saganang kinudkod na sirene na parang niyebe sa ibabaw. Kudkurin ang kesong galing mismo sa ref para magkakahiwalay ang hibla.",
+  "it": "Il segno distintivo dell’insalata Shopska bulgara è un’abbondante nevicata di sirene grattugiato. Grattugiate il formaggio appena tolto dal frigo, così forma filini separati."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 salad plate",
+  "fil": "1 platitong salad",
+  "it": "1 piatto da insalata"
+ },
+ "minutes": {
+  "total": 15,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 224,
+  "protein": 8,
+  "carbs": 14,
+  "fat": 16,
+  "saturated": 6,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Firm ripe tomatoes",
+      "fil": "Matitigas na hinog na kamatis",
+      "it": "Pomodori maturi e sodi"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cucumber",
+      "fil": "Pipino",
+      "it": "Cetriolo"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet peppers",
+      "fil": "Matamis na bell pepper",
+      "it": "Peperoni dolci"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "220",
+      "unit": "g"
+     },
+     "how": {
+      "en": "red and green",
+      "fil": "pula at berde",
+      "it": "rosso e verde"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Wine vinegar",
+      "fil": "Wine vinegar",
+      "it": "Aceto di vino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold sirene or firm feta",
+      "fil": "Malamig na sirene o matigas na feta",
+      "it": "Sirene freddo o feta soda"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Black olives",
+      "fil": "Itim na olive",
+      "it": "Olive nere"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the tomatoes into bite-sized chunks over a bowl to catch the juices. If the cucumber skin is tough, peel it in strips. Quarter lengthwise and cut into thick slices.",
+    "fil": "Hiwain ang kamatis nang pang-isang subo sa ibabaw ng mangkok para masalo ang katas. Kung matigas ang balat ng pipino, balatan nang pahaba-habang guhit. Hatiin sa apat nang pahaba at hiwain nang makapal.",
+    "it": "Tagliate i pomodori a bocconcini sopra una ciotola per raccogliere il succo. Se la buccia del cetriolo è dura, pelatelo a strisce. Dividetelo in quattro per il lungo e tagliatelo a fette spesse."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove pepper stems and seeds and cut the flesh into short strips. Slice the onion thinly. Add everything to the tomatoes with half of the parsley.",
+    "fil": "Alisin ang tangkay at buto ng pepper at hiwain ang laman nang maiikling pahaba. Hiwain nang manipis ang sibuyas. Ilagay lahat sa kamatis kasama ang kalahati ng parsley.",
+    "it": "Eliminate piccioli e semi dei peperoni e tagliate la polpa a striscioline corte. Affettate sottile la cipolla. Unite tutto ai pomodori con metà del prezzemolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk the sunflower oil with vinegar and toss gently with the vegetables just before serving. Spoon into four mounds, dividing the juices among the plates.",
+    "fil": "I-whisk ang sunflower oil at suka at dahan-dahang ihalo sa gulay bago ihain. Isandok sa apat na tumpok at paghati-hatian ang katas sa mga plato.",
+    "it": "Emulsionate l’olio di girasole con l’aceto e condite delicatamente le verdure appena prima di servire. Formate quattro mucchietti, dividendo il succo tra i piatti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pat the cheese dry and grate it finely over the salads. Leave the cheese on top. Finish each plate with a black olive and the remaining parsley.",
+    "fil": "Punasan para matuyo ang keso at kudkurin nang pino sa ibabaw ng salad. Iwan ang keso sa ibabaw. Tapusin ang bawat plato ng isang itim na olive at natirang parsley.",
+    "it": "Asciugate il formaggio tamponandolo e grattugiatelo fine sulle insalate. Lasciatelo in cima. Completate ogni piatto con un’oliva nera e il prezzemolo rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 201
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat). Also holds: sulphites."
+}

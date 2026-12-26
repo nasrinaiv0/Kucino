@@ -1,0 +1,197 @@
+{
+ "id": "quetschentaart",
+ "place": {
+  "en": "Luxembourg autumn baking",
+  "fil": "Pagbe-bake sa Luxembourg tuwing taglagas",
+  "it": "Dolci d’autunno del Lussemburgo"
+ },
+ "about": {
+  "en": "Luxembourg’s late-summer damson tart takes its color from the fruit. Stand the halves close together, with their skins nearly upright, so the pastry holds a full layer of plums.",
+  "fil": "Sa prutas mismo nakukuha ang kulay ng damson tart ng Luxembourg sa dulo ng tag-init. Ihanay nang dikit-dikit ang mga hati, halos patayo ang balat, para magkasya sa pastry ang isang punong patong ng plum.",
+  "it": "La crostata lussemburghese di susine damaschine di fine estate prende il colore dalla frutta. Disponete le metà ben vicine, con la buccia quasi verticale, così la frolla accoglie uno strato fitto di susine."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 wedge",
+  "fil": "1 hiwa",
+  "it": "1 spicchio"
+ },
+ "minutes": {
+  "total": 105,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 284,
+  "protein": 4,
+  "carbs": 40,
+  "fat": 12,
+  "saturated": 7,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold butter",
+      "fil": "Malamig na butter",
+      "it": "Burro freddo"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwang cubes",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "if needed",
+      "fil": "kung kailangan",
+      "it": "se serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe damsons",
+      "fil": "Hinog na damson (maliit na plum)",
+      "it": "Susine damaschine mature"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cinnamon",
+      "fil": "Giniling na cinnamon",
+      "it": "Cannella in polvere"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rub the butter into the flour and salt until the mixture looks like fine crumbs. Mix in 30 g sugar and the egg. Add just enough cold water to bring the pastry together.",
+    "fil": "Lamasin ang butter sa harina at asin hanggang magmukhang pinong mumo. Ihalo ang 30 g na asukal at ang itlog. Magdagdag ng sapat lang na malamig na tubig para mabuo ang pastry.",
+    "it": "Lavorate con le dita il burro nella farina e nel sale fino a ottenere briciole fini. Unite 30 g di zucchero e l’uovo. Aggiungete solo l’acqua fredda che basta a compattare la frolla."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Flatten the dough into a disc. Wrap and chill for 30 minutes. Heat the oven to 200°C with a baking sheet on the lower rack.",
+    "fil": "Pisain ang masa na parang disc. Balutin at palamigin 30 minuto. Initin ang oven sa 200°C na may baking sheet sa ibabang rack.",
+    "it": "Appiattite l’impasto a disco. Avvolgetelo e mettetelo in frigo per 30 minuti. Scaldate il forno a 200°C con una teglia sul ripiano basso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Halve and pit the damsons. Roll the pastry into a 32 cm circle between sheets of baking paper. Line a 26 cm tart tin, trim the rim and prick the base.",
+    "fil": "Hatiin at alisan ng buto ang damson. Irolyo ang pastry sa 32 cm na bilog sa pagitan ng baking paper. Ilatag sa 26 cm na tart tin, pantayin ang gilid at tusuk-tusukin ang ilalim.",
+    "it": "Tagliate a metà le susine e togliete il nocciolo. Stendete la frolla in un cerchio di 32 cm tra due fogli di carta forno. Foderate uno stampo da crostata di 26 cm, rifilate il bordo e bucherellate il fondo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stand the plum halves on edge in tight overlapping circles from the outside in. Mix the remaining sugar with cinnamon and sprinkle over the fruit.",
+    "fil": "Itayo ang mga hating plum sa dikit-dikit at nagsasalisihang bilog mula labas papasok. Paghaluin ang natirang asukal at cinnamon at ibudbod sa prutas.",
+    "it": "Disponete le mezze susine di taglio, in cerchi fitti e sovrapposti, dall’esterno verso il centro. Mescolate lo zucchero rimasto con la cannella e spargetelo sulla frutta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake on the hot sheet for 35-40 minutes, until the juices bubble and the crust is brown. Cool for 20 minutes before cutting.",
+    "fil": "I-bake sa mainit na sheet 35-40 minuto, hanggang bumubula ang katas at brown na ang crust. Palamigin 20 minuto bago hiwain.",
+    "it": "Cuocete sulla teglia calda per 35-40 minuti, finché i succhi ribollono e la crosta è bruna. Fate raffreddare 20 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 140
+ },
+ "checked": [],
+ "unsure": ""
+}

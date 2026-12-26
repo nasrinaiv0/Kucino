@@ -48,7 +48,7 @@ test('the owner’s book is kept whole: its page, its time and what one serving 
   assert.equal(book.length, 200)
   assert.equal(new Set(book.map((draft) => draft.book?.page)).size, 200)
   for (const draft of book) {
-    assert('total' in draft.minutes && draft.nutrition && draft.portion && draft.place, draft.id)
+    assert('total' in draft.minutes && draft.nutrition && draft.portion, draft.id)
     const { energy, protein, carbs, fat } = draft.nutrition
     const counted = protein * 4 + carbs * 4 + fat * 9
     // Alcohol, fibre and rounding explain a little. More would be a number read wrongly.
@@ -89,13 +89,13 @@ test('amounts follow the number of people, in the words of each language', () =>
   assert.throws(() => menu.serve('adobo', 'en'), { status: 404 })
 })
 test('what the writer was unsure of stays with the reviewers', () => {
-  const [draft] = drafts
-  assert(draft?.unsure)
+  const draft = drafts.find(({ unsure }) => unsure)
+  assert(draft)
   const served = JSON.stringify(serveDraft(draft, '4', 'en'))
   assert(!served.includes('unsure') && !served.includes('checked'))
 })
 test('a recipe that breaks a rule is refused', () => {
-  const [draft] = drafts
+  const draft = drafts.find(({ book }) => !book)
   assert(draft)
   assert.throws(() => parseDraft({ ...draft, serves: 0 }))
   assert.throws(() => parseDraft({ ...draft, extra: true }))

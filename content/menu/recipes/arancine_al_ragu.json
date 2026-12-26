@@ -1,0 +1,263 @@
+{
+ "id": "arancine_al_ragu",
+ "place": {
+  "en": "Palermo, Sicily",
+  "fil": "Palermo, Sicily",
+  "it": "Palermo, Sicilia"
+ },
+ "about": {
+  "en": "In Palermo these saffron rice balls are usually round and called arancine. The rich meat filling needs to be thick enough to stay in place as you shape them.",
+  "fil": "Sa Palermo, karaniwang bilog ang mga bola ng kaning may saffron at tinatawag na arancine. Kailangang malapot ang malasang palamang karne para hindi gumalaw habang hinuhubog.",
+  "it": "A Palermo queste palle di riso allo zafferano sono di solito tonde e si chiamano arancine. Il ricco ripieno di carne dev’essere abbastanza denso da restare al suo posto mentre le formate."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 large rice ball",
+  "fil": "1 malaking bola ng kanin",
+  "it": "1 arancina grande"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 406,
+  "protein": 13,
+  "carbs": 48,
+  "fat": 18,
+  "saturated": 5,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Short-grain rice",
+      "fil": "Bigas na maikli ang butil",
+      "it": "Riso a chicco corto"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Chicken stock",
+      "fil": "Chicken stock",
+      "it": "Brodo di pollo"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron",
+      "fil": "Saffron",
+      "it": "Zafferano"
+     },
+     "amount": null,
+     "how": {
+      "en": "a generous pinch",
+      "fil": "isang malaking kurot",
+      "it": "un pizzico abbondante"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne macinata di manzo"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato passata",
+      "fil": "Tomato passata",
+      "it": "Passata di pomodoro"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Peas",
+      "fil": "Gisantes",
+      "it": "Piselli"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caciocavallo",
+      "fil": "Caciocavallo",
+      "it": "Caciocavallo"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwa nang pakubo",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine breadcrumbs",
+      "fil": "Pinong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di semi di girasole"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Bring stock and saffron to a boil. Add rice, cover and simmer gently for 18-20 minutes until tender and sticky. Stir in butter. Spread thinly on a tray and refrigerate promptly until cold, about 1 hour.",
+    "fil": "Pakuluin ang stock at saffron. Ilagay ang bigas, takpan at pakuluin nang marahan nang 18-20 minuto hanggang malambot at malagkit. Ihalo ang butter. Ilatag nang manipis sa tray at agad ilagay sa ref hanggang lumamig, mga 1 oras.",
+    "it": "Portate a bollore brodo e zafferano. Unite il riso, coprite e fate sobbollire piano per 18-20 minuti, finché è tenero e colloso. Incorporate il burro. Stendetelo sottile su un vassoio e mettetelo subito in frigo finché è freddo, circa 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion in olive oil for 5 minutes. Brown beef, add passata and peas and simmer 15 minutes to a thick paste. Check beef reaches 71°C. Cool quickly on a shallow plate in the fridge.",
+    "fil": "Palambutin ang sibuyas sa olive oil nang 5 minuto. Papulahin ang baka, idagdag ang passata at gisantes at pakuluin nang marahan nang 15 minuto hanggang maging malapot. Tiyaking umabot sa 71°C ang baka. Palamigin agad sa mababaw na plato sa ref.",
+    "it": "Fate appassire la cipolla nell’olio per 5 minuti. Rosolate il manzo, aggiungete passata e piselli e fate sobbollire 15 minuti fino a ottenere un composto denso. Controllate che il manzo raggiunga 71°C. Raffreddatelo in fretta in un piatto basso in frigo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide rice into eight. With damp hands, cup each portion around one eighth of the filling and cheese. Seal firmly into balls.",
+    "fil": "Hatiin ang kanin sa walo. Gamit ang basang kamay, ibalot ang bawat bahagi sa ikawalo ng palaman at keso. Isara nang mahigpit at bilugin.",
+    "it": "Dividete il riso in otto parti. Con le mani umide, raccogliete ogni porzione attorno a un ottavo del ripieno e del formaggio. Chiudete bene formando delle palle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk flour and water into a batter. Dip balls in batter, roll in crumbs and press to secure.",
+    "fil": "Batihin ang harina at tubig para maging batter. Isawsaw ang mga bola sa batter, igulong sa breadcrumbs at idiin para kumapit.",
+    "it": "Sbattete farina e acqua in una pastella. Immergete le palle nella pastella, passatele nel pangrattato e premete per farlo aderire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat sunflower oil in a deep pot no more than one-third full to 170°C. Fry in pairs for 6-8 minutes, turning to brown evenly. Drain on an ovenproof rack over a tray, then bake at 180°C until centers reach 74°C.",
+    "fil": "Painitin ang sunflower oil sa malalim na kaldero, hindi lalampas sa ikatlo, sa 170°C. Magprito nang dalawa-dalawa nang 6-8 minuto, baligtarin para pantay ang pula. Patuluin sa oven-safe na rack na may tray, saka i-bake sa 180°C hanggang umabot sa 74°C ang gitna.",
+    "it": "Scaldate l’olio di girasole a 170°C in una pentola alta, riempita non oltre un terzo. Friggete due arancine alla volta per 6-8 minuti, girandole per dorarle in modo uniforme. Scolatele su una griglia da forno sopra una teglia, poi cuocete a 180°C finché il centro raggiunge 74°C."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Fill the pot no more than one-third with oil and keep water away. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 10
+ },
+ "checked": [],
+ "unsure": "No salt is listed or used. Caciocavallo is set with rennet. Bought stock may contain celery."
+}

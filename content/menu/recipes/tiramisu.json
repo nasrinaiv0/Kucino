@@ -1,0 +1,178 @@
+{
+ "id": "tiramisu",
+ "place": {
+  "en": "Treviso, Veneto",
+  "fil": "Treviso, Veneto",
+  "it": "Treviso, Veneto"
+ },
+ "about": {
+  "en": "The Treviso style of tiramisù pairs coffee-soaked savoiardi with mascarpone and egg yolks. A quick dip leaves the biscuits firm enough to hold clean layers.",
+  "fil": "Sa estilong Treviso ng tiramisù, pinagsasama ang savoiardi na binabad sa kape, mascarpone at pula ng itlog. Dahil mabilis lang isawsaw, matigas pa ang biskuwit para malinis ang mga patong.",
+  "it": "Lo stile trevigiano del tiramisù unisce savoiardi inzuppati nel caffè, mascarpone e tuorli. Un’immersione rapida lascia i biscotti abbastanza sodi da mantenere strati netti."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 square, one eighth of the dessert",
+  "fil": "1 parisukat, ikawalo ng panghimagas",
+  "it": "1 quadrato, un ottavo del dolce"
+ },
+ "minutes": {
+  "total": 30,
+  "wait": 360
+ },
+ "rest": {
+  "en": "6 h in the fridge",
+  "fil": "6 oras sa ref",
+  "it": "6 h in frigo"
+ },
+ "nutrition": {
+  "energy": 475,
+  "protein": 8,
+  "carbs": 40,
+  "fat": 32,
+  "saturated": 20,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Crisp ladyfingers",
+      "fil": "Malulutong na ladyfingers",
+      "it": "Savoiardi croccanti"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "savoiardi",
+      "fil": "savoiardi",
+      "it": "savoiardi"
+     }
+    },
+    {
+     "food": {
+      "en": "Freshly brewed espresso",
+      "fil": "Bagong timplang espresso",
+      "it": "Espresso appena fatto"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Mascarpone",
+      "fil": "Mascarpone",
+      "it": "Mascarpone"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chilled",
+      "fil": "malamig",
+      "it": "freddo"
+     }
+    },
+    {
+     "food": {
+      "en": "Pasteurized egg yolks",
+      "fil": "Pasteurized na pula ng itlog",
+      "it": "Tuorli pastorizzati"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "suitable for eating uncooked",
+      "fil": "puwedeng kainin nang hilaw",
+      "it": "adatti al consumo a crudo"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero fine"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsweetened cocoa powder",
+      "fil": "Cocoa powder na walang asukal",
+      "it": "Cacao amaro in polvere"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pour espresso into a shallow dish and cool completely. Choose a 20 × 25 cm dish with sides at least 5 cm high.",
+    "fil": "Ibuhos ang espresso sa mababaw na pinggan at palamigin nang lubos. Kumuha ng 20 × 25 cm na lalagyan na hindi bababa sa 5 cm ang taas ng gilid.",
+    "it": "Versate l’espresso in un piatto fondo e fatelo raffreddare del tutto. Scegliete una pirofila da 20 × 25 cm con bordi alti almeno 5 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk pasteurized yolks and sugar with an electric mixer for 4-5 minutes, until pale and thick enough for the whisk to leave a ribbon.",
+    "fil": "Batihin ang pasteurized na pula ng itlog at asukal gamit ang electric mixer nang 4-5 minuto, hanggang maputla at sapat ang lapot para mag-iwan ng laso ang whisk.",
+    "it": "Montate i tuorli pastorizzati con lo zucchero con le fruste elettriche per 4-5 minuti, finché sono chiari e così densi che la frusta lascia un nastro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the mascarpone briefly to soften. Fold it into the yolks in three additions until smooth. Stop as soon as the cream holds its shape.",
+    "fil": "Haluin sandali ang mascarpone para lumambot. Itiklop sa pula ng itlog sa tatlong beses hanggang makinis. Tumigil kapag kaya nang hawakan ng krema ang hugis nito.",
+    "it": "Mescolate brevemente il mascarpone per ammorbidirlo. Incorporatelo ai tuorli in tre volte, fino a ottenere una crema liscia. Fermatevi appena la crema tiene la forma."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dip half the biscuits in cold espresso for about 1 second per side. Arrange snugly in the dish, trimming to fit. Spread half the cream over them.",
+    "fil": "Isawsaw ang kalahati ng biskuwit sa malamig na espresso nang mga 1 segundo bawat panig. Ayusin nang siksik sa lalagyan, tabasan kung kailangan. Ipahid ang kalahati ng krema.",
+    "it": "Inzuppate metà dei savoiardi nell’espresso freddo per circa 1 secondo per lato. Disponeteli ben vicini nella pirofila, rifilandoli per farli entrare. Spalmatevi sopra metà della crema."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Repeat with remaining biscuits and cream. Cover and chill at 4°C or colder for at least 6 hours. Sift cocoa over the top just before cutting into eight portions.",
+    "fil": "Ulitin sa natirang biskuwit at krema. Takpan at palamigin sa 4°C o mas mababa nang kahit 6 oras. Salain ang cocoa sa ibabaw bago hiwain sa walo.",
+    "it": "Ripetete con i savoiardi e la crema rimasti. Coprite e tenete in frigo a 4°C o meno per almeno 6 ore. Setacciate il cacao in superficie poco prima di tagliare in otto porzioni."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "The eggs stay raw or soft here, so use pasteurized eggs. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Hilaw o malambot pa ang itlog dito, kaya pasteurized na itlog ang gamitin. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Qui le uova restano crude o morbide: usate uova pastorizzate. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 17
+ },
+ "checked": [],
+ "unsure": ""
+}

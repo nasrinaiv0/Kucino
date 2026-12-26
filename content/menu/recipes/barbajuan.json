@@ -1,0 +1,254 @@
+{
+ "id": "barbajuan",
+ "place": {
+  "en": "Monégasque cuisine",
+  "fil": "Lutuing Monaco",
+  "it": "Cucina monegasca"
+ },
+ "about": {
+  "en": "Monaco’s barbajuan wrap leafy greens, leek and fresh cheese in a fine crust. Squeezing the chard dry helps the seams hold when the pastries hit the oil.",
+  "fil": "Ang barbajuan ng Monaco ay madahong gulay, leek at sariwang keso na binalot sa manipis na masa. Pigain nang tuyo ang chard para hindi bumuka ang dikit pagsalang sa mantika.",
+  "it": "I barbajuan di Monaco racchiudono verdure a foglia, porro e formaggio fresco in una sfoglia sottile. Strizzare bene le bietole aiuta le chiusure a tenere quando i fagottini finiscono nell’olio."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "3 small fried pastries",
+  "fil": "3 maliliit na pritong pastry",
+  "it": "3 piccoli fagottini fritti"
+ },
+ "minutes": {
+  "total": 80,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 426,
+  "protein": 11,
+  "carbs": 37,
+  "fat": 26,
+  "saturated": 6,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "270",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "115",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Swiss chard leaves",
+      "fil": "Dahon ng Swiss chard",
+      "it": "Foglie di bietola"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Leek",
+      "fil": "Leek",
+      "it": "Porro"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed and sliced",
+      "fil": "hinugasan at hiniwa",
+      "it": "lavato e affettato"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained ricotta",
+      "fil": "Pinatulong ricotta",
+      "it": "Ricotta sgocciolata"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Parmesan",
+      "fil": "Ginadgad na Parmesan",
+      "it": "Parmigiano grattugiato"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried marjoram",
+      "fil": "Tuyong marjoram",
+      "it": "Maggiorana secca"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix flour, 2 tbsp olive oil, water and half the salt. Knead for 7 minutes until smooth. Cover and rest for 30 minutes.",
+    "fil": "Paghaluin ang harina, 2 tbsp olive oil, tubig at kalahati ng asin. Masahin nang 7 minuto hanggang makinis. Takpan at pahingahin nang 30 minuto.",
+    "it": "Unite farina, 2 cucchiai d’olio d’oliva, acqua e metà del sale. Impastate 7 minuti, fino a un composto liscio. Coprite e fate riposare 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Blanch chard for 2 minutes. Cool, squeeze firmly and chop. Soften leek and onion in remaining olive oil for 8 minutes. Add chard and cook until dry.",
+    "fil": "Pakuluan saglit ang chard nang 2 minuto. Palamigin, pigain nang mahigpit at tadtarin. Palambutin ang leek at sibuyas sa natitirang olive oil nang 8 minuto. Idagdag ang chard at lutuin hanggang tuyo.",
+    "it": "Sbollentate le bietole 2 minuti. Fatele raffreddare, strizzatele forte e tritatele. Fate appassire porro e cipolla nell’olio rimasto per 8 minuti. Unite le bietole e cuocete finché sono asciutte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cool vegetables, then stir in ricotta, Parmesan, egg, marjoram and remaining salt.",
+    "fil": "Palamigin ang gulay, saka ihalo ang ricotta, Parmesan, itlog, marjoram at natitirang asin.",
+    "it": "Lasciate raffreddare le verdure, poi unite ricotta, parmigiano, uovo, maggiorana e il sale rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll dough to 1-2 mm thick. Cut eighteen 11 cm circles, rerolling scraps. Divide filling among rounds, leaving clean rims. Moisten edges with water, fold into crescents and crimp with a fork.",
+    "fil": "Padapain ang dough nang 1-2 mm ang kapal. Gumupit ng labingwalong 11 cm na bilog, padapain muli ang retaso. Hatiin ang palaman sa mga bilog, iwang malinis ang gilid. Basain ng tubig ang gilid, itupi nang pakalahating buwan at idiin ng tinidor.",
+    "it": "Stendete l’impasto a 1-2 mm. Ritagliate diciotto dischi di 11 cm, reimpastando i ritagli. Dividete il ripieno tra i dischi, lasciando puliti i bordi. Inumiditeli con acqua, piegate a mezzaluna e sigillate con una forchetta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat sunflower oil in a deep pot no more than one-third full to 170°C. Fry in small batches for 3-5 minutes, turning until golden and 71°C inside. Drain on a rack. Serve warm.",
+    "fil": "Painitin ang sunflower oil sa malalim na kaldero, hindi lalampas sa sangkatlo ang laman, hanggang 170°C. Iprito nang paunti-unti nang 3-5 minuto, binabaliktad hanggang golden at 71°C ang loob. Patuluin sa rack. Ihain nang mainit-init.",
+    "it": "Scaldate l’olio di girasole a 170°C in una pentola profonda, riempita non oltre un terzo. Friggete pochi pezzi alla volta per 3-5 minuti, girandoli, finché sono dorati e a 71°C all’interno. Scolate su una griglia. Servite caldi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 45
+ },
+ "checked": [],
+ "unsure": "Parmesan is made with animal rennet."
+}

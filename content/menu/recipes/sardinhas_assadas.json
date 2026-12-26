@@ -1,0 +1,192 @@
+{
+ "id": "sardinhas_assadas",
+ "place": {
+  "en": "Portuguese Atlantic coast",
+  "fil": "Baybaying Atlantiko ng Portugal",
+  "it": "Costa atlantica portoghese"
+ },
+ "about": {
+  "en": "Along Portugal’s Atlantic coast, whole sardines are grilled over hot coals. Serving the fish on a slice of rustic bread lets it soak up the smoky juices.",
+  "fil": "Sa baybayin ng Atlantiko sa Portugal, iniihaw sa baga ang buong sardinas. Kapag inihain ang isda sa hiwa ng rustic na tinapay, sinisipsip nito ang mausok na katas.",
+  "it": "Lungo la costa atlantica del Portogallo le sardine intere si grigliano sulla brace. Servire il pesce su una fetta di pane rustico permette al pane di assorbire i succhi affumicati."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 sardines with potato, peppers and bread",
+  "fil": "3 sardinas na may patatas, bell pepper at tinapay",
+  "it": "3 sardine con patate, peperoni e pane"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 671,
+  "protein": 42,
+  "carbs": 57,
+  "fat": 31,
+  "saturated": 5,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Whole sardines",
+      "fil": "Buong sardinas",
+      "it": "Sardine intere"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "before cleaning",
+      "fil": "bago linisin",
+      "it": "prima della pulizia"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse sea salt",
+      "fil": "Magaspang na asin-dagat",
+      "it": "Sale marino grosso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small potatoes",
+      "fil": "Maliliit na patatas",
+      "it": "Patate piccole"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Red pepper",
+      "fil": "Pulang bell pepper",
+      "it": "Peperone rosso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "320 g for both peppers",
+      "fil": "320 g ang dalawang bell pepper",
+      "it": "320 g i due peperoni insieme"
+     }
+    },
+    {
+     "food": {
+      "en": "Green pepper",
+      "fil": "Berdeng bell pepper",
+      "it": "Peperone verde"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of rustic bread",
+      "fil": "Hiwa ng rustic na tinapay",
+      "it": "Fette di pane rustico"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat a grill to medium-high. Use scaled, gutted sardines. Pat dry, sprinkle with salt and refrigerate for 20 minutes. Simmer potatoes in water until tender, 15-20 minutes. Drain.",
+    "fil": "Painitin ang ihawan sa medium-high. Gumamit ng sardinas na nakaliskisan at natanggalan ng bituka. Tuyuin, budburan ng asin at ilagay sa ref nang 20 minuto. Pakuluin ang patatas sa tubig hanggang malambot, 15-20 minuto. Patuluin.",
+    "it": "Scaldate la griglia a fuoco medio-alto. Usate sardine squamate ed eviscerate. Asciugatele, cospargetele di sale e tenetele in frigorifero per 20 minuti. Lessate le patate in acqua finché sono tenere, 15-20 minuti. Scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile grill peppers whole, turning for 10-15 minutes until charred. Cover in a bowl for 8 minutes. Peel, seed and tear into strips.",
+    "fil": "Samantala, ihawin nang buo ang bell pepper, binabaligtad nang 10-15 minuto hanggang masunog-sunog ang balat. Takpan sa mangkok nang 8 minuto. Balatan, alisan ng buto at punitin nang pahaba.",
+    "it": "Intanto grigliate i peperoni interi, girandoli per 10-15 minuti finché sono abbrustoliti. Coprite in una ciotola per 8 minuti. Spellate, togliete i semi e riducete a falde."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Toss pepper strips and halved potatoes with 2 tbsp olive oil. Toast the bread briefly on both sides and place on four plates.",
+    "fil": "Ihalo ang pahabang bell pepper at hinating patatas sa 2 tbsp olive oil. Sandaling i-toast ang tinapay sa magkabilang gilid at ilagay sa apat na plato.",
+    "it": "Condite le falde di peperone e le patate a metà con 2 cucchiai di olio d’oliva. Tostate brevemente il pane sui due lati e mettetelo in quattro piatti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush excess salt from the sardines. Coat fish lightly with remaining oil. Place in a grill basket or directly across clean, hot grates.",
+    "fil": "Pagpagin ang sobrang asin sa sardinas. Pahiran nang manipis ng natirang mantika. Ilagay sa grill basket o diretso nang pahalang sa malinis at mainit na parilya.",
+    "it": "Spazzolate via il sale in eccesso dalle sardine. Ungetele leggermente con l’olio rimasto. Mettetele in una griglia a cestello o di traverso direttamente sulle sbarre pulite e roventi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grill 3-5 minutes per side until the skin blisters and thickest flesh reaches 63°C. Set three fish on each toast. Serve with potatoes and peppers, discarding bones as you eat.",
+    "fil": "Ihawin nang 3-5 minuto bawat gilid hanggang magpaltos ang balat at umabot sa 63°C ang pinakamakapal na laman. Maglagay ng tatlong isda sa bawat toast. Ihain kasama ng patatas at bell pepper, at itabi ang tinik habang kumakain.",
+    "it": "Grigliate 3-5 minuti per lato, finché la pelle fa le bolle e la parte più spessa arriva a 63°C. Disponete tre pesci su ogni fetta tostata. Servite con patate e peperoni, scartando le lische mentre mangiate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 65
+ },
+ "checked": [],
+ "unsure": ""
+}

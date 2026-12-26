@@ -1,0 +1,281 @@
+{
+ "id": "moussaka",
+ "place": {
+  "en": "Greek tavernas",
+  "fil": "Mga taberna sa Greece",
+  "it": "Taverne greche"
+ },
+ "about": {
+  "en": "In Greek moussaka, a nutmeg-scented white sauce bakes above eggplant and spiced meat. Roasting the vegetables here keeps the slices intact as you layer them.",
+  "fil": "Sa moussaka ng Greece, niluluto ang puting sauce na may amoy ng nutmeg sa ibabaw ng talong at karneng may pampalasa. Sa pag-roast muna ng gulay, buo pa rin ang mga hiwa habang pinagpapatong.",
+  "it": "Nella moussaka greca una besciamella profumata alla noce moscata cuoce sopra melanzane e carne speziata. Arrostire prima le verdure mantiene intere le fette mentre componete gli strati."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 layered square",
+  "fil": "1 kuwadradong may patong-patong",
+  "it": "1 quadrato a strati"
+ },
+ "minutes": {
+  "total": 135,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 551,
+  "protein": 27,
+  "carbs": 35,
+  "fat": 34,
+  "saturated": 14,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggplant",
+      "fil": "Talong",
+      "it": "Melanzane"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne di manzo macinata"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% taba",
+      "it": "15% di grassi"
+     }
+    },
+    {
+     "food": {
+      "en": "Crushed tomatoes",
+      "fil": "Dinurog na kamatis",
+      "it": "Polpa di pomodoro"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon",
+      "fil": "Cinnamon",
+      "it": "Cannella"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground nutmeg",
+      "fil": "Giniling na nutmeg",
+      "it": "Noce moscata in polvere"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated kefalotyri or Parmesan",
+      "fil": "Ginadgad na kefalotyri o Parmesan",
+      "it": "Kefalotyri o Parmigiano grattugiato"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 220°C. Slice potatoes 4 mm thick and eggplant 8 mm thick. Brush with 4 tbsp oil, season with half the salt and spread on trays. Roast 25-30 minutes until tender, turning once.",
+    "fil": "Painitin ang oven sa 220°C. Hiwain ang patatas nang 4 mm ang kapal at talong nang 8 mm. Pahiran ng 4 kutsarang mantika, lagyan ng kalahati ng asin at ikalat sa mga tray. I-roast nang 25-30 minuto hanggang malambot, baligtarin nang isang beses.",
+    "it": "Scaldate il forno a 220°C. Tagliate le patate a fette di 4 mm e le melanzane di 8 mm. Spennellate con 4 cucchiai di olio, condite con metà del sale e stendete sulle teglie. Arrostite per 25-30 minuti finché sono tenere, girando una volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion in remaining oil for 5 minutes. Add garlic and beef. Crumble and brown for 8 minutes. Add tomatoes, cinnamon and remaining salt. Simmer 20 minutes until thick.",
+    "fil": "Palambutin ang sibuyas sa natirang mantika nang 5 minuto. Ilagay ang bawang at baka. Durug-durugin at i-brown nang 8 minuto. Ilagay ang kamatis, cinnamon at natirang asin. Pakuluin nang mahina nang 20 minuto hanggang lumapot.",
+    "it": "Fate appassire la cipolla nell’olio rimasto per 5 minuti. Unite aglio e manzo. Sbriciolate e rosolate per 8 minuti. Aggiungete pomodori, cannella e il sale rimasto. Fate sobbollire 20 minuti finché si addensa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt butter, stir in flour for 1 minute, then whisk in milk gradually. Simmer for 5 minutes until thick. Add nutmeg and half the cheese. Cool 5 minutes and whisk in beaten eggs.",
+    "fil": "Tunawin ang butter, haluin ang harina nang 1 minuto, saka unti-unting i-whisk ang gatas. Pakuluin nang mahina nang 5 minuto hanggang lumapot. Ilagay ang nutmeg at kalahati ng keso. Palamigin nang 5 minuto at i-whisk ang binating itlog.",
+    "it": "Sciogliete il burro, mescolatevi la farina per 1 minuto, poi unite poco a poco il latte con la frusta. Fate sobbollire 5 minuti finché si addensa. Aggiungete la noce moscata e metà del formaggio. Lasciate intiepidire 5 minuti e incorporate le uova sbattute."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reduce oven to 190°C. Layer potatoes, half the eggplant, beef and remaining eggplant in a deep 23 × 33 cm dish. Spread sauce on top and sprinkle with remaining cheese.",
+    "fil": "Babaan ang oven sa 190°C. Pagpatungin ang patatas, kalahati ng talong, baka at natirang talong sa malalim na lutuan na 23 × 33 cm. Ikalat ang sauce sa ibabaw at budburan ng natirang keso.",
+    "it": "Abbassate il forno a 190°C. In una pirofila profonda di 23 × 33 cm fate strati di patate, metà delle melanzane, carne e le melanzane rimaste. Spalmate sopra la salsa e cospargete con il formaggio rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake 35-40 minutes until golden and 74°C at the center. Let the layers settle for 20 minutes before slicing.",
+    "fil": "I-bake nang 35-40 minuto hanggang ginintuan at 74°C sa gitna. Pabayaang tumigas ang mga patong nang 20 minuto bago hiwain.",
+    "it": "Cuocete per 35-40 minuti, finché è dorata e al centro raggiunge 74°C. Lasciate assestare gli strati per 20 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 206
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat)."
+}

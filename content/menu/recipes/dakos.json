@@ -1,0 +1,165 @@
+{
+ "id": "dakos",
+ "place": {
+  "en": "Crete",
+  "fil": "Crete",
+  "it": "Creta"
+ },
+ "about": {
+  "en": "A Cretan barley rusk is twice baked so it keeps well. Tomato juice softens the center, while a few dry edges give each bite some crunch.",
+  "fil": "Ang barley rusk ng Crete ay dalawang beses bine-bake para tumagal. Pinalalambot ng katas ng kamatis ang gitna, habang may ilang tuyong gilid na nagbibigay ng lutong sa bawat kagat.",
+  "it": "La fetta biscottata d’orzo di Creta è cotta due volte per conservarsi a lungo. Il succo del pomodoro ammorbidisce il centro, mentre qualche bordo asciutto lascia ogni boccone un po’ croccante."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 topped rusk half",
+  "fil": "1 kalahating rusk na may topping",
+  "it": "1 mezza fetta d’orzo condita"
+ },
+ "minutes": {
+  "total": 15,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 490,
+  "protein": 14,
+  "carbs": 51,
+  "fat": 26,
+  "saturated": 8,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large round split barley rusks",
+      "fil": "Malalaking bilog na barley rusk na hati",
+      "it": "Grandi fette biscottate d’orzo tonde, divise a metà"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Very ripe tomatoes",
+      "fil": "Hinog na hinog na kamatis",
+      "it": "Pomodori molto maturi"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra-virgin olive oil",
+      "fil": "Extra-virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh sour mizithra or crumbled feta",
+      "fil": "Sariwang maasim na mizithra o dinurog na feta",
+      "it": "Mizithra fresca acidula o feta sbriciolata"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained capers",
+      "fil": "Pinigang caper",
+      "it": "Capperi scolati"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted black olives",
+      "fil": "Itim na olive na walang buto",
+      "it": "Olive nere denocciolate"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried oregano",
+      "fil": "Tuyong oregano",
+      "it": "Origano secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Arrange the four rusk halves cut side up. If they are very hard, sprinkle each with 1 tbsp cool water. Set them on separate plates.",
+    "fil": "Ayusin ang apat na kalahating rusk nang nakaharap pataas ang hiwa. Kung napakatigas, wisikan ang bawat isa ng 1 kutsarang malamig na tubig. Ilagay sa magkakahiwalay na plato.",
+    "it": "Disponete le quattro mezze fette con il lato tagliato in su. Se sono molto dure, spruzzate ognuna con 1 cucchiaio di acqua fresca. Mettetele in piatti separati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Halve the tomatoes across their middles. Grate each cut face on the coarse side of a box grater into a bowl. Stop when only the skin is left. Keep the pulp and juice together.",
+    "fil": "Hatiin ang kamatis sa gitna nang pahalang. Kudkurin ang bawat hiniwang side sa magaspang na bahagi ng box grater sa isang mangkok. Huminto kapag balat na lang. Pagsamahin ang laman at katas.",
+    "it": "Tagliate i pomodori a metà in orizzontale. Grattugiate il lato tagliato sui fori larghi di una grattugia a quattro lati, in una ciotola. Fermatevi quando resta solo la buccia. Tenete insieme polpa e succo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drizzle half the oil over the rusks. Spoon on the grated tomato and its juices. Rest for 5 minutes while you crumble the cheese.",
+    "fil": "Patakan ang mga rusk ng kalahati ng mantika. Isandok ang kinudkod na kamatis at katas nito. Pahingahin nang 5 minuto habang dinudurog ang keso.",
+    "it": "Irrorate le fette con metà dell’olio. Distribuite il pomodoro grattugiato con il suo succo. Lasciate riposare 5 minuti mentre sbriciolate il formaggio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide the cheese among the rusks. Add capers and olives, rub the oregano over the top and finish with the rest of the olive oil. Serve while the edges are still firm.",
+    "fil": "Paghati-hatian ang keso sa mga rusk. Ilagay ang caper at olive, kuskusin ang oregano sa ibabaw at tapusin ng natirang olive oil. Ihain habang matigas pa ang gilid.",
+    "it": "Dividete il formaggio sulle fette. Aggiungete capperi e olive, sbriciolate sopra l’origano e finite con il resto dell’olio d’oliva. Servite finché i bordi sono ancora sodi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Barley holds gluten.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May gluten ang barley.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. L’orzo contiene glutine."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 212
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat). Barley rusks often include wheat flour. The cool water in step 1 is not listed. Also holds: barley."
+}

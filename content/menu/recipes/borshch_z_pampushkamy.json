@@ -1,0 +1,345 @@
+{
+ "id": "borshch_z_pampushkamy",
+ "place": {
+  "en": "Ukrainian family tables",
+  "fil": "Mga mesa ng pamilyang Ukrainian",
+  "it": "Tavole di famiglia ucraine"
+ },
+ "about": {
+  "en": "Ukrainian borshch varies from family to family. Here the beets cook separately with a dash of vinegar, and soft pampushky carry a fresh garlic dressing to the table.",
+  "fil": "Iba-iba ang Ukrainian borshch sa bawat pamilya. Dito, hiwalay na niluluto ang beets na may kaunting suka, at may dalang sariwang sawsawang bawang sa mesa ang malalambot na pampushky.",
+  "it": "Il borshch ucraino cambia da famiglia a famiglia. Qui le barbabietole cuociono a parte con un goccio di aceto, e soffici pampushky portano in tavola un condimento di aglio fresco."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl of borshch and 2 garlic rolls",
+  "fil": "1 mangkok ng borshch at 2 garlic roll",
+  "it": "1 ciotola di borshch e 2 panini all’aglio"
+ },
+ "minutes": {
+  "total": 165,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 620,
+  "protein": 28,
+  "carbs": 76,
+  "fat": 23,
+  "saturated": 7,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bone-in beef shin",
+      "fil": "Baka, bone-in na shin",
+      "it": "Stinco di manzo con l’osso"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2300",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus 230 ml for dough",
+      "fil": "dagdag pa ang 230 ml para sa masa",
+      "it": "più 230 ml per l’impasto"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "360",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Instant yeast",
+      "fil": "Instant yeast",
+      "it": "Lievito di birra istantaneo"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "naka-dice",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinayod",
+      "it": "grattugiata"
+     }
+    },
+    {
+     "food": {
+      "en": "Beets",
+      "fil": "Beets",
+      "it": "Barbabietole"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and grated",
+      "fil": "binalatan at kinayod",
+      "it": "pelate e grattugiate"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato paste",
+      "fil": "Tomato paste",
+      "it": "Concentrato di pomodoro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cider vinegar",
+      "fil": "Cider vinegar",
+      "it": "Aceto di mele"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "naka-dice",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "White cabbage",
+      "fil": "Puting repolyo",
+      "it": "Cavolo cappuccio bianco"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "shredded",
+      "fil": "ginayat",
+      "it": "a striscioline"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinurog",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Dill",
+      "fil": "Dill",
+      "it": "Aneto"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer beef in 2.3 liters water for 1½-2 hours until tender, skimming foam. Strain broth, discard bone and dice beef.",
+    "fil": "Pakuluan nang marahan ang baka sa 2.3 litro ng tubig nang 1½-2 oras hanggang lumambot, at alisin ang bula. Salain ang sabaw, itapon ang buto at hiwain nang dice ang baka.",
+    "it": "Fate sobbollire il manzo in 2,3 litri d’acqua per 1½-2 ore, finché è tenero, schiumando. Filtrate il brodo, eliminate l’osso e tagliate il manzo a dadini."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, knead flour, yeast, sugar, 1 tsp salt, 20 ml oil and 230 ml lukewarm water for 8 minutes. Cover and let double, about 1 hour.",
+    "fil": "Samantala, masahin nang 8 minuto ang harina, yeast, asukal, 1 kutsaritang asin, 20 ml na mantika at 230 ml na maligamgam na tubig. Takpan at paalsahin hanggang dumoble, mga 1 oras.",
+    "it": "Nel frattempo, impastate per 8 minuti la farina, il lievito, lo zucchero, 1 cucchiaino di sale, 20 ml di olio e 230 ml di acqua tiepida. Coprite e lasciate raddoppiare, circa 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Shape 12 balls in a lined 23 cm tin. Cover and rise 25 minutes. Bake at 200°C for 20-25 minutes until golden. Brush with garlic mixed with 20 ml oil and half the dill.",
+    "fil": "Gumawa ng 12 bola sa 23 cm na molde na may sapin. Takpan at paalsahin nang 25 minuto. I-bake sa 200°C nang 20-25 minuto hanggang golden. Pahiran ng bawang na hinalo sa 20 ml na mantika at kalahati ng dill.",
+    "it": "Formate 12 palline in uno stampo rivestito di 23 cm. Coprite e lasciate lievitare 25 minuti. Cuocete a 200°C per 20-25 minuti, finché sono dorate. Spennellate con l’aglio mescolato a 20 ml di olio e metà dell’aneto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion and carrot in remaining oil for 5 minutes. Add beets, paste, vinegar and a ladle of broth. Cover and simmer for 15 minutes.",
+    "fil": "Palambutin ang sibuyas at carrot sa natirang mantika nang 5 minuto. Idagdag ang beets, tomato paste, suka at isang sandok ng sabaw. Takpan at pakuluan nang marahan nang 15 minuto.",
+    "it": "Fate appassire cipolla e carota nell’olio rimasto per 5 minuti. Aggiungete le barbabietole, il concentrato, l’aceto e un mestolo di brodo. Coprite e fate sobbollire per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil potatoes in broth for 10 minutes. Add cabbage, beef, beet mixture and remaining salt. Simmer for 10 minutes until tender.",
+    "fil": "Pakuluan ang patatas sa sabaw nang 10 minuto. Ilagay ang repolyo, baka, beet mixture at natirang asin. Pakuluan nang marahan nang 10 minuto hanggang lumambot.",
+    "it": "Fate bollire le patate nel brodo per 10 minuti. Unite il cavolo, il manzo, il composto di barbabietole e il sale rimasto. Fate sobbollire per 10 minuti, finché tutto è tenero."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Serve with sour cream, remaining dill and warm rolls.",
+    "fil": "Ihain na may sour cream, natirang dill at maiinit na roll.",
+    "it": "Servite con panna acida, l’aneto rimasto e i panini caldi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 159
+ },
+ "checked": [],
+ "unsure": "1½-2 hours may be short for bone-in beef shin to become tender; cooks may need longer. Also holds: sulphites."
+}

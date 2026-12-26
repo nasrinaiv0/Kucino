@@ -1,0 +1,173 @@
+{
+ "id": "bryndzove_halusky",
+ "place": {
+  "en": "Slovak mountain cuisine",
+  "fil": "Lutuing bundok ng Slovakia",
+  "it": "Cucina di montagna slovacca"
+ },
+ "about": {
+  "en": "In the Slovak mountains, the lively tang of sheep’s milk bryndza seasons tiny potato dumplings. Warm cooking water turns the cheese into a sauce without further heating.",
+  "fil": "Sa kabundukan ng Slovakia, ang masiglang asim ng bryndza na gawa sa gatas ng tupa ang pampalasa sa maliliit na potato dumpling. Ginagawang sarsa ng mainit na pinaglutuan ang keso nang hindi na ito iniinit pa.",
+  "it": "Sulle montagne slovacche, il sapore vivace della bryndza di latte di pecora condisce piccoli gnocchetti di patate. L’acqua di cottura calda trasforma il formaggio in salsa senza scaldarlo ancora."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl with cheese and bacon",
+  "fil": "1 mangkok na may keso at bacon",
+  "it": "1 ciotola con formaggio e pancetta"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 647,
+  "protein": 26,
+  "carbs": 81,
+  "fat": 23,
+  "saturated": 12,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Peeled floury potatoes",
+      "fil": "Binalatang floury na patatas",
+      "it": "Patate farinose pelate"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus up to 30 g",
+      "fil": "at hanggang 30 g pang dagdag",
+      "it": "più fino a 30 g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Bryndza sheep cheese",
+      "fil": "Bryndza (keso ng tupa)",
+      "it": "Bryndza, formaggio di pecora"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon",
+      "fil": "Smoked bacon",
+      "it": "Pancetta affumicata"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cubes",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "3000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for boiling",
+      "fil": "pampakulo",
+      "it": "per la cottura"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cook the bacon in a skillet over medium heat until browned and crisp, about 8 minutes. Lift it out and reserve a little rendered fat.",
+    "fil": "Lutuin ang bacon sa kawali sa katamtamang apoy hanggang brown at malutong, mga 8 minuto. Hanguin at magtabi ng kaunting mantikang lumabas.",
+    "it": "Cuocete la pancetta in padella a fuoco medio finché è rosolata e croccante, circa 8 minuti. Toglietela e tenete da parte un po’ del grasso sciolto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring the water to a gentle boil. Finely grate the potatoes to a wet pulp. Stir in salt and 250 g flour to make a sticky dough that drops heavily from a spoon.",
+    "fil": "Pakuluin nang mahina ang tubig. Gadgarin nang pino ang patatas hanggang maging basang pulp. Ihalo ang asin at 250 g na harina para sa malagkit na masang mabigat na nalalaglag sa kutsara.",
+    "it": "Portate l’acqua a leggero bollore. Grattugiate finemente le patate fino a una polpa umida. Unite il sale e 250 g di farina per ottenere un impasto appiccicoso che cade pesante dal cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drop a small piece into the water. If it falls apart, stir more flour into the bowl a tablespoon at a time.",
+    "fil": "Maghulog ng maliit na piraso sa tubig. Kapag nagkawatak-watak, magdagdag ng harina sa mangkok nang paisa-isang kutsara.",
+    "it": "Fate cadere un pezzetto nell’acqua. Se si disfa, aggiungete altra farina nella ciotola, un cucchiaio alla volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press the dough through a halušky grater into the water in batches. Stir gently. Cook for 2-3 minutes after the pieces float, until tender throughout.",
+    "fil": "Idiin ang masa sa halušky grater papunta sa tubig, paunti-unti. Haluin nang marahan. Lutuin 2-3 minuto pagkalutang, hanggang malambot hanggang gitna.",
+    "it": "Passate l’impasto attraverso la grattugia per halušky direttamente nell’acqua, poco alla volta. Mescolate delicatamente. Cuocete 2-3 minuti da quando vengono a galla, finché sono teneri fino al centro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mash bryndza with 2-4 tbsp hot cooking water in a warm bowl. Lift out the dumplings, drain briefly and toss with the cheese. Top with bacon and a drizzle of its fat.",
+    "fil": "Durugin ang bryndza kasama ang 2-4 kutsarang mainit na pinaglutuan sa mainit-init na mangkok. Hanguin ang dumplings, patuluin sandali at ihalo sa keso. Patungan ng bacon at kaunting mantika nito.",
+    "it": "Schiacciate la bryndza con 2-4 cucchiai di acqua di cottura calda in una ciotola tiepida. Scolate brevemente gli gnocchetti e conditeli con il formaggio. Completate con la pancetta e un filo del suo grasso."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 148
+ },
+ "checked": [],
+ "unsure": "Bryndza is set with animal rennet (not vegetarian for some) and may be from unpasteurised milk; it is not cooked here (pregnancy)."
+}

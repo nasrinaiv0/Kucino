@@ -1,0 +1,211 @@
+{
+ "id": "trofie_al_pesto",
+ "place": {
+  "en": "Genoa, Liguria",
+  "fil": "Genoa, Liguria",
+  "it": "Genova, Liguria"
+ },
+ "about": {
+  "en": "In Liguria, the ridges of twisted trofie catch a pesto made in a mortar. Leaving the sauce off the stove preserves the fresh scent of the basil.",
+  "fil": "Sa Liguria, kumakapit sa mga gilid ng pinilipit na trofie ang pesto na dinikdik sa mortar. Dahil hindi isinasalang sa kalan ang sauce, nananatili ang sariwang bango ng basil.",
+  "it": "In Liguria le scanalature delle trofie attorcigliate raccolgono il pesto fatto al mortaio. Tenere il condimento lontano dal fuoco conserva il profumo fresco del basilico."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "100 g fresh trofie per person",
+  "fil": "100 g sariwang trofie bawat tao",
+  "it": "100 g di trofie fresche a persona"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 533,
+  "protein": 18,
+  "carbs": 55,
+  "fat": 28,
+  "saturated": 7,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fresh trofie",
+      "fil": "Sariwang trofie",
+      "it": "Trofie fresche"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small basil leaves",
+      "fil": "Maliliit na dahon ng basil",
+      "it": "Foglioline di basilico"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "small, peeled",
+      "fil": "maliit, binalatan",
+      "it": "piccolo, sbucciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Pine nuts",
+      "fil": "Pine nuts",
+      "it": "Pinoli"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse sea salt",
+      "fil": "Magaspang na asin-dagat",
+      "it": "Sale marino grosso"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Parmesan",
+      "fil": "Parmesan",
+      "it": "Parmigiano"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely grated",
+      "fil": "kinayod nang pino",
+      "it": "grattugiato finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Pecorino",
+      "fil": "Pecorino",
+      "it": "Pecorino"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely grated",
+      "fil": "kinayod nang pino",
+      "it": "grattugiato finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for the water",
+      "fil": "para sa tubig",
+      "it": "per l’acqua"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the basil gently in cool water. Pat dry on a towel and keep a few small leaves for serving. Bring 3 liters of water to a boil.",
+    "fil": "Banlawan nang marahan ang basil sa malamig na tubig. Tuyuin sa tuwalya at magtabi ng ilang maliliit na dahon para sa paghahain. Magpakulo ng 3 litrong tubig.",
+    "it": "Sciacquate delicatamente il basilico in acqua fresca. Asciugatelo tamponando con un canovaccio e tenete da parte qualche fogliolina per servire. Portate a bollore 3 litri d’acqua."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Crush the garlic and coarse salt in a large mortar. Work in the pine nuts with the pestle until smooth.",
+    "fil": "Dikdikin ang bawang at magaspang na asin sa malaking mortar. Isama ang pine nuts at dikdikin hanggang maging pino.",
+    "it": "Pestate l’aglio e il sale grosso in un grande mortaio. Incorporate i pinoli lavorando con il pestello fino a ottenere una crema liscia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add basil a handful at a time, grinding against the sides in a circular motion. Work in both cheeses and stir in the oil in a thin stream.",
+    "fil": "Idagdag ang basil nang paisa-isang dakot at gilingin nang paikot sa gilid ng mortar. Isama ang dalawang keso at ihalo ang mantika nang paunti-unti.",
+    "it": "Aggiungete il basilico una manciata alla volta, pestando contro le pareti con movimento circolare. Incorporate entrambi i formaggi e unite l’olio a filo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Salt the boiling water with the fine salt. Cook the trofie according to the package until just tender, usually 4-7 minutes. Save 120 ml cooking water and drain.",
+    "fil": "Lagyan ng pinong asin ang kumukulong tubig. Lutuin ang trofie ayon sa pakete hanggang tamang lambot, karaniwang 4-7 minuto. Magtabi ng 120 ml na pinagpakuluan at salain.",
+    "it": "Salate l’acqua bollente con il sale fino. Cuocete le trofie secondo la confezione finché sono appena tenere, di solito 4-7 minuti. Tenete da parte 120 ml di acqua di cottura e scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Thin the pesto in a serving bowl with 2 tbsp cooking water. Toss with the pasta, adding another splash if needed. Top with reserved leaves.",
+    "fil": "Palabnawin ang pesto sa mangkok na panghain gamit ang 2 tbsp na pinagpakuluan. Ihalo ang pasta, dagdagan ng kaunti kung kailangan. Ipatong ang itinabing dahon.",
+    "it": "Diluite il pesto in una ciotola da portata con 2 cucchiai di acqua di cottura. Conditevi la pasta, aggiungendone ancora un goccio se serve. Completate con le foglie tenute da parte."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 8
+ },
+ "checked": [],
+ "unsure": "Parmesan and pecorino are usually set with animal rennet."
+}

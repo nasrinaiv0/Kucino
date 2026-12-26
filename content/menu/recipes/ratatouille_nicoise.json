@@ -1,276 +1,225 @@
 {
-  "id": "ratatouille_nicoise",
-  "about": {
-    "en": "Eggplant, zucchini and sweet peppers stewed with ripe tomatoes and thyme. Served with crusty bread to soak up the olive oil and tomato juices.",
-    "fil": "Talong, zucchini at bell pepper na nilaga sa hinog na kamatis at thyme. May kasamang malutong na tinapay na pansawsaw sa olive oil at sabaw ng kamatis.",
-    "it": "Melanzane, zucchine e peperoni stufati con pomodori maturi e timo. Si serve con pane croccante per raccogliere l'olio e il sugo di pomodoro."
-  },
-  "drink": {
-    "en": "White grape spritzer, no alcohol",
-    "fil": "White grape juice na may sparkling water",
-    "it": "Succo d'uva bianca con acqua frizzante"
-  },
-  "serves": 4,
-  "minutes": {
-    "prep": 25,
-    "cook": 55,
-    "wait": 0
-  },
-  "parts": [
+ "id": "ratatouille_nicoise",
+ "place": {
+  "en": "Nice, Provence",
+  "fil": "Nice, Provence",
+  "it": "Nizza, Provenza"
+ },
+ "about": {
+  "en": "In Nice, cooks often brown the summer vegetables separately before bringing them together in tomato sauce. This gives each piece time to soften without falling apart.",
+  "fil": "Sa Nice, madalas na hiwa-hiwalay na pina-brown ang mga gulay ng tag-init bago pagsamahin sa sauce na kamatis. Kaya may oras ang bawat piraso na lumambot nang hindi nadudurog.",
+  "it": "A Nizza spesso si rosolano separatamente le verdure estive prima di unirle nella salsa di pomodoro. Così ogni pezzo ha il tempo di ammorbidirsi senza sfaldarsi."
+ },
+ "drink": {
+  "en": "White grape spritzer, no alcohol",
+  "fil": "White grape juice na may sparkling water",
+  "it": "Succo d'uva bianca con acqua frizzante"
+ },
+ "serves": 6,
+ "portion": {
+  "en": "1 side portion, about 220 g",
+  "fil": "1 side dish, mga 220 g",
+  "it": "1 porzione di contorno, circa 220 g"
+ },
+ "minutes": {
+  "total": 65,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 170,
+  "protein": 3,
+  "carbs": 15,
+  "fat": 12,
+  "saturated": 2,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
     {
-      "name": null,
-      "lines": [
-        {
-          "food": {
-            "en": "Eggplant",
-            "fil": "Talong",
-            "it": "Melanzana"
-          },
-          "amount": {
-            "min": "350",
-            "unit": "g"
-          },
-          "how": {
-            "en": "1 large, in 2 cm cubes",
-            "fil": "1 malaki, hiniwa nang pa-cube, 2 cm",
-            "it": "1 grande, a cubetti di 2 cm"
-          }
-        },
-        {
-          "food": {
-            "en": "Zucchini",
-            "fil": "Zucchini",
-            "it": "Zucchine"
-          },
-          "amount": {
-            "min": "350",
-            "unit": "g"
-          },
-          "how": {
-            "en": "2 medium, in 2 cm pieces",
-            "fil": "2 katamtaman, hiniwa nang 2 cm",
-            "it": "2 medie, a pezzi di 2 cm"
-          }
-        },
-        {
-          "food": {
-            "en": "Red bell peppers",
-            "fil": "Pulang bell pepper",
-            "it": "Peperoni rossi"
-          },
-          "amount": {
-            "min": "2",
-            "unit": "piece"
-          },
-          "how": {
-            "en": "seeds out, in 2 cm pieces",
-            "fil": "tanggalin ang buto, hiwain nang 2 cm",
-            "it": "senza semi, a pezzi di 2 cm"
-          }
-        },
-        {
-          "food": {
-            "en": "Onion",
-            "fil": "Sibuyas",
-            "it": "Cipolla"
-          },
-          "amount": {
-            "min": "1",
-            "unit": "piece"
-          },
-          "how": {
-            "en": "large, sliced",
-            "fil": "malaki, hiniwa nang manipis",
-            "it": "grande, a fette"
-          }
-        },
-        {
-          "food": {
-            "en": "Ripe tomatoes",
-            "fil": "Hinog na kamatis",
-            "it": "Pomodori maturi"
-          },
-          "amount": {
-            "min": "600",
-            "unit": "g"
-          },
-          "how": {
-            "en": "chopped, keep the juice",
-            "fil": "hiniwa, itabi ang katas",
-            "it": "a pezzi, tieni il succo"
-          }
-        },
-        {
-          "food": {
-            "en": "Garlic",
-            "fil": "Bawang",
-            "it": "Aglio"
-          },
-          "amount": {
-            "min": "4",
-            "unit": "clove"
-          },
-          "how": {
-            "en": "chopped",
-            "fil": "tinadtad",
-            "it": "tritato"
-          }
-        },
-        {
-          "food": {
-            "en": "Fresh thyme leaves",
-            "fil": "Sariwang dahon ng thyme",
-            "it": "Foglie di timo fresco"
-          },
-          "amount": {
-            "min": "2",
-            "unit": "tsp"
-          },
-          "how": {
-            "en": "or 1/2 tsp dried thyme",
-            "fil": "o 1/2 tsp na tuyong thyme",
-            "it": "oppure 1/2 cucchiaino di timo secco"
-          }
-        },
-        {
-          "food": {
-            "en": "Olive oil",
-            "fil": "Olive oil",
-            "it": "Olio d'oliva"
-          },
-          "amount": {
-            "min": "6",
-            "unit": "tbsp"
-          },
-          "how": {
-            "en": "used a little at a time",
-            "fil": "hati-hatiin sa pagluluto",
-            "it": "da usare poco alla volta"
-          }
-        },
-        {
-          "food": {
-            "en": "Salt",
-            "fil": "Asin",
-            "it": "Sale"
-          },
-          "amount": {
-            "min": "1",
-            "unit": "tsp"
-          },
-          "how": {
-            "en": "add more to taste",
-            "fil": "dagdagan ayon sa panlasa",
-            "it": "aggiungine a piacere"
-          }
-        },
-        {
-          "food": {
-            "en": "Black pepper",
-            "fil": "Paminta",
-            "it": "Pepe nero"
-          },
-          "amount": {
-            "min": "1/4",
-            "unit": "tsp"
-          },
-          "how": {
-            "en": "ground",
-            "fil": "durog",
-            "it": "macinato"
-          }
-        },
-        {
-          "food": {
-            "en": "Crusty bread",
-            "fil": "Malutong na tinapay",
-            "it": "Pane croccante"
-          },
-          "amount": {
-            "min": "8",
-            "unit": "piece"
-          },
-          "how": {
-            "en": "slices, to serve",
-            "fil": "hiwa, pangkain kasabay",
-            "it": "fette, per servire"
-          }
-        }
-      ]
+     "food": {
+      "en": "Eggplant",
+      "fil": "Talong",
+      "it": "Melanzana"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Zucchini",
+      "fil": "Zucchini",
+      "it": "Zucchine"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Red and yellow peppers",
+      "fil": "Pula at dilaw na pepper",
+      "it": "Peperoni rossi e gialli"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "320",
+      "unit": "g"
+     },
+     "how": {
+      "en": "half red, half yellow",
+      "fil": "kalahati pula, kalahati dilaw",
+      "it": "metà rossi e metà gialli"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong sea salt",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Basil leaves",
+      "fil": "Dahon ng basil",
+      "it": "Foglie di basilico"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "leaf"
+     }
     }
-  ],
-  "steps": [
-    {
-      "text": {
-        "en": "Heat 3 tbsp of the oil in a wide pan. Fry the eggplant until golden and soft, then take it out.",
-        "fil": "Magpainit ng 3 tbsp na olive oil sa malapad na kawali. Iprito ang talong hanggang golden at malambot, tapos hanguin.",
-        "it": "Scalda 3 cucchiai d'olio in una padella larga. Rosola la melanzana finché è dorata e morbida, poi toglila."
-      },
-      "minutes": 8
-    },
-    {
-      "text": {
-        "en": "Add 1 tbsp of oil and the zucchini. Fry until it has a little colour, then take it out too.",
-        "fil": "Ilagay ang 1 tbsp na olive oil at ang zucchini. Iprito hanggang magkakulay nang kaunti, tapos hanguin din.",
-        "it": "Aggiungi 1 cucchiaio d'olio e le zucchine. Rosola finché prendono un po' di colore, poi togli anche queste."
-      },
-      "minutes": 5
-    },
-    {
-      "text": {
-        "en": "Add 1 tbsp of oil, the onion and the peppers. Cook over medium heat until soft.",
-        "fil": "Ilagay ang 1 tbsp na olive oil, sibuyas at bell pepper. Lutuin sa katamtamang apoy hanggang lumambot.",
-        "it": "Aggiungi 1 cucchiaio d'olio, la cipolla e i peperoni. Cuoci a fuoco medio finché sono morbidi."
-      },
-      "minutes": 10
-    },
-    {
-      "text": {
-        "en": "Add the garlic and stir until it smells good.",
-        "fil": "Ilagay ang bawang at haluin hanggang bumango.",
-        "it": "Aggiungi l'aglio e mescola finché profuma."
-      },
-      "minutes": 1
-    },
-    {
-      "text": {
-        "en": "Add the tomatoes, thyme, salt and pepper. Cook until the tomatoes fall apart into a thick sauce.",
-        "fil": "Ilagay ang kamatis, thyme, asin at paminta. Lutuin hanggang madurog ang kamatis at lumapot ang sarsa.",
-        "it": "Aggiungi pomodori, timo, sale e pepe. Cuoci finché i pomodori si disfano in un sugo denso."
-      },
-      "minutes": 15
-    },
-    {
-      "text": {
-        "en": "Put the eggplant and zucchini back. Simmer over low heat until very soft but still in pieces.",
-        "fil": "Ibalik ang talong at zucchini. Pakuluan sa mahinang apoy hanggang malambot na malambot pero buo pa.",
-        "it": "Rimetti melanzana e zucchine. Cuoci a fuoco basso finché sono molto morbide ma ancora a pezzi."
-      },
-      "minutes": 15
-    },
-    {
-      "text": {
-        "en": "Pour the last 1 tbsp of oil on top. Serve warm with the bread.",
-        "fil": "Ibuhos sa ibabaw ang natitirang 1 tbsp na olive oil. Ihain nang mainit-init kasama ang tinapay.",
-        "it": "Versa sopra l'ultimo cucchiaio d'olio. Servi tiepida con il pane."
-      },
-      "minutes": null
-    }
-  ],
-  "safety": {
-    "en": "Dry the cut vegetables, because wet pieces make hot oil spit. Put leftovers in the fridge within 2 hours. Bought bread may hold sesame: read the label.",
-    "fil": "Patuyuin ang hiniwang gulay, dahil tumatalsik ang mainit na mantika kapag basa. Ilagay sa ref ang tira sa loob ng 2 oras. Puwedeng may linga (sesame) ang nabiling tinapay: basahin ang label.",
-    "it": "Asciuga le verdure tagliate, perché se sono bagnate l'olio caldo schizza. Metti gli avanzi in frigo entro 2 ore. Il pane comprato può contenere sesamo: leggi l'etichetta."
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut eggplant and zucchini into 2 cm pieces. Core the peppers and cut into short strips. Halve tomatoes and coarsely grate the flesh into a bowl. Discard the skins.",
+    "fil": "Hiwain ang talong at zucchini nang 2 cm. Tanggalan ng buto ang mga pepper at hiwain nang maiikling strip. Hatiin ang kamatis at gadgarin nang magaspang ang laman sa mangkok. Itapon ang balat.",
+    "it": "Tagliate melanzana e zucchine a pezzi di 2 cm. Pulite i peperoni e tagliateli a strisce corte. Dividete i pomodori a metà e grattugiate grossolanamente la polpa in una ciotola. Eliminate le bucce."
+   },
+   "minutes": null
   },
-  "checked": [
-    {
-      "url": "https://norecipes.com/ratatouille-recipe/",
-      "title": "Ratatouille Niçoise (No Recipes)"
-    },
-    {
-      "url": "https://www.onceuponachef.com/recipes/ratatouille.html",
-      "title": "Ratatouille Recipe (Classic French Vegetable Stew) - Once Upon a Chef"
-    }
-  ],
-  "unsure": "I could read these recipe pages only through search results, not open them, so amounts were compared with that text. The onion is not in the ingredients picture or the text, but its slices show in the finished dish and it is classic. The drink must be made with grape juice, not wine, to have no alcohol; the table picture shows a pink drink in a wine glass."
+  {
+   "text": {
+    "en": "In a wide casserole, soften onion in 1 tbsp oil over medium heat for 8 minutes. Add garlic, tomatoes, thyme and half the salt. Simmer uncovered for 20 minutes.",
+    "fil": "Sa malapad na kaserola, palambutin ang sibuyas sa 1 tbsp oil sa medium na apoy nang 8 minuto. Idagdag ang bawang, kamatis, thyme at kalahati ng asin. Pakuluin nang marahan, walang takip, nang 20 minuto.",
+    "it": "In un tegame largo, fate appassire la cipolla in 1 cucchiaio d’olio a fuoco medio per 8 minuti. Unite aglio, pomodori, timo e metà del sale. Fate sobbollire scoperto per 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile brown eggplant in 2 tbsp oil in a large skillet over medium-high heat for 8 minutes. Transfer to a bowl.",
+    "fil": "Habang hinihintay, i-brown ang talong sa 2 tbsp oil sa malaking kawali sa medium-high na apoy nang 8 minuto. Ilipat sa mangkok.",
+    "it": "Intanto rosolate la melanzana in 2 cucchiai d’olio in una padella grande a fuoco medio-alto per 8 minuti. Trasferitela in una ciotola."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In the same skillet, sauté the zucchini for 5 minutes and the peppers for 7 minutes separately, using 1 tbsp oil each.",
+    "fil": "Sa parehong kawali, igisa nang hiwalay ang zucchini nang 5 minuto at ang pepper nang 7 minuto, tig-1 tbsp na oil.",
+    "it": "Nella stessa padella, saltate separatamente le zucchine per 5 minuti e i peperoni per 7 minuti, con 1 cucchiaio d’olio per ciascuno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold vegetables and remaining salt into the sauce. Simmer gently for 12-15 minutes until tender. Remove thyme and tear basil over the top. Serve warm or at room temperature.",
+    "fil": "Ihalo nang marahan ang mga gulay at natitirang asin sa sauce. Pakuluin nang marahan nang 12-15 minuto hanggang lumambot. Alisin ang thyme at punitin ang basil sa ibabaw. Ihain nang mainit-init o room temperature.",
+    "it": "Incorporate le verdure e il sale rimasto nella salsa. Fate sobbollire piano per 12-15 minuti finché sono tenere. Togliete il timo e spezzettatevi sopra il basilico. Servite tiepida o a temperatura ambiente."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 30
+ },
+ "checked": [],
+ "unsure": ""
 }

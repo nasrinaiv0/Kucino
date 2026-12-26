@@ -1,0 +1,277 @@
+{
+ "id": "sarmale_cu_mamaliga",
+ "place": {
+  "en": "Romanian festive tables",
+  "fil": "Mga handaan sa Romania",
+  "it": "Tavole delle feste romene"
+ },
+ "about": {
+  "en": "On Romanian holiday tables, sarmale are often small enough to serve several at once. Sour cabbage balances the rich pork, and firm mămăligă catches the tomato juices.",
+  "fil": "Sa mga handaan sa Romania, madalas na sapat ang liit ng sarmale para makapagsandok ng ilan nang sabay. Binabalanse ng maasim na repolyo ang malinamnam na baboy, at sinasalo ng matigas na mămăligă ang katas ng kamatis.",
+  "it": "Sulle tavole delle feste romene i sarmale sono spesso così piccoli da servirne diversi insieme. Il cavolo acido bilancia la ricchezza del maiale e la mămăligă soda raccoglie il sugo di pomodoro."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "4 rolls, polenta and sour cream",
+  "fil": "4 na rolyo, polenta at sour cream",
+  "it": "4 involtini, polenta e panna acida"
+ },
+ "minutes": {
+  "total": 230,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 620,
+  "protein": 27,
+  "carbs": 57,
+  "fat": 32,
+  "saturated": 11,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Small pickled cabbage leaves",
+      "fil": "Maliliit na dahon ng inasimang repolyo",
+      "it": "Foglie piccole di cavolo in salamoia"
+     },
+     "amount": {
+      "min": "24",
+      "unit": "leaf"
+     },
+     "also": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne macinata di maiale"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry short-grain rice",
+      "fil": "Tuyong short-grain na bigas",
+      "it": "Riso a chicco corto, crudo"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "binanlawan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onion",
+      "fil": "Malaking sibuyas",
+      "it": "Cipolla grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "170",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried thyme",
+      "fil": "Tuyong thyme",
+      "it": "Timo secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped dill",
+      "fil": "Tinadtad na dill",
+      "it": "Aneto tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked pork ribs",
+      "fil": "Smoked pork ribs",
+      "it": "Costine di maiale affumicate"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato paste",
+      "fil": "Tomato paste",
+      "it": "Concentrato di pomodoro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1800",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divisa"
+     }
+    },
+    {
+     "food": {
+      "en": "Yellow cornmeal",
+      "fil": "Dilaw na cornmeal",
+      "it": "Farina di mais gialla"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the cabbage leaves briefly and trim thick ribs. Chop the trimmings. Soften onion in oil for 6 minutes. Cool, then mix with pork, rice, thyme, dill and pepper.",
+    "fil": "Banlawan sandali ang mga dahon ng repolyo at tapyasin ang makakapal na tangkay. Tadtarin ang mga pinagtabasan. Palambutin ang sibuyas sa mantika nang 6 na minuto. Palamigin, saka ihalo sa baboy, bigas, thyme, dill at paminta.",
+    "it": "Sciacquate brevemente le foglie di cavolo e rifilate le coste spesse. Tritate i ritagli. Fate appassire la cipolla nell’olio per 6 minuti. Fatela raffreddare, poi mescolatela con maiale, riso, timo, aneto e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide filling among 24 leaves. Fold in the sides and roll from the stem end, leaving a little room for rice to expand.",
+    "fil": "Hatiin ang palaman sa 24 na dahon. Itupi papasok ang mga gilid at irolyo mula sa dulong may tangkay, na may kaunting puwang para umalsa ang bigas.",
+    "it": "Dividete il ripieno tra le 24 foglie. Piegate i lati verso l’interno e arrotolate partendo dal gambo, lasciando un po’ di spazio perché il riso possa gonfiarsi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Line a heavy pot with cabbage trimmings. Pack rolls seam down in layers with pieces of smoked rib. Dissolve tomato paste in 800 ml water and pour over. Add enough water to barely cover.",
+    "fil": "Sapinan ang mabigat na kaldero ng pinagtabasang repolyo. Isalansan ang mga rolyo nang nasa ilalim ang dugtungan, patong-patong kasama ang mga piraso ng smoked ribs. Tunawin ang tomato paste sa 800 ml na tubig at ibuhos sa ibabaw. Magdagdag ng tubig hanggang sa matakpan lang.",
+    "it": "Foderate una pentola pesante con i ritagli di cavolo. Sistemate a strati gli involtini, con la chiusura in basso, insieme a pezzi di costine affumicate. Sciogliete il concentrato di pomodoro in 800 ml d’acqua e versatelo sopra. Aggiungete acqua quanto basta per coprire appena."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and simmer gently for 2½-3 hours until cabbage and rice are tender and the filling reaches 74°C. Check liquid occasionally.",
+    "fil": "Takpan at pakuluin nang marahan nang 2½-3 oras hanggang lumambot ang repolyo at bigas at umabot sa 74°C ang palaman. Silipin ang sabaw paminsan-minsan.",
+    "it": "Coprite e fate sobbollire dolcemente per 2½-3 ore finché cavolo e riso sono teneri e il ripieno raggiunge 74°C. Controllate il liquido ogni tanto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "For the polenta, boil the remaining liter of water with salt. Whisk in cornmeal and stir over low heat for 25-30 minutes until thick. Spread in a shallow dish to firm up.",
+    "fil": "Para sa polenta, pakuluin ang natitirang litro ng tubig na may asin. I-whisk ang cornmeal at haluin sa mahinang apoy nang 25-30 minuto hanggang lumapot. Ikalat sa mababaw na pinggan para tumigas.",
+    "it": "Per la polenta, portate a bollore il litro d’acqua rimasto con il sale. Versate la farina di mais mescolando con la frusta e cuocete a fuoco basso per 25-30 minuti finché è densa. Stendetela in un piatto basso per farla rassodare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Serve rolls with rib meat, polenta wedges and sour cream.",
+    "fil": "Ihain ang mga rolyo kasama ang karne ng ribs, mga hiwa ng polenta at sour cream.",
+    "it": "Servite gli involtini con la carne delle costine, spicchi di polenta e panna acida."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 177
+ },
+ "checked": [],
+ "unsure": "The 1.8 liters is used up by 800 ml plus the liter for polenta, so the water to barely cover the rolls is extra. No salt in the filling."
+}

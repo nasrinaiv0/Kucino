@@ -1,0 +1,178 @@
+{
+ "id": "spaghetti_al_limone",
+ "place": {
+  "en": "Amalfi Coast, Campania",
+  "fil": "Amalfi Coast, Campania",
+  "it": "Costiera Amalfitana, Campania"
+ },
+ "about": {
+  "en": "Lemons grow on terraces above the Amalfi Coast. A little of their fragrant yellow peel goes into the warm butter, while the juice keeps the sauce bright.",
+  "fil": "Tumutubo ang mga lemon sa mga terasa sa itaas ng Amalfi Coast. Kaunti ng mabango nilang dilaw na balat ang inihahalo sa mainit na butter, habang ang katas ang nagpapasariwa sa sauce.",
+  "it": "I limoni crescono sui terrazzamenti sopra la Costiera Amalfitana. Un po’ della loro profumata scorza gialla finisce nel burro caldo, mentre il succo mantiene vivace il condimento."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "80 g dry pasta per person",
+  "fil": "80 g tuyong pasta bawat tao",
+  "it": "80 g di pasta secca a persona"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 487,
+  "protein": 18,
+  "carbs": 62,
+  "fat": 19,
+  "saturated": 11,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dry spaghetti",
+      "fil": "Tuyong spaghetti",
+      "it": "Spaghetti secchi"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for the water",
+      "fil": "para sa tubig",
+      "it": "per l’acqua"
+     }
+    },
+    {
+     "food": {
+      "en": "Large unwaxed lemons",
+      "fil": "Malalaking lemon na walang wax",
+      "it": "Limoni grandi non trattati"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Butter na walang asin",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwa nang pakubo",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Parmesan",
+      "fil": "Parmesan",
+      "it": "Parmigiano"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely grated",
+      "fil": "kinayod nang pino",
+      "it": "grattugiato finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "freshly ground",
+      "fil": "bagong giling",
+      "it": "macinato fresco"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Bring 3 liters of water to a rolling boil. Add the salt and spaghetti, stirring well. Cook for 1 minute less than the package time for al dente.",
+    "fil": "Pakuluin nang todo ang 3 litrong tubig. Ilagay ang asin at spaghetti at haluing mabuti. Lutuin nang 1 minutong mas maikli kaysa sa oras sa pakete para al dente.",
+    "it": "Portate 3 litri d’acqua a bollore vivace. Unite il sale e gli spaghetti, mescolando bene. Cuocete 1 minuto in meno del tempo indicato sulla confezione, per averli al dente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Finely grate 2 tbsp zest from the yellow part of the peel. Squeeze 60 ml juice into a separate bowl.",
+    "fil": "Kayurin nang pino ang dilaw na bahagi ng balat para makakuha ng 2 tbsp na zest. Pigain ang 60 ml na katas sa hiwalay na mangkok.",
+    "it": "Grattugiate finemente 2 cucchiai di scorza, solo la parte gialla. Spremete 60 ml di succo in una ciotola a parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reserve 350 ml cooking water and drain the pasta. Melt the butter with most of the zest in a wide skillet over low heat. Swirl in 120 ml cooking water.",
+    "fil": "Magtabi ng 350 ml na pinagpakuluang tubig at salain ang pasta. Tunawin ang butter kasama ang karamihan ng zest sa malapad na kawali sa mahinang apoy. Ihalo ang 120 ml na pinagpakuluan.",
+    "it": "Tenete da parte 350 ml di acqua di cottura e scolate la pasta. Fate sciogliere il burro con la maggior parte della scorza in un’ampia padella a fuoco basso. Incorporate 120 ml di acqua di cottura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add spaghetti and toss over medium heat for a minute, just until the strands are tender with a firm center. Take off the heat for 30 seconds.",
+    "fil": "Ilagay ang spaghetti at haluin sa katamtamang apoy nang isang minuto, hanggang malambot pero matigas pa nang bahagya ang gitna. Alisin sa apoy nang 30 segundo.",
+    "it": "Aggiungete gli spaghetti e saltateli a fuoco medio per un minuto, finché sono teneri ma ancora sodi al cuore. Togliete dal fuoco per 30 secondi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Toss in the Parmesan gradually. Loosen with more cooking water until silky. Mix in lemon juice to taste and finish with pepper and reserved zest.",
+    "fil": "Ihalo ang Parmesan nang paunti-unti. Dagdagan ng pinagpakuluang tubig hanggang maging makinis at malasutla. Haluan ng lemon juice ayon sa panlasa, saka budburan ng paminta at natirang zest.",
+    "it": "Incorporate il parmigiano poco alla volta. Allungate con altra acqua di cottura fino a ottenere una crema setosa. Unite succo di limone a piacere e completate con pepe e la scorza tenuta da parte."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 5
+ },
+ "checked": [],
+ "unsure": "Parmesan is made with animal rennet."
+}

@@ -1,0 +1,210 @@
+{
+ "id": "caldo_verde",
+ "place": {
+  "en": "Minho",
+  "fil": "Minho",
+  "it": "Minho"
+ },
+ "about": {
+  "en": "The green of Minho’s caldo verde comes from couve galega sliced into fine threads. The greens cook briefly in the smooth potato broth so each ribbon stays distinct.",
+  "fil": "Ang berdeng kulay ng caldo verde ng Minho ay galing sa couve galega na ginayat nang pinong-pino. Sandali lang niluluto ang dahon sa makinis na sabaw ng patatas para hiwa-hiwalay ang bawat hibla.",
+  "it": "Il verde del caldo verde del Minho viene dalla couve galega tagliata a fili sottili. La verdura cuoce poco nel brodo liscio di patate, così ogni striscia resta distinta."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with 3 slices of chouriço",
+  "fil": "1 mangkok na may 3 hiwa ng chouriço",
+  "it": "1 ciotola con 3 fette di chouriço"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 260,
+  "protein": 9,
+  "carbs": 26,
+  "fat": 14,
+  "saturated": 4,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and diced",
+      "fil": "binalatan at hiniwang cube",
+      "it": "sbucciate e a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Collard leaves",
+      "fil": "Dahon ng collard",
+      "it": "Foglie di cavolo collard"
+     },
+     "amount": {
+      "min": "240",
+      "unit": "g"
+     },
+     "how": {
+      "en": "tough ribs removed",
+      "fil": "inalisan ng matitigas na tangkay",
+      "it": "senza le coste dure"
+     }
+    },
+    {
+     "food": {
+      "en": "Portuguese chouriço",
+      "fil": "Portuguese chouriço",
+      "it": "Chouriço portoghese"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "or to taste",
+      "fil": "o ayon sa panlasa",
+      "it": "o a piacere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Warm 2 tbsp olive oil in a soup pot. Soften onion for 6 minutes over medium heat. Add garlic and stir for 1 minute.",
+    "fil": "Initin ang 2 tbsp olive oil sa kalderong pang-sopas. Palambutin ang sibuyas nang 6 minuto sa katamtamang apoy. Ilagay ang bawang at haluin nang 1 minuto.",
+    "it": "Scaldate 2 cucchiai di olio d’oliva in una pentola da zuppa. Fate appassire la cipolla per 6 minuti a fuoco medio. Aggiungete l’aglio e mescolate 1 minuto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add potatoes, whole chouriço and water. Bring to a boil and simmer for 20-25 minutes until potatoes collapse easily and sausage reaches at least 71°C.",
+    "fil": "Idagdag ang patatas, buong chouriço at tubig. Pakuluin, saka pakuluin nang mahina nang 20-25 minuto hanggang madaling madurog ang patatas at hindi bababa sa 71°C ang sausage.",
+    "it": "Aggiungete le patate, il chouriço intero e l’acqua. Portate a bollore e fate sobbollire 20-25 minuti, finché le patate si sfaldano facilmente e la salsiccia arriva ad almeno 71°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile stack the washed collard leaves. Roll each stack tightly like a cigar and slice across into the thinnest ribbons you can manage.",
+    "fil": "Samantala, pagpatung-patungin ang nahugasang dahon ng collard. Irolyo nang mahigpit ang bawat tumpok na parang tabako at gayatin nang pinakamanipis na kaya ninyo.",
+    "it": "Intanto impilate le foglie di cavolo lavate. Arrotolate stretta ogni pila come un sigaro e tagliatela a striscioline il più sottili possibile."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out sausage and slice into eighteen rounds. Blend potatoes and broth briefly with a stick blender until smooth. Add a splash of water if too thick.",
+    "fil": "Hanguin ang sausage at hiwain sa labingwalong bilog. Sandaling i-blend ang patatas at sabaw gamit ang stick blender hanggang makinis. Magdagdag ng kaunting tubig kung masyadong malapot.",
+    "it": "Estraete la salsiccia e tagliatela in diciotto rondelle. Frullate brevemente patate e brodo con il frullatore a immersione fino a renderli lisci. Se è troppo denso, aggiungete un goccio d’acqua."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in collards. Simmer uncovered for 5-8 minutes until tender. Taste and adjust salt. Top each bowl with three sausage slices and a drizzle of remaining oil.",
+    "fil": "Ihalo ang collard. Pakuluin nang mahina, walang takip, nang 5-8 minuto hanggang malambot. Tikman at ayusin ang alat. Patungan ang bawat mangkok ng tatlong hiwa ng sausage at patakan ng natirang mantika.",
+    "it": "Unite il cavolo. Fate sobbollire senza coperchio 5-8 minuti, finché è tenero. Assaggiate e regolate di sale. Completate ogni ciotola con tre fette di salsiccia e un filo dell’olio rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 61
+ },
+ "checked": [],
+ "unsure": ""
+}

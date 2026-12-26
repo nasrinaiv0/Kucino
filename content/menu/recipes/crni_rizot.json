@@ -1,0 +1,226 @@
+{
+ "id": "crni_rizot",
+ "place": {
+  "en": "Dalmatian coast",
+  "fil": "Baybayin ng Dalmatia",
+  "it": "Costa dalmata"
+ },
+ "about": {
+  "en": "Dalmatian cooks use cuttlefish ink to give crni rižot its dark gloss and briny flavor. Let the cuttlefish soften before adding rice so the grains keep a little bite.",
+  "fil": "Ginagamit ng mga kusinero sa Dalmatia ang tinta ng cuttlefish para sa maitim na kintab at lasang-dagat ng crni rižot. Palambutin muna ang cuttlefish bago idagdag ang bigas para manatiling may kaunting kagat ang butil.",
+  "it": "I cuochi dalmati usano il nero di seppia per dare al crni rižot il suo colore scuro e lucido e il sapore di mare. Lasciate ammorbidire la seppia prima di aggiungere il riso, così i chicchi restano al dente."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl of cuttlefish risotto",
+  "fil": "1 mangkok ng cuttlefish risotto",
+  "it": "1 piatto di risotto alle seppie"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 515,
+  "protein": 30,
+  "carbs": 67,
+  "fat": 12,
+  "saturated": 1,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cleaned cuttlefish",
+      "fil": "Nalinis na cuttlefish",
+      "it": "Seppie pulite"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "pinong hiniwang pakubo",
+      "it": "a dadini piccoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry na puting alak",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Low-salt fish stock",
+      "fil": "Low-salt na sabaw ng isda",
+      "it": "Brodo di pesce poco salato"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Short-grain risotto rice",
+      "fil": "Short-grain na bigas pang-risotto",
+      "it": "Riso da risotto"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Food-grade cuttlefish ink",
+      "fil": "Food-grade na tinta ng cuttlefish",
+      "it": "Nero di seppia alimentare"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hiniwa sa apat",
+      "it": "in quarti"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the cuttlefish into 1 cm pieces. Keep stock at a low simmer in a separate saucepan.",
+    "fil": "Hiwain ang cuttlefish sa 1 cm na piraso. Panatilihing bahagyang kumukulo ang sabaw sa hiwalay na kaserola.",
+    "it": "Tagliate le seppie a pezzi di 1 cm. Tenete il brodo appena a bollore in un pentolino a parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion in 2 tbsp oil in a broad pan for 7 minutes. Add garlic and cuttlefish, stirring for 3 minutes. Pour in wine and let it bubble for 2 minutes.",
+    "fil": "Palambutin ang sibuyas sa 2 kutsarang mantika sa malapad na kawali nang 7 minuto. Idagdag ang bawang at cuttlefish, haluin nang 3 minuto. Ibuhos ang alak at pabulain nang 2 minuto.",
+    "it": "Fate appassire la cipolla in 2 cucchiai d’olio in una padella larga per 7 minuti. Aggiungete aglio e seppie, mescolando per 3 minuti. Versate il vino e lasciatelo sobbollire per 2 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add 200 ml hot stock. Cover and simmer gently for 20-30 minutes, until cuttlefish is tender. Uncover and cook off most of the liquid.",
+    "fil": "Magdagdag ng 200 ml na mainit na sabaw. Takpan at pakuluin nang marahan nang 20-30 minuto, hanggang malambot ang cuttlefish. Alisin ang takip at paigahin ang halos lahat ng sabaw.",
+    "it": "Aggiungete 200 ml di brodo caldo. Coprite e fate sobbollire dolcemente per 20-30 minuti, finché le seppie sono tenere. Scoprite e fate asciugare quasi tutto il liquido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in rice for 1 minute. Dissolve ink in a ladle of stock and add to the pan. Stir often, adding hot stock a ladleful at a time as the rice absorbs it.",
+    "fil": "Ihalo ang bigas nang 1 minuto. Tunawin ang tinta sa isang sandok ng sabaw at ibuhos sa kawali. Haluin nang madalas, nagdadagdag ng mainit na sabaw paisa-isang sandok habang sinisipsip ng bigas.",
+    "it": "Mescolate il riso per 1 minuto. Sciogliete il nero in un mestolo di brodo e versatelo nella padella. Mescolate spesso, aggiungendo il brodo caldo un mestolo alla volta man mano che il riso lo assorbe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "After 17-20 minutes, the grains should be tender with a firm center and the cuttlefish fully cooked. Stir in remaining oil and enough broth for a flowing texture. Serve immediately with parsley and lemon.",
+    "fil": "Pagkaraan ng 17-20 minuto, dapat malambot ang butil na may matigas-tigas na gitna at lutong-luto na ang cuttlefish. Ihalo ang natitirang mantika at sapat na sabaw para maging malapot pero umaagos. Ihain agad na may parsley at lemon.",
+    "it": "Dopo 17-20 minuti i chicchi devono essere teneri con il cuore al dente e le seppie ben cotte. Unite l’olio rimasto e brodo quanto basta per un risotto all’onda. Servite subito con prezzemolo e limone."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 184
+ },
+ "checked": [],
+ "unsure": " Also holds: sulphites."
+}

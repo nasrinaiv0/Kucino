@@ -1,0 +1,145 @@
+{
+ "id": "eton_mess",
+ "place": {
+  "en": "Berkshire, England",
+  "fil": "Berkshire, Inglatera",
+  "it": "Berkshire, Inghilterra"
+ },
+ "about": {
+  "en": "This summer dessert is associated with Eton College in Berkshire. Fold the berries and meringue into cream just before serving to keep the contrast of crisp and soft.",
+  "fil": "Ang panghimagas na ito sa tag-init ay iniuugnay sa Eton College sa Berkshire. Itiklop ang berries at meringue sa cream bago lang ihain para manatili ang kontrast ng malutong at malambot.",
+  "it": "Questo dolce estivo è legato all’Eton College, nel Berkshire. Incorporate fragole e meringa nella panna solo appena prima di servire, per mantenere il contrasto tra croccante e morbido."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 glass, one-sixth of the mixture",
+  "fil": "1 baso, ikaanim na bahagi ng mixture",
+  "it": "1 bicchiere, un sesto del composto"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 360,
+  "protein": 3,
+  "carbs": 31,
+  "fat": 25,
+  "saturated": 16,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large egg whites",
+      "fil": "Puti ng malalaking itlog",
+      "it": "Albumi di uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "65",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero fino"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe strawberries",
+      "fil": "Hinog na strawberries",
+      "it": "Fragole mature"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Double cream",
+      "fil": "Double cream",
+      "it": "Panna da montare intera (double cream)"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "fredda"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 110°C. Line a large tray with baking paper. Whisk the egg whites in a clean, grease-free bowl until they form soft peaks.",
+    "fil": "Painitin ang oven sa 110°C. Sapinan ng baking paper ang malaking tray. Batihin ang puti ng itlog sa malinis na bowl na walang mantika hanggang soft peaks.",
+    "it": "Scaldate il forno a 110°C. Foderate una teglia grande con carta forno. Montate gli albumi in una ciotola pulita e senza tracce di grasso fino a picchi morbidi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add 125 g sugar one spoonful at a time, beating well between additions. Stop when the meringue is glossy and a dab feels smooth between your fingers.",
+    "fil": "Idagdag ang 125 g asukal nang paisa-isang kutsara, batihing mabuti sa bawat dagdag. Tumigil kapag makintab na ang meringue at makinis ang pakiramdam sa pagitan ng mga daliri.",
+    "it": "Aggiungete 125 g di zucchero un cucchiaio alla volta, montando bene dopo ogni aggiunta. Fermatevi quando la meringa è lucida e un pochino, sfregato tra le dita, risulta liscio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drop 12 small mounds onto the tray. Bake for 75-90 minutes until crisp and easy to lift. Turn off the heat and cool for 40 minutes with the door ajar.",
+    "fil": "Maglagay ng 12 maliliit na tumpok sa tray. I-bake nang 75-90 minuto hanggang malutong at madaling iangat. Patayin ang oven at palamigin nang 40 minuto na bahagyang bukas ang pinto.",
+    "it": "Fate cadere 12 piccoli mucchietti sulla teglia. Cuocete per 75-90 minuti, finché sono croccanti e si staccano facilmente. Spegnete il forno e fate raffreddare per 40 minuti con lo sportello socchiuso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Hull the strawberries. Crush a third with the remaining sugar to make a rough sauce and slice the rest. Whip the cream just to soft peaks.",
+    "fil": "Alisin ang dahon ng strawberries. Durugin ang one-third kasama ng natirang asukal para maging magaspang na sauce at hiwain ang iba. I-whip ang cream hanggang soft peaks lang.",
+    "it": "Togliete il picciolo alle fragole. Schiacciatene un terzo con lo zucchero rimasto per fare una salsa rustica e affettate le altre. Montate la panna solo fino a picchi morbidi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Break the cold meringues into chunky pieces. Fold most into the cream with the sliced fruit. Swirl in the sauce with two broad strokes. Spoon into glasses and finish with the reserved shards.",
+    "fil": "Pira-pirasuhin ang malamig na meringue sa malalaking tipak. Itiklop ang karamihan sa cream kasama ng hiniwang prutas. Ihalo ang sauce nang dalawang malapad na hagod. Ilagay sa mga baso at lagyan sa ibabaw ng itinabing piraso.",
+    "it": "Spezzate le meringhe fredde in pezzi grossi. Incorporatene la maggior parte nella panna con la frutta affettata. Variegate con la salsa con due ampi movimenti. Versate nei bicchieri e completate con le schegge tenute da parte."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 75
+ },
+ "checked": [],
+ "unsure": "Meringue is baked at 110°C; it is dry but use pasteurised whites for anyone at risk."
+}

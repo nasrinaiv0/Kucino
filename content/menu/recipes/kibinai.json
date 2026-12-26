@@ -1,0 +1,220 @@
+{
+ "id": "kibinai",
+ "place": {
+  "en": "Karaim baking in Trakai",
+  "fil": "Pagbe-bake ng mga Karaim sa Trakai",
+  "it": "Forno caraimo a Trakai"
+ },
+ "about": {
+  "en": "In Trakai, kibinai are closely tied to Lithuania’s Karaim community. Hand-diced lamb and a little stock make a juicy filling under the raised, rope-like seam.",
+  "fil": "Sa Trakai, malapit na kaugnay ng komunidad na Karaim ng Lithuania ang kibinai. Ang tupang hiniwa ng kamay at kaunting sabaw ay gumagawa ng makatas na palaman sa ilalim ng nakaumbok na tahing parang lubid.",
+  "it": "A Trakai i kibinai sono strettamente legati alla comunità caraima della Lituania. L’agnello tagliato a mano e un po’ di brodo danno un ripieno succoso sotto il cordone in rilievo."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 lamb pastry",
+  "fil": "1 pastry na may tupa",
+  "it": "1 fagottino di agnello"
+ },
+ "minutes": {
+  "total": 95,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 552,
+  "protein": 18,
+  "carbs": 42,
+  "fat": 35,
+  "saturated": 19,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold butter",
+      "fil": "Malamig na butter",
+      "it": "Burro freddo"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "naka-dice",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divise"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Boneless lamb shoulder",
+      "fil": "Walang butong balikat ng tupa",
+      "it": "Spalla di agnello disossata"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "220",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "pinong dice",
+      "it": "a dadini fini"
+     }
+    },
+    {
+     "food": {
+      "en": "Lamb stock",
+      "fil": "Sabaw ng tupa",
+      "it": "Brodo di agnello"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "freddo"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rub butter into flour and half the salt until crumbly. Mix in sour cream and one egg. Knead briefly just until the dough holds together, then wrap and chill for 30 minutes.",
+    "fil": "Kuskusin ang butter sa harina at kalahati ng asin hanggang maging mumo-mumo. Ihalo ang sour cream at isang itlog. Masahin sandali hanggang magdikit lang ang masa, saka balutin at palamigin nang 30 minuto.",
+    "it": "Lavorate il burro con la farina e metà del sale fino a ottenere delle briciole. Unite la panna acida e un uovo. Impastate brevemente, quanto basta perché l’impasto stia insieme, poi avvolgetelo e fatelo raffreddare per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut lamb into 5 mm cubes. Mix with onion, cold stock, remaining salt and pepper. Keep chilled. Heat oven to 190°C and line a baking tray.",
+    "fil": "Hiwain ang tupa sa 5 mm na cube. Haluin sa sibuyas, malamig na sabaw, natirang asin at paminta. Panatilihing malamig. Painitin ang oven sa 190°C at sapinan ang baking tray.",
+    "it": "Tagliate l’agnello a cubetti di 5 mm. Mescolatelo con cipolla, brodo freddo, sale rimasto e pepe. Tenetelo in frigo. Scaldate il forno a 190°C e rivestite una teglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide dough into 8 pieces. Roll each into a 16 cm circle. Place an eighth of the filling down each center, leaving the edges clean.",
+    "fil": "Hatiin ang masa sa 8 piraso. Irolyo ang bawat isa sa bilog na 16 cm. Ilagay ang ikawalong bahagi ng palaman sa gitna, at iwang malinis ang mga gilid.",
+    "it": "Dividete l’impasto in 8 pezzi. Stendete ciascuno in un disco di 16 cm. Mettete un ottavo del ripieno lungo il centro, lasciando puliti i bordi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring the long edges up over the meat. Pinch tightly, then fold successive little pleats along each top seam to form a raised braid. Leave a small steam vent.",
+    "fil": "Iakyat ang mahahabang gilid sa ibabaw ng karne. Pisiling mabuti, saka sunod-sunod na itupi nang maliliit ang tahi sa ibabaw para maging nakaangat na tirintas. Mag-iwan ng maliit na butas para sa singaw.",
+    "it": "Portate i lati lunghi sopra la carne. Pizzicate bene, poi ripiegate lungo la cucitura in alto tante piccole pieghe in successione, a formare una treccia in rilievo. Lasciate un piccolo sfiato per il vapore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush with the beaten second egg. Bake for 35-40 minutes until golden and the filling reaches 74°C. Rest for 5 minutes before serving.",
+    "fil": "Pahiran ng binating pangalawang itlog. I-bake nang 35-40 minuto hanggang golden at umabot sa 74°C ang palaman. Palipasin nang 5 minuto bago ihain.",
+    "it": "Spennellate con il secondo uovo sbattuto. Cuocete per 35-40 minuti, finché sono dorati e il ripieno raggiunge 74°C. Lasciate riposare 5 minuti prima di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 158
+ },
+ "checked": [],
+ "unsure": ""
+}

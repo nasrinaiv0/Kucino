@@ -1,0 +1,200 @@
+{
+ "id": "soupe_a_l_oignon_gratinee",
+ "place": {
+  "en": "Paris",
+  "fil": "Paris",
+  "it": "Parigi"
+ },
+ "about": {
+  "en": "A bubbling lid of bread and cheese is the hallmark of this Parisian brasserie soup. Browning onions slowly gives the broth sweetness and a deep amber color.",
+  "fil": "Ang kumukulong takip ng tinapay at keso ang tatak ng sopas na ito ng mga brasserie sa Paris. Ang dahan-dahang pag-brown ng sibuyas ang nagbibigay ng tamis at malalim na kulay amber sa sabaw.",
+  "it": "Un coperchio di pane e formaggio che sobbolle è il segno di questa zuppa delle brasserie di Parigi. Rosolando piano le cipolle, il brodo diventa dolce e di un ambrato intenso."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 crock with 2 cheese toasts",
+  "fil": "1 mangkok na may 2 toast na may keso",
+  "it": "1 cocotte con 2 crostini al formaggio"
+ },
+ "minutes": {
+  "total": 95,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 456,
+  "protein": 19,
+  "carbs": 40,
+  "fat": 24,
+  "saturated": 14,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Yellow onions",
+      "fil": "Dilaw na sibuyas",
+      "it": "Cipolle dorate"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "55",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef broth",
+      "fil": "Beef broth",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Baguette slices",
+      "fil": "Hiwa ng baguette",
+      "it": "Fette di baguette"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Comté cheese",
+      "fil": "Ginadgad na Comté cheese",
+      "it": "Comté grattugiato"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Slice the onions 3 mm thick from root to tip. Melt butter in a wide heavy pot. Add onions and salt, cover and soften over medium-low heat for 12 minutes.",
+    "fil": "Hiwain ang sibuyas na 3 mm ang kapal mula ugat hanggang dulo. Tunawin ang butter sa malapad at mabigat na kaldero. Idagdag ang sibuyas at asin, takpan at palambutin sa medium-low na apoy nang 12 minuto.",
+    "it": "Affettate le cipolle a 3 mm, dalla radice alla punta. Sciogliete il burro in una pentola larga e pesante. Unite cipolle e sale, coprite e fate appassire a fuoco medio-basso per 12 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Uncover and cook for 40-50 minutes until deep amber, stirring more often as they darken. Use a splash of water to loosen any patches that stick.",
+    "fil": "Buksan at lutuin nang 40-50 minuto hanggang malalim na amber, mas madalas haluin habang umiitim. Lagyan ng kaunting tubig para matanggal ang mga dumidikit.",
+    "it": "Scoperchiate e cuocete per 40-50 minuti fino a un ambrato intenso, mescolando più spesso man mano che scuriscono. Usate un goccio d’acqua per staccare le parti attaccate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add wine and scrape the bottom. Boil for 3 minutes. Stir in broth, thyme and pepper and simmer for 20 minutes. Remove thyme.",
+    "fil": "Idagdag ang wine at kayurin ang ilalim. Pakuluan nang 3 minuto. Ihalo ang broth, thyme at paminta at pakuluin nang marahan nang 20 minuto. Alisin ang thyme.",
+    "it": "Aggiungete il vino e raschiate il fondo. Fate bollire 3 minuti. Unite brodo, timo e pepe e fate sobbollire 20 minuti. Togliete il timo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven grill. Toast baguette on both sides. Set four grill-safe 500 ml crocks on a heavy tray and ladle in the hot soup.",
+    "fil": "Painitin ang grill ng oven. I-toast ang magkabilang side ng baguette. Ipatong ang apat na 500 ml na mangkok na pang-grill sa mabigat na tray at sandukan ng mainit na sopas.",
+    "it": "Accendete il grill del forno. Tostate la baguette su entrambi i lati. Mettete quattro cocotte da 500 ml adatte al grill su una teglia pesante e versatevi la zuppa calda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Float two toasts on each crock, cover with cheese and grill 2-4 minutes until bubbling and browned. Handle the crocks with oven gloves.",
+    "fil": "Palutangin ang dalawang toast sa bawat mangkok, takpan ng keso at i-grill nang 2-4 minuto hanggang kumukulo at brown. Hawakan ang mga mangkok gamit ang oven gloves.",
+    "it": "Adagiate due crostini in ogni cocotte, coprite di formaggio e passate sotto il grill 2-4 minuti, finché bolle ed è dorato. Maneggiate le cocotte con i guanti da forno."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 28
+ },
+ "checked": [],
+ "unsure": "Comté is made with rennet. No meat cut is cooked, only broth, so 'whole' was removed from safe. Also holds: sulphites."
+}

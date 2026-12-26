@@ -1,0 +1,201 @@
+{
+ "id": "bosanski_burek",
+ "place": {
+  "en": "Bosnian pie bakeries",
+  "fil": "Mga panaderya ng pie sa Bosnia",
+  "it": "Forni bosniaci di torte salate"
+ },
+ "about": {
+  "en": "In Bosnian pie bakeries the name burek denotes a meat filling. The thin, hand-stretched dough called jufka winds into a continuous spiral in a round pan.",
+  "fil": "Sa mga panaderya ng pie sa Bosnia, karne ang palaman kapag sinabing burek. Ang manipis at binanat-kamay na masang tinatawag na jufka ay iniikot na tuloy-tuloy na espiral sa bilog na pan.",
+  "it": "Nei forni bosniaci il nome burek indica il ripieno di carne. La pasta sottile tirata a mano, detta jufka, si avvolge in una spirale continua in una teglia rotonda."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 wedge of coiled meat pie",
+  "fil": "1 hiwa ng nakarolyong meat pie",
+  "it": "1 spicchio di torta di carne a spirale"
+ },
+ "minutes": {
+  "total": 140,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 614,
+  "protein": 27,
+  "carbs": 62,
+  "fat": 28,
+  "saturated": 7,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Mainit-init na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "270",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne macinata di manzo"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% na taba",
+      "it": "15% di grasso"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "280",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "pinong tinadtad",
+      "it": "tritate finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Knead flour, warm water, 1 tsp salt and 15 ml oil for 10 minutes until elastic. Divide into three balls. Coat lightly with oil, cover and rest 40 minutes.",
+    "fil": "Masahin ang harina, mainit-init na tubig, 1 kutsaritang asin at 15 ml na mantika nang 10 minuto hanggang nababanat. Hatiin sa tatlong bola. Pahiran ng kaunting mantika, takpan at ipahinga nang 40 minuto.",
+    "it": "Impastate farina, acqua tiepida, 1 cucchiaino di sale e 15 ml d’olio per 10 minuti finché l’impasto è elastico. Dividete in tre palline. Ungetele leggermente, coprite e lasciate riposare 40 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 210°C. Oil a 34 cm round pan. Mix beef with onions, pepper and remaining salt. Keep chilled until needed.",
+    "fil": "Painitin ang oven sa 210°C. Pahiran ng mantika ang bilog na pan na 34 cm. Ihalo ang baka sa sibuyas, paminta at natitirang asin. Panatilihing malamig hanggang gamitin.",
+    "it": "Scaldate il forno a 210°C. Ungete una teglia rotonda di 34 cm. Mescolate il manzo con cipolle, pepe e il sale rimasto. Tenete in frigo fino al momento di usarlo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "On a lightly floured cloth, roll one dough ball flat. Stretch gently over your knuckles until almost transparent, about 60 × 80 cm. Trim thick edges and drizzle with oil.",
+    "fil": "Sa telang may kaunting harina, palaparin ang isang bola ng masa. Banatin nang marahan sa ibabaw ng kamao hanggang halos aninag, mga 60 × 80 cm. Tabasin ang makakapal na gilid at patakan ng mantika.",
+    "it": "Su un telo leggermente infarinato appiattite una pallina. Tiratela delicatamente sulle nocche fino a renderla quasi trasparente, circa 60 × 80 cm. Rifilate i bordi spessi e irrorate d’olio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Arrange one third of the meat along a long edge. Lift the cloth to roll the dough into a thin tube. Coil from the center of the pan outward.",
+    "fil": "Iayos ang sangkatlo ng karne sa isang mahabang gilid. Iangat ang tela para irolyo ang masa na manipis na tubo. Iikot mula sa gitna ng pan palabas.",
+    "it": "Disponete un terzo della carne lungo un lato lungo. Sollevate il telo per arrotolare la pasta in un tubo sottile. Avvolgetelo nella teglia dal centro verso l’esterno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Repeat twice, continuing the spiral where the previous tube ends. Brush with remaining oil.",
+    "fil": "Ulitin nang dalawang beses, itinutuloy ang espiral kung saan natapos ang naunang tubo. Pahiran ng natitirang mantika.",
+    "it": "Ripetete due volte, continuando la spirale dove finisce il tubo precedente. Spennellate con l’olio rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 35-45 minutes until crisp and golden and the filling reaches at least 71°C. Rest for 10 minutes before slicing.",
+    "fil": "Ihurno nang 35-45 minuto hanggang malutong at golden at umabot sa hindi bababa sa 71°C ang palaman. Ipahinga nang 10 minuto bago hiwain.",
+    "it": "Cuocete per 35-45 minuti finché è croccante e dorato e il ripieno raggiunge almeno 71°C. Lasciate riposare per 10 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 192
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,243 @@
+{
+ "id": "torta_tal_lampuki",
+ "place": {
+  "en": "Maltese coast",
+  "fil": "Baybayin ng Malta",
+  "it": "Costa maltese"
+ },
+ "about": {
+  "en": "Lampuka is the Maltese name for mahi-mahi, a fish caught locally in late summer and autumn. In this double-crust pie, capers and olives season the filling.",
+  "fil": "Lampuka ang tawag ng mga Maltese sa mahi-mahi, isdang hinuhuli roon tuwing huling bahagi ng tag-init at taglagas. Sa pie na may balot sa ilalim at ibabaw, capers at olives ang nagpapalasa sa palaman.",
+  "it": "Lampuka è il nome maltese della lampuga, un pesce pescato in zona a fine estate e in autunno. In questa torta a doppia crosta, capperi e olive insaporiscono il ripieno."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 wedge, one sixth of the pie",
+  "fil": "1 tatsulok na hiwa, ikaanim ng pie",
+  "it": "1 spicchio, un sesto della torta"
+ },
+ "minutes": {
+  "total": 115,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 507,
+  "protein": 25,
+  "carbs": 47,
+  "fat": 25,
+  "saturated": 13,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain shortcrust pastry",
+      "fil": "Payak na shortcrust pastry",
+      "it": "Pasta brisée semplice"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Skinless mahi-mahi fillets",
+      "fil": "Filet ng mahi-mahi na walang balat",
+      "it": "Filetti di lampuga senza pelle"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     },
+     "how": {
+      "en": "boned",
+      "fil": "walang tinik",
+      "it": "senza spine"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomatoes",
+      "fil": "Kamatis",
+      "it": "Pomodori"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Small cauliflower florets",
+      "fil": "Maliliit na bulaklak ng cauliflower",
+      "it": "Cimette piccole di cavolfiore"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Spinach",
+      "fil": "Spinach",
+      "it": "Spinaci"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavati"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted olives",
+      "fil": "Olives na walang buto",
+      "it": "Olive denocciolate"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained capers",
+      "fil": "Sinalang capers",
+      "it": "Capperi sgocciolati"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soften onion in olive oil for 6 minutes. Add tomatoes and cook 10 minutes until thick. Stir in olives, capers and pepper.",
+    "fil": "Palambutin ang sibuyas sa olive oil nang 6 minuto. Idagdag ang kamatis at lutuin nang 10 minuto hanggang lumapot. Ihalo ang olives, capers at paminta.",
+    "it": "Fate appassire la cipolla nell’olio per 6 minuti. Aggiungete i pomodori e cuocete 10 minuti, finché si addensano. Unite olive, capperi e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil cauliflower for 4 minutes. Add spinach for the last 30 seconds. Drain, squeeze the spinach dry and chop. Mix vegetables with the tomato base.",
+    "fil": "Pakuluan ang cauliflower nang 4 minuto. Idagdag ang spinach sa huling 30 segundo. Salain, pigaing mabuti ang spinach at tadtarin. Ihalo ang mga gulay sa ginisang kamatis.",
+    "it": "Lessate il cavolfiore per 4 minuti. Aggiungete gli spinaci negli ultimi 30 secondi. Scolate, strizzate bene gli spinaci e tritateli. Mescolate le verdure con la base di pomodoro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Poach fish in barely simmering water for 6-10 minutes until it flakes and reaches 63°C. Drain and fold large flakes into the vegetables. Spread on a tray to cool quickly.",
+    "fil": "Ilaga ang isda sa tubig na bahagya lang kumukulo nang 6-10 minuto hanggang matuklap at umabot sa 63°C. Patuluin at isama sa gulay ang malalaking tuklap. Ilatag sa tray para mabilis lumamig.",
+    "it": "Cuocete il pesce in acqua appena fremente per 6-10 minuti, finché si sfalda e raggiunge 63°C. Scolatelo e incorporate delicatamente alle verdure le scaglie grandi. Stendete su un vassoio per raffreddare in fretta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 200°C with a baking sheet inside. Roll out two thirds of the pastry to line a 24 cm deep pie dish. Spoon in the cool filling.",
+    "fil": "Painitin ang oven sa 200°C kasama ang baking sheet sa loob. Padapain ang dalawang-katlo ng pastry at isapin sa 24 cm na malalim na pie dish. Isandok ang pinalamig na palaman.",
+    "it": "Scaldate il forno a 200°C con una teglia all’interno. Stendete due terzi della pasta e foderate uno stampo da crostata fondo da 24 cm. Versatevi il ripieno freddo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll a lid from the remaining pastry. Brush rim with egg, seal and crimp. Cut two vents and brush with egg. Bake on the hot sheet for 35-45 minutes until golden and 74°C in the center. Rest 10 minutes.",
+    "fil": "Gumawa ng takip mula sa natirang pastry. Pahiran ng itlog ang gilid, idikit at i-crimp. Gumawa ng dalawang hiwa at pahiran ng itlog. I-bake sa mainit na sheet nang 35-45 minuto hanggang ginintuan at 74°C sa gitna. Ipahinga nang 10 minuto.",
+    "it": "Con la pasta rimasta stendete il coperchio. Spennellate il bordo con l’uovo, sigillate e pizzicate. Praticate due tagli e spennellate con l’uovo. Cuocete sulla teglia calda per 35-45 minuti, finché è dorata e segna 74°C al centro. Fate riposare 10 minuti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 24
+ },
+ "checked": [],
+ "unsure": "No salt is listed. Bought shortcrust may contain lard; check for vegetarians."
+}

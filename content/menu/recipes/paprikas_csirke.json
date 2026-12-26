@@ -1,0 +1,265 @@
+{
+ "id": "paprikas_csirke",
+ "place": {
+  "en": "Hungarian home cooking",
+  "fil": "Lutong-bahay ng Hungary",
+  "it": "Cucina casalinga ungherese"
+ },
+ "about": {
+  "en": "Sweet Hungarian paprika gives paprikás csirke its brick-red base. Tempering the sour cream keeps the sauce smooth so it coats every little nokedli dumpling.",
+  "fil": "Ang matamis na Hungarian paprika ang nagbibigay sa paprikás csirke ng mamula-mulang brick na kulay. Sa pag-temper ng sour cream, nananatiling makinis ang sarsa kaya bumabalot ito sa bawat maliit na nokedli dumpling.",
+  "it": "La paprika dolce ungherese dà al paprikás csirke la sua base rosso mattone. Stemperando la panna acida la salsa resta liscia e avvolge ogni piccolo gnocchetto nokedli."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 leg quarter with dumplings and sauce",
+  "fil": "1 hita ng manok na may dumpling at sarsa",
+  "it": "1 coscia intera con gnocchetti e salsa"
+ },
+ "minutes": {
+  "total": 80,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 877,
+  "protein": 46,
+  "carbs": 61,
+  "fat": 49,
+  "saturated": 16,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Chicken leg quarters",
+      "fil": "Chicken leg quarter",
+      "it": "Cosce di pollo intere"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Mantika ng baboy",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "pinong hiniwang pakubo",
+      "it": "a dadini piccoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet Hungarian paprika",
+      "fil": "Matamis na Hungarian paprika",
+      "it": "Paprika dolce ungherese"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato",
+      "fil": "Kamatis",
+      "it": "Pomodoro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "140",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Yellow wax pepper",
+      "fil": "Yellow wax pepper",
+      "it": "Peperone giallo ungherese"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "90",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Chicken stock",
+      "fil": "Sabaw ng manok",
+      "it": "Brodo di pollo"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divisa"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Full-fat sour cream",
+      "fil": "Full-fat na sour cream",
+      "it": "Panna acida intera"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Separate the thighs from the drumsticks. Brown chicken in lard in a wide casserole, about 8 minutes. Remove. Soften the onions in the fat for 8 minutes.",
+    "fil": "Paghiwalayin ang thigh at drumstick. Papulahin ang manok sa mantika ng baboy sa malapad na kaserola, mga 8 minuto. Hanguin. Palambutin ang sibuyas sa mantika nang 8 minuto.",
+    "it": "Separate le sovracosce dai fusi. Rosolate il pollo nello strutto in una casseruola larga, circa 8 minuti. Toglietelo. Fate appassire le cipolle nel grasso per 8 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Take the pan off the heat. Stir in paprika, then immediately add tomato, pepper and stock. Return chicken with half the salt. Cover and simmer for 35-45 minutes until the meat reaches 74°C away from the bone.",
+    "fil": "Alisin ang kawali sa apoy. Ihalo ang paprika, saka agad idagdag ang kamatis, pepper at sabaw. Ibalik ang manok kasama ang kalahati ng asin. Takpan at pakuluin nang marahan nang 35-45 minuto hanggang umabot sa 74°C ang laman na malayo sa buto.",
+    "it": "Togliete la casseruola dal fuoco. Unite la paprika, poi subito pomodoro, peperone e brodo. Rimettete il pollo con metà del sale. Coprite e fate sobbollire per 35-45 minuti finché la carne raggiunge 74°C lontano dall’osso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, mix 235 g flour with eggs, water and remaining salt into a sticky batter. Press through a dumpling grater into gently boiling water in batches. Cook for 2 minutes after they float, then drain.",
+    "fil": "Habang naghihintay, haluin ang 235 g na harina sa itlog, tubig at natitirang asin hanggang maging malagkit na batter. Idaan sa pang-kayod ng dumpling papunta sa marahang kumukulong tubig, pa-batch. Lutuin nang 2 minuto pagkalutang, saka salain.",
+    "it": "Nel frattempo mescolate 235 g di farina con uova, acqua e il sale rimasto fino a ottenere una pastella appiccicosa. Passatela, poca alla volta, attraverso la grattugia per gnocchetti in acqua che bolle piano. Cuocete per 2 minuti da quando vengono a galla, poi scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Move chicken to a warm plate. Whisk remaining flour into sour cream and slowly stir in a ladle of hot broth.",
+    "fil": "Ilipat ang manok sa mainit na plato. I-whisk ang natitirang harina sa sour cream at dahan-dahang ihalo ang isang sandok ng mainit na sabaw.",
+    "it": "Trasferite il pollo su un piatto caldo. Amalgamate con la frusta la farina rimasta alla panna acida e incorporate piano un mestolo di brodo caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour back into the casserole and stir gently at a low simmer for 4 minutes. Coat the chicken in sauce and serve with dumplings.",
+    "fil": "Ibuhos pabalik sa kaserola at haluin nang marahan sa mahinang kulo nang 4 minuto. Balutin ng sarsa ang manok at ihain kasama ang dumpling.",
+    "it": "Versate di nuovo nella casseruola e mescolate delicatamente a leggero bollore per 4 minuti. Coprite il pollo di salsa e servite con gli gnocchetti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 174
+ },
+ "checked": [],
+ "unsure": "Bought chicken stock often contains celery; check the label."
+}

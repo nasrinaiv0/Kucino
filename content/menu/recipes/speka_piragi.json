@@ -1,0 +1,231 @@
+{
+ "id": "speka_piragi",
+ "place": {
+  "en": "Latvian holiday baking",
+  "fil": "Panaderya tuwing pista sa Latvia",
+  "it": "Forno delle feste in Lettonia"
+ },
+ "about": {
+  "en": "These Latvian crescent buns often share the table at Jāņi, the midsummer celebration. Finely dicing the smoked pork helps each little roll close neatly around its filling.",
+  "fil": "Madalas na nasa mesa ang mga Latvian crescent bun na ito tuwing Jāņi, ang pagdiriwang ng kalagitnaan ng tag-init. Kapag pino ang dice ng smoked na baboy, mas madaling maisara nang maayos ang bawat tinapay sa palaman.",
+  "it": "Questi panini lettoni a mezzaluna compaiono spesso in tavola a Jāņi, la festa di mezza estate. Tagliare a dadini fini il maiale affumicato aiuta ogni panino a chiudersi bene intorno al ripieno."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "2 crescent buns",
+  "fil": "2 crescent bun",
+  "it": "2 panini a mezzaluna"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 248,
+  "protein": 8,
+  "carbs": 29,
+  "fat": 11,
+  "saturated": 5,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "lukewarm",
+      "fil": "maligamgam",
+      "it": "tiepido"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "18",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted and cooled",
+      "fil": "tinunaw at pinalamig",
+      "it": "fuso e raffreddato"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon",
+      "fil": "Smoked na bacon",
+      "it": "Pancetta affumicata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "pinong dice",
+      "it": "a dadini fini"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve yeast and sugar in milk. Stir in flour, butter, half the beaten egg and salt. Knead for 8 minutes until smooth. Cover and leave to double, about 1 hour. Refrigerate the remaining egg.",
+    "fil": "Tunawin ang yeast at asukal sa gatas. Ihalo ang harina, butter, kalahati ng binating itlog at asin. Masahin nang 8 minuto hanggang makinis. Takpan at paalsahin hanggang dumoble, mga 1 oras. Ilagay sa ref ang natirang itlog.",
+    "it": "Sciogliete il lievito e lo zucchero nel latte. Unite la farina, il burro, metà dell’uovo sbattuto e il sale. Impastate per 8 minuti finché l’impasto è liscio. Coprite e lasciate raddoppiare, circa 1 ora. Mettete in frigorifero l’uovo rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, cook the bacon in a skillet for 5 minutes. Add onion and pepper. Cook until the onion softens and pork is cooked through. Drain off excess fat and cool.",
+    "fil": "Samantala, lutuin ang bacon sa kawali nang 5 minuto. Ilagay ang sibuyas at paminta. Lutuin hanggang lumambot ang sibuyas at luto na ang baboy. Alisin ang sobrang mantika at palamigin.",
+    "it": "Nel frattempo, cuocete la pancetta in padella per 5 minuti. Aggiungete cipolla e pepe. Cuocete finché la cipolla è morbida e il maiale è ben cotto. Scolate il grasso in eccesso e lasciate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide dough into 24 pieces. Flatten each into an 8 cm circle. Put 2 tsp filling just below the center.",
+    "fil": "Hatiin ang masa sa 24 na piraso. Pitpitin ang bawat isa sa bilog na 8 cm. Maglagay ng 2 kutsaritang palaman sa bandang ibaba ng gitna.",
+    "it": "Dividete l’impasto in 24 pezzi. Appiattite ciascuno in un disco di 8 cm. Mettete 2 cucchiaini di ripieno appena sotto il centro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold the dough over, pinch seams tightly and bend into crescents. Place seam down on lined trays. Cover and let puff for 25 minutes.",
+    "fil": "Itupi ang masa sa ibabaw, pisiling mabuti ang gilid at ibaluktot na parang crescent. Ilagay sa tray na may sapin nang nasa ilalim ang dugtungan. Takpan at paumbukin nang 25 minuto.",
+    "it": "Ripiegate l’impasto, sigillate bene i bordi e curvate a mezzaluna. Disponete con la chiusura in basso su teglie rivestite. Coprite e lasciate gonfiare per 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 200°C. Brush with reserved egg. Bake one tray at a time for 12-15 minutes until glossy and golden. Cool slightly before eating.",
+    "fil": "Painitin ang oven sa 200°C. Pahiran ng itinabing itlog. I-bake nang isang tray bawat salang nang 12-15 minuto hanggang makintab at golden. Palamigin nang kaunti bago kainin.",
+    "it": "Scaldate il forno a 200°C. Spennellate con l’uovo tenuto da parte. Cuocete una teglia alla volta per 12-15 minuti, finché i panini sono lucidi e dorati. Lasciate intiepidire prima di mangiarli."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 155
+ },
+ "checked": [],
+ "unsure": ""
+}

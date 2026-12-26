@@ -1,0 +1,195 @@
+{
+ "id": "tartiflette",
+ "place": {
+  "en": "Haute-Savoie",
+  "fil": "Haute-Savoie",
+  "it": "Alta Savoia"
+ },
+ "about": {
+  "en": "Tartiflette puts Reblochon from Haute-Savoie at the center of a potato bake. Laying the cut faces on the potatoes lets the cheese melt down while the rind browns.",
+  "fil": "Sa tartiflette, ang Reblochon ng Haute-Savoie ang bida sa baked na patatas. Kapag nakataob sa patatas ang hiniwang bahagi, natutunaw pababa ang keso habang nagba-brown ang balat nito.",
+  "it": "Nella tartiflette il Reblochon dell’Alta Savoia è il cuore del tortino di patate. Appoggiando il lato tagliato sulle patate, il formaggio cola verso il basso mentre la crosta si dora."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "One sixth of the potato bake",
+  "fil": "Sangkanim ng baked na patatas",
+  "it": "Un sesto del tortino di patate"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 583,
+  "protein": 25,
+  "carbs": 40,
+  "fat": 37,
+  "saturated": 20,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy na patatas",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon lardons",
+      "fil": "Smoked bacon lardons",
+      "it": "Lardons di pancetta affumicata"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "manipis ang hiwa",
+      "it": "affettate sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca da montare"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Reblochon wheel",
+      "fil": "Buong Reblochon",
+      "it": "Forma di Reblochon"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "about 450 g each",
+      "fil": "mga 450 g bawat isa",
+      "it": "circa 450 g ciascuna"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for the water",
+      "fil": "para sa tubig",
+      "it": "per l’acqua"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 200°C. Peel potatoes and cut into 7 mm slices. Cover with cold water, add salt and bring to a simmer. Cook 8-10 minutes, until just tender. Drain carefully.",
+    "fil": "Painitin ang oven sa 200°C. Balatan ang patatas at hiwain nang 7 mm. Takpan ng malamig na tubig, lagyan ng asin at painitin hanggang marahang kumulo. Lutuin nang 8-10 minuto, hanggang bahagyang lumambot. Patuluin nang maingat.",
+    "it": "Scaldate il forno a 200°C. Pelate le patate e tagliatele a fette di 7 mm. Copritele con acqua fredda, salate e portate a leggero bollore. Cuocete 8-10 minuti, finché sono appena tenere. Scolate con delicatezza."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry lardons over medium heat for about 5 minutes. Add onions and cook slowly in the rendered fat for 10 minutes until soft and golden.",
+    "fil": "Iprito ang lardons sa medium na apoy nang mga 5 minuto. Idagdag ang sibuyas at lutuin nang dahan-dahan sa lumabas na mantika nang 10 minuto hanggang malambot at golden.",
+    "it": "Rosolate i lardons a fuoco medio per circa 5 minuti. Unite le cipolle e cuocetele piano nel grasso rilasciato per 10 minuti, finché sono morbide e dorate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add wine and scrape the pan. Boil until reduced to a few spoonfuls. Fold in potatoes, cream and pepper.",
+    "fil": "Idagdag ang wine at kayurin ang kawali. Pakuluan hanggang ilang kutsara na lang. Ihalo nang marahan ang patatas, cream at paminta.",
+    "it": "Aggiungete il vino e raschiate la padella. Fate ridurre a pochi cucchiai. Incorporate patate, panna e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spoon into a 23 × 30 cm baking dish. Split the cheese horizontally to make two thin rounds. Halve each round to fit, then arrange rind side up over the potatoes.",
+    "fil": "Isandok sa 23 × 30 cm na baking dish. Hatiin ang keso nang pahiga para maging dalawang manipis na bilog. Hatiin ang bawat bilog para magkasya, saka ilatag sa patatas na balat sa ibabaw.",
+    "it": "Versate in una pirofila di 23 × 30 cm. Tagliate il formaggio in orizzontale in due dischi sottili. Dimezzate ogni disco per farlo stare, poi disponetelo sulle patate con la crosta in su."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 25-30 minutes until bubbling and well browned. Stand for 5 minutes so the melted cheese settles between the slices.",
+    "fil": "I-bake nang 25-30 minuto hanggang kumukulo at brown na brown. Pagpahingahin nang 5 minuto para tumining ang tunaw na keso sa pagitan ng mga hiwa.",
+    "it": "Cuocete 25-30 minuti, finché sobbolle ed è ben dorato. Lasciate riposare 5 minuti perché il formaggio fuso si assesti tra le fette."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 36
+ },
+ "checked": [],
+ "unsure": "Reblochon is usually raw-milk cheese made with rennet; worth a warning for pregnant people. Also holds: sulphites."
+}

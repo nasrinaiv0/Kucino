@@ -1,0 +1,190 @@
+{
+ "id": "varenyky_z_vyshniamy",
+ "place": {
+  "en": "Ukrainian summer cooking",
+  "fil": "Lutong tag-init sa Ukraine",
+  "it": "Cucina estiva ucraina"
+ },
+ "about": {
+  "en": "When sour cherries ripen in Ukraine, cooks tuck the fruit into varenyky. A pinch of sugar goes straight onto each portion of fruit so the juice stays inside the dumpling.",
+  "fil": "Kapag hinog na ang maasim na cherry sa Ukraine, isinisiksik ang prutas sa varenyky. Diretso sa bawat takal ng prutas ang kurot ng asukal para manatili ang katas sa loob ng dumpling.",
+  "it": "Quando in Ucraina maturano le amarene, si racchiude il frutto nei varenyky. Un pizzico di zucchero va direttamente su ogni porzione di frutta, così il succo resta dentro il raviolo."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "6 cherry dumplings with sour cream",
+  "fil": "6 cherry dumpling na may sour cream",
+  "it": "6 ravioli alle amarene con panna acida"
+ },
+ "minutes": {
+  "total": 75,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 398,
+  "protein": 9,
+  "carbs": 66,
+  "fat": 11,
+  "saturated": 6,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus some for rolling",
+      "fil": "dagdagan pa para sa pagrolyo",
+      "it": "più altra per stendere"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Mainit-init na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "155",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted sour cherries",
+      "fil": "Sour cherries na walang buto",
+      "it": "Amarene snocciolate"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted",
+      "fil": "tinunaw",
+      "it": "fuso"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Combine flour and salt in a bowl. Beat the egg with warm water and gradually mix into the flour. Knead for 7-8 minutes until supple. Cover and rest for 25 minutes.",
+    "fil": "Pagsamahin ang harina at asin sa mangkok. Batihin ang itlog sa maligamgam na tubig at unti-unting ihalo sa harina. Masahin nang 7-8 minuto hanggang malambot at nababanat. Takpan at pahingahin nang 25 minuto.",
+    "it": "Mescolate farina e sale in una ciotola. Sbattete l’uovo con l’acqua tiepida e incorporatelo poco alla volta alla farina. Impastate per 7-8 minuti finché l’impasto è elastico. Coprite e lasciate riposare 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain the cherries well and pat them dry. Divide dough in half, keeping one piece covered. Roll the other piece 2 mm thick on a lightly floured board.",
+    "fil": "Patuluing mabuti ang cherry at tapikin hanggang matuyo. Hatiin sa dalawa ang masa at panatilihing may takip ang isa. Irolyo ang isa sa kapal na 2 mm sa sangkalang bahagyang may harina.",
+    "it": "Scolate bene le amarene e asciugatele tamponandole. Dividete l’impasto a metà, tenendone un pezzo coperto. Stendete l’altro a 2 mm di spessore su una spianatoia leggermente infarinata."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut out 9 cm circles. Repeat with remaining dough and scraps for 36 pieces. Place two or three cherries on each, sprinkle with a scant ½ tsp sugar and fold in half.",
+    "fil": "Gumupit ng mga bilog na 9 cm. Ulitin sa natirang masa at mga retaso hanggang 36 na piraso. Maglagay ng dalawa o tatlong cherry sa bawat isa, budburan ng kulang na ½ kutsaritang asukal at itupi sa gitna.",
+    "it": "Ritagliate dischi di 9 cm. Ripetete con il resto dell’impasto e i ritagli fino ad avere 36 pezzi. Mettete due o tre amarene su ciascuno, cospargete con ½ cucchiaino scarso di zucchero e piegate a metà."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pinch the edges firmly, keeping juice away from the seam. Twist little pleats along the rim if you like.",
+    "fil": "Pisiling mabuti ang gilid, at huwag paabutin ang katas sa dugtungan. Kung gusto, pilipitin ng maliliit na tupi ang gilid.",
+    "it": "Sigillate bene i bordi, tenendo il succo lontano dalla chiusura. Se volete, fate delle piccole pieghe lungo l’orlo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower into gently boiling water in batches. Stir once and cook 2-3 minutes after they float, until tender. Lift out, drizzle with melted butter and serve with sour cream.",
+    "fil": "Ilubog nang paunti-unti sa marahang kumukulong tubig. Haluin nang isang beses at lutuin nang 2-3 minuto pagkalutang, hanggang lumambot. Hanguin, buhusan ng tinunaw na butter at ihain na may sour cream.",
+    "it": "Calateli pochi alla volta in acqua che bolle dolcemente. Mescolate una volta e cuocete 2-3 minuti da quando salgono a galla, finché sono teneri. Scolateli, irrorate con il burro fuso e servite con panna acida."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 160
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,235 @@
+{
+ "id": "frikadeller",
+ "place": {
+  "en": "Danish family cooking",
+  "fil": "Lutong pampamilya sa Denmark",
+  "it": "Cucina di famiglia danese"
+ },
+ "about": {
+  "en": "Danish frikadeller take their characteristic oval shape from a spoon and a cupped hand. Stirring salt into the mince first helps the mixture bind.",
+  "fil": "Nakukuha ng Danish frikadeller ang hugis oval nila mula sa kutsara at nakakubong palad. Kapag hinalo muna ang asin sa giniling, mas kumakapit ang mixture.",
+  "it": "I frikadeller danesi devono la loro tipica forma ovale a un cucchiaio e al palmo della mano. Mescolare prima il sale nella carne aiuta l’impasto a legare."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 patties, potatoes, cabbage and gravy",
+  "fil": "3 patty, patatas, repolyo at gravy",
+  "it": "3 polpette, patate, cavolo e salsa"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 575,
+  "protein": 32,
+  "carbs": 49,
+  "fat": 28,
+  "saturated": 12,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne di maiale macinata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground veal",
+      "fil": "Giniling na veal",
+      "it": "Carne di vitello macinata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiata"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na black pepper",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small potatoes",
+      "fil": "Maliliit na patatas",
+      "it": "Patate piccole"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "scrubbed",
+      "fil": "kinuskos at hinugasan",
+      "it": "ben spazzolate"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Pickled red cabbage",
+      "fil": "Atsarang red cabbage",
+      "it": "Cavolo rosso sottaceto"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "drained",
+      "fil": "pinatulo",
+      "it": "scolato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Stir both meats with ¾ tsp salt until sticky. Beat in the onion, egg, 30 g flour and pepper. Work in the milk a little at a time until the mixture holds a soft mound. Chill for 20 minutes.",
+    "fil": "Haluin ang dalawang karne na may ¾ tsp asin hanggang dumikit-dikit. Ihalo nang mabuti ang sibuyas, itlog, 30 g harina at paminta. Unti-unting ihalo ang gatas hanggang makabuo ang mixture ng malambot na umbok. Palamigin sa ref nang 20 minuto.",
+    "it": "Lavorate le due carni con ¾ di cucchiaino di sale finché diventano appiccicose. Incorporate la cipolla, l’uovo, 30 g di farina e il pepe. Unite il latte poco a poco, finché l’impasto forma un mucchietto morbido. Fate riposare in frigo 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the potatoes in water with the remaining salt for 15-20 minutes, until tender. Drain and keep warm.",
+    "fil": "Pakuluan ang patatas sa tubig na may natitirang asin nang 15-20 minuto, hanggang lumambot. Patuluin at panatilihing mainit.",
+    "it": "Lessate le patate in acqua con il sale rimasto per 15-20 minuti, finché sono tenere. Scolatele e tenetele in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Use a damp tablespoon and your palm to form 12 slightly flattened ovals. Melt 20 g butter in a large skillet. Fry the patties over medium heat for 5-6 minutes per side until brown and 71°C inside. Work in batches if needed. Transfer to a warm plate.",
+    "fil": "Gamit ang basang kutsara at palad, humubog ng 12 oval na bahagyang pipi. Tunawin ang 20 g butter sa malaking kawali. Prituhin ang mga patty sa katamtamang apoy nang 5-6 minuto bawat side hanggang brown at 71°C ang loob. Gawin nang batch kung kailangan. Ilipat sa mainit na plato.",
+    "it": "Con un cucchiaio inumidito e il palmo formate 12 ovali leggermente schiacciati. Fate sciogliere 20 g di burro in una padella grande. Cuocete le polpette a fuoco medio per 5-6 minuti per lato, finché sono dorate e a 71°C all’interno. Se serve, procedete in più riprese. Trasferite su un piatto caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the remaining butter and flour to the skillet. Stir until nutty and brown. Gradually whisk in the stock, scraping the pan. Simmer for 4 minutes. Serve the patties with potatoes, gravy and red cabbage.",
+    "fil": "Idagdag ang natitirang butter at harina sa kawali. Haluin hanggang amoy-mani at brown. Dahan-dahang i-whisk ang stock, kinakayod ang ilalim ng kawali. Pakuluan nang mahina nang 4 minuto. Ihain ang mga patty kasama ang patatas, gravy at red cabbage.",
+    "it": "Aggiungete nella padella il burro e la farina rimasti. Mescolate finché diventano bruni e profumano di nocciola. Versate il brodo poco a poco con la frusta, raschiando il fondo. Fate sobbollire 4 minuti. Servite le polpette con le patate, la salsa e il cavolo rosso."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 91
+ },
+ "checked": [],
+ "unsure": "Bought beef stock may hold celery and soy; bought pickled cabbage may hold sulphites."
+}

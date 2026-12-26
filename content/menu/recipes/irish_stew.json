@@ -1,0 +1,211 @@
+{
+ "id": "irish_stew",
+ "place": {
+  "en": "Irish farmhouse tradition",
+  "fil": "Tradisyon ng mga farmhouse sa Ireland",
+  "it": "La tradizione delle fattorie irlandesi"
+ },
+ "about": {
+  "en": "A light broth distinguishes this Irish lamb stew. Thin slices of the first potatoes melt into the stock while the larger pieces added later hold their shape.",
+  "fil": "Ang malinaw na sabaw ang tatak ng Irish lamb stew na ito. Ang manipis na hiwa ng unang patatas ay natutunaw sa stock, habang ang malalaking pirasong idinagdag sa huli ay nananatiling buo.",
+  "it": "Un brodo leggero contraddistingue questo stufato d’agnello irlandese. Le fette sottili delle prime patate si sciolgono nel brodo, mentre i pezzi grossi aggiunti dopo restano interi."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl, one-sixth of the stew",
+  "fil": "1 mangkok, ikaanim na bahagi ng stew",
+  "it": "1 ciotola, un sesto dello stufato"
+ },
+ "minutes": {
+  "total": 160,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 455,
+  "protein": 32,
+  "carbs": 45,
+  "fat": 16,
+  "saturated": 7,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bone-in lamb neck chops",
+      "fil": "Lamb neck chops na may buto",
+      "it": "Costolette di collo di agnello con osso"
+     },
+     "amount": {
+      "min": "1.3",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettate"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrots",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in thick rounds",
+      "fil": "hiniwang makapal na bilog",
+      "it": "a rondelle spesse"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Low-salt lamb stock",
+      "fil": "Lamb stock na kaunti ang asin",
+      "it": "Brodo di agnello a basso contenuto di sale"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Trim the outer fat from the chops. Slice 350 g of the potatoes thinly. Lay them in the bottom of a deep, heavy pot with half the onions.",
+    "fil": "Alisin ang taba sa labas ng chops. Hiwain nang manipis ang 350 g ng patatas. Ilatag sa ilalim ng malalim at mabigat na kaldero kasama ng kalahati ng sibuyas.",
+    "it": "Eliminate il grasso esterno dalle costolette. Affettate sottilmente 350 g di patate. Disponetele sul fondo di una pentola profonda e pesante con metà delle cipolle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Arrange the lamb over the slices and add the remaining onions, thyme, stock, salt and pepper. Bring slowly to a simmer. Skim any foam, cover and cook gently for 75 minutes.",
+    "fil": "Ayusin ang tupa sa ibabaw ng mga hiwa at idagdag ang natirang sibuyas, thyme, stock, asin at paminta. Dahan-dahang pakuluin. Alisin ang bula, takpan at lutuin sa mahinang apoy nang 75 minuto.",
+    "it": "Sistemate l’agnello sopra le fette e unite le cipolle rimaste, il timo, il brodo, il sale e il pepe. Portate lentamente a leggero bollore. Schiumate, coprite e cuocete dolcemente per 75 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the remaining potatoes into large chunks. Nestle them and the carrots among the chops. Add just enough hot water to keep the meat covered and simmer, covered, for another 45-60 minutes, until the lamb slips easily from the bones.",
+    "fil": "Hiwain ang natirang patatas sa malalaking tipak. Isiksik ang mga ito at ang carrots sa pagitan ng chops. Dagdagan ng sapat na mainit na tubig para manatiling lubog ang karne at pakuluan nang mahina, may takip, nang 45-60 minuto pa, hanggang madaling humiwalay ang tupa sa buto.",
+    "it": "Tagliate le patate rimaste a pezzi grossi. Sistematele con le carote tra le costolette. Aggiungete appena l’acqua calda che serve a tenere coperta la carne e fate sobbollire, coperto, per altri 45-60 minuti, finché l’agnello si stacca facilmente dall’osso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out the chops and thyme. Strip the meat from the bones, checking for small fragments. Skim the broth and return the meat to the pot. Stir gently to thicken the broth with the soft potato slices. Heat through and finish with parsley.",
+    "fil": "Hanguin ang chops at thyme. Himayin ang karne sa buto, tingnan kung may maliliit na piraso ng buto. Alisin ang taba sa sabaw at ibalik ang karne sa kaldero. Haluin nang dahan-dahan para lumapot ang sabaw sa malambot na hiwa ng patatas. Painitin at tapusin sa parsley.",
+    "it": "Togliete le costolette e il timo. Staccate la carne dalle ossa, controllando che non restino schegge. Sgrassate il brodo e rimettete la carne nella pentola. Mescolate delicatamente per addensare il brodo con le fette di patata ormai morbide. Scaldate e completate con il prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 82
+ },
+ "checked": [],
+ "unsure": "Hot water is added but not listed."
+}

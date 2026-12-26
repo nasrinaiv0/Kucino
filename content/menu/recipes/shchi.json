@@ -1,0 +1,249 @@
+{
+ "id": "shchi",
+ "place": {
+  "en": "European Russian country kitchens",
+  "fil": "Mga kusina sa probinsya ng European Russia",
+  "it": "Cucine di campagna della Russia europea"
+ },
+ "about": {
+  "en": "Fresh and fermented cabbage both have a place in Russian shchi. This fresh-cabbage version keeps a clear beef broth, with sour cream stirred in at the table.",
+  "fil": "May lugar sa Russian shchi ang sariwa at binurong repolyo. Malinaw na sabaw ng baka ang pinananatili ng bersyong ito na sariwang repolyo, at sa mesa na hinahalo ang sour cream.",
+  "it": "Nello shchi russo trovano posto sia il cavolo fresco sia quello fermentato. Questa versione al cavolo fresco mantiene un brodo di manzo limpido, con la panna acida da mescolare a tavola."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with beef and sour cream",
+  "fil": "1 mangkok na may baka at sour cream",
+  "it": "1 ciotola con manzo e panna acida"
+ },
+ "minutes": {
+  "total": 165,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 320,
+  "protein": 23,
+  "carbs": 24,
+  "fat": 16,
+  "saturated": 7,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bone-in beef shin",
+      "fil": "Baka, bone-in na shin",
+      "it": "Stinco di manzo con l’osso"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "2400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati sa dalawa",
+      "it": "tagliata a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Black peppercorns",
+      "fil": "Buong itim na paminta",
+      "it": "Grani di pepe nero"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "White cabbage",
+      "fil": "Puting repolyo",
+      "it": "Cavolo cappuccio bianco"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dill",
+      "fil": "Dill",
+      "it": "Aneto"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Put beef in a large pot with cold water. Bring slowly to a simmer and skim off the foam. Add onion, bay leaves and peppercorns.",
+    "fil": "Ilagay ang baka sa malaking kaldero na may malamig na tubig. Dahan-dahang dalhin sa marahang kulo at alisin ang bula. Idagdag ang sibuyas, dahon ng laurel at paminta.",
+    "it": "Mettete il manzo in una pentola grande con l’acqua fredda. Portate lentamente a sobbollire e schiumate. Aggiungete cipolla, alloro e pepe in grani."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer gently, partially covered, for 1½-2 hours, until the meat pulls away from the bone. Keep the surface barely moving for a clear broth.",
+    "fil": "Pakuluan nang marahan, bahagyang may takip, nang 1½-2 oras, hanggang humiwalay ang karne sa buto. Panatilihing halos hindi gumagalaw ang ibabaw para malinaw ang sabaw.",
+    "it": "Fate sobbollire dolcemente, con il coperchio semichiuso, per 1½-2 ore, finché la carne si stacca dall’osso. Per un brodo limpido la superficie deve muoversi appena."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out the beef. Strain the stock back into a clean pot. Discard the aromatics and bone. Cut the beef into bite-size pieces.",
+    "fil": "Hanguin ang baka. Salain ang sabaw pabalik sa malinis na kaldero. Itapon ang mga pampabango at buto. Hiwain ang baka sa pirasong pang-isang subo.",
+    "it": "Togliete il manzo. Filtrate il brodo in una pentola pulita. Eliminate gli aromi e l’osso. Tagliate il manzo a bocconi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove the cabbage core and slice the leaves into fine ribbons. Cut potatoes into 2 cm cubes and carrots into slim matchsticks.",
+    "fil": "Alisin ang ubod ng repolyo at gayatin ang dahon nang pino at pahaba. Hiwain ang patatas sa 2 cm na cube at ang carrot sa manipis na palito.",
+    "it": "Togliete il torsolo del cavolo e affettate le foglie a striscioline sottili. Tagliate le patate a cubetti di 2 cm e le carote a bastoncini sottili."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring the broth to a simmer with salt, potatoes and carrots. After 8 minutes, add cabbage and beef. Simmer for 15-20 minutes until tender. Cover and rest off the heat for 10 minutes.",
+    "fil": "Pakuluin nang marahan ang sabaw na may asin, patatas at carrot. Pagkaraan ng 8 minuto, ilagay ang repolyo at baka. Pakuluan nang marahan nang 15-20 minuto hanggang lumambot. Takpan at ipahinga nang 10 minuto nang patay ang apoy.",
+    "it": "Portate il brodo a sobbollire con sale, patate e carote. Dopo 8 minuti aggiungete cavolo e manzo. Fate sobbollire per 15-20 minuti, finché tutto è tenero. Coprite e lasciate riposare fuori dal fuoco per 10 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Serve with dill and a dollop of sour cream on each bowl.",
+    "fil": "Ihain na may dill at isang kutsarang sour cream sa bawat mangkok.",
+    "it": "Servite con aneto e una cucchiaiata di panna acida in ogni ciotola."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 168
+ },
+ "checked": [],
+ "unsure": "1½-2 hours may be short for bone-in beef shin to pull away from the bone; cooks may need longer."
+}

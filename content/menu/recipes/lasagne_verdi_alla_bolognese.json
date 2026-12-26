@@ -1,0 +1,271 @@
+{
+ "id": "lasagne_verdi_alla_bolognese",
+ "place": {
+  "en": "Bologna, Emilia-Romagna",
+  "fil": "Bologna, Emilia-Romagna",
+  "it": "Bologna, Emilia-Romagna"
+ },
+ "about": {
+  "en": "In Bologna, spinach colors the sheets of fresh egg pasta. Thin layers of ragù, béchamel and Parmesan hold the slice together once it has rested.",
+  "fil": "Sa Bologna, spinach ang nagpapakulay sa sariwang pasta na may itlog. Kapag nakapagpahinga, pinagdidikit ng maninipis na patong ng ragù, béchamel at Parmesan ang bawat hiwa.",
+  "it": "A Bologna gli spinaci colorano la sfoglia fresca all’uovo. Strati sottili di ragù, besciamella e parmigiano tengono insieme la porzione dopo il riposo."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 rectangle, one eighth of the dish",
+  "fil": "1 parihaba, ikawalong bahagi ng baking pan",
+  "it": "1 rettangolo, un ottavo della teglia"
+ },
+ "minutes": {
+  "total": 210,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 548,
+  "protein": 30,
+  "carbs": 45,
+  "fat": 27,
+  "saturated": 14,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Thin fresh spinach lasagne sheets",
+      "fil": "Maninipis na sariwang spinach lasagne sheet",
+      "it": "Sfoglie fresche sottili di lasagne agli spinaci"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pancetta",
+      "fil": "Pancetta",
+      "it": "Pancetta"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne macinata di manzo"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Celery",
+      "fil": "Celery",
+      "it": "Sedano"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato passata",
+      "fil": "Tomato passata",
+      "it": "Passata di pomodoro"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Buong gatas",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "65",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "65",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Kinayod na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Parmesan",
+      "fil": "Kinayod na Parmesan",
+      "it": "Parmigiano grattugiato"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Render pancetta in a heavy pot over medium heat for 5 minutes. Soften onion, carrot and celery in the fat for 8 minutes. Add beef and brown, breaking up clumps, to 71°C.",
+    "fil": "Patunawin ang taba ng pancetta sa makapal na kaldero sa katamtamang apoy nang 5 minuto. Palambutin ang sibuyas, carrot at celery sa mantika nito nang 8 minuto. Idagdag ang baka at papulahin, durugin ang buo-buo, hanggang 71°C.",
+    "it": "Fate rosolare la pancetta in una pentola dal fondo spesso a fuoco medio per 5 minuti, sciogliendone il grasso. Fatevi appassire cipolla, carota e sedano per 8 minuti. Aggiungete il manzo e rosolatelo, sgranandolo, fino a 71°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in passata and stock. Partly cover and simmer gently for 2 hours, adding water if dry. Stir in 100 ml milk halfway through. Reduce until spoonable.",
+    "fil": "Ihalo ang passata at stock. Takpan nang bahagya at pakuluin nang marahan sa loob ng 2 oras, magdagdag ng tubig kung matuyo. Ihalo ang 100 ml gatas sa kalagitnaan. Palaputin hanggang masasandok.",
+    "it": "Unite passata e brodo. Coprite parzialmente e fate sobbollire piano per 2 ore, aggiungendo acqua se asciuga. A metà cottura incorporate 100 ml di latte. Fate restringere fino a una consistenza da cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt butter in a saucepan. Whisk in flour for 2 minutes. Gradually whisk in remaining milk. Simmer 6 minutes until it coats a spoon. Add nutmeg and salt.",
+    "fil": "Tunawin ang butter sa kaserola. Batihin kasama ang harina nang 2 minuto. Unti-unting ibuhos ang natirang gatas habang binabati. Pakuluin nang marahan nang 6 minuto hanggang kumapit sa kutsara. Ilagay ang nutmeg at asin.",
+    "it": "Fate sciogliere il burro in un pentolino. Incorporate la farina con la frusta per 2 minuti. Versate poco alla volta il latte rimasto, sempre mescolando. Fate sobbollire 6 minuti, finché vela il cucchiaio. Aggiungete noce moscata e sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 190°C. Blanch sheets if the package requires it. Spread a little béchamel in a 23 × 33 cm dish.",
+    "fil": "Painitin ang oven sa 190°C. Pakuluan sandali ang pasta kung sinasabi sa pakete. Magpahid ng kaunting béchamel sa 23 × 33 cm na baking pan.",
+    "it": "Scaldate il forno a 190°C. Sbollentate le sfoglie se la confezione lo richiede. Spalmate un po’ di besciamella in una teglia da 23 × 33 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Build six layers of pasta, ragù, béchamel and Parmesan, finishing with cheese. Bake 30-40 minutes until browned and bubbling at 74°C in the center. Rest 15 minutes before cutting.",
+    "fil": "Gumawa ng anim na patong ng pasta, ragù, béchamel at Parmesan, keso ang pinakaibabaw. I-bake nang 30-40 minuto hanggang mamula at bumubulwak, 74°C sa gitna. Ipahinga nang 15 minuto bago hiwain.",
+    "it": "Componete sei strati di sfoglia, ragù, besciamella e parmigiano, terminando con il formaggio. Cuocete 30-40 minuti, finché è dorata e sobbolle, con 74°C al centro. Fate riposare 15 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains celery.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May celery (kintsay).",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene sedano."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 9
+ },
+ "checked": [],
+ "unsure": "Parmesan is made with animal rennet. Egg is assumed from the 'fresh egg pasta' in the description; the ingredient line says only spinach lasagne sheets. Also holds: celery."
+}

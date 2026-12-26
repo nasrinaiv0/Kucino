@@ -1,0 +1,282 @@
+{
+ "id": "francesinha",
+ "place": {
+  "en": "Porto",
+  "fil": "Porto",
+  "it": "Porto"
+ },
+ "about": {
+  "en": "In Porto, a francesinha comes to the table in a pool of spicy beer sauce. Every café has its own blend of seasonings. This home version uses tomatoes and chili.",
+  "fil": "Sa Porto, dumarating sa mesa ang francesinha na nakalubog sa maanghang na beer sauce. May sariling timpla ng pampalasa ang bawat café. Kamatis at sili ang gamit ng bersiyong pambahay na ito.",
+  "it": "A Porto la francesinha arriva in tavola immersa in una salsa piccante alla birra. Ogni caffè ha il suo mix di aromi. Questa versione di casa usa pomodori e peperoncino."
+ },
+ "drink": null,
+ "serves": 2,
+ "portion": {
+  "en": "1 sandwich with beer sauce",
+  "fil": "1 sandwich na may beer sauce",
+  "it": "1 sandwich con salsa alla birra"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 1167,
+  "protein": 72,
+  "carbs": 62,
+  "fat": 68,
+  "saturated": 29,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Slices of square bread",
+      "fil": "Hiwa ng parisukat na tinapay",
+      "it": "Fette di pane in cassetta quadrato"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thick",
+      "fil": "makapal",
+      "it": "spesse"
+     }
+    },
+    {
+     "food": {
+      "en": "Thin beef steaks",
+      "fil": "Manipis na beef steak",
+      "it": "Fettine sottili di manzo"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh pork sausage",
+      "fil": "Sariwang pork sausage",
+      "it": "Salsiccia fresca di maiale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked linguiça",
+      "fil": "Lutong linguiça",
+      "it": "Linguiça cotta"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "split lengthwise",
+      "fil": "hinati nang pahaba",
+      "it": "tagliata per il lungo"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked ham",
+      "fil": "Lutong ham",
+      "it": "Prosciutto cotto"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Edam",
+      "fil": "Edam",
+      "it": "Edam"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cube",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Small fresh red chili",
+      "fil": "Maliit na sariwang pulang sili",
+      "it": "Peperoncino rosso fresco piccolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Crushed tomatoes",
+      "fil": "Dinurog na kamatis",
+      "it": "Polpa di pomodoro"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lager",
+      "fil": "Lager",
+      "it": "Birra lager"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oil in a saucepan. Soften onion for 6 minutes. Stir in garlic and chili for 1 minute. Add tomatoes, beer and stock. Simmer uncovered for 25 minutes until slightly thick. Blend smooth and keep hot.",
+    "fil": "Initin ang mantika sa kaserola. Palambutin ang sibuyas nang 6 minuto. Ihalo ang bawang at sili nang 1 minuto. Idagdag ang kamatis, beer at stock. Pakuluin nang mahina, walang takip, nang 25 minuto hanggang medyo lumapot. I-blend nang makinis at panatilihing mainit.",
+    "it": "Scaldate l’olio in una casseruola. Fate appassire la cipolla per 6 minuti. Unite aglio e peperoncino per 1 minuto. Aggiungete pomodori, birra e brodo. Fate sobbollire senza coperchio per 25 minuti, finché si addensa un po’. Frullate fino a rendere liscio e tenete ben caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile split fresh sausage lengthwise. Griddle for 4-6 minutes per side until 71°C inside. Brown the linguiça alongside until hot. Set aside.",
+    "fil": "Samantala, hatiin nang pahaba ang sariwang sausage. I-griddle nang 4-6 minuto bawat gilid hanggang 71°C ang loob. Papulahin din sa tabi ang linguiça hanggang mainit. Itabi.",
+    "it": "Intanto tagliate la salsiccia fresca a metà per il lungo. Cuocetela sulla piastra 4-6 minuti per lato, fino a 71°C all’interno. Accanto rosolate la linguiça finché è calda. Mettete da parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Sear steaks in the same pan for 1-2 minutes per side until 63°C. Rest at least 3 minutes. Toast the bread and heat oven to 220°C.",
+    "fil": "I-sear ang steak sa parehong kawali nang 1-2 minuto bawat gilid hanggang 63°C. Pagpahingahin nang hindi bababa sa 3 minuto. I-toast ang tinapay at painitin ang oven sa 220°C.",
+    "it": "Scottate le fettine nella stessa padella per 1-2 minuti per lato, fino a 63°C. Fatele riposare almeno 3 minuti. Tostate il pane e scaldate il forno a 220°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Layer ham, steaks and both sausages between two pairs of toast slices in separate ovenproof dishes. Drape cheese over the tops and sides.",
+    "fil": "Ipatong ang ham, steak at dalawang sausage sa pagitan ng dalawang pares ng toast, sa magkahiwalay na ovenproof dish. Ilatag ang keso sa ibabaw at mga gilid.",
+    "it": "In due pirofile separate, farcite due coppie di fette tostate con prosciutto, fettine e le due salsicce. Adagiate il formaggio sopra e sui lati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 5-8 minutes until the cheese melts around each sandwich. Pour the hot sauce over and around them and serve with a knife and fork.",
+    "fil": "I-bake nang 5-8 minuto hanggang matunaw ang keso sa paligid ng bawat sandwich. Ibuhos ang mainit na sauce sa ibabaw at paligid, at ihain na may tinidor at kutsilyo.",
+    "it": "Infornate 5-8 minuti, finché il formaggio si scioglie tutt’intorno ai sandwich. Versate la salsa calda sopra e intorno e servite con coltello e forchetta."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Barley holds gluten.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May gluten ang barley.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. L’orzo contiene glutine."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 64
+ },
+ "checked": [],
+ "unsure": "Edam may be set with animal rennet. Bought bread, sausages, ham and stock may hide allergens. Also holds: barley."
+}

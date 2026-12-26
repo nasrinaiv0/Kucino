@@ -1,0 +1,166 @@
+{
+ "id": "rommegrot",
+ "place": {
+  "en": "Norwegian farmhouse kitchens",
+  "fil": "Mga kusinang bukid sa Norway",
+  "it": "Cucine di fattoria norvegesi"
+ },
+ "about": {
+  "en": "Norwegian rømmegrøt is a wheat porridge thickened with rich cultured cream. Traditionally the golden fat that rises during cooking is spooned back over each serving.",
+  "fil": "Ang Norwegian rømmegrøt ay lugaw na gawa sa wheat at pinalalapot ng malinamnam na cultured cream. Ayon sa tradisyon, ang ginintuang taba na lumulutang habang niluluto ay ibinabalik sa ibabaw ng bawat serving.",
+  "it": "Il rømmegrøt norvegese è un porridge di frumento addensato con una ricca panna acida. Secondo la tradizione, il grasso dorato che affiora in cottura si versa di nuovo su ogni porzione."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 small bowl with cinnamon sugar",
+  "fil": "1 maliit na bowl na may cinnamon sugar",
+  "it": "1 ciotolina con zucchero e cannella"
+ },
+ "minutes": {
+  "total": 35,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 570,
+  "protein": 9,
+  "carbs": 34,
+  "fat": 43,
+  "saturated": 28,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Norwegian seterrømme",
+      "fil": "Norwegian seterrømme",
+      "it": "Seterrømme norvegese"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "35% fat",
+      "fil": "35% na taba",
+      "it": "35% di grassi"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cinnamon",
+      "fil": "Giniling na cinnamon",
+      "it": "Cannella in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Warm the milk in a small pan until steaming. In a separate heavy saucepan bring the cultured cream slowly to a simmer. Cover and let it bubble gently for 5 minutes, watching for boiling over.",
+    "fil": "Painitin ang gatas sa maliit na kaldero hanggang umuusok. Sa hiwalay na makapal na saucepan, dahan-dahang pakuluin nang mahina ang cultured cream. Takpan at hayaang bumulubok nang mahina nang 5 minuto, at bantayang huwag umapaw.",
+    "it": "Scaldate il latte in un pentolino finché fuma. In un’altra casseruola dal fondo spesso portate lentamente a leggero bollore la panna acida. Coprite e fate sobbollire piano per 5 minuti, attenti che non trabocchi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Sift in half the flour, stirring firmly with a wooden spoon. Cook over low heat for about 5 minutes. Spoon any clear golden fat that separates into a small bowl.",
+    "fil": "Salain dito ang kalahati ng harina, hinahalo nang madiin gamit ang kahoy na sandok. Lutuin sa mahinang apoy nang mga 5 minuto. Isandok sa maliit na bowl ang anumang malinaw na gintong taba na humihiwalay.",
+    "it": "Setacciatevi metà della farina, mescolando energicamente con un cucchiaio di legno. Cuocete a fuoco basso per circa 5 minuti. Raccogliete in una ciotolina l’eventuale grasso limpido e dorato che si separa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in the remaining flour. Add the hot milk in small amounts, whisking smooth after each addition. Simmer for 8-10 minutes, stirring along the bottom, until thick and silky. Stir in the salt.",
+    "fil": "Ihalo ang natitirang harina. Idagdag ang mainit na gatas nang paunti-unti, i-whisk hanggang makinis pagkatapos ng bawat dagdag. Pakuluan nang mahina nang 8-10 minuto, hinahalo ang ilalim, hanggang malapot at makinis. Ihalo ang asin.",
+    "it": "Incorporate la farina rimasta. Aggiungete il latte caldo poco per volta, lisciando con la frusta dopo ogni aggiunta. Fate sobbollire per 8-10 minuti, mescolando fino al fondo, finché è denso e vellutato. Unite il sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt the butter with any reserved cream fat. Mix the sugar and cinnamon. Divide the warm porridge among four bowls and make a shallow well in each. Spoon over the melted butter and dust with cinnamon sugar.",
+    "fil": "Tunawin ang butter kasama ang naitabing taba ng cream. Haluin ang asukal at cinnamon. Hatiin ang mainit na lugaw sa apat na bowl at gumawa ng mababaw na hukay sa bawat isa. Buhusan ng tinunaw na butter at budburan ng cinnamon sugar.",
+    "it": "Fate sciogliere il burro con il grasso della panna tenuto da parte. Mescolate zucchero e cannella. Dividete il porridge caldo in quattro ciotole e fate in ognuna una piccola conca. Versatevi il burro fuso e spolverate con zucchero e cannella."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 100
+ },
+ "checked": [],
+ "unsure": ""
+}

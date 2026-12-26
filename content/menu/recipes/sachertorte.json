@@ -1,0 +1,190 @@
+{
+ "id": "sachertorte",
+ "place": {
+  "en": "Vienna",
+  "fil": "Vienna",
+  "it": "Vienna"
+ },
+ "about": {
+  "en": "Vienna’s celebrated chocolate torte pairs apricot with a smooth dark glaze. This home version uses a boiled sugar syrup for the coating and serves the cream unsweetened.",
+  "fil": "Ang tanyag na chocolate torte ng Vienna ay pinagtatambal ang apricot at makinis na maitim na glaze. Sa bersyong pambahay na ito, pinakuluang sugar syrup ang gamit sa balot at walang tamis ang cream.",
+  "it": "La celebre torta al cioccolato di Vienna unisce l’albicocca a una glassa scura e liscia. Questa versione casalinga usa uno sciroppo di zucchero cotto per la copertura e serve la panna non zuccherata."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 slice with unsweetened cream",
+  "fil": "1 hiwa na may cream na walang asukal",
+  "it": "1 fetta con panna non zuccherata"
+ },
+ "minutes": {
+  "total": 210,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 500,
+  "protein": 7,
+  "carbs": 56,
+  "fat": 29,
+  "saturated": 17,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dark chocolate",
+      "fil": "Dark chocolate",
+      "it": "Cioccolato fondente"
+     },
+     "amount": {
+      "min": "280",
+      "unit": "g"
+     },
+     "how": {
+      "en": "55% cocoa",
+      "fil": "55% cocoa",
+      "it": "55% di cacao"
+     }
+    },
+    {
+     "food": {
+      "en": "Softened butter",
+      "fil": "Pinalambot na butter",
+      "it": "Burro morbido"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "290",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "tuorli e albumi separati"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Smooth apricot jam",
+      "fil": "Makinis na apricot jam",
+      "it": "Confettura di albicocche liscia"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold whipping cream",
+      "fil": "Malamig na whipping cream",
+      "it": "Panna da montare fredda"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 170°C. Line a 22 cm springform tin. Melt 130 g chopped chocolate and cool slightly. Beat butter with 70 g sugar until fluffy. Beat in yolks one by one, then chocolate.",
+    "fil": "Painitin ang oven sa 170°C. Sapinan ang 22 cm na springform tin. Tunawin ang 130 g tinadtad na chocolate at palamigin nang bahagya. Batihin ang butter at 70 g asukal hanggang malambot at mahangin. Isa-isang ibati ang pula ng itlog, saka ang chocolate.",
+    "it": "Scaldate il forno a 170°C. Foderate uno stampo a cerniera di 22 cm. Fondete 130 g di cioccolato tritato e lasciatelo intiepidire. Montate il burro con 70 g di zucchero fino a renderlo spumoso. Unite i tuorli uno alla volta, poi il cioccolato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whip whites with 70 g sugar to firm peaks. Fold into the chocolate mixture alternately with sifted flour. Bake in the tin for 45-55 minutes until a skewer comes out clean. Cool fully.",
+    "fil": "Batihin ang puti ng itlog at 70 g asukal hanggang matigas ang tuktok. I-fold sa chocolate mixture nang salitan sa sinalang harina. I-bake sa tin nang 45-55 minuto hanggang malinis na lumabas ang tusok. Palamigin nang husto.",
+    "it": "Montate gli albumi con 70 g di zucchero a picchi sodi. Incorporateli al composto al cioccolato alternandoli con la farina setacciata. Cuocete nello stampo per 45-55 minuti, finché lo stecchino esce pulito. Fate raffreddare del tutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Split horizontally. Warm the jam. Spread half between layers and the rest over the top and sides. Set on a rack over a tray and let dry for 20 minutes.",
+    "fil": "Hatiin nang pahalang. Painitin ang jam. Ipahid ang kalahati sa pagitan ng mga layer at ang natira sa ibabaw at gilid. Ilagay sa rack sa ibabaw ng tray at patuyuin nang 20 minuto.",
+    "it": "Tagliate a metà in orizzontale. Scaldate la confettura. Spalmatene metà tra gli strati e il resto sopra e sui lati. Mettete su una griglia sopra una teglia e lasciate asciugare per 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the water and remaining sugar for 5 minutes. Take off heat, wait 3 minutes and stir in remaining finely chopped chocolate until smooth. Cool to a thick pouring consistency.",
+    "fil": "Pakuluin ang tubig at natirang asukal nang 5 minuto. Alisin sa apoy, maghintay nang 3 minuto at ihalo ang natirang pinong tinadtad na chocolate hanggang makinis. Palamigin hanggang malapot pero naibubuhos pa.",
+    "it": "Fate bollire l’acqua e lo zucchero rimasto per 5 minuti. Togliete dal fuoco, aspettate 3 minuti e unite il resto del cioccolato tritato finemente, mescolando fino a renderlo liscio. Fate raffreddare fino a una consistenza densa ma colabile."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour glaze over the cake in one sweep, guiding it down the sides. Let set for 1 hour. Whip cream to soft peaks and serve alongside.",
+    "fil": "Ibuhos ang glaze sa cake nang isang pasada at gabayan pababa sa gilid. Hayaang tumigas nang 1 oras. Batihin ang cream hanggang malambot ang tuktok at ihain sa tabi.",
+    "it": "Versate la glassa sulla torta in un colpo solo, guidandola lungo i lati. Lasciate rassodare per 1 ora. Montate la panna a picchi morbidi e servitela accanto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 123
+ },
+ "checked": [],
+ "unsure": ""
+}

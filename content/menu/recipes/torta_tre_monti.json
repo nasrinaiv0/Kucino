@@ -1,0 +1,155 @@
+{
+ "id": "torta_tre_monti",
+ "place": {
+  "en": "Monte Titano",
+  "fil": "Monte Titano",
+  "it": "Monte Titano"
+ },
+ "about": {
+  "en": "The name recalls the three towers on San Marino’s Monte Titano. This home version uses five crisp wafer rounds, hazelnut cream and a narrow border of chocolate.",
+  "fil": "Ipinaaalala ng pangalan ang tatlong tore sa Monte Titano ng San Marino. Gumagamit ang bersiyong pambahay na ito ng limang malutong na bilog na wafer, hazelnut cream at makitid na gilid na tsokolate.",
+  "it": "Il nome richiama le tre torri del Monte Titano, a San Marino. Questa versione casalinga usa cinque dischi di cialda croccante, crema alle nocciole e un sottile bordo di cioccolato."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 thin wedge",
+  "fil": "1 manipis na tatsulok na hiwa",
+  "it": "1 fettina sottile"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 60
+ },
+ "rest": {
+  "en": "1 h to set",
+  "fil": "1 oras para mabuo",
+  "it": "1 h per rassodare"
+ },
+ "nutrition": {
+  "energy": 186,
+  "protein": 3,
+  "carbs": 21,
+  "fat": 10,
+  "saturated": 4,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain round wafer sheets",
+      "fil": "Payak na bilog na wafer sheet",
+      "it": "Cialde tonde semplici"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "22 cm",
+      "fil": "22 cm",
+      "it": "22 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Chocolate hazelnut spread",
+      "fil": "Chocolate hazelnut spread",
+      "it": "Crema spalmabile al cioccolato e nocciole"
+     },
+     "amount": {
+      "min": "240",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Roasted peeled hazelnuts",
+      "fil": "Tinostang hazelnut na walang balat",
+      "it": "Nocciole tostate e pelate"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark chocolate",
+      "fil": "Dark chocolate",
+      "it": "Cioccolato fondente"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritato finemente"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Grind the cooled hazelnuts to a fine meal in short pulses. Stir into the spread. If very stiff, stand the bowl briefly in warm water, keeping the mixture dry.",
+    "fil": "Gilingin ang pinalamig na hazelnut nang paputol-putol hanggang pino. Ihalo sa spread. Kung napakatigas, ibabad sandali ang mangkok sa maligamgam na tubig, huwag mababasa ang halo.",
+    "it": "Tritate finemente le nocciole fredde a brevi impulsi. Incorporatele alla crema spalmabile. Se è molto soda, immergete per poco la ciotola in acqua tiepida, senza far entrare acqua nel composto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lay one wafer on a flat board. Spread a quarter of the cream thinly to the edges with a palette knife. Set the next wafer on top.",
+    "fil": "Ilapag ang isang wafer sa patag na sangkalan. Ipahid nang manipis hanggang gilid ang ikaapat ng krema gamit ang palette knife. Ipatong ang susunod na wafer.",
+    "it": "Mettete una cialda su un tagliere piatto. Stendetevi un quarto della crema in strato sottile fino ai bordi con una spatola. Appoggiatevi sopra la cialda successiva."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Repeat to make four layers of filling. Leave the fifth wafer bare. Set baking paper and a light flat board on top for 15 minutes.",
+    "fil": "Ulitin hanggang apat na patong ng palaman. Huwag lagyan ang ikalimang wafer. Patungan ng baking paper at magaan na patag na sangkalan nang 15 minuto.",
+    "it": "Ripetete fino ad avere quattro strati di farcia. Lasciate nuda la quinta cialda. Coprite con carta forno e un tagliere leggero e piatto per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt chocolate in a dry bowl over barely simmering water. Take off the heat and stir until slightly thickened.",
+    "fil": "Tunawin ang tsokolate sa tuyong mangkok sa ibabaw ng tubig na halos kumukulo. Alisin sa init at haluin hanggang bahagyang lumapot.",
+    "it": "Fate fondere il cioccolato in una ciotola asciutta sopra acqua in leggerissimo bollore. Togliete dal calore e mescolate finché si addensa leggermente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush chocolate around the vertical rim only. Leave in a cool, dry place for about an hour to set. Cut with a serrated knife using a light sawing motion.",
+    "fil": "Pahiran ng tsokolate ang patayong gilid lang. Iwan sa malamig at tuyong lugar nang mga isang oras para tumigas. Hiwain ng kutsilyong may ngipin, marahang pa-lagare.",
+    "it": "Spennellate il cioccolato solo sul bordo verticale. Lasciate rassodare in un luogo fresco e asciutto per circa un’ora. Tagliate con un coltello seghettato, con un leggero movimento a sega."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 21
+ },
+ "checked": [],
+ "unsure": "Spread, chocolate and wafers usually carry milk and soy; check labels."
+}

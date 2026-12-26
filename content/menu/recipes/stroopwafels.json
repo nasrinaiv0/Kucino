@@ -1,0 +1,207 @@
+{
+ "id": "stroopwafels",
+ "place": {
+  "en": "Gouda",
+  "fil": "Gouda",
+  "it": "Gouda"
+ },
+ "about": {
+  "en": "Gouda’s stroopwafels hide a thin seam of spiced syrup. Split each waffle while it is still pliable and rest the finished wafer on a mug to soften the filling.",
+  "fil": "May manipis na guhit ng syrup na may pampalasa na nakatago sa stroopwafel ng Gouda. Hatiin ang bawat waffle habang malambot pa at ipatong ang tapos na wafer sa mug para lumambot ang palaman.",
+  "it": "Gli stroopwafel di Gouda nascondono un sottile strato di sciroppo speziato. Dividete ogni cialda finché è ancora morbida e appoggiate quella farcita su una tazza per ammorbidire il ripieno."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 syrup waffle",
+  "fil": "1 waffle na may syrup",
+  "it": "1 cialda allo sciroppo"
+ },
+ "minutes": {
+  "total": 95,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 240,
+  "protein": 3,
+  "carbs": 33,
+  "fat": 11,
+  "saturated": 7,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Instant yeast",
+      "fil": "Instant yeast",
+      "it": "Lievito di birra istantaneo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Soft butter",
+      "fil": "Malambot na butter",
+      "it": "Burro morbido"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm milk",
+      "fil": "Maligamgam na gatas",
+      "it": "Latte tiepido"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark cane syrup",
+      "fil": "Maitim na cane syrup",
+      "it": "Sciroppo di canna scuro"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Light brown sugar",
+      "fil": "Light brown sugar",
+      "it": "Zucchero di canna chiaro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cinnamon",
+      "fil": "Giniling na cinnamon",
+      "it": "Cannella in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix flour, yeast, caster sugar and salt. Rub in 110 g butter. Add the egg and milk, then knead for 5 minutes until smooth. Cover and rest somewhere warm for 45 minutes.",
+    "fil": "Paghaluin ang harina, yeast, caster sugar at asin. Lamasin papasok ang 110 g na butter. Idagdag ang itlog at gatas, saka masahin 5 minuto hanggang makinis. Takpan at ipahinga sa mainit-init na lugar 45 minuto.",
+    "it": "Mescolate farina, lievito, zucchero semolato e sale. Incorporate con le dita 110 g di burro. Aggiungete uovo e latte, poi impastate per 5 minuti fino a ottenere un impasto liscio. Coprite e lasciate riposare al tepore per 45 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "For the filling, heat the syrup, brown sugar, remaining butter and cinnamon gently in a small pan. Stir until smooth, then bubble for 2 minutes and keep lukewarm.",
+    "fil": "Para sa palaman, dahan-dahang initin sa maliit na kawali ang syrup, brown sugar, natirang butter at cinnamon. Haluin hanggang makinis, saka hayaang bumula 2 minuto at panatilihing maligamgam.",
+    "it": "Per il ripieno, scaldate dolcemente in un pentolino sciroppo, zucchero di canna, burro rimasto e cannella. Mescolate fino a ottenere un composto liscio, poi fate bollire 2 minuti e tenete tiepido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a fine-grid stroopwafel iron to medium. Divide the dough into 12 balls. Press one in the iron and bake for 1-2 minutes until golden and cooked through.",
+    "fil": "Initin sa katamtaman ang stroopwafel iron na pino ang guhit. Hatiin ang masa sa 12 bola. Ipitin ang isa sa iron at lutuin 1-2 minuto hanggang ginintuan at luto ang loob.",
+    "it": "Scaldate a calore medio una piastra per stroopwafel a griglia fine. Dividete l’impasto in 12 palline. Schiacciatene una nella piastra e cuocete 1-2 minuti, finché è dorata e cotta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Using a folded towel to steady the hot waffle on a board, carefully split it horizontally with a serrated knife while still warm.",
+    "fil": "Gamit ang tinuping tuwalya para hawakan ang mainit na waffle sa sangkalan, maingat itong hatiin nang pahiga gamit ang may-ngiping kutsilyo habang mainit-init pa.",
+    "it": "Tenendo ferma la cialda calda sul tagliere con un canovaccio piegato, dividetela con cura in orizzontale con un coltello seghettato finché è ancora calda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread a scant tablespoon of warm filling over one cut face. Replace the top and press gently. Cool on a rack and repeat with the rest.",
+    "fil": "Pahiran ang isang hiniwang bahagi ng kulang-kulang 1 kutsarang mainit-init na palaman. Ibalik ang pang-ibabaw at dahan-dahang diinan. Palamigin sa rack at ulitin sa iba pa.",
+    "it": "Spalmate su una delle facce tagliate un cucchiaio scarso di ripieno tiepido. Richiudete e premete delicatamente. Fate raffreddare su una griglia e ripetete con le altre."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 134
+ },
+ "checked": [],
+ "unsure": ""
+}

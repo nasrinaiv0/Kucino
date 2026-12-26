@@ -1929,11 +1929,11 @@
     {"shot":5,"from":"be294850be4e49ae414b00e8649a425969a57c58e063d5d0b8822948fe03c169","sha256":"86175064f18d03be1921340749f732a223d981f2c71840f17beeb54158657299","width":358,"height":543,"focus":[0.52,0.8,1.2]}
   ],
   "spanakopita": [
-    {"shot":1,"from":"ea452021147914ace99cfa6d02dfedc892c36004fe209c1cc666486e4fa85348","sha256":"d4342261c8fe53472164abd0c8e91f5ea6d4a0862b168ab516e4c3218c6c17f8","width":544,"height":545,"focus":[0.5,0.5,1.05]},
-    {"shot":2,"from":"5fb40f0b7f94ce9237cfae9f8d866de78eaf6cacf23536ec9ead1c75d095b1e0","sha256":"46348439c073bd93d0367fdcc5ce7ffe01ca19dcedef6aff616f0e8bf51b979b","width":544,"height":545,"focus":[0.45,0.6,1.1]},
-    {"shot":3,"from":"90eff75aa971ac524cdc27d534dd68e5c50acb8e573aa7a96bcf2c7167a5db9d","sha256":"c63bb9560f7d4e8bf4e6cb1c750cde2e2cfa08a4bb46309bfd17ff6590618de9","width":358,"height":543,"focus":[0.5,0.58,1]},
-    {"shot":4,"from":"aee1ba9cbfa3da24a885e58624924318cfbddc74f2fbae7e96d287eb5a4ad8e0","sha256":"ff9249b97454543205ed3230c76cd421d426d938891ee71ee64ad9d2be047961","width":358,"height":543,"focus":[0.5,0.72,1.1]},
-    {"shot":5,"from":"deb130e9b2de72bab5be77be16c5ac98632a8e5cb158237a4ef18ba28d01c2f4","sha256":"fe762fc3c1a45241508e0c714aa24704c87bc55130a5a60eb2a38891c611f038","width":358,"height":543,"focus":[0.53,0.78,1.2]}
+    {"shot":1,"from":"4752ae5b00b21d9c44ec4ed725021ff4d43031669bcc362e0d04c371beb656a2","sha256":"db8a42779842d90fd08ed5d1612cd282ddf3a96cbc351f73460af7a4cf49290a","width":1600,"height":1200,"focus":[0.42,0.4,1.25]},
+    {"shot":2,"from":"22318b7a28db41fc1a58a5104ac71f9b99938380ed4861ab10f002df20e87447","sha256":"50e523dd8a16a464a3658e9eda180be36c055466f7848ef8e63a8fc6870e5b74","width":1600,"height":1200,"focus":[0.5,0.475,1.55]},
+    {"shot":3,"from":"e4859d6a64f0de4c658e855409ab467ead2a4d5b913a55ef33287e7562ebfa5a","sha256":"a9d3c438f2cdd559cd734716baf345e4a603cbe0b4eb56a51e68c4ba4f18b601","width":1600,"height":1200,"focus":[0.5,0.55,1.1]},
+    {"shot":4,"from":"4308d26a94175d885c0205621261bafd59fed4f6697eadcf12e3539433259966","sha256":"f08ea5fb9c0f8f2a4b206be290b618567660c57631c9eda4280f0cd27471efef","width":1600,"height":1200,"focus":[0.52,0.72,1.6]},
+    {"shot":5,"from":"35e4ceb4243a65a51ea156c06ef04ab8fadf77198e51e37cbef9b9a18d492616","sha256":"6b28384262f3795acd18b9a1e2e76ef121b3743bcaecb03ac97f82a5b636d1d3","width":1600,"height":1200,"focus":[0.5,0.72,1.5]}
   ],
   "gnocchi_sorrentina": [
     {"shot":1,"from":"ed1486aa2872665a2e94638316f24be23f444e8b9372cfdb0d540e5cb6b9e0bd","sha256":"927a650c3a87db73e786280e626f654350bd906c734f5098fcedcc8381331bba","width":544,"height":545,"focus":[0.45,0.6,1.05]},
@@ -1983,5 +1983,138 @@
     {"shot":3,"from":"de7db37a811bc7b9bb23d6012f3d12f2a515e57a3b466b4e3e3e07d9e69103d5","sha256":"8de683adee6c666214a9e39f8f33be54439ddf270ff8db9c4bb39b41132b688a","width":358,"height":543,"focus":[0.5,0.4,1]},
     {"shot":4,"from":"f976571910b773fbab9a06fdfd6f3ad25d4e32c1779d7dc1f4fcdebeb3a75a64","sha256":"0d499bea84a8ec903a6bc11580652b6707ca4469e8b51c7a2786bfeeb6ebbfef","width":358,"height":543,"focus":[0.42,0.7,1.1]},
     {"shot":5,"from":"44b06d92f8f9a3293a3eafddffa30334835bc3f4ca94bb3354c301fff92db78b","sha256":"bb4a262b97be352397ca889a249b78c96078b8441507cda01ffa62098fb9edb0","width":358,"height":543,"focus":[0.5,0.68,1.15]}
+  ],
+  "tave_kosi": [
+    {"shot":1,"from":"637c5b62eb2484adb4c63da493a1fdf88c370149b723e4e4d4734da692fa9ccd","sha256":"ddc90b7a776740cdce48ca2d80e250523e00c7e196182e31fa370ebc791a5bb8","width":1600,"height":1200,"focus":[0.5,0.45,1.25]},
+    {"shot":2,"from":"d6b061b1a5550ec4827163a868c51be702217c1eeba598f8044930daf100629b","sha256":"af86f09c41de593066c51c7b747fb438401b491eec31ce6157b37a75bb09c929","width":1600,"height":1200,"focus":[0.52,0.53,1.35]},
+    {"shot":3,"from":"ba796e34a840a8d8310fe81f1a62f7c77314cb4b3dc8b1a2789a4f14cc7de0a4","sha256":"465f93fe8aca60f2a0b7d05445880bb81d290550784e5da8fb16a25aa91e18bd","width":1600,"height":1200,"focus":[0.5,0.6,1.15]},
+    {"shot":4,"from":"7dc66899eddd28a2e236548f55393070b58711c2708ad46b157e338f4f5b1b88","sha256":"4de187385ac2a812deaf82c750d63bb4a2c492d021ea255ff0d208e50a159afb","width":1600,"height":1200,"focus":[0.53,0.65,1.45]},
+    {"shot":5,"from":"9ed066af8031091139516ca44ac231261a813e9d34b74c7a676eb45c36e902ba","sha256":"962234d61bcf49ebd4a29e8f0328993b45662d2134c714416fc1ad1fbc7101b5","width":1600,"height":1200,"focus":[0.66,0.72,1.5]}
+  ],
+  "fergese_tirane": [
+    {"shot":1,"from":"91b831b53804ecc1ef2c027cb4dc57b08568003256b548456ac25ee96da3c3fc","sha256":"97374597e7641f2d241d6ce5bbab542e52ce6b7114c6a9ce7d93504a190ebf3b","width":1600,"height":1200,"focus":[0.5,0.48,1.2]},
+    {"shot":2,"from":"bc468c0ac5dc99a2327e37f4c8e3ad10c6a727a59aac2760eb47bba2d429a871","sha256":"a9e25f3d4d2214762865231b220e2a6d10004b4683746b36f96a0d38aa21d1c9","width":1600,"height":1200,"focus":[0.505,0.47,1.5]},
+    {"shot":3,"from":"614df5adbeef021e973d6152e8fd34a994e7e25203d6eca63f0bce5df7c5ddbb","sha256":"cb7ba369363dbba18d4a6a07cd7c4c334acf709e32ee166f17f6f39e7e48c93d","width":1600,"height":1200,"focus":[0.5,0.55,1.1]},
+    {"shot":4,"from":"05eb6d76f6c7fb4d5ca41aafb56f030f450ddd66f7693d7216eeb47d311d3542","sha256":"7c106945cf67ab65fa25d5b1471da051dbd510989b0cb8c9beda9e86a356da92","width":1600,"height":1200,"focus":[0.46,0.72,1.5]},
+    {"shot":5,"from":"89ce767fe80cd76289371b432d47ed4a45ae03b28503248cc19ab8bb1a8996cc","sha256":"66181efd2fd91614c29c7dbdf4fbddcf1cfd0e8da64fd5f2c5e3de210624377d","width":1600,"height":1200,"focus":[0.49,0.68,1.4]}
+  ],
+  "qifqi": [
+    {"shot":1,"from":"955592d688556351f7663d46d5e77906d839c249ee046ab601a15f50421cf8aa","sha256":"e38bbfac8f2cf1c6953fd19103ecd840e5fe0d1cc71b56fb3f05d4dcce723a77","width":1600,"height":1200,"focus":[0.45,0.58,1.25]},
+    {"shot":2,"from":"d6e77fdb1d8eafbd1b01332e639df99e5ac182a1cb18c708943c629a63343734","sha256":"f188384a1d4d81fd3ab9c1edccb932e0a2fdf0b7b173b7fe79c1f1c42dfd9b5c","width":1600,"height":1200,"focus":[0.485,0.5,1.5]},
+    {"shot":3,"from":"49c3371771177217e5be91646c8e9a150f0b1b75ea97eaf5b115ea52f43a425f","sha256":"0e1631bb77f31444b8cfdb6429f51b59d03b28d6bafb34ce63b22f4219aa41f1","width":1600,"height":1200,"focus":[0.55,0.45,1.05]},
+    {"shot":4,"from":"9c7bd9ea217058200a6e9840e809fc4e3fe9090e72a6ca52a08f163e6308e8ef","sha256":"4cfefc71a64b366313156e905e20f34e64087e8f3462b3a273ba55712065cebc","width":1600,"height":1200,"focus":[0.44,0.7,1.55]},
+    {"shot":5,"from":"183c05e2344e11a598f476a904a6e371f21e6d2a2674b475c81b37180715332f","sha256":"87e063737c04d22b563dfd58cd2985d5f27cf6e3a6472dec6d9af9e5ea3436d6","width":1600,"height":1200,"focus":[0.47,0.7,1.45]}
+  ],
+  "flija": [
+    {"shot":1,"from":"10c3b5e5c3a7ac11aa20caa064511151186b771ae7b116c1b6bd6c6c6443937e","sha256":"d9e0b631836ce324ccf02cc4446a76d3f318819322c4efbfdf74980345059bf6","width":1600,"height":1200,"focus":[0.62,0.6,1.4]},
+    {"shot":2,"from":"9feb0b5ecbd0d2c913f295980914a9725d9a87caa6fe9f9a1998fe5aab381a52","sha256":"116d4470ff1a2ea467f994dea484f09cba002db1cadb768385583df98a067e1c","width":1600,"height":1200,"focus":[0.36,0.48,1.25]},
+    {"shot":3,"from":"7352a71862565910e88ab0479b34b193c52f990ecab89dad18ef0e641a110fa4","sha256":"e1c197cf06207dad3a0337b4ec2dfdf44c509b38d2d7da990e21d0b2b15389d1","width":1600,"height":1200,"focus":[0.55,0.5,1.1]},
+    {"shot":4,"from":"7d8553c1afb6ecbf20a285299acea6f9017de670a6d060f043007498b51ff968","sha256":"0edd1488a3cd30e5ec03bcfc3230a6401e121e81b78f073e5e41f1fe99b033c3","width":1600,"height":1200,"focus":[0.48,0.72,1.45]},
+    {"shot":5,"from":"fe6e0a92f33c12e977c7af69c5a3d1dfcfee51f642671d778985f2da42308915","sha256":"55f321ae19f0bb9b8d7f1369191ca4f8572d17450aa7cc660c9528ad75df4cde","width":1600,"height":1200,"focus":[0.65,0.68,1.35]}
+  ],
+  "mantia": [
+    {"shot":1,"from":"01378d269cab79291ebe86408511fe9185f60b8c1f6f512a65e96488fe8fe0f9","sha256":"0c070024d95c465eabc43b1dc3089f18e52bdfd432b2e8a890b4648fcf5933c4","width":1600,"height":1200,"focus":[0.42,0.45,1.25]},
+    {"shot":2,"from":"94e90d0d31e0311c4050657f4029ce67c50ec171df611ec0bf3a3f47a073175c","sha256":"8a7747ae4234019369cb72a2a10e25d716ef43eeb8db4448dc5788551b58777b","width":1600,"height":1200,"focus":[0.51,0.47,1.3]},
+    {"shot":3,"from":"d1148a3b33285bd0725a71852585f100f9c569a0a5b20ff5df5905ae8f89ea11","sha256":"f6bfb320d72edde25c0e0b72b1f302a96a8b995b48f59431438e73b0ba214ac5","width":1600,"height":1200,"focus":[0.5,0.55,1.1]},
+    {"shot":4,"from":"b59699b9b81e51616758fa7c5ddc8631542408a812e1b6e3abe6907dc5cfb8c3","sha256":"a6a0dd5352dc149ffbf6c20ea12d216d78804315fc022f939a9d533e349afc4f","width":1600,"height":1200,"focus":[0.54,0.72,1.6]},
+    {"shot":5,"from":"af2bf7333985342c1b5ad05f6f1d793c3da3e6761b54890366055bcb654f6af2","sha256":"7a13b05ea8ea21a45d36473af4dc10c7f9e36a69f88f921211321950e444f57f","width":1600,"height":1200,"focus":[0.49,0.7,1.4]}
+  ],
+  "kacamak": [
+    {"shot":1,"from":"652cfb4c0090db8a557a5db3b53ec96285b0873f921cc435e9a06e0a36fd0141","sha256":"6bde90da1866ba454a77f45e9b0f7ca9bfda3b9f1f896e9c2a46675330ec5c18","width":1600,"height":1200,"focus":[0.42,0.38,1.3]},
+    {"shot":2,"from":"f3f255db989a1da01dac10a56e47734c803ffa4c145e5cf464a8a74b670d7a91","sha256":"031f76e485281c9958796e5a37a0e4245e9c7244df542600a9597d884f79e4dd","width":1600,"height":1200,"focus":[0.49,0.505,1.5]},
+    {"shot":3,"from":"3097ea5041313c01e1d0d830c3d7eea2f10dc7c1d0f7ec10098dcc9fa15f2dac","sha256":"50eb8018898939d5e9fbf1356db2db144d31526e42507ea8abec054597966610","width":1600,"height":1200,"focus":[0.5,0.5,1.15]},
+    {"shot":4,"from":"7701ed8c5a6bf22dc8df407fa3eeeb01aa923c0889a5ba8f0f5b20cdd796d161","sha256":"413ac23aaecebec7946b2c3d726878b39aefd59431fa9929a7b472d827f9f3fe","width":1600,"height":1200,"focus":[0.55,0.7,1.6]},
+    {"shot":5,"from":"cc80dc354eb6865295c506deac3c9acc1cef265df2d682caae7b551491f62ed4","sha256":"ca0760de48532177c123034028d4fcb048051ead23f2bd947d75684f48339860","width":1600,"height":1200,"focus":[0.51,0.67,1.4]}
+  ],
+  "buzara_od_musulja": [
+    {"shot":1,"from":"372f24f9c23ddb14cfe9a4f16d2ecec6735fbd9cf3c4993f626800fd9b7f3e20","sha256":"319616ba054b4b329323dc766e547f9ce355f66a489073d2bdba4bdd26985d91","width":1600,"height":1200,"focus":[0.6,0.42,1.25]},
+    {"shot":2,"from":"2b0425eeb207aae7d4123c1b841a1b2455948e2186db65b8ac6cac86bf38f722","sha256":"026cc2802ed516f1ccb94bf9f5cce1d454510c396cf45dd677975e92ac49bb6c","width":1600,"height":1200,"focus":[0.51,0.485,1.55]},
+    {"shot":3,"from":"ffd3b0f8c97489ffd132971c15b3efe0d6a37edaa6941f8c409e52e3d419d28c","sha256":"12e5e01db87e1f79e4718a2ad0d7a66c5fb341ea59836a14ac62534364ca93e2","width":1600,"height":1200,"focus":[0.52,0.58,1.2]},
+    {"shot":4,"from":"564eeba796431a1c33d2038f1aef43775c590b78640d68e036b031678177178c","sha256":"236d126f748af56ceb8a76143315178bfa5ac3daadbe5143e99f1d4942ad2e91","width":1600,"height":1200,"focus":[0.55,0.72,1.55]},
+    {"shot":5,"from":"348458049c1c20eb20d313e8e81d38de479019c49c668eaea8ade4f4a3c04809","sha256":"116722fa56575940b854e7c2b3b599c42d5e50cf113c8cdb460dde01b8fed13b","width":1600,"height":1200,"focus":[0.52,0.7,1.4]}
+  ],
+  "shopska_salata": [
+    {"shot":1,"from":"af131eb0c1754c4989ff1e6e8ed500911c428737721eba9fa494c3103349c526","sha256":"b955c08c521cdd201ce80288d04ad0728d7706115c83f9b119052aa8a1e7d264","width":1600,"height":1200,"focus":[0.4,0.42,1.25]},
+    {"shot":2,"from":"d5b6c865055273b33dbdca0c522b99d02e68bc9d53953e5f69e2639b1d9710db","sha256":"0cdd0983704d4929bf3c4ab2cbdcbb39948fdff645adb2d08733bfa215a97fcc","width":1600,"height":1200,"focus":[0.47,0.495,1.4]},
+    {"shot":3,"from":"a0f6427ef122c48ab0028d3ac559dbfcc99afcb882bd94b6cd104ea292c5dd20","sha256":"46e939b2e9f709509ecca84ec8bf4838afd38e70d387cbe37b3bd6663897a3b9","width":1600,"height":1200,"focus":[0.55,0.45,1]},
+    {"shot":4,"from":"2b1d0bd4a3ef736d4a39a9add487a294286059b029a89b7f4aa272568d99c340","sha256":"6c7fc9cf285ab7bf495a778780eb9464bfd753059e9af77770632e0bbbbc10a7","width":1600,"height":1200,"focus":[0.47,0.72,1.55]},
+    {"shot":5,"from":"fc3b9c8de88bb8ef0d6b88b0ebd4f3c1ae3163ae336f4441454dd095bfe49bd6","sha256":"a80f99abcb2e1c4a7a2c9867760f55baba9167766821a528e7e0211d7652f633","width":1600,"height":1200,"focus":[0.5,0.66,1.4]}
+  ],
+  "banitsa_sas_sirene": [
+    {"shot":1,"from":"1b207866a88810a8b05cc464c0b96cf107f355c378262981f386ee94bcfd2a86","sha256":"2acd5d6fb9e30ff512b358c46d083deb27ea404030b81a9043587e1fb614a541","width":1600,"height":1200,"focus":[0.5,0.4,1.25]},
+    {"shot":2,"from":"13e05e17115dae17a527a6466c37a150cd27fbb827bad1331a337a3964c1983f","sha256":"240eefd173176a531d33c5806f57f4e35e7ada5da5ac51880b6bb371e79a2ad7","width":1600,"height":1200,"focus":[0.51,0.49,1.25]},
+    {"shot":3,"from":"ef38e4e83907c8a20d49ca024ce76369303329128e7fdeddfc53ba4181d9fe91","sha256":"bd6fc7272db3bf1bb1c43d4d2efef8b8f54905adbdea3c6b99d5934df38cd3d5","width":1600,"height":1200,"focus":[0.6,0.5,1.1]},
+    {"shot":4,"from":"7c8fb275230de5967e95a53da67f2feac50eec9bf76088852c3c1f7c8d33acfe","sha256":"a7ad57a2b6e12d0e46a4b968e1b23c9b48f5497e56cc71714f10689f47c3e120","width":1600,"height":1200,"focus":[0.5,0.72,1.6]},
+    {"shot":5,"from":"2a109ef8f8d98c67bb5fd6580f89b031022326eb4625d5765866f526e74b6f0c","sha256":"04bd589f4bcc823b8031118be6f33bebbe4be199db85823c4cf9c7d7518c6672","width":1600,"height":1200,"focus":[0.63,0.68,1.35]}
+  ],
+  "tarator": [
+    {"shot":1,"from":"fed462c46b1ff6713d6fed9d2714fc3569f3f8ad108cf2efa54e82b7dbfd9dd9","sha256":"cec2caafdacd82b26dfc8de1b6ec0987db80e7fdcd1fc8e7cccaae547265c455","width":1600,"height":1200,"focus":[0.5,0.5,1.2]},
+    {"shot":2,"from":"63b0fef529acf25970612fb1c0b157cfa9cc0f14ea43a1e66e62d661bec84620","sha256":"0beaf76de4ec5473aaf449ea11ab55ededfa2e8987cfc1d46fe3fee5e9f6a2da","width":1600,"height":1200,"focus":[0.5,0.49,1.5]},
+    {"shot":3,"from":"ceb36aa2714e31df0d57d69a4a71de9c1549ad47f07098981f92d5f743311c92","sha256":"44e4bcafdcd3ea59a8bffa9985c6985f3b74af7181c886cca31898739566d9d2","width":1600,"height":1200,"focus":[0.6,0.45,1.15]},
+    {"shot":4,"from":"df443f739562fdeff452f9b0f4e20619d8c97b10507a697ab123a60548c4af75","sha256":"03a5af3b189938c02882fd14e48f44aca1344308cfa0bf0063eb3a4eac257dcd","width":1600,"height":1200,"focus":[0.46,0.7,1.6]},
+    {"shot":5,"from":"67dc408dfd4152e6070ffac2caa0f3c64a13a59cce0b4a26f38d3c02f778e23f","sha256":"dd950f209391d37d2df18bc1fb8c43e9893f2d81e00f49e7ffd472d86e7d1107","width":1600,"height":1200,"focus":[0.57,0.72,1.5]}
+  ],
+  "tavce_gravce": [
+    {"shot":1,"from":"ed4853f6e67dbc942bc3c4f082930122002936507ef8e01f8e39de62e747e273","sha256":"dcd39e96800660a4e1477f0fd09860cfb671eb3e9e0b3edaf975af67643337df","width":1600,"height":1200,"focus":[0.4,0.42,1.25]},
+    {"shot":2,"from":"5ac6425df102f2f857021b8f17e3c225afc780828ad585f7d554ce3bec393088","sha256":"7825a73c7975a1c42407d1303228e7bb67a3f6a58ea35b610111623b41d99bea","width":1600,"height":1200,"focus":[0.505,0.48,1.4]},
+    {"shot":3,"from":"7714bcfec951efecb06e22293da57b27397d264fa7ec9d80435568d74e4b5623","sha256":"510b667b0323e14d4aea9be2875c74d0e44538fabf029f44273bcdc0a5d59125","width":1600,"height":1200,"focus":[0.5,0.5,1.1]},
+    {"shot":4,"from":"d364ae90ee9b671e7ae036cca6597e0ed9e930887b5bd9cd74c970db3e7ae990","sha256":"dc4cb9bdd881bd1ce911252f029c695a81685c44ff2fc6fc1c9226109c1e9784","width":1600,"height":1200,"focus":[0.5,0.7,1.6]},
+    {"shot":5,"from":"4c2b91a88e9f77bfe9aacfbb1d917f793fa9165ad99f1c1f1c774099c95a2012","sha256":"bf048bca5f745d86793e6de57529925f65c1cdc59ecd6a930a2fe5e72c0dd902","width":1600,"height":1200,"focus":[0.49,0.67,1.4]}
+  ],
+  "stipska_pastrmajlija": [
+    {"shot":1,"from":"7c0210cb0fd799950fbb4c355e16aed1d9df6e5b839a20c151624e03bd61a653","sha256":"6fa07b959efbfac0fbfef526930fc754d4a2002e576226a8f98c827118080a04","width":1600,"height":1200,"focus":[0.3,0.55,1.25]},
+    {"shot":2,"from":"5bf20c3d6ce58748539f9532e4559fb1836796a2e58375d6efd4ab3d7e88ec8a","sha256":"e9cde12c872d4caef5bd340b6854e1ef15feea5b4fd25981d8c28f3a38d6d066","width":1600,"height":1200,"focus":[0.45,0.6,1.6]},
+    {"shot":3,"from":"167cf5f2b6661717a3df7f95f9cba67c94a65b5b8490ebd14ce763244e92f8ad","sha256":"a62d2252446ed6a95941de0b84cfb5dad315ca5f7399051129196795c5b3fb79","width":1600,"height":1200,"focus":[0.4,0.5,1.15]},
+    {"shot":4,"from":"fa8f5ac16bd539bc6153fedd93c044354e5f3d9628072384e27144fc1d283b93","sha256":"a477cf71d8fa7a853460c83c8c9693ba06e297c430db8b4daab942176e81cdb0","width":1600,"height":1200,"focus":[0.56,0.76,1.7]},
+    {"shot":5,"from":"b01b467e23b523ee19db9b858740d081326bced9e52d0ee15bb23cbca2b75348","sha256":"3ac61d079733a4cd0110854e0e8ca765296036db9560ef1b7c18f126ae981ed6","width":1600,"height":1200,"focus":[0.45,0.7,1.35]}
+  ],
+  "moussaka": [
+    {"shot":1,"from":"4c40de41485f0c6efd16c3b259efaac0fcd22c917af01c1e04031408d52afed7","sha256":"55bc0da8bbd40ce27b87ef9d4ea6f7483d293c25d64882d3d057fd5375fd1c94","width":1600,"height":1200,"focus":[0.42,0.38,1.25]},
+    {"shot":2,"from":"7780484ee09ba1fdd47f1429d6d4bcbadf2dd26a1a1b508a9daf83216da8eada","sha256":"b4acbf58ed92345c87f75a992e2242a04b423b2c2b5d0943b9f233415ae164ef","width":1600,"height":1200,"focus":[0.495,0.55,1.6]},
+    {"shot":3,"from":"cd0ff970dd79641e0f8394cbdc0ad781a9089022f5af9fa715d5631ad2d00f09","sha256":"a0e60ffdb78138b71bd604fbb3a0aac48e8901965b795845320bd075aa04a79a","width":1600,"height":1200,"focus":[0.5,0.5,1]},
+    {"shot":4,"from":"65d3d462ca9714197d7600c6b38d45cdd9fcc2329f5030a3f96c2794f95b4187","sha256":"0a639515a331ef0db95d29ef7763aa2330ed724a187e206d5612a1f194dcc5c5","width":1600,"height":1200,"focus":[0.52,0.75,1.6]},
+    {"shot":5,"from":"e0f1d14a68d530f54961019a7407ec4b3025fea3879f9ecf477866bed2e997e7","sha256":"4ccc5f32875cc40f6b65e99d031e84d92d8481de716eac1c04dd1f77ffc257f9","width":1600,"height":1200,"focus":[0.49,0.68,1.5]}
+  ],
+  "horiatiki_salata": [
+    {"shot":1,"from":"16958ad7e1b9b83e330a2185652cac980b9c0e53d7c5c9504009a013d1502577","sha256":"fecaabbdf766e04f59eca66667c09d6c276e6e8d7d78712255c8e881022d6288","width":1600,"height":1200,"focus":[0.45,0.45,1.2]},
+    {"shot":2,"from":"7f909fd5d7f58ee5813a40c806655ac7570a53983df8a286eb84f73c0ecd484d","sha256":"cf010f56f82377a969505b357451df8f4af4ed35e2676395b629a1b2bde73029","width":1600,"height":1200,"focus":[0.5,0.49,1.5]},
+    {"shot":3,"from":"2aeb315aaf6a0b306d86e50cdfcf8e3a78bff1445f375b78db78f3ca605bc960","sha256":"06300832f36abe4ecb7a1738fe30426c028eed8a0b85212421994fb5bd4fb99d","width":1600,"height":1200,"focus":[0.6,0.4,1.1]},
+    {"shot":4,"from":"a782c9df8da34950cf8d0ce7af12f2c866548dcba73835272488dd34206a3a95","sha256":"a0ee04c8f9e217acef961a4770b2d23a2b6bcca913fd329de15a73e5978c84f2","width":1600,"height":1200,"focus":[0.52,0.75,1.65]},
+    {"shot":5,"from":"8724bfaa4ed2077ecfb9f782a46deeeefac4eb092834d8d155e877c2b7c3ee57","sha256":"c3a26bd7d0bd4d0cc9b1b5468722f3d768698515f291f8b87d70b8e45174e16e","width":1600,"height":1200,"focus":[0.52,0.66,1.4]}
+  ],
+  "souvlaki_hirino": [
+    {"shot":1,"from":"3b70b0099f338f0b09c2b5255903e6ecaaba97887cf82a524ef14815b87ab4e7","sha256":"595943128ca7e77544ff94638a921019765270641a6af6a3876745253360bc3a","width":1600,"height":1200,"focus":[0.45,0.42,1.25]},
+    {"shot":2,"from":"0f518d96b8c35f91d35642f4e53d8be5ea290c557461e9f13c5b1bd6e7a6dd64","sha256":"2e4c7b47c2799e12529ff2c64c3cad2c654c0736476daebb74326af4879fd25d","width":1600,"height":1200,"focus":[0.56,0.55,1.25]},
+    {"shot":3,"from":"d6b6a470c1adfdbd91d0f6f2cae98ca804ad5a6338ae67eb884f83c58a74d668","sha256":"6b29e51f046d6e49b00b3bacb871c7a19897d4c9caa617bd7105758714978a93","width":1600,"height":1200,"focus":[0.42,0.5,1.15]},
+    {"shot":4,"from":"0a9f7f7012a488a72b1d05e1e9b64ac505574ce697efda5dfb4bc2f754280764","sha256":"221a8bd56383f030dae0c6666361c800f441d6701ebd45eb9df21f57cd077619","width":1600,"height":1200,"focus":[0.62,0.72,1.6]},
+    {"shot":5,"from":"6064dafacd019fab7bd0aeaeadb523ac70775c106b37c243e6ca261e9212b308","sha256":"3c7b8f25812206b210e9a4e77d6b6e9d730c51f3a20f1ce719e1206481edc5bd","width":1600,"height":1200,"focus":[0.58,0.72,1.45]}
+  ],
+  "pastitsio": [
+    {"shot":1,"from":"8c081fd71ee2f9da3204f74e698d3e55d0ce7d0e9d54b2c925becee9c5634f3f","sha256":"f586e59a149704d838df9ee56203a94c0843e30f114c24135c1f8195747980d4","width":1600,"height":1200,"focus":[0.6,0.48,1.25]},
+    {"shot":2,"from":"26dbc76037c636c58897781faa1acb17122ec95fdf33941ec6c3e90ffb8eda15","sha256":"ca7e058d92151665c31c5e91554813d8f9ee7f14ffb0e98c5e8fcf97cd51e897","width":1600,"height":1200,"focus":[0.505,0.45,1.6]},
+    {"shot":3,"from":"604718e613fe639150e840b7e23b7510975b66a50069211e781da5604ff157cf","sha256":"88e00ca9314d2910f6f1e6adb64b3e93036a50588dd629b99e8e5c947df913c5","width":1600,"height":1200,"focus":[0.5,0.5,1.05]},
+    {"shot":4,"from":"5d3e7f8619ab209baaf183b65635d8cd27abdce9cbb2770e876fcefb20ac7cbc","sha256":"8262162c85671565b7d71643f16b09f05c013c7bd05e92f7e24ab307183bca99","width":1600,"height":1200,"focus":[0.47,0.74,1.6]},
+    {"shot":5,"from":"456d2ce3166d6f9c91d996151c6fedfdb43bf2a08c0bc4f29816d83a3f619d0d","sha256":"256634d9e800a6c256abf590fa5752f987d8a8e3da813a6d87a7cf3b0d0feb71","width":1600,"height":1200,"focus":[0.5,0.72,1.45]}
+  ],
+  "fasolada": [
+    {"shot":1,"from":"c3f181acb00fca9e370723fad066c9e28a0b12188dac382cac900e207e80a5ff","sha256":"fd8ed922e7b6d3bc4833c136debbe252d165457ff5b6cb20876f394660c1eaa7","width":1600,"height":1200,"focus":[0.5,0.42,1.25]},
+    {"shot":2,"from":"4f9b3ee40d43de7cfea5794decc448acefe4c8fc12dbf359d55fe8e1fc6494a1","sha256":"d5cf612c7ab543f8898ed01e9a3ba381424eb4df9924819e615ef0640a156ae5","width":1600,"height":1200,"focus":[0.505,0.49,1.55]},
+    {"shot":3,"from":"bdd3a0844b8f3cf01ff30e3bbb91fdc7d4acaa10e4cf5c45644421a6c474e2f3","sha256":"78318a377b546bf4d338b1197e0766ca7f684c37df77fb30c5a3029fb97c3fde","width":1600,"height":1200,"focus":[0.55,0.5,1.15]},
+    {"shot":4,"from":"9da5258f39233d07572a880fb3ebdc1fcaa0b403dd99b9824a9f3eeb6b06e640","sha256":"f47fe0cb7ff286e633bdf21e91a41529d782ac8b99eadd6965e926cb4086d428","width":1600,"height":1200,"focus":[0.45,0.7,1.6]},
+    {"shot":5,"from":"1a97e74469193c8c85d882fea4eceea55605d2d22b63bd9d42a30b7da3ae4ecd","sha256":"730544b0dad5c8da8b312c36c8d1d956e7fcbc15841b234d4d788f91fcf6043a","width":1600,"height":1200,"focus":[0.45,0.68,1.4]}
+  ],
+  "dakos": [
+    {"shot":1,"from":"8e4c9533c7b9af4008e927b51c2bc65a6fec3185d55fc047b29138aef4bc79ad","sha256":"bccc43b91a2ee010bde58c08ff5aacee7c075f0edcaa1a2d007830e874ec6c29","width":1600,"height":1200,"focus":[0.45,0.48,1.2]},
+    {"shot":2,"from":"734f8573d92f66de5fe28820f2f5eb76c1d1d9a9e7e7476d9db98bab145fbf54","sha256":"767faf916bf1195a37af2c747491387649a83a87b1ee288efc6e0d9bc93cdedc","width":1600,"height":1200,"focus":[0.49,0.49,1.55]},
+    {"shot":3,"from":"19a4039c3afdf1dce8f5019c06ab4c710291044a1ec8f9aee354191372a3ecc3","sha256":"237b41de41032a9ffd9186f0b35a04ad87dda499c8262e6a82a769c8e2c7f74e","width":1600,"height":1200,"focus":[0.55,0.45,1]},
+    {"shot":4,"from":"1efa38cc9e8354d0e73fd50d2f821e54ee6bc8459e65dd950d4a182f3c3050ab","sha256":"452dd8a8d437bf862e6bfec37de21b881bbba50db48c8759a333e67dff1f7d8e","width":1600,"height":1200,"focus":[0.45,0.75,1.7]},
+    {"shot":5,"from":"7b51276766d76de9b03c27a10799da0f3210a9c9ce326d2f0a9683b46a878706","sha256":"22d85984344018afc62c4e4dfd8e5a404900c763dea02bb57abccf800a2293fb","width":1600,"height":1200,"focus":[0.53,0.72,1.5]}
+  ],
+  "galaktoboureko": [
+    {"shot":1,"from":"a238e0f1effa2f02a4e9b2edd91c7c552bc4b3ae94292dbaac89c8236256ad26","sha256":"59fd65fefde2e0813486924b6504f3e27a33691e3d0f3ed7451c8f5da47896cd","width":1600,"height":1200,"focus":[0.4,0.55,1.25]},
+    {"shot":2,"from":"84139a7e974e2720c4c44e2aa6c28d73dd2f00feff918859eaabafa27541d907","sha256":"2d9982da4af9dbe0c8adc1c88af7eecc668274add95c23d59ba4336eb7f039a7","width":1600,"height":1200,"focus":[0.49,0.52,1.6]},
+    {"shot":3,"from":"41f9d343d4c2fe3bd5cff6926205d4f8278ab3e662fe4581b77db9ba3546a5a0","sha256":"05dd104587771b34b6ca8836e7dd404f47a3de6a01b3c4619e6e8e6e0ccac8b2","width":1600,"height":1200,"focus":[0.5,0.5,1.05]},
+    {"shot":4,"from":"d5010697b35f4d71216a21974aab5b6e20fe99b2cb1dbe78943fbc6da3137ea1","sha256":"b620fb1b75868a9af84e27dd655e13697cc03cdc6b8925660c1d02ab047e11da","width":1600,"height":1200,"focus":[0.5,0.74,1.6]},
+    {"shot":5,"from":"8e7d3c48efe20431c82c67b5bb0b2772cffda4f62d31dd7f048c93600968c435","sha256":"b2915273cca3e901e6240a56cd1182f2511ec021a1d9c59ff0f838c3e323ca87","width":1600,"height":1200,"focus":[0.52,0.68,1.45]}
   ]
 }

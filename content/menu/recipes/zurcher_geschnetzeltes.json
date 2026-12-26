@@ -1,0 +1,239 @@
+{
+ "id": "zurcher_geschnetzeltes",
+ "place": {
+  "en": "Zürich",
+  "fil": "Zürich",
+  "it": "Zurigo"
+ },
+ "about": {
+  "en": "Zürich’s sliced veal is browned quickly in small batches. Wine lifts the browned bits from the pan into a pale cream sauce that pairs well with crisp potato rösti.",
+  "fil": "Mabilis na bina-brown nang paunti-unti ang hiniwang veal ng Zürich. Inaangat ng wine ang dikit sa kawali papunta sa maputlang cream sauce na bagay sa malutong na potato rösti.",
+  "it": "A Zurigo il vitello a striscioline si rosola in fretta, poco alla volta. Il vino stacca il fondo dalla padella e lo porta in una salsa chiara alla panna, ottima con il rösti di patate croccante."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Veal with cream sauce and 1 rösti",
+  "fil": "Veal na may cream sauce at 1 rösti",
+  "it": "Vitello in salsa alla panna e 1 rösti"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 615,
+  "protein": 35,
+  "carbs": 32,
+  "fat": 37,
+  "saturated": 22,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Veal cutlets",
+      "fil": "Hiniwang veal (cutlet)",
+      "it": "Fettine di vitello"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "inalisan ng sobrang taba",
+      "it": "mondate"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Pamintang itim",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Shallots",
+      "fil": "Shallot",
+      "it": "Scalogni"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "70",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritati"
+     }
+    },
+    {
+     "food": {
+      "en": "Button mushrooms",
+      "fil": "Button mushroom",
+      "it": "Funghi champignon"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry na white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Veal stock",
+      "fil": "Veal stock",
+      "it": "Brodo di vitello"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared potato rösti",
+      "fil": "Ready-made na potato rösti",
+      "it": "Rösti di patate pronti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "500",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the rösti as directed until crisp and hot. Keep warm. Cut the veal across the grain into 5 mm strips. Pat dry, season with salt and pepper and toss with the flour.",
+    "fil": "Initin ang rösti ayon sa instruksyon hanggang malutong at mainit. Panatilihing mainit. Hiwain ang veal nang pasalungat sa hilatsa sa 5 mm na strip. Patuyuin, timplahan ng asin at paminta at haluan ng harina.",
+    "it": "Scaldate i rösti come indicato, finché sono croccanti e caldi. Teneteli in caldo. Tagliate il vitello contro fibra a strisce di 5 mm. Asciugatele, salate, pepate e infarinatele."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a wide skillet over medium-high heat. Brown the veal in three quick batches, using 5 g butter each time, about 1-2 minutes per batch. Transfer to a plate.",
+    "fil": "Painitin ang malapad na kawali sa katamtamang-mataas na apoy. I-brown ang veal sa tatlong mabilis na salang, gamit ang 5 g butter bawat isa, mga 1-2 minuto bawat salang. Ilipat sa plato.",
+    "it": "Scaldate una padella larga a fuoco medio-alto. Rosolate il vitello in tre volte veloci, usando 5 g di burro ogni volta, circa 1-2 minuti per volta. Trasferite in un piatto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the remaining butter, shallots and mushrooms. Fry for 5-6 minutes until golden. Pour in the wine, scrape the pan and boil until reduced by half. Stir in the stock and cream. Simmer for 5-7 minutes until lightly thickened.",
+    "fil": "Idagdag ang natirang butter, shallot at mushroom. Iprito nang 5-6 minuto hanggang golden. Ibuhos ang wine, kayurin ang kawali at pakuluin hanggang mangalahati. Ihalo ang stock at cream. Pakuluan nang marahan nang 5-7 minuto hanggang bahagyang lumapot.",
+    "it": "Aggiungete il burro rimasto, gli scalogni e i funghi. Cuocete per 5-6 minuti, finché sono dorati. Versate il vino, raschiate il fondo e fate ridurre della metà. Unite brodo e panna. Fate sobbollire per 5-7 minuti, finché si addensa leggermente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return the veal and its juices. Heat gently until the meat reaches 63°C, then rest off the heat for 3 minutes. Scatter with parsley and serve beside the rösti.",
+    "fil": "Ibalik ang veal at ang katas nito. Initin nang marahan hanggang umabot sa 63°C ang karne, saka ipahinga nang walang apoy nang 3 minuto. Budburan ng parsley at ihain katabi ng rösti.",
+    "it": "Rimettete il vitello con il suo succo. Scaldate piano finché la carne arriva a 63°C, poi lasciate riposare fuori dal fuoco per 3 minuti. Cospargete di prezzemolo e servite accanto ai rösti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 125
+ },
+ "checked": [],
+ "unsure": " Also holds: sulphites."
+}

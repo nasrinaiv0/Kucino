@@ -1,0 +1,211 @@
+{
+ "id": "horiatiki_salata",
+ "place": {
+  "en": "Greek village tables",
+  "fil": "Mga hapag sa nayon ng Greece",
+  "it": "Tavole dei villaggi greci"
+ },
+ "about": {
+  "en": "The tomato juices in a Greek village salad mingle with the oil to make a dressing at the bottom of the bowl. Serve the feta in one slab and break it up at the table.",
+  "fil": "Humahalo sa olive oil ang katas ng kamatis sa Greek village salad at nagiging dressing sa ilalim ng mangkok. Ihain nang buong tipak ang feta at hatiin na lang sa mesa.",
+  "it": "Nell’insalata greca di paese il succo dei pomodori si unisce all’olio e forma un condimento sul fondo della ciotola. Servite la feta in un’unica fetta e spezzatela a tavola."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 side plate with 50 g feta",
+  "fil": "1 platitong side dish na may 50 g feta",
+  "it": "1 piatto di contorno con 50 g di feta"
+ },
+ "minutes": {
+  "total": 15,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 316,
+  "protein": 10,
+  "carbs": 15,
+  "fat": 25,
+  "saturated": 9,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cucumber",
+      "fil": "Pipino",
+      "it": "Cetriolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Green bell pepper",
+      "fil": "Berdeng bell pepper",
+      "it": "Peperone verde"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small red onion",
+      "fil": "Maliit na pulang sibuyas",
+      "it": "Cipolla rossa piccola"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted Kalamata olives",
+      "fil": "Kalamata olive na walang buto",
+      "it": "Olive Kalamata denocciolate"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong sea salt",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Red wine vinegar",
+      "fil": "Red wine vinegar",
+      "it": "Aceto di vino rosso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Feta",
+      "fil": "Feta",
+      "it": "Feta"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in one block",
+      "fil": "buong tipak",
+      "it": "in un pezzo intero"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra-virgin olive oil",
+      "fil": "Extra-virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried Greek oregano",
+      "fil": "Tuyong Greek oregano",
+      "it": "Origano greco secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut tomatoes into generous wedges over a wide shallow dish, catching the juices. Sprinkle with salt and leave for 5 minutes while you prepare the remaining vegetables.",
+    "fil": "Hiwain ang kamatis nang malalaking wedge sa ibabaw ng malapad at mababaw na pinggan, sinasalo ang katas. Budburan ng asin at pabayaan nang 5 minuto habang inihahanda ang ibang gulay.",
+    "it": "Tagliate i pomodori a spicchi generosi sopra un piatto largo e basso, raccogliendo il succo. Salate e lasciate riposare 5 minuti mentre preparate le altre verdure."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Peel alternating strips from the cucumber and slice into thick half-moons. Trim the stem and seeds from the pepper and cut the flesh into rings. Slice the onion very thinly.",
+    "fil": "Balatan ang pipino nang salit-salit na guhit at hiwain nang makapal na kalahating-buwan. Alisin ang tangkay at buto ng pepper at hiwain nang pabilog. Hiwain ang sibuyas nang napakanipis.",
+    "it": "Pelate il cetriolo a strisce alternate e tagliatelo a mezzelune spesse. Togliete picciolo e semi al peperone e tagliate la polpa ad anelli. Affettate la cipolla sottilissima."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the cucumber, pepper, onion and olives to the tomatoes. Sprinkle with vinegar and 2 tbsp olive oil. Turn the pieces over gently once or twice in their juices.",
+    "fil": "Idagdag sa kamatis ang pipino, pepper, sibuyas at olive. Patakan ng suka at 2 kutsarang olive oil. Dahan-dahang baligtarin ang mga piraso sa sarili nilang katas nang isa o dalawang beses.",
+    "it": "Aggiungete ai pomodori cetriolo, peperone, cipolla e olive. Condite con l’aceto e 2 cucchiai di olio d’oliva. Rigirate delicatamente i pezzi nel loro succo una o due volte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain the feta and lay the slab on top. Rub oregano between your fingers over the salad. Pour on the remaining oil and divide at the table.",
+    "fil": "Patuluin ang feta at ipatong nang buo sa ibabaw. Kuskusin sa daliri ang oregano sa ibabaw ng salad. Ibuhos ang natirang mantika at paghati-hatian sa mesa.",
+    "it": "Scolate la feta e adagiate la fetta intera sopra. Sbriciolate l’origano tra le dita sull’insalata. Versate l’olio rimasto e fate le porzioni a tavola."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 207
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat). Also holds: sulphites."
+}

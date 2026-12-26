@@ -1,0 +1,244 @@
+{
+ "id": "fiskesuppe",
+ "place": {
+  "en": "Bergen",
+  "fil": "Bergen",
+  "it": "Bergen"
+ },
+ "about": {
+  "en": "Bergen’s creamy fish soups often balance a little vinegar with a touch of sugar. Fine strips of root vegetables cook quickly and stay distinct in the broth.",
+  "fil": "Ang mga creamy na fish soup ng Bergen ay madalas may kaunting suka na binabalanse ng konting asukal. Mabilis maluto ang manipis na hiwa ng gulay at kita pa rin sa sabaw.",
+  "it": "Le cremose zuppe di pesce di Bergen spesso bilanciano un po’ di aceto con un pizzico di zucchero. Le verdure a filetti sottili cuociono in fretta e restano ben distinte nel brodo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl, one-quarter of the soup",
+  "fil": "1 bowl, one-quarter ng soup",
+  "it": "1 ciotola, un quarto della zuppa"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 395,
+  "protein": 28,
+  "carbs": 21,
+  "fat": 22,
+  "saturated": 14,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Skinless cod fillet",
+      "fil": "Fillet ng cod na walang balat",
+      "it": "Filetto di merluzzo senza pelle"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fish stock",
+      "fil": "Fish stock",
+      "it": "Brodo di pesce"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Celeriac",
+      "fil": "Celeriac",
+      "it": "Sedano rapa"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelato"
+     }
+    },
+    {
+     "food": {
+      "en": "Small leek",
+      "fil": "Maliit na leek",
+      "it": "Porro piccolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavato"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "White wine vinegar",
+      "fil": "White wine vinegar",
+      "it": "Aceto di vino bianco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "White pepper",
+      "fil": "Puting paminta",
+      "it": "Pepe bianco"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Check the cod for pin bones, remove them and cut the fish into 3 cm pieces. Slice the carrot, celeriac and leek into fine matchsticks. Bring the stock almost to a boil in a small pan.",
+    "fil": "Tingnan kung may tinik ang cod, alisin at hiwain ang isda sa 3 cm na piraso. Hiwain ang carrot, celeriac at leek na parang manipis na posporo. Painitin ang stock sa maliit na kaldero hanggang halos kumulo.",
+    "it": "Controllate che il merluzzo non abbia lische, toglietele e tagliate il pesce a pezzi di 3 cm. Tagliate carota, sedano rapa e porro a fiammiferi sottili. Portate il brodo quasi a bollore in un pentolino."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a soup pot melt the butter over medium heat. Stir in the flour for 2 minutes, keeping it pale. Whisk in the hot stock a ladleful at a time to make a smooth base.",
+    "fil": "Sa soup pot, tunawin ang butter sa katamtamang apoy. Ihalo ang harina nang 2 minuto, panatilihing maputla. I-whisk ang mainit na stock nang paisa-isang sandok para makinis ang base.",
+    "it": "In una pentola fate sciogliere il burro a fuoco medio. Mescolate la farina per 2 minuti senza farla colorire. Versate il brodo caldo un mestolo alla volta, con la frusta, fino a ottenere una base liscia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the carrot and celeriac. Simmer for 6 minutes, then add the leek and cream. Slip in the fish and poach gently for 4-6 minutes until it flakes and reaches 63°C.",
+    "fil": "Idagdag ang carrot at celeriac. Pakuluan nang mahina nang 6 minuto, saka idagdag ang leek at cream. Ilubog ang isda at i-poach nang dahan-dahan nang 4-6 minuto hanggang naghihimay at umabot sa 63°C.",
+    "it": "Aggiungete carota e sedano rapa. Fate sobbollire 6 minuti, poi unite il porro e la panna. Immergete il pesce e cuocetelo dolcemente per 4-6 minuti, finché si sfalda e raggiunge 63°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the vinegar with the sugar. Take the soup off the heat and gently stir in the mixture a little at a time to taste. Add the pepper and scatter with parsley.",
+    "fil": "Haluin ang suka at asukal. Alisin ang sopas sa apoy at dahan-dahang ihalo ang mixture nang paunti-unti ayon sa panlasa. Idagdag ang paminta at budburan ng parsley.",
+    "it": "Mescolate l’aceto con lo zucchero. Togliete la zuppa dal fuoco e incorporate delicatamente il composto poco alla volta, a gusto. Aggiungete il pepe e cospargete di prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains celery and sulphites.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May celery (kintsay) at sulphites.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene sedano e solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 99
+ },
+ "checked": [],
+ "unsure": "No salt is listed; the seasoning rests on the stock. Also holds: celery, sulphites."
+}

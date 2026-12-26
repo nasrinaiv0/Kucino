@@ -1,0 +1,193 @@
+{
+ "id": "mulgipuder",
+ "place": {
+  "en": "Mulgimaa",
+  "fil": "Mulgimaa",
+  "it": "Mulgimaa"
+ },
+ "about": {
+  "en": "Mulgimaa’s potato and barley porridge combines a smooth mash with whole, chewy grains. The traditional trick is to leave the barley sitting above the potatoes until both are tender.",
+  "fil": "Ang lugaw na patatas at barley ng Mulgimaa ay pinagsamang makinis na mash at buo, makunat na butil. Ang sinaunang diskarte ay iwan ang barley sa ibabaw ng patatas hanggang lumambot pareho.",
+  "it": "La polentina di patate e orzo del Mulgimaa unisce un purè liscio a chicchi interi e gommosi. Il trucco tradizionale è lasciare l’orzo sopra le patate finché entrambi sono teneri."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl with fried pork and onion",
+  "fil": "1 mangkok na may pritong baboy at sibuyas",
+  "it": "1 ciotola con maiale rosolato e cipolla"
+ },
+ "minutes": {
+  "total": 90,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 500,
+  "protein": 16,
+  "carbs": 69,
+  "fat": 19,
+  "saturated": 8,
+  "fibre": 11
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Pearl barley",
+      "fil": "Pearl barley",
+      "it": "Orzo perlato"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus more if needed",
+      "fil": "dagdagan pa kung kailangan",
+      "it": "altra se necessario"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked pork belly",
+      "fil": "Smoked na pork belly",
+      "it": "Pancetta di maiale affumicata"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "naka-dice",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritate finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the potatoes into 3 cm chunks and spread over the base of a heavy pot. Add the water and salt. Rinse the barley until the water runs clear.",
+    "fil": "Hiwain ang patatas sa 3 cm na piraso at ikalat sa ilalim ng makapal na kaldero. Ilagay ang tubig at asin. Banlawan ang barley hanggang luminaw ang tubig.",
+    "it": "Tagliate le patate a pezzi di 3 cm e distribuitele sul fondo di una pentola pesante. Aggiungete l’acqua e il sale. Sciacquate l’orzo finché l’acqua esce limpida."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scatter the barley evenly over the potatoes. Bring to a boil, then cover and simmer very gently for 55-70 minutes without stirring. Check occasionally, adding hot water if the grains look dry.",
+    "fil": "Ikalat nang pantay ang barley sa ibabaw ng patatas. Pakuluin, takpan at pakuluan nang napakarahan nang 55-70 minuto nang hindi hinahalo. Silipin paminsan-minsan at magdagdag ng mainit na tubig kung mukhang tuyo ang butil.",
+    "it": "Spargete l’orzo in modo uniforme sulle patate. Portate a bollore, poi coprite e fate sobbollire molto dolcemente per 55-70 minuti senza mescolare. Controllate ogni tanto e aggiungete acqua calda se i chicchi sembrano asciutti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, render the pork belly slowly in a skillet until golden and crisp, about 10 minutes. Add the onions and fry for 8-10 minutes until soft and browned.",
+    "fil": "Samantala, dahan-dahang tunawin ang taba ng pork belly sa kawali hanggang golden at malutong, mga 10 minuto. Ilagay ang sibuyas at iprito nang 8-10 minuto hanggang lumambot at mag-brown.",
+    "it": "Nel frattempo, fate sciogliere lentamente il grasso della pancetta in padella finché è dorata e croccante, circa 10 minuti. Unite le cipolle e rosolatele per 8-10 minuti, finché sono morbide e brunite."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "When the barley is tender, spoon off any excess cooking liquid and keep it nearby. Mash potatoes and barley together with the butter, leaving the grains intact.",
+    "fil": "Kapag malambot na ang barley, salukin ang sobrang sabaw at itabi sa malapit. I-mash nang magkasama ang patatas at barley kasama ang butter, nang buo pa ang mga butil.",
+    "it": "Quando l’orzo è tenero, togliete il liquido di cottura in eccesso e tenetelo da parte. Schiacciate insieme patate e orzo con il burro, lasciando interi i chicchi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat with a wooden spoon, adding back enough liquid for a thick porridge. Spoon the pork, onions and a little pan fat on top.",
+    "fil": "Batihin gamit ang kahoy na sandok at ibalik ang sapat na sabaw para maging malapot na lugaw. Ipatong ang baboy, sibuyas at kaunting mantika mula sa kawali.",
+    "it": "Lavorate con un cucchiaio di legno, riaggiungendo tanto liquido quanto basta per una polentina densa. Disponete sopra il maiale, le cipolle e un po’ del grasso di cottura."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Barley holds gluten.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May gluten ang barley.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. L’orzo contiene glutine."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 153
+ },
+ "checked": [],
+ "unsure": " Also holds: barley."
+}

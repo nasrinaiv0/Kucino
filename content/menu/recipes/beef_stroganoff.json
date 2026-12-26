@@ -1,0 +1,269 @@
+{
+ "id": "beef_stroganoff",
+ "place": {
+  "en": "Russian restaurant tradition",
+  "fil": "Tradisyon ng mga restawran sa Russia",
+  "it": "Tradizione dei ristoranti russi"
+ },
+ "about": {
+  "en": "Beef Stroganoff has traveled far from Russian restaurant kitchens. In this version, quick-seared tenderloin meets a mustard and sour cream sauce with crisp potato straws alongside.",
+  "fil": "Malayo na ang narating ng Beef Stroganoff mula sa mga kusina ng restawran sa Russia. Sa bersyong ito, ang tenderloin na mabilis na sine-sear ay may sarsang mustard at sour cream, katabi ang malutong na potato straws.",
+  "it": "Il manzo alla Stroganoff ha fatto molta strada dalle cucine dei ristoranti russi. In questa versione, il filetto scottato velocemente incontra una salsa di senape e panna acida, con patatine a fiammifero croccanti accanto."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Beef in mushroom sauce and potato straws",
+  "fil": "Baka sa sarsang may kabute at potato straws",
+  "it": "Manzo in salsa ai funghi e patatine a fiammifero"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 700,
+  "protein": 41,
+  "carbs": 36,
+  "fat": 44,
+  "saturated": 15,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef tenderloin",
+      "fil": "Beef tenderloin",
+      "it": "Filetto di manzo"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "natanggalan ng sobrang taba",
+      "it": "rifilato"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral frying oil",
+      "fil": "Mantikang pamprito na walang lasa",
+      "it": "Olio neutro per friggere"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettata sottile"
+     }
+    },
+    {
+     "food": {
+      "en": "Button mushrooms",
+      "fil": "Button mushrooms",
+      "it": "Funghi champignon"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Sabaw ng baka",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared mustard",
+      "fil": "Prepared mustard",
+      "it": "Senape pronta"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Full-fat sour cream",
+      "fil": "Full-fat sour cream",
+      "it": "Panna acida intera"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Slice potatoes into 3 mm matchsticks. Rinse and dry very thoroughly. Heat oil to 175°C in a deep pan no more than one-third full. Fry in small batches for 3-5 minutes until golden. Drain, salt lightly and keep warm.",
+    "fil": "Hiwain ang patatas sa 3 mm na palito. Banlawan at patuyuing mabuti. Painitin ang mantika sa 175°C sa malalim na kawali na hindi hihigit sa sangkatlo ang laman. Iprito nang paunti-unti nang 3-5 minuto hanggang golden. Patuluin, asinan nang bahagya at panatilihing mainit.",
+    "it": "Tagliate le patate a fiammiferi di 3 mm. Sciacquatele e asciugatele molto bene. Scaldate l’olio a 175°C in un tegame profondo, riempito non oltre un terzo. Friggete poche alla volta per 3-5 minuti, finché sono dorate. Scolatele, salatele leggermente e tenetele in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut beef across the grain into 1 cm strips. Pat dry, then season with remaining salt and pepper.",
+    "fil": "Hiwain ang baka nang pahalang sa himaymay sa 1 cm na strips. Tapikin hanggang matuyo, saka timplahan ng natirang asin at paminta.",
+    "it": "Tagliate il manzo controfibra a striscioline di 1 cm. Tamponatele, poi conditele con il sale rimasto e il pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat half the butter in a broad skillet. Sear strips in small batches over high heat until browned and 63°C inside. Rest on a plate for at least 3 minutes.",
+    "fil": "Painitin ang kalahati ng butter sa malapad na kawali. I-sear ang strips nang paunti-unti sa malakas na apoy hanggang mag-brown at 63°C sa loob. Ipahinga sa plato nang hindi bababa sa 3 minuto.",
+    "it": "Scaldate metà del burro in una padella ampia. Rosolate le striscioline poche alla volta a fuoco vivo, finché sono brunite e raggiungono 63°C all’interno. Lasciatele riposare su un piatto per almeno 3 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook onion and mushrooms in remaining butter until golden, about 8 minutes. Stir in flour for 1 minute. Whisk in stock and mustard, then simmer until lightly thickened.",
+    "fil": "Lutuin ang sibuyas at kabute sa natirang butter hanggang golden, mga 8 minuto. Ihalo ang harina nang 1 minuto. Batihin papasok ang sabaw at mustard, saka pakuluan nang marahan hanggang lumapot nang kaunti.",
+    "it": "Cuocete cipolla e funghi nel burro rimasto finché sono dorati, circa 8 minuti. Incorporate la farina per 1 minuto. Versate brodo e senape mescolando con la frusta, poi fate sobbollire finché la salsa si addensa leggermente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir a little hot sauce into the sour cream. Return to the skillet with beef and juices. Warm gently without boiling. Sprinkle with parsley and serve with potato straws.",
+    "fil": "Ihalo ang kaunting mainit na sarsa sa sour cream. Ibalik sa kawali kasama ang baka at katas nito. Painitin nang dahan-dahan nang hindi pinakukulo. Budburan ng parsley at ihain na may potato straws.",
+    "it": "Stemperate un po’ di salsa calda nella panna acida. Rimettete tutto in padella con il manzo e i suoi succhi. Scaldate dolcemente senza far bollire. Cospargete di prezzemolo e servite con le patatine a fiammifero."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains mustard.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May mustasa.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene senape."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 166
+ },
+ "checked": [],
+ "unsure": " Also holds: mustard."
+}

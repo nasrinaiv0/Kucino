@@ -1,0 +1,260 @@
+{
+ "id": "ossobuco_alla_milanese",
+ "place": {
+  "en": "Milan, Lombardy",
+  "fil": "Milan, Lombardy",
+  "it": "Milano, Lombardia"
+ },
+ "about": {
+  "en": "The hollow bone in the middle of each veal shank gives this Milanese braise its name. A fresh mince of lemon zest, parsley and garlic brightens the gravy.",
+  "fil": "Ang butas na buto sa gitna ng bawat veal shank ang pinagmulan ng pangalan ng lutong ito sa Milan. Pinasasariwa ang sarsa ng bagong tadtad na balat ng lemon, parsley at bawang.",
+  "it": "L’osso cavo al centro di ogni fetta di stinco di vitello dà il nome a questo brasato milanese. Un trito fresco di scorza di limone, prezzemolo e aglio ravviva il sugo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 shank with sauce and gremolata",
+  "fil": "1 shank na may sarsa at gremolata",
+  "it": "1 ossobuco con sugo e gremolata"
+ },
+ "minutes": {
+  "total": 160,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 491,
+  "protein": 43,
+  "carbs": 11,
+  "fat": 30,
+  "saturated": 14,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cross-cut veal shanks",
+      "fil": "Hiwang veal shank",
+      "it": "Ossibuchi di vitello tagliati di traverso"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "300 g each",
+      "fil": "300 g bawat isa",
+      "it": "300 g ciascuno"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Celery",
+      "fil": "Celery",
+      "it": "Sedano"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Veal or beef stock",
+      "fil": "Veal o beef stock",
+      "it": "Brodo di vitello o di manzo"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Unwaxed lemon",
+      "fil": "Lemon na walang wax",
+      "it": "Limone non trattato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "small",
+      "fil": "maliit",
+      "it": "piccolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Flat-leaf parsley",
+      "fil": "Flat-leaf na parsley",
+      "it": "Prezzemolo a foglia piatta"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Snip the membrane around each shank in three places to stop curling. Season with salt and pepper, then dust lightly with flour.",
+    "fil": "Gupitin sa tatlong lugar ang lamad sa paligid ng bawat shank para hindi kumulot. Timplahan ng asin at paminta, saka budburan nang manipis ng harina.",
+    "it": "Incidete in tre punti la membrana attorno a ogni ossobuco perché non si arricci. Salate e pepate, poi infarinate leggermente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt half the butter in a wide heavy casserole. Brown the meat in batches over medium heat for 4 minutes per side. Set aside.",
+    "fil": "Tunawin ang kalahati ng butter sa malapad at makapal na kaserola. Papulahin ang karne nang paunti-unti sa katamtamang apoy, 4 minuto bawat panig. Itabi muna.",
+    "it": "Fate sciogliere metà del burro in un’ampia casseruola dal fondo spesso. Rosolate la carne poco per volta a fuoco medio, 4 minuti per lato. Tenete da parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion, carrot and celery in the remaining butter for 8 minutes. Stir in wine and scrape up the browned bits. Reduce by half.",
+    "fil": "Palambutin ang sibuyas, carrot at celery sa natirang butter nang 8 minuto. Ihalo ang wine at kayurin ang mga dumikit sa ilalim. Pakuluin hanggang kalahati na lang.",
+    "it": "Fate appassire cipolla, carota e sedano nel burro rimasto per 8 minuti. Unite il vino e raschiate il fondo di cottura. Fate ridurre della metà."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Nestle the meat back in one layer. Add enough stock to reach halfway up the shanks. Cover and simmer very gently for 90-110 minutes, turning once, until a fork slips in easily and the meat exceeds 63°C.",
+    "fil": "Ibalik ang karne nang isang patong. Magdagdag ng stock hanggang umabot sa kalahati ng shanks. Takpan at pakuluin nang napakarahan nang 90-110 minuto, baligtarin nang isang beses, hanggang madaling matusok ng tinidor at lampas 63°C ang karne.",
+    "it": "Rimettete la carne in un solo strato. Aggiungete brodo fino a metà altezza degli ossibuchi. Coprite e fate sobbollire molto piano per 90-110 minuti, girando una volta, finché la forchetta entra facilmente e la carne supera 63°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Finely chop the yellow lemon zest with garlic and parsley. Lift out shanks to rest at least 3 minutes. Boil the sauce until glossy, spoon over the meat and scatter with the gremolata.",
+    "fil": "Tadtarin nang pino ang dilaw na balat ng lemon kasama ang bawang at parsley. Hanguin ang shanks at ipahinga nang kahit 3 minuto. Pakuluin ang sarsa hanggang kumintab, ibuhos sa karne at budburan ng gremolata.",
+    "it": "Tritate finemente la scorza gialla del limone con aglio e prezzemolo. Togliete gli ossibuchi e fateli riposare almeno 3 minuti. Fate bollire il sugo finché è lucido, versatelo sulla carne e cospargete con la gremolata."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains celery and sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May celery (kintsay) at sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene sedano e solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 11
+ },
+ "checked": [],
+ "unsure": "Bought stock may contain celery and other allergens. Also holds: celery, sulphites."
+}

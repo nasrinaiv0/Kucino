@@ -1,0 +1,204 @@
+{
+ "id": "saltibarsciai",
+ "place": {
+  "en": "Lithuanian summer kitchens",
+  "fil": "Mga kusina sa tag-init sa Lithuania",
+  "it": "Cucine d’estate lituane"
+ },
+ "about": {
+  "en": "Lithuanian summer tables pair cool, vividly pink beet soup with hot potatoes. The earthy shreds tint the kefir as they stand, while cucumber keeps its crunch.",
+  "fil": "Sa mga mesa sa Lithuania tuwing tag-init, ipinapares ang malamig at matingkad na pink na sopas na beet sa mainit na patatas. Kinukulayan ng kinayod na beet ang kefir habang nakababad, at nananatiling malutong ang pipino.",
+  "it": "Sulle tavole estive lituane, una zuppa di barbabietole fresca e di un rosa acceso si accompagna a patate calde. I filamenti terrosi tingono il kefir mentre riposano, e il cetriolo resta croccante."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 cold bowl and hot potatoes",
+  "fil": "1 malamig na mangkok at mainit na patatas",
+  "it": "1 ciotola fredda e patate calde"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 361,
+  "protein": 17,
+  "carbs": 52,
+  "fat": 11,
+  "saturated": 6,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked peeled beets",
+      "fil": "Lutong beets na binalatan",
+      "it": "Barbabietole cotte e pelate"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chilled",
+      "fil": "pinalamig",
+      "it": "fredde"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain kefir",
+      "fil": "Plain kefir",
+      "it": "Kefir bianco"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "chilled",
+      "fil": "pinalamig",
+      "it": "freddo"
+     }
+    },
+    {
+     "food": {
+      "en": "Cucumber",
+      "fil": "Pipino",
+      "it": "Cetriolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Scallions",
+      "fil": "Scallions",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh dill",
+      "fil": "Sariwang dill",
+      "it": "Aneto fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Small yellow potatoes",
+      "fil": "Maliliit na dilaw na patatas",
+      "it": "Patate gialle piccole"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "scrubbed",
+      "fil": "kinuskos nang malinis",
+      "it": "strofinate bene"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Coarsely grate the beets into a large bowl. Cut the cucumber into small dice. Thinly slice the scallions and chop the dill, setting a spoonful aside for the potatoes.",
+    "fil": "Kayurin nang magaspang ang beets sa malaking mangkok. Hiwain ang pipino sa maliliit na dice. Hiwain nang manipis ang scallions at tadtarin ang dill, at magtabi ng isang kutsara para sa patatas.",
+    "it": "Grattugiate grossolanamente le barbabietole in una ciotola grande. Tagliate il cetriolo a dadini. Affettate sottili i cipollotti e tritate l’aneto, tenendone da parte un cucchiaio per le patate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Rub the scallions and chopped dill with ½ tsp salt to release their fragrance. Add to the beets with the cucumber. Pour in cold kefir and stir until evenly pink. Refrigerate for 30 minutes.",
+    "fil": "Lamasin ang scallions at tinadtad na dill kasama ang ½ kutsaritang asin para lumabas ang bango. Idagdag sa beets kasama ang pipino. Ibuhos ang malamig na kefir at haluin hanggang pantay na pink. Ilagay sa ref nang 30 minuto.",
+    "it": "Strofinate i cipollotti e l’aneto tritato con ½ cucchiaino di sale per liberarne il profumo. Uniteli alle barbabietole con il cetriolo. Versate il kefir freddo e mescolate fino a ottenere un rosa uniforme. Mettete in frigorifero per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, halve large potatoes. Cover with water, add remaining salt and bring to a boil. Simmer for 15-20 minutes until tender. Drain and sprinkle with reserved dill.",
+    "fil": "Samantala, hatiin ang malalaking patatas. Takpan ng tubig, ilagay ang natirang asin at pakuluin. Pakuluan nang marahan nang 15-20 minuto hanggang lumambot. Patuluin at budburan ng itinabing dill.",
+    "it": "Nel frattempo, tagliate a metà le patate grandi. Copritele d’acqua, aggiungete il sale rimasto e portate a bollore. Fate sobbollire per 15-20 minuti, finché sono tenere. Scolate e cospargete con l’aneto tenuto da parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a separate pan, cover eggs with water, bring to a boil and simmer for 10 minutes until hard-cooked. Cool in cold water, peel and halve.",
+    "fil": "Sa hiwalay na kaserola, takpan ng tubig ang mga itlog, pakuluin at pakuluan nang marahan nang 10 minuto hanggang matigas. Palamigin sa malamig na tubig, balatan at hatiin.",
+    "it": "In un pentolino a parte, coprite le uova d’acqua, portate a bollore e fate sobbollire per 10 minuti, finché sono sode. Raffreddatele in acqua fredda, sgusciatele e tagliatele a metà."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir soup before ladling into bowls. Float half an egg on each and serve hot potatoes separately.",
+    "fil": "Haluin ang sopas bago isandok sa mga mangkok. Palutangin ang kalahating itlog sa bawat isa at ihain nang hiwalay ang mainit na patatas.",
+    "it": "Mescolate la zuppa prima di versarla nelle ciotole. Adagiate mezzo uovo in ognuna e servite a parte le patate calde."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 157
+ },
+ "checked": [],
+ "unsure": "Step 3 says to halve large potatoes, but the list asks for small yellow potatoes."
+}

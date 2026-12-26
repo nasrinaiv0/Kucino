@@ -1,0 +1,182 @@
+{
+ "id": "tarator",
+ "place": {
+  "en": "Bulgarian summer kitchens",
+  "fil": "Mga kusina ng Bulgaria tuwing tag-init",
+  "it": "Cucine estive bulgare"
+ },
+ "about": {
+  "en": "Tarator is a cold Bulgarian yogurt soup. Finely diced cucumber keeps a little crunch, while walnuts crushed with garlic lend body to the chilled broth.",
+  "fil": "Ang tarator ay malamig na sopas na yogurt ng Bulgaria. May kaunting lutong ang pinong hiniwang pipino, habang nagbibigay-lapot sa malamig na sabaw ang walnut na dinikdik kasama ng bawang.",
+  "it": "Il tarator è una zuppa fredda bulgara di yogurt. Il cetriolo a dadini piccoli resta un po’ croccante, mentre le noci pestate con l’aglio danno corpo al brodo freddo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 chilled bowl",
+  "fil": "1 malamig na mangkok",
+  "it": "1 ciotola fredda"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "rest": {
+  "en": "Chilling included",
+  "fil": "Kasama na ang pagpapalamig",
+  "it": "Raffreddamento incluso"
+ },
+ "nutrition": {
+  "energy": 251,
+  "protein": 8,
+  "carbs": 13,
+  "fat": 20,
+  "saturated": 5,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cucumbers",
+      "fil": "Pipino",
+      "it": "Cetrioli"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Walnut halves",
+      "fil": "Hinating walnut",
+      "it": "Gherigli di noce"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain whole-milk yogurt",
+      "fil": "Plain na whole-milk yogurt",
+      "it": "Yogurt bianco intero"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh dill",
+      "fil": "Sariwang dill",
+      "it": "Aneto fresco"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dice the cucumbers into small, even pieces, about 5 mm across. Toss with half the salt in a large bowl. Leave for 5 minutes, keeping the cucumber juices.",
+    "fil": "Hiwain ang pipino nang maliliit at pantay, mga 5 mm. Ihalo sa kalahati ng asin sa malaking mangkok. Pabayaan nang 5 minuto at itabi ang katas.",
+    "it": "Tagliate i cetrioli a dadini piccoli e regolari, di circa 5 mm. Mescolateli con metà del sale in una ciotola grande. Lasciateli 5 minuti, conservando il loro succo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grind the garlic, remaining salt and half the walnuts to a coarse paste in a mortar. Chop the rest of the nuts separately.",
+    "fil": "Dikdikin sa almires ang bawang, natirang asin at kalahati ng walnut hanggang maging magaspang na paste. Tadtarin nang hiwalay ang natirang nuts.",
+    "it": "Pestate nel mortaio l’aglio, il sale rimasto e metà delle noci fino a una pasta grossolana. Tritate a parte le noci restanti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk the yogurt until smooth. Beat in the garlic paste and slowly whisk in the cold water until the soup falls freely from a ladle. Fold in the cucumbers, juices, most of the dill and half the oil.",
+    "fil": "I-whisk ang yogurt hanggang makinis. Ihalo ang paste na bawang at dahan-dahang i-whisk ang malamig na tubig hanggang tuloy-tuloy na tumulo mula sa sandok. Ihalo ang pipino, katas, karamihan ng dill at kalahati ng mantika.",
+    "it": "Lavorate lo yogurt con la frusta finché è liscio. Incorporate la pasta d’aglio e aggiungete piano l’acqua fredda, finché la zuppa scende fluida dal mestolo. Unite i cetrioli, il succo, quasi tutto l’aneto e metà dell’olio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Refrigerate for 20 minutes. Stir before dividing among four cold bowls. Scatter the chopped walnuts and remaining dill over each serving and drizzle with the reserved oil.",
+    "fil": "Palamigin sa ref nang 20 minuto. Haluin bago hatiin sa apat na malamig na mangkok. Budburan ang bawat isa ng tinadtad na walnut at natirang dill at patakan ng itinabing mantika.",
+    "it": "Tenete in frigo per 20 minuti. Mescolate prima di dividere in quattro ciotole fredde. Cospargete ogni porzione con le noci tritate e l’aneto rimasto e irrorate con l’olio tenuto da parte."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 203
+ },
+ "checked": [],
+ "unsure": ""
+}

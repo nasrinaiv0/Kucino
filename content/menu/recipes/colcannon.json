@@ -1,0 +1,175 @@
+{
+ "id": "colcannon",
+ "place": {
+  "en": "Irish country cooking",
+  "fil": "Lutuing probinsya ng Ireland",
+  "it": "La cucina di campagna irlandese"
+ },
+ "about": {
+  "en": "In Irish kitchens, colcannon pairs floury potatoes with cabbage or kale. Serve the mash in a warm bowl with a well of melted butter for dipping each forkful.",
+  "fil": "Sa mga kusinang Irish, ang colcannon ay pagsasama ng floury na patatas at repolyo o kale. Ihain ang mash sa mainit na mangkok na may uka ng tunaw na butter na sawsawan ng bawat subo.",
+  "it": "Nelle cucine irlandesi il colcannon abbina patate farinose a cavolo cappuccio o cavolo riccio. Servite il purè in una ciotola calda con una fontana di burro fuso in cui intingere ogni forchettata."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 generous side portion",
+  "fil": "1 malaking side portion",
+  "it": "1 porzione abbondante di contorno"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 345,
+  "protein": 8,
+  "carbs": 44,
+  "fat": 16,
+  "saturated": 10,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Kale leaves",
+      "fil": "Dahon ng kale",
+      "it": "Foglie di cavolo riccio"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "stems removed",
+      "fil": "tinanggalan ng tangkay",
+      "it": "senza coste"
+     }
+    },
+    {
+     "food": {
+      "en": "Scallions",
+      "fil": "Scallions (sibuyas na mura)",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the potatoes into even chunks. Cover with cold water, add ½ tsp salt and bring to a boil. Simmer for 15-20 minutes until the pieces break easily under a fork.",
+    "fil": "Hiwain ang patatas sa magkakasinlaking tipak. Lubugin sa malamig na tubig, lagyan ng ½ tsp asin at pakuluin. Pakuluan nang mahina nang 15-20 minuto hanggang madaling madurog ng tinidor.",
+    "it": "Tagliate le patate a pezzi uguali. Copritele di acqua fredda, unite ½ cucchiaino di sale e portate a bollore. Fate sobbollire per 15-20 minuti, finché si rompono facilmente sotto la forchetta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile shred the kale finely. Cook in a covered skillet with 3 tbsp water for 5-7 minutes until tender. Uncover and stir until the excess moisture evaporates.",
+    "fil": "Habang ganoon, hiwain nang pino ang kale. Lutuin sa natatakpang kawali na may 3 tbsp tubig nang 5-7 minuto hanggang lumambot. Alisin ang takip at haluin hanggang matuyo ang sobrang tubig.",
+    "it": "Nel frattempo tagliate il cavolo riccio a striscioline sottili. Cuocetelo in una padella coperta con 3 cucchiai d’acqua per 5-7 minuti finché è tenero. Scoprite e mescolate finché l’umidità in eccesso evapora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice the scallions, including the green tops. Heat them gently in the milk for 3 minutes, then take off the heat. Drain the potatoes and return to the hot pan to steam dry for 1 minute.",
+    "fil": "Hiwain ang scallions, kasama ang berdeng dulo. Dahan-dahang initin sa gatas nang 3 minuto, tapos alisin sa apoy. Salain ang patatas at ibalik sa mainit na kaldero para sumingaw nang 1 minuto.",
+    "it": "Affettate i cipollotti, parte verde compresa. Scaldateli dolcemente nel latte per 3 minuti, poi togliete dal fuoco. Scolate le patate e rimettetele nella pentola calda ad asciugare per 1 minuto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mash with 45 g butter. Gradually beat in the scallion milk and fold through the kale, pepper and remaining salt. Transfer to a warm bowl. Make a hollow in the center and add the rest of the butter to melt.",
+    "fil": "Durugin kasama ng 45 g butter. Unti-unting ihalo habang binabati ang gatas na may scallion at itiklop ang kale, paminta at natirang asin. Ilipat sa mainit na mangkok. Gumawa ng uka sa gitna at ilagay ang natirang butter para matunaw.",
+    "it": "Schiacciate con 45 g di burro. Incorporate poco alla volta il latte con i cipollotti, poi il cavolo, il pepe e il sale rimasto. Trasferite in una ciotola calda. Fate un incavo al centro e mettetevi il burro restante a sciogliersi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 84
+ },
+ "checked": [],
+ "unsure": "Water for the kale and potatoes is not listed. The text mentions cabbage or kale; the recipe uses kale."
+}

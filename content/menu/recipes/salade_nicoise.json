@@ -1,0 +1,221 @@
+{
+ "id": "salade_nicoise",
+ "place": {
+  "en": "Nice, Côte d’Azur",
+  "fil": "Nice, Côte d’Azur",
+  "it": "Nizza, Costa Azzurra"
+ },
+ "about": {
+  "en": "This version from the Côte d’Azur builds the salad around raw summer vegetables. Juicy tomato wedges mingle with anchovies and olive oil to dress the whole platter.",
+  "fil": "Ang bersyong ito mula Côte d’Azur ay nakasandig sa hilaw na gulay ng tag-init. Ang katas ng kamatis, anchovy at olive oil ang nagiging dressing ng buong bandehado.",
+  "it": "Questa versione della Costa Azzurra costruisce l’insalata sulle verdure estive crude. Gli spicchi di pomodoro succosi si mescolano ad acciughe e olio d’oliva e condiscono tutto il piatto."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 salad with 1 egg and 3 anchovy fillets",
+  "fil": "1 salad na may 1 itlog at 3 anchovy fillet",
+  "it": "1 insalata con 1 uovo e 3 filetti di acciuga"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 259,
+  "protein": 12,
+  "carbs": 11,
+  "fat": 19,
+  "saturated": 4,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Slender green pepper",
+      "fil": "Payat na berdeng pepper",
+      "it": "Peperone verde sottile"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Radishes",
+      "fil": "Radish",
+      "it": "Ravanelli"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Sibuyas na mura",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Oil-packed anchovy fillets",
+      "fil": "Anchovy fillet sa oil",
+      "it": "Filetti di acciuga sott’olio"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "50",
+      "unit": "g"
+     },
+     "how": {
+      "en": "drained",
+      "fil": "pinatulo",
+      "it": "sgocciolati"
+     }
+    },
+    {
+     "food": {
+      "en": "Small pitted Niçoise olives",
+      "fil": "Maliliit na Niçoise olive na walang buto",
+      "it": "Olive nizzarde piccole denocciolate"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Basil leaves",
+      "fil": "Dahon ng basil",
+      "it": "Foglie di basilico"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong sea salt",
+      "it": "Sale marino fino"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Lower eggs into a saucepan of gently boiling water. Cook 11 minutes until whites and yolks are firm. Chill in iced water, peel and quarter.",
+    "fil": "Ilubog ang itlog sa kaserola ng marahang kumukulong tubig. Lutuin nang 11 minuto hanggang matigas ang puti at pula. Palamigin sa tubig na may yelo, balatan at hatiin sa apat.",
+    "it": "Immergete le uova in un pentolino d’acqua in leggero bollore. Cuocete 11 minuti, finché albumi e tuorli sono sodi. Raffreddatele in acqua e ghiaccio, sgusciatele e dividetele in quarti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Core tomatoes and cut into wedges over a shallow serving platter to catch the juices. Add salt and let stand for 5 minutes.",
+    "fil": "Alisin ang ubod ng kamatis at hiwain nang pa-wedge sa mababaw na bandehado para masalo ang katas. Asnan at pabayaan nang 5 minuto.",
+    "it": "Togliete il torsolo ai pomodori e tagliateli a spicchi sopra un piatto da portata basso per raccogliere il succo. Salate e lasciate riposare 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove seeds and ribs from the pepper. Slice it into slender rings. Trim and thinly slice the radishes and spring onions.",
+    "fil": "Alisin ang buto at ugat sa loob ng pepper. Hiwain nang manipis na singsing. Linisin at hiwain nang manipis ang radish at sibuyas na mura.",
+    "it": "Eliminate semi e filamenti dal peperone. Tagliatelo ad anelli sottili. Pulite e affettate finemente ravanelli e cipollotti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Arrange tomatoes across the platter. Tuck pepper, radishes and onions between the wedges. Distribute the eggs, anchovies and olives evenly.",
+    "fil": "Ayusin ang kamatis sa bandehado. Isiksik ang pepper, radish at sibuyas sa pagitan ng mga wedge. Ikalat nang pantay ang itlog, anchovy at olives.",
+    "it": "Disponete i pomodori sul piatto. Inserite peperone, ravanelli e cipollotti tra gli spicchi. Distribuite in modo uniforme uova, acciughe e olive."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Tear basil leaves over the salad. Drizzle with olive oil and spoon the tomato juices over the vegetables. Serve as soon as it is dressed.",
+    "fil": "Punitin ang basil sa ibabaw ng salad. Patakan ng olive oil at isandok ang katas ng kamatis sa mga gulay. Ihain agad pagkalagay ng dressing.",
+    "it": "Spezzettate il basilico sull’insalata. Irrorate con olio d’oliva e versate il succo dei pomodori sulle verdure. Servite appena condita."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 33
+ },
+ "checked": [],
+ "unsure": ""
+}

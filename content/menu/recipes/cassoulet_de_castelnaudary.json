@@ -1,0 +1,245 @@
+{
+ "id": "cassoulet_de_castelnaudary",
+ "place": {
+  "en": "Castelnaudary, Languedoc",
+  "fil": "Castelnaudary, Languedoc",
+  "it": "Castelnaudary, Linguadoca"
+ },
+ "about": {
+  "en": "The sloping earthenware cassole gives cassoulet its name. In Castelnaudary, cooks tuck sausage and duck into white beans and allow a crust to form in the oven.",
+  "fil": "Ang pakiling na palayok na cassole ang pinagmulan ng pangalang cassoulet. Sa Castelnaudary, isinisiksik ng mga kusinero ang sausage at duck sa white beans at hinahayaang mabuo ang crust sa oven.",
+  "it": "Il nome del cassoulet viene dalla cassole, il tegame di terracotta svasato. A Castelnaudary si affondano salsiccia e anatra nei fagioli bianchi e si lascia formare una crosta in forno."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl of beans, sausage, duck and pork",
+  "fil": "1 mangkok ng beans, sausage, duck at baboy",
+  "it": "1 ciotola di fagioli, salsiccia, anatra e maiale"
+ },
+ "minutes": {
+  "total": 285,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight soak",
+  "fil": "Ibabad magdamag",
+  "it": "Ammollo per una notte"
+ },
+ "nutrition": {
+  "energy": 794,
+  "protein": 46,
+  "carbs": 49,
+  "fat": 47,
+  "saturated": 17,
+  "fibre": 12
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried lingot or other white beans",
+      "fil": "Tuyong lingot o ibang white beans",
+      "it": "Fagioli lingot secchi o altri fagioli bianchi"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked duck confit legs",
+      "fil": "Lutong duck confit na hita",
+      "it": "Cosce di anatra confit cotte"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh Toulouse sausages",
+      "fil": "Sariwang Toulouse sausage",
+      "it": "Salsicce di Tolosa fresche"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh pork belly",
+      "fil": "Sariwang liempo",
+      "it": "Pancetta fresca di maiale"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in chunks",
+      "fil": "hiniwang malalaki",
+      "it": "a tocchi"
+     }
+    },
+    {
+     "food": {
+      "en": "Duck fat",
+      "fil": "Mantika ng duck",
+      "it": "Grasso d’anatra"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Low-salt chicken stock",
+      "fil": "Low-salt na chicken stock",
+      "it": "Brodo di pollo poco salato"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaf",
+      "fil": "Dahon ng laurel",
+      "it": "Foglia di alloro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak beans in ample cold water overnight in the fridge. Drain. Cover with fresh water and boil briskly for 30 minutes. Simmer until just tender, another 20-45 minutes. Drain.",
+    "fil": "Ibabad ang beans sa maraming malamig na tubig magdamag sa ref. Patuluin. Takpan ng bagong tubig at pakuluan nang todo nang 30 minuto. Pakuluin nang marahan hanggang bahagyang lumambot, 20-45 minuto pa. Patuluin.",
+    "it": "Mettete i fagioli a bagno in abbondante acqua fredda per una notte in frigo. Scolateli. Copriteli con acqua fresca e fateli bollire vivacemente per 30 minuti. Proseguite a fuoco dolce finché sono appena teneri, altri 20-45 minuti. Scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 160°C. In a heavy pot, brown pork and sausages in duck fat for 8 minutes. Lift out the sausages.",
+    "fil": "Painitin ang oven sa 160°C. Sa mabigat na kaldero, i-brown ang baboy at sausage sa mantika ng duck nang 8 minuto. Hanguin ang sausage.",
+    "it": "Scaldate il forno a 160°C. In una pentola pesante, rosolate maiale e salsicce nel grasso d’anatra per 8 minuti. Togliete le salsicce."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add onion and garlic to pork. Soften 5 minutes. Add stock, herbs and pepper and simmer 30 minutes. Remove herbs.",
+    "fil": "Idagdag sa baboy ang sibuyas at bawang. Palambutin nang 5 minuto. Idagdag ang stock, herbs at paminta at pakuluin nang marahan nang 30 minuto. Alisin ang herbs.",
+    "it": "Aggiungete cipolla e aglio al maiale. Fate appassire 5 minuti. Unite brodo, erbe e pepe e fate sobbollire 30 minuti. Togliete le erbe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Layer beans, pork and duck legs in a deep oven dish. Nestle sausages near the surface. Add enough broth to just cover beans.",
+    "fil": "Pagpatung-patungin ang beans, baboy at hita ng duck sa malalim na pang-oven na lalagyan. Isiksik ang sausage malapit sa ibabaw. Magdagdag ng sapat na sabaw para matakpan lang ang beans.",
+    "it": "Disponete a strati fagioli, maiale e cosce d’anatra in una pirofila profonda. Sistemate le salsicce vicino alla superficie. Versate brodo quanto basta a coprire appena i fagioli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake uncovered 2-2½ hours. Push the crust gently into the broth twice, adding hot broth when dry. Let the last crust brown undisturbed. Check the center and meats reach 74°C.",
+    "fil": "I-bake nang walang takip nang 2-2½ oras. Dalawang beses na itulak nang marahan ang crust pailalim sa sabaw, dagdagan ng mainit na sabaw kapag tuyo. Hayaang mag-brown ang huling crust nang hindi ginagalaw. Tiyaking umabot sa 74°C ang gitna at mga karne.",
+    "it": "Cuocete scoperto per 2-2½ ore. Per due volte spingete delicatamente la crosta nel brodo, aggiungendo brodo caldo se è asciutto. Lasciate dorare l’ultima crosta senza toccarla. Controllate che centro e carni raggiungano 74°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Rest 15 minutes. Divide sausage and duck meat among the bowls with beans and pork.",
+    "fil": "Pahingahin nang 15 minuto. Paghatian ang sausage at karne ng duck sa mga mangkok kasama ang beans at baboy.",
+    "it": "Fate riposare 15 minuti. Dividete salsiccia e carne d’anatra nelle ciotole con fagioli e maiale."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook ground meat to 71°C inside. Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete la carne macinata fino a 71°C all’interno. Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 32
+ },
+ "checked": [],
+ "unsure": "No salt is listed (it relies on confit, sausages and stock). Extra hot broth in step 5 is only what is left in the pot."
+}

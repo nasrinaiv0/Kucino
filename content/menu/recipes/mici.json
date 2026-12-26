@@ -1,0 +1,243 @@
+{
+ "id": "mici",
+ "place": {
+  "en": "Romanian grill houses",
+  "fil": "Mga ihawan sa Romania",
+  "it": "Griglierie romene"
+ },
+ "about": {
+  "en": "Mici are a Romanian grill-house favorite. Kneading cold stock into the meat and adding a little baking soda gives these skinless rolls their juicy, springy texture.",
+  "fil": "Paborito ang mici sa mga ihawan sa Romania. Ang pagmamasa ng malamig na sabaw sa karne at kaunting baking soda ang nagbibigay sa mga rolyong walang balat ng makatas at springy na tekstura.",
+  "it": "I mici sono un classico delle griglierie romene. Impastando la carne con brodo freddo e un po’ di bicarbonato, questi rotolini senza budello diventano succosi ed elastici."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "5 grilled rolls with mustard and bread",
+  "fil": "5 inihaw na rolyo na may mustard at tinapay",
+  "it": "5 rotolini grigliati con senape e pane"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 480
+ },
+ "rest": {
+  "en": "8 h in the fridge",
+  "fil": "8 oras sa ref",
+  "it": "8 h in frigo"
+ },
+ "nutrition": {
+  "energy": 652,
+  "protein": 42,
+  "carbs": 32,
+  "fat": 38,
+  "saturated": 14,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne macinata di manzo"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% na taba",
+      "it": "15% di grasso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne macinata di maiale"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold unsalted beef stock",
+      "fil": "Malamig na sabaw ng baka na walang asin",
+      "it": "Brodo di manzo freddo senza sale"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato di sodio"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried thyme",
+      "fil": "Tuyong thyme",
+      "it": "Timo secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprika dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral oil",
+      "fil": "Neutral na mantika",
+      "it": "Olio neutro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Yellow mustard",
+      "fil": "Dilaw na mustard",
+      "it": "Senape gialla"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of white bread",
+      "fil": "Hiwa ng puting tinapay",
+      "it": "Fette di pane bianco"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Stir garlic into the stock. Mix beef, pork, salt, baking soda, thyme, paprika and pepper in a large cold bowl.",
+    "fil": "Ihalo ang bawang sa sabaw. Paghaluin ang baka, baboy, asin, baking soda, thyme, paprika at paminta sa malaki at malamig na mangkok.",
+    "it": "Mescolate l’aglio al brodo. Riunite in una grande ciotola fredda manzo, maiale, sale, bicarbonato, timo, paprika e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead for 6-8 minutes, gradually working in the cold stock until the meat is sticky and holds together. Cover and refrigerate for 8-12 hours.",
+    "fil": "Masahin nang 6-8 minuto, unti-unting ihinahalo ang malamig na sabaw hanggang maging malagkit at buo ang karne. Takpan at ilagay sa ref nang 8-12 oras.",
+    "it": "Impastate per 6-8 minuti, incorporando poco alla volta il brodo freddo finché la carne è appiccicosa e compatta. Coprite e tenete in frigo per 8-12 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Prepare a grill for medium-high direct heat. Lightly oil your hands and divide the cold mixture into 20 portions. Roll each into a short, thick cylinder about 8 cm long.",
+    "fil": "Ihanda ang ihawan sa medium-high na direktang init. Pahiran ng kaunting mantika ang kamay at hatiin ang malamig na karne sa 20 bahagi. Irolyo ang bawat isa sa maikli at matabang silindro na mga 8 cm ang haba.",
+    "it": "Preparate la griglia a calore diretto medio-alto. Ungetevi leggermente le mani e dividete l’impasto freddo in 20 porzioni. Formate con ognuna un cilindro corto e spesso, lungo circa 8 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set the mici across the hot grates with space between them. Grill for 8-12 minutes, turning frequently with tongs for browned stripes on all sides. Check that the centers reach 71°C.",
+    "fil": "Ihilera ang mici sa mainit na parilya nang may pagitan. Ihawin nang 8-12 minuto, madalas binabaligtad gamit ang sipit para magkaguhit na tostado sa lahat ng side. Tiyaking umabot sa 71°C ang gitna.",
+    "it": "Disponete i mici sulla griglia calda, distanziati. Grigliate per 8-12 minuti, girandoli spesso con le pinze per avere righe dorate su tutti i lati. Controllate che il centro raggiunga 71°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer to a clean platter. Serve immediately with a spoonful of yellow mustard and thick slices of bread.",
+    "fil": "Ilipat sa malinis na bandehado. Ihain agad na may isang kutsarang dilaw na mustard at makakapal na hiwa ng tinapay.",
+    "it": "Trasferite su un piatto da portata pulito. Servite subito con una cucchiaiata di senape gialla e fette spesse di pane."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains mustard.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May mustasa.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene senape."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 178
+ },
+ "checked": [],
+ "unsure": " Also holds: mustard."
+}

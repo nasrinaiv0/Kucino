@@ -1,0 +1,258 @@
+{
+ "id": "bigos",
+ "place": {
+  "en": "Polish country cooking",
+  "fil": "Lutong probinsiya ng Poland",
+  "it": "Cucina contadina polacca"
+ },
+ "about": {
+  "en": "Bigos changes from one Polish household to the next. Fresh cabbage mellows the sauerkraut, while prunes, juniper and dried mushrooms give this hunter’s stew its dark, fruity depth.",
+  "fil": "Iba-iba ang bigos sa bawat tahanang Polish. Pinalalambot ng sariwang repolyo ang asim ng sauerkraut, habang ang prunes, juniper at tuyong kabute ang nagbibigay sa nilagang ito ng mangangaso ng maitim at mala-prutas na lalim.",
+  "it": "Il bigos cambia da una casa polacca all’altra. Il cavolo fresco addolcisce i crauti, mentre prugne secche, ginepro e funghi secchi danno a questo stufato del cacciatore una profondità scura e fruttata."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 heaped bowl",
+  "fil": "1 punong mangkok",
+  "it": "1 ciotola colma"
+ },
+ "minutes": {
+  "total": 195,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 335,
+  "protein": 20,
+  "carbs": 21,
+  "fat": 20,
+  "saturated": 7,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried porcini",
+      "fil": "Tuyong porcini",
+      "it": "Porcini secchi"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked kiełbasa",
+      "fil": "Smoked kiełbasa",
+      "it": "Kiełbasa affumicata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Vegetable oil",
+      "fil": "Vegetable oil",
+      "it": "Olio vegetale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Pork shoulder",
+      "fil": "Pork shoulder",
+      "it": "Spalla di maiale"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 3 cm cubes",
+      "fil": "hiniwang 3 cm na cubes",
+      "it": "a cubi di 3 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onion",
+      "fil": "Malaking sibuyas",
+      "it": "Cipolla grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "tinadtad nang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "White cabbage",
+      "fil": "Puting repolyo",
+      "it": "Cavolo cappuccio bianco"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "shredded",
+      "fil": "ginayat",
+      "it": "affettato a listarelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained sauerkraut",
+      "fil": "Sinalang sauerkraut",
+      "it": "Crauti scolati"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted prunes",
+      "fil": "Prunes na walang buto",
+      "it": "Prugne secche denocciolate"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hinati sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Juniper berries",
+      "fil": "Juniper berries",
+      "it": "Bacche di ginepro"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "lightly crushed",
+      "fil": "bahagyang dinikdik",
+      "it": "leggermente schiacciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the mushrooms in hot water for 25 minutes. Lift them out, chop roughly and filter the soaking liquid through a coffee filter to remove grit.",
+    "fil": "Ibabad ang kabute sa mainit na tubig 25 minuto. Hanguin, tadtarin nang magaspang at salain sa coffee filter ang pinagbabaran para maalis ang buhangin.",
+    "it": "Mettete in ammollo i funghi in acqua calda per 25 minuti. Scolateli, tritateli grossolanamente e filtrate il liquido con un filtro da caffè per togliere la sabbia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brown the sausage in oil in a heavy casserole over medium heat. Remove it, then brown the pork in batches in the same fat.",
+    "fil": "Papulahin ang sausage sa mantika sa makapal na kaserola sa katamtamang apoy. Hanguin, saka papulahin nang paunti-unti ang baboy sa parehong mantika.",
+    "it": "Rosolate la salsiccia nell’olio in una casseruola pesante a fuoco medio. Toglietela, poi rosolate il maiale poco alla volta nello stesso grasso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return all the pork. Add the onion and cook for 5 minutes. Fold in fresh cabbage by the handful, letting each addition wilt.",
+    "fil": "Ibalik ang lahat ng baboy. Idagdag ang sibuyas at lutuin 5 minuto. Isama ang sariwang repolyo nang paunti-unti, hinahayaang malanta bawat dagdag.",
+    "it": "Rimettete tutto il maiale. Aggiungete la cipolla e cuocete 5 minuti. Incorporate il cavolo fresco a manciate, lasciando appassire ogni aggiunta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in sauerkraut, mushrooms, soaking liquid, prunes, juniper, bay and pepper. Cover and simmer gently for 1½ hours. Stir often and add a splash of water if it catches.",
+    "fil": "Ihalo ang sauerkraut, kabute, pinagbabaran, prunes, juniper, laurel at paminta. Takpan at pakuluan nang mahina 1½ oras. Haluin nang madalas at wisikan ng tubig kung dumidikit.",
+    "it": "Unite crauti, funghi, liquido di ammollo, prugne, ginepro, alloro e pepe. Coprite e fate sobbollire dolcemente per 1½ ore. Mescolate spesso e aggiungete un goccio d’acqua se attacca."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return the sausage. Cook partly covered for 35-45 minutes until the pork is fork-tender and the juices cling to the cabbage. Discard bay leaves before serving.",
+    "fil": "Ibalik ang sausage. Lutuin nang bahagyang may takip 35-45 minuto hanggang malambot sa tinidor ang baboy at kumapit ang katas sa repolyo. Alisin ang laurel bago ihain.",
+    "it": "Rimettete la salsiccia. Cuocete semicoperto per 35-45 minuti, finché il maiale è tenero alla forchetta e il sugo avvolge il cavolo. Togliete l’alloro prima di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 142
+ },
+ "checked": [],
+ "unsure": "Kiełbasa may also contain beef. No salt is listed (sauerkraut and sausage bring some). Also holds: sulphites."
+}

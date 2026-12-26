@@ -1,0 +1,218 @@
+{
+ "id": "papanasi",
+ "place": {
+  "en": "Romanian pastry kitchens",
+  "fil": "Mga pastry kitchen ng Romania",
+  "it": "Pasticcerie romene"
+ },
+ "about": {
+  "en": "Romanian papanași come fried or boiled. This fried version stacks a little cheese dough ball on each ring, with cold sour cream and whole sour cherries spilling down the sides.",
+  "fil": "Prito o pinakuluan ang papanași sa Romania. Sa pritong bersyong ito, may maliit na bola ng masang may keso sa ibabaw ng bawat singsing, na may malamig na sour cream at buong sour cherry na umaagos sa gilid.",
+  "it": "I papanași romeni si fanno fritti o bolliti. In questa versione fritta una pallina di impasto al formaggio sta sopra ogni anello, con panna acida fredda e amarene intere che colano dai lati."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 ring and its crown with toppings",
+  "fil": "1 singsing at ang korona nito na may toppings",
+  "it": "1 anello con la sua pallina e i condimenti"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 577,
+  "protein": 21,
+  "carbs": 63,
+  "fat": 27,
+  "saturated": 8,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Well-drained cow’s curd cheese",
+      "fil": "Pinatulong curd cheese ng baka",
+      "it": "Formaggio fresco vaccino ben scolato"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla extract",
+      "fil": "Vanilla extract",
+      "it": "Estratto di vaniglia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated lemon zest",
+      "fil": "Kinayod na balat ng lemon",
+      "it": "Scorza di limone grattugiata"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato di sodio"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "230",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus some for shaping",
+      "fil": "at kaunti pa para sa paghubog",
+      "it": "più un po’ per lavorare l’impasto"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral frying oil",
+      "fil": "Neutral na mantikang pamprito",
+      "it": "Olio neutro per friggere"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick sour cream",
+      "fil": "Malapot na sour cream",
+      "it": "Panna acida densa"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cherry preserves",
+      "fil": "Sour cherry preserves",
+      "it": "Confettura di amarene"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Crumble the drained cheese finely. Mix with eggs, sugar, vanilla and zest. Whisk baking soda and salt into flour. Fold into the cheese just until a soft, slightly sticky dough forms. Rest for 10 minutes.",
+    "fil": "Durugin nang pino ang pinatulong keso. Ihalo ang itlog, asukal, vanilla at zest. I-whisk ang baking soda at asin sa harina. I-fold sa keso hanggang mabuo lang ang malambot at bahagyang malagkit na masa. Ipahinga nang 10 minuto.",
+    "it": "Sbriciolate finemente il formaggio scolato. Mescolatelo con uova, zucchero, vaniglia e scorza. Unite con la frusta bicarbonato e sale alla farina. Incorporate al formaggio solo fino a ottenere un impasto morbido e un po’ appiccicoso. Lasciate riposare per 10 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide into six portions on a floured board. Pinch a walnut-size piece from each and roll it into a ball. Shape the rest into thick discs. Make a 3 cm hole in each center.",
+    "fil": "Hatiin sa anim sa ibabaw ng kahoy na may harina. Kumurot ng pirasong kasinlaki ng walnut sa bawat isa at bilugin. Hubugin ang natira na makakapal na disc. Butasan ng 3 cm ang gitna ng bawat isa.",
+    "it": "Dividete in sei porzioni su un tagliere infarinato. Staccate da ognuna un pezzo grande come una noce e fatene una pallina. Formate con il resto dei dischi spessi. Fate un foro di 3 cm al centro di ciascuno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil to 165°C in a deep pot no more than one-third full. Fry rings two at a time for 3-4 minutes per side until deep gold. Fry balls for 4-5 minutes, turning often.",
+    "fil": "Initin ang mantika sa 165°C sa malalim na kaldero na hindi lalampas sa sangkatlo ang laman. Iprito ang mga singsing nang tig-dalawa, 3-4 minuto bawat side hanggang matingkad na golden. Iprito ang mga bola nang 4-5 minuto, madalas binabaligtad.",
+    "it": "Scaldate l’olio a 165°C in una pentola profonda, riempita per non più di un terzo. Friggete gli anelli due alla volta per 3-4 minuti per lato finché sono ben dorati. Friggete le palline per 4-5 minuti, girandole spesso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain on a rack. Check that the centers are cooked through with no wet dough. Spoon sour cream and cherry preserves over each warm ring and crown with a ball.",
+    "fil": "Patuluin sa rack. Tiyaking luto ang gitna at walang basang masa. Sandukan ng sour cream at cherry preserves ang bawat mainit na singsing at koronahan ng bola.",
+    "it": "Scolate su una gratella. Controllate che l’interno sia cotto, senza impasto umido. Distribuite panna acida e confettura di amarene su ogni anello caldo e coronate con una pallina."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Finish with the remaining cherries and serve immediately.",
+    "fil": "Tapusin gamit ang natitirang cherry at ihain agad.",
+    "it": "Completate con le amarene rimaste e servite subito."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 180
+ },
+ "checked": [],
+ "unsure": "Step 5 says remaining cherries, but only preserves are listed. Vanilla extract holds alcohol. Curd cheese may be set with rennet."
+}

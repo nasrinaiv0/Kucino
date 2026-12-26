@@ -1,0 +1,167 @@
+{
+ "id": "bulbianaja_babka",
+ "place": {
+  "en": "Belarusian farmhouse kitchens",
+  "fil": "Mga kusina sa bukid sa Belarus",
+  "it": "Cucine contadine bielorusse"
+ },
+ "about": {
+  "en": "Belarusian potato babka bakes slowly until a browned crust forms over the moist grated potatoes. Smoky pork fat seasons the potatoes and crisps the edges against the pan.",
+  "fil": "Dahan-dahang bine-bake ang Belarusian potato babka hanggang mabuo ang kayumangging balat sa ibabaw ng mamasa-masang kinayod na patatas. Ang mausok na taba ng baboy ang nagtitimpla sa patatas at nagpapalutong sa mga gilid na nakadikit sa lalagyan.",
+  "it": "La babka di patate bielorussa cuoce lentamente finché si forma una crosta dorata sopra le patate grattugiate e umide. Il grasso affumicato del maiale insaporisce le patate e rende croccanti i bordi contro la teglia."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 square of potato bake with sour cream",
+  "fil": "1 parisukat ng potato bake na may sour cream",
+  "it": "1 quadrato di tortino di patate con panna acida"
+ },
+ "minutes": {
+  "total": 115,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 432,
+  "protein": 12,
+  "carbs": 49,
+  "fat": 22,
+  "saturated": 8,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Starchy potatoes",
+      "fil": "Starchy na patatas",
+      "it": "Patate ricche di amido"
+     },
+     "amount": {
+      "min": "1.5",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked pork belly",
+      "fil": "Smoked na pork belly",
+      "it": "Pancetta di maiale affumicata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 190°C. Cut pork belly into small dice. Finely chop one onion and reserve the other for grating.",
+    "fil": "Painitin ang oven sa 190°C. Hiwain ang pork belly sa maliliit na dice. Tadtarin nang pino ang isang sibuyas at itabi ang isa para kayurin.",
+    "it": "Scaldate il forno a 190°C. Tagliate la pancetta a dadini piccoli. Tritate finemente una cipolla e tenete l’altra da grattugiare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Render the pork in a skillet over medium heat for 8-10 minutes. Add chopped onion and cook for 6 minutes until golden. Grease a deep 20 × 30 cm baking dish with some of the rendered fat.",
+    "fil": "Tunawin ang taba ng baboy sa kawali sa katamtamang apoy nang 8-10 minuto. Ilagay ang tinadtad na sibuyas at lutuin nang 6 na minuto hanggang golden. Pahiran ng kaunting natunaw na taba ang malalim na 20 × 30 cm na baking dish.",
+    "it": "Fate sciogliere il grasso del maiale in padella a fuoco medio per 8-10 minuti. Unite la cipolla tritata e cuocete per 6 minuti, finché è dorata. Ungete con un po’ del grasso sciolto una pirofila profonda di 20 × 30 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Finely grate the second onion into a large bowl. Grate the potatoes into the same bowl, stirring frequently. Spoon off any large puddle of liquid but keep the pulp moist.",
+    "fil": "Kayurin nang pino ang pangalawang sibuyas sa malaking mangkok. Kayurin ang patatas sa parehong mangkok, at haluin nang madalas. Salukin ang anumang maraming naipong tubig pero panatilihing mamasa-masa ang pulp.",
+    "it": "Grattugiate finemente la seconda cipolla in una ciotola grande. Grattugiate le patate nella stessa ciotola, mescolando spesso. Togliete con un cucchiaio l’eventuale liquido abbondante, ma lasciate umida la polpa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold in the cooked pork, onions, pan juices, salt and pepper. Spread evenly in the prepared dish. Cover and bake for 35 minutes.",
+    "fil": "Ihalo ang lutong baboy, sibuyas, katas mula sa kawali, asin at paminta. Ilatag nang pantay sa inihandang lalagyan. Takpan at i-bake nang 35 minuto.",
+    "it": "Incorporate il maiale cotto, le cipolle, il fondo di cottura, sale e pepe. Stendete in modo uniforme nella pirofila preparata. Coprite e cuocete per 35 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Uncover and bake for 30-40 minutes longer until the top is deeply browned and a knife slides through the center easily. Rest for 10 minutes. Cut into six pieces and serve with sour cream.",
+    "fil": "Alisin ang takip at i-bake pa nang 30-40 minuto hanggang matingkad na brown ang ibabaw at madaling tumagos ang kutsilyo sa gitna. Palipasin nang 10 minuto. Hiwain sa anim na piraso at ihain na may sour cream.",
+    "it": "Scoprite e cuocete ancora per 30-40 minuti, finché la superficie è ben brunita e un coltello passa facilmente al centro. Lasciate riposare 10 minuti. Tagliate in sei pezzi e servite con panna acida."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 165
+ },
+ "checked": [],
+ "unsure": ""
+}

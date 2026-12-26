@@ -1,0 +1,237 @@
+{
+ "id": "cannoli_siciliani",
+ "place": {
+  "en": "Sicily",
+  "fil": "Sicily",
+  "it": "Sicilia"
+ },
+ "about": {
+  "en": "Sicilian pastry cooks fill cannoli close to serving time. Letting the ricotta drain overnight keeps the filling rich and prevents the fried shells from softening too soon.",
+  "fil": "Pinupunan ng mga Sicilian ang cannoli kapag malapit nang ihain. Pinananatiling malinamnam ng magdamag na pagpapatulo ng ricotta ang palaman at hindi agad lumalambot ang pritong balat.",
+  "it": "I pasticcieri siciliani farciscono i cannoli poco prima di servirli. Lasciar scolare la ricotta per una notte mantiene ricco il ripieno ed evita che le scorze fritte si ammorbidiscano troppo presto."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 filled cannolo",
+  "fil": "1 may palamang cannolo",
+  "it": "1 cannolo farcito"
+ },
+ "minutes": {
+  "total": 120,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight draining",
+  "fil": "Magdamag na pagpapatulo",
+  "it": "Una notte a scolare"
+ },
+ "nutrition": {
+  "energy": 239,
+  "protein": 6,
+  "carbs": 25,
+  "fat": 12,
+  "saturated": 5,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero fine"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsweetened cocoa",
+      "fil": "Cocoa na walang asukal",
+      "it": "Cacao amaro"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Lard",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry Marsala wine",
+      "fil": "Dry Marsala wine",
+      "it": "Marsala secco"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg white",
+      "fil": "Puti ng itlog",
+      "it": "Albume"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "lightly beaten",
+      "fil": "bahagyang binati",
+      "it": "leggermente sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di semi di girasole"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Sheep’s milk ricotta",
+      "fil": "Ricotta mula sa gatas ng tupa",
+      "it": "Ricotta di pecora"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "105",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped pistachios",
+      "fil": "Tinadtad na pistachio",
+      "it": "Pistacchi tritati"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Strips of candied orange peel",
+      "fil": "Piraso ng minatamis na balat ng orange",
+      "it": "Striscioline di scorza d’arancia candita"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "30",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Drain ricotta overnight in a lined sieve in the fridge. Press through a sieve, mix with 100 g powdered sugar and refrigerate in a piping bag.",
+    "fil": "Patuluin ang ricotta nang magdamag sa salaang may sapin sa loob ng ref. Idaan sa salaan, ihalo sa 100 g powdered sugar at ilagay sa piping bag sa ref.",
+    "it": "Fate scolare la ricotta per una notte in frigo, in un colino foderato. Passatela al setaccio, mescolatela con 100 g di zucchero a velo e mettetela in frigo in una sac à poche."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Rub flour, fine sugar, cocoa and lard together. Add Marsala and knead for 8 minutes, moistening with a teaspoon of water if dry. Wrap and rest 45 minutes.",
+    "fil": "Lamasin ang harina, pinong asukal, cocoa at lard. Idagdag ang Marsala at masahin nang 8 minuto, basain ng isang kutsaritang tubig kung tuyo. Balutin at ipahinga nang 45 minuto.",
+    "it": "Sfregate insieme farina, zucchero fine, cacao e strutto. Aggiungete il Marsala e impastate per 8 minuti, inumidendo con un cucchiaino d’acqua se l’impasto è asciutto. Avvolgete e lasciate riposare 45 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll dough to 1-2 mm thick. Cut twelve 11 cm circles. Stretch into ovals and wrap each around a metal cannoli tube, leaving tube ends exposed. Seal overlapping edges with egg white.",
+    "fil": "Padapain ang masa hanggang 1-2 mm. Gumupit ng labindalawang 11 cm na bilog. Hilahin nang pahaba at ibalot bawat isa sa metal na cannoli tube, nakalabas ang dulo ng tubo. Idikit ang magkapatong na gilid gamit ang puti ng itlog.",
+    "it": "Stendete l’impasto a 1-2 mm. Ritagliate dodici dischi da 11 cm. Allungateli a ovale e avvolgete ciascuno su un cannello di metallo, lasciando libere le estremità. Sigillate i lembi sovrapposti con l’albume."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil to 175°C in a pot no more than one-third full. Fry two at a time for 2-3 minutes, turning until blistered. Drain with tongs. Cool before slipping out the tubes.",
+    "fil": "Painitin ang mantika sa 175°C sa kalderong hindi lalampas sa ikatlo ang laman. Iprito nang dalawa-dalawa nang 2-3 minuto, baligtarin hanggang magpaltos. Hanguin gamit ang sipit. Palamigin bago hugutin ang tubo.",
+    "it": "Scaldate l’olio a 175°C in una pentola riempita non oltre un terzo. Friggete due cannoli alla volta per 2-3 minuti, girandoli finché si formano le bolle. Scolate con le pinze. Fate raffreddare prima di sfilare i cannelli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pipe ricotta into both ends. Dip one end into pistachios, tuck peel into the other and dust with remaining powdered sugar.",
+    "fil": "Ipasok ang ricotta sa magkabilang dulo. Isawsaw ang isang dulo sa pistachio, isuksok ang balat ng orange sa kabila at budburan ng natirang powdered sugar.",
+    "it": "Farcite di ricotta da entrambe le estremità. Passate un’estremità nei pistacchi, infilate la scorza d’arancia nell’altra e spolverate con lo zucchero a velo rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 18
+ },
+ "checked": [],
+ "unsure": "The teaspoon of water in step 2 is not listed. No cannoli tubes are counted in the ingredients (equipment). Also holds: sulphites."
+}

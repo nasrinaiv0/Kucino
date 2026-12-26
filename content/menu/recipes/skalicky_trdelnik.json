@@ -1,0 +1,201 @@
+{
+ "id": "skalicky_trdelnik",
+ "place": {
+  "en": "Skalica",
+  "fil": "Skalica",
+  "it": "Skalica"
+ },
+ "about": {
+  "en": "In Skalica, bakers wind dough around a rotating spit and bake it over radiant heat. This home version uses metal pastry cylinders and a hot oven to keep the hollow spiral shape.",
+  "fil": "Sa Skalica, ipinupulupot ng mga panadero ang masa sa umiikot na tuhog at niluluto sa nagbabagang init. Metal na pastry cylinder at mainit na oven ang gamit sa bersiyong pambahay na ito para mapanatili ang hungkag na paikid na hugis.",
+  "it": "A Skalica, i fornai avvolgono l’impasto attorno a uno spiedo rotante e lo cuociono al calore radiante. Questa versione casalinga usa cilindri di metallo per dolci e un forno caldo per mantenere la forma a spirale cava."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "Half a walnut-coated cylinder",
+  "fil": "Kalahating silindro na balot ng walnut",
+  "it": "Mezzo cilindro ricoperto di noci"
+ },
+ "minutes": {
+  "total": 140,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 358,
+  "protein": 8,
+  "carbs": 45,
+  "fat": 16,
+  "saturated": 5,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Instant yeast",
+      "fil": "Instant yeast",
+      "it": "Lievito di birra istantaneo"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm milk",
+      "fil": "Maligamgam na gatas",
+      "it": "Latte tiepido"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "separate"
+     }
+    },
+    {
+     "food": {
+      "en": "Melted butter",
+      "fil": "Tinunaw na butter",
+      "it": "Burro fuso"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Finely ground walnuts",
+      "fil": "Pinong giniling na walnut",
+      "it": "Noci tritate finissime"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix flour, yeast, milk, sugar, yolks, 50 g butter and salt. Knead for 8-10 minutes until smooth. Cover and let rise until doubled, about 1 hour.",
+    "fil": "Paghaluin ang harina, yeast, gatas, asukal, pula ng itlog, 50 g na butter at asin. Masahin 8-10 minuto hanggang makinis. Takpan at paalsahin hanggang dumoble, mga 1 oras.",
+    "it": "Impastate farina, lievito, latte, zucchero, tuorli, 50 g di burro e sale. Lavorate per 8-10 minuti fino a ottenere un impasto liscio. Coprite e fate raddoppiare, circa 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 200°C. Butter four large ovenproof tubular pastry molds, each about 4 cm across and 12 cm long. Lightly beat the whites.",
+    "fil": "Initin ang oven sa 200°C. Pahiran ng butter ang apat na malalaking pantubong pastry mold na pwede sa oven, bawat isa mga 4 cm ang lapad at 12 cm ang haba. Bahagyang batihin ang puti ng itlog.",
+    "it": "Scaldate il forno a 200°C. Imburrate quattro grandi stampi cilindrici da forno, ciascuno di circa 4 cm di diametro e 12 cm di lunghezza. Sbattete leggermente gli albumi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide dough into four pieces. Roll each into a long rope about 1 cm thick. Wind in a close spiral around each mold, tucking the ends under adjacent turns. Roll lightly on the counter to join the coils.",
+    "fil": "Hatiin ang masa sa apat. Irolyo ang bawat isa na mahabang tali na mga 1 cm ang kapal. Ipulupot nang dikit-dikit sa bawat mold, isinisiksik ang dulo sa ilalim ng katabing ikot. Bahagyang igulong sa mesa para magdikit ang mga ikot.",
+    "it": "Dividete l’impasto in quattro. Rotolate ogni pezzo in un lungo cordone spesso circa 1 cm. Avvolgetelo a spirale stretta attorno allo stampo, infilando le estremità sotto i giri vicini. Rotolate leggermente sul piano per unire le spire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush with egg white and roll in walnuts. Rest on a lined tray for 15 minutes.",
+    "fil": "Pahiran ng puti ng itlog at igulong sa walnut. Ipahinga sa may sapin na tray 15 minuto.",
+    "it": "Spennellate con l’albume e rotolate nelle noci. Lasciate riposare su una teglia foderata per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 18-22 minutes, turning carefully with tongs every 5 minutes for even browning. Cool briefly, then slide off the molds using oven gloves. Dust with powdered sugar and halve each cylinder.",
+    "fil": "I-bake 18-22 minuto, maingat na iniikot gamit ang tongs kada 5 minuto para pantay ang pagkakapula. Palamigin sandali, saka hugutin sa mold gamit ang oven gloves. Budburan ng powdered sugar at hatiin ang bawat silindro.",
+    "it": "Cuocete 18-22 minuti, girando con cura con le pinze ogni 5 minuti per una doratura uniforme. Fate intiepidire un poco, poi sfilate dagli stampi con i guanti da forno. Spolverate di zucchero a velo e tagliate ogni cilindro a metà."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 150
+ },
+ "checked": [],
+ "unsure": ""
+}

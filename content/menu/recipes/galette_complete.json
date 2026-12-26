@@ -1,0 +1,174 @@
+{
+ "id": "galette_complete",
+ "place": {
+  "en": "Brittany",
+  "fil": "Brittany",
+  "it": "Bretagna"
+ },
+ "about": {
+  "en": "Brittany’s savory galettes owe their speckled surface to buckwheat. At a crêperie, asking for a complète brings the classic filling of ham, egg and cheese.",
+  "fil": "Utang ng mga malinamnam na galette ng Brittany ang batik-batik nilang ibabaw sa buckwheat. Sa crêperie, ang pag-order ng complète ay may klasikong palaman na ham, itlog at keso.",
+  "it": "Le galette salate della Bretagna devono la superficie puntinata al grano saraceno. In crêperie, chiedere una complète significa avere il ripieno classico di prosciutto, uovo e formaggio."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 filled buckwheat galette",
+  "fil": "1 buckwheat galette na may palaman",
+  "it": "1 galette di grano saraceno farcita"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 60
+ },
+ "rest": {
+  "en": "1 h rest",
+  "fil": "1 oras na pahinga",
+  "it": "1 h di riposo"
+ },
+ "nutrition": {
+  "energy": 377,
+  "protein": 25,
+  "carbs": 23,
+  "fat": 21,
+  "saturated": 11,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Buckwheat flour",
+      "fil": "Harinang buckwheat",
+      "it": "Farina di grano saraceno"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sea salt",
+      "fil": "Sea salt",
+      "it": "Sale marino"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salted butter",
+      "fil": "Salted butter",
+      "it": "Burro salato"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large pasteurized shell eggs",
+      "fil": "Malalaking pasteurized na itlog",
+      "it": "Uova grandi pastorizzate in guscio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Sliced cooked ham",
+      "fil": "Hiniwang lutong ham",
+      "it": "Prosciutto cotto a fette"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Emmental",
+      "fil": "Ginadgad na Emmental",
+      "it": "Emmental grattugiato"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Whisk flour and salt with half the water until smooth. Beat vigorously for 2 minutes, then whisk in remaining water. Cover and refrigerate for 1 hour.",
+    "fil": "Batihin ang harina at asin kasama ang kalahati ng tubig hanggang makinis. Batihin nang todo nang 2 minuto, saka ihalo ang natitirang tubig. Takpan at palamigin sa ref nang 1 oras.",
+    "it": "Mescolate con la frusta farina e sale con metà dell’acqua fino a ottenere una pastella liscia. Sbattete con energia per 2 minuti, poi unite l’acqua rimasta. Coprite e mettete in frigo per 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the batter. Heat a 28 cm crêpe pan over medium-high heat, brush with a little butter and swirl in a quarter of the batter in a thin layer.",
+    "fil": "Haluin ang batter. Painitin ang 28 cm na crêpe pan sa medium-high na apoy, pahiran ng kaunting butter at ibuhos ang sangkapat ng batter, iniikot para manipis.",
+    "it": "Mescolate la pastella. Scaldate una padella per crêpe da 28 cm a fuoco medio-alto, spennellatela con poco burro e distribuitevi un quarto della pastella in uno strato sottile."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook for 1-2 minutes until the surface dries and the edges lift. Turn the galette, lower the heat and crack a pasteurized egg in the middle.",
+    "fil": "Lutuin nang 1-2 minuto hanggang matuyo ang ibabaw at umangat ang gilid. Baliktarin ang galette, hinaan ang apoy at basagin ang isang pasteurized na itlog sa gitna.",
+    "it": "Cuocete 1-2 minuti, finché la superficie asciuga e i bordi si sollevano. Girate la galette, abbassate la fiamma e rompete al centro un uovo pastorizzato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread the white gently with a spatula, keeping the yolk intact. Arrange a quarter each of the ham and cheese around it. Cover until white sets and cheese melts, about 3 minutes.",
+    "fil": "Dahan-dahang ikalat ang puti gamit ang spatula, buo pa rin ang pula. Ayusin sa paligid ang sangkapat ng ham at keso. Takpan hanggang mabuo ang puti at matunaw ang keso, mga 3 minuto.",
+    "it": "Allargate delicatamente l’albume con una spatola, lasciando intero il tuorlo. Disponetevi intorno un quarto del prosciutto e del formaggio. Coprite finché l’albume si rapprende e il formaggio si scioglie, circa 3 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold four edges inward to make a square, leaving the yolk visible. Brush edges with butter. Slide onto a warm plate and repeat for the other three.",
+    "fil": "Itupi papasok ang apat na gilid para maging parisukat, kita pa ang pula. Pahiran ng butter ang gilid. Ilipat sa mainit na plato at ulitin para sa tatlo pa.",
+    "it": "Ripiegate quattro bordi verso l’interno formando un quadrato, con il tuorlo in vista. Spennellate i bordi di burro. Fate scivolare su un piatto caldo e ripetete per le altre tre."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "The eggs stay raw or soft here, so use pasteurized eggs. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Hilaw o malambot pa ang itlog dito, kaya pasteurized na itlog ang gamitin. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Qui le uova restano crude o morbide: usate uova pastorizzate. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 29
+ },
+ "checked": [],
+ "unsure": "The yolk stays soft (hence raw_egg, with pasteurized eggs). Emmental is made with rennet. Buckwheat flour is often cross-contaminated with wheat."
+}

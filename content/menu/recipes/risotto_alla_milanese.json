@@ -1,0 +1,216 @@
+{
+ "id": "risotto_alla_milanese",
+ "place": {
+  "en": "Milan, Lombardy",
+  "fil": "Milan, Lombardy",
+  "it": "Milano, Lombardia"
+ },
+ "about": {
+  "en": "In Milan, the color comes from saffron steeped in broth. The final beating with cold butter and cheese helps the risotto spread in a slow wave.",
+  "fil": "Sa Milan, ang kulay ay galing sa saffron na ibinabad sa sabaw. Ang huling masiglang paghalo ng malamig na butter at keso ang dahilan kung bakit dahan-dahang kumakalat ang risotto na parang alon.",
+  "it": "A Milano il colore viene dallo zafferano in infusione nel brodo. La mantecatura finale con burro freddo e formaggio aiuta il risotto ad allargarsi in un’onda lenta."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "80 g dry rice per person",
+  "fil": "80 g tuyong bigas bawat tao",
+  "it": "80 g di riso crudo a persona"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 528,
+  "protein": 15,
+  "carbs": 67,
+  "fat": 21,
+  "saturated": 12,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Carnaroli rice",
+      "fil": "Bigas na Carnaroli",
+      "it": "Riso Carnaroli"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Low-salt beef stock",
+      "fil": "Beef stock na kaunti ang asin",
+      "it": "Brodo di manzo poco salato"
+     },
+     "amount": {
+      "min": "1300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron threads",
+      "fil": "Hibla ng saffron",
+      "it": "Pistilli di zafferano"
+     },
+     "amount": {
+      "min": "0.2",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "very finely diced",
+      "fil": "tinadtad nang napakapino",
+      "it": "tritata finissima"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef marrow",
+      "fil": "Utak ng buto ng baka",
+      "it": "Midollo di bue"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Parmesan",
+      "fil": "Parmesan",
+      "it": "Parmigiano"
+     },
+     "amount": {
+      "min": "65",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely grated",
+      "fil": "kinayod nang pino",
+      "it": "grattugiato finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "or to taste",
+      "fil": "o ayon sa panlasa",
+      "it": "o a piacere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Bring the stock to a bare simmer. Pour 100 ml over the saffron. Let it steep while you start the rice.",
+    "fil": "Painitin ang stock hanggang halos kumulo. Buhusan ng 100 ml ang saffron. Hayaang nakababad habang sinisimulan ang kanin.",
+    "it": "Portate il brodo appena a sobbollire. Versatene 100 ml sullo zafferano. Lasciate in infusione mentre iniziate il riso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a wide saucepan melt the marrow with 15 g butter. Add onion and soften gently for 6 minutes without browning.",
+    "fil": "Sa malapad na kaserola, tunawin ang marrow kasama ang 15 g butter. Ilagay ang sibuyas at palambutin nang dahan-dahan sa loob ng 6 minuto nang hindi pinapapula.",
+    "it": "In un’ampia casseruola fate sciogliere il midollo con 15 g di burro. Aggiungete la cipolla e fatela appassire dolcemente per 6 minuti senza farla colorire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in the dry rice over medium heat for 2 minutes until the edges look translucent. Pour in the wine and let it almost disappear.",
+    "fil": "Ihalo ang tuyong bigas sa katamtamang apoy nang 2 minuto hanggang medyo aninag na ang mga gilid. Ibuhos ang wine at hayaang halos matuyo.",
+    "it": "Unite il riso crudo e tostatelo a fuoco medio per 2 minuti, finché i bordi sembrano traslucidi. Versate il vino e lasciatelo quasi evaporare del tutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add hot stock a ladle at a time, stirring often and topping up as it absorbs. After 12 minutes stir in the saffron liquid and threads. Continue for 5-7 minutes until barely firm at the center.",
+    "fil": "Magdagdag ng mainit na stock nang paisa-isang sandok, haluin nang madalas at dagdagan habang nasisipsip. Pagkalipas ng 12 minuto, ihalo ang saffron at ang sabaw nito. Ituloy nang 5-7 minuto hanggang bahagyang matigas pa ang gitna.",
+    "it": "Aggiungete il brodo caldo un mestolo alla volta, mescolando spesso e rabboccando man mano che si assorbe. Dopo 12 minuti unite il liquido allo zafferano con i pistilli. Continuate per 5-7 minuti, finché il chicco è appena sodo al centro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Off heat, vigorously stir in the remaining cold butter and Parmesan. Season, loosen with stock until flowing and serve on warm plates.",
+    "fil": "Alisin sa apoy at masiglang ihalo ang natirang malamig na butter at Parmesan. Timplahan, lagyan ng stock hanggang dumaloy at ihain sa mainit na plato.",
+    "it": "Fuori dal fuoco, mantecate energicamente con il burro freddo rimasto e il parmigiano. Regolate, ammorbidite con brodo finché è all’onda e servite in piatti caldi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 7
+ },
+ "checked": [],
+ "unsure": "Parmesan is made with animal rennet. Bought stock may contain celery. Also holds: sulphites."
+}

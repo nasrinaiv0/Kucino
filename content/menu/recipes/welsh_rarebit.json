@@ -1,0 +1,181 @@
+{
+ "id": "welsh_rarebit",
+ "place": {
+  "en": "Wales",
+  "fil": "Wales",
+  "it": "Galles"
+ },
+ "about": {
+  "en": "Mature Welsh Cheddar and bitter ale give rarebit a sharp edge. A little flour helps the cheese hold together as it bubbles under the grill.",
+  "fil": "Ang mature Welsh Cheddar at mapait na ale ang nagbibigay ng matapang na lasa sa rarebit. Kaunting harina ang tumutulong para hindi maghiwalay ang keso habang bumubula sa ilalim ng grill.",
+  "it": "Il Welsh Cheddar stagionato e la birra amara danno al rarebit un gusto deciso. Un po’ di farina aiuta il formaggio a restare compatto mentre sfrigola sotto il grill."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 thick slice with cheese topping",
+  "fil": "1 makapal na hiwa ng tinapay na may keso",
+  "it": "1 fetta spessa con la copertura di formaggio"
+ },
+ "minutes": {
+  "total": 20,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 410,
+  "protein": 17,
+  "carbs": 34,
+  "fat": 21,
+  "saturated": 12,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Thick bread slices",
+      "fil": "Makapal na hiwa ng tinapay",
+      "it": "Fette spesse di pane"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Amber ale",
+      "fil": "Amber ale",
+      "it": "Birra ambrata"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "English mustard",
+      "fil": "English mustard",
+      "it": "Senape inglese"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Worcestershire sauce",
+      "fil": "Worcestershire sauce",
+      "it": "Salsa Worcestershire"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mature Welsh Cheddar",
+      "fil": "Mature Welsh Cheddar",
+      "it": "Welsh Cheddar stagionato"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat an overhead grill or broiler to high. Melt the butter in a small pan over medium heat. Stir in the flour and cook, stirring, for 1 minute until foamy.",
+    "fil": "Painitin ang grill o broiler sa high. Tunawin ang butter sa maliit na kawali sa medium na apoy. Ihalo ang harina at lutuin, hinahalo, nang 1 minuto hanggang bumula.",
+    "it": "Scaldate il grill del forno al massimo. Fate sciogliere il burro in un pentolino a fuoco medio. Unite la farina e cuocete, mescolando, per 1 minuto finché fa la schiuma."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk in the ale in small additions. Let it bubble gently for 2 minutes, stirring until the sauce becomes thick enough to spread. Stir in mustard, Worcestershire sauce and pepper.",
+    "fil": "Unti-unting ihalo ang ale habang binabati. Hayaang kumulo nang mahina nang 2 minuto, haluin hanggang lumapot nang sapat para mapahid. Ihalo ang mustard, Worcestershire sauce at paminta.",
+    "it": "Incorporate la birra poco per volta con la frusta. Lasciate sobbollire piano per 2 minuti, mescolando finché la salsa è abbastanza densa da spalmare. Unite la senape, la salsa Worcestershire e il pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Take off the heat. Mix in the cheese a handful at a time until it melts. Let stand for 2 minutes while you toast the bread lightly on both sides.",
+    "fil": "Alisin sa apoy. Ihalo ang keso nang paunti-unti hanggang matunaw. Hayaan nang 2 minuto habang bahagyang tinutusta ang tinapay sa magkabilang side.",
+    "it": "Togliete dal fuoco. Unite il formaggio una manciata alla volta finché si scioglie. Lasciate riposare per 2 minuti mentre tostate leggermente il pane su entrambi i lati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Place the toasts on a metal tray. Spread cheese sauce to the very edges. Grill about 12 cm from the heat for 2-4 minutes, watching closely, until brown blisters form. Serve straight away.",
+    "fil": "Ilagay ang toast sa metal tray. Ipahid ang cheese sauce hanggang sa mga gilid. I-grill na mga 12 cm ang layo sa init nang 2-4 minuto, bantayang mabuti, hanggang may brown na paltos. Ihain agad.",
+    "it": "Disponete i toast su una teglia di metallo. Spalmate la salsa di formaggio fino ai bordi. Passate sotto il grill a circa 12 cm dal calore per 2-4 minuti, controllando bene, finché si formano bolle dorate. Servite subito."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Contains mustard and sulphites. Barley holds gluten.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May mustasa at sulphites. May gluten ang barley.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene senape e solfiti. L’orzo contiene glutine."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 76
+ },
+ "checked": [],
+ "unsure": "Worcestershire sauce holds anchovy. Cheddar may be set with animal rennet. Also holds: mustard, barley, sulphites."
+}

@@ -1,0 +1,259 @@
+{
+ "id": "ribollita",
+ "place": {
+  "en": "Tuscany",
+  "fil": "Tuscany",
+  "it": "Toscana"
+ },
+ "about": {
+  "en": "Ribollita means “boiled again.” In Tuscany, yesterday’s bread soaks up bean broth overnight and turns a vegetable soup into a thick, spoonable meal.",
+  "fil": "Ang ribollita ay nangangahulugang “pinakuluang muli.” Sa Tuscany, magdamag na sinisipsip ng tinapay kahapon ang sabaw ng beans, kaya ang gulay na sopas ay nagiging malapot na ulam na masasandok.",
+  "it": "Ribollita significa “bollita di nuovo”. In Toscana il pane del giorno prima assorbe per una notte il brodo dei fagioli e trasforma una minestra di verdure in un piatto denso, da cucchiaio."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 deep bowl, about 450 g",
+  "fil": "1 malalim na mangkok, mga 450 g",
+  "it": "1 ciotola fonda, circa 450 g"
+ },
+ "minutes": {
+  "total": 100,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight in the fridge",
+  "fil": "Magdamag sa ref",
+  "it": "Una notte in frigo"
+ },
+ "nutrition": {
+  "energy": 369,
+  "protein": 16,
+  "carbs": 53,
+  "fat": 12,
+  "saturated": 2,
+  "fibre": 11
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked cannellini beans",
+      "fil": "Lutong cannellini beans",
+      "it": "Fagioli cannellini cotti"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "drained",
+      "fil": "sinala",
+      "it": "scolati"
+     }
+    },
+    {
+     "food": {
+      "en": "Vegetable stock",
+      "fil": "Vegetable stock",
+      "it": "Brodo vegetale"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrots",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Celery",
+      "fil": "Celery",
+      "it": "Sedano"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped tomatoes",
+      "fil": "Tinadtad na kamatis",
+      "it": "Pomodori a pezzi"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cavolo nero",
+      "fil": "Cavolo nero",
+      "it": "Cavolo nero"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "stems removed",
+      "fil": "inalis ang tangkay",
+      "it": "senza coste"
+     }
+    },
+    {
+     "food": {
+      "en": "Savoy cabbage",
+      "fil": "Savoy cabbage",
+      "it": "Verza"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Stale crusty bread",
+      "fil": "Lipas na tinapay na may matigas na balat",
+      "it": "Pane casereccio raffermo"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Blend half the beans with 300 ml of the stock. Slice both greens into thin ribbons. Heat 2 tbsp oil in a large pot.",
+    "fil": "I-blend ang kalahati ng beans sa 300 ml ng stock. Gayatin nang maninipis ang dalawang uri ng dahon. Painitin ang 2 tbsp mantika sa malaking kaldero.",
+    "it": "Frullate metà dei fagioli con 300 ml di brodo. Tagliate a striscioline sottili il cavolo nero e la verza. Scaldate 2 cucchiai d’olio in una grande pentola."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion, carrots and celery over medium heat for 10 minutes. Add tomatoes and cook 5 minutes. Stir in the greens, remaining stock and bean purée.",
+    "fil": "Palambutin ang sibuyas, carrots at celery sa katamtamang apoy nang 10 minuto. Idagdag ang kamatis at lutuin nang 5 minuto. Ihalo ang mga dahon, natirang stock at dinurog na beans.",
+    "it": "Fate appassire cipolla, carote e sedano a fuoco medio per 10 minuti. Aggiungete i pomodori e cuocete 5 minuti. Unite le verdure a foglia, il brodo rimasto e la crema di fagioli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer partly covered for 35 minutes until tender. Add the whole beans, salt and pepper and cook for 5 minutes more.",
+    "fil": "Pakuluin nang marahan, bahagyang may takip, nang 35 minuto hanggang lumambot. Idagdag ang buong beans, asin at paminta at lutuin pa nang 5 minuto.",
+    "it": "Fate sobbollire, parzialmente coperto, per 35 minuti, finché tutto è tenero. Aggiungete i fagioli interi, sale e pepe e cuocete ancora 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Layer the bread and hot soup in shallow containers. Cool quickly and refrigerate within 2 hours. Leave overnight for the bread to absorb the broth.",
+    "fil": "Pagpatung-patungin ang tinapay at mainit na sopas sa mababaw na lalagyan. Palamigin agad at ilagay sa ref sa loob ng 2 oras. Iwan nang magdamag para masipsip ng tinapay ang sabaw.",
+    "it": "Alternate strati di pane e minestra calda in contenitori bassi. Raffreddate in fretta e mettete in frigo entro 2 ore. Lasciate per una notte, perché il pane assorba il brodo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "The next day, return to the pot. Add a splash of water and reheat gently for 10-15 minutes, stirring to break up the bread. Bring to a bubbling boil throughout. Drizzle with remaining oil.",
+    "fil": "Kinabukasan, ibalik sa kaldero. Lagyan ng kaunting tubig at initin nang marahan nang 10-15 minuto, haluin para madurog ang tinapay. Tiyaking kumulo ang kabuuan. Wisikan ng natirang mantika.",
+    "it": "Il giorno dopo rimettete tutto nella pentola. Aggiungete un goccio d’acqua e riscaldate dolcemente per 10-15 minuti, mescolando per disfare il pane. Portate a pieno bollore in ogni punto. Condite con l’olio rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Contains celery.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May celery (kintsay).",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene sedano."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 14
+ },
+ "checked": [],
+ "unsure": "Bought bread and stock can carry hidden allergens. Also holds: celery."
+}

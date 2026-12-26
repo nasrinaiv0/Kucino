@@ -1,0 +1,206 @@
+{
+ "id": "caneles_de_bordeaux",
+ "place": {
+  "en": "Bordeaux",
+  "fil": "Bordeaux",
+  "it": "Bordeaux"
+ },
+ "about": {
+  "en": "The fluted molds of Bordeaux give canelés a generous surface for caramelization. A long cold rest hydrates the flour so the middle stays tender and custardy.",
+  "fil": "Ang may guhit na molde ng Bordeaux ang nagbibigay sa canelé ng malawak na bahaging magka-caramel. Ang mahabang pahinga sa lamig ay nagpapasipsip sa harina kaya malambot at parang custard ang gitna.",
+  "it": "Gli stampini scanalati di Bordeaux danno ai canelé un’ampia superficie da caramellare. Un lungo riposo al freddo idrata la farina, così il cuore resta tenero e cremoso."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 canelé",
+  "fil": "1 canelé",
+  "it": "1 canelé"
+ },
+ "minutes": {
+  "total": 135,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight rest",
+  "fil": "Magdamag na pahinga",
+  "it": "Una notte di riposo"
+ },
+ "nutrition": {
+  "energy": 197,
+  "protein": 4,
+  "carbs": 27,
+  "fat": 7,
+  "saturated": 4,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla pod",
+      "fil": "Vanilla pod",
+      "it": "Baccello di vaniglia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "split",
+      "fil": "hiniwa pahaba",
+      "it": "inciso"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Unsalted butter",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg yolks",
+      "fil": "Malalaking pula ng itlog",
+      "it": "Tuorli grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "225",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark rum",
+      "fil": "Dark rum",
+      "it": "Rum scuro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Clarified butter",
+      "fil": "Clarified butter",
+      "it": "Burro chiarificato"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "for molds",
+      "fil": "para sa molde",
+      "it": "per gli stampini"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Scrape vanilla seeds into milk. Add pod and butter, bring just to a simmer and remove from heat. Steep for 15 minutes and lift out pod.",
+    "fil": "Kayurin ang buto ng vanilla sa gatas. Idagdag ang pod at butter, painitin hanggang halos kumulo at alisin sa apoy. Ibabad nang 15 minuto at alisin ang pod.",
+    "it": "Raschiate i semi di vaniglia nel latte. Unite il baccello e il burro, portate appena a bollore e togliete dal fuoco. Lasciate in infusione 15 minuti e levate il baccello."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix eggs, yolks and sugar gently without whipping. Stir in flour, then gradually whisk in warm milk. Strain, add rum, cover and refrigerate for 12-24 hours.",
+    "fil": "Haluin nang marahan ang itlog, pula at asukal, huwag batihin. Ihalo ang harina, saka unti-unting ihalo ang maligamgam na gatas. Salain, idagdag ang rum, takpan at ilagay sa ref nang 12-24 oras.",
+    "it": "Mescolate delicatamente uova, tuorli e zucchero senza montare. Unite la farina, poi incorporate poco a poco il latte tiepido. Filtrate, aggiungete il rum, coprite e mettete in frigo per 12-24 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 240°C. Brush twelve 100 ml metal canelé molds lightly with clarified butter. Set on a sturdy tray.",
+    "fil": "Painitin ang oven sa 240°C. Pahiran nang manipis ng clarified butter ang labindalawang 100 ml na metal na molde ng canelé. Ipatong sa matibay na tray.",
+    "it": "Scaldate il forno a 240°C. Spennellate leggermente di burro chiarificato dodici stampini da canelé in metallo da 100 ml. Metteteli su una teglia robusta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the cold batter gently. Divide among molds, leaving about 1 cm at the top. Bake 12 minutes, then reduce to 180°C without opening the door.",
+    "fil": "Haluin nang marahan ang malamig na batter. Hatiin sa mga molde, mag-iwan ng mga 1 cm sa itaas. I-bake nang 12 minuto, saka ibaba sa 180°C nang hindi binubuksan ang pinto.",
+    "it": "Mescolate delicatamente la pastella fredda. Dividetela negli stampini, lasciando circa 1 cm dal bordo. Cuocete 12 minuti, poi abbassate a 180°C senza aprire lo sportello."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake another 45-55 minutes until dark mahogany all around. Using oven gloves, turn the hot cakes out onto a wire rack. Cool completely to set the crust.",
+    "fil": "I-bake pa nang 45-55 minuto hanggang maitim na mahogany ang buong paligid. Naka-oven gloves, itaob ang mainit na cake sa wire rack. Palamiging lubos para tumigas ang crust.",
+    "it": "Cuocete altri 45-55 minuti, fino a un colore mogano scuro su tutta la superficie. Con i guanti da forno, sformate i dolci bollenti su una gratella. Fateli raffreddare del tutto perché la crosta si indurisca."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 41
+ },
+ "checked": [],
+ "unsure": ""
+}

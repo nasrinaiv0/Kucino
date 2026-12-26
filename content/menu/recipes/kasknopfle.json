@@ -1,0 +1,207 @@
+{
+ "id": "kasknopfle",
+ "place": {
+  "en": "Liechtenstein Alpine kitchens",
+  "fil": "Mga kusinang Alpine ng Liechtenstein",
+  "it": "Cucine alpine del Liechtenstein"
+ },
+ "about": {
+  "en": "Liechtenstein’s Käsknöpfle are small buttons of egg dough tossed with melting mountain cheese. Dark fried onions and a separate dish of apple sauce complete the plate.",
+  "fil": "Ang Käsknöpfle ng Liechtenstein ay maliliit na butil ng egg dough na hinahalo sa natutunaw na mountain cheese. Kumukumpleto sa plato ang maitim na pritong sibuyas at hiwalay na apple sauce.",
+  "it": "I Käsknöpfle del Liechtenstein sono piccoli bottoncini di pasta all’uovo mescolati con formaggio di montagna filante. Completano il piatto cipolle fritte scure e una salsa di mele a parte."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Dumplings, fried onions and apple sauce",
+  "fil": "Dumplings, pritong sibuyas at apple sauce",
+  "it": "Gnocchetti, cipolle fritte e salsa di mele"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 800,
+  "protein": 33,
+  "carbs": 90,
+  "fat": 34,
+  "saturated": 20,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for the dough",
+      "fil": "para sa masa",
+      "it": "per l’impasto"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for the apples",
+      "fil": "para sa mansanas",
+      "it": "per le mele"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated mountain cheese",
+      "fil": "Ginadgad na mountain cheese",
+      "it": "Formaggio di montagna grattugiato"
+     },
+     "amount": {
+      "min": "240",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettate sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Tart apples",
+      "fil": "Maaasim na mansanas",
+      "it": "Mele aspre"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and cored",
+      "fil": "binalatan at inalisan ng gitna",
+      "it": "sbucciate e senza torsolo"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Chop the apples and simmer with 60 ml water, covered, for 15 minutes until soft. Mash smooth and set aside. Warm a deep serving dish in an oven at 90°C.",
+    "fil": "Tadtarin ang mansanas at pakuluan nang marahan sa 60 ml tubig, may takip, nang 15 minuto hanggang lumambot. Ligisin hanggang pino at itabi. Painitin ang malalim na serving dish sa oven sa 90°C.",
+    "it": "Tagliate le mele a pezzi e fatele sobbollire con 60 ml d’acqua, coperte, per 15 minuti, finché sono morbide. Schiacciatele fino a renderle lisce e mettete da parte. Scaldate un piatto da portata fondo in forno a 90°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat the flour, eggs, 130 ml water and ½ tsp salt until the dough is sticky and forms bubbles. Let rest for 15 minutes. Meanwhile fry the onions slowly in butter for 20-25 minutes until deep brown.",
+    "fil": "Batihin ang harina, itlog, 130 ml tubig at ½ kutsaritang asin hanggang malagkit ang masa at bumubula. Ipahinga nang 15 minuto. Samantala, dahan-dahang iprito ang sibuyas sa butter nang 20-25 minuto hanggang matingkad na brown.",
+    "it": "Sbattete farina, uova, 130 ml d’acqua e ½ cucchiaino di sale finché l’impasto è appiccicoso e fa le bolle. Lasciate riposare per 15 minuti. Intanto friggete piano le cipolle nel burro per 20-25 minuti, finché sono ben scure."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil a large pot of water with the remaining salt. Push a quarter of the dough through a knöpfle sieve or large-holed colander directly into the water in short strokes. Once the little buttons float, simmer for 1 minute.",
+    "fil": "Magpakulo ng malaking kaldero ng tubig na may natirang asin. Itulak ang isang-kapat ng masa sa knöpfle sieve o colander na malalaki ang butas, diretso sa tubig, sa maiikling hagod. Kapag lumutang ang maliliit na butil, pakuluan nang marahan nang 1 minuto.",
+    "it": "Portate a bollore una pentola grande d’acqua con il sale rimasto. Spingete un quarto dell’impasto attraverso l’attrezzo per knöpfle o uno scolapasta a fori larghi, direttamente nell’acqua, a colpi brevi. Quando i bottoncini vengono a galla, fate sobbollire per 1 minuto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scoop out the dumplings with a slotted spoon. Layer with a quarter of the cheese in the warm dish. Repeat with the remaining batches. Toss lightly until the cheese stretches. Spoon over the onions and butter and serve with apple sauce.",
+    "fil": "Sandukin ang dumplings gamit ang slotted spoon. Ipatong-patong kasama ang isang-kapat ng keso sa mainit na dish. Ulitin sa natitirang salang. Haluin nang marahan hanggang humaba ang keso. Sandukan ng sibuyas at butter sa ibabaw at ihain kasama ang apple sauce.",
+    "it": "Raccogliete gli gnocchetti con la schiumarola. Disponeteli a strati con un quarto del formaggio nel piatto caldo. Ripetete con il resto. Mescolate piano finché il formaggio fila. Versate sopra cipolle e burro e servite con la salsa di mele."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 129
+ },
+ "checked": [],
+ "unsure": "Mountain cheese is normally set with animal rennet."
+}

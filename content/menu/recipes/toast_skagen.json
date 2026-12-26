@@ -1,0 +1,165 @@
+{
+ "id": "toast_skagen",
+ "place": {
+  "en": "Stockholm",
+  "fil": "Stockholm",
+  "it": "Stoccolma"
+ },
+ "about": {
+  "en": "Despite its Danish place name, Toast Skagen is a Swedish restaurant classic. Small cold-water shrimp, dill and a spoonful of roe sit on warm butter-fried bread.",
+  "fil": "Kahit Danish ang pangalan ng lugar, klasikong pagkaing restaurant ng Sweden ang Toast Skagen. Maliliit na cold-water shrimp, dill at isang kutsarang roe ang nakapatong sa mainit na tinapay na pinrito sa butter.",
+  "it": "Nonostante il nome di una località danese, il Toast Skagen è un classico dei ristoranti svedesi. Gamberetti d’acqua fredda, aneto e un cucchiaio di uova di pesce si posano su pane caldo dorato nel burro."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 topped toast",
+  "fil": "1 toast na may topping",
+  "it": "1 toast guarnito"
+ },
+ "minutes": {
+  "total": 20,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 325,
+  "protein": 22,
+  "carbs": 16,
+  "fat": 19,
+  "saturated": 6,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked peeled cold-water shrimp",
+      "fil": "Lutong binalatang cold-water shrimp",
+      "it": "Gamberetti d’acqua fredda cotti e sgusciati"
+     },
+     "amount": {
+      "min": "280",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small lemon",
+      "fil": "Maliit na lemon",
+      "it": "Limone piccolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh dill",
+      "fil": "Sariwang dill",
+      "it": "Aneto fresco"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Mayonnaise",
+      "fil": "Mayonnaise",
+      "it": "Maionese"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of white bread",
+      "fil": "Mga hiwa ng puting tinapay",
+      "it": "Fette di pane bianco"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Bleak roe",
+      "fil": "Bleak roe",
+      "it": "Uova di alborella"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Drain the cold shrimp and pat them very dry with a clean towel. Set aside four dill tips and finely chop the remaining fronds. Squeeze one half of the lemon and cut the other into four wedges.",
+    "fil": "Patuluin ang malamig na hipon at punasan ng malinis na tuwalya hanggang tuyong-tuyo. Magtabi ng apat na dulo ng dill at tadtarin nang pino ang iba. Pigain ang kalahati ng lemon at hatiin ang kalahati pa sa apat na wedge.",
+    "it": "Scolate i gamberetti freddi e asciugateli benissimo con un canovaccio pulito. Tenete da parte quattro cimette di aneto e tritate finemente il resto. Spremete metà limone e tagliate l’altra metà in quattro spicchi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the mayonnaise with 2 tsp lemon juice and the chopped dill. Fold in the shrimp gently to keep them whole. Refrigerate while making the toast.",
+    "fil": "Haluin ang mayonnaise, 2 tsp katas ng lemon at tinadtad na dill. Dahan-dahang i-fold ang hipon para manatiling buo. Ilagay sa ref habang ginagawa ang toast.",
+    "it": "Mescolate la maionese con 2 cucchiaini di succo di limone e l’aneto tritato. Unite delicatamente i gamberetti per lasciarli interi. Tenete in frigo mentre preparate il pane."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Trim the crusts from the bread. Melt half the butter in a wide skillet over medium heat. Fry two slices for about 2 minutes a side until golden and crisp. Repeat with the remaining bread and butter.",
+    "fil": "Tanggalin ang gilid ng tinapay. Tunawin ang kalahati ng butter sa malapad na kawali sa katamtamang apoy. Prituhin ang dalawang hiwa nang mga 2 minuto bawat side hanggang golden at malutong. Ulitin sa natitirang tinapay at butter.",
+    "it": "Eliminate la crosta dal pane. Fate sciogliere metà del burro in una padella larga a fuoco medio. Rosolate due fette per circa 2 minuti per lato, finché sono dorate e croccanti. Ripetete con il pane e il burro rimasti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Let the toast cool slightly on a rack. Divide the shrimp mixture among the slices, mounding it in the center. Top each with roe and a dill tip. Serve immediately with lemon wedges.",
+    "fil": "Palamigin nang bahagya ang toast sa rack. Hatiin ang shrimp mixture sa mga hiwa at iumbok sa gitna. Lagyan ng roe at isang dulo ng dill ang bawat isa. Ihain agad na may lemon wedges.",
+    "it": "Fate intiepidire leggermente il pane su una griglia. Distribuite i gamberetti sulle fette, formando un mucchietto al centro. Completate con le uova di pesce e una cimetta di aneto. Servite subito con gli spicchi di limone."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 94
+ },
+ "checked": [],
+ "unsure": "Bought mayonnaise may hold mustard."
+}

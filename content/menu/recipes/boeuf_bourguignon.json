@@ -1,0 +1,282 @@
+{
+ "id": "boeuf_bourguignon",
+ "place": {
+  "en": "Burgundy",
+  "fil": "Burgundy",
+  "it": "Borgogna"
+ },
+ "about": {
+  "en": "This Burgundy braise takes its color from browned beef and red wine. Cooking the mushrooms and pearl onions separately keeps their edges golden and their shapes intact.",
+  "fil": "Ang nilagang ito mula Burgundy ay kumukuha ng kulay sa pina-brown na baka at red wine. Kapag hiwalay na niluto ang mushroom at pearl onion, golden ang gilid at buo pa rin ang hugis.",
+  "it": "Questo brasato della Borgogna prende colore dal manzo rosolato e dal vino rosso. Cuocendo a parte funghi e cipolline, i bordi restano dorati e la forma intatta."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with about 140 g cooked beef",
+  "fil": "1 mangkok na may mga 140 g na lutong baka",
+  "it": "1 ciotola con circa 140 g di manzo cotto"
+ },
+ "minutes": {
+  "total": 215,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 621,
+  "protein": 47,
+  "carbs": 13,
+  "fat": 41,
+  "saturated": 16,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef chuck",
+      "fil": "Beef chuck",
+      "it": "Polpa di spalla di manzo"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "in 5 cm cubes",
+      "fil": "hiniwa nang pakubo, 5 cm",
+      "it": "a cubi di 5 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon lardons",
+      "fil": "Smoked bacon lardons",
+      "it": "Lardons di pancetta affumicata"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral oil",
+      "fil": "Neutral na oil",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thickly sliced",
+      "fil": "makapal ang hiwa",
+      "it": "a fette spesse"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Red Burgundy or Pinot Noir",
+      "fil": "Red Burgundy o Pinot Noir",
+      "it": "Borgogna rosso o Pinot Noir"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaf",
+      "fil": "Dahon ng laurel",
+      "it": "Foglia di alloro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Small pearl onions",
+      "fil": "Maliliit na pearl onion",
+      "it": "Cipolline"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Button mushrooms",
+      "fil": "Button mushroom",
+      "it": "Funghi champignon"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati",
+      "it": "tagliati a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 160°C. In a heavy casserole, brown lardons in oil for 5 minutes and lift out. Dry and season beef with salt and pepper. Brown in the fat in three batches.",
+    "fil": "Painitin ang oven sa 160°C. Sa mabigat na kaserola, i-brown ang lardons sa oil nang 5 minuto at hanguin. Patuyuin ang baka at timplahan ng asin at paminta. I-brown sa mantika nang tatlong batch.",
+    "it": "Scaldate il forno a 160°C. In una casseruola pesante, rosolate i lardons nell’olio per 5 minuti e toglieteli. Asciugate il manzo e conditelo con sale e pepe. Rosolatelo nel grasso in tre riprese."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return beef and lardons to pot. Stir in carrots, garlic and flour. Cook 2 minutes, then pour in wine, scraping the base. Add stock, thyme and bay.",
+    "fil": "Ibalik ang baka at lardons sa kaserola. Ihalo ang carrot, bawang at harina. Lutuin nang 2 minuto, saka ibuhos ang wine habang kinakayod ang ilalim. Idagdag ang stock, thyme at laurel.",
+    "it": "Rimettete manzo e lardons nella casseruola. Unite carote, aglio e farina. Cuocete 2 minuti, poi versate il vino raschiando il fondo. Aggiungete brodo, timo e alloro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring to a simmer. Cover and braise in the oven for 2-2½ hours, until beef exceeds 63°C and yields easily to a fork.",
+    "fil": "Pakuluin nang marahan. Takpan at i-braise sa oven nang 2-2½ oras, hanggang lumampas sa 63°C ang baka at madaling lumambot sa tinidor.",
+    "it": "Portate a leggero bollore. Coprite e brasate in forno per 2-2½ ore, finché il manzo supera i 63°C e cede facilmente alla forchetta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile cook onions in half the butter with 80 ml water, covered, for 12 minutes. Uncover and brown as the water evaporates. Remove, then brown mushrooms in remaining butter over high heat.",
+    "fil": "Habang hinihintay, lutuin ang sibuyas sa kalahati ng butter na may 80 ml tubig, nakatakip, nang 12 minuto. Buksan at i-brown habang natutuyo ang tubig. Hanguin, saka i-brown ang mushroom sa natitirang butter sa malakas na apoy.",
+    "it": "Intanto cuocete le cipolline in metà del burro con 80 ml d’acqua, coperte, per 12 minuti. Scoperchiate e rosolatele mentre l’acqua evapora. Toglietele, poi rosolate i funghi nel burro rimasto a fiamma alta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Discard herbs. If necessary, reduce sauce on the stove until glossy. Stir in onions and mushrooms and simmer together for 10 minutes.",
+    "fil": "Itapon ang mga herb. Kung kailangan, pakuluan ang sauce sa kalan hanggang makintab. Ihalo ang sibuyas at mushroom at sabay na pakuluin nang marahan nang 10 minuto.",
+    "it": "Eliminate le erbe. Se serve, fate ridurre la salsa sul fornello finché è lucida. Unite cipolline e funghi e fate sobbollire insieme per 10 minuti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours. Contains sulphites.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. May sulphites.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. Contiene solfiti."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 26
+ },
+ "checked": [],
+ "unsure": " Also holds: sulphites."
+}
