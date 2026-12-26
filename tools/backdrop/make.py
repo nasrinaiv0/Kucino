@@ -197,13 +197,13 @@ def photograph(dish, scene_of, options):
     world = scene.world = bpy.data.worlds.new("room")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.3, 0.28, 0.26, 1)
-    # High on the left, as on the dishes, and a low one behind: it draws wet edges and lets
-    # leaves glow. What lies far back gets as much light as what lies near.
+    # High on the left, as on the dishes, and one behind, where a bowl of sauce mirrors it: it
+    # draws wet edges and lets leaves glow. What lies far back gets as much light as what lies near.
     lamp((-0.62, 0.12, 0.8), 13, 0.36, (1, 0.93, 0.83), (0, 0.12, 0))
-    lamp((-0.25, 0.95, 0.4), 5, 0.3, (1, 0.86, 0.68), (0, 0.15, 0))
+    lamp((0.08, 1.0, 0.72), 6, 0.26, (1, 0.88, 0.72), (0.05, 0.15, 0))
     table(linear(scene_of["table"]))
     eye = camera()
-    stand_in(scene_of.get("stand", 0.8))
+    stand_in(scene_of.get("stand", 0.55))
     for index, thing in enumerate(scene_of["things"]):
         lay(eye, thing, index)
     expose(scene, options, linear(scene_of["table"]))
