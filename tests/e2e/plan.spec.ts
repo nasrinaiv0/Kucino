@@ -265,7 +265,7 @@ test('a choice under the reply asks for it, and nothing typed is sent with it', 
   await expect(page.getByRole('heading', { name: 'Shopping for the day' })).toBeVisible()
   await expect(talk).toContainText('in all.')
   // A step that would change nothing any more is not offered again.
-  await expect(steps).toHaveText(['Without chicken', 'One more person'])
+  await expect(steps).toHaveText(['Without chicken', 'One more person', 'Whole week'])
   const day = await sums(page)
   expect(day.lines).toBe(day.till)
   // One more at the table and the same day no longer fits. That is said, with the one way out.
@@ -273,7 +273,7 @@ test('a choice under the reply asks for it, and nothing typed is sent with it', 
   await expect(page.locator('.brief')).toContainText('₱900 for 3 adults. Dinner')
   await expect(page.locator('.plan-fit')).toHaveAttribute('data-fits', 'over')
   await expect(talk).toContainText(/₱[\d,.]+ over your ₱900\. Take one meal off\./)
-  await expect(steps).toHaveText([/^Raise to ₱[\d,]+$/])
+  await expect(steps).toHaveText([/^Raise to ₱[\d,]+$/, 'Whole week'])
   await take(/^Raise to/)
   await expect(page.locator('.plan-fit')).not.toHaveAttribute('data-fits', 'over')
   await expect(talk).toContainText('One shop saves')
@@ -438,10 +438,11 @@ test('what the answer offers is checked by hand, and an answer from an older ver
   await say(page, '1500 for a family of 5, whole day, I have chicken and garlic')
   await expect(page.locator('.plan-talk')).toContainText('in all.')
   await expect(page.locator('.plan-talk')).toContainText('At home:')
-  // What an older answer does not say is not made up: no saving, no count, no steps.
+  // What an older answer does not say is not made up: no saving, no count, no steps
+  // but the week, which the app can always plan.
   await expect(page.locator('.plan-talk')).not.toContainText('saves')
   await expect(page.locator('.plan-talk')).not.toContainText(': you have')
-  await expect(steps).toHaveCount(0)
+  await expect(steps).toHaveText(['Whole week'])
   const day = await sums(page)
   expect(day.lines).toBe(day.till)
 })

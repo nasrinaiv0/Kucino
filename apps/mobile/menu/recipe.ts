@@ -1,5 +1,6 @@
 import type { ServedDraft } from '../../../packages/contracts/draft.ts'
-import { minutes } from '../amounts.ts'
+import { minutes, quantityLabel } from '../amounts.ts'
+import { nutritionFacts } from '../facts/nutrition.ts'
 import { stepper } from '../shell/stepper.ts'
 import { announce, button, type Child, el, fill, t } from '../ui.ts'
 
@@ -11,14 +12,23 @@ const LINES = 8
 
 const time = (label: string, value: number) =>
   value > 0 && el('span', '', fill(label, { time: minutes(value) }))
-const times = ({ prep, cook, wait }: ServedDraft['minutes']) =>
-  el(
-    'div',
-    'metadata',
-    time(t('Prep {time}', 'Paghahanda {time}', 'Preparazione {time}'), prep),
-    time(t('Cook {time}', 'Luto {time}', 'Cottura {time}'), cook),
-    time(t('Wait {time}', 'Hintay {time}', 'Attesa {time}'), wait),
-  )
+const times = ({ minutes: taken, rest }: ServedDraft) =>
+  'total' in taken
+    ? el('div', 'metadata', el('span', '', minutes(taken.total)), rest && el('span', '', rest))
+    : el(
+        'div',
+        'metadata',
+        time(t('Prep {time}', 'Paghahanda {time}', 'Preparazione {time}'), taken.prep),
+        time(t('Cook {time}', 'Luto {time}', 'Cottura {time}'), taken.cook),
+        time(t('Wait {time}', 'Hintay {time}', 'Attesa {time}'), taken.wait),
+      )
+/** What the book says one serving holds. It stays the same however many are cooked. */
+const facts = ({ nutrition, serves }: ServedDraft) =>
+  nutrition &&
+  nutritionFacts({
+    ...nutrition,
+    ...{ servings: serves, estimated: false, atLeast: [], uncounted: [], similar: [], source: null },
+  })
 const shopping = ({ parts }: ServedDraft) =>
   parts.flatMap(({ name, lines }) => [
     name && el('h3', '', name),
@@ -50,7 +60,7 @@ const cooking = ({ steps }: ServedDraft) =>
   )
 
 /** The recipe of a dish from a menu. The server works the amounts out; this only shows them. */
-export function menuRecipe(serve: Serve, raw: Child) {
+export function menuRecipe(serve: Serve, raw: Child, from: (place: string) => void) {
   const needs = el('div', 'all-needs')
   const rest = el('div', 'rest')
   const told = el('p', 'quiet')
@@ -80,7 +90,7 @@ export function menuRecipe(serve: Serve, raw: Child) {
     const people = stepper({
       label: t('Number of servings', 'Bilang ng hain', 'Numero di porzioni'),
       ...{ value: data.serves, least: 1, most: MOST, step: 1, show: String },
-      read: (text) => (/^\d{1,2}$/.test(text.trim()) ? Number(text) : null),
+      read: (text) => (/^\d{1,4}$/.test(text.trim()) ? Number(text) : null),
       change: (value) => void change(value),
     })
     told.textContent = fill(
@@ -98,8 +108,8 @@ export function menuRecipe(serve: Serve, raw: Child) {
       told,
       cooking(data),
       el('p', 'keep-safe', data.safety),
-      el('h2', '', t('To drink', 'Inumin', 'Da bere')),
-      el('p', '', data.drink),
+      ...(data.drink ? [el('h2', '', t('To drink', 'Inumin', 'Da bere')), el('p', '', data.drink)] : []),
+      ...[facts(data)].filter((part) => part !== null),
       el(
         'p',
         'quiet',
@@ -108,12 +118,15 @@ export function menuRecipe(serve: Serve, raw: Child) {
           'Bagong resipe. Wala pang nakapagluto nito sa Kucino.',
           'Ricetta nuova. A Kucino nessuno l’ha ancora cucinata.',
         ),
+        data.book && ` “${data.book}”`,
       ),
     )
+    if (data.place) from(data.place)
     root.replaceChildren(
       el('p', 'summary', data.about),
-      times(data.minutes),
+      times(data),
       el('div', 'section-top', el('h2', '', t('Ingredients', 'Mga sangkap', 'Ingredienti')), people.root),
+      ...(data.portion ? [el('p', 'quiet one', `${quantityLabel(data.serves, '1')}: ${data.portion}`)] : []),
       ...[raw].filter((part) => part instanceof Node),
       needs,
       rest,

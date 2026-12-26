@@ -15,6 +15,7 @@ import type { Picture } from '../apps/mobile/intro/pictures.ts'
 import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
 import { ALLERGENS } from '../packages/contracts/nutrition.ts'
 import { STRICT } from '../packages/domain/diet.ts'
+import { wholeTime } from '../packages/domain/draft.ts'
 import { tile } from './crop.ts'
 import { toneOf } from './tone.ts'
 
@@ -130,12 +131,7 @@ export async function menuLibrary(
   const { known, held } = await records(directory)
   const eaten = diets.parse(await read(join(directory, 'diet.json')))
   const table = menus.partial().parse(await optionalJSON(join(directory, 'menus.json'), {})).vegetarian ?? []
-  const written = new Map(
-    readDrafts(join(directory, 'recipes')).map(({ id, minutes: { prep, cook, wait } }) => [
-      id,
-      prep + cook + wait,
-    ]),
-  )
+  const written = new Map(readDrafts(join(directory, 'recipes')).map((draft) => [draft.id, wholeTime(draft)]))
   const stray = [...Object.keys(held), ...Object.keys(eaten), ...table, ...written.keys()].filter(
     (one) => !known[one],
   )

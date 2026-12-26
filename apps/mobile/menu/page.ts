@@ -37,7 +37,13 @@ export function soonPage(
   const frame = plate?.root ?? (lead && enlarge(lead, 'chef-portrait box', framed(lead)))
   if (frame) frame.dataset.subject = dish.id
   const raw = finished && ingredients && enlarge(ingredients, 'shot', picture(ingredients.src))
-  const recipe = dish.recipe ? menuRecipe(serve, raw) : null
+  const home = el('p', 'place', dish.country.map(origin).join(', '))
+  // The recipe knows the town or the region too.
+  const recipe = dish.recipe
+    ? menuRecipe(serve, raw, (place) => {
+        home.textContent = [...dish.country.map(origin), place].join(', ')
+      })
+    : null
   const sign = caution && el('p', 'dish-caution', warning(caution))
   const root = el(
     'main',
@@ -50,7 +56,7 @@ export function soonPage(
         'article',
         'chef-text',
         el('h1', '', name),
-        el('p', 'place', dish.country.map(origin).join(', ')),
+        home,
         recipe
           ? allergyNotice(dish, sign)
           : caution && el('p', 'dish-caution', warning(caution), el('span', 'quiet', labelNote())),

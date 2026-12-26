@@ -4,7 +4,10 @@ import { test } from 'node:test'
 import { z } from 'zod'
 import { Drafts, readDrafts } from '../../apps/api/drafts.ts'
 import { soonValues } from '../../apps/mobile/menu/find.ts'
-import { serveDraft } from '../../packages/calculation/scale.ts'
+import { serveDraft } from '../../packages/calculation/draft.ts'
+import { handy, written } from '../../packages/calculation/kitchen.ts'
+import type { Draft } from '../../packages/contracts/draft.ts'
+import type { Unit } from '../../packages/contracts/recipe.ts'
 import { parseDraft } from '../../packages/domain/draft.ts'
 import { diets, dishes } from '../../tools/menu.ts'
 
@@ -15,20 +18,61 @@ const [known, eaten] = [dishes.parse(json('dishes')), diets.parse(json('diet'))]
 
 test('every dish on The Vegetarian Table has a recipe, a country of its own and no meat', () => {
   assert.equal(vegetarian.length, 20)
-  assert.deepEqual(drafts.map(({ id }) => id).sort(), [...vegetarian].sort())
+  const written = new Set(drafts.map(({ id }) => id))
+  assert.deepEqual(
+    vegetarian.filter((id) => !written.has(id)),
+    [],
+  )
   assert.equal(new Set(vegetarian.map((id) => known[id]?.country.join())).size, 20)
   for (const id of vegetarian) {
     assert.equal(eaten[id]?.vegetarian, true, id)
     assert(!eaten[id]?.contains.some((name) => name === 'fish' || name === 'shrimp'), id)
   }
 })
-test('a recipe names nothing that comes from an animal’s body', () => {
+const foods = (draft: Draft) => draft.parts.flatMap(({ lines }) => lines.map(({ food }) => food.en))
+test('a dish vegetarians are shown names nothing that comes from an animal’s body', () => {
   // Said to warn about it ("no fish sauce", "without lard") is fine in a note, never as a food.
   const never =
-    /\b(?:meat|beef|pork|bacon|ham|lard|chicken|fish|shrimp|anchov\w+|oyster sauce|gelatine?|dashi)\b/i
-  for (const { id, parts } of drafts)
-    for (const { food } of parts.flatMap(({ lines }) => lines))
-      assert.doesNotMatch(food.en, never, `${id}: ${food.en}`)
+    /\b(?:meat|beef|veal|pork|bacon|ham|pancetta|lardons?|chorizo|chouriço|sausages?|lard|suet|marrow|chicken|duck|lamb|rabbit|fish|cod|salmon|herrings?|shrimps?|prawns?|mussels|squid|octopus|anchov\w+|oyster sauce|gelatine?|dashi)\b/i
+  for (const draft of drafts.filter(({ id }) => eaten[id]?.vegetarian === true))
+    for (const food of foods(draft)) assert.doesNotMatch(food, never, `${draft.id}: ${food}`)
+})
+test('a dish shown as halal-friendly names no pork and no alcohol', () => {
+  const never =
+    /\b(?:pork|bacon|ham|pancetta|lardons?|lard|chorizo|chouriço|prosciutto|speck|blood|wine|beer|ale|stout|lager|cider|rum|brandy|cognac|kirsch|whisky|whiskey|sherry|marsala|port|vodka|liqueur|calvados|champagne|aquavit|raki)\b(?! vinegar)/i
+  for (const draft of drafts.filter(({ id }) => eaten[id]?.halal === true))
+    for (const food of foods(draft)) assert.doesNotMatch(food, never, `${draft.id}: ${food}`)
+})
+test('the owner’s book is kept whole: its page, its time and what one serving holds', () => {
+  const book = drafts.filter((draft) => draft.book)
+  assert.equal(book.length, 200)
+  assert.equal(new Set(book.map((draft) => draft.book?.page)).size, 200)
+  for (const draft of book) {
+    assert('total' in draft.minutes && draft.nutrition && draft.portion && draft.place, draft.id)
+    const { energy, protein, carbs, fat } = draft.nutrition
+    const counted = protein * 4 + carbs * 4 + fat * 9
+    // Alcohol, fibre and rounding explain a little. More would be a number read wrongly.
+    assert(Math.abs(counted - energy) <= Math.max(45, energy * 0.16), `${draft.id}: ${energy} or ${counted}`)
+    const { shares } = serveDraft(draft, '1', 'en').nutrition ?? {}
+    assert(shares && shares.protein + shares.carbs + shares.fat === 100, draft.id)
+  }
+})
+test('an amount for other people is one a scale or a spoon can show', () => {
+  const handled = (min: string, unit: Unit) => {
+    const [n = 1, d = 1] = min.split('/').map(Number)
+    return handy([n, d], unit)
+  }
+  assert.deepEqual(handled('91/40', 'kg'), [57, 25])
+  assert.deepEqual(handled('435/4', 'g'), [109, 1])
+  assert.deepEqual(handled('1/20', 'g'), [1, 20])
+  assert.deepEqual(handled('7/8', 'tsp'), [7, 8])
+  assert.deepEqual(handled('21/16', 'tsp'), [5, 4])
+  assert.deepEqual(handled('7/5', 'piece'), [3, 2])
+  assert.deepEqual(handled('1/24', 'piece'), [1, 4])
+  assert.deepEqual(handled('10/3', 'piece'), [10, 3])
+  assert.deepEqual(handled('5/2', 'leaf'), [5, 2])
+  assert.equal(written([13, 10], 'en'), '1.3')
+  assert.equal(written([13, 10], 'it'), '1,3')
 })
 test('amounts follow the number of people, in the words of each language', () => {
   const menu = new Drafts()

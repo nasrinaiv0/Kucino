@@ -1,6 +1,4 @@
 import type { Amount, Locale, Recipe, Scaled, Unit } from '../contracts/cooking.ts'
-import type { Draft, ServedDraft } from '../contracts/draft.ts'
-import type { Local } from '../contracts/recipe.ts'
 
 export function validPortions(recipe: Pick<Recipe, 'servings'>, portions: string) {
   if (typeof portions !== 'string') return false
@@ -77,7 +75,7 @@ const italian: Record<Unit, [string, string]> = {
   cube: ['cubetto', 'cubetti'],
   '': ['', ''],
 }
-function measure(amount: Amount | null, locale: Locale) {
+export function measure(amount: Amount | null, locale: Locale) {
   if (!amount) return locale === 'it' ? 'Quanto basta' : locale === 'fil' ? 'Ayon sa kailangan' : 'As needed'
   const { min, max, unit } = amount
   const words = units[unit]
@@ -93,7 +91,7 @@ function measure(amount: Amount | null, locale: Locale) {
   return `${readable(min) + (max ? `–${readable(max)}` : '')} ${term}`.trim()
 }
 /** One amount for another number of portions, exact, and as it is read out. */
-function scaler(recipe: Pick<Recipe, 'servings'>, portions: string, locale: Locale) {
+export function scaler(recipe: Pick<Recipe, 'servings'>, portions: string, locale: Locale) {
   if (!validPortions(recipe, portions)) throw new RangeError('Invalid portions')
   const [multiplier, denominator] = rational(portions)
   function scale(value: string) {
@@ -118,20 +116,4 @@ export function scaleRecipe(recipe: Recipe, portions: string, locale: Locale): S
     ...scaled(line.amount),
   }))
   return { recipe, portions, locale, lines }
-}
-/** The recipe of a dish from a menu, in one language and for this many people. */
-export function serveDraft(draft: Draft, portions: string, locale: Locale): ServedDraft {
-  const scaled = scaler({ servings: draft.serves }, portions, locale)
-  const say = (text: Local) => text[locale] ?? text.en
-  return {
-    ...{ id: draft.id, portions, locale, serves: draft.serves, minutes: draft.minutes },
-    ...{ about: say(draft.about), drink: say(draft.drink), safety: say(draft.safety) },
-    parts: draft.parts.map(({ name, lines }) => ({
-      name: name && say(name),
-      lines: lines.map(({ food, how, amount }) => ({
-        ...{ food: say(food), how: how ? say(how) : '', measurement: scaled(amount).measurement },
-      })),
-    })),
-    steps: draft.steps.map(({ text, minutes }) => ({ text: say(text), minutes })),
-  }
 }
