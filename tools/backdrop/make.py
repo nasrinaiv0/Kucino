@@ -12,6 +12,7 @@ import json
 import math
 from pathlib import Path
 import sys
+import tempfile
 
 import bpy
 import numpy as np
@@ -25,6 +26,7 @@ SPAN = 0.30  # Metres across the picture where the dish stands.
 DISH = 0.5  # How far down the picture the middle of the dish is.
 ELEVATION = math.radians(40)  # As the dishes are seen (cameraDefaults in apps/api/media.ts).
 LENS = 100
+GLOW = 1.1  # How much brighter than its tone the table may look.
 FSTOP = 1.4
 
 
@@ -156,6 +158,30 @@ def lay(eye, thing, seed):
             part.matrix_world = place @ part.matrix_world
 
 
+def expose(scene, options, tone):
+    """Takes a tiny trial, as a photographer does, so that the table comes out in its own tone.
+    The card is filled with that tone, and the picture has to melt into it."""
+    size, samples = scene.render.resolution_percentage, scene.cycles.samples
+    scene.render.resolution_percentage, scene.cycles.samples = 25, 16
+    kept = scene.render.image_settings
+    kept.file_format, kept.color_mode = "OPEN_EXR", "RGB"
+    with tempfile.TemporaryDirectory() as folder:
+        scene.render.filepath = str(Path(folder) / "trial.exr")
+        bpy.ops.render.render(write_still=True)
+        trial = bpy.data.images.load(scene.render.filepath)
+        wide, tall = trial.size
+        light = np.empty(wide * tall * trial.channels, dtype=np.float32)
+        trial.pixels.foreach_get(light)
+        bpy.data.images.remove(trial)
+    # The clear part of the table under the dish. Rows are counted from below.
+    light = light.reshape(tall, wide, -1)[int(tall * 0.06) : int(tall * 0.16), int(wide * 0.3) : int(wide * 0.7), :3]
+    weights = np.array((0.2126, 0.7152, 0.0722))
+    share = GLOW * np.dot(tone, weights) / np.median(light @ weights)
+    scene.view_settings.exposure = math.log2(share)
+    print(options.width, "exposure", round(math.log2(share), 2))
+    scene.render.resolution_percentage, scene.cycles.samples = size, samples
+
+
 def photograph(dish, scene_of, options):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -180,6 +206,7 @@ def photograph(dish, scene_of, options):
     stand_in(scene_of.get("stand", 0.8))
     for index, thing in enumerate(scene_of["things"]):
         lay(eye, thing, index)
+    expose(scene, options, linear(scene_of["table"]))
     kept = scene.render.image_settings
     kept.file_format, kept.color_mode, kept.quality = "WEBP", "RGB", options.quality
     scene.render.filepath = str(options.out / f"{dish}.webp")
