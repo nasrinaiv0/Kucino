@@ -1,11 +1,10 @@
-import { type Chef, chefPath } from '../chefs/chefs.ts'
 import { alsoCookedBy } from '../chefs/mark.ts'
 import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
 import type { Photo } from '../gallery/photos.ts'
 import { photoStrip } from '../gallery/strip.ts'
-import { backLink } from '../shell/back.ts'
+import { backLink, type Way } from '../shell/back.ts'
 import type { Page } from '../shell/page.ts'
 import { button, el, picture, t } from '../ui.ts'
 import type { Soon } from './dishes.ts'
@@ -13,7 +12,7 @@ import { Plate } from './plate.ts'
 import { soonName } from './shelf.ts'
 
 /** One dish to look forward to. Someone who came from a chef (`from`) goes back to that chef. */
-export function soonPage(dish: Soon, origin: (country: string) => string, from: Chef | null): Page {
+export function soonPage(dish: Soon, origin: (country: string) => string, from: Way | null): Page {
   const { name, photos, ingredients, finished } = dish
   const [lead] = photos
   const enlarge = (photo: Photo, look: string, image: HTMLImageElement) => {
@@ -54,7 +53,7 @@ export function soonPage(dish: Soon, origin: (country: string) => string, from: 
       ),
     ),
     from
-      ? backLink(chefPath(from.id), from.name)
+      ? backLink(from.href, from.name)
       : backLink('#/explore', t('Explore', 'Tuklasin', 'Esplora')),
   )
   return { root, title: `${name} · Kucino`, dispose: () => plate?.dispose() }

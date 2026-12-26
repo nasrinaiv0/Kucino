@@ -1,9 +1,10 @@
-import { Chats, ChefHat, type Glyph, House, Tiles } from '../icons.ts'
+import { CalendarHeart, Chats, ChefHat, type Glyph, House, Tiles } from '../icons.ts'
 import { el, icon, t } from '../ui.ts'
 import { lens } from './lens.ts'
 import { glass } from './material.ts'
 
-export type Tab = 'home' | 'explore' | 'plan' | 'chefs'
+export type Tab = 'home' | 'explore' | 'plan' | 'week' | 'chefs'
+export const plannerName = () => t('Planner', 'Planner', 'Settimana')
 const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string }[] = [
   { tab: 'home', href: '#/', glyph: House, label: () => t('Home', 'Home', 'Home') },
   {
@@ -17,6 +18,12 @@ const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string
     href: '#/plan',
     glyph: Chats,
     label: () => t('AI Plan', 'AI Plan', 'Piano AI'),
+  },
+  {
+    tab: 'week',
+    href: '#/planner',
+    glyph: CalendarHeart,
+    label: plannerName,
   },
   {
     tab: 'chefs',
@@ -41,6 +48,7 @@ function make() {
   const links = parts.map(({ link }) => link)
   const pill = el('span', 'tab-pill')
   const nav = el('nav', 'tabs', pill, ...links)
+  nav.style.setProperty('--count', `${links.length}`)
   const chosen = () => links.findIndex((link) => link.hasAttribute('aria-current'))
   const { part, follow } = lens({
     bar: nav,

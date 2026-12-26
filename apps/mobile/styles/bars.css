@@ -91,7 +91,7 @@
   }
   .page .dock > .seat {
     position: relative;
-    width: min(332px, 100%);
+    width: min(372px, 100%);
     height: var(--row);
     pointer-events: none;
   }
@@ -107,7 +107,7 @@
     position: absolute;
     inset: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--count), 1fr);
     padding: 4px;
     border-radius: 30px;
     pointer-events: auto;
@@ -163,7 +163,7 @@
     position: absolute;
     inset-block: 4px;
     inset-inline-start: calc(4px + var(--at) * var(--wide));
-    --wide: calc((100% - 8px) / 4);
+    --wide: calc((100% - 8px) / var(--count));
     width: var(--wide);
     border-radius: 26px;
     /* Not seen: the lens reads its accent here. */

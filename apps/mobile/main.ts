@@ -1,7 +1,7 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { quantityLabel } from './amounts.ts'
-import { type Chef, chefById, chefPath } from './chefs/chefs.ts'
+import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin } from './detail.ts'
@@ -29,8 +29,10 @@ import { soonPage } from './menu/page.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
+import { afterClose } from './shell/after.ts'
 import { chrome } from './shell/chrome.ts'
 import { followCloud, forgetCloud } from './shell/cloud.ts'
+import type { Way } from './shell/back.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
 import { languageSheet } from './shell/language.ts'
@@ -39,7 +41,7 @@ import type { Page } from './shell/page.ts'
 import { applyPalette, palettePicker } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
 import { segmented } from './shell/segments.ts'
-import type { Tab } from './shell/tabs.ts'
+import { plannerName, type Tab } from './shell/tabs.ts'
 import { TONGUES } from './shell/tongues.ts'
 import {
   action,
@@ -53,7 +55,6 @@ import {
   local,
   modalOpen,
   pressed,
-  type Sheet,
   setSteam,
   sheet,
   speak,
@@ -61,6 +62,9 @@ import {
   t,
   tongue,
 } from './ui.ts'
+import { weekPage } from './week/page.ts'
+import { shoppingPage } from './week/shop.ts'
+import { forgetWeek } from './week/store.ts'
 
 const app = document.querySelector('#app') as HTMLElement
 const kitchen = new Kitchen()
@@ -70,8 +74,8 @@ let current: RecipeCard | null = null
 let screen: Page | null = null
 let lastChef: string | null = null
 let lastDish: string | null = null
-/** The chef whose page led to the dish on screen, so that the way back leads there again. */
-let through: Chef | null = null
+/** The chef or the planner that led to the dish on screen, so that the way back leads there again. */
+let through: Way | null = null
 let shownAt = ''
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
@@ -132,15 +136,6 @@ function swap(meat: Meat, portions?: string) {
     active?.focusSwap()
   })
 }
-function afterClose(panel: Sheet, fn: () => void) {
-  if (history.state?.sheet) {
-    window.addEventListener('popstate', fn, { once: true })
-    panel.close()
-  } else {
-    panel.close()
-    fn()
-  }
-}
 function failure() {
   active?.dispose()
   active = null
@@ -194,7 +189,9 @@ function pageFor(kind: string | undefined, id: string | undefined, soon: readonl
       return dish ? soonPage(dish, origin, through) : null
     }
     case 'plan':
-      return planPage(kitchen, { open, settings, origin })
+      return planPage(kitchen, { open, settings, origin }, id === 'week')
+    case 'planner':
+      return id === 'shopping' ? shoppingPage(kitchen) : weekPage(kitchen, { open, settings, bar })
     case 'chefs': {
       const chef = chefById(id)
       if (!chef) return chefsPage(origin, bar)
@@ -229,8 +226,8 @@ async function route(portions?: string, arrival = 0) {
     show(page, chef && !left ? `chef-${chef}` : (dish ?? left))
     lastChef = chef
     lastDish = dish
-    if (!dish) through = kind === 'chefs' ? (chefById(id) ?? null) : null
-    if (kind === 'explore' || kind === 'plan')
+    if (!dish) through = wayBack(kind, id)
+    if (kind === 'explore' || kind === 'plan' || kind === 'planner')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
   }
@@ -274,8 +271,14 @@ async function route(portions?: string, arrival = 0) {
 function browse() {
   location.hash = EXPLORE
 }
-const visit = (chef: Chef) => () => {
-  location.hash = chefPath(chef.id)
+const visit = (way: Way) => () => {
+  location.hash = way.href
+}
+/** Which page a dish opened from this one goes back to. Nothing means the collection. */
+function wayBack(kind: string | undefined, id: string | undefined): Way | null {
+  if (kind === 'planner' && !id) return { name: plannerName(), href: '#/planner' }
+  const chef = kind === 'chefs' ? chefById(id) : undefined
+  return chef ? { name: chef.name, href: chefPath(chef.id) } : null
 }
 /** The foot of a tab page that is not the planner: its field and its plus lead there. */
 const bar = (tab: Tab) => dock(tab).root
@@ -351,9 +354,9 @@ function settings() {
         'p',
         '',
         t(
-          'You will lose your saved recipes and history.',
-          'Mawawala ang mga naka-save mong resipe at kasaysayan.',
-          'Perderai le ricette salvate e la cronologia.',
+          'You will lose your saved recipes, planner and history.',
+          'Mawawala ang mga naka-save mong resipe, planner at kasaysayan.',
+          'Perderai le ricette salvate, la settimana e la cronologia.',
         ),
       )
       const confirm = action(t('Yes, erase it', 'Oo, burahin', 'Sì, cancella'), Trash, async () => {
@@ -361,6 +364,7 @@ function settings() {
         try {
           await kitchen.leave()
           forgetWish()
+          forgetWeek()
           forgetMeat()
           await forgetCloud()
           location.reload()

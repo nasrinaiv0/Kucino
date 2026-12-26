@@ -124,6 +124,7 @@ const sheets = [
   'styles/intro',
   'styles/frames',
   'styles/facts',
+  'styles/week',
   'styles/hearts',
   'styles/shapes',
 ]

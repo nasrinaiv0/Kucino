@@ -8,14 +8,16 @@ import type {
   Scaled,
   Session,
 } from '../../packages/contracts/cooking.ts'
-import type { Plan, PlanRequest } from '../../packages/contracts/plan.ts'
+import type { Plan, PlanRequest, Week, WeekRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
 import { language } from './ui.ts'
+import { sameWeek } from './week/ask.ts'
 
 /** A plan, when it was worked out, and whether it is an old copy shown while offline. */
 export type Answer = { plan: Plan; at: number; old: boolean }
+export type WeekAnswer = { week: Week; at: number; old: boolean }
 export class ApiError extends Error {
   status: number
   code: string
@@ -374,6 +376,23 @@ export class Kitchen {
       this.#notify()
       const kept = await this.#read<{ plan: Plan; at: number }>('plan')
       if (kept && !wish.text && covers(kept.plan, wish)) return { ...kept, old: true }
+      throw e
+    }
+  }
+  /** The same for a week: dishes for its open meals, and one shopping list for all of it. */
+  async week(wanted: WeekRequest, signal: AbortSignal): Promise<WeekAnswer> {
+    try {
+      if (this.disconnected || !navigator.onLine) throw new TypeError('offline')
+      const week = await this.#request<Week>('plans/week', 'POST', wanted, undefined, signal)
+      const answer = { week, at: this.now() }
+      await this.#cache('week', answer)
+      return { ...answer, old: false }
+    } catch (e) {
+      if (e instanceof ApiError || signal.aborted) throw e
+      this.disconnected = true
+      this.#notify()
+      const kept = await this.#read<{ week: Week; at: number }>('week')
+      if (kept && sameWeek(kept.week, wanted)) return { ...kept, old: true }
       throw e
     }
   }

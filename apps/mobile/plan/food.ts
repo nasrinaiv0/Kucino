@@ -41,16 +41,17 @@ export const foodIn = ({ allergies, like, avoid, balance }: Food): Food => ({
 })
 export const sameFood = (one: Food, other: Food) =>
   JSON.stringify(foodIn(one)) === JSON.stringify(foodIn(other))
+type LeftOut = Pick<Food, 'allergies' | 'avoid'>
 /**
  * Whether an answer from before already left out everything that must be left out now. One
  * that did not is never shown again, not even while a newer one is on its way.
  */
-export function covers({ request }: Plan, { allergies, avoid }: Pick<Food, 'allergies' | 'avoid'>) {
+export function foodCovers(request: { allergies: unknown; avoid: string[] }, { allergies, avoid }: LeftOut) {
   // An answer kept by an older version of the app knows nothing of allergies.
-  const had: unknown = request.allergies
-  const known = allergensIn(had)
+  const known = allergensIn(request.allergies)
   return allergies.every((name) => known.includes(name)) && avoid.every((id) => request.avoid.includes(id))
 }
+export const covers = ({ request }: Plan, food: LeftOut) => foodCovers(request, food)
 /** Adds a favourite, which also brings back what was left out of it, or takes it off the list. */
 export function liking(food: Food, id: string, on: boolean, cards: readonly Card[]): Food {
   const like = food.like.filter((one) => one !== id)
