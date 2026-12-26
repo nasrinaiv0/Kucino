@@ -400,3 +400,15 @@ The owner asked for the menu to be made now although it "is not yet finish". The
 - [ ] **A second kind of recipe.** `packages/contracts/draft.ts` has no 3D ingredients, bindings, cooking session, price or nutrition. Decide whether these become full recipes, and whether `GET /v1/menu/{id}` (public, no account needed, checked by zod) may stay.
 - [ ] **Rights.** The menu and its pictures are the owner's; how the pictures were made is still to be confirmed. The words of the recipes are Kucino's own.
 - [ ] **Languages.** The recipes are in English, Filipino and Italian. Other languages show them in English. No native speaker has read them.
+
+## 37. "The European Table": 200 recipes from the owner's book (food safety, calculation, rights, Codex's domain)
+
+The owner put their own book in the Drive: 200 dishes, each with a portion, a time, ingredients, steps and nutrition. It says of itself that the recipes are not kitchen-tested and that the pictures are AI-generated serving ideas.
+
+- [ ] **Someone has to cook these.** The English is the book's own, word for word, and was compared with the PDF by a script: no difference. The app says "New recipe. Nobody at Kucino has cooked it yet." and names the book.
+- [ ] **Safety lines** (`safety`) are made from the book's own kitchen notes (page 3) and a list of keys per recipe. Which keys a recipe has was chosen by a helper and checked by a second one. Neither is a food authority. Look first at rabbit, blood sausage, tripe, soft egg yolk and custards.
+- [ ] **Allergens, vegetarian and halal** in `content/menu/diet.json` now follow the written ingredients and no longer the picture alone. What bought food may hold (stock, bread, pastry, sausage) is under "may". Cheese made with animal rennet still counts as vegetarian.
+- [ ] **Nutrition is the book's estimate** per portion, not Kucino's calculation from USDA data. It adds up (4, 4 and 9 kcal per gram) within 45 kcal or 16 %. It is shown with the same "estimate" words. Should two sources stand beside each other in one app?
+- [ ] **Amounts for another number of people** are multiplied exactly and then rounded to what a scale or a spoon can show (`packages/calculation/kitchen.ts`): an eighth of a teaspoon, 5 or 10 g. The steps keep the amounts and times of the book. Is that clear enough when someone cooks for 12?
+- [ ] **Rights.** The owner supplied the book and its pictures. Please have them confirm that they wrote it or hold the rights: its text is in this public repository.
+- [ ] **Languages.** Filipino and Italian were translated by helpers and compared with the English by other helpers. No native speaker has read them. Other languages show the English.
