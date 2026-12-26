@@ -25,7 +25,7 @@ SPAN = 0.30  # Metres across the picture where the dish stands.
 DISH = 0.5  # How far down the picture the middle of the dish is.
 ELEVATION = math.radians(40)  # As the dishes are seen (cameraDefaults in apps/api/media.ts).
 LENS = 100
-FSTOP = 1.7
+FSTOP = 1.4
 
 
 def linear(colour):
@@ -37,13 +37,13 @@ def aim(thing, point):
     thing.rotation_euler = (Vector(point) - thing.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def lamp(at, watts, size, colour):
+def lamp(at, watts, size, colour, towards):
     data = bpy.data.lights.new("lamp", "AREA")
     data.shape, data.energy, data.size, data.color = "DISK", watts, size, colour
     thing = bpy.data.objects.new("lamp", data)
     bpy.context.scene.collection.objects.link(thing)
     thing.location = at
-    aim(thing, (0, 0.05, 0))
+    aim(thing, towards)
 
 
 def table(colour):
@@ -52,16 +52,16 @@ def table(colour):
     material.use_nodes = True
     nodes, links = material.node_tree.nodes, material.node_tree.links
     skin = nodes["Principled BSDF"]
-    skin.inputs["Roughness"].default_value = 0.5
-    skin.inputs["Specular IOR Level"].default_value = 0.35
+    skin.inputs["Roughness"].default_value = 0.62
+    skin.inputs["Specular IOR Level"].default_value = 0.18
     # Worn, not painted: slow patches a little lighter and darker than the tone.
     noise = nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = 9
     noise.inputs["Detail"].default_value = 6
     mix = nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
-    mix.inputs["A"].default_value = [*(c * 0.62 for c in colour), 1]
-    mix.inputs["B"].default_value = [*(min(1, c * 1.5) for c in colour), 1]
+    mix.inputs["A"].default_value = [*(c * 0.75 for c in colour), 1]
+    mix.inputs["B"].default_value = [*(min(1, c * 1.35) for c in colour), 1]
     links.new(noise.outputs["Fac"], mix.inputs["Factor"])
     links.new(mix.outputs["Result"], skin.inputs["Base Color"])
     bpy.context.object.data.materials.append(material)
@@ -93,6 +93,16 @@ def spot(eye, u, v):
     ray = eye.matrix_world.to_3x3() @ ray
     share = -eye.location.z / ray.z
     return eye.location + ray * share, 2 * half * share
+
+
+def stand_in(width):
+    """Where the dish will stand it keeps the light off the table, though it is not seen itself."""
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=SPAN * width / 2)
+    dish = bpy.context.object
+    dish.scale.z = 0.16
+    dish.location.z = SPAN * width * 0.07
+    dish.visible_camera = False
+    dish.visible_glossy = False
 
 
 def peppercorns(seed):
@@ -156,16 +166,18 @@ def photograph(dish, scene_of, options):
     scene.cycles.sample_clamp_indirect = 4
     scene.render.resolution_x = options.width
     scene.render.resolution_y = round(options.width * SHAPE)
-    scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = "AgX - Medium High Contrast"
+    # Keeps the colour of ripe fruit, where a film curve would turn it to dust.
+    scene.view_settings.view_transform = "Khronos PBR Neutral"
     world = scene.world = bpy.data.worlds.new("room")
     world.use_nodes = True
-    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.09, 0.085, 0.08, 1)
-    # From behind on the left, as on the dishes: it draws wet edges and lets leaves glow.
-    lamp((-0.55, 0.62, 0.62), 15, 0.42, (1, 0.9, 0.76))
-    lamp((0.6, -0.35, 0.5), 1.6, 0.6, (0.9, 0.94, 1))
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.3, 0.28, 0.26, 1)
+    # High on the left, as on the dishes, and a low one behind: it draws wet edges and lets
+    # leaves glow. What lies far back gets as much light as what lies near.
+    lamp((-0.62, 0.12, 0.8), 13, 0.36, (1, 0.93, 0.83), (0, 0.12, 0))
+    lamp((-0.25, 0.95, 0.4), 5, 0.3, (1, 0.86, 0.68), (0, 0.15, 0))
     table(linear(scene_of["table"]))
     eye = camera()
+    stand_in(scene_of.get("stand", 0.8))
     for index, thing in enumerate(scene_of["things"]):
         lay(eye, thing, index)
     kept = scene.render.image_settings
