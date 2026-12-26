@@ -67,16 +67,17 @@ export function checkBindings(scene: Scene, recipe: Recipe) {
   )
     throw new Error('Invalid camera')
 }
-export async function modelBytes(ref: ModelRef, signal: AbortSignal) {
+export async function modelBytes(ref: FileRef, signal: AbortSignal) {
   validate(ref, 12 * 1024 * 1024)
   const response = await fetch(ref.url, { signal, mode: 'same-origin', redirect: 'error' })
   // A web host may pack the file on its way, and then this is the packed size. The size and the
   // digest of what arrives are checked below either way.
   const packed = response.headers.has('content-encoding')
+  const length = response.headers.get('content-length')
   if (
     !response.ok ||
     response.headers.get('content-type') !== 'model/gltf-binary' ||
-    (!packed && Number(response.headers.get('content-length')) !== ref.bytes)
+    (!packed && length !== null && Number(length) !== ref.bytes)
   )
     throw new Error('Unavailable model')
   const buffer = await response.arrayBuffer()

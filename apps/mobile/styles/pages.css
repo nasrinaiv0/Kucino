@@ -607,6 +607,17 @@
     background: none;
     box-shadow: none;
   }
+  /* The same page with the dish in 3D. A finger going up or down still scrolls the page. */
+  .dish .plate {
+    height: 58svh;
+    margin: 0;
+  }
+  .dish .plate .turntable {
+    touch-action: pan-y;
+  }
+  .dish .plate + .chef-text {
+    margin-top: -40px;
+  }
   .dish .chef-text .photos {
     margin-top: 6px;
   }

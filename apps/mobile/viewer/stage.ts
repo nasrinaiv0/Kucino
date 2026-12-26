@@ -1,5 +1,5 @@
 import type { Group } from 'three'
-import type { ModelRef, Scene } from '../../../packages/contracts/scene.ts'
+import type { FileRef, ModelRef, Scene } from '../../../packages/contracts/scene.ts'
 import { contentsOf, Tide } from './contents.ts'
 import { type Fact, separate, survey } from './depart.ts'
 import { Crossfade } from './fade.ts'
@@ -25,6 +25,10 @@ type Events = {
   reduced: () => boolean
   slide: (dx: number) => void
   release: (dx: number, velocity: number) => void
+}
+/** All the stage needs of a dish. With no ingredients it stays whole, and any drag turns it. */
+export type Staged = Pick<Scene, 'quality' | 'camera' | 'ingredients' | 'vessel'> & {
+  finished: FileRef & Pick<ModelRef, 'nodes'>
 }
 const inside = (x: number, y: number, b: Rect) => x >= b.x && y >= b.y && x <= b.x + b.w && y <= b.y + b.h
 const blankRect = (): Rect => ({ x: 0, y: 0, w: 0, h: 0 })
@@ -55,7 +59,7 @@ export class Stage {
   #facts: Fact[]
   #view: Studio
   #surface: HTMLCanvasElement
-  #scene: Scene
+  #scene: Staged
   #grid: Grid
   #laid: ReturnType<typeof layout>
   #spread: Spread
@@ -106,7 +110,7 @@ export class Stage {
 
   static async open(
     canvas: HTMLCanvasElement,
-    scene: Scene,
+    scene: Staged,
     grid: Grid,
     events: Events,
     signal: AbortSignal,
@@ -125,7 +129,7 @@ export class Stage {
   }
   private constructor(
     surface: HTMLCanvasElement,
-    scene: Scene,
+    scene: Staged,
     grid: Grid,
     events: Events,
     dish: Figure,
@@ -171,6 +175,7 @@ export class Stage {
       expanded: () => this.timeline.open,
       slide: events.slide,
       release: events.release,
+      turns: !scene.ingredients.length,
     })
     surface.addEventListener('webglcontextlost', this.#lost)
     this.orbit.intro()
@@ -252,6 +257,7 @@ export class Stage {
     return sway.moving || this.#spill.drops > 0 || place.at !== place.to
   }
   toggle(open: boolean) {
+    if (!this.#scene.ingredients.length) return
     const still = this.#events.reduced()
     if (still && open !== this.timeline.open) this.#hold()
     this.timeline.target(open, still)

@@ -1,6 +1,21 @@
+import type { FileRef } from '../../../packages/contracts/scene.ts'
 import type { MAINS, TYPES } from '../explore/facets.ts'
 import { AI_IMAGE, type Focus, type Photo, photosFor } from '../gallery/photos.ts'
+import type { Air } from '../viewer/steam.ts'
 
+/** A dish in 3D, raised from its photograph (tools/plated). */
+export type Plated = {
+  full: FileRef
+  lite: FileRef
+  /** Its parts by name, the vessel among them. */
+  nodes: string[]
+  still: string
+  /** How much wider than tall it looks, and a colour of its food. */
+  shape: number
+  tone: string
+  yaw: number
+  air: Air | null
+}
 /** A dish on the menu whose recipe is still to come: its name, where it is from and its pictures. */
 export type Soon = {
   id: string
@@ -13,6 +28,7 @@ export type Soon = {
   ingredients: Photo | null
   /** Whether any picture shows the finished dish. */
   finished: boolean
+  plate?: Plated
 }
 type Shot = [
   shot: number,
@@ -25,7 +41,7 @@ type Shot = [
   focus?: Focus | null,
 ]
 /** How tools/menu.ts writes a dish into the build. What every picture shares is added here. */
-export type Packed = Pick<Soon, 'id' | 'name' | 'country' | 'type' | 'main'> & { shots: Shot[] }
+export type Packed = Pick<Soon, 'id' | 'name' | 'country' | 'type' | 'main' | 'plate'> & { shots: Shot[] }
 const INGREDIENTS = 1
 
 declare const __MENU__: Packed[]
@@ -61,8 +77,9 @@ export function varied<Dish extends { country: string[] }>(dishes: readonly Dish
   ).flat()
 }
 const pictured = packed.map(unpack).filter((dish) => dish.photos.length > 0)
-/** Dishes you can already see on a plate come before those with only their ingredients pictured. */
+/** Dishes in 3D come first, then those on a plate, then those with only their ingredients pictured. */
 export const menu: readonly Soon[] = [
-  ...varied(pictured.filter((dish) => dish.finished)),
+  ...varied(pictured.filter((dish) => dish.finished && dish.plate)),
+  ...varied(pictured.filter((dish) => dish.finished && !dish.plate)),
   ...varied(pictured.filter((dish) => !dish.finished)),
 ]

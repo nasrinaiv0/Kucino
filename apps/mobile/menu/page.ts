@@ -8,6 +8,7 @@ import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
 import { button, el, icon, picture, t } from '../ui.ts'
 import type { Soon } from './dishes.ts'
+import { Plate } from './plate.ts'
 import { soonName } from './shelf.ts'
 
 /** One dish to look forward to: its pictures, its name and where it is from. */
@@ -23,7 +24,8 @@ export function soonPage(dish: Soon, origin: (country: string) => string): Page 
     )
     return open
   }
-  const frame = lead && enlarge(lead, 'chef-portrait box', framed(lead))
+  const plate = dish.plate && new Plate(name, dish.plate)
+  const frame = plate?.root ?? (lead && enlarge(lead, 'chef-portrait box', framed(lead)))
   if (frame) frame.dataset.subject = dish.id
   const back = glass(el('a', 'circle back', icon(ArrowLeft, 21)))
   back.href = '#/explore'
@@ -54,5 +56,5 @@ export function soonPage(dish: Soon, origin: (country: string) => string): Page 
     ),
     back,
   )
-  return { root, title: `${name} · Kucino` }
+  return { root, title: `${name} · Kucino`, dispose: () => plate?.dispose() }
 }

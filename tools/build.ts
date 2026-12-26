@@ -7,6 +7,7 @@ import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
 import { menuLibrary } from './menu.ts'
 import { photoLibrary } from './photos.ts'
+import { plateLibrary } from './plates.ts'
 import { shelfLibrary } from './shelves.ts'
 import { toneOfModel } from './tone.ts'
 import { videoLibrary } from './videos.ts'
@@ -40,7 +41,12 @@ const recipeIds = (await readdir('content/recipes'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => f.slice(0, -5))
 // The owner's own pictures of a dish come before photos from elsewhere.
-const { cooked, soon } = await menuLibrary('content/menu', recipeIds, emit)
+const { cooked, soon } = await menuLibrary(
+  'content/menu',
+  recipeIds,
+  emit,
+  await plateLibrary('content/plated', emit),
+)
 for (const [dish, own] of Object.entries(cooked)) photos[dish] = [...own, ...(photos[dish] ?? [])]
 const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)
 const shapes = z

@@ -63,7 +63,7 @@ export function plan(w: number, h: number, total: number, measure: (width: numbe
     beside,
     moveText,
     markers,
-    pages: Math.max(1, Math.ceil(total / count)),
+    pages: Math.max(1, Math.ceil(total / Math.max(1, count))),
   })
   const minSize = w >= 750 ? 146 : w >= 540 ? 126 : w >= 350 ? 116 : 100
   const maxCols = Math.max(1, Math.min(7, total, Math.floor((width + gap) / (minSize + gap))))

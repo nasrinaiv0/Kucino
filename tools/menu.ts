@@ -9,7 +9,7 @@ import sharp from 'sharp'
 import { z } from 'zod'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
-import type { Packed } from '../apps/mobile/menu/dishes.ts'
+import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
 import { tile } from './crop.ts'
 import { toneOf } from './tone.ts'
 
@@ -77,6 +77,8 @@ export async function menuLibrary(
   directory: string,
   recipes: readonly string[],
   emit: (file: string, data: Buffer) => Promise<string>,
+  /** The dish in 3D, if there is one raised from this photograph. */
+  raised: (dish: string, photo: string | undefined) => Promise<Plated | undefined> = async () => undefined,
 ) {
   const { known, held } = await records(directory)
   const stray = Object.keys(held).filter((one) => !known[one])
@@ -115,6 +117,7 @@ export async function menuLibrary(
     else
       soon.push({
         ...{ id: dish, name, country, type, main },
+        plate: await raised(dish, held[dish]?.find((one) => one.shot === SHOTS.above)?.from),
         shots: photos.map((one) => [
           ...([one.shot, one.src, one.thumb, one.width, one.height, one.tone, one.focus] as const),
         ]),

@@ -18,6 +18,7 @@ const types: Record<string, string> = {
   woff2: 'font/woff2',
   svg: 'image/svg+xml',
   webp: 'image/webp',
+  glb: 'model/gltf-binary',
   png: 'image/png',
   mp3: 'audio/mpeg',
   webmanifest: 'application/manifest+json',
@@ -30,7 +31,9 @@ async function staticFile(path: string, res: ServerResponse) {
     throw new StoreError(404, 'unavailable')
   const data = await readFile(`build/web/${file}`).catch(() => null)
   if (!data) throw new StoreError(404, 'unavailable')
-  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' }).end(data)
+  res
+    .writeHead(200, { 'Content-Type': type, 'Content-Length': data.length, 'Cache-Control': 'no-cache' })
+    .end(data)
 }
 function parts(route: string, count: number) {
   return route.split('/').filter(Boolean).length === count
