@@ -1,8 +1,9 @@
 /*
- * The welcome (intro/). A still door on the theme's own paper, then a film that is dark in
- * either theme, like the photo viewer. Nothing has a border or a rim: a photograph dissolves
- * into a flat fill of its own colour through a mask. Nothing is moved from here;
- * intro/reel.ts moves place and opacity, so that a pause can hold every part at once.
+ * The welcome (intro/). A still door and then a film, both dark in either theme, like the photo
+ * viewer. The pictures lie under everything that is written, from the door to the end. Nothing
+ * has a border or a rim: a photograph dissolves into a flat fill of its own colour through a
+ * mask. Nothing is moved from here; intro/reel.ts moves place, opacity and the cut of a
+ * picture, so that a pause can hold every part at once.
  */
 @layer intro {
   .intro-screen {
@@ -15,8 +16,15 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: none;
-    color: var(--ink);
+    /* The welcome keeps its own dark and its own light ink, whichever theme the app is in. */
+    --ink: var(--butter);
+    --muted: var(--haze);
+    --focus: 0 0 14px 5px color-mix(in srgb, var(--butter) 52%, transparent);
+    /* Where a picture dissolves into the fill. A mask, not a colour gradient. */
+    --melt: #0000 3%, #0000001f 13%, #0000006b 24%, #000000b8 34%, #000000eb 43%, #000 52%;
+    background: var(--roast);
+    color: var(--butter);
+    color-scheme: dark;
     overflow: clip;
     /* A page that changes behind the welcome is drawn as pictures for a moment
        (shell/morph.ts). The welcome is its own picture, kept above the tab bar's. */
@@ -56,18 +64,18 @@
     gap: min(1.5rem, 3vh);
     padding-block: calc(var(--top) + min(2rem, 4vh)) calc(var(--bottom) + min(1.25rem, 3vh));
     padding-inline: calc(max(var(--left), var(--right)) + min(1.75rem, 7vw));
-    background: var(--paper);
     text-align: center;
     overflow-y: auto;
   }
   .intro-greeting {
     display: grid;
-    align-self: center;
+    align-self: end;
     justify-items: center;
     gap: min(1rem, 2vh);
   }
   /* A name is never broken across lines, so very large text is held to the screen's width. */
   .intro-name {
+    color: var(--butter);
     font-size: min(clamp(3rem, 15vw, 4.5rem), 19vw);
     white-space: nowrap;
   }
@@ -95,89 +103,70 @@
     font-size: 0.94rem;
     white-space: nowrap;
   }
-  /* The film keeps its own dark and its own light ink, whichever theme the app is in. */
   .intro-film {
-    --ink: var(--butter);
-    --muted: var(--haze);
-    --focus: 0 0 14px 5px color-mix(in srgb, var(--butter) 52%, transparent);
-    /* Where a picture dissolves into the fill. A mask, not a colour gradient. */
-    --melt: #0000 2%, #0000001f 12%, #0000006b 24%, #000000b8 36%, #000000eb 46%, #000 56%;
-    /* The size of one still. Every arrangement of stills fits in 1.7 of these across and
-       1.9 down. */
-    --unit: min(56vw, 27vh);
     position: absolute;
     inset: 0;
     display: flex;
     flex-direction: column;
-    background: var(--roast);
-    color: var(--butter);
-    color-scheme: dark;
   }
   .intro-shots,
-  .intro-shot {
+  .intro-shot,
+  .intro-layer {
     position: absolute;
     inset: 0;
+    overflow: clip;
   }
   /* Very large text reaches up over the picture. The picture then steps back, so that
      every word can still be read (intro/film.ts sets this). */
   .intro-shots {
     transition: opacity 0.4s var(--ease);
   }
-  .crowded .intro-shots {
-    opacity: 0.22;
+  .intro-shots.crowded {
+    opacity: 0.32;
   }
-  .intro-shot {
-    background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
-    overflow: clip;
+  /* A picture on its own fill, unseen until it can be drawn whole; then the reel brings it in. */
+  /* The fill leans to the picture's colour only a little, so the film keeps one mood. */
+  .intro-layer {
+    background: color-mix(in srgb, var(--tone, var(--roast)) 34%, var(--roast));
+    opacity: 0;
   }
   .intro-photo {
     position: absolute;
     inset-block-start: 0;
     inset-inline: 0;
-    block-size: 66%;
+    block-size: 84%;
     overflow: clip;
     -webkit-mask-image: linear-gradient(to top, var(--melt));
     mask-image: linear-gradient(to top, var(--melt));
   }
-  /* A picture is unseen until it can be drawn whole; then the reel fades it in. */
-  .intro-photo img,
-  .intro-table img {
-    opacity: 0;
-  }
-  .intro-photo img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-  }
-  /* Centred by margins, because the reel uses its transform. */
-  .intro-table {
-    position: absolute;
-    inset-block-start: 34%;
-    inset-inline-start: 50%;
-    inline-size: var(--unit);
-    block-size: var(--unit);
-    margin-block-start: calc(var(--unit) / -2);
-    margin-inline-start: calc(var(--unit) / -2);
-  }
-  .intro-table img {
+  /* The camera (intro/shots.ts) looks through this, measured from its corner. */
+  .intro-lens {
     position: absolute;
     inset: 0;
-    margin: auto;
-    object-fit: contain;
+    transform-origin: 0 0;
   }
-  .intro-raw,
-  .intro-plate {
-    inline-size: 86%;
-    block-size: 86%;
+  /* A wall of dishes, three across, that runs off the screen on every side. */
+  .intro-wall {
+    --gap: clamp(6px, 1vw, 12px);
+    display: flex;
+    justify-content: center;
+    gap: var(--gap);
+    block-size: 92%;
   }
-  .intro-dish {
+  .intro-column {
+    display: grid;
+    flex: none;
+    align-content: center;
+    gap: var(--gap);
+    inline-size: max(34vw, 18vh);
+  }
+  .intro-tile {
     inline-size: 100%;
-    block-size: 100%;
-  }
-  .intro-part {
-    inline-size: 34%;
-    block-size: 34%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: clamp(14px, 2vw, 26px);
+    opacity: 0;
   }
   .intro-below {
     position: relative;
@@ -276,19 +265,19 @@
   /* A phone on its side: the picture at one end, the words at the other. */
   @media (orientation: landscape) and (max-height: 560px) {
     .intro-door {
-      grid-template: none / 1fr 1fr;
-      align-items: center;
-      padding-block-start: calc(var(--top) + 1.25rem);
+      inset-inline: auto 0;
+      inline-size: 47%;
+      grid-template-rows: auto auto;
+      align-content: center;
+      gap: 0.9rem;
+      padding-block-start: calc(var(--top) + 0.75rem);
     }
     .intro-name {
       font-size: 3rem;
     }
-    .intro-film {
-      --unit: min(27vw, 48vh);
-    }
     .intro-photo {
       inset-inline: 0 auto;
-      inline-size: 60%;
+      inline-size: 68%;
       block-size: 100%;
       -webkit-mask-image: linear-gradient(to left, var(--melt));
       mask-image: linear-gradient(to left, var(--melt));
@@ -297,16 +286,12 @@
       -webkit-mask-image: linear-gradient(to right, var(--melt));
       mask-image: linear-gradient(to right, var(--melt));
     }
-    .intro-table {
-      inset-block-start: 50%;
-      inset-inline-start: 27%;
-    }
     .intro-below {
       inline-size: 47%;
       margin-inline: auto 0;
     }
     /* Here the words stand beside the picture, never over it. */
-    .crowded .intro-shots {
+    .intro-shots.crowded {
       opacity: 1;
     }
     .intro-words {
@@ -342,9 +327,9 @@
     }
   }
   @media (forced-colors: active) {
+    .intro-screen,
+    .intro-layer,
     .intro-door,
-    .intro-film,
-    .intro-shot,
     .intro-below {
       background: Canvas;
     }

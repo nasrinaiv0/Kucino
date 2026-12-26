@@ -1,6 +1,7 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { valueName } from '../explore/labels.ts'
 import { ArrowLeftRight } from '../icons.ts'
+import { segmented } from '../shell/segments.ts'
 import { button, el, icon, picture, pressed, sheet, t } from '../ui.ts'
 import { chosenMeat } from './choice.ts'
 import { MEATS, type Meat, versionsOf } from './family.ts'
@@ -53,5 +54,5 @@ export function meatPicker(choose: (meat: Meat) => void) {
     pressed(option, meat === current)
     row.append(option)
   }
-  return row
+  return segmented(row)
 }

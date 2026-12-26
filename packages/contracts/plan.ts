@@ -1,4 +1,5 @@
 import type { Local, Locale } from './cooking.ts'
+import type { Allergen, Balance, Macros } from './nutrition.ts'
 
 export const MEALS = ['breakfast', 'lunch', 'dinner'] as const
 export type Meal = (typeof MEALS)[number]
@@ -27,6 +28,12 @@ export type PlanRequest = {
   locale: Locale
   /** Ingredients, and whole dishes as `dish_<id>`, to leave out. */
   avoid: string[]
+  /** What someone at the table is allergic to. A dish that has it, or may have it, is left out. */
+  allergies: Allergen[]
+  /** Favourite foods, by their id in the list of foods. Dishes with one come first. */
+  like: string[]
+  /** Put dishes, and days, whose macros lie in the advised ranges first. */
+  balance: boolean
   /** Ingredients already in the kitchen, which cost nothing. Left out, the usual few are assumed. */
   home?: string[] | undefined
   /** What this person pays, in centavos, for the size the price list uses. */
@@ -53,6 +60,14 @@ export type Understood = {
   day?: boolean
   origin?: string
   avoid?: Named[]
+  /** Allergens named as an allergy. */
+  allergens?: Allergen[]
+  /** Favourite foods. Their ids are those of the list of foods. */
+  like?: Named[]
+  /** Favourites that no dish in the collection has. */
+  missing?: string[]
+  /** They asked for balanced macros, or for no more of it. */
+  balance?: boolean
   home?: Named[]
   /** An allergy was mentioned, so the reply must say what Kucino cannot promise. */
   allergy?: boolean
@@ -114,8 +129,17 @@ export type Serving = {
   /** True where the recipe does not say how many it feeds and Kucino estimated it. */
   guessed: boolean
 }
-export type Dish = Serving & Basket & { day: Course[] }
+export type Dish = Serving &
+  Basket & {
+    day: Course[]
+    /** The person's favourites that are in it. */
+    liked: string[]
+    /** For one adult serving. Nothing where there are no numbers for one. */
+    macros: Macros | null
+  }
 export type Menu = Basket & {
+  /** For one adult, a serving of every dish of the day. */
+  macros: Macros | null
   courses: (Serving & { meal: Meal })[]
   /** What the same dishes cost at the till when each is shopped for by itself. */
   apart_minor: number
@@ -146,6 +170,10 @@ export type Plan = {
   understood: Understood | null
   /** An allergy was mentioned that could not be placed, so nothing is suggested yet. */
   unclear: boolean
+  /** How many dishes for this meal the allergies took out. */
+  leftOut: number
+  /** What "balanced" means here, and who says so. */
+  balance: Balance
   /** At most four next steps, the most useful first. */
   suggestions: Suggestion[]
   /** Who read the typed message: fixed rules in the app, or a language model. */

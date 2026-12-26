@@ -1,5 +1,5 @@
 import type { Group } from 'three'
-import type { ModelRef, Scene } from '../../../packages/contracts/scene.ts'
+import type { FileRef, ModelRef, Scene } from '../../../packages/contracts/scene.ts'
 import { contentsOf, Tide } from './contents.ts'
 import { type Fact, separate, survey } from './depart.ts'
 import { Crossfade } from './fade.ts'
@@ -26,6 +26,10 @@ type Events = {
   slide: (dx: number) => void
   release: (dx: number, velocity: number) => void
 }
+/** All the stage needs of a dish. With no ingredients it stays whole, and any drag turns it. */
+export type Staged = Pick<Scene, 'quality' | 'camera' | 'ingredients' | 'vessel'> & {
+  finished: FileRef & Pick<ModelRef, 'nodes'>
+}
 const inside = (x: number, y: number, b: Rect) => x >= b.x && y >= b.y && x <= b.x + b.w && y <= b.y + b.h
 const blankRect = (): Rect => ({ x: 0, y: 0, w: 0, h: 0 })
 
@@ -34,6 +38,8 @@ const CALM = 380
 const FADE = 0.12
 /** Spilt drops may come close to the edge, but never end there. */
 const DROP_FADE = 14
+/** How sharp the dish may be drawn. While it moves on a slow device it is drawn with fewer. */
+const PIXELS = { lite: { ratio: 2.5, all: 1_300_000 }, full: { ratio: 3, all: 2_300_000 } } as const
 const DROPS = { lite: 70, full: 150 } as const
 /** A dish glides to where a finger let it go, in step with the picture sliding on the page. */
 const GLIDE = 65
@@ -53,7 +59,7 @@ export class Stage {
   #facts: Fact[]
   #view: Studio
   #surface: HTMLCanvasElement
-  #scene: Scene
+  #scene: Staged
   #grid: Grid
   #laid: ReturnType<typeof layout>
   #spread: Spread
@@ -104,7 +110,7 @@ export class Stage {
 
   static async open(
     canvas: HTMLCanvasElement,
-    scene: Scene,
+    scene: Staged,
     grid: Grid,
     events: Events,
     signal: AbortSignal,
@@ -123,7 +129,7 @@ export class Stage {
   }
   private constructor(
     surface: HTMLCanvasElement,
-    scene: Scene,
+    scene: Staged,
     grid: Grid,
     events: Events,
     dish: Figure,
@@ -169,6 +175,7 @@ export class Stage {
       expanded: () => this.timeline.open,
       slide: events.slide,
       release: events.release,
+      turns: !scene.ingredients.length,
     })
     surface.addEventListener('webglcontextlost', this.#lost)
     this.orbit.intro()
@@ -250,6 +257,7 @@ export class Stage {
     return sway.moving || this.#spill.drops > 0 || place.at !== place.to
   }
   toggle(open: boolean) {
+    if (!this.#scene.ingredients.length) return
     const still = this.#events.reduced()
     if (still && open !== this.timeline.open) this.#hold()
     this.timeline.target(open, still)
@@ -473,9 +481,9 @@ export class Stage {
     const spread = this.#spread
     const view = this.#view
     const pitch = tilted(this.orbit.pitch, p)
-    const lite = this.#scene.quality === 'lite'
+    const most = PIXELS[this.#scene.quality]
     const ratio =
-      Math.min(devicePixelRatio || 1, lite ? 2 : 2.5, Math.sqrt((lite ? 900000 : 1450000) / (w * h))) *
+      Math.min(devicePixelRatio || 1, most.ratio, Math.sqrt(most.all / (w * h))) *
       (active ? this.#resolution : 1)
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72

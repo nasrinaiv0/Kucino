@@ -91,7 +91,6 @@ Before, both apps blocked all outside content. Now the tutorial player may load 
 - [ ] The app says the chefs are not affiliated and none of the recipes are theirs. It says recipes are not original and are recreated from the published source credited on each page. Check the wording in `apps/mobile/shell/notice.ts`, `chefs/pages.ts`, `explore/explore.ts` and `detail.ts`.
 - [ ] No recipe is described as a chef's own. The sources are Wikibooks, Pellegrino Artusi and Alexis Soyer.
 - [ ] Chef's specials are Kucino's picks: adobo, halo-halo, kare-kare and sinigang (`content/shelves.json`).
-- [ ] Every photo in `content/photos/manifest.json` has the right author, licence and link, and shows the named dish.
 - [ ] A Filipino and an Italian speaker read the new text.
 
 ## 7. Meal planner (calculations, prices, privacy, safety)
@@ -135,7 +134,7 @@ The owner asked for spoken instructions that obey "pause" and "continue". Claude
 - [ ] Five kinds of dish (salad, snack, bread, pastry, drink) are in the list with no recipe. They are named once, in words, as "not in the collection yet" and are never a control. Please confirm a recipe shelved under one of them shows up by itself; that path was not exercised.
 - [ ] A dish that does not state a fact is never a match for it, and the group says how many dishes that leaves out. Difficulty is unknown for 5 dishes and "Served" for 1.
 - [ ] "Hide ingredients" matches words in ingredient lists. Its note says it is not an allergy check and not a guarantee. It is kept for the visit only and never written to the address.
-- [ ] Explore has no chef filter, because no recipe is tied to a chef. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
+- [ ] Explore has no chef filter, because no recipe is a chef's. Dishes that a chef cooks too are in section 30. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
 - [ ] `apps/mobile/explore/address.ts`: filter choices live in the address. Only short plain words are read back, and values that are not on offer are dropped.
 
 ## 11. New light and the take-apart motion (performance, contract)
@@ -256,3 +255,88 @@ The owner asked to see Kucino in a browser. A merge to `main` publishes to `kuci
 - [ ] Models and stills are public files with content digests as names. `retire()` does not reach them: withdrawing a dish needs a new deployment.
 - [ ] `modelBytes()` accepts a packed answer. Size and SHA-256 are still checked on what arrives.
 - [ ] Chef names and portraits, the halal mark and all food-safety text can now be read by anyone with the address, before the reviews in sections 2, 5 and 14.
+
+## 23. Only the owner's pictures (content, rights)
+
+- [ ] The 54 dish photos from Wikimedia Commons are out of the app, at the owner's word. They stay in this public repository's history, with their credits.
+- [ ] The 11 chef portraits also came from Commons and are still shown. The owner has been asked whether they go too.
+- [ ] `focus` in `content/menu/pictures.json` was chosen by looking at each of the 340 pictures. It moves the view and changes nothing in a picture. Opened large, every picture is whole.
+
+## 24. Nutrition and allergens (calculations and food safety, Codex's domain)
+
+The owner asked Claude for these directly. Nobody qualified has checked them.
+
+- [ ] `content/allergens.json`: what each ingredient contains or may contain. The most important list here. It covers the eight allergens our recipes can hold, not every regulated one (for example mustard, sesame, sulphites, celery and shellfish other than shrimp).
+- [ ] `content/nutrition.json`: the USDA food chosen for each ingredient, the weight of one piece or spoon, and the share that is eaten. The per-100 g values are copied by a tool. The rest is estimated.
+- [ ] Seven foods are counted as a similar one (`similar`): chickpeas in syrup, leche flan, horseradish, red mung beans, oxtail, green papaya and ube ice cream.
+- [ ] A serving is a batch divided by the "feeds" number of the planner where the recipe gives none. The card says so.
+- [ ] Raw weights are used. Water lost, fat rendered and sauce left in the pan are not modelled.
+- [ ] Rounding: energy and sodium to 10 (to 5 under 50), grams to 1. Is this right for each market? It is not a regulated nutrition label and does not claim to be one.
+- [ ] The wording of the notice and the disclaimer, in every language, before a release.
+
+## 25. Glass like iOS (interface, with two build changes in Codex's domain)
+
+- [ ] `tools/build.ts` no longer patches the glass kit. It is bundled as published, version 0.1.0, exact.
+- [ ] `npm run typecheck` now runs `tsconfig.json` (server, tools, tests) and `tsconfig.web.json` (the app). Both are as strict as before.
+- [ ] `apps/mobile/shell/lens.ts` and `finger.ts` capture a finger on the tabs and on rows of choices. Up and down still scrolls. Please try it with a screen reader and with one hand on a small phone.
+- [ ] Speed, heat and contrast on a real Android phone. Nothing here could measure them.
+
+## 26. Sharper pictures (pins and download size)
+
+- [ ] Every still in `content/previews` was drawn again, larger, from the same models. Their pins in `content/bindings.json` changed with them. No model, recipe or price changed.
+- [ ] `content/menu` grew from 32 to 80 MB. On the web, pictures load only when they come into view. Inside the iOS and Android apps they would all be part of the download. Please decide whether the apps should fetch them from the web instead.
+- [ ] Heat and battery on a real phone with the 3D dish at three pixels for each point (`PIXELS` in `apps/mobile/viewer/stage.ts`).
+
+## 27. Allergies, favourites and balanced macros in the chat (food safety, calculations and privacy, Codex's domain)
+
+The owner asked Claude for this directly. Nobody qualified has checked it. **An error here can hurt someone, so please read this section first.**
+
+- [ ] `packages/domain/said.ts` and `allergens.ts`: how a typed allergy is read, in English, Filipino and Italian. The rule is to leave out too much rather than too little. The tests hold about 90 ways of saying it (`tests/unit/my-food.test.ts`). Please add your own.
+- [ ] A dish is left out when an ingredient has the allergen, may have it, or is not in `content/allergens.json` at all. This runs on the server, on every plan, also for a dish picked before.
+- [ ] Only eight allergens can be checked. Any other food someone is allergic to stops all dishes. They come back when the person says so, and "I cannot check … Read every label." comes with them.
+- [ ] Kucino never calls a dish safe or free of anything. The wording needs a qualified reader in every language.
+- [ ] `packages/calculation/macros.ts`: "balanced" is protein 10–35%, carbs 45–65% and fat 20–35% of the energy, the ranges for adults of the US National Academies. They describe a whole diet, not one dish, and they do not fit children, pregnancy or an illness. A day menu adds one adult serving of each dish. It says "estimated" and "Not medical advice."
+- [ ] Privacy: allergies are health data. They are kept on the device under `kucino-food`, apart from the plan, and never go to iCloud. They travel to Kucino's own server with each request and are not stored or logged there. "Erase my data" and taking them off in the sheet remove them.
+- [ ] If the owner turns the language model on, a typed allergy reaches that company as part of the message. The consent text names the company. Should it name allergies too?
+- [ ] Store forms: both stores ask whether an app handles health data. The answer changes with this.
+
+## 28. The sound of the introduction (licences, and one line on the server)
+
+- [ ] `apps/mobile/voice/recorded.ts`: a late or failed recording must never talk over the device's voice.
+- [ ] `apps/mobile/intro/room.ts`: what happens with a phone call or a hidden page on an iPhone. Only Chromium was tried. The silent switch should mute it.
+- [ ] `apps/mobile/voice/narrator.ts`, shared with the cooking page: a line that ends while a pause is on its way counts as read, and Continue goes to the next. On an iPhone this matters most when the last word of a step is paused on. Please try it on a device, since a skipped safety line would be worse than a repeated one.
+- [ ] `apps/api/server.ts` now serves `mp3`, and `tools/build.ts` adds the sounds to the files kept for offline use.
+- [ ] Licences in [credits.md](credits.md). That each kitchen recording is CC0 is the statement of the package it came from. It was not checked file by file at its source.
+- [ ] Does a store or a region ask the app to say that the voice is synthetic? It does not say so on screen.
+- [ ] A native Filipino speaker should listen. The model was never taught Filipino, and its sounds were written by hand.
+
+## 29. Hearts and shared numbers (backend, privacy and storage, Codex's domain)
+
+The owner asked Claude for this directly. It reads existing tables and adds none.
+
+- [ ] `apps/api/storage/popular.ts`: private saves and finished meals become a public total. Product requirements say the library is private and nothing is shared on its own. The totals carry no names, and a number under 3 is not sent. Is 3 enough, and should a change by one be hidden too?
+- [ ] Nobody signs in. Clearing the browser makes a new person, so one person can give a dish many hearts. Before the numbers matter there must be real accounts or another limit.
+- [ ] The count is worked out on each request, after every save and refresh. There is no cache and no limit of its own. It is quick with the demo's data and was not measured with many people.
+- [ ] A hosted copy answers `[]`. Switching this on needs the shared database, its migration and the owner's approval of the cost.
+- [ ] `store.forget`: "Erase my data" now deletes the hearts of that profile. Finished meals stay, tied to a profile nobody can open, and still count. What should erasing do to them?
+- [ ] Store forms: saved and cooked dishes are used for a total that everyone sees.
+
+## 30. Chefs beside dishes (legal and editorial, before release)
+
+The owner asked for this. Real people now stand beside dishes, so it needs an editor and a lawyer.
+
+- [ ] **The sources were not opened.** Every fact in `known` and `dishes` (`content/chefs/chefs.json`) comes from search results on 26 December 2026. An editor must open each address and confirm it says so.
+- [ ] **Is "Specialties" too strong?** The heading and the hat's name "Chef's specialty" are used for any dish a chef has published a recipe for or cooked on television. Gordon Ramsay's beef rendang comes from a television episode (his pad thai was left out: the only article found was a Thai chef's criticism of it). Nobu Matsuhisa's nigiri rests on an article with his tips. Dishes that do not hold up can be taken out of the file, and the hat goes with them.
+- [ ] "Also cooked by {name}" stands on Kucino's recipe page. It must not read as if the chef cooked, approved or endorsed this recipe. The chef's page keeps "Not affiliated with Kucino. Not their recipes." The recipe page does not say it beside the name.
+- [ ] Naming a living person beside a commercial product: check the right of publicity and passing off for each region, together with the portraits in section 5. A name may also be a trademark, as a restaurant name for example.
+- [ ] Some "Known for" names are titles of a chef's own works, such as "Oops! I dropped the lemon tart". They are named and linked, never shown in a picture.
+- [ ] `apps/native/assets/sources.txt` and `tests/native/check.py`: the phone apps may now open 26 more addresses. Ten of them, under `dishes`, are for the editor and are not linked in the app yet.
+- [ ] The four new texts in 71 languages were machine-translated and not read by a native speaker.
+
+## 31. The new welcome and its music (rights, and a listen)
+
+- [ ] **Nobody has listened.** The music was checked by measuring: pitch, loudness, no click where it begins again. A person should hear it under each of the three voices, on a phone's own speaker.
+- [ ] The welcome is built on twelve of the owner's pictures, and twelve more on its wall of dishes. They look made by AI and say so on screen. How they were made, and the right to use them in an app's opening, must be confirmed by the owner. People are shown in six of them.
+- [ ] No dish in the welcome has pork as a main ingredient in `content/menu/dishes.json`; a unit test holds it to that. The welcome makes no halal claim.
+- [ ] What one person downloads for the welcome's sound is now up to 800 KB instead of 450 KB. It is fetched while the door is shown, after the app's own files.
+- [ ] `apps/mobile/intro/sounds.ts`: after the last line the chord goes on for 2.6 seconds over the app. On an iPhone, check that the sound stops with a phone call and with the silent switch.

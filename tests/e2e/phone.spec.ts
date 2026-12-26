@@ -29,8 +29,10 @@ test('the iPhone app hears the look of the page and feels what is tapped', async
   const { orders } = await phone(page)
   await page.goto('/#/explore')
   await expect.poll(() => orders[0]).toMatch(/^look:system:#[0-9a-f]{6}$/i)
-  await page.locator('.tab-link:not([aria-current])').first().click()
+  await page.getByRole('link', { name: 'Home' }).click()
   await expect.poll(() => orders).toContain('touch:tick')
+  // The knock comes with the touch, a moment before the page has turned.
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
   const taps = orders.filter((order) => order === 'touch:tick').length
   await page.locator('.tab-link[aria-current]').click()
   expect(orders.filter((order) => order === 'touch:tick')).toHaveLength(taps)
@@ -80,7 +82,7 @@ test('a second device takes over the saved recipes and choices, and adds its own
   await expect.poll(() => saves).toEqual([`PUT ${first.id}`])
   // The person changes their mind here, and the copy follows.
   await page.goto(`/#/recipe/${first.id}`)
-  await page.getByRole('button', { name: 'Rimuovi dai preferiti' }).first().click()
+  await page.getByRole('button', { name: 'Mi piace questo piatto' }).click()
   await expect.poll(() => JSON.parse(copies.saved ?? '{}').items?.[first.id]?.on).toBe(false)
 })
 test('forgetting the profile also empties the copy, and it does not come back', async ({ page }) => {
@@ -88,14 +90,14 @@ test('forgetting the profile also empties the copy, and it does not come back', 
   const items = { [first.id]: { version: first.version, at: Date.now() - 1000, on: true } }
   const { copies } = await phone(page, { saved: JSON.stringify({ since: 0, items }) })
   await page.goto(`/#/recipe/${first.id}`)
-  await expect(page.getByRole('button', { name: 'Remove bookmark' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: 'Erase my data' }).click()
   await page.getByRole('button', { name: 'Yes, erase it' }).click()
   await expect.poll(() => JSON.parse(copies.saved ?? '{}').items).toEqual({})
-  await expect(page.getByRole('button', { name: 'Save recipe', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'false')
   await page.waitForTimeout(2000)
-  await expect(page.getByRole('button', { name: 'Save recipe', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'false')
 })
 test('nothing of the planner or the meat choice ever reaches iCloud', async ({ page }) => {
   await page.addInitScript(() => {
@@ -173,5 +175,31 @@ test('very large text keeps every word whole and nothing runs off the screen', a
     expect(broken, path).toEqual([])
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(390)
     await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
+  }
+})
+
+test('everything to tap on a small Android phone is at least 48 pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const address of ['/#/', '/#/explore', '/#/recipe/adobo', '/#/plan', '/#/chefs', '/#/dish/ramen']) {
+    await page.goto(address)
+    await expect(page.locator('h1').first()).toBeVisible()
+    // The Android app sets this when it opens its channel (apps/mobile/shell/phone.ts).
+    await page.evaluate(() => {
+      document.documentElement.dataset.phone = 'android'
+    })
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('button, a, select, [role=tab]')]
+            .filter((one) => one.checkVisibility({ opacityProperty: true }) && one.offsetWidth > 0)
+            .filter((one) => getComputedStyle(one).pointerEvents !== 'none')
+            .filter((one) => Math.min(one.offsetWidth, one.offsetHeight) < 48)
+            .map(
+              (one) =>
+                `${one.getAttribute('aria-label') ?? one.textContent} ${one.offsetWidth}x${one.offsetHeight}`,
+            ),
+        ),
+      )
+      .toEqual([])
   }
 })

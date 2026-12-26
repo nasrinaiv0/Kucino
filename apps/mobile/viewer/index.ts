@@ -1,5 +1,5 @@
 import type { Scaled } from '../../../packages/contracts/cooking.ts'
-import type { FileRef, Scene, Tier } from '../../../packages/contracts/scene.ts'
+import type { FileRef, Scene } from '../../../packages/contracts/scene.ts'
 import { ChevronLeft, ChevronRight, Cube, ForkKnife, Stack } from '../icons.ts'
 import { glass } from '../shell/material.ts'
 import {
@@ -21,6 +21,7 @@ import { type Grid, layout, plan, type Rect } from './space.ts'
 import type { Stage } from './stage.ts'
 import { type Air, Steam } from './steam.ts'
 import { still } from './still.ts'
+import { quality } from './tier.ts'
 
 type Dish = { id: string; title: string; image: string | null }
 type Options = {
@@ -72,14 +73,6 @@ const AIR = new Map<string, Air>([
   ['gelato', 'cold'],
   ['halo', 'cold'],
 ])
-function quality(): Tier {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData: boolean } }
-  const forced = new URLSearchParams(location.search).get('quality')
-  if (forced === 'lite' || forced === 'full') return forced
-  return nav.connection?.saveData || (nav.deviceMemory ?? 6) <= 4 || navigator.hardwareConcurrency <= 4
-    ? 'lite'
-    : 'full'
-}
 function pin(b: HTMLButtonElement, label: string) {
   b.setAttribute('aria-label', label)
   b.title = label

@@ -47,9 +47,13 @@ class TestNative(unittest.TestCase):
             for photos in json.loads((ROOT / f"content/{name}/manifest.json").read_text()).values():
                 for photo in photos:
                     expected.update(filter(None, (photo["source"], photo.get("licenseURL"))))
-        expected.update(chef["source"] for chef in json.loads((ROOT / "content/chefs/chefs.json").read_text()))
+        for chef in json.loads((ROOT / "content/chefs/chefs.json").read_text()):
+            stated = [chef, *chef.get("known", []), *chef.get("dishes", [])]
+            expected.update(one["source"] for one in stated)
         prices = json.loads((ROOT / "content/prices.json").read_text())
         expected.update(source["url"] for source in prices["sources"].values())
+        nutrition = json.loads((ROOT / "content/nutrition.json").read_text())
+        expected.update((nutrition["source"]["url"], nutrition["balance"]["source"]["url"]))
         # After a change of content: node tools/links.ts
         self.assertEqual(sorted(sources()), sorted(expected))
         self.assertTrue(all(url.startswith("https://") for url in expected))

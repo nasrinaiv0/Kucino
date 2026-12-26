@@ -1,18 +1,21 @@
 import type { Dish, Meal, Plan, Provider } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { type Answer, ApiError, type Kitchen } from '../data.ts'
-import { Ellipsis, Refresh, WifiOff } from '../icons.ts'
+import { Ellipsis, Refresh } from '../icons.ts'
 import { head } from '../shell/chrome.ts'
 import { dock } from '../shell/dock.ts'
 import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
-import { action, announce, button, el, fill, icon, local, t, writing } from '../ui.ts'
+import { action, announce, button, el, fill, icon, local, t } from '../ui.ts'
 import { brief } from './brief.ts'
 import { allowed, askConsent, choice, decide, letRead, NAMES, offerOf } from './consent.ts'
 import { day } from './day.ts'
 import { dishes } from './dishes.ts'
-import { placesOf, planForm, planStart } from './form.ts'
+import { covers, type Food, foodIn } from './food.ts'
+import { foodLine } from './food-line.ts'
+import { placesOf, planForm, planStart, showDishes } from './form.ts'
 import { type Change, groceries } from './groceries.ts'
+import { connection } from './note.ts'
 import { privacy } from './privacy.ts'
 import { reply, type Said } from './reply.ts'
 import { type Step, stepsOf } from './steps.ts'
@@ -32,8 +35,15 @@ type Stage =
   | { status: 'failed'; before: Answer | null }
 /** A swipe through the dishes asks the server only once the counter rests. */
 const SETTLE_MS = 320
-const clock = (at: number) =>
-  new Intl.DateTimeFormat(writing, { hour: 'numeric', minute: '2-digit' }).format(at)
+/** What led to a question. At most one of these: a line to read, or a choice Kucino offered. */
+type How = {
+  typed?: string
+  step?: Step
+  /** Leaves the dish in front where it is. */
+  same?: boolean
+  /** Foods Kucino cannot check, which this person chose to go on without. */
+  unchecked?: string[]
+}
 
 export function planPage(kitchen: Kitchen, actions: Actions): Page {
   const title = t('What shall we cook?', 'Ano ang lulutuin natin?', 'Cosa cuciniamo?')
@@ -45,6 +55,8 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
   let keep = false
   // The last answer and what it answered, so the reply can be said again when a choice changes.
   let told: { answer: Answer; said: Said } | null = null
+  // The question on its way, or the last one, so that trying again asks the same thing.
+  let asked: How = {}
   const named = (recipeId: string) => {
     const card = kitchen.cards.find(({ id }) => id === recipeId)
     return card ? local(card.title) : recipeId
@@ -55,13 +67,16 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
   const row = dishes({ open: actions.open, turned })
   const meals = day({ title: named, pin })
   const shop = groceries({ cards: () => kitchen.cards, change: edit })
-  const start = planStart(places, (next) => ask(next))
+  // What this person eats is one line: in the form before the first answer, under the sentence after.
+  const eating = { cards: () => kitchen.cards, food: () => wish, change: eat }
+  const before = foodLine(eating)
+  const after = foodLine(eating)
+  const start = planStart(places, before.root, (next) => ask({ ...next, ...foodIn(wish) }))
   const box = dock('plan', {
-    ask: (text) => ask(wish, text),
+    ask: (typed) => ask(stage.status === 'asking' ? start.draft(wish) : wish, { typed }),
     more: () => planForm(wish, places, (next) => ask(next)),
   })
-  const note = el('p', 'plan-note')
-  note.setAttribute('role', 'status')
+  const note = connection(() => ask(wish, asked))
   const waiting = el(
     'div',
     'plan-waiting',
@@ -70,13 +85,6 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     el('span', 'ghost line short'),
   )
   waiting.setAttribute('aria-hidden', 'true')
-  const again = button(
-    'plain',
-    null,
-    () => ask(wish),
-    icon(Refresh, 16),
-    el('span', '', t('Try again', 'Subukan muli', 'Riprova')),
-  )
   const over = action(t('Start over', 'Magsimula muli', 'Ricomincia'), Refresh, restart, 'plain')
   /** Nothing goes to a model's company before this sheet is answered with "Allow". */
   const consent = (provider: Provider) =>
@@ -111,7 +119,8 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
       start.root,
       first.root,
       sentence.root,
-      note,
+      after.root,
+      note.root,
       el('div', 'plan-grid', body, side),
     ),
     head(
@@ -131,6 +140,9 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     root.setAttribute('aria-busy', String(busy))
     start.root.hidden = first.root.hidden = stage.status !== 'asking'
     if (stage.status === 'asking') start.update(wish)
+    before.update()
+    after.update()
+    after.root.hidden = wish.budget === null
     first.update(told?.answer.plan ?? null)
     foot.update(plan)
     waiting.hidden = !(busy && !plan)
@@ -143,18 +155,8 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     if (plan) shop.update(plan.menu ?? front, plan, Boolean(plan.menu))
     else shop.root.hidden = true
     side.hidden = !plan || wish.budget === null
-    const stale = answer?.old
-      ? fill(
-          t('Offline. Plan from {time}.', 'Offline. Plano noong {time}.', 'Offline. Piano delle {time}.'),
-          { time: clock(answer.at) },
-        )
-      : ''
-    const failed =
-      stage.status === 'failed' ? t('No connection.', 'Walang koneksyon.', 'Nessuna connessione.') : ''
-    note.replaceChildren(
-      ...(stale ? [icon(WifiOff, 16), el('span', '', stale)] : failed ? [el('span', '', failed), again] : []),
-    )
-    note.hidden = !stale && !failed
+    const failed = stage.status === 'failed'
+    note.update({ old: answer?.old ? answer : null, failed, unread: failed && Boolean(asked.typed) })
   }
   /** Kucino's reply to the last answer, and under it what it offers to do next. */
   function tell() {
@@ -164,15 +166,24 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     // A step asks the server, so an old copy shown while offline offers none.
     const steps: Choice[] = answer.old
       ? []
-      : stepsOf(plan, wish).map((step) => ({
-          label: step.label,
-          take: () => ask(step.next, null, false, step),
-        }))
+      : plan.unclear
+        ? unplaced(plan)
+        : stepsOf(plan, wish).map((step) => ({ label: step.label, take: () => ask(step.next, { step }) }))
     const offer = offerOf(plan)
     // Asked once, after a typed message, and never again once it has been answered either way.
     if (offer && said.typed && choice() === null)
       steps.push({ label: letRead(offer.provider), take: () => consent(offer.provider) })
     talk.say(said.typed ?? said.step?.label ?? null, reply(plan, said, named), steps)
+  }
+  /** An allergy nobody could place: choose one that Kucino knows, or say to go on without. */
+  function unplaced({ understood }: Plan): Choice[] {
+    const unchecked = understood?.unknown?.filter(Boolean) ?? []
+    return [
+      { label: t('Choose allergies', 'Pumili ng allergy', 'Scegli le allergie'), take: after.open },
+      ...(unchecked.length && wish.budget !== null
+        ? [{ label: showDishes(), take: () => ask(wish, { unchecked }) }]
+        : []),
+    ]
   }
   function decided() {
     paint()
@@ -180,7 +191,8 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
   }
   function show(answer: Answer, said: Said) {
     const { plan } = answer
-    wish = adopt(plan)
+    // An old copy says what was eaten then. What is left out now stands.
+    wish = answer.old ? { ...adopt(plan), ...foodIn(wish) } : adopt(plan)
     keepWish(wish)
     stage = wish.budget === null ? { status: 'asking' } : { status: 'ready', answer }
     told = { answer, said }
@@ -191,24 +203,30 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
   }
   /**
    * Asks the server. A newer question calls an older one off, so answers cannot arrive out of
-   * order. `typed` is a line to read; `step` is a choice Kucino offered, which sends no text.
+   * order. Only `typed` sends text.
    */
-  async function ask(next: Wish, typed: string | null = null, same = false, step: Step | null = null) {
+  async function ask(next: Wish, how: How = {}) {
+    const { typed, step, same = false, unchecked = [] } = how
     clearTimeout(timer)
     keep = same
+    asked = how
     pending?.abort()
     const mine = new AbortController()
     pending = mine
     wish = next
+    // Kept at once: an allergy just set must be there even if no answer ever comes.
+    keepWish(wish)
     // A change made by hand to the menu is seen as it is made. One that follows a line or a step is said.
     const courses = typed || step ? (answerOf()?.plan.menu?.courses.length ?? 0) : 0
-    stage = { status: 'loading', before: answerOf() }
-    const asked = typed ?? step?.label
-    if (asked) talk.say(asked, [])
+    const shown = answerOf()
+    // Dishes that may hold what must now be left out are taken off the screen first.
+    stage = { status: 'loading', before: shown && covers(shown.plan, next) ? shown : null }
+    const words = typed ?? step?.label
+    if (words) talk.say(words, [])
     paint()
     try {
-      const answer = await kitchen.plan(asRequest(next, typed ?? undefined, allowed()), mine.signal)
-      if (!mine.signal.aborted) show(answer, { typed, step, courses })
+      const answer = await kitchen.plan(asRequest(next, typed, allowed()), mine.signal)
+      if (!mine.signal.aborted) show(answer, { typed: typed ?? null, step: step ?? null, courses, unchecked })
       keep = true
     } catch (error) {
       if (mine.signal.aborted) return
@@ -230,7 +248,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     }
     clearTimeout(timer)
     const menu = { ...wish.menu, [plan.meal]: dish.recipeId }
-    timer = window.setTimeout(() => ask({ ...wish, menu }, null, true), SETTLE_MS)
+    timer = window.setTimeout(() => ask({ ...wish, menu }, { same: true }), SETTLE_MS)
   }
   function pin(meal: Meal, recipeId: string | null) {
     const plan: Plan | undefined = answerOf()?.plan
@@ -240,7 +258,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     if (recipeId) menu[meal] = recipeId
     else delete menu[meal]
     // A menu of one meal is just that dish again.
-    ask({ ...wish, menu: Object.keys(menu).length > 1 ? menu : {} }, null, true)
+    ask({ ...wish, menu: Object.keys(menu).length > 1 ? menu : {} }, { same: true })
   }
   function edit({ ingredientId, home, price }: Change) {
     const kept = wish.home ?? answerOf()?.plan.request.home ?? []
@@ -253,11 +271,24 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
         : home
           ? [...new Set([...kept, ingredientId])]
           : kept.filter((id) => id !== ingredientId)
-    ask({ ...wish, home: next, prices }, null, true)
+    ask({ ...wish, home: next, prices }, { same: true })
+  }
+  function eat(next: Food) {
+    // Cheapest first pays no heed to favourites or macros, so asking for either ends it.
+    const wanted = next.balance !== wish.balance || next.like.length > wish.like.length
+    const sort = wanted && wish.sort === 'cheapest' ? 'value' : wish.sort
+    if (stage.status !== 'asking') return void ask({ ...wish, ...next, sort })
+    // Nothing has been asked for yet, so what was tapped so far stays as it is.
+    wish = { ...wish, ...next }
+    keepWish(wish)
+    before.update()
+    // A question about an allergy has been answered by choosing one.
+    if (told?.answer.plan.unclear) told = null
+    if (!told) talk.say(null, [])
   }
   function restart() {
     pending?.abort()
-    wish = fresh()
+    wish = fresh(wish)
     keepWish(wish)
     stage = { status: 'asking' }
     told = null
@@ -273,7 +304,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     },
     refresh() {
       const stale = stage.status === 'failed' || (stage.status === 'ready' && stage.answer.old)
-      if (stale && !kitchen.disconnected) void ask(wish)
+      if (stale && !kitchen.disconnected) void ask(wish, asked)
     },
     dispose() {
       clearTimeout(timer)

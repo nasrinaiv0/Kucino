@@ -1,0 +1,31 @@
+{
+ "tonkotsu_ramen": {
+  "photo": "6f055967bb558e816616ac2ad417d5206be030c04645429b2248428781d8a37f",
+  "full": {
+   "sha256": "7ba051835327e133e139ffe511cbcc4fa3366bbd6bc3e14a0b59007316272ae9",
+   "bytes": 1552356,
+   "triangles": 92214,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_pork",
+    "food_egg"
+   ]
+  },
+  "lite": {
+   "sha256": "6b18aa308a5fe564fee76242ee19c32f1a54020261d812682fab3435e468b616",
+   "bytes": 639376,
+   "triangles": 39647,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_pork",
+    "food_egg"
+   ]
+  },
+  "still": "3f44f6841df7d07d4344e99d3950edf1d79bf03a9621a36493c60874dccd4fe9",
+  "shape": 1.3357,
+  "yaw": 0,
+  "air": null
+ }
+}

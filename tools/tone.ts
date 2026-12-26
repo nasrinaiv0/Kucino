@@ -29,6 +29,21 @@ function warmed(color: number[]) {
   // White on dark roast is about 14:1, so leaning towards it keeps white text readable.
   return color.map((value, i) => Math.round(value + ((ROAST[i] ?? value) - value) * share))
 }
+const hex = (color: number[]) => `#${color.map((value) => value.toString(16).padStart(2, '0')).join('')}`
+/** The middle of a model's still is food. Its edges are plate, and nothing at all. */
+const FOOD = 0.42
+export async function toneOfModel(still: Buffer) {
+  const { width, height } = await sharp(still).metadata()
+  const [w, h] = [Math.round(width * FOOD), Math.round(height * FOOD * 0.6)]
+  const food = await sharp(still)
+    .extract({ left: Math.round((width - w) / 2), top: Math.round((height - h) / 2), width: w, height: h })
+    .flatten({ background: { r: ROAST[0], g: ROAST[1], b: ROAST[2] } })
+    .modulate({ saturation: 1.2 })
+    .resize(1, 1, { fit: 'fill' })
+    .raw()
+    .toBuffer()
+  return hex(warmed(darkened([...food])))
+}
 export async function toneOf(image: Buffer) {
   const { width, height } = await sharp(image).metadata()
   const top = Math.round(height * (1 - LOWER_SHARE))
@@ -38,6 +53,5 @@ export async function toneOf(image: Buffer) {
     .modulate({ saturation: 1.45 })
     .toBuffer()
   const average = [...(await sharp(strip).resize(1, 1, { fit: 'fill' }).removeAlpha().raw().toBuffer())]
-  const color = warmed(darkened(average))
-  return `#${color.map((value) => value.toString(16).padStart(2, '0')).join('')}`
+  return hex(warmed(darkened(average)))
 }

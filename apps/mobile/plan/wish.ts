@@ -9,9 +9,11 @@ import {
 } from '../../../packages/contracts/plan.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { forget, language, preference, stored } from '../ui.ts'
+import { isRecord, slug, slugs, whole } from './checks.ts'
+import { type Food, foodFrom, foodIn, noFood } from './food.ts'
 
 /** What this person asked for. It stays on the device between visits. */
-export type Wish = {
+export type Wish = Food & {
   /** Centavos. Nothing until a budget is named. */
   budget: number | null
   adults: number
@@ -19,7 +21,6 @@ export type Wish = {
   meal: Meal | 'auto'
   /** A country code, `any`, or `auto`. */
   origin: string
-  avoid: string[]
   /** What is already in the kitchen. Nothing means the usual few. */
   home: string[] | null
   /** What this person pays, in centavos, where they said so. */
@@ -31,37 +32,33 @@ export type Wish = {
 export const BUDGET = { least: 2_000, most: 10_000_000, step: 5_000 } as const
 export const PEOPLE = 12
 const KEY = 'kucino-plan'
+const FOOD_KEY = 'kucino-food'
 /** Where the answer to "may a model read what I type" is kept. */
 export const READER_KEY = 'kucino-plan-reader'
-/** Budget, household, what is avoided and that answer leave the device with the profile. */
+/** Budget, household, allergies, favourites and that answer leave the device with the profile. */
 export const forgetWish = () => {
   forget(KEY)
+  forget(FOOD_KEY)
   forget(READER_KEY)
 }
 // Only where the collection has dishes. Anywhere else the language's home country stands in.
 const ZONES: Record<string, string> = { 'Asia/Manila': 'PH', 'Europe/Rome': 'IT', 'Europe/London': 'GB' }
 
-export const fresh = (): Wish => ({
+/** A plan nobody has asked for yet. What this person can and likes to eat carries over. */
+export const fresh = (food: Food = noFood()): Wish => ({
+  ...foodIn(food),
   budget: null,
   adults: 2,
   kids: 0,
   meal: 'auto',
   origin: 'auto',
-  avoid: [],
   home: null,
   prices: {},
   menu: {},
   sort: 'value',
 })
-// The page checks by hand what it is given: the schema library stays on the server.
-export const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
-export const whole = (value: unknown, least: number, most: number): value is number =>
-  typeof value === 'number' && Number.isInteger(value) && value >= least && value <= most
-const slug = (value: unknown): value is string => typeof value === 'string' && /^[a-z0-9_]{1,64}$/.test(value)
 const isMeal = (value: unknown): value is Meal => MEALS.some((meal) => meal === value)
 export const isSort = (value: unknown): value is Sort => SORTS.some((sort) => sort === value)
-export const slugs = (value: unknown) => (Array.isArray(value) ? value.filter(slug) : [])
 /** The dishes pinned to meals, from anything that claims to be that. */
 export function menuFrom(value: unknown): Wish['menu'] {
   const pinned = isRecord(value) ? value : {}
@@ -73,27 +70,31 @@ export function menuFrom(value: unknown): Wish['menu'] {
   return menu
 }
 
-/** Reads what was kept. Anything that is not what this app wrote falls back to the default. */
-export function readWish(raw: string | null = stored(KEY)): Wish {
-  const base = fresh()
-  let kept: unknown = null
+function parsed(raw: string | null): unknown {
   try {
-    kept = JSON.parse(raw ?? 'null')
+    return JSON.parse(raw ?? 'null')
   } catch {
-    return base
+    return null
   }
+}
+/** Reads what was kept. Anything that is not what this app wrote falls back to the default. */
+export function readWish(): Wish {
+  const kept = parsed(stored(KEY))
+  const food = parsed(stored(FOOD_KEY))
+  // Before allergies had their own place, what was left out was kept with the plan.
+  const base = fresh(foodFrom(food ?? (isRecord(kept) ? { avoid: kept.avoid } : null)))
   if (!isRecord(kept)) return base
   const prices = isRecord(kept.prices) ? kept.prices : {}
   const adults = whole(kept.adults, 0, PEOPLE) ? kept.adults : base.adults
   const kids = whole(kept.kids, 0, PEOPLE) ? kept.kids : base.kids
   return {
+    ...base,
     budget: whole(kept.budget, BUDGET.least, BUDGET.most) ? kept.budget : null,
     adults: adults + kids > 0 ? adults : 1,
     kids,
     meal: isMeal(kept.meal) ? kept.meal : 'auto',
     origin:
       typeof kept.origin === 'string' && /^(auto|any|[A-Z]{2})$/.test(kept.origin) ? kept.origin : 'auto',
-    avoid: slugs(kept.avoid),
     home: Array.isArray(kept.home) ? slugs(kept.home) : null,
     prices: Object.fromEntries(
       Object.entries(prices).filter(
@@ -104,17 +105,20 @@ export function readWish(raw: string | null = stored(KEY)): Wish {
     sort: isSort(kept.sort) ? kept.sort : 'value',
   }
 }
-export const keepWish = (wish: Wish) => preference(KEY, JSON.stringify(wish))
+export function keepWish({ allergies, like, avoid, balance, ...plan }: Wish) {
+  preference(KEY, JSON.stringify(plan))
+  preference(FOOD_KEY, JSON.stringify({ allergies, like, avoid, balance }))
+}
 /** The server's reading of the request becomes what the screen shows and keeps. */
 export function adopt({ request }: Plan): Wish {
-  const { adults, kids, meal, origin, avoid, home, prices, menu, sort } = request
+  const { adults, kids, meal, origin, home, prices, menu, sort } = request
   return {
+    ...foodFrom(request),
     budget: request.budget?.amount_minor ?? null,
     adults,
     kids,
     meal,
     origin,
-    avoid,
     home,
     prices,
     menu,

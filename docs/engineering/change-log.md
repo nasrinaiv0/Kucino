@@ -355,3 +355,125 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **A web copy on Vercel.** `npm run host` lays the build out for Vercel: pages, pictures and models as files, and the API as one function (`tools/host.ts`, `apps/api/hosted`). Before, every push failed there because Vercel was never told about the API. The copy keeps nothing for long: saved dishes and cooking history are forgotten when its server restarts. Search engines are asked to stay away.
 - **The browser tab and the home screen** have the owner's icon.
 - **Tests:** `tests/unit/menu.test.ts`, `tests/e2e/menu.spec.ts`, `tests/integration/hosted.test.ts`, and the drops in `tests/asset-cooked/test_cooked.py`.
+
+## 26 December, only the owner's pictures, each shown at its best (Claude)
+
+- **The online dish photos are gone,** all 54, with the list and the script that fetched them. Dishes now show the owner's own pictures. `tools/photos/fetch.py` fetches chef portraits and nothing else.
+- **A dish without a picture stands as its 3D model** on a flat fill of its own colour, on cards, in the round links and in the welcome (`apps/mobile/home/face.ts`). Home opens on a dish that has a photograph.
+- **Every picture has its best part marked:** where to look, and how much closer to go. `apps/mobile/styles/frames.css` keeps that part in view in a box of any shape, also when a phone is turned, and `tools/crop.ts` cuts the small pictures round it. Small pictures are now made by the build and no longer stored. The picture that opens large is never cut.
+- **Tests:** the cut stays inside the picture and has the right shape, the mark follows a picture into the app, a replaced picture loses its mark, and every picture has one (`tests/unit/menu.test.ts`). The photo test in `tests/e2e/experience.spec.ts` used to skip when there were no photos. It now opens halo-halo and cannot skip.
+
+## 26 December, allergy notice and nutrition facts (Claude)
+
+- **Allergy notice** on every recipe page, before the photos and the ingredients: what the dish contains, what it may contain, and "Always check the label. This list may miss some." A dish with nothing on the list still shows the notice.
+- **Nutrition facts** after the ingredients: calories, then protein, carbs and fat with a bar each for their share of the energy. "More" opens saturated fat, fibre, sugar, sodium, what was left out and where the numbers come from. The owner's disclaimer is always in view: "Estimates only. The nutrients and macros you get are not guaranteed to be the same."
+- The numbers are worked out on the server (`packages/calculation/nutrition.ts`, `apps/api/facts.ts`) and come with each card as `facts`. The app only shows them. Another meat has its own numbers.
+- Values per 100 g are from the USDA National Nutrient Database, Release 28 (public domain), copied by `node tools/nutrition.ts ABBREV.txt` into `content/nutrition.json`. Weights per piece, the part that is eaten and the close matches are Kucino's own estimates.
+- What cannot be counted is named, never taken as zero. "300+" means there is more than the number says, for example the rice and oil of an adobo that says "as needed".
+- `content/allergens.json` lists every ingredient, either with its allergens or under `none`. A test fails for a new ingredient that is in neither.
+- `apps/mobile/amounts.ts` is the part of `detail.ts` that writes servings and batches, moved so the new card can use it.
+- 24 new texts in Filipino, Italian and the 71 machine-translated languages.
+
+## 26 December, one app for every shape of screen (Claude)
+
+- **A phone on its side** has its tabs in a column at the edge. A recipe has its dish on one side and its words on the other, the planner asks in two columns, and sheets take the width with a cooking step in two halves (`apps/mobile/styles/shapes.css`). This is an exception to the 30% rule for the dish, written into the product requirements.
+- **Half a screen** (two apps at once): the dish on Home gets smaller so "See recipe" stays in view, and the planner's field shares a row with the tabs, which wait in a round button.
+- **An open fold or a tablet:** chef pages use the full width, and round links and names grow with the room there is.
+- **Turning, folding or splitting keeps what you were doing:** the dish in front, the place in a page (`apps/mobile/shell/place.ts`), the open sheet and the cooking step.
+- The cards on Home have one shape whatever the length of a name, and a name's size follows its card. The columns of a recipe follow the room the text has, not the screen.
+- Nothing to tap is lower than 44, and no text is smaller than 11.
+- Typing "₱1,500 for 2 adults" as a budget now gives 1,500. It used to join all the digits.
+- **Tests:** `tests/e2e/shapes.spec.ts` changes the window while the app is open, in 11 shapes.
+
+## 26 December, glass that behaves like the glass of iOS (Claude)
+
+- **A lens on the tab bar and on every row of choices:** Ingredients, Steps and Safety, the planner's rows, the meat picker, and theme and steam in the settings. It lifts under a finger, bends and magnifies what it passes over, and settles on the choice it is let go over (`apps/mobile/shell/lens.ts`, `segments.ts`).
+- **Glass buttons** grow, light up and lean under a finger (`press.ts`).
+- **The kit is used as it was published.** The build no longer takes the edge line out of it.
+- **The tabs are one bar for the whole visit.** They used to be made again for every page, so the glass faded in each time.
+- **Marks on glass stand out from any food,** measured over five colours in both themes and every accent.
+- **Fixed: a slow phone could show Explore on top of a recipe you had just opened.** A page change that was still waiting now finishes before the next one begins (`morph.ts`).
+- The kit's types need a browser's module rules, so `npm run typecheck` checks the app and the tools as two projects (`tsconfig.web.json`).
+- A web page cannot use Apple's own material, so this is a close likeness and not the same thing. The iPhone app uses Apple's, on iOS 26 and later. It has been seen here only in a browser that draws without a graphics chip, never on a phone.
+- **Tests:** `tests/e2e/glass.spec.ts` (the lens by slide, tap and key, marks over five colours), and a slowed page change in `tests/e2e/pages.spec.ts`.
+
+## 26 December, 120 more pictures, and everything sharper (Claude)
+
+- **The owner's library grew from 224 to 344 pictures** (version 12). The first 25 dishes are complete, and folders 086 to 089 arrived: Palak Paneer, Hyderabadi Haleem, Pav Bhaji and Chapli Kebab. 56 dishes now have all five pictures. Another 56 have only their ingredients, and eight dishes with a recipe still have none we can use.
+- **Pictures are kept at 1600 pixels instead of 1280,** the size they come in. `node tools/library.ts` also brings a picture in again when it was kept smaller than it could be, and keeps its marked best part. Small pictures are cut at 720 by 900 instead of 600 by 750.
+- **3D stills are drawn at 1280 instead of 940,** and raw ingredients at 420 instead of 320. Their textures are also drawn with `anisotropy` (`tools/previews.ts`). The live view does without: it cost 30% more time for each frame here and could not be seen.
+- **The live 3D dish is drawn with up to three pixels for each point of the screen,** before 2.5, and large screens get more too. A slow phone still drops to fewer while the dish moves.
+- **Chef cards use the large portrait.** The small one was stretched to almost three times its size. Three portraits are small at the source and stay soft: Atala, Crenn and Martínez.
+- **"Coming soon" opens with 24 finished dishes from many countries,** taking turns, instead of a long scroll of one region. "Show all dishes" brings the rest.
+- **Tests:** a picture kept too small is brought in again, countries take turns (`tests/unit/menu.test.ts`), and the first eight dishes come from eight countries (`tests/e2e/menu.spec.ts`).
+- **Android's larger touch size on the smallest phones.** At 320 pixels the round back button and "Saved" were under 48. `tests/e2e/phone.spec.ts` now checks every control on six pages.
+
+## 26 December, the chat knows what you can and like to eat (Claude)
+
+- **Allergies, favourites and balanced macros,** by typing or by tapping pictures. One line on the chat page shows them and opens one sheet: eight allergies, 23 foods and one switch (`apps/mobile/plan/food-sheet.ts`).
+- **An allergy takes out every dish that has it or may have it,** and every dish with an ingredient nobody has looked at. An allergy Kucino has no list for stops the dishes until the person decides. No dish is ever called safe, and "Always read the label" stays in view.
+- **Favourites come first** among the dishes the budget covers, and never bring back what an allergy leaves out. A favourite is no longer offered as something to leave out.
+- **Balanced macros** puts dishes closest to published ranges for adults first and shows protein, carbs and fat for one adult. A whole day is added up. It is an estimate, and the page says so and links the source.
+- **The chat reads more ways of saying things:** "no milk or eggs, I'm allergic to both", "I love chicken but not pork", in English, Filipino and Italian (`packages/domain/said.ts`).
+- **They are kept on the device apart from the plan,** so "Start over" does not forget an allergy. They are not copied to iCloud.
+- **With no connection,** an old plan is taken off the screen when it does not keep to an allergy that was just set. A typed line that was never read is said to be unread.
+- **Asking for favourites or balance ends "cheapest first",** which pays no heed to them.
+- 27 new texts in Filipino, Italian and the 71 machine-translated languages.
+- **Tests:** `tests/unit/my-food.test.ts`, `tests/unit/food-profile.test.ts`, `tests/e2e/food.spec.ts`.
+
+## 26 December, a natural voice and kitchen in the introduction (Claude)
+
+- **A recorded mother's voice** in English, Filipino and Italian, instead of the device's own. It is synthetic: Kokoro-82M, Apache 2.0, run once by `tools/voice/say.py`. The model is not in the app.
+- **A kitchen that follows the pictures:** a pot simmers under it all, and the door, rice, garlic, plates, tap water and a pan come with their moment (`apps/mobile/intro/cues.ts`). Cut from recordings in the public domain. It steps back while someone speaks.
+- Nothing plays before "Come in". Pause holds every sound in place, and Skip ends it. Captions always stay.
+- **If the recording is missing or late,** the device's voice reads, and after that the captions go on alone. Two voices are never heard at once (`apps/mobile/voice/recorded.ts`).
+- One language and the kitchen are 350 to 398 KB, fetched while the door is shown and kept for offline use.
+- **Fixed: Skip or Escape could seem not to work on a slow start.** The welcome waited for its fade, and a browser draws nothing while the first page is made ready. It now leaves by the clock.
+- **Not heard by anyone yet.** A speech recogniser read back every English and Italian word, and Filipino with about 4% of its letters different, nearly all spelling. Not tried on an iPhone or an Android phone.
+- **Tests:** `tests/unit/intro-sound.test.ts`, and the recorded voice and a slow page in `tests/e2e/intro.spec.ts`.
+
+## 26 December, hearts and the dishes people love most (Claude)
+
+- **One heart on every dish.** It replaces the bookmark: the dish is saved, and it counts for everyone. It fills at the touch and empties again if the server could not be told (`apps/mobile/hearts/heart.ts`).
+- **"Everyone's favourites" on Home:** the three dishes most people love, most people cooked, and most people both cooked and love. The tabs are Most loved, Top cooked and Best choice.
+- **Real numbers only.** They come from hearts and finished meals on the server. A number shows from three people up, and a list shows once it has three dishes. Before that there is no list and no zero. Equal numbers share a place.
+- Versions of a dish count together, so sinigang with beef and with chicken are one dish, and one person counts once.
+- **No names.** The settings say so in one line. "Erase my data" takes your hearts away.
+- **The public site shows no totals yet.** It has no shared database, so each short-lived server would know only a few people. It answers with nothing instead of a wrong number.
+- `GET /v1/popular` reads the two tables that were already there. No table and no migration was added.
+- 12 new texts in Filipino, Italian and the 71 machine-translated languages, and four old ones removed.
+- **Tests:** `tests/storage/popular.test.ts`, `tests/unit/hearts.test.ts`, `tests/e2e/hearts.spec.ts`, and new cases in both API suites.
+
+## 26 December, no fill behind a heart, and a pause that was lost (Claude)
+
+- **Only the heart and its number.** The owner wants nothing drawn behind them, here and from now on. The pill is gone on the dish page and on Home, at rest, pressed, and under a mouse. The dots beside it on the dish page went bare too. The place to touch is still 44 points. The rule is in the [UI kit](../design/ui-kit.md#no-fill-behind-small-marks).
+- **Fixed: "Continue" could seem to do nothing.** When a pause was pressed just as a phrase ended, the voice told of the end during the pause and nobody listened. The introduction then stood still for almost nine seconds. While cooking on an iPhone, which pauses only at the end of a word, reading would not have gone on at all if that word was the last of the step. `voice/narrator.ts` now remembers the end and goes on with the next line. A unit test had the wrong behaviour written down and was corrected.
+- **Fixed: a very quick pause and continue in the introduction** could be taken for a phone call and pause it again (`intro/room.ts`).
+- How it was found: a browser test of the introduction failed now and then. It was first put down to a busy machine, and that was wrong for one of the two failures. The new browser test presses pause in the last 40 milliseconds of a phrase; it fails on the version before and passes now. The iPhone case follows from reading `Voice.swift` and was not tried on a device.
+- **The pause was still lost in the welcome** when a phrase ended while the pause was fading in. Going on then moved to the next step at once, and the film's own safety timer was set after it and replaced it, so the film stood still for about nine seconds. The timer is now set before the voice is asked (`intro/director.ts`). Measured in a browser on a busy machine: 6 of 18 tries stood still before, 0 of 18 after.
+
+## 26 December, chefs' specialties (Claude)
+
+- **A chef's page now shows food.** "Known for" names the dishes the world knows them for, each linked to where it was published. "Specialties" shows large pictures of dishes on Kucino's menu that the chef has published a recipe for or cooked on television. A tap opens the recipe, or the page of a dish still to come.
+- **The way back leads to the chef** from both, on the round button and with the picture moving back to its card. Anyone who came another way still goes back to Explore (`through` in `apps/mobile/main.ts`).
+- **A small chef's hat marks those dishes** on every card: Home, Explore, coming soon and the chef's page. It stands beside the halal mark, with nothing behind either (`apps/mobile/shell/marks.ts`). On the dish's own page the hat is said in words: "Also cooked by Jamie Oliver", and the name leads to the chef.
+- **Only what was found, and only in the file.** The facts are in `content/chefs/chefs.json` as `known` and `dishes`, each with a source. The build stops at a dish that is not on the menu or is named twice for one chef. Nine dishes still to come and one recipe have a chef. For Virgilio Martínez nothing certain was found, so his page shows neither list.
+- **Massimo Bottura has no dish on the menu,** so his page shows Italy's dishes under "Italy", without the hat.
+- **The hat is not "Chef's specials".** That filter holds Kucino's own picks. None of them has a chef today, so no hat appears on that page. In the other languages the hat's name says "a famous chef", because their word for the filter was the same.
+- **On a wide screen the portrait stays** while the words and dishes beside it scroll. Before, it stretched with the text.
+- The phone apps' list of allowed links has the 26 new sources (`node tools/links.ts`).
+- Four new texts in Filipino, Italian and 71 machine-translated languages. No native speaker has read them.
+- **Tests:** `tests/unit/chefs.test.ts`, `tests/e2e/chefs.spec.ts`.
+
+## 26 December, the welcome made anew (Claude)
+
+- **The owner's own pictures fill the screen.** The door is a mother pouring milk over halo-halo. A press on "Come in" walks into that picture, and from there every phrase has its own: rice and garlic while they are named, a slow pot for "patience", a bowl of bibimbap that opens onto what goes in it, a family at the table, a wall of twelve dishes, and a pan on the fire at the end. Before, three small cards stood on a plain fill.
+- **One list says what is seen** (`apps/mobile/intro/scenes.ts`): the dish, the picture, where the camera starts and where it goes. The build stops if one of those pictures is missing. None shows pork.
+- **Dark from the door to the end,** in every theme. A picture melts into the dark at its foot, where the words stand; on a phone on its side it melts towards the words. Nothing has a border.
+- **Music, for the first time.** A slow waltz for guitar, strings and piano, written and played by `tools/voice/music.py`. It steps back while the mother speaks and closes on a chord after "Let us cook", over the first page of the app. Skip fades it out at once.
+- **The sounds follow the new pictures:** a breath of air as a picture opens, a lid with the bowl, plates as the wall of dishes lands. The voice is the same as before.
+- **Pictures wait their turn.** Only the door's picture is fetched before the press, then one line ahead. On slow data the words go on over the dark fill, and pictures join when they come.
+- **Very large text** reaches up over the picture. The picture then steps back to a third, at the door too.
+- With reduced motion the pictures only fade.
+- The words on the pictures say they were made by AI, on the door and in every line.
+- **Tests:** `tests/unit/intro.test.ts`, `tests/unit/intro-sound.test.ts`, `tests/unit/intro-room.test.ts`, `tests/e2e/intro.spec.ts`. The music was measured (pitch, loudness, its seam) but nobody has listened to it yet.

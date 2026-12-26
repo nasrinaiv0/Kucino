@@ -22,6 +22,21 @@ const said = (page: Page) =>
     .locator('.intro-line:not(.gone) .intro-word:not(.later)')
     .allTextContents()
     .then((words) => words.join(' '))
+/** Every wording the film shows, in order, however briefly and however busy the machine is. */
+const watchWords = (page: Page) =>
+  page.addInitScript(() => {
+    const shown: { words: string; at: number }[] = []
+    const look = () => {
+      const words = [...document.querySelectorAll('.intro-line:not(.gone) .intro-word:not(.later)')]
+        .map((word) => word.textContent)
+        .join(' ')
+      if (words && shown.at(-1)?.words !== words) shown.push({ words, at: Math.round(performance.now()) })
+    }
+    new MutationObserver(look).observe(document, { subtree: true, childList: true, attributes: true })
+    Object.defineProperty(window, 'shownWords', { value: shown })
+  })
+const shownWords = (page: Page) =>
+  page.evaluate((): { words: string; at: number }[] => Reflect.get(window, 'shownWords'))
 /** The device forgets the welcome, as a new one would never have seen it. */
 async function fresh(page: Page) {
   await page.evaluate((key) => localStorage.removeItem(key), SEEN)
@@ -32,7 +47,8 @@ const travelling = (page: Page) =>
   page.evaluate(() => {
     const all = document.querySelector('.intro-screen')?.getAnimations({ subtree: true }) ?? []
     const moves = (run: Animation) =>
-      run.effect instanceof KeyframeEffect && run.effect.getKeyframes().some((frame) => 'transform' in frame)
+      run.effect instanceof KeyframeEffect &&
+      run.effect.getKeyframes().some((frame) => 'transform' in frame || 'clipPath' in frame)
     return {
       moving: all.filter(moves).length,
       running: all.filter((run) => run.playState === 'running').length,
@@ -44,9 +60,14 @@ const sight = (page: Page, hidden: boolean) =>
     document.dispatchEvent(new Event('visibilitychange'))
   }, hidden)
 
+/** The recorded voice and the kitchen cannot be had, as on a poor connection. */
+const noSound = (page: Page) => page.route('**/sound-*.mp3', (route) => route.abort())
+
 type Order = { do: string; text?: string; language?: string; rate?: number }
 /** Stands in for the phone app, which speaks where this browser has no voice. */
 async function phone(page: Page) {
+  // The phone's own voice is asked only when the recorded one cannot be had.
+  await noSound(page)
   const orders: Order[] = []
   await page.exposeFunction('noteVoice', (order: Order) => void orders.push(order))
   await page.addInitScript(() => {
@@ -76,8 +97,10 @@ test('a first visit meets a still door with Come in and Skip, and nothing plays 
   }
   // The app loads behind the door. The door neither waits for it nor holds it up.
   await expect(page.locator('#app .home')).toBeAttached()
-  // It stays a door: no film starts by itself and no sound is asked for.
+  // It stays a door: no film starts by itself, its picture is still and no sound is asked for.
   await page.waitForTimeout(2500)
+  await expect(door.locator('.intro-photo img')).toHaveCount(1)
+  expect(await travelling(page)).toEqual({ moving: 0, running: 0 })
   await expect(page.locator('.intro-film')).toHaveCount(0)
   expect(await page.evaluate(() => speechSynthesis.speaking || speechSynthesis.pending)).toBe(false)
   expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBeNull()
@@ -88,36 +111,35 @@ test('a first visit meets a still door with Come in and Skip, and nothing plays 
 test('Come in plays five captioned lines in about half a minute, then the app, and is remembered', async ({
   page,
 }) => {
+  await noSound(page)
   await page.goto('/')
   const film = welcome(page)
   const began = Date.now()
   await film.getByRole('button', { name: 'Come in' }).click()
-  // This browser has no voice. The captions keep their own time, and a screen reader is
+  // There is no recording here and this browser has no voice. The captions keep their own time, and a screen reader is
   // given each line whole.
   const heard = film.locator('.intro-words .sr')
   await expect(heard).toHaveAttribute('aria-live', 'polite')
   for (const [at, line] of LINES.entries()) {
     await expect(heard).toHaveText(line, { timeout: 15000 })
     await expect.poll(() => said(page), { timeout: 10000 }).toBe(line)
-    // Each line has its own picture, from what the app already holds.
-    const shot = film.locator('.intro-shot').last()
-    if (at === 0 || at === 4) {
-      await expect(shot.locator('.intro-photo img')).toHaveCount(1)
-      await expect(film.locator('.intro-credit')).toHaveText(/Photo by .+|AI image made for Kucino/)
-    } else {
-      await expect(shot.locator('.intro-table img').first()).toBeAttached()
-      await expect(film.locator('.intro-credit')).toHaveText('')
-    }
-    if (at === 2) expect(await shot.locator('.intro-part').count()).toBeGreaterThan(3)
+    // Each line has its own pictures, all from the owner's library.
+    await expect(film.locator('.intro-shots img').first()).toBeAttached()
+    await expect(film.locator('.intro-credit')).toHaveText('AI image made for Kucino')
+    // A dish and what is inside it, and then a wall of dishes.
+    if (at === 2) await expect(film.locator('.intro-shot').last().locator('.intro-layer')).toHaveCount(2)
+    if (at === 3) await expect(film.locator('.intro-tile')).toHaveCount(12)
+    // What has been covered is taken away again.
+    expect(await film.locator('.intro-shots > *').count()).toBeLessThanOrEqual(3)
   }
   await expect(film).toBeHidden({ timeout: 15000 })
   const took = Date.now() - began
   expect(took).toBeGreaterThan(20000)
   expect(took).toBeLessThan(45000)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   // Once is enough.
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
 })
 
@@ -147,6 +169,10 @@ test('Skip leaves at once from the door and from the film, and so does Escape', 
 
   await fresh(page)
   await expect(welcome(page)).toBeVisible()
+  // A page that is slow to be made ready holds all drawing back. Leaving does not wait for it.
+  await page.evaluate(
+    () => void document.startViewTransition?.(() => new Promise((ready) => setTimeout(ready, 3000))),
+  )
   await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
   expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBe('1')
@@ -220,6 +246,79 @@ test('the phone reads each line after the press, and the captions follow the voi
   expect(spoken()).toHaveLength(3)
 })
 
+test('the recorded voice reads after the press, a pause holds it, and it stops with the film', async ({
+  page,
+}) => {
+  const fetched: string[] = []
+  page.on('requestfinished', (request) => {
+    const name = /\/sound-([a-z]+)-/.exec(request.url())?.[1]
+    if (name) fetched.push(name)
+  })
+  await page.addInitScript(() => {
+    const made: AudioContext[] = []
+    const Real = window.AudioContext
+    window.AudioContext = class extends Real {
+      constructor(options?: AudioContextOptions) {
+        super(options)
+        made.push(this)
+      }
+    }
+    Object.defineProperty(window, 'soundOf', { value: () => made.map((context) => context.state) })
+  })
+  const sound = () => page.evaluate((): string[] => Reflect.get(window, 'soundOf')())
+  await watchWords(page)
+  await page.goto('/')
+  const film = welcome(page)
+  // Its own language, the kitchen and the music, and nothing that could be heard before the press.
+  await expect.poll(() => [...fetched].sort()).toEqual(['en', 'kitchen', 'music'])
+  expect(await sound()).toEqual([])
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(sound).toEqual(['running'])
+  await expect(film.locator('.intro-words .sr')).toHaveAttribute('aria-live', 'off')
+  await expect.poll(() => said(page), { timeout: 5000 }).toBe(LINES[0])
+  await film.getByRole('button', { name: 'Pause' }).click()
+  await expect.poll(sound).toEqual(['suspended'])
+  await film.getByRole('button', { name: 'Continue' }).click()
+  await expect.poll(sound).toEqual(['running'])
+  // The next words come after these, and not so late that the voice was given up on.
+  const next = async () => (await shownWords(page))[2]
+  await expect
+    .poll(async () => (await next())?.words, { timeout: 8000 })
+    .toBe('Every dish begins as simple things:')
+  await skipFilm(page).click()
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+  await expect.poll(sound).toEqual(['closed'])
+})
+
+test('a pause pressed as a phrase ends does not hold up the film afterwards', async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    const ends: number[] = []
+    // The pause is pressed on the page itself, in the last moment of a phrase.
+    AudioBufferSourceNode.prototype.start = function (when = 0, from = 0, length = 0) {
+      start.call(this, when, from, length)
+      if (this.loop || when > this.context.currentTime || ends.push(length) !== 2) return
+      const press = () => {
+        if (this.context.currentTime < when + length - 0.04) return setTimeout(press, 4)
+        document.querySelector<HTMLButtonElement>('.intro-hold')?.click()
+      }
+      press()
+    }
+  })
+  await watchWords(page)
+  await page.goto('/')
+  const film = welcome(page)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  const go = film.getByRole('button', { name: 'Continue' })
+  await expect(go).toBeVisible({ timeout: 12000 })
+  await page.waitForTimeout(400)
+  await go.click()
+  // Were the end of the phrase lost, the film would wait for it for more than eight seconds.
+  await expect
+    .poll(async () => (await shownWords(page)).map(({ words }) => words), { timeout: 6500 })
+    .toContain('Every dish begins as simple things:')
+})
+
 test('skipping while the phone is speaking stops the voice', async ({ page }) => {
   const { orders, spoken } = await phone(page)
   await page.goto('/')
@@ -237,10 +336,11 @@ test('with reduced motion nothing travels: words and pictures only fade', async 
   const film = welcome(page)
   await film.getByRole('button', { name: 'Come in' }).click()
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
-  await expect(film.locator('.intro-photo img')).toBeVisible()
+  await expect(film.locator('.intro-photo img').first()).toBeVisible()
   expect((await travelling(page)).moving).toBe(0)
-  await expect.poll(() => said(page), { timeout: 12000 }).toBe(LINES[1])
-  await expect(film.locator('.intro-table img').first()).toBeVisible()
+  // The dish that opens is the scene with the most to move.
+  await expect.poll(() => said(page), { timeout: 25000 }).toBe(LINES[2])
+  await expect(film.locator('.intro-shot .intro-layer').last()).toHaveCSS('opacity', '1')
   expect((await travelling(page)).moving).toBe(0)
 })
 
@@ -256,6 +356,8 @@ test('the keyboard reaches everything, and the film passes an accessibility scan
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
   await page.keyboard.press('Space')
   await expect(film.getByRole('button', { name: 'Continue' })).toBeFocused()
+  // Words on their way in when the film was paused still arrive whole, so they can be read.
+  await expect.poll(async () => (await travelling(page)).running).toBe(0)
   const { violations } = await new AxeBuilder({ page }).include('dialog').analyze()
   expect(violations).toEqual([])
   await page.keyboard.press('Tab')
@@ -311,7 +413,10 @@ for (const { width, height } of [
     await inside('Skip')
     // The words stand clear of the controls and do not need scrolling.
     const words = page.locator('.intro-words')
-    expect(await words.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(0)
+    // Measured at rest: a word on its way up counts as lower than it will stand.
+    await expect
+      .poll(() => words.evaluate((node) => node.scrollHeight - node.clientHeight))
+      .toBeLessThanOrEqual(0)
     const line = await page.locator('.intro-line:not(.gone)').boundingBox()
     const foot = await page.locator('.intro-foot').boundingBox()
     expect(line?.y).toBeGreaterThanOrEqual(0)
@@ -339,37 +444,40 @@ test('the longest line in Filipino fits the smallest phone', async ({ page }) =>
   await expect(film.getByRole('button', { name: 'Laktawan' })).toBeVisible()
 })
 
-test('on slow data the door does not wait for the dishes, and the film starts with its words', async ({
-  page,
-}) => {
+test('on slow data neither the door nor the words wait for the dishes or the pictures', async ({ page }) => {
   let release = () => {}
   const held = new Promise<void>((resolve) => {
     release = resolve
   })
-  await page.route('**/v1/**', async (route) => {
-    await held
-    await route.continue()
-  })
+  for (const slow of ['**/v1/**', '**/*.webp'])
+    await page.route(slow, async (route) => {
+      await held
+      await route.continue()
+    })
   await page.goto('/')
   const film = welcome(page)
   await expect(film.getByRole('button', { name: 'Come in' })).toBeVisible()
   await expect(page.locator('#app .home')).toHaveCount(0)
   await film.getByRole('button', { name: 'Come in' }).click()
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
-  await expect(film.locator('.intro-shot')).toHaveCount(0)
-  // The dishes arrive part-way. The app loads behind, and the next line has its picture.
+  const seen = () =>
+    film
+      .locator('.intro-layer')
+      .evaluateAll((all) => all.filter((one) => Number(getComputedStyle(one).opacity) > 0.9).length)
+  expect(await seen()).toBe(0)
+  // They arrive part-way. The app loads behind, and the film has its pictures from there on.
   release()
   await expect(page.locator('#app .home')).toBeAttached()
-  await expect(film.locator('.intro-shot img').first()).toBeAttached({ timeout: 12000 })
+  await expect.poll(seen, { timeout: 12000 }).toBeGreaterThan(0)
 })
 
 test('a device that has seen it, and a measuring run, are not shown the welcome', async ({ page }) => {
   await page.goto('/?probe=1')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
   expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBeNull()
   await page.evaluate((key) => localStorage.setItem(key, '1'), SEEN)
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
 })

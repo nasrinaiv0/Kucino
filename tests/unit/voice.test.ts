@@ -88,15 +88,35 @@ test('lines are read one after another, and a pause resumes where it stopped', (
   assert.deepEqual(orders, ['speak One. @1', 'speak Two. @1'])
   teller.pause()
   assert.deepEqual(teller.telling, { state: 'paused', line: 1, rate: 1, aside: false })
-  // The end of a line that arrives during a pause must not move the place.
-  say({ event: 'spoken' })
-  assert.equal(teller.telling.line, 1)
   teller.resume()
   assert.deepEqual(orders.slice(2), ['pause', 'resume'])
   say({ event: 'spoken' })
   say({ event: 'spoken' })
   assert.deepEqual(teller.telling, { state: 'idle', line: 0, rate: 1, aside: false })
   assert.equal(seen.at(-1)?.state, 'idle')
+})
+test('a line that ends just as the pause is pressed is over, and going on reads the next', () => {
+  // An iPhone pauses only at the end of a word, and that word may be the last of its line.
+  const { voice, orders, say } = standIn(true)
+  const teller = narrator(voice, () => {})
+  teller.read(['One.', 'Two.'])
+  teller.pause()
+  say({ event: 'spoken' })
+  // Nothing moves during the pause itself.
+  assert.deepEqual(teller.telling, { state: 'paused', line: 0, rate: 1, aside: false })
+  teller.resume()
+  assert.deepEqual(orders, ['speak One. @1', 'pause', 'speak Two. @1'])
+  teller.pause()
+  say({ event: 'spoken' })
+  teller.resume()
+  assert.deepEqual(teller.telling, { state: 'idle', line: 0, rate: 1, aside: false })
+  // New lines have nothing to do with how the old ones ended.
+  teller.read(['One.', 'Two.'])
+  teller.pause()
+  say({ event: 'spoken' })
+  teller.hold(['Next step.', 'Its end.'])
+  teller.resume()
+  assert.equal(orders.at(-1), 'speak Next step. @1')
 })
 test('where a pause cannot be held, the same sentence is read again', () => {
   const { voice, orders, say } = standIn(false)

@@ -1,6 +1,7 @@
 import { type Plan, PROVIDERS, type Provider } from '../../../packages/contracts/plan.ts'
 import { button, el, fill, preference, sheet, stored, t } from '../ui.ts'
-import { isRecord, READER_KEY } from './wish.ts'
+import { isRecord } from './checks.ts'
+import { READER_KEY } from './wish.ts'
 
 /** Who runs each model, by the names people know. Names of companies and products stay as they are. */
 export const NAMES: Record<Provider, { company: string; model: string }> = {

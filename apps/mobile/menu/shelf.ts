@@ -1,4 +1,5 @@
 import { photoCard } from '../shell/card.ts'
+import { marksOf } from '../shell/marks.ts'
 import { button, el, picture, t } from '../ui.ts'
 import type { Soon } from './dishes.ts'
 
@@ -6,7 +7,7 @@ import type { Soon } from './dishes.ts'
 export const soonName = () => t('Coming soon', 'Malapit na', 'In arrivo')
 const from = (dish: Soon, origin: (country: string) => string) => dish.country.map(origin).join(', ')
 
-function card(dish: Soon, origin: (country: string) => string) {
+export function soonCard(dish: Soon, origin: (country: string) => string, hat = true) {
   const [photo] = dish.photos
   const image = photo && picture(photo.thumb)
   if (image) image.loading = 'lazy'
@@ -15,9 +16,12 @@ function card(dish: Soon, origin: (country: string) => string) {
   return photoCard(node, {
     ...{ subject: dish.id, image, tone: photo?.tone, title: dish.name },
     note: from(dish, origin),
+    marks: marksOf(dish.id, hat),
   })
 }
-/** Dishes to look forward to, under the recipes. The finished plates show first. */
+/** Enough to look through without a long scroll, and full rows for two, three, four or six in a row. */
+const FIRST = 24
+/** Dishes to look forward to, under the recipes. The first are finished plates (dishes.ts sorts them). */
 export function soonShelf(origin: (country: string) => string) {
   const grid = el('div', 'collection')
   let all = false
@@ -25,16 +29,14 @@ export function soonShelf(origin: (country: string) => string) {
   let dishes: readonly Soon[] = []
   let looking = false
   const draw = () => {
-    const finished = dishes.filter((dish) => dish.finished)
-    const rest = dishes.filter((dish) => !dish.finished)
-    const list = looking ? dishes : all ? [...finished, ...rest] : finished
-    more.hidden = looking || all || !rest.length
+    const list = looking || all ? dishes : dishes.slice(0, FIRST)
+    more.hidden = list.length === dishes.length
     root.hidden = !dishes.length
     // The page draws itself again when fresh recipes arrive. Cards that stay keep their place.
     const next = list.map(({ id }) => id).join()
     if (next === shown) return
     shown = next
-    grid.replaceChildren(...list.map((dish) => card(dish, origin)))
+    grid.replaceChildren(...list.map((dish) => soonCard(dish, origin)))
   }
   const more = button(
     'small-action',

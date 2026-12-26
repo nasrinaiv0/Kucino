@@ -6,7 +6,7 @@ This page lists outside work that ships inside the app, with its licence. Photos
 
 The four marks of the bottom bar (house, tiles, chat bubbles and chef hat) were traced from pictures the owner supplied on 25 December 2026. In the tiles, the first quadrant is a pot, drawn for Kucino at the owner's request. **The owner still has to confirm the right to use the four pictures they came from.**
 
-The filter icon, two spoons lying opposite ways, was also drawn for Kucino.
+The filter icon, two spoons lying opposite ways, was also drawn for Kucino, and so were five of the allergy icons: shrimp, peanut, soy, wheat and coconut.
 
 Every other icon is the solid style of [MingCute Icon](https://github.com/Richard9394/MingCute), Apache Licence 2.0, read from the `@iconify-json/mingcute` 1.2.10 package. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts` unchanged; the package itself is needed only to run that tool. The licence text must go into the app's licence screen before release.
 
@@ -23,6 +23,14 @@ The halal mark (the word in Arabic letters over "HALAL") was traced from a pictu
 ## Glass
 
 In browsers and the Android app, the glass under sheets, fields and floating buttons is drawn by [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) 0.1.0, MIT licence, the kit the owner chose in [ui-kit.md](../design/ui-kit.md). It ships inside the app. The licence text is in `node_modules/@moerat/liquid-glass/LICENSE`. The iPhone app uses Apple's own glass instead and does not load the kit's drawing. `tools/build.ts` changes one thing in the kit as it is bundled: the strength of the dark and bright lines it draws around a surface is set to zero.
+
+## The voice and the sounds of the introduction
+
+The mother's voice is made by a computer, not recorded from a person and not copied from one. It was spoken once by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, Apache Licence 2.0, with its own published voices blended (`af_heart`, `bf_emma`, `if_sara`, `ef_dora`), and ships as three MP3 files. The model is not in the app.
+
+The kitchen sounds are cut from recordings in the public domain (CC0 1.0), taken from the `game-sound-effects` 0.2.6 package, which gathered them from [Kenney](https://kenney.nl), [OpenGameArt](https://opengameart.org) and the CC0 part of [FSD50K](https://zenodo.org/records/4060432) (Freesound). They ask for no credit; this is given anyway. That each file is CC0 is the package's own statement and was not checked file by file at its source. [tools/voice/README.md](../../tools/voice/README.md) says which recording became which sound.
+
+The music was written and played for Kucino by a script, `tools/voice/music.py`. It uses no recording, no sample and no existing tune. The pictures are the owner's own, from the menu's picture library.
 
 ## Fonts
 

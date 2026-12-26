@@ -1,12 +1,9 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { photosFor } from '../gallery/photos.ts'
-import { halalBadge } from '../halal/mark.ts'
 import { photoCard } from '../shell/card.ts'
-import { button, el, local, motion, picture } from '../ui.ts'
+import { marksOf } from '../shell/marks.ts'
+import { button, el, local, motion } from '../ui.ts'
+import { dishFace } from './face.ts'
 
-export function dishPhoto(card: RecipeCard) {
-  return photosFor(card.id)[0] ?? null
-}
 /** Dishes on a turning counter. The one facing you is `chosen`. */
 export function deck(
   cards: RecipeCard[],
@@ -20,23 +17,25 @@ export function deck(
   root.setAttribute('aria-label', label)
   let current = start
   let frame = 0
+  /** The size the cards were last centred for. */
+  let settled = ''
+  const size = () => `${root.clientWidth}x${root.clientHeight}`
   const centre = (item: HTMLElement, smooth: boolean) =>
     root.scrollTo({
       left: item.offsetLeft - (root.clientWidth - item.offsetWidth) / 2,
       behavior: smooth && motion() ? 'smooth' : 'instant',
     })
   const items = cards.map((card, index) => {
-    const photo = dishPhoto(card)
-    const image = photo ? picture(photo.src) : card.preview ? picture(card.preview.url, '', 'model') : null
-    if (image && Math.abs(index - start) > 1) image.loading = 'lazy'
+    const look = dishFace(card, 'large')
+    if (look && Math.abs(index - start) > 1) look.image.loading = 'lazy'
     const face = button('face', null, () => (index === current ? open(card) : centre(item, true)))
     photoCard(face, {
       subject: card.id,
-      image,
-      tone: photo?.tone,
+      image: look?.image,
+      tone: look?.tone,
       title: local(card.title),
       note: note(card),
-      mark: halalBadge(card.id),
+      marks: marksOf(card.id),
     })
     face.addEventListener('focus', () => {
       if (face.matches(':focus-visible')) centre(item, true)
@@ -50,6 +49,9 @@ export function deck(
     () => {
       frame ||= requestAnimationFrame(() => {
         frame = 0
+        // A turned or folded phone has cards of another size, which moves them all. Nobody chose
+        // another dish: the one in front is put back in front, below.
+        if (size() !== settled) return
         const middle = root.scrollLeft + root.clientWidth / 2
         const distance = (item: HTMLElement) => Math.abs(item.offsetLeft + item.offsetWidth / 2 - middle)
         const next = items.reduce(
@@ -63,11 +65,19 @@ export function deck(
     },
     { passive: true },
   )
+  const resized = new ResizeObserver(() => {
+    const item = items[current]
+    if (!item || !root.clientWidth) return
+    settled = size()
+    centre(item, false)
+  })
+  resized.observe(root)
   return {
     root,
     /** Call once attached: only then does the deck have a width to centre in. */
     settle() {
       const item = items[start]
+      settled = size()
       if (item) centre(item, false)
     },
     /** Turns the counter until this dish faces the front. */
@@ -75,6 +85,9 @@ export function deck(
       const item = items[index]
       if (item) centre(item, true)
     },
-    dispose: () => cancelAnimationFrame(frame),
+    dispose() {
+      cancelAnimationFrame(frame)
+      resized.disconnect()
+    },
   }
 }

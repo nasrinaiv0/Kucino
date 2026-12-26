@@ -3,6 +3,7 @@ import type {
   Finish,
   History,
   Locale,
+  Popular,
   Progress,
   Scaled,
   Session,
@@ -10,6 +11,7 @@ import type {
 import type { Plan, PlanRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
 import { Offline } from './offline.ts'
+import { covers } from './plan/food.ts'
 import { language } from './ui.ts'
 
 /** A plan, when it was worked out, and whether it is an old copy shown while offline. */
@@ -73,11 +75,14 @@ export class Kitchen {
   saved: Bookmark[] = []
   history: History[] = []
   active: Session[] = []
+  /** How many people love and cook each dish. Only what the server says, and only while online. */
+  popular: Popular[] = []
   recovery: Offline | null = null
   disconnected = false
   denied = false
   #account = ''
   #expires = 0
+  #counting = 0
   #inFlight: Promise<void> | null = null
   #submit: Map<string, string> = new Map()
   #listeners = new Set<() => void>()
@@ -269,11 +274,24 @@ export class Kitchen {
         live = await this.recovery.sessions()
       }
       this.active = live
+      void this.#count()
     } catch (e) {
       if (e instanceof ApiError && [401, 403].includes(e.status)) await this.purge()
       else if (!(e instanceof ApiError)) this.disconnected = true
     }
     this.#notify()
+  }
+  /** Nice to know, so nothing waits for it, and the last numbers stay where new ones cannot be had. */
+  async #count() {
+    const mine = ++this.#counting
+    try {
+      const popular = await this.#request<Popular[]>('popular')
+      if (mine !== this.#counting || this.denied) return
+      this.popular = popular
+      this.#notify()
+    } catch {
+      // Hearts and lists work without numbers.
+    }
   }
   async purge(broadcast = true) {
     if (this.denied) return
@@ -324,7 +342,9 @@ export class Kitchen {
   }
   /**
    * Dishes for a budget. The server works the money out each time and keeps nothing. Offline, the
-   * last answer comes back marked `old`, because it cannot be worked out again here.
+   * last answer comes back marked `old`, because it cannot be worked out again here. It does not
+   * where it cannot stand for this request: a typed line nobody has read, or something that must
+   * be left out now and was not then.
    */
   async plan(wish: PlanRequest, signal: AbortSignal): Promise<Answer> {
     try {
@@ -338,7 +358,7 @@ export class Kitchen {
       this.disconnected = true
       this.#notify()
       const kept = await this.#read<{ plan: Plan; at: number }>('plan')
-      if (kept) return { ...kept, old: true }
+      if (kept && !wish.text && covers(kept.plan, wish)) return { ...kept, old: true }
       throw e
     }
   }
@@ -357,6 +377,7 @@ export class Kitchen {
     )
     await this.#cache('saved', this.saved)
     this.#notify()
+    void this.#count()
     return !remove
   }
   async begin(snapshot: Scaled) {

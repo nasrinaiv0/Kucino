@@ -12,25 +12,30 @@ const overflow = (page: Page) =>
 const RECIPES = '.page-scroll > .collection .catalog-item'
 const NOT_ORIGINAL = 'Recipes are recreated, not original. Each page credits its source.'
 
+/** The dish beside the one that Home opens on. */
+const SIDE = 'Spaghetti aglio, olio e peperoncino'
+
 test('home turns through the dishes and opens the one in front', async ({ page }) => {
   await page.goto('/')
   const name = page.getByRole('heading', { level: 1 })
-  await expect(name).toHaveText('Sinigang')
+  await expect(name).toHaveText('Halo-Halo')
   // The dish named is the dish in the middle.
-  const front = await page.getByRole('button', { name: 'Sinigang Philippines', exact: true }).boundingBox()
+  const front = await page
+    .getByRole('button', { name: 'Halo-Halo Philippines Halal-friendly', exact: true })
+    .boundingBox()
   expect((front?.x ?? 0) + (front?.width ?? 0) / 2).toBeCloseTo(195, -1)
   // A dish at the side comes to the front first; it does not open by surprise.
   await page
-    .getByRole('button', { name: 'Pancit Bihon Philippines Halal-friendly', exact: true })
+    .getByRole('button', { name: `${SIDE} Italy Chef’s specialty Halal-friendly`, exact: true })
     .click({ position: { x: 8, y: 200 } })
-  await expect(name).toHaveText('Pancit Bihon')
+  await expect(name).toHaveText(SIDE)
   expect(page.url()).not.toContain('recipe')
   await page.getByRole('button', { name: 'See recipe' }).click()
   await expect(page.locator('.viewer')).toBeVisible()
-  await expect(name).toHaveText('Pancit Bihon')
+  await expect(name).toHaveText(SIDE)
   await page.goBack()
   await expect(page.locator('.home')).toBeVisible()
-  await expect(name).toHaveText('Pancit Bihon')
+  await expect(name).toHaveText(SIDE)
 })
 
 test('explore searches, hides an ingredient and explains an empty shelf', async ({ page }) => {
@@ -55,7 +60,7 @@ test('explore searches, hides an ingredient and explains an empty shelf', async 
   await expect(sheet.getByText('No match.')).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(tiles).toHaveCount(9)
-  await page.getByRole('button', { name: 'Show 117 dishes' }).click()
+  await page.getByRole('button', { name: 'Show 121 dishes' }).click()
   await page.getByRole('button', { name: 'Saved' }).click()
   await expect(page.getByText('Nothing saved yet')).toBeVisible()
 })
@@ -326,4 +331,27 @@ test('words are smaller on a small phone and nothing runs past its side', async 
       expect(await overflow(page), `${where} at ${width}`).toBeLessThanOrEqual(0)
     }
   }
+})
+test('a page that is slow to change never lands on top of the one asked for after it', async ({ page }) => {
+  // A browser runs the change of page a little later, and a slow phone much later.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document)
+    Reflect.set(document, 'startViewTransition', (change: () => void) => {
+      document.documentElement.dataset.changing = ''
+      return start(async () => {
+        await new Promise((done) => setTimeout(done, 700))
+        change()
+      })
+    })
+  })
+  await page.goto('/#/explore')
+  await expect(page.locator('html')).toHaveAttribute('data-changing', '')
+  await page.evaluate(() => {
+    location.hash = '#/recipe/adobo'
+  })
+  const dish = page.getByRole('heading', { level: 1, name: 'Chicken Adobo' })
+  await expect(dish).toBeVisible()
+  await page.waitForTimeout(1500)
+  await expect(dish).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
 })

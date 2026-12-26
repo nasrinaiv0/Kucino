@@ -51,8 +51,8 @@
     margin-inline: 0;
   }
   .deck {
-    /* Whatever height the name, button and tab bar leave, at four to five. */
-    --card: max(170px, min(74vw, (100svh - 330px) * 0.8, 430px));
+    /* Whatever height the name, button and tabs leave. A card is seven tenths as wide as tall. */
+    --card: max(132px, min(74vw, (100svh - 192px - var(--top) - var(--foot)) * 0.714, 430px));
     list-style: none;
     display: flex;
     gap: 14px;
@@ -474,7 +474,7 @@
   }
   .explore .segments button {
     flex: none;
-    min-width: 0;
+    min-width: var(--tap);
     padding: 0;
     font-size: 1.02rem;
     font-weight: 700;
@@ -487,8 +487,8 @@
 
   /* One line that scrolls sideways and dissolves at the edge. */
   .categories {
-    --cell: clamp(84px, 23vw, 124px);
-    --photo: clamp(68px, 19vw, 104px);
+    --photo: clamp(68px, min(19vw, 14svh), 132px);
+    --cell: calc(var(--photo) + clamp(16px, 4vw, 20px));
     position: relative;
     display: flex;
     gap: 6px;
@@ -607,6 +607,29 @@
     background: none;
     box-shadow: none;
   }
+  /* The same page with the dish in 3D. A finger going up or down still scrolls the page. */
+  .dish .plate {
+    height: 58svh;
+    margin: 0;
+  }
+  .dish .plate .turntable {
+    touch-action: pan-y;
+  }
+  .dish .plate + .chef-text {
+    margin-top: -40px;
+  }
+  /* Beside the words, where a chef's portrait stands (chefs.css). The page is then one column
+     of words that scrolls past a dish that stays. */
+  @media (orientation: landscape) and (min-width: 640px) {
+    .dish .plate {
+      position: sticky;
+      top: 0;
+      height: calc(100dvh - var(--top));
+    }
+    .dish .plate + .chef-text {
+      margin-top: 0;
+    }
+  }
   .dish .chef-text .photos {
     margin-top: 6px;
   }
@@ -621,17 +644,11 @@
     aspect-ratio: 4 / 3;
   }
   /* A photo and its name as one surface. The photo dissolves into a flat fill of its
-     own colour, so there is no edge between them. */
+     own colour, so there is no edge between them. The glass of a bar bends what passes behind
+     it, but does not see masks or generated boxes. So the fill is the card's own background, and
+     it is laid over the photo rather than cut out of it. */
   .photo-card {
-    --melt: linear-gradient(
-      to top,
-      #0000 4%,
-      #0000001f 15%,
-      #0000006b 28%,
-      #000000b8 40%,
-      #000000eb 51%,
-      #000 62%
-    );
+    --fill: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
     position: relative;
     display: flex;
     flex-direction: column;
@@ -646,17 +663,12 @@
     text-align: start;
     text-decoration: none;
     line-height: 1.3;
+    /* Starts where the photo is still solid, so it never shows around the upper corners. */
+    background: linear-gradient(var(--fill), var(--fill)) 0 100% / 100% 64% no-repeat;
     transition: transform 0.4s var(--snap);
   }
-  /* Starts where the photo is still solid, so it never shows around the upper corners. */
-  .photo-card::before {
-    position: absolute;
-    inset: 36% 0 0;
-    background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
-    content: "";
-  }
-  .photo-card:not(:has(img))::before {
-    inset: 0;
+  .photo-card:not(:has(img)) {
+    background: var(--fill);
   }
   .photo-card:active {
     transform: scale(0.97);
@@ -670,8 +682,22 @@
     aspect-ratio: 4 / 5;
     border-radius: 24px 24px 0 0;
     overflow: hidden;
-    -webkit-mask-image: var(--melt);
-    mask-image: var(--melt);
+    /* Its lower edge rarely falls on a whole pixel, and the photo would show there as a line. */
+    -webkit-mask-image: linear-gradient(to top, #0000 2px, #000 5px);
+    mask-image: linear-gradient(to top, #0000 2px, #000 5px);
+  }
+  .fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      var(--fill) 4%,
+      color-mix(in srgb, var(--fill) 88%, #0000) 15%,
+      color-mix(in srgb, var(--fill) 58%, #0000) 28%,
+      color-mix(in srgb, var(--fill) 28%, #0000) 40%,
+      color-mix(in srgb, var(--fill) 8%, #0000) 51%,
+      #0000 62%
+    );
   }
   .melt img {
     display: block;
@@ -694,45 +720,72 @@
   }
   .photo-card small {
     margin-top: 2px;
-    font-size: clamp(0.76rem, 3.8vw, 0.86rem);
+    font-size: max(11px, clamp(0.76rem, 3.8vw, 0.86rem));
     color: #ffffffd9;
     /* Only a very long country name on a very small phone is divided, and then as it is in print. */
     hyphens: auto;
     hyphenate-limit-chars: 12 4 4;
   }
-  /* The halal mark: words alone in the corner of the plain fill, clear of the food. White
-     here, since the fill is dark in both themes. */
-  .halal {
+  /* The marks: a chef's hat, the halal words, or both side by side, alone in the corner of the
+     plain fill and clear of the food. White here, since the fill is dark in both themes. */
+  .marks {
     position: absolute;
     inset-inline-end: 13px;
     bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: #fff;
   }
-  .halal svg {
+  .marks svg {
     display: block;
     width: auto;
     height: 1.15rem;
   }
-  .photo-card:has(.halal) small {
+  .photo-card:has(.marks) small {
     padding-inline-end: 28px;
   }
-  .face .halal {
+  /* Two marks are as wide as the letters are large, so their room is too. */
+  .photo-card:has(.marks > * + *) small {
+    padding-inline-end: calc(2.6rem + 23px);
+  }
+  .face .marks {
     inset-inline-end: 20px;
     bottom: 22px;
+    gap: 8px;
   }
-  .face .halal svg {
+  .face .marks svg {
     height: 1.45rem;
   }
-  .face:has(.halal) small {
+  .face:has(.marks) small {
     padding-inline: 46px;
   }
+  .face:has(.marks > * + *) small {
+    padding-inline: 78px;
+  }
+  /* A card this small has no room for a name in the middle and a mark beside it. */
+  @container (max-width: 200px) {
+    .face.photo-card :is(strong, small) {
+      padding-inline: 12px;
+      text-align: start;
+    }
+    .face .marks {
+      inset-inline-end: 12px;
+    }
+  }
+  /* One shape for every card, however long its name is. The name follows the card's own width. */
   .face.photo-card {
+    container-type: inline-size;
     width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 7;
     padding-bottom: 22px;
     border-radius: 32px;
     box-shadow: 0 18px 38px color-mix(in srgb, var(--roast) 18%, transparent);
   }
   .face .melt {
+    flex: 1 1 0;
+    aspect-ratio: auto;
     border-radius: 32px 32px 0 0;
   }
   .face strong,
@@ -741,7 +794,7 @@
   }
   .face strong {
     margin-top: -2.7rem;
-    font-size: clamp(1.7rem, 8vw, 2.7rem);
+    font-size: clamp(1.05rem, 11cqw, 2.7rem);
     line-height: 1.06;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -784,15 +837,19 @@
       margin-inline-start: 0;
     }
     .face.photo-card {
+      aspect-ratio: 4 / 5;
       padding: 0;
     }
-    .face:has(img)::before {
-      display: none;
+    .face:has(img) {
+      background: none;
     }
     .face .melt {
       border-radius: 32px;
       -webkit-mask-image: none;
       mask-image: none;
+    }
+    .face .fade {
+      display: none;
     }
     /* Kept for screen readers: these words are the button's name. */
     .face strong,
@@ -829,15 +886,6 @@
     width: 100%;
     object-fit: cover;
     overflow: clip;
-  }
-  ::view-transition-group(tabs) {
-    z-index: 1;
-    /* The snapshot would otherwise carry the blur as a hard rectangle. */
-    backdrop-filter: none;
-  }
-  /* A frosted bar cannot fade as a snapshot, so on its own it simply goes. */
-  ::view-transition-old(tabs):only-child {
-    display: none;
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {

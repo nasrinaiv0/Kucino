@@ -1,4 +1,6 @@
-/** Licensed photographs of each dish, baked in at build time by tools/photos.ts. */
+/** The best part of a picture: how far across, how far down, and how much closer to come. */
+export type Focus = readonly [x: number, y: number, zoom: number]
+/** The pictures of each dish, baked in at build time by tools/menu.ts and tools/photos.ts. */
 export type Photo = {
   src: string
   thumb: string
@@ -12,6 +14,8 @@ export type Photo = {
   source: string | null
   /** The photo's own lower colour, dark enough for white text. */
   tone: string
+  /** Where nobody has chosen one, the middle is shown. */
+  focus?: Focus
 }
 
 declare const __PHOTOS__: unknown
@@ -25,6 +29,9 @@ const hex = /^#[0-9a-f]{6}$/
 const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 const secure = (value: unknown) => text(value) && value.startsWith('https://')
 const size = (value: unknown) => Number.isInteger(value) && Number(value) > 0
+const best = (value: unknown) =>
+  value === undefined ||
+  (Array.isArray(value) && value.length === 3 && value.every((part) => Number.isFinite(part)))
 
 function isPhoto(value: unknown): value is Photo {
   if (typeof value !== 'object' || value === null) return false
@@ -41,6 +48,7 @@ function isPhoto(value: unknown): value is Photo {
     text(photo.license) &&
     text(photo.tone) &&
     hex.test(photo.tone) &&
+    best(photo.focus) &&
     (photo.licenseURL === null || secure(photo.licenseURL)) &&
     (secure(photo.source) || (photo.source === null && UNSOURCED.includes(photo.license)))
   )

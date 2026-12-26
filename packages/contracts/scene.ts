@@ -1,3 +1,4 @@
+import type { DishFacts } from './nutrition.ts'
 import type { Local } from './recipe.ts'
 
 export type Tier = 'lite' | 'full'
@@ -44,6 +45,8 @@ export type RecipeCard = {
   version: string
   title: Local
   preview: FileRef | null
+  /** Allergens and estimated nutrition. A card kept on a phone from an older version has none. */
+  facts?: DishFacts
   country: string
   cuisine: string
   author: string
