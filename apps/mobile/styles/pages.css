@@ -714,31 +714,42 @@
     hyphens: auto;
     hyphenate-limit-chars: 12 4 4;
   }
-  /* The halal mark: words alone in the corner of the plain fill, clear of the food. White
-     here, since the fill is dark in both themes. */
-  .halal {
+  /* The marks: a chef's hat, the halal words, or both side by side, alone in the corner of the
+     plain fill and clear of the food. White here, since the fill is dark in both themes. */
+  .marks {
     position: absolute;
     inset-inline-end: 13px;
     bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: #fff;
   }
-  .halal svg {
+  .marks svg {
     display: block;
     width: auto;
     height: 1.15rem;
   }
-  .photo-card:has(.halal) small {
+  .photo-card:has(.marks) small {
     padding-inline-end: 28px;
   }
-  .face .halal {
+  /* Two marks are as wide as the letters are large, so their room is too. */
+  .photo-card:has(.marks > * + *) small {
+    padding-inline-end: calc(2.6rem + 23px);
+  }
+  .face .marks {
     inset-inline-end: 20px;
     bottom: 22px;
+    gap: 8px;
   }
-  .face .halal svg {
+  .face .marks svg {
     height: 1.45rem;
   }
-  .face:has(.halal) small {
+  .face:has(.marks) small {
     padding-inline: 46px;
+  }
+  .face:has(.marks > * + *) small {
+    padding-inline: 78px;
   }
   /* A card this small has no room for a name in the middle and a mark beside it. */
   @container (max-width: 200px) {
@@ -746,7 +757,7 @@
       padding-inline: 12px;
       text-align: start;
     }
-    .face .halal {
+    .face .marks {
       inset-inline-end: 12px;
     }
   }

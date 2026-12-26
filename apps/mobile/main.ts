@@ -1,7 +1,7 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { quantityLabel } from './amounts.ts'
-import { chefById } from './chefs/chefs.ts'
+import { type Chef, chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin } from './detail.ts'
@@ -70,6 +70,8 @@ let current: RecipeCard | null = null
 let screen: Page | null = null
 let lastChef: string | null = null
 let lastDish: string | null = null
+/** The chef whose page led to the dish on screen, so that the way back leads there again. */
+let through: Chef | null = null
 let shownAt = ''
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
@@ -189,13 +191,14 @@ function pageFor(kind: string | undefined, id: string | undefined, soon: readonl
       return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded }, soon)
     case 'dish': {
       const dish = soon.find((one) => one.id === id)
-      return dish ? soonPage(dish, origin) : null
+      return dish ? soonPage(dish, origin, through) : null
     }
     case 'plan':
       return planPage(kitchen, { open, settings, origin })
     case 'chefs': {
       const chef = chefById(id)
-      return chef ? chefPage(chef, origin) : chefsPage(origin, bar)
+      if (!chef) return chefsPage(origin, bar)
+      return chefPage(chef, { cards: gather(kitchen.cards, chosenMeat()), soon, open, origin })
     }
     default:
       return null
@@ -215,15 +218,18 @@ async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const [path = ''] = location.hash.split('?')
   const [, kind, id, version] = path.split('/')
-  const soon = kind === 'explore' || kind === 'dish' ? await comingSoon() : []
+  const waits = kind === 'explore' || kind === 'dish' || (kind === 'chefs' && id)
+  const soon = waits ? await comingSoon() : []
   if (token !== revision) return
   const page = pageFor(kind, id, soon)
   if (page) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     const dish = kind === 'dish' ? (id ?? null) : null
-    show(page, chef ? `chef-${chef}` : (dish ?? lastDish ?? ((active && current?.id) || null)))
+    const left = active ? (current?.id ?? null) : lastDish
+    show(page, chef && !left ? `chef-${chef}` : (dish ?? left))
     lastChef = chef
     lastDish = dish
+    if (!dish) through = kind === 'chefs' ? (chefById(id) ?? null) : null
     if (kind === 'explore' || kind === 'plan')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
@@ -240,6 +246,7 @@ async function route(portions?: string, arrival = 0) {
     const next = new Detail(kitchen, data, card, surroundings(card, arrival), {
       cook,
       browse,
+      back: through && { name: through.name, go: visit(through) },
       settings,
       step,
       swap,
@@ -266,6 +273,9 @@ async function route(portions?: string, arrival = 0) {
 }
 function browse() {
   location.hash = EXPLORE
+}
+const visit = (chef: Chef) => () => {
+  location.hash = chefPath(chef.id)
 }
 /** The foot of a tab page that is not the planner: its field and its plus lead there. */
 const bar = (tab: Tab) => dock(tab).root

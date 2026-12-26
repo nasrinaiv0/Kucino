@@ -14,7 +14,14 @@
       "it": "Ha guidato elBulli fino alla chiusura del ristorante nel 2011. I suoi esperimenti hanno cambiato il menu degustazione."
     },
     "source": "https://en.wikipedia.org/wiki/Ferran_Adri%C3%A0",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Spherical olives",
+        "original": "Aceitunas esféricas",
+        "source": "https://www.finedininglovers.com/explore/articles/remembering-elbulli-11-iconic-ferran-adria-dishes"
+      }
+    ]
   },
   {
     "id": "anand",
@@ -47,7 +54,17 @@
       "it": "Ha contribuito a diffondere le tapas negli Stati Uniti. Nel 2010 ha fondato World Central Kitchen, che cucina per chi è colpito da disastri."
     },
     "source": "https://en.wikipedia.org/wiki/Jos%C3%A9_Andr%C3%A9s",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Cotton candy foie gras",
+        "source": "https://www.thebazaar.com/news-item/joses-andres-spanish-temple-of-meat-makes-its-grand-return-to-the-strip/"
+      },
+      {
+        "name": "Philly cheesesteak air bread",
+        "source": "https://washingtonian.com/2023/05/24/the-bazaar-by-jose-andres-is-a-world-of-tiktok-bait-cocktails-and-exploding-cheesesteaks/"
+      }
+    ]
   },
   {
     "id": "arzak",
@@ -80,7 +97,19 @@
       "it": "Ha aperto D.O.M. nel 1999 e ha portato gli ingredienti dell’Amazzonia nell’alta cucina."
     },
     "source": "https://en.wikipedia.org/wiki/Alex_Atala",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Ants with pineapple",
+        "original": "Formiga com abacaxi",
+        "source": "https://guide.michelin.com/en/article/people/alex-atala-on-sustainability-and-the-future-of-food"
+      },
+      {
+        "name": "Heart of palm fettuccine",
+        "original": "Fettuccine de pupunha",
+        "source": "https://thecaterer.com/news/alex-atala-the-amazon-explorer"
+      }
+    ]
   },
   {
     "id": "bottura",
@@ -97,7 +126,24 @@
       "it": "Reinterpreta i classici italiani all’Osteria Francescana, il suo ristorante di Modena. Miglior ristorante del mondo nel 2016 e nel 2018."
     },
     "source": "https://en.wikipedia.org/wiki/Massimo_Bottura",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Five ages of Parmigiano Reggiano",
+        "original": "Cinque stagionature del Parmigiano Reggiano",
+        "source": "https://www.thecaterer.com/news/five-different-ages-of-parmigiano-reggiano-in-five-different-textures-by-massimo-bottura"
+      },
+      {
+        "name": "Oops! I dropped the lemon tart",
+        "original": "Oops! Mi è caduta la crostatina al limone",
+        "source": "https://www.masterclass.com/classes/massimo-bottura-teaches-modern-italian-cooking/chapters/bonus-the-story-behind-two-of-osteria-francescana-s-best-known-dishes"
+      },
+      {
+        "name": "The crunchy part of the lasagna",
+        "original": "La parte croccante della lasagna",
+        "source": "https://www.masterclass.com/articles/chef-massimo-bottura-career-guide"
+      }
+    ]
   },
   {
     "id": "child",
@@ -130,7 +176,14 @@
       "it": "Nata in Francia, ha aperto Atelier Crenn nel 2011. Nel 2018 è stata la prima donna negli Stati Uniti a ottenere tre stelle Michelin."
     },
     "source": "https://en.wikipedia.org/wiki/Dominique_Crenn",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Kir Breton",
+        "original": "Kir Breton",
+        "source": "https://www.finedininglovers.com/experts/dominique-crenn"
+      }
+    ]
   },
   {
     "id": "ducasse",
@@ -146,7 +199,19 @@
       "it": "Noto per una cucina di verdure, pesce e Mediterraneo. Ha diretto ristoranti a tre stelle a Monaco, Parigi e Londra."
     },
     "source": "https://en.wikipedia.org/wiki/Alain_Ducasse",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Seasonal vegetable cookpot",
+        "original": "Cookpot de légumes de saison",
+        "source": "https://guide.michelin.com/mo/en/article/people/alain-ducasse-perfect-harmony"
+      },
+      {
+        "name": "Rum baba",
+        "original": "Baba au rhum",
+        "source": "https://guide.michelin.com/en/article/travel/alain-ducasse-dorchester-london-inspector"
+      }
+    ]
   },
   {
     "id": "fores",
@@ -197,7 +262,32 @@
       "it": "Ha unito la cucina giapponese a ciò che ha imparato in Perù. Ha aperto Matsuhisa nel 1987 e il primo Nobu a New York nel 1994."
     },
     "source": "https://en.wikipedia.org/wiki/Nobu_Matsuhisa",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Black cod with miso",
+        "original": "Gindara saikyo yaki",
+        "source": "https://www.aol.com/articles/nobu-cofounder-drew-nieporent-shares-173635188.html"
+      },
+      {
+        "name": "Yellowtail with jalapeño",
+        "source": "https://noburestaurants.com/downtown/home"
+      },
+      {
+        "name": "Rock shrimp tempura with creamy spicy sauce",
+        "source": "https://noburestaurants.com/home-take-out/nobu-at-home/rock-shrimp-tempura-with-creamy-spicy-sauce"
+      }
+    ],
+    "dishes": [
+      {
+        "dish": "tempura",
+        "source": "https://noburestaurants.com/home-take-out/nobu-at-home/rock-shrimp-tempura-with-creamy-spicy-sauce"
+      },
+      {
+        "dish": "nigiri_sushi",
+        "source": "https://www.goodfood.com.au/goodfood/tips-and-advice/the-five-essential-tips-for-making-sushi-at-home-from-the-master-nobu-matsuhisa-20220919-h26jmg.html"
+      }
+    ]
   },
   {
     "id": "oliver",
@@ -214,7 +304,31 @@
       "it": "Noto per la cucina di casa informale di The Naked Chef, del 1999. Dal 2005 si batte per mense scolastiche migliori."
     },
     "source": "https://en.wikipedia.org/wiki/Jamie_Oliver",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Chicken in milk",
+        "source": "https://www.jamieoliver.com/recipes/chicken-recipes/chicken-in-milk"
+      }
+    ],
+    "dishes": [
+      {
+        "dish": "aglio",
+        "source": "https://www.jamieoliver.com/recipes/pasta/spaghetti-aglio-olio-spring-greens"
+      },
+      {
+        "dish": "pad_thai",
+        "source": "https://www.jamieoliver.com/recipes/seafood-recipes/prawn-tofu-pad-thai"
+      },
+      {
+        "dish": "butter_chicken",
+        "source": "https://www.jamieoliver.com/recipes/chicken/my-kinda-butter-chicken"
+      },
+      {
+        "dish": "green_curry",
+        "source": "https://www.jamieoliver.com/recipes/chicken-recipes/thai-green-chicken-curry"
+      }
+    ]
   },
   {
     "id": "ottolenghi",
@@ -230,7 +344,27 @@
       "it": "Nato a Gerusalemme, ha aperto la prima gastronomia a Londra nel 2002. I suoi libri mettono al centro verdure, erbe e spezie."
     },
     "source": "https://en.wikipedia.org/wiki/Yotam_Ottolenghi",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Roasted aubergine with buttermilk sauce",
+        "source": "https://thehappyfoodie.co.uk/recipes/aubergine-with-buttermilk-sauce/"
+      }
+    ],
+    "dishes": [
+      {
+        "dish": "hummus_falafel",
+        "source": "https://ottolenghi.co.uk/recipes/hummus-recipe"
+      },
+      {
+        "dish": "tabbouleh_fattoush",
+        "source": "https://ottolenghi.co.uk/recipes/fattoush"
+      },
+      {
+        "dish": "lamb_shawarma",
+        "source": "https://ottolenghi.co.uk/pages/recipes/lamb-shawarma"
+      }
+    ]
   },
   {
     "id": "puck",
@@ -263,7 +397,23 @@
       "it": "Ha aperto Restaurant Gordon Ramsay nel 1998, che ha tre stelle Michelin. Molti lo conoscono per Hell’s Kitchen e MasterChef."
     },
     "source": "https://en.wikipedia.org/wiki/Gordon_Ramsay",
-    "focus": "50% 25%"
+    "focus": "50% 25%",
+    "known": [
+      {
+        "name": "Beef Wellington",
+        "source": "https://www.masterclass.com/articles/gordon-ramsay-restaurants-and-dishes"
+      }
+    ],
+    "dishes": [
+      {
+        "dish": "pad_thai",
+        "source": "https://www.sbs.com.au/food/article/2018/04/09/gordon-ramsays-pad-thai-not-scratch-according-thai-chef"
+      },
+      {
+        "dish": "beef_rendang",
+        "source": "https://www.thejakartapost.com/life/2020/06/30/gordon-ramsays-beef-rendang-recipe-for-you-to-try-at-home"
+      }
+    ]
   },
   {
     "id": "smyth",

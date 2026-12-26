@@ -1,9 +1,9 @@
 import { animate } from 'motion/mini'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
-import { halalBadge } from '../halal/mark.ts'
 import { dishFace } from '../home/face.ts'
 import { photoCard } from '../shell/card.ts'
+import { marksOf } from '../shell/marks.ts'
 import { segmented } from '../shell/segments.ts'
 import { button, el, local, motion, pressed, t, writing } from '../ui.ts'
 import { MEASURES, type Measure, type Ranked, ranking } from './ranking.ts'
@@ -47,7 +47,7 @@ export function topDishes(kitchen: Kitchen, cards: RecipeCard[], open: (card: Re
         tone: look?.tone,
         title: local(card.title),
         note: tally(kitchen.popular, card.id, chosen),
-        mark: halalBadge(card.id),
+        marks: marksOf(card.id),
       },
     )
     node.querySelector('.melt')?.after(number)

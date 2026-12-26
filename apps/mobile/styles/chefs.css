@@ -71,6 +71,55 @@
     align-items: center;
     font-weight: 700;
   }
+  /* Dish names on plain lines, in the page's own ink: each leads to where it was read. */
+  .known h2,
+  .plates h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .known ul {
+    list-style: none;
+    margin-top: 2px;
+    padding: 0;
+  }
+  .known li + li {
+    margin-top: -8px;
+  }
+  .known .source {
+    color: var(--ink);
+    text-decoration-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+  .plates {
+    display: grid;
+    gap: 12px;
+    margin-block: 10px;
+  }
+  /* Recipes are buttons and coming dishes are links. Side by side their countries weigh the same. */
+  .plates small {
+    font-weight: 600;
+  }
+  /* The hat said in words, close to the name of the dish. */
+  .also-cooked {
+    display: flex;
+    gap: 8px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .also-cooked svg {
+    flex: none;
+    width: 1.4rem;
+    height: 1.5em;
+  }
+  /* More to press above and below a name, without pushing two lines of names apart. */
+  .also-cooked a {
+    padding-block: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .intro .also-cooked {
+    margin-top: 12px;
+  }
   .fine {
     display: grid;
     gap: 6px;
@@ -101,9 +150,11 @@
       grid-template-columns: 1.1fr 1fr;
       padding: 0;
     }
+    /* The picture stays while the words and dishes beside it scroll. */
     .chef .chef-portrait {
-      height: 100%;
-      min-height: 0;
+      position: sticky;
+      top: 0;
+      height: calc(100dvh - var(--top));
       mask-image: linear-gradient(90deg, #000 74%, transparent);
     }
     .chef-text h1 {
@@ -112,6 +163,9 @@
     .chef-text {
       margin-block: auto;
       padding-block: 32px;
+    }
+    .plates .collection {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }

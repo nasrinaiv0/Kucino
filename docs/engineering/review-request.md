@@ -134,7 +134,7 @@ The owner asked for spoken instructions that obey "pause" and "continue". Claude
 - [ ] Five kinds of dish (salad, snack, bread, pastry, drink) are in the list with no recipe. They are named once, in words, as "not in the collection yet" and are never a control. Please confirm a recipe shelved under one of them shows up by itself; that path was not exercised.
 - [ ] A dish that does not state a fact is never a match for it, and the group says how many dishes that leaves out. Difficulty is unknown for 5 dishes and "Served" for 1.
 - [ ] "Hide ingredients" matches words in ingredient lists. Its note says it is not an allergy check and not a guarantee. It is kept for the visit only and never written to the address.
-- [ ] Explore has no chef filter, because no recipe is tied to a chef. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
+- [ ] Explore has no chef filter, because no recipe is a chef's. Dishes that a chef cooks too are in section 30. "Chef's specials" keeps its note that no chef made or approved them. The Chefs page filters people by country and cooking, from fields already in the profiles; "Country" there is where the chef works.
 - [ ] `apps/mobile/explore/address.ts`: filter choices live in the address. Only short plain words are read back, and values that are not on offer are dropped.
 
 ## 11. New light and the take-apart motion (performance, contract)
@@ -320,3 +320,15 @@ The owner asked Claude for this directly. It reads existing tables and adds none
 - [ ] A hosted copy answers `[]`. Switching this on needs the shared database, its migration and the owner's approval of the cost.
 - [ ] `store.forget`: "Erase my data" now deletes the hearts of that profile. Finished meals stay, tied to a profile nobody can open, and still count. What should erasing do to them?
 - [ ] Store forms: saved and cooked dishes are used for a total that everyone sees.
+
+## 30. Chefs beside dishes (legal and editorial, before release)
+
+The owner asked for this. Real people now stand beside dishes, so it needs an editor and a lawyer.
+
+- [ ] **The sources were not opened.** Every fact in `known` and `dishes` (`content/chefs/chefs.json`) comes from search results on 26 December 2026. An editor must open each address and confirm it says so.
+- [ ] **Is "Specialties" too strong?** The heading and the hat's name "Chef's specialty" are used for any dish a chef has published a recipe for or cooked on television. Gordon Ramsay's pad thai rests on an article about a Thai chef who criticised it. His beef rendang comes from a television episode. Nobu Matsuhisa's nigiri rests on an article with his tips. Dishes that do not hold up can be taken out of the file, and the hat goes with them.
+- [ ] "Also cooked by {name}" stands on Kucino's recipe page. It must not read as if the chef cooked, approved or endorsed this recipe. The chef's page keeps "Not affiliated with Kucino. Not their recipes." The recipe page does not say it beside the name.
+- [ ] Naming a living person beside a commercial product: check the right of publicity and passing off for each region, together with the portraits in section 5. A name may also be a trademark, as a restaurant name for example.
+- [ ] Some "Known for" names are titles of a chef's own works, such as "Oops! I dropped the lemon tart". They are named and linked, never shown in a picture.
+- [ ] `apps/native/assets/sources.txt` and `tests/native/check.py`: the phone apps may now open 27 more addresses. Ten of them, under `dishes`, are for the editor and are not linked in the app yet.
+- [ ] The four new texts in 71 languages were machine-translated and not read by a native speaker.

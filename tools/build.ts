@@ -5,7 +5,7 @@ import { build } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
-import { menuLibrary } from './menu.ts'
+import { menuLibrary, records } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
 import { shelfLibrary } from './shelves.ts'
@@ -36,10 +36,14 @@ if (!process.argv.includes('--web')) await prepareAssets()
 await mkdir(dest, { recursive: true })
 // Photos load on demand, so they stay out of the offline shell.
 const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
-const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit))
 const recipeIds = (await readdir('content/recipes'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => f.slice(0, -5))
+const { known } = await records('content/menu')
+const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit), [
+  ...recipeIds,
+  ...Object.keys(known),
+])
 // The owner's own pictures of a dish come before photos from elsewhere.
 const { cooked, soon } = await menuLibrary(
   'content/menu',

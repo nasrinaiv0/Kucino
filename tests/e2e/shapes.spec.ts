@@ -111,7 +111,10 @@ test('turning the phone keeps the dish in front', async ({ page }) => {
   const name = page.getByRole('heading', { level: 1 })
   await expect(name).toHaveText('Halo-Halo')
   await page
-    .getByRole('button', { name: 'Spaghetti aglio, olio e peperoncino Italy Halal-friendly', exact: true })
+    .getByRole('button', {
+      name: 'Spaghetti aglio, olio e peperoncino Italy Chef’s specialty Halal-friendly',
+      exact: true,
+    })
     .click({ position: { x: 8, y: 160 } })
   await expect(name).toHaveText('Spaghetti aglio, olio e peperoncino')
   await turn(page, 'side')
