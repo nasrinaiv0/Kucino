@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
 import { Catalog } from './catalog.ts'
-import { body, error, guard, Profiles, reply } from './http.ts'
+import { body, error, guard, HostedProfiles, Profiles, reply } from './http.ts'
 import { digest } from './media.ts'
 import { Planner } from './plans.ts'
 import * as request from './requests.ts'
@@ -18,6 +18,8 @@ const types: Record<string, string> = {
   woff2: 'font/woff2',
   svg: 'image/svg+xml',
   webp: 'image/webp',
+  png: 'image/png',
+  webmanifest: 'application/manifest+json',
   txt: 'text/plain',
 }
 async function staticFile(path: string, res: ServerResponse) {
@@ -34,9 +36,17 @@ function parts(route: string, count: number) {
 }
 const missing = () => new StoreError(404, 'unavailable')
 
-export function app(options: { db: string; catalog?: Catalog }) {
+type Options = {
+  db: string
+  catalog?: Catalog
+  /** The addresses of a hosted copy. Its servers come and go, and none keeps anything for long. */
+  hosts?: readonly string[]
+}
+export function app(options: Options) {
   const catalog = options.catalog ?? new Catalog()
-  const profiles = new Profiles(options.db === ':memory:' ? null : `${options.db}.profiles`)
+  const profiles = options.hosts
+    ? new HostedProfiles()
+    : new Profiles(options.db === ':memory:' ? null : `${options.db}.profiles`)
   const store = new Store(options.db, (_, id, version) => catalog.allowed(id, version))
   const planner = new Planner(() => catalog.recipes())
   let windowStart = 0,
@@ -45,7 +55,7 @@ export function app(options: { db: string; catalog?: Catalog }) {
     { maxHeaderSize: 8192, requestTimeout: 10000, headersTimeout: 9000 },
     async (req, res) => {
       try {
-        const url = guard(req, res)
+        const url = guard(req, res, options.hosts)
         const path = url.pathname,
           method = req.method
         if (Date.now() - windowStart > 60000) {
@@ -139,6 +149,9 @@ export function app(options: { db: string; catalog?: Catalog }) {
         }
         if (method === 'GET' && path === '/v1/me/cooking-history') return reply(res, store.history(actor))
         if (group === 'cooking-sessions') {
+          // Another server had it. Calling it gone would make the app drop the dish, so it is
+          // told to try later, and cooking goes on from the copy on the device.
+          if (options.hosts && id && !store.holds(actor, id)) throw new StoreError(503, 'session_elsewhere')
           if (method === 'GET' && parts(path, id ? 3 : 2))
             return reply(res, id ? store.get(actor, id) : store.active(actor))
           if (method === 'POST') {

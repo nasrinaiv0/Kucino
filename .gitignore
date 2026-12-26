@@ -1,5 +1,6 @@
 node_modules/
 build/
+.vercel/
 dist/
 .cache/
 .env*

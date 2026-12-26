@@ -124,6 +124,12 @@ export class Store {
       .map((row) => project(decode(row), Math.max(at, Number(row.updated_at))))
   }
 
+  /** Whether this store has ever held the session, even one that may no longer be read. */
+  holds(owner: string, id: string) {
+    checkOwner(owner)
+    return !!this.#sql.get`SELECT 1 FROM cooking_sessions WHERE owner=${owner} AND id=${id}`
+  }
+
   get(owner: string, id: string): Session {
     checkOwner(owner)
     const row = this.#load(owner, id)

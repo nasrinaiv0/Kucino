@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "node tools/build.ts",
+    "host": "npm run build && node tools/host.ts",
     "start": "node apps/api/server.ts",
     "console": "node apps/console/server.ts",
     "dev": "npm run build && npm start",

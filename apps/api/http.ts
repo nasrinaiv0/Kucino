@@ -12,43 +12,47 @@ import { StoreError } from './store.ts'
  */
 const GLASS_STYLE = 'sha256-9CHabLG2hoIOO6WdFXUPvuabcCS8uHb4NXfTfkrp/5I='
 
-export function guard(req: IncomingMessage, res: ServerResponse) {
+/** Sent with every answer, by this server and by the web host that serves the pages. */
+export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'same-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "object-src 'none'",
+    // Only the video tutorial player, loaded after a press.
+    'frame-src https://www.youtube-nocookie.com',
+    "frame-ancestors 'none'",
+    "script-src 'self' 'wasm-unsafe-eval'",
+    // The glass kit draws in a worker that it builds from its own code (GLASS_STYLE above).
+    "worker-src 'self' blob:",
+    "connect-src 'self' blob:",
+    `style-src 'self' '${GLASS_STYLE}'`,
+    "style-src-attr 'unsafe-inline'",
+    "img-src 'self' blob: data:",
+  ].join('; '),
+}
+const LOCAL = ['127.0.0.1', 'localhost', '[::1]']
+
+/** `hosts` names the addresses of a hosted copy, which is only reached over HTTPS. */
+export function guard(req: IncomingMessage, res: ServerResponse, hosts: readonly string[] | null = null) {
   res.setHeader('Cache-Control', 'private, no-store')
-  res.setHeader('X-Content-Type-Options', 'nosniff')
-  res.setHeader('Referrer-Policy', 'same-origin')
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()')
-  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
-  res.setHeader(
-    'Content-Security-Policy',
-    [
-      "default-src 'self'",
-      "base-uri 'none'",
-      "form-action 'none'",
-      "object-src 'none'",
-      // Only the video tutorial player, loaded after a press.
-      'frame-src https://www.youtube-nocookie.com',
-      "frame-ancestors 'none'",
-      "script-src 'self' 'wasm-unsafe-eval'",
-      // The glass kit draws in a worker that it builds from its own code (GLASS_STYLE below).
-      "worker-src 'self' blob:",
-      "connect-src 'self' blob:",
-      `style-src 'self' '${GLASS_STYLE}'`,
-      "style-src-attr 'unsafe-inline'",
-      "img-src 'self' blob: data:",
-    ].join('; '),
-  )
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value)
   const host = req.headers.host
   const raw = req.url ?? ''
   if (
     !host ||
-    !['127.0.0.1', 'localhost', '[::1]'].some((name) => host === `${name}:${req.socket.localPort}`) ||
+    !(hosts ? hosts.includes(host) : LOCAL.some((name) => host === `${name}:${req.socket.localPort}`)) ||
     !raw.startsWith('/') ||
     raw.startsWith('//') ||
     raw.includes('\\') ||
     raw.length > 1500
   )
     throw new StoreError(403, 'origin')
-  const origin = `http://${host}`
+  const origin = `${hosts ? 'https' : 'http'}://${host}`
   if (req.headers['sec-fetch-site'] === 'cross-site' && raw !== '/') throw new StoreError(403, 'origin')
   if (req.method !== 'GET' && (req.headers.origin !== origin || req.headers['x-kucino'] !== 'recipe'))
     throw new StoreError(403, 'origin')
@@ -99,6 +103,9 @@ export function error(res: ServerResponse, failure: unknown) {
   )
 }
 
+const WEEK = 7 * 86400000
+const COOKIE = 'Path=/; HttpOnly; SameSite=Strict'
+
 // Disposable local profiles. No IdP, passwords or ability to choose an account id.
 export class Profiles {
   #active = new Map<string, { id: string; until: number }>()
@@ -127,14 +134,14 @@ export class Profiles {
   actor(req: IncomingMessage) {
     return this.session(req)?.id ?? null
   }
-  open(res: ServerResponse) {
+  open(res: ServerResponse): string {
     const id = randomUUID(),
       raw = randomBytes(32).toString('hex'),
       key = digest(raw)
-    const record = { id, until: Date.now() + 7 * 86400000 }
+    const record = { id, until: Date.now() + WEEK }
     if (this.#directory) writeFileSync(this.#file(key), JSON.stringify(record), { mode: 0o600, flag: 'wx' })
     else this.#active.set(key, record)
-    res.setHeader('Set-Cookie', `kucino=${raw}; Path=/; HttpOnly; SameSite=Strict; Max-Age=604800`)
+    res.setHeader('Set-Cookie', `kucino=${raw}; ${COOKIE}; Max-Age=${WEEK / 1000}`)
     return id
   }
   close(req: IncomingMessage, res: ServerResponse) {
@@ -143,6 +150,33 @@ export class Profiles {
       this.#active.delete(key)
       if (this.#directory && existsSync(this.#file(key))) unlinkSync(this.#file(key))
     }
-    res.setHeader('Set-Cookie', 'kucino=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0')
+    res.setHeader('Set-Cookie', `kucino=; ${COOKIE}; Max-Age=0`)
   }
+}
+
+/**
+ * Profiles for the hosted copy, where several short-lived servers may answer one person. The id
+ * comes from the random key in the person's own cookie, so every server reaches the same one, none
+ * has to remember it, and nobody can choose somebody else's without their key.
+ */
+export class HostedProfiles extends Profiles {
+  constructor() {
+    super(null)
+  }
+  override session(req: IncomingMessage) {
+    const key = this.token(req)
+    return key ? { id: hostedId(key), until: Date.now() + WEEK } : null
+  }
+  override open(res: ServerResponse): string {
+    const raw = randomBytes(32).toString('hex')
+    res.setHeader('Set-Cookie', `kucino=${raw}; ${COOKIE}; Secure; Max-Age=${WEEK / 1000}`)
+    return hostedId(digest(raw))
+  }
+}
+// Hashed once more under its own name, so an id says nothing about the key it came from.
+function hostedId(key: string) {
+  const hex = digest(`kucino profile ${key}`)
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20, 32)].join(
+    '-',
+  )
 }
