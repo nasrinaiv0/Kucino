@@ -21,6 +21,7 @@ export type Book = { free: string[]; items: Record<string, Price> }
 /** What is there already, and what this person pays where they said so. */
 export type Kitchen = Pick<PlanRequest, 'prices'> & { home: string[] }
 
+const NONE: Ratio = [0n, 1n]
 const times = ([a, b]: Ratio, [c, d]: Ratio): Ratio => [a * c, b * d]
 const plus = ([a, b]: Ratio, [c, d]: Ratio): Ratio => [a * d + c * b, b * d]
 const upward = (n: bigint, d: bigint) => (n + d - 1n) / d
@@ -34,7 +35,7 @@ export function needsOf(scaled: Scaled, makes: number, book: Book): Needs {
     if (line.optional) continue
     const item = book.items[line.ingredientId]
     if (!item && !book.free.includes(line.ingredientId)) throw new Error(`No entry for ${line.ingredientId}`)
-    let amount: Ratio = [0n, 1n]
+    let amount = NONE
     if (item) {
       const measure = line.scaled ? item.measures[line.scaled.unit] : item.person
       if (!measure) throw new Error(`No measure for ${line.ingredientId}`)
@@ -65,12 +66,35 @@ export function together(all: Needs[]) {
     }
   return sum
 }
+/** How many packs hold this much. */
+const packs = ([n, d]: Ratio, { step }: Price) => upward(n, d * BigInt(step))
+/** What this person pays for the size on the list. Nothing where nobody has named a price. */
+const eachOf = (id: string, item: Price, { prices }: Kitchen) => prices[id] ?? item.price_minor
+const costOf = (amount: Ratio, item: Price, each: number) =>
+  Number(upward(BigInt(each) * BigInt(item.step) * packs(amount, item), BigInt(item.size)))
+/**
+ * How much less a shop comes to with one dish in place of another. Only what the two of them use is
+ * worked out again, so many swaps can be weighed at once.
+ */
+export function saving(shop: Needs, out: Needs, into: Needs, book: Book, kitchen: Kitchen): number {
+  let saved = 0
+  for (const id of new Set([...out.keys(), ...into.keys()])) {
+    const item = book.items[id]
+    const each = item && eachOf(id, item, kitchen)
+    if (!item || each === null || each === undefined || kitchen.home.includes(id)) continue
+    const now = shop.get(id)?.amount ?? NONE
+    const [less, of] = out.get(id)?.amount ?? NONE
+    const next = plus(plus(now, [-less, of]), into.get(id)?.amount ?? NONE)
+    saved += costOf(now, item, each) - costOf(next, item, each)
+  }
+  return saved
+}
 /** What a shop comes to, whatever there is to spend. */
 export type Bill = Omit<Basket, 'left_minor' | 'fits'>
 /** Shops sell whole packs, so a pinch still costs a packet. */
-export function billOf(needs: Needs, book: Book, { home: owned, prices }: Kitchen): Bill {
+export function billOf(needs: Needs, book: Book, kitchen: Kitchen): Bill {
   const groceries: Grocery[] = []
-  let used: Ratio = [0n, 1n]
+  let used = NONE
   for (const [ingredientId, { name, amount, texts }] of needs) {
     const item = book.items[ingredientId]
     if (!item) {
@@ -86,25 +110,18 @@ export function billOf(needs: Needs, book: Book, { home: owned, prices }: Kitche
       })
       continue
     }
-    const home = owned.includes(ingredientId)
-    const own = prices[ingredientId]
-    const each = own ?? item.price_minor
-    const [n, d] = amount
-    const count = Number(upward(n, d * BigInt(item.step)))
-    const cost =
-      each === null
-        ? null
-        : Number(upward(BigInt(each) * BigInt(item.step) * BigInt(count), BigInt(item.size)))
+    const home = kitchen.home.includes(ingredientId)
+    const each = eachOf(ingredientId, item, kitchen)
     if (each !== null && !home) used = plus(used, times(amount, [BigInt(each), BigInt(item.size)]))
     groceries.push({
       ingredientId,
       name,
       needs: texts,
-      buy: { count, size: item.step, unit: item.unit, per: item.size },
+      buy: { count: Number(packs(amount, item)), size: item.step, unit: item.unit, per: item.size },
       price: each === null ? null : { amount_minor: each, size: item.size },
-      cost_minor: home ? 0 : cost,
+      cost_minor: home ? 0 : each === null ? null : costOf(amount, item, each),
       home,
-      source: own !== undefined ? 'own' : each === null ? null : item.source,
+      source: kitchen.prices[ingredientId] !== undefined ? 'own' : each === null ? null : item.source,
     })
   }
   const total = groceries.reduce((sum, one) => sum + (one.cost_minor ?? 0), 0)

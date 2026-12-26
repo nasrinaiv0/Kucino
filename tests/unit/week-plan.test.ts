@@ -164,6 +164,48 @@ test('a week over its budget is made cheaper, to the centavo', () => {
   // A budget that leaves room changes nothing about what is cooked.
   assert.deepEqual(menus(week({ prices: known, ...pesos(1_000_000) })), menus(free))
 })
+test('variety steps down with the budget, a dish at a time, and never the other way', () => {
+  const asked = { adults: 2, kids: 0 }
+  const dishes = (found: Week) => {
+    const times = new Map<string, number>()
+    for (const one of eaten(found)) times.set(one.family, (times.get(one.family) ?? 0) + 1)
+    return times
+  }
+  const free = week(asked)
+  const least = week({ ...asked, ...pesos(2000) }).raise?.amount_minor ?? Number.NaN
+  assert.ok(least < total(free))
+  let before = 0
+  for (let amount = least; amount < total(free) + 10_000; amount += 10_000) {
+    const found = week({ ...asked, ...pesos(amount) })
+    sound(found, amount)
+    assert.notEqual(found.shop?.fits, 'over', `${amount}`)
+    assert.deepEqual([found.open, found.raise], [0, null])
+    for (const day of found.days)
+      assert.equal(new Set(Object.values(day).map(({ recipeId }) => family(recipeId))).size, DAILY.length)
+    // More to spend never means fewer different dishes, and one more at a time is the steepest step.
+    const { size } = dishes(found)
+    assert.ok(size >= before && (!before || size <= before + 1), `${before} then ${size} at ${amount}`)
+    before = size
+  }
+  assert.equal(before, dishes(free).size)
+  const [little, more] = [244_000, 450_000].map((amount) => dishes(week({ ...asked, ...pesos(amount) })))
+  assert.ok(little && more && more.size >= little.size + 2)
+  assert.ok(Math.max(...more.values()) < Math.max(...little.values()))
+})
+test('what is chosen or left out stays so on the way down', () => {
+  const days = empty().map(
+    (_, at): DayMenu => (at === 2 ? { dinner: 'kare' } : at === 4 ? { lunch: 'kare' } : {}),
+  )
+  const without = { days, avoid: ['pork'], allergies: ['milk' as const] }
+  const allowed = new Set(eaten(week({ ...without, days: empty() })).map(({ id }) => id))
+  for (const amount of [2000, 300_000, 400_000, 500_000]) {
+    const found = week({ ...without, ...pesos(amount) })
+    assert.equal(found.days[2]?.dinner?.recipeId, 'kare')
+    assert.equal(found.days[4]?.lunch?.recipeId, 'kare')
+    for (const { id } of eaten(found)) assert.ok(id === 'kare' || allowed.has(id), id)
+    assert.deepEqual(menus(found), menus(week({ ...without, ...pesos(amount) })))
+  }
+})
 test('a budget too small names the one that covers the week, and that one does', () => {
   for (const over of [
     {},
@@ -254,10 +296,11 @@ test('the cheapest dish each time is not always the cheaper week, and the budget
   // Beans are the cheaper lunch, but the salt for the other one is in the soup already.
   assert.deepEqual(made('crab', 3000), ['salted', 4000, 'over', 4000])
   assert.deepEqual(made('crab', 4000), ['salted', 4000, 'fits', undefined])
-  // With 4,000 to spend the favourite comes first, and then nothing fits. So 4,000 is not offered.
-  assert.deepEqual(made('', 3000), ['salted', 4000, 'over', 7000])
-  assert.equal(made('', 4000)[2], 'over')
-  assert.deepEqual(made('', 7000), ['beans', 6500, 'fits', undefined])
+  // The favourite is given up for the lunch that saves most, and only where it does not fit.
+  assert.deepEqual(made('', 3000), ['salted', 4000, 'over', 4000])
+  assert.deepEqual(made('', 4000), ['salted', 4000, 'fits', undefined])
+  assert.deepEqual(made('', 7000), ['salted', 4000, 'fits', undefined])
+  assert.deepEqual(made('', 8000), ['crab', 8000, 'fits', undefined])
 })
 test('a chosen dish that cannot be cooked is named with its reason, and is on no list', () => {
   const days: DayMenu[] = [

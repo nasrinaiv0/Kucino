@@ -1,20 +1,8 @@
 import { enough, halves } from '../../packages/calculation/plan.ts'
 import type { Book } from '../../packages/calculation/shop.ts'
-import {
-  type Choice,
-  type Planned,
-  type Slot,
-  type WeekWish,
-  weekOf,
-} from '../../packages/calculation/week.ts'
+import { type Choice, type Slot, type WeekWish, weekOf } from '../../packages/calculation/week.ts'
 import type { Recipe } from '../../packages/contracts/cooking.ts'
-import {
-  MEALS,
-  type Money,
-  type Unsuited,
-  type Week,
-  type WeekRequest,
-} from '../../packages/contracts/plan.ts'
+import { MEALS, type Unsuited, type Week, type WeekRequest } from '../../packages/contracts/plan.ts'
 import { covering } from './follow.ts'
 import { BUDGET } from './requests.ts'
 
@@ -56,18 +44,6 @@ const openIn = ({ days, fill }: Asked, unsuited: Unsuited[]): Slot[] =>
         (!menu[meal] || unsuited.some((one) => one.why === 'gone' && one.day === day && one.meal === meal)),
     ).map((meal) => ({ day, meal })),
   )
-/**
- * The budget to offer in place of one that does not reach. With more to spend Kucino first looks
- * for more variety, so the week it would then give is worked out here and not taken for granted.
- */
-function raised(found: Planned, again: (budget: Money) => Planned): Money | null {
-  if (found.shop?.fits !== 'over') return null
-  const { total_minor } = found.shop
-  const budget = covering(total_minor, BUDGET.max)
-  if (!budget || total_minor === found.least_minor || again(budget).shop?.fits !== 'over') return budget
-  return covering(found.least_minor, BUDGET.max)
-}
-
 /** The week itself: what is cooked on each day, what is not and why, and the one shop for it. */
 export function weekFor(
   asked: Asked,
@@ -79,8 +55,7 @@ export function weekFor(
   // No country is nearer than another here: over a week, more kinds of dish matter more.
   const here = ({ country }: Recipe) => ['any', 'auto', country].includes(asked.origin)
   const from = pick(recipes.filter((one) => here(one) && !barred(one))).flatMap((one) => choice(one) ?? [])
-  const plan = (budget: Money | null) => weekOf(open, chosen, from, { ...asked, budget, range }, book)
-  const found = plan(asked.budget)
+  const found = weekOf(open, chosen, from, { ...asked, range }, book)
   const served = (day: number) =>
     MEALS.flatMap((meal) => {
       const course = found.courses.find((one) => one.day === day && one.meal === meal)
@@ -91,6 +66,7 @@ export function weekFor(
     unsuited,
     open: open.length + chosen.length - found.courses.length,
     shop: found.shop,
-    raise: raised(found, plan),
+    // The cheapest week is the same whatever the budget, so one that reaches it always covers a week.
+    raise: found.shop?.fits === 'over' ? covering(found.shop.total_minor, BUDGET.max) : null,
   }
 }
