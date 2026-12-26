@@ -78,9 +78,12 @@ export function limits(found: Found[]) {
 }
 /** How many dishes say nothing for a group, and so can never be found through it. */
 export const unsaid = (found: Found[], facet: Facet) => found.filter((values) => !values[facet].length).length
-/** Kinds with no recipe yet. They are named in words and never offered as something to choose. */
+/**
+ * Kinds with no recipe yet. They are named in words and never offered as something to choose. A
+ * halo-halo is a dessert eaten as a snack, so while Meal offers snacks they are never called missing.
+ */
 export const missingKinds = (found: Found[]) =>
-  TYPES.filter((kind) => !found.some((values) => values.type.includes(kind)))
+  TYPES.filter((kind) => !found.some(({ type, meal }) => type.includes(kind) || meal.includes(kind)))
 
 export function readChoice(hash: string): Choice {
   const pick = picker(hash)
