@@ -34,9 +34,9 @@ test('the page runs on under the tabs to the edge of the screen, with nothing pa
     }),
   )
   expect(behind).toEqual(['rgba(0, 0, 0, 0) none', 'nothing', 'nothing'])
-  // The last dish still clears the tabs.
+  // The last thing on the page still clears the tabs.
   await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, node.scrollHeight))
-  const last = await page.locator('.collection > :last-child').boundingBox()
+  const last = await page.getByRole('button', { name: 'Show all dishes' }).boundingBox()
   const tabs = await page.locator('.seat').boundingBox()
   expect((last?.y ?? 0) + (last?.height ?? 0)).toBeLessThanOrEqual(tabs?.y ?? 0)
 })
