@@ -28,6 +28,7 @@ import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
 import { keepPlace } from './shell/place.ts'
+import { segmented } from './shell/segments.ts'
 import {
   action,
   alertText,
@@ -355,7 +356,7 @@ export class Detail {
       t('Safety', 'Kaligtasan', 'Sicurezza'),
     ]
     this.#nav.setAttribute('aria-label', t('Recipe sections', 'Mga bahagi', 'Sezioni'))
-    this.#nav.append(el('span', 'indicator'))
+    const track = el('div', 'parts', el('span', 'indicator'))
     const words = names.flatMap((name) => name.split(/\s+/))
     this.#nav.style.setProperty('--letters', String(Math.max(...words.map((word) => [...word].length))))
     for (const [i, name] of names.entries()) {
@@ -367,8 +368,9 @@ export class Detail {
         this.#scroll.scrollBy({ top, behavior: motion() ? 'smooth' : 'instant' })
       })
       tab.textContent = name
-      this.#nav.append(tab)
+      track.append(tab)
     }
+    this.#nav.append(segmented(track))
     this.#mark(0)
   }
   #mark(index: number) {

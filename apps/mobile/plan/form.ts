@@ -1,6 +1,7 @@
 import { MEALS } from '../../../packages/contracts/plan.ts'
 import type { Kitchen } from '../data.ts'
 import { Child, Clock, Globe, type Glyph, Moon, Person, Sun, Sunrise, Wallet } from '../icons.ts'
+import { segmented } from '../shell/segments.ts'
 import { stepper } from '../shell/stepper.ts'
 import { button, el, icon, pressed, sheet, t } from '../ui.ts'
 import { BUDGET, PEOPLE, type Wish } from './wish.ts'
@@ -49,7 +50,7 @@ function pick<Value extends string>(
   // Pictures over words stand four in a row, or two and two where the longest word needs the room.
   if (glyph) row.append(el('div', 'pair', ...options.slice(0, 2)), el('div', 'pair', ...options.slice(2)))
   else row.append(...options)
-  return row
+  return segmented(row)
 }
 /** The first amount in what was typed, so "₱1,500 for 2 adults" is 1,500 and not 15,002. */
 const pesos = (text: string) => {

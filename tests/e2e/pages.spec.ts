@@ -332,3 +332,26 @@ test('words are smaller on a small phone and nothing runs past its side', async 
     }
   }
 })
+test('a page that is slow to change never lands on top of the one asked for after it', async ({ page }) => {
+  // A browser runs the change of page a little later, and a slow phone much later.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document)
+    Reflect.set(document, 'startViewTransition', (change: () => void) => {
+      document.documentElement.dataset.changing = ''
+      return start(async () => {
+        await new Promise((done) => setTimeout(done, 700))
+        change()
+      })
+    })
+  })
+  await page.goto('/#/explore')
+  await expect(page.locator('html')).toHaveAttribute('data-changing', '')
+  await page.evaluate(() => {
+    location.hash = '#/recipe/adobo'
+  })
+  const dish = page.getByRole('heading', { level: 1, name: 'Chicken Adobo' })
+  await expect(dish).toBeVisible()
+  await page.waitForTimeout(1500)
+  await expect(dish).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+})

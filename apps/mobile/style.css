@@ -1131,9 +1131,7 @@
     position: sticky;
     top: 0;
     z-index: 2;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 12px 4px;
+    padding-block: 8px;
     margin-block: 4px 2px;
     isolation: isolate;
   }
@@ -1152,18 +1150,18 @@
   .sections.stuck::before {
     opacity: 1;
   }
-  .sections::after {
-    content: "";
-    position: absolute;
-    inset: 8px 0;
-    z-index: -1;
+  .parts {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 4px;
     border-radius: var(--round);
     background: var(--soft);
   }
   .indicator {
     position: absolute;
-    top: 12px;
-    bottom: 12px;
+    top: 4px;
+    bottom: 4px;
     left: 4px;
     width: calc((100% - 8px) / 3);
     border-radius: var(--round);

@@ -1,5 +1,7 @@
 import { Chats, ChefHat, type Glyph, House, Tiles } from '../icons.ts'
 import { el, icon, t } from '../ui.ts'
+import { lens } from './lens.ts'
+import { glass } from './material.ts'
 
 export type Tab = 'home' | 'explore' | 'plan' | 'chefs'
 const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string }[] = [
@@ -24,28 +26,69 @@ const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string
   },
 ]
 const ICON = 28
-/** The tab last open, so the pill of the next page can set out from there. */
+/** The tab last open, so the page's own pill can set out from there. */
 let last = -1
-export const glyphOf = (current: Tab) => icon(TABS.find(({ tab }) => tab === current)?.glyph ?? House, ICON)
-/** The soft shape behind the open tab. Every page draws its own, which glides over from the last. */
-function pill(at: number) {
-  const shape = el('span', 'tab-pill')
-  shape.style.setProperty('--at', `${at}`)
-  if (last >= 0) shape.style.setProperty('--from', `${last - at}`)
-  last = at
-  return shape
-}
+let tabs: { parts: [HTMLElement, HTMLElement]; show: (at: number) => void } | undefined
+
 /** Icons only: each link carries its name for screen readers and as a tooltip. */
-export function tabRow(current: Tab) {
-  const links = TABS.map(({ tab, href, glyph, label }) => {
-    const anchor = el('a', 'tab-link', icon(glyph, ICON), el('span', 'sr', label()))
-    anchor.href = href
-    anchor.title = label()
-    if (tab === current) anchor.setAttribute('aria-current', 'page')
-    return anchor
+function make() {
+  const parts = TABS.map(({ href, glyph, label }) => {
+    const name = el('span', 'sr')
+    const link = el('a', 'tab-link', icon(glyph, ICON), name)
+    link.href = href
+    return { link, name, label }
   })
-  const at = TABS.findIndex(({ tab }) => tab === current)
-  const nav = el('nav', 'tabs', pill(at), ...links)
-  nav.setAttribute('aria-label', t('Main', 'Pangunahin', 'Principale'))
-  return nav
+  const links = parts.map(({ link }) => link)
+  const pill = el('span', 'tab-pill')
+  const nav = el('nav', 'tabs', pill, ...links)
+  const chosen = () => links.findIndex((link) => link.hasAttribute('aria-current'))
+  const { part, follow } = lens({
+    bar: nav,
+    parts: links,
+    pill,
+    chosen,
+    choose: (index) => links[index]?.click(),
+  })
+  // Only for a finger or a mouse: to everyone else the tabs never went away.
+  const fold = el('button', 'fold')
+  fold.type = 'button'
+  fold.tabIndex = -1
+  fold.setAttribute('aria-hidden', 'true')
+  const show = (at: number) => {
+    nav.setAttribute('aria-label', t('Main', 'Pangunahin', 'Principale'))
+    for (const [index, { link, name, label }] of parts.entries()) {
+      name.textContent = label()
+      link.title = label()
+      if (index === at) link.setAttribute('aria-current', 'page')
+      else link.removeAttribute('aria-current')
+    }
+    pill.style.setProperty('--at', `${at}`)
+    pill.style.setProperty('--from', `${last < 0 ? 0 : last - at}`)
+    last = at
+    const canvas = fold.querySelector(':scope > canvas')
+    fold.replaceChildren(...(canvas ? [canvas] : []), icon(TABS[at]?.glyph ?? House, ICON))
+    follow()
+  }
+  const both: [HTMLElement, HTMLElement] = [glass(nav, part), glass(fold)]
+  return { parts: both, show }
+}
+/** The place a page keeps for the tabs, and which of them it belongs to. */
+export function tabSeat(current: Tab) {
+  const seat = el('div', 'seat')
+  seat.dataset.tab = current
+  return seat
+}
+/**
+ * Seats the tabs on the page that comes. There is one set of them, on one piece of glass, and it
+ * goes along from page to page. So the glass never has to be drawn again, and its lens finishes
+ * on the next page what it began on the last. They must not leave the old page any earlier: the
+ * kit gives up glass that is off the page when a frame is drawn.
+ */
+export function takeSeat(page: HTMLElement) {
+  const seat = page.querySelector<HTMLElement>('.seat')
+  const at = TABS.findIndex(({ tab }) => tab === seat?.dataset.tab)
+  if (!seat || at < 0) return
+  tabs ??= make()
+  seat.append(...tabs.parts)
+  tabs.show(at)
 }

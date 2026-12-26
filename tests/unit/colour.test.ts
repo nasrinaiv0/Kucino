@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { channels } from '../../apps/mobile/shell/material.ts'
+import { channels } from '../../apps/mobile/shell/colour.ts'
 
 test('computed colours reach the iPhone app as four shares between 0 and 1', () => {
   assert.deepEqual(

@@ -12,7 +12,7 @@
     "start": "node apps/api/server.ts",
     "console": "node apps/console/server.ts",
     "dev": "npm run build && npm start",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.web.json",
     "lint": "biome check apps/api apps/console apps/mobile packages tools/*.ts tools/forge/*.ts tests/*/*.ts",
     "format": "biome check --write apps/api apps/console apps/mobile packages tools/*.ts tools/forge/*.ts tests/*/*.ts",
     "test": "node --test --test-isolation=none tests/*/*.test.ts",

@@ -8,7 +8,7 @@ Owner direction: use [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moe
 npm install --save-exact @moerat/liquid-glass@0.1.0
 ```
 
-Components come from `@moerat/liquid-glass/react`, inside one `GlassScene`. The React entry needs React 19 and `react-dom`.
+Kucino uses the kit's plain entry, `@moerat/liquid-glass`, through one shared scene (`apps/mobile/shell/engine.ts`). Its ready-made components come from `@moerat/liquid-glass/react` and need React 19, which Kucino does not have.
 
 ## Limits
 
@@ -18,6 +18,17 @@ Components come from `@moerat/liquid-glass/react`, inside one `GlassScene`. The 
 - **Lost graphics.** A phone may take WebGL2 away while the app is open, and the kit does not say so. The page's own colour therefore stays under the kit's glass (`apps/mobile/styles/material.css`), and the page's own blur stays until the kit's picture has reached the screen (`apps/mobile/shell/liquid.ts`).
 - **Not verified on a real Android device**, for performance or for contrast.
 
+## How the glass behaves
+
+The aim is the Liquid Glass of current iOS. The iPhone app uses Apple's own material and none of this.
+
+- **A tab bar and a row of choices have a lens.** Press the open one and a clear drop lifts off it, magnifies what is under it, follows the finger, and settles on the one it is let go over (`shell/lens.ts`, `segments.ts`, `finger.ts`). A tap, the keyboard and a screen reader work as on any link or button.
+- **A glass button** grows a little under a finger, gathers light and leans after it (`shell/press.ts`).
+- **Small glass turns light or dark** with what is behind it, and its marks turn with it. A sheet never turns.
+- **`tinted`** is the look, the stronger of the two that iOS offers people. With the clear one, the open tab fell to 1.9:1 over orange food. Now words keep 4.5:1 and marks 3:1 over red, orange, green and both greys, in every theme and accent.
+- **The fine line of light at the edge** is part of the material and is drawn by the kit. It is not a border. It was taken out once because the owner wants no rings, and came back with the wish to match iOS.
+- With reduced transparency, more contrast or forced colours, or without the graphics, the page draws its own frosted glass.
+
 ## Themes
 
 Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `cozy`, `mono`, `olive`) sets paper, ink and the tones between, for light and for dark. An accent (`data-accent`) sets only the accent colours, and `own` is the theme's. Use the tokens, never a colour of your own, or a theme will miss it. `--night` and `--haze` are for the dark behind photos, `--mist` for quiet words on glass.
@@ -26,5 +37,5 @@ Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `c
 
 - Glass is for navigation, floating controls and command surfaces, not whole pages.
 - Keep the forest/gold/cream/sage tokens. Set the label colour explicitly on tinted buttons; in a sample screen the default was unreadable on forest green.
-- `GlassTab` takes its visible name in the `label` prop.
+- A new row of choices gets its lens with `segmented(row)`, a new surface its glass with `glass(surface)`.
 - Accessibility, state and contrast requirements in [`frontend-quality.md`](frontend-quality.md) still apply.

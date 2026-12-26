@@ -1,7 +1,7 @@
 import { ArrowUp, Plus } from '../icons.ts'
 import { button, el, icon, t } from '../ui.ts'
 import { glass } from './material.ts'
-import { glyphOf, type Tab, tabRow } from './tabs.ts'
+import { type Tab, tabSeat } from './tabs.ts'
 
 /** What the field and the plus do on the page they sit on. */
 export type Ask = { ask(text: string): void; more(): void }
@@ -18,12 +18,7 @@ type Composer = Foot & { ask(text: string): void; dispose(): void }
 export function dock(current: Tab): Foot
 export function dock(current: Tab, composer: Ask): Composer
 export function dock(current: Tab, composer?: Ask): Foot | Composer {
-  // Only for a finger or a mouse: to everyone else the tabs never went away.
-  const folded = glass(el('button', 'fold', glyphOf(current)))
-  folded.type = 'button'
-  folded.tabIndex = -1
-  folded.setAttribute('aria-hidden', 'true')
-  const seat = el('div', 'seat', glass(tabRow(current)), folded)
+  const seat = tabSeat(current)
   if (!composer) return { root: el('div', 'dock', seat) }
   const { ask, more } = composer
   const field = el('input', '')

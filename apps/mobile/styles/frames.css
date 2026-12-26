@@ -45,9 +45,7 @@
   :is(.category-photo, .row-photo):has(> img.model) {
     background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
   }
-  .photo-card:has(img.model)::before {
-    display: block;
-    inset: 0;
-    border-radius: inherit;
+  .photo-card:has(img.model) {
+    background: var(--fill);
   }
 }

@@ -1,5 +1,6 @@
 import { el } from '../ui.ts'
 import { keepPlace } from './place.ts'
+import { takeSeat } from './tabs.ts'
 
 /** How far a thumb travels before the bar believes it: longer to put it away than to call it back. */
 const AWAY = 28
@@ -22,14 +23,26 @@ export function head(name: string, ...buttons: (HTMLElement | null | undefined)[
   return el('div', 'top', small, ...buttons)
 }
 
+/**
+ * Opens folded tabs for a tap on the round button, or when a keyboard or a screen reader reaches
+ * them. The tabs go along to the next page, so it is the page that listens.
+ */
+function onSeat(page: HTMLElement, open: () => void) {
+  const within = ({ target }: Event, part: string) => target instanceof Element && !!target.closest(part)
+  page.addEventListener('click', (event) => {
+    if (within(event, '.fold')) open()
+  })
+  page.addEventListener('focusin', (event) => {
+    if (within(event, '.tabs')) open()
+  })
+}
 /** On half a screen the planner's field and the tabs take turns in one row. */
 function takeTurns(page: HTMLElement, tabs: HTMLElement) {
   const settle = () => page.classList.toggle('folded', LOW.matches)
   const open = () => page.classList.remove('folded')
   // Watches the page and not the query, so nothing is left behind when the page goes.
   new ResizeObserver(settle).observe(page)
-  page.querySelector('.fold')?.addEventListener('click', open)
-  tabs.addEventListener('focusin', open)
+  onSeat(page, open)
   page.addEventListener('pointerdown', ({ target }) => {
     if (target instanceof Node && !tabs.parentElement?.contains(target)) settle()
   })
@@ -41,6 +54,7 @@ function takeTurns(page: HTMLElement, tabs: HTMLElement) {
  * parts fade, move and grow (styles/bars.css), so the page behind never shifts.
  */
 export function chrome(page: HTMLElement) {
+  takeSeat(page)
   const scroll = page.querySelector<HTMLElement>('.page-scroll')
   if (!scroll) return
   keepPlace(scroll)
@@ -82,7 +96,5 @@ export function chrome(page: HTMLElement) {
     },
     { passive: true },
   )
-  page.querySelector('.fold')?.addEventListener('click', open)
-  // Folded tabs can still be reached with a keyboard or a screen reader, and then they show.
-  tabs.addEventListener('focusin', open)
+  onSeat(page, open)
 }

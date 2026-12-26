@@ -384,3 +384,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - Nothing to tap is lower than 44, and no text is smaller than 11.
 - Typing "₱1,500 for 2 adults" as a budget now gives 1,500. It used to join all the digits.
 - **Tests:** `tests/e2e/shapes.spec.ts` changes the window while the app is open, in 11 shapes.
+
+## 26 December, glass that behaves like the glass of iOS (Claude)
+
+- **A lens on the tab bar and on every row of choices:** Ingredients, Steps and Safety, the planner's rows, the meat picker, and theme and steam in the settings. It lifts under a finger, bends and magnifies what it passes over, and settles on the choice it is let go over (`apps/mobile/shell/lens.ts`, `segments.ts`).
+- **Glass buttons** grow, light up and lean under a finger (`press.ts`).
+- **The kit is used as it was published.** The build no longer takes the edge line out of it.
+- **The tabs are one bar for the whole visit.** They used to be made again for every page, so the glass faded in each time.
+- **Marks on glass stand out from any food,** measured over five colours in both themes and every accent.
+- **Fixed: a slow phone could show Explore on top of a recipe you had just opened.** A page change that was still waiting now finishes before the next one begins (`morph.ts`).
+- The kit's types need a browser's module rules, so `npm run typecheck` checks the app and the tools as two projects (`tsconfig.web.json`).
+- A web page cannot use Apple's own material, so this is a close likeness and not the same thing. The iPhone app uses Apple's, on iOS 26 and later. It has been seen here only in a browser that draws without a graphics chip, never on a phone.
+- **Tests:** `tests/e2e/glass.spec.ts` (the lens by slide, tap and key, marks over five colours), and a slowed page change in `tests/e2e/pages.spec.ts`.

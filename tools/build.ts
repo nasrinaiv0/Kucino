@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
-import { build, type Plugin } from 'esbuild'
+import { build } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
@@ -58,32 +58,8 @@ const videos = await videoLibrary('content/videos.json')
 const catalogues = (await readdir('apps/mobile/locales'))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.slice(0, -5))
-/**
- * The glass kit draws a dark line outside every surface and a bright one inside it, and has no
- * setting for either. Kucino has no lines around things, so their strength is set to nothing on
- * the way into the bundle. If a new version of the kit words this differently the build stops,
- * rather than bring the lines back.
- */
-const LINES = /\b(hairline|shine): (?:i \? \.\d+ : )?\.\d+/g
-const LINES_IN_KIT = 6
-const noLine: Plugin = {
-  name: 'glass-without-a-line',
-  setup(made) {
-    let found = 0
-    made.onLoad({ filter: /liquid-glass.dist.chunks.scene-[\w-]+\.js$/ }, async ({ path }) => {
-      const kit = await readFile(path, 'utf8')
-      found = kit.match(LINES)?.length ?? 0
-      return { contents: kit.replace(LINES, '$1: 0'), loader: 'js' }
-    })
-    made.onEnd(() => {
-      if (found !== LINES_IN_KIT)
-        throw new Error(`The glass kit changed: ${found} lines, not ${LINES_IN_KIT}`)
-    })
-  },
-}
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
-  plugins: [noLine],
   bundle: true,
   outdir: dest,
   format: 'esm',

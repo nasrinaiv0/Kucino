@@ -273,3 +273,10 @@ The owner asked Claude for these directly. Nobody qualified has checked them.
 - [ ] Raw weights are used. Water lost, fat rendered and sauce left in the pan are not modelled.
 - [ ] Rounding: energy and sodium to 10 (to 5 under 50), grams to 1. Is this right for each market? It is not a regulated nutrition label and does not claim to be one.
 - [ ] The wording of the notice and the disclaimer, in every language, before a release.
+
+## 25. Glass like iOS (interface, with two build changes in Codex's domain)
+
+- [ ] `tools/build.ts` no longer patches the glass kit. It is bundled as published, version 0.1.0, exact.
+- [ ] `npm run typecheck` now runs `tsconfig.json` (server, tools, tests) and `tsconfig.web.json` (the app). Both are as strict as before.
+- [ ] `apps/mobile/shell/lens.ts` and `finger.ts` capture a finger on the tabs and on rows of choices. Up and down still scrolls. Please try it with a screen reader and with one hand on a small phone.
+- [ ] Speed, heat and contrast on a real Android phone. Nothing here could measure them.

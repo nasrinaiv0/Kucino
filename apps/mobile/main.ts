@@ -34,10 +34,11 @@ import { followCloud, forgetCloud } from './shell/cloud.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
 import { languageSheet } from './shell/language.ts'
-import { morph } from './shell/morph.ts'
+import { morph, settle } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette, palettePicker } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
+import { segmented } from './shell/segments.ts'
 import type { Tab } from './shell/tabs.ts'
 import { TONGUES } from './shell/tongues.ts'
 import {
@@ -162,6 +163,7 @@ function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
 function show(page: Page, subject: string | null) {
+  settle()
   const old = app.querySelector('.page-scroll')
   if (old) places.set(shownAt, old.scrollTop)
   shownAt = location.hash
@@ -249,6 +251,7 @@ async function route(portions?: string, arrival = 0) {
       screen = null
       app.replaceChildren(next.root, spoken)
     }
+    settle()
     const old = app.querySelector('.page-scroll')
     if (old) places.set(shownAt, old.scrollTop)
     current = card
@@ -313,6 +316,7 @@ function settings() {
     pressed(b, document.documentElement.dataset.theme === style)
     themes.append(b)
   }
+  segmented(themes)
   const steam = el('div', 'segments')
   for (const on of [true, false]) {
     const label = on ? t('On', 'Bukas', 'Attivo') : t('Off', 'Sarado', 'Disattivo')
@@ -328,6 +332,7 @@ function settings() {
     pressed(b, steamWanted() === on)
     steam.append(b)
   }
+  segmented(steam)
   const clear = action(
     t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati'),
     Trash,

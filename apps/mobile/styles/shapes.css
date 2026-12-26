@@ -42,7 +42,6 @@
     }
     .page .tabs {
       grid-template: repeat(4, minmax(0, 1fr)) / minmax(0, 1fr);
-      padding: 6px 0;
     }
     /* They lie over nothing, so they never need to fold. */
     .folded .tabs {
@@ -54,14 +53,11 @@
       display: none;
     }
     .tab-pill {
-      --tall: calc((100% - 12px) / 4);
-      inset: calc(6px + var(--at) * var(--tall)) 6px auto;
+      --tall: calc((100% - 8px) / 4);
+      inset: calc(4px + var(--at) * var(--tall)) 4px auto;
       width: auto;
       height: var(--tall);
       animation-name: tab-climb;
-    }
-    .tab-link:focus-visible::before {
-      inset: 0 6px;
     }
 
     .page-head {
