@@ -1,4 +1,4 @@
-import { type Dish, MEALS, type Meal, type Plan } from '../../../packages/contracts/plan.ts'
+import { DAILY, type Dish, type Meal, type Plan } from '../../../packages/contracts/plan.ts'
 import { Plus, X } from '../icons.ts'
 import { button, el, fill, icon, t } from '../ui.ts'
 import { adding, mealIn, mealName } from './words.ts'
@@ -21,7 +21,7 @@ export function day({ title, pin }: Options) {
     root,
     update(plan: Plan, front: Dish | null) {
       const chosen = new Map(plan.menu?.courses.map((course) => [course.meal, course]))
-      const rows = MEALS.flatMap((meal) => {
+      const rows = DAILY.flatMap((meal) => {
         if (meal === plan.meal) return []
         const course = chosen.get(meal)
         const name = el('small', '', mealName(meal))

@@ -30,7 +30,7 @@ type Options = {
 /** Groups whose choices have an order of their own. The rest read alphabetically. */
 const ORDER: Partial<Record<Facet, readonly string[]>> = {
   type: ['special', ...TYPES],
-  meal: ['breakfast', 'lunch', 'dinner'],
+  meal: ['breakfast', 'lunch', 'dinner', 'snack'],
   level: ['easy', 'medium', 'hard'],
 }
 /** What most people look for first. The other groups wait behind "More". */

@@ -16,6 +16,8 @@ export function mealName(meal: Meal) {
       return t('Breakfast', 'Almusal', 'Colazione')
     case 'lunch':
       return t('Lunch', 'Tanghalian', 'Pranzo')
+    case 'snack':
+      return t('Snack', 'Meryenda', 'Spuntino')
     default:
       return t('Dinner', 'Hapunan', 'Cena')
   }

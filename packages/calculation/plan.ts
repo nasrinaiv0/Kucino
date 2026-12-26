@@ -3,10 +3,10 @@ import type { Balance, Macros, Nutrition } from '../contracts/nutrition.ts'
 import {
   type Basket,
   type Course,
+  DAILY,
   type Dish,
   type Fit,
   type Grocery,
-  MEALS,
   type Meal,
   type Menu,
   type Money,
@@ -202,8 +202,9 @@ const nearer = (a: number, b: number) => (a === b ? 0 : a - b)
 const likes = (a: { liked?: string[] | undefined }, b: { liked?: string[] | undefined }) =>
   (b.liked?.length ?? 0) - (a.liked?.length ?? 0)
 /**
- * The other meals of the day. Each gets the dish that adds least to one shared shop, after
- * whatever this person asked to come first: a balanced day, then their favourites.
+ * The three meals of the day around this dish, which may be a snack. Each gets the dish that adds
+ * least to one shared shop, after whatever this person asked to come first: a balanced day, then
+ * their favourites.
  */
 function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book): Course[] {
   const { meal } = wish
@@ -221,7 +222,7 @@ function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book
   ])
   let chosen = [first]
   let spent = own.total_minor
-  for (const other of MEALS) {
+  for (const other of DAILY) {
     if (other === meal) continue
     // Nobody wants the same dish twice in a day.
     const [best] = all
@@ -253,7 +254,7 @@ function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book
       spent = best.shop.total_minor
     }
   }
-  return MEALS.flatMap((one) => courses.get(one) ?? [])
+  return DAILY.flatMap((one) => courses.get(one) ?? [])
 }
 /** Every dish that can feed these people at this meal, with its shop worked out, in no order yet. */
 export function costed(candidates: Candidate[], wish: Wish, book: Book): Dish[] {

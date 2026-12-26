@@ -1,8 +1,12 @@
 import type { Local, Locale } from './cooking.ts'
 import type { Allergen, Balance, Macros } from './nutrition.ts'
 
-export const MEALS = ['breakfast', 'lunch', 'dinner'] as const
+/** The meals of a day. A snack comes beside them, only for whoever asks for one. */
+export const DAILY = ['breakfast', 'lunch', 'dinner'] as const
+export const MEALS = [...DAILY, 'snack'] as const
 export type Meal = (typeof MEALS)[number]
+/** The dishes chosen for one day. */
+export type DayMenu = Partial<Record<Meal, string>>
 /** Whole centavos, so sums stay exact. */
 export type Money = { amount_minor: number; currency: 'PHP' }
 /** `unsure`: the budget covers every price known, and some are not known. */
@@ -41,7 +45,7 @@ export type PlanRequest = {
   /** The version wanted of a dish that comes with several meats. */
   meat: string | null
   /** Dishes already chosen for the day, for one shared shopping list. */
-  menu: Partial<Record<Meal, string>>
+  menu: DayMenu
   sort: Sort
   /** What the person typed, if anything. */
   text?: string | undefined
@@ -58,6 +62,8 @@ export type Understood = {
   meal?: Meal | 'auto'
   /** They asked for the whole day rather than one meal. */
   day?: boolean
+  /** They asked for a whole week. */
+  week?: boolean
   origin?: string
   avoid?: Named[]
   /** Allergens named as an allergy. */
@@ -111,7 +117,7 @@ export type Basket = {
   /** Of the things this cooking takes from a shop, how many are already at home. */
   stocked: { have: number; of: number }
 }
-/** One meal of the day, and what it would add to the shopping. */
+/** One of the three meals of the day, and what it would add to the shopping. */
 export type Course = {
   meal: Meal
   recipeId: string | null

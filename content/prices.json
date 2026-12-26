@@ -8,7 +8,8 @@
   },
   "free": [
     "water",
-    "rice_wash"
+    "rice_wash",
+    "ice"
   ],
   "home": [
     "salt",
@@ -120,6 +121,21 @@
       "title": "Prutas Lokal price list, as white radish",
       "date": "2025-07-26",
       "url": "https://www.prutaslokal.com/products/53-prutas-lokal-list-products-and-prices"
+    },
+    "da_dec21": {
+      "title": "DA monitoring, reported by Context.ph",
+      "date": "2025-12-21",
+      "url": "https://context.ph/2025/12/21/sugar-import-ban-to-stay-another-year/"
+    },
+    "dzbb": {
+      "title": "Market report by DZBB, GMA News",
+      "date": "2025-12-27",
+      "url": "https://www.gmanetwork.com/news/topstories/ulatfilipino/970923/bentahan-ng-mga-bilog-na-prutas-sa-pasay-at-lechon-sa-qc-matumal-pa/story/"
+    },
+    "shopsuki_ube": {
+      "title": "ShopSuki online",
+      "date": "2026-12-26",
+      "url": "https://shopsuki.ph/products/fruit-basket-ube-jam-340g-12oz"
     }
   },
   "items": {
@@ -549,6 +565,135 @@
       "source": null,
       "measures": {},
       "person": "0.1"
+    },
+    "sugar": {
+      "price_minor": 8064,
+      "size": 1000,
+      "unit": "g",
+      "step": 500,
+      "source": "da_dec21",
+      "measures": {
+        "g": "1"
+      }
+    },
+    "powdered_sugar": {
+      "price_minor": null,
+      "size": 250,
+      "unit": "g",
+      "step": 250,
+      "source": null,
+      "measures": {
+        "lb": "454"
+      }
+    },
+    "lemon": {
+      "price_minor": 2500,
+      "size": 1,
+      "unit": "piece",
+      "step": 1,
+      "source": "dzbb",
+      "measures": {
+        "piece": "1"
+      }
+    },
+    "pear": {
+      "price_minor": null,
+      "size": 1,
+      "unit": "piece",
+      "step": 1,
+      "source": null,
+      "measures": {
+        "piece": "1"
+      }
+    },
+    "chickpeas": {
+      "price_minor": null,
+      "size": 340,
+      "unit": "g",
+      "step": 340,
+      "source": null,
+      "measures": {
+        "cup": "164"
+      }
+    },
+    "mung": {
+      "price_minor": null,
+      "size": 340,
+      "unit": "g",
+      "step": 340,
+      "source": null,
+      "measures": {
+        "cup": "296"
+      }
+    },
+    "nata": {
+      "price_minor": null,
+      "size": 340,
+      "unit": "g",
+      "step": 340,
+      "source": null,
+      "measures": {
+        "cup": "240"
+      }
+    },
+    "kaong": {
+      "price_minor": null,
+      "size": 340,
+      "unit": "g",
+      "step": 340,
+      "source": null,
+      "measures": {
+        "cup": "240"
+      }
+    },
+    "ube_jam": {
+      "price_minor": 13225,
+      "size": 340,
+      "unit": "g",
+      "step": 340,
+      "source": "shopsuki_ube",
+      "measures": {
+        "tbsp": "20"
+      }
+    },
+    "ube_ice": {
+      "price_minor": null,
+      "size": 750,
+      "unit": "ml",
+      "step": 750,
+      "source": null,
+      "measures": {
+        "scoop": "120"
+      }
+    },
+    "flan": {
+      "price_minor": null,
+      "size": 250,
+      "unit": "g",
+      "step": 250,
+      "source": null,
+      "measures": {
+        "cube": "170"
+      }
+    },
+    "milk": {
+      "price_minor": null,
+      "size": 370,
+      "unit": "ml",
+      "step": 370,
+      "source": null,
+      "measures": {
+        "cup": "240"
+      }
+    },
+    "pinipig": {
+      "price_minor": null,
+      "size": 200,
+      "unit": "g",
+      "step": 200,
+      "source": null,
+      "measures": {},
+      "person": "10"
     }
   }
 }

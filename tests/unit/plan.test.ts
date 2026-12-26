@@ -5,7 +5,7 @@ import { readCandidates } from '../../apps/api/catalog.ts'
 import { mealAt, Planner } from '../../apps/api/plans.ts'
 import { StoreError } from '../../apps/api/store.ts'
 import { enough, halves } from '../../packages/calculation/plan.ts'
-import type { Basket, Plan, PlanRequest } from '../../packages/contracts/plan.ts'
+import { type Basket, DAILY, MEALS, type Plan, type PlanRequest } from '../../packages/contracts/plan.ts'
 import { readRequest } from '../../packages/domain/ask.ts'
 import type { Nameable } from '../../packages/domain/words.ts'
 
@@ -129,6 +129,48 @@ test('auto picks the meal by the clock and the country only where dishes exist',
   )
   assert.equal((await plan({ origin: 'auto', place: 'JP' })).origin, 'any')
 })
+test('a snack is a meal of its own, and no part of the day Kucino puts together', async () => {
+  assert.deepEqual(
+    [DAILY, MEALS],
+    [
+      ['breakfast', 'lunch', 'dinner'],
+      ['breakfast', 'lunch', 'dinner', 'snack'],
+    ],
+  )
+  const found = await plan({ meal: 'snack', ...budget(150_000) })
+  assert.equal(found.meal, 'snack')
+  assert.deepEqual(found.dishes.map((one) => one.recipeId).sort(), ['gelato', 'halo', 'pears'])
+  for (const dish of found.dishes) sound(dish, 150_000)
+  // The rest of the day and "whole day" are still the three meals.
+  for (const dish of [...found.dishes, ...(await plan(budget(150_000))).dishes])
+    assert.deepEqual(
+      dish.day.map(({ meal }) => meal),
+      [...DAILY],
+    )
+  for (const meal of ['snack', 'dinner'] as const) {
+    const whole = await plan({ meal, text: 'whole day', ...budget(150_000) })
+    assert.deepEqual(Object.keys(whole.request.menu), [...DAILY])
+  }
+  // One somebody chose stands on the menu and in its one shop.
+  const { menu } = await plan({ ...budget(200_000), menu: { snack: 'halo', dinner: 'tinola' } })
+  assert.deepEqual(
+    menu?.courses.map(({ meal, recipeId }) => [meal, recipeId]),
+    [
+      ['dinner', 'tinola'],
+      ['snack', 'halo'],
+    ],
+  )
+  // No hour of the day is snack time by itself.
+  for (let hour = 0; hour < 24; hour++) assert.ok(DAILY.some((meal) => meal === mealAt(hour)))
+})
+test('a country counts as near only where it has a dish for the meal asked for', async () => {
+  // Pears are the only British dish, and they are no lunch.
+  const lunch = await plan({ origin: 'auto', place: 'GB', meal: 'lunch' })
+  assert.equal(lunch.origin, 'any')
+  assert.ok(lunch.dishes.length > 1)
+  const snack = await plan({ origin: 'auto', place: 'GB', meal: 'snack' })
+  assert.deepEqual([snack.origin, snack.dishes.map((one) => one.recipeId)], ['GB', ['pears']])
+})
 test('a request outside the limits is refused', async () => {
   const refused = (body: unknown) =>
     assert.rejects(planner.plan(body), (error) => error instanceof StoreError && error.status === 400)
@@ -148,7 +190,14 @@ test('every price names where and when it was published, and every dish can be c
     assert.ok(Date.parse(date) <= Date.now())
   }
   const meals: Record<string, unknown> = JSON.parse(readFileSync('content/meals.json', 'utf8'))
-  for (const recipe of readCandidates().filter(({ id }) => meals[id]))
+  // Anything in the collection may be put on a week, so none may be without its meals or a price.
+  assert.deepEqual(
+    Object.keys(meals).sort(),
+    readCandidates()
+      .map(({ id }) => id)
+      .sort(),
+  )
+  for (const recipe of readCandidates())
     for (const line of recipe.ingredients)
       assert.ok(items[line.ingredientId] || free.includes(line.ingredientId), line.ingredientId)
 })
@@ -189,6 +238,66 @@ test('a typed request is read in English, Filipino and Italian', () => {
   assert.deepEqual(read('something cheaper'), { cheaper: true })
   assert.deepEqual(read('next'), { next: true })
   assert.deepEqual(read('hello'), {})
+})
+test('a snack is read by the names people give it, unless they want none', () => {
+  for (const text of ['merienda', 'meryenda', 'snack', 'snacks', 'spuntino', 'merenda'])
+    assert.deepEqual(read(text), { meal: 'snack' }, text)
+  assert.deepEqual(read('merienda para sa 4'), { meal: 'snack', adults: 4, kids: 0 })
+  // A meal named beside it is the one a single answer is about.
+  assert.equal(read('dinner and a snack').meal, 'dinner')
+  for (const text of ['no snacks', 'walang meryenda', 'senza spuntini'])
+    assert.deepEqual(read(text), {}, text)
+})
+test('a whole week is read in three languages, and its days are not people', () => {
+  for (const text of [
+    'plan my whole week',
+    '7 days',
+    'buong linggo',
+    'tutta la settimana',
+    'for 7 days',
+    'a week',
+    'para sa isang linggo',
+    'pitong araw',
+    'per una settimana',
+    'sette giorni',
+    'weekly menu',
+    '7-day plan',
+    'a menu for one-week',
+  ])
+    assert.deepEqual(read(text), { week: true }, text)
+  assert.deepEqual(read('plan my week for 3000'), { week: true, budget: 300_000 })
+  assert.deepEqual(read('this week, 3,000 pesos for 2 adults and 1 kid, no pork'), {
+    week: true,
+    budget: 300_000,
+    adults: 2,
+    kids: 1,
+    avoid: [{ word: 'pork', ids: ['pork', 'dish_sinigang'] }],
+  })
+  assert.deepEqual(read('budget 7 days 3000, for 4'), { week: true, budget: 300_000, adults: 4, kids: 0 })
+  assert.deepEqual(read('for a week for 4'), { week: true, adults: 4, kids: 0 })
+  assert.deepEqual(read('no pork all week'), {
+    week: true,
+    avoid: [{ word: 'pork', ids: ['pork', 'dish_sinigang'] }],
+  })
+  // The week to come is a week, not another dish.
+  for (const text of ['next week', 'the next 7 days', 'susunod na linggo', 'la prossima settimana'])
+    assert.deepEqual(read(text), { week: true }, text)
+  assert.deepEqual(read('next'), { next: true })
+  // Sunday, a weekend, weeks gone by and how often are not a week to plan.
+  for (const text of [
+    'sa linggo',
+    'weekend',
+    'nel fine settimana',
+    'last week',
+    'the last 7 days',
+    'la settimana scorsa',
+    'once a week',
+    'a week ago',
+  ])
+    assert.equal(read(text).week, undefined, text)
+  // Other lengths of time are not people either, and Kucino plans no other than a week.
+  for (const text of ['for 2 weeks', 'for 3 days', 'para sa 3 araw', 'per 10 giorni'])
+    assert.deepEqual(read(text), {}, text)
 })
 test('having rice is not having rice noodles', () => {
   assert.deepEqual(read('I have rice').home, [{ word: 'rice', ids: ['rice'] }])

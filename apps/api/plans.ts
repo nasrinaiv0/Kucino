@@ -245,8 +245,12 @@ export class Planner {
     const asked = this.#merge(rest, read, pantry)
     const meal = asked.meal === 'auto' ? mealAt(asked.hour) : asked.meal
     const mains = recipes.filter(({ id }) => this.#servings[id])
-    // A country with no main dish yet leaves the choice open.
-    const near = mains.some(({ country: from }) => from === asked.place) ? asked.place : null
+    // A country with no dish yet for this meal leaves the choice open.
+    const near = mains.some(
+      ({ id, country: from }) => from === asked.place && this.#servings[id]?.meals.includes(meal),
+    )
+      ? asked.place
+      : null
     const origin = asked.origin === 'auto' ? (near ?? 'any') : asked.origin
     // An allergy comes before every other choice, so nothing further on can bring a dish back.
     const eatable = mains.filter((recipe) => !this.#facts.risks(made(recipe), asked.allergies))

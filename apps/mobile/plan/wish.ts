@@ -1,4 +1,5 @@
 import {
+  type DayMenu,
   MEALS,
   type Meal,
   type Plan,
@@ -25,7 +26,7 @@ export type Wish = Food & {
   home: string[] | null
   /** What this person pays, in centavos, where they said so. */
   prices: Record<string, number>
-  menu: Partial<Record<Meal, string>>
+  menu: DayMenu
   sort: Sort
 }
 /** What the fields allow. The server has the last word on all of it. */
