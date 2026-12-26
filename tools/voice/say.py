@@ -1,8 +1,8 @@
 """Records the mother of the introduction: ten phrases in each language.
 
 A line is spoken in one breath, so its melody runs through both phrases, and is then cut in
-the pause between them. What each phrase sounds like is written out in lines.json; what it
-says is in apps/mobile/intro/script.ts. README.md says what to install and where from.
+the pause between them. lines.json has what each phrase says, word for word as in
+apps/mobile/intro/script.ts, and how it sounds. README.md says what to install and where from.
 """
 import argparse
 import json
@@ -66,19 +66,22 @@ class Mother:
 
 def record(args, language, script):
     mother = Mother(args, script["voice"])
-    parts, cuts, at = [], [], 0.0
+    parts, cuts, at = [], {}, 0.0
     for number, line in enumerate(script["lines"]):
         sound, second = mother.line(line["say"], line["speed"], line["rest"])
         lead = FIRST if number == 0 else LEAD
         parts += [np.zeros(int(lead * RATE)), sound, np.zeros(int(TAIL * RATE))]
         whole = lead + len(sound) / RATE
         middle = lead + second / RATE
-        cuts += [[at, middle], [at + middle, whole - middle]]
+        first, then = line["text"]
+        cuts[first] = [round(at, 3), round(middle, 3)]
+        # The last phrase keeps the quiet after it, so the voice is never cut at its edge.
+        cuts[then] = [round(at + middle, 3), round(whole - middle + TAIL / 2, 3)]
         at += whole + TAIL
     sound = room(filtered(np.concatenate(parts), RATE, POLISH), RATE, 0.075)
     sound = sound * 10 ** ((LOUDNESS - pyloudnorm.Meter(RATE).integrated_loudness(sound)) / 20)
     save(sound, RATE, args.out / f"{language}.mp3", "56k")
-    return [[round(float(start), 3), round(float(length), 3)] for start, length in cuts]
+    return cuts
 
 
 def main():
@@ -95,7 +98,7 @@ def main():
     cuts = json.loads(listed.read_text()) if listed.exists() else {}
     for language in args.languages or script:
         cuts[language] = record(args, language, script[language])
-    listed.write_text(json.dumps(cuts, indent=2) + "\n")
+    listed.write_text(json.dumps(cuts, indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

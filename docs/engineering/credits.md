@@ -24,6 +24,12 @@ The halal mark (the word in Arabic letters over "HALAL") was traced from a pictu
 
 In browsers and the Android app, the glass under sheets, fields and floating buttons is drawn by [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) 0.1.0, MIT licence, the kit the owner chose in [ui-kit.md](../design/ui-kit.md). It ships inside the app. The licence text is in `node_modules/@moerat/liquid-glass/LICENSE`. The iPhone app uses Apple's own glass instead and does not load the kit's drawing. `tools/build.ts` changes one thing in the kit as it is bundled: the strength of the dark and bright lines it draws around a surface is set to zero.
 
+## The voice and the sounds of the introduction
+
+The mother's voice is made by a computer, not recorded from a person and not copied from one. It was spoken once by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, Apache Licence 2.0, with its own published voices blended (`af_heart`, `bf_emma`, `if_sara`, `ef_dora`), and ships as three MP3 files. The model is not in the app.
+
+The kitchen sounds are cut from recordings in the public domain (CC0 1.0), taken from the `game-sound-effects` 0.2.6 package, which gathered them from [Kenney](https://kenney.nl), [OpenGameArt](https://opengameart.org) and the CC0 part of [FSD50K](https://zenodo.org/records/4060432) (Freesound). They ask for no credit; this is given anyway. That each file is CC0 is the package's own statement and was not checked file by file at its source. [tools/voice/README.md](../../tools/voice/README.md) says which recording became which sound.
+
 ## Fonts
 
 [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) 6.0.0, with its roundness axis at 100, sets every word. Nunito 5.3.1, as round, supplies what it has no letters for: Cyrillic, and a few signs such as the peso. Both are under the SIL Open Font Licence 1.1, from the `@fontsource-variable` packages. Other alphabets use the device's own font, its rounded one where there is one.

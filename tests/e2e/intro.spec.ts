@@ -44,9 +44,14 @@ const sight = (page: Page, hidden: boolean) =>
     document.dispatchEvent(new Event('visibilitychange'))
   }, hidden)
 
+/** The recorded voice and the kitchen cannot be had, as on a poor connection. */
+const noSound = (page: Page) => page.route('**/sound-*.mp3', (route) => route.abort())
+
 type Order = { do: string; text?: string; language?: string; rate?: number }
 /** Stands in for the phone app, which speaks where this browser has no voice. */
 async function phone(page: Page) {
+  // The phone's own voice is asked only when the recorded one cannot be had.
+  await noSound(page)
   const orders: Order[] = []
   await page.exposeFunction('noteVoice', (order: Order) => void orders.push(order))
   await page.addInitScript(() => {
@@ -88,11 +93,12 @@ test('a first visit meets a still door with Come in and Skip, and nothing plays 
 test('Come in plays five captioned lines in about half a minute, then the app, and is remembered', async ({
   page,
 }) => {
+  await noSound(page)
   await page.goto('/')
   const film = welcome(page)
   const began = Date.now()
   await film.getByRole('button', { name: 'Come in' }).click()
-  // This browser has no voice. The captions keep their own time, and a screen reader is
+  // There is no recording here and this browser has no voice. The captions keep their own time, and a screen reader is
   // given each line whole.
   const heard = film.locator('.intro-words .sr')
   await expect(heard).toHaveAttribute('aria-live', 'polite')
@@ -147,6 +153,10 @@ test('Skip leaves at once from the door and from the film, and so does Escape', 
 
   await fresh(page)
   await expect(welcome(page)).toBeVisible()
+  // A page that is slow to be made ready holds all drawing back. Leaving does not wait for it.
+  await page.evaluate(
+    () => void document.startViewTransition?.(() => new Promise((ready) => setTimeout(ready, 3000))),
+  )
   await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
   expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBe('1')
@@ -218,6 +228,45 @@ test('the phone reads each line after the press, and the captions follow the voi
   await expect(film.locator('.intro-words .sr')).toHaveAttribute('aria-live', 'polite')
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[1])
   expect(spoken()).toHaveLength(3)
+})
+
+test('the recorded voice reads after the press, a pause holds it, and it stops with the film', async ({
+  page,
+}) => {
+  const fetched: string[] = []
+  page.on('requestfinished', (request) => {
+    const name = /\/sound-([a-z]+)-/.exec(request.url())?.[1]
+    if (name) fetched.push(name)
+  })
+  await page.addInitScript(() => {
+    const made: AudioContext[] = []
+    const Real = window.AudioContext
+    window.AudioContext = class extends Real {
+      constructor(options?: AudioContextOptions) {
+        super(options)
+        made.push(this)
+      }
+    }
+    Object.defineProperty(window, 'soundOf', { value: () => made.map((context) => context.state) })
+  })
+  const sound = () => page.evaluate((): string[] => Reflect.get(window, 'soundOf')())
+  await page.goto('/')
+  const film = welcome(page)
+  // Its own language and the kitchen, and nothing that could be heard before the press.
+  await expect.poll(() => [...fetched].sort()).toEqual(['en', 'kitchen'])
+  expect(await sound()).toEqual([])
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(sound).toEqual(['running'])
+  await expect(film.locator('.intro-words .sr')).toHaveAttribute('aria-live', 'off')
+  await expect.poll(() => said(page), { timeout: 5000 }).toBe(LINES[0])
+  await film.getByRole('button', { name: 'Pause' }).click()
+  await expect.poll(sound).toEqual(['suspended'])
+  await film.getByRole('button', { name: 'Continue' }).click()
+  await expect.poll(sound).toEqual(['running'])
+  await expect.poll(() => said(page), { timeout: 8000 }).toBe('Every dish begins as simple things:')
+  await skipFilm(page).click()
+  await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
+  await expect.poll(sound).toEqual(['closed'])
 })
 
 test('skipping while the phone is speaking stops the voice', async ({ page }) => {

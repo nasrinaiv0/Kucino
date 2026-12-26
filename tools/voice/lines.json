@@ -1,32 +1,107 @@
 {
   "en": {
-    "voice": { "af_heart": 0.7, "bf_emma": 0.3 },
+    "voice": {"af_heart": 0.7, "bf_emma": 0.3},
     "lines": [
-      { "say": ["kˌʌm ˈɪn.", "ðə kˈɪʧᵊn ɪz wˈɔɹm."], "speed": 0.8, "rest": 0.2 },
-      { "say": ["ˈɛvɹi dˈɪʃ bəɡˈɪnz æz sˈɪmpᵊl θˈɪŋz:", "ɹˈIs, ɡˈɑɹlɪk, ɐ lˈɪTᵊl pˈAʃᵊns."], "speed": 0.83, "rest": 0.1 },
-      { "say": ["hˈɪɹ ˌI wɪl ʃˈO ju ˈiʧ wˈʌn.", "ˈOpᵊn ɐ dˈɪʃ, ænd sˈi wˌʌt ɡˈOz ˈɪn ɪt."], "speed": 0.85, "rest": 0.15 },
-      { "say": ["tˈɛl mi hˌu ɪz ˈiTɪŋ ænd wˌʌt ju kæn spˈɛnd,", "ænd wˌi wɪl plˈæn ɪt təɡˈɛðəɹ."], "speed": 0.85, "rest": 0.1 },
-      { "say": ["nˈW wˈɑʃ jʊɹ hˈændz.", "lˈɛt ʌs kˈʊk."], "speed": 0.8, "rest": 0.7 }
+      {
+        "text": ["Come in.", "The kitchen is warm."],
+        "say": ["kˌʌm ˈɪn.", "ðə kˈɪʧᵊn ɪz wˈɔɹm."],
+        "speed": 0.8,
+        "rest": 0.2
+      },
+      {
+        "text": ["Every dish begins as simple things:", "rice, garlic, a little patience."],
+        "say": ["ˈɛvɹi dˈɪʃ bəɡˈɪnz æz sˈɪmpᵊl θˈɪŋz:", "ɹˈIs, ɡˈɑɹlɪk, ɐ lˈɪTᵊl pˈAʃᵊns."],
+        "speed": 0.83,
+        "rest": 0.1
+      },
+      {
+        "text": ["Here I will show you each one.", "Open a dish, and see what goes in it."],
+        "say": ["hˈɪɹ ˌI wɪl ʃˈO ju ˈiʧ wˈʌn.", "ˈOpᵊn ɐ dˈɪʃ, ænd sˈi wˌʌt ɡˈOz ˈɪn ɪt."],
+        "speed": 0.85,
+        "rest": 0.15
+      },
+      {
+        "text": ["Tell me who is eating and what you can spend,", "and we will plan it together."],
+        "say": ["tˈɛl mi hˌu ɪz ˈiTɪŋ ænd wˌʌt ju kæn spˈɛnd,", "ænd wˌi wɪl plˈæn ɪt təɡˈɛðəɹ."],
+        "speed": 0.85,
+        "rest": 0.1
+      },
+      {
+        "text": ["Now wash your hands.", "Let us cook."],
+        "say": ["nˈW wˈɑʃ jʊɹ hˈændz.", "lˈɛt ʌs kˈʊk."],
+        "speed": 0.8,
+        "rest": 0.7
+      }
     ]
   },
   "fil": {
-    "voice": { "ef_dora": 0.7, "af_heart": 0.3 },
+    "voice": {"ef_dora": 0.7, "af_heart": 0.3},
     "lines": [
-      { "say": ["tulˈoj ka, anˈak.", "maˈinit ˈinit aŋ kusˈina."], "speed": 0.84, "rest": 0.2 },
-      { "say": ["bˈawat ˈulam aj naɡsˌisimulˈa sa maŋˈa sˈimpleŋ bˈaɡaj:", "biɡˈas, bˈawaŋ, at kauntˈiŋ tiˌjaɡˈa."], "speed": 0.88, "rest": 0.1 },
-      { "say": ["dˈito, ipapakˈita ko sa ijˈo aŋ bˈawat isˈa.", "buksˈan aŋ isˈaŋ ˈulam, at tiŋnˈan aŋ lamˈan nitˈo."], "speed": 0.88, "rest": 0.15 },
-      { "say": ["sabˈihin mo sa ˈakin kuŋ sˈino aŋ kakˈain at maɡkˈano aŋ kˈaja moŋ ɡastusˈin,", "at sabˈaj nˈatiŋ paplanˈuhin."], "speed": 0.9, "rest": 0.1 },
-      { "say": ["ŋajˈon, maɡhˈuːɡas ka mˈuːna naŋ kamˈaj.", "maɡlˈutoʔ na tˈajo."], "speed": 0.83, "rest": 0.7 }
+      {
+        "text": ["Tuloy ka, anak.", "Mainit-init ang kusina."],
+        "say": ["tulˈoj ka, anˈak.", "maˈinit ˈinit aŋ kusˈina."],
+        "speed": 0.84,
+        "rest": 0.2
+      },
+      {
+        "text": ["Bawat ulam ay nagsisimula sa mga simpleng bagay:", "bigas, bawang, at kaunting tiyaga."],
+        "say": ["bˈawat ˈulam aj naɡsˌisimulˈa sa maŋˈa sˈimpleŋ bˈaɡaj:", "biɡˈas, bˈawaŋ, at kauntˈiŋ tiˌjaɡˈa."],
+        "speed": 0.88,
+        "rest": 0.1
+      },
+      {
+        "text": ["Dito, ipapakita ko sa iyo ang bawat isa.", "Buksan ang isang ulam, at tingnan ang laman nito."],
+        "say": ["dˈito, ipapakˈita ko sa ijˈo aŋ bˈawat isˈa.", "buksˈan aŋ isˈaŋ ˈulam, at tiŋnˈan aŋ lamˈan nitˈo."],
+        "speed": 0.88,
+        "rest": 0.15
+      },
+      {
+        "text": ["Sabihin mo sa akin kung sino ang kakain at magkano ang kaya mong gastusin,", "at sabay nating paplanuhin."],
+        "say": ["sabˈihin mo sa ˈakin kuŋ sˈino aŋ kakˈain at maɡkˈano aŋ kˈaja moŋ ɡastusˈin,", "at sabˈaj nˈatiŋ paplanˈuhin."],
+        "speed": 0.9,
+        "rest": 0.1
+      },
+      {
+        "text": ["Ngayon, maghugas ka muna ng kamay.", "Magluto na tayo."],
+        "say": ["ŋajˈon, maɡhˈuːɡas ka mˈuːna naŋ kamˈaj.", "maɡlˈutoʔ na tˈajo."],
+        "speed": 0.83,
+        "rest": 0.7
+      }
     ]
   },
   "it": {
-    "voice": { "if_sara": 0.4, "af_heart": 0.4, "bf_emma": 0.2 },
+    "voice": {"if_sara": 0.4, "af_heart": 0.4, "bf_emma": 0.2},
     "lines": [
-      { "say": ["vjˈɛni, ˈentra.", "la kuʧˈina ɛ kˈalda."], "speed": 0.84, "rest": 0.2 },
-      { "say": ["ˈoɲɲi pjˈatːo nˈaʃe da kˈɔze sˈempliʧi:", "rˈizo, ˈaʎʎo, um pˈɔ di patsjˈɛntsa."], "speed": 0.86, "rest": 0.1 },
-      { "say": ["kwˈi te le mˈostro ˌuna per ˈuna.", "ˈapri un pjˈatːo, e ɡwˈarda ke kˈɔza ʧˈɛ dˈentro."], "speed": 0.88, "rest": 0.15 },
-      { "say": ["dˈimmi ki vjˈɛne a tˈavola e kwˈanto pwˈɔi spˈɛndere,", "e lo orɡanidzːjˈamo insjˈɛme."], "speed": 0.88, "rest": 0.1 },
-      { "say": ["adˈɛsso lˈavati le mˈani.", "kuʧinjˈamo."], "speed": 0.84, "rest": 0.7 }
+      {
+        "text": ["Vieni, entra.", "La cucina è calda."],
+        "say": ["vjˈɛni, ˈentra.", "la kuʧˈina ɛ kˈalda."],
+        "speed": 0.84,
+        "rest": 0.2
+      },
+      {
+        "text": ["Ogni piatto nasce da cose semplici:", "riso, aglio, un po’ di pazienza."],
+        "say": ["ˈoɲɲi pjˈatːo nˈaʃe da kˈɔze sˈempliʧi:", "rˈizo, ˈaʎʎo, um pˈɔ di patsjˈɛntsa."],
+        "speed": 0.86,
+        "rest": 0.1
+      },
+      {
+        "text": ["Qui te le mostro una per una.", "Apri un piatto, e guarda che cosa c’è dentro."],
+        "say": ["kwˈi te le mˈostro ˌuna per ˈuna.", "ˈapri un pjˈatːo, e ɡwˈarda ke kˈɔza ʧˈɛ dˈentro."],
+        "speed": 0.88,
+        "rest": 0.15
+      },
+      {
+        "text": ["Dimmi chi viene a tavola e quanto puoi spendere,", "e lo organizziamo insieme."],
+        "say": ["dˈimmi ki vjˈɛne a tˈavola e kwˈanto pwˈɔi spˈɛndere,", "e lo orɡanidzːjˈamo insjˈɛme."],
+        "speed": 0.88,
+        "rest": 0.1
+      },
+      {
+        "text": ["Adesso lavati le mani.", "Cuciniamo."],
+        "say": ["adˈɛsso lˈavati le mˈani.", "kuʧinjˈamo."],
+        "speed": 0.84,
+        "rest": 0.7
+      }
     ]
   }
 }

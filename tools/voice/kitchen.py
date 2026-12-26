@@ -16,7 +16,7 @@ from scipy.signal import fftconvolve
 from room import filtered, load, room, save
 
 RATE = 32000
-GAP = 0.12
+GAP = 0.1
 rng = np.random.default_rng(26)
 
 
@@ -147,6 +147,8 @@ def sizzle(of):
 
 
 SOUNDS = (simmer, door, shut, rice, garlic, lid, plates, water, sizzle)
+# A knife on a board turns into a drum with any echo at all, and the bed has a room of its own.
+DRY = (simmer, garlic)
 
 
 def main():
@@ -155,18 +157,21 @@ def main():
     ask.add_argument("--out", type=Path, default=Path("content/voice"))
     args = ask.parse_args()
     meter = pyloudnorm.Meter(RATE, block_size=0.1)
-    parts, cuts, at = [np.zeros(seconds(GAP))], {}, GAP
+    parts, cuts, at = [], {}, 0.0
     for make in SOUNDS:
         sound = make(lambda name: load(args.source / f"{name}.mp3", RATE))
-        # The bed must meet itself end to start, so it is left without echoes of its own.
-        if make is not simmer:
+        still = np.zeros(seconds(GAP))
+        before, after = still, still
+        if make not in DRY:
             sound = room(np.concatenate([sound, np.zeros(seconds(0.25))]), RATE, 0.06)
         sound *= 10 ** ((-20 - meter.integrated_loudness(sound)) / 20)
-        cuts[make.__name__] = [round(at, 3), round(len(sound) / RATE, 3)]
-        # The bed is followed by its own start, so that a late turn of the loop finds sound.
-        tail = sound[: seconds(GAP)] if make is simmer else np.zeros(seconds(GAP))
-        parts += [sound, tail]
-        at += (len(sound) + len(tail)) / RATE
+        if make is simmer:
+            # Browsers may place an MP3 a few hundredths of a second late. The bed goes on past
+            # both of its ends, so that its loop never turns on silence.
+            before, after = sound[-seconds(GAP) :], sound[: seconds(GAP)]
+        cuts[make.__name__] = [round(at + GAP, 3), round(len(sound) / RATE, 3)]
+        parts += [before, sound, after]
+        at += len(sound) / RATE + 2 * GAP
     save(np.concatenate(parts), RATE, args.out / "kitchen.mp3", "64k")
     (args.out / "kitchen.json").write_text(json.dumps(cuts, indent=2) + "\n")
 

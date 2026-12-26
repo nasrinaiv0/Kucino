@@ -13,6 +13,7 @@ import { film } from './film.ts'
 import { fade, reel } from './reel.ts'
 import { SCRIPT } from './script.ts'
 import { diagnostic, remember, unseen } from './seen.ts'
+import { sounds } from './sounds.ts'
 import type { Step, Why } from './steps.ts'
 
 /** The dishes, and a way to hear that they have arrived or changed. */
@@ -32,6 +33,7 @@ function open(shelf: Shelf, again: boolean) {
   )
   root.setAttribute('aria-describedby', 'intro-hint')
   const moving = reel()
+  const sound = sounds(language)
   const play = director(lines, {
     now: () => performance.now(),
     after(ms, run) {
@@ -53,7 +55,7 @@ function open(shelf: Shelf, again: boolean) {
   const entrance = door(
     answered(() => {
       screen.prepare()
-      play.enter(voiceFor(language))
+      play.enter(sound.enter(() => voiceFor(language)))
     }),
     answered(play.skip),
   )
@@ -69,6 +71,7 @@ function open(shelf: Shelf, again: boolean) {
     if (step.kind === 'gone') return close()
     if (before.kind === 'door') raise()
     screen.draw(step, before)
+    sound.show(step, before)
   }
   /** The film comes up over the door, as the lights go down. */
   function raise() {
@@ -83,12 +86,15 @@ function open(shelf: Shelf, again: boolean) {
   /** The app shows through as the welcome fades. A skip is answered sooner than an ending. */
   function leave(why: Why) {
     applyTheme()
-    void fade(root, 1, 0, why === 'skipped' ? 320 : 900).then(play.left)
+    const ms = why === 'skipped' ? 320 : 900
+    sound.fade(ms)
+    void fade(root, 1, 0, ms).then(play.left)
   }
   function close() {
     document.removeEventListener('visibilitychange', away)
     window.removeEventListener('pagehide', hidden)
     unlisten()
+    sound.close()
     if (root.open) root.close()
     root.remove()
     showing = false

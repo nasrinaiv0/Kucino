@@ -15,12 +15,18 @@ type How = {
 }
 /** Arrives quickly and takes its time to come to rest. */
 export const SETTLE = 'cubic-bezier(0.16, 1, 0.3, 1)'
+/** How much longer than its time a fade may take before it counts as over. */
+const GRACE = 150
 /** For slow moves that should never seem to start or stop. */
 export const DRIFT = 'cubic-bezier(0.3, 0.2, 0.4, 1)'
 
 /**
  * A whole surface coming or going: the door, the film, the welcome itself. It is not part
  * of the film, so a pause never holds it half-way. Settles when it is over, however it ends.
+ *
+ * It also settles by the clock. A browser draws nothing while the first page of the app is
+ * being made ready behind the welcome, its animations stand still then, and a Skip would
+ * seem not to have been heard.
  */
 export function fade(node: HTMLElement, from: number, to: number, ms: number) {
   const run = node.animate([{ opacity: from }, { opacity: to }], {
@@ -28,10 +34,11 @@ export function fade(node: HTMLElement, from: number, to: number, ms: number) {
     easing: 'ease-in-out',
     fill: 'both',
   })
-  return run.finished.then(
+  const over = run.finished.then(
     () => {},
     () => {},
   )
+  return Promise.race([over, new Promise<void>((resolve) => setTimeout(resolve, ms + GRACE))])
 }
 export function reel() {
   const running = new Set<Animation>()
