@@ -11,8 +11,9 @@ import { logo } from '../shell/logo.ts'
 import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { action, button, el, icon, local, picture, t } from '../ui.ts'
-import { deck, dishPhoto } from './deck.ts'
+import { action, button, el, icon, local, t } from '../ui.ts'
+import { deck } from './deck.ts'
+import { dishFace, pictured } from './face.ts'
 
 const CHEFS_SHOWN = 8
 const LOGO = 34
@@ -25,12 +26,14 @@ type Actions = {
   last: RecipeCard | null
 }
 function row(card: RecipeCard, note: string, open: () => void) {
-  const photo = dishPhoto(card)
+  const look = dishFace(card)
+  const photo = el('span', 'row-photo box', look?.image)
+  if (look?.tone) photo.style.setProperty('--tone', look.tone)
   return button(
     'row',
     null,
     open,
-    el('span', 'row-photo', photo && picture(photo.thumb)),
+    photo,
     el('span', 'row-text', el('small', '', note), el('strong', '', local(card.title))),
     icon(ChevronRight, 18),
   )
@@ -38,9 +41,11 @@ function row(card: RecipeCard, note: string, open: () => void) {
 export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const { cards: all } = kitchen
   const cards = gather(all, chosenMeat())
-  // A dish on either side shows at once that the counter turns.
   const last = cards.findIndex((c) => actions.last && familyOf(c.id) === familyOf(actions.last.id))
-  const start = last >= 0 ? last : Math.min(1, cards.length - 1)
+  // A photograph greets people first. Failing that, a dish on either side shows at once that
+  // the counter turns.
+  const photographed = cards.findIndex(pictured)
+  const start = last >= 0 ? last : photographed >= 0 ? photographed : Math.min(1, cards.length - 1)
   const name = el('h1', '')
   const place = el('p', 'place')
   const facing = el('div', 'facing', name, place)

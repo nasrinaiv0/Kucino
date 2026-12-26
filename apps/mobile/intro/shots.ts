@@ -4,6 +4,7 @@
  * dish that comes apart into what it is made of, and three dishes for a table.
  * A line whose pictures are missing gets the plain fill, and its words.
  */
+import { framed } from '../gallery/framed.ts'
 import type { Photo } from '../gallery/photos.ts'
 import { el, picture } from '../ui.ts'
 import type { Cast } from './cast.ts'
@@ -23,8 +24,8 @@ const bare = (): Shot => ({ root: el('div', 'intro-shot'), credit: null, start()
 
 function photograph(photo: Photo | null, reel: Reel): Shot {
   if (!photo) return bare()
-  const image = picture(photo.src)
-  const root = el('div', 'intro-shot', el('div', 'intro-photo', image))
+  const image = framed(photo)
+  const root = el('div', 'intro-shot', el('div', 'intro-photo box', image))
   root.style.setProperty('--tone', photo.tone)
   const ready = drawn(image)
   return {
@@ -130,6 +131,9 @@ export function shots(cast: Cast, reel: Reel): Shot[] {
     standing(simple, reel),
     apart(cast.whole, cast.parts, reel),
     standing(table, reel),
-    photograph(cast.cooked, reel),
+    // The dish itself stands in for a photograph of it that nobody has taken yet.
+    cast.cooked || !cast.whole
+      ? photograph(cast.cooked, reel)
+      : standing([{ url: cast.whole, cls: 'intro-dish', at: [0, 0, 1.2], wait: 0 }], reel),
   ]
 }

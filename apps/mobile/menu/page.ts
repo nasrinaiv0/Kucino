@@ -1,3 +1,4 @@
+import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
 import type { Photo } from '../gallery/photos.ts'
@@ -13,16 +14,16 @@ import { soonName } from './shelf.ts'
 export function soonPage(dish: Soon, origin: (country: string) => string): Page {
   const { name, photos, ingredients, finished } = dish
   const [lead] = photos
-  const enlarge = (photo: Photo, look: string) => {
+  const enlarge = (photo: Photo, look: string, image: HTMLImageElement) => {
     const open = button(
       look,
       enlargeName(photos.indexOf(photo) + 1, photos.length, name),
       () => openPhotos(photos, photos.indexOf(photo), open, name),
-      picture(photo.src),
+      image,
     )
     return open
   }
-  const frame = lead && enlarge(lead, 'chef-portrait')
+  const frame = lead && enlarge(lead, 'chef-portrait box', framed(lead))
   if (frame) frame.dataset.subject = dish.id
   const back = glass(el('a', 'circle back', icon(ArrowLeft, 21)))
   back.href = '#/explore'
@@ -47,7 +48,7 @@ export function soonPage(dish: Soon, origin: (country: string) => string): Page 
             'section',
             'raw-picture',
             el('h2', '', t('Ingredients', 'Mga sangkap', 'Ingredienti')),
-            enlarge(ingredients, 'shot'),
+            enlarge(ingredients, 'shot', picture(ingredients.src)),
           ),
       ),
     ),

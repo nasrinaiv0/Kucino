@@ -12,25 +12,30 @@ const overflow = (page: Page) =>
 const RECIPES = '.page-scroll > .collection .catalog-item'
 const NOT_ORIGINAL = 'Recipes are recreated, not original. Each page credits its source.'
 
+/** The dish beside the one that Home opens on. */
+const SIDE = 'Spaghetti aglio, olio e peperoncino'
+
 test('home turns through the dishes and opens the one in front', async ({ page }) => {
   await page.goto('/')
   const name = page.getByRole('heading', { level: 1 })
-  await expect(name).toHaveText('Sinigang')
+  await expect(name).toHaveText('Halo-Halo')
   // The dish named is the dish in the middle.
-  const front = await page.getByRole('button', { name: 'Sinigang Philippines', exact: true }).boundingBox()
+  const front = await page
+    .getByRole('button', { name: 'Halo-Halo Philippines Halal-friendly', exact: true })
+    .boundingBox()
   expect((front?.x ?? 0) + (front?.width ?? 0) / 2).toBeCloseTo(195, -1)
   // A dish at the side comes to the front first; it does not open by surprise.
   await page
-    .getByRole('button', { name: 'Pancit Bihon Philippines Halal-friendly', exact: true })
+    .getByRole('button', { name: `${SIDE} Italy Halal-friendly`, exact: true })
     .click({ position: { x: 8, y: 200 } })
-  await expect(name).toHaveText('Pancit Bihon')
+  await expect(name).toHaveText(SIDE)
   expect(page.url()).not.toContain('recipe')
   await page.getByRole('button', { name: 'See recipe' }).click()
   await expect(page.locator('.viewer')).toBeVisible()
-  await expect(name).toHaveText('Pancit Bihon')
+  await expect(name).toHaveText(SIDE)
   await page.goBack()
   await expect(page.locator('.home')).toBeVisible()
-  await expect(name).toHaveText('Pancit Bihon')
+  await expect(name).toHaveText(SIDE)
 })
 
 test('explore searches, hides an ingredient and explains an empty shelf', async ({ page }) => {

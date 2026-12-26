@@ -1,5 +1,5 @@
 import type { MAINS, TYPES } from '../explore/facets.ts'
-import { AI_IMAGE, type Photo, photosFor } from '../gallery/photos.ts'
+import { AI_IMAGE, type Focus, type Photo, photosFor } from '../gallery/photos.ts'
 
 /** A dish on the menu whose recipe is still to come: its name, where it is from and its pictures. */
 export type Soon = {
@@ -14,7 +14,16 @@ export type Soon = {
   /** Whether any picture shows the finished dish. */
   finished: boolean
 }
-type Shot = [shot: number, src: string, thumb: string, width: number, height: number, tone: string]
+type Shot = [
+  shot: number,
+  src: string,
+  thumb: string,
+  width: number,
+  height: number,
+  tone: string,
+  /** Written as null where nobody has chosen one. */
+  focus?: Focus | null,
+]
 /** How tools/menu.ts writes a dish into the build. What every picture shares is added here. */
 export type Packed = Pick<Soon, 'id' | 'name' | 'country' | 'type' | 'main'> & { shots: Shot[] }
 const INGREDIENTS = 1
@@ -23,10 +32,10 @@ declare const __MENU__: Packed[]
 const packed: Packed[] = typeof __MENU__ === 'undefined' ? [] : __MENU__
 
 export function unpack({ shots, ...dish }: Packed): Soon {
-  const all = shots.map(([shot, src, thumb, width, height, tone]) => ({
+  const all = shots.map(([shot, src, thumb, width, height, tone, focus]) => ({
     shot,
     photo: {
-      ...{ src, thumb, width, height, tone, title: dish.name },
+      ...{ src, thumb, width, height, tone, title: dish.name, ...(focus && { focus }) },
       ...{ author: 'Kucino', license: AI_IMAGE, licenseURL: null, source: null },
     },
   }))

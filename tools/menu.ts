@@ -10,6 +10,7 @@ import { z } from 'zod'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
 import type { Packed } from '../apps/mobile/menu/dishes.ts'
+import { tile } from './crop.ts'
 import { toneOf } from './tone.ts'
 
 /** What each picture of a dish shows, by its number in the library. */
@@ -21,6 +22,7 @@ const LARGEST = 400 * 1024
 const shot = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
 export type Shot = z.infer<typeof shot>
 const id = z.string().regex(/^[a-z]+(?:_[a-z]+)*$/)
+const share = z.number().min(0).max(1)
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
 export const dishes = z.record(
   id,
@@ -52,15 +54,17 @@ export const pictures = z.record(
       /** Digest of the picture in the library, so a changed one is noticed. */
       from: sha256,
       sha256,
-      thumbSha256: sha256,
       width: z.int().positive().max(4096),
       height: z.int().positive().max(4096),
+      /** Its best part, chosen by eye: across, down, and how much closer. A new picture has none. */
+      focus: z.tuple([share, share, z.number().min(1).max(2)]).optional(),
     }),
   ),
 )
 export type Pictures = z.infer<typeof pictures>
-export const fileOf = (dish: string, number: number, small = false) =>
-  `${dish.replaceAll('_', '-')}-${number}${small ? '-t' : ''}.webp`
+export const fileOf = (dish: string, number: number) => `${dish.replaceAll('_', '-')}-${number}.webp`
+const named = (file: string, data: Buffer, part = '') =>
+  file.replace('.webp', `${part}-${createHash('sha256').update(data).digest('hex').slice(0, 16)}.webp`)
 const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(file, 'utf8'))
 export async function records(directory: string) {
   return {
@@ -83,7 +87,7 @@ export async function menuLibrary(
       throw new Error(`Picture ${file} does not match its recorded digest`)
     if (data.toString('ascii', 8, 12) !== 'WEBP' || data.length > LARGEST)
       throw new Error(`Picture ${file} must be a WebP of at most ${LARGEST / 1024} KiB`)
-    return { url: await emit(file.replace('.webp', `-${digest.slice(0, 16)}.webp`), data), data }
+    return { url: await emit(named(file, data), data), data }
   }
   const cooked: Record<string, Photo[]> = {}
   const soon: Packed[] = []
@@ -98,19 +102,22 @@ export async function menuLibrary(
         const { width, height } = await sharp(large.data).metadata()
         if (width !== one.width || height !== one.height)
           throw new Error(`Picture ${file} is ${width} by ${height}, not the size recorded`)
-        const small = await publish(fileOf(dish, one.shot, true), one.thumbSha256)
-        return { ...one, src: large.url, thumb: small.url, tone: await toneOf(small.data) }
+        const small = await tile(large.data, one.focus)
+        const thumb = await emit(named(file, small, '-tile'), small)
+        return { ...one, src: large.url, thumb, tone: await toneOf(small) }
       }),
     )
     if (recipes.includes(dish))
-      cooked[dish] = photos.map(({ src, thumb, width, height, tone }) => ({
-        ...{ src, thumb, width, height, tone, title: name },
+      cooked[dish] = photos.map(({ src, thumb, width, height, tone, focus }) => ({
+        ...{ src, thumb, width, height, tone, focus, title: name },
         ...{ author: 'Kucino', license: AI_IMAGE, licenseURL: null, source: null },
       }))
     else
       soon.push({
         ...{ id: dish, name, country, type, main },
-        shots: photos.map((one) => [one.shot, one.src, one.thumb, one.width, one.height, one.tone]),
+        shots: photos.map((one) => [
+          ...([one.shot, one.src, one.thumb, one.width, one.height, one.tone, one.focus] as const),
+        ]),
       })
   }
   return { cooked, soon }

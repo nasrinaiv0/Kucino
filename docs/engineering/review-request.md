@@ -91,7 +91,6 @@ Before, both apps blocked all outside content. Now the tutorial player may load 
 - [ ] The app says the chefs are not affiliated and none of the recipes are theirs. It says recipes are not original and are recreated from the published source credited on each page. Check the wording in `apps/mobile/shell/notice.ts`, `chefs/pages.ts`, `explore/explore.ts` and `detail.ts`.
 - [ ] No recipe is described as a chef's own. The sources are Wikibooks, Pellegrino Artusi and Alexis Soyer.
 - [ ] Chef's specials are Kucino's picks: adobo, halo-halo, kare-kare and sinigang (`content/shelves.json`).
-- [ ] Every photo in `content/photos/manifest.json` has the right author, licence and link, and shows the named dish.
 - [ ] A Filipino and an Italian speaker read the new text.
 
 ## 7. Meal planner (calculations, prices, privacy, safety)
@@ -256,3 +255,9 @@ The owner asked to see Kucino in a browser. A merge to `main` publishes to `kuci
 - [ ] Models and stills are public files with content digests as names. `retire()` does not reach them: withdrawing a dish needs a new deployment.
 - [ ] `modelBytes()` accepts a packed answer. Size and SHA-256 are still checked on what arrives.
 - [ ] Chef names and portraits, the halal mark and all food-safety text can now be read by anyone with the address, before the reviews in sections 2, 5 and 14.
+
+## 23. Only the owner's pictures (content, rights)
+
+- [ ] The 54 dish photos from Wikimedia Commons are out of the app, at the owner's word. They stay in this public repository's history, with their credits.
+- [ ] The 11 chef portraits also came from Commons and are still shown. The owner has been asked whether they go too.
+- [ ] `focus` in `content/menu/pictures.json` was chosen by looking at each of the 220 pictures. It moves the view and changes nothing in a picture. Opened large, every picture is whole.

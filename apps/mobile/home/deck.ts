@@ -1,12 +1,9 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { photosFor } from '../gallery/photos.ts'
 import { halalBadge } from '../halal/mark.ts'
 import { photoCard } from '../shell/card.ts'
-import { button, el, local, motion, picture } from '../ui.ts'
+import { button, el, local, motion } from '../ui.ts'
+import { dishFace } from './face.ts'
 
-export function dishPhoto(card: RecipeCard) {
-  return photosFor(card.id)[0] ?? null
-}
 /** Dishes on a turning counter. The one facing you is `chosen`. */
 export function deck(
   cards: RecipeCard[],
@@ -26,14 +23,13 @@ export function deck(
       behavior: smooth && motion() ? 'smooth' : 'instant',
     })
   const items = cards.map((card, index) => {
-    const photo = dishPhoto(card)
-    const image = photo ? picture(photo.src) : card.preview ? picture(card.preview.url, '', 'model') : null
-    if (image && Math.abs(index - start) > 1) image.loading = 'lazy'
+    const look = dishFace(card, 'large')
+    if (look && Math.abs(index - start) > 1) look.image.loading = 'lazy'
     const face = button('face', null, () => (index === current ? open(card) : centre(item, true)))
     photoCard(face, {
       subject: card.id,
-      image,
-      tone: photo?.tone,
+      image: look?.image,
+      tone: look?.tone,
       title: local(card.title),
       note: note(card),
       mark: halalBadge(card.id),

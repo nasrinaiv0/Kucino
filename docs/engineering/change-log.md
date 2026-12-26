@@ -355,3 +355,10 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **A web copy on Vercel.** `npm run host` lays the build out for Vercel: pages, pictures and models as files, and the API as one function (`tools/host.ts`, `apps/api/hosted`). Before, every push failed there because Vercel was never told about the API. The copy keeps nothing for long: saved dishes and cooking history are forgotten when its server restarts. Search engines are asked to stay away.
 - **The browser tab and the home screen** have the owner's icon.
 - **Tests:** `tests/unit/menu.test.ts`, `tests/e2e/menu.spec.ts`, `tests/integration/hosted.test.ts`, and the drops in `tests/asset-cooked/test_cooked.py`.
+
+## 26 December, only the owner's pictures, each shown at its best (Claude)
+
+- **The online dish photos are gone,** all 54, with the list and the script that fetched them. Dishes now show the owner's own pictures. `tools/photos/fetch.py` fetches chef portraits and nothing else.
+- **A dish without a picture stands as its 3D model** on a flat fill of its own colour, on cards, in the round links and in the welcome (`apps/mobile/home/face.ts`). Home opens on a dish that has a photograph.
+- **Every picture has its best part marked:** where to look, and how much closer to go. `apps/mobile/styles/frames.css` keeps that part in view in a box of any shape, also when a phone is turned, and `tools/crop.ts` cuts the small pictures round it. Small pictures are now made by the build and no longer stored. The picture that opens large is never cut.
+- **Tests:** the cut stays inside the picture and has the right shape, the mark follows a picture into the app, a replaced picture loses its mark, and every picture has one (`tests/unit/menu.test.ts`). The photo test in `tests/e2e/experience.spec.ts` used to skip when there were no photos. It now opens halo-halo and cannot skip.

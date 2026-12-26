@@ -8,6 +8,7 @@ import { chefLibrary } from './chefs.ts'
 import { menuLibrary } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { shelfLibrary } from './shelves.ts'
+import { toneOfModel } from './tone.ts'
 import { videoLibrary } from './videos.ts'
 
 const dest = 'build/web'
@@ -41,9 +42,17 @@ const recipeIds = (await readdir('content/recipes'))
 const { cooked, soon } = await menuLibrary('content/menu', recipeIds, emit)
 for (const [dish, own] of Object.entries(cooked)) photos[dish] = [...own, ...(photos[dish] ?? [])]
 const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)
-const stills = z
+const shapes = z
   .record(z.string(), z.number().min(0.3).max(3))
   .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
+const stills = Object.fromEntries(
+  await Promise.all(
+    Object.entries(shapes).map(async ([dish, shape]) => {
+      const tone = await toneOfModel(await readFile(`content/previews/${dish}.webp`))
+      return [dish, [shape, tone]] as const
+    }),
+  ),
+)
 const videos = await videoLibrary('content/videos.json')
 // A language is offered only when its words are there to fetch.
 const catalogues = (await readdir('apps/mobile/locales'))
@@ -121,6 +130,7 @@ const sheets = [
   'styles/steam',
   'styles/material',
   'styles/intro',
+  'styles/frames',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the letters of other alphabets, and

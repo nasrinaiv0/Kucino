@@ -101,9 +101,9 @@ test('Come in plays five captioned lines in about half a minute, then the app, a
     await expect.poll(() => said(page), { timeout: 10000 }).toBe(line)
     // Each line has its own picture, from what the app already holds.
     const shot = film.locator('.intro-shot').last()
-    if (at === 0 || at === 4) {
+    if (at === 0) {
       await expect(shot.locator('.intro-photo img')).toHaveCount(1)
-      await expect(film.locator('.intro-credit')).toHaveText(/Photo by .+|AI image made for Kucino/)
+      await expect(film.locator('.intro-credit')).toHaveText('AI image made for Kucino')
     } else {
       await expect(shot.locator('.intro-table img').first()).toBeAttached()
       await expect(film.locator('.intro-credit')).toHaveText('')
@@ -114,10 +114,10 @@ test('Come in plays five captioned lines in about half a minute, then the app, a
   const took = Date.now() - began
   expect(took).toBeGreaterThan(20000)
   expect(took).toBeLessThan(45000)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   // Once is enough.
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
 })
 
@@ -365,11 +365,11 @@ test('on slow data the door does not wait for the dishes, and the film starts wi
 
 test('a device that has seen it, and a measuring run, are not shown the welcome', async ({ page }) => {
   await page.goto('/?probe=1')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
   expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBeNull()
   await page.evaluate((key) => localStorage.setItem(key, '1'), SEEN)
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sinigang')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
 })

@@ -1,0 +1,53 @@
+/*
+ * How a picture sits in its box. The best part of it (content/menu/pictures.json) stays in view
+ * whatever shape the box is, or becomes when a phone is turned or unfolded.
+ */
+@layer frames {
+  .box {
+    container-type: size;
+  }
+  :is(.category-photo, .row-photo) {
+    position: relative;
+  }
+  /* The picture covers its box and its best part goes to the middle, or a little above where words
+     follow. An edge of the picture never comes inside the box. */
+  .box > img.framed {
+    --w: calc(max(100cqw, 100cqh * var(--shape, 1)) * var(--zoom, 1));
+    --h: calc(var(--w) / var(--shape, 1));
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    max-width: none;
+    left: clamp(100cqw - var(--w), 50cqw - var(--x, 0.5) * var(--w), 0px);
+    top: clamp(100cqh - var(--h), var(--rest, 50cqh) - var(--y, 0.5) * var(--h), 0px);
+  }
+  .photo-card > .box,
+  .intro-photo {
+    --rest: 42cqh;
+  }
+  /* A card's small picture is already cut round its best part (tools/crop.ts), which stands a
+     little above the middle. A round or square box keeps that part. */
+  .box > img:not(.framed) {
+    object-position: 50% 10%;
+  }
+  /* A 3D dish has nothing round it, so it stands on a fill of its own colour. It comes closer
+     than its still, until the food and not the plate fills the card. */
+  .box > img.model.framed {
+    --w: calc(min(var(--reach, 142cqw), 128cqh) / var(--tall, 1) * min(var(--tall, 1), 1.5));
+    --h: var(--w);
+    left: calc(50cqw - var(--w) / 2);
+    top: calc(var(--rest, 50cqh) - var(--w) / 2);
+  }
+  .category-photo.box,
+  .row-photo.box {
+    --reach: 200cqw;
+  }
+  :is(.category-photo, .row-photo):has(> img.model) {
+    background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
+  }
+  .photo-card:has(img.model)::before {
+    display: block;
+    inset: 0;
+    border-radius: inherit;
+  }
+}

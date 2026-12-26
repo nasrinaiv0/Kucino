@@ -95,17 +95,17 @@ test('typed servings are tidied, bounded and recalculated by the server', async 
 })
 
 test('photos enlarge on a cylinder that turns both ways and closes', async ({ page }) => {
-  await open(page)
+  await page.goto('/#/recipe/halo')
   const shots = page.locator('.shot')
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  test.skip((await shots.count()) === 0, 'No licensed photos are bundled in this build')
-  expect(await shots.count()).toBeGreaterThan(5)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
+  // The owner's own pictures, and none from anywhere else.
+  await expect(shots).toHaveCount(4)
   const total = await shots.count()
   await shots.nth(1).click()
   const dialog = page.getByRole('dialog')
   const title = dialog.getByRole('heading')
   await expect(title).toHaveText(`2 / ${total}`)
-  await expect(dialog.locator('.credit a').first()).toHaveAttribute('href', /^https:/)
+  await expect(dialog.locator('.credit')).toContainText('AI image made for Kucino')
   await page.keyboard.press('ArrowRight')
   await expect(title).toHaveText(`3 / ${total}`)
   await page.keyboard.press('ArrowLeft')

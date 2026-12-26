@@ -1,26 +1,21 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { halalBadge } from '../halal/mark.ts'
-import { dishPhoto } from '../home/deck.ts'
+import { dishFace } from '../home/face.ts'
 import { BookOpen } from '../icons.ts'
 import { photoCard } from '../shell/card.ts'
-import { button, el, fill, icon, inSentence, language, local, picture, t } from '../ui.ts'
+import { button, el, fill, icon, inSentence, language, local, t } from '../ui.ts'
 import { valueName } from './labels.ts'
 
 export type Entry = { card: RecipeCard; note: string; portions?: string }
 export type Shelf = 'all' | 'saved' | 'history'
 
 export function tile({ card, note, portions }: Entry, open: (card: RecipeCard, portions?: string) => void) {
-  const photo = dishPhoto(card)
-  const image = photo
-    ? picture(photo.thumb)
-    : card.preview
-      ? picture(card.preview.url, '', 'model')
-      : icon(BookOpen, 28)
+  const look = dishFace(card)
   const node = button('catalog-item', null, () => open(card, portions))
   return photoCard(node, {
     subject: card.id,
-    image,
-    tone: photo?.tone,
+    image: look?.image ?? icon(BookOpen, 28),
+    tone: look?.tone,
     title: local(card.title),
     note,
     mark: halalBadge(card.id),

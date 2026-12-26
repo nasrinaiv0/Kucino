@@ -16,7 +16,7 @@ export function photoCard<Card extends HTMLElement>(
   card: Card,
   { subject, image, tone, title, note, mark }: Face,
 ) {
-  const frame = el('span', 'melt', image)
+  const frame = el('span', 'melt box', image)
   frame.dataset.subject = subject
   if (tone) card.style.setProperty('--tone', tone)
   card.classList.add('photo-card')
