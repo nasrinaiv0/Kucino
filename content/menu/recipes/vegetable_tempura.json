@@ -1,0 +1,343 @@
+{
+  "id": "vegetable_tempura",
+  "about": {
+    "en": "Kabocha squash, lotus root and eggplant in a delicate, crisp batter. Dip each piece in kombu and soy with freshly grated daikon.",
+    "fil": "Kalabasang kabocha, lotus root at talong sa magaan at malutong na batter. Isawsaw ang bawat piraso sa kombu at toyo na may bagong gadgad na labanos.",
+    "it": "Zucca kabocha, radice di loto e melanzana in una pastella leggera e croccante. Intingi ogni pezzo in kombu e soia con daikon appena grattugiato."
+  },
+  "drink": {
+    "en": "Chilled barley tea",
+    "fil": "Malamig na barley tea",
+    "it": "Tè d'orzo freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 35,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Kabocha squash",
+            "fil": "Kalabasang kabocha",
+            "it": "Zucca kabocha"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "skin on, in 5 mm slices",
+            "fil": "may balat, hiniwang 5 mm",
+            "it": "con la buccia, a fette di 5 mm"
+          }
+        },
+        {
+          "food": {
+            "en": "Lotus root",
+            "fil": "Lotus root",
+            "it": "Radice di loto"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in 5 mm slices",
+            "fil": "binalatan, hiniwang 5 mm",
+            "it": "pelata, a fette di 5 mm"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small; halved, sliced into fans, top left whole",
+            "fil": "maliit; hinati, hiniwang parang pamaypay, buo ang dulo",
+            "it": "piccole; a metà, tagliate a ventaglio, attaccate in cima"
+          }
+        },
+        {
+          "food": {
+            "en": "Green beans",
+            "fil": "Baguio beans",
+            "it": "Fagiolini"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ends cut off",
+            "fil": "tanggal ang dulo",
+            "it": "spuntati"
+          }
+        },
+        {
+          "food": {
+            "en": "Shiso leaves",
+            "fil": "Dahon ng shiso",
+            "it": "Foglie di shiso"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Frying oil",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "plain, like sunflower or canola",
+            "fil": "plain, gaya ng canola o sunflower",
+            "it": "di semi, per esempio girasole"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Batter",
+        "fil": "Batter",
+        "it": "Pastella"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice water",
+            "fil": "Tubig na may yelo",
+            "it": "Acqua ghiacciata"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour for dusting",
+            "fil": "Harina na pangbudbod",
+            "it": "Farina per infarinare"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dipping sauce",
+        "fil": "Sawsawan",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Kombu (dried kelp)",
+            "fil": "Kombu (tuyong seaweed)",
+            "it": "Kombu (alga secca)"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the kombu",
+            "fil": "Tubig para sa kombu",
+            "it": "Acqua per il kombu"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Daikon",
+            "fil": "Labanos",
+            "it": "Daikon"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated, drained a little",
+            "fil": "ginadgad, pinatulo nang kaunti",
+            "it": "grattugiato, scolato un po'"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the kombu in its cold water.",
+        "fil": "Ibabad ang kombu sa malamig na tubig nito.",
+        "it": "Lascia il kombu a bagno nella sua acqua fredda."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Heat it slowly. Take out the kombu just before it boils. Stir in the soy sauce and sugar until the sugar melts.",
+        "fil": "Initin nang dahan-dahan. Alisin ang kombu bago kumulo. Ihalo ang toyo at asukal hanggang matunaw ang asukal.",
+        "it": "Scalda piano. Togli il kombu appena prima del bollore. Unisci salsa di soia e zucchero e mescola finché si scioglie."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Dry all the vegetables well. Dust the kabocha, lotus root, eggplants and beans with the dusting flour.",
+        "fil": "Tuyuin nang mabuti ang lahat ng gulay. Budburan ng harina ang kabocha, lotus root, talong at beans.",
+        "it": "Asciuga bene tutte le verdure. Infarina leggermente zucca, radice di loto, melanzane e fagiolini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil to 170°C in a deep pan, at most half full. A drop of batter should rise and sizzle.",
+        "fil": "Initin ang mantika sa 170°C sa malalim na kawali, hanggang kalahati lang. Dapat lumutang at sumagitsit ang patak ng batter.",
+        "it": "Scalda l'olio a 170°C in una pentola alta, piena al massimo a metà. Una goccia di pastella deve salire e sfrigolare."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Mix the flour, cornstarch and ice water with only a few turns. Lumps are good.",
+        "fil": "Haluin nang ilang ikot lang ang harina, cornstarch at tubig na may yelo. Okay lang ang buo-buo.",
+        "it": "Mescola farina, amido e acqua ghiacciata con pochi giri. I grumi vanno bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dip the kabocha and lotus root in the batter. Fry a few at a time, until crisp, pale gold and soft inside.",
+        "fil": "Isawsaw ang kabocha at lotus root sa batter. Iprito nang paunti-unti hanggang malutong, light golden at malambot ang loob.",
+        "it": "Passa zucca e radice di loto nella pastella. Friggi pochi pezzi per volta, finché sono croccanti, dorati chiari e teneri dentro."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Fry the eggplants and beans the same way. Dip one side of the shiso leaves and fry them for a few seconds.",
+        "fil": "Ganoon din ang pagprito sa talong at beans. Isawsaw ang isang gilid ng dahon ng shiso at iprito nang ilang segundo.",
+        "it": "Friggi allo stesso modo melanzane e fagiolini. Passa le foglie di shiso nella pastella da un lato e friggile pochi secondi."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Drain on a rack or paper. Eat at once, dipped in the sauce with the grated daikon.",
+        "fil": "Patuluin sa rack o paper towel. Kainin agad, isawsaw sa sauce na may ginadgad na labanos.",
+        "it": "Scola su una griglia o su carta. Mangia subito, intingendo nella salsa con il daikon grattugiato."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never leave hot oil alone, and keep water away from it. If it catches fire, turn off the heat and cover it with a metal lid. Never pour water on it.",
+    "fil": "Huwag iwan ang mainit na mantika, at ilayo ito sa tubig. Kapag nag-apoy, patayin ang kalan at takpan ng metal na takip. Huwag bubuhusan ng tubig.",
+    "it": "Non lasciare mai l'olio caldo da solo e tienilo lontano dall'acqua. Se prende fuoco, spegni il fornello e copri con un coperchio di metallo. Mai versarci acqua."
+  },
+  "checked": [
+    {
+      "url": "https://sudachirecipes.com/shojin-age/",
+      "title": "Eggless Tempura Batter (Vegan Shojin Age)"
+    },
+    {
+      "url": "https://www.justonecookbook.com/vegetable-tempura/",
+      "title": "Vegetable Tempura 野菜の天ぷら • Just One Cookbook"
+    },
+    {
+      "url": "https://www.justonecookbook.com/tempura-recipe/",
+      "title": "How to Make the Best Tempura 天ぷら • Just One Cookbook"
+    },
+    {
+      "url": "https://sudachirecipes.com/tentsuyu-recipe/",
+      "title": "Tentsuyu recipe"
+    },
+    {
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/deep-fat-frying",
+      "title": "Deep Fat Frying (USDA FSIS)"
+    }
+  ],
+  "unsure": "The dipping sauce usually has mirin, which is alcohol: sugar takes its place here, my own change. The batter has no egg, as the picture shows none. The green beans and shiso come from the pictures. Some kombu packs warn of fish or shellfish traces: look at the label. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

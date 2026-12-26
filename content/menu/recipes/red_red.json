@@ -1,0 +1,279 @@
+{
+  "id": "red_red",
+  "about": {
+    "en": "Black-eyed peas simmered in red palm oil with tomatoes and chile. Golden slices of fried plantain bring out the sweetness of the onions.",
+    "fil": "Black-eyed peas na pinakuluan sa red palm oil na may kamatis at sili. Pinalalabas ng gintong hiwa ng pritong plantain ang tamis ng sibuyas.",
+    "it": "Fagioli dall'occhio cotti piano nell'olio di palma rosso con pomodori e peperoncino. Le fette dorate di platano fritto esaltano la dolcezza delle cipolle."
+  },
+  "drink": {
+    "en": "Chilled sobolo",
+    "fil": "Malamig na sobolo (inuming hibiscus)",
+    "it": "Sobolo freddo (bevanda di ibisco)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 80,
+    "wait": 480
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Dried black-eyed peas",
+            "fil": "Tuyong black-eyed peas (paayap)",
+            "it": "Fagioli dall'occhio secchi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soaked overnight in extra cold water",
+            "fil": "ibabad magdamag sa hiwalay na malamig na tubig",
+            "it": "a bagno una notte in altra acqua fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "fresh, for boiling",
+            "fil": "bago, pampakulo",
+            "it": "pulita, per la cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Red palm oil",
+            "fil": "Red palm oil",
+            "it": "Olio di palma rosso"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiwain",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Scotch bonnet chile",
+            "fil": "Scotch bonnet na sili",
+            "it": "Peperoncino Scotch bonnet"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "very hot; take out the seeds, chop small",
+            "fil": "napakaanghang; alisin ang buto, tadtarin",
+            "it": "molto piccante; togli i semi e trita"
+          }
+        },
+        {
+          "food": {
+            "en": "Ripe tomatoes",
+            "fil": "Hinog na kamatis",
+            "it": "Pomodori maturi"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiwain",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Fried plantain",
+        "fil": "Pritong plantain",
+        "it": "Platano fritto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Very ripe plantains",
+            "fil": "Hinog na hinog na plantain (o saba)",
+            "it": "Platani molto maturi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large, with dark spots",
+            "fil": "malaki, may maiitim na batik",
+            "it": "grandi, con macchie scure"
+          }
+        },
+        {
+          "food": {
+            "en": "Sunflower oil",
+            "fil": "Sunflower oil",
+            "it": "Olio di semi di girasole"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for frying",
+            "fil": "pamprito",
+            "it": "per friggere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the peas overnight in plenty of cold water. Drain and rinse them.",
+        "fil": "Ibabad ang black-eyed peas magdamag sa maraming malamig na tubig. Salain at banlawan.",
+        "it": "Metti i fagioli a bagno per una notte in molta acqua fredda. Scolali e sciacquali."
+      },
+      "minutes": 480
+    },
+    {
+      "text": {
+        "en": "Boil the peas hard in the 1.5 litres of fresh water for 10 minutes.",
+        "fil": "Pakuluan ang peas nang malakas sa 1.5 litrong bagong tubig nang 10 minuto.",
+        "it": "Fai bollire forte i fagioli in 1,5 litri di acqua pulita per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Turn the heat down. Simmer until the peas are soft right through but still whole.",
+        "fil": "Hinaan ang apoy. Pakuluan nang marahan hanggang malambot ang loob ng peas pero buo pa.",
+        "it": "Abbassa il fuoco. Cuoci piano finché i fagioli sono morbidi anche dentro, ma ancora interi."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Fry the onions in the palm oil while the peas cook. Use medium heat, until soft and golden.",
+        "fil": "Igisa ang sibuyas sa palm oil habang niluluto ang peas. Katamtamang apoy lang, hanggang malambot at ginintuan.",
+        "it": "Soffriggi le cipolle nell'olio di palma mentre i fagioli cuociono. Usa il fuoco medio, finché sono morbide e dorate."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the garlic and chile, then the tomatoes. Cook until thick, with red oil on top.",
+        "fil": "Ihalo ang bawang at sili, tapos ang kamatis. Lutuin hanggang lumapot at lumutang ang pulang mantika.",
+        "it": "Unisci aglio e peperoncino, poi i pomodori. Cuoci finché è denso e l'olio rosso sale in superficie."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Drain the peas, but keep 250 ml of their water. Add both to the sauce with the salt. Simmer until thick.",
+        "fil": "Salain ang peas, pero magtabi ng 250 ml ng pinagkuluan. Idagdag ang dalawa sa sauce kasama ang asin. Pakuluan hanggang lumapot.",
+        "it": "Scola i fagioli, ma tieni 250 ml della loro acqua. Unisci tutto al sugo con il sale. Cuoci piano finché è denso."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Peel the plantains and slice them at an angle. Fry in hot sunflower oil until deep golden on both sides.",
+        "fil": "Balatan ang plantain at hiwain nang pahilis. Iprito sa mainit na sunflower oil hanggang golden brown ang magkabilang side.",
+        "it": "Sbuccia i platani e tagliali a fette oblique. Friggili nell'olio di girasole caldo finché sono ben dorati sui due lati."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Drain the plantain on paper. Serve it hot next to the peas.",
+        "fil": "Patuluin ang plantain sa papel. Ihain nang mainit katabi ng peas.",
+        "it": "Asciuga il platano su carta da cucina. Servilo caldo accanto ai fagioli."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Undercooked dried peas can upset your stomach: soak them, throw that water away, and boil hard before you simmer. Stay with the hot oil, and wash your hands after the chile.",
+    "fil": "Puwedeng sumakit ang tiyan sa hilaw na peas: ibabad, itapon ang tubig, at pakuluan nang malakas bago hinaan. Bantayan ang mainit na mantika, at maghugas ng kamay pagkahawak ng sili.",
+    "it": "I legumi secchi poco cotti possono far male alla pancia: mettili a bagno, butta quell'acqua e falli bollire forte prima di abbassare. Non lasciare l'olio caldo e lavati le mani dopo il peperoncino."
+  },
+  "checked": [
+    {
+      "url": "https://www.jamieoliver.com/recipes/vegetables/red-red-stew/",
+      "title": "Red red stew, Jamie Oliver"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/ghanaian-red-red-stew/temdeudl4",
+      "title": "Ghanaian red red stew, SBS Food"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/red-red-12080088",
+      "title": "Red Red, Food Network"
+    },
+    {
+      "url": "https://www.lovefood.com/recipes/71106/red-red-stew-recipe",
+      "title": "Red red stew, lovefood"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html",
+      "title": "Lectins in Dry Legumes, Health Canada"
+    }
+  ],
+  "unsure": "Recipe sites could not be opened from here, so amounts and method were checked against the text the search tool gave for each page in 'checked', not the full pages. Amounts are balanced for 4 people and have not been test-cooked. The 10-minute hard boil is official advice for kidney beans and other dried legumes; we found no official advice for black-eyed peas alone. The oil for frying the plantain is not in the picture; sunflower oil is our choice. In Filipino we offer saba as the easy swap for plantain."
+}

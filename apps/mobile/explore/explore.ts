@@ -7,6 +7,7 @@ import { gather } from '../meats/family.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { soonValues } from '../menu/find.ts'
 import { soonShelf } from '../menu/shelf.ts'
+import { onTable, tableLink, tableName } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
@@ -25,6 +26,8 @@ type Actions = {
   amount: (servings: number | null, portions: string) => string
   excluded: Set<string>
 }
+/** Full rows for two, three, four or six in a row. The rest are on the menu's own page. */
+const TABLE_SHOWN = 12
 const NOBODY: ReadonlySet<string> = new Set()
 
 export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly Soon[] = []): Page {
@@ -117,7 +120,13 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     const food = readWish()
     results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open, food))))
     results.hidden = !found.length && !none
-    waiting.show(coming, typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0))
+    const looking = typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0)
+    const table = onTable(coming)
+    served.show(table, looking)
+    waiting.show(
+      coming.filter((dish) => !table.includes(dish)),
+      looking,
+    )
     filter.update(found.length + coming.length)
     kinds.update()
     note.hidden = shelf !== 'all' || !choice.type.has('special')
@@ -128,6 +137,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     kinds.reveal()
   }
   const waiting = soonShelf(origin)
+  const served = soonShelf(origin, { title: tableName(), link: tableLink(), first: TABLE_SHOWN })
   const filter = dishFilter({
     cards: kitchen.cards,
     choice,
@@ -191,6 +201,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       note,
       offline,
       results,
+      served.root,
       waiting.root,
     ),
     actions.bar('explore'),

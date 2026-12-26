@@ -16,9 +16,13 @@ import { type Dishes, fileOf, type Pictures, packingOf, records, type Shot } fro
 const LARGE = 1600
 /** Of the shorter side. A phone 390 points wide with a sharp screen shows about this many. */
 const LEAST = 750
+/** The pictures of a menu are cut from its pages and stand in until sharper ones arrive. */
+const FROM_PAGE = { least: 340, quality: 92 }
+const paged = (known: Dishes, dish: string) => known[dish]?.library.startsWith('v') ?? false
+const QUALITY = 80
 const MAX_BYTES = 40 * 1024 * 1024
 const MAX_PIXELS = 60_000_000
-const FOLDER = /^(\d{3}[AB]?|e\d{3})_[a-z0-9_]+$/
+const FOLDER = /^(\d{3}[AB]?|[ev]\d{3})_[a-z0-9_]+$/
 const PICTURE = /^0([1-5])_[a-z_]+\.(?:jpg|jpeg|png|webp|avif)$/
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 const isShot = (value: number): value is Shot => value >= 1 && value <= 5
@@ -57,14 +61,14 @@ async function asItCame(input: Buffer) {
   return !carries && !signed && Math.max(width, height) <= LARGE
 }
 // Encoding again drops anything the picture carries about where and how it was made.
-async function encode(input: Buffer) {
+async function encode(input: Buffer, quality: number) {
   return sharp(input, { limitInputPixels: MAX_PIXELS, failOn: 'error' })
     .rotate()
     .resize({ width: LARGE, height: LARGE, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 80, effort: 5 })
+    .webp({ quality, effort: 5 })
     .toBuffer({ resolveWithObject: true })
 }
-async function bring({ dish, shot, path }: Found, directory: string, held: Pictures) {
+async function bring({ dish, shot, path }: Found, directory: string, held: Pictures, small: boolean) {
   const data = await readFile(path)
   if (data.length > MAX_BYTES) throw new Error(`${path} is larger than 40 MB`)
   const from = digest(data)
@@ -73,9 +77,12 @@ async function bring({ dish, shot, path }: Found, directory: string, held: Pictu
   const { width, height } = await sharp(data, { limitInputPixels: MAX_PIXELS }).metadata()
   // One that is kept smaller than it could be is made again.
   if (same && Math.max(same.width, same.height) >= Math.min(LARGE, Math.max(width, height))) return false
-  if (Math.min(width, height) < LEAST) throw new Error(`${path} is ${width} by ${height}, which is too small`)
+  if (Math.min(width, height) < (small ? FROM_PAGE.least : LEAST))
+    throw new Error(`${path} is ${width} by ${height}, which is too small`)
   const kept = await asItCame(data)
-  const large = kept ? { data, info: { width, height } } : await encode(data)
+  const large = kept
+    ? { data, info: { width, height } }
+    : await encode(data, small ? FROM_PAGE.quality : QUALITY)
   const kind = kept ? ('avif' as const) : undefined
   await writeFile(join(directory, fileOf(dish, shot, kind)), large.data)
   // The same picture packed the other way is not left behind.
@@ -101,7 +108,7 @@ export async function importLibrary(library: string, directory: string) {
     Array.from({ length: Math.min(4, availableParallelism()) }, async () => {
       for (let dish = queue.shift(); dish; dish = queue.shift())
         for (const one of wanted.filter((picture) => picture.dish === dish))
-          if (await bring(one, directory, held)) added++
+          if (await bring(one, directory, held, paged(known, dish))) added++
     }),
   )
   const sorted = Object.keys(known).flatMap((dish) => (held[dish] ? [[dish, held[dish]] as const] : []))

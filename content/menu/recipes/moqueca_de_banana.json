@@ -1,0 +1,333 @@
+{
+  "id": "moqueca_de_banana",
+  "about": {
+    "en": "Ripe plantains simmered in coconut milk with tomatoes and bell peppers. Red dendê oil and cilantro perfume the broth. Served with rice.",
+    "fil": "Hinog na plantain (malaking saging na parang saba) na pinakuluan sa gata kasama ang kamatis at bell pepper. Pinabango ang sabaw ng pulang mantikang dendê at cilantro. Inihahain kasama ng kanin.",
+    "it": "Platani maturi cotti piano nel latte di cocco con pomodori e peperoni. L'olio rosso di dendê e il coriandolo profumano il brodo. Si serve con il riso."
+  },
+  "drink": {
+    "en": "Fresh coconut water",
+    "fil": "Sariwang sabaw ng buko",
+    "it": "Acqua di cocco fresca"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Ripe plantains",
+            "fil": "Hinog na plantain (o saba)",
+            "it": "Platani maturi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "yellow with dark spots, still firm",
+            "fil": "dilaw na may itim na batik, matigas pa",
+            "it": "gialli con macchie scure, ancora sodi"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "1 for juice, 1 cut in wedges",
+            "fil": "1 pigain, 1 hiwain",
+            "it": "1 da spremere, 1 a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "and more to taste",
+            "fil": "dagdagan ayon sa panlasa",
+            "it": "e altro a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Red dendê oil",
+            "fil": "Pulang mantikang dendê",
+            "it": "Olio rosso di dendê"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "this is red palm oil",
+            "fil": "ito ay red palm oil",
+            "it": "è olio di palma rosso"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in rings",
+            "fil": "hiwaing pabilog",
+            "it": "ad anelli"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Red bell pepper",
+            "fil": "Pulang bell pepper",
+            "it": "Peperone rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out, cut in rings",
+            "fil": "alisin ang buto, hiwaing pabilog",
+            "it": "senza semi, ad anelli"
+          }
+        },
+        {
+          "food": {
+            "en": "Green bell pepper",
+            "fil": "Berdeng bell pepper",
+            "it": "Peperone verde"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out, cut in rings",
+            "fil": "alisin ang buto, hiwaing pabilog",
+            "it": "senza semi, ad anelli"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "ripe, chopped",
+            "fil": "hinog, hiwain nang maliliit",
+            "it": "maturi, a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "full fat",
+            "fil": "purong gata",
+            "it": "intero"
+          }
+        },
+        {
+          "food": {
+            "en": "Cilantro",
+            "fil": "Cilantro (wansoy)",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Rice",
+        "fil": "Kanin",
+        "it": "Riso"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Long-grain white rice",
+            "fil": "Puting bigas na long-grain",
+            "it": "Riso bianco a chicco lungo"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the rice",
+            "fil": "para sa kanin",
+            "it": "per il riso"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the plantains and cut thick slices. Mix them with half the lime juice and half the salt.",
+        "fil": "Balatan ang plantain at hiwain nang makapal. Haluan ng kalahati ng katas ng dayap at kalahati ng asin.",
+        "it": "Sbuccia i platani e tagliali a fette spesse. Mescolali con metà del succo di lime e metà del sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bring the rice and water to a boil. Cover and cook on low heat until the water is gone.",
+        "fil": "Pakuluin ang bigas at tubig. Takpan at lutuin sa mahinang apoy hanggang matuyo ang tubig.",
+        "it": "Porta a bollore riso e acqua. Copri e cuoci a fuoco basso finché l'acqua è assorbita."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Warm 2 tablespoons of dendê oil in a wide pot. Cook the onions and garlic until soft.",
+        "fil": "Painitin ang 2 kutsarang dendê sa malapad na kaldero. Igisa ang sibuyas at bawang hanggang lumambot.",
+        "it": "Scalda 2 cucchiai di olio di dendê in una pentola larga. Cuoci cipolle e aglio finché sono morbidi."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the bell peppers and tomatoes. Cook until the tomatoes fall apart.",
+        "fil": "Idagdag ang bell pepper at kamatis. Lutuin hanggang madurog ang kamatis.",
+        "it": "Aggiungi peperoni e pomodori. Cuoci finché i pomodori si disfano."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Lay the plantains on top. Pour in the coconut milk and add the rest of the salt.",
+        "fil": "Ipatong ang plantain. Ibuhos ang gata at ilagay ang natirang asin.",
+        "it": "Metti sopra i platani. Versa il latte di cocco e aggiungi il resto del sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and simmer on low heat until the plantains are soft but still whole. Stir gently.",
+        "fil": "Takpan at pakuluan nang mahina hanggang lumambot ang plantain pero buo pa. Haluin nang dahan-dahan.",
+        "it": "Copri e cuoci a fuoco basso finché i platani sono morbidi ma ancora interi. Mescola piano."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir in the last spoon of dendê oil, the rest of the lime juice and the cilantro. Taste for salt.",
+        "fil": "Ihalo ang huling kutsara ng dendê, natirang katas ng dayap at cilantro. Tikman kung kulang sa asin.",
+        "it": "Unisci l'ultimo cucchiaio di dendê, il resto del succo di lime e il coriandolo. Assaggia e regola di sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve hot with the rice and lime wedges.",
+        "fil": "Ihain nang mainit kasama ang kanin at hiniwang dayap.",
+        "it": "Servi caldo con il riso e gli spicchi di lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cool leftover rice fast, put it in the fridge within 1 hour and eat it within a day. Reheat it only once, until steaming hot.",
+    "fil": "Palamigin agad ang tirang kanin, ilagay sa ref sa loob ng 1 oras at kainin sa loob ng isang araw. Isang beses lang initin, hanggang umuusok sa init.",
+    "it": "Raffredda in fretta il riso avanzato, mettilo in frigo entro 1 ora e mangialo entro un giorno. Riscaldalo una sola volta, finché è fumante."
+  },
+  "checked": [
+    {
+      "url": "https://www.receiteria.com.br/receita/moqueca-vegana/",
+      "title": "Moqueca vegana (Receiteria)"
+    },
+    {
+      "url": "https://www.agazeta.com.br/hz/gastronomia/5-receitas-praticas-de-moqueca-para-o-almoco-1024",
+      "title": "5 receitas práticas de moqueca para o almoço (A Gazeta)"
+    },
+    {
+      "url": "https://barbarelismus.blogspot.de/2015/09/vegan-brazilian-moqueca.html",
+      "title": "Vegan Brazilian Moqueca (Barbarelismus)"
+    },
+    {
+      "url": "https://www.food.gov.uk/safety-hygiene/home-food-fact-checker",
+      "title": "Home food fact checker (Food Standards Agency)"
+    }
+  ],
+  "unsure": "The recipe pages could not be opened from this session (network settings). Amounts and method were compared with the text the web search showed from the pages listed, not with the full pages. Most Brazilian recipes use 200 ml of coconut milk, some with added water; we use one 400 ml can because the pictures show a lot of sauce. The whole coconut in the picture was read as where the milk comes from, so it is not a line of its own. Rice and salt are on the list; rice is in the owner's text. The drink in the table picture looks like limeade, but the owner's text says coconut water."
+}

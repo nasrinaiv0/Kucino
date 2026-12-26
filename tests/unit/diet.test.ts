@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { readDrafts } from '../../apps/api/drafts.ts'
 import { answersFrom, clearFirst, lovedFirst } from '../../apps/mobile/diet/kept.ts'
 import { standIn } from '../../apps/mobile/meats/family.ts'
 import { foodCovers } from '../../apps/mobile/plan/food.ts'
@@ -39,6 +40,7 @@ test('what nobody has looked at suits neither, and always suits someone who eats
   assert.equal(suits(['halal'], 'halal'), true)
 })
 test('every dish without a recipe has been looked at, and its facts agree with what it is made of', () => {
+  const written = new Set(readDrafts().map((draft) => draft.id))
   const waiting = Object.keys(known).filter((id) => !ids.includes(id))
   assert.deepEqual(Object.keys(facts).sort(), waiting.sort())
   for (const [id, { vegetarian, halal, contains, may }] of Object.entries(facts)) {
@@ -46,7 +48,9 @@ test('every dish without a recipe has been looked at, and its facts agree with w
     if (main.some((food) => !['pasta', 'fruit'].includes(food)))
       assert.equal(vegetarian, false, `${id} is made of ${main}`)
     if (contains.some((name) => name === 'fish' || name === 'shrimp')) assert.equal(vegetarian, false, id)
-    if (may.some((name) => name === 'fish' || name === 'shrimp')) assert.notEqual(vegetarian, true, id)
+    // A recipe says which bought food may hold some and asks the cook to read its label.
+    if (!written.has(id) && may.some((name) => name === 'fish' || name === 'shrimp'))
+      assert.notEqual(vegetarian, true, id)
     if (main.includes('pork')) assert.equal(halal, false, id)
     assert.ok(!contains.some((name) => may.includes(name)), `${id} says the same thing twice`)
   }

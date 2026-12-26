@@ -18,7 +18,7 @@ export type Plated = {
   yaw: number
   air: Air | null
 }
-/** A dish on the menu whose recipe is still to come: its name, where it is from and its pictures. */
+/** A dish on the menu without a recipe in 3D: its name, where it is from and its pictures. */
 export type Soon = {
   id: string
   name: string
@@ -36,6 +36,12 @@ export type Soon = {
   /** Whether any picture shows the finished dish. */
   finished: boolean
   plate?: Plated
+  /** Whether it can be cooked already: its recipe comes from the server (recipe.ts). */
+  recipe?: true
+  /** Preparing, cooking and waiting together. */
+  minutes?: number
+  /** Its place on The Vegetarian Table, from 1. */
+  table?: number
 }
 type Shot = [
   shot: number,

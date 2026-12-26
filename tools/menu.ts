@@ -3,10 +3,12 @@
  * recipe show these pictures ahead of their other photos. The rest are listed as coming soon.
  */
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { existsSync, readFileSync } from 'node:fs'
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { z } from 'zod'
+import { readDrafts } from '../apps/api/drafts.ts'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
 import type { Picture } from '../apps/mobile/intro/pictures.ts'
@@ -31,8 +33,8 @@ export const dishes = z.record(
   id,
   z
     .strictObject({
-      /** The dish's number in the owner's library; those of the European set begin with an e. */
-      library: z.string().regex(/^(?:\d{3}[AB]?|e\d{3})$/),
+      /** The dish's number in the owner's library. The European set begins with an e, a menu's with a v. */
+      library: z.string().regex(/^(?:\d{3}[AB]?|[ev]\d{3})$/),
       name: z.string().min(1).max(60),
       country: z
         .array(z.string().regex(/^[A-Z]{2}$/))
@@ -89,6 +91,27 @@ function named(file: string, data: Buffer, part = '') {
   const mark = createHash('sha256').update(data).digest('hex').slice(0, 16)
   return `${name}${part}-${mark}.${part ? 'webp' : kind}`
 }
+/** The owner's menus, each with its dishes in order. */
+const menus = z.strictObject({ vegetarian: z.array(id).min(1) })
+const optionalJSON = async (file: string, without: unknown) => (existsSync(file) ? read(file) : without)
+/** Cutting a picture is slow and always ends the same, so what was cut before is used again. */
+const CUT = '.cache/tiles'
+/** Pictures cut by an older rule are cut again. */
+const RULE = createHash('sha256')
+  .update(readFileSync(new URL('./crop.ts', import.meta.url)))
+  .digest('hex')
+  .slice(0, 8)
+async function kept(name: string, make: () => Promise<Buffer>) {
+  const file = join(CUT, `${RULE}-${name}.webp`)
+  const before = await readFile(file).catch(() => null)
+  if (before && packingOf(before) === 'webp') return before
+  const data = await make()
+  await mkdir(CUT, { recursive: true })
+  // Moved into place whole, so a build that is stopped never leaves half a picture.
+  await writeFile(`${file}.new`, data)
+  await rename(`${file}.new`, file)
+  return data
+}
 const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(file, 'utf8'))
 export async function records(directory: string) {
   return {
@@ -106,7 +129,16 @@ export async function menuLibrary(
 ) {
   const { known, held } = await records(directory)
   const eaten = diets.parse(await read(join(directory, 'diet.json')))
-  const stray = [...Object.keys(held), ...Object.keys(eaten)].filter((one) => !known[one])
+  const table = menus.partial().parse(await optionalJSON(join(directory, 'menus.json'), {})).vegetarian ?? []
+  const written = new Map(
+    readDrafts(join(directory, 'recipes')).map(({ id, minutes: { prep, cook, wait } }) => [
+      id,
+      prep + cook + wait,
+    ]),
+  )
+  const stray = [...Object.keys(held), ...Object.keys(eaten), ...table, ...written.keys()].filter(
+    (one) => !known[one],
+  )
   if (stray.length) throw new Error(`Pictures or facts of an unknown dish: ${stray.join(', ')}`)
   async function publish(file: string, digest: string) {
     const data = await readFile(join(directory, file))
@@ -131,7 +163,9 @@ export async function menuLibrary(
         const { width, height } = await sharp(large.data).metadata()
         if (width !== one.width || height !== one.height)
           throw new Error(`Picture ${file} is ${width} by ${height}, not the size recorded`)
-        const small = await tile(large.data, one.focus)
+        const small = await kept(`${one.sha256}-${(one.focus ?? []).join('-')}`, () =>
+          tile(large.data, one.focus),
+        )
         const thumb = await emit(named(file, small, '-tile'), small)
         return { ...one, src: large.url, thumb, tone: await toneOf(small) }
       }),
@@ -148,6 +182,8 @@ export async function menuLibrary(
         suits: STRICT.filter((diet) => eaten[dish]?.[diet] === true),
         contains: eaten[dish]?.contains ?? [],
         may: eaten[dish]?.may ?? [...ALLERGENS],
+        ...(written.has(dish) && { recipe: true as const, minutes: written.get(dish) ?? 0 }),
+        ...(table.includes(dish) && { table: table.indexOf(dish) + 1 }),
         plate: await raised(dish, held[dish]?.find((one) => one.shot === SHOTS.above)?.from),
         shots: photos.map((one) => [
           ...([one.shot, one.src, one.thumb, one.width, one.height, one.tone, one.focus] as const),

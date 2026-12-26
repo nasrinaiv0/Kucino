@@ -1,0 +1,439 @@
+{
+  "id": "spanakopita",
+  "about": {
+    "en": "Shattering layers of golden phyllo folded around spinach, feta and dill. Served with a cucumber and tomato salad and a wedge of lemon.",
+    "fil": "Malutong na patong-patong na gintong phyllo na nakabalot sa spinach, feta at dill. May kasamang salad na pipino at kamatis at isang hiwa ng lemon.",
+    "it": "Strati croccanti di pasta fillo dorata, piegati intorno a spinaci, feta e aneto. Servita con un'insalata di cetrioli e pomodori e uno spicchio di limone."
+  },
+  "drink": {
+    "en": "Mountain tea",
+    "fil": "Greek mountain tea",
+    "it": "Tè di montagna greco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 35,
+    "wait": 10
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh spinach",
+            "fil": "Sariwang spinach",
+            "it": "Spinaci freschi"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Scallions",
+            "fil": "Sibuyas na mura",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiwain nang manipis",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Pine nuts",
+            "fil": "Pine nuts",
+            "it": "Pinoli"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Feta cheese",
+            "fil": "Feta cheese",
+            "it": "Feta"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled; made with vegetarian rennet",
+            "fil": "durugin; piliin ang may vegetarian rennet",
+            "it": "sbriciolata; con caglio vegetale"
+          }
+        },
+        {
+          "food": {
+            "en": "Ricotta cheese",
+            "fil": "Ricotta cheese",
+            "it": "Ricotta"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained; check it is vegetarian",
+            "fil": "salain; tingnan kung vegetarian",
+            "it": "scolata; controlla che sia vegetariana"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh dill",
+            "fil": "Sariwang dill",
+            "it": "Aneto fresco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "feta is salty already",
+            "fil": "maalat na ang feta",
+            "it": "la feta è già salata"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Phyllo sheets",
+            "fil": "Phyllo sheets",
+            "it": "Fogli di pasta fillo"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 30 x 40 cm; keep under a damp cloth",
+            "fil": "mga 30 x 40 cm; takpan ng basang tela",
+            "it": "circa 30 x 40 cm; tienili sotto un panno umido"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Salad",
+        "fil": "Salad",
+        "it": "Insalata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in chunks",
+            "fil": "hiwain nang malalaki",
+            "it": "a tocchetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cherry tomatoes",
+            "fil": "Cherry tomatoes",
+            "it": "Pomodorini"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cut in half",
+            "fil": "hatiin",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiwain nang manipis",
+            "it": "a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark olives",
+            "fil": "Itim na olives",
+            "it": "Olive nere"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "no pits",
+            "fil": "walang buto",
+            "it": "senza nocciolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Feta cheese",
+            "fil": "Feta cheese",
+            "it": "Feta"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled",
+            "fil": "durugin",
+            "it": "sbriciolata"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "half for juice, half in wedges",
+            "fil": "kalahati pigain, kalahati hiwain",
+            "it": "metà per il succo, metà a spicchi"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dill yogurt",
+        "fil": "Yogurt na may dill",
+        "it": "Yogurt all'aneto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Greek yogurt",
+            "fil": "Greek yogurt",
+            "it": "Yogurt greco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh dill",
+            "fil": "Sariwang dill",
+            "it": "Aneto fresco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Fry the scallions and pine nuts in 1 tablespoon of the oil, until the nuts are light golden.",
+        "fil": "Igisa ang sibuyas na mura at pine nuts sa 1 kutsarang olive oil, hanggang medyo ginintuan ang nuts.",
+        "it": "Soffriggi cipollotti e pinoli in 1 cucchiaio dell'olio, finché i pinoli sono appena dorati."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the spinach bit by bit, until it goes limp. Let it cool. Squeeze out as much water as you can.",
+        "fil": "Idagdag ang spinach nang paunti-unti hanggang malanta. Palamigin. Pigaing mabuti ang tubig.",
+        "it": "Aggiungi gli spinaci poco alla volta, finché appassiscono. Falli raffreddare. Strizzali più che puoi."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 190 °C. Mix the spinach with the 200 g of feta, ricotta, eggs, 4 tablespoons of dill, salt and pepper.",
+        "fil": "Painitin ang oven sa 190 °C. Haluin ang spinach, 200 g feta, ricotta, itlog, 4 kutsarang dill, asin at paminta.",
+        "it": "Scalda il forno a 190 °C. Mescola gli spinaci con 200 g di feta, ricotta, uova, 4 cucchiai di aneto, sale e pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush one phyllo sheet with oil. Lay another on top. Cut into 3 long strips. Do the same with the other sheets.",
+        "fil": "Pahiran ng oil ang isang phyllo sheet. Patungan ng isa pa. Hiwain sa 3 mahabang piraso. Ulitin sa ibang sheets.",
+        "it": "Spennella d'olio un foglio di fillo. Mettine sopra un altro. Taglia 3 strisce lunghe. Ripeti con gli altri fogli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put filling at one end of each strip. Fold the corner over, again and again, to make 12 triangles.",
+        "fil": "Lagyan ng palaman ang isang dulo ng bawat piraso. Tupiin ang kanto nang paulit-ulit para makabuo ng 12 triangle.",
+        "it": "Metti il ripieno a un capo di ogni striscia. Piega l'angolo, ancora e ancora, per fare 12 triangoli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush the tops with the rest of the oil. Bake until deep golden and crisp, and hot in the middle.",
+        "fil": "Pahiran ng natirang oil ang ibabaw. I-bake hanggang golden brown at malutong, at mainit ang gitna.",
+        "it": "Spennella sopra il resto dell'olio. Inforna finché sono ben dorati e croccanti, e caldi al centro."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Mix the cucumber, tomatoes, onion, olives and 50 g of feta. Add 1 tablespoon of oil and the juice of half the lemon.",
+        "fil": "Haluin ang pipino, kamatis, sibuyas, olives at 50 g feta. Lagyan ng 1 kutsarang oil at katas ng kalahating lemon.",
+        "it": "Mescola cetriolo, pomodorini, cipolla, olive e 50 g di feta. Condisci con 1 cucchiaio di olio e il succo di mezzo limone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the last dill into the yogurt and pour the teaspoon of oil on top. Serve with the pies, salad and lemon wedges.",
+        "fil": "Ihalo ang natirang dill sa yogurt at patakan ng 1 kutsaritang oil. Ihain kasama ng pies, salad at hiwa ng lemon.",
+        "it": "Mescola l'ultimo aneto nello yogurt e versa sopra il cucchiaino di olio. Servi con i triangoli, l'insalata e gli spicchi di limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The filling has raw egg: do not taste it raw, and bake until a food thermometer in the middle shows 71 °C. Bought phyllo may hold soy or sesame, so read the label.",
+    "fil": "May hilaw na itlog ang palaman: huwag tikman nang hilaw, at i-bake hanggang 71 °C ang gitna sa food thermometer. Puwedeng may soy o linga ang nabibiling phyllo, kaya basahin ang label.",
+    "it": "Nel ripieno c'è uovo crudo: non assaggiarlo, e inforna finché un termometro da cucina segna 71 °C al centro. La fillo comprata può contenere soia o sesamo: leggi l'etichetta."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/spanakopita-pie/7h4x9ixo1",
+      "title": "Spanakopita pie, SBS Food"
+    },
+    {
+      "url": "https://www.chefdenise.com/all/spanakopita-triangles",
+      "title": "Spanakopita Triangles, Chef Denise"
+    },
+    {
+      "url": "https://ourbestbites.com/spinach-and-feta-spanakopita-triangles/",
+      "title": "Spinach and Feta Spanakopita Triangles, Our Best Bites"
+    },
+    {
+      "url": "https://www.savingdessert.com/wprm_print/spanakopita-recipe",
+      "title": "Spanakopita, Saving Dessert (pine nuts)"
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety",
+      "title": "What You Need to Know About Egg Safety, FDA"
+    }
+  ],
+  "unsure": "Recipe sites could not be opened from here, so amounts and method were checked against the text the search tool gave for each page in 'checked', not the full pages. Amounts are balanced for 4 people and have not been test-cooked. The bowl of white crumbly cheese in the picture has no name; we read it as ricotta (cottage cheese would also fit). The yogurt dip is only in the pictures of the plate, not in the text; we kept it plain: yogurt, dill, oil. The amounts of salad and dip are ours. Phyllo sizes differ, so the number of triangles can change."
+}

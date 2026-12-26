@@ -1,5 +1,14 @@
 import type { Scaled } from '../../packages/contracts/cooking.ts'
-import { tn } from './ui.ts'
+import { fill, t, tn, writing } from './ui.ts'
+
+/** A length of time as a recipe gives it. From two hours on, hours say it sooner. */
+export function minutes(value: number) {
+  const count = (n: number) => new Intl.NumberFormat(writing, { maximumFractionDigits: 1 }).format(n)
+  return value < LONG
+    ? fill(t('{n} min', '{n} min', '{n} min'), { n: count(value) })
+    : fill(t('{n} h', '{n} oras', '{n} h'), { n: count(value / 60) })
+}
+const LONG = 120
 
 export const portionLabel = (data: Scaled, count = data.portions) =>
   quantityLabel(data.recipe.servings, count)

@@ -1,7 +1,7 @@
 import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
-import { portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
+import { minutes, portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
 import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
 import { warned } from './diet/sign.ts'
@@ -92,9 +92,6 @@ export function optional(may: boolean | undefined, note: string) {
   return note
     ? fill(t('Optional. {note}', 'Opsiyonal. {note}', 'Facoltativo. {note}'), { note })
     : t('Optional', 'Opsiyonal', 'Facoltativo')
-}
-export function minutes(value: number) {
-  return fill(t('{n} min', '{n} min', '{n} min'), { n: new Intl.NumberFormat(writing).format(value) })
 }
 function skill(recipe: Recipe) {
   switch (recipe.difficulty) {

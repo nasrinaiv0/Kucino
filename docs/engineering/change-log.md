@@ -537,3 +537,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Nuts are a new allergy** beside the eight others. "Shrimp" is now "Shellfish", because it always stood for crab, mussels and squid as well. "Allergic to nuts" leaves out peanuts and tree nuts.
 - What each dish holds, for vegetarians, halal and allergies, is an estimate (`review-request.md` section 35).
 - **Tests:** `tests/unit/menu.test.ts`, `tests/unit/diet.test.ts`, `tests/unit/my-food.test.ts`, `tests/e2e/menu.spec.ts`.
+
+## 26 December, The Vegetarian Table (Claude)
+
+- **The owner's vegetarian menu is in the app:** twenty dishes from twenty countries, one card on Home, one shelf in Explore, and a page of its own in the owner's order.
+- **Each dish has a full recipe:** amounts for any number of people from 1 to 24, short steps, what to watch for, an allergy notice and the owner's drink. The menu held only names, two sentences and pictures. The amounts and steps were written for Kucino by five helpers after comparing published recipes, and nobody has cooked them yet. The page says so.
+- **The server works out the amounts** with the same exact arithmetic as every recipe (`serveDraft` in `packages/calculation/scale.ts`, `GET /v1/menu/{id}`). Steps keep the numbers they were written with, so the page says who those are for as soon as someone changes the number of people.
+- **"Vegetarian" is a filter** in Explore now, for dishes whose ingredients are known.
+- **The pictures are small,** cut out of the pages of the menu, because the folder for the sharp ones is still empty. Palak Paneer, Ratatouille and Pierogi use the sharper pictures that were here already.
+- **Fixed on every dish page:** the planner's styles for its row of days had also caught the row of photos and shrunk it. The two now have different names.
+- **One picture taken out:** Colcannon's fifth shows ham beside the dish, and vegetarians are shown that dish. 40 crops of the European pictures follow their helpers' last look.
+- **Building is faster:** a small picture that was cut before is used again.
+- **Tests:** `tests/unit/drafts.test.ts`, `tests/e2e/table.spec.ts`, `tests/e2e/menu.spec.ts`.

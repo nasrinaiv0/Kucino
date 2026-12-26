@@ -4,6 +4,10 @@ import { MEALS, WEEK } from '../../packages/contracts/plan.ts'
 import { slug, version } from '../../packages/domain/catalog.ts'
 import { DIETS } from '../../packages/domain/diet.ts'
 
+export const served = z.strictObject({
+  portions: z.string().max(6).optional(),
+  locale: z.enum(['en', 'fil', 'it']).default('en'),
+})
 export const scale = z.strictObject({ portions: z.string().max(6), locale: z.enum(['en', 'fil', 'it']) })
 export const start = scale.extend({ recipeId: slug, version })
 export const pin = z.strictObject({ version })

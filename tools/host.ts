@@ -55,6 +55,7 @@ await build({
 })
 const CONTENT = [
   'recipes',
+  'menu/recipes',
   'locales',
   'previews',
   'bindings.json',

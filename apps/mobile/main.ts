@@ -30,6 +30,7 @@ import { meatPicker } from './meats/swap.ts'
 import type { Soon } from './menu/dishes.ts'
 import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
+import { TABLE, tableName, tablePage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
@@ -190,8 +191,10 @@ function pageFor(kind: string | undefined, id: string | undefined, soon: readonl
       return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded }, soon)
     case 'dish': {
       const dish = soon.find((one) => one.id === id)
-      return dish ? soonPage(dish, origin, through) : null
+      return dish ? soonPage(dish, origin, through, (people) => kitchen.draft(dish.id, people)) : null
     }
+    case 'menu':
+      return tablePage(soon, origin)
     case 'plan':
       return planPage(kitchen, { open, settings, origin }, id === 'week')
     case 'planner':
@@ -230,7 +233,7 @@ async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const [path = ''] = location.hash.split('?')
   const [, kind, id, version] = path.split('/')
-  const waits = kind === 'explore' || kind === 'dish' || (kind === 'chefs' && id)
+  const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
   const soon = waits ? await comingSoon() : []
   if (token !== revision) return
   const page = pageFor(kind, id, soon)
@@ -298,6 +301,7 @@ const visit = (way: Way) => () => {
 }
 /** Which page a dish opened from this one goes back to. Nothing means the collection. */
 function wayBack(kind: string | undefined, id: string | undefined): Way | null {
+  if (kind === 'menu') return { name: tableName(), href: TABLE }
   if (kind === 'planner' && !id) return { name: plannerName(), href: '#/planner' }
   const chef = kind === 'chefs' ? chefById(id) : undefined
   return chef ? { name: chef.name, href: chefPath(chef.id) } : null

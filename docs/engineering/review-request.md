@@ -388,3 +388,15 @@ The owner put nine archives with 900 pictures in their Drive: 180 dishes of 39 c
 - [ ] **Size.** The 900 pictures add 108 MB to the repository, 196 MB in all, and their small versions about 40 MB to the build. On the web a picture loads only when it comes into view. If the phone apps are to carry the pictures (section 26), this is too much for one download.
 - [ ] **AVIF.** The new pictures stay in the format they came in, byte for byte, after a check that they carry no hidden information. `apps/api/server.ts` serves the new type. It needs iOS 16.4 or an Android web view of Chrome 85 or newer; the iOS app already asks for iOS 17.
 
+
+## 36. The Vegetarian Table: twenty recipes nobody has cooked (food safety, calculation, rights, Codex's domain)
+
+The owner asked for the menu to be made now although it "is not yet finish". Their folder holds the names, two sentences and a drink for each dish, and small pictures. Everything else in `content/menu/recipes` was written by helpers.
+
+- [ ] **Someone has to cook these.** Amounts and method were compared with published recipes, but only as a web search showed them: the recipe sites cannot be reached from the build machine. `checked` names the pages, `unsure` says what the writer doubted. Neither is sent to the app, which says "New recipe. Nobody at Kucino has cooked it yet."
+- [ ] **Safety lines** (`safety`) lean on foodsafety.gov, fda.gov and Health Canada where a search showed them: beans boiled hard, egg cooked through, rice cooled fast, sprouts, hot oil, fresh cheese in pregnancy. Baking and boiling times are ordinary kitchen times, never proof that food is safe. Check above all red red (dried peas), pavlova (soft middle), falafel and tempura (deep oil), spanakopita (egg).
+- [ ] **Allergens** come from the recipes as written, with bought foods under "may". Sesame, celery and mustard are not on Kucino's list and are named in the safety line only.
+- [ ] **Vegetarian** counts on the label of paneer, feta, mozzarella, twaróg and similar cheese (rennet) and of sour cream (gelatine). The recipes say so. Halal is true where soy sauce, bean paste and kecap manis have no added alcohol, which the recipes ask for. These dishes carry no halal mark and are not found under "Halal".
+- [ ] **A second kind of recipe.** `packages/contracts/draft.ts` has no 3D ingredients, bindings, cooking session, price or nutrition. Decide whether these become full recipes, and whether `GET /v1/menu/{id}` (public, no account needed, checked by zod) may stay.
+- [ ] **Rights.** The menu and its pictures are the owner's; how the pictures were made is still to be confirmed. The words of the recipes are Kucino's own.
+- [ ] **Languages.** The recipes are in English, Filipino and Italian. Other languages show them in English. No native speaker has read them.

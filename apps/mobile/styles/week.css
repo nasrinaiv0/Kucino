@@ -5,14 +5,14 @@
     /* The round button floats at this corner. */
     padding-inline-end: 54px;
   }
-  .strip {
+  .week-strip {
     position: relative;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     max-width: 560px;
     font-variant-numeric: tabular-nums;
   }
-  .page-scroll > .strip {
+  .page-scroll > .week-strip {
     margin-inline: calc(var(--edge) - 8px);
   }
   .strip-pill {

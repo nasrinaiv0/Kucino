@@ -1,0 +1,257 @@
+{
+  "id": "pavlova",
+  "about": {
+    "en": "A crisp meringue shell with a soft center and a cloud of whipped cream. Fresh kiwi, strawberries and tart passion fruit balance the sweetness.",
+    "fil": "Malutong na meringue na malambot ang gitna, may makapal na whipped cream sa ibabaw. Binabalanse ng sariwang kiwi, strawberry at maasim na passion fruit ang tamis.",
+    "it": "Un guscio di meringa croccante con il cuore morbido e una nuvola di panna montata. Kiwi fresco, fragole e frutto della passione asprigno bilanciano la dolcezza."
+  },
+  "drink": {
+    "en": "Earl Grey tea",
+    "fil": "Earl Grey tea",
+    "it": "Tè Earl Grey"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 75,
+    "wait": 120
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Meringue",
+        "fil": "Meringue",
+        "it": "Meringa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whites only, no yolk at all",
+            "fil": "puti lang, walang halong pula",
+            "it": "solo gli albumi, senza traccia di tuorlo"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine white sugar",
+            "fil": "Pinong puting asukal",
+            "it": "Zucchero bianco fine"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "caster sugar is best",
+            "fil": "mas mainam ang caster sugar",
+            "it": "tipo Zefiro"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "sifted",
+            "fil": "salain",
+            "it": "setacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "White vinegar",
+            "fil": "Puting suka",
+            "it": "Aceto bianco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "keeps the middle soft",
+            "fil": "pampalambot ng gitna",
+            "it": "tiene morbido il centro"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Topping",
+        "fil": "Pang-ibabaw",
+        "it": "Copertura"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Whipping cream",
+            "fil": "Whipping cream",
+            "it": "Panna fresca da montare"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "very cold, without gelatine",
+            "fil": "malamig na malamig, walang gelatine",
+            "it": "molto fredda, senza gelatina"
+          }
+        },
+        {
+          "food": {
+            "en": "Kiwis",
+            "fil": "Kiwi",
+            "it": "Kiwi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled and sliced",
+            "fil": "balatan at hiwain",
+            "it": "sbucciati e a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Strawberries",
+            "fil": "Strawberry",
+            "it": "Fragole"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and cut up",
+            "fil": "hugasan at hiwain",
+            "it": "lavate e tagliate"
+          }
+        },
+        {
+          "food": {
+            "en": "Passion fruits",
+            "fil": "Passion fruit",
+            "it": "Frutti della passione"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in half, pulp scooped out",
+            "fil": "hatiin at kutsarahin ang laman",
+            "it": "a metà, polpa tolta col cucchiaio"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 120°C, or 100°C with fan. Line a tray with baking paper.",
+        "fil": "Painitin ang oven sa 120°C, o 100°C kung may fan. Sapinan ng baking paper ang tray.",
+        "it": "Scalda il forno a 120°C, o 100°C se ventilato. Copri una teglia con carta da forno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Beat the egg whites in a clean, dry bowl until they stand in soft peaks.",
+        "fil": "Batihin ang puti ng itlog sa malinis at tuyong mangkok hanggang bumula at tumayo nang malambot.",
+        "it": "Monta gli albumi in una ciotola pulita e asciutta finché formano punte morbide."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Keep beating and add the sugar one spoon at a time, until thick, shiny and not grainy.",
+        "fil": "Ituloy ang pagbati at isa-isang kutsarang idagdag ang asukal, hanggang malapot, makintab at hindi na magaspang.",
+        "it": "Continua a montare e unisci lo zucchero un cucchiaio alla volta, finché è denso, lucido e senza granelli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold in the cornstarch and vinegar. Pipe or spoon four round nests onto the tray, with a dip in the middle.",
+        "fil": "Ihalo nang dahan-dahan ang cornstarch at suka. Gumawa ng apat na bilog na pugad sa tray, may lubog sa gitna.",
+        "it": "Unisci piano amido e aceto. Con la tasca o il cucchiaio forma sulla teglia quattro nidi rotondi, con un incavo al centro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake until the outside is dry and crisp and the nests lift off the paper.",
+        "fil": "I-bake hanggang tuyo at malutong ang labas at natatanggal na sa papel.",
+        "it": "Inforna finché l'esterno è asciutto e croccante e i nidi si staccano dalla carta."
+      },
+      "minutes": 75
+    },
+    {
+      "text": {
+        "en": "Turn off the oven. Leave the nests inside, door closed, until cold.",
+        "fil": "Patayin ang oven. Iwan sa loob ang meringue, sarado ang pinto, hanggang lumamig.",
+        "it": "Spegni il forno. Lascia dentro i nidi, a sportello chiuso, finché sono freddi."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Whip the cold cream until it just holds its shape.",
+        "fil": "Batihin ang malamig na cream hanggang tumayo na ito.",
+        "it": "Monta la panna fredda finché tiene appena la forma."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill the nests with cream just before eating. Top with the kiwi, strawberries and passion fruit.",
+        "fil": "Lagyan ng cream ang meringue bago mismo kainin. Ipatong ang kiwi, strawberry at passion fruit.",
+        "it": "Riempi i nidi di panna appena prima di mangiare. Completa con kiwi, fragole e frutto della passione."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The middle stays soft, so for small children, pregnant women, older or ill people use pasteurised egg whites. Put leftovers with cream in the fridge within 2 hours.",
+    "fil": "Malambot ang gitna, kaya gumamit ng pasteurized na puti ng itlog para sa maliliit na bata, buntis, matatanda o may sakit. Ilagay sa ref ang tirang may cream sa loob ng 2 oras.",
+    "it": "Il centro resta morbido: per bambini piccoli, donne incinte, anziani o malati usa albumi pastorizzati. Metti in frigo gli avanzi con la panna entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://joyofbaking.com/printpages/MiniPavlovasprint.html",
+      "title": "Mini Pavlovas Recipe (Joy of Baking)"
+    },
+    {
+      "url": "https://www.recipetineats.com/pavlova-bombs/",
+      "title": "Pavlova Bombs (RecipeTin Eats)"
+    },
+    {
+      "url": "https://natashaskitchen.com/mini-pavlovas-video-recipe/",
+      "title": "Pavlova Recipe (Natasha's Kitchen)"
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety",
+      "title": "What You Need to Know About Egg Safety (FDA)"
+    }
+  ],
+  "unsure": "The recipe pages could not be opened from this session (network settings). Amounts and method were compared with the text the web search showed from the pages listed, not with the full pages. The recipe makes four single pavlovas, as the pictures show, not one big one. Sources bake small ones 1 to 1 1/2 hours at different heats; 75 minutes at 120°C is our middle choice and needs a test bake. The bowl of lumpy white powder was read as cornstarch, the jug as cream. The vinegar is not in the picture but all common recipes use an acid. No vanilla, because it often holds alcohol."
+}

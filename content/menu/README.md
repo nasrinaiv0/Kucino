@@ -12,6 +12,10 @@ A dish with a recipe shows these pictures ahead of any added in the photo consol
 4. For a dish the list does not know, add it to `dishes.json` with its number, name, country (ISO 3166 code), kind and main ingredient, and run the command again.
 5. If the dish has a recipe, look at each picture first. It must not show anything the recipe does not have, above all pork on a dish that carries the halal mark. Name the pictures that may be used in `shots`, and say why in `why`.
 
+## Menus
+
+`menus.json` lists the owner's menus with their dishes in order. `recipes/` holds the recipe of each of those dishes: amounts, steps, safety and drink in English, Filipino and Italian, checked by `packages/domain/draft.ts`. They have no 3D ingredients yet. The dishes that came with a menu have a number beginning with v. Their pictures are cut from its pages and may be smaller than the others. When sharp ones arrive, put them in folders with the same numbers and run `tools/library.ts` again.
+
 ## When a recipe arrives
 
 Add it to `content/recipes` under the same name as here. The dish then leaves "Coming soon" by itself.

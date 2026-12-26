@@ -8,6 +8,7 @@ import type {
   Scaled,
   Session,
 } from '../../packages/contracts/cooking.ts'
+import type { ServedDraft } from '../../packages/contracts/draft.ts'
 import type { Plan, PlanRequest, Week, WeekRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
 import { shownTo } from './diet/choice.ts'
@@ -367,6 +368,23 @@ export class Kitchen {
       if (cached?.recipe.id === card.id && cached.recipe.version === card.version && cached.locale === locale)
         return cached
       throw e
+    }
+  }
+  /** The recipe of a dish on a menu. The last answer for the same number of people serves offline. */
+  async draft(id: string, people?: number): Promise<ServedDraft> {
+    const key = ['menu', id, language, people ?? 'base'].join('.')
+    try {
+      if (this.disconnected || !navigator.onLine) throw new TypeError('offline')
+      const data = await this.#request<ServedDraft>(
+        `menu/${id}?locale=${language}${people ? `&portions=${people}` : ''}`,
+      )
+      await this.#cache(key, data)
+      return data
+    } catch (error) {
+      if (error instanceof ApiError) throw error
+      const cached = await this.#read<ServedDraft>(key)
+      if (cached?.id === id) return cached
+      throw error
     }
   }
   /**

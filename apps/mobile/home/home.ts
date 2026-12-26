@@ -11,6 +11,8 @@ import { topDishes } from '../hearts/top.ts'
 import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
+import { comingSoon } from '../menu/load.ts'
+import { tableCard } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
 import { head } from '../shell/chrome.ts'
 import { logo } from '../shell/logo.ts'
@@ -96,6 +98,11 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     top.refresh()
   }
   refresh()
+  // Under the fold, and filled once the app is open: the first screen never waits for it.
+  const table = el('section', 'on-table')
+  void comingSoon().then((dishes) =>
+    table.replaceChildren(...[tableCard(dishes)].filter((card) => card !== null)),
+  )
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   more.href = '#/chefs'
   const settings = t('Settings', 'Mga setting', 'Impostazioni')
@@ -128,6 +135,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
       ),
       mine,
       top.root,
+      table,
       categories(cards).root,
       chefs.length > 0 &&
         el(

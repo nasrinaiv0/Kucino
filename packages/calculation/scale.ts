@@ -1,6 +1,8 @@
 import type { Amount, Locale, Recipe, Scaled, Unit } from '../contracts/cooking.ts'
+import type { Draft, ServedDraft } from '../contracts/draft.ts'
+import type { Local } from '../contracts/recipe.ts'
 
-export function validPortions(recipe: Recipe, portions: string) {
+export function validPortions(recipe: Pick<Recipe, 'servings'>, portions: string) {
   if (typeof portions !== 'string') return false
   return recipe.servings === null
     ? /^(?:[1-8]|[0-7]\.5)$/.test(portions)
@@ -90,8 +92,8 @@ function measure(amount: Amount | null, locale: Locale) {
           : words[1]
   return `${readable(min) + (max ? `–${readable(max)}` : '')} ${term}`.trim()
 }
-// Only the API constructs canonical quantities. Keep exact fractions in transport and storage.
-export function scaleRecipe(recipe: Recipe, portions: string, locale: Locale): Scaled {
+/** One amount for another number of portions, exact, and as it is read out. */
+function scaler(recipe: Pick<Recipe, 'servings'>, portions: string, locale: Locale) {
   if (!validPortions(recipe, portions)) throw new RangeError('Invalid portions')
   const [multiplier, denominator] = rational(portions)
   function scale(value: string) {
@@ -99,12 +101,37 @@ export function scaleRecipe(recipe: Recipe, portions: string, locale: Locale): S
     const [n, d] = reduce(p * multiplier, q * denominator * BigInt(recipe.servings ?? 1))
     return d === 1n ? n.toString() : `${n}/${d}`
   }
-  const lines = recipe.ingredients.map((line) => {
-    const amount = line.amount
-    const scaled = amount
-      ? { unit: amount.unit, min: scale(amount.min), ...(amount.max ? { max: scale(amount.max) } : {}) }
-      : null
-    return { ...line, scaled, label: line.name[locale] ?? line.name.en, measurement: measure(scaled, locale) }
-  })
+  return (amount: Amount | null) => {
+    const scaled = amount && {
+      ...{ unit: amount.unit, min: scale(amount.min) },
+      ...(amount.max ? { max: scale(amount.max) } : {}),
+    }
+    return { scaled, measurement: measure(scaled, locale) }
+  }
+}
+// Only the API constructs canonical quantities. Keep exact fractions in transport and storage.
+export function scaleRecipe(recipe: Recipe, portions: string, locale: Locale): Scaled {
+  const scaled = scaler(recipe, portions, locale)
+  const lines = recipe.ingredients.map((line) => ({
+    ...line,
+    label: line.name[locale] ?? line.name.en,
+    ...scaled(line.amount),
+  }))
   return { recipe, portions, locale, lines }
+}
+/** The recipe of a dish from a menu, in one language and for this many people. */
+export function serveDraft(draft: Draft, portions: string, locale: Locale): ServedDraft {
+  const scaled = scaler({ servings: draft.serves }, portions, locale)
+  const say = (text: Local) => text[locale] ?? text.en
+  return {
+    ...{ id: draft.id, portions, locale, serves: draft.serves, minutes: draft.minutes },
+    ...{ about: say(draft.about), drink: say(draft.drink), safety: say(draft.safety) },
+    parts: draft.parts.map(({ name, lines }) => ({
+      name: name && say(name),
+      lines: lines.map(({ food, how, amount }) => ({
+        ...{ food: say(food), how: how ? say(how) : '', measurement: scaled(amount).measurement },
+      })),
+    })),
+    steps: draft.steps.map(({ text, minutes }) => ({ text: say(text), minutes })),
+  }
 }

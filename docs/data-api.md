@@ -97,6 +97,8 @@ Generate plan: POST /v1/plans/generate
 ```
 Response schema: plan_id, revision, status (feasible/estimated_feasible/infeasible/needs_data), assumptions, meal allocations with recipe_version_id and scaled quantities, shopping lines with required/purchase quantities, packs, currency and source/time, checkout subtotal/discounts/fees/total, unknown cost count, estimate range, pantry allocation, consumed-cost estimate, estimated nutrients per serving and missing values, warnings, remaining budget, alternatives. If unknown totals cannot be bounded, total may be null and feasibility needs_data; never label as guaranteed budget fit. Allergen status unspecified is visible and does not imply allergy-free food.
 
+Local service, 26 December 2026: `GET /v1/menu/{id}?portions=1..24&locale=en|fil|it` answers the recipe of a dish on one of the owner's menus (`packages/contracts/draft.ts`), with the amounts worked out for that many people. It is public, the same for everyone, and 404 for a dish without one.
+
 Local service, 26 December 2026: `GET /v1/recipes` cards carry `facts` (`packages/contracts/nutrition.ts`): `allergens.contains` and `allergens.may`, and `nutrition` per serving, or per batch where `servings` is null. `atLeast` names nutrients there is more of, `uncounted` and `similar` name recipe lines. All of it is estimated and none of it is a guarantee.
 
 ## 5. Events and transactions

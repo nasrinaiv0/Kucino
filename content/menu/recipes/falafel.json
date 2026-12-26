@@ -1,0 +1,442 @@
+{
+  "id": "falafel",
+  "about": {
+    "en": "Crisp chickpea fritters with a soft, parsley-green center. Served with warm pita, tahini, sliced tomatoes and pickled turnips.",
+    "fil": "Malutong na bola-bolang garbanzos na malambot at berde sa loob dahil sa parsley. May kasamang mainit na pita, tahini, hiniwang kamatis at atsarang turnip.",
+    "it": "Frittelle di ceci croccanti, con un cuore morbido e verde di prezzemolo. Servite con pita calda, tahina, pomodori a fette e rape sottaceto."
+  },
+  "drink": {
+    "en": "Mint lemonade",
+    "fil": "Lemonade na may mint",
+    "it": "Limonata alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 20,
+    "wait": 750
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Dried chickpeas",
+            "fil": "Tuyong garbanzos",
+            "it": "Ceci secchi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "not canned, and not cooked",
+            "fil": "huwag de-lata, at huwag lutuin",
+            "it": "non in scatola e non cotti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for soaking",
+            "fil": "pambabad",
+            "it": "per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small, cut in chunks",
+            "fil": "maliit, hiwain nang malalaki",
+            "it": "piccola, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "balatan",
+            "it": "sbucciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh parsley",
+            "fil": "Sariwang parsley",
+            "it": "Prezzemolo fresco"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves and thin stems, dry",
+            "fil": "dahon at malalambot na tangkay, tuyo",
+            "it": "foglie e gambi sottili, ben asciutti"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "rasi"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground coriander",
+            "fil": "Giniling na coriander",
+            "it": "Coriandolo in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1.5",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the falafel",
+            "fil": "para sa falafel",
+            "it": "per i falafel"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "white",
+            "fil": "puti",
+            "it": "bianchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito istantaneo per salati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso"
+          }
+        },
+        {
+          "food": {
+            "en": "Frying oil",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "such as sunflower or canola",
+            "fil": "gaya ng sunflower o canola oil",
+            "it": "per esempio di girasole"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tahini sauce",
+        "fil": "Tahini sauce",
+        "it": "Salsa tahina"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tahini",
+            "fil": "Tahini",
+            "it": "Tahina"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "stirred well in the jar",
+            "fil": "haluin muna sa garapon",
+            "it": "mescolata bene nel vasetto"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "fresh",
+            "fil": "sariwa",
+            "it": "fresco"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dikdikin",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the sauce",
+            "fil": "para sa sauce",
+            "it": "per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the sauce, a little at a time",
+            "fil": "para sa sauce, paunti-unti",
+            "it": "per la salsa, poco alla volta"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Pagdulot",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pita bread",
+            "fil": "Tinapay na pita",
+            "it": "Pane pita"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "warmed",
+            "fil": "initin",
+            "it": "caldo"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiwain",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled turnips",
+            "fil": "Atsarang turnip",
+            "it": "Rape sottaceto"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained",
+            "fil": "patuluin",
+            "it": "scolate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the chickpeas in 1 litre of cold water in the fridge overnight. Drain and dry them. Do not cook them.",
+        "fil": "Ibabad ang garbanzos sa 1 litrong malamig na tubig sa ref nang magdamag. Patuluin at patuyuin. Huwag lutuin.",
+        "it": "Mettete i ceci in 1 litro d'acqua fredda, in frigo, per tutta la notte. Scolateli e asciugateli. Non cuoceteli."
+      },
+      "minutes": 720
+    },
+    {
+      "text": {
+        "en": "Chop the chickpeas in a food processor with the onion, 3 garlic cloves, parsley, cumin, coriander and salt. Stop when it holds together.",
+        "fil": "Gilingin sa food processor ang garbanzos, sibuyas, 3 butil ng bawang, parsley, cumin, coriander at asin. Itigil kapag nabubuo na.",
+        "it": "Tritate nel mixer ceci, cipolla, 3 spicchi d'aglio, prezzemolo, cumino, coriandolo e sale. Fermatevi quando il composto sta insieme."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the sesame seeds and baking powder. Chill the mix, so it is easier to shape.",
+        "fil": "Ihalo ang linga at baking powder. Palamigin sa ref para mas madaling hubugin.",
+        "it": "Unite il sesamo e il lievito. Fate riposare in frigo: sarà più facile dare la forma."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Whisk the tahini, lemon juice, 1 garlic clove and salt. Add the water bit by bit, until the sauce is smooth.",
+        "fil": "Batihin ang tahini, katas ng lemon, 1 butil ng bawang at asin. Unti-untiing idagdag ang tubig hanggang kuminis ang sauce.",
+        "it": "Sbattete tahina, succo di limone, 1 spicchio d'aglio e sale. Aggiungete l'acqua poco alla volta, finché la salsa è liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Press the mix into about 20 small balls, each as big as a walnut.",
+        "fil": "Pisilin at bilugin ang halo sa mga 20 maliliit na bola, kasinlaki ng walnut.",
+        "it": "Formate circa 20 palline, grandi come una noce, premendo bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a deep pot, no more than one third full, to about 175°C. A crumb should sizzle at once.",
+        "fil": "Initin ang mantika sa malalim na kaldero, hanggang sangkatlo lang ang laman, sa mga 175°C. Dapat sumirit agad ang isang mumo.",
+        "it": "Scaldate l'olio a circa 175°C in una pentola alta, piena al massimo per un terzo. Una briciola deve sfrigolare subito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry a few balls at a time, turning them, until deep brown outside and hot and dry inside. Drain on paper.",
+        "fil": "Iprito nang paunti-unti habang binabaligtad, hanggang matingkad na brown sa labas at mainit at hindi na basa sa loob. Patuluin sa paper towel.",
+        "it": "Friggete poche palline alla volta, girandole, finché sono ben scure fuori e calde e asciutte dentro. Scolatele su carta."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Serve the falafel hot with the warm pita, tahini sauce, sliced tomatoes and pickled turnips.",
+        "fil": "Ihain nang mainit ang falafel kasama ang mainit na pita, tahini sauce, hiniwang kamatis at atsarang turnip.",
+        "it": "Servite i falafel caldi con la pita calda, la salsa tahina, i pomodori a fette e le rape sottaceto."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Hot oil can catch fire: never leave it alone, and turn off the heat if it smokes. Tahini and sesame seeds are sesame, a common allergy.",
+    "fil": "Puwedeng magliyab ang mainit na mantika: huwag itong iwan, at patayin ang apoy kapag umusok. May sesame (linga) ang tahini, at marami ang allergic dito.",
+    "it": "L'olio bollente può prendere fuoco: non lasciatelo mai da solo e spegnete se fa fumo. Tahina e semi contengono sesamo, un'allergia comune."
+  },
+  "checked": [
+    {
+      "url": "https://www.americastestkitchen.com/recipes/11179",
+      "title": "Falafel (America's Test Kitchen)"
+    },
+    {
+      "url": "https://feelgoodfoodie.net/recipe/falafel/",
+      "title": "Perfect Falafel Recipe (Feel Good Foodie)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/alton-brown/falafel-recipe-1923733",
+      "title": "Falafel Recipe (Alton Brown, Food Network)"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/12481-vegan-tahini-sauce",
+      "title": "Vegan Tahini Sauce (America's Test Kitchen)"
+    },
+    {
+      "url": "https://www.manchesterfire.gov.uk/your-safety/fire-safety/cooking-and-kitchen-safety/deep-frying-with-oil",
+      "title": "Deep frying with oil (Greater Manchester Fire and Rescue)"
+    }
+  ],
+  "unsure": "Sources were read as search extracts, not full pages. Cumin, coriander, baking powder and lemon are not in the pictures; I added them because published recipes use them. Published oil temperatures run from 163 to 185°C; I chose 175°C. The table picture shows tea, not the mint lemonade of the menu. The chopped tomato and parsley salad on the plate is left out as a side. Not cooked in a test kitchen."
+}
