@@ -5,6 +5,8 @@ import type { Allergen, Balance, Macros } from './nutrition.ts'
 export const DAILY = ['breakfast', 'lunch', 'dinner'] as const
 export const MEALS = [...DAILY, 'snack'] as const
 export type Meal = (typeof MEALS)[number]
+/** The most days one request may plan. */
+export const WEEK = 7
 /** The dishes chosen for one day. */
 export type DayMenu = Partial<Record<Meal, string>>
 /** Whole centavos, so sums stay exact. */
@@ -190,6 +192,60 @@ export type Plan = {
    * usable answer, so the fixed rules read it. The line had been sent all the same.
    */
   model?: { provider: Provider; failed: boolean }
+  sources: Record<string, Source>
+  area: Local
+}
+
+/** Up to seven days, by their order. No date is sent: a week is only what is eaten on which day of it. */
+export type WeekRequest = Pick<
+  PlanRequest,
+  | 'budget'
+  | 'adults'
+  | 'kids'
+  | 'origin'
+  | 'locale'
+  | 'avoid'
+  | 'allergies'
+  | 'like'
+  | 'balance'
+  | 'home'
+  | 'prices'
+  | 'meat'
+> & {
+  /** What is chosen already, day by day from the first. Never changed. */
+  days: DayMenu[]
+  /** Meals to choose a dish for on every day that has none. Empty: only price what is chosen. */
+  fill: Meal[]
+}
+/** One shop for the whole week, set beside a budget only where one was named. */
+export type Shop = Omit<Basket, 'left_minor' | 'fits'> & { left_minor: number | null; fits: Fit | null }
+/** `gone`: no longer in the collection. `people`: it cannot be cooked for that many. */
+export type Unsuited = {
+  day: number
+  meal: Meal
+  recipeId: string
+  why: 'allergy' | 'avoid' | 'gone' | 'people'
+}
+/** A week by the order of its days. The server is never told a date, and never answers with one. */
+export type Week = {
+  /** What the shop was worked out for, so an answer kept on the device can be told from another week's. */
+  request: Pick<
+    WeekRequest,
+    'budget' | 'adults' | 'kids' | 'origin' | 'avoid' | 'allergies' | 'prices' | 'days'
+  > & { home: string[] }
+  days: Partial<Record<Meal, Serving>>[]
+  /** Chosen dishes that are not cooked, and why. They are in no total. */
+  unsuited: Unsuited[]
+  /** Meals asked for that no dish was found for. */
+  open: number
+  shop: Shop | null
+  /**
+   * The smallest budget in whole tens of pesos that covers the week, where the one named does not.
+   * Nothing without a budget, without a dish, or where it would be more than the planner takes.
+   */
+  raise: Money | null
+  /** Adult portions needed at each meal. A child counts as half. */
+  eaters: number
   sources: Record<string, Source>
   area: Local
 }

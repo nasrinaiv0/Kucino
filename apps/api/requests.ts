@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
+import { MEALS, WEEK } from '../../packages/contracts/plan.ts'
 import { slug, version } from '../../packages/domain/catalog.ts'
 
 export const scale = z.strictObject({ portions: z.string().max(6), locale: z.enum(['en', 'fil', 'it']) })
@@ -40,3 +42,42 @@ export const complete = z.strictObject({
   actualPortions: z.string().max(6),
   notes: z.string().max(500).optional(),
 })
+
+/** ₱20 to ₱100,000. */
+export const BUDGET = { min: 2000, max: 10_000_000 }
+export const PEOPLE = 12
+/** The longest list of foods, or of prices, that is read. */
+export const LISTED = 200
+const people = z.int().min(0).max(PEOPLE)
+export const country = z.string().regex(/^[A-Z]{2}$/)
+/** Who eats, what they may and like to eat, and what they pay: the same in every request for a plan. */
+export const household = {
+  budget: z
+    .strictObject({ amount_minor: z.int().min(BUDGET.min).max(BUDGET.max), currency: z.literal('PHP') })
+    .nullable(),
+  adults: people,
+  kids: people,
+  origin: z.union([z.enum(['auto', 'any']), country]),
+  locale: z.enum(['en', 'fil', 'it']),
+  avoid: z.array(slug).max(LISTED),
+  // One it cannot read is refused: an allergy that was sent must never be dropped in silence.
+  allergies: z.array(z.enum(ALLERGENS)).max(ALLERGENS.length),
+  like: z.array(slug).max(LISTED),
+  balance: z.boolean(),
+  home: z.array(slug).max(LISTED).optional(),
+  prices: z
+    .record(slug, z.int().min(0).max(BUDGET.max))
+    .refine((prices) => Object.keys(prices).length <= LISTED),
+  meat: slug.nullable(),
+}
+export const anybody = ({ adults, kids }: { adults: number; kids: number }) => adults + kids > 0
+/** The dishes chosen for a day, by their meal. */
+export const menu = z.partialRecord(z.enum(MEALS), slug)
+/** A week counts its days from the first. A date has no place in it, so one that is sent is refused. */
+export const week = z
+  .strictObject({
+    ...household,
+    days: z.array(menu).min(1).max(WEEK),
+    fill: z.array(z.enum(MEALS)).max(MEALS.length),
+  })
+  .refine(anybody)
