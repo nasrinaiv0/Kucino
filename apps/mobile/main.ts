@@ -22,6 +22,9 @@ import { welcome, welcomeRow } from './intro/index.ts'
 import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
+import type { Soon } from './menu/dishes.ts'
+import { comingSoon } from './menu/load.ts'
+import { soonPage } from './menu/page.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
@@ -64,6 +67,7 @@ let revision = 0
 let current: RecipeCard | null = null
 let screen: Page | null = null
 let lastChef: string | null = null
+let lastDish: string | null = null
 let shownAt = ''
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
@@ -173,13 +177,17 @@ function show(page: Page, subject: string | null) {
   })
 }
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
-function pageFor(kind: string | undefined, id: string | undefined): Page | null {
+function pageFor(kind: string | undefined, id: string | undefined, soon: readonly Soon[]): Page | null {
   switch (kind) {
     case undefined:
     case '':
       return kitchen.cards.length ? homePage(kitchen, { open, settings, origin, bar, last: current }) : null
     case 'explore':
-      return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded })
+      return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded }, soon)
+    case 'dish': {
+      const dish = soon.find((one) => one.id === id)
+      return dish ? soonPage(dish, origin) : null
+    }
     case 'plan':
       return planPage(kitchen, { open, settings, origin })
     case 'chefs': {
@@ -204,11 +212,15 @@ async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const [path = ''] = location.hash.split('?')
   const [, kind, id, version] = path.split('/')
-  const page = pageFor(kind, id)
+  const soon = kind === 'explore' || kind === 'dish' ? await comingSoon() : []
+  if (token !== revision) return
+  const page = pageFor(kind, id, soon)
   if (page) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
+    const dish = kind === 'dish' ? (id ?? null) : null
+    show(page, chef ? `chef-${chef}` : (dish ?? lastDish ?? ((active && current?.id) || null)))
     lastChef = chef
-    show(page, chef ? `chef-${chef}` : (active && current?.id) || null)
+    lastDish = dish
     if (kind === 'explore' || kind === 'plan')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
@@ -433,4 +445,5 @@ void speak(tongue, false)
     followCloud(kitchen, () => void route())
     return route()
   })
+  .then(() => void comingSoon())
   .catch(failure)

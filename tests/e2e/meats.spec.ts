@@ -35,7 +35,7 @@ test('the chosen meat shows wherever dishes are browsed, and hiding pork leaves 
   page,
 }) => {
   await page.goto('/#/explore')
-  const tiles = page.locator('.catalog-item')
+  const tiles = page.locator('.page-scroll > .collection .catalog-item')
   await expect(tiles).toHaveCount(9)
   await expect(tiles.filter({ hasText: 'Sinigang' })).toHaveText(/^Sinigang/)
   await page.getByRole('button', { name: 'Filters' }).click()

@@ -3,6 +3,9 @@ import type { Kitchen } from '../data.ts'
 import { Search } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
+import type { Soon } from '../menu/dishes.ts'
+import { soonValues } from '../menu/find.ts'
+import { soonShelf } from '../menu/shelf.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
@@ -22,7 +25,7 @@ type Actions = {
 }
 const NOBODY: ReadonlySet<string> = new Set()
 
-export function explorePage(kitchen: Kitchen, actions: Actions): Page {
+export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly Soon[] = []): Page {
   const { excluded, open, origin, amount } = actions
   let shelf: Shelf = 'all'
   const choice = readChoice(location.hash)
@@ -75,12 +78,25 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
         note: cooking(card) ? t('Still cooking', 'Niluluto pa', 'In preparazione') : origin(card.country),
       }))
   }
+  /**
+   * Coming dishes that fit. They have no recipe to save or to have cooked, only to look forward
+   * to. What is in them is not known yet, so none is shown to someone who hides an ingredient.
+   */
+  const later = (wanted: Choice) =>
+    shelf === 'all' && !excluded.size
+      ? soon.filter(
+          (dish) =>
+            matches(soonValues(dish), wanted) &&
+            [dish.name, ...dish.country.map(origin)].join(' ').toLocaleLowerCase(language).includes(typed()),
+        )
+      : []
   const reset = () => {
     query.value = ''
     filter.clear()
   }
   const show = () => {
     const found = list(choice)
+    const coming = later(choice)
     offline.hidden = !kitchen.disconnected
     for (const option of shelves.children)
       if (option instanceof HTMLElement) pressed(option, option.dataset.shelf === shelf)
@@ -90,11 +106,14 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
         words: typed(),
         // Narrowed only if this shelf holds something once the search and filters are gone.
         narrowed: list(null, '', NOBODY).length > 0,
-        missing: missingKinds(kitchen.cards.map((card) => valuesOf(card))),
+        missing: missingKinds([...kitchen.cards.map((card) => valuesOf(card)), ...soon.map(soonValues)]),
         reset,
       })
-    results.replaceChildren(...(found.length ? found.map((entry) => tile(entry, open)) : [empty()]))
-    filter.update(found.length)
+    const none = !found.length && !coming.length
+    results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open))))
+    results.hidden = !found.length && !none
+    waiting.show(coming, typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0))
+    filter.update(found.length + coming.length)
     kinds.update()
     note.hidden = shelf !== 'all' || !choice.type.has('special')
   }
@@ -103,16 +122,21 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
     history.replaceState(history.state, '', address('#/explore', choice))
     kinds.reveal()
   }
+  const waiting = soonShelf(origin)
   const filter = dishFilter({
     cards: kitchen.cards,
     choice,
     excluded,
+    soon: soon.map(soonValues),
     origin,
-    count: (facet: Facet, value: string) => list({ ...choice, [facet]: new Set([value]) }).length,
+    count: (facet: Facet, value: string) => {
+      const wanted = { ...choice, [facet]: new Set([value]) }
+      return list(wanted).length + later(wanted).length
+    },
     changed: () => show(),
     settled,
   })
-  const kinds = categories(kitchen.cards, choice)
+  const kinds = categories(kitchen.cards, choice, soon)
   const note = el(
     'div',
     'fine',
@@ -162,6 +186,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions): Page {
       note,
       offline,
       results,
+      waiting.root,
     ),
     actions.bar('explore'),
   )

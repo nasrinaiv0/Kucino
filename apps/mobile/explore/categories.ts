@@ -1,15 +1,17 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { dishPhoto } from '../home/deck.ts'
 import { gather } from '../meats/family.ts'
+import type { Soon } from '../menu/dishes.ts'
 import { el, picture, t } from '../ui.ts'
 import { address, type Choice, TYPES, valuesOf } from './facets.ts'
 import { valueName } from './labels.ts'
 
 /**
  * Round photo links for each kind of dish, the owner's specials first. A kind with no recipe
- * has no photo and no link here: the filter sheet names those in words instead.
+ * takes its photo from a dish that is coming soon. One with neither has no link here: the filter
+ * sheet names those in words instead.
  */
-export function categories(all: RecipeCard[], choice?: Choice) {
+export function categories(all: RecipeCard[], choice?: Choice, soon: readonly Soon[] = []) {
   const cards = gather(all, null)
   const links = new Map<string, HTMLAnchorElement>()
   const taken = new Set<string>()
@@ -17,9 +19,10 @@ export function categories(all: RecipeCard[], choice?: Choice) {
     const dishes = cards.filter((card) => valuesOf(card).type.includes(type))
     // Each circle shows a different dish while there are enough to go round.
     const face = dishes.find((card) => !taken.has(card.id)) ?? dishes[0]
-    if (!face) return []
-    taken.add(face.id)
-    const photo = dishPhoto(face)
+    const later = soon.find((dish) => dish.type === type && dish.finished)
+    if (!face && !later) return []
+    if (face) taken.add(face.id)
+    const photo = face ? dishPhoto(face) : later?.photos[0]
     const item = el(
       'a',
       'category',

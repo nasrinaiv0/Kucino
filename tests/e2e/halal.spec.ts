@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 
 test('dishes that can be cooked halal carry the mark, and the pork dish does not', async ({ page }) => {
   await page.goto('/#/explore')
-  const dishes = page.locator('.catalog-item')
+  const dishes = page.locator('.page-scroll > .collection .catalog-item')
   await expect(dishes.filter({ hasText: 'Chicken Adobo' })).toHaveAccessibleName(/Halal-friendly$/)
   await expect(dishes.filter({ hasText: 'Sinigang' }).locator('.halal')).toHaveCount(0)
   await expect(page.locator('.catalog-item .halal')).toHaveCount((await dishes.count()) - 1)
@@ -57,6 +57,8 @@ test('Explore can show only halal-friendly dishes, from an address that can be s
   await expect(page.locator('.catalog-item')).not.toHaveCount(0)
   // The pork soup leaves, and the same soup cooked with beef stands in for it.
   await expect(page.getByRole('button', { name: /^Sinigang/ })).toHaveCount(0)
-  await expect(page.locator('.catalog-item').filter({ hasText: 'Beef Sinigang' })).toHaveCount(1)
+  await expect(
+    page.locator('.page-scroll > .collection .catalog-item').filter({ hasText: 'Beef Sinigang' }),
+  ).toHaveCount(1)
   await expect(page.locator('.chosen').getByRole('button')).toHaveText(['Halal-friendly'])
 })

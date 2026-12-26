@@ -26,8 +26,10 @@ test.describe('Edition and profile transport faults', () => {
     await expect(dialog).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
     await page.getByRole('button', { name: 'Recipes', exact: true }).click()
-    await expect(page.locator('.catalog-item')).toHaveCount(8)
-    await expect(page.locator('.catalog-item').filter({ hasText: 'Chicken Adobo' })).toHaveCount(0)
+    await expect(page.locator('.page-scroll > .collection .catalog-item')).toHaveCount(8)
+    await expect(
+      page.locator('.page-scroll > .collection .catalog-item').filter({ hasText: 'Chicken Adobo' }),
+    ).toHaveCount(0)
   })
 })
 

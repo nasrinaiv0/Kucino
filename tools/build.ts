@@ -5,14 +5,19 @@ import { build, type Plugin } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
+import { menuLibrary } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { shelfLibrary } from './shelves.ts'
 import { videoLibrary } from './videos.ts'
 
 const dest = 'build/web'
+/** The page's own first colour, as in apps/mobile/index.html. */
+const LAUNCH = '#231610'
 const stamp = (data: Buffer | string) => createHash('sha256').update(data).digest('hex').slice(0, 16)
 const cache: string[] = []
+const made = new Set<string>()
 async function emit(file: string, data: Buffer | string) {
+  made.add(file)
   await writeFile(`${dest}/${file}`, data)
   return `/${file}`
 }
@@ -32,6 +37,9 @@ const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('
 const recipeIds = (await readdir('content/recipes'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => f.slice(0, -5))
+// The owner's own pictures of a dish come before photos from elsewhere.
+const { cooked, soon } = await menuLibrary('content/menu', recipeIds, emit)
+for (const [dish, own] of Object.entries(cooked)) photos[dish] = [...own, ...(photos[dish] ?? [])]
 const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)
 const stills = z
   .record(z.string(), z.number().min(0.3).max(3))
@@ -81,6 +89,7 @@ const js = await build({
   metafile: true,
   define: {
     __PHOTOS__: JSON.stringify(photos),
+    __MENU__: JSON.stringify(soon),
     __VIDEOS__: JSON.stringify(videos),
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
@@ -169,12 +178,32 @@ for (const name of needed) cache.push(`/${basename(name)}`)
 // still opens in that language with no connection. The other languages are never fetched.
 for (const [name, output] of entries) {
   const inputs = Object.keys(output.inputs)
+  // The list of coming dishes is kept in the same way. Its pictures are not.
+  if (inputs.includes('apps/mobile/menu/dishes.ts')) onUse.push(`/${basename(name)}`)
   if (inputs.length > 0 && inputs.every((input) => input.startsWith('apps/mobile/locales/')))
     onUse.push(`/${basename(name)}`)
 }
 cache.push(stylesheet)
 const shell = await readFile('apps/mobile/index.html', 'utf8')
-const html = shell.replace('@style@', stylesheet).replace('@entry@', main)
+// The owner's icon, for the browser's tab and for a phone's home screen.
+const image = async (name: string) => {
+  const data = await readFile(`content/icons/${name}.png`)
+  return emit(`${name}-${stamp(data)}.png`, data)
+}
+const manifest = JSON.stringify({
+  ...{ name: 'Kucino', short_name: 'Kucino', start_url: '/', display: 'standalone' },
+  ...{ background_color: LAUNCH, theme_color: LAUNCH },
+  icons: [
+    { src: await image('app-192'), sizes: '192x192', type: 'image/png' },
+    { src: await image('app-512'), sizes: '512x512', type: 'image/png' },
+  ],
+})
+const html = shell
+  .replace('@style@', stylesheet)
+  .replace('@entry@', main)
+  .replace('@favicon@', await image('favicon'))
+  .replace('@touch@', await image('touch'))
+  .replace('@manifest@', await emit(`app-${stamp(manifest)}.webmanifest`, manifest))
 await emit('index.html', html)
 const worker = await readFile('apps/mobile/worker.js', 'utf8')
 const version = stamp(worker + html + cache.join(','))
@@ -185,4 +214,6 @@ await emit(
     .replace('PRECACHE', JSON.stringify([...cache, '/']))
     .replace('KEEP_ON_USE', JSON.stringify(onUse)),
 )
+// Older builds may still lie in the same folder, so what belongs to this one is written down.
+await writeFile('build/files.json', JSON.stringify([...made].sort()))
 console.log('Shell', version)

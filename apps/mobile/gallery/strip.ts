@@ -1,5 +1,6 @@
-import { button, el, fill, picture, t } from '../ui.ts'
+import { button, el, picture, t } from '../ui.ts'
 import { openPhotos } from './lightbox.ts'
+import { enlargeName } from './made.ts'
 import { AI_IMAGE, type Photo } from './photos.ts'
 
 /** Says what kind of pictures these are, so an AI image never passes for a photo. */
@@ -19,14 +20,14 @@ function origin(photos: Photo[]) {
   )
 }
 
-export function photoStrip(photos: Photo[], dish: string) {
+export function photoStrip(photos: Photo[], dish: string, kind = origin(photos)) {
   if (!photos.length) return null
   const list = el('ul', 'strip')
   const root = el(
     'section',
     'photos',
     el('h2', '', t('Photos', 'Mga larawan', 'Foto')),
-    el('p', 'quiet', origin(photos)),
+    el('p', 'quiet', kind),
     list,
   )
   const shown = [...photos]
@@ -35,17 +36,7 @@ export function photoStrip(photos: Photo[], dish: string) {
     image.loading = 'lazy'
     const open = button('shot', null, () => openPhotos(shown, shown.indexOf(photo), open, dish), image)
     const item = el('li', '', open)
-    open.setAttribute(
-      'aria-label',
-      fill(
-        t(
-          'Enlarge photo {n} / {total}, {dish}',
-          'Palakihin ang larawan {n} / {total}, {dish}',
-          'Ingrandisci foto {n} / {total}, {dish}',
-        ),
-        { n: photos.indexOf(photo) + 1, total: photos.length, dish },
-      ),
-    )
+    open.setAttribute('aria-label', enlargeName(photos.indexOf(photo) + 1, photos.length, dish))
     // A photo that cannot load is removed rather than shown as an empty tile.
     image.addEventListener('error', () => {
       shown.splice(shown.indexOf(photo), 1)

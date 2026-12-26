@@ -583,6 +583,43 @@
     padding-block: 40px;
     text-align: center;
   }
+  /* Dishes to look forward to, under the ones that can be cooked. */
+  .soon {
+    margin-top: 34px;
+    display: grid;
+    gap: 14px;
+  }
+  .soon h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .collection[hidden] + .soon {
+    margin-top: 0;
+  }
+  .soon > .small-action {
+    justify-self: center;
+  }
+  /* The page of one. Its pictures are buttons, so they grow when tapped. */
+  .dish .chef-portrait {
+    display: block;
+    width: 100%;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .dish .chef-text .photos {
+    margin-top: 6px;
+  }
+  .raw-picture {
+    display: grid;
+    gap: 10px;
+  }
+  .raw-picture h2 {
+    font-size: 1.25rem;
+  }
+  .raw-picture .shot {
+    aspect-ratio: 4 / 3;
+  }
   /* A photo and its name as one surface. The photo dissolves into a flat fill of its
      own colour, so there is no edge between them. */
   .photo-card {

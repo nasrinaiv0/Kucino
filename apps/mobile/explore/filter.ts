@@ -2,13 +2,25 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { gather } from '../meats/family.ts'
 import { choices, filterButton, type Group } from '../shell/filter.ts'
 import { fill, inSentence, local, t, tn } from '../ui.ts'
-import { type Choice, FACETS, type Facet, limits, missingKinds, TYPES, unsaid, valuesOf } from './facets.ts'
+import {
+  type Choice,
+  FACETS,
+  type Facet,
+  type Found,
+  limits,
+  missingKinds,
+  TYPES,
+  unsaid,
+  valuesOf,
+} from './facets.ts'
 import { dishCount, facetName, notYet, valueName } from './labels.ts'
 
 type Options = {
   cards: RecipeCard[]
   choice: Choice
   excluded: Set<string>
+  /** What dishes without a recipe yet can be found under. */
+  soon: readonly Found[]
   origin: (country: string) => string
   /** How many dishes one choice would show, with the other groups as they are. */
   count: (facet: Facet, value: string) => number
@@ -51,8 +63,8 @@ function aside(facet: Facet, silent: number) {
   ]
   return parts.filter((part) => part !== false).join(' ') || undefined
 }
-function facetGroups({ cards, choice, origin, count }: Options): Group[] {
-  const found = cards.map((card) => valuesOf(card))
+function facetGroups({ cards, choice, soon, origin, count }: Options): Group[] {
+  const found = [...cards.map((card) => valuesOf(card)), ...soon]
   // A dish cooked with several meats is one dish when counting what goes unsaid.
   const dishes = gather(cards, null).map((card) => valuesOf(card))
   return FACETS.flatMap((facet) => {

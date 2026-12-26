@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from '../icons.ts'
 import { button, el, fill, icon, link, motion, picture, pieces, sheet, t } from '../ui.ts'
 import { type Motion, offset, place, settle, spring } from './drum.ts'
+import { madeByAI } from './made.ts'
 import { AI_IMAGE, type Photo } from './photos.ts'
 
 // Degrees between neighbouring photos on the cylinder.
@@ -55,12 +56,7 @@ export function openPhotos(photos: Photo[], start: number, origin: HTMLElement, 
     const photo = photos[index]
     if (!photo) return
     view.title.textContent = `${index + 1} / ${total}`
-    if (photo.license === AI_IMAGE)
-      credit.textContent = t(
-        'AI image made for Kucino',
-        'Larawang gawa ng AI para sa Kucino',
-        'Immagine creata con l’IA per Kucino',
-      )
+    if (photo.license === AI_IMAGE) credit.textContent = madeByAI()
     else if (!photo.source)
       credit.textContent = fill(t('Photo by {author}', 'Larawan ni {author}', 'Foto di {author}'), {
         author: photo.author,

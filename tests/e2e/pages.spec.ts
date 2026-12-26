@@ -8,6 +8,8 @@ const overflow = (page: Page) =>
     return Math.max(inner, document.documentElement.scrollWidth - innerWidth)
   })
 
+/** The dishes that can be cooked. Those still to come have a shelf of their own under them. */
+const RECIPES = '.page-scroll > .collection .catalog-item'
 const NOT_ORIGINAL = 'Recipes are recreated, not original. Each page credits its source.'
 
 test('home turns through the dishes and opens the one in front', async ({ page }) => {
@@ -33,7 +35,7 @@ test('home turns through the dishes and opens the one in front', async ({ page }
 
 test('explore searches, hides an ingredient and explains an empty shelf', async ({ page }) => {
   await page.goto('/#/explore')
-  const tiles = page.locator('.catalog-item')
+  const tiles = page.locator(RECIPES)
   await expect(tiles).toHaveCount(9)
   await page.getByRole('searchbox').fill('italy')
   await expect(tiles).toHaveCount(2)
@@ -53,7 +55,7 @@ test('explore searches, hides an ingredient and explains an empty shelf', async 
   await expect(sheet.getByText('No match.')).toBeVisible()
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await expect(tiles).toHaveCount(9)
-  await page.getByRole('button', { name: 'Show 9 dishes' }).click()
+  await page.getByRole('button', { name: 'Show 117 dishes' }).click()
   await page.getByRole('button', { name: 'Saved' }).click()
   await expect(page.getByText('Nothing saved yet')).toBeVisible()
 })
@@ -61,7 +63,7 @@ test('explore searches, hides an ingredient and explains an empty shelf', async 
 test('categories and filters narrow the dishes and stay in the address', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('link', { name: 'Desserts' }).click()
-  const tiles = page.locator('.catalog-item')
+  const tiles = page.locator(RECIPES)
   await expect(tiles).toHaveCount(3)
   await expect(page.getByRole('link', { name: 'Desserts' })).toHaveAttribute('aria-current', 'true')
   await page.getByRole('button', { name: 'Filters, 1' }).click()
@@ -121,21 +123,21 @@ test('kinds of dish with no recipe are named in words and never offered', async 
   await sheet.getByRole('checkbox', { name: 'Soups' }).check()
   await sheet.getByRole('checkbox', { name: 'Desserts' }).check()
   // The sheet and the photo row are two views of one choice.
-  await page.getByRole('button', { name: 'Show 5 dishes' }).click()
+  await page.getByRole('button', { name: 'Show 18 dishes' }).click()
   await expect(page).toHaveURL(/#\/explore\?type=soup,dessert$/)
   await expect(page.locator('.category[aria-current]')).toHaveText(['Soups', 'Desserts'])
   // Someone who types a kind that is missing is told so, with one way back.
   await page.getByRole('searchbox').fill('pastry')
   await expect(page.getByText('No pastries yet.')).toBeVisible()
   await page.getByRole('button', { name: 'Show all dishes' }).click()
-  await expect(page.locator('.catalog-item')).toHaveCount(9)
+  await expect(page.locator(RECIPES)).toHaveCount(9)
   await expect(page.getByRole('searchbox')).toHaveValue('')
   await expect(page).toHaveURL(/#\/explore$/)
 })
 
 test('a meal, a time and a shared address each narrow the dishes truthfully', async ({ page }) => {
   await page.goto('/#/explore?meal=breakfast')
-  const tiles = page.locator('.catalog-item')
+  const tiles = page.locator(RECIPES)
   await expect(tiles).toHaveText([/Chicken Adobo/, /Pancit Bihon/])
   // Only one recipe publishes its times, and the sheet says how many do not.
   await page.goto('/#/explore?time=15')
@@ -161,7 +163,7 @@ test('a meal, a time and a shared address each narrow the dishes truthfully', as
 
 test('filters in use read as words that leave one by one, by touch or keyboard', async ({ page }) => {
   await page.goto('/#/explore?type=soup&country=IT')
-  const tiles = page.locator('.catalog-item')
+  const tiles = page.locator(RECIPES)
   const words = page.getByRole('list', { name: 'Filters in use' })
   // Nothing matches: the page says so and offers one way out, beside the words themselves.
   await expect(page.getByText('Nothing matches.')).toBeVisible()
