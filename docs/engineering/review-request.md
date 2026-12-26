@@ -354,3 +354,10 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 - [ ] The tools that measure a photo, Depth Anything V2 Small and MobileSAM (both Apache 2.0) and OpenCV (Apache 2.0), run only when a dish is made. Nothing of them is in the app.
 - [ ] Speed and heat on real phones were not measured. Here everything was drawn without a graphics chip.
 
+## 33. The planner for a week (calculation, privacy and allergies, Codex's domain)
+
+- [ ] **`POST /v1/plans/week`** (`apps/api/week.ts`, `packages/calculation/{week,swap,shop}.ts`) chooses up to 28 meals and prices one basket for them. Please check the choice, the pack rounding across days, and `raise`, the smallest budget that would do.
+- [ ] **Estimates behind it.** Pears now feed 6 and halo-halo counts per serving. Seven pack sizes have no source, and an ingredient without a price counts as nothing when two weeks are compared. The app shows a "+" behind such totals.
+- [ ] **Allergies.** A ruled-out dish is never chosen, and one already planned is flagged. With a fish or wheat allergy one meal a day can stay open, because so few dishes have recipes.
+- [ ] **Time.** 28 meals take about 30 ms with nine dishes and about 220 ms with 48, so the search needs another look before the menu grows. The address has no rate limit of its own.
+- [ ] **Privacy.** The plan is in `localStorage` (`kucino-week`) as dates and dish names. The server gets the order of days, never dates. Is that right for shared phones?

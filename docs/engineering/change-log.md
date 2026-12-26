@@ -497,3 +497,16 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Found by the full browser run.** The app gives the server ten seconds. That was one long timer, so when a phone froze the app and woke it later, the timer was already overdue and cut off an answer that had arrived. Home then stayed without its lists, and a refresh could end as "no connection".
 - `apps/mobile/data.ts` now counts only the seconds the app was awake.
 - **Tests:** `tests/e2e/hearts.spec.ts` jumps half a minute ahead in the middle of a request. It failed before the change. The "slow data" test in `intro.spec.ts` no longer waits for the browser to call the page loaded, which it cannot be while the test holds the pictures back.
+
+## 26 December, a planner for the week (Claude)
+
+- **A fifth place in the bottom bar.** The planner shows seven days from today. Each has four meals: breakfast, lunch, dinner and a snack. An empty meal is one tap from the dishes that suit it.
+- **The chat can plan the whole week.** "Plan my whole week", typed or tapped, fills a small calendar of dish pictures. Any one can be changed. What is already in the planner stays as it is. Nothing is kept until "Save to planner".
+- **One dish or one day from the chat** can be saved too. The app asks which day, and names what it would replace.
+- **One shopping list for the week,** worked out by the server over all the meals together, so an opened pack is used up before another is bought.
+- **More money gives more variety.** A week that is too dear as wished has one dish at a time swapped for the one that saves most (`packages/calculation/swap.ts`). A larger budget never gives fewer different dishes.
+- **Allergies and wishes count.** A dish that no longer suits stays in its place with a warning and is not offered again. Its groceries are left off the list, and the list says so.
+- **It stays on this device.** The planner is not in the iCloud copy, "Erase my data" empties it, and yesterday drops off at midnight.
+- Offline, the last list stays and says how old it is. A changed plan gets no made-up list.
+- New texts are in all 71 languages. They were translated by machine and no native speaker has read them.
+- **Tests:** `tests/unit/week-plan.test.ts`, `tests/unit/week.test.ts`, `tests/e2e/planner.spec.ts`.
