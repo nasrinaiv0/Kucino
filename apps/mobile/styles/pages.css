@@ -196,6 +196,12 @@
     justify-content: space-between;
     gap: 12px;
     margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .section-top h2 {
+    flex: 1 1 min-content;
+    min-width: min-content;
+    overflow-wrap: break-word;
   }
   .more {
     display: inline-flex;
@@ -364,15 +370,17 @@
   }
   .filter-value {
     flex: 1;
-    min-width: 0;
+    min-width: min-content;
+    overflow-wrap: normal;
     overflow: hidden;
     color: var(--muted);
     font-weight: 500;
     text-align: end;
     text-overflow: ellipsis;
-    white-space: nowrap;
   }
   .filter-value.set {
+    min-width: 0;
+    white-space: nowrap;
     color: var(--sub);
     font-weight: 700;
   }
@@ -503,6 +511,7 @@
   }
   .categories li {
     flex: 0 0 var(--cell);
+    min-width: min-content;
   }
   /* Labels are wider than photos. The first photo still lines up with the page edge. */
   .categories li:first-child {
@@ -520,6 +529,9 @@
     text-decoration: none;
     text-wrap: balance;
     transition: transform 0.3s var(--snap);
+  }
+  .category span {
+    overflow-wrap: normal;
   }
   .category:active {
     transform: scale(0.96);
@@ -645,7 +657,11 @@
   }
   .photo-card small {
     margin-top: 2px;
+    font-size: clamp(0.76rem, 3.8vw, 0.86rem);
     color: #ffffffd9;
+    /* Only a very long country name on a very small phone is divided, and then as it is in print. */
+    hyphens: auto;
+    hyphenate-limit-chars: 12 4 4;
   }
   /* The halal mark: words alone in the corner of the plain fill, clear of the food. White
      here, since the fill is dark in both themes. */

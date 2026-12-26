@@ -19,6 +19,7 @@
         android:dataExtractionRules="@xml/data_extraction"
         android:enableOnBackInvokedCallback="true"
         android:hardwareAccelerated="true"
+        android:localeConfig="@xml/locales"
         android:networkSecurityConfig="@xml/network_security"
         android:supportsRtl="true">
         <activity

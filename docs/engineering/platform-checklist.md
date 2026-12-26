@@ -140,7 +140,7 @@ The owner wants steps read aloud, and the spoken words "pause" and "continue". N
 | Do not advertise what the app does not do. [Review 2.3][review] | Gap until built | Do not list a language on the shop page until the app itself is usable in it. |
 | Arabic, Hebrew and Urdu read from right to left, so the layout must flip. [Right to left][rtl], [Android][andrtl] | Gap | Nothing in the app sets the direction. Fix: set `dir` beside `lang` in `locale()`, `ui.ts:32-36`. Then flip back arrows, swipes and progress. Numbers, ticks and logos stay as they are. |
 | Let people choose the app's language in phone settings too. [Android][andlang] | Gap | The choice is only inside the app. Add Android's language list file, and list each language in `ios/Info.plist`. |
-| Text must fit and be readable in every script. | Gap | The two fonts load Latin letters only, so others fall back to the phone's font. About 330 texts are written in the code in three languages, so they need to move into language files first. |
+| Text must fit and be readable in every script. | Gap | The two fonts load Latin letters only, so others fall back to the phone's font. Since then: 71 language files, each measured at 320 wide. The phone's own fonts draw the other scripts. |
 
 ## App Store review
 

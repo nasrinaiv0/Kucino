@@ -336,3 +336,12 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Smaller things:** touch areas of 48 in the Android app, no text under 12, links that are easier to press, and short messages that stay at least 5 seconds and go away with a tap.
 - What was closed and what is open: [platform checklist](platform-checklist.md#what-has-been-closed-since).
 - **Tests:** `tests/e2e/alarm.spec.ts`, a large-text case in `tests/e2e/phone.spec.ts`, icons, launch colours and links in `tests/native/check.py`, and a return to the last page in the Android host tests.
+
+## 26 December, 71 more languages (Claude)
+
+- **74 languages.** English, Filipino and Italian were there. The other 71 cover the languages Apple and Google list for shop pages, with regional kinds sharing one text. A phone set to one of them opens Kucino in it, and Settings has the full list to search. Each is one file in `apps/mobile/locales`, fetched only when chosen and kept for use offline.
+- **Recipes, safety notes and what is read aloud stay in English** in those 71. Settings says so.
+- **Written by machine, checked twice by machine, never by a native speaker.** The second look covered the 67 lines where a mistake could hurt someone or break a promise. It corrected 245, for example "Check time" that told the cook to check the food (most languages), a Malay "lamb" that meant goat, a Bulgarian "beef" that meant veal, and a line about left out allergens that could be read as "put in" in ten languages.
+- **Room for long words.** Meal buttons stand two and two, columns grow and the recipe's three tabs get smaller where a word would break. All 74 were measured at 320 wide on six pages: nothing runs off the screen.
+- The phone apps list the same languages for the phone's own settings (`Info.plist`, `res/xml/locales.xml`). The permission texts and native buttons are still in three.
+- **Tests:** `tests/e2e/tongues.spec.ts` (German, Russian, Armenian, Tamil, Arabic and Hebrew at 320, and Japanese offline), `tests/unit/locales.test.ts` (no missing, unused or broken text), and the language lists in `tests/native/check.py`.

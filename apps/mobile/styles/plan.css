@@ -391,9 +391,14 @@
   }
   /* A picture over its word: sunrise, sun and moon are known before they are read. */
   .plan-fields .drawn {
+    flex-wrap: wrap;
+  }
+  /* Two pairs share a row, or stand one under the other as soon as a word would not fit whole. */
+  .plan-fields .pair {
     display: grid;
-    /* Four in a row, or two and two where the text is so large that four would not fit. */
-    grid-template-columns: repeat(auto-fit, minmax(clamp(22%, (16rem - 100%) * 999, 46%), 1fr));
+    grid-template-columns: repeat(2, minmax(min-content, 1fr));
+    flex: 1 1 45%;
+    min-width: min-content;
   }
   .plan-fields .drawn button {
     flex-direction: column;
@@ -402,7 +407,7 @@
     min-height: 60px;
     padding-inline: 2px;
     font-size: 0.82rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
   }
   /* Names of countries: as wide as the name, so a second row starts at the edge like the first. */
   .plan-fields .segments:not(.drawn) button {

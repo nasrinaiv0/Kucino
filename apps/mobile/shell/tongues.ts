@@ -3,12 +3,12 @@
  * read the app in. Regional kinds of one language (English for Australia, Spanish for Mexico)
  * share its words and keep their own way of writing numbers and dates.
  *
- * English, Filipino and Italian are written in the code by people. The rest are catalogues in
- * apps/mobile/locales, made by machine translation and not yet checked by native speakers.
+ * English, Filipino and Italian are written in the code itself. The rest are catalogues in
+ * apps/mobile/locales, made by machine translation. No native speaker has checked any of them.
  */
 export type Tongue = { tag: string; own: string; english: string; rtl?: true }
 
-/** Written by people. Recipes exist in these three only. */
+/** Written in the code. Recipes exist in these three only. */
 export const WRITTEN: readonly string[] = ['en', 'fil', 'it']
 
 export const TONGUES: readonly Tongue[] = [

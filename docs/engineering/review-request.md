@@ -225,3 +225,9 @@ Added on 26 December.
 - [ ] iPhone: `Assets.xcassets` is new in the Xcode project and in `build.sh` (`actool`, then a merge into `Info.plist`). It was written without a Mac, so it is unproven.
 - [ ] Still yours: Android target level 36, and web files inside the apps.
 
+## 19. Languages (content safety, legal)
+
+- [ ] 71 machine-made catalogues in `apps/mobile/locales`. Native readers are needed before any is offered in a shop, beginning with the allergy, temperature, halal, consent and price lines.
+- [ ] Recipes and safety notes appear in English inside those languages. Decide whether a market may be opened with that.
+- [ ] `t()` puts catalogue text on the page as text, never as HTML. Please confirm.
+

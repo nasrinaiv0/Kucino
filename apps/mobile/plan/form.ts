@@ -46,7 +46,9 @@ function pick<Value extends string>(
     pressed(option, value === chosen)
     return option
   })
-  row.append(...options)
+  // Pictures over words stand four in a row, or two and two where the longest word needs the room.
+  if (glyph) row.append(el('div', 'pair', ...options.slice(0, 2)), el('div', 'pair', ...options.slice(2)))
+  else row.append(...options)
   return row
 }
 const pesos = (text: string) => {

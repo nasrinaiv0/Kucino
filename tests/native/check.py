@@ -168,7 +168,6 @@ class TestNative(unittest.TestCase):
         self.assertEqual(info["UIDeviceFamily"], [1, 2])
         self.assertEqual(info["CFBundleSupportedPlatforms"], ["iPhoneSimulator"])
         self.assertEqual(info["CFBundleDevelopmentRegion"], "en")
-        self.assertEqual(set(info["CFBundleLocalizations"]), {"en", "fil", "it"})
         self.assertFalse(info.get("UIBackgroundModes"))
         # Offered only by a build that carries the entitlement.
         self.assertNotIn("KucinoCloud", info)
@@ -220,6 +219,18 @@ class TestNative(unittest.TestCase):
                 translated = (IOS / f"{language}.lproj/Localizable.strings").read_text()
                 self.assertEqual(set(re.findall(r'String\(localized: "([^"]+)"', swift)),
                                  set(re.findall(r'^"([^"]+)" = "[^"]+";', translated, re.MULTILINE)))
+
+    def test_offered_languages(self):
+        """The phone's own settings offer the languages of the page, no more and no fewer."""
+        written = {"en", "fil", "it"}
+        ours = written | {path.stem for path in (ROOT / "apps/mobile/locales").glob("*.json")}
+        self.assertGreater(len(ours), 70)
+        info = plistlib.loads((IOS / "Info.plist").read_bytes())
+        self.assertEqual(sorted(info["CFBundleLocalizations"]), sorted(ours))
+        app = xml.parse(ANDROID / "AndroidManifest.xml").find("application")
+        self.assertEqual(app.get(ATTR + "localeConfig"), "@xml/locales")
+        offered = [node.get(ATTR + "name") for node in xml.parse(ANDROID / "res/xml/locales.xml").iter("locale")]
+        self.assertEqual(sorted(offered), sorted(ours))
 
     def test_android_bars(self):
         for folder, light in (("values", "true"), ("values-night", "false")):

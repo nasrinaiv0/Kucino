@@ -386,6 +386,8 @@ export class Detail {
     ]
     this.#nav.setAttribute('aria-label', t('Recipe sections', 'Mga bahagi', 'Sezioni'))
     this.#nav.append(el('span', 'indicator'))
+    const words = names.flatMap((name) => name.split(/\s+/))
+    this.#nav.style.setProperty('--letters', String(Math.max(...words.map((word) => [...word].length))))
     for (const [i, name] of names.entries()) {
       const tab = button('tab', null, () => {
         const target = this.#sections[i]

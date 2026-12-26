@@ -16,6 +16,8 @@ A file gives the English text of the app and the same text in that language:
 - A language is offered in settings only when its file is here. The file is fetched when someone chooses that language, and kept on the device for use offline.
 - Recipes, safety notes and what is read aloud are not in these files. They stay in English for these languages.
 
-These files were written by machine and no reader of each language has checked them. `node tools/locales.ts` lists what a file lacks, has too much of, or has wrong, and the tests fail on any of the three.
+These files were written by machine in December 2026. The lines about allergies, heat, meat, halal, prices and privacy were read a second time in all 71 languages, again by machine, and 245 of them were corrected. No native speaker has checked any of it. The weakest are likely Lao, Zulu, Amharic, Khmer, Burmese, Romansh, Mongolian, Kyrgyz, Kazakh, Georgian and Armenian, so those readers are needed first.
+
+ `node tools/locales.ts` lists what a file lacks, has too much of, or has wrong, and the tests fail on any of the three.
 
 This folder must stay in the repository, even with no language in it: the build looks here.

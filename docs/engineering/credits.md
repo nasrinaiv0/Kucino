@@ -14,7 +14,7 @@ There is one weight, solid, and no star or sparkle shape anywhere, by owner dire
 
 ## The logo
 
-The chef beside the name was traced from the logo files the owner supplied on 25 December 2026 (`kucino_logo_white_transparent_2048x2048.png`) and is kept as one outline in `apps/mobile/shell/logo.ts`. **The owner has to confirm that it was made for Kucino and is free to use, and have the trademark checked.** The app icons in the same package are not used yet.
+The chef beside the name was traced from the logo files the owner supplied on 25 December 2026 (`kucino_logo_white_transparent_2048x2048.png`) and is kept as one outline in `apps/mobile/shell/logo.ts`. **The owner has to confirm that it was made for Kucino and is free to use, and have the trademark checked.** The app icons of both phone apps come from the same package, unchanged.
 
 ## The halal mark
 
