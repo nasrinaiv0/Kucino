@@ -1,5 +1,6 @@
 import type { Recipe } from '../../packages/contracts/cooking.ts'
-import { GROUPS, type Nameable } from '../../packages/domain/ask.ts'
+import { GROUPS } from '../../packages/domain/ask.ts'
+import type { Nameable } from '../../packages/domain/words.ts'
 
 export type Shelves = Record<string, { main: string[]; of?: string | undefined }>
 /** Ingredients by name, allergens as recipes declare them, and everyday groups such as "meat". */
@@ -30,5 +31,8 @@ export function pantryOf(recipes: Recipe[], shelves: Shelves): Nameable[] {
   }))
   // The id is the plainest name there is: "rice", "oil", "soy".
   const single = [...names].map(([id, words]) => ({ ids: [id], names: [id.replace('_', ' '), ...words] }))
-  return [...single, ...declared.values(), ...groups]
+  const dishes = recipes.map(
+    ({ id, title }): Nameable => ({ ids: [`dish_${id}`], names: Object.values(title), dish: true }),
+  )
+  return [...single, ...declared.values(), ...groups, ...dishes]
 }

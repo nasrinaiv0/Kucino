@@ -32,7 +32,9 @@ for (const { id, version } of catalog.recipes())
     const parts = scene?.ingredients.flatMap(({ raw, thumb }) => [raw, thumb]) ?? []
     for (const ref of [scene?.finished, scene?.preview, ...parts]) if (ref) linked.set(ref.url, ref.sha256)
   }
-const overrides: Record<string, { contentType: string }> = {}
+const overrides: Record<string, { contentType: string }> = Object.fromEntries(
+  pages.filter((file) => file.endsWith('.glb')).map((file) => [file, { contentType: 'model/gltf-binary' }]),
+)
 for (const [url, sha256] of linked) {
   const file = `library/${sha256}`
   if (overrides[file]) continue
@@ -51,10 +53,19 @@ await build({
   target: 'node24',
   legalComments: 'inline',
 })
-for (const path of ['recipes', 'locales', 'previews', 'bindings.json', 'prices.json', 'meals.json'])
-  await cp(`content/${path}`, `${API}/content/${path}`, { recursive: true })
-await cp('content/shelves.json', `${API}/content/shelves.json`)
-await cp('content/halal.json', `${API}/content/halal.json`)
+const CONTENT = [
+  'recipes',
+  'locales',
+  'previews',
+  'bindings.json',
+  'prices.json',
+  'meals.json',
+  'shelves.json',
+  'halal.json',
+  'nutrition.json',
+  'allergens.json',
+]
+for (const path of CONTENT) await cp(`content/${path}`, `${API}/content/${path}`, { recursive: true })
 await cp('db/migrations', `${API}/db/migrations`, { recursive: true })
 await copyFile('build/library/index.json', `${API}/build/library/index.json`)
 await writeFile(
@@ -95,4 +106,4 @@ await writeFile(
     1,
   ),
 )
-console.log(`${pages.length} files, ${Object.keys(overrides).length} models and stills, 1 function`)
+console.log(`${pages.length} files, ${linked.size} models and stills of recipes, 1 function`)

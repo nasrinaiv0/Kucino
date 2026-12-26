@@ -3,6 +3,8 @@ import { chefs } from '../chefs/chefs.ts'
 import { chefTile } from '../chefs/tile.ts'
 import type { Kitchen } from '../data.ts'
 import { categories } from '../explore/categories.ts'
+import { heart } from '../hearts/heart.ts'
+import { topDishes } from '../hearts/top.ts'
 import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
@@ -11,8 +13,9 @@ import { logo } from '../shell/logo.ts'
 import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { action, button, el, icon, local, picture, t } from '../ui.ts'
-import { deck, dishPhoto } from './deck.ts'
+import { action, button, el, icon, local, t } from '../ui.ts'
+import { deck } from './deck.ts'
+import { dishFace, pictured } from './face.ts'
 
 const CHEFS_SHOWN = 8
 const LOGO = 34
@@ -25,12 +28,14 @@ type Actions = {
   last: RecipeCard | null
 }
 function row(card: RecipeCard, note: string, open: () => void) {
-  const photo = dishPhoto(card)
+  const look = dishFace(card)
+  const photo = el('span', 'row-photo box', look?.image)
+  if (look?.tone) photo.style.setProperty('--tone', look.tone)
   return button(
     'row',
     null,
     open,
-    el('span', 'row-photo', photo && picture(photo.thumb)),
+    photo,
     el('span', 'row-text', el('small', '', note), el('strong', '', local(card.title))),
     icon(ChevronRight, 18),
   )
@@ -38,9 +43,11 @@ function row(card: RecipeCard, note: string, open: () => void) {
 export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const { cards: all } = kitchen
   const cards = gather(all, chosenMeat())
-  // A dish on either side shows at once that the counter turns.
   const last = cards.findIndex((c) => actions.last && familyOf(c.id) === familyOf(actions.last.id))
-  const start = last >= 0 ? last : Math.min(1, cards.length - 1)
+  // A photograph greets people first. Failing that, a dish on either side shows at once that
+  // the counter turns.
+  const photographed = cards.findIndex(pictured)
+  const start = last >= 0 ? last : photographed >= 0 ? photographed : Math.min(1, cards.length - 1)
   const name = el('h1', '')
   const place = el('p', 'place')
   const facing = el('div', 'facing', name, place)
@@ -54,7 +61,10 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     facing.classList.remove('fresh')
     void facing.offsetWidth // Restarts the short fade for the new name.
     facing.classList.add('fresh')
+    love.refresh()
   }
+  const love = heart(kitchen, () => shown)
+  const top = topDishes(kitchen, cards, actions.open)
   const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open, (card) =>
     actions.origin(card.country),
   )
@@ -73,6 +83,8 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
       ...kept.map((c) => row(c, t('Saved', 'Naka-save', 'Salvata'), () => actions.open(c))),
     )
     mine.hidden = !mine.childElementCount
+    love.refresh()
+    top.refresh()
   }
   refresh()
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
@@ -93,14 +105,20 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
           'div',
           'counter-text',
           facing,
-          action(
-            t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'),
-            CookingPot,
-            () => shown && actions.open(shown),
+          el(
+            'div',
+            'counter-actions',
+            action(
+              t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'),
+              CookingPot,
+              () => shown && actions.open(shown),
+            ),
+            love.root,
           ),
         ),
       ),
       mine,
+      top.root,
       categories(cards).root,
       chefs.length > 0 &&
         el(

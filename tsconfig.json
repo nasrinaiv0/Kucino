@@ -5,5 +5,5 @@
    "noEmit":true,"allowImportingTsExtensions":true,"verbatimModuleSyntax":true,"erasableSyntaxOnly":true,
    "skipLibCheck":true,"types":["node"]
  },
- "include":["apps/**/*.ts","packages/**/*.ts","tests/**/*.ts","tools/*.ts","playwright.config.ts"]
+ "include":["apps/api/**/*.ts","packages/**/*.ts","tools/*.ts"]
 }

@@ -11,8 +11,10 @@ type Input = {
   expanded: () => boolean
   slide: (dx: number) => void
   release: (dx: number, velocity: number) => void
+  /** One finger sideways turns the dish, because there is no other to go to. */
+  turns: boolean
 }
-// A single finger travelling sideways picks a dish (or a page of ingredients).
+// A single finger travelling sideways picks a dish (or a page of ingredients), if there are any.
 // Rotation uses two fingers, Shift with a mouse, a mostly vertical drag, or keys.
 type Gesture = 'undecided' | 'swipe' | 'rotate' | 'ignore'
 // Leave the screen edges to the iOS and Android system back gestures.
@@ -68,7 +70,8 @@ export class Orbit {
     surface.addEventListener(
       'wheel',
       (e) => {
-        if (e.ctrlKey || e.metaKey) return
+        // On a page that scrolls, the wheel belongs to the page.
+        if (e.ctrlKey || e.metaKey || this.#input.turns) return
         e.preventDefault()
         this.adjust(0, 0, Math.exp(-clamp(e.deltaY, -160, 160) * 0.002))
       },
@@ -169,7 +172,8 @@ export class Orbit {
     if (!from) return 'rotate'
     const x = Math.abs(event.clientX - from.x)
     if (x <= Math.abs(event.clientY - from.y) * 1.15) return 'rotate'
-    return from.x < EDGE || from.x > window.innerWidth - EDGE ? 'ignore' : 'swipe'
+    if (from.x < EDGE || from.x > window.innerWidth - EDGE) return 'ignore'
+    return this.#input.turns ? 'rotate' : 'swipe'
   }
   #centre() {
     let sum = 0

@@ -1,0 +1,154 @@
+/* What a dish can set off and what is in a serving: two flat fills, numbers first. */
+@layer facts {
+  .allergy,
+  .nutrition {
+    border-radius: var(--large);
+    font-size: 0.9rem;
+  }
+  .allergy {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--warm);
+  }
+  .allergy h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    font-weight: 750;
+    letter-spacing: 0;
+  }
+  .allergy dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin: 4px 0 0;
+  }
+  .allergy dl div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+  .allergy dd {
+    margin: 0;
+    font-weight: 800;
+  }
+  .allergy .quiet {
+    margin-top: 4px;
+    font-size: 0.83rem;
+  }
+
+  .nutrition {
+    margin-top: 1.6rem;
+    padding: 16px;
+    background: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .nutrition-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+  .energy {
+    margin-top: 2px;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--brand);
+  }
+  .macros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr));
+    gap: 12px;
+    margin: 12px 0 0;
+  }
+  .macro {
+    display: grid;
+    align-content: end;
+    min-width: 0;
+  }
+  .macro dt {
+    font-size: 0.83rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .macro dd {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  /* How much of the energy each one brings. The whole bar is all of it. */
+  .macro-bar {
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--action) 18%, transparent);
+  }
+  .macro-bar i {
+    display: block;
+    height: 100%;
+    background: var(--action);
+    clip-path: inset(0 100% 0 0 round 8px);
+    transition: clip-path 0.65s var(--ease);
+  }
+  .seen .macro-bar i {
+    clip-path: inset(0 calc(100% - 100% * var(--share)) 0 0 round 8px);
+  }
+  [dir="rtl"] .macro-bar i {
+    clip-path: inset(0 0 0 100% round 8px);
+  }
+  [dir="rtl"] .seen .macro-bar i {
+    clip-path: inset(0 0 0 calc(100% - 100% * var(--share)) round 8px);
+  }
+  .nutrition-more {
+    margin-top: 6px;
+  }
+  .nutrition-more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: var(--tap);
+    border-radius: var(--medium);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .nutrition-more summary::-webkit-details-marker {
+    display: none;
+  }
+  .nutrition-more summary svg {
+    transition: transform 0.3s var(--ease);
+  }
+  .nutrition-more[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .nutrition-more dl {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 12px;
+  }
+  .nutrition-more dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nutrition-more dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .nutrition-more p {
+    margin-top: 6px;
+    font-size: 0.83rem;
+  }
+  .nutrition-note {
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  .nutrition-more[open] + .nutrition-note {
+    margin-top: 12px;
+  }
+}

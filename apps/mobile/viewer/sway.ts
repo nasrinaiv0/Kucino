@@ -23,6 +23,8 @@ export type Nature = {
 }
 export const NATURES = {
   soup: { pace: 10.2, drag: 0.16, gain: 0.18, free: 0.9 },
+  /** Broth full of noodles and pieces: it follows the bowl late, and settles soon. */
+  stew: { pace: 11, drag: 0.34, gain: 0.07, free: 0.42 },
   dry: { pace: 19, drag: 0.3, gain: 0.045, free: 0.12 },
 } as const satisfies Record<string, Nature>
 

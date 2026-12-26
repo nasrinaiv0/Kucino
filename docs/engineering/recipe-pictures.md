@@ -2,6 +2,8 @@
 
 **Codex only.** The owner gave this job to Codex on 23 December 2026. Claude and other agents do not generate, edit or replace these pictures. Read [AGENTS.md](../../AGENTS.md) first.
 
+> **26 December:** the owner is supplying the pictures instead ([how they come in](../../content/menu/README.md)). Ask the owner before you make any.
+
 **The result:** 60 pictures, five for each of the twelve recipes, that look like photos from one real shoot. Kucino should look like it cooked and photographed its own food.
 
 The app is ready for them. It already accepts AI images, puts them ahead of a dish's other photos and credits them as "AI image made for Kucino".
@@ -35,7 +37,7 @@ Every recipe gets the same five, so the set feels planned.
 - Keep the dish inside the middle 70% of the picture. The app crops the edges on some screens.
 - Same bowl, plate and table in shots 1, 2 and 3 of a recipe.
 
-**Never show:** people, hands or faces, text, labels, logos or brands, borders or frames, coloured glows, studio gradients, floating food, or a style copied from a named photographer, chef or website. Do not feed the existing Wikimedia photos to the model as source images. Their licences ask for credit and sharing alike.
+**Never show:** people, hands or faces, text, labels, logos or brands, borders or frames, coloured glows, studio gradients, floating food, or a style copied from a named photographer, chef or website. Do not feed photos from the web to the model as source images.
 
 **Avoid the look of a 3D model.** The owner rejected our own tomato and papaya for this. Watch for:
 

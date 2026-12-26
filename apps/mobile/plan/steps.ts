@@ -1,6 +1,7 @@
 import type { Plan } from '../../../packages/contracts/plan.ts'
 import { fill, t } from '../ui.ts'
-import { BUDGET, isRecord, menuFrom, PEOPLE, slugs, type Wish, whole } from './wish.ts'
+import { isRecord, slugs, whole } from './checks.ts'
+import { BUDGET, menuFrom, PEOPLE, type Wish } from './wish.ts'
 import { peso } from './words.ts'
 
 /** A next step Kucino offers: what it is called, and the request once it is taken. */

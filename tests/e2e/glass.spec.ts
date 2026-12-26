@@ -1,4 +1,4 @@
-import { chromium, expect, type Page, test } from '@playwright/test'
+import { chromium, expect, type Locator, type Page, test } from '@playwright/test'
 import sharp from 'sharp'
 
 type Order = { height: number; radius: number; dark: boolean; tint: number[] }
@@ -102,9 +102,11 @@ test('a surface keeps its own colour under the kit’s glass, in case the graphi
     await expect(panel).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
     // Words on this much of the page's own colour stay readable with any photo behind them.
     const cover = await panel.evaluate((node) =>
-      Number(/\/ ([\d.]+)\)$/.exec(getComputedStyle(node).backgroundColor)?.[1] ?? 1),
+      Number(/\/ ([\d.]+)\)$/.exec(getComputedStyle(node, '::before').backgroundColor)?.[1] ?? 1),
     )
     expect(cover).toBeGreaterThan(0.7)
+    // It is not the surface's own background: the kit would frost that and turn the glass to milk.
+    await expect(panel).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
     await page.keyboard.press('Escape')
     await expect(page.locator('dialog')).toHaveCount(0)
   }
@@ -121,7 +123,11 @@ test('the page keeps its own glass until the kit’s picture is on the screen', 
           const canvas = bar.querySelector<HTMLCanvasElement>(':scope > canvas')
           const pen = new OffscreenCanvas(1, 1).getContext('2d')
           if (!canvas || !pen) return done(-1)
-          pen.drawImage(canvas, canvas.width / 2, canvas.height / 2, 1, 1, 0, 0, 1, 1)
+          // The picture is larger than the bar, so that the lens has room to swell.
+          const [all, own] = [canvas.getBoundingClientRect(), bar.getBoundingClientRect()]
+          const x = ((own.x + own.width / 2 - all.x) * canvas.width) / all.width
+          const y = ((own.y + own.height / 2 - all.y) * canvas.height) / all.height
+          pen.drawImage(canvas, x, y, 1, 1, 0, 0, 1, 1)
           done(pen.getImageData(0, 0, 1, 1).data[3] ?? -1)
         }
         const watch = new MutationObserver(look)
@@ -223,6 +229,138 @@ for (const [scheme, behind] of [
       .toBeGreaterThanOrEqual(4.5)
   })
 }
+const against = (a: number[], b: number[]) => {
+  const [more = 0, less = 0] = [weight(a), weight(b)].sort((x, y) => y - x)
+  return (more + 0.05) / (less + 0.05)
+}
+for (const scheme of ['light', 'dark'] as const) {
+  test(`marks and words on small glass stand out from food of any colour in the ${scheme} theme`, async ({
+    page,
+  }) => {
+    test.slow()
+    await page.emulateMedia({ colorScheme: scheme })
+    await page.goto('/#/explore')
+    await expect(page.locator('.tabs')).toHaveAttribute('data-glass-shown', '', { timeout: 20_000 })
+    await expect(page.locator('.search label')).toHaveAttribute('data-glass-shown', '', { timeout: 20_000 })
+    await page.evaluate(() => {
+      const wall = document.createElement('div')
+      wall.id = 'wall'
+      wall.style.cssText = 'position:fixed;inset:0;z-index:1'
+      document.querySelector('.page-scroll')?.after(wall)
+    })
+    const at = async (x: number, y: number) => {
+      const clip = { x: Math.round(x), y: Math.round(y), width: 2, height: 2 }
+      return [
+        ...(
+          await sharp(await page.screenshot({ clip }))
+            .raw()
+            .toBuffer()
+        ).subarray(0, 3),
+      ]
+    }
+    // The middle greys and browns are where the glass is about to turn from dark to light.
+    for (const colour of ['#666666', '#c0392b', '#d98e32', '#4a7a2a', '#999999']) {
+      await page.evaluate(
+        (flat) => document.getElementById('wall')?.style.setProperty('background', flat),
+        colour,
+      )
+      await expect
+        .poll(
+          async () => {
+            const seen = await page.evaluate(() => {
+              const pen = new OffscreenCanvas(1, 1).getContext('2d')
+              const paint = (node: Element | null, part?: string) => {
+                if (!pen || !node) return []
+                pen.clearRect(0, 0, 1, 1)
+                pen.fillStyle = getComputedStyle(node, part).color
+                pen.fillRect(0, 0, 1, 1)
+                return [...pen.getImageData(0, 0, 1, 1).data]
+              }
+              const box = (node: Element | null) => {
+                const { x = 0, y = 0, width = 0, height = 0 } = node?.getBoundingClientRect() ?? {}
+                return { x, y, width, height }
+              }
+              const open = document.querySelector('.tab-link[aria-current]')
+              return {
+                open: paint(open),
+                shut: paint(document.querySelector('.tab-link:not([aria-current])')),
+                words: paint(document.querySelector('.search input'), '::placeholder'),
+                tab: box(open),
+                field: box(document.querySelector('.search label')),
+              }
+            })
+            const { tab, field } = seen
+            const pill = await at(tab.x + 10, tab.y + tab.height / 2)
+            const bar = await at(tab.x + tab.width * 1.5, tab.y + 6)
+            const glass = await at(field.x + field.width * 0.8, field.y + field.height / 2)
+            const over = ([r = 0, g = 0, b = 0, a = 0]: number[], under: number[]) =>
+              [r, g, b].map((c, i) => c * (a / 255) + (under[i] ?? 0) * (1 - a / 255))
+            return (
+              against(over(seen.open, pill), pill) >= 3 &&
+              against(over(seen.shut, bar), bar) >= 3 &&
+              against(over(seen.words, glass), glass) >= 4.5
+            )
+          },
+          { message: colour, timeout: 20_000 },
+        )
+        .toBe(true)
+    }
+  })
+}
+const middle = async (node: Locator) => {
+  const box = await node.boundingBox()
+  if (!box) throw new Error('not on the page')
+  return [box.x + box.width / 2, box.y + box.height / 2] as const
+}
+test('a finger lifts the lens off the open tab, slides it, and opens the tab it is let go on', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const tabs = page.locator('.tabs')
+  await expect(tabs).toHaveAttribute('data-glass-shown', '', { timeout: 20_000 })
+  await tabs.evaluate((bar) => {
+    bar.dataset.same = ''
+  })
+  await page.mouse.move(...(await middle(page.locator('.tab-link').nth(0))))
+  await page.mouse.down()
+  await expect(tabs).toHaveClass(/lifted/)
+  await page.mouse.move(...(await middle(page.locator('.tab-link').nth(3))), { steps: 6 })
+  expect(page.url()).not.toContain('chefs')
+  await page.mouse.up()
+  await expect(page).toHaveURL(/#\/chefs$/)
+  await expect(page.locator('.tab-link[aria-current]')).toHaveAccessibleName('Chefs')
+  await expect(tabs).not.toHaveClass(/lifted/)
+  // It is still the same piece of glass, so it never blinks while the page under it changes.
+  await expect(tabs).toHaveCount(1)
+  await expect(tabs).toHaveAttribute('data-same', '')
+  await expect(tabs).toHaveAttribute('data-glass-shown', '')
+  // The keyboard opens a tab as it opens any link.
+  await page.locator('.tab-link').nth(1).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#\/explore$/)
+})
+test('a row of choices has the same lens, and is chosen by a slide, a tap or a key', async ({ page }) => {
+  await page.goto('/#/plan')
+  const row = page.locator('.segments.drawn')
+  const pick = row.getByRole('button')
+  const picked = row.locator('[aria-pressed=true]')
+  await expect(row.locator('.lens-pane')).toHaveAttribute('data-lg-surface', '', { timeout: 20_000 })
+  await row.scrollIntoViewIfNeeded()
+  await page.mouse.move(...(await middle(pick.nth(0))))
+  await page.mouse.down()
+  await expect(row).toHaveClass(/lifted/)
+  await page.mouse.move(...(await middle(pick.nth(2))), { steps: 6 })
+  await page.mouse.up()
+  await expect(picked).toHaveText('Lunch')
+  await expect(row).not.toHaveClass(/lifted/)
+  await pick.nth(1).click()
+  await expect(picked).toHaveText('Breakfast')
+  await pick.nth(3).focus()
+  await page.keyboard.press('Space')
+  await expect(picked).toHaveText('Dinner')
+  // A thumb that means to scroll the page still does.
+  expect(await row.evaluate((node) => getComputedStyle(node).touchAction)).toBe('pan-y')
+})
 test('where the kit cannot draw, the page keeps its own glass', async ({ baseURL }, info) => {
   // A browser with no 3D drawing at all, which is how an old Android web view fails.
   const browser = await chromium.launch({

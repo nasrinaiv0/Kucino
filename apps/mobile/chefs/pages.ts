@@ -1,12 +1,13 @@
-import { ArrowLeft } from '../icons.ts'
+import { backLink } from '../shell/back.ts'
 import { head } from '../shell/chrome.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { button, el, icon, link, local, picture, pieces, t } from '../ui.ts'
+import { button, el, link, local, picture, pieces, t } from '../ui.ts'
 import { type Chef, chefs } from './chefs.ts'
 import { chefFilter } from './filter.ts'
+import { knownFor, type Menu, plates } from './plates.ts'
 import { chefTile } from './tile.ts'
 
 type Origin = (country: string) => string
@@ -60,15 +61,12 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
   return { root, title: `${title} · Kucino` }
 }
 
-export function chefPage(chef: Chef, origin: Origin): Page {
+export function chefPage(chef: Chef, menu: Menu): Page {
   const { photo } = chef
   const portrait = picture(photo.src, chef.name)
   portrait.style.objectPosition = chef.focus
   const frame = el('div', 'chef-portrait', portrait)
   frame.dataset.subject = `chef-${chef.id}`
-  const back = glass(el('a', 'circle back', icon(ArrowLeft, 21)))
-  back.href = '#/chefs'
-  back.setAttribute('aria-label', t('All chefs', 'Lahat ng chef', 'Tutti gli chef'))
   const license = photo.licenseURL ? link(photo.licenseURL, photo.license) : photo.license
   const root = el(
     'main',
@@ -81,9 +79,11 @@ export function chefPage(chef: Chef, origin: Origin): Page {
         'article',
         'chef-text',
         el('h1', '', chef.name),
-        el('p', 'place', `${chef.city}, ${origin(chef.country)}`),
+        el('p', 'place', `${chef.city}, ${menu.origin(chef.country)}`),
         el('p', 'summary', local(chef.summary)),
         link(chef.source, t('Read more', 'Magbasa pa', 'Leggi di più')),
+        knownFor(chef),
+        plates(chef, menu),
         el(
           'footer',
           'fine',
@@ -112,7 +112,7 @@ export function chefPage(chef: Chef, origin: Origin): Page {
         ),
       ),
     ),
-    back,
+    backLink('#/chefs', t('All chefs', 'Lahat ng chef', 'Tutti gli chef')),
   )
   return { root, title: `${chef.name} · Kucino` }
 }

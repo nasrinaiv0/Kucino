@@ -61,3 +61,13 @@ export type History = {
   completedAt: number
 }
 export type Bookmark = { recipeId: string; version: string }
+/** How many people, never who. Zero also stands for too few to say. */
+export type Popular = {
+  /** The dish, whichever meat it is cooked with. */
+  dish: string
+  loved: number
+  /** People who confirmed that they finished cooking it. */
+  cooked: number
+  /** People who cooked it and love it. */
+  both: number
+}

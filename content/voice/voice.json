@@ -1,0 +1,128 @@
+{
+  "en": {
+    "Come in.": [
+      0.0,
+      1.73
+    ],
+    "The kitchen is warm.": [
+      1.73,
+      1.521
+    ],
+    "Every dish begins as simple things:": [
+      3.376,
+      2.5
+    ],
+    "rice, garlic, a little patience.": [
+      5.876,
+      2.441
+    ],
+    "Here I will show you each one.": [
+      8.441,
+      2.12
+    ],
+    "Open a dish, and see what goes in it.": [
+      10.561,
+      2.281
+    ],
+    "Tell me who is eating and what you can spend,": [
+      12.967,
+      3.14
+    ],
+    "and we will plan it together.": [
+      16.107,
+      1.485
+    ],
+    "Now wash your hands.": [
+      17.717,
+      2.19
+    ],
+    "Let us cook.": [
+      19.907,
+      0.967
+    ]
+  },
+  "fil": {
+    "Tuloy ka, anak.": [
+      0.0,
+      2.03
+    ],
+    "Mainit-init ang kusina.": [
+      2.03,
+      1.813
+    ],
+    "Bawat ulam ay nagsisimula sa mga simpleng bagay:": [
+      3.968,
+      3.37
+    ],
+    "bigas, bawang, at kaunting tiyaga.": [
+      7.338,
+      2.408
+    ],
+    "Dito, ipapakita ko sa iyo ang bawat isa.": [
+      9.871,
+      3.25
+    ],
+    "Buksan ang isang ulam, at tingnan ang laman nito.": [
+      13.121,
+      3.278
+    ],
+    "Sabihin mo sa akin kung sino ang kakain at magkano ang kaya mong gastusin,": [
+      16.524,
+      4.73
+    ],
+    "at sabay nating paplanuhin.": [
+      21.254,
+      1.847
+    ],
+    "Ngayon, maghugas ka muna ng kamay.": [
+      23.225,
+      3.22
+    ],
+    "Magluto na tayo.": [
+      26.445,
+      1.379
+    ]
+  },
+  "it": {
+    "Vieni, entra.": [
+      0.0,
+      1.89
+    ],
+    "La cucina è calda.": [
+      1.89,
+      1.585
+    ],
+    "Ogni piatto nasce da cose semplici:": [
+      3.6,
+      2.56
+    ],
+    "riso, aglio, un po’ di pazienza.": [
+      6.16,
+      2.336
+    ],
+    "Qui te le mostro una per una.": [
+      8.62,
+      2.11
+    ],
+    "Apri un piatto, e guarda che cosa c’è dentro.": [
+      10.73,
+      3.017
+    ],
+    "Dimmi chi viene a tavola e quanto puoi spendere,": [
+      13.872,
+      3.21
+    ],
+    "e lo organizziamo insieme.": [
+      17.082,
+      1.906
+    ],
+    "Adesso lavati le mani.": [
+      19.113,
+      2.31
+    ],
+    "Cuciniamo.": [
+      21.423,
+      1.144
+    ]
+  }
+}

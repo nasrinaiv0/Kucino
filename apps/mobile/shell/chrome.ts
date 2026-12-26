@@ -1,10 +1,14 @@
 import { el } from '../ui.ts'
+import { keepPlace } from './place.ts'
+import { takeSeat } from './tabs.ts'
 
 /** How far a thumb travels before the bar believes it: longer to put it away than to call it back. */
 const AWAY = 28
 const BACK = 12
 /** How much of the head the large name may slide under before the small one takes over. */
 const PASSED = 16
+/** Half a screen, as styles/shapes.css has it: too low for the field and the tabs to be two rows. */
+const LOW = matchMedia('(max-width: 559px) and (max-height: 500px)')
 /** Near the top the page looks as it first did. */
 const TOP = 32
 
@@ -20,14 +24,40 @@ export function head(name: string, ...buttons: (HTMLElement | null | undefined)[
 }
 
 /**
+ * Opens folded tabs for a tap on the round button, or when a keyboard or a screen reader reaches
+ * them. The tabs go along to the next page, so it is the page that listens.
+ */
+function onSeat(page: HTMLElement, open: () => void) {
+  const within = ({ target }: Event, part: string) => target instanceof Element && !!target.closest(part)
+  page.addEventListener('click', (event) => {
+    if (within(event, '.fold')) open()
+  })
+  page.addEventListener('focusin', (event) => {
+    if (within(event, '.tabs')) open()
+  })
+}
+/** On half a screen the planner's field and the tabs take turns in one row. */
+function takeTurns(page: HTMLElement, tabs: HTMLElement) {
+  const settle = () => page.classList.toggle('folded', LOW.matches)
+  const open = () => page.classList.remove('folded')
+  // Watches the page and not the query, so nothing is left behind when the page goes.
+  new ResizeObserver(settle).observe(page)
+  onSeat(page, open)
+  page.addEventListener('pointerdown', ({ target }) => {
+    if (target instanceof Node && !tabs.parentElement?.contains(target)) settle()
+  })
+}
+/**
  * Makes the bars of a page follow its scrolling as those of iOS do. Scrolling down folds the
  * tabs into the one that is open, scrolling up or a touch opens them again, and the page's
  * name moves into the head when the large one is out of sight. Nothing changes size: the
  * parts fade, move and grow (styles/bars.css), so the page behind never shifts.
  */
 export function chrome(page: HTMLElement) {
+  takeSeat(page)
   const scroll = page.querySelector<HTMLElement>('.page-scroll')
   if (!scroll) return
+  keepPlace(scroll)
   const large = page.querySelector('.top') && scroll.querySelector('h1, .wordmark')
   if (large) {
     // The large name has left once it is behind the floating buttons, below any status bar.
@@ -40,7 +70,8 @@ export function chrome(page: HTMLElement) {
 
   const tabs = page.querySelector<HTMLElement>('.tabs')
   // While someone is talking to Kucino the field and the tabs stay as they are.
-  if (!tabs || page.querySelector('.composing')) return
+  if (!tabs) return
+  if (page.querySelector('.composing')) return takeTurns(page, tabs)
   const fold = (on: boolean) => page.classList.toggle('folded', on)
   let last: number | null = null
   let turned = 0
@@ -65,7 +96,5 @@ export function chrome(page: HTMLElement) {
     },
     { passive: true },
   )
-  page.querySelector('.fold')?.addEventListener('click', open)
-  // Folded tabs can still be reached with a keyboard or a screen reader, and then they show.
-  tabs.addEventListener('focusin', open)
+  onSeat(page, open)
 }

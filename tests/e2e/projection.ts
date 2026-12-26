@@ -83,7 +83,12 @@ export async function settled(page: Page, index?: number) {
       }
     }
     const text = document.querySelector('article')?.getBoundingClientRect()
-    if (!text || text.top < bounds.bottom - 0.5) errors.push('recipe boundary')
+    // Under the dish, or beside it on a phone that lies on its side.
+    if (
+      !text ||
+      (text.top < bounds.bottom - 0.5 && text.left < bounds.right - 0.5 && text.right > bounds.left + 0.5)
+    )
+      errors.push('recipe boundary')
     return {
       f,
       labels: labels.map((b) => ({

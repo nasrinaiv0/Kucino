@@ -1,5 +1,6 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
+import { tally } from '../hearts/tally.ts'
 import { Search } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
@@ -75,7 +76,9 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       .filter((c) => shelf === 'all' || kitchen.bookmarked(c.id, c.version))
       .map((card) => ({
         card,
-        note: cooking(card) ? t('Still cooking', 'Niluluto pa', 'In preparazione') : origin(card.country),
+        note: cooking(card)
+          ? t('Still cooking', 'Niluluto pa', 'In preparazione')
+          : el('span', 'with-people', origin(card.country), tally(kitchen.popular, card.id, 'loved')),
       }))
   }
   /**

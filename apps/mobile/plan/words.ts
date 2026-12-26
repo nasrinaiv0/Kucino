@@ -90,12 +90,12 @@ export function fitLine({ fits, left_minor, total_minor, unpriced }: Basket) {
     left: peso(left_minor),
   })
 }
-/** A price, and a word only when the budget does not cover it or a price is missing. */
+/** A price for the face of a card. "₱458+" is at least that: the line under the card says why. */
 export function priced(minor: number, fits: Fit) {
   const price = peso(minor)
   if (fits === 'fits') return price
   if (fits === 'over') return fill(t('{price}, over', '{price}, sobra', '{price}, oltre'), { price })
-  return fill(t('{price} or more', '{price} o higit pa', '{price} o più'), { price })
+  return `${price}+`
 }
 /** What one more dish would add to the shop, and whether the budget still covers it. */
 export function adding(minor: number, fits: Fit) {
@@ -104,5 +104,7 @@ export function adding(minor: number, fits: Fit) {
   if (fits === 'over') return fill(t('+{price}, over', '+{price}, sobra', '+{price}, oltre'), { price })
   return fill(t('+{price} or more', '+{price} o higit pa', '+{price} o più'), { price })
 }
+/** A word as it was typed, for one that Kucino does not know. */
+export const quoted = (word: string) => fill(t('“{word}”', '“{word}”', '“{word}”'), { word })
 /** "a, b and c", joined the way the language in use joins a list. */
 export const listed = (words: string[]) => new Intl.ListFormat(writing, { type: 'conjunction' }).format(words)

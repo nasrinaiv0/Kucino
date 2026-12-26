@@ -102,10 +102,13 @@ test.describe('Profile lifecycle', () => {
     await expect(other.getByRole('dialog')).toHaveCount(0)
     await expect(other.getByRole('button', { name: 'Try again' })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
-    await page.getByRole('button', { name: 'Save recipe', exact: true }).click()
-    await expect(page.getByRole('button', { name: 'Remove bookmark' })).toBeVisible()
+    await page.getByRole('button', { name: 'Love this dish' }).click()
+    await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true')
     await other.reload()
-    await expect(other.getByRole('button', { name: 'Remove bookmark' })).toBeVisible()
+    await expect(other.getByRole('button', { name: 'Love this dish' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
     await expect(other.getByRole('button', { name: 'Start cooking' })).toBeVisible()
   })
 })

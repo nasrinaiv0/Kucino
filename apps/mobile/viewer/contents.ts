@@ -15,6 +15,10 @@ const RUNNY: readonly Runny[] = [
 ]
 const FALLBACK: Runny = { name: /$/, color: '#8a5a2c', body: 0.8 }
 const BROTH = 0.5
+/** A soup raised from its photograph is one thick surface, with no clear stock to swing on its own. */
+const THICK = /^pictured soup/i
+/** How far above such a soup the middle of its bowl's curve lies, as a share of its width. */
+const ROUND = 0.8
 /** Share of the way to the rim that a surface may be drawn at. */
 const BRIM = 0.86
 /** A spinning liquid rises by the square of its speed over twice gravity, here a little less. */
@@ -75,10 +79,14 @@ export function contentsOf(asset: Object3D, parts: readonly Part[], extent: Box3
   }
   const names = meshes(asset).flatMap(({ material }) => (Array.isArray(material) ? material : [material]))
   const runny = RUNNY.find(({ name }) => names.some((m) => name.test(m.name))) ?? FALLBACK
+  const thick = meshes(asset).find(({ material }) => !Array.isArray(material) && THICK.test(material.name))
+  const bowl = thick && new Box3().setFromObject(thick, true)
   return {
-    nature: NATURES.dry,
+    nature: bowl ? NATURES.stew : NATURES.dry,
     liquid: -1,
-    pivot: new Vector3(mid.x, extent.min.y, mid.z),
+    pivot: bowl
+      ? new Vector3(mid.x, bowl.min.y + mid.y + ((bowl.max.x - bowl.min.x) / 2) * ROUND, mid.z)
+      : new Vector3(mid.x, extent.min.y, mid.z),
     level: extent.min.y,
     reach: radius,
     spare: Number.POSITIVE_INFINITY,

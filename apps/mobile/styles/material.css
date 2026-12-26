@@ -10,12 +10,15 @@
     --frost: blur(26px) saturate(2.4) brightness(1.08);
     --gleam: inset 0 0 18px #ffffff80, inset 0 14px 22px -16px #ffffffd9;
     --float: 0 12px 40px color-mix(in srgb, var(--roast) 16%, transparent);
+    /* What the kit lays into the glass of a sheet, and only there (shell/liquid.ts). */
+    --veil: color-mix(in srgb, var(--paper) 62%, transparent);
   }
   :root[data-appearance="dark"] {
     --glass: color-mix(in srgb, color-mix(in srgb, var(--card) 80%, var(--paper)) 76%, transparent);
     --frost: blur(26px) saturate(2.2) brightness(0.72);
     --gleam: inset 0 0 20px #fbf7f212, inset 0 14px 22px -16px #fbf7f247;
     --float: 0 12px 40px #00000059;
+    --veil: color-mix(in srgb, color-mix(in srgb, var(--card) 80%, var(--paper)) 50%, transparent);
   }
   .material {
     --muted: var(--mist);
@@ -31,8 +34,32 @@
   .material:focus-visible {
     --glow: var(--focus);
   }
+  /* Bars, buttons and fields are clearer than a sheet, so their quiet words are less quiet. */
+  .material:not(.sheet-panel) {
+    --muted: color-mix(in srgb, var(--ink) 92%, transparent);
+  }
+  /* Small glass turns with what is behind it, and what stands on it turns with the glass. */
+  :root:not([data-appearance="dark"]) .material[data-lg-tone="dark"] {
+    --ink: var(--butter);
+    --brand: var(--butter);
+    --sub: var(--gold);
+    --lg-label-dark: var(--butter);
+  }
+  :root[data-appearance="dark"] .material[data-lg-tone="light"] {
+    --ink: var(--roast);
+    --brand: var(--roast);
+    --sub: var(--deep);
+    --lg-label-light: var(--roast);
+  }
   :root[data-appearance="dark"] .material {
     --sub: var(--gold);
+  }
+  /* The accent goes halfway to the ink there, or the open tab is lost on food of its colour. */
+  .material[data-lg-tone="dark"]:not(.sheet-panel) {
+    --mark: color-mix(in srgb, var(--gold) 50%, var(--butter));
+  }
+  .material[data-lg-tone="light"]:not(.sheet-panel) {
+    --mark: color-mix(in srgb, var(--cinnamon) 50%, var(--roast));
   }
   ::placeholder {
     color: var(--muted);
@@ -62,11 +89,70 @@
   }
   /* The kit's glass has drawn itself under this surface (shell/liquid.ts). The page's colour
      stays beneath it: a phone may take the graphics away at any moment, the kit does not say
-     so, and words must never be left standing on a photo. */
+     so, and words must never be left standing on a photo. It is a layer of its own, which the
+     kit does not see. A background of the surface itself would count as what lies behind the
+     glass, and turn it to milk. */
+  .material[data-glass-shown]:not([data-lg-fallback], [data-glass-resizing])::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    background: var(--glass);
+  }
   .material[data-glass-shown]:not([data-lg-fallback], [data-glass-resizing]) {
+    background: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: var(--glow);
+    /* Only once the kit's glass has faded in over it (shell/standin.ts). */
+    transition:
+      backdrop-filter 0s 0.32s,
+      box-shadow 0.32s var(--ease);
+  }
+  /* A pressed button grows on the kit's glass, and what stands on it goes along (shell/press.ts). */
+  .material[data-glass-shown]:active {
+    transform: none;
+  }
+  .material[style*="--pressed"] > :not(canvas) {
+    transform: var(--pressed);
+  }
+  /* A row of choices with a lens (shell/segments.ts). A finger that goes up or down still scrolls
+     the page. While the lens is up, the light piece it was lifted from is not there. */
+  .lens-pane {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* Its drawing reaches past the row, and at rest that must not make the page any wider. The kit
+     styles its canvas outside every layer, which only an important rule comes before. */
+  :not(.lifted) > .lens-pane > canvas {
+    /* biome-ignore lint/complexity/noImportantStyles: the kit's own styles are in no layer */
+    display: none !important;
+  }
+  :is(.segments, .parts):has(> .lens-pane) {
+    position: relative;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .segments:has(> .lens-pane) button {
+    transition:
+      background-color 0.18s var(--ease),
+      box-shadow 0.18s var(--ease);
+  }
+  .segments.lifted button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+  .parts.lifted .indicator {
+    opacity: 0;
+  }
+  :is(.segments, .parts).lifted button:active {
+    transform: none;
   }
   /* For the one frame before the kit gives its drawing a size: a bare canvas is 300px wide and
      would push a narrow page sideways. */
@@ -108,6 +194,7 @@
   }
   .sheet.gallery .sheet-panel {
     --glass: color-mix(in srgb, var(--night) 84%, transparent);
+    --veil: var(--glass);
     --frost: blur(40px) saturate(1.4) brightness(0.6);
     box-shadow: none;
   }

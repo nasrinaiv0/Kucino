@@ -19,6 +19,9 @@ export function narrator(voice: Voice, show: (telling: Telling) => void) {
   let rate: number = NORMAL
   // Whether the line at hand has been started, so that a pause has something to resume.
   let begun = false
+  // Whether that line came to its end while the pause was on its way to the voice. An iPhone
+  // pauses only at the end of a word, which may be the last one, and then nothing is left to resume.
+  let ended = false
   // While an answer is being said: what the reading goes back to afterwards.
   let after: Telling['state'] | null = null
   let saying = ''
@@ -29,6 +32,7 @@ export function narrator(voice: Voice, show: (telling: Telling) => void) {
   const telling = (): Telling => ({ state: after ?? state, line: at, rate, aside: after !== null })
   const tell = () => show(telling())
   const say = () => {
+    ended = false
     const line = lines[at]
     if (line === undefined) {
       state = 'idle'
@@ -55,6 +59,7 @@ export function narrator(voice: Voice, show: (telling: Telling) => void) {
     tell()
   }
   const unwatch = voice.watch((event) => {
+    if (state === 'paused' && begun && event.event === 'spoken') ended = true
     if (state !== 'speaking') return
     if (event.event === 'spoken') {
       if (after) return back(after)
@@ -106,6 +111,7 @@ export function narrator(voice: Voice, show: (telling: Telling) => void) {
       lines = next
       at = 0
       begun = false
+      ended = false
       state = 'paused'
       tell()
     },
@@ -127,6 +133,10 @@ export function narrator(voice: Voice, show: (telling: Telling) => void) {
         return back('speaking')
       }
       if (state !== 'paused') return
+      if (ended) {
+        at += 1
+        return say()
+      }
       // Where the device cannot hold a pause mid-sentence, the sentence is read again.
       if (voice.holds && begun) {
         state = 'speaking'

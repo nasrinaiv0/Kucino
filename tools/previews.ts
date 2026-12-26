@@ -1,117 +1,40 @@
-// Render local derivative stills through the same Three.js lighting and camera
-// as the interactive view. No network access or external sites are involved.
-
-import { existsSync } from 'node:fs'
+// Renders the stills of the models in build/library.
+//   node tools/previews.ts [cooked/adobo raw ...]
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { chromium } from '@playwright/test'
-import { build } from 'esbuild'
-import sharp from 'sharp'
 import { cameraDefaults } from '../apps/api/media.ts'
 import type { Packed } from '../packages/contracts/scene.ts'
+import { type Sitting, takeStills } from './stills.ts'
 
 const index: Record<string, Packed> = JSON.parse(await readFile('build/library/index.json', 'utf8'))
 const job = process.argv.slice(2)
-const size = Number(process.env.SIZE ?? 940)
-const rawSize = Number(process.env.RAW_SIZE ?? 320)
+/** As many pixels as the largest place each is shown in has on a sharp phone. */
+const size = Number(process.env.SIZE ?? 1280)
+const rawSize = Number(process.env.RAW_SIZE ?? 420)
 // Shipped stills are made here, so they match the live view they hand over to.
 const output = process.env.OUTPUT ?? 'build/previews'
 await mkdir(output, { recursive: true })
 const shapes: Record<string, number> = {}
-const source = await build({
-  stdin: {
-    contents: `
- import {Figure,inspect,clearModel} from './apps/mobile/viewer/figure.ts'
- import {loadModel} from './apps/mobile/viewer/load.ts'
- import {Studio} from './apps/mobile/viewer/studio.ts'
- const canvas=document.createElement('canvas')
- const studio=new Studio(canvas,false,true)
- window.photo=async function(sha,cooked,elevation,dim,yaw){
-  const model=await loadModel(await (await fetch('/'+sha)).arrayBuffer(),cooked)
-  const figure=new Figure(model)
-  studio.scene.add(figure.pivot)
-  studio.resize(dim,dim,1)
-  // A dish leaves room for its shadow; style.css undoes this share exactly.
-  const pose=figure.pose({x:0,y:0,w:dim,h:dim},yaw,elevation,cooked?.8:.93)
-  const bounds=figure.apply(pose,dim,dim)
-  studio.light(pose,bounds,cooked)
-  if(figure.ground)figure.ground.lay(1,dim,dim,cooked?1:dim*.16)
-  else studio.contact(0,inspect(bounds,dim,dim),elevation,cooked?.91:.54,cooked)
-  if(studio.canDevelop){
-   // The same soft light food gathers when it rests in the app.
-   studio.startDevelop()
-   while(!studio.developStep()){}
-  }else studio.draw()
-  const data=canvas.toDataURL()
-  clearModel(figure.pivot)
-  return {data,shape:2*figure.radius/(pose.bounds.max.y-pose.bounds.min.y)}
- }
-`,
-    resolveDir: process.cwd(),
-  },
-  bundle: true,
-  write: false,
-  minify: true,
-  platform: 'browser',
-})
-const browser = await chromium.launch({
-  executablePath: process.env.CHROMIUM ?? (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),
-  args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-})
+const nameOf = (key: string) => key.slice(key.indexOf('/') + 1)
+const sittings = Object.entries(index)
+  .filter(([key]) => !job.length || job.includes(key) || job.includes(key.split('/')[0] ?? ''))
+  .map(([key, entry]): Sitting => {
+    const dish = key.startsWith('cooked/')
+    return {
+      key,
+      file: `build/library/${entry[process.env.LITE ? 'lite' : 'full'].sha256}`,
+      dish,
+      elevation: Number(process.env.ANGLE ?? (dish ? (cameraDefaults[nameOf(key)] ?? 40) : 43)),
+      yaw: Number(process.env.YAW ?? 0),
+      size: dish ? size : rawSize,
+    }
+  })
 try {
-  const page = await browser.newPage()
-  page.on('pageerror', (e) => console.error(e))
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') console.error(msg.text())
-  })
-  await page.route('**/*', async (route) => {
-    const uri = new URL(route.request().url()),
-      path = uri.pathname.slice(1)
-    if (uri.origin !== 'http://127.0.0.1:4173') return route.abort()
-    if (!path)
-      return route.fulfill({
-        contentType: 'text/html',
-        body: '<html lang="en"><title>Local renderer</title></html>',
-      })
-    if (!/^[a-f0-9]{64}$/.test(path)) return route.abort()
-    return route.fulfill({ path: `build/library/${path}`, contentType: 'model/gltf-binary' })
-  })
-  await page.goto('http://127.0.0.1:4173/')
-  await page.addScriptTag({ content: source.outputFiles[0]?.text })
-  for (const [key, entry] of Object.entries(index)) {
-    if (job.length && !job.includes(key) && !job.includes(key.split('/')[0] ?? '')) continue
-    const cooked = key.startsWith('cooked/'),
-      id = key.slice(key.indexOf('/') + 1),
-      width = cooked ? size : rawSize
-    const { data, shape } = await page.evaluate(
-      async (vars) => {
-        const capture = window as unknown as {
-          photo: (
-            sha: string,
-            dish: boolean,
-            elevation: number,
-            size: number,
-            yaw: number,
-          ) => Promise<{ data: string; shape: number }>
-        }
-        return capture.photo(vars.sha, vars.cooked, vars.elevation, vars.dim, vars.yaw)
-      },
-      {
-        sha: entry[process.env.LITE ? 'lite' : 'full'].sha256,
-        cooked,
-        elevation: Number(process.env.ANGLE ?? (cooked ? (cameraDefaults[id] ?? 40) : 43)),
-        dim: width * 2,
-        yaw: Number(process.env.YAW ?? 0),
-      },
-    )
-    const bytes = Buffer.from(data.split(',')[1] ?? '', 'base64')
-    // Drawn at twice the size, so fine grains and noodles stay smooth.
-    const raster = sharp(bytes).resize(width, width)
-    if (cooked) shapes[id] = Number(shape.toFixed(4))
-    const webp = await raster.webp({ quality: cooked ? 91 : 87, effort: 5 }).toBuffer()
-    await writeFile(`${output}/${cooked ? '' : 'raw_'}${id}.webp`, webp)
+  for await (const { key, webp, shape } of takeStills(sittings)) {
+    const dish = key.startsWith('cooked/')
+    if (dish) shapes[nameOf(key)] = shape
+    await writeFile(`${output}/${dish ? '' : 'raw_'}${nameOf(key)}.webp`, webp)
     console.log(key, webp.length, 'bytes')
   }
 } finally {
-  await browser.close()
   await writeFile(`${output}/shapes.json`, `${JSON.stringify(shapes, null, 2)}\n`)
 }

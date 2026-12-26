@@ -304,7 +304,8 @@ def axis(a):
 class Glb:
     """Emit indexed primitives merged by ingredient and glaze, with no extensions."""
 
-    def __init__(self, name):
+    def __init__(self, name, quality=93):
+        self.quality = quality
         self.data = bytearray()
         self.doc = {
             "asset": {"version": "2.0", "generator": "Kucino procedural food studio"},
@@ -352,7 +353,7 @@ class Glb:
                 image.save(file, format="PNG", compress_level=6)
                 mime = "image/png"
             else:
-                image.save(file, format="JPEG", quality=93, subsampling=0)
+                image.save(file, format="JPEG", quality=self.quality, subsampling=0)
                 mime = "image/jpeg"
             record = self.append("images", dict(name=name, mimeType=mime,
                                                 bufferView=self.view(file.getvalue())))

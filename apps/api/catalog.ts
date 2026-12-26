@@ -1,8 +1,10 @@
 import { existsSync, readFileSync } from 'node:fs'
+import { z } from 'zod'
 import type { Recipe } from '../../packages/contracts/recipe.ts'
 import type { FileRef, RecipeCard, Scene, Tier } from '../../packages/contracts/scene.ts'
 import { parseRecipe } from '../../packages/domain/catalog.ts'
 import { approvedSources, type SceneLock, textMatches } from './bindings.ts'
+import { Facts } from './facts.ts'
 import { digest, librarySchema, Media } from './media.ts'
 import { StoreError } from './store.ts'
 
@@ -20,6 +22,8 @@ const ids = [
   'pears',
   'gelato',
 ]
+const versions = z.record(z.string(), z.looseObject({ of: z.string().optional() }))
+
 export function readCandidates() {
   const italian: Record<string, string> = JSON.parse(readFileSync('content/locales/it.json', 'utf8'))
   return ids.map((id) => {
@@ -41,6 +45,8 @@ export class Catalog {
   #media: Media
   #retired = new Set<string>()
   #images = new Map<string, Buffer>()
+  #facts = new Facts()
+  #versions = versions.parse(JSON.parse(readFileSync('content/shelves.json', 'utf8')))
   constructor(candidates: Recipe[] = readCandidates(), indexPath = 'build/library/index.json') {
     const assets = existsSync(indexPath)
       ? librarySchema.parse(JSON.parse(readFileSync(indexPath, 'utf8')))
@@ -87,6 +93,10 @@ export class Catalog {
   recipes() {
     return [...this.#recipes.values()].filter(({ id, version }) => this.allowed(id, version))
   }
+  /** The dish each recipe is a version of. Most are their own. */
+  kin(): Record<string, string> {
+    return Object.fromEntries(this.recipes().map(({ id }) => [id, this.#versions[id]?.of ?? id]))
+  }
   scene(id: string, version: string, tier: Tier, actor: string): Scene | null {
     const recipe = this.recipe(id, version)
     return this.#media.scene(recipe, tier, actor)
@@ -94,7 +104,8 @@ export class Catalog {
   cards(actor: string): RecipeCard[] {
     return [...this.#recipes.values()]
       .filter((r) => this.allowed(r.id, r.version))
-      .map(({ id, version, title, country, cuisine, ingredients, source, servings }) => {
+      .map((recipe) => {
+        const { id, version, title, country, cuisine, ingredients, source, servings } = recipe
         const scene = this.scene(id, version, 'lite', actor)
         return {
           id,
@@ -106,7 +117,8 @@ export class Catalog {
           servings,
           thumbnails: scene?.ingredients.map((b) => b.thumb) ?? [],
           ingredients: ingredients.map(({ name, ingredientId }) => ({ name, ingredientId })),
-          preview: scene?.preview ?? this.#media.preview(this.recipe(id, version), actor),
+          preview: scene?.preview ?? this.#media.preview(recipe, actor),
+          facts: this.#facts.of(recipe),
         }
       })
   }

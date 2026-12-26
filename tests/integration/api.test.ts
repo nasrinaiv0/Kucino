@@ -146,6 +146,16 @@ test('local recipe HTTP journey, strict origin, isolation, optimistic revisions 
   )
   assert.equal((await (await request('/v1/me/cooking-history', a)).json()).length, 1)
   assert.deepEqual(await (await request('/v1/me/cooking-history', b)).json(), [])
+  // Everybody sees how many, once enough people did it, and nothing that says who.
+  assert.equal((await request('/v1/popular')).status, 401)
+  assert.deepEqual(await (await request('/v1/popular', b)).json(), [])
+  const crowd = [b, await bootstrap()]
+  for (const one of crowd)
+    assert.equal((await request('/v1/me/bookmarks/adobo', one, 'PUT', { version })).status, 200)
+  assert.deepEqual(await (await request('/v1/popular', b)).json(), [
+    { dish: 'adobo', loved: 3, cooked: 0, both: 0 },
+  ])
   assert.equal((await request('/v1/demo', a, 'DELETE')).status, 200)
   assert.equal((await request(sessions + id, a)).status, 401)
+  assert.deepEqual(await (await request('/v1/popular', b)).json(), [])
 })

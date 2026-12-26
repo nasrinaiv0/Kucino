@@ -1,13 +1,18 @@
 import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
+import { portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
+import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
+import { allergyNotice } from './facts/allergy.ts'
+import { nutritionFacts } from './facts/nutrition.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
 import { halalMark } from './halal/about.ts'
 import { buying, halalName } from './halal/mark.ts'
+import { heart } from './hearts/heart.ts'
 import {
-  Bookmark,
+  ArrowLeft,
   BookOpen,
   CookingPot,
   Ellipsis,
@@ -24,6 +29,8 @@ import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
+import { keepPlace } from './shell/place.ts'
+import { segmented } from './shell/segments.ts'
 import {
   action,
   alertText,
@@ -41,7 +48,6 @@ import {
   sentences,
   showInList,
   t,
-  tn,
   writing,
 } from './ui.ts'
 import { videoSection } from './videos/player.ts'
@@ -50,6 +56,8 @@ import { Viewer } from './viewer/index.ts'
 
 type Actions = {
   browse: () => void
+  /** The page that led here, when the way back is there and not to the collection. */
+  back: { name: string; go: () => void } | null
   settings: () => void
   cook: (data: Scaled, resume?: Session) => void
   step: (delta: number) => void
@@ -67,33 +75,6 @@ export type Surroundings = {
 const dish = (card: RecipeCard | null) =>
   card && { id: card.id, title: local(card.title), image: card.preview?.url ?? null }
 const SECTION_GAP = 80
-export const portionLabel = (data: Scaled, count = data.portions) =>
-  quantityLabel(data.recipe.servings, count)
-const shown = (count: string) => count.replace('.5', '½').replace(/^0½/, '½')
-// Half a batch reads as one thing, so it takes the form a language keeps for one.
-const counted = (count: string) => (count === '0.5' ? 1 : Number(count))
-/** The unit alone, beside the field the number is typed in. */
-function unitLabel(servings: number | null, count: string) {
-  return servings !== null
-    ? tn(counted(count), ['serving', 'hain', 'porzione'], ['servings', 'hain', 'porzioni'])
-    : tn(counted(count), ['batch', 'luto', 'dose'], ['batches', 'luto', 'dosi'])
-}
-/** "2 servings", "½ batch", "1–12 servings": an amount and its unit as one text. */
-export function quantityLabel(servings: number | null, count: string, amount = shown(count)) {
-  return servings !== null
-    ? tn(
-        counted(count),
-        ['{amount} serving', '{amount} hain', '{amount} porzione'],
-        ['{amount} servings', '{amount} hain', '{amount} porzioni'],
-        { amount },
-      )
-    : tn(
-        counted(count),
-        ['{amount} batch', '{amount} luto', '{amount} dose'],
-        ['{amount} batches', '{amount} luto', '{amount} dosi'],
-        { amount },
-      )
-}
 export function origin(country: string) {
   return new Intl.DisplayNames([writing, 'en'], { type: 'region' }).of(country) ?? country
 }
@@ -205,15 +186,6 @@ function provenance(recipe: Recipe) {
           { list: new Intl.ListFormat(writing).format(unspecified) },
         ),
       ),
-    el(
-      'p',
-      'quiet',
-      t(
-        'No verified cost or nutrition estimate.',
-        'Walang napagtibay na halaga o nutrisyon.',
-        'Nessuna stima verificata di costo o nutrizione.',
-      ),
-    ),
     el('small', 'version', version),
   )
 }
@@ -226,7 +198,7 @@ export class Detail {
   #plus: HTMLButtonElement
   #minus: HTMLButtonElement
   #guide = el('div', 'guide-actions')
-  #save: HTMLButtonElement
+  #heart: ReturnType<typeof heart>
   #swap: HTMLButtonElement | null
   #viewer: Viewer
   #nav = el('nav', 'sections')
@@ -246,7 +218,6 @@ export class Detail {
   #unsubscribe: () => void
   #disposed = false
   #hold = false
-  #saving = false
   #selected = -1
   #active = ''
   #requested = ''
@@ -300,9 +271,10 @@ export class Detail {
       'column pantry',
       el('div', 'section-header', el('div', 'section-title', heading, this.#count), control),
       this.#list,
+      card.facts?.nutrition && nutritionFacts(card.facts.nutrition, data.lines),
       this.#equipment(),
     )
-    this.#save = button('circle save', '', () => this.#bookmark(), icon(Bookmark, 20))
+    this.#heart = heart(kitchen, () => card)
     this.#swap = swapButton(kitchen.cards, card, (meat) => actions.swap(meat, this.#requested))
     this.#field()
     this.#renderRows()
@@ -324,6 +296,7 @@ export class Detail {
       this.#status,
       this.#tip,
       this.#heading(),
+      card.facts && allergyNotice(card.facts.allergens),
       photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
       this.#nav,
       el('div', 'columns', pantry, method),
@@ -334,11 +307,17 @@ export class Detail {
     // Entrance motion plays once; later list updates must not replay it.
     window.setTimeout(() => content.classList.remove('enter'), 1100)
     this.#scroll.addEventListener('scroll', () => this.#follow(), { passive: true })
+    keepPlace(this.#scroll)
+    const { back } = actions
     const library = t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette')
     const dock = el(
       'nav',
       'dock',
-      glass(button('circle shelf', library, actions.browse, icon(Tiles, 22))),
+      glass(
+        back
+          ? button('circle shelf', back.name, back.go, icon(ArrowLeft, 22))
+          : button('circle shelf', library, actions.browse, icon(Tiles, 22)),
+      ),
       this.#guide,
     )
     dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
@@ -376,7 +355,13 @@ export class Detail {
       buying(this.#card.id) && el('span', '', halalName()),
       this.#swap,
     )
-    return el('header', 'intro', el('div', 'title-row', title, this.#save, options), facts)
+    return el(
+      'header',
+      'intro',
+      el('div', 'title-row', title, this.#heart.root, options),
+      facts,
+      alsoCookedBy(this.#card.id),
+    )
   }
   #sectionNav() {
     const names = [
@@ -385,7 +370,7 @@ export class Detail {
       t('Safety', 'Kaligtasan', 'Sicurezza'),
     ]
     this.#nav.setAttribute('aria-label', t('Recipe sections', 'Mga bahagi', 'Sezioni'))
-    this.#nav.append(el('span', 'indicator'))
+    const track = el('div', 'parts', el('span', 'indicator'))
     const words = names.flatMap((name) => name.split(/\s+/))
     this.#nav.style.setProperty('--letters', String(Math.max(...words.map((word) => [...word].length))))
     for (const [i, name] of names.entries()) {
@@ -397,8 +382,9 @@ export class Detail {
         this.#scroll.scrollBy({ top, behavior: motion() ? 'smooth' : 'instant' })
       })
       tab.textContent = name
-      this.#nav.append(tab)
+      track.append(tab)
     }
+    this.#nav.append(segmented(track))
     this.#mark(0)
   }
   #mark(index: number) {
@@ -652,32 +638,10 @@ export class Detail {
         { duration: 0.34, ease: [0.16, 1, 0.3, 1] },
       )
   }
-  async #bookmark() {
-    if (this.#saving) return
-    this.#saving = true
-    try {
-      const on = await this.#kitchen.save(this.#card)
-      announce(
-        on
-          ? t('Saved to My Kitchen', 'Nai-save sa Aking Kusina', 'Salvata in La mia cucina')
-          : t('Bookmark removed', 'Inalis sa naka-save', 'Rimossa dai preferiti'),
-      )
-    } catch {
-      announce(
-        t(
-          'No connection. Try again later.',
-          'Walang koneksyon. Subukan mamaya.',
-          'Nessuna connessione. Riprova più tardi.',
-        ),
-      )
-    } finally {
-      this.#saving = false
-    }
-  }
   refresh() {
     const kitchen = this.#kitchen
     const { id, version } = this.#card
-    this.#saved(kitchen.bookmarked(id, version))
+    this.#heart.refresh()
     this.#status.textContent = kitchen.disconnected
       ? t(
           'Offline. This is your saved copy.',
@@ -697,14 +661,6 @@ export class Detail {
       : t('Start cooking', 'Simulan ang pagluto', 'Inizia a cucinare')
     const start = action(label, active ? Play : CookingPot, () => this.#actions.cook(this.#data, active))
     this.#guide.replaceChildren(start)
-  }
-  #saved(value: boolean) {
-    const label = value
-      ? t('Remove bookmark', 'Alisin sa naka-save', 'Rimuovi dai preferiti')
-      : t('Save recipe', 'I-save ang resipe', 'Salva ricetta')
-    this.#save.setAttribute('aria-label', label)
-    this.#save.title = label
-    pressed(this.#save, value)
   }
   focusSwap() {
     this.#swap?.focus({ preventScroll: true })

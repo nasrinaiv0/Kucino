@@ -70,6 +70,11 @@ test('any server of a hosted copy knows the same person, and nobody else gets in
   const again = await two('/v1/demo', 'POST', {}, mine.own)
   assert(again.json && typeof again.json === 'object' && 'account' in again.json)
   assert.equal(again.json.account, mine.account)
+  // One server's few visitors are not everyone, so it gives no numbers at all.
+  const crowd = [mine, other, await profile(one)]
+  for (const { own } of crowd)
+    assert.equal((await one('/v1/me/bookmarks/adobo', 'PUT', { version }, own)).status, 200)
+  assert.deepEqual((await one('/v1/popular', 'GET', undefined, mine.own)).json, [])
   const posing = { ...other.own, 'x-kucino-profile': mine.account }
   assert.equal((await two('/v1/me/bookmarks', 'GET', undefined, posing)).status, 401)
   assert.equal((await two('/v1/me/bookmarks', 'GET', undefined, { cookie: 'kucino=short' })).status, 401)

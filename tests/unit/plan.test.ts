@@ -6,7 +6,8 @@ import { mealAt, Planner } from '../../apps/api/plans.ts'
 import { StoreError } from '../../apps/api/store.ts'
 import { enough, halves } from '../../packages/calculation/plan.ts'
 import type { Basket, Plan, PlanRequest } from '../../packages/contracts/plan.ts'
-import { type Nameable, readRequest } from '../../packages/domain/ask.ts'
+import { readRequest } from '../../packages/domain/ask.ts'
+import type { Nameable } from '../../packages/domain/words.ts'
 
 const planner = new Planner(readCandidates)
 const base: PlanRequest = {
@@ -19,6 +20,9 @@ const base: PlanRequest = {
   hour: 18,
   locale: 'en',
   avoid: [],
+  allergies: [],
+  like: [],
+  balance: false,
   prices: {},
   meat: null,
   menu: {},
@@ -196,9 +200,11 @@ test('having rice is not having rice noodles', () => {
   assert.equal(read('ho riso').home, undefined)
 })
 test('an allergy is never passed over, and a certified diet is never claimed', async () => {
-  assert.deepEqual(read('allergic to peanuts'), {
+  assert.deepEqual(read('allergic to peanuts'), { allergy: true, allergens: ['peanut'] })
+  // An allergy to a food that is no usual allergen still leaves that food out.
+  assert.deepEqual(read('allergic to rice'), {
     allergy: true,
-    avoid: [{ word: 'peanuts', ids: ['peanuts', 'dish_kare'] }],
+    avoid: [{ word: 'rice', ids: ['rice', 'bihon'] }],
   })
   assert.deepEqual(read('I have an allergy'), { allergy: true, unknown: [''] })
   assert.deepEqual(read('no cilantro'), { unknown: ['cilantro'] })

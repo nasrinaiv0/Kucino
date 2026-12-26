@@ -19,14 +19,17 @@ const still = (page: Page) =>
 test('dishes to come show finished plates first and the rest when asked', async ({ page }) => {
   await page.goto('/#/explore')
   await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeVisible()
-  await expect(waiting(page)).toHaveCount(27)
+  await expect(waiting(page)).toHaveCount(24)
+  // The first of them come from many places, not all from one.
+  const places = await waiting(page).locator('small').allTextContents()
+  expect(new Set(places.slice(0, 8)).size).toBe(8)
   await page.getByRole('button', { name: 'Show all dishes' }).press('Enter')
-  await expect(waiting(page)).toHaveCount(108)
+  await expect(waiting(page)).toHaveCount(112)
   // The keyboard goes on with the first dish the button brought.
-  await expect(waiting(page).nth(27)).toBeFocused()
+  await expect(waiting(page).nth(24)).toBeFocused()
   // The recipes are asked for again when the page opens, and the list stays open when they come.
   await page.waitForLoadState('networkidle')
-  await expect(waiting(page)).toHaveCount(108)
+  await expect(waiting(page)).toHaveCount(112)
   await expect(page.getByRole('button', { name: 'Show all dishes' })).toBeHidden()
   // None of them carries the halal mark: nobody has checked what is in them.
   await expect(page.locator('.soon .halal')).toHaveCount(0)
@@ -52,6 +55,7 @@ test('search and filters reach the dishes to come, and a hidden ingredient hides
 })
 test('a dish to come shows its pictures, says so, and promises nothing', async ({ page }) => {
   await page.goto('/#/explore')
+  await page.getByRole('searchbox').fill('rogan')
   await waiting(page).filter({ hasText: 'Rogan Josh' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Rogan Josh' })).toBeVisible()
   await expect(page).toHaveTitle('Rogan Josh · Kucino')

@@ -3,6 +3,7 @@
  * a press, so the press on "Come in" is what starts the voice. Skip is here from the start.
  */
 import { button, el, t } from '../ui.ts'
+import { credit } from './film.ts'
 
 export function door(enter: () => void, skip: () => void) {
   const hint = el(
@@ -18,6 +19,6 @@ export function door(enter: () => void, skip: () => void) {
   const go = button('primary', null, enter, el('span', '', t('Come in', 'Tuloy', 'Entra')))
   const not = button('intro-skip', null, skip, t('Skip', 'Laktawan', 'Salta'))
   const greeting = el('div', 'intro-greeting', el('h1', 'intro-name', 'Kucino'), hint)
-  const choices = el('div', 'intro-choices', go, not)
-  return { root: el('div', 'intro-door', greeting, choices), parts: [greeting, choices] }
+  const choices = el('div', 'intro-choices', go, not, credit())
+  return { root: el('div', 'intro-door', greeting, choices), hint, parts: [greeting, choices] }
 }

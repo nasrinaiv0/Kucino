@@ -115,6 +115,10 @@ const WORK: readonly (readonly [RegExp, Work])[] = [
   [/fragments/i, { fade: 3 }],
   [/^bagoong/i, { fade: 3 }],
   [/^annatto peanut sauce|^soy and vinegar/i, { edge: 0.7, rounds: 1 }],
+  // Raised from a photograph (tools/plated), so the shape and the grain are already there.
+  [/^pictured egg/i, { fade: 1 }],
+  [/^pictured (pork|beef|lamb|chicken|duck|fish|shrimp|crab)/i, { fade: 1.7 }],
+  [/^pictured/i, { fade: 2 }],
 ]
 /** Raw ingredients. Their names come from the ingredient studio and start with MAT_. */
 const RAW: readonly (readonly [RegExp, Work])[] = [

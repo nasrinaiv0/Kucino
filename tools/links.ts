@@ -1,6 +1,6 @@
 /**
  * Lists every outside page that Kucino links to, for the phone apps, which open nothing else
- * (apps/native/assets/sources.txt). Run it after a change of recipes, photos, chefs or prices:
+ * (apps/native/assets/sources.txt). Run it after a change of recipes, photos, chefs, prices or food values:
  * node tools/links.ts
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -29,6 +29,7 @@ const files = [
   'chefs/manifest.json',
   'chefs/chefs.json',
   'prices.json',
+  'nutrition.json',
 ]
 const found = new Set<string>()
 for (const file of files) links(read(file), found)

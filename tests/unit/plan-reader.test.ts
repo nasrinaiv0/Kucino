@@ -16,6 +16,9 @@ const base: PlanRequest = {
   hour: 18,
   locale: 'en',
   avoid: [],
+  allergies: [],
+  like: [],
+  balance: false,
   prices: {},
   meat: null,
   menu: {},
@@ -29,8 +32,10 @@ const nothing = {
   kids: null,
   leave_out: [],
   at_home: [],
+  likes: [],
   not_known: [],
   allergy: false,
+  balanced: null,
   certified_diet: false,
   cheaper: false,
   another_dish: false,
@@ -185,7 +190,7 @@ test('a model never removes a caution, never changes a count the rules read, and
   const found = await plan({ text: 'allergic to peanuts, halal, 700 for 2', ...yes, budget: null })
   const read = found.understood
   assert.deepEqual([read?.allergy, read?.uncertified], [true, true])
-  assert.ok(read?.avoid?.some(({ word }) => word === 'peanuts'))
+  assert.deepEqual([read?.allergens, found.request.allergies], [['peanut'], ['peanut']])
   assert.ok(read?.avoid?.some(({ word }) => word === 'pork'))
   assert.deepEqual([found.request.adults, found.request.kids], [2, 0])
   assert.equal(found.request.budget?.amount_minor, 70_000)
@@ -200,6 +205,25 @@ test('a model never removes a caution, never changes a count the rules read, and
   const stopped = await unknown.plan({ text: 'durian makes my throat close', ...yes })
   assert.deepEqual([stopped.unclear, stopped.dishes], [true, []])
   assert.deepEqual(stopped.understood?.unknown, ['durian'])
+})
+test('a model may place an allergy, a favourite and a wish for balance, by the names it was given', async () => {
+  const { sent, plan } = standIn(() =>
+    said({ ...nothing, allergy: true, leave_out: ['coconut'], likes: ['chicken'], balanced: true }),
+  )
+  const found = await plan({
+    text: 'coconut makes my son itch, he eats chicken all day, keep it even',
+    ...yes,
+  })
+  assert.deepEqual(
+    [found.request.allergies, found.request.like, found.request.balance, found.unclear],
+    [['coconut'], ['chicken'], true, false],
+  )
+  assert.ok(!found.dishes.some((dish) => dish.recipeId === 'adobo'))
+  // It is told what the foods are called, and never what this person is allergic to already.
+  const again = await plan({ text: 'coconut again', allergies: ['egg'], ...yes })
+  assert.deepEqual(again.request.allergies, ['egg', 'coconut'])
+  assert.deepEqual(sent[1]?.body.system, sent[0]?.body.system)
+  assert.deepEqual(sent[1]?.body.messages, [{ role: 'user', content: 'coconut again' }])
 })
 test('what a model says is at home ranks the dishes, and a diet it names leaves pork out', async () => {
   const { plan } = standIn(() =>

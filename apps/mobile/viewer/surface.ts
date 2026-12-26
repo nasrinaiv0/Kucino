@@ -37,6 +37,10 @@ type Finish = {
 }
 const WET = { coat: 0.8, coatRoughness: 0.12 } as const
 const FINISHES: readonly (readonly [RegExp, Finish])[] = [
+  // Raised from a photograph (tools/plated). Colour, grain and shine are its own, so little is added.
+  [/^glazed/i, { coat: 0.55, coatRoughness: 0.16 }],
+  [/^pictured (?:bed|soup)/i, { coat: 0.22, coatRoughness: 0.12, soft: 0.6, patches: 0.04, lift: 1.06 }],
+  [/^pictured/i, { coat: 0.3, coatRoughness: 0.2, soft: 0.8, patches: 0.06, pores: 0.02, lift: 1.06 }],
   [/porcelain|stoneware/i, { coat: 0.7, coatRoughness: 0.14, pores: 0.02, patches: 0.05, tint: '#eceffb' }],
   [/^MAT_liquid/i, { coat: 1, coatRoughness: 0.05, relief: 0.8 }],
   // Papery, earthy skins have no shine at all.

@@ -1,0 +1,752 @@
+{
+  "source": {
+    "title": "USDA National Nutrient Database, Release 28",
+    "url": "https://fdc.nal.usda.gov/"
+  },
+  "balance": {
+    "source": {
+      "title": "Acceptable Macronutrient Distribution Ranges for adults, US National Academies",
+      "url": "https://www.nationalacademies.org/read/27957"
+    },
+    "range": {
+      "protein": {
+        "min": 10,
+        "max": 35
+      },
+      "carbs": {
+        "min": 45,
+        "max": 65
+      },
+      "fat": {
+        "min": 20,
+        "max": 35
+      }
+    }
+  },
+  "nothing": [
+    "bay",
+    "ice",
+    "rice_wash",
+    "water"
+  ],
+  "discarded": {
+    "aglio": [
+      "salt"
+    ]
+  },
+  "instead": {
+    "adobo": {
+      "chicken": "chicken_drumstick"
+    }
+  },
+  "adds": {
+    "bagoong": [
+      "sodium"
+    ],
+    "fish_sauce": [
+      "sodium"
+    ],
+    "kaong": [
+      "energy",
+      "carbs",
+      "sugar"
+    ],
+    "msg": [
+      "sodium"
+    ],
+    "nata": [
+      "energy",
+      "carbs",
+      "sugar"
+    ],
+    "oil": [
+      "energy",
+      "fat",
+      "saturated"
+    ],
+    "pinipig": [
+      "energy",
+      "carbs"
+    ],
+    "rice": [
+      "energy",
+      "carbs"
+    ],
+    "salt": [
+      "sodium"
+    ],
+    "tamarind": [
+      "sodium"
+    ],
+    "ube_jam": [
+      "energy",
+      "carbs",
+      "sugar"
+    ]
+  },
+  "foods": {
+    "beans": {
+      "usda": "11052",
+      "edible": 0.88,
+      "measures": {
+        "cup": 100
+      },
+      "listed": "BEANS,SNAP,GREEN,RAW",
+      "per100": {
+        "energy": 31,
+        "protein": 1.83,
+        "carbs": 6.97,
+        "fat": 0.22,
+        "saturated": 0.05,
+        "fibre": 2.7,
+        "sugar": 3.26,
+        "sodium": 6
+      }
+    },
+    "beef": {
+      "usda": "13809",
+      "listed": "BEEF,CHUCK,ARM POT RST,LN&FAT,1/8\"FAT,ALL GRDS,RAW",
+      "per100": {
+        "energy": 244,
+        "protein": 19.23,
+        "carbs": 0,
+        "fat": 17.98,
+        "saturated": 7.254,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 62
+      }
+    },
+    "bihon": {
+      "usda": "20133",
+      "listed": "RICE NOODLES,DRY",
+      "per100": {
+        "energy": 364,
+        "protein": 5.95,
+        "carbs": 80.18,
+        "fat": 0.56,
+        "saturated": 0.153,
+        "fibre": 1.6,
+        "sugar": 0.12,
+        "sodium": 182
+      }
+    },
+    "cabbage": {
+      "usda": "11109",
+      "edible": 0.8,
+      "listed": "CABBAGE,RAW",
+      "per100": {
+        "energy": 25,
+        "protein": 1.28,
+        "carbs": 5.8,
+        "fat": 0.1,
+        "saturated": 0.034,
+        "fibre": 2.5,
+        "sugar": 3.2,
+        "sodium": 18
+      }
+    },
+    "carrot": {
+      "usda": "11124",
+      "edible": 0.89,
+      "listed": "CARROTS,RAW",
+      "per100": {
+        "energy": 41,
+        "protein": 0.93,
+        "carbs": 9.58,
+        "fat": 0.24,
+        "saturated": 0.037,
+        "fibre": 2.8,
+        "sugar": 4.74,
+        "sodium": 69
+      }
+    },
+    "chicken": {
+      "usda": "05006",
+      "edible": 0.68,
+      "listed": "CHICKEN,BROILERS OR FRYERS,MEAT & SKN,RAW",
+      "per100": {
+        "energy": 215,
+        "protein": 18.6,
+        "carbs": 0,
+        "fat": 15.06,
+        "saturated": 4.31,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 70
+      }
+    },
+    "chicken_drumstick": {
+      "usda": "05066",
+      "edible": 0.67,
+      "measures": {
+        "piece": 150
+      },
+      "listed": "CHICKEN,BROILERS OR FRYERS,DRUMSTK,MEAT&SKN,RAW",
+      "per100": {
+        "energy": 161,
+        "protein": 18.08,
+        "carbs": 0.11,
+        "fat": 9.2,
+        "saturated": 2.459,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 106
+      }
+    },
+    "chickpeas": {
+      "usda": "16057",
+      "similar": true,
+      "measures": {
+        "cup": 164
+      },
+      "listed": "CHICKPEAS ,MATURE SEEDS,CKD,BLD,WO/SALT",
+      "per100": {
+        "energy": 164,
+        "protein": 8.86,
+        "carbs": 27.42,
+        "fat": 2.59,
+        "saturated": 0.269,
+        "fibre": 7.6,
+        "sugar": 4.8,
+        "sodium": 7
+      }
+    },
+    "chili": {
+      "usda": "11670",
+      "edible": 0.73,
+      "listed": "PEPPERS,HOT CHILI,GRN,RAW",
+      "per100": {
+        "energy": 40,
+        "protein": 2,
+        "carbs": 9.46,
+        "fat": 0.2,
+        "saturated": 0.021,
+        "fibre": 1.5,
+        "sugar": 5.1,
+        "sodium": 7
+      }
+    },
+    "eggplant": {
+      "usda": "11209",
+      "edible": 0.81,
+      "listed": "EGGPLANT,RAW",
+      "per100": {
+        "energy": 25,
+        "protein": 0.98,
+        "carbs": 5.88,
+        "fat": 0.18,
+        "saturated": 0.034,
+        "fibre": 3,
+        "sugar": 3.53,
+        "sodium": 2
+      }
+    },
+    "fish_sauce": {
+      "usda": "06179",
+      "density": 1.2,
+      "listed": "SAUCE,FISH,READY-TO-SERVE",
+      "per100": {
+        "energy": 35,
+        "protein": 5.06,
+        "carbs": 3.64,
+        "fat": 0.01,
+        "saturated": 0.003,
+        "fibre": 0,
+        "sugar": 3.64,
+        "sodium": 7851
+      }
+    },
+    "flan": {
+      "usda": "19094",
+      "similar": true,
+      "measures": {
+        "cube": 170
+      },
+      "listed": "DESSERTS,FLAN,CARAMEL CUSTARD,PREPARED-FROM-RECIPE",
+      "per100": {
+        "energy": 145,
+        "protein": 4.53,
+        "carbs": 22.78,
+        "fat": 4.03,
+        "saturated": 1.799,
+        "fibre": 0,
+        "sugar": 23.15,
+        "sodium": 53
+      }
+    },
+    "garlic": {
+      "usda": "11215",
+      "edible": 0.87,
+      "listed": "GARLIC,RAW",
+      "per100": {
+        "energy": 149,
+        "protein": 6.36,
+        "carbs": 33.06,
+        "fat": 0.5,
+        "saturated": 0.089,
+        "fibre": 2.1,
+        "sugar": 1,
+        "sodium": 17
+      }
+    },
+    "ginger": {
+      "usda": "11216",
+      "listed": "GINGER ROOT,RAW",
+      "per100": {
+        "energy": 80,
+        "protein": 1.82,
+        "carbs": 17.77,
+        "fat": 0.75,
+        "saturated": 0.203,
+        "fibre": 2,
+        "sugar": 1.7,
+        "sodium": 13
+      }
+    },
+    "ground_rice": {
+      "usda": "20061",
+      "listed": "RICE FLR,WHITE,UNENR",
+      "per100": {
+        "energy": 366,
+        "protein": 5.95,
+        "carbs": 80.13,
+        "fat": 1.42,
+        "saturated": 0.386,
+        "fibre": 2.4,
+        "sugar": 0.12,
+        "sodium": 0
+      }
+    },
+    "horseradish": {
+      "usda": "11430",
+      "edible": 0.79,
+      "similar": true,
+      "listed": "RADISHES,ORIENTAL,RAW",
+      "per100": {
+        "energy": 18,
+        "protein": 0.6,
+        "carbs": 4.1,
+        "fat": 0.1,
+        "saturated": 0.03,
+        "fibre": 1.6,
+        "sugar": 2.5,
+        "sodium": 21
+      }
+    },
+    "kangkong": {
+      "usda": "11503",
+      "listed": "SWAMP CABBAGE,(SKUNK CABBAGE),RAW",
+      "per100": {
+        "energy": 19,
+        "protein": 2.6,
+        "carbs": 3.14,
+        "fat": 0.2,
+        "saturated": null,
+        "fibre": 2.1,
+        "sugar": null,
+        "sodium": 113
+      }
+    },
+    "lamb": {
+      "usda": "17035",
+      "listed": "LAMB,DOM,SHLDR,WHL (ARM&BLD),LN&FAT,1/4\"FAT,CHOIC,RAW",
+      "per100": {
+        "energy": 264,
+        "protein": 16.58,
+        "carbs": 0,
+        "fat": 21.45,
+        "saturated": 9.28,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 61
+      }
+    },
+    "lemon": {
+      "usda": "09152",
+      "measures": {
+        "piece": 48
+      },
+      "listed": "LEMON JUICE,RAW",
+      "per100": {
+        "energy": 22,
+        "protein": 0.35,
+        "carbs": 6.9,
+        "fat": 0.24,
+        "saturated": 0.04,
+        "fibre": 0.3,
+        "sugar": 2.52,
+        "sodium": 1
+      }
+    },
+    "milk": {
+      "usda": "01214",
+      "measures": {
+        "cup": 252
+      },
+      "listed": "MILK,CND,EVAP,WO/ ADDED VIT A & VITAMIN D",
+      "per100": {
+        "energy": 135,
+        "protein": 6.81,
+        "carbs": 10.04,
+        "fat": 7.56,
+        "saturated": 4.591,
+        "fibre": 0,
+        "sugar": 10.04,
+        "sodium": 106
+      }
+    },
+    "mung": {
+      "usda": "16003",
+      "similar": true,
+      "measures": {
+        "cup": 296
+      },
+      "listed": "BEANS,ADZUKI,MATURE SEEDS,CND,SWTND",
+      "per100": {
+        "energy": 237,
+        "protein": 3.8,
+        "carbs": 55.01,
+        "fat": 0.03,
+        "saturated": 0.011,
+        "fibre": null,
+        "sugar": null,
+        "sodium": 218
+      }
+    },
+    "oil": {
+      "usda": "04055",
+      "density": 0.92,
+      "listed": "OIL,PALM",
+      "per100": {
+        "energy": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 100,
+        "saturated": 49.3,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 0
+      }
+    },
+    "olive_oil": {
+      "usda": "04053",
+      "density": 0.92,
+      "listed": "OIL,OLIVE,SALAD OR COOKING",
+      "per100": {
+        "energy": 884,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 100,
+        "saturated": 13.808,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 2
+      }
+    },
+    "onion": {
+      "usda": "11282",
+      "edible": 0.9,
+      "listed": "ONIONS,RAW",
+      "per100": {
+        "energy": 40,
+        "protein": 1.1,
+        "carbs": 9.34,
+        "fat": 0.1,
+        "saturated": 0.042,
+        "fibre": 1.7,
+        "sugar": 4.24,
+        "sodium": 4
+      }
+    },
+    "oxtail": {
+      "usda": "13147",
+      "edible": 0.5,
+      "similar": true,
+      "listed": "BEEF,RIB,SHORTRIBS,LN&FAT,CHOIC,RAW",
+      "per100": {
+        "energy": 388,
+        "protein": 14.4,
+        "carbs": 0,
+        "fat": 36.23,
+        "saturated": 15.76,
+        "fibre": 0,
+        "sugar": null,
+        "sodium": 49
+      }
+    },
+    "papaya": {
+      "usda": "09226",
+      "similar": true,
+      "listed": "PAPAYAS,RAW",
+      "per100": {
+        "energy": 43,
+        "protein": 0.47,
+        "carbs": 10.82,
+        "fat": 0.26,
+        "saturated": 0.081,
+        "fibre": 1.7,
+        "sugar": 7.82,
+        "sodium": 8
+      }
+    },
+    "peanuts": {
+      "usda": "16087",
+      "listed": "PEANUTS,ALL TYPES,RAW",
+      "per100": {
+        "energy": 567,
+        "protein": 25.8,
+        "carbs": 16.13,
+        "fat": 49.24,
+        "saturated": 6.279,
+        "fibre": 8.5,
+        "sugar": 4.72,
+        "sodium": 18
+      }
+    },
+    "pear": {
+      "usda": "09252",
+      "edible": 0.9,
+      "measures": {
+        "piece": 178
+      },
+      "listed": "PEARS,RAW",
+      "per100": {
+        "energy": 57,
+        "protein": 0.36,
+        "carbs": 15.23,
+        "fat": 0.14,
+        "saturated": 0.022,
+        "fibre": 3.1,
+        "sugar": 9.75,
+        "sodium": 1
+      }
+    },
+    "peperoncino": {
+      "usda": "11819",
+      "edible": 0.73,
+      "measures": {
+        "piece": 10
+      },
+      "listed": "PEPPERS,HOT CHILI,RED,RAW",
+      "per100": {
+        "energy": 40,
+        "protein": 1.87,
+        "carbs": 8.81,
+        "fat": 0.44,
+        "saturated": 0.042,
+        "fibre": 1.5,
+        "sugar": 5.3,
+        "sodium": 9
+      }
+    },
+    "pepper": {
+      "usda": "02030",
+      "measures": {
+        "tsp": 2.3
+      },
+      "listed": "PEPPER,BLACK",
+      "per100": {
+        "energy": 251,
+        "protein": 10.39,
+        "carbs": 63.95,
+        "fat": 3.26,
+        "saturated": 1.392,
+        "fibre": 25.3,
+        "sugar": 0.64,
+        "sodium": 20
+      }
+    },
+    "poached_chicken": {
+      "usda": "05014",
+      "listed": "CHICKEN,BROILERS OR FRYERS,MEAT ONLY,STWD",
+      "per100": {
+        "energy": 177,
+        "protein": 27.29,
+        "carbs": 0,
+        "fat": 6.71,
+        "saturated": 1.84,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 70
+      }
+    },
+    "pork": {
+      "usda": "10005",
+      "listed": "PORK,FRSH,BELLY,RAW",
+      "per100": {
+        "energy": 518,
+        "protein": 9.34,
+        "carbs": 0,
+        "fat": 53.01,
+        "saturated": 19.33,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 32
+      }
+    },
+    "powdered_sugar": {
+      "usda": "19336",
+      "listed": "SUGARS,POWDERED",
+      "per100": {
+        "energy": 389,
+        "protein": 0,
+        "carbs": 99.77,
+        "fat": 0,
+        "saturated": 0,
+        "fibre": 0,
+        "sugar": 97.81,
+        "sodium": 2
+      }
+    },
+    "salt": {
+      "usda": "02047",
+      "listed": "SALT,TABLE",
+      "per100": {
+        "energy": 0,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 0,
+        "saturated": 0,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 38758
+      }
+    },
+    "shrimp": {
+      "usda": "15270",
+      "listed": "CRUSTACEANS,SHRIMP,RAW (NOT PREVIOUSLY FROZEN)",
+      "per100": {
+        "energy": 85,
+        "protein": 20.1,
+        "carbs": 0,
+        "fat": 0.51,
+        "saturated": 0.101,
+        "fibre": null,
+        "sugar": null,
+        "sodium": 119
+      }
+    },
+    "soy": {
+      "usda": "16123",
+      "density": 1.08,
+      "listed": "SOY SAU MADE FROM SOY&WHEAT (SHOYU)",
+      "per100": {
+        "energy": 53,
+        "protein": 8.14,
+        "carbs": 4.93,
+        "fat": 0.57,
+        "saturated": 0.073,
+        "fibre": 0.8,
+        "sugar": 0.4,
+        "sodium": 5493
+      }
+    },
+    "spaghetti": {
+      "usda": "20120",
+      "listed": "PASTA,DRY,ENR",
+      "per100": {
+        "energy": 371,
+        "protein": 13.04,
+        "carbs": 74.67,
+        "fat": 1.51,
+        "saturated": 0.277,
+        "fibre": 3.2,
+        "sugar": 2.67,
+        "sodium": 6
+      }
+    },
+    "stock": {
+      "usda": "06172",
+      "density": 1,
+      "listed": "SOUP,STOCK,CHICK,HOME-PREPARED",
+      "per100": {
+        "energy": 36,
+        "protein": 2.52,
+        "carbs": 3.53,
+        "fat": 1.2,
+        "saturated": 0.321,
+        "fibre": 0,
+        "sugar": 1.58,
+        "sodium": 143
+      }
+    },
+    "sugar": {
+      "usda": "19335",
+      "listed": "SUGARS,GRANULATED",
+      "per100": {
+        "energy": 387,
+        "protein": 0,
+        "carbs": 99.98,
+        "fat": 0,
+        "saturated": 0,
+        "fibre": 0,
+        "sugar": 99.8,
+        "sodium": 1
+      }
+    },
+    "taro": {
+      "usda": "11518",
+      "edible": 0.86,
+      "listed": "TARO,RAW",
+      "per100": {
+        "energy": 112,
+        "protein": 1.5,
+        "carbs": 26.46,
+        "fat": 0.2,
+        "saturated": 0.041,
+        "fibre": 4.1,
+        "sugar": 0.4,
+        "sodium": 11
+      }
+    },
+    "tomato": {
+      "usda": "11529",
+      "edible": 0.91,
+      "listed": "TOMATOES,RED,RIPE,RAW,YEAR RND AVERAGE",
+      "per100": {
+        "energy": 18,
+        "protein": 0.88,
+        "carbs": 3.89,
+        "fat": 0.2,
+        "saturated": 0.028,
+        "fibre": 1.2,
+        "sugar": 2.63,
+        "sodium": 5
+      }
+    },
+    "ube_ice": {
+      "usda": "19095",
+      "similar": true,
+      "measures": {
+        "scoop": 66
+      },
+      "listed": "ICE CREAMS,VANILLA",
+      "per100": {
+        "energy": 207,
+        "protein": 3.5,
+        "carbs": 23.6,
+        "fat": 11,
+        "saturated": 6.79,
+        "fibre": 0.7,
+        "sugar": 21.22,
+        "sodium": 80
+      }
+    },
+    "vinegar": {
+      "usda": "02053",
+      "density": 1.01,
+      "listed": "VINEGAR,DISTILLED",
+      "per100": {
+        "energy": 18,
+        "protein": 0,
+        "carbs": 0.04,
+        "fat": 0,
+        "saturated": 0,
+        "fibre": 0,
+        "sugar": 0.04,
+        "sodium": 2
+      }
+    }
+  }
+}

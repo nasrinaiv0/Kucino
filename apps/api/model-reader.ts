@@ -1,7 +1,10 @@
 import type Anthropic from '@anthropic-ai/sdk'
 import { z } from 'zod'
+import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
 import { MEALS, type Understood } from '../../packages/contracts/plan.ts'
-import { type Nameable, naming, plain, porkOf, singles } from '../../packages/domain/ask.ts'
+import { porkOf } from '../../packages/domain/ask.ts'
+import { allergenNames, allergensIn, favourites, foodNames } from '../../packages/domain/said.ts'
+import { type Nameable, naming, plain, singles } from '../../packages/domain/words.ts'
 import type { Reader } from './reader.ts'
 
 /** Why a model's reading was not used. One of these words is all that is ever written down. */
@@ -39,8 +42,10 @@ const answer = z.strictObject({
   kids: heads,
   leave_out: words,
   at_home: words,
+  likes: words,
   not_known: words,
   allergy: z.boolean(),
+  balanced: z.boolean().nullable(),
   certified_diet: z.boolean(),
   cheaper: z.boolean(),
   another_dish: z.boolean(),
@@ -54,8 +59,10 @@ const BRIEF = `You read one short message typed into Kucino, a cooking app that 
 - adults, kids: how many adults and how many children will eat, only where the message says so; otherwise null. Never guess, and never count from a change such as "one more".
 - leave_out: foods they do not want, cannot eat or are allergic to. Only names copied exactly from the list of foods.
 - at_home: foods they say they already have. Only names copied exactly from the list of foods.
-- not_known: foods they want left out that are not in the list, copied from the message in their own words.
+- likes: foods they like, prefer or would like to eat. Only names copied exactly from the list of foods.
+- not_known: foods they want left out or are allergic to that are not in the list, copied from the message in their own words.
 - allergy: true if the message mentions an allergy or an intolerance.
+- balanced: true if they ask for balanced macros or a balanced meal, false if they no longer want that; otherwise null.
 - certified_diet: true if it names halal, kosher or another diet that needs a certificate.
 - cheaper: true if they ask for something cheaper.
 - another_dish: true if they ask for a different dish.
@@ -64,13 +71,14 @@ const BRIEF = `You read one short message typed into Kucino, a cooking app that 
 Leave a list empty when it has nothing. Put no money, price or amount of food anywhere in the answer.`
 
 /** Every name a food goes by, in one fixed order so the same request can be reused. */
-const foods = (pantry: Nameable[]) => [...new Set(pantry.flatMap(({ names }) => names.map(plain)))].sort()
+const foods = (pantry: Nameable[]) =>
+  [...new Set([...pantry, ...allergenNames, ...foodNames].flatMap(({ names }) => names.map(plain)))].sort()
 
 /** Checks the answer against what the server knows and what was typed, then turns it into a reading. */
 function understood(said: z.infer<typeof answer>, text: string, pantry: Nameable[], names: string[]) {
   const known = new Set(names)
   // A food must be one the server listed, and an unknown one must be the person's own word.
-  if ([...said.leave_out, ...said.at_home].some((word) => !known.has(plain(word))))
+  if ([...said.leave_out, ...said.at_home, ...said.likes].some((word) => !known.has(plain(word))))
     throw new Unread('invalid')
   if (said.not_known.some((word) => !plain(text).includes(plain(word)))) throw new Unread('invalid')
   const read: Understood = {}
@@ -84,6 +92,8 @@ function understood(said: z.infer<typeof answer>, text: string, pantry: Nameable
     ...said.not_known,
     ...said.leave_out.filter((word) => !avoid.some((one) => one.word === word)),
   ]
+    // One of the allergens is known by that alone, even where no ingredient carries its name.
+    .filter((word) => !said.allergy || !allergensIn(word).length)
   if (said.certified_diet) {
     read.uncertified = true
     const pork = porkOf(pantry)
@@ -91,13 +101,19 @@ function understood(said: z.infer<typeof answer>, text: string, pantry: Nameable
   }
   if (said.allergy) {
     read.allergy = true
+    const named = [...said.leave_out, ...said.not_known].flatMap(allergensIn)
+    const allergens = ALLERGENS.filter((id) => named.includes(id))
+    if (allergens.length) read.allergens = allergens
     // An allergy with no food named must not pass as "nothing to avoid".
-    if (!avoid.length && !unknown.length) unknown.push('')
+    if (!allergens.length && !avoid.length && !unknown.length) unknown.push('')
   }
   if (avoid.length) read.avoid = avoid
   if (unknown.length) read.unknown = unknown
   const home = naming(said.at_home, singles(pantry), true)
   if (home.length) read.home = home
+  const like = favourites(said.likes)
+  if (like.length) read.like = like
+  if (said.balanced !== null) read.balance = said.balanced
   if (said.cheaper) read.cheaper = true
   if (said.another_dish) read.next = true
   if (said.use_what_is_home) read.stock = true

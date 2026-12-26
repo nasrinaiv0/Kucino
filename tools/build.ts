@@ -1,14 +1,18 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
-import { build, type Plugin } from 'esbuild'
+import { build } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
-import { menuLibrary } from './menu.ts'
+import { introLibrary } from './intro.ts'
+import { menuLibrary, records } from './menu.ts'
 import { photoLibrary } from './photos.ts'
+import { plateLibrary } from './plates.ts'
 import { shelfLibrary } from './shelves.ts'
+import { toneOfModel } from './tone.ts'
 import { videoLibrary } from './videos.ts'
+import { soundLibrary } from './voice.ts'
 
 const dest = 'build/web'
 /** The page's own first colour, as in apps/mobile/index.html. */
@@ -33,48 +37,43 @@ if (!process.argv.includes('--web')) await prepareAssets()
 await mkdir(dest, { recursive: true })
 // Photos load on demand, so they stay out of the offline shell.
 const photos = await photoLibrary(process.env.KUCINO_PHOTOS ?? 'content/photos', emit)
-const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit))
 const recipeIds = (await readdir('content/recipes'))
   .filter((f) => f.endsWith('.json'))
   .map((f) => f.slice(0, -5))
+const { known } = await records('content/menu')
+const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('content/chefs', emit), [
+  ...recipeIds,
+  ...Object.keys(known),
+])
 // The owner's own pictures of a dish come before photos from elsewhere.
-const { cooked, soon } = await menuLibrary('content/menu', recipeIds, emit)
+const { cooked, soon, all } = await menuLibrary(
+  'content/menu',
+  recipeIds,
+  emit,
+  await plateLibrary('content/plated', emit),
+)
 for (const [dish, own] of Object.entries(cooked)) photos[dish] = [...own, ...(photos[dish] ?? [])]
 const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)
-const stills = z
+const shapes = z
   .record(z.string(), z.number().min(0.3).max(3))
   .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
+const stills = Object.fromEntries(
+  await Promise.all(
+    Object.entries(shapes).map(async ([dish, shape]) => {
+      const tone = await toneOfModel(await readFile(`content/previews/${dish}.webp`))
+      return [dish, [shape, tone]] as const
+    }),
+  ),
+)
 const videos = await videoLibrary('content/videos.json')
+// Fetched while the door of the introduction is shown, so they stay out of the offline shell too.
+const sounds = await soundLibrary('content/voice', emit)
 // A language is offered only when its words are there to fetch.
 const catalogues = (await readdir('apps/mobile/locales'))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.slice(0, -5))
-/**
- * The glass kit draws a dark line outside every surface and a bright one inside it, and has no
- * setting for either. Kucino has no lines around things, so their strength is set to nothing on
- * the way into the bundle. If a new version of the kit words this differently the build stops,
- * rather than bring the lines back.
- */
-const LINES = /\b(hairline|shine): (?:i \? \.\d+ : )?\.\d+/g
-const LINES_IN_KIT = 6
-const noLine: Plugin = {
-  name: 'glass-without-a-line',
-  setup(made) {
-    let found = 0
-    made.onLoad({ filter: /liquid-glass.dist.chunks.scene-[\w-]+\.js$/ }, async ({ path }) => {
-      const kit = await readFile(path, 'utf8')
-      found = kit.match(LINES)?.length ?? 0
-      return { contents: kit.replace(LINES, '$1: 0'), loader: 'js' }
-    })
-    made.onEnd(() => {
-      if (found !== LINES_IN_KIT)
-        throw new Error(`The glass kit changed: ${found} lines, not ${LINES_IN_KIT}`)
-    })
-  },
-}
 const js = await build({
   entryPoints: ['apps/mobile/main.ts'],
-  plugins: [noLine],
   bundle: true,
   outdir: dest,
   format: 'esm',
@@ -94,6 +93,8 @@ const js = await build({
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
     __STILLS__: JSON.stringify(stills),
+    __SOUNDS__: JSON.stringify(sounds),
+    __INTRO__: JSON.stringify(introLibrary(all)),
     __TONGUES__: JSON.stringify(catalogues),
   },
 })
@@ -121,11 +122,15 @@ const sheets = [
   'styles/steam',
   'styles/material',
   'styles/intro',
+  'styles/frames',
+  'styles/facts',
+  'styles/hearts',
+  'styles/shapes',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
-// Fetched when first needed and kept from then on: the letters of other alphabets, and
-// further down the words of each language.
-const onUse: string[] = []
+// Fetched when first needed and kept from then on: the sound of the introduction, the letters
+// of other alphabets, and further down the words of each language.
+const onUse = [sounds.kitchen, sounds.music, ...Object.values(sounds.voices)].map(({ src }) => src)
 for (const [font, { axes, scripts }] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))

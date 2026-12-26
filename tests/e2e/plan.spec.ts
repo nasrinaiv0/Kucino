@@ -71,8 +71,12 @@ test('a typed budget brings dishes, a shopping list and a total that is the sum 
   // The rest of the facts wait one tap away.
   await note.last().getByRole('button').click()
   const facts = page.getByRole('dialog', { name: 'How this works' })
-  await expect(facts.locator('li')).toHaveCount(4)
+  await expect(facts.locator('li')).toHaveCount(6)
   await expect(facts).toContainText('never your location')
+  await expect(facts).toContainText('Only this device remembers your allergies and favourites')
+  // What "balanced" means is a published range, with its source.
+  await expect(facts).toContainText(/Balanced: 10% ?– ?35% of the energy from protein/)
+  await expect(facts.getByRole('link', { name: 'US National Academies' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(facts).toBeHidden()
   // This server reads with fixed rules, so no language model is named or offered anywhere.

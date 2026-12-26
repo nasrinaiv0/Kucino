@@ -18,7 +18,9 @@ const types: Record<string, string> = {
   woff2: 'font/woff2',
   svg: 'image/svg+xml',
   webp: 'image/webp',
+  glb: 'model/gltf-binary',
   png: 'image/png',
+  mp3: 'audio/mpeg',
   webmanifest: 'application/manifest+json',
   txt: 'text/plain',
 }
@@ -29,7 +31,9 @@ async function staticFile(path: string, res: ServerResponse) {
     throw new StoreError(404, 'unavailable')
   const data = await readFile(`build/web/${file}`).catch(() => null)
   if (!data) throw new StoreError(404, 'unavailable')
-  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' }).end(data)
+  res
+    .writeHead(200, { 'Content-Type': type, 'Content-Length': data.length, 'Cache-Control': 'no-cache' })
+    .end(data)
 }
 function parts(route: string, count: number) {
   return route.split('/').filter(Boolean).length === count
@@ -111,6 +115,7 @@ export function app(options: Options) {
             })
           }
           if (method === 'DELETE') {
+            if (actor) store.forget(actor)
             profiles.close(req, res)
             return reply(res, { closed: true })
           }
@@ -139,6 +144,9 @@ export function app(options: Options) {
         // Worked out afresh each time. Nothing about the household is kept.
         if (path === '/v1/plans/generate' && method === 'POST')
           return reply(res, await planner.plan(await body(req, z.unknown())))
+        // A hosted copy knows only the people one short-lived server has met. That is not everyone.
+        if (path === '/v1/popular' && method === 'GET')
+          return reply(res, options.hosts ? [] : store.popular(catalog.kin()))
         if (group === 'me' && id === 'bookmarks') {
           if (!action && method === 'GET' && parts(path, 3)) return reply(res, store.bookmarks(actor))
           if (action && parts(path, 4) && (method === 'PUT' || method === 'DELETE')) {

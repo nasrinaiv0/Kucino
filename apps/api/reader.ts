@@ -1,5 +1,7 @@
+import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
 import type { Named, Plan, Provider, Understood } from '../../packages/contracts/plan.ts'
-import { type Nameable, readRequest } from '../../packages/domain/ask.ts'
+import { readRequest } from '../../packages/domain/ask.ts'
+import type { Nameable } from '../../packages/domain/words.ts'
 import { modelReader } from './model-reader.ts'
 
 /** Turns a typed line, and the foods Kucino knows, into what the line asks for. */
@@ -48,6 +50,13 @@ function joined(fixed: Understood, more: Understood): Understood {
   if (fixed.next || (more.next && !fixed.more)) out.next = true
   const avoid = both(fixed.avoid, more.avoid)
   if (avoid.length) out.avoid = avoid
+  const allergens = ALLERGENS.filter((id) => fixed.allergens?.includes(id) || more.allergens?.includes(id))
+  if (allergens.length) out.allergens = allergens
+  const like = both(fixed.like, more.like)
+  if (like.length) out.like = like
+  if (fixed.balance === undefined && more.balance !== undefined) out.balance = more.balance
+  const missing = [...new Set([...(fixed.missing ?? []), ...(more.missing ?? [])])]
+  if (missing.length) out.missing = missing
   const home = both(fixed.home, more.home)
   if (home.length) out.home = home
   // An allergy the rules could not place stays unplaced, whatever the model matched it to.

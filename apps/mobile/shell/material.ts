@@ -7,9 +7,8 @@
  * is really there.
  */
 import { channels } from './colour.ts'
+import type { Part } from './engine.ts'
 import { liquid } from './liquid.ts'
-
-export { channels }
 
 type Order = { height: number; radius: number; dark: boolean; tint: number[] }
 type Bridge = { postMessage(order: Order): Promise<unknown> }
@@ -74,10 +73,11 @@ function lay(surface: HTMLElement, bridge: Bridge) {
   surface.prepend(box)
   watch()
 }
-export function glass<Surface extends HTMLElement>(surface: Surface): Surface {
+/** `part` is what moves on the glass where the kit draws it. A button is pressed like glass anyway. */
+export function glass<Surface extends HTMLElement>(surface: Surface, part?: Part): Surface {
   surface.classList.add('material')
   const bridge = window.webkit?.messageHandlers?.glass
   if (bridge) lay(surface, bridge)
-  else liquid(surface)
+  else liquid(surface, part)
   return surface
 }

@@ -1,5 +1,5 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { dishPhoto } from '../home/deck.ts'
+import { dishFace, pictured } from '../home/face.ts'
 import { gather } from '../meats/family.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { el, picture, t } from '../ui.ts'
@@ -7,9 +7,9 @@ import { address, type Choice, TYPES, valuesOf } from './facets.ts'
 import { valueName } from './labels.ts'
 
 /**
- * Round photo links for each kind of dish, the owner's specials first. A kind with no recipe
- * takes its photo from a dish that is coming soon. One with neither has no link here: the filter
- * sheet names those in words instead.
+ * Round picture links for each kind of dish, the owner's specials first. A photograph is shown
+ * where there is one, of a recipe or of a dish that is coming soon, and a 3D dish where there is
+ * not. A kind with no dish at all has no link here: the filter sheet names those in words.
  */
 export function categories(all: RecipeCard[], choice?: Choice, soon: readonly Soon[] = []) {
   const cards = gather(all, null)
@@ -18,17 +18,16 @@ export function categories(all: RecipeCard[], choice?: Choice, soon: readonly So
   const items = ['special', ...TYPES].flatMap((type) => {
     const dishes = cards.filter((card) => valuesOf(card).type.includes(type))
     // Each circle shows a different dish while there are enough to go round.
-    const face = dishes.find((card) => !taken.has(card.id)) ?? dishes[0]
-    const later = soon.find((dish) => dish.type === type && dish.finished)
+    const free = dishes.filter((card) => !taken.has(card.id))
+    const later = soon.find((dish) => dish.type === type && dish.finished)?.photos[0]
+    const shot = free.find(pictured)
+    const face = shot ?? (later ? null : (free[0] ?? dishes[0]))
     if (!face && !later) return []
     if (face) taken.add(face.id)
-    const photo = face ? dishPhoto(face) : later?.photos[0]
-    const item = el(
-      'a',
-      'category',
-      el('span', 'category-photo', photo && picture(photo.thumb)),
-      el('span', '', valueName(type)),
-    )
+    const look = face ? dishFace(face) : later && { image: picture(later.thumb), tone: later.tone }
+    const photo = el('span', 'category-photo box', look?.image)
+    if (look?.tone) photo.style.setProperty('--tone', look.tone)
+    const item = el('a', 'category', photo, el('span', '', valueName(type)))
     links.set(type, item)
     return [el('li', '', item)]
   })

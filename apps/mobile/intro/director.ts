@@ -64,14 +64,15 @@ export function director(lines: readonly (readonly string[])[], { now, after, sh
       const done = () => send({ kind: 'done', line: next.line, phrase: next.phrase })
       if (next.voice === 'silent') return wait(readingTime(text), done)
       asked = now()
-      // A pause goes on from its place. A new line is asked for. Inside a line the voice
-      // goes from phrase to phrase by itself.
-      if (before.kind === 'held') teller?.resume()
-      else if (next.phrase === 0) teller?.read(lines[next.line] ?? [])
+      // Before the voice is asked: it may answer at once, and what follows then sets its own wait.
       wait(patience(text), () => {
         send({ kind: 'lost' })
         done()
       })
+      // A pause goes on from its place. A new line is asked for. Inside a line the voice
+      // goes from phrase to phrase by itself.
+      if (before.kind === 'held') teller?.resume()
+      else if (next.phrase === 0) teller?.read(lines[next.line] ?? [])
     }
   }
   /** What the voice reports. Only a phrase being read aloud has anything to learn from it. */

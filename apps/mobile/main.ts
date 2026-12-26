@@ -1,9 +1,10 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
-import { chefById } from './chefs/chefs.ts'
+import { quantityLabel } from './amounts.ts'
+import { type Chef, chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
-import { Detail, origin, quantityLabel } from './detail.ts'
+import { Detail, origin } from './detail.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
@@ -33,10 +34,11 @@ import { followCloud, forgetCloud } from './shell/cloud.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
 import { languageSheet } from './shell/language.ts'
-import { morph } from './shell/morph.ts'
+import { morph, settle } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette, palettePicker } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
+import { segmented } from './shell/segments.ts'
 import type { Tab } from './shell/tabs.ts'
 import { TONGUES } from './shell/tongues.ts'
 import {
@@ -68,6 +70,8 @@ let current: RecipeCard | null = null
 let screen: Page | null = null
 let lastChef: string | null = null
 let lastDish: string | null = null
+/** The chef whose page led to the dish on screen, so that the way back leads there again. */
+let through: Chef | null = null
 let shownAt = ''
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
@@ -161,6 +165,7 @@ function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
 function show(page: Page, subject: string | null) {
+  settle()
   const old = app.querySelector('.page-scroll')
   if (old) places.set(shownAt, old.scrollTop)
   shownAt = location.hash
@@ -186,13 +191,14 @@ function pageFor(kind: string | undefined, id: string | undefined, soon: readonl
       return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded }, soon)
     case 'dish': {
       const dish = soon.find((one) => one.id === id)
-      return dish ? soonPage(dish, origin) : null
+      return dish ? soonPage(dish, origin, through) : null
     }
     case 'plan':
       return planPage(kitchen, { open, settings, origin })
     case 'chefs': {
       const chef = chefById(id)
-      return chef ? chefPage(chef, origin) : chefsPage(origin, bar)
+      if (!chef) return chefsPage(origin, bar)
+      return chefPage(chef, { cards: gather(kitchen.cards, chosenMeat()), soon, open, origin })
     }
     default:
       return null
@@ -212,15 +218,18 @@ async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const [path = ''] = location.hash.split('?')
   const [, kind, id, version] = path.split('/')
-  const soon = kind === 'explore' || kind === 'dish' ? await comingSoon() : []
+  const waits = kind === 'explore' || kind === 'dish' || (kind === 'chefs' && id)
+  const soon = waits ? await comingSoon() : []
   if (token !== revision) return
   const page = pageFor(kind, id, soon)
   if (page) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     const dish = kind === 'dish' ? (id ?? null) : null
-    show(page, chef ? `chef-${chef}` : (dish ?? lastDish ?? ((active && current?.id) || null)))
+    const left = active ? (current?.id ?? null) : lastDish
+    show(page, chef && !left ? `chef-${chef}` : (dish ?? left))
     lastChef = chef
     lastDish = dish
+    if (!dish) through = kind === 'chefs' ? (chefById(id) ?? null) : null
     if (kind === 'explore' || kind === 'plan')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
@@ -237,6 +246,7 @@ async function route(portions?: string, arrival = 0) {
     const next = new Detail(kitchen, data, card, surroundings(card, arrival), {
       cook,
       browse,
+      back: through && { name: through.name, go: visit(through) },
       settings,
       step,
       swap,
@@ -248,6 +258,7 @@ async function route(portions?: string, arrival = 0) {
       screen = null
       app.replaceChildren(next.root, spoken)
     }
+    settle()
     const old = app.querySelector('.page-scroll')
     if (old) places.set(shownAt, old.scrollTop)
     current = card
@@ -262,6 +273,9 @@ async function route(portions?: string, arrival = 0) {
 }
 function browse() {
   location.hash = EXPLORE
+}
+const visit = (chef: Chef) => () => {
+  location.hash = chefPath(chef.id)
 }
 /** The foot of a tab page that is not the planner: its field and its plus lead there. */
 const bar = (tab: Tab) => dock(tab).root
@@ -312,6 +326,7 @@ function settings() {
     pressed(b, document.documentElement.dataset.theme === style)
     themes.append(b)
   }
+  segmented(themes)
   const steam = el('div', 'segments')
   for (const on of [true, false]) {
     const label = on ? t('On', 'Bukas', 'Attivo') : t('Off', 'Sarado', 'Disattivo')
@@ -327,6 +342,7 @@ function settings() {
     pressed(b, steamWanted() === on)
     steam.append(b)
   }
+  segmented(steam)
   const clear = action(
     t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati'),
     Trash,
@@ -380,7 +396,7 @@ function settings() {
     accents.row,
     el('h3', '', icon(Wind), t('Steam', 'Singaw', 'Vapore')),
     steam,
-    welcomeRow(kitchen, (then) => afterClose(dialog, then)),
+    welcomeRow((then) => afterClose(dialog, then)),
     el('h3', '', icon(ShieldCheck), t('Privacy', 'Privacy', 'Privacy')),
     el(
       'p',
@@ -389,6 +405,15 @@ function settings() {
         'No account. No location. Your data here is temporary.',
         'Walang account. Walang lokasyon. Pansamantala ang datos mo rito.',
         'Nessun account. Nessuna posizione. I tuoi dati qui sono temporanei.',
+      ),
+    ),
+    el(
+      'p',
+      'quiet',
+      t(
+        'Hearts and cooked dishes are counted, without names.',
+        'Binibilang ang mga puso at nalutong putahe, walang pangalan.',
+        'Cuori e piatti cucinati si contano, senza nomi.',
       ),
     ),
     el(
@@ -439,7 +464,7 @@ if ('serviceWorker' in navigator)
 void speak(tongue, false)
   .then(() => {
     // A first visit is welcomed at once. The dishes go on loading behind the welcome.
-    welcome(kitchen)
+    welcome()
     return kitchen.init()
   })
   .then(() => {

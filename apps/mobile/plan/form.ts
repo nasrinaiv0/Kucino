@@ -1,8 +1,10 @@
 import { MEALS } from '../../../packages/contracts/plan.ts'
 import type { Kitchen } from '../data.ts'
 import { Child, Clock, Globe, type Glyph, Moon, Person, Sun, Sunrise, Wallet } from '../icons.ts'
+import { segmented } from '../shell/segments.ts'
 import { stepper } from '../shell/stepper.ts'
 import { button, el, icon, pressed, sheet, t } from '../ui.ts'
+import { foodIn } from './food.ts'
 import { BUDGET, PEOPLE, type Wish } from './wish.ts'
 import { mealName, peso } from './words.ts'
 
@@ -49,11 +51,12 @@ function pick<Value extends string>(
   // Pictures over words stand four in a row, or two and two where the longest word needs the room.
   if (glyph) row.append(el('div', 'pair', ...options.slice(0, 2)), el('div', 'pair', ...options.slice(2)))
   else row.append(...options)
-  return row
+  return segmented(row)
 }
+/** The first amount in what was typed, so "₱1,500 for 2 adults" is 1,500 and not 15,002. */
 const pesos = (text: string) => {
-  const value = Number(text.replace(/[^\d.]/g, ''))
-  return text.trim() && Number.isFinite(value) ? Math.round(value * 100) : null
+  const amount = /\d[\d,]*(?:\.\d+)?|\.\d+/.exec(text)?.[0].replaceAll(',', '')
+  return amount ? Math.round(Number(amount) * 100) : null
 }
 export const drafted = (wish: Wish): Wish => ({ ...wish, budget: wish.budget ?? FIRST_BUDGET })
 
@@ -133,19 +136,24 @@ export function planFields(draft: Wish, { countries, origin }: Places) {
     ),
   )
 }
-const showDishes = () => t('Show dishes', 'Ipakita ang mga putahe', 'Mostra i piatti')
+export const showDishes = () => t('Show dishes', 'Ipakita ang mga putahe', 'Mostra i piatti')
 
-/** The first thing on the page: the fields themselves, and one button. */
-export function planStart(places: Places, change: (next: Wish) => void) {
+/** The first thing on the page: the fields themselves, what this person eats, and one button. */
+export function planStart(places: Places, food: HTMLElement, change: (next: Wish) => void) {
   const root = el('section', 'plan-start')
+  let draft: Wish | null = null
   return {
     root,
+    /** What has been tapped so far. A budget counts only once it is asked for. */
+    draft: (wish: Wish): Wish => (draft ? { ...draft, ...foodIn(wish), budget: wish.budget } : wish),
     /** Shows what is known so far, such as people named in a message that left the budget out. */
     update(wish: Wish) {
-      const draft = drafted(wish)
+      const mine = drafted(wish)
+      draft = mine
       root.replaceChildren(
-        planFields(draft, places),
-        button('primary', null, () => change(draft), showDishes()),
+        planFields(mine, places),
+        food,
+        button('primary', null, () => change(mine), showDishes()),
       )
     },
   }

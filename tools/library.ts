@@ -12,8 +12,8 @@ import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 import { type Dishes, fileOf, type Pictures, records, type Shot } from './menu.ts'
 
-const LARGE = 1280
-const SMALL = 420
+/** The longest side that is kept: a phone with a sharp screen shows about this many pixels. */
+const LARGE = 1600
 const LEAST = 900
 const MAX_BYTES = 40 * 1024 * 1024
 const MAX_PIXELS = 60_000_000
@@ -45,11 +45,11 @@ export async function survey(library: string, known: Dishes) {
   return { found, unknown, absent: Object.keys(known).filter((dish) => !seen.has(dish)) }
 }
 // Encoding again drops anything the picture carries about where and how it was made.
-async function encode(input: Buffer, edge: number, quality: number) {
+async function encode(input: Buffer) {
   return sharp(input, { limitInputPixels: MAX_PIXELS, failOn: 'error' })
     .rotate()
-    .resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality, effort: 5 })
+    .resize({ width: LARGE, height: LARGE, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 80, effort: 5 })
     .toBuffer({ resolveWithObject: true })
 }
 async function bring({ dish, shot, path }: Found, directory: string, held: Pictures) {
@@ -57,15 +57,18 @@ async function bring({ dish, shot, path }: Found, directory: string, held: Pictu
   if (data.length > MAX_BYTES) throw new Error(`${path} is larger than 40 MB`)
   const from = digest(data)
   const mine = held[dish] ?? []
-  if (mine.some((one) => one.shot === shot && one.from === from)) return false
+  const same = mine.find((one) => one.shot === shot && one.from === from)
   const { width, height } = await sharp(data, { limitInputPixels: MAX_PIXELS }).metadata()
+  // One that is kept smaller than it could be is made again.
+  if (same && Math.max(same.width, same.height) >= Math.min(LARGE, Math.max(width, height))) return false
   if (Math.min(width, height) < LEAST) throw new Error(`${path} is ${width} by ${height}, which is too small`)
-  const [large, small] = await Promise.all([encode(data, LARGE, 76), encode(data, SMALL, 72)])
+  const large = await encode(data)
   await writeFile(join(directory, fileOf(dish, shot)), large.data)
-  await writeFile(join(directory, fileOf(dish, shot, true)), small.data)
+  // A changed picture loses its focus: someone has to look at it again.
   const record = {
-    ...{ shot, from, sha256: digest(large.data), thumbSha256: digest(small.data) },
+    ...{ shot, from, sha256: digest(large.data) },
     ...{ width: large.info.width, height: large.info.height },
+    ...(same?.focus && { focus: same.focus }),
   }
   held[dish] = [...mine.filter((one) => one.shot !== shot), record].sort((a, b) => a.shot - b.shot)
   return true

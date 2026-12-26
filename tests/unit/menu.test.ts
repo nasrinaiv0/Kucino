@@ -5,8 +5,9 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import sharp from 'sharp'
 import { AI_IMAGE } from '../../apps/mobile/gallery/photos.ts'
-import { unpack } from '../../apps/mobile/menu/dishes.ts'
+import { unpack, varied } from '../../apps/mobile/menu/dishes.ts'
 import { soonValues } from '../../apps/mobile/menu/find.ts'
+import { region, TILE } from '../../tools/crop.ts'
 import { importLibrary } from '../../tools/library.ts'
 import { menuLibrary, records } from '../../tools/menu.ts'
 
@@ -47,10 +48,7 @@ test('a library is brought in once, and only what is new after that', async () =
   assert.deepEqual([first.pictures, first.added], [5, 4])
   assert.deepEqual(first.unknown, ['009_other'])
   assert.deepEqual(first.lacking.find(({ dish }) => dish === 'duck')?.missing, [2, 3, 4, 5])
-  assert.equal(
-    (await readdir(menu)).filter((file) => file.startsWith('halo')).join(),
-    'halo-3-t.webp,halo-3.webp',
-  )
+  assert.equal((await readdir(menu)).filter((file) => file.startsWith('halo')).join(), 'halo-3.webp')
   assert.equal((await importLibrary(library, menu)).added, 0)
   await writeFile(join(library, '002_duck', '02_overhead.jpg'), green)
   await writeFile(join(library, '001_laksa', '03_macro.jpg'), green)
@@ -61,7 +59,18 @@ test('a library is brought in once, and only what is new after that', async () =
     [1, 2],
   )
   const meta = await sharp(join(menu, 'duck-2.webp')).metadata()
-  assert.deepEqual([meta.width, meta.height, meta.exif], [1280, 960, undefined])
+  assert.deepEqual([meta.width, meta.height, meta.exif], [1600, 1200, undefined])
+})
+test('a picture once kept smaller than it could be is brought in again, and keeps its best part', async () => {
+  const { library, menu } = await fresh('sharper')
+  await importLibrary(library, menu)
+  const file = join(menu, 'pictures.json')
+  const held = JSON.parse(await readFile(file, 'utf8'))
+  Object.assign(held.duck[0], { width: 1280, height: 960, focus: [0.3, 0.6, 1.2] })
+  await writeFile(file, JSON.stringify(held))
+  assert.equal((await importLibrary(library, menu)).added, 1)
+  const [duck] = (await records(menu)).held.duck ?? []
+  assert.deepEqual([duck?.width, duck?.height, duck?.focus], [1600, 1200, [0.3, 0.6, 1.2]])
 })
 test('recipes get their pictures and the other dishes wait their turn', async () => {
   const { library, menu } = await fresh('build')
@@ -78,12 +87,20 @@ test('recipes get their pictures and the other dishes wait their turn', async ()
   assert.deepEqual(laksa && soonValues(laksa).country, ['MY', 'SG'])
   assert.deepEqual(duck && soonValues(duck).type, [])
 })
+test('dishes to come take turns by country, and keep their order within one', () => {
+  const dishes = ['CN1', 'CN2', 'CN3', 'JP1', 'JP2', 'IN1'].map((id) => ({ id, country: [id.slice(0, 2)] }))
+  assert.deepEqual(
+    varied(dishes).map(({ id }) => id),
+    ['CN1', 'JP1', 'IN1', 'CN2', 'JP2', 'CN3'],
+  )
+  assert.deepEqual(varied([]), [])
+})
 test('a changed picture, a stray one, or one left out without a reason stops the build', async () => {
   const { library, menu } = await fresh('broken')
   await importLibrary(library, menu)
   const file = join(menu, 'duck-1.webp')
   const right = await readFile(file)
-  await writeFile(file, await readFile(join(menu, 'duck-1-t.webp')))
+  await writeFile(file, await readFile(join(menu, 'laksa-3.webp')).then((other) => other.subarray(1)))
   await assert.rejects(menuLibrary(menu, [], emit), /size recorded|digest/)
   await writeFile(file, right)
   await menuLibrary(menu, [], emit)
@@ -96,12 +113,59 @@ test('a changed picture, a stray one, or one left out without a reason stops the
   await write({ ...known, duck: { ...duck, type: 'noodle' } })
   await assert.rejects(menuLibrary(menu, [], emit))
 })
+test('a small picture is cut round the best part, and never past an edge', async () => {
+  // Four to five, from as much of the picture as fits.
+  assert.deepEqual(region(1280, 960), { left: 256, top: 0, width: 768, height: 960 })
+  assert.equal(region(1280, 960, [0, 0.5, 1]).left, 0)
+  assert.equal(region(1280, 960, [1, 0.5, 1]).left, 1280 - 768)
+  // Closer means less of it, with the best part a little above the middle.
+  const near = region(1280, 960, [0.5, 0.5, 2])
+  assert.deepEqual([near.width, near.height], [384, 480])
+  assert.ok(near.top > 960 / 2 - 480 / 2 && near.top < 960 / 2)
+  for (const x of [0, 0.3, 0.9, 1])
+    for (const y of [0, 0.4, 1])
+      for (const zoom of [1, 1.3, 2]) {
+        const cut = region(1280, 853, [x, y, zoom])
+        assert.ok(cut.left >= 0 && cut.top >= 0, `${x} ${y} ${zoom}`)
+        assert.ok(cut.left + cut.width <= 1280 && cut.top + cut.height <= 853, `${x} ${y} ${zoom}`)
+        assert.ok(Math.abs(cut.width / cut.height - 0.8) < 0.01)
+      }
+})
+test('the chosen part of a picture follows it into the app', async () => {
+  const { library, menu } = await fresh('focus')
+  await importLibrary(library, menu)
+  const file = join(menu, 'pictures.json')
+  const held = JSON.parse(await readFile(file, 'utf8'))
+  held.duck[0].focus = [0.3, 0.6, 1.2]
+  await writeFile(file, JSON.stringify(held))
+  const small = new Map<string, Buffer>()
+  const { soon } = await menuLibrary(menu, [], async (name, data) => {
+    small.set(name, data)
+    return `/${name}`
+  })
+  const duck = soon.map(unpack).find(({ name }) => name === 'Duck')?.photos[0]
+  assert.deepEqual(duck?.focus, [0.3, 0.6, 1.2])
+  const { width, height } = await sharp(small.get(duck?.thumb.slice(1) ?? '')).metadata()
+  assert.deepEqual([width, height], [TILE.width, TILE.height])
+  // A new picture in its place has another best part, which nobody has chosen yet.
+  await writeFile(join(library, '002_duck', '01_ingredients.jpg'), green)
+  await importLibrary(library, menu)
+  assert.equal((await records(menu)).held.duck?.[0]?.focus, undefined)
+  held.duck[0].focus = [0.3, 1.6, 1.2]
+  await writeFile(file, JSON.stringify(held))
+  await assert.rejects(menuLibrary(menu, [], emit))
+})
+test('every picture in the library has its best part chosen', async () => {
+  const { held } = await records('content/menu')
+  for (const [dish, pictures] of Object.entries(held))
+    for (const { shot, focus } of pictures ?? []) assert.ok(focus, `${dish} ${shot} has no focus`)
+})
 test('no library picture sits on a recipe it does not match', async () => {
   const { known: real } = await records('content/menu')
   // These show pork or ingredients the recipe does not have, and two of the recipes are marked halal.
   for (const dish of ['adobo', 'kare', 'sinigang']) assert.deepEqual(real[dish]?.shots, [], dish)
   assert.deepEqual(real.halo?.shots, [2, 3, 4, 5])
   const numbers = Object.values(real).map(({ library }) => library)
-  assert.equal(new Set(numbers).size, 112)
-  assert.equal(numbers.length, 112)
+  assert.equal(new Set(numbers).size, 116)
+  assert.equal(numbers.length, 116)
 })
