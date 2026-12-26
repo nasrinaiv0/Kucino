@@ -45,6 +45,7 @@ Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `c
 Owner preference, 26 December 2026, for everything from here on.
 
 - **An icon, a number, or both together stand alone.** No pill, circle or tint behind them, in any state. The heart with its number is the model: `styles/hearts.css`.
+- **Marks on a dish's card** stand side by side in the lower corner, white on its fill: a chef's hat for a dish a famous chef cooks too, and the halal words. Add one only through `marksOf` (`apps/mobile/shell/marks.ts`). On a plain page the hat takes the colour of the text, with its meaning in words beside it.
 - **What is chosen or on shows in the icon itself:** its colour, or outline turning solid.
 - **The touch area stays 44 points** (48 on Android), unseen.
 - **A fill is for** the one main button of a screen, fields, rows of choices, boxes to tick, cards, and the glass bars and buttons that float over food.

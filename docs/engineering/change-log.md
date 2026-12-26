@@ -451,3 +451,16 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Fixed: a very quick pause and continue in the introduction** could be taken for a phone call and pause it again (`intro/room.ts`).
 - How it was found: a browser test of the introduction failed now and then. It was first put down to a busy machine, and that was wrong for one of the two failures. The new browser test presses pause in the last 40 milliseconds of a phrase; it fails on the version before and passes now. The iPhone case follows from reading `Voice.swift` and was not tried on a device.
 - **The pause was still lost in the welcome** when a phrase ended while the pause was fading in. Going on then moved to the next step at once, and the film's own safety timer was set after it and replaced it, so the film stood still for about nine seconds. The timer is now set before the voice is asked (`intro/director.ts`). Measured in a browser on a busy machine: 6 of 18 tries stood still before, 0 of 18 after.
+
+## 26 December, chefs' specialties (Claude)
+
+- **A chef's page now shows food.** "Known for" names the dishes the world knows them for, each linked to where it was published. "Specialties" shows large pictures of dishes on Kucino's menu that the chef has published a recipe for or cooked on television. A tap opens the recipe, or the page of a dish still to come.
+- **The way back leads to the chef** from both, on the round button and with the picture moving back to its card. Anyone who came another way still goes back to Explore (`through` in `apps/mobile/main.ts`).
+- **A small chef's hat marks those dishes** on every card: Home, Explore, coming soon and the chef's page. It stands beside the halal mark, with nothing behind either (`apps/mobile/shell/marks.ts`). On the dish's own page the hat is said in words: "Also cooked by Jamie Oliver", and the name leads to the chef.
+- **Only what was found, and only in the file.** The facts are in `content/chefs/chefs.json` as `known` and `dishes`, each with a source. The build stops at a dish that is not on the menu or is named twice for one chef. Nine dishes still to come and one recipe have a chef. For Virgilio Martínez nothing certain was found, so his page shows neither list.
+- **Massimo Bottura has no dish on the menu,** so his page shows Italy's dishes under "Italy", without the hat.
+- **The hat is not "Chef's specials".** That filter holds Kucino's own picks. None of them has a chef today, so no hat appears on that page. In the other languages the hat's name says "a famous chef", because their word for the filter was the same.
+- **On a wide screen the portrait stays** while the words and dishes beside it scroll. Before, it stretched with the text.
+- The phone apps' list of allowed links has the 27 new sources (`node tools/links.ts`).
+- Four new texts in Filipino, Italian and 71 machine-translated languages. No native speaker has read them.
+- **Tests:** `tests/unit/chefs.test.ts`, `tests/e2e/chefs.spec.ts`.
