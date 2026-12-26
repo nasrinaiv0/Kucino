@@ -1,9 +1,10 @@
 import type { Finish, Progress, Scaled, Session } from '../../packages/contracts/cooking.ts'
+import { portionLabel } from './amounts.ts'
 import { backAt, leftWith } from './cooking/away.ts'
 import { readyBell, ring } from './cooking/bell.ts'
 import { duration, timerTools, timeUp } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
-import { list, optional, portionLabel, warnings } from './detail.ts'
+import { list, optional, warnings } from './detail.ts'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
 import { awake } from './shell/awake.ts'
 import {

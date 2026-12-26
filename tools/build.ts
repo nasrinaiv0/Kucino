@@ -131,6 +131,7 @@ const sheets = [
   'styles/material',
   'styles/intro',
   'styles/frames',
+  'styles/facts',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the letters of other alphabets, and

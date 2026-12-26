@@ -3,6 +3,7 @@ import type { Recipe } from '../../packages/contracts/recipe.ts'
 import type { FileRef, RecipeCard, Scene, Tier } from '../../packages/contracts/scene.ts'
 import { parseRecipe } from '../../packages/domain/catalog.ts'
 import { approvedSources, type SceneLock, textMatches } from './bindings.ts'
+import { Facts } from './facts.ts'
 import { digest, librarySchema, Media } from './media.ts'
 import { StoreError } from './store.ts'
 
@@ -41,6 +42,7 @@ export class Catalog {
   #media: Media
   #retired = new Set<string>()
   #images = new Map<string, Buffer>()
+  #facts = new Facts()
   constructor(candidates: Recipe[] = readCandidates(), indexPath = 'build/library/index.json') {
     const assets = existsSync(indexPath)
       ? librarySchema.parse(JSON.parse(readFileSync(indexPath, 'utf8')))
@@ -94,7 +96,8 @@ export class Catalog {
   cards(actor: string): RecipeCard[] {
     return [...this.#recipes.values()]
       .filter((r) => this.allowed(r.id, r.version))
-      .map(({ id, version, title, country, cuisine, ingredients, source, servings }) => {
+      .map((recipe) => {
+        const { id, version, title, country, cuisine, ingredients, source, servings } = recipe
         const scene = this.scene(id, version, 'lite', actor)
         return {
           id,
@@ -106,7 +109,8 @@ export class Catalog {
           servings,
           thumbnails: scene?.ingredients.map((b) => b.thumb) ?? [],
           ingredients: ingredients.map(({ name, ingredientId }) => ({ name, ingredientId })),
-          preview: scene?.preview ?? this.#media.preview(this.recipe(id, version), actor),
+          preview: scene?.preview ?? this.#media.preview(recipe, actor),
+          facts: this.#facts.of(recipe),
         }
       })
   }

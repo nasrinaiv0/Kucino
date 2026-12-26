@@ -362,3 +362,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **A dish without a picture stands as its 3D model** on a flat fill of its own colour, on cards, in the round links and in the welcome (`apps/mobile/home/face.ts`). Home opens on a dish that has a photograph.
 - **Every picture has its best part marked:** where to look, and how much closer to go. `apps/mobile/styles/frames.css` keeps that part in view in a box of any shape, also when a phone is turned, and `tools/crop.ts` cuts the small pictures round it. Small pictures are now made by the build and no longer stored. The picture that opens large is never cut.
 - **Tests:** the cut stays inside the picture and has the right shape, the mark follows a picture into the app, a replaced picture loses its mark, and every picture has one (`tests/unit/menu.test.ts`). The photo test in `tests/e2e/experience.spec.ts` used to skip when there were no photos. It now opens halo-halo and cannot skip.
+
+## 26 December, allergy notice and nutrition facts (Claude)
+
+- **Allergy notice** on every recipe page, before the photos and the ingredients: what the dish contains, what it may contain, and "Always check the label. This list may miss some." A dish with nothing on the list still shows the notice.
+- **Nutrition facts** after the ingredients: calories, then protein, carbs and fat with a bar each for their share of the energy. "More" opens saturated fat, fibre, sugar, sodium, what was left out and where the numbers come from. The owner's disclaimer is always in view: "Estimates only. The nutrients and macros you get are not guaranteed to be the same."
+- The numbers are worked out on the server (`packages/calculation/nutrition.ts`, `apps/api/facts.ts`) and come with each card as `facts`. The app only shows them. Another meat has its own numbers.
+- Values per 100 g are from the USDA National Nutrient Database, Release 28 (public domain), copied by `node tools/nutrition.ts ABBREV.txt` into `content/nutrition.json`. Weights per piece, the part that is eaten and the close matches are Kucino's own estimates.
+- What cannot be counted is named, never taken as zero. "300+" means there is more than the number says, for example the rice and oil of an adobo that says "as needed".
+- `content/allergens.json` lists every ingredient, either with its allergens or under `none`. A test fails for a new ingredient that is in neither.
+- `apps/mobile/amounts.ts` is the part of `detail.ts` that writes servings and batches, moved so the new card can use it.
+- 24 new texts in Filipino, Italian and the 71 machine-translated languages.

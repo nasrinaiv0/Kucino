@@ -261,3 +261,15 @@ The owner asked to see Kucino in a browser. A merge to `main` publishes to `kuci
 - [ ] The 54 dish photos from Wikimedia Commons are out of the app, at the owner's word. They stay in this public repository's history, with their credits.
 - [ ] The 11 chef portraits also came from Commons and are still shown. The owner has been asked whether they go too.
 - [ ] `focus` in `content/menu/pictures.json` was chosen by looking at each of the 220 pictures. It moves the view and changes nothing in a picture. Opened large, every picture is whole.
+
+## 24. Nutrition and allergens (calculations and food safety, Codex's domain)
+
+The owner asked Claude for these directly. Nobody qualified has checked them.
+
+- [ ] `content/allergens.json`: what each ingredient contains or may contain. The most important list here. It covers the eight allergens our recipes can hold, not every regulated one (for example mustard, sesame, sulphites, celery and shellfish other than shrimp).
+- [ ] `content/nutrition.json`: the USDA food chosen for each ingredient, the weight of one piece or spoon, and the share that is eaten. The per-100 g values are copied by a tool. The rest is estimated.
+- [ ] Seven foods are counted as a similar one (`similar`): chickpeas in syrup, leche flan, horseradish, red mung beans, oxtail, green papaya and ube ice cream.
+- [ ] A serving is a batch divided by the "feeds" number of the planner where the recipe gives none. The card says so.
+- [ ] Raw weights are used. Water lost, fat rendered and sauce left in the pan are not modelled.
+- [ ] Rounding: energy and sodium to 10 (to 5 under 50), grams to 1. Is this right for each market? It is not a regulated nutrition label and does not claim to be one.
+- [ ] The wording of the notice and the disclaimer, in every language, before a release.

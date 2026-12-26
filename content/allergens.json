@@ -1,0 +1,20 @@
+{
+  "foods": {
+    "bagoong": { "contains": ["shrimp"], "may": ["fish"] },
+    "bihon": { "may": ["wheat"] },
+    "fish_sauce": { "contains": ["fish"] },
+    "flan": { "contains": ["milk", "egg"] },
+    "milk": { "contains": ["milk"] },
+    "nata": { "contains": ["coconut"] },
+    "peanuts": { "contains": ["peanut"] },
+    "shrimp": { "contains": ["shrimp"] },
+    "soy": { "contains": ["soy"], "may": ["wheat"] },
+    "spaghetti": { "contains": ["wheat"], "may": ["egg"] },
+    "stock": { "may": ["wheat", "soy", "milk"] },
+    "tamarind": { "may": ["wheat", "soy"] },
+    "ube_ice": { "contains": ["milk"], "may": ["egg"] },
+    "ube_jam": { "may": ["milk"] },
+    "vinegar": { "contains": ["coconut"] }
+  },
+  "none": ["annatto", "bay", "beans", "beef", "blossom", "cabbage", "calamansi", "carrot", "chicken", "chickpeas", "chili", "chili_leaves", "eggplant", "garlic", "ginger", "ground_rice", "horseradish", "ice", "kangkong", "kaong", "lamb", "lemon", "msg", "mung", "oil", "olive_oil", "onion", "oxtail", "papaya", "pear", "peperoncino", "pepper", "pinipig", "poached_chicken", "pork", "powdered_sugar", "rice", "rice_wash", "salt", "sugar", "taro", "tomato", "water"]
+}

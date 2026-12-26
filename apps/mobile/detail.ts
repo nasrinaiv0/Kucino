@@ -1,7 +1,10 @@
 import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
+import { portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
 import type { Kitchen } from './data.ts'
+import { allergyNotice } from './facts/allergy.ts'
+import { nutritionFacts } from './facts/nutrition.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
 import { halalMark } from './halal/about.ts'
@@ -41,7 +44,6 @@ import {
   sentences,
   showInList,
   t,
-  tn,
   writing,
 } from './ui.ts'
 import { videoSection } from './videos/player.ts'
@@ -67,33 +69,6 @@ export type Surroundings = {
 const dish = (card: RecipeCard | null) =>
   card && { id: card.id, title: local(card.title), image: card.preview?.url ?? null }
 const SECTION_GAP = 80
-export const portionLabel = (data: Scaled, count = data.portions) =>
-  quantityLabel(data.recipe.servings, count)
-const shown = (count: string) => count.replace('.5', '½').replace(/^0½/, '½')
-// Half a batch reads as one thing, so it takes the form a language keeps for one.
-const counted = (count: string) => (count === '0.5' ? 1 : Number(count))
-/** The unit alone, beside the field the number is typed in. */
-function unitLabel(servings: number | null, count: string) {
-  return servings !== null
-    ? tn(counted(count), ['serving', 'hain', 'porzione'], ['servings', 'hain', 'porzioni'])
-    : tn(counted(count), ['batch', 'luto', 'dose'], ['batches', 'luto', 'dosi'])
-}
-/** "2 servings", "½ batch", "1–12 servings": an amount and its unit as one text. */
-export function quantityLabel(servings: number | null, count: string, amount = shown(count)) {
-  return servings !== null
-    ? tn(
-        counted(count),
-        ['{amount} serving', '{amount} hain', '{amount} porzione'],
-        ['{amount} servings', '{amount} hain', '{amount} porzioni'],
-        { amount },
-      )
-    : tn(
-        counted(count),
-        ['{amount} batch', '{amount} luto', '{amount} dose'],
-        ['{amount} batches', '{amount} luto', '{amount} dosi'],
-        { amount },
-      )
-}
 export function origin(country: string) {
   return new Intl.DisplayNames([writing, 'en'], { type: 'region' }).of(country) ?? country
 }
@@ -205,15 +180,6 @@ function provenance(recipe: Recipe) {
           { list: new Intl.ListFormat(writing).format(unspecified) },
         ),
       ),
-    el(
-      'p',
-      'quiet',
-      t(
-        'No verified cost or nutrition estimate.',
-        'Walang napagtibay na halaga o nutrisyon.',
-        'Nessuna stima verificata di costo o nutrizione.',
-      ),
-    ),
     el('small', 'version', version),
   )
 }
@@ -300,6 +266,7 @@ export class Detail {
       'column pantry',
       el('div', 'section-header', el('div', 'section-title', heading, this.#count), control),
       this.#list,
+      card.facts?.nutrition && nutritionFacts(card.facts.nutrition, data.lines),
       this.#equipment(),
     )
     this.#save = button('circle save', '', () => this.#bookmark(), icon(Bookmark, 20))
@@ -324,6 +291,7 @@ export class Detail {
       this.#status,
       this.#tip,
       this.#heading(),
+      card.facts && allergyNotice(card.facts.allergens),
       photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
       this.#nav,
       el('div', 'columns', pantry, method),
