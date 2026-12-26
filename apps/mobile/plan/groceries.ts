@@ -1,9 +1,21 @@
-import type { Basket, Grocery, Plan, Source } from '../../../packages/contracts/plan.ts'
+import type { Grocery, Plan, Shop, Source } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { append, button, checking, el, fill, link, local, picture, pieces, sheet, t, writing } from '../ui.ts'
+import type { Wish } from './wish.ts'
 import { amount, peso, toBuy } from './words.ts'
 
 export type Change = { ingredientId: string; home?: boolean; price?: number | null }
+type Paid = Pick<Wish, 'home' | 'prices'>
+/** What is at home and what things cost, after one change. `known` is what the server assumed. */
+export function edited(paid: Paid, known: string[], { ingredientId, home, price }: Change): Paid {
+  const kept = paid.home ?? known
+  const prices = { ...paid.prices }
+  if (price === null) delete prices[ingredientId]
+  else if (price !== undefined) prices[ingredientId] = price
+  if (home === undefined) return { home: kept, prices }
+  const others = kept.filter((id) => id !== ingredientId)
+  return { home: home ? [...others, ingredientId] : others, prices }
+}
 type Options = { cards: () => RecipeCard[]; change: (change: Change) => void }
 const day = (date: string) =>
   new Intl.DateTimeFormat(writing, { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(date))
@@ -16,9 +28,10 @@ const cited = ({ url, title, date }: Source) =>
     date: day(date),
   })
 
-/** The shopping list for the dish in front, or for the whole day once a menu is chosen. */
+type About = Pick<Plan, 'sources' | 'area'> & { title: string }
+/** One shopping list: for the dish in front, for a day, or for a week. */
 export function groceries({ cards, change }: Options) {
-  const heading = el('h2', '', t('Shopping list', 'Listahan ng bibilhin', 'Lista della spesa'))
+  const heading = el('h2', '')
   const list = el('ul', 'shop')
   const sums = el('dl', 'sums')
   const where = el('details', 'plan-sources')
@@ -137,28 +150,32 @@ export function groceries({ cards, change }: Options) {
   const sum = (label: string, value: string, cls = '') => [el('dt', cls, label), el('dd', cls, value)]
   return {
     root,
-    update(basket: Basket | null, plan: Plan, whole: boolean) {
+    /** Without a budget there is nothing left over to speak of. */
+    update(basket: Shop | null, { title, sources: from, area }: About) {
       root.hidden = !basket
       if (!basket) return
-      sources = plan.sources
-      heading.textContent = whole
-        ? t('Shopping for the day', 'Bibilhin sa buong araw', 'Spesa della giornata')
-        : t('Shopping list', 'Listahan ng bibilhin', 'Lista della spesa')
+      sources = from
+      heading.textContent = title
       list.replaceChildren(...basket.groceries.filter((line) => line.buy).map(row))
-      const short = basket.left_minor < 0
+      const left = basket.left_minor ?? 0
+      const short = left < 0
       sums.replaceChildren(
         ...sum(t('To pay', 'Babayaran', 'Da pagare'), peso(basket.total_minor), 'total'),
-        ...sum(
-          // Each label stands by itself beside its amount, so it reads in any word order.
-          short ? t('Over budget', 'Sobra sa badyet', 'Oltre il budget') : t('Left over', 'Tira', 'Resto'),
-          peso(Math.abs(basket.left_minor)),
-          short ? 'short' : '',
-        ),
+        ...(basket.left_minor === null
+          ? []
+          : sum(
+              // Each label stands by itself beside its amount, so it reads in any word order.
+              short
+                ? t('Over budget', 'Sobra sa badyet', 'Oltre il budget')
+                : t('Left over', 'Tira', 'Resto'),
+              peso(Math.abs(left)),
+              short ? 'short' : '',
+            )),
         ...(basket.unpriced
           ? sum(t('Prices missing', 'Walang presyo', 'Prezzi mancanti'), String(basket.unpriced), 'short')
           : []),
       )
-      const listed = Object.values(plan.sources).map((source) => el('li', '', ...cited(source)))
+      const listed = Object.values(from).map((source) => el('li', '', ...cited(source)))
       where.replaceChildren(
         el('summary', '', t('About the prices', 'Tungkol sa presyo', 'Sui prezzi')),
         el(
@@ -170,7 +187,7 @@ export function groceries({ cards, change }: Options) {
               'Tantiya para sa {area}. Mag-iiba sa palengke mo. Buong pakete ang binabayaran.',
               'Stime per {area}. Al tuo mercato cambiano. Si pagano confezioni intere.',
             ),
-            { area: local(plan.area) },
+            { area: local(area) },
           ),
         ),
         el(

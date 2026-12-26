@@ -1,9 +1,10 @@
 import type { Dish, Menu, Plan } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { deck } from '../home/deck.ts'
-import { Check, CookingPot, Help, Warning } from '../icons.ts'
+import { CalendarHeart, Check, CookingPot, Help, Warning } from '../icons.ts'
 import { action, append, button, el, fill, icon, local, t } from '../ui.ts'
 import { likedLine, macroLines } from './facing.ts'
+import { saveToPlanner } from './keep.ts'
 import { type Find, shownIn } from './pictures.ts'
 import { count as figure, fitLine, people, priced } from './words.ts'
 
@@ -12,11 +13,13 @@ type Options = {
   open: (card: RecipeCard, portions: string) => void
   /** The dish facing the person changed, by a swipe or by "Next dish". */
   turned: (dish: Dish) => void
+  /** Puts the dish in front, or the whole menu, in the planner. */
+  keep: () => void
 }
 const GLYPH = { fits: Check, unsure: Help, over: Warning } as const
 
 /** Up to five dishes on the turning counter, and what the one in front costs. */
-export function dishes({ open, turned }: Options) {
+export function dishes({ open, turned, keep: save }: Options) {
   // The card already carries the name in view; this one is for screen readers, as the dish changes.
   const name = el('h2', 'sr')
   const fit = el('p', 'plan-fit')
@@ -30,7 +33,14 @@ export function dishes({ open, turned }: Options) {
     const front = shown[at]
     if (front) open(front.card, front.dish.portions)
   })
-  const text = el('div', 'counter-text', facing, see, el('div', 'plan-next', next, count))
+  const kept = button('plain', null, save, icon(CalendarHeart, 20), saveToPlanner())
+  const text = el(
+    'div',
+    'counter-text',
+    facing,
+    see,
+    el('div', 'plan-next', kept, el('span', 'plan-turn', next, count)),
+  )
   const root = el('section', 'counter plan-dishes', text)
   let shown: Shown[] = []
   let at = 0
@@ -102,8 +112,10 @@ export function dishes({ open, turned }: Options) {
       root.hidden = !shown.length
       next.hidden = count.hidden = shown.length < 2
       // The counter is rebuilt only when what stands on it changed, so a new price does not spin it.
-      const kept = shown.findIndex(({ dish }) => dish.recipeId === before)
-      const start = Math.max(0, kept)
+      const start = Math.max(
+        0,
+        shown.findIndex(({ dish }) => dish.recipeId === before),
+      )
       const now = shown.map(({ dish }) => `${dish.recipeId}:${dish.total_minor}:${dish.fits}`).join() + start
       if (now !== key) {
         key = now

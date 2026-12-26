@@ -65,3 +65,22 @@ export const fromOrder = (menus: readonly DayMenu[], today: Date): Dated =>
   )
 export const planned = (week: Dated) =>
   Object.values(week).reduce((sum, menu) => sum + Object.keys(menu).length, 0)
+/**
+ * A week on the screen, with what was changed meanwhile in the planner itself. `base` is the
+ * planner as it was when the week began, so only a meal that differs from it was changed.
+ */
+export function caughtUp(week: Dated, base: Dated, saved: Dated): Dated {
+  let next = week
+  for (const day of new Set([...Object.keys(base), ...Object.keys(saved)]))
+    for (const meal of MEALS) {
+      const id = saved[day]?.[meal]
+      if (id !== base[day]?.[meal]) next = withMeal(next, day, meal, id ?? null)
+    }
+  return next
+}
+export const sameDays = (one: Dated, other: Dated) =>
+  [one, other].every((week) =>
+    Object.entries(week).every(([day, menu]) =>
+      MEALS.every((meal) => menu[meal] === (week === one ? other : one)[day]?.[meal]),
+    ),
+  )

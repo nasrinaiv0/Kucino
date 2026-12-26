@@ -10,8 +10,7 @@ import { fill, inSentence, local, t, writing } from '../ui.ts'
 import { allergenName } from './allergy.ts'
 
 export type Caution =
-  | { kind: 'contains' | 'may'; allergens: Allergen[] }
-  | { kind: 'without'; foods: string[] }
+  { kind: 'contains' | 'may'; allergens: Allergen[] } | { kind: 'without'; foods: string[] }
 
 export function cautionOf(card: RecipeCard, { allergies, avoid }: Pick<Food, 'allergies' | 'avoid'>) {
   const facts = card.facts?.allergens

@@ -7,8 +7,8 @@ import { cautionOf } from '../facts/caution.ts'
 import { Basket, ChevronRight, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
-import { mealIn } from '../plan/words.ts'
 import { readWish } from '../plan/wish.ts'
+import { mealIn } from '../plan/words.ts'
 import { head } from '../shell/chrome.ts'
 import { glass } from '../shell/material.ts'
 import type { Page } from '../shell/page.ts'
@@ -80,7 +80,12 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
       choose(id) {
         put(slot, id)
         const card = find(id)
-        if (card) announce(fill(t('{dish} is planned.', 'Nakaplano na ang {dish}.', '{dish} è in programma.'), { dish: local(card.title) }))
+        if (card)
+          announce(
+            fill(t('{dish} is planned.', 'Nakaplano na ang {dish}.', '{dish} è in programma.'), {
+              dish: local(card.title),
+            }),
+          )
       },
     })
   function press(slot: Slot) {
@@ -110,7 +115,11 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
     icon(ChevronRight, 18),
   )
   shop.href = '#/planner/shopping'
-  const help = el('a', 'primary', t('Plan my whole week', 'Planuhin ang buong linggo ko', 'Pianifica la mia settimana'))
+  const help = el(
+    'a',
+    'primary',
+    t('Plan my whole week', 'Planuhin ang buong linggo ko', 'Pianifica la mia settimana'),
+  )
   help.href = '#/plan/week'
 
   function paint() {
@@ -140,7 +149,8 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
     )
     shop.hidden = !planned(week)
     help.hidden = !shop.hidden
-    if (focused) row.root.querySelector<HTMLElement>(`[data-slot="${focused}"]`)?.focus({ preventScroll: true })
+    if (focused)
+      row.root.querySelector<HTMLElement>(`[data-slot="${focused}"]`)?.focus({ preventScroll: true })
   }
   /** Midnight, or a phone woken the next morning: the day that has passed goes. */
   function look() {

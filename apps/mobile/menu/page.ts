@@ -52,9 +52,7 @@ export function soonPage(dish: Soon, origin: (country: string) => string, from: 
           ),
       ),
     ),
-    from
-      ? backLink(from.href, from.name)
-      : backLink('#/explore', t('Explore', 'Tuklasin', 'Esplora')),
+    from ? backLink(from.href, from.name) : backLink('#/explore', t('Explore', 'Tuklasin', 'Esplora')),
   )
   return { root, title: `${name} · Kucino`, dispose: () => plate?.dispose() }
 }

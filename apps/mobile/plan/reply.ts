@@ -31,7 +31,7 @@ const cannotCheck = (words: string[]) =>
   )
 
 /** What was left out and what could not be, with the cautions that go with each. */
-function leftOut(plan: Plan, { step, unchecked }: Said) {
+export function leftOut(plan: Plan, { step, unchecked }: Said) {
   const read = plan.understood
   const lines: string[] = []
   const named = read?.avoid?.map(({ word }) => word) ?? []

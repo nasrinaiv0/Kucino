@@ -5,7 +5,17 @@ import { foodCovers } from '../plan/food.ts'
 /** The parts of a plan's request that count for a week. */
 type Household = Pick<
   PlanRequest,
-  'adults' | 'kids' | 'origin' | 'locale' | 'avoid' | 'allergies' | 'like' | 'balance' | 'home' | 'prices' | 'meat'
+  | 'adults'
+  | 'kids'
+  | 'origin'
+  | 'locale'
+  | 'avoid'
+  | 'allergies'
+  | 'like'
+  | 'balance'
+  | 'home'
+  | 'prices'
+  | 'meat'
 >
 type Asked = {
   days: DayMenu[]

@@ -1,5 +1,4 @@
 /** The line that says when there is no connection, and what that means for what is on screen. */
-import type { Answer } from '../data.ts'
 import { Refresh, WifiOff } from '../icons.ts'
 import { button, el, fill, icon, t, writing } from '../ui.ts'
 
@@ -19,7 +18,7 @@ export function connection(again: () => void) {
   return {
     root,
     /** `unread`: a typed line never reached the server, so nothing on screen answers it. */
-    update({ old, failed, unread }: { old: Answer | null; failed: boolean; unread: boolean }) {
+    update({ old, failed, unread }: { old: { at: number } | null; failed: boolean; unread: boolean }) {
       root.hidden = !old && !failed
       if (old)
         root.replaceChildren(
