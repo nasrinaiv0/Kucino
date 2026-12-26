@@ -492,3 +492,8 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **The server tells a file's length** for models, which the app checks before it unpacks one (`apps/api/server.ts`, `viewer/load.ts`).
 - **Tests:** `tests/unit/plates.test.ts`, `tests/e2e/plated.spec.ts`.
 
+## 26 December, answers a frozen app threw away (Claude)
+
+- **Found by the full browser run.** The app gives the server ten seconds. That was one long timer, so when a phone froze the app and woke it later, the timer was already overdue and cut off an answer that had arrived. Home then stayed without its lists, and a refresh could end as "no connection".
+- `apps/mobile/data.ts` now counts only the seconds the app was awake.
+- **Tests:** `tests/e2e/hearts.spec.ts` jumps half a minute ahead in the middle of a request. It failed before the change. The "slow data" test in `intro.spec.ts` no longer waits for the browser to call the page loaded, which it cannot be while the test holds the pictures back.

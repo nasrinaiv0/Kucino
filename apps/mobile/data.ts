@@ -25,6 +25,21 @@ export class ApiError extends Error {
     this.code = code
   }
 }
+const PATIENCE = 10
+/**
+ * Gives up after so many seconds the app was awake. One long timer would fire the moment a
+ * phone wakes a frozen app, and throw away an answer that is already there.
+ */
+function patience(giveUp: () => void) {
+  let left = PATIENCE
+  const tick = window.setInterval(() => {
+    left -= 1
+    if (left > 0) return
+    clearInterval(tick)
+    giveUp()
+  }, 1000)
+  return () => clearInterval(tick)
+}
 export async function request<T>(
   path: string,
   method = 'GET',
@@ -37,7 +52,7 @@ export async function request<T>(
   const timeout = new AbortController()
   signal?.addEventListener('abort', () => timeout.abort(), { once: true })
   if (signal?.aborted) timeout.abort()
-  const handle = window.setTimeout(() => timeout.abort(), 10000)
+  const settled = patience(() => timeout.abort())
   try {
     const headers: Record<string, string> = { 'X-Kucino': 'recipe' }
     if (expected) headers['X-Kucino-Profile'] = expected
@@ -57,7 +72,7 @@ export async function request<T>(
       throw new ApiError(res.status, String((await res.json().catch(() => ({}))).code ?? 'failure'))
     return res.json()
   } finally {
-    clearTimeout(handle)
+    settled()
   }
 }
 type Edition = Pick<RecipeCard, 'id' | 'version'>

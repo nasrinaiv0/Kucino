@@ -454,7 +454,8 @@ test('on slow data neither the door nor the words wait for the dishes or the pic
       await held
       await route.continue()
     })
-  await page.goto('/')
+  // The browser calls a page loaded once its pictures are here, and these are held back.
+  await page.goto('/', { waitUntil: 'domcontentloaded' })
   const film = welcome(page)
   await expect(film.getByRole('button', { name: 'Come in' })).toBeVisible()
   await expect(page.locator('#app .home')).toHaveCount(0)

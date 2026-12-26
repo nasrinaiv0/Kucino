@@ -97,6 +97,25 @@ test('Home shows the three dishes most people love, cook, and love after cooking
   await expect(page.locator('.catalog-item', { hasText: 'Kare' }).locator('.people')).toHaveCount(0)
 })
 
+test('a phone that froze the app half-way through asking still gets the numbers', async ({ page }) => {
+  await page.clock.install()
+  let answer = () => {}
+  const held = new Promise<void>((resolve) => {
+    answer = resolve
+  })
+  await page.route('**/v1/popular', async (route) => {
+    await held
+    await route.fulfill({ json: CROWD })
+  })
+  const asked = page.waitForRequest('**/v1/popular')
+  await page.goto('/#/')
+  await asked
+  // Half a minute passes in one jump: the app was not awake to count it.
+  await page.clock.fastForward(30_000)
+  answer()
+  await expect(top(page).getByRole('heading', { name: 'Everyone’s favourites' })).toBeVisible()
+})
+
 for (const [how, hasTouch] of [
   ['finger', true],
   ['mouse', false],

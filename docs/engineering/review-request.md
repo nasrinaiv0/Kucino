@@ -310,6 +310,8 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 - [ ] Does a store or a region ask the app to say that the voice is synthetic? It does not say so on screen.
 - [ ] A native Filipino speaker should listen. The model was never taught Filipino, and its sounds were written by hand.
 
+One more for whoever owns the app's calls to the server: `request` in `apps/mobile/data.ts` counts ten seconds in which the app was awake, not ten seconds on the clock. Saving, planning and cooking all go through it.
+
 ## 29. Hearts and shared numbers (backend, privacy and storage, Codex's domain)
 
 The owner asked Claude for this directly. It reads existing tables and adds none.
