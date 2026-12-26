@@ -16,7 +16,7 @@ export const halalName = () => t('Halal-friendly', 'Puwedeng halal', 'Adatto al 
 /** What there is to buy with care for a dish that has the mark, or nothing for one without. */
 export const buying = (recipe: string) => shelves[recipe]?.halal ?? null
 
-/** The mark on a dish's card, in the lower corner beside its name and never over the food. */
+/** The mark on a dish's card (shell/marks.ts). */
 export function halalBadge(recipe: string) {
   if (!buying(recipe)) return null
   return el('span', 'halal', halalWords(), el('span', 'sr', halalName()))

@@ -2,6 +2,7 @@ import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
+import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
 import { allergyNotice } from './facts/allergy.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
@@ -11,6 +12,7 @@ import { halalMark } from './halal/about.ts'
 import { buying, halalName } from './halal/mark.ts'
 import { heart } from './hearts/heart.ts'
 import {
+  ArrowLeft,
   BookOpen,
   CookingPot,
   Ellipsis,
@@ -54,6 +56,8 @@ import { Viewer } from './viewer/index.ts'
 
 type Actions = {
   browse: () => void
+  /** The page that led here, when the way back is there and not to the collection. */
+  back: { name: string; go: () => void } | null
   settings: () => void
   cook: (data: Scaled, resume?: Session) => void
   step: (delta: number) => void
@@ -304,11 +308,16 @@ export class Detail {
     window.setTimeout(() => content.classList.remove('enter'), 1100)
     this.#scroll.addEventListener('scroll', () => this.#follow(), { passive: true })
     keepPlace(this.#scroll)
+    const { back } = actions
     const library = t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette')
     const dock = el(
       'nav',
       'dock',
-      glass(button('circle shelf', library, actions.browse, icon(Tiles, 22))),
+      glass(
+        back
+          ? button('circle shelf', back.name, back.go, icon(ArrowLeft, 22))
+          : button('circle shelf', library, actions.browse, icon(Tiles, 22)),
+      ),
       this.#guide,
     )
     dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
@@ -346,7 +355,13 @@ export class Detail {
       buying(this.#card.id) && el('span', '', halalName()),
       this.#swap,
     )
-    return el('header', 'intro', el('div', 'title-row', title, this.#heart.root, options), facts)
+    return el(
+      'header',
+      'intro',
+      el('div', 'title-row', title, this.#heart.root, options),
+      facts,
+      alsoCookedBy(this.#card.id),
+    )
   }
   #sectionNav() {
     const names = [

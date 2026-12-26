@@ -182,13 +182,16 @@
     color: #fff;
     font-weight: 700;
   }
-  .top-card .halal {
+  .top-card .marks {
     inset-inline-end: 10px;
     bottom: 12px;
   }
-  /* A number reaches further than a country does, and must stop short of the halal mark. */
-  .photo-card:has(.halal) small:has(> .with-people > .people) {
+  /* A number reaches further than a country does, and must stop short of the marks. */
+  .photo-card:has(.marks) small:has(> .with-people > .people) {
     padding-inline-end: 38px;
+  }
+  .photo-card:has(.marks > * + *) small:has(> .with-people > .people) {
+    padding-inline-end: calc(2.6rem + 23px);
   }
   /* A long number takes a second line, and the names of a row still start at one height. */
   .catalog-item:has(.with-people) .melt {
@@ -221,7 +224,7 @@
     .top-card.photo-card strong {
       min-height: 0;
     }
-    .top-card .halal {
+    .top-card .marks {
       inset-inline-end: 16px;
       bottom: 14px;
     }

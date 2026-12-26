@@ -26,7 +26,7 @@ test('home turns through the dishes and opens the one in front', async ({ page }
   expect((front?.x ?? 0) + (front?.width ?? 0) / 2).toBeCloseTo(195, -1)
   // A dish at the side comes to the front first; it does not open by surprise.
   await page
-    .getByRole('button', { name: `${SIDE} Italy Halal-friendly`, exact: true })
+    .getByRole('button', { name: `${SIDE} Italy Chef’s specialty Halal-friendly`, exact: true })
     .click({ position: { x: 8, y: 200 } })
   await expect(name).toHaveText(SIDE)
   expect(page.url()).not.toContain('recipe')

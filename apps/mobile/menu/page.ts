@@ -1,17 +1,18 @@
+import { type Chef, chefPath } from '../chefs/chefs.ts'
+import { alsoCookedBy } from '../chefs/mark.ts'
 import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
 import type { Photo } from '../gallery/photos.ts'
 import { photoStrip } from '../gallery/strip.ts'
-import { ArrowLeft } from '../icons.ts'
-import { glass } from '../shell/material.ts'
+import { backLink } from '../shell/back.ts'
 import type { Page } from '../shell/page.ts'
-import { button, el, icon, picture, t } from '../ui.ts'
+import { button, el, picture, t } from '../ui.ts'
 import type { Soon } from './dishes.ts'
 import { soonName } from './shelf.ts'
 
-/** One dish to look forward to: its pictures, its name and where it is from. */
-export function soonPage(dish: Soon, origin: (country: string) => string): Page {
+/** One dish to look forward to. Someone who came from a chef (`from`) goes back to that chef. */
+export function soonPage(dish: Soon, origin: (country: string) => string, from: Chef | null): Page {
   const { name, photos, ingredients, finished } = dish
   const [lead] = photos
   const enlarge = (photo: Photo, look: string, image: HTMLImageElement) => {
@@ -25,9 +26,6 @@ export function soonPage(dish: Soon, origin: (country: string) => string): Page 
   }
   const frame = lead && enlarge(lead, 'chef-portrait box', framed(lead))
   if (frame) frame.dataset.subject = dish.id
-  const back = glass(el('a', 'circle back', icon(ArrowLeft, 21)))
-  back.href = '#/explore'
-  back.setAttribute('aria-label', t('Explore', 'Tuklasin', 'Esplora'))
   const root = el(
     'main',
     'page chef dish',
@@ -40,6 +38,7 @@ export function soonPage(dish: Soon, origin: (country: string) => string): Page 
         'chef-text',
         el('h1', '', name),
         el('p', 'place', dish.country.map(origin).join(', ')),
+        alsoCookedBy(dish.id),
         el('p', 'summary', soonName()),
         finished ? photoStrip(photos, name, madeByAI()) : el('p', 'quiet', madeByAI()),
         finished &&
@@ -52,7 +51,9 @@ export function soonPage(dish: Soon, origin: (country: string) => string): Page 
           ),
       ),
     ),
-    back,
+    from
+      ? backLink(chefPath(from.id), from.name)
+      : backLink('#/explore', t('Explore', 'Tuklasin', 'Esplora')),
   )
   return { root, title: `${name} · Kucino` }
 }

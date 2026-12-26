@@ -1,6 +1,6 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { halalBadge } from '../halal/mark.ts'
 import { photoCard } from '../shell/card.ts'
+import { marksOf } from '../shell/marks.ts'
 import { button, el, local, motion } from '../ui.ts'
 import { dishFace } from './face.ts'
 
@@ -35,7 +35,7 @@ export function deck(
       tone: look?.tone,
       title: local(card.title),
       note: note(card),
-      mark: halalBadge(card.id),
+      marks: marksOf(card.id),
     })
     face.addEventListener('focus', () => {
       if (face.matches(':focus-visible')) centre(item, true)
