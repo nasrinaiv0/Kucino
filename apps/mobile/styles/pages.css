@@ -96,6 +96,9 @@
         animation: drift linear both;
         animation-timeline: view(inline);
       }
+      .face img.behind {
+        animation-name: drift-far;
+      }
     }
   }
   @keyframes turn {
@@ -119,6 +122,18 @@
     }
     100% {
       transform: scale(1.16) translateX(6%);
+    }
+  }
+  /* What lies far behind a dish follows less than the dish does, which gives the card its depth. */
+  @keyframes drift-far {
+    0% {
+      transform: scale(1.26) translateX(-10%);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+    100% {
+      transform: scale(1.26) translateX(10%);
     }
   }
   .counter-text {
@@ -814,7 +829,7 @@
     font-weight: 700;
   }
   @media (hover: hover) {
-    .catalog-item:hover img,
+    .catalog-item:hover img:not(.behind),
     .chef-tile:hover img {
       transform: scale(1.04);
     }

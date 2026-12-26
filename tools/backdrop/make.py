@@ -19,6 +19,7 @@ from mathutils import Matrix, Vector
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+PICTURES = ROOT / "content" / "backdrops"
 SHAPE = 1.25  # The picture is four wide and five tall.
 SPAN = 0.30  # Metres across the picture where the dish stands.
 DISH = 0.5  # How far down the picture the middle of the dish is.
@@ -167,7 +168,9 @@ def photograph(dish, scene_of, options):
     eye = camera()
     for index, thing in enumerate(scene_of["things"]):
         lay(eye, thing, index)
-    scene.render.filepath = str(options.out / f"{dish}.png")
+    kept = scene.render.image_settings
+    kept.file_format, kept.color_mode, kept.quality = "WEBP", "RGB", options.quality
+    scene.render.filepath = str(options.out / f"{dish}.webp")
     bpy.ops.render.render(write_still=True)
 
 
@@ -176,10 +179,11 @@ if __name__ == "__main__":
     parser.add_argument("dishes", nargs="*")
     parser.add_argument("--samples", type=int, default=96)
     parser.add_argument("--width", type=int, default=640)
-    parser.add_argument("--out", type=Path, default=ROOT / "build" / "backdrops")
+    parser.add_argument("--quality", type=int, default=78)
+    parser.add_argument("--out", type=Path, default=PICTURES)
     options = parser.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
     options.out = options.out.resolve()
     options.out.mkdir(parents=True, exist_ok=True)
-    scenes = json.loads((HERE / "scenes.json").read_text())
+    scenes = json.loads((PICTURES / "scenes.json").read_text())
     for name in options.dishes or scenes:
         photograph(name, scenes[name], options)

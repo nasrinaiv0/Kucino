@@ -4,6 +4,7 @@ import { basename } from 'node:path'
 import { build } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
+import { backdropLibrary } from './backdrops.ts'
 import { chefLibrary } from './chefs.ts'
 import { introLibrary } from './intro.ts'
 import { menuLibrary, records } from './menu.ts'
@@ -57,11 +58,13 @@ const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', re
 const shapes = z
   .record(z.string(), z.number().min(0.3).max(3))
   .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
+const behind = await backdropLibrary('content/backdrops', emit, stamp)
 const stills = Object.fromEntries(
   await Promise.all(
     Object.entries(shapes).map(async ([dish, shape]) => {
-      const tone = await toneOfModel(await readFile(`content/previews/${dish}.webp`))
-      return [dish, [shape, tone]] as const
+      const scene = behind(dish)
+      if (scene) return [dish, [shape, ...scene]] as const
+      return [dish, [shape, await toneOfModel(await readFile(`content/previews/${dish}.webp`))]] as const
     }),
   ),
 )

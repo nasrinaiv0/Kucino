@@ -38,6 +38,12 @@
     left: calc(50cqw - var(--w) / 2);
     top: calc(var(--rest, 50cqh) - var(--w) / 2);
   }
+  /* What the dish is made of lies round it, out of focus. The dish steps back until its whole
+     plate stands there, in the middle, where that picture leaves room for it. */
+  .box:has(> img.behind) {
+    --reach: 120cqw;
+    --rest: 48cqh;
+  }
   .category-photo.box,
   .row-photo.box {
     --reach: 200cqw;

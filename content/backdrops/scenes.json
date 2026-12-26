@@ -3,7 +3,7 @@
     "table": "#5d2f15",
     "things": [
       { "food": "soy", "at": [0.87, 0.1], "size": 0.66 },
-      { "food": "garlic", "at": [0.2, 0.11], "size": 0.62, "turn": 20 },
+      { "food": "garlic", "at": [0.17, 0.12], "size": 0.86, "turn": 20 },
       { "food": "bay", "at": [0.04, 0.72], "size": 0.62, "turn": 55 },
       { "food": "peppercorns", "at": [0.55, 0.06], "size": 0.5 },
       { "food": "peppercorns", "at": [0.93, 0.74], "size": 0.36 }
@@ -32,7 +32,7 @@
     "things": [
       { "food": "blossom", "at": [0.16, 0.11], "size": 0.72, "turn": 25 },
       { "food": "peanuts", "at": [0.86, 0.1], "size": 0.6 },
-      { "food": "eggplant", "at": [0.02, 0.76], "size": 0.55, "turn": 60 },
+      { "food": "eggplant", "at": [-0.02, 0.75], "size": 0.62, "turn": -110 },
       { "food": "beans", "at": [0.97, 0.75], "size": 0.5, "turn": 70 }
     ]
   },
@@ -49,7 +49,7 @@
     "table": "#4d4316",
     "things": [
       { "food": "olive_oil", "at": [0.87, 0.1], "size": 0.62 },
-      { "food": "garlic", "at": [0.2, 0.11], "size": 0.62, "turn": 20 },
+      { "food": "garlic", "at": [0.17, 0.12], "size": 0.86, "turn": 20 },
       { "food": "peperoncino", "at": [0.03, 0.75], "size": 0.55, "turn": 60 },
       { "food": "spaghetti", "at": [0.97, 0.76], "size": 0.8, "turn": 30 }
     ]

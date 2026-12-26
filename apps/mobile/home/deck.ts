@@ -27,11 +27,13 @@ export function deck(
     })
   const items = cards.map((card, index) => {
     const look = dishFace(card, 'large')
-    if (look && Math.abs(index - start) > 1) look.image.loading = 'lazy'
+    if (Math.abs(index - start) > 1)
+      for (const image of [look?.behind, look?.image]) if (image) image.loading = 'lazy'
     const face = button('face', null, () => (index === current ? open(card) : centre(item, true)))
     photoCard(face, {
       subject: card.id,
       image: look?.image,
+      behind: look?.behind,
       tone: look?.tone,
       title: local(card.title),
       note: note(card),
