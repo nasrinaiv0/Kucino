@@ -51,9 +51,10 @@ function pick<Value extends string>(
   else row.append(...options)
   return row
 }
+/** The first amount in what was typed, so "₱1,500 for 2 adults" is 1,500 and not 15,002. */
 const pesos = (text: string) => {
-  const value = Number(text.replace(/[^\d.]/g, ''))
-  return text.trim() && Number.isFinite(value) ? Math.round(value * 100) : null
+  const amount = /\d[\d,]*(?:\.\d+)?|\.\d+/.exec(text)?.[0].replaceAll(',', '')
+  return amount ? Math.round(Number(amount) * 100) : null
 }
 export const drafted = (wish: Wish): Wish => ({ ...wish, budget: wish.budget ?? FIRST_BUDGET })
 

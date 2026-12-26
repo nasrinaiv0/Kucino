@@ -442,7 +442,9 @@
   }
   /* More to press above and below the words. The lines stay where they are. */
   .source {
-    padding-block: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
   }
   /*
    * Keyboard focus is a soft glow around the control. There is no ring and no line, and it
@@ -562,6 +564,8 @@
     background: var(--paper);
     --edge: 10px;
     --gutter: max(14px, (100% - 1120px) / 2);
+    /* Where the page begins, and the backdrop melts. */
+    --away: 180deg;
     user-select: none;
     -webkit-user-select: none;
   }
@@ -572,8 +576,8 @@
     z-index: -1;
     background: url(@phone-light@) center / cover no-repeat;
     filter: var(--table);
-    -webkit-mask-image: linear-gradient(#000 52%, #0000 98%);
-    mask-image: linear-gradient(#000 52%, #0000 98%);
+    -webkit-mask-image: linear-gradient(var(--away), #000 52%, #0000 98%);
+    mask-image: linear-gradient(var(--away), #000 52%, #0000 98%);
     pointer-events: none;
   }
   .viewer[data-shape="mid"]::before {
@@ -604,8 +608,8 @@
   .preview,
   .track {
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
-    mask-image: linear-gradient(#000 calc(100% - 24px), #0000);
+    -webkit-mask-image: linear-gradient(var(--away), #000 calc(100% - 24px), #0000);
+    mask-image: linear-gradient(var(--away), #000 calc(100% - 24px), #0000);
   }
   /* The same sum as the live camera: the dish fills 90% of the space between the
      margins, and 80% of its still. See viewer/stage.ts and tools/previews.ts. */
@@ -903,6 +907,8 @@
     min-width: 0;
     scrollbar-width: none;
     scroll-padding-block: 72px 100px;
+    /* The columns inside follow the room this has, which is not always the whole screen. */
+    container: article / inline-size;
   }
   .content {
     width: min(100% - clamp(2rem, 6vw, 5rem), 1080px);
@@ -1238,14 +1244,16 @@
   /* 1rem or larger keeps iOS from zooming the page when the field is focused. */
   .stepper .amount-field .quantity {
     appearance: none;
-    border: 0;
+    border-inline: 0;
     color: inherit;
     font-family: inherit;
     width: 3.4rem;
-    min-height: 36px;
+    /* As tall as a thumb needs. The clear strips above and below keep the field looking slim. */
+    min-height: var(--tap);
     padding: 0 4px;
-    border-radius: 12px;
-    background: var(--lift);
+    border-block: 4px solid transparent;
+    border-radius: 14px / 16px;
+    background: var(--lift) padding-box;
     text-align: center;
     font-size: 1.05rem;
     font-weight: 800;
@@ -1635,7 +1643,7 @@
     animation: none;
   }
 
-  @media (min-width: 760px) {
+  @container article (min-width: 760px) {
     .sections {
       display: none;
     }
@@ -1660,7 +1668,7 @@
       margin-top: 0;
     }
   }
-  @media (max-width: 359px) {
+  @container article (max-width: 359px) {
     .content {
       width: calc(100% - 1.5rem);
     }
@@ -1713,7 +1721,8 @@
     scroll-padding-bottom: 90px;
     scrollbar-width: none;
   }
-  .sheet-body > * + * {
+  .sheet-body > * + *,
+  .half > * + * {
     margin-top: 12px;
   }
   .sheet-body > h3:not(:first-child) {
@@ -1768,7 +1777,7 @@
   }
   .step-value {
     width: 5.4rem;
-    min-height: 40px;
+    min-height: var(--tap);
     padding: 0 6px;
     border: 0;
     border-radius: 12px;

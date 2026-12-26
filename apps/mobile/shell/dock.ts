@@ -18,14 +18,13 @@ type Composer = Foot & { ask(text: string): void; dispose(): void }
 export function dock(current: Tab): Foot
 export function dock(current: Tab, composer: Ask): Composer
 export function dock(current: Tab, composer?: Ask): Foot | Composer {
-  if (!composer) {
-    // Only for a finger or a mouse: to everyone else the tabs never went away.
-    const folded = glass(el('button', 'fold', glyphOf(current)))
-    folded.type = 'button'
-    folded.tabIndex = -1
-    folded.setAttribute('aria-hidden', 'true')
-    return { root: el('div', 'dock', el('div', 'seat', glass(tabRow(current)), folded)) }
-  }
+  // Only for a finger or a mouse: to everyone else the tabs never went away.
+  const folded = glass(el('button', 'fold', glyphOf(current)))
+  folded.type = 'button'
+  folded.tabIndex = -1
+  folded.setAttribute('aria-hidden', 'true')
+  const seat = el('div', 'seat', glass(tabRow(current)), folded)
+  if (!composer) return { root: el('div', 'dock', seat) }
   const { ask, more } = composer
   const field = el('input', '')
   field.type = 'text'
@@ -47,7 +46,7 @@ export function dock(current: Tab, composer?: Ask): Foot | Composer {
   const go = button('circle send', t('Send', 'Ipadala', 'Invia'), () => submit(), icon(ArrowUp, 19))
   go.disabled = true
   const form = glass(el('form', 'ask', plus, field, go))
-  const root = el('div', 'dock composing', form, el('div', 'seat', glass(tabRow(current))))
+  const root = el('div', 'dock composing', form, seat)
   function submit() {
     const text = field.value.trim()
     if (!text) return

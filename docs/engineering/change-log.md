@@ -373,3 +373,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - `content/allergens.json` lists every ingredient, either with its allergens or under `none`. A test fails for a new ingredient that is in neither.
 - `apps/mobile/amounts.ts` is the part of `detail.ts` that writes servings and batches, moved so the new card can use it.
 - 24 new texts in Filipino, Italian and the 71 machine-translated languages.
+
+## 26 December, one app for every shape of screen (Claude)
+
+- **A phone on its side** has its tabs in a column at the edge. A recipe has its dish on one side and its words on the other, the planner asks in two columns, and sheets take the width with a cooking step in two halves (`apps/mobile/styles/shapes.css`). This is an exception to the 30% rule for the dish, written into the product requirements.
+- **Half a screen** (two apps at once): the dish on Home gets smaller so "See recipe" stays in view, and the planner's field shares a row with the tabs, which wait in a round button.
+- **An open fold or a tablet:** chef pages use the full width, and round links and names grow with the room there is.
+- **Turning, folding or splitting keeps what you were doing:** the dish in front, the place in a page (`apps/mobile/shell/place.ts`), the open sheet and the cooking step.
+- The cards on Home have one shape whatever the length of a name, and a name's size follows its card. The columns of a recipe follow the room the text has, not the screen.
+- Nothing to tap is lower than 44, and no text is smaller than 11.
+- Typing "₱1,500 for 2 adults" as a budget now gives 1,500. It used to join all the digits.
+- **Tests:** `tests/e2e/shapes.spec.ts` changes the window while the app is open, in 11 shapes.

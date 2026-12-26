@@ -10,6 +10,8 @@
     --row: 60px;
     --lifted: max(14px, calc(var(--bottom) - 8px));
     --foot: calc(var(--row) + var(--lifted));
+    /* What lies between the field for asking and the foot of the page. */
+    --under: calc(var(--row) + 10px);
     /* Under the status bar as well. What must stay clear of it adds --top itself. */
     margin-top: calc(-1 * var(--top));
     height: calc(100% + var(--top));
@@ -246,6 +248,6 @@
   }
   /* With the keyboard up the tabs are behind it, so the field drops to sit on the keys. */
   .dock.typing .ask {
-    transform: translateY(calc(var(--row) + 10px + var(--lifted) - 8px - var(--keyboard, 0px)));
+    transform: translateY(calc(var(--under) + var(--lifted) - 8px - var(--keyboard, 0px)));
   }
 }

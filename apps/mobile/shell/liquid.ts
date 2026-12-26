@@ -71,6 +71,8 @@ const SHOWN = 'glassShown'
 const ENTERED = 'data-lg-entered'
 const LOOK_EVERY = 60
 const LOOK_FOR = 20_000
+/** How long the glass may take to follow a new size before it is shown as it is. */
+const FOLLOW_FOR = 1500
 /**
  * Whether a picture has reached the kit's canvas. A canvas drawn from another thread keeps the
  * size every new canvas has, 300 by 150, until its first picture arrives.
@@ -78,6 +80,11 @@ const LOOK_FOR = 20_000
 function painted(surface: HTMLElement) {
   const canvas = surface.querySelector<HTMLCanvasElement>(':scope > canvas')
   return !!canvas && (canvas.width !== 300 || canvas.height !== 150)
+}
+/** The size of the picture that is on the kit's canvas now. It follows the canvas's place a little later. */
+function pictured(surface: HTMLElement) {
+  const canvas = surface.querySelector<HTMLCanvasElement>('canvas')
+  return canvas ? `${canvas.width}x${canvas.height}` : ''
 }
 /** Where the kit has put its glass under a surface, as it wrote it. */
 function placed(surface: HTMLElement) {
@@ -93,12 +100,23 @@ export function liquid(surface: HTMLElement) {
   let arriving = 0
   let size = ''
   /** The size the kit's glass still has, and where it stood, while the surface waits for it. */
-  let stale = { size: '', glass: '' }
-  // The kit moves its glass to the new size by writing the canvas's place: that ends the wait.
+  let stale = { size: '', glass: '', picture: '' }
+  let following = 0
+  // The kit moves its glass to the new size by writing the canvas's place.
   const settled = new MutationObserver(() => {
     if (surface.hasAttribute(ENTERED) && !arriving) arrive(performance.now() + LOOK_FOR)
-    if (RESIZING in surface.dataset && placed(surface) !== stale.glass) delete surface.dataset[RESIZING]
+    if (RESIZING in surface.dataset && !following && placed(surface) !== stale.glass)
+      follow(performance.now() + FOLLOW_FOR)
   })
+  /** The canvas has its new place. Its picture is drawn elsewhere and may still be the old one. */
+  const follow = (until: number) => {
+    following = requestAnimationFrame(() => {
+      following = 0
+      if (!(RESIZING in surface.dataset)) return
+      if (pictured(surface) !== stale.picture || performance.now() > until) delete surface.dataset[RESIZING]
+      else follow(until)
+    })
+  }
   /** Hands the surface over to the kit in the frame after its first picture. */
   const arrive = (until: number) => {
     arriving = window.setTimeout(() => {
@@ -132,9 +150,11 @@ export function liquid(surface: HTMLElement) {
         settled.observe(surface, { attributes: true, attributeFilter: ['style', ENTERED], subtree: true })
       } else {
         handle?.update({ radius: corners(surface) })
-        if (now === stale.size) delete surface.dataset[RESIZING]
-        else if (now !== size && surface.hasAttribute(ENTERED) && !(RESIZING in surface.dataset)) {
-          stale = { size, glass: placed(surface) }
+        if (RESIZING in surface.dataset) {
+          // Back at the size the glass still has: there is nothing to wait for.
+          if (now === stale.size) delete surface.dataset[RESIZING]
+        } else if (now !== size && surface.hasAttribute(ENTERED)) {
+          stale = { size, glass: placed(surface), picture: pictured(surface) }
           surface.dataset[RESIZING] = ''
         }
       }
@@ -147,6 +167,8 @@ export function liquid(surface: HTMLElement) {
     settled.disconnect()
     window.clearTimeout(arriving)
     arriving = 0
+    cancelAnimationFrame(following)
+    following = 0
     delete surface.dataset[SHOWN]
     delete surface.dataset[RESIZING]
   }).observe(surface)

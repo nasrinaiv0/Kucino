@@ -386,9 +386,6 @@
   .plan-start .primary {
     width: 100%;
   }
-  .plan-start .segments button {
-    min-height: 40px;
-  }
   /* A picture over its word: sunrise, sun and moon are known before they are read. */
   .plan-fields .drawn {
     flex-wrap: wrap;
@@ -427,9 +424,6 @@
   .plan-sheet h3 {
     margin-top: 18px;
   }
-  .plan-sheet .segments button {
-    min-height: 40px;
-  }
   @media (hover: hover) {
     .shop-row:hover,
     .say:hover {
@@ -453,7 +447,9 @@
     .plan .deck {
       --card: max(200px, min(30vw, (100svh - 440px) * 0.8, 340px));
     }
-    /* Before the first answer there is one column, standing over the field it belongs to. */
+  }
+  /* Before the first answer there is one column, standing over the field it belongs to. */
+  @media (min-width: 560px) {
     .plan[data-stage="asking"] .page-scroll > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
       width: 420px;
       margin-inline: auto;

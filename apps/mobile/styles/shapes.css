@@ -1,0 +1,229 @@
+/*
+ * What changes with the shape of the window, when a phone is turned, folded or shares its
+ * screen. Sizes follow the screen everywhere else; here things move to another place.
+ *
+ * On its side: 560px or wider and at most 500px tall. Half a screen: narrower, and as low.
+ */
+@layer shapes {
+  /* On its side a phone has width to spare and no height. */
+  @media (min-width: 560px) and (max-height: 500px) {
+    /* The tabs stand in a column at the edge, so nothing lies over the foot of the page. */
+    .page:has(.tabs) {
+      --rail: calc(var(--row) + 10px);
+      --foot: var(--lifted);
+      --under: 0px;
+    }
+    .page:has(.composing) {
+      --foot: calc(var(--lifted) + 62px);
+    }
+    .page:has(.tabs) .page-scroll {
+      padding-inline-start: var(--rail);
+    }
+    .page .dock {
+      inset: 0;
+      grid-template: minmax(0, 1fr) / var(--row) minmax(0, 1fr);
+      gap: 0;
+      padding: calc(8px + var(--top)) 0 8px;
+      padding-inline-start: 8px;
+    }
+    .page .dock > * {
+      grid-row: 1;
+    }
+    .page .dock > .seat {
+      grid-column: 1;
+      align-self: center;
+      height: min(280px, 100%);
+    }
+    .page .dock > .ask {
+      grid-column: 2;
+      align-self: end;
+      width: min(460px, 100% - 2 * var(--edge));
+      margin-bottom: calc(var(--lifted) - 8px);
+    }
+    .page .tabs {
+      grid-template: repeat(4, minmax(0, 1fr)) / minmax(0, 1fr);
+      padding: 6px 0;
+    }
+    /* They lie over nothing, so they never need to fold. */
+    .folded .tabs {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .page .fold {
+      display: none;
+    }
+    .tab-pill {
+      --tall: calc((100% - 12px) / 4);
+      inset: calc(6px + var(--at) * var(--tall)) 6px auto;
+      width: auto;
+      height: var(--tall);
+      animation-name: tab-climb;
+    }
+    .tab-link:focus-visible::before {
+      inset: 0 6px;
+    }
+
+    .page-head {
+      padding-top: 10px;
+      margin-bottom: 8px;
+    }
+    .page-head h1 {
+      font-size: 2rem;
+    }
+    /* Both ends of the row of dishes melt: the tabs stand at one of them. */
+    .deck {
+      -webkit-mask-image: linear-gradient(90deg, #0000, #000 9% 84%, #0000);
+      mask-image: linear-gradient(90deg, #0000, #000 9% 84%, #0000);
+    }
+
+    .facing h1,
+    h1.facing {
+      font-size: 2.3rem;
+    }
+
+    /* The dish stands beside its recipe, as tall as the screen. */
+    .recipe {
+      grid-template: minmax(0, 1fr) / 42% minmax(0, 1fr);
+    }
+    .recipe .viewer {
+      --away: 90deg;
+    }
+    [dir="rtl"] .recipe .viewer {
+      --away: 270deg;
+    }
+    .recipe > .dock {
+      left: auto;
+      right: auto;
+      inset-inline: 42% 0;
+    }
+
+    /* The planner's questions in two columns: who and how much, then what and from where. */
+    .plan[data-stage="asking"] .page-scroll > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
+      width: auto;
+      max-width: none;
+      margin-inline: max(var(--edge), (100% - 760px) / 2);
+    }
+    .plan[data-stage="asking"] .plan-title {
+      margin-top: 8px;
+      font-size: 1.9rem;
+    }
+    .plan-start {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 28px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .plan-start > .plan-fields {
+      display: contents;
+    }
+    .plan-start > .primary {
+      grid-area: 4 / 1;
+      margin-top: 4px;
+    }
+    .plan-fields > :not(.plan-row) {
+      grid-column: 2;
+    }
+    .plan-fields > .drawn {
+      grid-row: 1;
+    }
+    .plan-fields > .plan-label {
+      grid-row: 2;
+      align-self: end;
+    }
+    .plan-fields > .plan-label + .segments {
+      grid-row: 3 / span 2;
+    }
+
+    /* A sheet takes the width, and what it holds stands side by side. */
+    .sheet:not(.gallery) {
+      width: min(100% - 32px, 820px);
+    }
+    .sheet:not(.gallery) .sheet-panel {
+      max-height: calc(100dvh - 20px);
+    }
+    .sheet-header {
+      padding-block: 8px 0;
+    }
+    .sheet-header h2 {
+      font-size: 1.25rem;
+    }
+    .filter-rows:not(:has([open])) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
+      column-gap: 20px;
+    }
+    .sheet-body:has(> .half) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
+      gap: 0 28px;
+    }
+    .sheet-body:has(> .half) > :not(.half) {
+      grid-column: 1 / -1;
+    }
+    .sheet-body > .half + .half {
+      margin-top: 0;
+    }
+    .gather.used {
+      gap: 6px;
+    }
+    .gather.used li {
+      flex: 1 1 4.6rem;
+      max-width: 6rem;
+    }
+    .gather.used .name {
+      font-size: 11px;
+    }
+  }
+  @keyframes tab-climb {
+    from {
+      transform: translateY(calc(var(--from, 0) * 100%));
+    }
+  }
+
+  /* With room for two rows the planner has its field and all its tabs. */
+  @media not all and (max-width: 559px) and (max-height: 500px) {
+    .composing .fold {
+      display: none;
+    }
+  }
+  /* Half a screen: the field for asking and the tabs share one row. The tabs wait in their
+     round button and take the row when it is touched (shell/chrome.ts). */
+  @media (max-width: 559px) and (max-height: 500px) {
+    .page:has(.composing) {
+      --foot: calc(var(--row) + var(--lifted));
+      --under: 0px;
+    }
+    .page .dock.composing {
+      grid-template-columns: 56px minmax(0, 1fr);
+      align-items: center;
+    }
+    .composing > * {
+      grid-row: 1;
+    }
+    .page .composing > .seat {
+      grid-column: 1;
+      z-index: 1;
+    }
+    .page .composing > .ask {
+      grid-column: 2;
+      width: 100%;
+      transition:
+        opacity 0.22s var(--ease),
+        transform 0.3s var(--ease);
+    }
+    .page:not(.folded) .composing > .seat {
+      grid-column: 1 / -1;
+      width: min(332px, 100%);
+    }
+    .page:not(.folded) .composing > .ask {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .counter-text {
+      gap: 10px;
+    }
+  }
+}

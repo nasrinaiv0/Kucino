@@ -27,6 +27,7 @@ import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
+import { keepPlace } from './shell/place.ts'
 import {
   action,
   alertText,
@@ -302,6 +303,7 @@ export class Detail {
     // Entrance motion plays once; later list updates must not replay it.
     window.setTimeout(() => content.classList.remove('enter'), 1100)
     this.#scroll.addEventListener('scroll', () => this.#follow(), { passive: true })
+    keepPlace(this.#scroll)
     const library = t('Recipe collection', 'Koleksiyon ng resipe', 'Raccolta di ricette')
     const dock = el(
       'nav',

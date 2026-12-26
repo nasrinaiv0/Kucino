@@ -17,6 +17,9 @@ export function deck(
   root.setAttribute('aria-label', label)
   let current = start
   let frame = 0
+  /** The size the cards were last centred for. */
+  let settled = ''
+  const size = () => `${root.clientWidth}x${root.clientHeight}`
   const centre = (item: HTMLElement, smooth: boolean) =>
     root.scrollTo({
       left: item.offsetLeft - (root.clientWidth - item.offsetWidth) / 2,
@@ -46,6 +49,9 @@ export function deck(
     () => {
       frame ||= requestAnimationFrame(() => {
         frame = 0
+        // A turned or folded phone has cards of another size, which moves them all. Nobody chose
+        // another dish: the one in front is put back in front, below.
+        if (size() !== settled) return
         const middle = root.scrollLeft + root.clientWidth / 2
         const distance = (item: HTMLElement) => Math.abs(item.offsetLeft + item.offsetWidth / 2 - middle)
         const next = items.reduce(
@@ -59,11 +65,19 @@ export function deck(
     },
     { passive: true },
   )
+  const resized = new ResizeObserver(() => {
+    const item = items[current]
+    if (!item || !root.clientWidth) return
+    settled = size()
+    centre(item, false)
+  })
+  resized.observe(root)
   return {
     root,
     /** Call once attached: only then does the deck have a width to centre in. */
     settle() {
       const item = items[start]
+      settled = size()
       if (item) centre(item, false)
     },
     /** Turns the counter until this dish faces the front. */
@@ -71,6 +85,9 @@ export function deck(
       const item = items[index]
       if (item) centre(item, true)
     },
-    dispose: () => cancelAnimationFrame(frame),
+    dispose() {
+      cancelAnimationFrame(frame)
+      resized.disconnect()
+    },
   }
 }

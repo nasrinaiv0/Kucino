@@ -367,19 +367,19 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     const timer = timerTools(current.seconds, makeTimer)
     tools.append(...timer.tools)
     render(
-      el('div', 'count', status),
-      bar,
-      el('h3', 'step-title', local(current.title)),
-      // What goes in is seen before anything is read.
-      ...(items.children.length
-        ? [items, el('p', 'quiet', t('Total amounts', 'Kabuuang dami', 'Dosi totali'))]
-        : []),
-      prep,
-      ...(current.critical ? [safety] : []),
-      tools,
-      timer.row,
-      timers,
-      ...(spoken ? [spoken.note] : []),
+      // Two halves: one under the other, or side by side on a phone that lies on its side.
+      el(
+        'div',
+        'half',
+        el('div', 'count', status),
+        bar,
+        el('h3', 'step-title', local(current.title)),
+        // What goes in is seen before anything is read.
+        ...(items.children.length
+          ? [items, el('p', 'quiet', t('Total amounts', 'Kabuuang dami', 'Dosi totali'))]
+          : []),
+      ),
+      el('div', 'half', prep, current.critical && safety, tools, timer.row, timers, spoken?.note),
       el('div', 'step-actions', previous, advance),
     )
     updateTimers()
