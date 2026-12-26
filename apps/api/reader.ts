@@ -44,7 +44,7 @@ function joined(fixed: Understood, more: Understood): Understood {
   if (meal) out.meal = meal
   const origin = more.origin ?? fixed.origin
   if (origin) out.origin = origin
-  for (const flag of ['day', 'allergy', 'uncertified', 'cheaper', 'stock'] as const)
+  for (const flag of ['day', 'week', 'allergy', 'uncertified', 'cheaper', 'stock'] as const)
     if (fixed[flag] || more[flag]) out[flag] = true
   // "Another person" is one more at the table, not another dish.
   if (fixed.next || (more.next && !fixed.more)) out.next = true

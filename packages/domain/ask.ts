@@ -1,4 +1,4 @@
-import { MEALS, type Named, type Understood } from '../contracts/plan.ts'
+import { DAILY, type Named, type Understood } from '../contracts/plan.ts'
 import {
   BALANCED,
   CHEAPER,
@@ -11,7 +11,10 @@ import {
   ORIGINS,
   SMALL,
   STOCK,
+  TIME,
   UNBALANCED,
+  WEEK,
+  without,
 } from './phrases.ts'
 import { foodsSaid } from './said.ts'
 import type { Nameable } from './words.ts'
@@ -88,7 +91,7 @@ function people(text: string, read: Understood) {
       `${COUNT}\\s(?:na\\s)?(?:people|persons?|pax|of us|ka\\s?tao|katao|tao|person[ae])`,
       `(?:family|pamilya|famiglia)\\s(?:of|ng|na|di)\\s${COUNT}`,
       `(?:we are|we're|there are|kami ay|siamo(?: in)?)\\s${COUNT}`,
-      `(?:feed|feeds|for|para sa|per)\\s${COUNT}`,
+      `(?:feed|feeds|for|para sa|per)\\s${COUNT}(?!\\s${TIME}(?![\\p{L}]))`,
     )?.[1],
   )
   if (kids !== undefined) read.kids = kids
@@ -108,8 +111,11 @@ export function porkOf(pantry: Nameable[]): Named | null {
  * invents an answer: what it does not recognise stays out of the result.
  */
 export function readRequest(input: string, pantry: Nameable[]): Understood {
-  const text = plain(input)
+  const line = plain(input)
   const read: Understood = {}
+  if (first(line, WEEK)) read.week = true
+  // "For 7 days" is not seven people, and "next week" is not the next dish.
+  const text = without(line, WEEK)
   const budget = money(text)
   if (budget !== undefined) read.budget = budget
   const extra = first(text, `${ONE_MORE}\\s${SMALL}`)
@@ -120,7 +126,8 @@ export function readRequest(input: string, pantry: Nameable[]): Understood {
   // "For one more person" is one more, not a household of one.
   if (extra) read.more = extra
   else people(text, read)
-  for (const meal of MEALS) if (first(text, MEAL_WORDS[meal])) read.meal = meal
+  // One of the three meals comes before a snack named with it.
+  for (const meal of ['snack', ...DAILY] as const) if (first(text, MEAL_WORDS[meal])) read.meal = meal
   if (first(text, DAY)) read.day = true
   for (const [origin, words] of Object.entries(ORIGINS)) if (first(text, words)) read.origin = origin
   const { avoid = [], next, ...foods } = foodsSaid(text, pantry)

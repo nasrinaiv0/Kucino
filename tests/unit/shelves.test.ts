@@ -46,8 +46,8 @@ test('filters survive a round trip through the address', () => {
 test('a shelf carries the meals a dish suits and the time its recipe publishes', async () => {
   const all = await load(await published())
   assert.deepEqual(all.adobo?.meals, ['breakfast', 'lunch', 'dinner'])
-  // Nobody has said which meal a dessert suits, so it claims none.
-  assert.deepEqual(all.gelato?.meals, [])
+  // A dessert is a snack, and claims no other meal.
+  for (const id of ['halo', 'gelato', 'pears']) assert.deepEqual(all[id]?.meals, ['snack'], id)
   assert.equal(all.aglio?.minutes, 12)
   // A recipe that gives no times is unknown, never quick.
   assert.equal(all.adobo?.minutes, null)

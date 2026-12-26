@@ -1,6 +1,6 @@
-import { MEALS } from '../../../packages/contracts/plan.ts'
+import { DAILY } from '../../../packages/contracts/plan.ts'
 import type { Kitchen } from '../data.ts'
-import { Child, Clock, Globe, type Glyph, Moon, Person, Sun, Sunrise, Wallet } from '../icons.ts'
+import { Child, Clock, Globe, type Glyph, Moon, Person, Spoons, Sun, Sunrise, Wallet } from '../icons.ts'
 import { segmented } from '../shell/segments.ts'
 import { stepper } from '../shell/stepper.ts'
 import { button, el, icon, pressed, sheet, t } from '../ui.ts'
@@ -20,7 +20,13 @@ export const placesOf = (kitchen: Kitchen, origin: Places['origin']): Places => 
 /** What the form starts from when nobody has named a budget yet. */
 const FIRST_BUDGET = 50_000
 /** A meal is known by the light outside, for someone who would rather not read. */
-const LIGHT: Record<Wish['meal'], Glyph> = { auto: Clock, breakfast: Sunrise, lunch: Sun, dinner: Moon }
+const LIGHT: Record<Wish['meal'], Glyph> = {
+  auto: Clock,
+  breakfast: Sunrise,
+  lunch: Sun,
+  dinner: Moon,
+  snack: Spoons,
+}
 const auto = () => t('Auto', 'Awto', 'Auto')
 /** One row of choices of which exactly one is on. */
 function pick<Value extends string>(
@@ -113,9 +119,9 @@ export function planFields(draft: Wish, { countries, origin }: Places) {
     row(Wallet, labels.budget, budget.root),
     row(Person, labels.adults, adults.root),
     row(Child, labels.kids, kids.root),
-    pick(
+    pick<Wish['meal']>(
       labels.meal,
-      ['auto', ...MEALS] as const,
+      ['auto', ...DAILY],
       (meal) => (meal === 'auto' ? auto() : mealName(meal)),
       draft.meal,
       (meal) => {
