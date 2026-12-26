@@ -5,6 +5,17 @@ const waiting = (page: Page) => page.locator('.soon .catalog-item')
 const overflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
+/** Words that are still fading in would be measured too pale. */
+const still = (page: Page) =>
+  page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((one) => one.effect?.getComputedTiming().iterations !== Infinity)
+        .map((one) => one.finished.catch(() => null)),
+    ).then(() => null),
+  )
+
 test('dishes to come show finished plates first and the rest when asked', async ({ page }) => {
   await page.goto('/#/explore')
   await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeVisible()
@@ -13,6 +24,9 @@ test('dishes to come show finished plates first and the rest when asked', async 
   await expect(waiting(page)).toHaveCount(108)
   // The keyboard goes on with the first dish the button brought.
   await expect(waiting(page).nth(27)).toBeFocused()
+  // The recipes are asked for again when the page opens, and the list stays open when they come.
+  await page.waitForLoadState('networkidle')
+  await expect(waiting(page)).toHaveCount(108)
   await expect(page.getByRole('button', { name: 'Show all dishes' })).toBeHidden()
   // None of them carries the halal mark: nobody has checked what is in them.
   await expect(page.locator('.soon .halal')).toHaveCount(0)
@@ -50,9 +64,12 @@ test('a dish to come shows its pictures, says so, and promises nothing', async (
   await expect(page.locator('dialog')).toHaveCount(0)
   await page.getByRole('link', { name: 'Explore', exact: true }).first().click()
   await expect(waiting(page).first()).toBeVisible()
-  // A dish that does not exist leads home, as any other wrong address does.
+  // A dish that does not exist is answered as a recipe that does not exist is.
   await page.goto('/#/dish/nothing')
-  await expect(page.locator('.home')).toBeVisible()
+  await expect(page.getByText('This did not open. Try again.')).toBeVisible()
+  // An address from before the recipe came leads to the recipe.
+  await page.goto('/#/dish/tinola')
+  await expect(page).toHaveURL(/#\/recipe\/tinola\//)
 })
 test('the halo-halo recipe opens on the new pictures and says what they are', async ({ page }) => {
   await page.goto('/#/explore')
@@ -71,6 +88,7 @@ for (const [width, height] of [
       await page.goto(address)
       await expect(page.getByText('Coming soon').first()).toBeVisible()
       expect(await overflow(page), address).toBe(0)
+      await still(page)
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(
         violations.map((v) => `${v.id} ${v.nodes[0]?.target}`),

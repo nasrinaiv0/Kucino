@@ -71,6 +71,31 @@ test('foods shade each other and the table below them', async () => {
   assert.ok(middle > 0.6, 'dark where the food stands')
   assert.ok((alone.shade[0] ?? 1) < middle / 4, 'clear at the corner')
 })
+test('sauce, crumbs and drops lie on the food and nowhere else', async () => {
+  const food = () => body(ball(1, 1.2))
+  const room = (): Body => ({ ...body({ points: new Float32Array(), faces: new Uint32Array() }) })
+  const lay = { hosts: [0], into: 1, count: 12, height: 0.5, up: 0.3 } as const
+  for (const [kind, size] of [
+    ['film', [0.1, 0.2]],
+    ['crumbs', [0.03, 0.06]],
+    ['drops', [0.03, 0.06]],
+  ] as const) {
+    const layer = { ...lay, kind, size, height: kind === 'film' ? 0.02 : 0.5 }
+    const { meshes } = await forge(tool, 7, [food(), room()], undefined, [layer])
+    const laid = meshes[1]
+    assert.ok(laid?.faces.length, `${kind} is there`)
+    let highest = 0
+    for (let i = 0; i < laid.points.length; i += RETURNED) {
+      const [x = 0, y = 0, z = 0] = laid.points.subarray(i, i + 3)
+      const off = Math.hypot(x, y - 1.2, z) - 1
+      assert.ok(off > -0.1 && off < 0.1, `${kind} touches the food: ${off}`)
+      highest = Math.max(highest, off)
+    }
+    assert.ok(highest > 0, `${kind} can be seen`)
+    const { meshes: again } = await forge(tool, 7, [food(), room()], undefined, [layer])
+    assert.deepEqual(again, meshes)
+  }
+})
 test('broken input stops the forge instead of making a broken model', async () => {
   const missing = ball(1, 0)
   missing.faces[0] = 99_999

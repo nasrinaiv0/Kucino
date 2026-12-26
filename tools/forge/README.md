@@ -19,6 +19,7 @@ Sculpting ingredients needs a Python with Blender's `bpy` module and SciPy ([set
 | --- | --- | --- |
 | Round and refine | `refine.hpp` | Splits long edges and pulls facets onto a smooth curve, then raises fine relief: flesh, fibre, crystals or crust. |
 | Heap grains | `grains.hpp` | Drops real grains of rice on a mound. Each one rests on its neighbours. |
+| Lay sauce, crumbs and drops | `layers.hpp` | Lets sauce run down over the food, scatters broken pepper, garlic and peanut, and sets clear drops. `recipes.ts` says which dish gets what (`LAYERS`), and `cover.ts` makes room for new parts. |
 | Trace light | `light.hpp` | Follows 128 rays from every point. Records how open it is to the room, the colour its neighbours throw on it, and how much light passes through the food there. |
 | Trace the shadow | `light.hpp` | Measures the light each food keeps off the table, in a small grid stored with the model. |
 

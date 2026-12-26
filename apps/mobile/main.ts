@@ -226,7 +226,8 @@ async function route(portions?: string, arrival = 0) {
     return
   }
   const card = kitchen.cards.find((c) => c.id === id && (!version || c.version === version))
-  if (kind !== 'recipe' || !card) {
+  // An address kept from when the dish was still to come opens its recipe now that there is one.
+  if ((kind !== 'recipe' && kind !== 'dish') || !card) {
     failure()
     return
   }

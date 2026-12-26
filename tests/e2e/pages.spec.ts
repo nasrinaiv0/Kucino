@@ -103,20 +103,21 @@ test('categories and filters narrow the dishes and stay in the address', async (
 
 test('kinds of dish with no recipe are named in words and never offered', async ({ page }) => {
   await page.goto('/#/explore')
-  // The photo row links only to kinds that hold a dish.
+  // The photo row links only to kinds that hold a dish, to cook now or still to come.
   await expect(page.getByRole('list', { name: 'Categories' }).getByRole('link')).toHaveText([
     'Chef’s specials',
     'Soups',
     'With rice',
     'Noodles and pasta',
+    'Salads',
+    'Snacks',
+    'Bread',
     'Desserts',
   ])
   await page.getByRole('button', { name: 'Filters' }).click()
   const sheet = page.getByRole('dialog', { name: 'Filters' })
   await sheet.getByText('Kind of dish').click()
-  await expect(
-    sheet.getByText('Not in the collection yet: salads, snacks, bread, pastries, and drinks.'),
-  ).toBeVisible()
+  await expect(sheet.getByText('Not in the collection yet: pastries and drinks.')).toBeVisible()
   await expect(sheet.getByRole('checkbox', { name: 'Pastries' })).toHaveCount(0)
   // The specials can be chosen here too, so the sheet repeats that no chef is behind them.
   await expect(sheet.getByText('Chef’s specials are Kucino’s picks, not a chef’s.')).toBeVisible()
@@ -169,7 +170,7 @@ test('filters in use read as words that leave one by one, by touch or keyboard',
   await expect(page.getByText('Nothing matches.')).toBeVisible()
   await expect(words.getByRole('button')).toHaveText(['Soups', 'Italy'])
   for (const control of await page.locator('.chosen-row button, .nothing button').all())
-    expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+    await expect.poll(async () => (await control.boundingBox())?.height).toBeGreaterThanOrEqual(44)
   await words.getByRole('button', { name: 'Remove Soups' }).click()
   await expect(tiles).toHaveCount(2)
   await expect(page).toHaveURL(/#\/explore\?country=IT$/)

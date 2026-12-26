@@ -345,3 +345,13 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Room for long words.** Meal buttons stand two and two, columns grow and the recipe's three tabs get smaller where a word would break. All 74 were measured at 320 wide on six pages: nothing runs off the screen.
 - The phone apps list the same languages for the phone's own settings (`Info.plist`, `res/xml/locales.xml`). The permission texts and native buttons are still in three.
 - **Tests:** `tests/e2e/tongues.spec.ts` (German, Russian, Armenian, Tamil, Arabic and Hebrew at 320, and Japanese offline), `tests/unit/locales.test.ts` (no missing, unused or broken text), and the language lists in `tests/native/check.py`.
+
+## 26 December, the owner's pictures, layers on the food, and a web address (Claude)
+
+- **The owner's picture library is on the menu.** It names 112 dishes and holds 224 of 580 pictures. 108 of the dishes have no recipe in Kucino, so Explore lists them under "Coming soon" with their pictures and their country, and promises nothing else: no recipe, price, time or halal mark. The 27 with a finished plate show first and the 81 with only their ingredients pictured wait behind one button. Search and filters reach them. Hiding an ingredient hides them all, because nobody has said what is in them.
+- **Four dishes were in both.** Halo-halo shows four of the new pictures. The pictures for adobo and kare-kare show pork belly, and Kucino's versions carry the halal mark, so they are not used. The sinigang picture shows okra and eggplant, which the recipe does not have. The reasons are written in `content/menu/dishes.json`.
+- **More can follow without code.** `node tools/library.ts <folder>` takes in new and changed pictures and lists what is still missing ([how](../../content/menu/README.md)).
+- **Three new layers on the 3D food,** laid by the C++ sculptor: sauce that ran down over the meat, crumbs of pepper, garlic and peanut, and clear drops of stock, water and oil (`tools/forge/layers.hpp`, `cover.ts`, `apps/mobile/viewer/dew.ts`). Every dish stays under 140,000 triangles. The stills were drawn again to match.
+- **A web copy on Vercel.** `npm run host` lays the build out for Vercel: pages, pictures and models as files, and the API as one function (`tools/host.ts`, `apps/api/hosted`). Before, every push failed there because Vercel was never told about the API. The copy keeps nothing for long: saved dishes and cooking history are forgotten when its server restarts. Search engines are asked to stay away.
+- **The browser tab and the home screen** have the owner's icon.
+- **Tests:** `tests/unit/menu.test.ts`, `tests/e2e/menu.spec.ts`, `tests/integration/hosted.test.ts`, and the drops in `tests/asset-cooked/test_cooked.py`.

@@ -20,17 +20,32 @@ function card(dish: Soon, origin: (country: string) => string) {
 /** Dishes to look forward to, under the recipes. The finished plates show first. */
 export function soonShelf(origin: (country: string) => string) {
   const grid = el('div', 'collection')
-  let rest: readonly Soon[] = []
+  let all = false
+  let shown = ''
+  let dishes: readonly Soon[] = []
+  let looking = false
+  const draw = () => {
+    const finished = dishes.filter((dish) => dish.finished)
+    const rest = dishes.filter((dish) => !dish.finished)
+    const list = looking ? dishes : all ? [...finished, ...rest] : finished
+    more.hidden = looking || all || !rest.length
+    root.hidden = !dishes.length
+    // The page draws itself again when fresh recipes arrive. Cards that stay keep their place.
+    const next = list.map(({ id }) => id).join()
+    if (next === shown) return
+    shown = next
+    grid.replaceChildren(...list.map((dish) => card(dish, origin)))
+  }
   const more = button(
     'small-action',
     null,
     () => {
-      const [first] = rest.map((dish) => card(dish, origin))
-      if (!first) return
-      grid.append(first, ...rest.slice(1).map((dish) => card(dish, origin)))
-      more.hidden = true
+      const before = grid.childElementCount
+      all = true
+      draw()
       // The button is gone, so the keyboard goes on with the first dish it brought.
-      first.focus({ preventScroll: true })
+      const next = grid.children[before]
+      if (next instanceof HTMLElement) next.focus({ preventScroll: true })
     },
     t('Show all dishes', 'Ipakita lahat ng putahe', 'Mostra tutti i piatti'),
   )
@@ -38,12 +53,10 @@ export function soonShelf(origin: (country: string) => string) {
   return {
     root,
     /** When someone is looking for something, everything that fits is shown at once. */
-    show(dishes: readonly Soon[], looking: boolean) {
-      const first = looking ? dishes : dishes.filter(({ finished }) => finished)
-      rest = looking ? [] : dishes.filter(({ finished }) => !finished)
-      grid.replaceChildren(...first.map((dish) => card(dish, origin)))
-      more.hidden = !rest.length
-      root.hidden = !dishes.length
+    show(found: readonly Soon[], searching: boolean) {
+      dishes = found
+      looking = searching
+      draw()
     },
   }
 }

@@ -231,3 +231,28 @@ Added on 26 December.
 - [ ] Recipes and safety notes appear in English inside those languages. Decide whether a market may be opened with that.
 - [ ] `t()` puts catalogue text on the page as text, never as HTML. Please confirm.
 
+
+## 20. The owner's picture library (rights, content)
+
+- [ ] The pictures look made by an image model, and nothing in the library says how, by whom or under what terms. The app calls them "AI image made for Kucino" on the owner's word. The owner confirms their origin and the right to publish them: they are in this public repository.
+- [ ] Names, countries and main ingredients of 108 dishes in `content/menu/dishes.json` were written from general knowledge and the pictures. An editor checks them, first those with more than one country.
+- [ ] No coming dish carries a halal mark, a price, a time or a recipe. `tests/unit/menu.test.ts` keeps the pork pictures off adobo and kare-kare.
+- [ ] Some of the pictures show a cook's face. If they are not of real people, nothing is needed; if any is, their consent is.
+
+## 21. Layers on the 3D food (please confirm)
+
+- [ ] The twelve cooked models and their stills changed, and with them their pins in `content/bindings.json`. `node tools/forge.ts cooked --verify` rebuilds them to the same bytes.
+- [ ] `tests/asset-cooked/test_cooked.py` now names which foods wear drops. Its limits for size, overlap and watertight parts are as they were.
+
+## 22. The hosted copy (security, privacy, architecture)
+
+The owner asked to see Kucino in a browser. A merge to `main` publishes to `kucino.nasrinai.com` through the Vercel project that was already connected. It is a demonstration, not the production service of `docs/architecture.md`.
+
+- [ ] `guard()` in `apps/api/http.ts` accepts a list of host names for the hosted copy, and requires `https` for their origin. On a computer nothing changed.
+- [ ] `HostedProfiles`: the profile id is a hash of the random 256-bit key in the person's cookie, so any server can answer and none keeps a list. Leaving clears the cookie but cannot cancel a copied key. Any well-formed key opens an empty profile.
+- [ ] A cooking session another server started gives 503, not 404, because the app drops a dish that is gone.
+- [ ] Data is in memory and is lost at a restart. Real users need the database first, and a privacy policy.
+- [ ] The request limit counts per server, not per person.
+- [ ] Models and stills are public files with content digests as names. `retire()` does not reach them: withdrawing a dish needs a new deployment.
+- [ ] `modelBytes()` accepts a packed answer. Size and SHA-256 are still checked on what arrives.
+- [ ] Chef names and portraits, the halal mark and all food-safety text can now be read by anyone with the address, before the reviews in sections 2, 5 and 14.

@@ -21,6 +21,10 @@ Open [Chicken Adobo](http://127.0.0.1:4173/#/recipe/adobo) on the same machine. 
 
 To change dish photos, run `npm run console` and open the link it prints. It runs on your computer only. Press **Update app** when you are done, then commit `content/photos`.
 
+Dishes without a recipe yet are listed from the owner's picture library ([how to add more](content/menu/README.md)).
+
+`npm run host` prepares the web copy for Vercel, which runs it on every push. A merge to `main` publishes it.
+
 Chef profiles are in `content/chefs/chefs.json`. Their portraits are listed in `tools/photos/chefs.json` and downloaded with `python3 -I tools/photos/fetch.py chefs`. A chef without a portrait is not shown.
 
 See [the handoff for coding agents](docs/engineering/CONTINUE.md), [change record](docs/engineering/change-log.md), [browser evidence](docs/evidence/b9d5afe/README.md), [recipe credits](content/recipes/README.md) and [market gates](docs/engineering/worldwide.md). `npm run handoff` writes a local inventory. `npm run review` collects fresh engineering checks, including browser and native host tests when dependencies are available. It flags missing tools and cannot approve a release.
