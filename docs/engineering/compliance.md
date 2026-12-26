@@ -82,7 +82,7 @@ These laws bind companies that sell food, probably not a recipe app. They are st
 | 93 Skolebrød | Coconut | 173 Dalmatinska Pašticada | Egg |
 | 104 Maultaschen | Milk | | |
 
-Of the twenty recipes already in the app, falafel is the one we found with a gap: it holds sesame seeds and tahini, but only its safety line says so. Seven others name sesame, mustard or celery as possible traces, also only there.
+Of the twenty recipes already in the app, falafel is the one we found with a gap: it holds sesame seeds and tahini, but only its safety line says so. Eight others name sesame, mustard or celery as possible traces, also only there.
 
 **Met:** "Always check the label. This list may miss some." stands wherever allergens are shown (`apps/mobile/facts/allergy.ts`). A typed allergy Kucino does not know stops the plan instead of being ignored (`apps/mobile/plan/reply.ts`).
 
