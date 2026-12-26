@@ -39,3 +39,12 @@ Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `c
 - Keep the forest/gold/cream/sage tokens. Set the label colour explicitly on tinted buttons; in a sample screen the default was unreadable on forest green.
 - A new row of choices gets its lens with `segmented(row)`, a new surface its glass with `glass(surface)`.
 - Accessibility, state and contrast requirements in [`frontend-quality.md`](frontend-quality.md) still apply.
+
+## No fill behind small marks
+
+Owner preference, 26 December 2026, for everything from here on.
+
+- **An icon, a number, or both together stand alone.** No pill, circle or tint behind them, in any state. The heart with its number is the model: `styles/hearts.css`.
+- **What is chosen or on shows in the icon itself:** its colour, or outline turning solid.
+- **The touch area stays 44 points** (48 on Android), unseen.
+- **A fill is for** the one main button of a screen, fields, rows of choices, boxes to tick, cards, and the glass bars and buttons that float over food.

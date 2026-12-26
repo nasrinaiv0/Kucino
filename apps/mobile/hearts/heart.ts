@@ -6,7 +6,7 @@ import { announce, button, el, icon, motion, pressed, t } from '../ui.ts'
 import { peopleFor } from './ranking.ts'
 import { count, spoken } from './tally.ts'
 
-const SIZE = 22
+const SIZE = 25
 /** Where the small hearts drift to: sideways, up, and how large they are by then. */
 const DRIFT = [
   [-20, -30, 0.62],

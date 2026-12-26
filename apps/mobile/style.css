@@ -2473,7 +2473,7 @@
   .shot:hover img {
     transform: scale(1.05);
   }
-  .circle:hover,
+  .circle:not(.heart, .title-row .options):hover,
   .secondary:hover,
   .small-action:hover {
     background: var(--chosen);

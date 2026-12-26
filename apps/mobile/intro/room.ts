@@ -23,6 +23,9 @@ export function openRoom() {
   kitchen.connect(out).connect(context.destination)
   let held = false
   let running = false
+  // Whether it was this app that stopped the sound. The browser tells of it later, perhaps
+  // only once the person has gone on, and that must not be taken for a phone call.
+  let asleep = false
   let resting = 0
   let lost = () => {}
   const started = context.resume()
@@ -39,26 +42,35 @@ export function openRoom() {
     source.start(context.currentTime + wait, from, length)
     return { source, gain }
   }
+  function sleep() {
+    asleep = true
+    quietly(context.suspend())
+  }
   function hold(atOnce = false) {
     if (held) return
     held = true
-    if (atOnce) return quietly(context.suspend())
+    if (atOnce) return sleep()
     glide(out.gain, 0, EDGE)
-    resting = window.setTimeout(() => quietly(context.suspend()), EDGE * 1500)
+    resting = window.setTimeout(sleep, EDGE * 1500)
   }
   function go() {
     if (!held) return
     held = false
     clearTimeout(resting)
-    quietly(context.resume())
+    quietly(
+      context.resume().then(() => {
+        asleep = false
+      }),
+    )
     glide(out.gain, 1, EDGE)
   }
   context.addEventListener('statechange', () => {
     if (context.state === 'running') {
       running = true
+      asleep = false
       // After a phone call an iPhone gives the sound back by itself. The film may still be paused.
-      if (held) quietly(context.suspend())
-    } else if (running && !held && context.state !== 'closed') lost()
+      if (held) sleep()
+    } else if (running && !held && !asleep && context.state !== 'closed') lost()
   })
   return {
     /** Kept once the browser has let sound through. */

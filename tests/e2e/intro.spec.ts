@@ -263,10 +263,41 @@ test('the recorded voice reads after the press, a pause holds it, and it stops w
   await expect.poll(sound).toEqual(['suspended'])
   await film.getByRole('button', { name: 'Continue' }).click()
   await expect.poll(sound).toEqual(['running'])
-  await expect.poll(() => said(page), { timeout: 8000 }).toBe('Every dish begins as simple things:')
+  // The line stands for about two seconds, so it is looked for more often than once a second.
+  await expect
+    .poll(() => said(page), { timeout: 8000, intervals: [100] })
+    .toBe('Every dish begins as simple things:')
   await skipFilm(page).click()
   await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
   await expect.poll(sound).toEqual(['closed'])
+})
+
+test('a pause pressed as a phrase ends does not hold up the film afterwards', async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start
+    const ends: number[] = []
+    // The pause is pressed on the page itself, in the last moment of a phrase.
+    AudioBufferSourceNode.prototype.start = function (when = 0, from = 0, length = 0) {
+      start.call(this, when, from, length)
+      if (this.loop || when > this.context.currentTime || ends.push(length) !== 2) return
+      const press = () => {
+        if (this.context.currentTime < when + length - 0.04) return setTimeout(press, 4)
+        document.querySelector<HTMLButtonElement>('.intro-hold')?.click()
+      }
+      press()
+    }
+  })
+  await page.goto('/')
+  const film = welcome(page)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  const go = film.getByRole('button', { name: 'Continue' })
+  await expect(go).toBeVisible({ timeout: 12000 })
+  await page.waitForTimeout(400)
+  await go.click()
+  // Were the end of the phrase lost, the film would wait for it for more than eight seconds.
+  await expect
+    .poll(() => said(page), { timeout: 4500, intervals: [100] })
+    .toBe('Every dish begins as simple things:')
 })
 
 test('skipping while the phone is speaking stops the voice', async ({ page }) => {

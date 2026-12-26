@@ -9,6 +9,7 @@
   .people svg {
     flex: none;
   }
+  /* Only the heart and its number, on whatever they stand. No fill behind them, in any state. */
   .circle.heart {
     display: inline-flex;
     align-items: center;
@@ -17,18 +18,34 @@
     width: auto;
     min-width: var(--tap);
     padding: 0;
+    background: none;
     transition: transform 0.4s var(--snap);
   }
   .circle.heart:has(.people-count) {
-    padding-inline: 11px 13px;
+    padding-inline: 6px;
   }
   .circle.heart:active {
     transform: scale(0.94);
+  }
+  /* The dots beside it go bare as well, and end where the text below them ends. */
+  .title-row .options {
+    margin-inline-end: -11px;
+    background: none;
+  }
+  .title-row .options svg {
+    transition: transform 0.4s var(--snap);
+  }
+  @media (hover: hover) {
+    .circle.heart:hover .heart-mark,
+    .title-row .options:hover svg {
+      transform: scale(1.1);
+    }
   }
   .heart-mark {
     position: relative;
     display: grid;
     flex: none;
+    transition: transform 0.4s var(--snap);
   }
   .heart-mark > svg {
     grid-area: 1 / 1;
@@ -67,7 +84,7 @@
   }
   .heart-total {
     display: inline-flex;
-    font-size: 0.86rem;
+    font-size: 0.95rem;
     font-weight: 700;
   }
   .heart-total:empty {
@@ -97,7 +114,6 @@
   }
   .counter-actions .heart {
     justify-self: start;
-    min-width: 52px;
     height: 52px;
   }
 

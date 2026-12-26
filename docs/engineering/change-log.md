@@ -443,3 +443,10 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - `GET /v1/popular` reads the two tables that were already there. No table and no migration was added.
 - 12 new texts in Filipino, Italian and the 71 machine-translated languages, and four old ones removed.
 - **Tests:** `tests/storage/popular.test.ts`, `tests/unit/hearts.test.ts`, `tests/e2e/hearts.spec.ts`, and new cases in both API suites.
+
+## 26 December, no fill behind a heart, and a pause that was lost (Claude)
+
+- **Only the heart and its number.** The owner wants nothing drawn behind them, here and from now on. The pill is gone on the dish page and on Home, at rest, pressed, and under a mouse. The dots beside it on the dish page went bare too. The place to touch is still 44 points. The rule is in the [UI kit](../design/ui-kit.md#no-fill-behind-small-marks).
+- **Fixed: "Continue" could seem to do nothing.** When a pause was pressed just as a phrase ended, the voice told of the end during the pause and nobody listened. The introduction then stood still for almost nine seconds. While cooking on an iPhone, which pauses only at the end of a word, reading would not have gone on at all if that word was the last of the step. `voice/narrator.ts` now remembers the end and goes on with the next line. A unit test had the wrong behaviour written down and was corrected.
+- **Fixed: a very quick pause and continue in the introduction** could be taken for a phone call and pause it again (`intro/room.ts`).
+- How it was found: a browser test of the introduction failed now and then. It was first put down to a busy machine, and that was wrong for one of the two failures. The new browser test presses pause in the last 40 milliseconds of a phrase; it fails on the version before and passes now. The iPhone case follows from reading `Voice.swift` and was not tried on a device.

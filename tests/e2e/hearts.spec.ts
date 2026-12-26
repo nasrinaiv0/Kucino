@@ -14,6 +14,20 @@ const crowd = (page: Page, popular: Popular[] = CROWD) =>
   page.route('**/v1/popular', (route) => route.fulfill({ json: popular }))
 const heart = (page: Page) => page.getByRole('button', { name: 'Love this dish' })
 const top = (page: Page) => page.locator('.top-dishes')
+/** The owner wants only the heart and its number: nothing is drawn behind them. */
+async function bare(page: Page) {
+  const mark = page.getByRole('button', { name: /^Love this dish/ })
+  for (const _ of ['one way', 'the other']) {
+    await expect(mark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    await mark.hover()
+    await expect(mark).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+    const was = await mark.getAttribute('aria-pressed')
+    await mark.click()
+    await expect(mark).not.toHaveAttribute('aria-pressed', String(was))
+  }
+  const box = await mark.boundingBox()
+  expect(Math.min(box?.width ?? 0, box?.height ?? 0)).toBeGreaterThanOrEqual(44)
+}
 
 test('one heart keeps a dish and is taken back, on the dish and on Home alike', async ({ page }) => {
   await page.goto('/#/recipe/tinola')
@@ -82,6 +96,21 @@ test('Home shows the three dishes most people love, cook, and love after cooking
   await expect(page.locator('.catalog-item', { hasText: 'Halo-Halo' })).toContainText('1.2K')
   await expect(page.locator('.catalog-item', { hasText: 'Kare' }).locator('.people')).toHaveCount(0)
 })
+
+for (const [how, hasTouch] of [
+  ['finger', true],
+  ['mouse', false],
+] as const)
+  test.describe(`with a ${how}`, () => {
+    test.use({ hasTouch })
+    test('nothing is drawn behind a heart and its number', async ({ page }) => {
+      await crowd(page)
+      await page.goto('/#/recipe/adobo')
+      await bare(page)
+      await page.goto('/#/')
+      await bare(page)
+    })
+  })
 
 test('nothing is ranked, and no number is made up, before enough people chose', async ({ page }) => {
   await crowd(page, CROWD.slice(0, 2))

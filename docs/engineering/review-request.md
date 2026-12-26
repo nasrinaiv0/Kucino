@@ -304,6 +304,7 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 
 - [ ] `apps/mobile/voice/recorded.ts`: a late or failed recording must never talk over the device's voice.
 - [ ] `apps/mobile/intro/room.ts`: what happens with a phone call or a hidden page on an iPhone. Only Chromium was tried. The silent switch should mute it.
+- [ ] `apps/mobile/voice/narrator.ts`, shared with the cooking page: a line that ends while a pause is on its way counts as read, and Continue goes to the next. On an iPhone this matters most when the last word of a step is paused on. Please try it on a device, since a skipped safety line would be worse than a repeated one.
 - [ ] `apps/api/server.ts` now serves `mp3`, and `tools/build.ts` adds the sounds to the files kept for offline use.
 - [ ] Licences in [credits.md](credits.md). That each kitchen recording is CC0 is the statement of the package it came from. It was not checked file by file at its source.
 - [ ] Does a store or a region ask the app to say that the voice is synthetic? It does not say so on screen.
