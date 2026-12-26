@@ -22,6 +22,21 @@ const said = (page: Page) =>
     .locator('.intro-line:not(.gone) .intro-word:not(.later)')
     .allTextContents()
     .then((words) => words.join(' '))
+/** Every wording the film shows, in order, however briefly and however busy the machine is. */
+const watchWords = (page: Page) =>
+  page.addInitScript(() => {
+    const shown: { words: string; at: number }[] = []
+    const look = () => {
+      const words = [...document.querySelectorAll('.intro-line:not(.gone) .intro-word:not(.later)')]
+        .map((word) => word.textContent)
+        .join(' ')
+      if (words && shown.at(-1)?.words !== words) shown.push({ words, at: Math.round(performance.now()) })
+    }
+    new MutationObserver(look).observe(document, { subtree: true, childList: true, attributes: true })
+    Object.defineProperty(window, 'shownWords', { value: shown })
+  })
+const shownWords = (page: Page) =>
+  page.evaluate((): { words: string; at: number }[] => Reflect.get(window, 'shownWords'))
 /** The device forgets the welcome, as a new one would never have seen it. */
 async function fresh(page: Page) {
   await page.evaluate((key) => localStorage.removeItem(key), SEEN)
@@ -250,6 +265,7 @@ test('the recorded voice reads after the press, a pause holds it, and it stops w
     Object.defineProperty(window, 'soundOf', { value: () => made.map((context) => context.state) })
   })
   const sound = () => page.evaluate((): string[] => Reflect.get(window, 'soundOf')())
+  await watchWords(page)
   await page.goto('/')
   const film = welcome(page)
   // Its own language and the kitchen, and nothing that could be heard before the press.
@@ -263,9 +279,10 @@ test('the recorded voice reads after the press, a pause holds it, and it stops w
   await expect.poll(sound).toEqual(['suspended'])
   await film.getByRole('button', { name: 'Continue' }).click()
   await expect.poll(sound).toEqual(['running'])
-  // The line stands for about two seconds, so it is looked for more often than once a second.
+  // The next words come after these, and not so late that the voice was given up on.
+  const next = async () => (await shownWords(page))[2]
   await expect
-    .poll(() => said(page), { timeout: 8000, intervals: [100] })
+    .poll(async () => (await next())?.words, { timeout: 8000 })
     .toBe('Every dish begins as simple things:')
   await skipFilm(page).click()
   await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
@@ -287,6 +304,7 @@ test('a pause pressed as a phrase ends does not hold up the film afterwards', as
       press()
     }
   })
+  await watchWords(page)
   await page.goto('/')
   const film = welcome(page)
   await film.getByRole('button', { name: 'Come in' }).click()
@@ -296,8 +314,8 @@ test('a pause pressed as a phrase ends does not hold up the film afterwards', as
   await go.click()
   // Were the end of the phrase lost, the film would wait for it for more than eight seconds.
   await expect
-    .poll(() => said(page), { timeout: 4500, intervals: [100] })
-    .toBe('Every dish begins as simple things:')
+    .poll(async () => (await shownWords(page)).map(({ words }) => words), { timeout: 6500 })
+    .toContain('Every dish begins as simple things:')
 })
 
 test('skipping while the phone is speaking stops the voice', async ({ page }) => {

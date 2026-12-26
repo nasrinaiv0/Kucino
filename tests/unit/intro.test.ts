@@ -334,6 +334,25 @@ test('a pause stops the voice and the clock, and going on says the phrase again 
   other.play.resume()
   assert.deepEqual(held.orders, ['speak Come in.', 'pause', 'resume'])
 })
+test('a phrase that ends during a pause is over, and going on waits for nothing', () => {
+  for (const [ended, next] of [
+    [0, saying(0, 1)],
+    [1, saying(1, 0)],
+  ] as const) {
+    const { clock, play } = film()
+    const { voice, says } = standIn(true)
+    play.enter(voice)
+    if (ended) says({ event: 'spoken' })
+    play.hold('person')
+    says({ event: 'spoken' })
+    clock.pass(60_000)
+    assert.equal(play.step.kind, 'held')
+    play.resume()
+    // After a whole line the usual breath follows, and no more than that.
+    clock.pass(ended ? BREATH : 0)
+    assert.deepEqual(play.step, next)
+  }
+})
 test('a voice that fails gives way to captions, which then keep their own time', () => {
   // It says it cannot speak this language.
   const first = film()
