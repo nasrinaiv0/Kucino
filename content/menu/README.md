@@ -7,7 +7,7 @@ A dish with a recipe shows these pictures ahead of any added in the photo consol
 ## When more pictures arrive
 
 1. Unpack the library into a new, empty folder outside this repository.
-2. Run `node tools/library.ts <that folder>`. New and changed pictures are resized to WebP and added. Nothing here is removed. It ends with a list of what is still missing.
+2. Run `node tools/library.ts <that folder>`. New and changed pictures are turned into WebP, at most 1600 pixels on the longest side, and added. One that was kept smaller than it could be is made again. Nothing here is removed. It ends with a list of what is still missing.
 3. Look at each new picture and add `"focus": [x, y, zoom]` to its line in `pictures.json`: where its most appetising part is, as a share of the width and height, and how much closer to go (1 to 2). The app keeps that part in view in every box, and the build cuts the small picture round it. The large picture stays whole. A test fails until every picture has one.
 4. For a dish the list does not know, add it to `dishes.json` with its number, name, country (ISO 3166 code), kind and main ingredient, and run the command again.
 5. If the dish has a recipe, look at each picture first. It must not show anything the recipe does not have, above all pork on a dish that carries the halal mark. Name the pictures that may be used in `shots`, and say why in `why`.

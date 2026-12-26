@@ -34,6 +34,8 @@ const CALM = 380
 const FADE = 0.12
 /** Spilt drops may come close to the edge, but never end there. */
 const DROP_FADE = 14
+/** How sharp the dish may be drawn. While it moves on a slow device it is drawn with fewer. */
+const PIXELS = { lite: { ratio: 2.5, all: 1_300_000 }, full: { ratio: 3, all: 2_300_000 } } as const
 const DROPS = { lite: 70, full: 150 } as const
 /** A dish glides to where a finger let it go, in step with the picture sliding on the page. */
 const GLIDE = 65
@@ -473,9 +475,9 @@ export class Stage {
     const spread = this.#spread
     const view = this.#view
     const pitch = tilted(this.orbit.pitch, p)
-    const lite = this.#scene.quality === 'lite'
+    const most = PIXELS[this.#scene.quality]
     const ratio =
-      Math.min(devicePixelRatio || 1, lite ? 2 : 2.5, Math.sqrt((lite ? 900000 : 1450000) / (w * h))) *
+      Math.min(devicePixelRatio || 1, most.ratio, Math.sqrt(most.all / (w * h))) *
       (active ? this.#resolution : 1)
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72

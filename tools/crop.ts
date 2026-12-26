@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import type { Focus } from '../apps/mobile/gallery/photos.ts'
 
 /** The shape of a card's picture. Circles and rows show the middle of it. */
-export const TILE = { width: 600, height: 750 } as const
+export const TILE = { width: 720, height: 900 } as const
 /** The name of a dish covers the foot of its card, so the best part stands above the middle. */
 const REST = 0.42
 const clamp = (value: number, most: number) => Math.round(Math.max(0, Math.min(most, value)))
@@ -25,6 +25,6 @@ export async function tile(image: Buffer, focus?: Focus) {
   return sharp(image)
     .extract(region(width, height, focus))
     .resize(TILE)
-    .webp({ quality: 74 })
+    .webp({ quality: 80 })
     .toBuffer()
 }

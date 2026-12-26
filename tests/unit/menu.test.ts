@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import sharp from 'sharp'
 import { AI_IMAGE } from '../../apps/mobile/gallery/photos.ts'
-import { unpack } from '../../apps/mobile/menu/dishes.ts'
+import { unpack, varied } from '../../apps/mobile/menu/dishes.ts'
 import { soonValues } from '../../apps/mobile/menu/find.ts'
 import { region, TILE } from '../../tools/crop.ts'
 import { importLibrary } from '../../tools/library.ts'
@@ -59,7 +59,18 @@ test('a library is brought in once, and only what is new after that', async () =
     [1, 2],
   )
   const meta = await sharp(join(menu, 'duck-2.webp')).metadata()
-  assert.deepEqual([meta.width, meta.height, meta.exif], [1280, 960, undefined])
+  assert.deepEqual([meta.width, meta.height, meta.exif], [1600, 1200, undefined])
+})
+test('a picture once kept smaller than it could be is brought in again, and keeps its best part', async () => {
+  const { library, menu } = await fresh('sharper')
+  await importLibrary(library, menu)
+  const file = join(menu, 'pictures.json')
+  const held = JSON.parse(await readFile(file, 'utf8'))
+  Object.assign(held.duck[0], { width: 1280, height: 960, focus: [0.3, 0.6, 1.2] })
+  await writeFile(file, JSON.stringify(held))
+  assert.equal((await importLibrary(library, menu)).added, 1)
+  const [duck] = (await records(menu)).held.duck ?? []
+  assert.deepEqual([duck?.width, duck?.height, duck?.focus], [1600, 1200, [0.3, 0.6, 1.2]])
 })
 test('recipes get their pictures and the other dishes wait their turn', async () => {
   const { library, menu } = await fresh('build')
@@ -75,6 +86,14 @@ test('recipes get their pictures and the other dishes wait their turn', async ()
   assert.equal(laksa?.ingredients, laksa?.photos[1])
   assert.deepEqual(laksa && soonValues(laksa).country, ['MY', 'SG'])
   assert.deepEqual(duck && soonValues(duck).type, [])
+})
+test('dishes to come take turns by country, and keep their order within one', () => {
+  const dishes = ['CN1', 'CN2', 'CN3', 'JP1', 'JP2', 'IN1'].map((id) => ({ id, country: [id.slice(0, 2)] }))
+  assert.deepEqual(
+    varied(dishes).map(({ id }) => id),
+    ['CN1', 'JP1', 'IN1', 'CN2', 'JP2', 'CN3'],
+  )
+  assert.deepEqual(varied([]), [])
 })
 test('a changed picture, a stray one, or one left out without a reason stops the build', async () => {
   const { library, menu } = await fresh('broken')
@@ -147,6 +166,6 @@ test('no library picture sits on a recipe it does not match', async () => {
   for (const dish of ['adobo', 'kare', 'sinigang']) assert.deepEqual(real[dish]?.shots, [], dish)
   assert.deepEqual(real.halo?.shots, [2, 3, 4, 5])
   const numbers = Object.values(real).map(({ library }) => library)
-  assert.equal(new Set(numbers).size, 112)
-  assert.equal(numbers.length, 112)
+  assert.equal(new Set(numbers).size, 116)
+  assert.equal(numbers.length, 116)
 })

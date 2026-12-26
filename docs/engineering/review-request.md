@@ -260,7 +260,7 @@ The owner asked to see Kucino in a browser. A merge to `main` publishes to `kuci
 
 - [ ] The 54 dish photos from Wikimedia Commons are out of the app, at the owner's word. They stay in this public repository's history, with their credits.
 - [ ] The 11 chef portraits also came from Commons and are still shown. The owner has been asked whether they go too.
-- [ ] `focus` in `content/menu/pictures.json` was chosen by looking at each of the 220 pictures. It moves the view and changes nothing in a picture. Opened large, every picture is whole.
+- [ ] `focus` in `content/menu/pictures.json` was chosen by looking at each of the 340 pictures. It moves the view and changes nothing in a picture. Opened large, every picture is whole.
 
 ## 24. Nutrition and allergens (calculations and food safety, Codex's domain)
 
@@ -280,3 +280,9 @@ The owner asked Claude for these directly. Nobody qualified has checked them.
 - [ ] `npm run typecheck` now runs `tsconfig.json` (server, tools, tests) and `tsconfig.web.json` (the app). Both are as strict as before.
 - [ ] `apps/mobile/shell/lens.ts` and `finger.ts` capture a finger on the tabs and on rows of choices. Up and down still scrolls. Please try it with a screen reader and with one hand on a small phone.
 - [ ] Speed, heat and contrast on a real Android phone. Nothing here could measure them.
+
+## 26. Sharper pictures (pins and download size)
+
+- [ ] Every still in `content/previews` was drawn again, larger, from the same models. Their pins in `content/bindings.json` changed with them. No model, recipe or price changed.
+- [ ] `content/menu` grew from 32 to 80 MB. On the web, pictures load only when they come into view. Inside the iOS and Android apps they would all be part of the download. Please decide whether the apps should fetch them from the web instead.
+- [ ] Heat and battery on a real phone with the 3D dish at three pixels for each point (`PIXELS` in `apps/mobile/viewer/stage.ts`).

@@ -396,3 +396,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - The kit's types need a browser's module rules, so `npm run typecheck` checks the app and the tools as two projects (`tsconfig.web.json`).
 - A web page cannot use Apple's own material, so this is a close likeness and not the same thing. The iPhone app uses Apple's, on iOS 26 and later. It has been seen here only in a browser that draws without a graphics chip, never on a phone.
 - **Tests:** `tests/e2e/glass.spec.ts` (the lens by slide, tap and key, marks over five colours), and a slowed page change in `tests/e2e/pages.spec.ts`.
+
+## 26 December, 120 more pictures, and everything sharper (Claude)
+
+- **The owner's library grew from 224 to 344 pictures** (version 12). The first 25 dishes are complete, and folders 086 to 089 arrived: Palak Paneer, Hyderabadi Haleem, Pav Bhaji and Chapli Kebab. 56 dishes now have all five pictures. Another 56 have only their ingredients, and eight dishes with a recipe still have none we can use.
+- **Pictures are kept at 1600 pixels instead of 1280,** the size they come in. `node tools/library.ts` also brings a picture in again when it was kept smaller than it could be, and keeps its marked best part. Small pictures are cut at 720 by 900 instead of 600 by 750.
+- **3D stills are drawn at 1280 instead of 940,** and raw ingredients at 420 instead of 320.
+- **The live 3D dish is drawn with up to three pixels for each point of the screen,** before 2.5, and large screens get more too. A slow phone still drops to fewer while the dish moves. Skins of food stay sharp where they turn away (`anisotropy` in `viewer/surface.ts`), except on leche flan, whose texture would show as lines.
+- **Chef cards use the large portrait.** The small one was stretched to almost three times its size. Three portraits are small at the source and stay soft: Atala, Crenn and Martínez.
+- **"Coming soon" opens with 24 finished dishes from many countries,** taking turns, instead of a long scroll of one region. "Show all dishes" brings the rest.
+- **Tests:** a picture kept too small is brought in again, countries take turns (`tests/unit/menu.test.ts`), and the first eight dishes come from eight countries (`tests/e2e/menu.spec.ts`).
+- **Android's larger touch size on the smallest phones.** At 320 pixels the round back button and "Saved" were under 48. `tests/e2e/phone.spec.ts` now checks every control on six pages.

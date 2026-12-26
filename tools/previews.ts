@@ -11,8 +11,11 @@ import type { Packed } from '../packages/contracts/scene.ts'
 
 const index: Record<string, Packed> = JSON.parse(await readFile('build/library/index.json', 'utf8'))
 const job = process.argv.slice(2)
-const size = Number(process.env.SIZE ?? 940)
-const rawSize = Number(process.env.RAW_SIZE ?? 320)
+/** As many pixels as the largest place each is shown in has on a sharp phone. */
+const size = Number(process.env.SIZE ?? 1280)
+const rawSize = Number(process.env.RAW_SIZE ?? 420)
+/** Drawn larger than kept, so fine grains and noodles stay smooth. The resting light also shifts each pass. */
+const OVER = 1.5
 // Shipped stills are made here, so they match the live view they hand over to.
 const output = process.env.OUTPUT ?? 'build/previews'
 await mkdir(output, { recursive: true })
@@ -99,12 +102,11 @@ try {
         sha: entry[process.env.LITE ? 'lite' : 'full'].sha256,
         cooked,
         elevation: Number(process.env.ANGLE ?? (cooked ? (cameraDefaults[id] ?? 40) : 43)),
-        dim: width * 2,
+        dim: width * OVER,
         yaw: Number(process.env.YAW ?? 0),
       },
     )
     const bytes = Buffer.from(data.split(',')[1] ?? '', 'base64')
-    // Drawn at twice the size, so fine grains and noodles stay smooth.
     const raster = sharp(bytes).resize(width, width)
     if (cooked) shapes[id] = Number(shape.toFixed(4))
     const webp = await raster.webp({ quality: cooked ? 91 : 87, effort: 5 }).toBuffer()

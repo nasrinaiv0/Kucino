@@ -90,8 +90,8 @@
     inset-inline-start: 14px;
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 46px;
+    width: max(46px, var(--tap));
+    height: max(46px, var(--tap));
     border-radius: 50%;
     color: var(--ink);
   }

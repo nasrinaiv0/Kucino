@@ -47,8 +47,22 @@ export function unpack({ shots, ...dish }: Packed): Soon {
     finished: all.some(({ shot }) => shot !== INGREDIENTS),
   }
 }
+/** Takes one dish from each country in turn, so the first ones on a page are never all from one place. */
+export function varied<Dish extends { country: string[] }>(dishes: readonly Dish[]) {
+  const places = new Map<string | undefined, Dish[]>()
+  for (const dish of dishes) {
+    const place = places.get(dish.country[0])
+    if (place) place.push(dish)
+    else places.set(dish.country[0], [dish])
+  }
+  const rounds = Math.max(0, ...[...places.values()].map((place) => place.length))
+  return Array.from({ length: rounds }, (_, round) =>
+    [...places.values()].flatMap((place) => place[round] ?? []),
+  ).flat()
+}
+const pictured = packed.map(unpack).filter((dish) => dish.photos.length > 0)
 /** Dishes you can already see on a plate come before those with only their ingredients pictured. */
-export const menu: readonly Soon[] = packed
-  .map(unpack)
-  .filter((dish) => dish.photos.length > 0)
-  .sort((a, b) => Number(b.finished) - Number(a.finished))
+export const menu: readonly Soon[] = [
+  ...varied(pictured.filter((dish) => dish.finished)),
+  ...varied(pictured.filter((dish) => !dish.finished)),
+]

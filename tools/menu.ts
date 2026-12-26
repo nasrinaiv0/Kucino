@@ -17,7 +17,7 @@ import { toneOf } from './tone.ts'
 export const SHOTS = { ingredients: 1, above: 2, close: 3, cooking: 4, table: 5 } as const
 /** The food itself comes first, and the raw ingredients last. */
 export const ORDER = [SHOTS.close, SHOTS.table, SHOTS.above, SHOTS.cooking, SHOTS.ingredients] as const
-const LARGEST = 400 * 1024
+const LARGEST = 512 * 1024
 
 const shot = z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)])
 export type Shot = z.infer<typeof shot>

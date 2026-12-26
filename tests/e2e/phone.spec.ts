@@ -175,3 +175,29 @@ test('very large text keeps every word whole and nothing runs off the screen', a
     await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
   }
 })
+
+test('everything to tap on a small Android phone is at least 48 pixels', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  for (const address of ['/#/', '/#/explore', '/#/recipe/adobo', '/#/plan', '/#/chefs', '/#/dish/ramen']) {
+    await page.goto(address)
+    await expect(page.locator('h1').first()).toBeVisible()
+    // The Android app sets this when it opens its channel (apps/mobile/shell/phone.ts).
+    await page.evaluate(() => {
+      document.documentElement.dataset.phone = 'android'
+    })
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('button, a, select, [role=tab]')]
+            .filter((one) => one.checkVisibility({ opacityProperty: true }) && one.offsetWidth > 0)
+            .filter((one) => getComputedStyle(one).pointerEvents !== 'none')
+            .filter((one) => Math.min(one.offsetWidth, one.offsetHeight) < 48)
+            .map(
+              (one) =>
+                `${one.getAttribute('aria-label') ?? one.textContent} ${one.offsetWidth}x${one.offsetHeight}`,
+            ),
+        ),
+      )
+      .toEqual([])
+  }
+})
