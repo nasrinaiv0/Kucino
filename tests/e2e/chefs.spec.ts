@@ -57,7 +57,8 @@ test('a chef with nothing on the menu gets their country’s dishes without the 
 }) => {
   await page.goto('/#/chefs/bottura')
   await expect(page.getByRole('heading', { name: 'Italy', exact: true })).toBeVisible()
-  await expect(plates(page)).toHaveText([/Spaghetti aglio/, /Lemon Gelato/])
+  // Dishes with a full recipe first, then others from the same country, four at most.
+  await expect(plates(page)).toHaveText([/Spaghetti aglio/, /Lemon Gelato/, /Italy/, /Italy/])
   await expect(plates(page).locator('.chef-hat')).toHaveCount(0)
   await expect(known(page)).toHaveCount(3)
   // Nothing certain is known of this one, so nothing is claimed and no empty heading is left.
@@ -77,7 +78,7 @@ test('the hat is on a chef’s dishes and on no others, clear of the name', asyn
     ...['Beef Rendang', 'Butter Chicken', 'Hummus & Falafel', 'Lamb Shawarma', 'Nigiri Sushi'],
     ...['Pad Thai', 'Tabbouleh & Fattoush', 'Tempura', 'Thai Green Curry'],
   ])
-  await expect(page.getByRole('link', { name: 'Tempura' })).toHaveAccessibleName(`Tempura Japan ${HAT}`)
+  await expect(page.getByRole('link', { name: /^Tempura/ })).toHaveAccessibleName(`Tempura Japan ${HAT}`)
   // Both marks and the words on their card share one corner and never touch.
   for (const width of [320, 390, 834]) {
     await page.setViewportSize({ width, height: 844 })
