@@ -1,12 +1,10 @@
-import type { Recipe, Scaled } from '../contracts/cooking.ts'
+import type { Recipe } from '../contracts/cooking.ts'
 import type { Balance, Macros, Nutrition } from '../contracts/nutrition.ts'
 import {
   type Basket,
   type Course,
   DAILY,
   type Dish,
-  type Fit,
-  type Grocery,
   type Meal,
   type Menu,
   type Money,
@@ -15,24 +13,9 @@ import {
   type Sort,
 } from '../contracts/plan.ts'
 import { distance, macrosOf } from './macros.ts'
-import { rational, scaleRecipe, validPortions } from './scale.ts'
+import { scaleRecipe, validPortions } from './scale.ts'
+import { against, type Book, billOf, type Needs, needsOf, together } from './shop.ts'
 
-type Ratio = [bigint, bigint]
-export type Price = {
-  /** Nothing where no published price was found. */
-  price_minor: number | null
-  /** What that price buys, in `unit`. */
-  size: number
-  unit: string
-  /** The smallest amount a shop sells. */
-  step: number
-  source: string | null
-  /** How much one recipe unit is, in `unit`. */
-  measures: Record<string, string>
-  /** How much an adult portion takes where the recipe says "as needed". */
-  person?: string | undefined
-}
-export type Book = { free: string[]; items: Record<string, Price> }
 export type Feeds = { meals: Meal[]; feeds: number | null }
 export type Candidate = {
   recipe: Recipe
@@ -49,10 +32,6 @@ export type Wish = Pick<PlanRequest, 'adults' | 'kids' | 'prices' | 'locale' | '
   range: Balance['range']
 }
 
-const times = ([a, b]: Ratio, [c, d]: Ratio): Ratio => [a * c, b * d]
-const plus = ([a, b]: Ratio, [c, d]: Ratio): Ratio => [a * d + c * b, b * d]
-const upward = (n: bigint, d: bigint) => (n + d - 1n) / d
-
 /** Adults and children, counted in half portions, so the sum is always whole. */
 export const halves = ({ adults, kids }: Pick<PlanRequest, 'adults' | 'kids'>) => adults * 2 + kids
 
@@ -68,106 +47,13 @@ export function enough({ recipe, serving }: Candidate, eaters: number) {
   return { portions, makes }
 }
 
-type Need = { name: Grocery['name']; amount: Ratio; texts: string[] }
-type Needs = Map<string, Need>
-/** Everything a dish uses, in the unit its price is in. A range counts at its larger end. */
-function needsOf(scaled: Scaled, makes: number, book: Book): Needs {
-  const needs: Needs = new Map()
-  for (const line of scaled.lines) {
-    if (line.optional) continue
-    const item = book.items[line.ingredientId]
-    if (!item && !book.free.includes(line.ingredientId)) throw new Error(`No entry for ${line.ingredientId}`)
-    let amount: Ratio = [0n, 1n]
-    if (item) {
-      const measure = line.scaled ? item.measures[line.scaled.unit] : item.person
-      if (!measure) throw new Error(`No measure for ${line.ingredientId}`)
-      const count = line.scaled ? rational(line.scaled.max ?? line.scaled.min) : rational(String(makes))
-      amount = times(rational(measure), count)
-    }
-    const known = needs.get(line.ingredientId)
-    needs.set(line.ingredientId, {
-      name: known?.name ?? line.name,
-      amount: known ? plus(known.amount, amount) : amount,
-      texts: [...(known?.texts ?? []), line.measurement],
-    })
-  }
-  return needs
-}
-/** One shop for several dishes, so an opened bottle is paid for once. */
-function together(all: Needs[]) {
-  const sum: Needs = new Map()
-  for (const needs of all)
-    for (const [id, need] of needs) {
-      const known = sum.get(id)
-      sum.set(
-        id,
-        known
-          ? { ...known, amount: plus(known.amount, need.amount), texts: [...known.texts, ...need.texts] }
-          : need,
-      )
-    }
-  return sum
-}
-const fit = (spent: number, unpriced: number, budget: number): Fit =>
-  spent > budget ? 'over' : unpriced ? 'unsure' : 'fits'
-
-/** Shops sell whole packs, so a pinch still costs a packet. */
-function basket(needs: Needs, book: Book, wish: Wish): Basket {
-  const groceries: Grocery[] = []
-  let used: Ratio = [0n, 1n]
-  for (const [ingredientId, { name, amount, texts }] of needs) {
-    const item = book.items[ingredientId]
-    if (!item) {
-      groceries.push({
-        ingredientId,
-        name,
-        needs: texts,
-        buy: null,
-        price: null,
-        cost_minor: 0,
-        home: false,
-        source: null,
-      })
-      continue
-    }
-    const home = wish.home.includes(ingredientId)
-    const own = wish.prices[ingredientId]
-    const each = own ?? item.price_minor
-    const [n, d] = amount
-    const count = Number(upward(n, d * BigInt(item.step)))
-    const cost =
-      each === null
-        ? null
-        : Number(upward(BigInt(each) * BigInt(item.step) * BigInt(count), BigInt(item.size)))
-    if (each !== null && !home) used = plus(used, times(amount, [BigInt(each), BigInt(item.size)]))
-    groceries.push({
-      ingredientId,
-      name,
-      needs: texts,
-      buy: { count, size: item.step, unit: item.unit, per: item.size },
-      price: each === null ? null : { amount_minor: each, size: item.size },
-      cost_minor: home ? 0 : cost,
-      home,
-      source: own !== undefined ? 'own' : each === null ? null : item.source,
-    })
-  }
-  const total = groceries.reduce((sum, one) => sum + (one.cost_minor ?? 0), 0)
-  const unpriced = groceries.filter((one) => one.cost_minor === null).length
-  const budget = wish.budget.amount_minor
-  const sold = groceries.filter((one) => one.buy)
-  return {
-    groceries,
-    total_minor: total,
-    used_minor: Number(upward(...used)),
-    unpriced,
-    left_minor: budget - total,
-    fits: fit(total, unpriced, budget),
-    stocked: { have: sold.filter((one) => one.home).length, of: sold.length },
-  }
-}
-
-type Sized = Candidate & Serving & { needs: Needs }
-function size(candidate: Candidate, wish: Wish, book: Book): Sized | null {
+/** A dish in the amount that feeds everyone, and what that takes from the shop. */
+export type Sized<Kind extends Candidate = Candidate> = Kind & Serving & { needs: Needs }
+export function size<Kind extends Candidate>(
+  candidate: Kind,
+  wish: Pick<Wish, 'adults' | 'kids' | 'locale'>,
+  book: Book,
+): Sized<Kind> | null {
   const found = enough(candidate, halves(wish))
   if (!found) return null
   const { recipe } = candidate
@@ -180,14 +66,18 @@ function size(candidate: Candidate, wish: Wish, book: Book): Sized | null {
     needs: needsOf(scaleRecipe(recipe, found.portions, wish.locale), found.makes, book),
   }
 }
-const macrosFor = (dishes: Candidate[], wish: Wish) =>
+function basket(needs: Needs, book: Book, wish: Wish): Basket {
+  const bill = billOf(needs, book, wish)
+  return { ...bill, ...against(bill, wish.budget.amount_minor) }
+}
+const macrosFor = (dishes: Candidate[], wish: Pick<Wish, 'range'>) =>
   macrosOf(
     dishes.map(({ nutrition }) => nutrition ?? null),
     wish.range,
   )
 // A missing price is said on the card. It does not push a cheap dish behind a dear one.
 const within = ({ fits }: Pick<Basket, 'fits'>) => Number(fits !== 'over')
-const servingOf = ({ recipeId, version, portions, makes, guessed }: Sized): Serving => ({
+export const servingOf = ({ recipeId, version, portions, makes, guessed }: Sized): Serving => ({
   recipeId,
   version,
   portions,
@@ -197,9 +87,12 @@ const servingOf = ({ recipeId, version, portions, makes, guessed }: Sized): Serv
 /** Nobody can say how balanced a dish without numbers is, so it comes after all that have them. */
 const away = (macros: Macros | null, range: Balance['range']) =>
   macros ? distance(macros, range) : Number.POSITIVE_INFINITY
+/** How far a day with these dishes lies from the advised ranges. Nothing to weigh unless it was asked for. */
+export const offBalance = (day: Candidate[], wish: Pick<Wish, 'balance' | 'range'>) =>
+  wish.balance ? away(macrosFor(day, wish), wish.range) : 0
 /** Infinity less infinity is no number, so two unknowns are told apart from a difference first. */
-const nearer = (a: number, b: number) => (a === b ? 0 : a - b)
-const likes = (a: { liked?: string[] | undefined }, b: { liked?: string[] | undefined }) =>
+export const nearer = (a: number, b: number) => (a === b ? 0 : a - b)
+export const likes = (a: { liked?: string[] | undefined }, b: { liked?: string[] | undefined }) =>
   (b.liked?.length ?? 0) - (a.liked?.length ?? 0)
 /**
  * The three meals of the day around this dish, which may be a snack. Each gets the dish that adds
@@ -232,7 +125,7 @@ function dayFrom(first: Sized, own: Basket, all: Sized[], wish: Wish, book: Book
         return {
           dish,
           shop: basket(together(day.map((one) => one.needs)), book, wish),
-          off: wish.balance ? away(macrosFor(day, wish), wish.range) : 0,
+          off: offBalance(day, wish),
         }
       })
       .sort(

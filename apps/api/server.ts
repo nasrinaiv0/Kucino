@@ -144,6 +144,8 @@ export function app(options: Options) {
         // Worked out afresh each time. Nothing about the household is kept.
         if (path === '/v1/plans/generate' && method === 'POST')
           return reply(res, await planner.plan(await body(req, z.unknown())))
+        if (path === '/v1/plans/week' && method === 'POST')
+          return reply(res, planner.week(await body(req, z.unknown())))
         // A hosted copy knows only the people one short-lived server has met. That is not everyone.
         if (path === '/v1/popular' && method === 'GET')
           return reply(res, options.hosts ? [] : store.popular(catalog.kin()))
