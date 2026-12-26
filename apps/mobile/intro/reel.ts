@@ -1,12 +1,18 @@
 /**
- * The moving parts of the welcome. Only place and opacity ever change, and nothing repeats.
- * It uses the browser's own animations and keeps hold of each one, because a pause has to
- * stop the pictures part-way and let them go on from there. Words already on their way in
- * are let through, so what is on the screen during a pause can be read.
+ * The moving parts of the welcome. Only place, opacity and the cut of a picture ever
+ * change, and nothing repeats. It uses the browser's own animations and keeps hold of each one,
+ * because a pause has to stop the pictures part-way and let them go on from there. Words already
+ * on their way in are let through, so what is on the screen during a pause can be read.
  */
 import { motion } from '../ui.ts'
 
-export type Change = { opacity?: readonly [number, number]; transform?: readonly [string, string] }
+type Ends = readonly [string, string]
+export type Change = {
+  opacity?: readonly [number, number]
+  transform?: Ends
+  /** Like a transform, a cut that opens or closes is movement. */
+  clipPath?: Ends
+}
 type How = {
   wait?: number
   ease?: string
@@ -60,12 +66,14 @@ export function reel() {
       ms: number,
       { wait = 0, ease = SETTLE, through = false }: How = {},
     ) {
-      const travels = motion() && change.transform
-      if (change.transform && !travels) node.style.transform = change.transform[1]
-      if (!travels && !change.opacity) return null
+      const { opacity, transform, clipPath } = change
+      const travels = motion() && Boolean(transform ?? clipPath)
+      if (transform && !travels) node.style.transform = transform[1]
+      if (!travels && !opacity) return null
       const frame = (end: 0 | 1): Keyframe => ({
-        ...(change.opacity ? { opacity: change.opacity[end] } : {}),
-        ...(travels ? { transform: travels[end] } : {}),
+        ...(opacity && { opacity: opacity[end] }),
+        ...(travels && transform && { transform: transform[end] }),
+        ...(travels && clipPath && { clipPath: clipPath[end] }),
       })
       const run = node.animate([frame(0), frame(1)], {
         duration: ms,

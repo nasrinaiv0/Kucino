@@ -1,25 +1,33 @@
 /**
  * What the kitchen sounds like at each moment of the welcome. A sound comes with the picture
- * it belongs to (shots.ts), or in the quiet between two lines. How each was made is in
+ * it belongs to (scenes.ts), or in the quiet between two lines. How each was made is in
  * tools/voice/kitchen.py; here is only when it is heard, and how loud.
  */
 import type { Step } from './steps.ts'
 
 /** The bed that lies under the whole film, from the door to the fade. */
 export const BED = 'simmer'
-export type Sound = 'door' | 'shut' | 'rice' | 'garlic' | 'lid' | 'plates' | 'water' | 'sizzle'
+export type Sound = 'door' | 'shut' | 'rice' | 'garlic' | 'lid' | 'plates' | 'water' | 'sizzle' | 'air'
 /** `after` is in milliseconds. A `level` of 1 is close to the voice itself. */
 export type Cue = { readonly sound: Sound; readonly after: number; readonly level: number }
 
-/** By line and phrase. Pictures change on the second phrase of a line. */
+/** By line and phrase. The pictures of each are in scenes.ts. */
 const SAID: Readonly<Record<string, readonly Cue[]>> = {
-  // The voice waits for the door: its first words come three quarters of a second later.
-  '0.0': [{ sound: 'door', after: 0, level: 1 }],
+  // The voice waits for the door: its first words come three quarters of a second later, while
+  // the picture is walked into.
+  '0.0': [
+    { sound: 'door', after: 0, level: 1 },
+    { sound: 'air', after: 250, level: 0.4 },
+  ],
   '1.1': [
     { sound: 'rice', after: 150, level: 0.45 },
     { sound: 'garlic', after: 1150, level: 0.8 },
   ],
-  '2.1': [{ sound: 'lid', after: 900, level: 0.5 }],
+  // The dish opens: its lid, and the picture widening round what is inside.
+  '2.1': [
+    { sound: 'lid', after: 650, level: 0.5 },
+    { sound: 'air', after: 550, level: 0.45 },
+  ],
   // The dishes are still rising when they appear. They land a moment later.
   '3.1': [{ sound: 'plates', after: 350, level: 0.8 }],
   '4.0': [{ sound: 'water', after: 500, level: 0.6 }],

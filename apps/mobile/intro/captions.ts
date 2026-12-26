@@ -27,8 +27,13 @@ export function captions(lines: readonly (readonly string[])[], reel: Reel) {
     const old = root.querySelector<HTMLElement>('.intro-line')
     if (old) {
       // It fades where it stood, out of the way of the line that takes its place.
+      // The words keep its height until it has gone, or a shorter line would cut its top off.
+      root.style.minHeight = `${root.offsetHeight}px`
       old.classList.add('gone')
-      const clear = () => old.remove()
+      const clear = () => {
+        old.remove()
+        root.style.minHeight = ''
+      }
       const fade = reel.play(old, { opacity: [1, 0] }, CLEAR, { ease: 'ease-in', through: true })
       if (fade) void fade.finished.then(clear, clear)
       else clear()

@@ -9,6 +9,7 @@ import sharp from 'sharp'
 import { z } from 'zod'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
+import type { Picture } from '../apps/mobile/intro/pictures.ts'
 import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
 import { tile } from './crop.ts'
 import { toneOf } from './tone.ts'
@@ -93,6 +94,8 @@ export async function menuLibrary(
   }
   const cooked: Record<string, Photo[]> = {}
   const soon: Packed[] = []
+  /** Every picture by dish and number, for pages that show a particular one. */
+  const all = new Map<string, Picture>()
   for (const [dish, { name, country, type, main, shots }] of Object.entries(known)) {
     const shown = (held[dish] ?? []).filter((one) => !shots || shots.includes(one.shot))
     shown.sort((a, b) => ORDER.indexOf(a.shot) - ORDER.indexOf(b.shot))
@@ -109,6 +112,7 @@ export async function menuLibrary(
         return { ...one, src: large.url, thumb, tone: await toneOf(small) }
       }),
     )
+    for (const one of photos) all.set(`${dish}-${one.shot}`, one)
     if (recipes.includes(dish))
       cooked[dish] = photos.map(({ src, thumb, width, height, tone, focus }) => ({
         ...{ src, thumb, width, height, tone, focus, title: name },
@@ -123,5 +127,5 @@ export async function menuLibrary(
         ]),
       })
   }
-  return { cooked, soon }
+  return { cooked, soon, all }
 }

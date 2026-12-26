@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import type { Photo } from '../../apps/mobile/gallery/photos.ts'
-import { cast } from '../../apps/mobile/intro/cast.ts'
 import { director } from '../../apps/mobile/intro/director.ts'
+import { camera, DOORWAY, needed, SCENES } from '../../apps/mobile/intro/scenes.ts'
 import { BREATH, LAST_BREATH, patience, readingTime, SCRIPT } from '../../apps/mobile/intro/script.ts'
 import { diagnostic, remember, SEEN, unseen } from '../../apps/mobile/intro/seen.ts'
 import { advance, DOOR, type Step } from '../../apps/mobile/intro/steps.ts'
 import type { Voice, VoiceEvent } from '../../apps/mobile/voice/driver.ts'
-import type { RecipeCard } from '../../packages/contracts/scene.ts'
+import { introLibrary } from '../../tools/intro.ts'
+import { records } from '../../tools/menu.ts'
 
 const SHAPE = [2, 1, 2]
 const saying = (line: number, phrase: number, voice: 'spoken' | 'silent' = 'spoken'): Step => ({
@@ -134,70 +134,41 @@ test('the welcome is for a first visit, and a device that cannot remember is not
   assert.equal(diagnostic(''), false)
 })
 
-const ref = (name: string) => ({ sha256: name, bytes: 1, url: `/media/${name}` })
-function card(id: string, ingredients: string[], still = true): RecipeCard {
-  return {
-    id,
-    version: '1',
-    title: { en: id, fil: id },
-    preview: still ? ref(id) : null,
-    country: 'PH',
-    cuisine: 'Filipino',
-    author: 'Test',
-    servings: 4,
-    thumbnails: ingredients.map((name) => (name === 'water' ? null : ref(`raw_${name}`))),
-    ingredients: ingredients.map((name) => ({ ingredientId: name, name: { en: name, fil: name } })),
+test('every phrase has something to see, and no scene is left over', () => {
+  assert.deepEqual(
+    SCENES.map((line) => line.length),
+    SCRIPT.map((line) => line.length),
+  )
+  // The door's own picture goes on under the first words. Every later phrase brings its own.
+  assert.equal(SCENES[0]?.[0], null)
+  assert.ok(SCENES.flat().slice(1).every(Boolean))
+})
+test('the camera never shows the edge of a picture, at either end of a move or between them', () => {
+  const frames = SCENES.flat().flatMap((scene) => {
+    if (scene?.kind === 'views') return scene.frames
+    return scene?.kind === 'opens' ? [scene.dish, scene.inside] : []
+  })
+  for (const { dish, from, to } of [DOORWAY, ...frames])
+    for (const [x, y, closer] of [from, to]) {
+      assert.ok(closer >= 1 && closer <= 1.6, dish)
+      assert.ok(x >= 0 && x <= 1 && y >= 0 && y <= 1, dish)
+    }
+  assert.equal(camera([0.5, 0.5, 1]), 'translate(0%, 0%) scale(1)')
+  assert.equal(camera([1, 0, 1.5]), 'translate(-50%, 0%) scale(1.5)')
+})
+test('the welcome uses pictures the library has, and shows nobody pork', async () => {
+  const { known, held } = await records('content/menu')
+  for (const key of needed()) {
+    const [dish = '', shot] = key.split('-')
+    assert.ok(
+      held[dish]?.some((one) => one.shot === Number(shot)),
+      key,
+    )
+    // One it has been told not to use would come back through this door.
+    assert.ok(!known[dish]?.shots || known[dish].shots.some((one) => one === Number(shot)), key)
+    assert.ok(known[dish] && !known[dish].main.includes('pork'), dish)
   }
-}
-const photo = (name: string): Photo => ({
-  src: `/${name}.webp`,
-  thumb: `/${name}-t.webp`,
-  width: 1600,
-  height: 1200,
-  title: name,
-  author: 'A cook',
-  license: 'CC BY 2.0',
-  licenseURL: 'https://creativecommons.org/licenses/by/2.0',
-  source: 'https://example.org/photo',
-  tone: '#3b261d',
-})
-test('pictures are chosen from the dishes on the shelf, and the dish taken apart is one with rice and garlic', () => {
-  const cards = [
-    card('sinigang', ['tamarind', 'onion', 'tomato', 'pork', 'water', 'onion']),
-    card('adobo', ['chicken', 'vinegar', 'soy', 'garlic', 'bay', 'pepper', 'oil', 'rice']),
-    card('halo', ['ice', 'milk', 'flan']),
-    card('pancit', ['oil', 'garlic', 'onion', 'bihon']),
-    card('gelato', ['sugar', 'water', 'lemon']),
-  ]
-  const photos = (id: string) => (id === 'gelato' ? [] : [photo(`${id}-a`), photo(`${id}-b`)])
-  const chosen = cast(cards, photos)
-  assert.equal(chosen.whole, '/media/adobo')
-  assert.deepEqual(chosen.simple, ['/media/raw_rice', '/media/raw_garlic'])
-  assert.equal(chosen.parts.length, 8)
-  assert.equal(chosen.parts[0], '/media/raw_chicken')
-  assert.deepEqual(chosen.table, ['/media/sinigang', '/media/halo', '/media/pancit'])
-  // The first picture is another dish, and the last is the one that was taken apart, cooked.
-  assert.equal(chosen.welcome?.src, '/sinigang-a.webp')
-  assert.equal(chosen.cooked?.src, '/adobo-a.webp')
-})
-test('a short shelf still gives a welcome, and an empty one gives words alone', () => {
-  const none = cast([], () => [])
-  assert.deepEqual(none, { welcome: null, simple: [], whole: null, parts: [], table: [], cooked: null })
-  // One dish: it is not shown twice in the same photograph, and a repeated ingredient is one picture.
-  const one = cast([card('sinigang', ['onion', 'water', 'onion', 'pork'])], (id) => [
-    photo(`${id}-a`),
-    photo(`${id}-b`),
-  ])
-  assert.equal(one.whole, '/media/sinigang')
-  assert.deepEqual(one.parts, ['/media/raw_onion', '/media/raw_pork'])
-  assert.deepEqual(one.simple, ['/media/raw_onion', '/media/raw_pork'])
-  assert.deepEqual(one.table, [])
-  assert.equal(one.welcome?.src, '/sinigang-b.webp')
-  assert.equal(one.cooked?.src, '/sinigang-a.webp')
-  const bare = cast([card('adobo', ['rice', 'garlic'], false)], () => [photo('adobo-a')])
-  assert.equal(bare.whole, null)
-  assert.equal(bare.welcome?.src, '/adobo-a.webp')
-  assert.equal(bare.cooked, null)
+  assert.throws(() => introLibrary(new Map()), /halo-4/)
 })
 
 /** A clock the test turns by hand. */

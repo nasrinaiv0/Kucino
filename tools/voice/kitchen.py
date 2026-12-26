@@ -1,9 +1,9 @@
 """Cuts the kitchen of the introduction from free recordings.
 
-Every sound starts as a recording of the real thing. The one exception is the rice, for which
-none was found: it is poured from single grains recorded falling out of a salt cellar, into
-the ring of a real porcelain bowl. Every sound is kept at a full level; how loud it plays is
-decided in apps/mobile/intro/cues.ts. README.md names the recordings.
+Every sound starts as a recording of the real thing, but for two. No recording of rice was
+found: it is poured from single grains recorded falling out of a salt cellar, into the ring of
+a real porcelain bowl. The breath of air is worked out here. Every sound is kept at a full
+level; how loud it plays is decided in apps/mobile/intro/cues.ts. README.md names the recordings.
 """
 import argparse
 import json
@@ -146,7 +146,18 @@ def sizzle(of):
     return shaped(burst, (0, 0), (0.05, 1), (0.35, 0.95), (1.4, 0.5), (3, 0.36), (4, 0))
 
 
-SOUNDS = (simmer, door, shut, rice, garlic, lid, plates, water, sizzle)
+def air(_):
+    """A breath of warm air as the picture moves. It is the only sound here with no recording in it."""
+    long = 1.5
+    noise = rng.normal(size=seconds(long))
+    at = np.arange(len(noise)) / RATE
+    swell = np.exp(-(((at - 0.55) / np.where(at < 0.55, 0.24, 0.36)) ** 2))
+    low = filtered(noise, RATE, "highpass=f=120,lowpass=f=700,lowpass=f=700")
+    high = filtered(noise, RATE, "highpass=f=700,lowpass=f=2200,lowpass=f=2200")
+    return (level(low) + 0.4 * level(high) * swell) * swell
+
+
+SOUNDS = (simmer, door, shut, rice, garlic, lid, plates, water, sizzle, air)
 # A knife on a board turns into a drum with any echo at all, and the bed has a room of its own.
 DRY = (simmer, garlic)
 

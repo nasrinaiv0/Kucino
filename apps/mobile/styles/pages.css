@@ -618,6 +618,18 @@
   .dish .plate + .chef-text {
     margin-top: -40px;
   }
+  /* Beside the words, where a chef's portrait stands (chefs.css). The page is then one column
+     of words that scrolls past a dish that stays. */
+  @media (orientation: landscape) and (min-width: 640px) {
+    .dish .plate {
+      position: sticky;
+      top: 0;
+      height: calc(100dvh - var(--top));
+    }
+    .dish .plate + .chef-text {
+      margin-top: 0;
+    }
+  }
   .dish .chef-text .photos {
     margin-top: 6px;
   }

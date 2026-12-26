@@ -396,7 +396,7 @@ function settings() {
     accents.row,
     el('h3', '', icon(Wind), t('Steam', 'Singaw', 'Vapore')),
     steam,
-    welcomeRow(kitchen, (then) => afterClose(dialog, then)),
+    welcomeRow((then) => afterClose(dialog, then)),
     el('h3', '', icon(ShieldCheck), t('Privacy', 'Privacy', 'Privacy')),
     el(
       'p',
@@ -464,7 +464,7 @@ if ('serviceWorker' in navigator)
 void speak(tongue, false)
   .then(() => {
     // A first visit is welcomed at once. The dishes go on loading behind the welcome.
-    welcome(kitchen)
+    welcome()
     return kitchen.init()
   })
   .then(() => {

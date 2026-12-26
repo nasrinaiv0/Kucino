@@ -1,10 +1,10 @@
-/** Checks the recorded voices and kitchen sounds of the introduction, and puts them in the build. */
+/** Checks the recorded voices, kitchen sounds and music of the introduction, and puts them in the build. */
 import { createHash } from 'node:crypto'
 import { readdir, readFile } from 'node:fs/promises'
 import { z } from 'zod'
 import type { SoundLibrary } from '../apps/mobile/intro/sounds.ts'
 
-const take = z.tuple([z.number().nonnegative(), z.number().positive().max(12)])
+const take = z.tuple([z.number().nonnegative(), z.number().positive().max(60)])
 const takes = z.record(z.string().min(1), take)
 const LANGUAGE = /^([a-z]{2,3})\.mp3$/
 
@@ -27,5 +27,9 @@ export async function soundLibrary(
     if (!own) throw new Error(`Nothing says what ${file} says`)
     voices[language] = { src: await sound(language), takes: own }
   }
-  return { voices, kitchen: { src: await sound('kitchen'), takes: takes.parse(await read('kitchen.json')) } }
+  const clip = async (name: string) => ({
+    src: await sound(name),
+    takes: takes.parse(await read(`${name}.json`)),
+  })
+  return { voices, kitchen: await clip('kitchen'), music: await clip('music') }
 }

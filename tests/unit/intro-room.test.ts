@@ -14,11 +14,18 @@ class Context extends EventTarget {
     super()
     Context.made = this
   }
+  /** What was started and stopped, in order. */
+  heard: string[] = []
   createGain() {
     return { gain: { setTargetAtTime() {} }, connect: (next: unknown) => next }
   }
   createBufferSource() {
-    return { connect: (next: unknown) => next, start() {} }
+    const name = `sound ${this.heard.filter((one) => one.endsWith('starts')).length + 1}`
+    return {
+      connect: (next: unknown) => next,
+      start: () => void this.heard.push(`${name} starts`),
+      stop: () => void this.heard.push(`${name} stops`),
+    }
   }
   to(state: string) {
     this.state = state
@@ -80,4 +87,14 @@ test('a phone call that takes the sound is still noticed, also after a pause', a
   context.to('suspended')
   context.arrive()
   assert.equal(lost(), 1)
+})
+test('the last chord takes over from the tune once, and is not heard where there was no tune', (t) => {
+  const { tune, finish, context } = room(t)
+  const music: AudioBuffer = Object.create(null)
+  finish(music, [35, 6], 0.5)
+  assert.deepEqual(context.heard, [])
+  tune(music, [0.25, 34], 0.5)
+  finish(music, [35, 6], 0.5)
+  finish(music, [35, 6], 0.5)
+  assert.deepEqual(context.heard, ['sound 1 starts', 'sound 1 stops', 'sound 2 starts'])
 })

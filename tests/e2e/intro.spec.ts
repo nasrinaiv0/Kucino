@@ -47,7 +47,8 @@ const travelling = (page: Page) =>
   page.evaluate(() => {
     const all = document.querySelector('.intro-screen')?.getAnimations({ subtree: true }) ?? []
     const moves = (run: Animation) =>
-      run.effect instanceof KeyframeEffect && run.effect.getKeyframes().some((frame) => 'transform' in frame)
+      run.effect instanceof KeyframeEffect &&
+      run.effect.getKeyframes().some((frame) => 'transform' in frame || 'clipPath' in frame)
     return {
       moving: all.filter(moves).length,
       running: all.filter((run) => run.playState === 'running').length,
@@ -96,8 +97,10 @@ test('a first visit meets a still door with Come in and Skip, and nothing plays 
   }
   // The app loads behind the door. The door neither waits for it nor holds it up.
   await expect(page.locator('#app .home')).toBeAttached()
-  // It stays a door: no film starts by itself and no sound is asked for.
+  // It stays a door: no film starts by itself, its picture is still and no sound is asked for.
   await page.waitForTimeout(2500)
+  await expect(door.locator('.intro-photo img')).toHaveCount(1)
+  expect(await travelling(page)).toEqual({ moving: 0, running: 0 })
   await expect(page.locator('.intro-film')).toHaveCount(0)
   expect(await page.evaluate(() => speechSynthesis.speaking || speechSynthesis.pending)).toBe(false)
   expect(await page.evaluate((key) => localStorage.getItem(key), SEEN)).toBeNull()
@@ -120,16 +123,14 @@ test('Come in plays five captioned lines in about half a minute, then the app, a
   for (const [at, line] of LINES.entries()) {
     await expect(heard).toHaveText(line, { timeout: 15000 })
     await expect.poll(() => said(page), { timeout: 10000 }).toBe(line)
-    // Each line has its own picture, from what the app already holds.
-    const shot = film.locator('.intro-shot').last()
-    if (at === 0) {
-      await expect(shot.locator('.intro-photo img')).toHaveCount(1)
-      await expect(film.locator('.intro-credit')).toHaveText('AI image made for Kucino')
-    } else {
-      await expect(shot.locator('.intro-table img').first()).toBeAttached()
-      await expect(film.locator('.intro-credit')).toHaveText('')
-    }
-    if (at === 2) expect(await shot.locator('.intro-part').count()).toBeGreaterThan(3)
+    // Each line has its own pictures, all from the owner's library.
+    await expect(film.locator('.intro-shots img').first()).toBeAttached()
+    await expect(film.locator('.intro-credit')).toHaveText('AI image made for Kucino')
+    // A dish and what is inside it, and then a wall of dishes.
+    if (at === 2) await expect(film.locator('.intro-shot').last().locator('.intro-layer')).toHaveCount(2)
+    if (at === 3) await expect(film.locator('.intro-tile')).toHaveCount(12)
+    // What has been covered is taken away again.
+    expect(await film.locator('.intro-shots > *').count()).toBeLessThanOrEqual(3)
   }
   await expect(film).toBeHidden({ timeout: 15000 })
   const took = Date.now() - began
@@ -268,8 +269,8 @@ test('the recorded voice reads after the press, a pause holds it, and it stops w
   await watchWords(page)
   await page.goto('/')
   const film = welcome(page)
-  // Its own language and the kitchen, and nothing that could be heard before the press.
-  await expect.poll(() => [...fetched].sort()).toEqual(['en', 'kitchen'])
+  // Its own language, the kitchen and the music, and nothing that could be heard before the press.
+  await expect.poll(() => [...fetched].sort()).toEqual(['en', 'kitchen', 'music'])
   expect(await sound()).toEqual([])
   await film.getByRole('button', { name: 'Come in' }).click()
   await expect.poll(sound).toEqual(['running'])
@@ -335,10 +336,11 @@ test('with reduced motion nothing travels: words and pictures only fade', async 
   const film = welcome(page)
   await film.getByRole('button', { name: 'Come in' }).click()
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
-  await expect(film.locator('.intro-photo img')).toBeVisible()
+  await expect(film.locator('.intro-photo img').first()).toBeVisible()
   expect((await travelling(page)).moving).toBe(0)
-  await expect.poll(() => said(page), { timeout: 12000 }).toBe(LINES[1])
-  await expect(film.locator('.intro-table img').first()).toBeVisible()
+  // The dish that opens is the scene with the most to move.
+  await expect.poll(() => said(page), { timeout: 25000 }).toBe(LINES[2])
+  await expect(film.locator('.intro-shot .intro-layer').last()).toHaveCSS('opacity', '1')
   expect((await travelling(page)).moving).toBe(0)
 })
 
@@ -442,28 +444,31 @@ test('the longest line in Filipino fits the smallest phone', async ({ page }) =>
   await expect(film.getByRole('button', { name: 'Laktawan' })).toBeVisible()
 })
 
-test('on slow data the door does not wait for the dishes, and the film starts with its words', async ({
-  page,
-}) => {
+test('on slow data neither the door nor the words wait for the dishes or the pictures', async ({ page }) => {
   let release = () => {}
   const held = new Promise<void>((resolve) => {
     release = resolve
   })
-  await page.route('**/v1/**', async (route) => {
-    await held
-    await route.continue()
-  })
+  for (const slow of ['**/v1/**', '**/*.webp'])
+    await page.route(slow, async (route) => {
+      await held
+      await route.continue()
+    })
   await page.goto('/')
   const film = welcome(page)
   await expect(film.getByRole('button', { name: 'Come in' })).toBeVisible()
   await expect(page.locator('#app .home')).toHaveCount(0)
   await film.getByRole('button', { name: 'Come in' }).click()
   await expect.poll(() => said(page), { timeout: 8000 }).toBe(LINES[0])
-  await expect(film.locator('.intro-shot')).toHaveCount(0)
-  // The dishes arrive part-way. The app loads behind, and the next line has its picture.
+  const seen = () =>
+    film
+      .locator('.intro-layer')
+      .evaluateAll((all) => all.filter((one) => Number(getComputedStyle(one).opacity) > 0.9).length)
+  expect(await seen()).toBe(0)
+  // They arrive part-way. The app loads behind, and the film has its pictures from there on.
   release()
   await expect(page.locator('#app .home')).toBeAttached()
-  await expect(film.locator('.intro-shot img').first()).toBeAttached({ timeout: 12000 })
+  await expect.poll(seen, { timeout: 12000 }).toBeGreaterThan(0)
 })
 
 test('a device that has seen it, and a measuring run, are not shown the welcome', async ({ page }) => {

@@ -461,6 +461,19 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Massimo Bottura has no dish on the menu,** so his page shows Italy's dishes under "Italy", without the hat.
 - **The hat is not "Chef's specials".** That filter holds Kucino's own picks. None of them has a chef today, so no hat appears on that page. In the other languages the hat's name says "a famous chef", because their word for the filter was the same.
 - **On a wide screen the portrait stays** while the words and dishes beside it scroll. Before, it stretched with the text.
-- The phone apps' list of allowed links has the 27 new sources (`node tools/links.ts`).
+- The phone apps' list of allowed links has the 26 new sources (`node tools/links.ts`).
 - Four new texts in Filipino, Italian and 71 machine-translated languages. No native speaker has read them.
 - **Tests:** `tests/unit/chefs.test.ts`, `tests/e2e/chefs.spec.ts`.
+
+## 26 December, the welcome made anew (Claude)
+
+- **The owner's own pictures fill the screen.** The door is a mother pouring milk over halo-halo. A press on "Come in" walks into that picture, and from there every phrase has its own: rice and garlic while they are named, a slow pot for "patience", a bowl of bibimbap that opens onto what goes in it, a family at the table, a wall of twelve dishes, and a pan on the fire at the end. Before, three small cards stood on a plain fill.
+- **One list says what is seen** (`apps/mobile/intro/scenes.ts`): the dish, the picture, where the camera starts and where it goes. The build stops if one of those pictures is missing. None shows pork.
+- **Dark from the door to the end,** in every theme. A picture melts into the dark at its foot, where the words stand; on a phone on its side it melts towards the words. Nothing has a border.
+- **Music, for the first time.** A slow waltz for guitar, strings and piano, written and played by `tools/voice/music.py`. It steps back while the mother speaks and closes on a chord after "Let us cook", over the first page of the app. Skip fades it out at once.
+- **The sounds follow the new pictures:** a breath of air as a picture opens, a lid with the bowl, plates as the wall of dishes lands. The voice is the same as before.
+- **Pictures wait their turn.** Only the door's picture is fetched before the press, then one line ahead. On slow data the words go on over the dark fill, and pictures join when they come.
+- **Very large text** reaches up over the picture. The picture then steps back to a third, at the door too.
+- With reduced motion the pictures only fade.
+- The words on the pictures say they were made by AI, on the door and in every line.
+- **Tests:** `tests/unit/intro.test.ts`, `tests/unit/intro-sound.test.ts`, `tests/unit/intro-room.test.ts`, `tests/e2e/intro.spec.ts`. The music was measured (pitch, loudness, its seam) but nobody has listened to it yet.

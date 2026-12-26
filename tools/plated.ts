@@ -26,10 +26,12 @@ const names = asked.length
   ? asked
   : (await readdir(from)).filter((file) => /^[a-z_]+\.glb$/.test(file)).map((file) => file.slice(0, -4))
 await mkdir(DEST, { recursive: true })
-const kept = await readFile(join(DEST, RECORD), 'utf8').then(
-  (text) => plates.parse(JSON.parse(text)),
-  () => ({}) as Record<string, Plate>,
-)
+/** Read again before each entry, so two halves of the menu can be made side by side. */
+const kept = () =>
+  readFile(join(DEST, RECORD), 'utf8').then(
+    (text) => plates.parse(JSON.parse(text)),
+    () => ({}) as Record<string, Plate>,
+  )
 const tool = await compile()
 const made = new Map<string, Omit<Plate, 'still' | 'shape'>>()
 for (const dish of names) {
@@ -56,9 +58,9 @@ for await (const { key, webp, shape } of takeStills(sittings)) {
   const model = made.get(key)
   if (!model) continue
   await writeFile(join(DEST, filesOf(key).still), webp)
-  kept[key] = { ...model, still: digest(webp), shape }
   // Written after each one, so a long run can be stopped and gone on with.
-  const sorted = Object.fromEntries(Object.entries(kept).sort(([a], [b]) => a.localeCompare(b)))
+  const all = { ...(await kept()), [key]: { ...model, still: digest(webp), shape } }
+  const sorted = Object.fromEntries(Object.entries(all).sort(([a], [b]) => a.localeCompare(b)))
   await writeFile(join(DEST, RECORD), `${JSON.stringify(plates.parse(sorted), null, 1)}\n`)
   console.log(key, webp.length, 'bytes of still')
 }

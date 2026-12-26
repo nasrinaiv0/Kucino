@@ -1,6 +1,6 @@
 # The sound of the introduction
 
-These scripts make what is in `content/voice`: one voice file for each of the three recipe languages, one file of kitchen sounds, and where each phrase and sound begins. The app only plays the results. The scripts are needed again when a line of `apps/mobile/intro/script.ts` changes; a unit test (`tests/unit/intro-sound.test.ts`) fails until the new line has been recorded.
+These scripts make what is in `content/voice`: one voice file for each of the three recipe languages, one file of kitchen sounds, one of music, and where each phrase and sound begins. The app only plays the results. The scripts are needed again when a line of `apps/mobile/intro/script.ts` changes; a unit test (`tests/unit/intro-sound.test.ts`) fails until the new line has been recorded.
 
 ## What to install
 
@@ -19,6 +19,7 @@ Python 3.12 or later with `numpy`, `scipy`, `onnxruntime` and `pyloudnorm`, and 
 python tools/voice/say.py --model kokoro.onnx --voices voices --letters config.json      # all languages
 python tools/voice/say.py --model kokoro.onnx --voices voices --letters config.json fil  # one
 python tools/voice/kitchen.py --from game-sound-effects/public/sounds
+python tools/voice/music.py
 ```
 
 A new line is written twice in `lines.json`: as it is read (`text`) and as it sounds (`say`), in the phonetic letters of `config.json`. The Filipino lines were written by hand, with the stress marked on each word, because the model was never taught Filipino.
@@ -35,3 +36,10 @@ A new line is written twice in `lines.json`: as it is read (`text`) and as it so
 | Three dishes set down | `freesound/porcelain-5`, `opengameart/dishes-3`, `freesound/porcelain-4` |
 | Water for the hands | `opengameart/water_flow-1` |
 | The pan at the end | `freesound/frying_sizzle-1` |
+| A picture opening | a breath of air, worked out in `kitchen.py` from noise. No recording |
+
+New sounds go at the end of the list in `kitchen.py`. The chance in a sound depends on the ones before it, so a new one in the middle would change every sound after it.
+
+## The music
+
+`music.py` writes and plays the music by itself, from the rules of a plucked string, a felt piano, a bow and a bass. No recording, sample or borrowed tune is in it. It is a slow waltz in G of 16 bars: the guitar is alone for four, then the others come in. The app plays the waltz round and round, and at the last line lets the closing chord take its place. The welcome is never cut to fit the music.

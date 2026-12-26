@@ -28,14 +28,15 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await plates(page).filter({ hasText: 'Pad Thai' }).click()
   await expect(title(page, 'Pad Thai')).toBeVisible()
   await expect(page.getByText('Coming soon', { exact: true })).toBeVisible()
-  await expect(page.locator('.also-cooked')).toHaveText('Also cooked by Jamie Oliver and Gordon Ramsay')
+  await expect(page.locator('.also-cooked')).toHaveText('Also cooked by Jamie Oliver')
   await page.locator('.back').click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 
-  // The other chef named there is one tap away, and the way out of a chef is the list of chefs.
-  await plates(page).filter({ hasText: 'Pad Thai' }).click()
+  // Someone who came another way finds the chef by the name there, and the way out of a chef is
+  // the list of chefs.
+  await page.goto('/?quality=lite#/dish/beef_rendang')
   await page.getByRole('link', { name: 'Gordon Ramsay' }).click()
-  await expect(plates(page)).toHaveText([/Pad Thai/, /Beef Rendang/])
+  await expect(plates(page)).toHaveText([/Beef Rendang/])
   await page.getByRole('link', { name: 'All chefs' }).click()
   await expect(title(page, 'Chefs')).toBeVisible()
 })

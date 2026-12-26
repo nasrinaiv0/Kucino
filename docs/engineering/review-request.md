@@ -326,9 +326,17 @@ The owner asked Claude for this directly. It reads existing tables and adds none
 The owner asked for this. Real people now stand beside dishes, so it needs an editor and a lawyer.
 
 - [ ] **The sources were not opened.** Every fact in `known` and `dishes` (`content/chefs/chefs.json`) comes from search results on 26 December 2026. An editor must open each address and confirm it says so.
-- [ ] **Is "Specialties" too strong?** The heading and the hat's name "Chef's specialty" are used for any dish a chef has published a recipe for or cooked on television. Gordon Ramsay's pad thai rests on an article about a Thai chef who criticised it. His beef rendang comes from a television episode. Nobu Matsuhisa's nigiri rests on an article with his tips. Dishes that do not hold up can be taken out of the file, and the hat goes with them.
+- [ ] **Is "Specialties" too strong?** The heading and the hat's name "Chef's specialty" are used for any dish a chef has published a recipe for or cooked on television. Gordon Ramsay's beef rendang comes from a television episode (his pad thai was left out: the only article found was a Thai chef's criticism of it). Nobu Matsuhisa's nigiri rests on an article with his tips. Dishes that do not hold up can be taken out of the file, and the hat goes with them.
 - [ ] "Also cooked by {name}" stands on Kucino's recipe page. It must not read as if the chef cooked, approved or endorsed this recipe. The chef's page keeps "Not affiliated with Kucino. Not their recipes." The recipe page does not say it beside the name.
 - [ ] Naming a living person beside a commercial product: check the right of publicity and passing off for each region, together with the portraits in section 5. A name may also be a trademark, as a restaurant name for example.
 - [ ] Some "Known for" names are titles of a chef's own works, such as "Oops! I dropped the lemon tart". They are named and linked, never shown in a picture.
-- [ ] `apps/native/assets/sources.txt` and `tests/native/check.py`: the phone apps may now open 27 more addresses. Ten of them, under `dishes`, are for the editor and are not linked in the app yet.
+- [ ] `apps/native/assets/sources.txt` and `tests/native/check.py`: the phone apps may now open 26 more addresses. Ten of them, under `dishes`, are for the editor and are not linked in the app yet.
 - [ ] The four new texts in 71 languages were machine-translated and not read by a native speaker.
+
+## 31. The new welcome and its music (rights, and a listen)
+
+- [ ] **Nobody has listened.** The music was checked by measuring: pitch, loudness, no click where it begins again. A person should hear it under each of the three voices, on a phone's own speaker.
+- [ ] The welcome is built on twelve of the owner's pictures, and twelve more on its wall of dishes. They look made by AI and say so on screen. How they were made, and the right to use them in an app's opening, must be confirmed by the owner. People are shown in six of them.
+- [ ] No dish in the welcome has pork as a main ingredient in `content/menu/dishes.json`; a unit test holds it to that. The welcome makes no halal claim.
+- [ ] What one person downloads for the welcome's sound is now up to 800 KB instead of 450 KB. It is fetched while the door is shown, after the app's own files.
+- [ ] `apps/mobile/intro/sounds.ts`: after the last line the chord goes on for 2.6 seconds over the app. On an iPhone, check that the sound stops with a phone call and with the silent switch.

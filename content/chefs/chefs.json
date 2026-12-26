@@ -406,10 +406,6 @@
     ],
     "dishes": [
       {
-        "dish": "pad_thai",
-        "source": "https://www.sbs.com.au/food/article/2018/04/09/gordon-ramsays-pad-thai-not-scratch-according-thai-chef"
-      },
-      {
         "dish": "beef_rendang",
         "source": "https://www.thejakartapost.com/life/2020/06/30/gordon-ramsays-beef-rendang-recipe-for-you-to-try-at-home"
       }

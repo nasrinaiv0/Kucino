@@ -1,12 +1,12 @@
 /**
- * The room the welcome is heard in: one Web Audio context, with the kitchen on a level of its
- * own so that it can step back while someone speaks. The phone's volume and silent switch
+ * The room the welcome is heard in: one Web Audio context, with the kitchen and the music each on a level
+ * of their own so that they can step back while someone speaks. The phone's volume and silent switch
  * stay in charge of all of it.
  */
 import type { Player, Take } from '../voice/recorded.ts'
 
-/** The kitchen's share of its level while someone speaks. */
-const UNDER = 0.6
+/** What is left of the kitchen, and of the music, while someone speaks. */
+const UNDER = { kitchen: 0.6, music: 0.5 } as const
 /** Seconds over which a sound is cut or held, so that it never clicks. */
 const EDGE = 0.05
 /** The bed is heard from two places in its loop at once, one for each ear, which makes it wide. */
@@ -20,7 +20,11 @@ export function openRoom() {
   const context = new AudioContext()
   const out = context.createGain()
   const kitchen = context.createGain()
+  const music = context.createGain()
   kitchen.connect(out).connect(context.destination)
+  music.connect(out)
+  /** The tune going round, while there is one. */
+  let tune: { source: AudioBufferSourceNode; gain: GainNode } | null = null
   let held = false
   let running = false
   // Whether it was this app that stopped the sound. The browser tells of it later, perhaps
@@ -115,8 +119,33 @@ export function openRoom() {
       }
       glide(gain.gain, level, 2)
     },
-    /** The kitchen steps back for a voice, quickly, and comes forward again slowly. */
-    duck: (speaking: boolean) => glide(kitchen.gain, speaking ? UNDER : 1, speaking ? 0.25 : 0.7),
+    /** The music, from its first bar, round and round until its last chord. */
+    tune(sound: AudioBuffer, [from, length]: Take, level: number) {
+      const source = context.createBufferSource()
+      const gain = context.createGain()
+      source.buffer = sound
+      source.loop = true
+      source.loopStart = from
+      source.loopEnd = from + length
+      gain.gain.value = level
+      source.connect(gain).connect(music)
+      source.start(context.currentTime, from)
+      tune = { source, gain }
+    },
+    /** The last chord takes over from the tune. */
+    finish(sound: AudioBuffer, take: Take, level: number) {
+      if (!tune) return
+      glide(tune.gain.gain, 0, 0.6)
+      tune.source.stop(context.currentTime + 1.2)
+      tune = null
+      begin(sound, take, level, music, 0.1)
+    },
+    /** What is round the voice steps back for it quickly, and comes forward again slowly. */
+    duck(speaking: boolean) {
+      const seconds = speaking ? 0.25 : 0.7
+      glide(kitchen.gain, speaking ? UNDER.kitchen : 1, seconds)
+      glide(music.gain, speaking ? UNDER.music : 1, seconds)
+    },
     fade: (seconds: number) => glide(out.gain, 0, seconds),
     close() {
       clearTimeout(resting)

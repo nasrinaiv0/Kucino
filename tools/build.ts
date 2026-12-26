@@ -5,6 +5,7 @@ import { build } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
 import { chefLibrary } from './chefs.ts'
+import { introLibrary } from './intro.ts'
 import { menuLibrary, records } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
@@ -45,7 +46,7 @@ const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('
   ...Object.keys(known),
 ])
 // The owner's own pictures of a dish come before photos from elsewhere.
-const { cooked, soon } = await menuLibrary(
+const { cooked, soon, all } = await menuLibrary(
   'content/menu',
   recipeIds,
   emit,
@@ -93,6 +94,7 @@ const js = await build({
     __SHELVES__: JSON.stringify(shelves),
     __STILLS__: JSON.stringify(stills),
     __SOUNDS__: JSON.stringify(sounds),
+    __INTRO__: JSON.stringify(introLibrary(all)),
     __TONGUES__: JSON.stringify(catalogues),
   },
 })
@@ -128,7 +130,7 @@ const sheets = [
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the sound of the introduction, the letters
 // of other alphabets, and further down the words of each language.
-const onUse = [sounds.kitchen, ...Object.values(sounds.voices)].map(({ src }) => src)
+const onUse = [sounds.kitchen, sounds.music, ...Object.values(sounds.voices)].map(({ src }) => src)
 for (const [font, { axes, scripts }] of Object.entries(fonts)) {
   const packageDir = `node_modules/@fontsource-variable/${font}/`
   await emit(`${font}-license.txt`, await readFile(`${packageDir}LICENSE`))

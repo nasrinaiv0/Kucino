@@ -30,6 +30,8 @@ The mother's voice is made by a computer, not recorded from a person and not cop
 
 The kitchen sounds are cut from recordings in the public domain (CC0 1.0), taken from the `game-sound-effects` 0.2.6 package, which gathered them from [Kenney](https://kenney.nl), [OpenGameArt](https://opengameart.org) and the CC0 part of [FSD50K](https://zenodo.org/records/4060432) (Freesound). They ask for no credit; this is given anyway. That each file is CC0 is the package's own statement and was not checked file by file at its source. [tools/voice/README.md](../../tools/voice/README.md) says which recording became which sound.
 
+The music was written and played for Kucino by a script, `tools/voice/music.py`. It uses no recording, no sample and no existing tune. The pictures are the owner's own, from the menu's picture library.
+
 ## Fonts
 
 [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) 6.0.0, with its roundness axis at 100, sets every word. Nunito 5.3.1, as round, supplies what it has no letters for: Cyrillic, and a few signs such as the peso. Both are under the SIL Open Font Licence 1.1, from the `@fontsource-variable` packages. Other alphabets use the device's own font, its rounded one where there is one.

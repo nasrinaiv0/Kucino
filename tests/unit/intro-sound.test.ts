@@ -217,7 +217,7 @@ function* film(): Generator<Step> {
     yield { kind: 'breath', line, voice: 'spoken' }
   }
 }
-test('the kitchen follows the film: each sound comes once, in the order of the story', () => {
+test('the kitchen follows the film: each sound comes with its picture, in the order of the story', () => {
   const order: Sound[] = []
   let before: Step = DOOR
   for (const step of film()) {
@@ -228,7 +228,18 @@ test('the kitchen follows the film: each sound comes once, in the order of the s
     }
     before = step
   }
-  assert.deepEqual(order, ['door', 'shut', 'rice', 'garlic', 'lid', 'plates', 'water', 'sizzle'])
+  assert.deepEqual(order, [
+    'door',
+    'air',
+    'shut',
+    'rice',
+    'garlic',
+    'lid',
+    'air',
+    'plates',
+    'water',
+    'sizzle',
+  ])
 })
 test('a pause, or a voice that is lost, does not play a sound twice', () => {
   const at = said(4, 0)
@@ -258,11 +269,13 @@ test('every phrase of the script has been recorded, and every sound of the kitch
       assert.ok(length > 0.6 && length < 6, `${language}: ${phrase[language]} ${length}`)
       end = from + length
     }
-    // What one person downloads: their own voice, and the kitchen.
-    const bytes = (kept[voice.src] ?? Number.NaN) + (kept[library.kitchen.src] ?? Number.NaN)
-    assert.ok(bytes < 450_000, `${language}: ${bytes}`)
+    // What one person downloads: their own voice, the kitchen and the music.
+    const parts = [voice, library.kitchen, library.music].map(({ src }) => kept[src] ?? Number.NaN)
+    const bytes = parts.reduce((sum, part) => sum + part, 0)
+    assert.ok(bytes < 800_000, `${language}: ${bytes}`)
   }
   assert.ok(library.kitchen.takes.simmer)
+  assert.deepEqual(Object.keys(library.music.takes), ['waltz', 'close'])
   for (const step of film())
     for (const cue of cues(step, DOOR)) assert.ok(library.kitchen.takes[cue.sound], cue.sound)
   const page = JSON.parse(await readFile('tools/voice/lines.json', 'utf8'))
