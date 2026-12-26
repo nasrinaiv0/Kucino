@@ -31,6 +31,22 @@ TRANSLUCENT = {
     "pears": {"food_powdered_sugar"},
     "halo": {"vessel"},
 }
+# What wears beads of water, oil or stock, laid by the sculptor (tools/forge/layers.hpp).
+SOUP_DEW = {"food_chili", "food_kangkong", "food_tomato"}
+DEW = {
+    "adobo": {"food_soy"},
+    "aglio": {"vessel"},
+    "gelato": {"food_lemon"},
+    "halo": {"vessel"},
+    "kare": {"food_peanuts"},
+    "pancit": {"food_shrimp"},
+    "pears": {"food_pear"},
+    "sinigang": SOUP_DEW,
+    "sinigang_beef": SOUP_DEW,
+    "sinigang_chicken": SOUP_DEW,
+    "sinigang_lamb": SOUP_DEW,
+    "tinola": {"food_chili_leaves"},
+}
 
 
 def glb(dish):
@@ -91,7 +107,7 @@ class CookedAssets(unittest.TestCase):
         if dish == "kare":
             expected.add("vessel_side")
         self.assertSetEqual(set(names), expected)
-        translucent = set()
+        translucent, dew = set(), set()
         draws = triangles = 0
         for i in roots:
             node = doc["nodes"][i]
@@ -106,7 +122,7 @@ class CookedAssets(unittest.TestCase):
                     self.assertIn("TEXCOORD_0", attr)
                     self.assertIn("TANGENT", attr)
                 if mat.get("alphaMode") == "BLEND":
-                    translucent.add(node["name"])
+                    (dew if mat["name"].endswith(" dew") else translucent).add(node["name"])
                     self.assertLess(mat["pbrMetallicRoughness"]["baseColorFactor"][3], 1.)
                 else:
                     self.assertIn("occlusionTexture", mat)
@@ -134,6 +150,7 @@ class CookedAssets(unittest.TestCase):
                 triangles += len(indices) // 3
                 self.check_volume(points, indices)
         self.assertSetEqual(translucent, TRANSLUCENT.get(dish, set()))
+        self.assertSetEqual(dew, DEW[dish])
         self.assertLessEqual(draws, 64)
         self.assertLessEqual(triangles, 140_000)
 

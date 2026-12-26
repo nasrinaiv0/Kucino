@@ -8,6 +8,7 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promis
 import { availableParallelism, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
+import { makeRoom, placed } from './forge/cover.ts'
 import { type Body, compile, forge } from './forge/engine.ts'
 import {
   close,
@@ -20,7 +21,7 @@ import {
   RETURNED,
   SENT,
 } from './forge/model.ts'
-import { HEAPED, HEAPS, type Heap, workFor } from './forge/recipes.ts'
+import { HEAPED, HEAPS, type Heap, LAYERS, workFor } from './forge/recipes.ts'
 import { validateUpload } from './validate.ts'
 
 /** The commits that hold the dishes exactly as the Python studio wrote them. */
@@ -82,6 +83,8 @@ async function finish(tool: string, key: string, source: Buffer) {
   const model = open(source)
   if (model.doc.asset.extras?.forge) throw new Error(`${key} has already been through the forge`)
   const id = key.slice(key.indexOf('/') + 1)
+  const layers = LAYERS[key] ?? []
+  makeRoom(model, layers)
   const parts = partsOf(model)
   const bodies: Body[] = []
   const raw = key.startsWith('raw/')
@@ -100,13 +103,10 @@ async function finish(tool: string, key: string, source: Buffer) {
     })
   }
   const table = raw ? TABLE.raw : TABLE.cooked
-  const { meshes, shade } = await forge(tool, seedOf(key), bodies, table)
+  const { meshes, shade } = await forge(tool, seedOf(key), bodies, table, placed(model, layers))
   if (process.env.DETAIL)
     parts.forEach((part, i) => {
-      const [before, after] = [
-        meshOf(open(source), part).faces.length / 3,
-        (meshes[i]?.faces.length ?? 0) / 3,
-      ]
+      const [before, after] = [(bodies[i]?.mesh.faces.length ?? 0) / 3, (meshes[i]?.faces.length ?? 0) / 3]
       console.log(' ', part.material.name.padEnd(24), before, '->', after)
     })
   if (raw) centre(meshes)

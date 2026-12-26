@@ -10,6 +10,7 @@ import {
   Vector4,
 } from 'three'
 import { arrange } from './arrange.ts'
+import { DewMaterial } from './dew.ts'
 import { type Bath, FoodMaterial } from './food.ts'
 import { GlassMaterial } from './glass.ts'
 import { LiquidMaterial } from './liquid.ts'
@@ -312,6 +313,12 @@ export function dress(root: Object3D) {
     }
     if (/glass/i.test(source.name) && source.transparent) {
       mesh.material = new GlassMaterial(/thick/i.test(source.name))
+      continue
+    }
+    if (/ dew$/i.test(source.name)) {
+      const drops = new DewMaterial(source)
+      mesh.material = drops
+      mesh.renderOrder = 2
       continue
     }
     if (mesh === found?.surface.mesh) {

@@ -74,6 +74,8 @@ function values({ doc, bin }: Model, at: number, whole = false) {
 /** Metres in the file, centimetres in the forge. */
 const SCALE = 100
 export function meshOf(model: Model, part: Part): Mesh {
+  // A layer that the forge has yet to fill.
+  if (part.indices < 0) return { points: new Float32Array(), faces: new Uint32Array() }
   const { POSITION, NORMAL, COLOR_0, TEXCOORD_0, TANGENT } = part.attributes
   if (POSITION === undefined || NORMAL === undefined || COLOR_0 === undefined)
     throw new Error('Incomplete mesh')

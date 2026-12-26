@@ -45,15 +45,18 @@ inline void relax(Mesh& mesh, uint32_t passes) {
     refreshNormals(mesh);
 }
 
-/** Splits long edges. New points bulge along the curve the normals describe. */
-inline void split(Mesh& mesh, double limit) {
+/**
+ * Splits edges longer than `limit` allows for their two ends. New points bulge along the curve
+ * the normals describe.
+ */
+template <class Limit> void split(Mesh& mesh, Limit limit) {
     std::map<std::pair<uint32_t, uint32_t>, uint32_t> middle;
     auto between = [&](uint32_t i, uint32_t j) -> uint32_t {
         // Copied, because adding a point can move the others. Ordered by place, so both
         // sides of a texture seam work out exactly the same middle.
         Point a = mesh.points[i], b = mesh.points[j];
         if (std::tie(b.at.x, b.at.y, b.at.z) < std::tie(a.at.x, a.at.y, a.at.z)) std::swap(a, b);
-        if (length(a.at - b.at) <= limit) return UINT32_MAX;
+        if (length(a.at - b.at) <= limit(a, b)) return UINT32_MAX;
         const auto [found, fresh] = middle.try_emplace(std::minmax(i, j), uint32_t(mesh.points.size()));
         if (!fresh) return found->second;
         Point m;
@@ -102,6 +105,10 @@ inline void split(Mesh& mesh, double limit) {
                 }
     }
     mesh.faces = std::move(result);
+}
+
+inline void split(Mesh& mesh, double limit) {
+    split(mesh, [=](const Point&, const Point&) { return limit; });
 }
 
 /** The direction a piece is longest in, so fibres run along the meat. */

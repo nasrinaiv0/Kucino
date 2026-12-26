@@ -3,6 +3,9 @@
 /** Bumps the forge knows how to raise, in the order the C++ side numbers them. */
 export const RELIEFS = ['none', 'flesh', 'cream', 'skin', 'crystal'] as const
 
+/** Ways to lie on a food, in the order the C++ side numbers them. */
+export const KINDS = ['film', 'crumbs', 'drops'] as const
+
 export type Heap = {
   middle: [number, number, number]
   size: [number, number, number]
@@ -36,6 +39,32 @@ export type Work = {
   /** Strength of the shade in the model's own material. */
   shade?: number
 }
+/** Something that lies on a finished food. See `layers.hpp` for how each kind finds its place. */
+export type Layer = {
+  kind: (typeof KINDS)[number]
+  /** Materials it may lie on. */
+  on: RegExp
+  /** An existing material it adds to, or a new one that travels with the first food it lies on. */
+  into: RegExp | { name: string; color?: Rgb; opacity?: number; rough: number }
+  count: number
+  /** Smallest and largest: half the width of a run, or the radius of a crumb or drop. */
+  size: readonly [number, number]
+  /** Thickness of a film, or height of a drop as a share of its radius. */
+  height: number
+  /** How far sauce runs, or how strongly crumbs and drops gather in patches, 0 to 1. */
+  run?: number
+  /** The least a surface may face up to be landed on: 1 is level, -1 is any. */
+  up?: number
+  /** Keeps poured sauce near the summit. */
+  crown?: number
+  floor?: number
+  /** Nearest and furthest from the middle of the food it lies on. */
+  ring?: readonly [number, number]
+  /** Linear light where it is thin and where it is deep, or from one crumb to the next. */
+  thin?: Rgb
+  deep?: Rgb
+}
+type Rgb = readonly [number, number, number]
 const WORK: readonly (readonly [RegExp, Work])[] = [
   [/^broth/i, { clear: true }],
   [/^milled grains/i, { under: 0.84, fade: 1.5 }],
@@ -145,7 +174,7 @@ export const HEAPS: Readonly<Record<string, Heap>> = {
     middle: [5.17, 0.61, -4.145],
     size: [4.85, 4.75, 4.72],
     count: 2100,
-    keep: 1400,
+    keep: 1280,
     loose: 9,
     floor: 0.7,
   }),
@@ -157,6 +186,248 @@ export const HEAPS: Readonly<Record<string, Heap>> = {
     loose: 7,
     floor: 0.7,
   }),
+}
+/** Water, stock or oil that beads on a food. Clear, so the food under it still shows. */
+const beads = (name: string, color: Rgb = [1, 1, 1], opacity = 0.1) => ({
+  name: `${name} dew`,
+  color,
+  opacity,
+  rough: 0.06,
+})
+const SOY = { thin: [0.115, 0.032, 0.009], deep: [0.03, 0.008, 0.003] } as const
+const PEANUT = { thin: [0.5, 0.17, 0.04], deep: [0.4, 0.115, 0.02] } as const
+/** Black pepper, cracked: grey-white hearts among black husks. */
+const PEPPER = { thin: [0.02, 0.015, 0.012], deep: [0.13, 0.09, 0.055] } as const
+const GARLIC = { thin: [0.62, 0.4, 0.17], deep: [0.4, 0.17, 0.045] } as const
+/** Stock beads on whatever stands out of the bowl. */
+const SOUP: readonly Layer[] = [
+  {
+    kind: 'drops',
+    on: /^green chile/i,
+    into: beads('Green chile'),
+    count: 60,
+    size: [0.04, 0.2],
+    height: 0.46,
+    up: 0.1,
+    floor: 5.9,
+  },
+  {
+    kind: 'drops',
+    on: /^sour tomato/i,
+    into: beads('Sour tomato'),
+    count: 70,
+    size: [0.04, 0.2],
+    height: 0.46,
+    up: 0.1,
+    floor: 5.9,
+  },
+  {
+    kind: 'drops',
+    on: /^wilted greens/i,
+    into: beads('Wilted greens'),
+    count: 80,
+    size: [0.04, 0.17],
+    height: 0.5,
+    up: 0.3,
+    floor: 5.9,
+  },
+]
+export const LAYERS: Readonly<Record<string, readonly Layer[]>> = {
+  'cooked/adobo': [
+    {
+      kind: 'film',
+      on: /^reduced soy/i,
+      into: { name: 'Reduced soy glaze film', rough: 0.16 },
+      count: 22,
+      size: [0.24, 0.58],
+      height: 0.07,
+      run: 3.6,
+      up: 0.3,
+      crown: 1.1,
+      ...SOY,
+    },
+    {
+      kind: 'drops',
+      on: /^soy and vinegar/i,
+      into: beads('Pooled glaze', [0.95, 0.5, 0.16], 0.3),
+      count: 120,
+      size: [0.035, 0.24],
+      height: 0.14,
+      run: 0.9,
+      up: 0.9,
+    },
+    {
+      kind: 'crumbs',
+      on: /^reduced soy|^steamed rice/i,
+      into: /^pepper fragments/i,
+      count: 90,
+      size: [0.025, 0.075],
+      height: 1,
+      run: 0.8,
+      up: 0.35,
+      ...PEPPER,
+    },
+    {
+      kind: 'crumbs',
+      on: /^reduced soy/i,
+      into: /^garlic fragments/i,
+      count: 60,
+      size: [0.045, 0.11],
+      height: 1,
+      run: 0.9,
+      up: 0.4,
+      ...GARLIC,
+    },
+  ],
+  'cooked/kare': [
+    {
+      kind: 'film',
+      on: /^oxtail/i,
+      into: { name: 'Oxtail sauce film', rough: 0.2 },
+      count: 20,
+      size: [0.3, 0.75],
+      height: 0.085,
+      run: 2.6,
+      up: 0.35,
+      crown: 0.8,
+      ...PEANUT,
+    },
+    {
+      kind: 'crumbs',
+      on: /^oxtail|^annatto peanut sauce/i,
+      into: /^peanuts fragments/i,
+      count: 105,
+      ring: [0, 4.7],
+      size: [0.035, 0.13],
+      height: 1,
+      run: 0.75,
+      up: 0.4,
+      thin: [0.72, 0.42, 0.17],
+      deep: [0.5, 0.22, 0.07],
+    },
+    {
+      kind: 'drops',
+      on: /^annatto peanut sauce/i,
+      into: beads('Annatto oil', [1, 0.42, 0.08], 0.34),
+      count: 100,
+      size: [0.04, 0.27],
+      height: 0.13,
+      run: 0.9,
+      up: 0.8,
+    },
+  ],
+  'cooked/halo': [
+    {
+      kind: 'film',
+      on: /^ube ice cream/i,
+      into: { name: 'Milk glaze film', rough: 0.2 },
+      count: 9,
+      size: [0.4, 0.85],
+      height: 0.1,
+      run: 4.2,
+      up: 0.45,
+      crown: 3,
+      thin: [0.8, 0.7, 0.72],
+      deep: [0.9, 0.86, 0.78],
+    },
+    {
+      kind: 'drops',
+      on: /^sundae glass/i,
+      into: beads('Sundae'),
+      count: 230,
+      size: [0.025, 0.12],
+      height: 0.45,
+      run: 0.55,
+      up: -0.9,
+    },
+  ],
+  'cooked/pancit': [
+    {
+      kind: 'crumbs',
+      on: /^peeled shrimp|^rice noodles|^cabbage|^chicken flakes/i,
+      into: /^pepper fragments/i,
+      count: 110,
+      size: [0.025, 0.07],
+      height: 1,
+      run: 0.7,
+      up: 0.3,
+      ...PEPPER,
+    },
+    {
+      kind: 'crumbs',
+      on: /^peeled shrimp|^rice noodles|^cabbage/i,
+      into: /^garlic fragments/i,
+      count: 90,
+      size: [0.05, 0.13],
+      height: 1,
+      run: 0.8,
+      up: 0.35,
+      ...GARLIC,
+    },
+    {
+      kind: 'drops',
+      on: /^peeled shrimp/i,
+      into: beads('Peeled shrimp', [1, 0.86, 0.62], 0.12),
+      count: 80,
+      size: [0.03, 0.13],
+      height: 0.42,
+      up: 0,
+    },
+  ],
+  'cooked/aglio': [
+    {
+      kind: 'crumbs',
+      on: /^durum wheat/i,
+      into: /^golden garlic/i,
+      count: 110,
+      size: [0.04, 0.12],
+      height: 1,
+      run: 0.75,
+      up: 0.3,
+      thin: [1, 0.86, 0.6],
+      deep: [0.9, 0.62, 0.32],
+    },
+    {
+      kind: 'drops',
+      on: /^speckled stoneware/i,
+      into: beads('Olive oil', [0.8, 0.53, 0.1], 0.4),
+      count: 24,
+      size: [0.05, 0.24],
+      height: 0.18,
+      run: 0.95,
+      up: 0.93,
+      ring: [6.5, 8.4],
+    },
+  ],
+  'cooked/gelato': [
+    {
+      kind: 'drops',
+      on: /^churned lemon ice/i,
+      into: beads('Churned lemon ice', [1, 0.98, 0.9], 0.14),
+      count: 90,
+      size: [0.03, 0.13],
+      height: 0.42,
+      run: 0.7,
+      up: -0.4,
+    },
+  ],
+  'cooked/pears': [
+    {
+      kind: 'drops',
+      on: /^poached pear/i,
+      into: beads('Poached pear', [1, 0.84, 0.5], 0.14),
+      count: 120,
+      size: [0.03, 0.17],
+      height: 0.42,
+      run: 0.5,
+      up: -0.3,
+    },
+  ],
+  'cooked/sinigang': SOUP,
+  'cooked/sinigang_beef': SOUP,
+  'cooked/sinigang_chicken': SOUP,
+  'cooked/sinigang_lamb': SOUP,
+  'cooked/tinola': SOUP.slice(2),
 }
 export const HEAPED = /^steamed rice/i
 export const workFor = (material: string): Work =>

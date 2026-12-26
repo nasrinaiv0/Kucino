@@ -2,7 +2,7 @@ import { execFile, spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { promisify } from 'node:util'
 import { type Finished, type Mesh, RETURNED } from './model.ts'
-import { type Heap, RELIEFS, type Work } from './recipes.ts'
+import { type Heap, KINDS, type Layer, RELIEFS, type Work } from './recipes.ts'
 
 const MAGIC = 0x3147464b
 const LIGHT = { rays: 128, inner: 20, reach: 2.25 }
@@ -17,6 +17,8 @@ export type Body = {
   clear: boolean
   heap?: Heap | undefined
 }
+/** A layer with its foods named by their place in the list of bodies. */
+export type Laid = Omit<Layer, 'on' | 'into'> & { hosts: readonly number[]; into: number }
 /** Spots along each side of the shadow grid, and its reach as a share of the food's width. */
 export type Table = { size: number; span: number }
 
@@ -62,6 +64,12 @@ function describe(job: Writer, { mesh, work, paint, clear, heap }: Body) {
   job.data(mesh.points)
   job.data(mesh.faces)
 }
+function top(job: Writer, layer: Laid) {
+  job.whole(KINDS.indexOf(layer.kind), layer.into, layer.hosts.length, ...layer.hosts, layer.count)
+  job.number(...layer.size, layer.height, layer.run ?? 0, layer.up ?? 0, layer.crown ?? 0)
+  job.number(layer.floor ?? -1e5, ...(layer.ring ?? [0, 1e5]))
+  job.number(...(layer.thin ?? [1, 1, 1]), ...(layer.deep ?? layer.thin ?? [1, 1, 1]))
+}
 function send(tool: string, input: Buffer) {
   return new Promise<Buffer>((resolve, reject) => {
     const child = spawn(tool, { stdio: ['pipe', 'pipe', 'inherit'] })
@@ -94,7 +102,13 @@ function results(bytes: Buffer, count: number, spots: number) {
   return { meshes, shade }
 }
 /** Finishes every part of one food together, since they shade and light each other. */
-export async function forge(tool: string, seed: number, bodies: readonly Body[], table?: Table) {
+export async function forge(
+  tool: string,
+  seed: number,
+  bodies: readonly Body[],
+  table?: Table,
+  layers: readonly Laid[] = [],
+) {
   const job = new Writer()
   job.whole(MAGIC, seed, LIGHT.rays, LIGHT.inner)
   job.number(LIGHT.reach)
@@ -102,5 +116,7 @@ export async function forge(tool: string, seed: number, bodies: readonly Body[],
   job.number(table?.span ?? 0)
   job.whole(bodies.length)
   for (const body of bodies) describe(job, body)
+  job.whole(layers.length)
+  for (const layer of layers) top(job, layer)
   return results(await send(tool, job.finish()), bodies.length, (table?.size ?? 0) ** 2)
 }

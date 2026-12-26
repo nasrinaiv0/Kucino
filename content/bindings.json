@@ -3,7 +3,7 @@
     "version": "wikibooks.4630209.1",
     "recipe": "7966af04854b58b4ca979df7b2abfca15714f37c7960217460f162efdd56f87c",
     "dish": {
-      "source": "38a0272ee954825f5d6fc4a13db57085ec417ab1b9301a827fa71459ccb656d2",
+      "source": "2f5b84062811c28a1bf993521098025a73b45f574509d8c045062dbdf700d8cd",
       "image": "bdb0ac9e7b6f11c50652d3d9c39315e04221b41007d7d462fdd63d5566cf37a8"
     },
     "ingredients": {
@@ -45,7 +45,7 @@
     "version": "wikibooks.4605288.1",
     "recipe": "b0fa115a7a70cf4b899687553c0d6061fb47aabb79b2219c47ef012c4a7f10e0",
     "dish": {
-      "source": "33612fb9b7f0430ae5e6c86e262898b8320d6590b31031ec7c08a80759573a8b",
+      "source": "27018fa445d31e0506e0db219d83bd4ffbc8b2379df3b3a795c604ff46fcf56b",
       "image": "4bf538919d1860f9665636ecd9c3e2140f06c6ec06e18ba142e2c8df7645f40f"
     },
     "ingredients": {
@@ -111,7 +111,7 @@
     "version": "wikibooks.4605288.1",
     "recipe": "6aa7b2a62ef1b18593ca02462c5956ffcf74508341dd4b757d169c2c1890439e",
     "dish": {
-      "source": "1be78c63dd46beef3d388ba1fa4b03a1e849875e791ba0616a320e7344d4d486",
+      "source": "89b4c6d9ea8ddea52617e63dc279c5b9edef633869b300295b82b7e908668340",
       "image": "328615cb192e344d7860855f8a8fd5d17c7cff313c4007be719b53bc6405fbae"
     },
     "ingredients": {
@@ -177,7 +177,7 @@
     "version": "wikibooks.4605288.1",
     "recipe": "eb1458c82fb60587c30115cd8010b69035b58c3ff9621e509f80b1ba4f765872",
     "dish": {
-      "source": "2eb5bf9b64957a243047af113523303d05993cb88970b775d4ca37c254a94e0d",
+      "source": "25dcb3eb414683d582571235d741b8c2f4f8a8014dfca41d2f3d785a7cee40ea",
       "image": "265df66ec6fc598dae2bca67a9e29d73ce52d18bc669964100b0ad4ba68e84b2"
     },
     "ingredients": {
@@ -243,7 +243,7 @@
     "version": "wikibooks.4605288.1",
     "recipe": "931e86145b70f6f66e567e9cd709cc9321950f74510d928c38eeb04251d155e4",
     "dish": {
-      "source": "ff96337e79c5ccffef0e23a8c1da7bf5f6472096d828719cda83ef9cf10e20a4",
+      "source": "06c95ba78d9435b46f6449e3cbf1b389d8047ab48da201acf2351bec97d4f659",
       "image": "5cebfa56f5f48fdb704a075dc8c44fb42bd6538b2364e682330d1cf550c6d5d8"
     },
     "ingredients": {
@@ -309,7 +309,7 @@
     "version": "wikibooks.27877.1",
     "recipe": "6fdd36ddf18bff48dc1247182156887c87cfbaec48752368ba930dacc0bc0c55",
     "dish": {
-      "source": "6346cf193e25862263931d9649a07627c7626260d1b4cc07ea72699e8a5e9084",
+      "source": "e8e1a053872c2c645d218b3f37abe6a70417572133ee308b95de7d859fcfeb48",
       "image": "59a7beaad6b8e15122e5d0a7c635e50775d26fe69d30b26a443682b848b36492"
     },
     "ingredients": {
@@ -379,7 +379,7 @@
     "version": "wikibooks.28055.1",
     "recipe": "a0bccd9ac5533d22cd47cda291154a85f5f1676a9329dfdb65bf43a92c587aae",
     "dish": {
-      "source": "07098541474e1c297c34346263e0e569bfde9fc6fdad55f276ea4f18906cdeb7",
+      "source": "1f96572c2e505eb462402d56e1a2bea6ad2184e896e6f3cc2e620d1eb3f58045",
       "image": "0fd6134e759481cfe9520f47ef54cdbcdccefc4776c055349c572f71c14fb425"
     },
     "ingredients": {
@@ -425,7 +425,7 @@
     "version": "wikibooks.4629624.1",
     "recipe": "6808779e7cabd10d6cf869a7a99de17852a9d94100b4b0c3feadd64190481112",
     "dish": {
-      "source": "e0776aae159d7be9159e5dc1719c6540b3be1d40c1be0581c97f49230ca57649",
+      "source": "4ab9ad0b295557b1836cb48250c1340c68a72283bb59f0b0bf100644f60dd1e1",
       "image": "8558f7bc5239ffcfa7f23a63a175cc03246c35cd804ff93fd6c6481940d037e1"
     },
     "ingredients": {
@@ -491,7 +491,7 @@
     "version": "wikibooks.4630693.1",
     "recipe": "73007f9f8abfc94706e245860888f0a204bcbb2ee2521ab1ed07d18b79520d80",
     "dish": {
-      "source": "c22887cbd274adc1585019e5a23134f73c41564c0b42d279be9929f40a91f700",
+      "source": "9a1d075888daa902e27ea2906fa055904c6f3e793e761f63f64a76a4ce0238ee",
       "image": "7ac481817cf5b379334091c7909da391a263acc421ecb2ae7619a4ef6f5ce6b9"
     },
     "ingredients": {
@@ -541,7 +541,7 @@
     "version": "wikibooks.384730.1",
     "recipe": "b9f0ea8358dcaedb9edbb6ff8b408c348e6a996b8dd3743be19cb6660911f8ad",
     "dish": {
-      "source": "2e7eb7c9d8b850d39f1bf7826786598bb73e94b979cad60d51c5e8236c9d16b7",
+      "source": "becc8709eb637efd19e5c5d98b46eeb9256c62fb6cdb5ac1095bbc54cd799bd0",
       "image": "de1ce0125982860ecbcef7848b1c917bb56f27d314f51283f10456776191a6db"
     },
     "ingredients": {
@@ -575,7 +575,7 @@
     "version": "gutenberg.41899.1",
     "recipe": "cbd51c4c7644a9468ecbf14beb496865a76cf3a40d863a97f166a1acd497135c",
     "dish": {
-      "source": "3e8cbda74feaea0ddd41802ac039dc932255df794710201c8ffe01316b1da508",
+      "source": "bfb75f7698e64dab3e0dc3eb9e41e879cb29a806030f56c67fcb8d5591826fe7",
       "image": "71aff3818163d80a40e3c058318fa0bf116edb2d8acde7e97d4795540b8ec8dc"
     },
     "ingredients": {
@@ -601,7 +601,7 @@
     "version": "gutenberg.59047.1",
     "recipe": "381d9a2f7fa614980334771236df7957de84bd3d9c2f5da26470ef98aca84b09",
     "dish": {
-      "source": "190536c073225fafd80cb4a7e378db74811e2d0ccccbd833c40a4af00b13a9e4",
+      "source": "e8e9e73369333c37a13239cbd1256941750fa83d1071ec8a64596c2b3ce64d64",
       "image": "6086d2e91627ab405e5b3228a9162f61c5c29c7bc16713d312d112122d6458d2"
     },
     "ingredients": {

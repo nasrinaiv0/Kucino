@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include <cstring>
 #include "grains.hpp"
-#include "refine.hpp"
+#include "layers.hpp"
 
 namespace {
 constexpr uint32_t MAGIC = 0x3147464b, MOST = 420000;
@@ -63,6 +63,20 @@ Mesh mesh() {
     }
     return m;
 }
+Layer layer(uint32_t count) {
+    Layer l;
+    l.kind = Kind(whole(2)), l.into = whole(count - 1);
+    const uint32_t hosts = whole(count);
+    for (uint32_t i = 0; i < hosts; i++) l.hosts.push_back(whole(count - 1));
+    l.count = whole(4000);
+    l.low = number(), l.high = number(), l.height = number(), l.run = number(), l.up = number(), l.crown = number();
+    l.floor = number(), l.inner = number(), l.outer = number();
+    l.thin = vector(), l.deep = vector();
+    // A drop finer than this would fill the memory with points nobody can see.
+    if (l.low < .008 || l.high < l.low || l.high > 5 || l.height <= 0 || l.run < 0 || l.run > 60 || hosts == 0)
+        fail("impossible layer");
+    return l;
+}
 void send(const Mesh& m) {
     write(std::vector<uint32_t>{uint32_t(m.points.size()), uint32_t(m.faces.size())});
     std::vector<float> values;
@@ -101,6 +115,11 @@ int main() {
         else refine(meshes[i], shape, seed + int(i) * 101);
         bodies.push_back(body);
     }
+    std::vector<bool> solid;
+    for (const Body& body : bodies) solid.push_back(body.solid);
+    const uint32_t layers = whole(32);
+    if (layers && !count) fail("a layer needs a food");
+    for (uint32_t i = 0; i < layers; i++) lay(meshes, solid, layer(count), seed + int(i) * 211);
     bake(bodies, light);
     for (const Mesh& m : meshes) send(m);
     if (table) write(ground(bodies, table, light.rays, span));
