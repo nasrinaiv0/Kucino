@@ -285,14 +285,6 @@ function bathFor(parts: Part[]) {
 }
 const soak = (bath: Bath | undefined, source: Material) =>
   bath ? { ...bath, vessel: /stoneware|porcelain/i.test(source.name) } : null
-/** Keeps the food's skin sharp where it turns away from the eye, on the sides of a bowl or a cut of meat. */
-const SHARP = 8
-/** Set custard has no grain. Its texture is stretched down the sides and would show as lines. */
-const SMOOTH = /flan|custard/i
-function sharpen({ name, map, normalMap, roughnessMap }: MeshStandardMaterial) {
-  if (SMOOTH.test(name)) return
-  for (const texture of [map, normalMap, roughnessMap]) if (texture) texture.anisotropy = SHARP
-}
 /** Gives a loaded model physically layered materials. Shared materials stay shared. */
 export function dress(root: Object3D) {
   root.updateMatrixWorld(true)
@@ -304,9 +296,8 @@ export function dress(root: Object3D) {
   root.updateMatrixWorld(true)
   const parts: Part[] = []
   root.traverse((node) => {
-    if (!(node instanceof Mesh && node.material instanceof MeshStandardMaterial)) return
-    sharpen(node.material)
-    parts.push({ mesh: node, source: node.material })
+    if (node instanceof Mesh && node.material instanceof MeshStandardMaterial)
+      parts.push({ mesh: node, source: node.material })
   })
   const found = bathFor(parts)
   const done = new Map<string, Material>()

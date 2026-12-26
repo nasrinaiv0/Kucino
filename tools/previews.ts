@@ -28,8 +28,14 @@ const source = await build({
  import {Studio} from './apps/mobile/viewer/studio.ts'
  const canvas=document.createElement('canvas')
  const studio=new Studio(canvas,false,true)
+ // Keeps the food's skin sharp where it turns away. It slows drawing by a third and cannot be seen
+ // in the moving view, so only stills have it. Set custard has no grain: its sides would show lines.
+ const sharpen=root=>root.traverse(({material:m})=>{
+  if(m&&!/flan|custard/i.test(m.name))for(const map of [m.map,m.normalMap,m.roughnessMap])if(map)map.anisotropy=8
+ })
  window.photo=async function(sha,cooked,elevation,dim,yaw){
   const model=await loadModel(await (await fetch('/'+sha)).arrayBuffer(),cooked)
+  sharpen(model)
   const figure=new Figure(model)
   studio.scene.add(figure.pivot)
   studio.resize(dim,dim,1)
