@@ -8,6 +8,7 @@ import {
   SORTS,
   type Sort,
 } from '../../../packages/contracts/plan.ts'
+import { eats } from '../diet/choice.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { forget, language, preference, stored } from '../ui.ts'
 import { isRecord, slug, slugs, whole } from './checks.ts'
@@ -151,6 +152,7 @@ export function asRequest(wish: Wish, text?: string, allow?: Provider): PlanRequ
     hour: new Date().getHours(),
     locale: language,
     meat: chosenMeat(),
+    diet: eats(),
     ...(text ? { text } : {}),
     ...(text && allow ? { allow } : {}),
   }

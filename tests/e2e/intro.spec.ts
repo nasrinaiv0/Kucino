@@ -3,7 +3,19 @@ import { expect, type Page, test } from '@playwright/test'
 
 // Every other test starts as a device that has seen the welcome (playwright.config.ts).
 // These start as one that has not.
-test.use({ storageState: { cookies: [], origins: [] } })
+// The first questions lie under the welcome on a new device. They have tests of their own.
+test.use({
+  storageState: async ({ baseURL }, use) =>
+    use({
+      cookies: [],
+      origins: [
+        {
+          origin: baseURL ?? '',
+          localStorage: [{ name: 'kucino-diet', value: '{"eat":"any","countries":[]}' }],
+        },
+      ],
+    }),
+})
 
 const SEEN = 'kucino-intro-seen'
 const LINES = [
@@ -192,7 +204,8 @@ test('Pause holds the words and the pictures, and Continue goes on from there', 
   // Left alone, the next words would have come within two seconds.
   await page.waitForTimeout(3500)
   expect(await said(page)).toBe('Come in.')
-  expect((await travelling(page)).running).toBe(0)
+  // Words already on their way in finish. A busy machine draws few frames, so they get time to.
+  await expect.poll(async () => (await travelling(page)).running).toBe(0)
   await expect(film).toBeVisible()
   await go.click()
   await expect.poll(() => said(page), { timeout: 5000 }).toBe(LINES[0])
@@ -449,7 +462,7 @@ test('on slow data neither the door nor the words wait for the dishes or the pic
   const held = new Promise<void>((resolve) => {
     release = resolve
   })
-  for (const slow of ['**/v1/**', '**/*.webp'])
+  for (const slow of ['**/v1/**', '**/*.webp', '**/*.avif'])
     await page.route(slow, async (route) => {
       await held
       await route.continue()

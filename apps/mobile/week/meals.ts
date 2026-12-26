@@ -1,8 +1,9 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { type Caution, cautionLine } from '../facts/caution.ts'
+import { warning } from '../diet/sign.ts'
+import type { Caution } from '../facts/caution.ts'
 import { dishFace } from '../home/face.ts'
-import { Plus, Warning } from '../icons.ts'
+import { Plus } from '../icons.ts'
 import { mealIn, mealName } from '../plan/words.ts'
 import { button, el, fill, icon, local, t } from '../ui.ts'
 import { LIGHT } from './names.ts'
@@ -14,8 +15,6 @@ export function dishPicture(card: RecipeCard) {
   if (look) look.image.loading = 'lazy'
   return { frame: el('span', 'melt box', look?.image, el('span', 'fade')), tone: look?.tone }
 }
-export const warning = (caution: Caution) =>
-  el('span', 'caution', icon(Warning, MARK), el('span', '', cautionLine(caution)))
 
 /** One meal of a day: the dish that is planned, or a plus. */
 export function mealCard(meal: Meal, card: RecipeCard | null, caution: Caution | null, open: () => void) {

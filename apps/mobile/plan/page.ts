@@ -1,6 +1,7 @@
 import type { Dish, Meal, Plan, Provider } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { type Answer, ApiError, type Kitchen } from '../data.ts'
+import { eats } from '../diet/choice.ts'
 import { Ellipsis, Refresh } from '../icons.ts'
 import { head } from '../shell/chrome.ts'
 import { dock } from '../shell/dock.ts'
@@ -266,7 +267,10 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
     const shown = answerOf()
     const resting: Stage = shown ? { status: 'ready', answer: shown } : { status: 'asking' }
     // Dishes that may hold what must now be left out are taken off the screen first.
-    stage = { status: 'loading', before: shown && covers(shown.plan, next) ? shown : null }
+    stage = {
+      status: 'loading',
+      before: shown && covers(shown.plan, { ...next, diet: eats() }) ? shown : null,
+    }
     const words = typed ?? step?.label
     if (words) talk.say(words, [])
     paint()

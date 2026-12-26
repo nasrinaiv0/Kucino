@@ -30,7 +30,7 @@ export function mayHold(ingredients: readonly string[], allergies: readonly Alle
 }
 /**
  * What people call each allergen in English, Filipino and Italian. A food that is only near one
- * of these, such as almonds or crab, is not here: Kucino has not looked for it, and says so.
+ * of these, such as sesame, is not here: Kucino has not looked for it, and says so.
  */
 export const ALLERGEN_WORDS: Record<Allergen, readonly string[]> = {
   milk: [
@@ -60,6 +60,27 @@ export const ALLERGEN_WORDS: Record<Allergen, readonly string[]> = {
     'prawn',
     'shellfish',
     'crustacean',
+    'crab',
+    'lobster',
+    'crayfish',
+    'mussel',
+    'clam',
+    'oyster',
+    'scallop',
+    'squid',
+    'octopus',
+    'mollusc',
+    'mollusk',
+    'alimango',
+    'pusit',
+    'tahong',
+    'talaba',
+    'granchio',
+    'cozze',
+    'vongole',
+    'calamari',
+    'polpo',
+    'molluschi',
     'seafood',
     'hipon',
     'bagoong',
@@ -70,6 +91,33 @@ export const ALLERGEN_WORDS: Record<Allergen, readonly string[]> = {
     'pagkaing dagat',
   ],
   peanut: ['peanut', 'peanut butter', 'groundnut', 'nut', 'mani', 'arachidi', 'arachide', 'noccioline'],
+  // "Nuts" alone stands for both: people say it of peanuts too, and leaving one out would be a risk.
+  nut: [
+    'nut',
+    'tree nut',
+    'almond milk',
+    'nut milk',
+    'almond',
+    'walnut',
+    'cashew',
+    'pistachio',
+    'hazelnut',
+    'pecan',
+    'macadamia',
+    'kasoy',
+    'mandorla',
+    'mandorle',
+    'noce',
+    'noci',
+    'nocciola',
+    'nocciole',
+    'pistacchio',
+    'pistacchi',
+    'anacardo',
+    'anacardi',
+    'frutta a guscio',
+    'frutta secca',
+  ],
   soy: [
     'soy',
     'soya',

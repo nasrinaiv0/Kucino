@@ -1,4 +1,6 @@
 import { alsoCookedBy } from '../chefs/mark.ts'
+import { soonCaution, warning } from '../diet/sign.ts'
+import { labelNote } from '../facts/allergy.ts'
 import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
@@ -15,6 +17,7 @@ import { soonName } from './shelf.ts'
 export function soonPage(dish: Soon, origin: (country: string) => string, from: Way | null): Page {
   const { name, photos, ingredients, finished } = dish
   const [lead] = photos
+  const caution = soonCaution(dish)
   const enlarge = (photo: Photo, look: string, image: HTMLImageElement) => {
     const open = button(
       look,
@@ -39,6 +42,7 @@ export function soonPage(dish: Soon, origin: (country: string) => string, from: 
         'chef-text',
         el('h1', '', name),
         el('p', 'place', dish.country.map(origin).join(', ')),
+        caution && el('p', 'dish-caution', warning(caution), el('span', 'quiet', labelNote())),
         alsoCookedBy(dish.id),
         el('p', 'summary', soonName()),
         finished ? photoStrip(photos, name, madeByAI()) : el('p', 'quiet', madeByAI()),

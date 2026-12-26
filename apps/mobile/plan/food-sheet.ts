@@ -19,7 +19,7 @@ export const foodTitle = () =>
   t('Allergies and favourites', 'Allergy at mga paborito', 'Allergie e preferiti')
 
 /** A picture and its name, pressed or not. The tick says so as well as the colour. */
-function tile(name: string, art: Node | null, on: boolean, change: (on: boolean) => void) {
+export function tile(name: string, art: Node | null, on: boolean, change: (on: boolean) => void) {
   const node = button(
     'tile',
     null,
@@ -88,14 +88,14 @@ export function foodSheet(food: Food, cards: readonly RecipeCard[], change: (nex
     out.replaceChildren(el('h3', '', t('Left out', 'Inalis', 'Esclusi')), el('div', 'tiles', ...tiles))
   }
   left()
-  const group = (name: string, tiles: HTMLElement[]) => {
-    const row = el('div', 'tiles', ...tiles)
+  const group = (name: string, tiles: HTMLElement[], kind = '') => {
+    const row = el('div', `tiles ${kind}`, ...tiles)
     row.setAttribute('role', 'group')
     row.setAttribute('aria-label', name)
     return [el('h3', '', name), row]
   }
   panel.body.append(
-    ...group(t('Allergies', 'Mga allergy', 'Allergie'), allergies),
+    ...group(t('Allergies', 'Mga allergy', 'Allergie'), allergies, 'allergies'),
     el('p', 'quiet', labelNote()),
     ...group(
       t('Favourites', 'Mga paborito', 'Preferiti'),

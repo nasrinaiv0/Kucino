@@ -4,7 +4,7 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { foodOf } from '../../../packages/domain/foods.ts'
 import { valueName } from '../explore/labels.ts'
 import { allergenName } from '../facts/allergy.ts'
-import { Coconut, Egg, Fish, type Glyph, Milk, Peanut, Shrimp, SoyPod, Wheat } from '../icons.ts'
+import { Coconut, Egg, Fish, type Glyph, Milk, Nut, Peanut, Shrimp, SoyPod, Wheat } from '../icons.ts'
 import { familyOf } from '../meats/family.ts'
 import { local, t } from '../ui.ts'
 
@@ -14,6 +14,7 @@ export const MARKS: Record<Allergen, Glyph> = {
   fish: Fish,
   shrimp: Shrimp,
   peanut: Peanut,
+  nut: Nut,
   soy: SoyPod,
   wheat: Wheat,
   coconut: Coconut,
@@ -28,7 +29,7 @@ export function foodName(id: string): string | null {
     case 'pasta':
       return valueName(id)
     case 'shrimp':
-      return allergenName(id)
+      return t('Shrimp', 'Hipon', 'Gamberi')
     case 'peanuts':
       return allergenName('peanut')
     case 'rice':

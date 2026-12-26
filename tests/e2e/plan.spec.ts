@@ -109,7 +109,7 @@ test('the field for talking to Kucino is on the planner page and on no other', a
     await page.goto(path)
     // Icons only, so each tab says its name to a screen reader.
     const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
-    await expect(tabs).toHaveText(['Home', 'Explore', 'AI Plan', 'Chefs'])
+    await expect(tabs).toHaveText(['Home', 'Explore', 'AI Plan', 'Planner', 'Chefs'])
     await expect(tabs.and(page.locator('[aria-current]'))).toHaveText(name)
     await expect(field).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Set budget, people and meal' })).toHaveCount(0)
@@ -259,7 +259,7 @@ test('a choice under the reply asks for it, and nothing typed is sent with it', 
     await steps.filter({ hasText: name }).click()
     await expect(page.locator('.plan')).not.toHaveAttribute('data-stage', 'loading')
   }
-  await expect(steps).toHaveText(['Whole day', 'Without chicken', 'One more person'])
+  await expect(steps).toHaveText(['Whole day', 'Without chicken', 'One more person', 'Whole week'])
   await take('Whole day')
   await expect(page.locator('.you-said')).toHaveText('Whole day')
   await expect(page.getByRole('heading', { name: 'Shopping for the day' })).toBeVisible()
@@ -420,7 +420,7 @@ test('what the answer offers is checked by hand, and an answer from an older ver
   await page.goto('/#/plan')
   await say(page, '900 for 2 adults, dinner')
   const steps = page.locator('.plan-steps').getByRole('button')
-  await expect(steps).toHaveText(['One more person'])
+  await expect(steps).toHaveText(['One more person', 'Whole week'])
   // A company this app cannot name is neither offered nor blamed.
   await expect(page.locator('.plan')).not.toContainText('read what I type')
   await expect(page.locator('.plan-talk')).not.toContainText('did not answer')
@@ -462,7 +462,7 @@ test('too small a budget is said plainly, and an allergy nobody can place stops 
   await expect(raise).toHaveCount(0)
   await say(page, '200')
   // While nothing fits, a larger budget is the only thing offered.
-  await expect(page.locator('.plan-steps').getByRole('button')).toHaveText([/^Raise to ₱/])
+  await expect(page.locator('.plan-steps').getByRole('button')).toHaveText([/^Raise to ₱/, 'Whole week'])
   await say(page, 'my son has an allergy')
   await expect(page.locator('.kucino-says')).toContainText('Allergic to which food?')
   await expect(page.locator('.plan-dishes')).toBeHidden()
@@ -485,7 +485,7 @@ test('with the connection gone the last plan stays, marked as old, and comes bac
   const till = (await sums(page)).till
   await context.setOffline(true)
   await say(page, '700')
-  await expect(page.locator('.plan-note')).toContainText(/Offline\. Plan from|No connection\./)
+  await expect(page.locator('.plan-note:not(:empty)')).toContainText(/Offline\. Plan from|No connection\./)
   expect((await sums(page)).till).toBe(till)
   await context.setOffline(false)
 })

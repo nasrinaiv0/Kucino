@@ -399,3 +399,18 @@ test('a full week is worked out quickly', () => {
   const each = (performance.now() - start) / 5
   assert.ok(each < 150, `${each} ms`)
 })
+
+test('a week for a vegetarian or for halal holds only dishes that suit, and what was kept by hand gives way', () => {
+  const meatless = ['aglio', 'gelato', 'halo', 'pears']
+  for (const { id } of eaten(week({ diet: 'vegetarian' }))) assert.ok(meatless.includes(id), id)
+  assert.ok(eaten(week({ diet: 'vegetarian' })).length > 0)
+  const halal = eaten(week({ diet: 'halal' })).map(({ id }) => id)
+  assert.ok(!halal.includes('sinigang'))
+  const days = empty()
+  days[0] = { lunch: 'sinigang', dinner: 'aglio' }
+  const own = eaten(week({ diet: 'vegetarian', days, fill: [] }))
+  assert.deepEqual(
+    own.map(({ id }) => id),
+    ['aglio'],
+  )
+})

@@ -133,7 +133,7 @@ test('an allergy set with no connection takes the old dishes off the screen, and
   await line(page).click()
   await allergy(page, 'Fish').click()
   await done(page)
-  await expect(page.locator('.plan-note')).toContainText('No connection.')
+  await expect(page.locator('.plan-note:not(:empty)')).toContainText('No connection.')
   await expect(page.locator('.plan-dishes')).toBeHidden()
   expect(await stored(page, 'kucino-food')).toContain('fish')
   await context.setOffline(false)

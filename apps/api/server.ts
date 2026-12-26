@@ -18,6 +18,7 @@ const types: Record<string, string> = {
   woff2: 'font/woff2',
   svg: 'image/svg+xml',
   webp: 'image/webp',
+  avif: 'image/avif',
   glb: 'model/gltf-binary',
   png: 'image/png',
   mp3: 'audio/mpeg',

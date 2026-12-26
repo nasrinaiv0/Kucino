@@ -30,7 +30,7 @@ The 3D dishes in `content/plated` are raised from the owner's own overhead photo
 
 ## The voice and the sounds of the introduction
 
-The mother's voice is made by a computer, not recorded from a person and not copied from one. It was spoken once by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) v1.0, Apache Licence 2.0, with its own published voices blended (`af_heart`, `bf_emma`, `if_sara`, `ef_dora`), and ships as three MP3 files. The model is not in the app.
+The mother's voice is made by a computer and copies no person. It is "Kitchen Storyteller Mom", a voice the owner designed in their own ElevenLabs account, recorded once on 26 December 2026 and shipped as three MP3 files. Selling an app with it needs an ElevenLabs plan that allows commercial use; the owner should confirm theirs does. Nothing is sent to ElevenLabs while the app runs.
 
 The kitchen sounds are cut from recordings in the public domain (CC0 1.0), taken from the `game-sound-effects` 0.2.6 package, which gathered them from [Kenney](https://kenney.nl), [OpenGameArt](https://opengameart.org) and the CC0 part of [FSD50K](https://zenodo.org/records/4060432) (Freesound). They ask for no credit; this is given anyway. That each file is CC0 is the package's own statement and was not checked file by file at its source. [tools/voice/README.md](../../tools/voice/README.md) says which recording became which sound.
 

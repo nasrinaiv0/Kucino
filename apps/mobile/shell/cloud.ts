@@ -154,7 +154,7 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
     }
     for (const [id, version] of seen ?? []) {
       // A recipe that was withdrawn is gone, which is not the same as no longer wanted.
-      if (!now.has(id) && kitchen.cards.some((card) => card.id === id))
+      if (!now.has(id) && kitchen.every.some((card) => card.id === id))
         items[id] = { version, at: Date.now(), on: false }
     }
     seen = now
@@ -164,7 +164,7 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
       if (kitchen.disconnected || kitchen.denied) return
       const has = saved().get(id)
       if (on === (has !== undefined)) continue
-      const card = kitchen.cards.find((one) => one.id === id && one.version === (has ?? version))
+      const card = kitchen.every.find((one) => one.id === id && one.version === (has ?? version))
       if (!card) continue
       await kitchen.save(card)
       if (on) seen?.set(id, version)

@@ -127,6 +127,7 @@ const sheets = [
   'styles/week',
   'styles/hearts',
   'styles/shapes',
+  'styles/ask',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the sound of the introduction, the letters

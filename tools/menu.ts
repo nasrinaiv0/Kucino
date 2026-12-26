@@ -11,6 +11,8 @@ import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
 import type { Picture } from '../apps/mobile/intro/pictures.ts'
 import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
+import { ALLERGENS } from '../packages/contracts/nutrition.ts'
+import { STRICT } from '../packages/domain/diet.ts'
 import { tile } from './crop.ts'
 import { toneOf } from './tone.ts'
 
@@ -47,11 +49,19 @@ export const dishes = z.record(
     .refine((dish) => !dish.shots === !dish.why, 'Say why pictures are left out'),
 )
 export type Dishes = z.infer<typeof dishes>
+/** The way a picture is packed, told by its first bytes. Every one here is one of these. */
+export type Packing = 'webp' | 'avif'
+export function packingOf(data: Buffer): Packing | null {
+  if (data.toString('ascii', 0, 4) === 'RIFF' && data.toString('ascii', 8, 12) === 'WEBP') return 'webp'
+  return data.toString('ascii', 4, 12) === 'ftypavif' ? 'avif' : null
+}
 export const pictures = z.record(
   id,
   z.array(
     z.strictObject({
       shot,
+      /** Left out for WebP. */
+      kind: z.literal('avif').optional(),
       /** Digest of the picture in the library, so a changed one is noticed. */
       from: sha256,
       sha256,
@@ -63,9 +73,22 @@ export const pictures = z.record(
   ),
 )
 export type Pictures = z.infer<typeof pictures>
-export const fileOf = (dish: string, number: number) => `${dish.replaceAll('_', '-')}-${number}.webp`
-const named = (file: string, data: Buffer, part = '') =>
-  file.replace('.webp', `${part}-${createHash('sha256').update(data).digest('hex').slice(0, 16)}.webp`)
+const allergens = z.array(z.enum(ALLERGENS))
+/** Null where nobody is sure. A dish is then kept from everyone who asked for that way of eating. */
+const maybe = z.boolean().nullable()
+/** What a dish without a recipe usually holds: an estimate, still to be checked (review-request.md). */
+export const diets = z.record(
+  id,
+  z.strictObject({ vegetarian: maybe, halal: maybe, contains: allergens, may: allergens }),
+)
+export const fileOf = (dish: string, number: number, kind: Packing = 'webp') =>
+  `${dish.replaceAll('_', '-')}-${number}.${kind}`
+/** Named by what is in it, so that a phone never keeps an old one. The small pictures are all WebP. */
+function named(file: string, data: Buffer, part = '') {
+  const [name, kind] = file.split('.')
+  const mark = createHash('sha256').update(data).digest('hex').slice(0, 16)
+  return `${name}${part}-${mark}.${part ? 'webp' : kind}`
+}
 const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(file, 'utf8'))
 export async function records(directory: string) {
   return {
@@ -82,14 +105,15 @@ export async function menuLibrary(
   raised: (dish: string, photo: string | undefined) => Promise<Plated | undefined> = async () => undefined,
 ) {
   const { known, held } = await records(directory)
-  const stray = Object.keys(held).filter((one) => !known[one])
-  if (stray.length) throw new Error(`Pictures of an unknown dish: ${stray.join(', ')}`)
+  const eaten = diets.parse(await read(join(directory, 'diet.json')))
+  const stray = [...Object.keys(held), ...Object.keys(eaten)].filter((one) => !known[one])
+  if (stray.length) throw new Error(`Pictures or facts of an unknown dish: ${stray.join(', ')}`)
   async function publish(file: string, digest: string) {
     const data = await readFile(join(directory, file))
     if (createHash('sha256').update(data).digest('hex') !== digest)
       throw new Error(`Picture ${file} does not match its recorded digest`)
-    if (data.toString('ascii', 8, 12) !== 'WEBP' || data.length > LARGEST)
-      throw new Error(`Picture ${file} must be a WebP of at most ${LARGEST / 1024} KiB`)
+    if (packingOf(data) !== file.split('.').at(-1) || data.length > LARGEST)
+      throw new Error(`Picture ${file} must be a WebP or AVIF of at most ${LARGEST / 1024} KiB`)
     return { url: await emit(named(file, data), data), data }
   }
   const cooked: Record<string, Photo[]> = {}
@@ -102,7 +126,7 @@ export async function menuLibrary(
     if (!shown.length) continue
     const photos = await Promise.all(
       shown.map(async (one) => {
-        const file = fileOf(dish, one.shot)
+        const file = fileOf(dish, one.shot, one.kind)
         const large = await publish(file, one.sha256)
         const { width, height } = await sharp(large.data).metadata()
         if (width !== one.width || height !== one.height)
@@ -121,6 +145,9 @@ export async function menuLibrary(
     else
       soon.push({
         ...{ id: dish, name, country, type, main },
+        suits: STRICT.filter((diet) => eaten[dish]?.[diet] === true),
+        contains: eaten[dish]?.contains ?? [],
+        may: eaten[dish]?.may ?? [...ALLERGENS],
         plate: await raised(dish, held[dish]?.find((one) => one.shot === SHOTS.above)?.from),
         shots: photos.map((one) => [
           ...([one.shot, one.src, one.thumb, one.width, one.height, one.tone, one.focus] as const),

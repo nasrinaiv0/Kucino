@@ -1,6 +1,8 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { warned } from '../diet/sign.ts'
 import { dishFace } from '../home/face.ts'
 import { BookOpen } from '../icons.ts'
+import { readWish } from '../plan/wish.ts'
 import { photoCard } from '../shell/card.ts'
 import { marksOf } from '../shell/marks.ts'
 import { button, type Child, el, fill, icon, inSentence, language, local, t } from '../ui.ts'
@@ -12,6 +14,7 @@ export type Shelf = 'all' | 'saved' | 'history'
 export function tile(
   { card, note, portions, hat }: Entry,
   open: (card: RecipeCard, portions?: string) => void,
+  food = readWish(),
 ) {
   const look = dishFace(card)
   const node = button('catalog-item', null, () => open(card, portions))
@@ -20,7 +23,7 @@ export function tile(
     image: look?.image ?? icon(BookOpen, 28),
     tone: look?.tone,
     title: local(card.title),
-    note,
+    note: warned(card, note, food),
     marks: marksOf(card.id, hat),
   })
 }

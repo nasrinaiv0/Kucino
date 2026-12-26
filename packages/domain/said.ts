@@ -64,8 +64,6 @@ export function foodsSaid(line: string, pantry: Nameable[]): Understood {
     const known = allergensIn(food)
     for (const id of known) allergens.add(id)
     if (!known.length) leave(food)
-    // Nuts are more than peanuts, and Kucino has looked for peanuts only.
-    if (/^nuts?$/.test(strip(food, AROUND))) unknown.add('tree nuts')
   }
   const belongs = (word: string, joined: boolean) =>
     allergensIn(word).length > 0 || (joined && idsOf(word, pantry, true).length > 0)

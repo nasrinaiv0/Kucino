@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
 import { MEALS, WEEK } from '../../packages/contracts/plan.ts'
 import { slug, version } from '../../packages/domain/catalog.ts'
+import { DIETS } from '../../packages/domain/diet.ts'
 
 export const scale = z.strictObject({ portions: z.string().max(6), locale: z.enum(['en', 'fil', 'it']) })
 export const start = scale.extend({ recipeId: slug, version })
@@ -62,6 +63,8 @@ export const household = {
   avoid: z.array(slug).max(LISTED),
   // One it cannot read is refused: an allergy that was sent must never be dropped in silence.
   allergies: z.array(z.enum(ALLERGENS)).max(ALLERGENS.length),
+  // Left out by an app from before this was asked. One it cannot read is refused, as above.
+  diet: z.enum(DIETS).default('any'),
   like: z.array(slug).max(LISTED),
   balance: z.boolean(),
   home: z.array(slug).max(LISTED).optional(),

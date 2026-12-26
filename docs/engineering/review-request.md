@@ -293,7 +293,7 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 
 - [ ] `packages/domain/said.ts` and `allergens.ts`: how a typed allergy is read, in English, Filipino and Italian. The rule is to leave out too much rather than too little. The tests hold about 90 ways of saying it (`tests/unit/my-food.test.ts`). Please add your own.
 - [ ] A dish is left out when an ingredient has the allergen, may have it, or is not in `content/allergens.json` at all. This runs on the server, on every plan, also for a dish picked before.
-- [ ] Only eight allergens can be checked. Any other food someone is allergic to stops all dishes. They come back when the person says so, and "I cannot check … Read every label." comes with them.
+- [ ] Only nine allergens can be checked (section 35 added nuts). Any other food someone is allergic to stops all dishes. They come back when the person says so, and "I cannot check … Read every label." comes with them.
 - [ ] Kucino never calls a dish safe or free of anything. The wording needs a qualified reader in every language.
 - [ ] `packages/calculation/macros.ts`: "balanced" is protein 10–35%, carbs 45–65% and fat 20–35% of the energy, the ranges for adults of the US National Academies. They describe a whole diet, not one dish, and they do not fit children, pregnancy or an illness. A day menu adds one adult serving of each dish. It says "estimated" and "Not medical advice."
 - [ ] Privacy: allergies are health data. They are kept on the device under `kucino-food`, apart from the plan, and never go to iCloud. They travel to Kucino's own server with each request and are not stored or logged there. "Erase my data" and taking them off in the sheet remove them.
@@ -308,7 +308,7 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 - [ ] `apps/api/server.ts` now serves `mp3`, and `tools/build.ts` adds the sounds to the files kept for offline use.
 - [ ] Licences in [credits.md](credits.md). That each kitchen recording is CC0 is the statement of the package it came from. It was not checked file by file at its source.
 - [ ] Does a store or a region ask the app to say that the voice is synthetic? It does not say so on screen.
-- [ ] A native Filipino speaker should listen. The model was never taught Filipino, and its sounds were written by hand.
+- [ ] A native Filipino speaker should listen to the new voice (section 31).
 
 One more for whoever owns the app's calls to the server: `request` in `apps/mobile/data.ts` counts ten seconds in which the app was awake, not ten seconds on the clock. Saving, planning and cooking all go through it.
 
@@ -337,6 +337,7 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 
 ## 31. The new welcome and its music (rights, and a listen)
 
+- [ ] **The voice.** It is "Kitchen Storyteller Mom", designed by the owner in ElevenLabs. Confirm that the owner's plan allows commercial use, and whether a store or region wants the app to say that the voice is synthetic. The Italian recording ends right on its last sound and was let go softly by `tools/voice/cut.py`; listen to "Cuciniamo".
 - [ ] **Nobody has listened.** The music was checked by measuring: pitch, loudness, no click where it begins again. A person should hear it under each of the three voices, on a phone's own speaker.
 - [ ] The welcome is built on twelve of the owner's pictures, and twelve more on its wall of dishes. They look made by AI and say so on screen. How they were made, and the right to use them in an app's opening, must be confirmed by the owner. People are shown in six of them.
 - [ ] No dish in the welcome has pork as a main ingredient in `content/menu/dishes.json`; a unit test holds it to that. The welcome makes no halal claim.
@@ -361,3 +362,29 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 - [ ] **Allergies.** A ruled-out dish is never chosen, and one already planned is flagged. With a fish or wheat allergy one meal a day can stay open, because so few dishes have recipes.
 - [ ] **Time.** 28 meals take about 30 ms with nine dishes and about 220 ms with 48, so the search needs another look before the menu grows. The address has no rate limit of its own.
 - [ ] **Privacy.** The plan is in `localStorage` (`kucino-week`) as dates and dish names. The server gets the order of days, never dates. Is that right for shared phones?
+
+## 34. The first questions: vegetarian, halal, allergies, country (food safety, privacy, Codex's domain)
+
+The owner asked for this. Before any dish is shown the app asks how someone eats, what they are allergic to and which food they love.
+
+- [ ] **`packages/domain/diet.ts`** decides what suits a vegetarian and what suits halal, from `content/allergens.json` and `content/halal.json`. What nobody has looked at suits neither. Vegetarian here means no meat, fish, shrimp or stock. It does not look at rennet in cheese, gelatine in a bought ingredient or a shared pan. Is that enough, and should the app say so?
+- [ ] **`content/menu/diet.json`** says the same of the 112 dishes without a recipe. These are Claude's own estimates of what such a dish usually holds. A person who knows food must check each one, above all the allergens.
+- [ ] **Halal** on this screen is a filter, not a certificate. Dishes with pork or alcohol are left out, and a pork dish is shown in its beef, chicken or lamb version. A qualified authority should confirm the rule and the word.
+- [ ] **A dish with their allergen stays on the menu** with a yellow sign, after the dishes without one. The plans leave it out, as before. Is a sign enough, or should such a dish be hidden as well?
+- [ ] `POST /v1/plans` and `/v1/plans/week` take `diet` (`any`, `vegetarian`, `halal`; `any` when left out) and never choose or keep a dish that does not suit it (`apps/api/plans.ts`).
+- [ ] **Privacy.** How someone eats can say what they believe. It is kept in `localStorage` (`kucino-diet`) on this device, is not in the iCloud copy, goes with "Erase my data", and is sent to the server only with a plan. Check this against the health and belief rules of each region and the store forms.
+- [ ] A dish hidden by the answer stays in saved dishes and in the planner, unseen, and comes back when the answer changes. A meal that is being cooked can always be finished.
+- [ ] The nine new texts in 71 languages were machine-translated. Least sure: Amharic, Basque, Belarusian, Lao, Khmer, Burmese, Odia, Romansh, Sinhala, Zulu.
+
+## 35. 180 dishes from Europe, and a ninth allergy (food safety, rights, download size, Codex's domain)
+
+The owner put nine archives with 900 pictures in their Drive: 180 dishes of 39 countries, five pictures each. None has a recipe yet, so all are "coming soon".
+
+- [ ] **Facts per dish are estimates** (`content/menu/diet.json`, `dishes.json`). Helpers looked at every picture and read them beside how the dish is usually made. Nobody qualified has checked them. Where one was unsure, the dish is left out for vegetarians or people who eat halal.
+- [ ] **Vegetarian does not look at rennet or gelatine that is not pictured.** Pizza, fondue and other dishes with hard cheese count as vegetarian. Dishes that are often made with lard, stock or gelatine do not.
+- [ ] **Halal here means "can be": no pork and no alcohol pictured or usual.** Wine, beer or spirits in the food make it no. Reindeer, gulyásleves, Cornish pasty, bitterballen and ćevapi are left open and so are not shown.
+- [ ] **"Nuts" is a new allergen** in the shared contract (`packages/contracts/nutrition.ts`), and "Shrimp" is now called "Shellfish" on the screen: it always stood for crab too, and now also for mussels, squid and octopus. Its id is still `shrimp`, so saved answers keep working. "Allergic to nuts" now means peanuts and tree nuts both. The older dishes and `content/allergens.json` were gone through again for nuts, by estimate. Mustard, celery, sesame, lupin and sulphites, which European law also names, are not covered: typed as an allergy they stop every dish, as before.
+- [ ] **Rights.** The pictures look made by AI, like those before. The same question to the owner stands.
+- [ ] **Size.** The 900 pictures add 108 MB to the repository, 196 MB in all, and their small versions about 40 MB to the build. On the web a picture loads only when it comes into view. If the phone apps are to carry the pictures (section 26), this is too much for one download.
+- [ ] **AVIF.** The new pictures stay in the format they came in, byte for byte, after a check that they carry no hidden information. `apps/api/server.ts` serves the new type. It needs iOS 16.4 or an Android web view of Chrome 85 or newer; the iOS app already asks for iOS 17.
+

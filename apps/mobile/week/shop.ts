@@ -1,4 +1,5 @@
 /** One shopping list for the whole planner, for as many people as there are at the table. */
+
 import { ApiError, type Kitchen, type WeekAnswer } from '../data.ts'
 import { Basket, ChevronDown, Warning } from '../icons.ts'
 import { type Change, edited, groceries } from '../plan/groceries.ts'
@@ -12,6 +13,7 @@ import { plannerName } from '../shell/tabs.ts'
 import { button, el, fill, icon, local, t } from '../ui.ts'
 import { weekRequest } from './ask.ts'
 import { inOrder, planned } from './days.ts'
+import { shownWeek } from './shown.ts'
 import { onWeek, theWeek } from './store.ts'
 
 type Stage =
@@ -22,6 +24,8 @@ const LINES = 7
 
 export function shoppingPage(kitchen: Kitchen): Page {
   const name = t('Shopping list', 'Listahan ng bibilhin', 'Lista della spesa')
+  /** Only what this person is shown is shopped for. */
+  const week = () => shownWeek(theWeek(), kitchen.cards)
   let wish = readWish()
   let stage: Stage = { status: 'loading', before: null }
   let pending: AbortController | null = null
@@ -71,7 +75,7 @@ export function shoppingPage(kitchen: Kitchen): Page {
 
   function paint() {
     const answer = answerOf()
-    const empty = !planned(theWeek())
+    const empty = !planned(week())
     root.setAttribute('aria-busy', String(stage.status === 'loading'))
     who.textContent = fill(t('For {who}', 'Para sa {who}', 'Per {who}'), {
       who: people(wish.adults, wish.kids),
@@ -107,8 +111,8 @@ export function shoppingPage(kitchen: Kitchen): Page {
   /** A newer question calls an older one off, so a slow answer never covers a fresh one. */
   async function ask() {
     pending?.abort()
-    const days = inOrder(theWeek(), new Date())
-    if (!planned(theWeek())) return paint()
+    const days = inOrder(week(), new Date())
+    if (!planned(week())) return paint()
     const mine = new AbortController()
     pending = mine
     stage = { status: 'loading', before: answerOf() }

@@ -1,5 +1,6 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import type { Strict } from '../../../packages/domain/diet.ts'
 import type { Buying } from '../../../packages/domain/halal.ts'
 import { addressOf, picker } from './address.ts'
 
@@ -34,6 +35,8 @@ export type Shelving = {
   minutes?: number | null
   /** What to buy with care when a dish can be cooked halal. Null when it cannot, or nobody knows. */
   halal?: Buying | null
+  /** The strict ways of eating it suits. Left out, nobody knows, and it suits none. */
+  suits?: Strict[]
 }
 export const FACETS = ['type', 'country', 'meal', 'main', 'diet', 'time', 'level', 'served'] as const
 export type Facet = (typeof FACETS)[number]

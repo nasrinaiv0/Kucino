@@ -10,8 +10,12 @@ import type {
 } from '../../packages/contracts/cooking.ts'
 import type { Plan, PlanRequest, Week, WeekRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
+import { shownTo } from './diet/choice.ts'
+import { clearFirst } from './diet/kept.ts'
+import { cautionOf } from './facts/caution.ts'
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
+import { readWish } from './plan/wish.ts'
 import { language } from './ui.ts'
 import { sameWeek } from './week/ask.ts'
 
@@ -88,7 +92,8 @@ function byRevision(sessions: Session[], entry: Session) {
 }
 
 export class Kitchen {
-  cards: RecipeCard[] = []
+  /** The whole collection. Only for what must not depend on taste: a dish on the stove, and iCloud. */
+  every: RecipeCard[] = []
   saved: Bookmark[] = []
   history: History[] = []
   active: Session[] = []
@@ -145,6 +150,13 @@ export class Kitchen {
   #notify() {
     for (const cb of this.#listeners) cb()
   }
+  /**
+   * The dishes this person is shown. Every page reads this, so none can forget how they eat.
+   * The answer may change at any time, and so may the collection.
+   */
+  get cards(): RecipeCard[] {
+    return clearFirst(shownTo(this.every), (card) => cautionOf(card, readWish()))
+  }
   listen(cb: () => void) {
     this.#listeners.add(cb)
     return () => this.#listeners.delete(cb)
@@ -164,12 +176,12 @@ export class Kitchen {
     return this.recovery?.get<T>(key)
   }
   has(edition: Edition) {
-    return this.cards.some((card) => card.id === edition.id && card.version === edition.version)
+    return this.every.some((card) => card.id === edition.id && card.version === edition.version)
   }
   async #withdraw({ id, version }: Edition) {
     const keep = (item: { recipeId: string; version: string }) =>
       item.recipeId !== id || item.version !== version
-    this.cards = this.cards.filter((card) => card.id !== id || card.version !== version)
+    this.every = this.every.filter((card) => card.id !== id || card.version !== version)
     this.saved = this.saved.filter(keep)
     this.history = this.history.filter(keep)
     this.active = this.active.filter(
@@ -197,7 +209,7 @@ export class Kitchen {
         throw new ApiError(401, 'changed_profile')
       }
       this.#account = profile.account
-      this.cards = profile.cards
+      this.every = profile.cards
       this.disconnected = false
     } catch (e) {
       if (e instanceof ApiError) throw e
@@ -219,10 +231,10 @@ export class Kitchen {
       await this.#cache('cards', profile.cards)
       await this.#cache('expiry', profile.until)
     } else {
-      this.cards = (await this.#read<RecipeCard[]>('cards')) ?? []
+      this.every = (await this.#read<RecipeCard[]>('cards')) ?? []
       this.#account = this.recovery?.account ?? ''
       this.saved = (await this.#read<Bookmark[]>('saved')) ?? []
-      if (!this.cards.length) throw new ApiError(503, 'offline')
+      if (!this.every.length) throw new ApiError(503, 'offline')
     }
     const until = profile?.until ?? (await this.#read<number>('expiry'))
     if (until) {
@@ -259,7 +271,7 @@ export class Kitchen {
       })
       const known = await this.#read<RecipeCard[]>('cards')
       if (known) {
-        this.cards = this.cards.filter((card) =>
+        this.every = this.every.filter((card) =>
           known.some((c) => c.id === card.id && c.version === card.version),
         )
         this.#notify()
@@ -319,7 +331,7 @@ export class Kitchen {
     this.#channel?.close()
     this.#channel = null
     this.#submit.clear()
-    this.cards = []
+    this.every = []
     this.active = []
     this.saved = []
     this.history = []

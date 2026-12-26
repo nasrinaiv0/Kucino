@@ -1,5 +1,5 @@
 /**
- * Writes apps/mobile/icons.ts. The five marks of the bottom bar, the filter's spoons, five of
+ * Writes apps/mobile/icons.ts. The five marks of the bottom bar, the filter's spoons, six of
  * the allergy marks and the snack's cookie are Kucino's own drawings.
  * Everything else is the solid style of MingCute Icon (Apache 2.0, see
  * docs/engineering/credits.md), which has the same heavy shapes and round corners. Only the
@@ -13,7 +13,7 @@ import { z } from 'zod'
 /**
  * The first four are traced from the pictures the owner sent; in Tiles the first quadrant is a
  * pot. Spoons was drawn for Kucino: the usual filter sliders, laid out as two spoons. The next
- * five were drawn for Kucino too, to stand beside MingCute's milk, egg and fish, and so were
+ * six were drawn for Kucino too, to stand beside MingCute's milk, egg and fish, and so were
  * the last two: the planner's calendar, and the cookie of a snack beside MingCute's sun and moon.
  */
 const OWN: readonly (readonly [name: string, path: string])[] = [
@@ -44,6 +44,10 @@ const OWN: readonly (readonly [name: string, path: string])[] = [
   [
     'Peanut',
     'M14.55 14.8Q14.45 15.06 14.34 15.83Q14.23 16.6 14.04 17.11Q13.85 17.63 13.56 18.1Q13.28 18.56 12.91 18.97Q12.53 19.37 12.09 19.69Q11.65 20.02 11.15 20.25Q10.65 20.48 10.12 20.61Q9.59 20.74 9.04 20.76Q8.49 20.78 7.95 20.7Q7.4 20.61 6.89 20.42Q6.37 20.24 5.9 19.95Q5.44 19.66 5.03 19.29Q4.63 18.92 4.31 18.48Q3.98 18.03 3.75 17.54Q3.52 17.04 3.39 16.5Q3.26 15.97 3.24 15.42Q3.22 14.87 3.29 14.37Q3.37 13.88 3.51 13.44Q3.65 13.01 3.84 12.64Q4.03 12.28 4.33 11.87Q4.63 11.47 5.07 11.07Q5.51 10.67 5.98 10.39Q6.45 10.11 6.97 9.93Q7.49 9.75 8.3 9.62Q9.12 9.5 9.45 9.29Q9.78 9.09 9.99 8.89Q10.2 8.69 10.34 8.47Q10.49 8.24 10.66 7.51Q10.83 6.78 11.03 6.32Q11.22 5.86 11.51 5.45Q11.79 5.04 12.11 4.71Q12.43 4.39 12.88 4.09Q13.33 3.79 13.88 3.58Q14.42 3.37 14.95 3.29Q15.49 3.21 16.07 3.25Q16.65 3.3 17.13 3.44Q17.61 3.58 18.05 3.81Q18.49 4.04 18.88 4.36Q19.27 4.67 19.59 5.05Q19.91 5.44 20.15 5.87Q20.39 6.31 20.54 6.79Q20.69 7.27 20.74 7.76Q20.79 8.26 20.75 8.76Q20.7 9.25 20.59 9.66Q20.48 10.06 20.32 10.4Q20.17 10.74 19.72 11.34Q19.27 11.94 18.92 12.23Q18.56 12.51 18.2 12.72Q17.84 12.93 17.41 13.08Q16.98 13.23 16.45 13.34Q15.93 13.45 15.69 13.57Q15.45 13.69 15.05 14.12Q14.66 14.55 14.55 14.8ZM7.31 12.51Q7.19 12.28 6.93 12.2Q6.68 12.13 6.45 12.25Q6.21 12.38 6.13 12.63Q6.06 12.89 6.18 13.12Q6.31 13.35 6.56 13.43Q6.82 13.51 7.05 13.38Q7.28 13.26 7.36 13Q7.44 12.75 7.31 12.51ZM14.2 6.26Q14.08 6.02 13.82 5.95Q13.57 5.87 13.34 5.99Q13.1 6.12 13.02 6.37Q12.95 6.63 13.07 6.86Q13.2 7.1 13.45 7.17Q13.71 7.25 13.94 7.13Q14.17 7 14.25 6.75Q14.33 6.49 14.2 6.26ZM6.05 15.52Q5.92 15.29 5.67 15.21Q5.41 15.14 5.18 15.26Q4.94 15.39 4.87 15.64Q4.79 15.89 4.91 16.13Q5.04 16.36 5.29 16.44Q5.55 16.52 5.78 16.39Q6.02 16.27 6.09 16.01Q6.17 15.76 6.05 15.52ZM13.57 10.06Q13.44 9.83 13.19 9.75Q12.94 9.67 12.7 9.8Q12.47 9.92 12.39 10.18Q12.31 10.43 12.44 10.66Q12.56 10.9 12.82 10.98Q13.07 11.05 13.31 10.93Q13.54 10.8 13.62 10.55Q13.7 10.29 13.57 10.06ZM17.77 6.34Q17.64 6.1 17.39 6.03Q17.13 5.95 16.9 6.07Q16.66 6.2 16.59 6.45Q16.51 6.71 16.64 6.94Q16.76 7.18 17.02 7.25Q17.27 7.33 17.5 7.21Q17.74 7.08 17.82 6.83Q17.89 6.57 17.77 6.34ZM10.8 13.62Q10.67 13.39 10.42 13.31Q10.16 13.23 9.93 13.36Q9.7 13.49 9.62 13.74Q9.54 13.99 9.67 14.23Q9.79 14.46 10.05 14.54Q10.3 14.62 10.53 14.49Q10.77 14.37 10.85 14.11Q10.92 13.86 10.8 13.62ZM9.21 17.27Q9.09 17.03 8.83 16.95Q8.58 16.88 8.35 17Q8.11 17.13 8.03 17.38Q7.96 17.64 8.08 17.87Q8.21 18.11 8.46 18.18Q8.72 18.26 8.95 18.13Q9.19 18.01 9.26 17.76Q9.34 17.5 9.21 17.27ZM17.04 10.19Q16.9 9.96 16.64 9.9Q16.39 9.83 16.16 9.97Q15.93 10.11 15.87 10.36Q15.8 10.62 15.94 10.85Q16.08 11.08 16.33 11.14Q16.59 11.21 16.82 11.07Q17.05 10.93 17.11 10.68Q17.18 10.42 17.04 10.19ZM12.37 16.61Q12.23 16.38 11.97 16.31Q11.71 16.25 11.49 16.39Q11.26 16.52 11.19 16.78Q11.13 17.04 11.27 17.27Q11.4 17.49 11.66 17.56Q11.92 17.62 12.15 17.49Q12.37 17.35 12.44 17.09Q12.5 16.83 12.37 16.61Z',
+  ],
+  [
+    'Nut',
+    'M10.9 5V3A1.1 1.1 0 0 1 13.1 3V4.5C17.4 4.8 20.6 7.2 21 10.2A1.3 1.3 0 0 1 19.7 11.7H4.3A1.3 1.3 0 0 1 3 10.2C3.4 7.2 6.6 4.8 10.9 4.5ZM5.2 13.4H18.8A0.8 0.8 0 0 1 19.6 14.3C19 18 15.6 20.4 12.7 21.9A1.5 1.5 0 0 1 11.3 21.9C8.4 20.4 5 18 4.4 14.3A0.8 0.8 0 0 1 5.2 13.4Z',
   ],
   [
     'SoyPod',
@@ -143,7 +147,7 @@ const all = [...OWN, ...ICONS.map(([name, file]) => [name, shape(file)] as const
 const lines = all.map(([name, path]) => `export const ${name}: Glyph = '${path}'`)
 const text = `/**
  * Icons, written by tools/icons.ts. Do not edit by hand. House, Tiles, Chats and ChefHat are
- * the owner's. Spoons, Shrimp, Peanut, SoyPod, Wheat, Coconut, CalendarHeart and Cookie were
+ * the owner's. Spoons, Shrimp, Peanut, Nut, SoyPod, Wheat, Coconut, CalendarHeart and Cookie were
  * drawn for Kucino. The others are from MingCute Icon (Apache 2.0). Each is one solid shape on a 24-unit square.
  */
 export type Glyph = string

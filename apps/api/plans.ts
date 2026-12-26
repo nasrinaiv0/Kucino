@@ -117,6 +117,10 @@ export class Planner {
       if (price_minor === null ? source : !source || !this.prices.sources[source])
         throw new Error(`The price of ${id} needs a source, and only a price may have one`)
   }
+  /** The dishes these people may be shown. Any other is, for them, not in the collection. */
+  #shown(diet: PlanRequest['diet'] = 'any') {
+    return this.#recipes().filter((recipe) => this.#facts.suits(made(recipe), diet))
+  }
   /** The dish this is a version of. */
   #family(id: string) {
     return this.#shelves[id]?.of ?? id
@@ -151,12 +155,13 @@ export class Planner {
    * The favourites that can still come: foods by their own id, and a dish by the name its
    * versions share. One that is left out altogether would only promise what cannot come.
    */
-  #wanted(like: string[], { avoid, allergies }: Pick<PlanRequest, 'avoid' | 'allergies'>) {
+  #wanted(like: string[], { avoid, allergies, diet }: Pick<PlanRequest, 'avoid' | 'allergies' | 'diet'>) {
     const out = (food: string[]) =>
       food.some((id) => avoid.includes(id)) || this.#facts.risks(food, allergies)
-    const foods = FOODS.filter(({ id, ids }) => like.includes(id) && !ids.every((one) => out([one])))
+    const never = (id: string) => out([id]) || !this.#facts.suits([id], diet ?? 'any')
+    const foods = FOODS.filter(({ id, ids }) => like.includes(id) && !ids.every(never))
     const asked = new Set(like.filter((id) => id.startsWith('dish_')).map((id) => this.#family(id.slice(5))))
-    const dishes = [...this.#families(this.#recipes())].filter(
+    const dishes = [...this.#families(this.#shown(diet))].filter(
       ([family, versions]) =>
         asked.has(family) && !versions.every((one) => avoid.includes(`dish_${one.id}`) || out(made(one))),
     )
@@ -207,7 +212,7 @@ export class Planner {
       origin: read.origin ?? asked.origin,
       avoid,
       allergies,
-      like: this.#wanted(merged(asked.like, read.like), { avoid, allergies }),
+      like: this.#wanted(merged(asked.like, read.like), { avoid, allergies, diet: asked.diet }),
       balance: read.balance ?? asked.balance,
       home: stocked,
       sort: sorted(read, Boolean(fromHome), asked.sort),
@@ -241,7 +246,7 @@ export class Planner {
     const read = said?.read ?? null
     const asked = this.#merge(rest, read, pantry)
     const meal = asked.meal === 'auto' ? mealAt(asked.hour) : asked.meal
-    const mains = recipes.filter(({ id }) => this.#servings[id])
+    const mains = this.#shown(asked.diet).filter(({ id }) => this.#servings[id])
     // A country with no dish yet for this meal leaves the choice open.
     const near = mains.some(
       ({ id, country: from }) => from === asked.place && this.#servings[id]?.meals.includes(meal),
@@ -314,6 +319,7 @@ export class Planner {
         locale,
         avoid,
         allergies,
+        diet: asked.diet,
         like,
         balance,
         home,
@@ -356,12 +362,12 @@ export class Planner {
         return found && { ...found, family: this.#family(recipe.id) }
       },
       pick: (recipes) => this.#pick(recipes, { ...asked, like }),
-      recipes: this.#recipes(),
+      recipes: this.#shown(asked.diet),
     }
-    const { budget, adults, kids, home, prices, days } = asked
+    const { budget, adults, kids, diet, home, prices, days } = asked
     const found = weekFor(asked, collection)
     return {
-      request: { budget, adults, kids, origin, avoid, allergies, home, prices, days },
+      request: { budget, adults, kids, origin, avoid, allergies, diet, home, prices, days },
       ...found,
       eaters: halves(asked) / 2,
       sources: this.#sources(found.shop ? [found.shop] : []),

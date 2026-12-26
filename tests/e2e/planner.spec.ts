@@ -270,7 +270,9 @@ test('erasing my data empties the planner too', async ({ page }) => {
   await page.getByRole('button', { name: 'Erase my data' }).click()
   await expect(page.getByRole('dialog')).toContainText('planner')
   await page.getByRole('button', { name: 'Yes, erase it' }).click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kucino-week'))).toBeNull()
+  // The app starts again, and asks its first questions as it does of a new device.
+  await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('kucino-week'))).toBeNull()
 })
 for (const [width, height] of [
   [320, 640],

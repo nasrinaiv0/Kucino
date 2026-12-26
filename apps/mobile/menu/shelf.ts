@@ -1,3 +1,5 @@
+import { soonCaution, warning } from '../diet/sign.ts'
+import { readWish } from '../plan/wish.ts'
 import { photoCard } from '../shell/card.ts'
 import { marksOf } from '../shell/marks.ts'
 import { button, el, picture, t } from '../ui.ts'
@@ -7,15 +9,16 @@ import type { Soon } from './dishes.ts'
 export const soonName = () => t('Coming soon', 'Malapit na', 'In arrivo')
 const from = (dish: Soon, origin: (country: string) => string) => dish.country.map(origin).join(', ')
 
-export function soonCard(dish: Soon, origin: (country: string) => string, hat = true) {
+export function soonCard(dish: Soon, origin: (country: string) => string, hat = true, food = readWish()) {
   const [photo] = dish.photos
+  const caution = soonCaution(dish, food)
   const image = photo && picture(photo.thumb)
   if (image) image.loading = 'lazy'
   const node = el('a', 'catalog-item')
   node.href = `#/dish/${dish.id}`
   return photoCard(node, {
     ...{ subject: dish.id, image, tone: photo?.tone, title: dish.name },
-    note: from(dish, origin),
+    note: caution ? warning(caution) : from(dish, origin),
     marks: marksOf(dish.id, hat),
   })
 }
@@ -36,7 +39,8 @@ export function soonShelf(origin: (country: string) => string) {
     const next = list.map(({ id }) => id).join()
     if (next === shown) return
     shown = next
-    grid.replaceChildren(...list.map((dish) => soonCard(dish, origin)))
+    const food = readWish()
+    grid.replaceChildren(...list.map((dish) => soonCard(dish, origin, true, food)))
   }
   const more = button(
     'small-action',

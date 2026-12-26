@@ -1,7 +1,7 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { photoCard } from '../shell/card.ts'
 import { marksOf } from '../shell/marks.ts'
-import { button, el, local, motion } from '../ui.ts'
+import { button, type Child, el, local, motion } from '../ui.ts'
 import { dishFace } from './face.ts'
 
 /** Dishes on a turning counter. The one facing you is `chosen`. */
@@ -11,7 +11,7 @@ export function deck(
   label: string,
   chosen: (index: number) => void,
   open: (card: RecipeCard) => void,
-  note: (card: RecipeCard) => string,
+  note: (card: RecipeCard) => Child,
 ) {
   const root = el('ul', 'deck')
   root.setAttribute('aria-label', label)

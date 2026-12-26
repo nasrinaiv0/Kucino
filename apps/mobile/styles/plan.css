@@ -214,16 +214,22 @@
     gap: 6px;
     margin-top: 8px;
   }
-  /* Eight allergies and eight favourites: whole rows of them, two or one. */
+  /* Whole rows of them: nine allergies three by three, eight favourites four by four. */
   @container foods (min-width: 310px) {
     .tiles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .tiles.allergies {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @container foods (min-width: 640px) {
     .tiles {
       grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 2px;
+    }
+    .tiles.allergies {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
     }
     .tile {
       padding-inline: 2px;

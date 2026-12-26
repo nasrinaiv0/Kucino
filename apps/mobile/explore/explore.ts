@@ -7,6 +7,7 @@ import { gather } from '../meats/family.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { soonValues } from '../menu/find.ts'
 import { soonShelf } from '../menu/shelf.ts'
+import { readWish } from '../plan/wish.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
@@ -113,7 +114,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
         reset,
       })
     const none = !found.length && !coming.length
-    results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open))))
+    const food = readWish()
+    results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open, food))))
     results.hidden = !found.length && !none
     waiting.show(coming, typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0))
     filter.update(found.length + coming.length)

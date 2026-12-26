@@ -1,4 +1,6 @@
+import type { Allergen } from '../../../packages/contracts/nutrition.ts'
 import type { FileRef } from '../../../packages/contracts/scene.ts'
+import type { Strict } from '../../../packages/domain/diet.ts'
 import type { MAINS, TYPES } from '../explore/facets.ts'
 import { AI_IMAGE, type Focus, type Photo, photosFor } from '../gallery/photos.ts'
 import type { Air } from '../viewer/steam.ts'
@@ -23,6 +25,11 @@ export type Soon = {
   country: string[]
   type: (typeof TYPES)[number] | null
   main: (typeof MAINS)[number][]
+  /** The strict ways of eating it suits. */
+  suits: Strict[]
+  /** What it usually holds, and what it may hold. Nobody has checked this against a recipe. */
+  contains: Allergen[]
+  may: Allergen[]
   photos: Photo[]
   /** The picture of its raw ingredients. */
   ingredients: Photo | null
@@ -41,7 +48,7 @@ type Shot = [
   focus?: Focus | null,
 ]
 /** How tools/menu.ts writes a dish into the build. What every picture shares is added here. */
-export type Packed = Pick<Soon, 'id' | 'name' | 'country' | 'type' | 'main' | 'plate'> & { shots: Shot[] }
+export type Packed = Omit<Soon, 'photos' | 'ingredients' | 'finished'> & { shots: Shot[] }
 const INGREDIENTS = 1
 
 declare const __MENU__: Packed[]

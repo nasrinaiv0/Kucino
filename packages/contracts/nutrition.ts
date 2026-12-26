@@ -1,5 +1,15 @@
 /** Foods that most often cause allergies and that a Kucino recipe can hold. */
-export const ALLERGENS = ['milk', 'egg', 'fish', 'shrimp', 'peanut', 'soy', 'wheat', 'coconut'] as const
+export const ALLERGENS = [
+  'milk',
+  'egg',
+  'fish',
+  'shrimp',
+  'peanut',
+  'nut',
+  'soy',
+  'wheat',
+  'coconut',
+] as const
 export type Allergen = (typeof ALLERGENS)[number]
 /** Energy in kcal, sodium in milligrams, everything else in grams. */
 export const NUTRIENTS = [

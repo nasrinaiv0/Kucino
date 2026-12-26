@@ -4,6 +4,7 @@ import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
 import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
+import { warned } from './diet/sign.ts'
 import { allergyNotice } from './facts/allergy.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
 import { photosFor } from './gallery/photos.ts'
@@ -296,7 +297,7 @@ export class Detail {
       this.#status,
       this.#tip,
       this.#heading(),
-      card.facts && allergyNotice(card.facts.allergens),
+      card.facts && allergyNotice(card.facts.allergens, warned(card, null)),
       photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
       this.#nav,
       el('div', 'columns', pantry, method),

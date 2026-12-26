@@ -12,7 +12,7 @@
     "spaghetti": { "contains": ["wheat"], "may": ["egg"] },
     "stock": { "may": ["wheat", "soy", "milk"] },
     "tamarind": { "may": ["wheat", "soy"] },
-    "ube_ice": { "contains": ["milk"], "may": ["egg"] },
+    "ube_ice": { "contains": ["milk"], "may": ["egg", "nut"] },
     "ube_jam": { "may": ["milk"] },
     "vinegar": { "contains": ["coconut"] }
   },

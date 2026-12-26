@@ -510,3 +510,30 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - Offline, the last list stays and says how old it is. A changed plan gets no made-up list.
 - New texts are in all 71 languages. They were translated by machine and no native speaker has read them.
 - **Tests:** `tests/unit/week-plan.test.ts`, `tests/unit/week.test.ts`, `tests/e2e/planner.spec.ts`.
+
+## 26 December, the mother's voice the owner chose (Claude)
+
+- **The welcome is now read by "Kitchen Storyteller Mom",** a voice the owner designed in their own ElevenLabs account, in English, Filipino and Italian. It replaces the free computer voice.
+- Each language was recorded once as a whole script, two takes each, for 1,890 of the 3,000 credits the owner had allowed. The take was chosen by measuring. Nobody has listened yet.
+- `tools/voice/cut.py` cuts each recording into its ten phrases in the quiet between two words, checks that every word heard is the word of the script, and gives all three the same small room and loudness. It replaces `say.py`.
+- What one person downloads for the welcome's sound stays under 800 KB.
+- **Tests:** `tests/unit/intro-sound.test.ts`.
+
+## 26 December, three questions before the first dish (Claude)
+
+- **How do you eat? Any allergies? Which food do you love?** One tap each, with pictures, on the first visit and under the welcome. Each can be skipped. Nothing is kept until the last one.
+- **A vegetarian is never shown meat or fish,** on any page, in any plan or by an old address. For halal, pork is never shown, and a dish that can be cooked with another meat is shown that way.
+- **An allergy puts a yellow sign on a dish,** such as "Has milk", and dishes without a sign come first.
+- **The countries they love come first** on Home and in Explore.
+- "How you eat" in the settings asks again, with the answers given before. "Erase my data" forgets them.
+- The answers stay on this device. A saved or planned dish that is hidden by them is kept, and comes back when the answer changes.
+- The rules are in `packages/domain/diet.ts`, the facts of dishes without a recipe in `content/menu/diet.json`. They are estimates.
+- **Tests:** `tests/unit/diet.test.ts`, `tests/unit/week-plan.test.ts`, `tests/e2e/ask.spec.ts`.
+
+## 26 December, 180 dishes from Europe (Claude)
+
+- **900 new pictures from the owner's Drive,** five for each of 180 dishes from 39 countries. They are "coming soon": they can be seen, searched and filtered, and have no recipe yet. The menu now lists 296 dishes.
+- **Each picture is framed by eye** round its best part. They are kept in the format they came in (AVIF), which is sharper and half the size of packing them again.
+- **Nuts are a new allergy** beside the eight others. "Shrimp" is now "Shellfish", because it always stood for crab, mussels and squid as well. "Allergic to nuts" leaves out peanuts and tree nuts.
+- What each dish holds, for vegetarians, halal and allergies, is an estimate (`review-request.md` section 35).
+- **Tests:** `tests/unit/menu.test.ts`, `tests/unit/diet.test.ts`, `tests/unit/my-food.test.ts`, `tests/e2e/menu.spec.ts`.

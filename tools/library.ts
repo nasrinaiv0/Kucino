@@ -5,12 +5,12 @@
  *   node tools/library.ts <folder of the unpacked library>
  */
 import { createHash } from 'node:crypto'
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import sharp from 'sharp'
-import { type Dishes, fileOf, type Pictures, records, type Shot } from './menu.ts'
+import { type Dishes, fileOf, type Pictures, packingOf, records, type Shot } from './menu.ts'
 
 /** The longest side that is kept: a phone with a sharp screen shows about this many pixels. */
 const LARGE = 1600
@@ -45,6 +45,17 @@ export async function survey(library: string, known: Dishes) {
   }
   return { found, unknown, absent: Object.keys(known).filter((dish) => !seen.has(dish)) }
 }
+/**
+ * An AVIF of the right size that carries nothing but its picture is kept as it came: packing it
+ * again would cost sharpness and take more room.
+ */
+async function asItCame(input: Buffer) {
+  if (packingOf(input) !== 'avif') return false
+  const { width, height, exif, xmp, icc, iptc, orientation } = await sharp(input).metadata()
+  const carries = exif ?? xmp ?? icc ?? iptc ?? orientation
+  const signed = ['jumb', 'c2pa', 'Exif', 'xmpmeta'].some((mark) => input.includes(mark))
+  return !carries && !signed && Math.max(width, height) <= LARGE
+}
 // Encoding again drops anything the picture carries about where and how it was made.
 async function encode(input: Buffer) {
   return sharp(input, { limitInputPixels: MAX_PIXELS, failOn: 'error' })
@@ -63,11 +74,15 @@ async function bring({ dish, shot, path }: Found, directory: string, held: Pictu
   // One that is kept smaller than it could be is made again.
   if (same && Math.max(same.width, same.height) >= Math.min(LARGE, Math.max(width, height))) return false
   if (Math.min(width, height) < LEAST) throw new Error(`${path} is ${width} by ${height}, which is too small`)
-  const large = await encode(data)
-  await writeFile(join(directory, fileOf(dish, shot)), large.data)
+  const kept = await asItCame(data)
+  const large = kept ? { data, info: { width, height } } : await encode(data)
+  const kind = kept ? ('avif' as const) : undefined
+  await writeFile(join(directory, fileOf(dish, shot, kind)), large.data)
+  // The same picture packed the other way is not left behind.
+  await rm(join(directory, fileOf(dish, shot, kept ? 'webp' : 'avif')), { force: true })
   // A changed picture loses its focus: someone has to look at it again.
   const record = {
-    ...{ shot, from, sha256: digest(large.data) },
+    ...{ shot, ...(kind && { kind }), from, sha256: digest(large.data) },
     ...{ width: large.info.width, height: large.info.height },
     ...(same?.focus && { focus: same.focus }),
   }
