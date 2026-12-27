@@ -80,6 +80,10 @@ test('another language is there at once, with the page and the finger where they
   await expect.poll(() => scrolled(page)).toBe(40)
   await page.getByRole('button', { name: 'Language: English' }).click()
   const sheet = page.getByRole('dialog', { name: 'Language' })
+  await expect(sheet).toBeVisible()
+  // The click by name may first bring the row out from under the bar. From here on nothing may move.
+  const place = await scrolled(page)
+  expect(place).toBeGreaterThan(0)
   await sheet.getByRole('searchbox').fill('ital')
   await sheet.getByRole('button', { name: /Italiano/ }).click()
   await expect(title(page)).toHaveText('Impostazioni')
@@ -87,7 +91,7 @@ test('another language is there at once, with the page and the finger where they
   await expect(page).toHaveTitle('Impostazioni · Kucino')
   await expect(page.locator('dialog')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Lingua: Italiano' })).toBeFocused()
-  await expect.poll(() => scrolled(page)).toBe(40)
+  await expect.poll(() => scrolled(page)).toBe(place)
   // The page underneath follows, and the way back is still the same.
   await page.goBack()
   await page.goto('/#/planner')
@@ -102,7 +106,7 @@ test('a recipe is found again for as many people, at the same place, with the me
   await page.getByRole('button', { name: 'Increase quantity' }).click()
   await expect(page.locator('[data-line=beans] .amount')).toHaveText('300 g')
   // Too little to put the button out of reach, enough to see whether the place is kept.
-  await page.locator('.scroll').evaluate((node) => node.scrollTo(0, 30))
+  await page.locator('.scroll').evaluate((node) => node.scrollTo(0, 12))
   // A finger at that very point: a click by name first scrolls the page to its top here.
   const link = await page.getByRole('link', { name: 'Me', exact: true }).boundingBox()
   if (!link) throw new Error('There is no way to Me')
@@ -112,7 +116,7 @@ test('a recipe is found again for as many people, at the same place, with the me
   await leaveSettings(page)
   await expect(title(page)).toHaveText('Sinigang')
   await expect(page.locator('[data-line=beans] .amount')).toHaveText('300 g')
-  await expect.poll(() => scrolled(page)).toBe(30)
+  await expect.poll(() => scrolled(page)).toBe(12)
   await openSettings(page)
   const beef = page.getByRole('button', { name: 'Beef', exact: true })
   await beef.click()
