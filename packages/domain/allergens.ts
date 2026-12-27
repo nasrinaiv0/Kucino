@@ -30,7 +30,7 @@ export function mayHold(ingredients: readonly string[], allergies: readonly Alle
 }
 /**
  * What people call each allergen in English, Filipino and Italian. A food that is only near one
- * of these, such as sesame, is not here: Kucino has not looked for it, and says so.
+ * of these, such as kiwi or oats, is not here: Kucino has not looked for it, and says so.
  */
 export const ALLERGEN_WORDS: Record<Allergen, readonly string[]> = {
   milk: [
@@ -131,6 +131,53 @@ export const ALLERGEN_WORDS: Record<Allergen, readonly string[]> = {
     'soia',
     'salsa di soia',
   ],
-  wheat: ['wheat', 'gluten', 'flour', 'trigo', 'harina', 'glutine', 'frumento', 'grano', 'farina'],
+  // Every cereal with gluten. Oats have none of their own, so they are not here.
+  wheat: [
+    'wheat',
+    'gluten',
+    'flour',
+    'barley',
+    'rye',
+    'malt',
+    'spelt',
+    'semolina',
+    'trigo',
+    'harina',
+    'sebada',
+    'glutine',
+    'frumento',
+    'grano',
+    'farina',
+    'orzo',
+    'segale',
+    'farro',
+    'malto',
+    'semola',
+  ],
+  sesame: [
+    'sesame',
+    'sesame seed',
+    'sesame oil',
+    'tahini',
+    'tahina',
+    'linga',
+    'sesamo',
+    'semi di sesamo',
+    'olio di sesamo',
+  ],
   coconut: ['coconut', 'coconut milk', 'niyog', 'gata', 'cocco', 'latte di cocco'],
+  celery: ['celery', 'celeriac', 'celery salt', 'kintsay', 'kinchay', 'sedano', 'sedano rapa'],
+  mustard: ['mustard', 'mustard seed', 'mustard oil', 'mustard greens', 'mustasa', 'senape'],
+  lupin: ['lupin', 'lupine', 'lupini', 'lupin bean', 'lupini bean', 'lupin flour', 'lupino'],
+  sulphites: [
+    'sulphite',
+    'sulphites',
+    'sulfite',
+    'sulfites',
+    'sulphur dioxide',
+    'sulfur dioxide',
+    'solfito',
+    'solfiti',
+    'anidride solforosa',
+  ],
 }

@@ -1,4 +1,8 @@
-/** Foods that most often cause allergies and that a Kucino recipe can hold. */
+/**
+ * Foods that most often cause allergies and that a Kucino recipe can hold, the commonest first.
+ * Two ids stand for more than they say, so that answers saved long ago keep working: `shrimp` is
+ * all shellfish, and `wheat` is every cereal with gluten.
+ */
 export const ALLERGENS = [
   'milk',
   'egg',
@@ -8,7 +12,12 @@ export const ALLERGENS = [
   'nut',
   'soy',
   'wheat',
+  'sesame',
   'coconut',
+  'celery',
+  'mustard',
+  'lupin',
+  'sulphites',
 ] as const
 export type Allergen = (typeof ALLERGENS)[number]
 /** Energy in kcal, sodium in milligrams, everything else in grams. */
