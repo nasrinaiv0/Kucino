@@ -52,7 +52,9 @@ test('someone who did not come from a chef goes back to Explore, as before', asy
   await page.getByRole('button', { name: 'Recipe collection' }).click()
   await expect(title(page, 'Explore')).toBeVisible()
 })
-test('a chef with nothing on the menu gets their country’s dishes without the hat', async ({ page }) => {
+test('a chef with nothing on the menu gets their country’s dishes without the hat', async ({
+  page,
+}) => {
   await page.goto('/#/chefs/bottura')
   await expect(page.getByRole('heading', { name: 'Italy', exact: true })).toBeVisible()
   // Dishes with a full recipe first, then others from the same country, four at most.
