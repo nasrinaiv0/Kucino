@@ -2,7 +2,9 @@
 
 ## Current status
 
-The owner later requested ongoing PR checkpoints. The earlier local-only scope below is a historical record. Changes are now on [draft PR #2](https://github.com/nasrinaiv0/Kucino/pull/2), with trigger visibility and release limitations recorded in [CONTINUE.md](CONTINUE.md#missing-and-unverified). The release gates still apply. Always read the [latest journal](change-log.md) and check the actual head before continuing.
+A record of the first stage, not of today. Today's state is in [CONTINUE.md](CONTINUE.md).
+
+The owner later requested ongoing PR checkpoints. The earlier local-only scope below is a historical record. Changes are now on [draft PR #2](https://github.com/nasrinaiv0/Kucino/pull/2), with trigger visibility and release limitations recorded in [CONTINUE.md](CONTINUE.md#open-most-urgent-first). The release gates still apply. Always read the [latest journal](change-log.md) and check the actual head before continuing.
 
 ## Scope before implementation
 
