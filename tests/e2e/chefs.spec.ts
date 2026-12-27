@@ -52,7 +52,7 @@ test('someone who did not come from a chef goes back to Explore, as before', asy
   await page.getByRole('button', { name: 'Recipe collection' }).click()
   await expect(title(page, 'Explore')).toBeVisible()
 })
-test('a chef with nothing on the menu gets their country’s dishes without the hat, or no list', async ({
+test('a chef with nothing on the menu gets their country’s dishes without the hat', async ({
   page,
 }) => {
   await page.goto('/#/chefs/bottura')
@@ -64,7 +64,9 @@ test('a chef with nothing on the menu gets their country’s dishes without the 
   // Nothing certain is known of this one, so nothing is claimed and no empty heading is left.
   await page.goto('/#/chefs/martinez')
   await expect(title(page, 'Virgilio Martínez')).toBeVisible()
-  await expect(page.locator('.known, .plates')).toHaveCount(0)
+  await expect(plates(page)).toHaveText([/Papa a la Huancaína/])
+  await expect(plates(page).locator('.chef-hat')).toHaveCount(0)
+  await expect(page.locator('.known')).toHaveCount(0)
 })
 test('the hat is on a chef’s dishes and on no others, clear of the name', async ({ page }) => {
   await page.goto('/#/explore')
