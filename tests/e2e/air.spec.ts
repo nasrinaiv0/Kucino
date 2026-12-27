@@ -70,6 +70,7 @@ test('vapour rests after its rounds and under a sheet, and moves again in front'
   await expect(page.locator('.deck [data-aired] .vapour')).toHaveCount(0)
   expect(await moving(page)).toEqual([])
   await turnTo(page, 'kare')
+  await expect.poll(() => moving(page)).toEqual(['kare'])
   await turnTo(page, 'adobo')
   await expect.poll(() => moving(page)).toEqual(['adobo'])
 })
