@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="offline">Hindi mabuksan ang demo ng mga resipe. Suriin ang server at koneksiyon sa USB.</string>
+    <string name="offline">Hindi mabuksan ang Kucino. Suriin ang koneksiyon mo sa internet.</string>
     <string name="retry">Subukan muli</string>
     <string name="source">Buksan ang sanggunian sa browser?</string>
     <string name="open">Buksan</string>

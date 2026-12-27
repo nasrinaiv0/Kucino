@@ -145,6 +145,8 @@ Android has no iCloud. A Google equivalent would need its own decision.
 
 **An unsigned IPA cannot be installed on an iPhone**, so none is made. The unsigned archive only shows that the app compiles for a device. A signed run stops with the name of the missing secret if one is not there.
 
+**The store builds are not the demo.** `apps/native/store.json` holds the name, the app id, the live address and the version. The bundle and the iOS archive use it, open `https://kucino.nasrinai.com`, and allow no unencrypted traffic. Only the plain Android build and the simulator build open the local server, for tests. Google Play and Apple never let an app id change after the first upload, so confirm `com.nasrinai.kucino` before then. The run number of the workflow is the build number.
+
 The same builds run by hand:
 
 ```sh
@@ -167,7 +169,6 @@ Secrets, under Settings, Secrets and variables, Actions. Files go in as Base64 t
 
 | Variable | What |
 | --- | --- |
-| `IOS_BUNDLE_ID` | The registered bundle identifier. Without it, only the unsigned build works |
 | `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability |
 
 A step gets its secrets by name and deletes the files it makes from them. Both actions are pinned to a commit. GitHub bills Mac minutes at many times the price of Linux ones, so iOS is never the default. Look up the current price before the first run.
@@ -176,9 +177,11 @@ A step gets its secrets by name and deletes the files it makes from them. Both a
 
 **Still in the way of a store.** Codex and the owner decide these.
 
-- Both apps open `http://127.0.0.1:4173`. On anyone's phone they would say that recipes are unavailable. They need a hosted, secure address first.
-- The owner's icon is in both apps, not yet seen on a device. The name still says "Demo". The Android version code is always 1.
-- Google Play asks for Android 16 (API 36) as the target of new apps since 31 August 2026. The app targets 35.
+- The owner has to open the two store accounts, register `com.nasrinai.kucino`, and put the signing files above into GitHub.
+- The iOS app has never been compiled by Apple's tools, and neither app has run on a phone.
+- The Android app aims at Android 16 (API 36), as Google Play asks since 31 August 2026. It is still compiled against API 35, and was not tried on Android 16.
+- The hosted copy forgets saved dishes and cooking history when its server restarts. It needs a real database first.
+- A privacy policy, a contact address and store texts in each language. See [compliance](compliance.md).
 - App Review may refuse an app that is only a website in a frame (guideline 4.2).
 
 ## Platform runtime gate

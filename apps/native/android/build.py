@@ -1,6 +1,12 @@
-"""Build an unsigned local demo with standalone open-source tools on x86_64 Linux."""
+"""Build the unsigned Android app with standalone open-source tools on x86_64 Linux.
+
+The plain build opens the local server, for tests. `store=True` gives the app people install:
+its real name and id, and the live address, over HTTPS only.
+"""
 import argparse
 import hashlib
+import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -65,8 +71,38 @@ def run(*args):
     subprocess.run(args, check=True)
 
 
-def assemble(tools, work, *, bundle=False):
+def once(path, old, new):
+    text = path.read_text()
+    if text.count(old) != 1:
+        raise SystemExit(f"{path.name} no longer has {old!r} once")
+    path.write_text(text.replace(old, new))
+
+
+def for_store(work):
+    """A copy of the source with everything that belongs to the local demo taken out."""
+    store = json.loads((HERE.parent / "store.json").read_text())
+    if not store["site"].startswith("https://") or store["site"].endswith("/"):
+        raise SystemExit("The live address must be https:// and end without a slash")
+    copy = work / "source"
+    copy.mkdir()
+    shutil.copytree(HERE / "res", copy / "res")
+    for source in (*HERE.glob("*.java"), HERE / "AndroidManifest.xml"):
+        shutil.copy(source, copy)
+    once(copy / "Navigation.java", '"http://127.0.0.1:4173"', json.dumps(store["site"]))
+    (copy / "res/xml/network_security.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n'
+        '    <base-config cleartextTrafficPermitted="false" />\n</network-security-config>\n')
+    manifest = copy / "AndroidManifest.xml"
+    once(manifest, 'android:label="Kucino Demo"', f'android:label="{store["name"]}"')
+    # Google Play wants a higher number for every upload.
+    once(manifest, 'android:versionCode="1"', f'android:versionCode="{int(os.environ.get("ANDROID_BUILD", 1))}"')
+    once(manifest, 'android:versionName="0.1.0"', f'android:versionName="{store["version"]}"')
+    return copy, ["--rename-manifest-package", store["id"]]
+
+
+def assemble(tools, work, *, bundle=False, store=False):
     """Builds the package. A bundle needs the resources in Google Play's own form."""
+    source, renamed = for_store(work) if store else (HERE, [])
     aapt = work / "aapt2"
     with zipfile.ZipFile(tools / "aapt2.jar") as archive:
         aapt.write_bytes(archive.read("aapt2"))
@@ -76,17 +112,17 @@ def assemble(tools, work, *, bundle=False):
     resources = work / "resources.zip"
     generated = work / "generated"
     apk = work / "base.apk"
-    run(aapt, "compile", "--dir", HERE / "res", "-o", resources)
-    run(aapt, "link", "-I", framework, "--manifest", HERE / "AndroidManifest.xml",
+    run(aapt, "compile", "--dir", source / "res", "-o", resources)
+    run(aapt, "link", "-I", framework, "--manifest", source / "AndroidManifest.xml",
         "-A", HERE.parent / "assets", "--java", generated, "-o", apk,
-        *(["--proto-format"] if bundle else []), resources)
+        *renamed, *(["--proto-format"] if bundle else []), resources)
     run(*JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-Xlint:all,-classfile",
-        "-Werror", "-cp", framework, "-d", classes, *sorted(HERE.glob("*.java")),
+        "-Werror", "-cp", framework, "-d", classes, *sorted(source.glob("*.java")),
         *sorted(generated.rglob("R.java")))
     # android-all supplies the Android framework. The JDK supplies java.lang et al.
     java_home = Path(shutil.which("java")).resolve().parent.parent
     run(*JAVA, "-cp", tools / "r8.jar", "com.android.tools.r8.D8",
-        "--release" if bundle else "--debug", "--min-api", "30",
+        "--release" if bundle or store else "--debug", "--min-api", "30",
         "--lib", framework, "--lib", java_home, "--output", work, *sorted(classes.rglob("*.class")))
     with zipfile.ZipFile(apk, "a") as package:
         package.writestr(zipfile.ZipInfo("classes.dex"), (work / "classes.dex").read_bytes(),
@@ -100,11 +136,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--tools", required=True, type=Path)
     parser.add_argument("--fetch", action="store_true", help="fetch missing pinned build tools")
+    parser.add_argument("--store", action="store_true", help="the app people install, not the local demo")
     parser.add_argument("--out", type=Path, default=HERE / "build/Kucino-unsigned.apk")
     args = parser.parse_args()
     check_tools(args.tools, args.fetch)
     with tempfile.TemporaryDirectory() as directory:
-        package = assemble(args.tools, Path(directory))
+        package = assemble(args.tools, Path(directory), store=args.store)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_bytes(package.read_bytes())
         print(digest(args.out), args.out)
