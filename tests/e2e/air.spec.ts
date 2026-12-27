@@ -58,7 +58,7 @@ test('vapour rests after its rounds and under a sheet, and moves again in front'
   await page.goto('/#/')
   await turnTo(page, 'adobo')
   await expect.poll(() => moving(page)).toEqual(['adobo'])
-  await page.getByRole('button', { name: 'Options' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
   await expect(page.locator('dialog[open]')).toHaveCount(1)
   expect(await moving(page)).toEqual([])
   await page.keyboard.press('Escape')
