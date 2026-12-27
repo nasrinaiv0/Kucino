@@ -50,7 +50,7 @@ Read from the code, not measured on a phone or at the web host.
 ### What leaves the phone
 
 - **To our server, with every plan:** allergies, foods left out, favourites, how you eat, meat, household, budget, prices, foods at home, the hour, the country and any typed words. The code neither stores nor logs them.
-- **To the web host:** the web copy's server is in Singapore (`tools/host.ts`). The phone apps do not reach it yet: they open only a test server on the same machine (`apps/native/ios/Navigation.swift`). The host sees internet addresses. What it logs and for how long was not checked.
+- **To the web host:** the web copy's server is in Singapore (`tools/host.ts`). The store build of the phone apps opens the same address (`apps/native/store.json`); without `--store` they open only a test server on the same machine. The host sees internet addresses. What it logs and for how long was not checked.
 - **To YouTube:** nothing until someone presses play. Then Google gets the internet address, which the app does not say. The phone apps let the video frame reach youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com, ggpht.com, googleapis.com, google.com, gstatic.com and **two advertising addresses of Google's, static.doubleclick.net and googleads.g.doubleclick.net** (`apps/native/ios/Network.json`, `apps/native/android/Navigation.java`). `PrivacyInfo.xcprivacy` says "no tracking". Codex must check that this still holds, and what the store forms need.
 - **To an outside AI company:** nothing today. The reader is off. If it is switched on, each person is asked first, the company is named, and only the typed line and a list of foods are sent (`apps/api/reader.ts`, `apps/mobile/plan/consent.ts`).
 - **Voice:** the phone itself listens, only after "Talk" is pressed, and no sound is sent (`apps/native/ios/Voice.swift`, `Voice.java`). Not tried on a real phone.
@@ -64,8 +64,8 @@ Kucino knows fourteen: milk, egg, fish, shellfish, peanut, nuts, soy, gluten, se
 
 | List | What we lack |
 | --- | --- |
-| United States, 9 (from a search extract, not read) | Sesame |
-| European Union, 14 (from a search extract, not read) | Sesame, celery, mustard, lupin, sulphites. Gluten beyond wheat (rye, barley, oats). Molluscs and crustaceans are one choice for us, two in the EU. |
+| United States, 9 (from a search extract, not read) | None of the nine |
+| European Union, 14 (from a search extract, not read) | None of the fourteen, but molluscs and crustaceans are one choice for us, two in the EU. |
 | Philippines | Allergens must be named on packed food (from a search extract, not read). We could not see the list. |
 
 These laws bind companies that sell food, probably not a recipe app. They are still the best yardstick, and people expect them.
@@ -79,7 +79,7 @@ These laws bind companies that sell food, probably not a recipe app. They are st
 | Rye, barley, oats or beer | 61, 64, 69, 71, 73, 81, 95, 96, 126, 133, 141, 142, 170, 199 |
 | Wine or dried fruit, so perhaps sulphites | 3, 7, 12, 14, 19, 23, 31, 60, 102, 112, 113, 115, 116, 125, 132, 172, 173, 187 |
 
-The nine allergens we do know were wrong for nine book recipes (21, 59, 80, 93, 104, 116, 166, 170, 173). All nine are corrected. Kranjska Klobasa (170) says only "may contain wheat", though it is served with rye bread, which holds gluten.
+The nine allergens Kucino knew first were wrong for nine book recipes (21, 59, 80, 93, 104, 116, 166, 170, 173). All nine are corrected. Kranjska Klobasa (170) says only "may contain wheat", though it is served with rye bread, which holds gluten.
 
 Of the older twenty recipes, falafel holds sesame seeds and tahini. Eight others name sesame, mustard or celery as possible traces.
 

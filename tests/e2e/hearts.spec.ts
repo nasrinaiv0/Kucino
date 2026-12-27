@@ -50,23 +50,27 @@ test('one heart keeps a dish and is taken back, on the dish and on Home alike', 
   await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
 })
 
-test('a heart that did not reach the server empties again and says why', async ({ page }) => {
-  await page.goto('/#/recipe/tinola')
-  await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
-  let release = () => {}
-  const held = new Promise<void>((resolve) => {
-    release = resolve
+test.describe('with the server out of reach', () => {
+  // Once the app's own worker answers for the page, a request it makes cannot be held back from here.
+  test.use({ serviceWorkers: 'block' })
+  test('a heart that did not reach the server empties again and says why', async ({ page }) => {
+    await page.goto('/#/recipe/tinola')
+    await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
+    let release = () => {}
+    const held = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route('**/v1/me/bookmarks/**', async (route) => {
+      await held
+      await route.abort()
+    })
+    await heart(page).click()
+    // It answers the touch at once, before the server has.
+    await expect(heart(page)).toHaveAttribute('aria-pressed', 'true')
+    release()
+    await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
+    await expect(page.getByText('No connection. Try again later.')).toBeVisible()
   })
-  await page.route('**/v1/me/bookmarks/**', async (route) => {
-    await held
-    await route.abort()
-  })
-  await heart(page).click()
-  // It answers the touch at once, before the server has.
-  await expect(heart(page)).toHaveAttribute('aria-pressed', 'true')
-  release()
-  await expect(heart(page)).toHaveAttribute('aria-pressed', 'false')
-  await expect(page.getByText('No connection. Try again later.')).toBeVisible()
 })
 
 test('Home shows the three dishes most people love, cook, and love after cooking', async ({ page }) => {
