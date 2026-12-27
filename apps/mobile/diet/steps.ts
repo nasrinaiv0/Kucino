@@ -27,7 +27,7 @@ const FACES: Record<Diet, string> = {
   vegetarian: 'palak_paneer',
   halal: 'lamb_karahi',
 }
-/** What a way of eating is called, here and on its row in the settings. */
+/** What a way of eating is called, here and on its row in the settings and on "Me". */
 export function dietName(diet: Diet) {
   switch (diet) {
     case 'any':
@@ -72,7 +72,7 @@ const kept = () =>
     'Nasa device mo lang ito. Ipinapadala sa Kucino para lang gawin ang plano mo, at hindi iniimbak doon.',
     'Resta solo su questo dispositivo. Arriva a Kucino solo per fare il tuo piano e non viene salvato.',
   )
-export function allergies(draft: Draft, set: Set): Question {
+export function allergies(draft: Draft, set: Set, go: string): Question {
   const tiles = allergyTiles(draft.allergies, 40, (allergies) => set({ allergies }))
   return {
     title: t('Any allergies?', 'May allergy ka ba?', 'Hai allergie?'),
@@ -82,7 +82,7 @@ export function allergies(draft: Draft, set: Set): Question {
       el('div', 'tiles', ...tiles),
       el('p', 'quiet', labelNote(), ' ', kept()),
     ),
-    go: t('Next', 'Susunod', 'Avanti'),
+    go,
     pass: {
       label: t('No allergies', 'Walang allergy', 'Nessuna allergia'),
       does: () => set({ allergies: [] }),

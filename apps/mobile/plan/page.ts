@@ -2,12 +2,13 @@ import type { Dish, Meal, Plan, Provider } from '../../../packages/contracts/pla
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { type Answer, ApiError, type Kitchen } from '../data.ts'
 import { eats } from '../diet/choice.ts'
-import { Ellipsis, Refresh } from '../icons.ts'
+import { Refresh } from '../icons.ts'
 import { head } from '../shell/chrome.ts'
 import { dock } from '../shell/dock.ts'
 import { glass } from '../shell/material.ts'
+import { meLink } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
-import { action, announce, button, el, fill, icon, local, t } from '../ui.ts'
+import { action, announce, el, fill, local, t } from '../ui.ts'
 import { brief } from './brief.ts'
 import { allowed, askConsent, choice, decide, letRead, NAMES, offerOf } from './consent.ts'
 import { day } from './day.ts'
@@ -27,7 +28,6 @@ import { adopt, asRequest, fresh, keepWish, readWish, type Wish } from './wish.t
 
 type Actions = {
   open: (card: RecipeCard, portions?: string) => void
-  settings: () => void
   origin: (country: string) => string
 }
 /** Where the screen stands. Each state says what may be drawn, so none can be half of two. */
@@ -148,10 +148,7 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
       week.root,
       el('div', 'plan-grid', body, side),
     ),
-    head(
-      title,
-      glass(button('circle', t('Settings', 'Mga setting', 'Impostazioni'), actions.settings, icon(Ellipsis))),
-    ),
+    head(title, glass(meLink())),
     box.root,
   )
   const answerOf = (): Answer | null =>

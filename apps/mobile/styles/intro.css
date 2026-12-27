@@ -258,10 +258,6 @@
   .intro-marks [data-at="now"] {
     background: var(--gold);
   }
-  /* In the options the row stands by itself, so it takes a heading's space above it. */
-  .sheet-body > .intro-again {
-    margin-block-start: 22px;
-  }
   /* A phone on its side: the picture at one end, the words at the other. */
   @media (orientation: landscape) and (max-height: 560px) {
     .intro-door {

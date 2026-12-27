@@ -584,3 +584,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Home does not jump:** the place of the menu cards is kept free until they come.
 - **Measured here**, in Chromium with the processor slowed four times and no graphics chip, before and after. Pictures: Home 1,487 to 648 KB, Explore 2,016 to 568 KB. Longest stop: Home 3.9 to 0.8 s, Explore 7.7 to 0.9 s. Jump of Home: 0.119 to 0.061. The recipe page in 3D is not proven faster: without a graphics chip nearly all of its time is drawing. **No real phone was measured.**
 - **Tests:** `tests/unit/pace.test.ts`, one more in `tests/unit/menu.test.ts`, `tests/e2e/speed.spec.ts`.
+
+## 27 December, settings and "Me" as pages of their own (Claude)
+
+- **Settings are a page** (`#/settings`, `apps/mobile/settings`) and no longer a pop-up. Everything is still there. Language, how you eat and the welcome are rows; meat, theme, steam and privacy stay open. A choice shows at once and the page stays where it is.
+- **"Me" is new** (`#/profile`, `apps/mobile/profile`): how someone eats, their allergies and countries, the next three planned meals, and the dishes they love and cooked, with "Cook again" for as many people as last time. Each answer opens its own question. There is no account, so there is no name, picture, points or level.
+- **It says where things are kept.** The answers and the planner are on this device. Hearts and cooked dishes are on Kucino's server under a random number.
+- **The way in:** the round button with three dots is now a person and leads to "Me", with the settings one tap further. The five tabs did not change.
+- **The way back** goes to the page and place someone came from. A recipe comes back for the same number of people, with the meat just chosen. Words typed to Kucino on the plan page are not kept, as with any change of tab; the plan itself is.
+- "Erase my data" asks in a sheet that can be closed, and the app then starts again from Home.
+- Eight new texts, in English, Filipino and Italian. The other 71 languages show them in English until they are translated.
+- **Tests:** `tests/e2e/settings.spec.ts`, `tests/e2e/profile-page.spec.ts`.

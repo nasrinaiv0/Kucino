@@ -27,17 +27,17 @@
   .circle.heart:active {
     transform: scale(0.94);
   }
-  /* The dots beside it go bare as well, and end where the text below them ends. */
-  .title-row .options {
+  /* The person beside it goes bare as well, and ends where the text below them ends. */
+  .title-row .me {
     margin-inline-end: -11px;
     background: none;
   }
-  .title-row .options svg {
+  .title-row .me svg {
     transition: transform 0.4s var(--snap);
   }
   @media (hover: hover) {
     .circle.heart:hover .heart-mark,
-    .title-row .options:hover svg {
+    .title-row .me:hover svg {
       transform: scale(1.1);
     }
   }

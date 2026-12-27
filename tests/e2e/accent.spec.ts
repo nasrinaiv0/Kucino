@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 const token = (name: string) =>
   `getComputedStyle(document.documentElement).getPropertyValue('${name}').trim()`
@@ -7,7 +8,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
   await page.goto('/#/')
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'own')
   const before = await page.evaluate(token('--action'))
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   const accents = page.getByRole('group', { name: 'Colour' })
   await expect(accents.getByRole('button')).toHaveCount(6)
   await expect(accents.getByRole('button', { name: 'Theme colour' })).toHaveAttribute('aria-pressed', 'true')
@@ -20,8 +21,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'sage')
   await expect(accents.getByRole('button', { name: 'Sage' })).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(token('--action'))).not.toBe(before)
-  await page.keyboard.press('Escape')
-  await expect(page.locator('dialog')).toHaveCount(0)
+  await leaveSettings(page)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'sage')
   // The accent is in the open tab's icon. The pill behind it is a shade of the ink, not of the accent.
@@ -42,7 +42,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
 test('keyboard focus is a soft glow, never a ring, and never in the accent colour', async ({ page }) => {
   await page.goto('/#/')
   // Focus that arrives by keyboard, as it does for people who do not touch the screen.
-  const focused = page.getByRole('button', { name: 'Settings' })
+  const focused = page.getByRole('link', { name: 'Me', exact: true })
   await focused.focus()
   await page.keyboard.press('Shift+Tab')
   await page.keyboard.press('Tab')

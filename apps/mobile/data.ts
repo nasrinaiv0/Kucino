@@ -105,6 +105,8 @@ export class Kitchen {
   active: Session[] = []
   /** How many people love and cook each dish. Only what the server says, and only while online. */
   popular: Popular[] = []
+  /** Whether the server has said what this person loves and cooked. Until then an empty list means nothing. */
+  told = false
   recovery: Offline | null = null
   disconnected = false
   denied = false
@@ -292,6 +294,7 @@ export class Kitchen {
       const meals = joinMeals(readMeals(stored(COOKED)), history)
       if (meals.length) preference(COOKED, JSON.stringify(meals))
       this.history = meals.filter(visible)
+      this.told = true
       await this.#cache('saved', this.saved)
       let live = active
       if (this.recovery) {
