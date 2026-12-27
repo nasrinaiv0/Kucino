@@ -117,7 +117,7 @@ test('dishes loved, cooked and planned are here, and each opens and leads back',
   await expect(week.getByRole('button')).toHaveText([
     /Today, lunch.*Chicken Adobo/,
     /Today, dinner.*Chicken Tinola/,
-    /breakfast.*Aglio/,
+    /breakfast.*aglio/,
   ])
   await expect(week.getByRole('link', { name: 'See all' })).toHaveAttribute('href', '#/planner')
 

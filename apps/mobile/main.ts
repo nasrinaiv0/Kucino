@@ -157,7 +157,18 @@ function show(page: Page, subject: string | null) {
     chrome(page.root)
     page.attached?.()
     document.title = page.title
-    page.root.querySelector('.page-scroll')?.scrollTo(0, places.get(shownAt) ?? 0)
+    returnTo(page, places.get(shownAt) ?? 0)
+  })
+}
+/** Back to where a page was left. Home fills in its tables a moment later, and is too short until then. */
+function returnTo(page: Page, top: number) {
+  const scroll = page.root.querySelector('.page-scroll')
+  if (!scroll) return
+  scroll.scrollTo(0, top)
+  const reached = scroll.scrollTop
+  if (reached >= top - 1) return
+  void comingSoon().then(() => {
+    if (scroll.scrollTop === reached) scroll.scrollTo(0, top)
   })
 }
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
@@ -264,7 +275,6 @@ async function route(portions?: string, arrival = 0) {
   const page = pageFor(kind, id, version, soon)
   if (page) {
     const before = shownAt
-    if (kind === 'profile') return { name: meName(), href: ME }
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     const dish = kind === 'dish' ? (id ?? null) : null
     const seen = active ? (current?.id ?? null) : lastDish

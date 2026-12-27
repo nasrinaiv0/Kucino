@@ -103,6 +103,10 @@
   .mine-parts .section-top {
     margin: 0 0 10px;
   }
+  /* Its touch area is taller than the line, and takes no more room for it. */
+  .mine-parts .section-top .more {
+    margin-block: -10px;
+  }
   .mine-parts .mine {
     margin-top: 0;
   }

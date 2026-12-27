@@ -77,6 +77,7 @@ test('another language is there at once, with the page and the finger where they
   await page.setViewportSize({ width: 390, height: 500 })
   await page.goto('/#/settings')
   await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 40))
+  await expect.poll(() => scrolled(page)).toBe(40)
   await page.getByRole('button', { name: 'Language: English' }).click()
   const sheet = page.getByRole('dialog', { name: 'Language' })
   await sheet.getByRole('searchbox').fill('ital')
@@ -102,7 +103,12 @@ test('a recipe is found again for as many people, at the same place, with the me
   await expect(page.locator('[data-line=beans] .amount')).toHaveText('300 g')
   // Too little to put the button out of reach, enough to see whether the place is kept.
   await page.locator('.scroll').evaluate((node) => node.scrollTo(0, 30))
-  await openSettings(page)
+  // A finger at that very point: a click by name first scrolls the page to its top here.
+  const link = await page.getByRole('link', { name: 'Me', exact: true }).boundingBox()
+  if (!link) throw new Error('There is no way to Me')
+  await page.touchscreen.tap(link.x + link.width / 2, link.y + link.height / 2)
+  await page.getByRole('link', { name: 'Settings', exact: true }).click()
+  await expect(title(page)).toHaveText('Settings')
   await leaveSettings(page)
   await expect(title(page)).toHaveText('Sinigang')
   await expect(page.locator('[data-line=beans] .amount')).toHaveText('300 g')
