@@ -22,7 +22,9 @@ Written on 26 December 2026. The rest of this page is kept as it was found, so t
 | Text under 12 | Closed. |
 | Messages vanished after 3.6 seconds | Better. They stay at least 5 seconds, longer for long ones, and a tap puts them away. |
 
-Still open: 1 and 7 (Codex), 5 (needs the legal text), and everything marked "Codex or legal" or "Could not check".
+Since 27 December the store builds open the live address (1) and Android targets 16 (7); neither was tried on a phone.
+
+Still open: 5 (needs the legal text), and everything marked "Codex or legal" or "Could not check".
 
 ## How to read it
 

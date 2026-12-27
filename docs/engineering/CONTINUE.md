@@ -17,7 +17,7 @@ Do not merge, deploy, sign, upload to a store, spend money, migrate production d
 | --- | --- |
 | Food facts nobody qualified has checked (allergies, vegetarian, halal, menu recipes) | [compliance.md](compliance.md#do-these-first) |
 | Privacy policy and contact address; rights to the recipe book, pictures, logo, icons, halal mark, voice, chefs' names and faces | [compliance.md](compliance.md#do-these-first), [credits.md](credits.md) |
-| Phone apps: hosted address instead of the test server, Android 16 target, name without "Demo", signing | [native-recipes.md](native-recipes.md#build-workflow) |
+| Phone apps: store accounts, the app id, signing, a first build by Apple's tools, a real database for the live site | [native-recipes.md](native-recipes.md#build-workflow) |
 | Never run on a real iPhone or Android phone: glass, voice, backup, speed, screen readers | [native-recipes.md](native-recipes.md#platform-runtime-gate), [platform-checklist.md](platform-checklist.md) |
 | Machine-translated and helper-translated texts no native speaker has read | [review-request.md](review-request.md) |
 | The public site keeps saved dishes and history only until its server restarts, and shows no shared totals | [change journal](change-log.md) |

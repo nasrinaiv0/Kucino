@@ -83,7 +83,7 @@ The page works fully without an app. In an app it asks for a few things that a w
 - iPhone: `ShellOrder.swift` and `Shell.swift`, handler `shell`. Android: `ShellOrder.java` and `Shell.java`. Page: `phone.ts` and `haptics.ts` in `apps/mobile/shell`.
 - Android passes the page a private message channel after each load. `addJavascriptInterface` would open the app to every frame, the video player's included.
 - The bottom bar stays in the page. A second, native one would show the same tabs twice.
-- Not built: a share sheet, because the page has nothing to share but a loopback address.
+- Not built: a share sheet, because the page has nothing to share but its own address.
 
 ## Voice
 
