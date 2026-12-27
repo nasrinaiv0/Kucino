@@ -97,7 +97,7 @@ test('a recipe is found again for as many people, at the same place, with the me
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/?quality=lite#/recipe/sinigang')
+  await page.goto('/#/recipe/sinigang')
   await expect(title(page)).toHaveText('Sinigang')
   await page.getByRole('button', { name: 'Increase quantity' }).click()
   await expect(page.locator('[data-line=beans] .amount')).toHaveText('300 g')
