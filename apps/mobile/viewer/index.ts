@@ -15,11 +15,12 @@ import {
   steamWanted,
   t,
 } from '../ui.ts'
+import { airOf } from './airs.ts'
 import { arrive, leave } from './cue.ts'
 import { ramp, type Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
 import type { Stage } from './stage.ts'
-import { type Air, Steam } from './steam.ts'
+import { Steam } from './steam.ts'
 import { still } from './still.ts'
 import { quality } from './tier.ts'
 
@@ -57,22 +58,6 @@ const place = (node: HTMLElement, box: Rect) => {
   node.style.left = `${box.x}px`
   node.style.top = `${box.y}px`
 }
-/** What rises or falls from each dish. A visual cue, never a sign that food is safe. */
-const AIR = new Map<string, Air>([
-  ...[
-    'adobo',
-    'aglio',
-    'kare',
-    'pancit',
-    'sinigang',
-    'sinigang_beef',
-    'sinigang_chicken',
-    'sinigang_lamb',
-    'tinola',
-  ].map((id) => [id, 'hot'] as const),
-  ['gelato', 'cold'],
-  ['halo', 'cold'],
-])
 function pin(b: HTMLButtonElement, label: string) {
   b.setAttribute('aria-label', label)
   b.title = label
@@ -243,7 +228,7 @@ export class Viewer {
   #vapour() {
     this.#steam?.dispose()
     this.#steam = null
-    const air = AIR.get(this.#scaled.recipe.id)
+    const air = airOf(this.#scaled.recipe.id)
     if (!air || !steamWanted()) return
     this.#steam = new Steam(air, quality())
     this.root.append(this.#steam.root)

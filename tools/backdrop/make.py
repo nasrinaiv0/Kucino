@@ -200,7 +200,7 @@ def photograph(dish, scene_of, options):
     # High on the left, as on the dishes, and one behind, where a bowl of sauce mirrors it: it
     # draws wet edges and lets leaves glow. What lies far back gets as much light as what lies near.
     lamp((-0.62, 0.12, 0.8), 13, 0.36, (1, 0.93, 0.83), (0, 0.12, 0))
-    lamp((0.08, 1.0, 0.72), 6, 0.26, (1, 0.88, 0.72), (0.05, 0.15, 0))
+    lamp((0.08, 1.0, 0.72), 6 * scene_of.get("glint", 1), 0.26, (1, 0.88, 0.72), (0.05, 0.15, 0))
     table(linear(scene_of["table"]))
     eye = camera()
     stand_in(scene_of.get("stand", 0.55))

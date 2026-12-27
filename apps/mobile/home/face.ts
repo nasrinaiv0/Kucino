@@ -2,7 +2,9 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { framed } from '../gallery/framed.ts'
 import { photosFor } from '../gallery/photos.ts'
 import { picture } from '../ui.ts'
+import { airOf } from '../viewer/airs.ts'
 import { behindStill, still, toneOfStill } from '../viewer/still.ts'
+import { vapour } from './air.ts'
 
 /** A model looks best a little closer than its still, so that the food fills the card. */
 const CLOSER = 'model framed'
@@ -13,10 +15,16 @@ const CLOSER = 'model framed'
 export function dishFace(card: RecipeCard, size: 'card' | 'large' = 'card') {
   const photo = photosFor(card.id)[0]
   if (photo)
-    return { image: size === 'large' ? framed(photo) : picture(photo.thumb), behind: null, tone: photo.tone }
+    return {
+      image: size === 'large' ? framed(photo) : picture(photo.thumb),
+      behind: null,
+      air: null,
+      tone: photo.tone,
+    }
   if (!card.preview) return null
   const image = still(card.id, card.preview.url)
   image.className = CLOSER
-  return { image, behind: behindStill(card.id), tone: toneOfStill(card.id) }
+  const air = size === 'large' ? airOf(card.id) : null
+  return { image, behind: behindStill(card.id), air: air && vapour(air), tone: toneOfStill(card.id) }
 }
 export const pictured = (card: RecipeCard) => photosFor(card.id).length > 0

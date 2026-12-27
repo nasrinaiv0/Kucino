@@ -3,8 +3,8 @@
     "table": "#5d2f15",
     "things": [
       { "food": "soy", "at": [0.86, 0.14], "size": 0.66 },
-      { "food": "garlic", "at": [0.16, 0.12], "size": 0.86, "turn": 200 },
-      { "food": "bay", "at": [0.04, 0.72], "size": 0.62, "turn": 55 },
+      { "food": "bay", "at": [0.2, 0.12], "size": 0.72, "turn": 25 },
+      { "food": "garlic", "at": [0.0, 0.75], "size": 0.62, "turn": 200 },
       { "food": "peppercorns", "at": [0.55, 0.06], "size": 0.5 },
       { "food": "peppercorns", "at": [0.93, 0.74], "size": 0.36 }
     ]
@@ -21,7 +21,7 @@
   "tinola": {
     "table": "#59431a",
     "things": [
-      { "food": "ginger", "at": [0.2, 0.15], "size": 0.68, "turn": 10 },
+      { "food": "ginger", "at": [0.18, 0.12], "size": 0.68, "turn": 10 },
       { "food": "chili_leaves", "at": [0.85, 0.11], "size": 0.6, "turn": 20 },
       { "food": "garlic", "at": [0.02, 0.76], "size": 0.45 },
       { "food": "papaya", "at": [0.98, 0.75], "size": 0.6, "turn": 50 }
@@ -38,6 +38,7 @@
   },
   "pancit": {
     "table": "#3f4319",
+    "glint": 0.25,
     "things": [
       { "food": "calamansi", "at": [0.17, 0.12], "size": 0.58, "turn": 0 },
       { "food": "carrot", "at": [0.8, 0.08], "size": 0.78, "turn": -35 },
@@ -49,8 +50,8 @@
     "table": "#4d4316",
     "things": [
       { "food": "olive_oil", "at": [0.87, 0.12], "size": 0.62 },
-      { "food": "garlic", "at": [0.16, 0.12], "size": 0.86, "turn": 200 },
-      { "food": "peperoncino", "at": [0.03, 0.75], "size": 0.55, "turn": 60 },
+      { "food": "peperoncino", "at": [0.22, 0.12], "size": 0.62, "turn": 25 },
+      { "food": "garlic", "at": [0.0, 0.75], "size": 0.62, "turn": 200 },
       { "food": "spaghetti", "at": [0.97, 0.76], "size": 0.8, "turn": 30 }
     ]
   },

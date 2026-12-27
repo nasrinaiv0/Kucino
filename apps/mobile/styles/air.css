@@ -1,0 +1,164 @@
+/*
+ * What rises from a hot dish or falls from a frozen one on its card (home/air.ts), and the depth
+ * of a card under the finger. One small picture that only shifts and fades. Without motion it
+ * rests in its first pose, which is a picture worth looking at on its own.
+ */
+@layer air {
+  .vapour,
+  .vapour i {
+    position: absolute;
+    pointer-events: none;
+  }
+  .vapour {
+    inset: -14% 11% 44%;
+    opacity: 0.85;
+  }
+  /* Mist leaves the ice, falls over the rim and runs out on the table. */
+  .vapour.cold {
+    inset: 8% -18% 6%;
+    opacity: 0.62;
+  }
+  .vapour i {
+    inset: 0;
+    background: url(@steam@) 0 0 / 400% 100% no-repeat;
+    opacity: 0;
+  }
+  .vapour.cold i {
+    background-image: url(@mist@);
+  }
+  .vapour i:nth-child(1) {
+    opacity: 1;
+  }
+  .vapour i:nth-child(2) {
+    background-position-x: 33.333%;
+  }
+  .vapour i:nth-child(3) {
+    background-position-x: 66.667%;
+  }
+  .vapour i:nth-child(4) {
+    background-position-x: 100%;
+  }
+  .deck li:nth-child(even) .vapour {
+    scale: -1 1;
+  }
+  :root[data-calm] .vapour {
+    display: none;
+  }
+  @media (prefers-contrast: more) {
+    .vapour {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Paused, not absent: a dish that leaves the front keeps the pose it had. */
+    .deck .vapour i {
+      --beat: 1.7s;
+      animation: vapour-rise calc(var(--beat) * 4) linear infinite paused;
+      animation-delay: calc(var(--beat) * -5);
+    }
+    .deck .vapour.cold i {
+      --beat: 2.4s;
+      animation-name: vapour-sink;
+    }
+    .deck .vapour i:nth-child(2) {
+      animation-delay: calc(var(--beat) * -4);
+    }
+    .deck .vapour i:nth-child(3) {
+      animation-delay: calc(var(--beat) * -3);
+    }
+    .deck .vapour i:nth-child(4) {
+      animation-delay: calc(var(--beat) * -2);
+    }
+    :root:not([data-calm]) .deck li[data-alive] .vapour i {
+      animation-play-state: running;
+    }
+    /* Depth under the finger: what lies far behind the dish lags, the dish hardly moves, and its
+       vapour runs ahead and leans into the turn. The card's own place in the row is asked for by
+       name, since the card clips and so counts as a scroller itself. */
+    @supports (view-timeline: --turn inline) {
+      .deck li {
+        view-timeline: --turn inline;
+      }
+      .deck .face :is(.behind, .model, .vapour) {
+        animation: air-near linear both;
+        animation-timeline: --turn;
+      }
+      .deck .face .behind {
+        animation-name: air-far;
+      }
+      .deck .face .vapour {
+        --shift: 8%;
+        --lean: 7deg;
+      }
+    }
+  }
+  /* The picture behind is drawn a little larger than its card, so no edge of it is ever seen. */
+  @keyframes air-far {
+    0% {
+      transform: scale(1.2) translateX(-8%);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+    100% {
+      transform: scale(1.2) translateX(8%);
+    }
+  }
+  @keyframes air-near {
+    0% {
+      translate: calc(var(--shift, 3%) * -1);
+      rotate: calc(var(--lean, 0deg) * -1);
+    }
+    50% {
+      translate: 0;
+      rotate: 0deg;
+    }
+    100% {
+      translate: var(--shift, 3%);
+      rotate: var(--lean, 0deg);
+    }
+  }
+  /* Each moment travels as fast as the vapour in it did, so where two overlap they agree. */
+  @keyframes vapour-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(18%) scaleX(0.95);
+    }
+    13% {
+      opacity: 0.72;
+    }
+    25% {
+      opacity: 1;
+      transform: none;
+    }
+    37% {
+      opacity: 0.72;
+    }
+    50%,
+    100% {
+      opacity: 0;
+      transform: translateY(-18%) scaleX(1.06);
+    }
+  }
+  @keyframes vapour-sink {
+    0% {
+      opacity: 0;
+      transform: translateY(-10%) scaleX(0.94);
+    }
+    13% {
+      opacity: 0.72;
+    }
+    25% {
+      opacity: 1;
+      transform: none;
+    }
+    37% {
+      opacity: 0.72;
+    }
+    50%,
+    100% {
+      opacity: 0;
+      transform: translateY(10%) scaleX(1.08);
+    }
+  }
+}
