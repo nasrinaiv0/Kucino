@@ -2,8 +2,16 @@ import type { Allergen, DishFacts } from '../../../packages/contracts/nutrition.
 import { WarningCircle } from '../icons.ts'
 import { type Child, el, icon, t, writing } from '../ui.ts'
 
-/** The name of an allergen, wherever one is shown. Shrimp, crab, mussels and squid share one. */
-export function allergenName(allergen: Allergen) {
+/** The cereals that "gluten" stands for here. A dish with any of them has this allergen. */
+export const grains = () => t('wheat, rye, barley', 'trigo, rye, barley', 'frumento, segale, orzo')
+/** The name of an allergen, wherever a list of them is shown. */
+export const allergenName = (allergen: Allergen) =>
+  allergen === 'wheat' ? `${allergenWord(allergen)} (${grains()})` : allergenWord(allergen)
+/**
+ * The same in one or two words, for where there is little room and the person chose it already.
+ * Shrimp, crab, mussels and squid share one.
+ */
+export function allergenWord(allergen: Allergen) {
   switch (allergen) {
     case 'milk':
       return t('Milk', 'Gatas', 'Latte')
@@ -20,9 +28,19 @@ export function allergenName(allergen: Allergen) {
     case 'soy':
       return t('Soy', 'Toyo', 'Soia')
     case 'wheat':
-      return t('Wheat', 'Trigo', 'Frumento')
+      return t('Gluten', 'Gluten', 'Glutine')
+    case 'sesame':
+      return t('Sesame', 'Linga', 'Sesamo')
     case 'coconut':
       return t('Coconut', 'Niyog', 'Cocco')
+    case 'celery':
+      return t('Celery', 'Celery', 'Sedano')
+    case 'mustard':
+      return t('Mustard', 'Mustasa', 'Senape')
+    case 'lupin':
+      return t('Lupin', 'Lupin', 'Lupini')
+    case 'sulphites':
+      return t('Sulphites', 'Sulfites', 'Solfiti')
   }
 }
 const row = (label: string, allergens: Allergen[]) =>

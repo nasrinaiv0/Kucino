@@ -34,7 +34,9 @@ test('a dish on the menu can be cooked: amounts for any number of people, steps 
   await expect(amount(page, 'Dried chickpeas')).toHaveText('250 g')
   await expect(page.locator('.menu-recipe .instructions li')).toHaveCount(8)
   await expect(page.getByText('Nobody at Kucino has cooked it yet.')).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Allergy notice' })).toContainText('Wheat')
+  await expect(page.getByRole('region', { name: 'Allergy notice' })).toContainText(
+    'Gluten (wheat, rye, barley)',
+  )
   const people = page.getByRole('textbox', { name: 'Number of servings' })
   await expect(page.getByText('Numbers inside the steps are for 4.')).toBeHidden()
   await people.fill('2')

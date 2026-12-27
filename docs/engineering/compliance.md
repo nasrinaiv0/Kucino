@@ -10,7 +10,7 @@ How Kucino holds up against Apple's and Google's design and store rules is in [p
 
 | | What | Why | Who | When |
 | --- | --- | --- | --- | --- |
-| 1 | **Add sesame, celery, mustard, lupin and sulphites. Say "gluten", not only "wheat".** | Nobody can tap them as an allergy, so no dish is marked for them. Our falafel has sesame. 19 book recipes have celery or mustard. | Codex (list), code (screens) | Now |
+| 1 | **Have the new allergy facts checked.** Sesame, celery, mustard, lupin and sulphites were added on 27 December 2026, and "wheat" is now "gluten (wheat, rye, barley)". | The facts come from reading recipes and from estimates. | A food expert, with Codex | Now |
 | 2 | **Have a food expert read the allergen lists.** | They now follow the written ingredients, but no expert has read them. | Owner finds one | Now, the 200 book recipes are in the app |
 | 3 | **Check "vegetarian" on dishes with hard cheese.** | Parmesan is made with calf rennet (from a search extract, not read). [Nine dishes](#vegetarian-and-halal) marked vegetarian use it or a cheese like it. | Owner decides, code changes | Now |
 | 4 | **Publish a privacy policy and a contact address.** | There is neither, in the app or on the web. Apple requires the policy. So does Google (from a search extract, not read). | Owner and a lawyer write, code links | Now for the web copy, required for the stores |
@@ -60,13 +60,19 @@ Read from the code, not measured on a phone or at the web host.
 
 ### Allergens
 
-Kucino knows nine: milk, egg, fish, shellfish, peanut, nuts, soy, wheat and coconut (`packages/contracts/nutrition.ts`).
+Kucino knows fourteen: milk, egg, fish, shellfish, peanut, nuts, soy, gluten, sesame, coconut, celery, mustard, lupin and sulphites (`packages/contracts/nutrition.ts`). `tools/allergy-facts.ts` reads them out of the written recipes.
 
 | List | What we lack |
 | --- | --- |
+<<<<<<< HEAD
 | United States, 9 (from a search extract, not read) | Sesame |
 | European Union, 14 (from a search extract, not read) | Sesame, celery, mustard, lupin, sulphites. Gluten beyond wheat (rye, barley, oats). Molluscs and crustaceans are one choice for us, two in the EU. |
 | Philippines | Allergens must be named on packed food (from a search extract, not read). We could not see the list. |
+=======
+| United States, 9 | Nothing |
+| European Union, 14 | Molluscs and crustaceans are one choice for us, two in the EU. Oats are under "may contain gluten", with no choice of their own. |
+| Philippines | An official list exists for packed food. We could not see it. |
+>>>>>>> work/allergens
 
 These laws bind companies that sell food, probably not a recipe app. They are still the best yardstick, and people expect them.
 
@@ -83,7 +89,13 @@ The nine allergens we do know were wrong for nine book recipes (21, 59, 80, 93, 
 
 Of the older twenty recipes, falafel holds sesame seeds and tahini, but only its safety line says so. Eight others name sesame, mustard or celery as possible traces, also only there.
 
+<<<<<<< HEAD
 **Met:** "Always check the label. This list may miss some." stands on the dish page and where allergies are chosen (`apps/mobile/facts/allergy.ts`). The short warnings on cards and in plans do not carry it. A typed allergy Kucino does not know stops the plan instead of being ignored (`apps/mobile/plan/reply.ts`).
+=======
+All of these now carry the allergen on the dish, checked by number on 27 December 2026, and so does the falafel its sesame. Six recipes still tell in their safety line which packet to read.
+
+**Met:** "Always check the label. This list may miss some." stands wherever allergens are shown (`apps/mobile/facts/allergy.ts`). A typed allergy Kucino does not know stops the plan instead of being ignored (`apps/mobile/plan/reply.ts`).
+>>>>>>> work/allergens
 
 ### Vegetarian and halal
 

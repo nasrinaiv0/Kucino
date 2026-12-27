@@ -1,12 +1,11 @@
 /** The three questions. Each fills its own part of the draft and says when it is answered. */
-import { ALLERGENS, type Allergen } from '../../../packages/contracts/nutrition.ts'
+import type { Allergen } from '../../../packages/contracts/nutrition.ts'
 import { DIETS, type Diet, suits } from '../../../packages/domain/diet.ts'
-import { allergenName, labelNote } from '../facts/allergy.ts'
+import { labelNote } from '../facts/allergy.ts'
 import { framed } from '../gallery/framed.ts'
 import type { Soon } from '../menu/dishes.ts'
-import { tile } from '../plan/food-sheet.ts'
-import { MARKS } from '../plan/pictures.ts'
-import { button, el, icon, pressed, t } from '../ui.ts'
+import { allergyTiles } from '../plan/allergy-tiles.ts'
+import { button, el, pressed, t } from '../ui.ts'
 import type { Land } from './countries.ts'
 import type { Answers } from './kept.ts'
 import { photoTile } from './tiles.ts'
@@ -74,13 +73,7 @@ const kept = () =>
     'Resta solo su questo dispositivo. Arriva a Kucino solo per fare il tuo piano e non viene salvato.',
   )
 export function allergies(draft: Draft, set: Set): Question {
-  let chosen = draft.allergies
-  const tiles = ALLERGENS.map((name) =>
-    tile(allergenName(name), icon(MARKS[name], 40), chosen.includes(name), (on) => {
-      chosen = ALLERGENS.filter((one) => (one === name ? on : chosen.includes(one)))
-      set({ allergies: chosen })
-    }),
-  )
+  const tiles = allergyTiles(draft.allergies, 40, (allergies) => set({ allergies }))
   return {
     title: t('Any allergies?', 'May allergy ka ba?', 'Hai allergie?'),
     body: el(

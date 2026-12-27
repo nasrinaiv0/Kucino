@@ -108,7 +108,7 @@ test('an allergy Kucino cannot check stops the dishes until the person decides',
   await expect(page.locator('.plan')).toHaveAttribute('data-stage', 'ready')
   await expect(page.locator('.plan-dishes')).toBeVisible()
   await expect(page.locator('.plan-talk')).toContainText('I cannot check “kiwi”. Read every label.')
-  await say(page, 'allergic to sesame')
+  await say(page, 'allergic to mango')
   await steps.first().click()
   await allergy(page, 'Milk').click()
   await done(page)

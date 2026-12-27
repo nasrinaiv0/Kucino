@@ -214,7 +214,7 @@
     gap: 6px;
     margin-top: 8px;
   }
-  /* Whole rows of them: nine allergies three by three, eight favourites four by four. */
+  /* Whole rows of them: eight allergies and "More" three by three, eight favourites four by four. */
   @container foods (min-width: 310px) {
     .tiles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -275,6 +275,16 @@
     max-width: 100%;
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+  /* What a tile stands for or brings, in small under its name. */
+  .tile-small {
+    max-width: 100%;
+    font-size: 0.78em;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    color: var(--sub);
   }
   .tile-tick {
     position: absolute;

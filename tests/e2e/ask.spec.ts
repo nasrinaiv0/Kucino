@@ -117,6 +117,41 @@ test('a dish with their allergen carries a sign that names it, and comes after t
   await page.goto('/#/recipe/halo')
   await expect(page.getByRole('region', { name: 'Allergy notice' })).toContainText('Has milk')
 })
+test('the rarer allergies wait behind one press, and one that was chosen never hides again', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Anything', exact: true }).click()
+  await expect(question(page, 'Any allergies?')).toBeVisible()
+  const tiles = page.locator('.ask-allergies .tile:visible')
+  // Three rows of three. The last names two of those behind it, so nobody thinks they are missing.
+  await expect(tiles).toHaveCount(9)
+  await expect(tiles.last()).toHaveText('More sesame, coconut…')
+  await expect(tiles.nth(7)).toHaveText('Gluten wheat, rye, barley')
+  await tiles.last().click()
+  await expect(tiles).toHaveCount(14)
+  await expect(page.getByRole('button', { name: 'Sesame' })).toBeFocused()
+  const names = ['Sesame', 'Celery', 'Mustard', 'Lupin', 'Sulphites']
+  for (const name of names) await page.getByRole('button', { name, exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Next' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Back' }).click()
+  for (const name of names)
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true')
+  // Coconut is the only one left behind the press.
+  await expect(tiles).toHaveCount(14)
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'All countries' }).click()
+  await expect(screen(page)).toHaveCount(0)
+  expect(JSON.parse((await kept(page, 'kucino-food')) ?? '').allergies).toEqual([
+    ...['sesame', 'celery', 'mustard', 'lupin', 'sulphites'],
+  ])
+  await page.goto('/#/explore')
+  await expect(page.locator('.photo-card', { hasText: 'Falafel' }).first()).toContainText('Has sesame')
+  await page.goto('/#/dish/falafel')
+  await expect(page.getByRole('region', { name: 'Allergy notice' })).toContainText('Has sesame')
+})
 test('the countries they love come first', async ({ page }) => {
   await page.goto('/')
   await answer(page, 'Anything', [], ['Italy'])

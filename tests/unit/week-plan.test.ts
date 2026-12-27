@@ -386,7 +386,7 @@ test('a request outside the limits is refused', () => {
   refused({ text: 'plan my week' })
   refused({ adults: 0, kids: 0 })
   refused({ adults: 13 })
-  refused({ allergies: ['sesame'] })
+  refused({ allergies: ['kiwi'] })
   refused(pesos(-5))
   // An allergy must be sent, even as an empty list: nothing about one is ever assumed.
   refused({ allergies: undefined })
