@@ -4,6 +4,7 @@ import type { Strict } from '../../../packages/domain/diet.ts'
 import type { MAINS, TYPES } from '../explore/facets.ts'
 import { AI_IMAGE, type Focus, type Photo, photosFor } from '../gallery/photos.ts'
 import type { Air } from '../viewer/steam.ts'
+import type { Places } from './books.ts'
 
 /** A dish in 3D, raised from its photograph (tools/plated). */
 export type Plated = {
@@ -40,8 +41,8 @@ export type Soon = {
   recipe?: true
   /** Preparing, cooking and waiting together. */
   minutes?: number
-  /** Its place on The Vegetarian Table, from 1. */
-  table?: number
+  /** Where it stands in the owner's menus. */
+  places?: Places
 }
 type Shot = [
   shot: number,

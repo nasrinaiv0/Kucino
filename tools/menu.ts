@@ -12,6 +12,7 @@ import { readDrafts } from '../apps/api/drafts.ts'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
 import type { Picture } from '../apps/mobile/intro/pictures.ts'
+import type { Book, Places, Region, Shape } from '../apps/mobile/menu/books.ts'
 import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
 import { ALLERGENS } from '../packages/contracts/nutrition.ts'
 import { STRICT } from '../packages/domain/diet.ts'
@@ -92,8 +93,43 @@ function named(file: string, data: Buffer, part = '') {
   const mark = createHash('sha256').update(data).digest('hex').slice(0, 16)
   return `${name}${part}-${mark}.${part ? 'webp' : kind}`
 }
-/** The owner's menus, each with its dishes in order. */
-const menus = z.strictObject({ vegetarian: z.array(id).min(1) })
+const cover = z.array(id).min(1).max(4)
+const lands = z.array(z.string().regex(/^[A-Z]{2}$/))
+/**
+ * The owner's menus. One is a list of its dishes in order. The other is a book in regions of the
+ * same size: a dish has its place there by its number in the library, so new ones find theirs.
+ */
+export const menus = z.strictObject({
+  vegetarian: z.strictObject({ cover, dishes: z.array(id).min(1) }),
+  europe: z.strictObject({
+    cover,
+    numbered: z.string().regex(/^[a-z]$/),
+    /** Dishes that have their number from another menu. */
+    also: z.record(id, z.int().positive()),
+    regions: z.array(
+      z.strictObject({ id, called: lands.min(1).max(2), with: lands, cover: id }) satisfies z.ZodType<Region>,
+    ),
+  }),
+})
+/** The place of each dish in the menus, and what the app has to know about the menus themselves. */
+export function shelved(known: Dishes, { vegetarian, europe }: Partial<z.infer<typeof menus>>) {
+  const listed = vegetarian?.dishes ?? []
+  const places = new Map<string, Places>()
+  for (const [dish, { library }] of Object.entries(known)) {
+    const number = europe && library.startsWith(europe.numbered) ? Number(library.slice(1)) : 0
+    const own = { europe: europe?.also[dish] ?? number, vegetarian: listed.indexOf(dish) + 1 }
+    if (own.europe || own.vegetarian)
+      places.set(dish, {
+        ...(own.europe && { europe: own.europe }),
+        ...(own.vegetarian && { vegetarian: own.vegetarian }),
+      })
+  }
+  const books: Record<Book, Shape> = {
+    europe: { cover: europe?.cover ?? [], regions: europe?.regions ?? [] },
+    vegetarian: { cover: vegetarian?.cover ?? [], regions: [] },
+  }
+  return { places, books, named: [...listed, ...Object.keys(europe?.also ?? {})] }
+}
 const optionalJSON = async (file: string, without: unknown) => (existsSync(file) ? read(file) : without)
 /** Cutting a picture is slow and always ends the same, so what was cut before is used again. */
 const CUT = '.cache/tiles'
@@ -130,9 +166,13 @@ export async function menuLibrary(
 ) {
   const { known, held } = await records(directory)
   const eaten = diets.parse(await read(join(directory, 'diet.json')))
-  const table = menus.partial().parse(await optionalJSON(join(directory, 'menus.json'), {})).vegetarian ?? []
+  const {
+    places,
+    books,
+    named: listed,
+  } = shelved(known, menus.partial().parse(await optionalJSON(join(directory, 'menus.json'), {})))
   const written = new Map(readDrafts(join(directory, 'recipes')).map((draft) => [draft.id, wholeTime(draft)]))
-  const stray = [...Object.keys(held), ...Object.keys(eaten), ...table, ...written.keys()].filter(
+  const stray = [...Object.keys(held), ...Object.keys(eaten), ...listed, ...written.keys()].filter(
     (one) => !known[one],
   )
   if (stray.length) throw new Error(`Pictures or facts of an unknown dish: ${stray.join(', ')}`)
@@ -179,12 +219,12 @@ export async function menuLibrary(
         contains: eaten[dish]?.contains ?? [],
         may: eaten[dish]?.may ?? [...ALLERGENS],
         ...(written.has(dish) && { recipe: true as const, minutes: written.get(dish) ?? 0 }),
-        ...(table.includes(dish) && { table: table.indexOf(dish) + 1 }),
+        ...(places.has(dish) && { places: places.get(dish) ?? {} }),
         plate: await raised(dish, held[dish]?.find((one) => one.shot === SHOTS.above)?.from),
         shots: photos.map((one) => [
           ...([one.shot, one.src, one.thumb, one.width, one.height, one.tone, one.focus] as const),
         ]),
       })
   }
-  return { cooked, soon, all }
+  return { cooked, soon, all, books }
 }

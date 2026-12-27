@@ -26,12 +26,12 @@ test('dishes to come show finished plates first and the rest when asked', async 
   const places = await waiting(page).locator('small').allTextContents()
   expect(new Set(places.slice(0, 8)).size).toBe(8)
   await page.getByRole('button', { name: 'Show all dishes' }).press('Enter')
-  await expect(waiting(page)).toHaveCount(289)
+  await expect(waiting(page)).toHaveCount(111)
   // The keyboard goes on with the first dish the button brought.
   await expect(waiting(page).nth(24)).toBeFocused()
   // The recipes are asked for again when the page opens, and the list stays open when they come.
   await page.waitForLoadState('networkidle')
-  await expect(waiting(page)).toHaveCount(289)
+  await expect(waiting(page)).toHaveCount(111)
   await expect(page.getByRole('button', { name: 'Show all dishes' })).toBeHidden()
   // None of them carries the halal mark: nobody has checked what is in them.
   await expect(page.locator('.soon .halal')).toHaveCount(0)

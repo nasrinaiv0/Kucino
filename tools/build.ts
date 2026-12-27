@@ -46,7 +46,7 @@ const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('
   ...Object.keys(known),
 ])
 // The owner's own pictures of a dish come before photos from elsewhere.
-const { cooked, soon, all } = await menuLibrary(
+const { cooked, soon, all, books } = await menuLibrary(
   'content/menu',
   recipeIds,
   emit,
@@ -89,6 +89,7 @@ const js = await build({
   define: {
     __PHOTOS__: JSON.stringify(photos),
     __MENU__: JSON.stringify(soon),
+    __BOOKS__: JSON.stringify(books),
     __VIDEOS__: JSON.stringify(videos),
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
