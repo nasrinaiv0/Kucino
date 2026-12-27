@@ -31,7 +31,7 @@ export function bookCard(book: Book, dishes: readonly Soon[]) {
   if (!photo) return null
   const image = el(
     'span',
-    'spread',
+    'covers',
     ...photos.map(({ src }) => {
       const one = picture(src)
       one.loading = 'lazy'

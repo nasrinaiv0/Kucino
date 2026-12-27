@@ -80,7 +80,8 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
 
         policy = Navigation(sources: Set(links.split(separator: "\n").map(String.init)))
         WKContentRuleListStore.default().compileContentRuleList(
-            forIdentifier: "KucinoLoopback", encodedContentRuleList: rules
+            forIdentifier: "KucinoNetwork",
+            encodedContentRuleList: rules.replacingOccurrences(of: Navigation.localRule, with: Navigation.siteRule)
         ) { [weak self] list, _ in
             guard let self else { return }
             guard let list else { return self.unavailable() }
@@ -266,7 +267,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         var error = UIContentUnavailableConfiguration.empty()
         error.image = UIImage(systemName: "book.closed")
         error.text = String(localized: "Recipes unavailable")
-        error.secondaryText = String(localized: "Check that the local demo server is running.")
+        error.secondaryText = String(localized: "Check your internet connection.")
         error.button = .filled()
         error.button.title = String(localized: "Try again")
         error.button.buttonSize = .large
