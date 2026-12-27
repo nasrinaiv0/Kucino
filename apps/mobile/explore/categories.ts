@@ -1,4 +1,5 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { miniOf } from '../gallery/mini.ts'
 import { dishFace, pictured } from '../home/face.ts'
 import { gather } from '../meats/family.ts'
 import type { Soon } from '../menu/dishes.ts'
@@ -24,7 +25,10 @@ export function categories(all: RecipeCard[], choice?: Choice, soon: readonly So
     const face = shot ?? (later ? null : (free[0] ?? dishes[0]))
     if (!face && !later) return []
     if (face) taken.add(face.id)
-    const look = face ? dishFace(face) : later && { image: picture(later.thumb), tone: later.tone }
+    const look = face
+      ? dishFace(face, 'small')
+      : later && { image: picture(miniOf(later.thumb)), tone: later.tone }
+    if (look) look.image.loading = 'lazy'
     const photo = el('span', 'category-photo box', look?.image)
     if (look?.tone) photo.style.setProperty('--tone', look.tone)
     const item = el('a', 'category', photo, el('span', '', valueName(type)))

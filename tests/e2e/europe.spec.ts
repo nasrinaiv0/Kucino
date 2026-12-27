@@ -49,19 +49,31 @@ test('Home and Explore open the book, and Back from a dish leads to its region a
   const tart = dishes(page).filter({ hasText: 'Tarte Tatin' })
   await tart.scrollIntoViewIfNeeded()
   await still(page)
-  const before = await top(page)
-  expect(before).toBeGreaterThan(400)
+  // Playwright may scroll once more to reach the card, so the place that counts is where it was pressed.
+  await page.evaluate(() =>
+    document.addEventListener(
+      'click',
+      () => {
+        document.body.dataset.place = String(document.querySelector('.page-scroll')?.scrollTop)
+      },
+      { capture: true, once: true },
+    ),
+  )
   await tart.click()
+  const before = Number(await page.locator('body').getAttribute('data-place'))
+  expect(before).toBeGreaterThan(400)
   await expect(title(page, 'Tarte Tatin')).toBeVisible()
   // The arrow in the page and the phone's own way back both lead there.
   await page.getByRole('link', { name: 'The European Table' }).click()
   await expect(region(page, 'France')).toHaveAttribute('aria-selected', 'true')
   await expect.poll(() => top(page)).toBe(before)
+  await tart.click({ trial: true })
+  const again = await top(page)
   await tart.click()
   await expect(title(page, 'Tarte Tatin')).toBeVisible()
   await page.goBack()
   await expect(region(page, 'France')).toHaveAttribute('aria-selected', 'true')
-  await expect.poll(() => top(page)).toBe(before)
+  await expect.poll(() => top(page)).toBe(again)
   await page.goto('/#/explore')
   await page.getByRole('link', { name: /The European Table/ }).click()
   await expect(dishes(page)).toHaveCount(20)

@@ -13,7 +13,7 @@ import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
 import { BOOKS } from '../menu/books.ts'
 import { comingSoon } from '../menu/load.ts'
-import { bookCard } from '../menu/table.ts'
+import { bookCard, bookGhost } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
 import { head } from '../shell/chrome.ts'
 import { logo } from '../shell/logo.ts'
@@ -35,7 +35,7 @@ type Actions = {
   last: RecipeCard | null
 }
 function row(card: RecipeCard, note: string, open: () => void) {
-  const look = dishFace(card)
+  const look = dishFace(card, 'small')
   const photo = el('span', 'row-photo box', look?.image)
   if (look?.tone) photo.style.setProperty('--tone', look.tone)
   return button(
@@ -100,7 +100,8 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   }
   refresh()
   // Under the fold, and filled once the app is open: the first screen never waits for it.
-  const table = el('section', 'on-table')
+  // Its place is kept free from the start, so nothing below it moves when it comes.
+  const table = el('section', 'on-table', ...BOOKS.map(bookGhost))
   void comingSoon().then((dishes) =>
     table.replaceChildren(...BOOKS.map((book) => bookCard(book, dishes)).filter((card) => card !== null)),
   )

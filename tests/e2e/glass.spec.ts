@@ -346,6 +346,15 @@ test('a row of choices has the same lens, and is chosen by a slide, a tap or a k
   const picked = row.locator('[aria-pressed=true]')
   await expect(row.locator('.lens-pane')).toHaveAttribute('data-lg-surface', '', { timeout: 20_000 })
   await row.scrollIntoViewIfNeeded()
+  // While one page still melts into the next, the browser itself takes every press.
+  await expect
+    .poll(() =>
+      pick.nth(0).evaluate((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return node.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+      }),
+    )
+    .toBe(true)
   await page.mouse.move(...(await middle(pick.nth(0))))
   await page.mouse.down()
   await expect(row).toHaveClass(/lifted/)

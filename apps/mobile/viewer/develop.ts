@@ -109,6 +109,14 @@ export class Develop {
     this.#renderer.clear()
     draw()
   }
+  /** What the frames are gathered in. Drawing into it needs shaders of its own (studio.ts). */
+  get target() {
+    return this.#frame
+  }
+  /** Time spent waiting for the person says nothing about how fast this device is. */
+  waited(ms: number) {
+    this.#started += ms
+  }
   begin(draw: () => void) {
     const { width, height } = this.#renderer.domElement
     for (const target of [this.#frame, this.#base, this.#sum]) target.setSize(width, height)

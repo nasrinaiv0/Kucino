@@ -26,6 +26,8 @@ export default defineConfig({
           localStorage: [
             { name: 'kucino-intro-seen', value: '1' },
             { name: 'kucino-diet', value: '{"eat":"any","countries":[]}' },
+            // Without a graphics chip every phone here would be found too slow for the glass (shell/pace.ts).
+            { name: 'kucino-ui-glass', value: 'kit' },
           ],
         },
       ],

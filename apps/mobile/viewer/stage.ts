@@ -40,6 +40,8 @@ const FADE = 0.12
 const DROP_FADE = 14
 /** How sharp the dish may be drawn. While it moves on a slow device it is drawn with fewer. */
 const PIXELS = { lite: { ratio: 2.5, all: 1_300_000 }, full: { ratio: 3, all: 2_300_000 } } as const
+/** So long after the page last scrolled, it counts as resting. */
+const SCROLLED = 180
 const DROPS = { lite: 70, full: 150 } as const
 /** A dish glides to where a finger let it go, in step with the picture sliding on the page. */
 const GLIDE = 65
@@ -75,6 +77,10 @@ export class Stage {
   #last = 0
   #at = 0
   #paused = false
+  /** Nothing is drawn before the shaders are there, or the page would stand still for them. */
+  #ready = false
+  #prepared = false
+  #scrolledAt = 0
   #disposed = false
   #resolution = 1
   #slow = 0
@@ -118,12 +124,24 @@ export class Stage {
     const data = await modelBytes(scene.finished, signal)
     const asset = await loadModel(data, true, signal)
     let studio: Studio | undefined
+    let stage: Stage | undefined
     try {
       studio = new Studio(canvas, scene.quality === 'lite')
-      return new Stage(canvas, scene, grid, events, new Figure(asset), studio)
+      stage = new Stage(canvas, scene, grid, events, new Figure(asset), studio)
+      // The still picture stays until nothing is left that would hold up the first frame.
+      await Promise.all([studio.prepare('turning'), studio.prepare('resting'), studio.upload(asset, signal)])
+      signal.throwIfAborted()
+      stage.#ready = true
+      // Without these the dish still turns; it is only not refined.
+      stage.#prepare().catch((error: unknown) => console.warn('Shaders', error))
+      stage.redraw()
+      return stage
     } catch (error) {
-      studio?.dispose()
-      clearModel(asset)
+      if (stage) stage.dispose()
+      else {
+        studio?.dispose()
+        clearModel(asset)
+      }
       throw error
     }
   }
@@ -179,7 +197,18 @@ export class Stage {
     })
     surface.addEventListener('webglcontextlost', this.#lost)
     this.orbit.intro()
+    document.addEventListener('scroll', this.#scrolling, { capture: true, passive: true })
+  }
+  /** The last shaders, for refining a resting picture, while the dish can already be turned. */
+  async #prepare() {
+    await this.#view.prepare('developing')
+    this.#prepared = true
+    if (this.#disposed) return
     this.redraw()
+  }
+  /** The page comes first: the picture is refined only while nothing scrolls. */
+  #scrolling = () => {
+    this.#scrolledAt = performance.now()
   }
   #lost = (event: Event) => {
     event.preventDefault()
@@ -268,7 +297,7 @@ export class Stage {
   }
   /** With reduced motion: keeps the picture as it is, to fade it over the one that follows. */
   #hold() {
-    if (this.#paused || this.#disposed) return
+    if (!this.#ready || this.#paused || this.#disposed) return
     try {
       this.#draw(false)
       this.#fade.hold()
@@ -324,6 +353,7 @@ export class Stage {
         try {
           if (!ref || this.#failed.has(index)) throw new Error('Unavailable ingredient')
           root = await this.#fetch(ref, signal)
+          await this.#view.upload(root, signal)
           const figure = new Figure(root)
           this.#items.push({ figure, index, slot, born: performance.now() })
           this.#view.scene.add(figure.pivot)
@@ -376,7 +406,7 @@ export class Stage {
     }
   }
   redraw() {
-    if (this.#paused || this.#disposed || this.#framing) return
+    if (!this.#ready || this.#paused || this.#disposed || this.#framing) return
     // A new frame always replaces one that was only refining the still picture.
     cancelAnimationFrame(this.#raf)
     clearTimeout(this.#calm)
@@ -439,6 +469,7 @@ export class Stage {
 
   // The still dish sharpens over the next few frames, then drawing stops.
   #beginDevelop() {
+    if (!this.#prepared) return
     if (!this.#view.canDevelop) {
       this.#mark(true)
       return
@@ -453,6 +484,14 @@ export class Stage {
   #develop = () => {
     this.#raf = 0
     if (this.#paused || this.#disposed) return
+    const quiet = this.#scrolledAt + SCROLLED - performance.now()
+    if (quiet > 0) {
+      this.#view.waited(quiet)
+      this.#calm = window.setTimeout(() => {
+        if (!this.#framing) this.#raf = requestAnimationFrame(this.#develop)
+      }, quiet)
+      return
+    }
     try {
       const done = this.#view.developStep()
       this.#frames++
@@ -582,6 +621,7 @@ export class Stage {
     this.#fade.drop()
     cancelAnimationFrame(this.#raf)
     this.#surface.removeEventListener('webglcontextlost', this.#lost)
+    document.removeEventListener('scroll', this.#scrolling, true)
     this.orbit.dispose()
     this.#clear()
     this.#spill.dispose()

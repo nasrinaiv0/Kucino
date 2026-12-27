@@ -9,7 +9,7 @@ import { unpack, varied } from '../../apps/mobile/menu/dishes.ts'
 import { soonValues } from '../../apps/mobile/menu/find.ts'
 import { region, TILE } from '../../tools/crop.ts'
 import { importLibrary } from '../../tools/library.ts'
-import { menuLibrary, records } from '../../tools/menu.ts'
+import { kept, menuLibrary, records } from '../../tools/menu.ts'
 
 const root = await mkdtemp(join(tmpdir(), 'menu-'))
 after(() => rm(root, { recursive: true, force: true }))
@@ -98,6 +98,15 @@ test('a clean AVIF is kept as it came, and one that says where it was made is pa
   // The large picture stays AVIF. The small one is cut from it as WebP.
   assert.match(shown?.src ?? '', /^\/duck-2-[0-9a-f]{16}\.avif$/)
   assert.match(shown?.thumb ?? '', /^\/duck-2-tile-[0-9a-f]{16}\.webp$/)
+})
+test('one picture cut for several dishes at the same moment is kept once', async () => {
+  const name = `test-${process.pid}-${Date.now()}`
+  const cut = () => kept(name, () => sharp(red).webp().toBuffer())
+  const [first, ...others] = await Promise.all(Array.from({ length: 12 }, cut))
+  for (const other of others) assert.deepEqual(other, first)
+  const left = (await readdir('.cache/tiles')).filter((file) => file.includes(name))
+  await Promise.all(left.map((file) => rm(join('.cache/tiles', file))))
+  assert.equal(left.length, 1)
 })
 test('recipes get their pictures and the other dishes wait their turn', async () => {
   const { library, menu } = await fresh('build')
