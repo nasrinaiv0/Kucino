@@ -1,0 +1,141 @@
+/* "Me" and the settings: two calm pages beside the tabs. */
+@layer pages {
+  /* A round button that leads to a page is a link, and looks like any other. */
+  a.circle {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: transform 0.4s var(--snap);
+  }
+  a.circle:active {
+    transform: scale(0.96);
+  }
+  .top > a {
+    pointer-events: auto;
+  }
+  /* The round arrow stands over the title, as on a dish. */
+  :is(.profile, .settings) .page-head {
+    display: grid;
+    gap: 6px;
+    margin-top: 58px;
+  }
+  .profile .page-head .quiet {
+    max-width: 34rem;
+  }
+  :is(.profile, .settings) .page-scroll {
+    --foot: max(14px, var(--bottom));
+  }
+  .setting-parts h2 svg {
+    margin-inline-end: 0.5rem;
+    color: var(--sub);
+  }
+  /* A mark, what it is, and what it is set to. */
+  .entries,
+  .setting-parts,
+  .setting-parts > div,
+  .setting-parts section,
+  .mine-parts {
+    display: grid;
+    /* A long word never makes the page wider than the screen. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entries {
+    gap: 8px;
+  }
+  .entry {
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 16px;
+    border-radius: 24px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 400;
+    line-height: 1.35;
+    transition: transform 0.4s var(--snap);
+  }
+  .entry:active {
+    transform: scale(0.98);
+  }
+  .entry > svg:first-child {
+    color: var(--ink);
+  }
+  [dir="rtl"] .entry > svg:first-child {
+    transform: none;
+  }
+  .entry strong {
+    font-weight: 680;
+  }
+
+  .setting-parts,
+  .setting-parts > div {
+    align-content: start;
+    gap: 26px;
+  }
+  .setting-parts section {
+    gap: 10px;
+  }
+  .setting-parts [hidden] {
+    display: none;
+  }
+  :is(.setting-parts, .mine-parts) h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+  }
+  .setting-parts .looks {
+    margin-bottom: 0;
+  }
+  .setting-parts .swatches {
+    width: 100%;
+    margin-top: 0;
+  }
+  .keeps .secondary {
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  .mine-parts {
+    margin-top: 26px;
+    gap: 26px;
+  }
+  .mine-parts .section-top {
+    margin: 0 0 10px;
+  }
+  .mine-parts .mine {
+    margin-top: 0;
+  }
+  .row > .row-text > .caution {
+    font-size: 0.86rem;
+  }
+  /* What a tap on the row does, in the colour of things to press. */
+  .row-does {
+    flex: none;
+    max-width: 40%;
+    color: var(--sub);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: end;
+  }
+  @media (min-width: 700px) {
+    .entries {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .setting-parts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+      max-width: 980px;
+    }
+    .setting-parts .entries {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* On its side a phone has no height to spare. */
+  @media (min-width: 560px) and (max-height: 500px) {
+    :is(.profile, .settings) .page-head {
+      margin-top: 8px;
+      margin-inline-start: calc(var(--edge) + 56px);
+    }
+  }
+}

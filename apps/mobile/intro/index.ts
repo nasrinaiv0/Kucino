@@ -1,10 +1,9 @@
 /**
  * The welcome: a short film a mother narrates, shown once on a first visit and again when
- * asked for in the options. It lies over the app, which loads behind it as usual, and it can
+ * asked for in the settings. It lies over the app, which loads behind it as usual, and it can
  * be left at any moment. Nothing is said before the press on "Come in".
  */
-import { ChevronRight } from '../icons.ts'
-import { applyTheme, button, el, icon, language, local, t } from '../ui.ts'
+import { applyTheme, el, language, local, t } from '../ui.ts'
 import { voiceFor } from '../voice/driver.ts'
 import { director } from './director.ts'
 import { door } from './door.ts'
@@ -141,13 +140,5 @@ function attempt(again: boolean) {
 export function welcome() {
   if (unseen() && !diagnostic(location.search)) attempt(false)
 }
-/** The row in the options that shows the welcome again. `shut` closes the options first. */
-export function welcomeRow(shut: (then: () => void) => void) {
-  return button(
-    'choice intro-again',
-    null,
-    () => shut(() => attempt(true)),
-    t('Watch the intro', 'Panoorin ang pambungad', 'Guarda l’introduzione'),
-    icon(ChevronRight, 18),
-  )
-}
+/** Shows it again, for someone who asks for it in the settings. */
+export const welcomeAgain = () => attempt(true)

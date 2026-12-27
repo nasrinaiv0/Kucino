@@ -100,6 +100,8 @@ export class Kitchen {
   active: Session[] = []
   /** How many people love and cook each dish. Only what the server says, and only while online. */
   popular: Popular[] = []
+  /** Whether the server has said what this person loves and cooked. Until then an empty list means nothing. */
+  told = false
   recovery: Offline | null = null
   disconnected = false
   denied = false
@@ -285,6 +287,7 @@ export class Kitchen {
       const visible = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
       this.saved = saved.filter(visible)
       this.history = history.filter(visible)
+      this.told = true
       await this.#cache('saved', this.saved)
       let live = active
       if (this.recovery) {

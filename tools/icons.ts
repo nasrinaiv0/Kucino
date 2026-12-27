@@ -127,6 +127,7 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Plus', 'add'],
   ['Refresh', 'refresh-2'],
   ['Search', 'search-3'],
+  ['Settings', 'settings-3'],
   ['ShieldCheck', 'safety-certificate'],
   ['Speaker', 'volume'],
   ['Stack', 'layers'],

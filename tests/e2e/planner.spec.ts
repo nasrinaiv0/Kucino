@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { openSettings } from './ways.ts'
 
 test.use({ locale: 'en-PH', timezoneId: 'Asia/Manila', reducedMotion: 'reduce' })
 const pesos = (text: string | null) => Math.round(Number((text ?? '').replace(/[^\d.]/g, '')) * 100)
@@ -266,7 +267,7 @@ test('midnight takes the day that has passed away', async ({ page }) => {
 test('erasing my data empties the planner too', async ({ page }) => {
   await planned(page, { [key(0)]: { lunch: 'adobo' } })
   await page.goto('/#/planner')
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   await page.getByRole('button', { name: 'Erase my data' }).click()
   await expect(page.getByRole('dialog')).toContainText('planner')
   await page.getByRole('button', { name: 'Yes, erase it' }).click()

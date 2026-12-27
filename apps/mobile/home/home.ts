@@ -8,7 +8,7 @@ import { categories } from '../explore/categories.ts'
 import { cautionOf } from '../facts/caution.ts'
 import { heart } from '../hearts/heart.ts'
 import { topDishes } from '../hearts/top.ts'
-import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
+import { ArrowRight, CookingPot } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
 import { BOOKS } from '../menu/books.ts'
@@ -18,34 +18,22 @@ import { readWish } from '../plan/wish.ts'
 import { head } from '../shell/chrome.ts'
 import { logo } from '../shell/logo.ts'
 import { glass } from '../shell/material.ts'
+import { meLink } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
+import { dishRow } from '../shell/row.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { action, button, el, icon, local, t } from '../ui.ts'
+import { action, el, icon, local, t } from '../ui.ts'
 import { deck } from './deck.ts'
-import { dishFace, pictured } from './face.ts'
+import { pictured } from './face.ts'
 
 const CHEFS_SHOWN = 8
 const LOGO = 34
 type Actions = {
   open: (card: RecipeCard) => void
-  settings: () => void
   origin: (country: string) => string
   bar: (tab: Tab) => HTMLElement
   /** The dish last looked at, so coming back finds it in front. */
   last: RecipeCard | null
-}
-function row(card: RecipeCard, note: string, open: () => void) {
-  const look = dishFace(card)
-  const photo = el('span', 'row-photo box', look?.image)
-  if (look?.tone) photo.style.setProperty('--tone', look.tone)
-  return button(
-    'row',
-    null,
-    open,
-    photo,
-    el('span', 'row-text', el('small', '', note), el('strong', '', local(card.title))),
-    icon(ChevronRight, 18),
-  )
 }
 export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const { cards: all } = kitchen
@@ -81,6 +69,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   )
   face(start)
   const mine = el('section', 'mine')
+  const row = (card: RecipeCard, note: string) => dishRow({ card, note, open: () => actions.open(card) })
   const refresh = () => {
     const busy = kitchen.active.flatMap((session) => {
       const { id, version } = session.snapshot.recipe
@@ -89,10 +78,8 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     })
     const kept = all.filter((c) => kitchen.bookmarked(c.id, c.version) && !busy.includes(c))
     mine.replaceChildren(
-      ...[...new Set(busy)].map((c) =>
-        row(c, t('Still cooking', 'Niluluto pa', 'In preparazione'), () => actions.open(c)),
-      ),
-      ...kept.map((c) => row(c, t('Saved', 'Naka-save', 'Salvata'), () => actions.open(c))),
+      ...[...new Set(busy)].map((c) => row(c, t('Still cooking', 'Niluluto pa', 'In preparazione'))),
+      ...kept.map((c) => row(c, t('Saved', 'Naka-save', 'Salvata'))),
     )
     mine.hidden = !mine.childElementCount
     love.refresh()
@@ -106,7 +93,6 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   )
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   more.href = '#/chefs'
-  const settings = t('Settings', 'Mga setting', 'Impostazioni')
   const root = el(
     'main',
     'page home',
@@ -155,7 +141,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
           ),
         ),
     ),
-    head('Kucino', glass(button('circle', settings, actions.settings, icon(Ellipsis)))),
+    head('Kucino', glass(meLink())),
     actions.bar('home'),
   )
   return { root, title: 'Kucino', attached: dishes.settle, refresh, dispose: dishes.dispose }

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { openSettings } from './ways.ts'
 
 async function recipe(page: Page) {
   await page.goto('/#/recipe/adobo')
@@ -34,9 +35,18 @@ test.describe('Edition and profile transport faults', () => {
 })
 
 async function resetPrompt(page: Page) {
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   await page.getByRole('button', { name: 'Erase my data' }).click()
   return page.getByRole('button', { name: 'Yes, erase it' })
+}
+
+/** After a reset the app starts from Home and asks its first questions, as it does of a new device. */
+async function afresh(page: Page) {
+  await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  await expect(page).toHaveURL(/\/#\/$/)
+  for (const name of ['Skip', 'No allergies', 'All countries'])
+    await page.getByRole('button', { name }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
 }
 
 test.describe('Profile lifecycle', () => {
@@ -58,6 +68,7 @@ test.describe('Profile lifecycle', () => {
     await expect(reset).toBeEnabled()
     await context.setOffline(false)
     await page.reload()
+    await recipe(page)
     await page.getByRole('button', { name: 'Continue cooking' }).click()
     await page.getByRole('button', { name: 'Resume', exact: true }).click()
     await expect(page.getByText('Step 2 of 6')).toBeVisible()
@@ -79,8 +90,7 @@ test.describe('Profile lifecycle', () => {
     const again = page.waitForEvent('load')
     await reset.click()
     await again
-    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
-    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
     expect(
       await page.evaluate(() => [
         localStorage.getItem('kucino-plan'),
@@ -88,6 +98,10 @@ test.describe('Profile lifecycle', () => {
         localStorage.getItem('kucino-ui-meat'),
       ]),
     ).toEqual([null, null, null])
+    await afresh(page)
+    await recipe(page)
+    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
   })
   test('a confirmed reset dismisses the other tab and only the new profile can save', async ({
     page,
@@ -101,6 +115,8 @@ test.describe('Profile lifecycle', () => {
     await reset.click()
     await expect(other.getByRole('dialog')).toHaveCount(0)
     await expect(other.getByRole('button', { name: 'Try again' })).toBeVisible()
+    await afresh(page)
+    await recipe(page)
     await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
     await page.getByRole('button', { name: 'Love this dish' }).click()
     await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true')

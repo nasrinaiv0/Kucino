@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 // Every other test starts as a device that has seen the welcome (playwright.config.ts).
 // These start as one that has not.
@@ -379,21 +380,23 @@ test('the keyboard reaches everything, and the film passes an accessibility scan
   await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
 })
 
-test('the options show the welcome again, from its door', async ({ page }) => {
+test('the settings show the welcome again, from its door', async ({ page }) => {
   await page.goto('/?quality=lite#/recipe/adobo')
   await welcome(page).getByRole('button', { name: 'Skip' }).click()
   await expect(page.locator('dialog')).toHaveCount(0)
-  const options = page.getByRole('button', { name: 'Settings' })
-  await options.click()
-  await page.getByRole('button', { name: 'Watch the intro' }).click()
-  // One surface at a time: the options close, and the welcome starts from its still door.
+  await openSettings(page)
+  const again = page.getByRole('button', { name: 'Watch the intro' })
+  await again.click()
+  // It lies over the settings, and starts from its still door.
   await expect(welcome(page).getByRole('button', { name: 'Come in' })).toBeVisible()
   await expect(page.locator('dialog')).toHaveCount(1)
   await expect(page.locator('.intro-film')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toHaveCount(0)
-  await expect(options).toBeFocused()
-  // The page is where it was, one step of history deep.
+  await expect(again).toBeFocused()
+  // The page is where it was, and so is the way back to the recipe.
+  await expect(page).toHaveURL(/#\/settings$/)
+  await leaveSettings(page)
   expect(page.url()).toContain('#/recipe/adobo')
   await expect(page.locator('.viewer')).toBeVisible()
 })

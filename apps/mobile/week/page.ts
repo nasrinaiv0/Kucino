@@ -5,16 +5,17 @@ import { MEALS, type Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
 import { cautionOf } from '../facts/caution.ts'
-import { Basket, ChevronRight, Ellipsis } from '../icons.ts'
+import { Basket, ChevronRight } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather, standIn } from '../meats/family.ts'
 import { readWish } from '../plan/wish.ts'
 import { mealIn } from '../plan/words.ts'
 import { head } from '../shell/chrome.ts'
 import { glass } from '../shell/material.ts'
+import { meLink } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
 import { plannerName, type Tab } from '../shell/tabs.ts'
-import { announce, button, el, fill, icon, local, modalOpen, motion, t } from '../ui.ts'
+import { announce, el, fill, icon, local, modalOpen, motion, t } from '../ui.ts'
 import { type Dated, daysFrom, keyOf, planned, withMeal } from './days.ts'
 import { mealCard } from './meals.ts'
 import { dayName } from './names.ts'
@@ -27,7 +28,6 @@ import { turner } from './turner.ts'
 
 type Actions = {
   open: (card: RecipeCard) => void
-  settings: () => void
   bar: (tab: Tab) => HTMLElement
 }
 type Slot = { day: string; meal: Meal }
@@ -176,7 +176,6 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
   const forget = onWeek(change)
 
   const name = plannerName()
-  const settings = t('Settings', 'Mga setting', 'Impostazioni')
   const root = el(
     'main',
     'page planner',
@@ -188,7 +187,7 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
       row.root,
       el('div', 'planner-foot', shop, help),
     ),
-    head(name, glass(button('circle', settings, actions.settings, icon(Ellipsis)))),
+    head(name, glass(meLink())),
     actions.bar('week'),
   )
   paint()

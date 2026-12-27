@@ -184,7 +184,9 @@ test('zoom input, double tap, interruption, pause and loss of graphics context',
   await root.locator('.explode').click()
   await expect(root).toHaveAttribute('data-state', 'ASSEMBLED')
   await expect.poll(async () => (await frame(page)).visible).toEqual([])
-  await page.getByRole('button', { name: 'Settings' }).click()
+  // A sheet over the recipe stops the drawing under it.
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
   const before = (await frame(page)).frames
   await canvas.evaluate((el) => el.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight' })))
   await page.waitForTimeout(300)

@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 const overflow = (page: Page) =>
   page.evaluate(() => {
@@ -266,9 +267,10 @@ test('a recipe says it is recreated and links to the one it follows', async ({ p
 test('steam drifts over a hot dish and can be turned off', async ({ page }) => {
   await page.goto('/?quality=lite#/recipe/adobo')
   await expect(page.locator('canvas.steam')).toBeAttached()
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   const steam = page.getByRole('heading', { name: 'Steam' }).locator('+ .segments')
   await steam.getByRole('button', { name: 'Off' }).click()
+  await leaveSettings(page)
   await expect(page.locator('canvas.steam')).toHaveCount(0)
   await page.reload()
   await expect(page.locator('.viewer')).toBeVisible()

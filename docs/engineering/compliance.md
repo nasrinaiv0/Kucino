@@ -39,7 +39,7 @@ Read from the code, not measured on a phone or at the web host.
 | **How you eat (vegetarian, halal), countries** | This device, `kucino-diet` | Erased | `apps/mobile/diet/choice.ts` |
 | Chosen meat, budget, household, weekly planner | This device, `kucino-ui-meat`, `kucino-plan`, `kucino-week` | Erased | `apps/mobile/meats/choice.ts`, `week/store.ts` |
 | Yes or no to the AI reader | This device, `kucino-plan-reader` | Withdrawn or erased | `apps/mobile/plan/wish.ts` |
-| Language, colours and other looks | This device, other `kucino-` keys | Cleared in the browser | `apps/mobile/main.ts` |
+| Language, colours and other looks | This device, other `kucino-` keys | Cleared in the browser | `apps/mobile/settings/look.ts` |
 | **Your last plan and week, with allergies and diet**, and recipes for offline use | This device, encrypted | Used offline for 24 hours. Not deleted then: it stays until erased or replaced | `apps/mobile/data.ts`, `apps/mobile/offline/` |
 | Hearts, cooking and history | Our server, under a random number | Erased. The web copy also forgets at a restart | `db/migrations/`, `apps/api/hosted/index.ts` |
 | A cookie that holds that random number | This browser | 7 days | `apps/api/http.ts` |
@@ -176,7 +176,7 @@ No native speaker has read the Filipino or the Italian. Whether the law also wan
 | --- | --- |
 | First questions, `apps/mobile/diet/steps.ts:72` | Kept only on this device. Sent to Kucino just to make your plan, never stored there. |
 | Plan page, `apps/mobile/plan/privacy.ts:38` | Your answers, allergies and diet too, go to Kucino's server for the sums. It keeps nothing. |
-| Settings, `apps/mobile/main.ts:451` | No account. No location. Your answers stay on this device until you erase them. |
+| Settings, `apps/mobile/settings/privacy.ts` | No account. No location. Your answers stay on this device until you erase them. |
 | Chefs and picks, `apps/mobile/shell/notice.ts:9` | Recipes are recreated or written for Kucino. No chef made them. |
 | Welcome, `apps/mobile/intro/film.ts:22` | Voice and pictures made with AI |
 | Dish page, `apps/mobile/chefs/mark.ts:42` | Not affiliated with Kucino. |
@@ -188,7 +188,7 @@ No native speaker has read the Filipino or the Italian. Whether the law also wan
 | Where | English | Filipino | Italian |
 | --- | --- | --- | --- |
 | `apps/mobile/videos/player.ts:96`, add. It says "From YouTube" already. | YouTube gets your internet address. | Nakukuha ng YouTube ang internet address mo. | YouTube riceve il tuo indirizzo internet. |
-| `apps/mobile/main.ts:446`, new links once the texts exist | Privacy policy · Contact · Licences | Patakaran sa privacy · Makipag-ugnayan · Mga lisensya | Informativa sulla privacy · Contatti · Licenze |
+| `apps/mobile/settings/privacy.ts`, new links once the texts exist | Privacy policy · Contact · Licences | Patakaran sa privacy · Makipag-ugnayan · Mga lisensya | Informativa sulla privacy · Contatti · Licenze |
 
 ## Sources, all seen on 26 December 2026
 

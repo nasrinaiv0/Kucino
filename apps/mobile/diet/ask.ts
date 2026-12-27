@@ -16,12 +16,14 @@ import { landsFor } from './countries.ts'
 import { anything } from './kept.ts'
 import { allergies, countries, type Draft, eating, type Question } from './steps.ts'
 
-const STEPS = 3
+const ORDER = ['eat', 'allergies', 'countries'] as const
+export type Asked = (typeof ORDER)[number]
+const STEPS = ORDER.length
 /** Long enough to see the tick arrive before the next question does. */
 const SEEN = 220
 /** The travel of a new question, in pixels, towards where it was asked from. */
 const TRAVEL = 22
-type Ask = {
+export type Ask = {
   kitchen: Kitchen
   origin: (country: string) => string
   /** What happens once every question is answered and kept. */
@@ -45,9 +47,13 @@ function keeps() {
 }
 /** The same questions again, from the settings, with the answers given before. */
 export const askAgain = (ask: Ask) => open(ask, false)
+/** One of them by itself, from the page about this person. */
+export const askOne = (ask: Ask, what: Asked) => open(ask, false, ORDER.indexOf(what))
 
-function open({ kitchen, origin, done }: Ask, first: boolean) {
-  let step = 0
+function open({ kitchen, origin, done }: Ask, first: boolean, only?: number) {
+  const start = only ?? 0
+  const end = only ?? STEPS - 1
+  let step = start
   let gone = false
   let answered = answers() !== null
   let draft: Draft = { ...(answers() ?? anything()), allergies: readWish().allergies }
@@ -63,6 +69,7 @@ function open({ kitchen, origin, done }: Ask, first: boolean) {
   )
   const dashes = el('div', 'ask-steps', ...Array.from({ length: STEPS }, () => el('i', '')))
   dashes.setAttribute('role', 'img')
+  dashes.hidden = start === end
   const page = el('div', 'ask-page')
   const go = button('primary', null, () => later())
   const pass = button('plain ask-pass', null, () => {
@@ -79,15 +86,9 @@ function open({ kitchen, origin, done }: Ask, first: boolean) {
       setTimeout(later, motion() ? SEEN : 0)
     }
     if (at === 0) return eating(draft, soon, set, next, answered)
-    if (at === 1) return allergies(draft, set)
-    const lands = landsFor(draft.eat, kitchen.every, soon)
-    return countries(
-      draft,
-      lands,
-      origin,
-      set,
-      first ? t('Start', 'Simulan', 'Inizia') : t('Done', 'Tapos', 'Fatto'),
-    )
+    const last = first ? t('Start', 'Simulan', 'Inizia') : t('Done', 'Tapos', 'Fatto')
+    if (at === 1) return allergies(draft, set, at === end ? last : t('Next', 'Susunod', 'Avanti'))
+    return countries(draft, landsFor(draft.eat, kitchen.every, soon), origin, set, last)
   }
   async function show(at: number, side: number) {
     step = at
@@ -99,7 +100,7 @@ function open({ kitchen, origin, done }: Ask, first: boolean) {
     title.tabIndex = -1
     page.replaceChildren(title, next.body)
     page.scrollTop = 0
-    back.hidden = first && at === 0
+    back.hidden = first && at === start
     go.hidden = next.go === null
     go.textContent = next.go
     pass.textContent = next.pass.label
@@ -115,11 +116,11 @@ function open({ kitchen, origin, done }: Ask, first: boolean) {
   }
   function later() {
     if (gone) return
-    if (step < STEPS - 1) void show(step + 1, 1)
+    if (step < end) void show(step + 1, 1)
     else finish()
   }
   function earlier() {
-    if (step > 0) void show(step - 1, -1)
+    if (step > start) void show(step - 1, -1)
     else if (!first) leave()
   }
   function finish() {
@@ -154,7 +155,7 @@ function open({ kitchen, origin, done }: Ask, first: boolean) {
   root.tabIndex = -1
   root.focus({ preventScroll: true })
   if (!first) void fade(root, 0, 1, 220)
-  void show(0, 0)
+  void show(start, 0)
 }
 /** The new question comes in from the side it lies on, its answers one after another. */
 function enter(page: HTMLElement, side: number) {

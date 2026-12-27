@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 // A device that has seen the welcome and was never asked anything.
 test.use({ locale: 'en-PH', timezoneId: 'Asia/Manila', reducedMotion: 'reduce' })
@@ -162,19 +163,19 @@ test('the countries they love come first', async ({ page }) => {
 test('the answers can be changed in the settings, and the app follows at once', async ({ page }) => {
   await page.goto('/')
   await answer(page, 'Vegetarian')
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   await page.getByRole('button', { name: /How you eat/ }).click()
   await expect(page.getByRole('button', { name: 'Vegetarian' })).toHaveAttribute('aria-pressed', 'true')
   // Leaving at the first question changes nothing.
   await page.keyboard.press('Escape')
   await expect(screen(page)).toHaveCount(0)
   expect(await kept(page, 'kucino-diet')).toContain('vegetarian')
-  await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: /How you eat/ }).click()
   await page.getByRole('button', { name: 'Anything' }).click()
   await page.getByRole('button', { name: 'No allergies' }).click()
   await page.getByRole('button', { name: 'All countries' }).click()
   await expect(screen(page)).toHaveCount(0)
+  await leaveSettings(page)
   await expect(page.locator('.deck')).toContainText('Chicken Adobo')
 })
 for (const [width, height, theme] of [

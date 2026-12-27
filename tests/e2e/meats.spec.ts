@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 })
 
@@ -45,8 +46,9 @@ test('the chosen meat shows wherever dishes are browsed, and hiding pork leaves 
   await page.getByRole('button', { name: 'Show 9 dishes' }).click()
   await expect(tiles.filter({ hasText: 'Beef Sinigang' })).toHaveCount(1)
   await page.goto('/#/recipe/sinigang')
-  await page.getByRole('button', { name: 'Settings' }).click()
-  await page.getByRole('dialog').getByRole('button', { name: 'Lamb' }).click()
+  await openSettings(page)
+  await page.getByRole('button', { name: 'Lamb' }).click()
+  await leaveSettings(page)
   await expect(title(page)).toHaveText('Lamb Sinigang')
   await page.goto('/#/explore')
   await expect(tiles.filter({ hasText: 'Lamb Sinigang' })).toHaveCount(1)
