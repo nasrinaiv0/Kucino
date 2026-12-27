@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 /** The dishes whose vapour is moving by itself. The turn of the counter does not count. */
 const moving = (page: Page) =>
@@ -53,15 +54,14 @@ test('with less motion nothing moves, and the vapour is still there', async ({ p
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   await expect(page.locator('.deck li[data-alive] .vapour i').first()).toHaveCSS('opacity', '1')
 })
-test('vapour rests after its rounds and under a sheet, and moves again in front', async ({ page }) => {
+test('vapour rests after its rounds and behind another page, and moves again in front', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#/')
   await turnTo(page, 'adobo')
   await expect.poll(() => moving(page)).toEqual(['adobo'])
-  await page.getByRole('button', { name: 'Settings' }).click()
-  await expect(page.locator('dialog[open]')).toHaveCount(1)
+  await openSettings(page)
   expect(await moving(page)).toEqual([])
-  await page.keyboard.press('Escape')
+  await leaveSettings(page)
   await expect.poll(() => moving(page)).toEqual(['adobo'])
   await page.evaluate(() => {
     for (const animation of document.getAnimations())

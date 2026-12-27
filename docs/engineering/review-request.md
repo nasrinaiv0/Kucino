@@ -457,3 +457,15 @@ Also from 27 December, for security and privacy:
 - [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Are its limits right on a real, older Android phone?
 - [ ] **The 3D view shows its still picture until everything is ready** (`#ready` in `apps/mobile/viewer/stage.ts`). Is the wait acceptable on a slow phone?
 - [ ] **Field numbers.** LCP, INP and CLS were measured only in a slowed browser. Nothing collects them from real people, and doing so would need a privacy decision.
+
+## 41. Settings and "Me" as pages (privacy and identity, Codex's domain)
+
+- `apps/mobile/profile` shows allergies, diet, countries, planned meals, loved and cooked dishes. There is no account: anyone holding the unlocked phone can read it. Is that acceptable, or should allergies and diet be hidden behind a press?
+- The line under the page says what stays on the device and what is on the server under a random number. Please check it against `apps/api/store.ts` and `apps/mobile/kept.ts`.
+- Allergy and diet answers must not reach iCloud. `apps/mobile/kept.ts` keeps loved and cooked dishes on the device only.
+- A paid Kucino is not built. Billing, entitlement and sign-in are Codex's, and the owner has not said what people pay for.
+
+## 42. Pictures behind the dishes, and steam (food safety wording, Codex's domain)
+
+- Steam over a hot dish is decoration. Nothing in the app may read it as "hot enough". `apps/mobile/viewer/airs.ts` says so in one line.
+- `tests/unit/backdrops.test.ts` compares each picture's list with the recipe. The list was written by hand; please look at the eight pictures once with the allergens in mind.

@@ -76,9 +76,9 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
           'p',
           'quiet',
           t(
-            'Kept on this device. Hearts and cooked dishes are on Kucino’s server, under a random number.',
-            'Nasa device na ito. Nasa server ng Kucino ang mga puso at nalutong putahe, sa ilalim ng random na numero.',
-            'Resta su questo dispositivo. Cuori e piatti cucinati sono sul server di Kucino, sotto un numero casuale.',
+            'Kept on this device. Hearts and cooked dishes are also on Kucino’s server, under a random number.',
+            'Nasa device na ito. Nasa server din ng Kucino ang mga puso at nalutong putahe, sa ilalim ng random na numero.',
+            'Resta su questo dispositivo. Cuori e piatti cucinati sono anche sul server di Kucino, sotto un numero casuale.',
           ),
         ),
       ),

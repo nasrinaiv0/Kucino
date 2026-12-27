@@ -589,9 +589,18 @@ The first six translators found texts still glued together in code. "Prep 20 min
 
 - **Settings are a page** (`#/settings`, `apps/mobile/settings`) and no longer a pop-up. Everything is still there. Language, how you eat and the welcome are rows; meat, theme, steam and privacy stay open. A choice shows at once and the page stays where it is.
 - **"Me" is new** (`#/profile`, `apps/mobile/profile`): how someone eats, their allergies and countries, the next three planned meals, and the dishes they love and cooked, with "Cook again" for as many people as last time. Each answer opens its own question. There is no account, so there is no name, picture, points or level.
-- **It says where things are kept.** The answers and the planner are on this device. Hearts and cooked dishes are on Kucino's server under a random number.
+- **It says where things are kept.** The answers and the planner are on this device. Hearts and cooked dishes are on Kucino's server too, under a random number.
 - **The way in:** the round button with three dots is now a person and leads to "Me", with the settings one tap further. The five tabs did not change.
 - **The way back** goes to the page and place someone came from. A recipe comes back for the same number of people, with the meat just chosen. Words typed to Kucino on the plan page are not kept, as with any change of tab; the plan itself is.
 - "Erase my data" asks in a sheet that can be closed, and the app then starts again from Home.
-- Eight new texts, in English, Filipino and Italian. The other 71 languages show them in English until they are translated.
+- Eight new texts in all 74 languages. The 71 beside English, Filipino and Italian were translated by a helper; no native speaker has read them.
 - **Tests:** `tests/e2e/settings.spec.ts`, `tests/e2e/profile-page.spec.ts`.
+
+## 27 December, dishes stand among what they are made of (Claude)
+
+- **Cards of the dishes in 3D** no longer stand on one flat colour. Behind each lies a picture of its own ingredients, out of focus, that melts into the colour of its table (`content/backdrops`, `tools/backdrop/make.py`). They are made from Kucino's own 3D ingredients, no photograph is used. A test keeps out anything the recipe does not ask for, and every meat version shares one picture without meat.
+- **Steam or mist** moves slowly over the front card (`tools/air/steam.cpp`, `apps/mobile/viewer/airs.ts`). It rests when the page is not in view, with reduced motion, and when steam is turned off in the settings. It is a picture, not a sign that food is safe.
+- **White words stay readable:** a table's colour is refused by the build below a contrast of 7 to 1.
+- **Weight:** a picture behind a dish may be 25 KB at most. Stills now come in three sizes: 288, 480 and 760 px.
+- **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
+- **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.

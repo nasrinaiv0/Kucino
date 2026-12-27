@@ -46,7 +46,7 @@ test('someone new finds what they answered, nothing invented, and one thing to d
   await expect(page.getByText('Kept on this device.')).toHaveCount(1)
   // What is on the server is said, and not claimed for this device.
   await expect(
-    page.getByText('Hearts and cooked dishes are on Kucino’s server, under a random number.'),
+    page.getByText('Hearts and cooked dishes are also on Kucino’s server, under a random number.'),
   ).toBeVisible()
   await expect(page.locator('main img')).toHaveCount(0)
   for (const [name, says, leads] of [
