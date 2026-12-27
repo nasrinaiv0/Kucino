@@ -5,6 +5,7 @@ import plistlib
 import re
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as xml
@@ -18,6 +19,11 @@ ANDROID = NATIVE / "android"
 IOS = NATIVE / "ios"
 LINKS = NATIVE / "assets/sources.txt"
 ATTR = "{http://schemas.android.com/apk/res/android}"
+STORE = json.loads((NATIVE / "store.json").read_text())
+LOCAL = "http://127.0.0.1:4173"
+sys.path.insert(0, str(ROOT))
+from apps.native.android import build  # noqa: E402
+
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
 
 
@@ -276,6 +282,73 @@ class TestNative(unittest.TestCase):
                 "root", "file", "database", "sharedpref", "external", "device_root",
                 "device_file", "device_database", "device_sharedpref"
             })
+
+
+class TestStore(unittest.TestCase):
+    """What people install: the live address in place of the local server, and nothing unencrypted."""
+
+    def cases(self, folder):
+        path = cases(folder)
+        site = STORE["site"]
+        rows = path.read_text().replace(LOCAL, site)
+        host = site.removeprefix("https://")
+        for url in (f"{LOCAL}/", f"http://{host}/", f"https://{host}.example.org/", f"https://x{host}/",
+                    f"https://{host}@example.org/", f"https://{host.replace('.', 'x', 1)}/"):
+            rows += f"block {url}\n"
+        path.write_text(rows)
+        return path
+
+    def test_details(self):
+        self.assertEqual(set(STORE), {"name", "id", "site", "version"})
+        self.assertRegex(STORE["id"], r"^[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)+$")
+        self.assertRegex(STORE["site"], r"^https://[a-z0-9.-]+$")
+        self.assertRegex(STORE["version"], r"^\d+\.\d+\.\d+$")
+
+    def test_android(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            copy, renamed = build.for_store(work)
+            self.assertEqual(renamed, ["--rename-manifest-package", STORE["id"]])
+            for file in copy.rglob("*"):
+                if file.suffix in (".java", ".xml"):
+                    self.assertNotIn("127.0.0.1", file.read_text(), file.name)
+            config = xml.parse(copy / "res/xml/network_security.xml").getroot()
+            self.assertEqual([(node.tag, node.attrib) for node in config],
+                             [("base-config", {"cleartextTrafficPermitted": "false"})])
+            manifest = xml.parse(copy / "AndroidManifest.xml")
+            self.assertEqual(manifest.getroot().get(ATTR + "versionName"), STORE["version"])
+            self.assertEqual(manifest.find("application").get(ATTR + "label"), STORE["name"])
+            run(*JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-Xlint:all", "-Werror",
+                "-d", directory, copy / "Navigation.java", HERE / "NavigationTest.java")
+            run(*JAVA, "-cp", directory, "dev.kucino.recipes.demo.NavigationTest",
+                LINKS, self.cases(directory))
+
+    def test_ios(self):
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "test"
+            run("swiftc", "-j", "2", "-module-cache-path", directory, "-swift-version", "5",
+                "-warnings-as-errors", "-D", "KUCINO_STORE",
+                IOS / "Navigation.swift", HERE / "main.swift", "-o", binary)
+            run(binary, LINKS, self.cases(directory))
+        self.assertIn(f'"{STORE["site"]}/"', (IOS / "Navigation.swift").read_text())
+
+    def test_ios_rules(self):
+        """The rules are written for the local server. Only its address may change."""
+        swift = (IOS / "Navigation.swift").read_text()
+        local = re.search(r'localRule = "([^"]+)"', swift).group(1)
+        site = re.search(r'siteRule = "([^"]+)"', swift).group(1)
+        self.assertEqual(site.replace("[.]", "."), STORE["site"] + "/")
+        rules = (IOS / "Network.json").read_text()
+        self.assertGreater(rules.count(local), 0)
+        self.assertNotIn("127", rules.replace(local, site))
+
+    def test_ios_package(self):
+        script = (IOS / "archive.sh").read_text()
+        for line in ('plutil -remove NSAppTransportSecurity "$plist"', "plutil -replace WKAppBoundDomains",
+                     "SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE", '"PRODUCT_BUNDLE_IDENTIFIER=$bundle"'):
+            self.assertIn(line, script)
+        info = plistlib.loads((IOS / "Info.plist").read_bytes())
+        self.assertIs(info["ITSAppUsesNonExemptEncryption"], False)
 
 
 def check_apk(path):
