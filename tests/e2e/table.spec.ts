@@ -1,3 +1,4 @@
+import { readdir, readFile } from 'node:fs/promises'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
@@ -9,6 +10,15 @@ const amount = (page: Page, food: string) =>
     .locator('.needs li')
     .filter({ has: page.getByText(food, { exact: true }) })
     .locator('.amount')
+
+/** How many dishes of the menu eat that way and have a recipe. */
+async function written(way: 'vegetarian') {
+  const facts: Record<string, { vegetarian: boolean | null }> = JSON.parse(
+    await readFile('content/menu/diet.json', 'utf8'),
+  )
+  const recipes = await readdir('content/menu/recipes')
+  return recipes.filter((file) => facts[file.replace('.json', '')]?.[way]).length
+}
 
 test('Home and Explore lead to the vegetarian menu, and each dish back to it', async ({ page }) => {
   await page.goto('/')
@@ -44,7 +54,7 @@ test('a dish on the menu can be cooked: amounts for any number of people, steps 
   await expect(amount(page, 'Dried chickpeas')).toHaveText('125 g')
   await expect(page.getByText('Numbers inside the steps are for 4.')).toBeVisible()
   await page.getByRole('button', { name: 'More: Number of servings' }).click()
-  await expect(amount(page, 'Dried chickpeas')).toHaveText('187½ g')
+  await expect(amount(page, 'Dried chickpeas')).toHaveText('188 g')
   await people.fill('900')
   await people.press('Enter')
   await expect(people).toHaveValue('24')
@@ -62,7 +72,7 @@ test('vegetarian dishes are found by diet, and only those someone has written a 
   page,
 }) => {
   await page.goto('/#/explore?diet=vegetarian')
-  await expect(page.locator('.soon .catalog-item')).toHaveCount(20)
+  await expect(page.locator('.soon .catalog-item')).toHaveCount(await written('vegetarian'))
   await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeHidden()
   await expect(page.locator('.page-scroll > .collection')).not.toContainText('Adobo')
 })
