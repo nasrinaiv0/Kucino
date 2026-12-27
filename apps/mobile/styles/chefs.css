@@ -112,6 +112,10 @@
     height: 1.5em;
   }
   /* More to press above and below a name, without pushing two lines of names apart. */
+  .also-cooked small {
+    display: block;
+    font-size: 0.84rem;
+  }
   .also-cooked a {
     padding-block: 0.7rem;
     font-weight: 700;

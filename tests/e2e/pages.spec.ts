@@ -10,7 +10,7 @@ const overflow = (page: Page) =>
 
 /** The dishes that can be cooked. Those still to come have a shelf of their own under them. */
 const RECIPES = '.page-scroll > .collection .catalog-item'
-const NOT_ORIGINAL = 'Recipes are recreated, not original. Each page credits its source.'
+const NOT_ORIGINAL = 'Recipes are recreated or written for Kucino. No chef made them.'
 
 /** The dish beside the one that Home opens on. */
 const SIDE = 'Spaghetti aglio, olio e peperoncino'

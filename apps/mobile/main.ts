@@ -448,9 +448,9 @@ function settings() {
       'p',
       'quiet',
       t(
-        'No account. No location. Your data here is temporary.',
-        'Walang account. Walang lokasyon. Pansamantala ang datos mo rito.',
-        'Nessun account. Nessuna posizione. I tuoi dati qui sono temporanei.',
+        'No account. No location. Your answers stay on this device until you erase them.',
+        'Walang account. Walang lokasyon. Nasa device mo lang ang mga sagot mo hanggang burahin mo.',
+        'Nessun account. Nessuna posizione. Le tue risposte restano su questo dispositivo finché non le cancelli.',
       ),
     ),
     el(

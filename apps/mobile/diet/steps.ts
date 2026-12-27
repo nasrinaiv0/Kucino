@@ -61,11 +61,18 @@ export function eating(
   })
   return {
     title: t('How do you eat?', 'Ano ang kinakain mo?', 'Come mangi?'),
-    body: el('div', 'ask-diets', ...tiles),
+    body: el('div', 'ask-diets', ...tiles, el('p', 'quiet', kept())),
     go: null,
     pass: { label: t('Skip', 'Laktawan', 'Salta'), does: () => set({ eat: 'any' }) },
   }
 }
+/** Where these answers go. It is said while they are asked for, because they are about health and belief. */
+const kept = () =>
+  t(
+    'Kept only on this device. Sent to Kucino just to make your plan, never stored there.',
+    'Nasa device mo lang ito. Ipinapadala sa Kucino para lang gawin ang plano mo, at hindi iniimbak doon.',
+    'Resta solo su questo dispositivo. Arriva a Kucino solo per fare il tuo piano e non viene salvato.',
+  )
 export function allergies(draft: Draft, set: Set): Question {
   let chosen = draft.allergies
   const tiles = ALLERGENS.map((name) =>
@@ -76,7 +83,12 @@ export function allergies(draft: Draft, set: Set): Question {
   )
   return {
     title: t('Any allergies?', 'May allergy ka ba?', 'Hai allergie?'),
-    body: el('div', 'ask-allergies', el('div', 'tiles', ...tiles), el('p', 'quiet', labelNote())),
+    body: el(
+      'div',
+      'ask-allergies',
+      el('div', 'tiles', ...tiles),
+      el('p', 'quiet', labelNote(), ' ', kept()),
+    ),
     go: t('Next', 'Susunod', 'Avanti'),
     pass: {
       label: t('No allergies', 'Walang allergy', 'Nessuna allergia'),

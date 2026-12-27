@@ -20,7 +20,7 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await plates(page).filter({ hasText: 'Spaghetti aglio' }).click()
   await expect(page).toHaveURL(/#\/recipe\/aglio\/[\w.]+$/)
   await expect(title(page, 'Spaghetti aglio, olio e peperoncino')).toBeVisible()
-  await expect(page.locator('.also-cooked')).toHaveText('Also cooked by Jamie Oliver')
+  await expect(page.locator('.also-cooked')).toContainText('Also cooked by Jamie Oliver')
   await page.getByRole('button', { name: 'Jamie Oliver' }).click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 
@@ -28,7 +28,7 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await plates(page).filter({ hasText: 'Pad Thai' }).click()
   await expect(title(page, 'Pad Thai')).toBeVisible()
   await expect(page.getByText('Coming soon', { exact: true })).toBeVisible()
-  await expect(page.locator('.also-cooked')).toHaveText('Also cooked by Jamie Oliver')
+  await expect(page.locator('.also-cooked')).toContainText('Also cooked by Jamie Oliver')
   await page.locator('.back').click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 

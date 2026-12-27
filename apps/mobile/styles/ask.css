@@ -127,7 +127,7 @@
   }
   /* Three answers fill the screen between the question and the foot, whatever its height. */
   .ask-diets {
-    grid-auto-rows: clamp(120px, calc((100dvh - 240px) / 3), 270px);
+    grid-template-rows: repeat(3, clamp(120px, calc((100dvh - 310px) / 3), 270px));
   }
   .ask-countries {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr));
@@ -236,7 +236,10 @@
   @media (min-width: 640px) {
     .ask-diets {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-auto-rows: clamp(150px, calc(100dvh - 290px), 420px);
+      grid-template-rows: clamp(150px, calc(100dvh - 340px), 420px);
+    }
+    .ask-diets > p {
+      grid-column: 1 / -1;
     }
     .ask-allergies .tiles {
       grid-template-columns: repeat(5, minmax(0, 1fr));

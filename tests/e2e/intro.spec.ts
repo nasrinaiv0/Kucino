@@ -137,7 +137,7 @@ test('Come in plays five captioned lines in about half a minute, then the app, a
     await expect.poll(() => said(page), { timeout: 10000 }).toBe(line)
     // Each line has its own pictures, all from the owner's library.
     await expect(film.locator('.intro-shots img').first()).toBeAttached()
-    await expect(film.locator('.intro-credit')).toHaveText('AI image made for Kucino')
+    await expect(film.locator('.intro-credit')).toHaveText('Voice and pictures made with AI')
     // A dish and what is inside it, and then a wall of dishes.
     if (at === 2) await expect(film.locator('.intro-shot').last().locator('.intro-layer')).toHaveCount(2)
     if (at === 3) await expect(film.locator('.intro-tile')).toHaveCount(12)

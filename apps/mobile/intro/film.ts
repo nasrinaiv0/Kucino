@@ -19,9 +19,9 @@ export const credit = () =>
     'p',
     'intro-credit',
     t(
-      'AI image made for Kucino',
-      'Larawang gawa ng AI para sa Kucino',
-      'Immagine creata con l’IA per Kucino',
+      'Voice and pictures made with AI',
+      'Gawa ng AI ang boses at mga larawan',
+      'Voce e immagini create con l’IA',
     ),
   )
 
