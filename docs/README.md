@@ -30,6 +30,7 @@ Read [AGENTS.md](../AGENTS.md) before any work. To pick up the work, read [CONTI
 | [change-log.md](engineering/change-log.md) | What changed and why, oldest first |
 | [review-request.md](engineering/review-request.md) | Reviewing |
 | [compliance.md](engineering/compliance.md) | Food, privacy, AI labels, rights: before any release |
+| [store-listing.md](engineering/store-listing.md) | Store words, privacy policy draft, forms, and the steps only the owner can take |
 | [platform-checklist.md](engineering/platform-checklist.md) | Apple and Google design and store rules (a dated check) |
 | [worldwide.md](engineering/worldwide.md) | Opening in a market |
 | [credits.md](engineering/credits.md) | Adding anything somebody else made |
