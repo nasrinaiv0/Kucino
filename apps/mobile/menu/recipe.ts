@@ -118,8 +118,8 @@ export function menuRecipe(serve: Serve, raw: Child, from: (place: string) => vo
           'Bagong resipe. Wala pang nakapagluto nito sa Kucino.',
           'Ricetta nuova. A Kucino nessuno l’ha ancora cucinata.',
         ),
-        data.book && ` “${data.book}”`,
       ),
+      ...(data.book ? [el('p', 'quiet', `“${data.book}”`)] : []),
     )
     if (data.place) from(data.place)
     root.replaceChildren(
