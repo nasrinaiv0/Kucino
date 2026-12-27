@@ -98,8 +98,11 @@ test('forgetting the profile also empties the copy, and it does not come back', 
   })
   await openSettings(page)
   await page.getByRole('button', { name: 'Erase my data' }).click()
+  // It starts itself again when all is gone. Going elsewhere before that would be cut short by it.
+  const again = page.waitForEvent('load')
   await page.getByRole('button', { name: 'Yes, erase it' }).click()
   await expect.poll(() => JSON.parse(copies.saved ?? '{}').items).toEqual({})
+  await again
   // The app starts again from Home, so the same recipe is opened once more.
   await expect(page).toHaveURL(/\/#\/$/)
   await page.goto(`/#/recipe/${first.id}`)

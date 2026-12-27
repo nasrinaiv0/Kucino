@@ -78,12 +78,16 @@ test('another language is there at once, with the page and the finger where they
   await page.goto('/#/settings')
   await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 40))
   await expect.poll(() => scrolled(page)).toBe(40)
-  await page.getByRole('button', { name: 'Language: English' }).click()
+  // Pressed where it stands: a click by name would first scroll the page to it, up or down.
+  await page.getByRole('button', { name: 'Language: English' }).evaluate((row: HTMLElement) => {
+    row.focus({ preventScroll: true })
+    row.click()
+  })
   const sheet = page.getByRole('dialog', { name: 'Language' })
   await expect(sheet).toBeVisible()
-  // The click by name may first bring the row out from under the bar. From here on nothing may move.
-  const place = await scrolled(page)
-  expect(place).toBeGreaterThan(0)
+  // From here on nothing may move.
+  const place = 40
+  expect(await scrolled(page)).toBe(place)
   await sheet.getByRole('searchbox').fill('ital')
   await sheet.getByRole('button', { name: /Italiano/ }).click()
   await expect(title(page)).toHaveText('Impostazioni')

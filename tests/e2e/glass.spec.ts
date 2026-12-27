@@ -80,8 +80,9 @@ test('a browser gets the glass kit, inside the security policy', async ({ page }
   await expect(field).toBeVisible()
   await expect(page.locator('.pane')).toHaveCount(0)
   // Until the kit has drawn, the page's own glass is there. After, it steps aside.
+  // The kit says it is there when it has asked for its picture, which a slow machine draws later.
   await expect(field).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
-  expect(await frost(page, '.ask')).toBe('none')
+  await expect.poll(() => frost(page, '.ask')).toBe('none')
   await expect(field.locator('canvas[data-lg-canvas]')).toHaveCount(1)
   // A sheet is glass too, and letting go of it leaves nothing behind.
   await page.goto('/#/explore')
