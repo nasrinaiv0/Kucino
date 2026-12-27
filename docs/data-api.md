@@ -1,6 +1,6 @@
 # Data model, API contracts and invariants
 
-Proposed relational schema and versioned REST surface; identifiers UUID unless external IDs are explicitly namespaced. All records have appropriate timestamps, revision, provenance and deletion policy. Use UTC instants, local date/timezone for schedules, integer money minor units and currency code, exact decimal quantities and canonical units. Final migrations/OpenAPI generated in implementation; no executable schema yet.
+Proposed relational schema and versioned REST surface; identifiers UUID unless external IDs are explicitly namespaced. All records have appropriate timestamps, revision, provenance and deletion policy. Use UTC instants, local date/timezone for schedules, integer money minor units and currency code, exact decimal quantities and canonical units. The sections up to 5 have no executable form; what exists is in section 6 and db/migrations, and there is no generated OpenAPI.
 
 ## 1. Domain model
 
@@ -97,10 +97,6 @@ Generate plan: POST /v1/plans/generate
 ```
 Response schema: plan_id, revision, status (feasible/estimated_feasible/infeasible/needs_data), assumptions, meal allocations with recipe_version_id and scaled quantities, shopping lines with required/purchase quantities, packs, currency and source/time, checkout subtotal/discounts/fees/total, unknown cost count, estimate range, pantry allocation, consumed-cost estimate, estimated nutrients per serving and missing values, warnings, remaining budget, alternatives. If unknown totals cannot be bounded, total may be null and feasibility needs_data; never label as guaranteed budget fit. Allergen status unspecified is visible and does not imply allergy-free food.
 
-Local service, 26 December 2026: `GET /v1/menu/{id}?portions=1..24&locale=en|fil|it` answers the recipe of a dish on one of the owner's menus (`packages/contracts/draft.ts`), with the amounts worked out for that many people. It is public, the same for everyone, and 404 for a dish without one.
-
-Local service, 26 December 2026: `GET /v1/recipes` cards carry `facts` (`packages/contracts/nutrition.ts`): `allergens.contains` and `allergens.may`, and `nutrition` per serving, or per batch where `servings` is null. `atLeast` names nutrients there is more of, `uncounted` and `similar` name recipe lines. All of it is estimated and none of it is a guarantee.
-
 ## 5. Events and transactions
 
 Outbox envelope: event_id, type, schema_version, occurred_at, aggregate_id, aggregate_revision, scope_id, correlation_id, minimal payload. Events include recipe.published/retired, bookmark.saved/removed, cooking.session.started/paused/completed/abandoned, cooking.history.logged/deleted, pantry.movement.recorded, plan.version.saved, price.observed, offer.published/expired, claim.created, redemption.confirmed/reversed, reward.entry.posted, receipt.confirmed. Consumers dedup by event_id; ordering only guaranteed per aggregate with revision checks. Keep private data out of event payload unless required and authorized. Publish after commit via durable outbox, retry safely, dead-letter with alert and replay. Partner webhooks verify signature, timestamp and unique event ID before processing.
@@ -109,13 +105,14 @@ Transaction boundaries: session completion+history+optional inventory+outbox; vo
 
 ## 6. Implemented recipe evaluation contract
 
-This narrow loopback implementation uses camelCase JSON and the exact [request schemas](../apps/api/requests.ts), [recipe](../packages/contracts/recipe.ts), [session types](../packages/contracts/cooking.ts) and [scene schema](engineering/recipe-scenes.md). The broader payloads in sections 3–5 remain proposals. Use a temporary profile, synthetic data and a disposable database. Server-calculated ingredient lines are the authority for text, the checklist and viewer labels.
+The implemented service (on your computer and as the hosted web copy) uses camelCase JSON and the exact [request schemas](../apps/api/requests.ts), [recipe](../packages/contracts/recipe.ts), [session types](../packages/contracts/cooking.ts) and [scene schema](engineering/recipe-scenes.md). The broader payloads in sections 3–5 remain proposals. Use a temporary profile, synthetic data and a disposable database. Server-calculated ingredient lines are the authority for text, the checklist and viewer labels.
 
 | Resource under `/v1` | Implemented behavior |
 | --- | --- |
 | `POST /demo` with `{}` | Bootstrap a random local profile or reuse the HttpOnly cookie. Returns an opaque account ID, server time, access deadline and currently visible recipe cards. The cookie is the credential. When reconnecting, include the expected profile ID. |
-| `DELETE /demo` | Acknowledge reset for the current cookie and matching profile, and take its hearts away. A reset ends local access. Finished meals stay as rows nobody can open. It is not a production data-erasure service. |
-| `GET /recipes` | Public cards for approved versions, with localized titles, origin, author, ingredient identifiers and verified previews where available. |
+| `DELETE /demo` | Erase what is held for the current cookie and matching profile: hearts, cooking sessions and history, then end access. Cooking tied to the append-only pantry ledger stays without notes (`apps/api/store.ts`). The hosted copy reaches only the server that answers. It is not a production data-erasure service. |
+| `GET /recipes` | Public cards for approved versions, with localized titles, origin, author, ingredient identifiers, verified previews where available and `facts` (`packages/contracts/nutrition.ts`): `allergens.contains`, `allergens.may`, and `nutrition` per serving, or per batch where `servings` is null. `atLeast` names nutrients there is more of, `uncounted` and `similar` name recipe lines. All estimated, none guaranteed. |
+| `GET /menu/{id}?portions=&locale=en\|fil\|it` | The recipe of a dish on one of the owner's menus (`content/menu/recipes`, [type](../packages/contracts/draft.ts) `ServedDraft`). Public, the same for everyone. `portions` is 1–24 whole people and defaults to the recipe's own number. Amounts are worked out by the server and rounded to what a scale or spoon can show. Steps keep their written amounts and times. `nutrition` is the book's figure per serving or null. 404 for a dish without one, 422 for a bad number. |
 | `GET /recipes/{id}/versions/{version}` | Use `locale=en`, `fil` or `it`. Optional `portions` is a decimal string. Use 1–24 whole servings when the source declares a yield, otherwise 0.5–8 batches in half increments. A missing amount remains unspecified. |
 | `GET /recipes/{id}/versions/{version}/scene?tier=lite` | Default `full`. Cooks and raw ingredients, material and camera bindings and immutable media revision. No independent quantities. An unavailable scene leaves approved text usable. |
 | `POST /plans/generate` | Dishes, a day's menu and a shopping list for a budget and a household ([schema](../packages/contracts/plan.ts)). Needs the demo session. Prices and sums are the server's. Nothing is stored: a typed line is read and dropped. With `allow`, and only where the server has a model set up, the line may be read by that company's model; otherwise by fixed rules. |

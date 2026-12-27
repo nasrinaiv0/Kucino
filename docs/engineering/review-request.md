@@ -412,3 +412,29 @@ The owner put their own book in the Drive: 200 dishes, each with a portion, a ti
 - [ ] **Amounts for another number of people** are multiplied exactly and then rounded to what a scale or a spoon can show (`packages/calculation/kitchen.ts`): an eighth of a teaspoon, 5 or 10 g. The steps keep the amounts and times of the book. Is that clear enough when someone cooks for 12?
 - [ ] **Rights.** The owner supplied the book and its pictures. Please have them confirm that they wrote it or hold the rights: its text is in this public repository.
 - [ ] **Languages.** Filipino and Italian were translated by helpers and compared with the English by other helpers. No native speaker has read them. Other languages show the English.
+
+## 38. A wider allergy list (food safety, Codex's domain)
+
+This replaces what sections 35 and 36 say about allergies Kucino does not cover. Kucino now knows fourteen allergies. New: sesame, celery, mustard, lupin, sulphites. "Wheat" is called "Gluten (wheat, rye, barley)" on the screen; its id is still `wheat`, so saved answers keep working. **Nobody who knows food has checked any of this. All of it was made by reading recipes and from general knowledge.**
+
+Check first:
+
+- [ ] **`tools/allergy-facts.ts`, the list `RULES`.** It reads the ingredient lines of the written recipes (English only) and adds what each food holds. Is any line wrong, or any food missing? It never takes a fact away. Tests keep `content/menu/diet.json` in step with it.
+- [ ] **The dishes without a recipe** in `content/menu/diet.json`. Their new facts are estimates of how the dish is usually made. No source was opened for them. Twelve got nothing new: khorkhog, chelow kabab, khachapuri, khinkali, laap gai, chapli kebab, mas huni, ema datshi, gulab jamun, künefe, bastani, rasmalai.
+- [ ] **Three old mistakes were put right, so there may be more.** Chilli crab and Jaffna crab curry only "might" hold shellfish, and takoyaki (octopus) too. They now hold it. Kranjska klobasa and dakos "might" hold wheat: they hold rye bread and barley rusks.
+- [ ] **Gluten.** Barley, rye, malt, beer and Worcestershire sauce count as gluten. Oats and buckwheat are under "may". Is that right for someone with coeliac disease? The words say wheat, rye, barley and not oats, so a dish with only oats says "May contain gluten". Typing "allergic to oats" still stops the plan, because Kucino has no fact about oats alone.
+- [ ] **Soy sauce now contains wheat** (it was "may"), also in adobo and pancit. A soy sauce without wheat exists.
+- [ ] **Sulphites: contains or may?** Contains: wine, wine and cider vinegar, raisins, prunes, dates, candied peel. May: white and rice vinegar, shrimp, tinned coconut milk, tamarind, pickles, jam, sausages, beer. No amounts are known, and law often counts only above 10 mg a kilo.
+- [ ] **"May" for bought food.** Stock, ham, bacon and sausages: celery. Sausages, mayonnaise and spice mixes: mustard. Bread: sesame and lupin. Pasta and pastry: lupin. Is it so wide that people stop reading it?
+- [ ] **What the rules do not look at:** traces from a factory, oil, chocolate, plain ham such as prosciutto, dried chillies, olives, tinned beans, and what a step says that no ingredient line does (all steps were searched once for these words and none added anything).
+- [ ] **`content/allergens.json`** for the dishes in 3D: vinegar, shrimp, bagoong, tamarind, nata de coco and kaong may hold sulphites, stock may hold celery, spaghetti may hold lupin.
+- [ ] **Typed allergies** in `packages/domain/allergens.ts`: new words in English, Filipino and Italian. "Barley" and "rye" now mean gluten. Please try your own.
+- [ ] **A recipe kept offline from before the update** says nothing about the five new ones until the phone is online again, at most 24 hours. Is that acceptable?
+- [ ] **The plan leaves out more.** Someone who chooses sulphites, celery or lupin loses many dishes in the planner. A message says so.
+- [ ] **Safety lines.** Sentences such as "Contains mustard" and "Rye holds gluten" were taken out of the recipes, because the notice on the same page says it. Six hand-written ones that tell which packet to read were kept, and so was "Oats may hold gluten".
+- [ ] **71 machine translations** of the allergy words. Least sure: Lao, Khmer, Burmese, Zulu, Amharic, Romansh, Odia, Sinhala, Mongolian, Georgian, Swahili, Kyrgyz, Kazakh. In sixteen Asian languages "rye" is left in Latin letters, because the usual word there also means mustard or is not known. In Chinese the word for mustard can also mean wasabi.
+
+Also from 27 December, for security and privacy:
+
+- [ ] **"Erase my data"** now removes the cooking history too, except cooking tied to the append-only pantry ledger, which stays without its notes (`apps/api/store.ts`, `forget`). It reaches only the server that answers, and the public site may run more than one.
+- [ ] **iPhone backup.** The app marks the web store, which holds allergies and diet, as not to be backed up (`keepAnswersOutOfBackup` in `apps/native/ios/App.swift`). It has not been compiled for iOS or tried on a phone.

@@ -2,6 +2,8 @@
 
 ## Scope and acceptance plan
 
+The first two paragraphs are the plan as it was written. Since then Claude has worked on the shells at the owner's request ([change journal](change-log.md)).
+
 This is the native part of the [recipe evaluation](immersive-recipes.md) for FND-03,
 CHF-01 and CK-01–07. Codex (GPT-6, native session in this Cloud task) owns the
 shells, build engineering and tests. The owner assigned the feature to Codex.
@@ -81,7 +83,7 @@ The page works fully without an app. In an app it asks for a few things that a w
 - iPhone: `ShellOrder.swift` and `Shell.swift`, handler `shell`. Android: `ShellOrder.java` and `Shell.java`. Page: `phone.ts` and `haptics.ts` in `apps/mobile/shell`.
 - Android passes the page a private message channel after each load. `addJavascriptInterface` would open the app to every frame, the video player's included.
 - The bottom bar stays in the page. A second, native one would show the same tabs twice.
-- Not built: a share sheet, because the page has nothing to share but a loopback address.
+- Not built: a share sheet, because the page has nothing to share but its own address.
 
 ## Voice
 
@@ -127,9 +129,10 @@ A second place for a few small choices, so a new or reset iPhone has them again.
 Apple keeps this store unencrypted on the device and says not to put personal or sensitive information in it. App Review forbids health information in iCloud. So these never go in: anything of the planner (budget, household, foods to avoid), the meat a person chose, prices, pantry, cooking sessions, history, profile ids and tokens. The iPhone app refuses any key outside its short list, so the page cannot put them there by mistake.
 
 - For each recipe and each choice the latest change wins. A removal is kept as a removal, so another device does not bring the recipe back.
-- "Forget this profile" also empties the copy, and other devices cannot fill it again with older saves.
+- "Erase my data" also empties the copy of saved recipes, and other devices cannot fill it again with older saves.
 - When another Apple account signs in, nothing from before that moment is given to it.
 - When iCloud is full, the app stops writing until the next start. The page does not depend on it.
+- The iPhone's own backup is a separate thing. The app marks the web store, which holds allergies and diet, as not to be backed up (`App.swift`). Android backup is off. Neither was tried on a phone.
 - Files: `Cloud.swift`, `CloudOrder.swift`, `Cloud.entitlements`, and `cloud.ts` and `copy.ts` in `apps/mobile/shell`.
 
 Android has no iCloud. A Google equivalent would need its own decision.

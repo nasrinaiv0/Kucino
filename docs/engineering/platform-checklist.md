@@ -22,7 +22,9 @@ Written on 26 December 2026. The rest of this page is kept as it was found, so t
 | Text under 12 | Closed. |
 | Messages vanished after 3.6 seconds | Better. They stay at least 5 seconds, longer for long ones, and a tap puts them away. |
 
-Still open: 1 and 7 (Codex), 5 (needs the legal text), and everything marked "Codex or legal" or "Could not check".
+Since 27 December the store builds open the live address (1) and Android targets 16 (7); neither was tried on a phone.
+
+Still open: 5 (needs the legal text), and everything marked "Codex or legal" or "Could not check".
 
 ## How to read it
 
@@ -192,7 +194,7 @@ Google's policy pages (`support.google.com/googleplay`) were blocked in this ses
 | Rule and source | Status | What we saw |
 | --- | --- | --- |
 | Use only content you made or may use. [Review 5.2.1][review] | Codex or legal | Photos and recipes carry credits and open licences. Many photos are "share alike", so a lawyer should check use in a shop app. |
-| Do not imply a person or brand supports you. [Review 5.2.1][review] | Codex or legal | Seventeen real chefs appear with names and portraits. The app says they are not affiliated and the recipes are not theirs (`chefs/pages.ts:53`, `:106`). A photo licence does not cover a person's name or face. |
+| Do not imply a person or brand supports you. [Review 5.2.1][review] | Codex or legal | Eleven real chefs appear with names and portraits. The app says they are not affiliated and the recipes are not theirs (`chefs/pages.ts:53`, `:106`). A photo licence does not cover a person's name or face. |
 | Show credits people can follow. | Gap | In the phone apps, chef and photo credit links do nothing (item 6). |
 | Include licences for fonts and icons. | Gap | `docs/engineering/credits.md` says the icon licence must go in the app before release. There is no licences page yet. |
 | Follow the rules of any service you show, such as YouTube. [Review 5.2.2][review] | Codex or legal | Videos play in YouTube's own player, only after a press, with no download button (`videos/player.ts`). YouTube's terms were blocked here. Ask Codex to check four things: the player size (296 × 200 on the smallest phone), whether the bottom bar may pass over a playing video, that YouTube's logo link does nothing in the phone apps, and how the app identifies itself. |

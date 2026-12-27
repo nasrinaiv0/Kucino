@@ -54,15 +54,15 @@ These foods looked like clay or plastic when built from formulas alone, so Blend
 
 ## Verification and limits
 
-All 58 ingredient IDs across the twelve recipes have matching files. The median model uses 11,804 triangles. The largest, `papaya`, has 24,244. Materials sharing a finish are batched into one primitive. Each file requires one to five primitives. The exporter caps an ingredient at 25,000 triangles, eight primitives, 3,000,000 bytes and 1,024 pixels per image axis.
+All 58 ingredient IDs across the twelve recipes have matching files. The median model uses 11,358 triangles. The largest, `papaya`, has 24,244. Materials sharing a finish are batched into one primitive. Each file requires one to five primitives. The exporter caps an ingredient at 25,000 triangles, eight primitives, 3,000,000 bytes and 1,024 pixels per image axis.
 
-The local validation and packing run produced the following totals. Each recipe loads a subset.
+The validation and packing run of 27 December 2026 produced the following totals. Each recipe loads a subset.
 
 | Variant | Files | Total bytes | Total triangles | Largest file in bytes |
 | --- | ---: | ---: | ---: | ---: |
-| Source | 58 | 44,197,844 | 656,274 | 1,949,580 |
-| Packed full | 58 | 23,047,968 | 656,274 | 1,297,928 |
-| Packed lite | 58 | 11,895,064 | 282,600 | 464,116 |
+| Source | 58 | 43,378,828 | 648,940 | 1,949,580 |
+| Packed full | 58 | 22,430,820 | 648,940 | 1,297,928 |
+| Packed lite | 58 | 11,655,976 | 279,446 | 453,224 |
 
 [The five source checks](../../tests/asset-raw/test_raw.py) cover the ingredient registry, the adobo assets, the remaining recipes, bowl clearance and distinct sugar finishes. They check the GLB structure, bounds, normals, tangent frames, indexed geometry, positive volume per material, opposite edges across seams and embedded textures. The bowl test compares the vertices of the contents with the exterior profile. It caught and helped fix pieces piercing the ceramic. It cannot detect every possible overlap between individual pieces of food.
 
