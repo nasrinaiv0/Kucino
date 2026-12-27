@@ -22,6 +22,7 @@ export function tile(
   return photoCard(node, {
     subject: card.id,
     image: look?.image ?? icon(BookOpen, 28),
+    behind: look?.behind,
     tone: look?.tone,
     title: local(card.title),
     note: warned(card, note, food),

@@ -15,7 +15,7 @@ type Row = {
 }
 /** A dish as one row: a small picture, a line about it, and its name. */
 export function dishRow({ card, note, open, under, does }: Row) {
-  const look = dishFace(card)
+  const look = dishFace(card, 'small')
   const photo = el('span', 'row-photo box', look?.image)
   if (look?.tone) photo.style.setProperty('--tone', look.tone)
   if (look) look.image.loading = 'lazy'

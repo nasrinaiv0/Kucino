@@ -45,6 +45,7 @@ export function topDishes(kitchen: Kitchen, cards: RecipeCard[], open: (card: Re
       {
         subject: card.id,
         image: look?.image,
+        behind: look?.behind,
         tone: look?.tone,
         title: local(card.title),
         note: warned(card, tally(kitchen.popular, card.id, chosen)),

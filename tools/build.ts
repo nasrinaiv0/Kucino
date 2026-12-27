@@ -4,10 +4,10 @@ import { basename } from 'node:path'
 import { build, type Plugin } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
+import { backdropLibrary, cardStills } from './backdrops.ts'
 import { chefLibrary } from './chefs.ts'
-import { CARD, MINI, stillAt } from './crop.ts'
 import { introLibrary } from './intro.ts'
-import { kept, menuLibrary, records } from './menu.ts'
+import { menuLibrary, records } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
 import { shelfLibrary } from './shelves.ts'
@@ -58,18 +58,16 @@ const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', re
 const shapes = z
   .record(z.string(), z.number().min(0.3).max(3))
   .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
+const behind = await backdropLibrary('content/backdrops', emit, stamp)
 const stills = Object.fromEntries(
   await Promise.all(
     Object.entries(shapes).map(async ([dish, shape]) => {
-      const large = await readFile(`content/previews/${dish}.webp`)
-      const mark = stamp(large)
-      const [card, circle] = await Promise.all(
-        ([CARD, MINI] as const).map(async (width) => {
-          const small = await kept(`${mark}-still-${width}`, () => stillAt(large, width))
-          return emit(`still-${width}-${stamp(small)}.webp`, small)
-        }),
-      )
-      return [dish, [shape, await toneOfModel(large), card, circle]] as const
+      const still = await readFile(`content/previews/${dish}.webp`)
+      const [tone, ...scenes] = behind(dish) ?? [await toneOfModel(still)]
+      return [
+        dish,
+        { shape, tone, still: await cardStills(dish, still, emit, stamp), behind: scenes },
+      ] as const
     }),
   ),
 )
@@ -153,6 +151,7 @@ const sheets = [
   'styles/hearts',
   'styles/me',
   'styles/shapes',
+  'styles/air',
   'styles/ask',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
@@ -184,6 +183,13 @@ for (const [font, { axes, scripts }] of Object.entries(fonts)) {
 for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-light']) {
   const path = await resource(`content/studio/${shape}.webp`)
   style = style.replaceAll(`@${shape}@`, path)
+}
+// The vapour over the 3D dishes on their cards (tools/air).
+for (const name of ['steam', 'mist']) {
+  const data = await readFile(`content/air/${name}.avif`)
+  const url = await emit(`${name}-${stamp(data)}.avif`, data)
+  onUse.push(url)
+  style = style.replaceAll(`@${name}@`, url)
 }
 const css = await build({
   stdin: { contents: style, loader: 'css' },

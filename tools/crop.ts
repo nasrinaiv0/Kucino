@@ -34,5 +34,3 @@ export async function tile(image: Buffer, focus?: Focus) {
 }
 /** A smaller copy of a picture that is already cut. */
 export const mini = (image: Buffer) => sharp(image).resize({ width: MINI }).webp({ quality: 78 }).toBuffer()
-export const stillAt = (image: Buffer, width: number) =>
-  sharp(image).resize({ width }).webp({ quality: 82, alphaQuality: 90 }).toBuffer()

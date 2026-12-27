@@ -814,7 +814,7 @@
     font-weight: 700;
   }
   @media (hover: hover) {
-    .catalog-item:hover img,
+    .catalog-item:hover img:not(.behind),
     .chef-tile:hover img {
       transform: scale(1.04);
     }

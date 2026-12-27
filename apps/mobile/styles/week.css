@@ -308,6 +308,9 @@
     mask-image: none;
   }
   /* A dish drawn in 3D has air around it, which a small tile cannot spare. */
+  .week-dish:has(img.model) {
+    background: color-mix(in srgb, var(--tone, var(--roast)) var(--own-tone), var(--roast));
+  }
   .week-dish img.model {
     transform: scale(1.42);
   }

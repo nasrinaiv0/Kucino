@@ -5,6 +5,7 @@ import type { Caution } from '../facts/caution.ts'
 import { dishFace } from '../home/face.ts'
 import { Plus } from '../icons.ts'
 import { mealIn, mealName } from '../plan/words.ts'
+import { melting } from '../shell/card.ts'
 import { button, el, fill, icon, local, t } from '../ui.ts'
 import { LIGHT } from './names.ts'
 
@@ -12,8 +13,8 @@ const MARK = 16
 /** A dish as a picture on its own colour, with nothing written yet. */
 export function dishPicture(card: RecipeCard) {
   const look = dishFace(card)
-  if (look) look.image.loading = 'lazy'
-  return { frame: el('span', 'melt box', look?.image, el('span', 'fade')), tone: look?.tone }
+  for (const image of [look?.behind, look?.image]) if (image) image.loading = 'lazy'
+  return { frame: melting(look?.image, look?.behind), tone: look?.tone }
 }
 
 /** One meal of a day: the dish that is planned, or a plus. */

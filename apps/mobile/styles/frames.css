@@ -33,10 +33,38 @@
   /* A 3D dish has nothing round it, so it stands on a fill of its own colour. It comes closer
      than its still, until the food and not the plate fills the card. */
   .box > img.model.framed {
-    --w: calc(min(var(--reach, 142cqw), 128cqh) / var(--tall, 1) * min(var(--tall, 1), 1.5));
+    --w: calc(min(var(--reach, 142cqw), var(--high, 128cqh)) / var(--tall, 1) * min(var(--tall, 1), 1.5));
     --h: var(--w);
     left: calc(50cqw - var(--w) / 2);
     top: calc(var(--rest, 50cqh) - var(--w) / 2);
+  }
+  /* What the dish is made of lies round it, out of focus. The dish steps back until its whole
+     plate stands there, in the middle, where that picture leaves room for it. */
+  .box:has(> img.behind) {
+    --reach: 120cqw;
+    --high: 116cqh;
+    --rest: 48cqh;
+  }
+  /* A tall cup must not stand on its own name. */
+  .catalog-item > .box:has(> img.behind) {
+    --rest: 45cqh;
+  }
+  /* Here the words take more of the card. */
+  :is(.meal, .pick, .top-card) > .box:has(> img.behind) {
+    --high: 96cqh;
+    --rest: 43cqh;
+  }
+  /* The dish is in front of this, so only the table melts, and what lies on it shows for longer. */
+  .behind + .fade {
+    background: linear-gradient(
+      to top,
+      var(--fill) 5%,
+      color-mix(in srgb, var(--fill) 84%, #0000) 14%,
+      color-mix(in srgb, var(--fill) 50%, #0000) 25%,
+      color-mix(in srgb, var(--fill) 20%, #0000) 35%,
+      color-mix(in srgb, var(--fill) 5%, #0000) 45%,
+      #0000 54%
+    );
   }
   .category-photo.box,
   .row-photo.box {
