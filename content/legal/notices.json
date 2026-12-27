@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Recipes adapted from Wikibooks",
+    "version": "",
+    "licence": "CC BY-SA 4.0",
+    "use": "Ten recipes of the first collection",
+    "text": "The original texts are by Wikibooks contributors (en.wikibooks.org, tl.wikibooks.org and it.wikibooks.org). Kucino's versions of them, in every language, are shared under the Creative Commons Attribution-ShareAlike 4.0 International licence. Each of these recipes names its source edition on its page in Kucino.\n\nThe licence: https://creativecommons.org/licenses/by-sa/4.0/legalcode"
+  },
+  {
+    "name": "Chef portraits",
+    "version": "",
+    "licence": "Free licences, named with each portrait",
+    "use": "The pictures on the chef pages",
+    "text": "The portraits come from Wikimedia Commons. Each one is credited on its chef page in Kucino, with its author and its licence. The chefs are not affiliated with Kucino."
+  },
+  {
+    "name": "USDA National Nutrient Database, Release 28",
+    "version": "28",
+    "licence": "Public domain",
+    "use": "Food values for 100 grams of an ingredient",
+    "text": "U.S. Department of Agriculture, Agricultural Research Service. USDA National Nutrient Database for Standard Reference, Release 28. The data are in the public domain. Kucino's nutrition figures worked out from them are estimates."
+  },
+  {
+    "name": "Kitchen sounds of the welcome",
+    "version": "",
+    "licence": "CC0 1.0",
+    "use": "The sounds behind the welcome",
+    "text": "Cut from recordings their makers gave to the public domain under CC0 1.0, gathered from Kenney (kenney.nl), OpenGameArt (opengameart.org) and the CC0 part of FSD50K (Freesound). They ask for no credit. It is given anyway.\n\nThe dedication: https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+  }
+]

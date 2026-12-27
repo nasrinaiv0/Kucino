@@ -1,0 +1,156 @@
+/*
+ * Kucino's public pages: privacy, terms, erasing and help (tools/legal.ts). They are plain
+ * documents without the app, so this is all the styling they have. Light and dark follow the
+ * device. Groups are told apart by space, as in the app: no lines, frames or gradients.
+ */
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url(@letters@) format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --paper: #fbf7f2;
+  --ink: #3b261d;
+  --muted: #6f584c;
+  --sub: #9e472a;
+  --tap: 44px;
+  --focus: 0 0 14px 5px color-mix(in srgb, var(--ink) 34%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #231610;
+    --ink: #fbf7f2;
+    --muted: #d9c5b4;
+    --sub: #e6b15b;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Google Sans Flex", ui-rounded, -apple-system, blinkmacsystemfont, system-ui, sans-serif;
+  font-variation-settings: "ROND" 100;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+    max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+a {
+  color: var(--sub);
+  font-weight: 650;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: none;
+  border-radius: 10px;
+  box-shadow: var(--focus);
+}
+.skip {
+  position: absolute;
+  inset-inline-start: 20px;
+  top: -80px;
+  padding: 10px 14px;
+  background: var(--paper);
+}
+.skip:focus {
+  top: 12px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 20px;
+}
+header a,
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+.home {
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+nav a {
+  color: var(--muted);
+}
+nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 800;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 34px;
+  margin-top: 28px;
+}
+h1 {
+  font-size: clamp(2rem, 9vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.dated {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+h2 {
+  font-size: 1.28rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+ul {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 1.25rem;
+}
+footer {
+  display: grid;
+  gap: 4px;
+  margin-top: 48px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+@media (prefers-contrast: more) {
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+  a {
+    text-decoration: underline;
+  }
+}

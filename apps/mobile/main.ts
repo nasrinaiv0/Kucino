@@ -12,6 +12,7 @@ import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
 import { BookOpen, Refresh } from './icons.ts'
 import { welcome } from './intro/index.ts'
+import { readingAt, readingPage } from './legal/page.ts'
 import { chosenMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, standIn, versionsOf } from './meats/family.ts'
 import { bookAt, bookPath } from './menu/books.ts'
@@ -221,6 +222,11 @@ function pageFor(
         again: () => void route(),
         back: stepBack(ME, meName()),
       })
+    case 'legal':
+    case 'help': {
+      const reading = readingAt(kind, id)
+      return reading && readingPage(reading)
+    }
     default:
       return null
   }
@@ -270,7 +276,8 @@ async function route(portions?: string, arrival = 0) {
   const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
   const soon = waits ? await comingSoon() : []
   if (token !== revision) return
-  const aside = kind === 'profile' || kind === 'settings'
+  const reading = readingAt(kind, id) !== null
+  const aside = kind === 'profile' || kind === 'settings' || reading
   if (aside && !beside) leave()
   const page = pageFor(kind, id, version, soon)
   if (page) {
@@ -279,7 +286,9 @@ async function route(portions?: string, arrival = 0) {
     const dish = kind === 'dish' ? (id ?? null) : null
     const seen = active ? (current?.id ?? null) : lastDish
     show(page, chef && !seen ? `chef-${chef}` : (dish ?? seen))
-    if (aside) noteBehind(before !== '' && before === (kind === 'settings' ? ME : left?.address))
+    // A page to read is left the way it was reached, whichever page that was.
+    if (reading) noteBehind(before !== '')
+    else if (aside) noteBehind(before !== '' && before === (kind === 'settings' ? ME : left?.address))
     beside = aside
     lastChef = chef
     lastDish = dish
