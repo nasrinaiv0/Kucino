@@ -495,3 +495,15 @@ test('a device that has seen it, and a measuring run, are not shown the welcome'
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
 })
+
+test('the glass is not started behind the film, and is there after it', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kucino-ui-glass', 'kit'))
+  await page.goto('/')
+  const film = welcome(page)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(() => said(page)).toBe(LINES[0])
+  await expect(page.locator('[data-lg-canvas]')).toHaveCount(0)
+  await film.getByRole('button', { name: 'Skip' }).click()
+  await expect(film).toHaveCount(0)
+  await expect(page.locator('[data-lg-canvas]').first()).toBeAttached({ timeout: 20_000 })
+})

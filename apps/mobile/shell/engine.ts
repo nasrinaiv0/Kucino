@@ -4,6 +4,7 @@
  */
 import type { GlassScene, GlassSurfaceHandle } from '@moerat/liquid-glass'
 
+import { curtainUp } from './curtain.ts'
 import { decodeAside } from './decode.ts'
 import { judgePace, wasSlow } from './pace.ts'
 
@@ -37,6 +38,7 @@ export function wanted() {
 }
 async function open() {
   const kit = await import('@moerat/liquid-glass')
+  await curtainUp()
   decodeAside()
   // `tinted` is the stronger of the two looks that iOS offers in its own settings. Every page
   // here is full of food, and marks have to stand out from all of it.

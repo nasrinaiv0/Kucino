@@ -4,24 +4,31 @@ import { expect, type Page, test } from '@playwright/test'
 const DOTS = 3
 const ROOM = 1.6
 const SMALL = 110
+/** The long side of the smallest copy that is made. No place can ask for less. */
+const LEAST = 360
 
 /** Pictures in small places that are far larger than any phone can show there. */
 const wasteful = (page: Page) =>
   page.evaluate(
-    ({ small, most }) =>
+    ({ small, most, least }) =>
       [...document.images].flatMap((image) => {
         const { width, height } = image.getBoundingClientRect()
         const box = Math.max(width, height)
         if (!image.complete || !image.naturalWidth || !box || box > small) return []
         const large = Math.max(image.naturalWidth, image.naturalHeight)
-        return large > box * most ? [`${new URL(image.src).pathname} ${large} in ${Math.round(box)}`] : []
+        return large > Math.max(least, box * most)
+          ? [`${new URL(image.src).pathname} ${large} in ${Math.round(box)}`]
+          : []
       }),
-    { small: SMALL, most: DOTS * ROOM },
+    { small: SMALL, most: DOTS * ROOM, least: LEAST },
   )
 for (const path of ['/#/', '/#/explore', '/#/menu/europe/italy'])
   test(`small places on ${path} load small pictures`, async ({ page }) => {
     await page.goto(path)
-    await expect(page.locator('.page-scroll img').first()).toHaveJSProperty('complete', true)
+    // The first picture can sit behind the 3D dish and never be asked for, so any few will do.
+    await expect
+      .poll(() => page.evaluate(() => [...document.images].filter((image) => image.naturalWidth).length))
+      .toBeGreaterThan(3)
     await page.waitForLoadState('networkidle')
     expect(await wasteful(page)).toEqual([])
   })
