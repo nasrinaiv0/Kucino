@@ -2,9 +2,9 @@
 
 ## Assets, provenance and variants
 
-Nine isolated editions cover Filipino braised chicken, two soups, a peanut stew, rice noodles and layered halo-halo, Italian aglio e olio, Artusi’s lemon ice and Soyer’s pears. [Sources and licenses](../../content/recipes/README.md) refer to the text. The original procedural GLBs, stoneware and studio scenes have no third-party food mesh, photograph, generated image or chef likeness. Model use is limited to this evaluation pending owner rights review. ShareAlike text obligations continue independently. The models illustrate ingredients and preparation. They are neither measured portions nor the physical reversal of cooking.
+Twelve editions cover Filipino braised chicken, two soups, a peanut stew, rice noodles and layered halo-halo, three sinigangs without pork, Italian aglio e olio, Artusi’s lemon ice and Soyer’s pears. [Sources and licenses](../../content/recipes/README.md) refer to the text. The original procedural GLBs, stoneware and studio scenes have no third-party food mesh, photograph, generated image or chef likeness. Model use is limited to this evaluation pending owner rights review. ShareAlike text obligations continue independently. The models illustrate ingredients and preparation. They are neither measured portions nor the physical reversal of cooking.
 
-The [raw library](../../tools/raw/README.md) indexes inputs by stable canonical IDs under content/raw. It includes 56 distinct assets across 84 version lines. Repeated onion lines can share a mesh and still retain different cuts, names and quantities. Chicken for the pancit recipe is already poached. Preserve this distinction. Whole, prepared, liquid, crushed and granular ingredients each require an approved representation. Ingredient identity and preparation are explicit catalog inputs. Extend the library by adding a reviewed variant model and version binding. Missing variants do not silently become substitutes. The catalog does not yet cover all cuisines, categories, variants or recipes.
+The [raw library](../../tools/raw/README.md) indexes inputs by stable canonical IDs under content/raw. It includes 58 distinct assets across 129 ingredient lines. Repeated onion lines can share a mesh and still retain different cuts, names and quantities. Chicken for the pancit recipe is already poached. Preserve this distinction. Whole, prepared, liquid, crushed and granular ingredients each require an approved representation. Ingredient identity and preparation are explicit catalog inputs. Extend the library by adding a reviewed variant model and version binding. Missing variants do not silently become substitutes. The catalog does not yet cover all cuisines, categories, variants or recipes.
 
 ## Authoring and verification
 
@@ -36,22 +36,22 @@ The orthographic frustum uses CSS-pixel world units. A 64-band radial support en
 
 ## Measured payloads and provisional caps
 
-Byte counts and triangles from the packed library after the food forge pass on 23 December 2026. The lite tier keeps 43% of a model and at most 42,000 triangles. Primitive counts exclude shadow and contact passes. Actual frame counters are separate.
+Byte counts and triangles from the packed library (`node tools/assets.ts`) on 27 December 2026. The lite tier keeps 43% of a model and at most 42,000 triangles. Primitive counts exclude shadow and contact passes. Actual frame counters are separate.
 
 | Dish | Lite bytes | Full bytes | Lite triangles | Full triangles | Full primitives |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Chicken Adobo | 1,467,232 | 3,608,604 | 42,008 | 129,698 | 12 |
-| Aglio | 928,100 | 1,340,160 | 33,966 | 79,004 | 5 |
-| Gelato | 752,168 | 1,076,152 | 21,778 | 50,648 | 2 |
-| Halo-Halo | 970,964 | 1,592,540 | 41,964 | 111,642 | 13 |
-| Kare-Kare | 1,093,000 | 1,816,940 | 41,962 | 123,098 | 15 |
-| Pancit | 1,389,428 | 2,169,288 | 41,940 | 120,846 | 13 |
-| Pears | 761,904 | 1,154,632 | 30,042 | 69,874 | 4 |
-| Sinigang | 1,106,800 | 2,212,920 | 33,872 | 78,874 | 15 |
-| Beef Sinigang | 1,125,524 | 2,260,728 | 33,904 | 78,874 | 15 |
-| Chicken Sinigang | 1,184,948 | 2,413,200 | 37,720 | 87,752 | 15 |
-| Lamb Sinigang | 1,129,192 | 2,274,828 | 33,904 | 78,874 | 15 |
-| Tinola | 1,252,872 | 1,741,456 | 28,536 | 66,398 | 13 |
+| Chicken Adobo | 1,469,860 | 3,678,200 | 41,954 | 139,425 | 14 |
+| Aglio | 939,412 | 1,362,728 | 35,118 | 81,686 | 6 |
+| Gelato | 760,860 | 1,092,768 | 23,124 | 53,780 | 3 |
+| Halo-Halo | 968,056 | 1,648,392 | 41,979 | 121,367 | 15 |
+| Kare-Kare | 1,098,472 | 1,919,616 | 41,932 | 137,088 | 17 |
+| Pancit | 1,389,304 | 2,211,976 | 41,758 | 127,510 | 14 |
+| Pears | 773,268 | 1,176,540 | 31,822 | 74,018 | 5 |
+| Sinigang | 1,127,936 | 2,251,124 | 36,946 | 85,958 | 18 |
+| Beef Sinigang | 1,145,976 | 2,299,224 | 36,988 | 86,054 | 18 |
+| Chicken Sinigang | 1,204,916 | 2,451,420 | 40,764 | 94,836 | 19 |
+| Lamb Sinigang | 1,149,276 | 2,312,096 | 36,872 | 85,782 | 18 |
+| Tinola | 1,260,800 | 1,755,956 | 29,712 | 69,134 | 14 |
 
 Offline source limits are 12 MiB, 140,000 triangles, 64 primitives and 10 Mi texels for a dish. Per ingredient they are 3 MiB, 25,000 triangles, 16 primitives and 2 Mi texels. At four bytes per texel and 4/3 mip overhead, the 10 Mi texel bound alone can approach 53.3 MiB. This is an estimate, excluding decode buffers, driver memory and targets. The runtime limits the visible group, uses smaller textures on lite, and targets 16.7 and 33.3 ms frame intervals. These are initial engineering limits. Field budgets require real device profiles for GPU time, thermal load, input latency, battery, memory and visual quality.
 

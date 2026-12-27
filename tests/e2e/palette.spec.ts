@@ -98,7 +98,7 @@ test('the pill sets out from the tab that was open, and stays put when motion is
   await expect.poll(() => inside('Home')).toBeLessThan(1)
   await page.locator('.tabs').getByRole('link', { name: 'Chefs' }).click()
   await expect(page.locator('.tab-link[aria-current]')).toHaveText('Chefs')
-  expect(await pill.evaluate((node) => node.style.getPropertyValue('--from'))).toBe('-3')
+  expect(await pill.evaluate((node) => node.style.getPropertyValue('--from'))).toBe('-4')
   await expect.poll(() => inside('Chefs')).toBeLessThan(1)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.locator('.tabs').getByRole('link', { name: 'Explore' }).click()

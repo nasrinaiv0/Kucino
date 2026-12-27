@@ -13,7 +13,8 @@ import { diets, dishes } from '../../tools/menu.ts'
 
 const json = (name: string): unknown => JSON.parse(readFileSync(`content/menu/${name}.json`, 'utf8'))
 const drafts = readDrafts()
-const { vegetarian } = z.object({ vegetarian: z.array(z.string()) }).parse(json('menus'))
+const vegetarian = z.object({ vegetarian: z.object({ dishes: z.array(z.string()) }) }).parse(json('menus'))
+  .vegetarian.dishes
 const [known, eaten] = [dishes.parse(json('dishes')), diets.parse(json('diet'))]
 
 test('every dish on The Vegetarian Table has a recipe, a country of its own and no meat', () => {

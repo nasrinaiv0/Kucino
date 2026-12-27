@@ -563,3 +563,13 @@ The first six translators found texts still glued together in code. "Prep 20 min
 
 - **Checked by another helper:** "Erase my data" left the cooking history on the server. It now removes everything held for that person (`apps/api/store.ts`); only the append-only pantry ledger would stay, and no screen writes to it. On iPhone the web store, with allergies and diet, is kept out of the phone's iCloud backup. That part has not been tried on a phone.
 - Tests: storage and integration 38, two of them new; native checks 19.
+
+## 27 December, ready for the stores, hearts that stay (Claude)
+
+- **Loved and cooked dishes stay on the device too** (`apps/mobile/kept.ts`). The web copy's server forgets when it restarts, which used to empty both lists. The app now reminds the server of a heart it has lost. "Erase my data" takes both lists away.
+- **Store builds of the phone apps** open the live address over HTTPS and nothing else, with one name, id and version for both (`apps/native/store.json`). `python3 apps/native/android/build.py --store` made an unsigned Android package here. The iPhone one needs a Mac and has not been built.
+- **Android aims at version 16**, as Google asks of new apps. Not tried on a phone.
+- **A class name used twice** made an opened dish cover the recipe on the 3D page. Seen by the browser tests, renamed.
+- **Store pack** ([store-listing.md](store-listing.md)): words for both stores, a draft privacy policy, the forms, and what only the owner can do.
+- **Building:** two dishes with the same picture, cut at the same moment, could stop a build. Each now has a name of its own until it is in place.
+- **Tests:** `tests/unit/kept.test.ts`, `TestStore` in `tests/native/check.py` (24 native checks pass).

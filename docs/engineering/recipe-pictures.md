@@ -1,16 +1,14 @@
 # Brief for Codex: five pictures for every recipe
 
-**Codex only.** The owner gave this job to Codex on 23 December 2026. Claude and other agents do not generate, edit or replace these pictures. Read [AGENTS.md](../../AGENTS.md) first.
+**On hold.** The owner now supplies the pictures, through their Drive, and they come into `content/menu` ([how](../../content/menu/README.md)). Do not make any unless the owner asks. The owner gave this job to Codex only, on 23 December 2026 ([AGENTS.md](../../AGENTS.md)). The brief is kept for that case.
 
-> **26 December:** the owner is supplying the pictures instead ([how they come in](../../content/menu/README.md)). Ask the owner before you make any.
+**The result asked for then:** five pictures for each of the twelve recipes in `content/recipes`, that look like photos from one real shoot.
 
-**The result:** 60 pictures, five for each of the twelve recipes, that look like photos from one real shoot. Kucino should look like it cooked and photographed its own food.
-
-The app is ready for them. It already accepts AI images, puts them ahead of a dish's other photos and credits them as "AI image made for Kucino".
+A dish shows the owner's pictures first, so pictures made under this brief appear after them.
 
 ## Before you start
 
-1. Branch from the current head of [pull request #3](https://github.com/nasrinaiv0/Kucino/pull/3), as `codex/recipe-pictures`. Open a draft pull request back into that branch.
+1. Agree the branch and the pull request with the owner. Open it as a draft.
 2. Use an image model whose terms let the owner use the results commercially. Write down its name.
 3. If making the pictures costs money, tell the owner the price first and wait for a yes.
 4. Change only `content/photos/`. The 3D models, the drawn previews and the app code are not part of this job.
@@ -191,7 +189,7 @@ Leave out: carrots, potatoes, chayote, moringa leaves, spring onion, coriander.
 
 The command checks every picture before it adds any. It shrinks them, removes hidden camera data and puts shots 1 to 5 at the front. It also saves each prompt and tool in `content/photos/made.json`. To replace one picture, list only that recipe and shot and run it again.
 
-Leave the present photos in place. The owner decides whether to remove them, in the photo console (`npm run console`).
+Leave other pictures in place. The owner can remove one in the photo console (`npm run console`).
 
 ## Check your work
 
@@ -214,4 +212,4 @@ npm run test:e2e -- --project=chromium --trace off
 
 ## Hand over
 
-In the pull request, show a sheet of all 60 pictures and app screenshots at 390 and 834 pixels wide. State the image model, its terms on commercial use, the cost, how many tries you rejected and anything still wrong. Ask someone other than Codex to compare the pictures with the recipes. Do not merge or deploy.
+In the pull request, show a sheet of all the pictures and app screenshots at 390 and 834 pixels wide. State the image model, its terms on commercial use, the cost, how many tries you rejected and anything still wrong. Ask someone other than Codex to compare the pictures with the recipes. Do not merge or deploy.

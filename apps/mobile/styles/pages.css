@@ -979,17 +979,17 @@
   .table-card .melt {
     aspect-ratio: 4 / 3;
   }
-  .spread {
+  .covers {
     position: absolute;
     inset: 0;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
   }
-  .spread img {
+  .covers img {
     object-position: 50% 30%;
   }
-  .spread img + img {
+  .covers img + img {
     display: none;
   }
   /* On a wide screen one small photo would be stretched soft, so several stand side by side,
@@ -998,10 +998,10 @@
     .table-card .melt {
       aspect-ratio: 5 / 2;
     }
-    .spread {
+    .covers {
       --into: linear-gradient(to right, #0000, #0002 5%, #0008 11%, #000d 16%, #000 21%);
     }
-    .spread img + img {
+    .covers img + img {
       display: block;
       width: 126%;
       max-width: none;
@@ -1009,12 +1009,12 @@
       -webkit-mask-image: var(--into);
       mask-image: var(--into);
     }
-    [dir="rtl"] .spread {
+    [dir="rtl"] .covers {
       --into: linear-gradient(to left, #0000, #0002 5%, #0008 11%, #000d 16%, #000 21%);
     }
   }
   @media (min-width: 600px) and (max-width: 899px) {
-    .spread img:nth-child(4) {
+    .covers img:nth-child(4) {
       display: none;
     }
   }

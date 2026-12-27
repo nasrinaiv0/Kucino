@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="offline">La demo locale delle ricette non è disponibile. Verifica il server e la connessione USB.</string>
+    <string name="offline">Kucino non si apre. Controlla la connessione a internet.</string>
     <string name="retry">Riprova</string>
     <string name="source">Aprire questa fonte nel browser?</string>
     <string name="open">Apri</string>

@@ -12,12 +12,16 @@ A dish with a recipe shows these pictures ahead of any added in the photo consol
 4. For a dish the list does not know, add it to `dishes.json` with its number, name, country (ISO 3166 code), kind and main ingredient, and run the command again.
 5. If the dish has a recipe, look at each picture first. It must not show anything the recipe does not have, above all pork on a dish that carries the halal mark. Name the pictures that may be used in `shots`, and say why in `why`.
 
-## Menus
+## Menus and their recipes
 
-`menus.json` lists the owner's menus with their dishes in order. `recipes/` holds the recipe of each of those dishes: amounts, steps, safety and drink in English, Filipino and Italian, checked by `packages/domain/draft.ts`. They have no 3D ingredients yet. The dishes that came with a menu have a number beginning with v. Their pictures are cut from its pages and may be smaller than the others. When sharp ones arrive, put them in folders with the same numbers and run `tools/library.ts` again.
+`menus.json` lists the owner's two menus: The Vegetarian Table (`#/menu/vegetarian`) in its own order, and The European Table (`#/menu/europe`) in regions of the dishes' countries. A dish keeps its place in the European book by its library number, which begins with e (`also` gives a place to a dish numbered otherwise). The number of a dish that came with the vegetarian menu begins with v. Those pictures were cut from its pages and may be small.
+
+`recipes/` holds the recipe of each dish on a menu, in English, Filipino and Italian, checked by `packages/domain/draft.ts`. A recipe with `book` is the English of the owner's book, word for word (at most 60 words a step, 25 otherwise). The others were written for Kucino after comparing published recipes. Nobody has cooked any of them, and they have no 3D ingredients. The server works out the amounts: [`GET /v1/menu/{id}`](../../docs/data-api.md#6-implemented-recipe-evaluation-contract).
+
+`diet.json` says what each dish holds, for the vegetarian, halal and allergy answers. `node tools/allergy-facts.ts` adds what the written recipes show to it. These are estimates.
 
 ## When a recipe arrives
 
-Add it to `content/recipes` under the same name as here. The dish then leaves "Coming soon" by itself.
+A recipe with 3D ingredients goes in `content/recipes` under the same name as here, a menu recipe in `recipes/`. The dish then leaves "Coming soon" by itself.
 
-Pictures are numbered 1 ingredients, 2 from above, 3 close, 4 cooking, 5 on the table. How they were made and who holds the rights is for the owner to confirm.
+Pictures are numbered 1 ingredients, 2 from above, 3 close, 4 cooking, 5 on the table. The owner supplied them, and the owner's book calls its pictures AI-generated. Who holds the rights is for the owner to confirm.

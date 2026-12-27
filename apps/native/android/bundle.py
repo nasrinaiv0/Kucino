@@ -26,7 +26,7 @@ def bundle(tools, work, out, fetch):
     build.check_tools(tools, fetch)
     build.check_tools(libraries, fetch, files)
     module = work / "base.zip"
-    package = build.assemble(tools, work, bundle=True)
+    package = build.assemble(tools, work, bundle=True, store=True)
     with zipfile.ZipFile(package) as source, zipfile.ZipFile(module, "w") as target:
         for name in source.namelist():
             # A fixed date, so the same source gives the same bundle.

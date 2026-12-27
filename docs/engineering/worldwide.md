@@ -10,7 +10,7 @@ The order is to check official texts, test worldwide access and release safeguar
 
 ## Who can use the demo
 
-Everyone is welcome, including people in France, Italy, the Philippines and countries or territories with no dedicated examples below. The local demo has no country selector or visitor eligibility test in this policy. It requires no GPS, IP geolocation, SIM, flag, address or device-region lookup. Keep language and measurement choices independent of access. A cuisine, a language, a name or a chosen unit says nothing reliable about a visitor's nationality, faith, ethnicity, dietary needs or cooking skill.
+Everyone is welcome, including people in France, Italy, the Philippines and countries or territories with no dedicated examples below. The local demo has no country selector or visitor eligibility test in this policy. It requires no GPS, IP geolocation, SIM, flag, address or device-region lookup. Keep language and measurement choices independent of access. (Outside this policy, the app asks which countries' food a person likes, and the planner sends the country the device is set to. Neither limits who gets in.) A cuisine, a language, a name or a chosen unit says nothing reliable about a visitor's nationality, faith, ethnicity, dietary needs or cooking skill.
 
 `demoAvailability` is a frozen declaration. It never varies by visitor. It describes the intended local experience and makes no promise about storefront coverage, translations or distribution. The [recipe adaptations](../../content/recipes/README.md) include English, Filipino and Italian texts. Localized marketing, safety, privacy and legal copy still need qualified review. Access controls for private sessions and content rights remain in force.
 
