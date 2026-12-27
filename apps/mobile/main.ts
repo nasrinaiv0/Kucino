@@ -27,10 +27,11 @@ import { welcome, welcomeRow } from './intro/index.ts'
 import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
 import { familyOf, gather, type Meat, standIn, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
+import { bookAt, bookPath } from './menu/books.ts'
 import type { Soon } from './menu/dishes.ts'
 import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
-import { TABLE, tableName, tablePage } from './menu/table.ts'
+import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
@@ -182,7 +183,12 @@ function show(page: Page, subject: string | null) {
   })
 }
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
-function pageFor(kind: string | undefined, id: string | undefined, soon: readonly Soon[]): Page | null {
+function pageFor(
+  kind: string | undefined,
+  id: string | undefined,
+  part: string | undefined,
+  soon: readonly Soon[],
+): Page | null {
   switch (kind) {
     case undefined:
     case '':
@@ -194,7 +200,16 @@ function pageFor(kind: string | undefined, id: string | undefined, soon: readonl
       return dish ? soonPage(dish, origin, through, (people) => kitchen.draft(dish.id, people)) : null
     }
     case 'menu':
-      return tablePage(soon, origin)
+      return bookPage(bookAt(id), part, soon, {
+        origin,
+        moved(address) {
+          // Turning to another region replaces the address, so Back still leaves in one step.
+          history.replaceState(history.state, '', address)
+          shownAt = address
+          through = wayBack(...parts(address))
+        },
+        again: () => void route(),
+      })
     case 'plan':
       return planPage(kitchen, { open, settings, origin }, id === 'week')
     case 'planner':
@@ -229,14 +244,19 @@ async function hides(kind: string, id: string | undefined) {
   if (kitchen.every.some((c) => c.id === id)) return !kitchen.cards.some((c) => c.id === id)
   return kind === 'dish' && eats() !== 'any' && (await everyDish()).some((dish) => dish.id === id)
 }
+/** An address such as `#/menu/europe/italy`, in its parts. */
+function parts(address: string): [kind?: string, id?: string, part?: string] {
+  const [path = ''] = address.split('?')
+  const [, kind, id, part] = path.split('/')
+  return [kind, id, part]
+}
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
-  const [path = ''] = location.hash.split('?')
-  const [, kind, id, version] = path.split('/')
+  const [kind, id, version] = parts(location.hash)
   const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
   const soon = waits ? await comingSoon() : []
   if (token !== revision) return
-  const page = pageFor(kind, id, soon)
+  const page = pageFor(kind, id, version, soon)
   if (page) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     const dish = kind === 'dish' ? (id ?? null) : null
@@ -244,7 +264,7 @@ async function route(portions?: string, arrival = 0) {
     show(page, chef && !left ? `chef-${chef}` : (dish ?? left))
     lastChef = chef
     lastDish = dish
-    if (!dish) through = wayBack(kind, id)
+    if (!dish) through = wayBack(kind, id, version)
     if (kind === 'explore' || kind === 'plan' || kind === 'planner')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
@@ -300,8 +320,8 @@ const visit = (way: Way) => () => {
   location.hash = way.href
 }
 /** Which page a dish opened from this one goes back to. Nothing means the collection. */
-function wayBack(kind: string | undefined, id: string | undefined): Way | null {
-  if (kind === 'menu') return { name: tableName(), href: TABLE }
+function wayBack(kind?: string, id?: string, part?: string): Way | null {
+  if (kind === 'menu') return { name: bookName(bookAt(id)), href: bookPath(bookAt(id), part) }
   if (kind === 'planner' && !id) return { name: plannerName(), href: '#/planner' }
   const chef = kind === 'chefs' ? chefById(id) : undefined
   return chef ? { name: chef.name, href: chefPath(chef.id) } : null

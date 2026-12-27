@@ -4,10 +4,11 @@ import { tally } from '../hearts/tally.ts'
 import { Search } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
+import { type Book, inBook } from '../menu/books.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { soonValues } from '../menu/find.ts'
 import { soonShelf } from '../menu/shelf.ts'
-import { onTable, tableLink, tableName } from '../menu/table.ts'
+import { bookCard, bookLink, bookName } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
@@ -121,10 +122,14 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open, food))))
     results.hidden = !found.length && !none
     const looking = typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0)
-    const table = onTable(coming)
+    // A dish on two menus is shown once. The large one is a card until someone looks for something.
+    const table = inBook(coming, 'vegetarian')
+    const europe = inBook(coming, 'europe').filter((dish) => !table.includes(dish))
+    book.hidden = looking || !europe.length
     served.show(table, looking)
+    inEurope.show(looking ? europe : [], looking)
     waiting.show(
-      coming.filter((dish) => !table.includes(dish)),
+      coming.filter((dish) => !table.includes(dish) && !europe.includes(dish)),
       looking,
     )
     filter.update(found.length + coming.length)
@@ -137,7 +142,11 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     kinds.reveal()
   }
   const waiting = soonShelf(origin)
-  const served = soonShelf(origin, { title: tableName(), link: tableLink(), first: TABLE_SHOWN })
+  const onMenu = (menu: Book) =>
+    soonShelf(origin, { title: bookName(menu), link: bookLink(menu), first: TABLE_SHOWN })
+  const served = onMenu('vegetarian')
+  const inEurope = onMenu('europe')
+  const book = el('section', 'on-table', bookCard('europe', soon))
   const filter = dishFilter({
     cards: kitchen.cards,
     choice,
@@ -201,6 +210,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       note,
       offline,
       results,
+      book,
+      inEurope.root,
       served.root,
       waiting.root,
     ),

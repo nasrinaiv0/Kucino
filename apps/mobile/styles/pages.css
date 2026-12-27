@@ -1022,6 +1022,43 @@
     font-size: 1.5rem;
     letter-spacing: -0.02em;
   }
+  /* A menu too large for one page: its regions are pictures, as the kinds of dish are in Explore. */
+  .page-scroll > .regions {
+    margin-block: 10px 8px;
+  }
+  .regions .category {
+    width: 100%;
+    align-content: start;
+    border-radius: 24px;
+  }
+  .regions .category[aria-selected="true"] {
+    color: var(--sub);
+  }
+  .regions .category[aria-selected="true"] .category-photo {
+    transform: scale(1.09);
+  }
+  .regions .category[aria-selected="false"] .category-photo {
+    opacity: 0.6;
+  }
+  /* A finger that goes sideways turns to the next region (menu/swipe.ts). Up and down scrolls. */
+  .region {
+    display: grid;
+    gap: 14px;
+    touch-action: pan-y;
+  }
+  .lands {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .row.onward {
+    justify-self: center;
+    width: min(100%, 420px);
+    margin-top: 14px;
+  }
   /* The way back floats over the top corner, so the name starts below it. */
   .table .page-head {
     display: grid;
