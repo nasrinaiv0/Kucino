@@ -45,6 +45,10 @@
     --high: 116cqh;
     --rest: 48cqh;
   }
+  /* A tall cup must not stand on its own name. */
+  .catalog-item > .box:has(> img.behind) {
+    --rest: 45cqh;
+  }
   /* Here the words take more of the card. */
   :is(.meal, .pick, .top-card) > .box:has(> img.behind) {
     --high: 96cqh;

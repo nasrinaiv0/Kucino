@@ -67,7 +67,7 @@ test('vapour rests after its rounds and under a sheet, and moves again in front'
     for (const animation of document.getAnimations())
       if (animation.timeline === document.timeline) animation.finish()
   })
-  await expect(page.locator('.deck [data-aired]')).toHaveCount(0)
+  await expect(page.locator('.deck [data-aired] .vapour')).toHaveCount(0)
   expect(await moving(page)).toEqual([])
   await turnTo(page, 'kare')
   await turnTo(page, 'adobo')

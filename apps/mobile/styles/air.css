@@ -16,7 +16,7 @@
   /* Mist leaves the ice, falls over the rim and runs out on the table. */
   .vapour.cold {
     inset: 8% -18% 6%;
-    opacity: 0.62;
+    opacity: 0.44;
   }
   .vapour i {
     inset: 0;

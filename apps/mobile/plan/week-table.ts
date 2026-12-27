@@ -1,9 +1,10 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { type Caution, cautionLine } from '../facts/caution.ts'
+import { dishFace } from '../home/face.ts'
 import { Plus, Warning } from '../icons.ts'
+import { melting } from '../shell/card.ts'
 import { button, el, icon, local, t } from '../ui.ts'
-import { dishPicture } from '../week/meals.ts'
 import { dayName, dayShort, LIGHT } from '../week/names.ts'
 import { mealName } from './words.ts'
 
@@ -16,12 +17,13 @@ type Options = {
   /** The open meals are being chosen. */
   waiting: boolean
 }
-/** Seven rows are seen at once, so their pictures are not left for later. */
+/**
+ * Seven rows are seen at once, so their pictures are not left for later. A tile this small has
+ * room for the colour of a dish's table, not for what lies on it.
+ */
 function near(card: RecipeCard) {
-  const { frame } = dishPicture(card)
-  const image = frame.querySelector('img')
-  if (image) image.loading = 'eager'
-  return frame
+  const look = dishFace(card)
+  return { frame: melting(look?.image), tone: look?.tone }
 }
 /** The whole week as pictures: a row for each day, a column for each meal. */
 export function weekTable({ dates, meals, at, press, waiting }: Options) {
@@ -39,13 +41,15 @@ export function weekTable({ dates, meals, at, press, waiting }: Options) {
       const { card, caution } = at(day, meal)
       const where = `${dayName(date, day)}, ${mealName(meal)}`
       const said = card ? local(card.title) : t('No dish yet', 'Wala pang putahe', 'Ancora nessun piatto')
+      const look = card && near(card)
       const node = button(
         card ? 'week-dish' : waiting ? 'week-dish ghost' : 'week-dish',
         `${said}. ${caution ? `${cautionLine(caution)}. ` : ''}${where}`,
         () => press(day, meal),
-        card ? near(card) : waiting ? null : icon(Plus, 20),
+        look ? look.frame : waiting ? null : icon(Plus, 20),
         caution && icon(Warning, 18),
       )
+      if (look?.tone) node.style.setProperty('--tone', look.tone)
       node.dataset.cell = `${day} ${meal}`
       return el('td', '', node)
     })
