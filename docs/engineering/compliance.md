@@ -64,19 +64,13 @@ Kucino knows fourteen: milk, egg, fish, shellfish, peanut, nuts, soy, gluten, se
 
 | List | What we lack |
 | --- | --- |
-<<<<<<< HEAD
 | United States, 9 (from a search extract, not read) | Sesame |
 | European Union, 14 (from a search extract, not read) | Sesame, celery, mustard, lupin, sulphites. Gluten beyond wheat (rye, barley, oats). Molluscs and crustaceans are one choice for us, two in the EU. |
 | Philippines | Allergens must be named on packed food (from a search extract, not read). We could not see the list. |
-=======
-| United States, 9 | Nothing |
-| European Union, 14 | Molluscs and crustaceans are one choice for us, two in the EU. Oats are under "may contain gluten", with no choice of their own. |
-| Philippines | An official list exists for packed food. We could not see it. |
->>>>>>> work/allergens
 
 These laws bind companies that sell food, probably not a recipe app. They are still the best yardstick, and people expect them.
 
-**In the book**, by a word search that can miss some. The celery and mustard recipes name it in their safety line, but the app cannot warn a person who is allergic:
+**In the book**, by a word search that can miss some. Each dish now carries the allergen it holds, so the app can warn a person who is allergic:
 
 | Allergen | Recipes, by their number in the book |
 | --- | --- |
@@ -87,15 +81,13 @@ These laws bind companies that sell food, probably not a recipe app. They are st
 
 The nine allergens we do know were wrong for nine book recipes (21, 59, 80, 93, 104, 116, 166, 170, 173). All nine are corrected. Kranjska Klobasa (170) says only "may contain wheat", though it is served with rye bread, which holds gluten.
 
-Of the older twenty recipes, falafel holds sesame seeds and tahini, but only its safety line says so. Eight others name sesame, mustard or celery as possible traces, also only there.
+Of the older twenty recipes, falafel holds sesame seeds and tahini. Eight others name sesame, mustard or celery as possible traces.
 
-<<<<<<< HEAD
 **Met:** "Always check the label. This list may miss some." stands on the dish page and where allergies are chosen (`apps/mobile/facts/allergy.ts`). The short warnings on cards and in plans do not carry it. A typed allergy Kucino does not know stops the plan instead of being ignored (`apps/mobile/plan/reply.ts`).
-=======
+
 All of these now carry the allergen on the dish, checked by number on 27 December 2026, and so does the falafel its sesame. Six recipes still tell in their safety line which packet to read.
 
 **Met:** "Always check the label. This list may miss some." stands wherever allergens are shown (`apps/mobile/facts/allergy.ts`). A typed allergy Kucino does not know stops the plan instead of being ignored (`apps/mobile/plan/reply.ts`).
->>>>>>> work/allergens
 
 ### Vegetarian and halal
 
@@ -195,7 +187,6 @@ No native speaker has read the Filipino or the Italian. Whether the law also wan
 
 | Where | English | Filipino | Italian |
 | --- | --- | --- | --- |
-| `apps/mobile/diet/steps.ts:90`, new line until the list is longer | Sesame, celery, mustard, lupin and sulphites are not checked yet. | Hindi pa sinusuri ang linga, celery, mustasa, lupin at sulphites. | Sesamo, sedano, senape, lupini e solfiti non sono ancora controllati. |
 | `apps/mobile/videos/player.ts:96`, add. It says "From YouTube" already. | YouTube gets your internet address. | Nakukuha ng YouTube ang internet address mo. | YouTube riceve il tuo indirizzo internet. |
 | `apps/mobile/main.ts:446`, new links once the texts exist | Privacy policy · Contact · Licences | Patakaran sa privacy · Makipag-ugnayan · Mga lisensya | Informativa sulla privacy · Contatti · Licenze |
 
