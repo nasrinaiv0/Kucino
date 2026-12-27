@@ -53,3 +53,42 @@ test('with less motion nothing moves, and the vapour is still there', async ({ p
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   await expect(page.locator('.deck li[data-alive] .vapour i').first()).toHaveCSS('opacity', '1')
 })
+test('vapour rests after its rounds and under a sheet, and moves again in front', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#/')
+  await turnTo(page, 'adobo')
+  await expect.poll(() => moving(page)).toEqual(['adobo'])
+  await page.getByRole('button', { name: 'Options' }).click()
+  await expect(page.locator('dialog[open]')).toHaveCount(1)
+  expect(await moving(page)).toEqual([])
+  await page.keyboard.press('Escape')
+  await expect.poll(() => moving(page)).toEqual(['adobo'])
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations())
+      if (animation.timeline === document.timeline) animation.finish()
+  })
+  await expect(page.locator('.deck [data-aired]')).toHaveCount(0)
+  expect(await moving(page)).toEqual([])
+  await turnTo(page, 'kare')
+  await turnTo(page, 'adobo')
+  await expect.poll(() => moving(page)).toEqual(['adobo'])
+})
+test('a card loads small pictures, and only for the dishes near the front', async ({ page }) => {
+  let bytes = 0
+  const files = new Set<string>()
+  page.on('response', async (response) => {
+    const name = new URL(response.url()).pathname
+    if (!/^\/(?:behind|card|steam|mist)-/.test(name) || files.has(name)) return
+    files.add(name)
+    const size = (await response.body()).length
+    expect(size, name).toBeLessThan(name.startsWith('/card-') ? 45_000 : 25_000)
+    bytes += size
+  })
+  await page.goto('/#/')
+  await turnTo(page, 'adobo')
+  await page.goto('/#/explore')
+  await expect(page.locator('.catalog-item .behind').first()).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  expect(files.size).toBeGreaterThan(0)
+  expect(bytes).toBeLessThan(400_000)
+})

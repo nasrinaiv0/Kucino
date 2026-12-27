@@ -30,7 +30,10 @@ export function deck(
   /** Vapour moves on the dish in front only, and only while it can be seen. */
   const enliven = (index: number, seen = root.dataset.seen === 'true') => {
     root.dataset.seen = String(seen)
-    for (const [at, item] of items.entries()) item.toggleAttribute('data-alive', seen && at === index)
+    for (const [at, item] of items.entries()) {
+      item.toggleAttribute('data-alive', seen && at === index)
+      if (seen && at === index) item.toggleAttribute('data-aired', true)
+    }
   }
   const items = cards.map((card, index) => {
     const look = dishFace(card, 'large')
@@ -51,6 +54,10 @@ export function deck(
       if (face.matches(':focus-visible')) centre(item, true)
     })
     const item = el('li', '', face)
+    // Its vapour has run its rounds, and may do so again when the dish next comes to the front.
+    item.addEventListener('animationend', ({ animationName }) => {
+      if (animationName.startsWith('vapour')) item.removeAttribute('data-aired')
+    })
     return item
   })
   root.append(...items)

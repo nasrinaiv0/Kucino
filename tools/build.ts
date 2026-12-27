@@ -4,7 +4,7 @@ import { basename } from 'node:path'
 import { build } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
-import { backdropLibrary } from './backdrops.ts'
+import { backdropLibrary, cardStills } from './backdrops.ts'
 import { chefLibrary } from './chefs.ts'
 import { introLibrary } from './intro.ts'
 import { menuLibrary, records } from './menu.ts'
@@ -62,9 +62,12 @@ const behind = await backdropLibrary('content/backdrops', emit, stamp)
 const stills = Object.fromEntries(
   await Promise.all(
     Object.entries(shapes).map(async ([dish, shape]) => {
-      const scene = behind(dish)
-      if (scene) return [dish, [shape, ...scene]] as const
-      return [dish, [shape, await toneOfModel(await readFile(`content/previews/${dish}.webp`))]] as const
+      const still = await readFile(`content/previews/${dish}.webp`)
+      const [tone, ...scenes] = behind(dish) ?? [await toneOfModel(still)]
+      return [
+        dish,
+        { shape, tone, still: await cardStills(dish, still, emit, stamp), behind: scenes },
+      ] as const
     }),
   ),
 )

@@ -50,38 +50,47 @@
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    /* Paused, not absent: a dish that leaves the front keeps the pose it had. */
-    .deck .vapour i {
+    /* Three rounds, and then it rests: vapour that never ends would keep a phone at work for as
+       long as the page is open. Every moment stops at the same time, in the pose it rests in, so
+       the end is not seen. home/deck.ts starts it again when a dish comes to the front. */
+    .deck [data-aired] .vapour i {
       --beat: 1.7s;
-      animation: vapour-rise calc(var(--beat) * 4) linear infinite paused;
+      animation: vapour-rise calc(var(--beat) * 4) linear 4.25 paused;
       animation-delay: calc(var(--beat) * -5);
     }
-    .deck .vapour.cold i {
+    .deck [data-aired] .vapour.cold i {
       --beat: 2.4s;
       animation-name: vapour-sink;
     }
-    .deck .vapour i:nth-child(2) {
+    .deck [data-aired] .vapour i:nth-child(2) {
       animation-delay: calc(var(--beat) * -4);
+      animation-iteration-count: 4;
     }
-    .deck .vapour i:nth-child(3) {
+    .deck [data-aired] .vapour i:nth-child(3) {
       animation-delay: calc(var(--beat) * -3);
+      animation-iteration-count: 3.75;
     }
-    .deck .vapour i:nth-child(4) {
+    .deck [data-aired] .vapour i:nth-child(4) {
       animation-delay: calc(var(--beat) * -2);
+      animation-iteration-count: 3.5;
     }
-    :root:not([data-calm]) .deck li[data-alive] .vapour i {
+    /* Paused beside the front, off the screen and under a sheet. */
+    :root:not([data-calm]):not(:has(dialog[open])) .deck li[data-alive] .vapour i {
       animation-play-state: running;
     }
-    /* Depth under the finger: what lies far behind the dish lags, the dish hardly moves, and its
-       vapour runs ahead and leans into the turn. The card's own place in the row is asked for by
+    /* Depth under the finger: what lies far behind the dish lags, and its vapour runs ahead
+       and leans into the turn. The card's own place in the row is asked for by
        name, since the card clips and so counts as a scroller itself. */
     @supports (view-timeline: --turn inline) {
       .deck li {
         view-timeline: --turn inline;
       }
-      .deck .face :is(.behind, .model, .vapour) {
+      .deck .face :is(.behind, .vapour) {
         animation: air-near linear both;
         animation-timeline: --turn;
+      }
+      .deck .face .model {
+        animation: none;
       }
       .deck .face .behind {
         animation-name: air-far;
@@ -106,7 +115,7 @@
   }
   @keyframes air-near {
     0% {
-      translate: calc(var(--shift, 3%) * -1);
+      translate: calc(var(--shift) * -1);
       rotate: calc(var(--lean, 0deg) * -1);
     }
     50% {
@@ -114,7 +123,7 @@
       rotate: 0deg;
     }
     100% {
-      translate: var(--shift, 3%);
+      translate: var(--shift);
       rotate: var(--lean, 0deg);
     }
   }
