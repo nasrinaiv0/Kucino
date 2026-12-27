@@ -549,3 +549,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **One picture taken out:** Colcannon's fifth shows ham beside the dish, and vegetarians are shown that dish. 40 crops of the European pictures follow their helpers' last look.
 - **Building is faster:** a small picture that was cut before is used again.
 - **Tests:** `tests/unit/drafts.test.ts`, `tests/e2e/table.spec.ts`, `tests/e2e/menu.spec.ts`.
+
+## 27 December, The European Table (Claude)
+
+- **200 recipes from the owner's own book.** The PDF was read by a script and compared with itself word for word. Each dish shows what one serving holds, one time ("2 h 15 min"), the ingredients for the number of people asked for, the steps, the book's nutrition and the book's name.
+- **Twenty more dishes** from the Adriatic, the Balkans and Greece, so the menu has 332. Spanakopita has sharp pictures now. The larger pictures of the other 180 are the same photographs enlarged, so the lighter ones stay.
+- **Read twice.** Ten helpers prepared the recipes in Filipino and Italian, two others checked all 200 and corrected 252 entries. 21 of those could have hurt someone: soy missing in six dishes, rabbit and reindeer with the wrong temperature, "keep chilled" read as "in a cool place".
+- **What a dish holds now follows its recipe.** Milk in the bœuf bourguignon, wheat in the mici, lard in the gulyás. Celery, mustard, sulphites and gluten from rye or barley are named under the steps until people can choose them.
+- **Three pictures left out**, because pork lies beside a dish without pork: colcannon, rømmegrøt and borshch.
+- **Amounts for other numbers of people** are rounded to what a scale or a spoon can show (`packages/calculation/kitchen.ts`).
+- **Compliance page** ([compliance.md](compliance.md)). The app now says where the answers about allergies and diet go while it asks for them, that voice and pictures of the welcome are made with AI, and that no chef made the recipes. 71 languages by machine.
+- **Raw ingredients in 3D from one photograph:** tried on three dishes, not good enough. Chillies, jugs, glass and boards break. The trial is kept outside the app.
+
