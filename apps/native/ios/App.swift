@@ -88,8 +88,22 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         }
     }
 
+    /// Allergies and diet live in the web store. The app promises that they stay on this phone, so the
+    /// store stays out of the phone's iCloud backup. Saved recipes have their own iCloud copy.
+    private func keepAnswersOutOfBackup() {
+        let files = FileManager.default
+        guard var store = files.urls(for: .libraryDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("WebKit", isDirectory: true)
+        else { return }
+        try? files.createDirectory(at: store, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? store.setResourceValues(values)
+    }
+
     private func loadRecipe(using rules: WKContentRuleList) {
         guard let home = URL(string: Navigation.home) else { return unavailable() }
+        keepAnswersOutOfBackup()
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
         config.limitsNavigationsToAppBoundDomains = true

@@ -561,3 +561,5 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Compliance page** ([compliance.md](compliance.md)). The app now says where the answers about allergies and diet go while it asks for them, that voice and pictures of the welcome are made with AI, and that no chef made the recipes. 71 languages by machine.
 - **Raw ingredients in 3D from one photograph:** tried on three dishes, not good enough. Chillies, jugs, glass and boards break. The trial is kept outside the app.
 
+- **Checked by another helper:** "Erase my data" left the cooking history on the server. It now removes everything held for that person (`apps/api/store.ts`); only the append-only pantry ledger would stay, and no screen writes to it. On iPhone the web store, with allergies and diet, is kept out of the phone's iCloud backup. That part has not been tried on a phone.
+- Tests: storage and integration 38, two of them new; native checks 19.

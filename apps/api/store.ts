@@ -105,11 +105,22 @@ export class Store {
     return popular(this.#sql, kin)
   }
 
-  /** What somebody loves goes when they erase their data, and with it their part of the numbers. */
+  /**
+   * Everything held for somebody goes when they erase their data, and with it their part of the
+   * numbers. The pantry ledger is append-only by design (db/migrations/002-pantry.sql), so a cooking
+   * that took from a pantry stays, without its notes. No screen takes from a pantry yet.
+   */
   forget(owner: string): void {
     checkOwner(owner)
     write(this.#db, () => {
       this.#sql.run`DELETE FROM bookmarks WHERE owner=${owner}`
+      this.#sql.run`DELETE FROM outbox_events WHERE owner=${owner}`
+      this.#sql.run`DELETE FROM cooking_events WHERE owner=${owner}`
+      this.#sql.run`UPDATE cooking_history SET notes=NULL WHERE owner=${owner}`
+      this.#sql.run`DELETE FROM cooking_history WHERE owner=${owner}
+    AND session_id NOT IN (SELECT session_id FROM inventory_movements WHERE owner=${owner})`
+      this.#sql.run`DELETE FROM cooking_sessions WHERE owner=${owner}
+    AND id NOT IN (SELECT session_id FROM cooking_history WHERE owner=${owner})`
     })
   }
 
