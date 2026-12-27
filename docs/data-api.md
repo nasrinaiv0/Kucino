@@ -1,6 +1,6 @@
 # Data model, API contracts and invariants
 
-Proposed relational schema and versioned REST surface; identifiers UUID unless external IDs are explicitly namespaced. All records have appropriate timestamps, revision, provenance and deletion policy. Use UTC instants, local date/timezone for schedules, integer money minor units and currency code, exact decimal quantities and canonical units. Final migrations/OpenAPI generated in implementation; no executable schema yet.
+Proposed relational schema and versioned REST surface; identifiers UUID unless external IDs are explicitly namespaced. All records have appropriate timestamps, revision, provenance and deletion policy. Use UTC instants, local date/timezone for schedules, integer money minor units and currency code, exact decimal quantities and canonical units. The sections up to 5 have no executable form; what exists is in section 6 and db/migrations, and there is no generated OpenAPI.
 
 ## 1. Domain model
 
