@@ -4,7 +4,23 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { foodOf } from '../../../packages/domain/foods.ts'
 import { valueName } from '../explore/labels.ts'
 import { allergenName } from '../facts/allergy.ts'
-import { Coconut, Egg, Fish, type Glyph, Milk, Nut, Peanut, Shrimp, SoyPod, Wheat } from '../icons.ts'
+import {
+  Celery,
+  Coconut,
+  Egg,
+  Fish,
+  type Glyph,
+  Grapes,
+  Lupin,
+  Milk,
+  Mustard,
+  Nut,
+  Peanut,
+  Sesame,
+  Shrimp,
+  SoyPod,
+  Wheat,
+} from '../icons.ts'
 import { familyOf } from '../meats/family.ts'
 import { local, t } from '../ui.ts'
 
@@ -17,7 +33,13 @@ export const MARKS: Record<Allergen, Glyph> = {
   nut: Nut,
   soy: SoyPod,
   wheat: Wheat,
+  sesame: Sesame,
   coconut: Coconut,
+  celery: Celery,
+  mustard: Mustard,
+  lupin: Lupin,
+  // Most people meet sulphites in wine and in dried grapes.
+  sulphites: Grapes,
 }
 /** What people call a favourite. A recipe is more exact: it says "Beef chuck". */
 export function foodName(id: string): string | null {

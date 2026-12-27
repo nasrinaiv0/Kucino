@@ -7,7 +7,7 @@ import type { Allergen } from '../../../packages/contracts/nutrition.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Food } from '../plan/food.ts'
 import { fill, inSentence, local, t, writing } from '../ui.ts'
-import { allergenName } from './allergy.ts'
+import { allergenWord } from './allergy.ts'
 
 export type Caution =
   { kind: 'contains' | 'may'; allergens: Allergen[] } | { kind: 'without'; foods: string[] }
@@ -28,7 +28,7 @@ export function cautionOf(card: RecipeCard, { allergies, avoid }: Pick<Food, 'al
 export function cautionLine(caution: Caution) {
   if (caution.kind === 'without' && !caution.foods.length)
     return t('You left this out', 'Inalis mo ito', 'L’hai escluso')
-  const names = caution.kind === 'without' ? caution.foods : caution.allergens.map(allergenName)
+  const names = caution.kind === 'without' ? caution.foods : caution.allergens.map(allergenWord)
   const foods = new Intl.ListFormat(writing, { type: 'conjunction' }).format(names.map(inSentence))
   return caution.kind === 'may'
     ? fill(t('May have {foods}', 'Maaaring may {foods}', 'Può avere {foods}'), { foods })
