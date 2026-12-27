@@ -3,7 +3,7 @@
  * It is a button: pressing it opens the sheet where all of that is set.
  */
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { allergenName } from '../facts/allergy.ts'
+import { allergenWord } from '../facts/allergy.ts'
 import { ChartPie, ChevronRight, type Glyph, Heart, WarningCircle } from '../icons.ts'
 import { button, el, fill, icon, inSentence, t, writing } from '../ui.ts'
 import type { Food } from './food.ts'
@@ -39,7 +39,7 @@ export function foodLine({ cards, food, change }: Options) {
       const find = shownIn(cards())
       const { allergies, avoid, like, balance } = food()
       const names = (ids: string[]) => ids.flatMap((id) => find(id)?.name ?? []).map(inSentence)
-      const out = [...allergies.map((name) => inSentence(allergenName(name))), ...names(avoid)]
+      const out = [...allergies.map((name) => inSentence(allergenWord(name))), ...names(avoid)]
       const liked = names(like)
       const parts = [
         out.length > 0 &&
