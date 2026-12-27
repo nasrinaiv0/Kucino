@@ -14,10 +14,11 @@ import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts
 import { shownTo } from './diet/choice.ts'
 import { clearFirst } from './diet/kept.ts'
 import { cautionOf } from './facts/caution.ts'
+import { joinMeals, marked, match, readMeals, readSaves, writeSaves } from './kept.ts'
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
 import { readWish } from './plan/wish.ts'
-import { language } from './ui.ts'
+import { forget, language, preference, stored } from './ui.ts'
 import { sameWeek } from './week/ask.ts'
 
 /** A plan, when it was worked out, and whether it is an old copy shown while offline. */
@@ -82,6 +83,10 @@ export async function request<T>(
     settled()
   }
 }
+const LOVED = 'kucino-loved'
+const COOKED = 'kucino-cooked'
+/** Read each time: another tab may have changed it. */
+const lovedHere = () => readSaves(stored(LOVED), Date.now())
 type Edition = Pick<RecipeCard, 'id' | 'version'>
 const retired = (error: unknown) => error instanceof ApiError && [404, 410].includes(error.status)
 const sessions = 'cooking-sessions'
@@ -283,8 +288,10 @@ export class Kitchen {
         this.#request<Session[]>(sessions),
       ])
       const visible = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
-      this.saved = saved.filter(visible)
-      this.history = history.filter(visible)
+      this.saved = (await this.#remind(saved)).filter(visible)
+      const meals = joinMeals(readMeals(stored(COOKED)), history)
+      if (meals.length) preference(COOKED, JSON.stringify(meals))
+      this.history = meals.filter(visible)
       await this.#cache('saved', this.saved)
       let live = active
       if (this.recovery) {
@@ -310,6 +317,21 @@ export class Kitchen {
       else if (!(e instanceof ApiError)) this.disconnected = true
     }
     this.#notify()
+  }
+  /** Asks again for the hearts the server has forgotten. The list on this device is what counts. */
+  async #remind(served: Bookmark[]) {
+    const { loved, again, saves } = match(lovedHere(), served)
+    if (loved.length) preference(LOVED, writeSaves(saves))
+    for (const { recipeId, version } of again) {
+      if (!this.has({ id: recipeId, version })) continue
+      try {
+        await this.#request(`me/bookmarks/${recipeId}`, 'PUT', { version })
+      } catch (error) {
+        // The next look asks again. Only a profile that is no longer ours has to stop this one.
+        if (!(error instanceof ApiError) || [401, 403].includes(error.status)) throw error
+      }
+    }
+    return loved
   }
   /** Nice to know, so nothing waits for it, and the last numbers stay where new ones cannot be had. */
   async #count() {
@@ -343,6 +365,8 @@ export class Kitchen {
   async leave() {
     if (!navigator.onLine || this.disconnected) throw new ApiError(503, 'offline')
     await this.#request('demo', 'DELETE')
+    forget(LOVED)
+    forget(COOKED)
     await this.purge()
   }
   async detail(card: RecipeCard, portions?: string, locale: Locale = language) {
@@ -431,7 +455,7 @@ export class Kitchen {
   }
   async save(card: RecipeCard) {
     const remove = this.bookmarked(card.id, card.version)
-    this.saved = await this.#checkEdition(
+    const served = await this.#checkEdition(
       card,
       this.#request<Bookmark[]>(
         `me/bookmarks/${card.id}`,
@@ -439,6 +463,9 @@ export class Kitchen {
         remove ? undefined : { version: card.version },
       ),
     )
+    const saves = marked(lovedHere(), card.id, card.version, !remove, Date.now())
+    preference(LOVED, writeSaves(saves))
+    this.saved = match(saves, served).loved.filter(({ recipeId: id, version }) => this.has({ id, version }))
     await this.#cache('saved', this.saved)
     this.#notify()
     void this.#count()
