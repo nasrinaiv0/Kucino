@@ -979,6 +979,9 @@
   .table-card .melt {
     aspect-ratio: 4 / 3;
   }
+  .table-card.ghost {
+    opacity: 0.4;
+  }
   .covers {
     position: absolute;
     inset: 0;

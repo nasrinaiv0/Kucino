@@ -1,4 +1,5 @@
 import { animate } from 'motion/mini'
+import { miniOf } from '../gallery/mini.ts'
 import { ChevronRight } from '../icons.ts'
 import { button, el, icon, motion, picture, t, writing } from '../ui.ts'
 import { type Book, bookPath, books, byRegion, nextRegion, type Region, regionAt } from './books.ts'
@@ -21,7 +22,7 @@ const called = (region: Region) => named(region.called, 'short')
 function face(dishes: readonly Soon[], { cover }: Region) {
   const [photo] = (dishes.find(({ id }) => id === cover) ?? dishes[0])?.photos ?? []
   return (cls: string) => {
-    const image = photo && picture(photo.thumb)
+    const image = photo && picture(miniOf(photo.thumb))
     if (image) image.loading = 'lazy'
     const frame = el('span', `${cls} box`, image)
     if (photo) frame.style.setProperty('--tone', photo.tone)

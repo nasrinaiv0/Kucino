@@ -17,6 +17,7 @@ export function tile(
   food = readWish(),
 ) {
   const look = dishFace(card)
+  if (look) look.image.loading = 'lazy'
   const node = button('catalog-item', null, () => open(card, portions))
   return photoCard(node, {
     subject: card.id,

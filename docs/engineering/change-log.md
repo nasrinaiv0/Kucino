@@ -573,3 +573,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Store pack** ([store-listing.md](store-listing.md)): words for both stores, a draft privacy policy, the forms, and what only the owner can do.
 - **Building:** two dishes with the same picture, cut at the same moment, could stop a build. Each now has a name of its own until it is in place.
 - **Tests:** `tests/unit/kept.test.ts`, `TestStore` in `tests/native/check.py` (24 native checks pass).
+
+## 27 December, faster and smoother (Claude)
+
+- **The app opens with less code.** esbuild keeps every list in `define` in one file, so the list of 332 dishes came before the first page. It is now fetched after it, and the build stops if more than 420 KB of code would come first (`OPENING` in `tools/build.ts`).
+- **Small places get small pictures.** Rows, circles and region covers show a cut of 288 px instead of the one of 720 px (`tools/crop.ts`, `apps/mobile/gallery/mini.ts`). Pictures further down wait until they are near.
+- **Pictures are unpacked beside the page, not in it** (`apps/mobile/shell/decode.ts`). The glass used to unpack them in one go, which stopped the page for seconds.
+- **A phone that cannot keep up gets the page's own simple glass** (`apps/mobile/shell/pace.ts`). It is judged while someone scrolls, and again after 14 days.
+- **3D:** shaders and textures are ready before the first picture is drawn. Textures go up in slices of 6 ms. The soft resting light waits while the page scrolls.
+- **Home does not jump:** the place of the menu cards is kept free until they come.
+- **Measured here**, in Chromium with the processor slowed four times and no graphics chip, before and after. Pictures: Home 1,487 to 648 KB, Explore 2,016 to 568 KB. Longest stop: Home 3.9 to 0.8 s, Explore 7.7 to 0.9 s. Jump of Home: 0.119 to 0.061. The recipe page in 3D is not proven faster: without a graphics chip nearly all of its time is drawing. **No real phone was measured.**
+- **Tests:** `tests/unit/pace.test.ts`, one more in `tests/unit/menu.test.ts`, `tests/e2e/speed.spec.ts`.

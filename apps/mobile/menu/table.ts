@@ -44,6 +44,12 @@ export function bookCard(book: Book, dishes: readonly Soon[]) {
     ...{ subject: `${book}-table`, image, tone: photo.tone, title: bookName(book), note: said(book, all) },
   })
 }
+/** The place of a card that is still on its way. */
+export function bookGhost() {
+  const card = el('div', 'table-card ghost')
+  card.setAttribute('aria-hidden', 'true')
+  return photoCard(card, { subject: '', image: null, tone: undefined, title: '\u00a0', note: '\u00a0' })
+}
 export const bookLink = (book: Book) => {
   const link = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   link.href = bookPath(book)

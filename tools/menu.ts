@@ -2,7 +2,7 @@
  * The owner's picture library: every dish it names, and the pictures of each. Dishes with a
  * recipe show these pictures ahead of their other photos. The rest are listed as coming soon.
  */
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -10,6 +10,7 @@ import sharp from 'sharp'
 import { z } from 'zod'
 import { readDrafts } from '../apps/api/drafts.ts'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
+import { miniOf } from '../apps/mobile/gallery/mini.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
 import type { Picture } from '../apps/mobile/intro/pictures.ts'
 import type { Book, Places, Region, Shape } from '../apps/mobile/menu/books.ts'
@@ -17,7 +18,7 @@ import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
 import { ALLERGENS } from '../packages/contracts/nutrition.ts'
 import { STRICT } from '../packages/domain/diet.ts'
 import { wholeTime } from '../packages/domain/draft.ts'
-import { tile } from './crop.ts'
+import { mini, tile } from './crop.ts'
 import { toneOf } from './tone.ts'
 
 /** What each picture of a dish shows, by its number in the library. */
@@ -87,10 +88,11 @@ export const diets = z.record(
 )
 export const fileOf = (dish: string, number: number, kind: Packing = 'webp') =>
   `${dish.replaceAll('_', '-')}-${number}.${kind}`
+const digestOf = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 /** Named by what is in it, so that a phone never keeps an old one. The small pictures are all WebP. */
 function named(file: string, data: Buffer, part = '') {
   const [name, kind] = file.split('.')
-  const mark = createHash('sha256').update(data).digest('hex').slice(0, 16)
+  const mark = digestOf(data).slice(0, 16)
   return `${name}${part}-${mark}.${part ? 'webp' : kind}`
 }
 const cover = z.array(id).min(1).max(4)
@@ -138,15 +140,17 @@ const RULE = createHash('sha256')
   .update(readFileSync(new URL('./crop.ts', import.meta.url)))
   .digest('hex')
   .slice(0, 8)
-async function kept(name: string, make: () => Promise<Buffer>) {
+export async function kept(name: string, make: () => Promise<Buffer>) {
   const file = join(CUT, `${RULE}-${name}.webp`)
   const before = await readFile(file).catch(() => null)
   if (before && packingOf(before) === 'webp') return before
   const data = await make()
   await mkdir(CUT, { recursive: true })
-  // Moved into place whole, so a build that is stopped never leaves half a picture.
-  await writeFile(`${file}.new`, data)
-  await rename(`${file}.new`, file)
+  // Moved into place whole, so a build that is stopped never leaves half a picture. Two dishes may
+  // share a picture and be cut at the same moment, so each has a name of its own until then.
+  const own = `${file}.${randomUUID()}`
+  await writeFile(own, data)
+  await rename(own, file)
   return data
 }
 const read = async (file: string): Promise<unknown> => JSON.parse(await readFile(file, 'utf8'))
@@ -203,6 +207,8 @@ export async function menuLibrary(
           tile(large.data, one.focus),
         )
         const thumb = await emit(named(file, small, '-tile'), small)
+        // It has the name of the picture it is made from, so the app can work it out (gallery/mini.ts).
+        await emit(miniOf(thumb).slice(1), await kept(`${digestOf(small)}-mini`, () => mini(small)))
         return { ...one, src: large.url, thumb, tone: await toneOf(small) }
       }),
     )
