@@ -1,0 +1,122 @@
+{
+ "id": "rosti",
+ "place": {
+  "en": "Bernese cuisine",
+  "fil": "Lutuing Bern",
+  "it": "Cucina bernese"
+ },
+ "about": {
+  "en": "Bernese-style rösti begins with potatoes boiled in their skins the day before. Once cold, they grate into sturdy strands that brown without falling apart.",
+  "fil": "Ang rösti na estilong Bern ay nagsisimula sa patatas na pinakuluan nang may balat noong nakaraang araw. Kapag malamig na, nagagadgad ito nang buo-buong hibla na nagiging brown nang hindi nadudurog.",
+  "it": "Il rösti alla bernese parte da patate lessate con la buccia il giorno prima. Da fredde si grattugiano in filamenti robusti che si dorano senza disfarsi."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 wedge, one-quarter of the rösti",
+  "fil": "1 hiwa, isang-kapat ng rösti",
+  "it": "1 spicchio, un quarto del rösti"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight in the fridge",
+  "fil": "Magdamag sa ref",
+  "it": "Una notte in frigo"
+ },
+ "nutrition": {
+  "energy": 265,
+  "protein": 4,
+  "carbs": 38,
+  "fat": 11,
+  "saturated": 7,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Firm, waxy potatoes",
+      "fil": "Matigas na waxy potatoes",
+      "it": "Patate sode a pasta compatta"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "55",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong sea salt",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Scrub the potatoes and cover with cold water. Bring to a boil and simmer for 12-18 minutes, until a skewer meets slight resistance at the center. Drain, cool promptly and refrigerate overnight.",
+    "fil": "Kuskusin ang patatas at lubugan ng malamig na tubig. Pakuluin at pakuluan nang marahan nang 12-18 minuto, hanggang may bahagya pang tigas sa gitna kapag tinusok. Patuluin, palamigin agad at iwan sa ref magdamag.",
+    "it": "Strofinate le patate e copritele di acqua fredda. Portate a bollore e fate sobbollire per 12-18 minuti, finché uno stecchino incontra una leggera resistenza al centro. Scolate, raffreddate subito e lasciate in frigo tutta la notte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Peel and coarsely grate the cold potatoes lengthwise. Toss lightly with the salt, taking care to keep the strands separate.",
+    "fil": "Balatan at gadgarin nang magaspang at pahaba ang malamig na patatas. Marahang haluan ng asin, ingat na hindi magdikit-dikit ang mga hibla.",
+    "it": "Sbucciate le patate fredde e grattugiatele grosse, nel senso della lunghezza. Mescolatele delicatamente con il sale, facendo attenzione a tenere separati i filamenti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt 30 g butter in a 26 cm nonstick skillet over medium heat. Add the potatoes and turn gently for 3 minutes. Shape into an even, compact round. Cook undisturbed over medium-low heat for 12-15 minutes until a golden crust forms underneath.",
+    "fil": "Tunawin ang 30 g butter sa 26 cm na nonstick na kawali sa katamtamang apoy. Idagdag ang patatas at marahang baligtarin nang 3 minuto. Hubugin nang pantay at siksik na bilog. Lutuin nang hindi ginagalaw sa katamtaman-mahinang apoy nang 12-15 minuto hanggang may golden na crust sa ilalim.",
+    "it": "Sciogliete 30 g di burro in una padella antiaderente di 26 cm a fuoco medio. Aggiungete le patate e giratele delicatamente per 3 minuti. Formate un disco uniforme e compatto. Cuocete senza toccare a fuoco medio-basso per 12-15 minuti, finché sotto si forma una crosta dorata."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover with a flat plate and carefully invert, using oven mitts. Melt the remaining butter in the skillet and slide the cake back in, pale side down. Cook for another 10-15 minutes until crisp and hot through. Cut into wedges.",
+    "fil": "Takpan ng patag na plato at maingat na baligtarin, gamit ang oven mitts. Tunawin ang natirang butter sa kawali at ipadulas pabalik ang rösti, nasa ilalim ang maputlang panig. Lutuin nang 10-15 minuto pa hanggang malutong at mainit hanggang loob. Hiwain nang patatsulok.",
+    "it": "Coprite con un piatto piano e capovolgete con cautela, usando i guanti da forno. Sciogliete il burro rimasto nella padella e fate scivolare di nuovo dentro il rösti, con il lato chiaro in basso. Cuocete per altri 10-15 minuti, finché è croccante e caldo fino al centro. Tagliate a spicchi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 126
+ },
+ "checked": [],
+ "unsure": ""
+}

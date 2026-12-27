@@ -1,0 +1,236 @@
+{
+  "id": "smashed_avocado",
+  "about": {
+    "en": "Thick slices of grilled sourdough topped with lemony smashed avocado. Thin radish slices and crumbled feta add crunch and salt.",
+    "fil": "Makakapal na hiwa ng inihaw na sourdough na may dinurog na abokadong may lemon sa ibabaw. Dagdag na lutong at alat ang maninipis na labanos at dinurog na feta.",
+    "it": "Fette spesse di pane a lievitazione naturale grigliato con avocado schiacciato al limone. Ravanelli sottili e feta sbriciolata danno croccantezza e sapidità."
+  },
+  "drink": {
+    "en": "Flat white",
+    "fil": "Flat white",
+    "it": "Flat white"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 5,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sourdough bread",
+            "fil": "Tinapay na sourdough",
+            "it": "Pane a lievitazione naturale"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thick slices",
+            "fil": "makakapal na hiwa",
+            "it": "fette spesse"
+          }
+        },
+        {
+          "food": {
+            "en": "Ripe avocados",
+            "fil": "Hinog na abokado",
+            "it": "Avocado maturi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "washed; 1 for zest and juice, 1 in wedges",
+            "fil": "hugasan; 1 para sa balat at katas, 1 hiwain",
+            "it": "lavati; 1 per scorza e succo, 1 a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Radishes",
+            "fil": "Pulang labanos (radish)",
+            "it": "Ravanelli"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "washed, without leaves",
+            "fil": "hugasan, alisin ang dahon",
+            "it": "lavati, senza foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Feta",
+            "fil": "Feta",
+            "it": "Feta"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled; look for \"vegetarian rennet\" on the label",
+            "fil": "durugin; hanapin ang \"vegetarian rennet\" sa label",
+            "it": "sbriciolata; cerca \"caglio vegetale\" o \"microbico\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half for the bread, half to finish",
+            "fil": "kalahati sa tinapay, kalahati sa ibabaw",
+            "it": "metà per il pane, metà per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "feta is salty, so go easy",
+            "fil": "maalat na ang feta, kaya konti lang",
+            "it": "la feta è già salata, non esagerare"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "freshly ground",
+            "fil": "bagong giling",
+            "it": "macinato al momento"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Grate the yellow zest of one lemon, then squeeze it. Cut the other lemon into wedges.",
+        "fil": "Kudkurin ang dilaw na balat ng isang lemon, saka pigain. Hiwain ang isa pang lemon.",
+        "it": "Gratta la scorza gialla di un limone, poi spremilo. Taglia l'altro a spicchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mash the avocado flesh with 2 tablespoons of lemon juice, the salt and half the pepper. Leave some lumps.",
+        "fil": "Durugin ang laman ng abokado kasama ang 2 kutsarang katas ng lemon, asin at kalahati ng paminta. Mag-iwan ng buo-buo.",
+        "it": "Schiaccia la polpa di avocado con 2 cucchiai di succo di limone, il sale e metà del pepe. Lascia qualche pezzo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Slice the radishes very thin.",
+        "fil": "Hiwain nang napakanipis ang labanos.",
+        "it": "Taglia i ravanelli a fette molto sottili."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush the bread with half the oil. Grill in a hot pan until brown and crisp on both sides.",
+        "fil": "Pahiran ang tinapay ng kalahati ng olive oil. Ihawin sa mainit na kawali hanggang mag-brown at lumutong ang magkabilang gilid.",
+        "it": "Spennella il pane con metà dell'olio. Griglialo in una padella calda finché è dorato e croccante sui due lati."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Spread the avocado thickly on the hot bread.",
+        "fil": "Ipahid nang makapal ang abokado sa mainit na tinapay.",
+        "it": "Spalma uno strato spesso di avocado sul pane caldo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Top with the radishes, feta and lemon zest. Add the rest of the oil and pepper.",
+        "fil": "Ipatong ang labanos, feta at balat ng lemon. Budburan ng natirang olive oil at paminta.",
+        "it": "Copri con ravanelli, feta e scorza di limone. Aggiungi il resto dell'olio e del pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve right away with the lemon wedges.",
+        "fil": "Ihain agad kasama ang hiniwang lemon.",
+        "it": "Servi subito con gli spicchi di limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash the avocados and lemons before you cut them, so dirt on the skin does not reach the inside. Some breads hold sesame: read the label.",
+    "fil": "Hugasan ang abokado at lemon bago hiwain, para hindi mapunta sa loob ang dumi ng balat. May sesame (linga) ang ilang tinapay: basahin ang label.",
+    "it": "Lava avocado e limoni prima di tagliarli, così lo sporco della buccia non arriva all'interno. Alcuni pani contengono sesamo: leggi l'etichetta."
+  },
+  "checked": [
+    {
+      "url": "https://food52.com/recipes/29635-avocado-feta-and-mint-on-sourdough-toast",
+      "title": "Avocado, Feta, and Mint on Sourdough Toast (Food52)"
+    },
+    {
+      "url": "https://www.adventhealth.com/cast-care/recipes/lemony-avocado-toast",
+      "title": "Lemony Avocado Toast (AdventHealth)"
+    },
+    {
+      "url": "https://bakeplaysmile.com/smashed-avocado",
+      "title": "Smashed avocado (Bake Play Smile)"
+    },
+    {
+      "url": "https://www.fda.gov/food/sampling-protect-food-supply/microbiological-surveillance-sampling-fy14-16-whole-fresh-avocados",
+      "title": "Microbiological Surveillance Sampling: Whole Fresh Avocados (FDA)"
+    }
+  ],
+  "unsure": "The recipe pages could not be opened from this session (network settings). Amounts and method were compared with the text the web search showed from the pages listed, not with the full pages. One thick slice a person, as in the picture. Published recipes use about 1 avocado for 2 slices; we use 3 for 4 because the picture shows a thick layer. Type is set to bread; it could also be snack."
+}

@@ -1,0 +1,219 @@
+{
+ "id": "sarajevski_cevapi",
+ "place": {
+  "en": "Sarajevo",
+  "fil": "Sarajevo",
+  "it": "Sarajevo"
+ },
+ "about": {
+  "en": "Sarajevo’s ćevabdžinice serve small skinless meat fingers tucked into dimpled somun. A brief warming over the grill makes the bread soft enough to fold around them.",
+  "fil": "Naghahain ang mga ćevabdžinica ng Sarajevo ng maliliit na daliring karne na walang balat, nakasiksik sa somun na may mga lubog. Sa sandaling pagpapainit sa ihawan, lumalambot ang tinapay at kayang ibalot sa mga ito.",
+  "it": "Le ćevabdžinice di Sarajevo servono piccoli cilindri di carne senza budello dentro il somun con le fossette. Una breve scaldata sulla griglia rende il pane morbido abbastanza da avvolgerli."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "10 meat fingers with somun and onion",
+  "fil": "10 daliring karne na may somun at sibuyas",
+  "it": "10 cilindretti di carne con somun e cipolla"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight in the fridge",
+  "fil": "Magdamag sa ref",
+  "it": "Una notte in frigo"
+ },
+ "nutrition": {
+  "energy": 871,
+  "protein": 47,
+  "carbs": 62,
+  "fat": 47,
+  "saturated": 21,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne macinata di manzo"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% na taba",
+      "it": "15% di grasso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground lamb",
+      "fil": "Giniling na tupa",
+      "it": "Carne macinata di agnello"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Round somun flatbreads",
+      "fil": "Bilog na somun flatbread",
+      "it": "Somun rotondi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large white onion",
+      "fil": "Malaking puting sibuyas",
+      "it": "Cipolla bianca grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Kajmak",
+      "fil": "Kajmak",
+      "it": "Kajmak"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer garlic in water for 3 minutes, strain and cool completely. Put beef and lamb into a chilled bowl with salt and pepper.",
+    "fil": "Pakuluin nang marahan ang bawang sa tubig nang 3 minuto, salain at palamiging mabuti. Ilagay ang baka at tupa sa pinalamig na mangkok kasama ang asin at paminta.",
+    "it": "Fate sobbollire l’aglio nell’acqua per 3 minuti, filtrate e fate raffreddare del tutto. Mettete manzo e agnello in una ciotola fredda con sale e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead the meat for 5-7 minutes, gradually working in the cold garlic water until the mixture turns sticky. Cover and refrigerate for 8-12 hours.",
+    "fil": "Masahin ang karne nang 5-7 minuto, unti-unting ihinahalo ang malamig na tubig-bawang hanggang lumagkit. Takpan at ilagay sa ref nang 8-12 oras.",
+    "it": "Impastate la carne per 5-7 minuti, incorporando poco alla volta l’acqua all’aglio fredda finché il composto diventa appiccicoso. Coprite e tenete in frigo per 8-12 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a grill to medium-high. With damp hands, divide the meat into 40 equal pieces. Shape into compact cylinders about 6 cm long and 2 cm thick.",
+    "fil": "Painitin ang ihawan sa medium-high. Gamit ang basang kamay, hatiin ang karne sa 40 magkakapantay na piraso. Hubugin na siksik na silindro na mga 6 cm ang haba at 2 cm ang kapal.",
+    "it": "Scaldate la griglia a calore medio-alto. Con le mani umide dividete la carne in 40 pezzi uguali. Formate cilindri compatti lunghi circa 6 cm e spessi 2 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grill in batches, rolling frequently with tongs for 6-9 minutes until browned all around and 71°C in the middle. Transfer to a clean warm platter.",
+    "fil": "Ihawin pa-batch, madalas iginugulong gamit ang sipit nang 6-9 minuto hanggang mag-brown ang lahat ng paligid at 71°C ang gitna. Ilipat sa malinis at mainit na bandehado.",
+    "it": "Grigliate a gruppi, rigirandoli spesso con le pinze per 6-9 minuti finché sono rosolati da ogni parte e al centro raggiungono 71°C. Trasferiteli su un piatto caldo e pulito."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Split the somun and warm the cut sides briefly on the grill. Tuck ten ćevapi into each bread and serve with finely diced raw onion and a spoonful of kajmak.",
+    "fil": "Biyakin ang somun at painitin sandali sa ihawan ang loob. Magsiksik ng sampung ćevapi sa bawat tinapay at ihain na may pinong hiniwang hilaw na sibuyas at isang kutsarang kajmak.",
+    "it": "Aprite il somun e scaldate brevemente l’interno sulla griglia. Infilate dieci ćevapi in ogni pane e servite con cipolla cruda a dadini e una cucchiaiata di kajmak."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 191
+ },
+ "checked": [],
+ "unsure": ""
+}

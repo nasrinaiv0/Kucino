@@ -35,9 +35,9 @@ function balanced({ range, source }: Plan['balance']) {
 function explain(plan: Plan | null) {
   const facts = [
     t(
-      'Kucino’s server does the sums and keeps nothing.',
-      'Ang server ng Kucino ang nagkukuwenta at wala itong itinatago.',
-      'Il server di Kucino fa i conti e non conserva nulla.',
+      'Your answers, allergies and diet too, go to Kucino’s server for the sums. It keeps nothing.',
+      'Ipinapadala sa server ng Kucino ang mga sagot mo, pati allergy at diyeta, para magkuwenta. Wala itong itinatago.',
+      'Le tue risposte, anche allergie e dieta, vanno al server di Kucino per i conti. Non conserva nulla.',
     ),
     t(
       'This device remembers your plan until you start over.',

@@ -1,0 +1,177 @@
+{
+ "id": "draniki",
+ "place": {
+  "en": "Belarusian kitchens",
+  "fil": "Mga kusina sa Belarus",
+  "it": "Cucine bielorusse"
+ },
+ "about": {
+  "en": "The Belarusian potato pancake gets its tender middle from potatoes grated almost to a purée. The starch recovered from the juice binds this version without eggs or flour.",
+  "fil": "Malambot ang gitna ng Belarusian potato pancake dahil kinakayod ang patatas hanggang halos purée. Ang starch na nakuha mula sa katas ang nagbubuklod sa bersyong ito nang walang itlog o harina.",
+  "it": "La frittella di patate bielorussa ha il cuore tenero perché le patate si grattugiano quasi a purè. L’amido recuperato dal succo lega questa versione senza uova né farina."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "4 pancakes with sour cream",
+  "fil": "4 pancake na may sour cream",
+  "it": "4 frittelle con panna acida"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 400,
+  "protein": 6,
+  "carbs": 48,
+  "fat": 21,
+  "saturated": 5,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Starchy potatoes",
+      "fil": "Starchy na patatas",
+      "it": "Patate ricche di amido"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciata"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Grate the onion into a bowl using the fine rasp side of a grater. Grate the potatoes to a wet pulp, stirring them into the onion as you work to limit browning.",
+    "fil": "Kayurin ang sibuyas sa mangkok gamit ang pinong bahagi ng kudkuran. Kayurin ang patatas hanggang maging basang pulp, at ihalo agad sa sibuyas habang ginagawa para hindi masyadong mangitim.",
+    "it": "Grattugiate la cipolla in una ciotola usando il lato fine della grattugia. Grattugiate le patate fino a ottenere una polpa umida, mescolandole alla cipolla man mano per limitare l’imbrunimento."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Tip the mixture into a fine sieve over a bowl. Drain for 3 minutes, pressing lightly. Let the liquid stand for another 3 minutes.",
+    "fil": "Ibuhos ang halo sa pinong salaan sa ibabaw ng mangkok. Patuluin nang 3 minuto, pinipisil nang bahagya. Hayaang tumining ang katas nang 3 minuto pa.",
+    "it": "Versate il composto in un colino fine sopra una ciotola. Lasciate scolare per 3 minuti, premendo leggermente. Fate riposare il liquido per altri 3 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour away the dark liquid, then mix the pale starch at the bottom back into the potato pulp. Season with salt and pepper.",
+    "fil": "Itapon ang maitim na tubig, saka ihalo pabalik sa patatas ang maputlang starch sa ilalim. Timplahan ng asin at paminta.",
+    "it": "Buttate via il liquido scuro, poi rimescolate alla polpa di patate l’amido chiaro rimasto sul fondo. Condite con sale e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a shallow film of oil in a wide skillet over medium heat. Spoon in 4 small rounds, flattening each to about 8 mm thick. Fry for 3-4 minutes per side until golden outside and soft inside.",
+    "fil": "Magpainit ng manipis na mantika sa malapad na kawali sa katamtamang apoy. Sumandok ng 4 na maliliit na bilog at pitpitin ang bawat isa sa kapal na mga 8 mm. Iprito nang 3-4 minuto bawat panig hanggang golden sa labas at malambot sa loob.",
+    "it": "Scaldate un velo d’olio in una padella larga a fuoco medio. Versate a cucchiaiate 4 piccoli dischi, appiattendoli a circa 8 mm di spessore. Friggete per 3-4 minuti per lato, finché sono dorati fuori e morbidi dentro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain on a rack. Stir the mixture and replenish oil between batches to make 16 pancakes. Serve hot with cold sour cream.",
+    "fil": "Patuluin sa rack. Haluin ang mixture at dagdagan ang mantika sa pagitan ng mga salang para makagawa ng 16 na pancake. Ihain nang mainit na may malamig na sour cream.",
+    "it": "Scolate su una griglia. Mescolate il composto e aggiungete olio tra una tornata e l’altra, fino a ottenere 16 frittelle. Servite calde con panna acida fredda."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 164
+ },
+ "checked": [],
+ "unsure": ""
+}

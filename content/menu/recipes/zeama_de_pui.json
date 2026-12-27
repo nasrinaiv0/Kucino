@@ -1,0 +1,251 @@
+{
+ "id": "zeama_de_pui",
+ "place": {
+  "en": "Moldovan family tables",
+  "fil": "Mga mesa ng pamilyang Moldovan",
+  "it": "Tavole di famiglia moldave"
+ },
+ "about": {
+  "en": "Moldovan zeamă gets its gentle sourness from borș, a fermented wheat bran liquid. Fresh lovage goes in at the end for its distinctive celery-like aroma.",
+  "fil": "Nakukuha ng Moldovan zeamă ang banayad nitong asim sa borș, isang binurong likido mula sa darak ng trigo. Sa huli inilalagay ang sariwang lovage para sa kakaiba nitong bangong parang celery.",
+  "it": "La zeamă moldava deve la sua delicata acidità al borș, un liquido fermentato di crusca di frumento. Il levistico fresco va aggiunto alla fine per il suo tipico aroma che ricorda il sedano."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl of chicken and noodles",
+  "fil": "1 mangkok ng manok at noodles",
+  "it": "1 ciotola di pollo e tagliolini"
+ },
+ "minutes": {
+  "total": 110,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 219,
+  "protein": 22,
+  "carbs": 20,
+  "fat": 5,
+  "saturated": 1,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bone-in chicken pieces",
+      "fil": "Mga piraso ng manok na may buto",
+      "it": "Pezzi di pollo con l’osso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati sa dalawa",
+      "it": "tagliata a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley root",
+      "fil": "Parsley root",
+      "it": "Radice di prezzemolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus some for dusting",
+      "fil": "dagdagan pa para pambudbod",
+      "it": "più altra per spolverare"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bottled wheat bran borș",
+      "fil": "Nakaboteng borș mula sa darak ng trigo",
+      "it": "Borș di crusca di frumento in bottiglia"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh lovage",
+      "fil": "Sariwang lovage",
+      "it": "Levistico fresco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cover chicken with water in a stockpot. Bring slowly to a simmer, skim off foam and add onion, parsley root and salt. Simmer for 45-60 minutes until tender and at least 74°C near the bone.",
+    "fil": "Takpan ng tubig ang manok sa malaking kaldero. Dahan-dahang dalhin sa marahang kulo, alisin ang bula at ilagay ang sibuyas, parsley root at asin. Pakuluan nang marahan nang 45-60 minuto hanggang lumambot at hindi bababa sa 74°C malapit sa buto.",
+    "it": "Coprite il pollo con l’acqua in una pentola capiente. Portate lentamente a sobbollire, schiumate e aggiungete cipolla, radice di prezzemolo e sale. Fate sobbollire per 45-60 minuti, finché è tenero e raggiunge almeno 74°C vicino all’osso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, knead flour and egg into a firm dough for 8 minutes. If dry, add a teaspoon of water. Cover and rest for 25 minutes.",
+    "fil": "Samantala, masahin nang 8 minuto ang harina at itlog hanggang maging matigas na masa. Kung tuyo, magdagdag ng isang kutsaritang tubig. Takpan at pahingahin nang 25 minuto.",
+    "it": "Nel frattempo, impastate per 8 minuti farina e uovo fino a ottenere un impasto sodo. Se è asciutto, aggiungete un cucchiaino d’acqua. Coprite e lasciate riposare 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll the dough paper-thin on a floured board. Dust lightly, roll loosely and slice into fine threads. Shake the noodles apart.",
+    "fil": "Irolyo ang masa nang sing-nipis ng papel sa sangkalang may harina. Budburan nang bahagya, irolyo nang maluwag at hiwain sa pinong hibla. Ipagpag para maghiwalay ang noodles.",
+    "it": "Stendete l’impasto sottilissimo su una spianatoia infarinata. Spolverizzate leggermente, arrotolate senza stringere e tagliate a fili sottili. Scuotete i tagliolini per separarli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out the chicken, discard skin and bones and divide meat into pieces. Strain broth. Simmer carrots in the broth for 10 minutes. Bring the borș to a boil separately.",
+    "fil": "Hanguin ang manok, itapon ang balat at buto at hatiin ang karne sa mga piraso. Salain ang sabaw. Pakuluan nang marahan ang carrot sa sabaw nang 10 minuto. Pakuluin nang hiwalay ang borș.",
+    "it": "Togliete il pollo, eliminate pelle e ossa e dividete la carne a pezzi. Filtrate il brodo. Fate sobbollire le carote nel brodo per 10 minuti. Portate a bollore il borș a parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return chicken to the soup. Add noodles and simmer 2-3 minutes until tender. Pour in hot borș to taste, simmer 2 minutes more and add lovage and parsley off the heat.",
+    "fil": "Ibalik ang manok sa sopas. Ilagay ang noodles at pakuluan nang marahan nang 2-3 minuto hanggang lumambot. Ibuhos ang mainit na borș ayon sa panlasa, pakuluan pa nang marahan nang 2 minuto at ilagay ang lovage at parsley nang patay na ang apoy.",
+    "it": "Rimettete il pollo nella zuppa. Aggiungete i tagliolini e fate sobbollire 2-3 minuti, finché sono teneri. Versate il borș caldo a piacere, fate sobbollire altri 2 minuti e unite levistico e prezzemolo fuori dal fuoco."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 171
+ },
+ "checked": [],
+ "unsure": ""
+}

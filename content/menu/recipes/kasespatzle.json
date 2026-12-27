@@ -1,0 +1,187 @@
+{
+ "id": "kasespatzle",
+ "place": {
+  "en": "Allgäu, Bavaria",
+  "fil": "Allgäu, Bavaria",
+  "it": "Algovia, Baviera"
+ },
+ "about": {
+  "en": "In Bavaria’s Allgäu region, fresh egg noodles go straight from boiling water into layers of mountain cheese. Thin onion rings turn crisp and sweet as they brown.",
+  "fil": "Sa rehiyon ng Allgäu sa Bavaria, diretso mula kumukulong tubig papunta sa patong-patong na mountain cheese ang sariwang egg noodles. Ang manipis na singsing ng sibuyas ay lumulutong at tumatamis habang nagiging brown.",
+  "it": "In Algovia, in Baviera, la pasta fresca all’uovo passa dall’acqua bollente direttamente tra strati di formaggio di montagna. Gli anelli sottili di cipolla diventano croccanti e dolci mentre si dorano."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "One-quarter of the skillet",
+  "fil": "Isang-kapat ng kawali",
+  "it": "Un quarto della padella"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 745,
+  "protein": 33,
+  "carbs": 76,
+  "fat": 33,
+  "saturated": 19,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onions",
+      "fil": "Malalaking sibuyas",
+      "it": "Cipolle grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Bergkäse",
+      "fil": "Ginadgad na Bergkäse",
+      "it": "Bergkäse grattugiato"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Emmental",
+      "fil": "Ginadgad na Emmental",
+      "it": "Emmental grattugiato"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped chives",
+      "fil": "Tinadtad na chives",
+      "it": "Erba cipollina tritata"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Beat 330 g flour, the eggs, milk and ½ tsp salt vigorously with a wooden spoon until the sticky dough forms bubbles and stretches from the spoon. Cover and rest for 15 minutes.",
+    "fil": "Batihin nang todo gamit ang sandok na kahoy ang 330 g ng harina, mga itlog, gatas at ½ kutsaritang asin hanggang bumula ang malagkit na masa at humaba mula sa sandok. Takpan at ipahinga nang 15 minuto.",
+    "it": "Sbattete con forza con un cucchiaio di legno 330 g di farina, le uova, il latte e ½ cucchiaino di sale, finché l’impasto appiccicoso fa le bolle e si allunga dal cucchiaio. Coprite e lasciate riposare per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the onions into thin rings. Toss with the remaining flour and shake off excess. Fry in butter over medium heat for 15-20 minutes, stirring often, until deeply golden. Lift onto a plate. Keep the skillet warm.",
+    "fil": "Hiwain ang sibuyas nang pasingsing na manipis. Haluan ng natirang harina at ipagpag ang sobra. Iprito sa butter sa katamtamang apoy nang 15-20 minuto, madalas haluin, hanggang maging matingkad na golden. Ilipat sa plato. Panatilihing mainit ang kawali.",
+    "it": "Tagliate le cipolle ad anelli sottili. Passatele nella farina rimasta e scuotete l’eccesso. Friggetele nel burro a fuoco medio per 15-20 minuti, mescolando spesso, finché sono ben dorate. Mettetele in un piatto. Tenete calda la padella."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring a large pot of water to a boil with the remaining salt. Press a third of the dough through a spätzle maker into the water. When the noodles float, simmer for 1 minute more. Lift out with a slotted spoon.",
+    "fil": "Magpakulo ng malaking kaldero ng tubig na may natirang asin. Idaan ang sangkatlo ng masa sa spätzle maker papunta sa tubig. Kapag lumutang ang noodles, pakuluan nang marahan nang 1 minuto pa. Hanguin gamit ang slotted spoon.",
+    "it": "Portate a bollore una pentola grande d’acqua con il sale rimasto. Passate un terzo dell’impasto nell’attrezzo per spätzle direttamente nell’acqua. Quando gli spätzle vengono a galla, fate sobbollire ancora per 1 minuto. Scolate con la schiumarola."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Layer the hot noodles with both cheeses in the skillet. Repeat twice. Toss over low heat with a splash of cooking water until the cheese melts into strands. Top with the onions and chives.",
+    "fil": "Ipatong-patong sa kawali ang mainit na noodles at ang dalawang keso. Ulitin nang dalawang beses. Haluin sa mahinang apoy na may kaunting tubig na pinagpakuluan hanggang matunaw at humaba ang keso. Ilagay sa ibabaw ang sibuyas at chives.",
+    "it": "Mettete a strati nella padella gli spätzle caldi con i due formaggi. Ripetete due volte. Mescolate a fuoco basso con un goccio d’acqua di cottura finché il formaggio fila. Completate con le cipolle e l’erba cipollina."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 112
+ },
+ "checked": [],
+ "unsure": "Bergkäse and Emmental are normally set with animal rennet."
+}

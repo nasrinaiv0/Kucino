@@ -88,7 +88,7 @@ test('how many dishes an allergy took out is counted, and all of them can be', a
   assert.deepEqual(none.suggestions, [])
 })
 test('a request with an allergen Kucino does not know is refused, not ignored', async () => {
-  await assert.rejects(planner.plan({ ...base, allergies: ['sesame'] }))
+  await assert.rejects(planner.plan({ ...base, allergies: ['kiwi'] }))
 })
 test('an app from before this change still gets a plan', async () => {
   const { allergies: _a, like: _l, balance: _b, ...old } = base
@@ -173,8 +173,14 @@ test('however an allergy is written, no food named with it is lost', () => {
   assert.deepEqual(said('dairy free, 500 for 2'), ['milk'])
   assert.deepEqual(said("my daughter can't have milk"), ['milk'])
   assert.deepEqual(said('my daughter can’t eat eggs'), ['egg'])
-  // Nuts are more than peanuts, and only peanuts are on the list.
-  assert.deepEqual([said('allergic to nuts'), read('allergic to nuts').unknown], [['peanut'], ['tree nuts']])
+  // "Nuts" is said of peanuts and of the nuts of trees. Both are left out.
+  assert.deepEqual(
+    [said('allergic to nuts'), read('allergic to nuts').unknown],
+    [['peanut', 'nut'], undefined],
+  )
+  assert.deepEqual(said('allergic to almonds and walnuts'), ['nut'])
+  assert.deepEqual(said('allergica alla frutta a guscio'), ['nut'])
+  assert.deepEqual(said('allergic to coconut'), ['coconut'])
 })
 test('not having a food is not disliking it, and not liking a dish asks for another', () => {
   const pantry = [{ ids: ['rice'], names: ['rice', 'Steamed rice'] }]
@@ -210,12 +216,19 @@ test('a dish can be asked for, or left out, by its name', async () => {
   assert.deepEqual(gone.request.like, [])
 })
 test('an allergy Kucino has no list for is said, never matched to something near it', () => {
-  assert.deepEqual(read('allergic to almond milk').unknown, ['almond milk'])
-  assert.equal(read('allergic to almond milk').allergens, undefined)
-  assert.deepEqual(read('tree nut allergy').unknown, ['tree nut'])
-  assert.equal(read('tree nut allergy').allergens, undefined)
-  assert.deepEqual(read('allergic to crab and milk').unknown, ['crab'])
-  assert.deepEqual(read('allergic to crab and milk').allergens, ['milk'])
+  assert.deepEqual(read('allergic to kiwi').unknown, ['kiwi'])
+  assert.equal(read('allergic to kiwi').allergens, undefined)
+  assert.deepEqual(read('allergic to oats and milk').unknown, ['oats'])
+  assert.deepEqual(read('allergic to oats and milk').allergens, ['milk'])
+  // Almond milk is nuts and not milk. Crab is shellfish.
+  assert.deepEqual(
+    [read('allergic to almond milk').allergens, read('tree nut allergy').allergens],
+    [['nut'], ['nut']],
+  )
+  assert.deepEqual(
+    [read('allergic to crab').allergens, read('allergic to crab').unknown],
+    [['shrimp'], undefined],
+  )
 })
 test('having no allergy names none, and takes none away', async () => {
   for (const text of [

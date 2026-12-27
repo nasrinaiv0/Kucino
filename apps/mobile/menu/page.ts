@@ -1,4 +1,6 @@
 import { alsoCookedBy } from '../chefs/mark.ts'
+import { soonCaution, warning } from '../diet/sign.ts'
+import { allergyNotice, labelNote } from '../facts/allergy.ts'
 import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
@@ -9,12 +11,19 @@ import type { Page } from '../shell/page.ts'
 import { button, el, picture, t } from '../ui.ts'
 import type { Soon } from './dishes.ts'
 import { Plate } from './plate.ts'
+import { menuRecipe, type Serve } from './recipe.ts'
 import { soonName } from './shelf.ts'
 
-/** One dish to look forward to. Someone who came from a chef (`from`) goes back to that chef. */
-export function soonPage(dish: Soon, origin: (country: string) => string, from: Way | null): Page {
+/** One dish of the menu, with its recipe if it has one, or else to look forward to. Someone who came from a chef (`from`) goes back to that chef. */
+export function soonPage(
+  dish: Soon,
+  origin: (country: string) => string,
+  from: Way | null,
+  serve: Serve,
+): Page {
   const { name, photos, ingredients, finished } = dish
   const [lead] = photos
+  const caution = soonCaution(dish)
   const enlarge = (photo: Photo, look: string, image: HTMLImageElement) => {
     const open = button(
       look,
@@ -27,6 +36,15 @@ export function soonPage(dish: Soon, origin: (country: string) => string, from: 
   const plate = dish.plate && new Plate(name, dish.plate)
   const frame = plate?.root ?? (lead && enlarge(lead, 'chef-portrait box', framed(lead)))
   if (frame) frame.dataset.subject = dish.id
+  const raw = finished && ingredients && enlarge(ingredients, 'shot', picture(ingredients.src))
+  const home = el('p', 'place', dish.country.map(origin).join(', '))
+  // The recipe knows the town or the region too.
+  const recipe = dish.recipe
+    ? menuRecipe(serve, raw, (place) => {
+        home.textContent = [...dish.country.map(origin), place].join(', ')
+      })
+    : null
+  const sign = caution && el('p', 'dish-caution', warning(caution))
   const root = el(
     'main',
     'page chef dish',
@@ -38,21 +56,23 @@ export function soonPage(dish: Soon, origin: (country: string) => string, from: 
         'article',
         'chef-text',
         el('h1', '', name),
-        el('p', 'place', dish.country.map(origin).join(', ')),
+        home,
+        recipe
+          ? allergyNotice(dish, sign)
+          : caution && el('p', 'dish-caution', warning(caution), el('span', 'quiet', labelNote())),
         alsoCookedBy(dish.id),
-        el('p', 'summary', soonName()),
+        recipe?.root ?? el('p', 'summary', soonName()),
         finished ? photoStrip(photos, name, madeByAI()) : el('p', 'quiet', madeByAI()),
-        finished &&
-          ingredients &&
-          el(
-            'section',
-            'raw-picture',
-            el('h2', '', t('Ingredients', 'Mga sangkap', 'Ingredienti')),
-            enlarge(ingredients, 'shot', picture(ingredients.src)),
-          ),
+        !recipe &&
+          raw &&
+          el('section', 'raw-picture', el('h2', '', t('Ingredients', 'Mga sangkap', 'Ingredienti')), raw),
       ),
     ),
     from ? backLink(from.href, from.name) : backLink('#/explore', t('Explore', 'Tuklasin', 'Esplora')),
   )
-  return { root, title: `${name} · Kucino`, dispose: () => plate?.dispose() }
+  const dispose = () => {
+    plate?.dispose()
+    recipe?.dispose()
+  }
+  return { root, title: `${name} · Kucino`, dispose }
 }

@@ -1,0 +1,238 @@
+{
+ "id": "paris_brest",
+ "place": {
+  "en": "Maisons-Laffitte, Île-de-France",
+  "fil": "Maisons-Laffitte, Île-de-France",
+  "it": "Maisons-Laffitte, Île-de-France"
+ },
+ "about": {
+  "en": "This wheel of choux pastry recalls the Paris-Brest bicycle race. The filling is a mousseline, a whipped butter-enriched pastry cream flavored with hazelnut praline.",
+  "fil": "Ginugunita ng gulong na ito ng choux pastry ang karerang bisikleta na Paris-Brest. Mousseline ang palaman, pastry cream na binati kasama ang butter at nilasahan ng hazelnut praline.",
+  "it": "Questa ruota di pasta choux ricorda la corsa ciclistica Parigi-Brest. Il ripieno è una mousseline, una crema pasticcera montata con burro e aromatizzata al pralinato di nocciole."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 wedge of the pastry ring",
+  "fil": "1 hiwa ng pastry na singsing",
+  "it": "1 fetta della ciambella"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 378,
+  "protein": 7,
+  "carbs": 27,
+  "fat": 28,
+  "saturated": 14,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "370",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Unsalted butter",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "175",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened, divided",
+      "fil": "pinalambot, hahatiin ang gamit",
+      "it": "ammorbidito, diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg yolks",
+      "fil": "Malalaking pula ng itlog",
+      "it": "Tuorli grandi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cornstarch",
+      "fil": "Cornstarch",
+      "it": "Amido di mais"
+     },
+     "amount": {
+      "min": "22",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hazelnut praline paste",
+      "fil": "Hazelnut praline paste",
+      "it": "Pasta di pralinato alle nocciole"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sliced almonds",
+      "fil": "Hiniwang almond",
+      "it": "Mandorle a lamelle"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Whisk yolks, sugar and cornstarch. Slowly whisk in 250 ml hot milk. Return to pan and boil 1 minute, whisking. Stir in 40 g butter. Cover surface and cool quickly to room temperature.",
+    "fil": "Batihin ang pula, asukal at cornstarch. Dahan-dahang ihalo ang 250 ml na mainit na gatas. Ibalik sa kaserola at pakuluin nang 1 minuto habang hinahalo. Ihalo ang 40 g butter. Takpan ang ibabaw at palamigin agad hanggang room temperature.",
+    "it": "Mescolate con la frusta tuorli, zucchero e amido di mais. Unite piano 250 ml di latte caldo. Rimettete nel pentolino e fate bollire 1 minuto, mescolando. Incorporate 40 g di burro. Coprite a contatto e raffreddate rapidamente a temperatura ambiente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 190°C. Boil remaining milk with 55 g butter and salt. Beat in flour, stirring over heat 2 minutes. Cool 5 minutes. Beat in eggs gradually until a thick ribbon falls from the spoon.",
+    "fil": "Painitin ang oven sa 190°C. Pakuluan ang natitirang gatas kasama ang 55 g butter at asin. Ibuhos at batihin ang harina, haluin sa apoy nang 2 minuto. Palamigin nang 5 minuto. Unti-unting ihalo ang itlog hanggang makapal na laso ang nahuhulog mula sa kutsara.",
+    "it": "Scaldate il forno a 190°C. Portate a bollore il latte rimasto con 55 g di burro e il sale. Incorporate la farina, mescolando sul fuoco per 2 minuti. Fate intiepidire 5 minuti. Unite le uova poco a poco, finché l’impasto scende a nastro denso dal cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "On a lined baking tray, pipe two concentric rings touching to form a 20 cm wheel. Pipe a third on top. Scatter almonds over.",
+    "fil": "Sa baking tray na may sapin, mag-pipe ng dalawang magkadikit na bilog para maging 20 cm na gulong. Mag-pipe ng ikatlo sa ibabaw. Budburan ng almond.",
+    "it": "Su una teglia foderata, formate con la tasca due anelli concentrici a contatto, una ruota di 20 cm. Aggiungete un terzo anello sopra. Cospargete di mandorle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake 35-40 minutes until deep gold. Pierce the sides, dry for 10 minutes in the switched-off oven and cool on a rack.",
+    "fil": "I-bake nang 35-40 minuto hanggang malalim na golden. Butasan ang gilid, patuyuin nang 10 minuto sa pinatay na oven at palamigin sa rack.",
+    "it": "Cuocete 35-40 minuti, fino a un dorato intenso. Bucate i lati, fate asciugare 10 minuti nel forno spento e raffreddate su una gratella."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat remaining soft butter with praline until fluffy. Beat in cooled custard one spoonful at a time until smooth.",
+    "fil": "Batihin ang natitirang malambot na butter at praline hanggang mahimulmol. Isa-isang kutsarang ihalo ang pinalamig na custard hanggang makinis.",
+    "it": "Montate il burro morbido rimasto con il pralinato finché è soffice. Incorporate la crema fredda un cucchiaio alla volta, fino a renderla liscia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Split ring horizontally. Pipe rosettes of cream onto base, replace lid and dust with powdered sugar. Chill until serving.",
+    "fil": "Hatiin ang singsing nang pahiga. Mag-pipe ng rosette ng cream sa ibabang bahagi, ibalik ang takip at budburan ng powdered sugar. Palamigin hanggang ihain.",
+    "it": "Tagliate la ciambella in orizzontale. Formate ciuffi di crema sulla base, rimettete il coperchio e spolverate di zucchero a velo. Tenete in frigo fino al momento di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 42
+ },
+ "checked": [],
+ "unsure": "Step 1 calls for 250 ml hot milk without saying to heat it first."
+}

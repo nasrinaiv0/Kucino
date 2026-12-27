@@ -1,0 +1,193 @@
+{
+ "id": "kaiserschmarrn",
+ "place": {
+  "en": "Austrian Alpine cuisine",
+  "fil": "Lutuing Alpine ng Austria",
+  "it": "Cucina alpina austriaca"
+ },
+ "about": {
+  "en": "Austrian mountain inns serve Kaiserschmarrn in a tumble of torn pieces. Whipped egg whites lift the pancake and a final toss in sugar browns the craggy edges.",
+  "fil": "Sa mga bahay-panuluyan sa bundok ng Austria, inihahain ang Kaiserschmarrn na punit-punit na tumpok. Pinaaalsa ng binating puti ng itlog ang pancake, at ang huling paghalo sa asukal ang nagpapa-brown sa mga gilid.",
+  "it": "Nelle locande di montagna austriache il Kaiserschmarrn arriva a pezzi strappati, ammucchiati. Gli albumi montati gonfiano la frittella e un ultimo salto nello zucchero caramella i bordi frastagliati."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 dessert portion with plum compote",
+  "fil": "1 bahaging panghimagas na may plum compote",
+  "it": "1 porzione da dessert con composta di prugne"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 445,
+  "protein": 12,
+  "carbs": 63,
+  "fat": 16,
+  "saturated": 8,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plums",
+      "fil": "Plum",
+      "it": "Prugne"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved and pitted",
+      "fil": "hinati at inalisan ng buto",
+      "it": "a metà e snocciolate"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Raisins",
+      "fil": "Pasas",
+      "it": "Uvetta"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "tuorli e albumi separati"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer the plums with 25 g caster sugar and 3 tbsp water for 10-15 minutes, until syrupy with soft pieces. Soak the raisins in warm water for 10 minutes, then drain.",
+    "fil": "Pakuluan nang marahan ang plum kasama ang 25 g caster sugar at 3 kutsarang tubig nang 10-15 minuto, hanggang maging malapot na may malalambot na piraso. Ibabad ang pasas sa maligamgam na tubig nang 10 minuto, saka patuluin.",
+    "it": "Fate sobbollire le prugne con 25 g di zucchero e 3 cucchiai d’acqua per 10-15 minuti, finché sono sciroppose con pezzi morbidi. Ammollate l’uvetta in acqua tiepida per 10 minuti, poi scolatela."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Whisk the yolks with milk, flour and salt until smooth. Beat the whites to soft peaks, add 20 g caster sugar and beat until firm. Fold into the batter.",
+    "fil": "Painitin ang oven sa 190°C. Batihin ang pula ng itlog kasama ang gatas, harina at asin hanggang makinis. Batihin ang puti hanggang malambot ang tuktok, idagdag ang 20 g caster sugar at batihin hanggang tumigas. I-fold sa batter.",
+    "it": "Scaldate il forno a 190°C. Sbattete i tuorli con latte, farina e sale fino a ottenere un composto liscio. Montate gli albumi a picchi morbidi, aggiungete 20 g di zucchero e montate fino a renderli fermi. Incorporateli alla pastella."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt 30 g butter in a 28 cm ovenproof skillet over medium heat. Pour in the batter, scatter over the raisins and cook for 3-4 minutes until golden underneath. Bake for 8-12 minutes until puffed and set.",
+    "fil": "Tunawin ang 30 g butter sa 28 cm na kawaling pwede sa oven sa katamtamang apoy. Ibuhos ang batter, ikalat ang pasas at lutuin nang 3-4 minuto hanggang golden ang ilalim. I-bake nang 8-12 minuto hanggang umalsa at buo na.",
+    "it": "Sciogliete 30 g di burro in una padella da forno di 28 cm a fuoco medio. Versate la pastella, spargete l’uvetta e cuocete per 3-4 minuti, finché sotto è dorata. Passate in forno per 8-12 minuti, finché è gonfia e rappresa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Using two spatulas, tear into bite-size pieces. Add the remaining butter and caster sugar. Toss on the stove for 2-3 minutes until caramelized. Dust with powdered sugar and serve with plum compote.",
+    "fil": "Gamit ang dalawang spatula, punitin nang pang-isang subo. Idagdag ang natirang butter at caster sugar. Haluin sa kalan nang 2-3 minuto hanggang mag-caramel. Budburan ng powdered sugar at ihain kasama ang plum compote.",
+    "it": "Con due spatole strappate a bocconi. Aggiungete il burro e lo zucchero rimasti. Saltate sul fornello per 2-3 minuti, finché caramella. Spolverate di zucchero a velo e servite con la composta di prugne."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 121
+ },
+ "checked": [],
+ "unsure": "The 3 tbsp water in step 1 (and the soaking water) is not listed. Also holds: sulphites."
+}

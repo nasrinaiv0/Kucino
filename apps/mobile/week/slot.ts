@@ -1,11 +1,12 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { warning } from '../diet/sign.ts'
 import type { Caution } from '../facts/caution.ts'
 import { ArrowLeftRight, CookingPot, Trash } from '../icons.ts'
 import { mealIn } from '../plan/words.ts'
 import { afterClose } from '../shell/after.ts'
 import { action, el, icon, local, sheet, t } from '../ui.ts'
-import { dishPicture, warning } from './meals.ts'
+import { dishPicture } from './meals.ts'
 import { LIGHT } from './names.ts'
 
 type Options = {

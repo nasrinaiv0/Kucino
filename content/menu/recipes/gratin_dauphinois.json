@@ -1,0 +1,192 @@
+{
+ "id": "gratin_dauphinois",
+ "place": {
+  "en": "Dauphiné",
+  "fil": "Dauphiné",
+  "it": "Delfinato"
+ },
+ "about": {
+  "en": "In the Dauphiné, potatoes release starch into garlic-scented cream as they bake. The layers bind together on their own and the exposed edges turn crisp.",
+  "fil": "Sa Dauphiné, naglalabas ng starch ang patatas sa cream na may bango ng bawang habang bine-bake. Kusang nagdidikit ang mga patong at lumulutong ang nakalabas na gilid.",
+  "it": "Nel Delfinato le patate rilasciano amido nella panna profumata all’aglio mentre cuociono. Gli strati si legano da soli e i bordi scoperti diventano croccanti."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 side portion, one sixth of the dish",
+  "fil": "1 side dish, sangkanim ng lutuan",
+  "it": "1 porzione di contorno, un sesto della pirofila"
+ },
+ "minutes": {
+  "total": 110,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 354,
+  "protein": 6,
+  "carbs": 33,
+  "fat": 23,
+  "saturated": 14,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca da montare"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "large, halved",
+      "fil": "malaki, hinati",
+      "it": "grande, tagliato a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Ginadgad na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 165°C. Rub a shallow 22 × 28 cm baking dish with the cut garlic. Butter the dish with half the butter and finely grate the garlic.",
+    "fil": "Painitin ang oven sa 165°C. Kuskusin ang mababaw na 22 × 28 cm na baking dish ng hiniwang bawang. Pahiran ng kalahati ng butter ang dish at gadgarin nang pino ang bawang.",
+    "it": "Scaldate il forno a 165°C. Strofinate con l’aglio tagliato una pirofila bassa di 22 × 28 cm. Imburratela con metà del burro e grattugiate finemente l’aglio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice the potatoes into even 2-3 mm rounds. Keep their surface starch by leaving the slices unrinsed.",
+    "fil": "Hiwain ang patatas nang pantay na pabilog na 2-3 mm. Huwag banlawan ang hiwa para manatili ang starch.",
+    "it": "Tagliate le patate a rondelle uniformi di 2-3 mm. Non sciacquatele, per conservare l’amido in superficie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Combine cream, milk, grated garlic, salt, pepper and nutmeg in a wide saucepan. Add the potatoes. Bring to a gentle simmer, stirring carefully to keep the slices separate.",
+    "fil": "Pagsamahin sa malapad na kaserola ang cream, gatas, ginadgad na bawang, asin, paminta at nutmeg. Idagdag ang patatas. Painitin hanggang marahang kumulo, haluin nang maingat para hindi magdikit ang mga hiwa.",
+    "it": "Unite in un tegame largo panna, latte, aglio grattugiato, sale, pepe e noce moscata. Aggiungete le patate. Portate a leggero bollore, mescolando con cura per tenere separate le fette."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook 6-8 minutes until the liquid starts to thicken. Arrange slices evenly in the dish. Pour the remaining cream mixture over them and dot with butter.",
+    "fil": "Lutuin nang 6-8 minuto hanggang magsimulang lumapot ang likido. Ayusin nang pantay ang hiwa sa dish. Ibuhos ang natitirang cream at lagyan ng tuldok-tuldok na butter.",
+    "it": "Cuocete 6-8 minuti, finché il liquido inizia ad addensarsi. Disponete le fette in modo uniforme nella pirofila. Versatevi sopra il composto di panna rimasto e aggiungete fiocchetti di burro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 60-75 minutes until the top is golden and a knife slips easily through the center. Rest for 10 minutes before cutting.",
+    "fil": "I-bake nang 60-75 minuto hanggang golden ang ibabaw at madaling lumusot ang kutsilyo sa gitna. Pahingahin nang 10 minuto bago hiwain.",
+    "it": "Cuocete 60-75 minuti, finché la superficie è dorata e un coltello entra facilmente al centro. Fate riposare 10 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 39
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,177 @@
+{
+ "id": "laugenbrezel",
+ "place": {
+  "en": "Bavaria",
+  "fil": "Bavaria",
+  "it": "Baviera"
+ },
+ "about": {
+  "en": "Bavarian pretzels have a thick belly and slender arms. This home version uses a baking soda bath to brown the crust in place of the baker’s traditional lye dip.",
+  "fil": "Ang pretzel ng Bavaria ay may matabang tiyan at payat na braso. Sa bersyong pambahay na ito, baking soda bath ang nagpapa-brown sa balat kapalit ng tradisyonal na lihiya ng panadero.",
+  "it": "I pretzel bavaresi hanno la pancia spessa e le braccia sottili. In questa versione casalinga un bagno di bicarbonato dora la crosta, al posto della tradizionale liscivia del fornaio."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 soft pretzel",
+  "fil": "1 malambot na pretzel",
+  "it": "1 pretzel morbido"
+ },
+ "minutes": {
+  "total": 140,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 255,
+  "protein": 7,
+  "carbs": 48,
+  "fat": 4,
+  "saturated": 2,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Matapang na puting harina (bread flour)",
+      "it": "Farina di grano tenero forte"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "270",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Softened butter",
+      "fil": "Pinalambot na butter",
+      "it": "Burro morbido"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for the bath",
+      "fil": "para sa pambabad",
+      "it": "per il bagno"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato di sodio"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse pretzel salt",
+      "fil": "Magaspang na pretzel salt",
+      "it": "Sale grosso per pretzel"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve yeast in lukewarm water. Knead with flour, fine salt and butter for 10 minutes to make a smooth, firm dough. Cover and let rise for 45 minutes.",
+    "fil": "Tunawin ang yeast sa maligamgam na tubig. Masahin kasama ang harina, pinong asin at butter nang 10 minuto hanggang makinis at matigas ang masa. Takpan at paalsahin nang 45 minuto.",
+    "it": "Sciogliete il lievito nell’acqua tiepida. Impastate con la farina, il sale fino e il burro per 10 minuti, fino a un impasto liscio e sodo. Coprite e lasciate lievitare per 45 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide into eight. Roll each into a 60 cm rope, keeping the middle thick and tapering the ends. Make a U, cross and twist the ends, then press them onto the thick curve. Chill uncovered on a tray for 25 minutes.",
+    "fil": "Hatiin sa walo. Igulong ang bawat isa sa 60 cm na pahaba, makapal ang gitna at paliit ang mga dulo. Ihugis na U, pagkrusin at pilipitin ang dulo, saka idiin sa makapal na kurba. Palamigin sa ref sa tray nang walang takip nang 25 minuto.",
+    "it": "Dividete in otto. Allungate ogni pezzo in un cordone di 60 cm, lasciando il centro spesso e le estremità sottili. Formate una U, incrociate e attorcigliate le estremità, poi premetele sulla curva spessa. Lasciate in frigo scoperti su una teglia per 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 220°C. Bring the bath water to a boil in a deep stainless steel pot. Remove from heat and add baking soda slowly, allowing foam to settle. Return to a gentle simmer.",
+    "fil": "Painitin ang oven sa 220°C. Pakuluin ang tubig na pambabad sa malalim na kalderong stainless steel. Alisin sa apoy at dahan-dahang idagdag ang baking soda, hayaang humupa ang bula. Ibalik sa marahang pagkulo.",
+    "it": "Scaldate il forno a 220°C. Portate a bollore l’acqua del bagno in una pentola alta di acciaio inox. Togliete dal fuoco e aggiungete il bicarbonato poco alla volta, lasciando calare la schiuma. Rimettete a sobbollire piano."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dip each pretzel for 30 seconds, turning halfway. Lift with a slotted spoon and drain well. Set on lined trays. Slash the thick belly lengthwise and scatter with coarse salt. Bake for 15-19 minutes until chestnut brown. Cool on a rack.",
+    "fil": "Isawsaw ang bawat pretzel nang 30 segundo, baligtarin sa kalagitnaan. Hanguin gamit ang slotted spoon at patuluing mabuti. Ilagay sa mga tray na may sapin. Hiwaan nang pahaba ang matabang tiyan at budburan ng magaspang na asin. I-bake nang 15-19 minuto hanggang kulay kastanyas. Palamigin sa rack.",
+    "it": "Immergete ogni pretzel per 30 secondi, girandolo a metà. Sollevatelo con la schiumarola e scolatelo bene. Mettetelo su teglie foderate. Incidete la pancia nel senso della lunghezza e cospargete di sale grosso. Cuocete per 15-19 minuti, fino a un bel color castagna. Fate raffreddare su una griglia."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 117
+ },
+ "checked": [],
+ "unsure": ""
+}

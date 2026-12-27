@@ -13,8 +13,9 @@ type Kept = Record<string, Record<string, string>>
 const planned = (page: Page, week: Kept, more: Record<string, unknown> = {}) =>
   page.addInitScript(
     (entries) => {
-      for (const [name, value] of Object.entries(entries))
-        if (!localStorage.getItem(name)) localStorage.setItem(name, JSON.stringify(value))
+      if (sessionStorage.getItem('planned')) return
+      sessionStorage.setItem('planned', 'once')
+      for (const [name, value] of Object.entries(entries)) localStorage.setItem(name, JSON.stringify(value))
     },
     { 'kucino-week': week, ...more },
   )
@@ -82,7 +83,7 @@ test('a planned dish opens its recipe, and the way back leads to the same day', 
   await page.getByRole('button', { name: /Chicken Tinola/ }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'See recipe' }).click()
   await expect(page).toHaveURL(/#\/recipe\/tinola\//)
-  await page.locator('a.back').click()
+  await page.getByRole('button', { name: 'Planner', exact: true }).click()
   await expect(page).toHaveURL(/#\/planner$/)
   await expect(page.locator('.strip-day').nth(3)).toHaveAttribute('aria-pressed', 'true')
 })
@@ -269,7 +270,9 @@ test('erasing my data empties the planner too', async ({ page }) => {
   await page.getByRole('button', { name: 'Erase my data' }).click()
   await expect(page.getByRole('dialog')).toContainText('planner')
   await page.getByRole('button', { name: 'Yes, erase it' }).click()
-  await expect.poll(() => page.evaluate(() => localStorage.getItem('kucino-week'))).toBeNull()
+  // The app starts again, and asks its first questions as it does of a new device.
+  await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('kucino-week'))).toBeNull()
 })
 for (const [width, height] of [
   [320, 640],
@@ -285,12 +288,17 @@ for (const [width, height] of [
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
       ).toBeLessThanOrEqual(0)
-      const small = await page
-        .locator('.page-scroll :is(button, a[href]):visible')
-        .evaluateAll((all) =>
-          all.filter((one) => one.getBoundingClientRect().height < 43.5).map((one) => one.textContent),
-        )
-      expect(small).toEqual([])
+      // Measured in one go inside the page: a button replaced between two looks has no height at all.
+      const small = () =>
+        page.evaluate(() => {
+          const all = [...document.querySelectorAll('.page-scroll :is(button, a[href])')]
+          const seen = all.map((one) => ({ name: one.textContent, ...one.getBoundingClientRect().toJSON() }))
+          const shown = seen.filter(({ width, height }) => width > 0 && height > 0)
+          return shown.length
+            ? shown.filter(({ height }) => height < 43.5).map(({ name }) => name)
+            : ['nothing shown']
+        })
+      await expect.poll(small).toEqual([])
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map(({ id, nodes }) => [id, nodes[0]?.html])).toEqual([])
     }

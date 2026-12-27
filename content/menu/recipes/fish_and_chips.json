@@ -1,0 +1,224 @@
+{
+ "id": "fish_and_chips",
+ "place": {
+  "en": "England",
+  "fil": "Inglatera",
+  "it": "Inghilterra"
+ },
+ "about": {
+  "en": "At an English chip shop, vinegar goes on at the counter, just before you eat. Marrowfat peas collapse into a thick green purée as they simmer.",
+  "fil": "Sa isang English chip shop, sa counter nilalagyan ng suka, bago ka lang kumain. Ang marrowfat peas ay nadudurog at nagiging malapot na berdeng purée habang pinakukuluan.",
+  "it": "In un chip shop inglese l’aceto si aggiunge al banco, appena prima di mangiare. I piselli marrowfat, sobbollendo, si disfano in una purea verde e densa."
+ },
+ "drink": null,
+ "serves": 2,
+ "portion": {
+  "en": "1 fillet, chips and mushy peas",
+  "fil": "1 fillet, chips at mushy peas",
+  "it": "1 filetto, patatine e purea di piselli"
+ },
+ "minutes": {
+  "total": 85,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight soak",
+  "fil": "Ibabad magdamag",
+  "it": "Ammollo per una notte"
+ },
+ "nutrition": {
+  "energy": 805,
+  "protein": 45,
+  "carbs": 90,
+  "fat": 28,
+  "saturated": 2,
+  "fibre": 15
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried marrowfat peas",
+      "fil": "Tuyong marrowfat peas",
+      "it": "Piselli marrowfat secchi"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Skinless cod fillets",
+      "fil": "Cod fillet na walang balat",
+      "it": "Filetti di merluzzo senza pelle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "150 g each",
+      "fil": "150 g bawat isa",
+      "it": "150 g l’uno"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking powder",
+      "fil": "Baking powder",
+      "it": "Lievito per dolci"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Pale ale",
+      "fil": "Pale ale",
+      "it": "Birra pale ale"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "fredda"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut into wedges",
+      "fil": "hiniwang pa-wedge",
+      "it": "a spicchi"
+     }
+    },
+    {
+     "food": {
+      "en": "Malt vinegar",
+      "fil": "Malt vinegar",
+      "it": "Aceto di malto"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the peas in plenty of water overnight in the fridge. Drain, cover with fresh water and boil for 10 minutes. Simmer for 35-50 minutes until very soft. Drain, saving a little liquid, and mash with a splash of it and a pinch of salt.",
+    "fil": "Ibabad ang peas sa maraming tubig magdamag sa fridge. Salain, takpan ng bagong tubig at pakuluan nang 10 minuto. Hinaan at pakuluan nang 35-50 minuto hanggang lumambot nang husto. Salain, magtabi ng kaunting sabaw, at durugin kasama ng konting sabaw at isang kurot na asin.",
+    "it": "Mettete in ammollo i piselli in abbondante acqua per tutta la notte in frigo. Scolateli, copriteli di acqua fresca e bolliteli per 10 minuti. Fate sobbollire per 35-50 minuti finché sono molto teneri. Scolate, tenendo da parte un po’ di liquido, e schiacciateli con un goccio di quello e un pizzico di sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the potatoes into 1.5 cm chips. Rinse and dry thoroughly. Fill a deep pan no more than one-third with oil. Heat to 150°C and fry the chips in batches for 7-9 minutes until tender but pale. Drain on a rack.",
+    "fil": "Hiwain ang patatas na parang chips na 1.5 cm ang kapal. Banlawan at patuyuing mabuti. Lagyan ng oil ang malalim na kaldero, hanggang one-third lang. Initin sa 150°C at iprito ang chips nang paunti-unti sa loob ng 7-9 minuto hanggang malambot pero maputla pa. Patuluin sa rack.",
+    "it": "Tagliate le patate a bastoncini di 1,5 cm. Sciacquatele e asciugatele bene. Riempite d’olio una pentola profonda per non più di un terzo. Scaldate a 150°C e friggete le patatine poche alla volta per 7-9 minuti, finché sono tenere ma ancora chiare. Scolatele su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oil to 180°C. Pat the fish dry, salt lightly and dust with 20 g flour. Whisk the remaining flour and baking powder with the ale. Dip each fillet and let any excess drip off.",
+    "fil": "Initin ang oil sa 180°C. Patuyuin ang isda, asinan nang kaunti at budburan ng 20 g harina. Batihin ang natirang harina at baking powder kasama ng ale. Isawsaw ang bawat fillet at hayaang tumulo ang sobra.",
+    "it": "Scaldate l’olio a 180°C. Tamponate il pesce, salatelo leggermente e spolveratelo con 20 g di farina. Sbattete con la frusta la farina rimasta e il lievito con la birra. Immergete ogni filetto e lasciate colare l’eccesso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry one fillet at a time for 5-7 minutes to a crisp gold and 63°C inside. Drain. Fry the chips again at 190°C for 2-3 minutes. Salt, splash with vinegar and serve with the fish, peas and lemon.",
+    "fil": "Iprito ang fillet nang isa-isa sa loob ng 5-7 minuto hanggang malutong na golden at 63°C ang loob. Patuluin. Iprito ulit ang chips sa 190°C nang 2-3 minuto. Asinan, wisikan ng suka at ihain kasama ng isda, peas at lemon.",
+    "it": "Friggete un filetto alla volta per 5-7 minuti, fino a una doratura croccante e 63°C all’interno. Scolate. Friggete di nuovo le patatine a 190°C per 2-3 minuti. Salate, spruzzate di aceto e servite con il pesce, i piselli e il limone."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 68
+ },
+ "checked": [],
+ "unsure": "Soaked peas and the pinch of salt for them are fine; water is not listed. Malt vinegar and ale carry barley. Also holds: barley, sulphites."
+}

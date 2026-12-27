@@ -1,0 +1,148 @@
+{
+ "id": "cranachan",
+ "place": {
+  "en": "Scotland",
+  "fil": "Scotland",
+  "it": "Scozia"
+ },
+ "about": {
+  "en": "Scottish cranachan brings together raspberries, oats, cream, honey and whisky. Toasting the oats slowly adds enough crunch to set off the soft fruit.",
+  "fil": "Pinagsasama ng Scottish cranachan ang raspberries, oats, cream, honey at whisky. Ang dahan-dahang pagtusta ng oats ay nagbibigay ng sapat na lutong na bumabagay sa malambot na prutas.",
+  "it": "Il cranachan scozzese unisce lamponi, avena, panna, miele e whisky. Tostare lentamente l’avena dà la croccantezza giusta per contrastare la frutta morbida."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 dessert glass",
+  "fil": "1 baso ng panghimagas",
+  "it": "1 coppetta da dessert"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 435,
+  "protein": 4,
+  "carbs": 29,
+  "fat": 33,
+  "saturated": 20,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Rolled oats",
+      "fil": "Rolled oats",
+      "it": "Fiocchi d’avena"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Raspberries",
+      "fil": "Raspberries",
+      "it": "Lamponi"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Double cream",
+      "fil": "Double cream",
+      "it": "Panna da montare intera (double cream)"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "fredda"
+     }
+    },
+    {
+     "food": {
+      "en": "Heather honey",
+      "fil": "Heather honey",
+      "it": "Miele di erica"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "also": {
+      "min": "42",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Scotch whisky",
+      "fil": "Scotch whisky",
+      "it": "Whisky scozzese"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Spread the oats in a dry heavy skillet over medium-low heat. Stir and toss for 5-8 minutes until golden and fragrant. Tip onto a cool plate immediately and let cool completely.",
+    "fil": "Ikalat ang oats sa tuyo at mabigat na kawali sa medium-low na apoy. Haluin nang 5-8 minuto hanggang golden at mabango. Ilipat agad sa malamig na plato at palamiging lubos.",
+    "it": "Distribuite l’avena in una padella pesante e asciutta a fuoco medio-basso. Mescolate e fate saltare per 5-8 minuti, finché è dorata e profumata. Versatela subito su un piatto freddo e lasciatela raffreddare del tutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set aside 12 good raspberries for the tops. Lightly crush half the remaining berries with a fork and 1 tbsp honey. Keep the rest whole.",
+    "fil": "Magtabi ng 12 magagandang raspberry pang-ibabaw. Bahagyang durugin ng tinidor ang kalahati ng natitirang berries kasama ng 1 tbsp honey. Iwang buo ang iba.",
+    "it": "Tenete da parte 12 bei lamponi per decorare. Schiacciate leggermente con una forchetta metà dei lamponi rimasti con 1 cucchiaio di miele. Lasciate interi gli altri."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk the cold cream until it forms soft folds. Drizzle in the whisky a little at a time, then fold in all but 1 tbsp of the cold oats.",
+    "fil": "Batihin ang malamig na cream hanggang soft peaks. Unti-unting ibuhos ang whisky, tapos itiklop ang lahat ng malamig na oats maliban sa 1 tbsp.",
+    "it": "Montate la panna fredda fino a ottenere onde morbide. Versate a filo il whisky poco alla volta, poi incorporate tutta l’avena fredda tranne 1 cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Marble the crushed fruit through the cream with two turns of a spoon. Layer loosely with the whole berries in four glasses. Finish with the reserved berries, remaining honey and toasted oats. Serve promptly for the best crunch.",
+    "fil": "Ihalo ang dinurog na prutas sa cream nang dalawang ikot ng kutsara para magmarmol. Ipatong nang maluwag kasama ng buong berries sa apat na baso. Tapusin sa itinabing berries, natirang honey at tinustang oats. Ihain agad para pinakamalutong.",
+    "it": "Variegate la panna con la frutta schiacciata con due giri di cucchiaio. Fate strati morbidi con i lamponi interi in quattro bicchieri. Completate con i lamponi tenuti da parte, il miele rimasto e l’avena tostata. Servite subito per gustarne la croccantezza."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours. Oats may hold gluten.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. Maaaring may gluten ang oats.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. L’avena può contenere glutine."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 80
+ },
+ "checked": [],
+ "unsure": " Also holds: oats."
+}

@@ -1,0 +1,185 @@
+{
+ "id": "pasteis_de_nata",
+ "place": {
+  "en": "Lisbon",
+  "fil": "Lisbon",
+  "it": "Lisbona"
+ },
+ "about": {
+  "en": "Lisbon’s custard tarts have a spiral of pastry under the filling. Pressing a coil up each mold makes the thin layers visible when the shell bakes in a very hot oven.",
+  "fil": "May paikot na patong ng pastry sa ilalim ng palaman ang custard tart ng Lisbon. Kapag idiniin ang nakarolyong masa paakyat sa bawat molde, kita ang manipis na mga layer pag na-bake sa napakainit na oven.",
+  "it": "Le tartellette alla crema di Lisbona hanno una spirale di sfoglia sotto il ripieno. Premendo un rotolino lungo ogni stampo si vedono gli strati sottili quando il guscio cuoce in un forno caldissimo."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 custard tart",
+  "fil": "1 custard tart",
+  "it": "1 tartelletta alla crema"
+ },
+ "minutes": {
+  "total": 75,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 201,
+  "protein": 4,
+  "carbs": 26,
+  "fat": 9,
+  "saturated": 5,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "All-butter puff pastry",
+      "fil": "Puff pastry na puro butter",
+      "it": "Pasta sfoglia al burro"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon stick",
+      "fil": "Stick ng cinnamon",
+      "it": "Stecca di cannella"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Strip of lemon peel",
+      "fil": "Piraso ng balat ng lemon",
+      "it": "Striscia di scorza di limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "5 cm",
+      "fil": "5 cm",
+      "it": "5 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg yolks",
+      "fil": "Pula ng malalaking itlog",
+      "it": "Tuorli d’uova grandi"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Roll pastry into a 24 × 30 cm rectangle. Starting at a short edge, roll tightly into a 24 cm log. Cut twelve discs.",
+    "fil": "Padapain ang pastry sa 24 × 30 cm na parihaba. Simula sa maikling gilid, irolyo nang mahigpit hanggang maging 24 cm na rolyo. Hiwain sa labindalawang bilog.",
+    "it": "Stendete la sfoglia in un rettangolo di 24 × 30 cm. Partendo da un lato corto, arrotolate stretto ottenendo un rotolo di 24 cm. Tagliate dodici dischi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lay one disc cut side up in each of twelve 7 cm metal tart molds. Press out with damp thumbs to cover base and sides thinly. Chill. Heat oven and a heavy sheet to 250°C.",
+    "fil": "Maglagay ng isang bilog, hiwa pataas, sa bawat isa sa labindalawang 7 cm na metal na molde. Diinan ng basang hinlalaki para matakpan nang manipis ang ilalim at gilid. Palamigin sa ref. Painitin ang oven at isang mabigat na tray sa 250°C.",
+    "it": "Mettete un disco, con il taglio verso l’alto, in ciascuno di dodici stampini di metallo di 7 cm. Premete con i pollici umidi fino a rivestire fondo e bordi con uno strato sottile. Raffreddate in frigorifero. Scaldate il forno con una teglia pesante a 250°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer sugar, water, cinnamon and peel for 3 minutes. Remove flavorings. In another pan whisk flour smoothly into cold milk. Cook, whisking, until thick and bubbling.",
+    "fil": "Pakuluin nang mahina ang asukal, tubig, cinnamon at balat ng lemon nang 3 minuto. Alisin ang pampalasa. Sa ibang kawali, batihin ang harina sa malamig na gatas hanggang makinis. Lutuin, binabati, hanggang lumapot at bumula.",
+    "it": "Fate sobbollire zucchero, acqua, cannella e scorza per 3 minuti. Togliete gli aromi. In un altro pentolino stemperate la farina nel latte freddo finché è liscia. Cuocete, sbattendo con la frusta, finché è densa e sobbolle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Gradually whisk hot syrup into milk mixture. Cool 10 minutes, whisk in yolks and strain. Fill shells about three quarters full.",
+    "fil": "Unti-unting ibuhos ang mainit na syrup sa halong gatas habang binabati. Palamigin nang 10 minuto, ihalo ang pula ng itlog habang binabati at salain. Punuin ang mga shell nang mga three quarters.",
+    "it": "Incorporate poco alla volta lo sciroppo caldo al composto di latte. Fate raffreddare 10 minuti, unite i tuorli con la frusta e filtrate. Riempite i gusci per circa tre quarti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set molds on the hot sheet and bake 12-18 minutes until blistered, with crisp pastry and centers at least 71°C. Cool for 5 minutes before lifting from molds.",
+    "fil": "Ilagay ang mga molde sa mainit na tray at i-bake nang 12-18 minuto hanggang may paltos-paltos, malutong ang pastry at hindi bababa sa 71°C ang gitna. Palamigin nang 5 minuto bago alisin sa molde.",
+    "it": "Mettete gli stampini sulla teglia calda e cuocete 12-18 minuti, finché la crema è maculata, la sfoglia croccante e il centro ad almeno 71°C. Lasciate raffreddare 5 minuti prima di sformare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 62
+ },
+ "checked": [],
+ "unsure": ""
+}

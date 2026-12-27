@@ -1,0 +1,211 @@
+{
+ "id": "pasta_alla_norma",
+ "place": {
+  "en": "Catania, Sicily",
+  "fil": "Catania, Sicily",
+  "it": "Catania, Sicilia"
+ },
+ "about": {
+  "en": "Catania’s combination of fried eggplant, sweet tomato sauce and salty aged ricotta works especially well with tubes of pasta that hold the sauce inside.",
+  "fil": "Bagay na bagay ang pinagsamang pritong talong, matamis na tomato sauce at maalat na aged ricotta ng Catania sa pastang hugis-tubo na sumasalo ng sauce sa loob.",
+  "it": "L’unione catanese di melanzane fritte, sugo di pomodoro dolce e ricotta stagionata salata funziona benissimo con la pasta a tubo, che trattiene il condimento all’interno."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "80 g dry pasta plus sauce and eggplant",
+  "fil": "80 g tuyong pasta at sauce at talong",
+  "it": "80 g di pasta secca più sugo e melanzane"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 604,
+  "protein": 17,
+  "carbs": 76,
+  "fat": 27,
+  "saturated": 6,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried rigatoni",
+      "fil": "Tuyong rigatoni",
+      "it": "Rigatoni secchi"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggplant",
+      "fil": "Talong",
+      "it": "Melanzane"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "lightly crushed",
+      "fil": "bahagyang pinitpit",
+      "it": "leggermente schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Basil leaves",
+      "fil": "Dahon ng basil",
+      "it": "Foglie di basilico"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ricotta salata",
+      "fil": "Ricotta salata",
+      "it": "Ricotta salata"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for pasta water",
+      "fil": "para sa pagpapakuluan ng pasta",
+      "it": "per l’acqua della pasta"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut eggplant into 6 mm rounds. Sprinkle with half the fine salt and leave in a colander for 15 minutes. Halve tomatoes and grate the flesh, discarding skins.",
+    "fil": "Hiwain ang talong nang pabilog na 6 mm. Budburan ng kalahati ng pinong asin at iwan sa colander nang 15 minuto. Hatiin ang kamatis at kayurin ang laman, itapon ang balat.",
+    "it": "Tagliate le melanzane a rondelle di 6 mm. Cospargete con metà del sale fino e lasciate nello scolapasta per 15 minuti. Dividete i pomodori a metà e grattugiate la polpa, scartando le bucce."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Gently sizzle garlic in 2 tbsp oil in a saucepan. Add grated tomatoes, remaining fine salt and half the basil. Simmer 20 minutes until thick. Remove garlic.",
+    "fil": "Marahang igisa ang bawang sa 2 tbsp mantika sa kaserola. Idagdag ang kinayod na kamatis, natirang pinong asin at kalahati ng basil. Pakuluin nang marahan nang 20 minuto hanggang lumapot. Alisin ang bawang.",
+    "it": "Fate sfrigolare dolcemente l’aglio in 2 cucchiai d’olio in un pentolino. Aggiungete i pomodori grattugiati, il sale fino rimasto e metà del basilico. Fate sobbollire 20 minuti, finché il sugo si addensa. Togliete l’aglio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pat eggplant very dry. Heat remaining oil to 175°C in a skillet. Fry in a single layer in batches, turning once, until golden on both sides. Drain on a rack.",
+    "fil": "Tuyuing mabuti ang talong. Painitin ang natirang mantika sa 175°C sa kawali. Iprito nang isang patong at paunti-unti, baligtarin nang isang beses, hanggang ginintuan ang magkabilang panig. Patuluin sa rack.",
+    "it": "Asciugate molto bene le melanzane. Scaldate l’olio rimasto a 175°C in padella. Friggete in un solo strato, poche alla volta, girandole una volta, finché sono dorate su entrambi i lati. Scolate su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, boil rigatoni in 3 liters of salted water until al dente according to the package. Drain, reserving a cupful of water.",
+    "fil": "Samantala, pakuluan ang rigatoni sa 3 litrong tubig na may asin hanggang al dente ayon sa pakete. Salain at magtabi ng isang tasang pinagpakuluan.",
+    "it": "Intanto lessate i rigatoni in 3 litri d’acqua salata, al dente secondo la confezione. Scolate, tenendo da parte una tazza di acqua di cottura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Toss pasta with sauce and half the eggplant. Loosen with cooking water if needed. Finish with remaining eggplant, shaved ricotta salata and basil.",
+    "fil": "Ihalo ang pasta sa sauce at kalahati ng talong. Dagdagan ng pinagpakuluan kung kailangan. Ipatong ang natirang talong, ginayat na ricotta salata at basil.",
+    "it": "Condite la pasta con il sugo e metà delle melanzane. Ammorbidite con acqua di cottura se serve. Completate con le melanzane rimaste, scaglie di ricotta salata e basilico."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 12
+ },
+ "checked": [],
+ "unsure": "Shallow frying in oil at 175°C: not marked as deep-frying. Ricotta salata may be made with animal rennet."
+}

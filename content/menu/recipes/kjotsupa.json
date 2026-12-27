@@ -1,0 +1,207 @@
+{
+ "id": "kjotsupa",
+ "place": {
+  "en": "Icelandic country cooking",
+  "fil": "Lutuing probinsya ng Iceland",
+  "it": "Cucina di campagna islandese"
+ },
+ "about": {
+  "en": "Icelandic kjötsúpa combines lamb with roots that thrive in cool soil. A gentle simmer and early skimming help keep the broth clear and golden.",
+  "fil": "Pinagsasama ng Icelandic kjötsúpa ang lamb at mga gulay-ugat na umuunlad sa malamig na lupa. Ang banayad na pagpapakulo at maagang pag-alis ng bula ang nagpapanatiling malinaw at ginintuan ang sabaw.",
+  "it": "La kjötsúpa islandese unisce l’agnello alle radici che crescono bene nel terreno freddo. Un lento sobbollire e la schiumatura fatta subito aiutano a mantenere il brodo limpido e dorato."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl, one-sixth of the soup",
+  "fil": "1 bowl, one-sixth ng soup",
+  "it": "1 ciotola, un sesto della zuppa"
+ },
+ "minutes": {
+  "total": 110,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 375,
+  "protein": 27,
+  "carbs": 33,
+  "fat": 15,
+  "saturated": 6,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bone-in lamb shoulder pieces",
+      "fil": "Mga piraso ng lamb shoulder na may buto",
+      "it": "Spalla d’agnello a pezzi con l’osso"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried thyme",
+      "fil": "Tuyong thyme",
+      "it": "Timo secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Swede",
+      "fil": "Swede",
+      "it": "Rutabaga"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelata"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "White cabbage",
+      "fil": "Puting repolyo",
+      "it": "Cavolo cappuccio bianco"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Trim off excess surface fat from the lamb. Put the pieces in a deep pot with the water. Bring to a boil slowly, skimming away the pale foam as it rises.",
+    "fil": "Tanggalin ang sobrang taba sa labas ng lamb. Ilagay ang mga piraso sa malalim na kaldero na may tubig. Dahan-dahang pakuluin, inaalis ang maputlang bula habang lumilitaw.",
+    "it": "Rifilate il grasso in eccesso dall’agnello. Mettete i pezzi in una pentola alta con l’acqua. Portate lentamente a bollore, togliendo la schiuma chiara man mano che sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the onion, salt and thyme. Lower the heat, partially cover and simmer gently for 55-65 minutes. Skim off excess fat with a large spoon.",
+    "fil": "Idagdag ang sibuyas, asin at thyme. Hinaan ang apoy, takpan nang bahagya at pakuluan nang mahina nang 55-65 minuto. Alisin ang sobrang taba gamit ang malaking kutsara.",
+    "it": "Aggiungete la cipolla, il sale e il timo. Abbassate la fiamma, coprite parzialmente e fate sobbollire dolcemente per 55-65 minuti. Eliminate il grasso in eccesso con un cucchiaio grande."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the swede into 2 cm cubes, the carrots into thick rounds and the potatoes into larger chunks. Shred the cabbage coarsely. Add the swede and carrots. Simmer for 10 minutes, then add the potatoes and cabbage.",
+    "fil": "Hiwain ang swede sa 2 cm na cubes, ang carrot sa makakapal na bilog at ang patatas sa mas malalaking piraso. Gayatin nang magaspang ang repolyo. Idagdag ang swede at carrot. Pakuluan nang mahina nang 10 minuto, saka idagdag ang patatas at repolyo.",
+    "it": "Tagliate la rutabaga a cubetti di 2 cm, le carote a rondelle spesse e le patate a pezzi più grandi. Tagliate il cavolo a strisce grosse. Aggiungete rutabaga e carote. Fate sobbollire 10 minuti, poi unite patate e cavolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook for 20-25 minutes more, until the roots are tender and the meat pulls away from the bone. Lift out the lamb, remove the bones and divide the meat among bowls. Ladle over the broth and vegetables.",
+    "fil": "Lutuin pa nang 20-25 minuto, hanggang malambot ang mga gulay-ugat at humihiwalay ang karne sa buto. Hanguin ang lamb, alisin ang buto at hatiin ang karne sa mga bowl. Buhusan ng sabaw at gulay.",
+    "it": "Cuocete altri 20-25 minuti, finché le verdure sono tenere e la carne si stacca dall’osso. Tirate fuori l’agnello, disossatelo e dividete la carne nelle ciotole. Versate sopra il brodo e le verdure."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 107
+ },
+ "checked": [],
+ "unsure": ""
+}

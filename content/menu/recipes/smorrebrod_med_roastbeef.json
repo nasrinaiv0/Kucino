@@ -1,0 +1,185 @@
+{
+ "id": "smorrebrod_med_roastbeef",
+ "place": {
+  "en": "Copenhagen",
+  "fil": "Copenhagen",
+  "it": "Copenaghen"
+ },
+ "about": {
+  "en": "Copenhagen’s smørrebrød counters treat rye bread as a foundation for carefully layered toppings. Fold the beef into soft waves so the crisp onions perch on top.",
+  "fil": "Sa mga smørrebrød counter ng Copenhagen, ang rye bread ay pundasyon ng maingat na patong-patong na toppings. Itupi ang beef na parang malalambot na alon para nakapatong sa ibabaw ang malutong na sibuyas.",
+  "it": "Nei banconi di smørrebrød di Copenaghen il pane di segale è la base su cui disporre con cura i vari strati. Piegate il manzo in morbide onde, così le cipolle croccanti restano in cima."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 open sandwich",
+  "fil": "1 open sandwich",
+  "it": "1 tartina aperta"
+ },
+ "minutes": {
+  "total": 20,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 420,
+  "protein": 24,
+  "carbs": 31,
+  "fat": 22,
+  "saturated": 8,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Slices of dense Danish rye bread",
+      "fil": "Mga hiwa ng siksik na Danish rye bread",
+      "it": "Fette di pane di segale danese compatto"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "220",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Thinly sliced cooked roast beef",
+      "fil": "Manipis na hiwa ng lutong roast beef",
+      "it": "Roast beef cotto a fettine sottili"
+     },
+     "amount": {
+      "min": "280",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Danish remoulade",
+      "fil": "Danish remoulade",
+      "it": "Remoulade danese"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet pickled cucumber slices",
+      "fil": "Hiwa ng matamis na atsarang pipino",
+      "it": "Fettine di cetriolo agrodolce"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small cornichons",
+      "fil": "Maliliit na cornichons",
+      "it": "Cornichon piccoli"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Crisp fried onions",
+      "fil": "Malutong na pritong sibuyas",
+      "it": "Cipolle fritte croccanti"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh horseradish root",
+      "fil": "Sariwang ugat ng horseradish",
+      "it": "Radice di rafano fresca"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Drain the cucumber and cornichons well and pat them dry. Cut the cornichons into thin lengthwise strips. Peel the horseradish and grate finely just before assembly to preserve its sharpness.",
+    "fil": "Patuluing mabuti ang pipino at cornichons, saka punasan hanggang matuyo. Hiwain ang cornichons nang pahaba at manipis. Balatan ang horseradish at gadgarin nang pino bago lang buuin para hindi mawala ang anghang.",
+    "it": "Scolate bene il cetriolo e i cornichon e tamponateli per asciugarli. Tagliate i cornichon per il lungo a striscioline sottili. Pelate il rafano e grattugiatelo finemente solo al momento di comporre, per conservarne il gusto pungente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Arrange the rye slices on four plates. Spread the butter thinly all the way to the corners to keep the bread from absorbing the pickle juices.",
+    "fil": "Ilatag ang mga hiwa ng rye bread sa apat na plato. Pahiran ng butter nang manipis hanggang sa mga sulok para hindi masipsip ng tinapay ang katas ng atsara.",
+    "it": "Disponete le fette di pane di segale su quattro piatti. Spalmate un velo di burro fino agli angoli, così il pane non assorbe il liquido dei sottaceti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Loosely fold 70 g roast beef over each slice, overlapping the folds to cover the rye. Run a narrow ribbon of remoulade along the middle of each sandwich.",
+    "fil": "Itupi nang maluwag ang 70 g roast beef sa bawat hiwa, pinagpapatong ang mga tupi para matakpan ang tinapay. Gumuhit ng manipis na linya ng remoulade sa gitna ng bawat sandwich.",
+    "it": "Adagiate su ogni fetta 70 g di roast beef piegato senza schiacciarlo, sovrapponendo le pieghe per coprire il pane. Fate un nastro sottile di remoulade al centro di ogni tartina."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Tuck folded cucumber slices and strips of cornichon alongside the sauce. Scatter with the fried onions and horseradish just before serving. Eat with a knife and fork while the onions are crisp.",
+    "fil": "Isingit ang tiniklop na hiwa ng pipino at mga piraso ng cornichon sa tabi ng sauce. Budburan ng pritong sibuyas at horseradish bago ihain. Kainin gamit ang kutsilyo at tinidor habang malutong pa ang sibuyas.",
+    "it": "Sistemate accanto alla salsa le fette di cetriolo piegate e le striscioline di cornichon. Cospargete con le cipolle fritte e il rafano solo prima di servire. Mangiate con coltello e forchetta finché le cipolle sono croccanti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 89
+ },
+ "checked": [],
+ "unsure": "Remoulade is taken to hold egg and mustard; rye bread and fried onions often hold wheat. Roast beef is bought cooked, so no whole-cut warning. Also holds: rye, mustard."
+}

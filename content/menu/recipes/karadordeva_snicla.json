@@ -1,0 +1,222 @@
+{
+ "id": "karadordeva_snicla",
+ "place": {
+  "en": "Belgrade",
+  "fil": "Belgrade",
+  "it": "Belgrado"
+ },
+ "about": {
+  "en": "This Belgrade restaurant specialty wraps rich kajmak inside a slender veal roll. A second coat of crumbs at the ends helps hold the melting dairy filling inside.",
+  "fil": "Ang espesyalidad na ito ng mga restawran sa Belgrade ay malinamnam na kajmak na binalot sa payat na rolyo ng veal. Ang ikalawang balot ng breadcrumbs sa mga dulo ang tumutulong para hindi tumagas ang natutunaw na palaman.",
+  "it": "Questa specialità dei ristoranti di Belgrado racchiude il ricco kajmak in un sottile involtino di vitello. Una seconda panatura alle estremità aiuta a trattenere il ripieno che si scioglie."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 stuffed veal roll with potatoes",
+  "fil": "1 pinalamanang rolyo ng veal na may patatas",
+  "it": "1 involtino di vitello ripieno con patate"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 803,
+  "protein": 47,
+  "carbs": 58,
+  "fat": 43,
+  "saturated": 16,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Veal escalopes",
+      "fil": "Escalope ng veal",
+      "it": "Fettine di vitello"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "each 160 g",
+      "fil": "tig-160 g",
+      "it": "da 160 g l’una"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold kajmak",
+      "fil": "Malamig na kajmak",
+      "it": "Kajmak freddo"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine breadcrumbs",
+      "fil": "Pinong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral frying oil",
+      "fil": "Neutral na mantikang pamprito",
+      "it": "Olio neutro per friggere"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Small potatoes",
+      "fil": "Maliliit na patatas",
+      "it": "Patate piccole"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati sa gitna",
+      "it": "a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Tartar sauce",
+      "fil": "Tartar sauce",
+      "it": "Salsa tartara"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut into wedges",
+      "fil": "hiniwang pa-wedge",
+      "it": "a spicchi"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pound each escalope between sheets of baking paper to a 4 mm thickness. Season with salt. Lay 30 g kajmak near a short end, leaving a border.",
+    "fil": "Pukpukin ang bawat escalope sa pagitan ng baking paper hanggang 4 mm ang kapal. Asinan. Maglagay ng 30 g na kajmak malapit sa maikling dulo, mag-iwan ng gilid.",
+    "it": "Battete ogni fettina tra fogli di carta da forno fino a 4 mm di spessore. Salate. Mettete 30 g di kajmak vicino a un lato corto, lasciando un bordo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold the sides in and roll tightly into cylinders. Coat with flour, egg and crumbs. Dip the ends again in egg and crumbs. Chill seam down for 20 minutes.",
+    "fil": "Itupi papasok ang mga gilid at irolyo nang mahigpit na parang silindro. Balutin ng harina, itlog at breadcrumbs. Isawsaw muli ang mga dulo sa itlog at breadcrumbs. Palamigin sa ref nang 20 minuto, nasa ilalim ang dugtungan.",
+    "it": "Ripiegate i lati verso l’interno e arrotolate stretto a cilindro. Passate nella farina, nell’uovo e nel pangrattato. Ripassate le estremità in uovo e pangrattato. Tenete in frigo per 20 minuti con la chiusura in basso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, boil potatoes in water until just tender, about 15 minutes. Drain and keep warm. Heat oven to 180°C.",
+    "fil": "Samantala, pakuluan ang patatas sa tubig hanggang bahagyang malambot, mga 15 minuto. Salain at panatilihing mainit. Painitin ang oven sa 180°C.",
+    "it": "Nel frattempo lessate le patate in acqua finché sono appena tenere, circa 15 minuti. Scolatele e tenetele al caldo. Scaldate il forno a 180°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil to 170°C in a deep pan no more than one-third full. Fry rolls in pairs, turning carefully, until evenly golden, about 5 minutes.",
+    "fil": "Initin ang mantika sa 170°C sa malalim na kawali na hindi lalampas sa sangkatlo ang laman. Iprito ang mga rolyo nang tig-dalawa, maingat na binabaligtad, hanggang pantay na golden, mga 5 minuto.",
+    "it": "Scaldate l’olio a 170°C in un tegame profondo, riempito per non più di un terzo. Friggete gli involtini due alla volta, girandoli con cura, finché sono dorati in modo uniforme, circa 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer to a rack on a baking tray and bake for 10-15 minutes until the center reaches 74°C. Rest for 5 minutes, slice diagonally and serve with a ribbon of tartar sauce, lemon wedges and potatoes.",
+    "fil": "Ilipat sa rack na nasa baking tray at ihurno nang 10-15 minuto hanggang umabot sa 74°C ang gitna. Ipahinga nang 5 minuto, hiwain nang pahilis at ihain na may guhit ng tartar sauce, hiwa ng lemon at patatas.",
+    "it": "Trasferite su una gratella sopra una teglia e cuocete in forno per 10-15 minuti finché il centro raggiunge 74°C. Lasciate riposare per 5 minuti, tagliate in diagonale e servite con una striscia di salsa tartara, spicchi di limone e patate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 188
+ },
+ "checked": [],
+ "unsure": "Tartar sauce may contain mustard."
+}

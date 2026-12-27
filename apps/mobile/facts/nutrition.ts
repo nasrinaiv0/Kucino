@@ -4,12 +4,17 @@ import { quantityLabel } from '../amounts.ts'
 import { ChevronDown } from '../icons.ts'
 import { el, fill, icon, link, motion, t, writing } from '../ui.ts'
 
+/** What is shown: energy and the macros always, the rest where somebody worked it out. */
+type Shown = Omit<Nutrition, 'amounts' | 'source'> & {
+  amounts: Record<'energy' | Macro, number> & Partial<Record<Nutrient, number>>
+  source: Nutrition['source'] | null
+}
 const plain = new Intl.NumberFormat(writing)
 const grams = new Intl.NumberFormat(writing, { style: 'unit', unit: 'gram' })
 
 /** "12 g", or "12+ g" where there is more than could be counted. The unit signs are the same everywhere. */
-function amount(name: Nutrient, { amounts, atLeast }: Nutrition) {
-  const value = amounts[name]
+function amount(name: Nutrient, { amounts, atLeast }: Shown) {
+  const value = amounts[name] ?? 0
   const more = atLeast.includes(name) ? '+' : ''
   if (name === 'energy') return `${plain.format(value)}${more} kcal`
   if (name === 'sodium') return `${plain.format(value)}${more} mg`
@@ -17,7 +22,7 @@ function amount(name: Nutrient, { amounts, atLeast }: Nutrition) {
   const last = parts.findLastIndex(({ type }) => type === 'integer')
   return parts.map((part, i) => part.value + (i === last ? more : '')).join('')
 }
-function macro(name: Macro, label: string, made: Nutrition) {
+function macro(name: Macro, label: string, made: Shown) {
   const bar = el('span', 'macro-bar', el('i'))
   bar.style.setProperty('--share', String(made.shares[name] / 100))
   bar.setAttribute('aria-hidden', 'true')
@@ -36,7 +41,7 @@ function fillWhenSeen(section: HTMLElement) {
   )
   watch.observe(section)
 }
-function details(made: Nutrition, lines: readonly (Line & { label: string })[]) {
+function details(made: Shown, lines: readonly (Line & { label: string })[]) {
   const names = (ids: string[]) =>
     new Intl.ListFormat(writing).format(lines.flatMap(({ id, label }) => (ids.includes(id) ? [label] : [])))
   const rows: [Nutrient, string][] = [
@@ -78,14 +83,16 @@ function details(made: Nutrition, lines: readonly (Line & { label: string })[]) 
     el(
       'dl',
       '',
-      ...rows.map(([name, label]) => el('div', '', el('dt', '', label), el('dd', '', amount(name, made)))),
+      ...rows
+        .filter(([name]) => made.amounts[name] !== undefined)
+        .map(([name, label]) => el('div', '', el('dt', '', label), el('dd', '', amount(name, made)))),
     ),
     ...says.map((text) => text && el('p', 'quiet', text)),
-    el('p', 'quiet', link(made.source.url, made.source.title)),
+    made.source && el('p', 'quiet', link(made.source.url, made.source.title)),
   )
 }
 /** Calories first, three macros under them, and the rest behind one tap. */
-export function nutritionFacts(made: Nutrition, lines: readonly (Line & { label: string })[]) {
+export function nutritionFacts(made: Shown, lines: readonly (Line & { label: string })[] = []) {
   const title = el('h2', '', t('Nutrition facts', 'Nutrisyon', 'Valori nutrizionali'))
   title.id = 'nutrition'
   const section = el(

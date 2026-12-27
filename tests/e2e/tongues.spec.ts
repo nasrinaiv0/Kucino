@@ -5,6 +5,7 @@ async function read(page: Page, tag: string) {
   await page.addInitScript((chosen) => {
     localStorage.setItem('kucino-ui-lang', chosen)
     localStorage.setItem('kucino-intro-seen', '1')
+    localStorage.setItem('kucino-diet', '{"eat":"any","countries":[]}')
   }, tag)
 }
 /** Words on the screen that stand on two lines, unless a hyphen divides them. */

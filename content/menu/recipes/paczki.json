@@ -1,0 +1,234 @@
+{
+ "id": "paczki",
+ "place": {
+  "en": "Polish bakeries",
+  "fil": "Mga panaderyang Polish",
+  "it": "Pasticcerie polacche"
+ },
+ "about": {
+  "en": "On Poland’s Fat Thursday, bakery counters fill with pączki. Rose petal preserve is a traditional filling, and well-risen dough floats high enough to leave a pale band around each one.",
+  "fil": "Tuwing Fat Thursday sa Poland, napupuno ng pączki ang mga estante ng panaderya. Tradisyonal na palaman ang preserve na talulot ng rosas, at lumulutang nang mataas ang masang umalsang mabuti kaya may maputlang guhit sa gilid ng bawat isa.",
+  "it": "Il Giovedì grasso in Polonia, i banconi delle pasticcerie si riempiono di pączki. La conserva di petali di rosa è un ripieno tradizionale, e un impasto ben lievitato galleggia alto, lasciando una fascia chiara attorno a ognuno."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 filled doughnut",
+  "fil": "1 donut na may palaman",
+  "it": "1 krapfen ripieno"
+ },
+ "minutes": {
+  "total": 165,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 393,
+  "protein": 6,
+  "carbs": 58,
+  "fat": 16,
+  "saturated": 5,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm milk",
+      "fil": "Maligamgam na gatas",
+      "it": "Latte tiepido"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "55",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg yolks",
+      "fil": "Pula ng itlog",
+      "it": "Tuorli"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Melted butter",
+      "fil": "Tinunaw na butter",
+      "it": "Burro fuso"
+     },
+     "amount": {
+      "min": "65",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cooled",
+      "fil": "pinalamig",
+      "it": "raffreddato"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral oil",
+      "fil": "Neutral na mantika",
+      "it": "Olio neutro"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Smooth rose petal preserve",
+      "fil": "Makinis na rose petal preserve",
+      "it": "Conserva liscia di petali di rosa"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Diced candied orange peel",
+      "fil": "Candied orange peel na naka-cubes",
+      "it": "Scorza d’arancia candita a dadini"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Crumble yeast into milk with a spoonful each of flour and sugar. Wait 10 minutes until foamy. Mix with the remaining flour and sugar, yolks and salt.",
+    "fil": "Durugin ang yeast sa gatas na may tig-isang kutsara ng harina at asukal. Maghintay ng 10 minuto hanggang bumula. Ihalo sa natirang harina at asukal, pula ng itlog at asin.",
+    "it": "Sbriciolate il lievito nel latte con un cucchiaio di farina e uno di zucchero. Aspettate 10 minuti finché fa la schiuma. Unite la farina e lo zucchero rimasti, i tuorli e il sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead for 5 minutes, then work in the butter. Knead until elastic, about 7 more minutes. Cover and leave somewhere warm until doubled, about 1 hour.",
+    "fil": "Masahin 5 minuto, saka isama ang butter. Masahin hanggang elastiko, mga 7 minuto pa. Takpan at iwan sa mainit-init na lugar hanggang dumoble, mga 1 oras.",
+    "it": "Impastate 5 minuti, poi incorporate il burro. Impastate finché è elastico, circa altri 7 minuti. Coprite e lasciate al tepore fino al raddoppio, circa 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide into 12 balls, tucking seams beneath. Flatten slightly. Cover and let puff up for 35-45 minutes.",
+    "fil": "Hatiin sa 12 bola, nakailalim ang pinagdugtungan. Bahagyang pisain. Takpan at hayaang umalsa 35-45 minuto.",
+    "it": "Dividete in 12 palline, con le chiusure sotto. Appiattitele leggermente. Coprite e fate gonfiare per 35-45 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil to 170°C in a deep pot no more than one-third full. Fry in batches of three for about 3 minutes per side. Check the first one for a cooked, fluffy center. Drain on a rack.",
+    "fil": "Initin ang mantika sa 170°C sa malalim na kaldero na hindi hihigit sa one-third ang laman. Magprito ng tatlo kada salang, mga 3 minuto bawat panig. Tingnan ang una kung luto at malambot ang gitna. Patuluin sa rack.",
+    "it": "Scaldate l’olio a 170°C in una pentola profonda riempita non oltre un terzo. Friggete tre alla volta per circa 3 minuti per lato. Controllate che il primo sia cotto e soffice al centro. Scolate su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pipe preserve through the side of each warm doughnut with a narrow nozzle. Beat powdered sugar with enough hot water for a thin glaze. Brush over the tops and scatter on candied peel.",
+    "fil": "Ipasok ang preserve sa gilid ng bawat mainit-init na donut gamit ang makitid na nozzle. Batihin ang powdered sugar kasama ang sapat na mainit na tubig para sa manipis na glaze. Ipahid sa ibabaw at budburan ng candied peel.",
+    "it": "Farcite di conserva ogni krapfen tiepido dal lato, con una bocchetta stretta. Mescolate lo zucchero a velo con acqua calda quanto basta per una glassa fluida. Spennellatela sopra e cospargete con le scorze candite."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 144
+ },
+ "checked": [],
+ "unsure": ""
+}

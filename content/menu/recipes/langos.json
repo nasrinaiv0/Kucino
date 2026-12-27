@@ -1,0 +1,212 @@
+{
+ "id": "langos",
+ "place": {
+  "en": "Hungarian market stalls",
+  "fil": "Mga puwesto sa palengke ng Hungary",
+  "it": "Bancarelle dei mercati ungheresi"
+ },
+ "about": {
+  "en": "Hungarian market vendors stretch each lángos by hand just before frying. The thin middle turns crisp while the thicker rim puffs, leaving room for garlic, sour cream and cheese.",
+  "fil": "Binabanat ng mga tindero sa palengke sa Hungary ang bawat lángos gamit ang kamay bago ito iprito. Lumulutong ang manipis na gitna habang umaalsa ang mas makapal na gilid, kaya may puwang para sa bawang, sour cream at keso.",
+  "it": "I venditori dei mercati ungheresi stendono a mano ogni lángos poco prima di friggerlo. Il centro sottile diventa croccante mentre il bordo più spesso si gonfia, lasciando spazio per aglio, panna acida e formaggio."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 fried flatbread with toppings",
+  "fil": "1 pritong flatbread na may toppings",
+  "it": "1 focaccina fritta con condimenti"
+ },
+ "minutes": {
+  "total": 120,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 658,
+  "protein": 17,
+  "carbs": 67,
+  "fat": 35,
+  "saturated": 12,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Strong white flour",
+      "it": "Farina forte"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "330",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for dough",
+      "fil": "para sa masa",
+      "it": "per l’impasto"
+     }
+    },
+    {
+     "food": {
+      "en": "Frying oil",
+      "fil": "Mantikang pamprito",
+      "it": "Olio per friggere"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "peeled and halved",
+      "fil": "binalatan at hinati",
+      "it": "sbucciato e tagliato a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "240",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Trappist cheese",
+      "fil": "Kinayod na Trappist cheese",
+      "it": "Formaggio Trappista grattugiato"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve yeast and sugar in 100 ml of the water. Let stand for 10 minutes, until frothy. Add flour, salt, remaining water and sunflower oil.",
+    "fil": "Tunawin ang yeast at asukal sa 100 ml ng tubig. Pabayaan nang 10 minuto, hanggang bumula. Idagdag ang harina, asin, natitirang tubig at mantika ng sunflower.",
+    "it": "Sciogliete il lievito e lo zucchero in 100 ml dell’acqua. Lasciate riposare per 10 minuti, finché fa la schiuma. Aggiungete farina, sale, l’acqua rimasta e l’olio di girasole."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead for 8 minutes until stretchy and slightly sticky. Cover and let double somewhere warm, about 45-60 minutes. Divide into 6 balls and rest covered for 15 minutes.",
+    "fil": "Masahin nang 8 minuto hanggang nababanat at bahagyang malagkit. Takpan at paalsahin sa mainit-init na lugar hanggang dumoble, mga 45-60 minuto. Hatiin sa 6 na bola at ipahinga nang nakatakip nang 15 minuto.",
+    "it": "Impastate per 8 minuti finché l’impasto è elastico e leggermente appiccicoso. Coprite e fate raddoppiare in un luogo tiepido, circa 45-60 minuti. Dividete in 6 palline e lasciate riposare coperte per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat frying oil to 175°C in a wide, deep pot no more than one-third full. With lightly oiled hands, stretch one ball to a 20 cm disc, keeping the rim slightly thicker.",
+    "fil": "Painitin ang mantikang pamprito sa 175°C sa malapad at malalim na kaldero na hindi lalampas sa sangkatlo ang laman. Gamit ang kamay na bahagyang may mantika, banatin ang isang bola hanggang 20 cm na bilog, na mas makapal nang kaunti ang gilid.",
+    "it": "Scaldate l’olio per friggere a 175°C in una pentola larga e profonda, riempita per non più di un terzo. Con le mani leggermente unte, allargate una pallina in un disco di 20 cm, lasciando il bordo un po’ più spesso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower carefully into the oil. Fry for 1-2 minutes per side until puffed, golden and cooked through. Drain on a rack. Repeat with remaining dough.",
+    "fil": "Dahan-dahang ilubog sa mantika. Iprito nang 1-2 minuto bawat side hanggang umalsa, maging golden at maluto. Patuluin sa rack. Ulitin sa natitirang masa.",
+    "it": "Calatelo con cautela nell’olio. Friggete per 1-2 minuti per lato finché è gonfio, dorato e cotto. Scolate su una gratella. Ripetete con il resto dell’impasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Rub each hot surface with a cut garlic clove. Spread with sour cream and scatter generously with grated cheese. Eat while hot.",
+    "fil": "Kuskusin ng hiniwang bawang ang bawat mainit na ibabaw. Pahiran ng sour cream at budburan nang marami ng kinayod na keso. Kainin habang mainit.",
+    "it": "Strofinate ogni superficie calda con uno spicchio d’aglio tagliato. Spalmate la panna acida e spargete abbondante formaggio grattugiato. Mangiate caldo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 175
+ },
+ "checked": [],
+ "unsure": "Trappist cheese may be set with animal rennet."
+}

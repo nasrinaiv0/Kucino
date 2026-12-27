@@ -1,0 +1,322 @@
+{
+ "id": "svickova_na_smetane",
+ "place": {
+  "en": "Bohemia",
+  "fil": "Bohemia",
+  "it": "Boemia"
+ },
+ "about": {
+  "en": "Bohemian svíčková takes its cream sauce from the roots that braise alongside the beef. Blending them makes the sauce silky enough to cling to slices of bread dumpling.",
+  "fil": "Sa mga ugat-gulay na kasabay na niluluto ng baka galing ang cream sauce ng svíčková ng Bohemia. Kapag na-blend, kuminis nang husto ang sarsa at kumakapit sa mga hiwa ng bread dumpling.",
+  "it": "La svíčková boema ricava la sua salsa alla panna dalle radici che brasano insieme al manzo. Frullandole, la salsa diventa abbastanza vellutata da avvolgere le fette di gnocco di pane."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "2 beef slices with dumplings and sauce",
+  "fil": "2 hiwa ng baka na may dumplings at sarsa",
+  "it": "2 fette di manzo con gnocchi di pane e salsa"
+ },
+ "minutes": {
+  "total": 200,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 815,
+  "protein": 52,
+  "carbs": 76,
+  "fat": 35,
+  "saturated": 17,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Trimmed beef top sirloin roast",
+      "fil": "Beef top sirloin roast na tinanggalan ng sobrang taba",
+      "it": "Scamone di manzo rifilato per arrosto"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Bacon",
+      "fil": "Bacon",
+      "it": "Pancetta"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in thin strips",
+      "fil": "hiniwang maninipis na piraso",
+      "it": "a listarelle sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "tinadtad nang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cubes",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Celeriac",
+      "fil": "Celeriac",
+      "it": "Sedano rapa"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cubes",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley root",
+      "fil": "Parsley root",
+      "it": "Radice di prezzemolo"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cubes",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Allspice berries",
+      "fil": "Buong allspice",
+      "it": "Bacche di pimento"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Wine vinegar",
+      "fil": "Wine vinegar",
+      "it": "Aceto di vino"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "divisa"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared Czech bread dumplings",
+      "fil": "Nakahandang Czech bread dumplings",
+      "it": "Gnocchi di pane cechi pronti"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Cranberry preserves",
+      "fil": "Cranberry preserve",
+      "it": "Confettura di mirtilli rossi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 160°C. Chill bacon until firm. Make narrow slits along the grain of the beef and insert bacon strips. Season with salt and pepper.",
+    "fil": "Initin ang oven sa 160°C. Palamigin ang bacon hanggang tumigas. Gumawa ng makikitid na hiwa sa baka, ayon sa himaymay, at isingit ang mga piraso ng bacon. Timplahan ng asin at paminta.",
+    "it": "Scaldate il forno a 160°C. Mettete in frigo la pancetta finché è soda. Praticate nel manzo piccole incisioni lungo la fibra e inseritevi le listarelle di pancetta. Condite con sale e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brown the roast all over in butter in an ovenproof casserole. Set aside. Fry onion and diced roots in the pan for 10 minutes until lightly golden.",
+    "fil": "Papulahin ang buong karne sa butter sa kaserolang pwede sa oven. Itabi. Iprito sa parehong kawali ang sibuyas at hiniwang ugat-gulay 10 minuto hanggang bahagyang ginintuan.",
+    "it": "Rosolate l’arrosto da tutti i lati nel burro in una casseruola da forno. Mettetelo da parte. Friggete nella stessa casseruola la cipolla e le radici a dadini per 10 minuti, finché sono leggermente dorate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add bay, allspice, vinegar and stock. Return beef, cover and braise for 2-2½ hours, turning once, until fork-tender. Rest covered for 15 minutes.",
+    "fil": "Idagdag ang laurel, allspice, suka at stock. Ibalik ang baka, takpan at i-braise 2-2½ oras, baligtarin nang isang beses, hanggang malambot sa tinidor. Ipahinga nang may takip 15 minuto.",
+    "it": "Aggiungete alloro, pimento, aceto e brodo. Rimettete il manzo, coprite e brasate per 2-2½ ore, girandolo una volta, finché è tenero alla forchetta. Lasciate riposare coperto 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove bay and allspice. Blend vegetables and broth with a stick blender. Stir in 200 ml cream and simmer gently for 5 minutes. Whip remaining cream to soft peaks.",
+    "fil": "Alisin ang laurel at allspice. I-blend ang gulay at sabaw gamit ang stick blender. Ihalo ang 200 ml na cream at pakuluan nang mahina 5 minuto. Batihin ang natirang cream hanggang malambot ang tuktok.",
+    "it": "Togliete alloro e pimento. Frullate verdure e brodo con un frullatore a immersione. Unite 200 ml di panna e fate sobbollire dolcemente 5 minuti. Montate la panna rimasta a picchi morbidi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice and steam the dumplings until hot throughout, about 8 minutes. Cut beef across the grain into 12 slices. Plate with sauce and dumplings. Top each lemon slice with preserves and whipped cream.",
+    "fil": "Hiwain at pasingawan ang dumplings hanggang mainit ang loob, mga 8 minuto. Hiwain ang baka nang pasalungat sa himaymay sa 12 hiwa. Ilagay sa plato kasama ang sarsa at dumplings. Patungan ang bawat hiwa ng lemon ng preserve at whipped cream.",
+    "it": "Affettate gli gnocchi di pane e scaldateli al vapore finché sono ben caldi, circa 8 minuti. Tagliate il manzo contro fibra in 12 fette. Impiattate con salsa e gnocchi. Guarnite ogni fetta di limone con la confettura e la panna montata."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 145
+ },
+ "checked": [],
+ "unsure": " Also holds: celery, sulphites."
+}

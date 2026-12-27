@@ -1,0 +1,209 @@
+{
+ "id": "soparnik",
+ "place": {
+  "en": "Poljica, Dalmatia",
+  "fil": "Poljica, Dalmatia",
+  "it": "Poljica, Dalmazia"
+ },
+ "about": {
+  "en": "Poljica’s chard pie traditionally bakes on a hearth under hot embers. This home version uses a preheated baking sheet, then gets a brush of raw garlic and olive oil.",
+  "fil": "Ang chard pie ng Poljica ay tradisyonal na niluluto sa apuyan sa ilalim ng mainit na baga. Sa bersyong pambahay, pinainit na baking sheet ang gamit, saka pinapahiran ng hilaw na bawang at olive oil.",
+  "it": "La torta di bietole di Poljica cuoce per tradizione sul focolare sotto la brace ardente. Questa versione casalinga usa una teglia preriscaldata, poi una spennellata di aglio crudo e olio d’oliva."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "2 pieces of chard pie",
+  "fil": "2 piraso ng chard pie",
+  "it": "2 pezzi di torta di bietole"
+ },
+ "minutes": {
+  "total": 80,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 276,
+  "protein": 7,
+  "carbs": 42,
+  "fat": 9,
+  "saturated": 1,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "240",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Swiss chard leaves",
+      "fil": "Dahon ng Swiss chard",
+      "it": "Foglie di bietola"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "ribs removed",
+      "fil": "tinanggal ang tangkay",
+      "it": "senza coste"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "pinong hiniwang pakubo",
+      "it": "a dadini piccoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Wash chard and dry thoroughly. Heat oven to 240°C with a heavy inverted baking sheet inside for at least 30 minutes.",
+    "fil": "Hugasan ang chard at patuyuing mabuti. Painitin ang oven sa 240°C na may mabigat na baking sheet na nakataob sa loob nang hindi bababa sa 30 minuto.",
+    "it": "Lavate le bietole e asciugatele bene. Scaldate il forno a 240°C con dentro una teglia pesante capovolta per almeno 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead flour, water, half the salt and 15 ml oil for 8 minutes. Divide in half, cover and rest for 30 minutes.",
+    "fil": "Masahin ang harina, tubig, kalahati ng asin at 15 ml na mantika nang 8 minuto. Hatiin sa dalawa, takpan at ipahinga nang 30 minuto.",
+    "it": "Impastate farina, acqua, metà del sale e 15 ml d’olio per 8 minuti. Dividete a metà, coprite e lasciate riposare per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice chard into fine ribbons. Roll one piece of dough on a floured peel to a thin 30 × 40 cm rectangle. Roll the second piece separately.",
+    "fil": "Hiwain ang chard sa manipis na laso. Palaparin ang isang masa sa pala na may harina hanggang maging manipis na parihabang 30 × 40 cm. Palaparin nang hiwalay ang ikalawa.",
+    "it": "Tagliate le bietole a striscioline sottili. Stendete un pezzo di pasta su una pala infarinata in un rettangolo sottile di 30 × 40 cm. Stendete il secondo a parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Toss chard with onion, parsley, remaining salt and 30 ml oil. Spread over the first sheet, leaving a 2 cm border. Cover with the other sheet, pressing out air. Twist edges together and prick the top.",
+    "fil": "Ihalo ang chard sa sibuyas, parsley, natitirang asin at 30 ml na mantika. Ikalat sa unang masa, mag-iwan ng 2 cm na gilid. Takpan ng isa pa at palabasin ang hangin. Pilipitin ang mga gilid para magdikit at tusukin ang ibabaw.",
+    "it": "Condite le bietole con cipolla, prezzemolo, il sale rimasto e 30 ml d’olio. Distribuitele sulla prima sfoglia, lasciando un bordo di 2 cm. Coprite con l’altra, facendo uscire l’aria. Attorcigliate i bordi insieme e bucherellate la superficie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slide onto the hot sheet. Bake for 14-20 minutes until blistered and golden underneath. Mix garlic with remaining oil and brush over the hot crust. Rest for 5 minutes. Cut diagonally into 16 pieces, including the edge triangles.",
+    "fil": "Idausdos sa mainit na baking sheet. Ihurno nang 14-20 minuto hanggang may paltos at golden ang ilalim. Ihalo ang bawang sa natitirang mantika at ipahid sa mainit na crust. Ipahinga nang 5 minuto. Hiwain nang pahilis sa 16 na piraso, kasama ang mga tatsulok sa gilid.",
+    "it": "Fate scivolare sulla teglia calda. Cuocete per 14-20 minuti finché ha le bolle ed è dorata sotto. Mescolate l’aglio con l’olio rimasto e spennellate la crosta calda. Lasciate riposare per 5 minuti. Tagliate in diagonale in 16 pezzi, compresi i triangoli dei bordi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 187
+ },
+ "checked": [],
+ "unsure": ""
+}

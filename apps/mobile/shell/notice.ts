@@ -6,8 +6,8 @@ export const recipeNotice = () =>
     'p',
     '',
     t(
-      'Recipes are recreated, not original. Each page credits its source.',
-      'Ginaya ang mga resipe, hindi orihinal. Nasa bawat pahina ang pinagkunan.',
-      'Le ricette sono ricreate, non originali. Ogni pagina cita la fonte.',
+      'Recipes are recreated or written for Kucino. No chef made them.',
+      'Ginaya o isinulat para sa Kucino ang mga resipe. Walang chef na gumawa nito.',
+      'Ricette ricreate o scritte per Kucino. Nessuno chef le ha fatte.',
     ),
   )

@@ -2,12 +2,14 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import {
+  caughtUp,
   daysFrom,
   fromOrder,
   inOrder,
   keyOf,
   planned,
   readWeek,
+  sameDays,
   withMeal,
 } from '../../apps/mobile/week/days.ts'
 
@@ -82,4 +84,28 @@ test('the server is told an order of days, and no dates', () => {
 test('the planner is not in the copy kept in iCloud, and goes with "Erase my data"', () => {
   assert.ok(!readFileSync('apps/mobile/shell/cloud.ts', 'utf8').includes('kucino-week'))
   assert.match(readFileSync('apps/mobile/main.ts', 'utf8'), /forgetWeek\(\)/)
+})
+test('a week on the screen takes over what was changed in the planner meanwhile, and only that', () => {
+  const base = { '2026-12-26': { lunch: 'adobo', dinner: 'kare' } }
+  const week = { '2026-12-26': { lunch: 'adobo', dinner: 'halo' }, '2026-12-27': { lunch: 'aglio' } }
+  // Lunch was swapped and tomorrow's dinner chosen; the dinner changed on the screen stays.
+  const saved = { '2026-12-26': { lunch: 'tinola', dinner: 'kare' }, '2026-12-27': { dinner: 'pancit' } }
+  assert.deepEqual(caughtUp(week, base, saved), {
+    '2026-12-26': { lunch: 'tinola', dinner: 'halo' },
+    '2026-12-27': { lunch: 'aglio', dinner: 'pancit' },
+  })
+  // A meal taken off in the planner is off here too.
+  assert.deepEqual(caughtUp({ ...base }, base, { '2026-12-26': { dinner: 'kare' } }), {
+    '2026-12-26': { dinner: 'kare' },
+  })
+  assert.deepEqual(caughtUp(week, base, base), week)
+})
+test('two weeks are the same when every meal is, in whatever order they were written', () => {
+  const one = { '2026-12-26': { lunch: 'adobo', dinner: 'kare' }, '2026-12-27': { lunch: 'halo' } }
+  assert.equal(
+    sameDays(one, { '2026-12-27': { lunch: 'halo' }, '2026-12-26': { dinner: 'kare', lunch: 'adobo' } }),
+    true,
+  )
+  assert.equal(sameDays(one, { '2026-12-26': { lunch: 'adobo', dinner: 'kare' } }), false)
+  assert.equal(sameDays({}, one), false)
 })

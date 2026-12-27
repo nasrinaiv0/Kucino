@@ -1,0 +1,182 @@
+{
+ "id": "bakewell_tart",
+ "place": {
+  "en": "Bakewell, Derbyshire, England",
+  "fil": "Bakewell, Derbyshire, Inglatera",
+  "it": "Bakewell, Derbyshire, Inghilterra"
+ },
+ "about": {
+  "en": "The almond tart named for Bakewell in Derbyshire has a shortcrust shell, a vivid layer of jam and an almond sponge. Its local cousin, Bakewell pudding, uses puff pastry.",
+  "fil": "Ang almond tart na ipinangalan sa Bakewell sa Derbyshire ay may shortcrust na base, matingkad na patong ng jam at almond sponge. Ang lokal nitong pinsan, ang Bakewell pudding, ay gumagamit ng puff pastry.",
+  "it": "La crostata alle mandorle che prende il nome da Bakewell, nel Derbyshire, ha un guscio di frolla, uno strato vivace di confettura e un pan di spagna alle mandorle. Il cugino locale, il Bakewell pudding, usa la pasta sfoglia."
+ },
+ "drink": null,
+ "serves": 10,
+ "portion": {
+  "en": "1 wedge, one-tenth of the tart",
+  "fil": "1 wedge, ikasampung bahagi ng tart",
+  "it": "1 fetta, un decimo della crostata"
+ },
+ "minutes": {
+  "total": 130,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 395,
+  "protein": 7,
+  "carbs": 36,
+  "fat": 26,
+  "saturated": 10,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Sweet shortcrust pastry",
+      "fil": "Matamis na shortcrust pastry",
+      "it": "Pasta frolla dolce"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero fino"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground almonds",
+      "fil": "Giniling na almond",
+      "it": "Mandorle macinate"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Raspberry jam",
+      "fil": "Raspberry jam",
+      "it": "Confettura di lamponi"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Flaked almonds",
+      "fil": "Flaked almonds",
+      "it": "Mandorle a lamelle"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Roll the pastry 3 mm thick. Ease into a 23 cm loose-bottomed tart tin without stretching it. Leave a small overhang. Prick the base and chill for 20 minutes. Heat the oven to 190°C.",
+    "fil": "I-roll ang pastry na 3 mm ang kapal. Ilapat sa 23 cm na loose-bottomed na tart tin nang hindi binabanat. Mag-iwan ng kaunting lampas sa gilid. Tusuk-tusukin ang ilalim at palamigin sa fridge nang 20 minuto. Painitin ang oven sa 190°C.",
+    "it": "Stendete la pasta a 3 mm di spessore. Adagiatela in uno stampo da crostata da 23 cm con fondo mobile senza tirarla. Lasciate un piccolo bordo sporgente. Bucherellate il fondo e mettete in frigo per 20 minuti. Scaldate il forno a 190°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Line the shell with crumpled baking paper and fill with baking weights. Bake for 15 minutes. Lift out the paper and weights and bake for 6-8 minutes until dry. Trim the rim and lower the oven to 175°C.",
+    "fil": "Sapinan ang pastry ng nilukot na baking paper at punuin ng baking weights. I-bake nang 15 minuto. Alisin ang papel at weights at i-bake pa nang 6-8 minuto hanggang tuyo. Gupitin ang sobrang gilid at ibaba ang oven sa 175°C.",
+    "it": "Foderate il guscio con carta forno stropicciata e riempitelo di pesi da forno. Cuocete per 15 minuti. Togliete carta e pesi e cuocete per altri 6-8 minuti finché è asciutto. Rifilate il bordo e abbassate il forno a 175°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat the butter and sugar until pale. Add egg a little at a time, then fold in the ground almonds and flour. Spread jam over the pastry. Dot the almond mixture on top and gently smooth it to the rim.",
+    "fil": "Batihin ang butter at asukal hanggang maputla. Idagdag ang itlog nang paunti-unti, tapos itiklop ang giniling na almond at harina. Ikalat ang jam sa pastry. Maglagay ng tumpok-tumpok na almond mixture sa ibabaw at dahan-dahang pantayin hanggang gilid.",
+    "it": "Sbattete burro e zucchero finché sono chiari. Aggiungete l’uovo poco alla volta, poi incorporate le mandorle macinate e la farina. Spalmate la confettura sulla pasta. Distribuitevi sopra a mucchietti l’impasto alle mandorle e livellatelo delicatamente fino al bordo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scatter the flaked almonds over the surface. Bake for 30-38 minutes until the center springs back and a skewer comes out free of wet batter. Cool in the tin for 30 minutes before slicing.",
+    "fil": "Ibudbod ang flaked almonds sa ibabaw. I-bake nang 30-38 minuto hanggang bumabalik ang gitna kapag pinindot at walang basang batter sa skewer. Palamigin sa tin nang 30 minuto bago hiwain.",
+    "it": "Cospargete la superficie con le mandorle a lamelle. Cuocete per 30-38 minuti, finché il centro torna su al tocco e uno stecchino esce senza impasto crudo. Fate raffreddare nello stampo per 30 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 73
+ },
+ "checked": [],
+ "unsure": "Baking paper and baking weights are used but not listed."
+}

@@ -195,6 +195,7 @@ test('the notice leaves out nothing the recipe’s own list names', () => {
     [/\bmilk\b/i, 'milk'],
     [/\begg\b/i, 'egg'],
     [/peanut/i, 'peanut'],
+    [/\b(?:almond|walnut|cashew|pistachio|hazelnut|tree nut)/i, 'nut'],
     [/\bfish\b/i, 'fish'],
     [/shrimp/i, 'shrimp'],
   ]

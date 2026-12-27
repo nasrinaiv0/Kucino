@@ -1,0 +1,552 @@
+{
+  "id": "palak_paneer",
+  "about": {
+    "en": "Seared paneer in a velvety spinach curry with cumin and ginger. Served with garlic naan, basmati rice and cucumber raita.",
+    "fil": "Piniritong paneer sa malapot at makinis na spinach curry na may cumin at luya. Kasama ang garlic naan, basmati rice at cucumber raita.",
+    "it": "Paneer rosolato in un curry vellutato di spinaci con cumino e zenzero. Servito con naan all'aglio, riso basmati e raita di cetrioli."
+  },
+  "drink": {
+    "en": "Salted lassi",
+    "fil": "Salted lassi (maalat na yogurt drink)",
+    "it": "Lassi salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 40,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh, washed",
+            "fil": "sariwa, hinugasan",
+            "it": "freschi, lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the spinach",
+            "fil": "Tubig para sa spinach",
+            "it": "Acqua per gli spinaci"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "boiling",
+            "fil": "kumukulo",
+            "it": "bollente"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "with ice if you have it",
+            "fil": "may yelo kung meron",
+            "it": "con ghiaccio, se ne hai"
+          }
+        },
+        {
+          "food": {
+            "en": "Paneer",
+            "fil": "Paneer (kesong puti ng India)",
+            "it": "Paneer"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in cubes; look for \"vegetarian\" on the label",
+            "fil": "hiwang kubo; hanapin ang \"vegetarian\" sa label",
+            "it": "a cubetti; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "hiniwa nang maliliit",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "hiniwa nang maliliit",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half grated, half in thin strips",
+            "fil": "kalahati ginadgad, kalahati hiniwang parang posporo",
+            "it": "metà grattugiato, metà a listarelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chilli",
+            "fil": "Siling berde",
+            "it": "Peperoncino verde"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Thick yogurt",
+            "fil": "Malapot na yogurt",
+            "it": "Yogurt denso"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "plain, for the top",
+            "fil": "plain, pang-ibabaw",
+            "it": "bianco, per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves only",
+            "fil": "dahon lang",
+            "it": "solo le foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole pods",
+            "fil": "buo",
+            "it": "baccelli interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small",
+            "fil": "maliit",
+            "it": "piccola"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "ground",
+            "fil": "giniling",
+            "it": "in polvere"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chilli powder",
+            "fil": "Chili powder",
+            "it": "Peperoncino in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground coriander",
+            "fil": "Coriander powder",
+            "it": "Coriandolo in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garam masala",
+            "fil": "Garam masala",
+            "it": "Garam masala"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried fenugreek leaves",
+            "fil": "Tuyong dahon ng fenugreek (kasuri methi)",
+            "it": "Foglie di fieno greco secche"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "crushed in your hand",
+            "fil": "durugin sa kamay",
+            "it": "sbriciolate in mano"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic naan",
+            "fil": "Garlic naan",
+            "it": "Naan all'aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, warmed",
+            "fil": "nabibili, ininit",
+            "it": "già pronti, scaldati"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Cucumber raita",
+        "fil": "Cucumber raita",
+        "it": "Raita di cetrioli"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in small cubes",
+            "fil": "hiniwang maliliit na kubo",
+            "it": "a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the raita",
+            "fil": "Asin para sa raita",
+            "it": "Sale per la raita"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice in its water with the lid on, until soft. Mix the yogurt, cucumber and salt for the raita.",
+        "fil": "Isaing ang rice sa tubig nito, may takip, hanggang lumambot. Haluin ang yogurt, pipino at asin para sa raita.",
+        "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero. Mescola yogurt, cetriolo e sale per la raita."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Dip the spinach in the boiling water until soft and bright green. Move it to the cold water, then drain well.",
+        "fil": "Ilubog ang spinach sa kumukulong tubig hanggang lumambot at matingkad ang berde. Ilipat sa malamig na tubig, tapos patuluin nang mabuti.",
+        "it": "Tuffa gli spinaci nell'acqua bollente finché sono morbidi e verde vivo. Passali nell'acqua fredda e scolali bene."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Blend the spinach with the green chilli to a smooth paste.",
+        "fil": "I-blender ang spinach at siling berde hanggang makinis.",
+        "it": "Frulla gli spinaci con il peperoncino verde fino a una crema liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the paneer in half of the ghee until golden. Take it out of the pan.",
+        "fil": "Iprito ang paneer sa kalahati ng ghee hanggang mag-golden. Hanguin sa kawali.",
+        "it": "Rosola il paneer in metà del ghee finché è dorato. Toglilo dalla padella."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fry the cumin, cardamom and cinnamon in the rest of the ghee for a moment. Add the onion and cook until golden.",
+        "fil": "Igisa sandali ang cumin, cardamom at cinnamon sa natirang ghee. Ilagay ang sibuyas at igisa hanggang mag-golden.",
+        "it": "Scalda un attimo cumino, cardamomo e cannella nel ghee rimasto. Aggiungi la cipolla e cuoci finché è dorata."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the garlic, grated ginger, tomatoes, turmeric, chilli powder, ground coriander and salt. Cook until the tomatoes fall apart.",
+        "fil": "Ilagay ang bawang, ginadgad na luya, kamatis, turmeric, chili powder, coriander powder at asin. Lutuin hanggang madurog ang kamatis.",
+        "it": "Unisci aglio, zenzero grattugiato, pomodori, curcuma, peperoncino in polvere, coriandolo in polvere e sale. Cuoci finché i pomodori si disfano."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Stir in the spinach, sauce water, garam masala and fenugreek. Simmer until thick, then take out the cinnamon and cardamom.",
+        "fil": "Ihalo ang spinach, tubig para sa sauce, garam masala at fenugreek. Pakuluan nang mahina hanggang lumapot, tapos alisin ang cinnamon at cardamom.",
+        "it": "Unisci spinaci, acqua per la salsa, garam masala e fieno greco. Cuoci piano finché si addensa, poi togli cannella e cardamomo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Warm the paneer in the sauce with the lemon juice. Top with yogurt, ginger strips and coriander. Serve with rice, naan and raita.",
+        "fil": "Initin ang paneer sa sauce na may katas ng lemon. Lagyan ng yogurt, hiniwang luya at wansoy. Ihain kasama ang kanin, naan at raita.",
+        "it": "Scalda il paneer nella salsa con il succo di limone. Completa con yogurt, listarelle di zenzero e coriandolo. Servi con riso, naan e raita."
+      },
+      "minutes": 2
+    }
+  ],
+  "safety": {
+    "en": "Put leftover curry and rice in the fridge within 2 hours. Bought spice mixes can hold traces of mustard, celery or sesame, so read the label.",
+    "fil": "Ilagay sa ref ang tirang curry at kanin sa loob ng 2 oras. Puwedeng may kaunting mustard, celery o linga ang nabibiling spice mix, kaya basahin ang label.",
+    "it": "Metti in frigo il curry e il riso avanzati entro 2 ore. I mix di spezie pronti possono avere tracce di senape, sedano o sesamo: leggi l'etichetta."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/palak-paneer/",
+      "title": "Palak Paneer Recipe (Homestyle & Restaurant Style)"
+    },
+    {
+      "url": "https://www.cookwithmanali.com/palak-paneer/",
+      "title": "Palak Paneer- Spinach With Indian Cottage Cheese - Cook With Manali"
+    },
+    {
+      "url": "https://www.recipetineats.com/palak-paneer-indian-spinach-curry-with-cheese/",
+      "title": "Palak Paneer"
+    },
+    {
+      "url": "https://www.foodsafety.gov/blog/food-safety-tips-holidays",
+      "title": "Food Safety Tips for the Holidays"
+    }
+  ],
+  "unsure": "The white swirl could be cream or yogurt: yogurt is used, because the ingredients picture shows one white bowl. The onion and lime salad and the yellow dal in the pictures are left out as sides. The naan is bought, with no recipe. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

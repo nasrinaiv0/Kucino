@@ -1,3 +1,4 @@
+import type { Diet } from '../domain/diet.ts'
 import type { Local, Locale } from './cooking.ts'
 import type { Allergen, Balance, Macros } from './nutrition.ts'
 
@@ -36,6 +37,8 @@ export type PlanRequest = {
   avoid: string[]
   /** What someone at the table is allergic to. A dish that has it, or may have it, is left out. */
   allergies: Allergen[]
+  /** How everyone at the table eats. A dish that does not suit is never named. Left out: anything. */
+  diet?: Diet | undefined
   /** Favourite foods, by their id in the list of foods. Dishes with one come first. */
   like: string[]
   /** Put dishes, and days, whose macros lie in the advised ranges first. */
@@ -206,6 +209,7 @@ export type WeekRequest = Pick<
   | 'locale'
   | 'avoid'
   | 'allergies'
+  | 'diet'
   | 'like'
   | 'balance'
   | 'home'
@@ -231,7 +235,7 @@ export type Week = {
   /** What the shop was worked out for, so an answer kept on the device can be told from another week's. */
   request: Pick<
     WeekRequest,
-    'budget' | 'adults' | 'kids' | 'origin' | 'avoid' | 'allergies' | 'prices' | 'days'
+    'budget' | 'adults' | 'kids' | 'origin' | 'avoid' | 'allergies' | 'diet' | 'prices' | 'days'
   > & { home: string[] }
   days: Partial<Record<Meal, Serving>>[]
   /** Chosen dishes that are not cooked, and why. They are in no total. */

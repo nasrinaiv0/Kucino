@@ -1,0 +1,422 @@
+{
+  "id": "gado_gado_tempeh",
+  "about": {
+    "en": "Tofu, tempeh, green beans and bean sprouts under a thick peanut sauce. A squeeze of lime and crisp rice crackers finish the salad.",
+    "fil": "Tofu, tempeh, green beans at toge na may malapot na peanut sauce sa ibabaw. Pinipigaan ng dayap at sinasamahan ng malutong na rice crackers.",
+    "it": "Tofu, tempeh, fagiolini e germogli di soia sotto una densa salsa di arachidi. Una spruzzata di lime e cracker di riso croccanti completano l'insalata."
+  },
+  "drink": {
+    "en": "Iced lime tea",
+    "fil": "Iced tea na may dayap",
+    "it": "Tè freddo al lime"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "patted dry, in thick triangles",
+            "fil": "tinuyo, hiniwang makapal na tatsulok",
+            "it": "asciugato, a triangoli spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Tempeh",
+            "fil": "Tempeh",
+            "it": "Tempeh"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick sticks",
+            "fil": "hiniwang pahaba at makapal",
+            "it": "a bastoncini spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Frying oil",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Green beans",
+            "fil": "Baguio beans",
+            "it": "Fagiolini"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 4 cm pieces",
+            "fil": "hiniwang 4 cm",
+            "it": "a pezzi di 4 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in wide strips",
+            "fil": "hiniwang malalapad",
+            "it": "a strisce larghe"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di soia (fagiolo mungo)"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the vegetables",
+            "fil": "Tubig para sa gulay",
+            "it": "Acqua per le verdure"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "boiling",
+            "fil": "kumukulo",
+            "it": "bollente"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Peanut sauce",
+        "fil": "Peanut sauce",
+        "it": "Salsa di arachidi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Raw peanuts",
+            "fil": "Hilaw na mani",
+            "it": "Arachidi crude"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shelled, no salt",
+            "fil": "tinalupan, walang asin",
+            "it": "sgusciate, senza sale"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "fewer if you like it mild",
+            "fil": "bawasan kung ayaw ng maanghang",
+            "it": "meno, se lo vuoi delicato"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or brown sugar",
+            "fil": "o brown sugar",
+            "it": "o zucchero di canna"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind paste",
+            "fil": "Tamarind paste (sampalok)",
+            "it": "Pasta di tamarindo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Kecap manis (sweet soy sauce)",
+            "fil": "Kecap manis (matamis na toyo)",
+            "it": "Kecap manis (salsa di soia dolce)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To finish",
+        "fil": "Pang-ibabaw",
+        "it": "Per finire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fried shallots",
+            "fil": "Fried shallots (pritong sibuyas Tagalog)",
+            "it": "Scalogni fritti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought, or fried at home",
+            "fil": "nabibili, o prito sa bahay",
+            "it": "pronti o fatti in casa"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice crackers",
+            "fil": "Rice crackers",
+            "it": "Cracker di riso"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "big; the label must show no shrimp or fish",
+            "fil": "malaki; dapat walang hipon o isda sa label",
+            "it": "grandi; sull'etichetta né gamberi né pesce"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "one squeezed, one in wedges",
+            "fil": "isa pinigaan, isa hiniwa",
+            "it": "uno spremuto, uno a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Fry the peanuts in the oil on medium heat, stirring, until light golden. Take them out.",
+        "fil": "Iprito ang mani sa mantika sa katamtamang apoy, halu-haluin, hanggang light golden. Hanguin.",
+        "it": "Friggi le arachidi nell'olio a fuoco medio, mescolando, finché sono dorate chiare. Toglile dall'olio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fry the tofu and tempeh in the same oil until golden all over. Drain them.",
+        "fil": "Iprito ang tokwa at tempeh sa parehong mantika hanggang golden ang lahat ng gilid. Patuluin.",
+        "it": "Friggi tofu e tempeh nello stesso olio finché sono dorati da ogni lato. Scolali."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Fry the garlic and chillies in the same oil until soft. Take them out.",
+        "fil": "Iprito ang bawang at sili sa parehong mantika hanggang lumambot. Hanguin.",
+        "it": "Friggi aglio e peperoncini nello stesso olio finché sono morbidi. Toglili."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Pound or blend the peanuts, garlic, chillies, palm sugar, tamarind and salt to a rough paste.",
+        "fil": "Dikdikin o i-blender ang mani, bawang, sili, palm sugar, tamarind at asin hanggang magaspang na paste.",
+        "it": "Pesta o frulla arachidi, aglio, peperoncini, zucchero di palma, tamarindo e sale fino a una pasta grossolana."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the paste with the sauce water and kecap manis, stirring, until thick. Stir in the lime juice.",
+        "fil": "Pakuluan nang mahina ang paste, tubig para sa sauce at kecap manis habang hinahalo, hanggang lumapot. Ihalo ang katas ng dayap.",
+        "it": "Cuoci piano la pasta con l'acqua per la salsa e il kecap manis, mescolando, finché si addensa. Unisci il succo di lime."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Boil the green beans in the vegetable water until almost soft.",
+        "fil": "Pakuluan ang green beans sa tubig para sa gulay hanggang malapit nang lumambot.",
+        "it": "Lessa i fagiolini nell'acqua per le verdure finché sono quasi teneri."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the cabbage and bean sprouts. Boil until the sprouts are soft and steaming hot all through. Drain well.",
+        "fil": "Ilagay ang repolyo at toge. Pakuluan hanggang malambot at umuusok sa init ang toge. Patuluin nang mabuti.",
+        "it": "Aggiungi cavolo e germogli. Fai bollire finché i germogli sono morbidi e bollenti fino al centro. Scola bene."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Plate the vegetables, cucumber, tofu and tempeh. Pour on the sauce. Finish with fried shallots, rice crackers and lime wedges.",
+        "fil": "Ilagay sa plato ang gulay, pipino, tokwa at tempeh. Ibuhos ang sauce. Lagyan ng fried shallots, rice crackers at hiwa ng dayap.",
+        "it": "Metti nei piatti verdure, cetriolo, tofu e tempeh. Versa la salsa. Completa con scalogni fritti, cracker di riso e spicchi di lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the bean sprouts well: raw ones can carry germs, a bigger risk for children, pregnant women, older or ill people. Never leave the hot oil alone. Crackers and sauces can hold sesame.",
+    "fil": "Lutuing mabuti ang toge: puwedeng may mikrobyo ang hilaw, mas delikado sa bata, buntis, matanda o may sakit. Huwag iwan ang mainit na mantika. Puwedeng may linga ang crackers at sauce.",
+    "it": "Cuoci bene i germogli: crudi possono portare germi, più rischiosi per bambini, donne incinte, anziani e malati. Non lasciare mai solo l'olio caldo. Cracker e salse possono contenere sesamo."
+  },
+  "checked": [
+    {
+      "url": "https://food52.com/recipes/84109-best-gado-gado-recipe",
+      "title": "Gado-Gado (Gado-Gado Salad With Peanut Sauce)"
+    },
+    {
+      "url": "https://kvalifood.com/posts/sambal-kacang/",
+      "title": "Sambal Kacang (Indonesian Peanut Sauce)"
+    },
+    {
+      "url": "https://www.vice.com/en/article/gado-gado-salad-with-peanut-sauce-recipe/",
+      "title": "Gado-Gado Salad with Peanut Sauce Recipe"
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely",
+      "title": "Selecting and Serving Produce Safely (FDA)"
+    },
+    {
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/deep-fat-frying",
+      "title": "Deep Fat Frying (USDA FSIS)"
+    }
+  ],
+  "unsure": "The banana leaf under the salad is only for looks and is left out. Many bought crackers that look like these hold shrimp, so the label must be read. Wheat is listed because kecap manis and bought fried shallots often hold it. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

@@ -1,0 +1,234 @@
+{
+ "id": "skolebrod",
+ "place": {
+  "en": "Norwegian bakeries",
+  "fil": "Mga panaderya sa Norway",
+  "it": "Panetterie norvegesi"
+ },
+ "about": {
+  "en": "Norwegian school buns have a ring of white coconut around the custard. Let the bread cool completely before dipping it so the icing sits on the surface.",
+  "fil": "Ang Norwegian school bun ay may singsing ng puting niyog sa paligid ng custard. Palamiging mabuti ang tinapay bago isawsaw para manatili sa ibabaw ang icing.",
+  "it": "Le brioche scolastiche norvegesi hanno un anello di cocco bianco intorno alla crema. Fate raffreddare del tutto il pane prima di intingerlo, così la glassa resta in superficie."
+ },
+ "drink": null,
+ "serves": 10,
+ "portion": {
+  "en": "1 custard bun",
+  "fil": "1 custard bun",
+  "it": "1 brioche alla crema"
+ },
+ "minutes": {
+  "total": 190,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 375,
+  "protein": 7,
+  "carbs": 61,
+  "fat": 11,
+  "saturated": 7,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Strong white flour",
+      "it": "Farina forte"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Instant yeast",
+      "fil": "Instant yeast",
+      "it": "Lievito di birra istantaneo"
+     },
+     "amount": {
+      "min": "7",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cardamom",
+      "fil": "Giniling na cardamom",
+      "it": "Cardamomo macinato"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     },
+     "how": {
+      "en": "soft",
+      "fil": "malambot",
+      "it": "morbido"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg yolks",
+      "fil": "Pula ng malalaking itlog",
+      "it": "Tuorli di uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cornstarch",
+      "fil": "Cornstarch",
+      "it": "Amido di mais"
+     },
+     "amount": {
+      "min": "18",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla pod",
+      "fil": "Vanilla pod",
+      "it": "Baccello di vaniglia"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "seeds scraped",
+      "fil": "kinayod ang mga buto",
+      "it": "semi raschiati"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Desiccated coconut",
+      "fil": "Kinayod na tuyong niyog",
+      "it": "Cocco rapé"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix flour, yeast, 65 g caster sugar, cardamom and salt. Knead with 240 ml lukewarm milk for 5 minutes. Work in butter and knead until smooth, about 8 minutes. Cover and let double for 1 hour.",
+    "fil": "Paghaluin ang harina, yeast, 65 g caster sugar, cardamom at asin. Masahin kasama ang 240 ml maligamgam na gatas nang 5 minuto. Isama ang butter at masahin hanggang makinis, mga 8 minuto. Takpan at paalsahin hanggang dumoble nang 1 oras.",
+    "it": "Mescolate farina, lievito, 65 g di zucchero semolato fine, cardamomo e sale. Impastate con 240 ml di latte tiepido per 5 minuti. Incorporate il burro e lavorate fino a ottenere un impasto liscio, circa 8 minuti. Coprite e fate raddoppiare per 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk yolks, remaining caster sugar, cornstarch and vanilla seeds with the remaining milk in a pan. Whisk over medium heat until bubbling. Cook for 1 minute. Cover the surface and chill.",
+    "fil": "I-whisk sa kaldero ang pula ng itlog, natitirang caster sugar, cornstarch at buto ng vanilla kasama ang natitirang gatas. I-whisk sa katamtamang apoy hanggang bumula. Lutuin nang 1 minuto. Takpan ang mismong ibabaw at palamigin.",
+    "it": "In un pentolino sbattete i tuorli, lo zucchero rimasto, l’amido di mais e i semi di vaniglia con il latte rimasto. Cuocete a fuoco medio mescolando con la frusta finché bolle. Fate cuocere 1 minuto. Coprite a contatto e fate raffreddare in frigo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Shape 10 balls on two lined trays. Flatten slightly. Cover and let rise for 35 minutes. Heat the oven to 210°C.",
+    "fil": "Humubog ng 10 bola sa dalawang may sapin na tray. Pipiin nang bahagya. Takpan at paalsahin nang 35 minuto. Painitin ang oven sa 210°C.",
+    "it": "Formate 10 palline su due teglie foderate. Schiacciatele leggermente. Coprite e fate lievitare 35 minuti. Scaldate il forno a 210°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press a deep 5 cm well into each center. Fill with custard. Bake one tray at a time for 12-15 minutes until golden. Cool on racks.",
+    "fil": "Diinan ang gitna ng bawat isa para makagawa ng malalim na 5 cm na hukay. Punuin ng custard. I-bake nang tig-isang tray nang 12-15 minuto hanggang golden. Palamigin sa rack.",
+    "it": "Premete al centro di ognuna formando una conca profonda di 5 cm. Riempite di crema. Cuocete una teglia alla volta per 12-15 minuti, finché sono dorate. Fate raffreddare sulle griglie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix powdered sugar with about 1½ tbsp water for a thick glaze. Brush around the custard and dip the glazed rims in coconut. Refrigerate any leftovers.",
+    "fil": "Haluin ang powdered sugar sa mga 1½ tbsp tubig para maging malapot na glaze. Ipahid sa paligid ng custard at isawsaw ang gilid na may glaze sa niyog. Ilagay sa ref ang matitira.",
+    "it": "Mescolate lo zucchero a velo con circa 1½ cucchiai di acqua fino a ottenere una glassa densa. Spennellatela intorno alla crema e passate i bordi glassati nel cocco. Conservate in frigo quello che avanza."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 101
+ },
+ "checked": [],
+ "unsure": "Dough has 450 g flour to 240 ml milk and 70 g butter, which may be rather stiff for buns."
+}

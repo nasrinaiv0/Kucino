@@ -1,0 +1,187 @@
+{
+ "id": "kacamak",
+ "place": {
+  "en": "Northern Montenegrin mountains",
+  "fil": "Kabundukan ng hilagang Montenegro",
+  "it": "Montagne del nord del Montenegro"
+ },
+ "about": {
+  "en": "In Montenegro’s northern mountains, hot potatoes and cornmeal are beaten together until the mash pulls from the pot. Kajmak adds a rich, slightly salty finish.",
+  "fil": "Sa hilagang kabundukan ng Montenegro, binabayo ang mainit na patatas at cornmeal hanggang humiwalay sa kaldero ang minasa. Nagdadagdag ang kajmak ng malinamnam at bahagyang maalat na lasa sa dulo.",
+  "it": "Sulle montagne del nord del Montenegro, patate calde e farina di mais vengono lavorate insieme finché l’impasto si stacca dalla pentola. Il kajmak aggiunge un finale ricco e leggermente salato."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl",
+  "fil": "1 mangkok",
+  "it": "1 ciotola"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 596,
+  "protein": 15,
+  "carbs": 75,
+  "fat": 26,
+  "saturated": 16,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "850",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus extra as needed",
+      "fil": "at dagdag pa kung kailangan",
+      "it": "più altra se serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine white cornmeal",
+      "fil": "Pinong puting cornmeal",
+      "it": "Farina di mais bianca fine"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Soft white brined cheese",
+      "fil": "Malambot na puting kesong inimbak sa asin",
+      "it": "Formaggio bianco morbido in salamoia"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "crumbled",
+      "fil": "dinurog",
+      "it": "sbriciolato"
+     }
+    },
+    {
+     "food": {
+      "en": "Kajmak or clotted cream",
+      "fil": "Kajmak o clotted cream",
+      "it": "Kajmak o clotted cream"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the potatoes into 3 cm chunks. Put in a deep heavy saucepan with salt and water. Bring to a boil, then simmer covered for 15-18 minutes until almost soft.",
+    "fil": "Hiwain ang patatas nang tig-3 cm. Ilagay sa malalim at makapal na kaserola kasama ang asin at tubig. Pakuluan, takpan at lutuin sa mahinang kulo nang 15-18 minuto hanggang halos malambot.",
+    "it": "Tagliate le patate a pezzi di 3 cm. Mettetele in una casseruola profonda dal fondo spesso con sale e acqua. Portate a bollore, coprite e fate sobbollire per 15-18 minuti, finché sono quasi tenere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain, keeping the cooking water. Pour 600 ml back over the potatoes, topping up with boiling water as needed. Sprinkle the cornmeal evenly over the center. Poke a steam hole through it with a spoon handle.",
+    "fil": "Patuluin at itabi ang pinaglagaan. Ibalik ang 600 ml sa patatas, dagdagan ng kumukulong tubig kung kailangan. Ibudbod nang pantay ang cornmeal sa gitna. Butasan ito para sa singaw gamit ang hawakan ng kutsara.",
+    "it": "Scolate, conservando l’acqua di cottura. Versatene 600 ml sulle patate, aggiungendo acqua bollente se serve. Spargete la farina di mais in modo uniforme al centro. Fate un foro per il vapore con il manico di un cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and cook over very low heat for 15-20 minutes until the meal is tender. If the base sounds dry, pour in a splash of boiling water at the edge.",
+    "fil": "Takpan at lutuin sa napakahinang apoy nang 15-20 minuto hanggang malambot ang cornmeal. Kung tunog tuyo na ang ilalim, magbuhos ng kaunting kumukulong tubig sa gilid.",
+    "it": "Coprite e cuocete a fuoco bassissimo per 15-20 minuti, finché la farina è tenera. Se il fondo sembra asciutto, versate un goccio di acqua bollente sul bordo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Warm the milk separately. Beat the mash firmly with a wooden masher, adding milk little by little. Fold in cheese and kajmak over low heat until the mash comes away in folds. Top each bowl with a little butter.",
+    "fil": "Painitin nang hiwalay ang gatas. Bayuhing mabuti ang minasa gamit ang pandikdik na kahoy, paunti-unting nilalagyan ng gatas. Ihalo ang keso at kajmak sa mahinang apoy hanggang humiwalay at natitiklop ang minasa. Lagyan ng kaunting butter ang bawat mangkok.",
+    "it": "Scaldate il latte a parte. Lavorate con forza il composto con un pestello di legno, aggiungendo il latte poco a poco. Incorporate formaggio e kajmak a fuoco basso, finché il composto si stacca a pieghe. Completate ogni ciotola con un po’ di burro."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 199
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat)."
+}

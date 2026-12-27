@@ -1,0 +1,355 @@
+{
+  "id": "misir_wot",
+  "about": {
+    "en": "Red lentils simmered with ginger, garlic and fragrant berbere spice. Tear off a piece of tangy injera to scoop up the stew and greens.",
+    "fil": "Pulang lentils na pinakuluan sa luya, bawang at mabangong berbere. Pumilas ng maasim-asim na injera at ipangsalok sa ulam at gulay.",
+    "it": "Lenticchie rosse cotte piano con zenzero, aglio e berberè, un misto di spezie profumato. Strappa un pezzo di injera, un po' acidula, e raccogli lo stufato e le verdure."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Salabat",
+    "it": "Tisana allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 50,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Split red lentils",
+            "fil": "Pulang lentils na hati",
+            "it": "Lenticchie rosse decorticate"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped very small",
+            "fil": "hiwain nang pinong-pino",
+            "it": "tritate fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Sunflower oil",
+            "fil": "Sunflower oil",
+            "it": "Olio di semi di girasole"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "kudkurin",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Berbere spice",
+            "fil": "Berbere (halo ng pampalasa)",
+            "it": "Berberè (misto di spezie)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "hot; use less if you like it mild",
+            "fil": "maanghang; bawasan kung ayaw ng anghang",
+            "it": "piccante; mettine meno se lo vuoi delicato"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato",
+            "fil": "Kamatis",
+            "it": "Pomodoro"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "1 large, chopped small",
+            "fil": "1 malaki, hiwain nang maliliit",
+            "it": "1 grande, a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Greens",
+        "fil": "Gulay",
+        "it": "Verdure"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Collard greens or kale",
+            "fil": "Collard greens o kale",
+            "it": "Cavolo riccio o cavolo nero"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "no hard stems, cut in strips",
+            "fil": "tanggalin ang matigas na tangkay, hiwain nang pahaba",
+            "it": "senza gambi duri, a strisce"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiwain",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sunflower oil",
+            "fil": "Sunflower oil",
+            "it": "Olio di semi di girasole"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Pang-serve",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Injera flatbread",
+            "fil": "Injera (malambot na flatbread)",
+            "it": "Injera (pane piatto etiope)"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "ready-made, 2 each",
+            "fil": "nabibili nang luto, tig-2 bawat isa",
+            "it": "già pronta, 2 a testa"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the lentils in cold water until the water is almost clear. Drain them.",
+        "fil": "Hugasan ang lentils sa malamig na tubig hanggang halos malinaw na ang tubig. Salain.",
+        "it": "Sciacqua le lenticchie in acqua fredda finché l'acqua è quasi limpida. Scolale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the 2 onions in 3 tablespoons of oil on medium-low heat. Stir often, until soft and golden brown.",
+        "fil": "Igisa ang 2 sibuyas sa 3 kutsarang mantika sa katamtamang hinang apoy. Haluin nang madalas hanggang malambot at golden brown.",
+        "it": "Soffriggi le 2 cipolle in 3 cucchiai di olio a fuoco medio-basso. Mescola spesso, finché sono morbide e ben dorate."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Add 3 garlic cloves, the ginger and most of the berbere. Stir until it smells good. Add a splash of the water if it sticks.",
+        "fil": "Idagdag ang 3 butil ng bawang, ang luya at karamihan ng berbere. Haluin hanggang bumango. Patakan ng kaunting tubig kung dumidikit.",
+        "it": "Aggiungi 3 spicchi d'aglio, lo zenzero e quasi tutto il berberè. Mescola finché profuma. Se si attacca, metti un goccio dell'acqua."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the tomato. Cook until it breaks down and turns thick.",
+        "fil": "Idagdag ang kamatis. Lutuin hanggang madurog at lumapot.",
+        "it": "Aggiungi il pomodoro. Cuoci finché si disfa e diventa denso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the lentils and the 900 ml of water. Bring to a boil, then simmer on low heat until soft and thick. Stir often.",
+        "fil": "Idagdag ang lentils at 900 ml na tubig. Pakuluin, tapos hinaan ang apoy hanggang malambot at malapot. Haluin nang madalas.",
+        "it": "Unisci le lenticchie e i 900 ml di acqua. Porta a bollore, poi cuoci a fuoco basso finché è morbido e denso. Mescola spesso."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Cook the greens in another pan. Fry their onion and garlic in the oil, then add the greens, water and salt. Cover until soft.",
+        "fil": "Lutuin ang gulay sa ibang kawali. Igisa ang sibuyas at bawang nito, tapos idagdag ang gulay, tubig at asin. Takpan hanggang lumambot.",
+        "it": "Cuoci le verdure in un'altra padella. Soffriggi la loro cipolla e l'aglio nell'olio, poi unisci verdure, acqua e sale. Copri finché sono tenere."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir the teaspoon of salt and the rest of the berbere into the lentils. Taste, and cook a little more.",
+        "fil": "Ihalo sa lentils ang 1 kutsaritang asin at ang natirang berbere. Tikman, at lutuin pa nang kaunti.",
+        "it": "Mescola alle lenticchie il cucchiaino di sale e il resto del berberè. Assaggia e cuoci ancora un poco."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Lay some injera on a big plate. Put the lentils and greens on top. Roll up the rest to scoop with.",
+        "fil": "Ilatag ang ilang injera sa malaking plato. Ipatong ang lentils at gulay. Irolyo ang natira para ipangsalok.",
+        "it": "Stendi qualche injera su un piatto grande. Metti sopra lenticchie e verdure. Arrotola le altre: servono per raccogliere lo stufato."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Injera often has some wheat flour in it, and bought berbere can hold traces of mustard: read both labels. Put leftover lentils in the fridge within 2 hours.",
+    "fil": "Madalas may harina ng trigo ang injera, at puwedeng may bahid ng mustasa ang nabibiling berbere: basahin ang label ng dalawa. Ilagay sa ref ang tirang lentils sa loob ng 2 oras.",
+    "it": "L'injera contiene spesso anche farina di grano, e il berberè comprato può avere tracce di senape: leggi le due etichette. Metti le lenticchie avanzate in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/article/Recipes/Ethiopian-Lentil-Stew/",
+      "title": "Ethiopian Lentil Stew (Misr Wot), Saveur"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/17125-misir-wot",
+      "title": "Misir Wot, America's Test Kitchen"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/misir-wot-spicy-red-lentils-3452190",
+      "title": "Misir Wot (Spicy Red Lentils), Food Network"
+    },
+    {
+      "url": "https://www.saveur.com/collard-greens-with-onions-and-fresh-ginger-recipe/",
+      "title": "Collard Greens With Onions and Fresh Ginger (Gomen), Saveur"
+    }
+  ],
+  "unsure": "Recipe sites could not be opened from here, so amounts and method were checked against the text the search tool gave for each page in 'checked', not the full pages. Amounts are balanced for 4 people and have not been test-cooked. The greens are named and shown but not in the ingredients picture; collard greens or kale is our reading of the picture, and their amounts are ours. The oil in the picture is unlabelled; sunflower oil is our choice. Injera is listed ready-made. No spiced butter is used, because none is shown."
+}

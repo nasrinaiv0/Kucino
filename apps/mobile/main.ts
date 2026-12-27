@@ -5,6 +5,9 @@ import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin } from './detail.ts'
+import { askAgain, askFirst } from './diet/ask.ts'
+import { eats, forgetAnswers, offersMeat } from './diet/choice.ts'
+import { dietName } from './diet/steps.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
@@ -12,6 +15,7 @@ import {
   Bone,
   BookOpen,
   ChevronRight,
+  CookingPot,
   Languages,
   Palette,
   Refresh,
@@ -21,11 +25,13 @@ import {
 } from './icons.ts'
 import { welcome, welcomeRow } from './intro/index.ts'
 import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
-import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
+import { familyOf, gather, type Meat, standIn, versionsOf } from './meats/family.ts'
 import { meatPicker } from './meats/swap.ts'
+import { bookAt, bookPath } from './menu/books.ts'
 import type { Soon } from './menu/dishes.ts'
-import { comingSoon } from './menu/load.ts'
+import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
+import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { forgetWish } from './plan/wish.ts'
 import { accentPicker, applyAccent } from './shell/accent.ts'
@@ -177,7 +183,12 @@ function show(page: Page, subject: string | null) {
   })
 }
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
-function pageFor(kind: string | undefined, id: string | undefined, soon: readonly Soon[]): Page | null {
+function pageFor(
+  kind: string | undefined,
+  id: string | undefined,
+  part: string | undefined,
+  soon: readonly Soon[],
+): Page | null {
   switch (kind) {
     case undefined:
     case '':
@@ -186,8 +197,19 @@ function pageFor(kind: string | undefined, id: string | undefined, soon: readonl
       return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded }, soon)
     case 'dish': {
       const dish = soon.find((one) => one.id === id)
-      return dish ? soonPage(dish, origin, through) : null
+      return dish ? soonPage(dish, origin, through, (people) => kitchen.draft(dish.id, people)) : null
     }
+    case 'menu':
+      return bookPage(bookAt(id), part, soon, {
+        origin,
+        moved(address) {
+          // Turning to another region replaces the address, so Back still leaves in one step.
+          history.replaceState(history.state, '', address)
+          shownAt = address
+          through = wayBack(...parts(address))
+        },
+        again: () => void route(),
+      })
     case 'plan':
       return planPage(kitchen, { open, settings, origin }, id === 'week')
     case 'planner':
@@ -211,14 +233,30 @@ function open(card: RecipeCard, portions?: string) {
   history.pushState(null, '', recipeUrl(card))
   void route(portions)
 }
+/** The recipe at an address. One that is being cooked opens, however someone has chosen to eat since. */
+function dishAt(id: string | undefined, version: string | undefined) {
+  const is = (c: RecipeCard) => c.id === id && (!version || c.version === version)
+  const cooking = (c: RecipeCard) => kitchen.active.some(({ snapshot }) => snapshot.recipe.id === c.id)
+  return kitchen.cards.find(is) ?? kitchen.every.find((c) => is(c) && cooking(c))
+}
+/** Whether a dish is on the menu, and only kept from this person by how they eat. */
+async function hides(kind: string, id: string | undefined) {
+  if (kitchen.every.some((c) => c.id === id)) return !kitchen.cards.some((c) => c.id === id)
+  return kind === 'dish' && eats() !== 'any' && (await everyDish()).some((dish) => dish.id === id)
+}
+/** An address such as `#/menu/europe/italy`, in its parts. */
+function parts(address: string): [kind?: string, id?: string, part?: string] {
+  const [path = ''] = address.split('?')
+  const [, kind, id, part] = path.split('/')
+  return [kind, id, part]
+}
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
-  const [path = ''] = location.hash.split('?')
-  const [, kind, id, version] = path.split('/')
-  const waits = kind === 'explore' || kind === 'dish' || (kind === 'chefs' && id)
+  const [kind, id, version] = parts(location.hash)
+  const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
   const soon = waits ? await comingSoon() : []
   if (token !== revision) return
-  const page = pageFor(kind, id, soon)
+  const page = pageFor(kind, id, version, soon)
   if (page) {
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     const dish = kind === 'dish' ? (id ?? null) : null
@@ -226,12 +264,19 @@ async function route(portions?: string, arrival = 0) {
     show(page, chef && !left ? `chef-${chef}` : (dish ?? left))
     lastChef = chef
     lastDish = dish
-    if (!dish) through = wayBack(kind, id)
+    if (!dish) through = wayBack(kind, id, version)
     if (kind === 'explore' || kind === 'plan' || kind === 'planner')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
   }
-  const card = kitchen.cards.find((c) => c.id === id && (!version || c.version === version))
+  const card = dishAt(id, version)
+  // A dish this person is not shown gives way to its version with another meat, or to the rest.
+  if (!card && (kind === 'recipe' || kind === 'dish') && (await hides(kind, id))) {
+    if (token !== revision) return
+    const instead = standIn(kitchen.cards, id)
+    history.replaceState(null, '', instead ? recipeUrl(instead) : EXPLORE)
+    return route(portions, arrival)
+  }
   // An address kept from when the dish was still to come opens its recipe now that there is one.
   if ((kind !== 'recipe' && kind !== 'dish') || !card) {
     failure()
@@ -275,7 +320,8 @@ const visit = (way: Way) => () => {
   location.hash = way.href
 }
 /** Which page a dish opened from this one goes back to. Nothing means the collection. */
-function wayBack(kind: string | undefined, id: string | undefined): Way | null {
+function wayBack(kind?: string, id?: string, part?: string): Way | null {
+  if (kind === 'menu') return { name: bookName(bookAt(id)), href: bookPath(bookAt(id), part) }
   if (kind === 'planner' && !id) return { name: plannerName(), href: '#/planner' }
   const chef = kind === 'chefs' ? chefById(id) : undefined
   return chef ? { name: chef.name, href: chefPath(chef.id) } : null
@@ -366,6 +412,7 @@ function settings() {
           forgetWish()
           forgetWeek()
           forgetMeat()
+          forgetAnswers()
           await forgetCloud()
           location.reload()
         } catch {
@@ -386,13 +433,28 @@ function settings() {
   body.append(
     el('h3', '', icon(Languages), t('Language', 'Wika', 'Lingua')),
     picker,
-    el(
-      'h3',
-      '',
-      icon(Bone),
-      t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
+    el('h3', '', icon(CookingPot), t('How you eat', 'Paano ka kumain', 'Come mangi')),
+    button(
+      'choice',
+      fill(t('How you eat: {name}', 'Paano ka kumain: {name}', 'Come mangi: {name}'), {
+        name: dietName(eats()),
+      }),
+      () => afterClose(dialog, () => askAgain(asking)),
+      dietName(eats()),
+      icon(ChevronRight, 18),
     ),
-    meatPicker((meat) => afterClose(dialog, () => swap(meat))),
+    // Someone who eats no meat has none to choose.
+    ...(offersMeat('beef')
+      ? [
+          el(
+            'h3',
+            '',
+            icon(Bone),
+            t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
+          ),
+          meatPicker((meat) => afterClose(dialog, () => swap(meat))),
+        ]
+      : []),
     // The three belong together, so one name and one look over all of them is enough.
     el('h3', '', icon(Palette), t('Theme', 'Tema', 'Tema')),
     palettePicker(accents.mark),
@@ -406,9 +468,9 @@ function settings() {
       'p',
       'quiet',
       t(
-        'No account. No location. Your data here is temporary.',
-        'Walang account. Walang lokasyon. Pansamantala ang datos mo rito.',
-        'Nessun account. Nessuna posizione. I tuoi dati qui sono temporanei.',
+        'No account. No location. Your answers stay on this device until you erase them.',
+        'Walang account. Walang lokasyon. Nasa device mo lang ang mga sagot mo hanggang burahin mo.',
+        'Nessun account. Nessuna posizione. Le tue risposte restano su questo dispositivo finché non le cancelli.',
       ),
     ),
     el(
@@ -443,6 +505,14 @@ function disconnected() {
   active?.refresh()
   screen?.refresh?.()
 }
+/** Answers change which dishes there are, so the page on the screen is made again. */
+const asking = {
+  kitchen,
+  origin,
+  done: () => {
+    if (kitchen.every.length) void route()
+  },
+}
 applyPalette()
 applyAccent()
 followPhone()
@@ -467,7 +537,9 @@ if ('serviceWorker' in navigator)
 // and then again. For the three written languages nothing is fetched.
 void speak(tongue, false)
   .then(() => {
-    // A first visit is welcomed at once. The dishes go on loading behind the welcome.
+    // A first visit is welcomed at once. The dishes go on loading behind the welcome, and under
+    // it wait the first questions, so no dish is seen before they are answered.
+    askFirst(asking)
     welcome()
     return kitchen.init()
   })

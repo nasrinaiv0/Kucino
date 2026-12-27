@@ -1,0 +1,213 @@
+{
+ "id": "tiroler_grostl",
+ "place": {
+  "en": "Tyrol",
+  "fil": "Tyrol",
+  "it": "Tirolo"
+ },
+ "about": {
+  "en": "Tyrolean cooks turn yesterday’s roast and boiled potatoes into Gröstl. A wide, hot skillet leaves enough space for the potatoes to form their crisp golden edges.",
+  "fil": "Ginagawang Gröstl ng mga kusinero sa Tyrol ang natirang roast at nilagang patatas kahapon. Sa malapad at mainit na kawali, may sapat na puwang ang patatas para magkaroon ng malutong at golden na gilid.",
+  "it": "I cuochi tirolesi trasformano in Gröstl l’arrosto e le patate lesse del giorno prima. Una padella larga e calda lascia spazio perché le patate facciano bordi dorati e croccanti."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 skillet portion with 1 egg",
+  "fil": "1 bahagi mula sa kawali na may 1 itlog",
+  "it": "1 porzione dalla padella con 1 uovo"
+ },
+ "minutes": {
+  "total": 35,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 535,
+  "protein": 36,
+  "carbs": 44,
+  "fat": 24,
+  "saturated": 11,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cold boiled waxy potatoes",
+      "fil": "Malamig na nilagang waxy potatoes",
+      "it": "Patate a pasta soda lesse e fredde"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked roast beef",
+      "fil": "Lutong roast beef",
+      "it": "Arrosto di manzo cotto"
+     },
+     "amount": {
+      "min": "280",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon",
+      "fil": "Smoked bacon",
+      "it": "Pancetta affumicata"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caraway seeds",
+      "fil": "Caraway seeds",
+      "it": "Semi di cumino dei prati"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Pepper",
+      "fil": "Paminta",
+      "it": "Pepe"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Peel and slice the potatoes 5 mm thick. Cut the beef into thin strips. Fry the bacon in a large skillet over medium heat until it starts to crisp, about 5 minutes.",
+    "fil": "Balatan at hiwain ang patatas nang 5 mm ang kapal. Hiwain ang baka nang maninipis na strip. Iprito ang bacon sa malaking kawali sa katamtamang apoy hanggang magsimulang lumutong, mga 5 minuto.",
+    "it": "Sbucciate le patate e tagliatele a fette di 5 mm. Tagliate il manzo a striscioline. Rosolate la pancetta in una padella grande a fuoco medio finché comincia a diventare croccante, circa 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the onion and cook for another 5 minutes until golden. Lift both out, leaving the fat behind. Add 25 g butter and fry the potatoes in two batches, turning only when each side has browned.",
+    "fil": "Idagdag ang sibuyas at lutuin nang 5 minuto pa hanggang golden. Hanguin ang dalawa at iwan ang mantika. Magdagdag ng 25 g butter at iprito ang patatas sa dalawang salang, baligtarin lang kapag brown na ang bawat panig.",
+    "it": "Aggiungete la cipolla e cuocete per altri 5 minuti, finché è dorata. Togliete entrambe, lasciando il grasso. Aggiungete 25 g di burro e friggete le patate in due volte, girandole solo quando ogni lato è dorato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return the potatoes, onion and bacon to the pan with the beef and caraway. Season with salt and pepper. Toss over medium heat until the leftovers are hot throughout, at least 74°C.",
+    "fil": "Ibalik sa kawali ang patatas, sibuyas at bacon kasama ang baka at caraway. Timplahan ng asin at paminta. Haluin sa katamtamang apoy hanggang mainit ang buong natirang ulam, hindi bababa sa 74°C.",
+    "it": "Rimettete in padella patate, cipolla e pancetta con il manzo e il cumino dei prati. Salate e pepate. Saltate a fuoco medio finché gli avanzi sono caldi in ogni punto, almeno a 74°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile melt the remaining butter in another skillet. Crack in the eggs and fry gently, covered, until the whites and yolks are set. Divide the potatoes and beef among plates. Top each with an egg and parsley.",
+    "fil": "Samantala, tunawin ang natirang butter sa isa pang kawali. Basagin ang itlog at iprito nang marahan, may takip, hanggang buo na ang puti at pula. Hatiin sa mga plato ang patatas at baka. Patungan ang bawat isa ng itlog at parsley.",
+    "it": "Intanto sciogliete il burro rimasto in un’altra padella. Rompetevi le uova e friggetele piano, coperte, finché albumi e tuorli sono rappresi. Dividete patate e manzo nei piatti. Completate ognuno con un uovo e prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 120
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,157 @@
+{
+ "id": "socca_nicoise",
+ "place": {
+  "en": "Nice, Provence",
+  "fil": "Nice, Provence",
+  "it": "Nizza, Provenza"
+ },
+ "about": {
+  "en": "At market stalls in Nice, socca is scraped from broad pans and eaten piping hot. A thin layer of batter and strong top heat produce the characteristic blisters.",
+  "fil": "Sa mga puwesto sa palengke ng Nice, kinakayod ang socca mula sa malalapad na kawali at kinakaing umuusok pa. Manipis na batter at malakas na init sa ibabaw ang gumagawa ng mga paltos nito.",
+  "it": "Nei banchi del mercato di Nizza la socca si stacca da larghe teglie e si mangia bollente. Uno strato sottile di pastella e un forte calore dall’alto creano le tipiche bolle."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Half a 28 cm flatbread",
+  "fil": "Kalahati ng 28 cm na flatbread",
+  "it": "Mezza focaccina da 28 cm"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 30
+ },
+ "rest": {
+  "en": "30 min rest",
+  "fil": "30 min na pahinga",
+  "it": "30 min di riposo"
+ },
+ "nutrition": {
+  "energy": 212,
+  "protein": 7,
+  "carbs": 18,
+  "fat": 12,
+  "saturated": 2,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Chickpea flour",
+      "fil": "Chickpea flour",
+      "it": "Farina di ceci"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cool water",
+      "fil": "Malamig-lamig na tubig",
+      "it": "Acqua fresca"
+     },
+     "amount": {
+      "min": "275",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Freshly crushed black pepper",
+      "fil": "Bagong dikdik na itim na paminta",
+      "it": "Pepe nero appena pestato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Sift chickpea flour into a bowl. Whisk in water gradually to make a smooth, pourable batter. Whisk in salt and 1 tbsp olive oil. Rest for 30 minutes.",
+    "fil": "Salain ang chickpea flour sa mangkok. Unti-unting ihalo ang tubig hanggang makinis at naibubuhos na batter. Ihalo ang asin at 1 tbsp olive oil. Pahingahin nang 30 minuto.",
+    "it": "Setacciate la farina di ceci in una ciotola. Unite l’acqua poco a poco, mescolando con la frusta, fino a una pastella liscia e fluida. Aggiungete sale e 1 cucchiaio d’olio d’oliva. Fate riposare 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 250°C. Place a 28 cm cast-iron skillet on an upper rack to heat for at least 15 minutes.",
+    "fil": "Painitin ang oven sa 250°C. Ilagay ang 28 cm na cast-iron na kawali sa itaas na rack at painitin nang hindi bababa sa 15 minuto.",
+    "it": "Scaldate il forno a 250°C. Mettete una padella di ghisa da 28 cm su un ripiano alto a scaldare per almeno 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Skim foam and stir the batter. Using oven gloves, take out the skillet and swirl in 1 tbsp oil. Pour in half the batter and tilt quickly to cover the bottom.",
+    "fil": "Alisin ang bula at haluin ang batter. Naka-oven gloves, ilabas ang kawali at iikot dito ang 1 tbsp oil. Ibuhos ang kalahati ng batter at ikiling agad para matakpan ang ilalim.",
+    "it": "Schiumate e mescolate la pastella. Con i guanti da forno, estraete la padella e distribuitevi 1 cucchiaio d’olio. Versate metà della pastella e inclinate subito per coprire il fondo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 6-8 minutes until set. Switch to the oven grill and blister the surface for 1-2 minutes, watching closely.",
+    "fil": "I-bake nang 6-8 minuto hanggang mabuo. Lumipat sa grill ng oven at papaltusin ang ibabaw nang 1-2 minuto, bantayang mabuti.",
+    "it": "Cuocete 6-8 minuti, finché si rassoda. Passate al grill e fate formare le bolle per 1-2 minuti, controllando bene."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Loosen with a spatula, tear into wedges and sprinkle generously with pepper. Return oven to 250°C and repeat with remaining oil and batter.",
+    "fil": "Tuklapin gamit ang spatula, punitin nang pa-wedge at budburan nang marami ng paminta. Ibalik ang oven sa 250°C at ulitin sa natitirang oil at batter.",
+    "it": "Staccate con una spatola, spezzate a spicchi e spolverate con abbondante pepe. Riportate il forno a 250°C e ripetete con l’olio e la pastella rimasti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 44
+ },
+ "checked": [],
+ "unsure": ""
+}

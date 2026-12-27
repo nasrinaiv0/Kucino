@@ -1,0 +1,220 @@
+{
+ "id": "cepelinai",
+ "place": {
+  "en": "Lithuanian home kitchens",
+  "fil": "Mga kusina sa bahay sa Lithuania",
+  "it": "Cucine di casa lituane"
+ },
+ "about": {
+  "en": "These Lithuanian dumplings take their name from their airship shape. Returning the potato starch that settles beneath the squeezed juice helps the shells hold together in the pot.",
+  "fil": "Galing sa hugis nilang parang airship ang pangalan ng mga Lithuanian dumpling na ito. Ang pagbabalik ng potato starch na naiiwan sa ilalim ng pinigang katas ay tumutulong para hindi mabiyak ang balot sa kaldero.",
+  "it": "Questi gnocchi ripieni lituani prendono il nome dalla loro forma a dirigibile. Rimettere nell’impasto l’amido che si deposita sotto il succo strizzato aiuta gli involucri a restare compatti in pentola."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "2 stuffed dumplings with bacon and cream",
+  "fil": "2 pinalamanang dumpling na may bacon at cream",
+  "it": "2 gnocchi ripieni con pancetta e panna acida"
+ },
+ "minutes": {
+  "total": 100,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 743,
+  "protein": 27,
+  "carbs": 83,
+  "fat": 34,
+  "saturated": 13,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "raw, peeled",
+      "fil": "hilaw, binalatan",
+      "it": "crude, sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Boiled potatoes",
+      "fil": "Nilagang patatas",
+      "it": "Patate lesse"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cooled",
+      "fil": "pinalamig",
+      "it": "raffreddate"
+     }
+    },
+    {
+     "food": {
+      "en": "Potato starch",
+      "fil": "Potato starch",
+      "it": "Fecola di patate"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne di maiale macinata"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "220",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "pinong dice",
+      "it": "a dadini fini"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Streaky bacon",
+      "fil": "Streaky bacon",
+      "it": "Pancetta tesa"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "naka-dice",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix pork with half an onion, ½ tsp salt and pepper. Refrigerate. Finely grate the raw potatoes. Squeeze firmly through a cloth into a bowl and let the juice settle for 5 minutes.",
+    "fil": "Haluin ang giniling na baboy sa kalahating sibuyas, ½ kutsaritang asin at paminta. Ilagay sa ref. Kayurin nang pino ang hilaw na patatas. Pigaing mabuti sa tela sa ibabaw ng mangkok at hayaang tumining ang katas nang 5 minuto.",
+    "it": "Mescolate il maiale con mezza cipolla, ½ cucchiaino di sale e il pepe. Mettete in frigorifero. Grattugiate finemente le patate crude. Strizzatele con forza in un telo sopra una ciotola e lasciate riposare il succo per 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour off the juice, keeping the white sediment. Combine sediment, squeezed potatoes, mashed boiled potatoes, potato starch and remaining salt.",
+    "fil": "Itapon ang katas pero itira ang puting latak. Pagsamahin ang latak, pinigang patatas, na-mash na nilagang patatas, potato starch at natirang asin.",
+    "it": "Eliminate il succo tenendo il deposito bianco. Unite il deposito, le patate strizzate, le patate lesse schiacciate, la fecola e il sale rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide potato dough into 8 portions. With damp hands, flatten each into a thick oval. Enclose an eighth of the pork, smoothing all seams and tapering the ends.",
+    "fil": "Hatiin ang masang patatas sa 8 bahagi. Gamit ang basang kamay, pitpitin ang bawat isa sa makapal na oval. Balutin ang ikawalong bahagi ng baboy, pakinisin ang lahat ng dugtungan at patulisin ang magkabilang dulo.",
+    "it": "Dividete l’impasto di patate in 8 porzioni. Con le mani umide, appiattite ciascuna in un ovale spesso. Racchiudetevi un ottavo del maiale, lisciando tutte le giunture e assottigliando le estremità."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower carefully into a wide pot of barely simmering water. Cook in two pots if crowded. Simmer gently for 25-35 minutes, until the potato shell is tender and the center of each reaches 71°C.",
+    "fil": "Dahan-dahang ilubog sa malapad na kaldero ng tubig na halos hindi kumukulo. Gumamit ng dalawang kaldero kung siksikan. Pakuluan nang marahan nang 25-35 minuto, hanggang malambot ang balot na patatas at umabot sa 71°C ang gitna ng bawat isa.",
+    "it": "Calateli con cura in una pentola larga di acqua che sobbolle appena. Usate due pentole se stanno stretti. Fate sobbollire dolcemente per 25-35 minuti, finché l’involucro di patate è tenero e il centro di ciascuno raggiunge 71°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, fry bacon until crisp. Add remaining onion and cook until golden, about 8 minutes. Lift out dumplings with a slotted spoon. Top with bacon, onion and sour cream.",
+    "fil": "Samantala, iprito ang bacon hanggang malutong. Ilagay ang natirang sibuyas at lutuin hanggang golden, mga 8 minuto. Hanguin ang dumplings gamit ang sandok na butas-butas. Ipatong ang bacon, sibuyas at sour cream.",
+    "it": "Nel frattempo, rosolate la pancetta finché è croccante. Unite la cipolla rimasta e cuocete finché è dorata, circa 8 minuti. Scolate gli gnocchi con una schiumarola. Completate con pancetta, cipolla e panna acida."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 156
+ },
+ "checked": [],
+ "unsure": ""
+}

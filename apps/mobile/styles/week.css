@@ -5,14 +5,14 @@
     /* The round button floats at this corner. */
     padding-inline-end: 54px;
   }
-  .strip {
+  .week-strip {
     position: relative;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     max-width: 560px;
     font-variant-numeric: tabular-nums;
   }
-  .page-scroll > .strip {
+  .page-scroll > .week-strip {
     margin-inline: calc(var(--edge) - 8px);
   }
   .strip-pill {
@@ -141,24 +141,6 @@
   .meal.open small {
     font-size: 0.94rem;
     color: var(--ink);
-  }
-  .caution {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--sub);
-  }
-  .caution svg {
-    flex: none;
-  }
-  .photo-card .caution {
-    position: relative;
-    margin-top: 3px;
-    padding-inline: 14px;
-    font-size: 0.86rem;
-    color: #ffe0a3;
   }
   .planner-foot {
     display: grid;

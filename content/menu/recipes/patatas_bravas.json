@@ -1,0 +1,227 @@
+{
+ "id": "patatas_bravas",
+ "place": {
+  "en": "Madrid",
+  "fil": "Madrid",
+  "it": "Madrid"
+ },
+ "about": {
+  "en": "Madrid’s bravas sauce gets its red color from paprika. A little flour binds it to the broth, giving a smooth sauce that clings to the fried potatoes.",
+  "fil": "Sa paprika galing ang pulang kulay ng bravas sauce ng Madrid. Kaunting harina ang nagdidikit nito sa sabaw, kaya makinis ang sauce at kumakapit sa pritong patatas.",
+  "it": "La salsa brava di Madrid deve il colore rosso alla paprika. Un po’ di farina la lega al brodo e dà una salsa liscia che avvolge le patate fritte."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 tapas plate with paprika sauce",
+  "fil": "1 platong tapas na may paprika sauce",
+  "it": "1 piatto di tapas con salsa alla paprika"
+ },
+ "minutes": {
+  "total": 85,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 393,
+  "protein": 5,
+  "carbs": 41,
+  "fat": 24,
+  "saturated": 3,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for the sauce",
+      "fil": "para sa sauce",
+      "it": "per la salsa"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "dinikdik",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprika dolce"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot smoked paprika",
+      "fil": "Maanghang na smoked paprika",
+      "it": "Paprika affumicata piccante"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Chicken or vegetable broth",
+      "fil": "Sabaw ng manok o gulay",
+      "it": "Brodo di pollo o vegetale"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong asin-dagat",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut potatoes into rough 3 cm chunks. Rinse under cold water and dry thoroughly on a towel.",
+    "fil": "Hiwain ang patatas sa di-pantay na piraso na 3 cm. Banlawan sa malamig na tubig at tuyuing mabuti sa tuwalya.",
+    "it": "Tagliate le patate a pezzi irregolari di 3 cm. Sciacquatele sotto l’acqua fredda e asciugatele bene su un canovaccio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion in 2 tbsp oil over medium heat for 8 minutes. Add garlic for 1 minute. Stir in flour and cook for 2 minutes. Remove from heat and mix in both paprikas.",
+    "fil": "Palambutin ang sibuyas sa 2 tbsp na mantika sa katamtamang apoy nang 8 minuto. Ilagay ang bawang nang 1 minuto. Ihalo ang harina at lutuin nang 2 minuto. Alisin sa apoy at ihalo ang dalawang paprika.",
+    "it": "Fate appassire la cipolla in 2 cucchiai di olio a fuoco medio per 8 minuti. Aggiungete l’aglio per 1 minuto. Unite la farina e cuocete 2 minuti. Togliete dal fuoco e incorporate le due paprike."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk in broth gradually. Simmer 10 minutes, stirring, until lightly thickened. Purée carefully with a stick blender and keep warm.",
+    "fil": "Unti-unting ibuhos ang sabaw habang binabati. Pakuluin nang mahina nang 10 minuto, hinahalo, hanggang bahagyang lumapot. Maingat na i-puree gamit ang stick blender at panatilihing mainit.",
+    "it": "Versate il brodo poco alla volta, mescolando con la frusta. Fate sobbollire 10 minuti, mescolando, finché si addensa leggermente. Frullate con attenzione con il frullatore a immersione e tenete in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat frying oil to 150°C in a deep pot no more than one-third full. Fry potatoes in small batches for 7-9 minutes until tender but pale. Drain on a rack.",
+    "fil": "Painitin ang pamprito sa 150°C sa malalim na kaldero na hanggang one-third lang ang laman. Iprito ang patatas nang paunti-unti nang 7-9 minuto hanggang malambot pero maputla pa. Patuluin sa rack.",
+    "it": "Scaldate l’olio per friggere a 150°C in una pentola profonda, riempita per non più di un terzo. Friggete le patate poche alla volta per 7-9 minuti, finché sono tenere ma ancora chiare. Scolatele su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Raise oil to 185°C. Fry again in batches for 2-3 minutes until crisp. Drain, season with salt and spoon hot sauce across the middle so the edges stay crunchy.",
+    "fil": "Itaas ang mantika sa 185°C. Iprito ulit nang pa-batch nang 2-3 minuto hanggang malutong. Patuluin, asinan at isandok ang mainit na sauce sa gitna para manatiling malutong ang mga gilid.",
+    "it": "Portate l’olio a 185°C. Friggete di nuovo poche alla volta per 2-3 minuti, finché sono croccanti. Scolate, salate e versate la salsa calda al centro, così i bordi restano croccanti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 54
+ },
+ "checked": [],
+ "unsure": "Bought broth often holds celery; check the label."
+}

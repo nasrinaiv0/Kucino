@@ -19,7 +19,7 @@ export type Said = {
   unchecked: string[]
 }
 type Title = (recipeId: string) => string
-/** Kucino has looked for eight allergens. Any other food is named, and nothing is promised. */
+/** Kucino has looked for the allergens on its list only. Any other food is named, and nothing is promised. */
 const cannotCheck = (words: string[]) =>
   fill(
     t(

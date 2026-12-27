@@ -1,4 +1,5 @@
 /** The planner: one day of the week at a time, as large pictures. */
+
 import { animate } from 'motion/mini'
 import { MEALS, type Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
@@ -6,7 +7,7 @@ import type { Kitchen } from '../data.ts'
 import { cautionOf } from '../facts/caution.ts'
 import { Basket, ChevronRight, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
-import { gather } from '../meats/family.ts'
+import { gather, standIn } from '../meats/family.ts'
 import { readWish } from '../plan/wish.ts'
 import { mealIn } from '../plan/words.ts'
 import { head } from '../shell/chrome.ts'
@@ -18,6 +19,7 @@ import { type Dated, daysFrom, keyOf, planned, withMeal } from './days.ts'
 import { mealCard } from './meals.ts'
 import { dayName } from './names.ts'
 import { chooseDish } from './picker.ts'
+import { shownWeek } from './shown.ts'
 import { plannedMeal } from './slot.ts'
 import { keepWeek, onWeek, theWeek } from './store.ts'
 import { strip } from './strip.ts'
@@ -50,7 +52,7 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
       last = days[index] ? keyOf(days[index]) : null
     },
   })
-  const find = (id: string | undefined) => kitchen.cards.find((card) => card.id === id) ?? null
+  const find = (id: string | undefined) => standIn(kitchen.cards, id)
   const cardFor = ({ day, meal }: Slot) => find(week[day]?.[meal])
   const title = ({ day }: Slot) => {
     const ahead = days.findIndex((date) => keyOf(date) === day)
@@ -147,7 +149,7 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
         return section
       }),
     )
-    shop.hidden = !planned(week)
+    shop.hidden = !planned(shownWeek(week, kitchen.cards))
     help.hidden = !shop.hidden
     if (focused)
       row.root.querySelector<HTMLElement>(`[data-slot="${focused}"]`)?.focus({ preventScroll: true })

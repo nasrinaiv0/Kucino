@@ -1,0 +1,178 @@
+{
+ "id": "quiche_lorraine",
+ "place": {
+  "en": "Lorraine",
+  "fil": "Lorraine",
+  "it": "Lorena"
+ },
+ "about": {
+  "en": "In Lorraine, the egg and cream mixture is called a migaine. This version lets the smoked bacon season the soft custard and keeps the pastry crisp by baking it twice.",
+  "fil": "Sa Lorraine, migaine ang tawag sa halong itlog at cream. Dito, ang smoked bacon ang nagpapalasa sa malambot na custard at dalawang beses na bine-bake ang pastry para manatiling malutong.",
+  "it": "In Lorena il composto di uova e panna si chiama migaine. In questa versione la pancetta affumicata insaporisce la crema morbida e la doppia cottura mantiene croccante la pasta."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 wedge, one sixth of the quiche",
+  "fil": "1 hiwa, sangkanim ng quiche",
+  "it": "1 fetta, un sesto della quiche"
+ },
+ "minutes": {
+  "total": 100,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 517,
+  "protein": 12,
+  "carbs": 25,
+  "fat": 41,
+  "saturated": 22,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Unsweetened shortcrust pastry",
+      "fil": "Shortcrust pastry na walang asukal",
+      "it": "Pasta brisée non zuccherata"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked slab bacon",
+      "fil": "Buong smoked bacon",
+      "it": "Pancetta affumicata in un pezzo"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwa nang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca da montare"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Ginadgad na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Roll pastry to a 30 cm circle. Ease into a 24 cm tart tin with a removable base. Trim and chill 20 minutes while the oven heats to 200°C.",
+    "fil": "Padapain ang pastry nang 30 cm na bilog. Ilapat sa 24 cm na tart tin na natatanggal ang ilalim. Gupitan at palamigin nang 20 minuto habang pinapainit ang oven sa 200°C.",
+    "it": "Stendete la pasta in un disco di 30 cm. Adagiatela in uno stampo da crostata di 24 cm con fondo amovibile. Rifilate e mettete in frigo 20 minuti mentre il forno si scalda a 200°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Line the case with baking paper and baking weights. Bake for 15 minutes. Remove weights and paper and bake another 6 minutes until the base is dry. Lower oven to 175°C.",
+    "fil": "Lagyan ang pastry ng baking paper at pabigat. I-bake nang 15 minuto. Alisin ang pabigat at papel at i-bake pa nang 6 minuto hanggang tuyo ang ilalim. Ibaba ang oven sa 175°C.",
+    "it": "Foderate il guscio con carta forno e pesi. Cuocete 15 minuti. Togliete pesi e carta e cuocete altri 6 minuti, finché il fondo è asciutto. Abbassate il forno a 175°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, fry bacon in a dry pan over medium heat for 6-8 minutes until lightly browned and cooked through. Drain well on paper towels.",
+    "fil": "Habang hinihintay, iprito ang bacon sa tuyong kawali sa medium na apoy nang 6-8 minuto hanggang bahagyang brown at luto. Patuluin nang mabuti sa paper towel.",
+    "it": "Intanto rosolate la pancetta in una padella asciutta a fuoco medio per 6-8 minuti, finché è leggermente dorata e cotta. Scolatela bene su carta da cucina."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat eggs lightly with cream, salt, pepper and nutmeg. Scatter the bacon in the shell. Set the tin on a baking sheet and pour in custard.",
+    "fil": "Batihin nang bahagya ang itlog kasama ang cream, asin, paminta at nutmeg. Ikalat ang bacon sa pastry. Ipatong ang tin sa baking sheet at ibuhos ang custard.",
+    "it": "Sbattete leggermente le uova con panna, sale, pepe e noce moscata. Distribuite la pancetta nel guscio. Mettete lo stampo su una teglia e versate il composto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake 30-35 minutes until the center barely trembles and reaches 71°C. Rest 12 minutes before removing from the tin.",
+    "fil": "I-bake nang 30-35 minuto hanggang bahagya na lang umaalog ang gitna at umabot sa 71°C. Pahingahin nang 12 minuto bago alisin sa tin.",
+    "it": "Cuocete 30-35 minuti, finché il centro trema appena e raggiunge 71°C. Fate riposare 12 minuti prima di sformare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 31
+ },
+ "checked": [],
+ "unsure": "Bought shortcrust pastry may contain lard; vegetarians should check (the dish has bacon anyway)."
+}

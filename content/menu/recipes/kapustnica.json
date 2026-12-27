@@ -1,0 +1,248 @@
+{
+ "id": "kapustnica",
+ "place": {
+  "en": "Slovak winter kitchens",
+  "fil": "Mga kusinang Slovak kapag taglamig",
+  "it": "Cucine slovacche d’inverno"
+ },
+ "about": {
+  "en": "Slovak families make many versions of kapustnica around Christmas. This smoky winter version pairs dried forest mushrooms with two kinds of pork and a spoonful of sweet paprika.",
+  "fil": "Maraming bersiyon ng kapustnica ang mga pamilyang Slovak tuwing Pasko. Sa mausok na bersiyong pangtaglamig na ito, ang tuyong kabute sa gubat ay may kasamang dalawang klase ng baboy at isang kutsarang sweet paprika.",
+  "it": "Le famiglie slovacche preparano molte versioni di kapustnica a Natale. Questa versione invernale e affumicata abbina funghi di bosco secchi a due tipi di maiale e un cucchiaio di paprika dolce."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 deep bowl of soup",
+  "fil": "1 malalim na mangkok ng sopas",
+  "it": "1 ciotola fonda di zuppa"
+ },
+ "minutes": {
+  "total": 100,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 284,
+  "protein": 20,
+  "carbs": 11,
+  "fat": 18,
+  "saturated": 7,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried porcini",
+      "fil": "Tuyong porcini",
+      "it": "Porcini secchi"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked smoked sausage",
+      "fil": "Lutong smoked sausage",
+      "it": "Salsiccia affumicata cotta"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onion",
+      "fil": "Malaking sibuyas",
+      "it": "Cipolla grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "170",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "tinadtad nang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Mantika ng baboy (lard)",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Sweet paprika",
+      "it": "Paprika dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sauerkraut",
+      "fil": "Sauerkraut",
+      "it": "Crauti"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "brine reserved",
+      "fil": "itabi ang katas",
+      "it": "salamoia tenuta da parte"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked smoked pork",
+      "fil": "Lutong smoked pork",
+      "it": "Maiale affumicato cotto"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwang cubes",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak porcini in hot water for 25 minutes. Lift out and slice them. Pour the soaking water through a fine coffee filter to trap grit.",
+    "fil": "Ibabad ang porcini sa mainit na tubig 25 minuto. Hanguin at hiwain. Salain ang pinagbabaran sa pinong coffee filter para maalis ang buhangin.",
+    "it": "Mettete in ammollo i porcini in acqua calda per 25 minuti. Scolateli e affettateli. Filtrate l’acqua di ammollo con un filtro da caffè fine per trattenere la sabbia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the sausage into thick coins. Brown in lard in a deep pot for 4 minutes, then remove. Cook the onion in the same fat until golden, about 8 minutes.",
+    "fil": "Hiwain ang sausage sa makakapal na bilog. Papulahin sa lard sa malalim na kaldero 4 minuto, saka hanguin. Lutuin ang sibuyas sa parehong mantika hanggang ginintuan, mga 8 minuto.",
+    "it": "Tagliate la salsiccia a rondelle spesse. Rosolatela nello strutto in una pentola profonda per 4 minuti, poi toglietela. Cuocete la cipolla nello stesso grasso finché è dorata, circa 8 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add garlic and cook for 30 seconds. Pull the pot off the heat, stir in paprika and immediately pour in the mushroom liquid to keep the spice from scorching.",
+    "fil": "Idagdag ang bawang at lutuin 30 segundo. Alisin ang kaldero sa apoy, ihalo ang paprika at agad ibuhos ang pinagbabaran ng kabute para hindi masunog ang pampalasa.",
+    "it": "Aggiungete l’aglio e cuocete 30 secondi. Togliete la pentola dal fuoco, unite la paprika e versate subito il liquido dei funghi per non bruciare la spezia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add sauerkraut, water, mushrooms, smoked pork, bay leaves and pepper. Cover and simmer gently for 45 minutes.",
+    "fil": "Idagdag ang sauerkraut, tubig, kabute, smoked pork, laurel at paminta. Takpan at pakuluan nang mahina 45 minuto.",
+    "it": "Aggiungete crauti, acqua, funghi, maiale affumicato, alloro e pepe. Coprite e fate sobbollire dolcemente per 45 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return sausage and simmer for 15 minutes more. Once the cabbage is tender, remove bay leaves. Taste, adding reserved brine a spoonful at a time for extra tang.",
+    "fil": "Ibalik ang sausage at pakuluan pa nang mahina 15 minuto. Kapag malambot na ang repolyo, alisin ang laurel. Tikman at dagdagan ng itinabing katas ng sauerkraut, paisa-isang kutsara, para mas umasim.",
+    "it": "Rimettete la salsiccia e fate sobbollire altri 15 minuti. Quando il cavolo è tenero, togliete l’alloro. Assaggiate e, per più acidità, aggiungete la salamoia tenuta da parte un cucchiaio alla volta."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 149
+ },
+ "checked": [],
+ "unsure": "Dropped “whole” from safe: the sausage and smoked pork are already cooked."
+}

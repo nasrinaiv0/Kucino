@@ -1,0 +1,163 @@
+{
+ "id": "tarta_de_santiago",
+ "place": {
+  "en": "Santiago de Compostela, Galicia",
+  "fil": "Santiago de Compostela, Galicia",
+  "it": "Santiago de Compostela, Galizia"
+ },
+ "about": {
+  "en": "The silhouette of the Cross of Saint James identifies this Galician almond cake. Finely ground blanched almonds give the low cake its moist, close crumb.",
+  "fil": "Ang hugis ng Krus ni Santiago ang tatak ng almond cake na ito ng Galicia. Ang pinong giniling na binalatang almond ang nagbibigay sa mababang cake ng basa-basa at siksik na laman.",
+  "it": "La sagoma della Croce di San Giacomo identifica questa torta di mandorle galiziana. Le mandorle pelate tritate finemente danno alla torta bassa la sua mollica umida e compatta."
+ },
+ "drink": null,
+ "serves": 10,
+ "portion": {
+  "en": "1 wedge, one tenth of the cake",
+  "fil": "1 hiwa, ikasampung bahagi ng cake",
+  "it": "1 fetta, un decimo della torta"
+ },
+ "minutes": {
+  "total": 75,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 287,
+  "protein": 8,
+  "carbs": 32,
+  "fat": 15,
+  "saturated": 2,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Finely ground blanched almonds",
+      "fil": "Pinong giniling na binalatang almond",
+      "it": "Mandorle pelate tritate finemente"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero fine"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Unwaxed lemon",
+      "fil": "Lemon na walang wax",
+      "it": "Limone non trattato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "finely zested",
+      "fil": "ginadgad nang pino ang balat",
+      "it": "scorza grattugiata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cinnamon",
+      "fil": "Giniling na cinnamon",
+      "it": "Cannella in polvere"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 175°C. Line the base and sides of a 24 cm springform tin with baking paper. Break up any lumps in the ground almonds.",
+    "fil": "Painitin ang oven sa 175°C. Lagyan ng baking paper ang ilalim at gilid ng 24 cm na springform tin. Durugin ang anumang buo-buo sa giniling na almond.",
+    "it": "Scaldate il forno a 175°C. Rivestite di carta da forno il fondo e i bordi di uno stampo a cerniera di 24 cm. Rompete gli eventuali grumi della farina di mandorle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk eggs and sugar by hand until well blended and a little foamy. Stir in the finely grated yellow zest and cinnamon.",
+    "fil": "Batihin ng kamay ang itlog at asukal hanggang halo na at medyo mabula. Ihalo ang pinong ginadgad na dilaw na balat ng lemon at cinnamon.",
+    "it": "Sbattete a mano uova e zucchero finché sono ben amalgamati e un po’ spumosi. Unite la scorza gialla grattugiata finemente e la cannella."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold in almonds in three batches, scraping the bottom of the bowl. Spread the batter evenly in the tin and tap gently to level it.",
+    "fil": "Itiklop ang almond sa tatlong dagdag, kinakayod ang ilalim ng mangkok. Ikalat nang pantay ang batter sa tin at marahang itaktak para pumatag.",
+    "it": "Incorporate le mandorle in tre volte, raschiando il fondo della ciotola. Stendete l’impasto in modo uniforme nello stampo e battetelo leggermente per livellarlo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 30-38 minutes until golden and a skewer in the middle comes out with a few damp crumbs. Cool on a rack and release from the tin.",
+    "fil": "I-bake nang 30-38 minuto hanggang ginintuan at ang skewer na itinusok sa gitna ay may kaunting basang mumo paglabas. Palamigin sa rack at alisin sa tin.",
+    "it": "Cuocete 30-38 minuti, finché è dorata e uno stecchino al centro esce con poche briciole umide. Fate raffreddare su una griglia e sformate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut a pointed Cross of Saint James stencil from clean paper. Center on the cake, sift powdered sugar over it and lift the paper straight up.",
+    "fil": "Gumupit ng matulis na Krus ni Santiago na stencil mula sa malinis na papel. Ilagay sa gitna ng cake, salain ang powdered sugar sa ibabaw at iangat ang papel nang diretso pataas.",
+    "it": "Ritagliate da un foglio pulito una mascherina a forma di Croce di San Giacomo con le punte. Mettetela al centro della torta, setacciate sopra lo zucchero a velo e sollevate il foglio dritto verso l’alto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 58
+ },
+ "checked": [],
+ "unsure": ""
+}

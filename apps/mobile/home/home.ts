@@ -2,12 +2,19 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { chefs } from '../chefs/chefs.ts'
 import { chefTile } from '../chefs/tile.ts'
 import type { Kitchen } from '../data.ts'
+import { answers } from '../diet/choice.ts'
+import { warned } from '../diet/sign.ts'
 import { categories } from '../explore/categories.ts'
+import { cautionOf } from '../facts/caution.ts'
 import { heart } from '../hearts/heart.ts'
 import { topDishes } from '../hearts/top.ts'
 import { ArrowRight, ChevronRight, CookingPot, Ellipsis } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { familyOf, gather } from '../meats/family.ts'
+import { BOOKS } from '../menu/books.ts'
+import { comingSoon } from '../menu/load.ts'
+import { bookCard } from '../menu/table.ts'
+import { readWish } from '../plan/wish.ts'
 import { head } from '../shell/chrome.ts'
 import { logo } from '../shell/logo.ts'
 import { glass } from '../shell/material.ts'
@@ -44,10 +51,14 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const { cards: all } = kitchen
   const cards = gather(all, chosenMeat())
   const last = cards.findIndex((c) => actions.last && familyOf(c.id) === familyOf(actions.last.id))
-  // A photograph greets people first. Failing that, a dish on either side shows at once that
-  // the counter turns.
-  const photographed = cards.findIndex(pictured)
-  const start = last >= 0 ? last : photographed >= 0 ? photographed : Math.min(1, cards.length - 1)
+  const food = readWish()
+  const loved = answers()?.countries ?? []
+  // A photograph of something this person loves and can eat greets them. Failing that, a dish
+  // on either side shows at once that the counter turns.
+  const welcome = (c: RecipeCard) => !cautionOf(c, food) && (!loved.length || loved.includes(c.country))
+  const photographed = cards.findIndex((c) => pictured(c) && welcome(c))
+  const beside = cards.findIndex((c, at) => at > 0 && welcome(c))
+  const start = last >= 0 ? last : photographed >= 0 ? photographed : Math.max(0, beside)
   const name = el('h1', '')
   const place = el('p', 'place')
   const facing = el('div', 'facing', name, place)
@@ -66,14 +77,15 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const love = heart(kitchen, () => shown)
   const top = topDishes(kitchen, cards, actions.open)
   const dishes = deck(cards, start, t('Dishes', 'Mga putahe', 'Piatti'), face, actions.open, (card) =>
-    actions.origin(card.country),
+    warned(card, actions.origin(card.country), food),
   )
   face(start)
   const mine = el('section', 'mine')
   const refresh = () => {
     const busy = kitchen.active.flatMap((session) => {
       const { id, version } = session.snapshot.recipe
-      return all.filter((c) => c.id === id && c.version === version)
+      // A dish on the stove is finished, however someone has chosen to eat since.
+      return kitchen.every.filter((c) => c.id === id && c.version === version)
     })
     const kept = all.filter((c) => kitchen.bookmarked(c.id, c.version) && !busy.includes(c))
     mine.replaceChildren(
@@ -87,6 +99,11 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
     top.refresh()
   }
   refresh()
+  // Under the fold, and filled once the app is open: the first screen never waits for it.
+  const table = el('section', 'on-table')
+  void comingSoon().then((dishes) =>
+    table.replaceChildren(...BOOKS.map((book) => bookCard(book, dishes)).filter((card) => card !== null)),
+  )
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   more.href = '#/chefs'
   const settings = t('Settings', 'Mga setting', 'Impostazioni')
@@ -119,6 +136,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
       ),
       mine,
       top.root,
+      table,
       categories(cards).root,
       chefs.length > 0 &&
         el(

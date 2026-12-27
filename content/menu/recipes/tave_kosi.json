@@ -1,0 +1,212 @@
+{
+ "id": "tave_kosi",
+ "place": {
+  "en": "Elbasan",
+  "fil": "Elbasan",
+  "it": "Elbasan"
+ },
+ "about": {
+  "en": "Elbasan is known for this lamb bake. Its Albanian name refers to the yogurt in the topping, which sets into a tangy custard around the meat.",
+  "fil": "Kilala ang Elbasan sa lutong tupang ito sa oven. Ang pangalan nito sa Albanian ay tumutukoy sa yogurt sa ibabaw, na nabubuo bilang maasim-asim na custard sa paligid ng karne.",
+  "it": "Elbasan è famosa per questo agnello al forno. Il nome albanese richiama lo yogurt della copertura, che si rapprende in una crema asprigna attorno alla carne."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 square with lamb and rice",
+  "fil": "1 kuwadrado na may tupa at kanin",
+  "it": "1 quadrato con agnello e riso"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 502,
+  "protein": 35,
+  "carbs": 19,
+  "fat": 32,
+  "saturated": 15,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless lamb shoulder",
+      "fil": "Laman ng balikat ng tupa na walang buto",
+      "it": "Spalla d’agnello disossata"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng taba",
+      "it": "rifilata"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "White rice",
+      "fil": "Puting bigas",
+      "it": "Riso bianco"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick whole-milk yogurt",
+      "fil": "Malapot na whole-milk yogurt",
+      "it": "Yogurt intero denso"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the lamb into 4 cm pieces. Melt 15 g butter in a heavy pot. Brown the lamb in batches over medium-high heat, about 8 minutes total.",
+    "fil": "Hiwain ang tupa nang tig-4 cm. Tunawin ang 15 g butter sa makapal na kaldero. I-brown ang tupa nang paunti-unti sa medium-high na apoy, mga 8 minuto lahat-lahat.",
+    "it": "Tagliate l’agnello a pezzi di 4 cm. Sciogliete 15 g di burro in una pentola dal fondo spesso. Rosolate l’agnello poco alla volta a fuoco medio-alto, circa 8 minuti in tutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add garlic, salt, pepper and hot water. Cover and simmer gently for 55-65 minutes, until a fork goes in easily. Heat the oven to 190°C.",
+    "fil": "Ilagay ang bawang, asin, paminta at mainit na tubig. Takpan at pakuluin nang mahina nang 55-65 minuto, hanggang madaling tusukin ng tinidor. Painitin ang oven sa 190°C.",
+    "it": "Unite aglio, sale, pepe e acqua calda. Coprite e fate sobbollire piano per 55-65 minuti, finché la forchetta entra facilmente. Scaldate il forno a 190°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer lamb to a 23 × 30 cm baking dish. Measure 400 ml broth, topping up with water if needed. Simmer the rice in 150 ml of it for 8 minutes. Spoon around the meat with any liquid.",
+    "fil": "Ilipat ang tupa sa baking dish na 23 × 30 cm. Sumukat ng 400 ml sabaw, dagdagan ng tubig kung kulang. Pakuluan ang bigas sa 150 ml nito nang 8 minuto. Ikalat sa paligid ng karne kasama ang anumang sabaw.",
+    "it": "Trasferite l’agnello in una teglia di 23 × 30 cm. Misurate 400 ml di brodo, aggiungendo acqua se serve. Fate sobbollire il riso in 150 ml di brodo per 8 minuti. Distribuitelo attorno alla carne con il liquido rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt the remaining butter. Stir in flour for 1 minute. Whisk in the remaining broth and simmer until thick. Cool for 5 minutes.",
+    "fil": "Tunawin ang natirang butter. Haluin ang harina nang 1 minuto. I-whisk ang natirang sabaw at pakuluin nang mahina hanggang lumapot. Palamigin nang 5 minuto.",
+    "it": "Sciogliete il burro rimasto. Mescolatevi la farina per 1 minuto. Unite il brodo rimasto con la frusta e fate sobbollire finché si addensa. Lasciate intiepidire per 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk yogurt and eggs together. Beat in the warm sauce gradually. Pour over the lamb and bake for 30-35 minutes until puffed, golden and set to 74°C in the center. Rest 10 minutes.",
+    "fil": "I-whisk ang yogurt at itlog. Unti-unting ihalo ang mainit-init na sauce. Ibuhos sa tupa at i-bake nang 30-35 minuto hanggang umalsa, ginintuan at umabot sa 74°C ang gitna. Pahingahin nang 10 minuto.",
+    "it": "Sbattete yogurt e uova. Incorporate poco alla volta la salsa tiepida. Versate sull’agnello e infornate per 30-35 minuti, finché è gonfio, dorato e raggiunge 74°C al centro. Lasciate riposare 10 minuti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 194
+ },
+ "checked": [],
+ "unsure": ""
+}

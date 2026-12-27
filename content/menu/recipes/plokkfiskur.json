@@ -1,0 +1,192 @@
+{
+ "id": "plokkfiskur",
+ "place": {
+  "en": "Icelandic coastal kitchens",
+  "fil": "Mga kusina sa baybayin ng Iceland",
+  "it": "Cucine della costa islandese"
+ },
+ "about": {
+  "en": "Icelandic plokkfiskur puts leftover fish and boiled potatoes to work. A thick onion sauce binds the flakes and chunks into a mash that holds its shape on a spoon.",
+  "fil": "Ginagamit ng Icelandic plokkfiskur ang tirang isda at nilagang patatas. Pinagdidikit ng malapot na onion sauce ang mga himay at piraso para maging mash na nananatiling buo sa kutsara.",
+  "it": "Il plokkfiskur islandese recupera il pesce avanzato e le patate lesse. Una densa salsa di cipolla lega scaglie e pezzi in un impasto che resta compatto sul cucchiaio."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl, one-quarter of the fish mash",
+  "fil": "1 bowl, one-quarter ng fish mash",
+  "it": "1 ciotola, un quarto del pesce con patate"
+ },
+ "minutes": {
+  "total": 30,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 410,
+  "protein": 29,
+  "carbs": 42,
+  "fat": 13,
+  "saturated": 8,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked boneless haddock",
+      "fil": "Lutong haddock na walang tinik",
+      "it": "Eglefino cotto senza lische"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled boiled potatoes",
+      "fil": "Binalatang nilagang patatas",
+      "it": "Patate lesse sbucciate"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Medium onion",
+      "fil": "Katamtamang sibuyas",
+      "it": "Cipolla media"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Black pepper",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Chives",
+      "fil": "Chives",
+      "it": "Erba cipollina"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Break the chilled cooked haddock into large flakes, checking carefully for small bones. Cut the cold potatoes into uneven bite-size pieces. Peel and finely chop the onion.",
+    "fil": "Himayin ang pinalamig na lutong haddock sa malalaking piraso at suriing mabuti kung may maliliit na tinik. Hiwain ang malamig na patatas sa di-pantay na pirasong kasya sa subo. Balatan at pinong tadtarin ang sibuyas.",
+    "it": "Spezzate l’eglefino cotto e freddo in grosse scaglie, controllando bene che non ci siano piccole lische. Tagliate le patate fredde a bocconi irregolari. Sbucciate la cipolla e tritatela finemente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt the butter in a deep skillet over medium-low heat. Soften the onion for 7-9 minutes until translucent. Stir in the flour and cook gently for 1 minute, keeping the mixture pale.",
+    "fil": "Tunawin ang butter sa malalim na kawali sa medium-low na apoy. Palambutin ang sibuyas nang 7-9 minuto hanggang translucent. Ihalo ang harina at lutuin nang dahan-dahan nang 1 minuto, panatilihing maputla.",
+    "it": "Fate sciogliere il burro in una padella profonda a fuoco medio-basso. Fate appassire la cipolla per 7-9 minuti, finché è trasparente. Mescolate la farina e cuocete dolcemente per 1 minuto senza farla colorire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk in the milk in several additions. Bring to a gentle bubble and stir for 3-4 minutes until thick. Add the pepper and salt. Stir in the potatoes and crush a few against the side of the pan.",
+    "fil": "I-whisk ang gatas nang ilang dagdag. Pakuluin nang mahina at haluin nang 3-4 minuto hanggang lumapot. Idagdag ang paminta at asin. Ihalo ang patatas at durugin ang ilan sa gilid ng kawali.",
+    "it": "Unite il latte in più riprese, mescolando con la frusta. Portate a leggero bollore e mescolate per 3-4 minuti, finché si addensa. Aggiungete il pepe e il sale. Incorporate le patate e schiacciatene alcune contro il bordo della padella."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold in the fish gently. Cook over low heat, lifting from the base, until the mixture reaches 74°C throughout. Spoon into shallow bowls and finish with chives.",
+    "fil": "Dahan-dahang i-fold ang isda. Lutuin sa mahinang apoy, inaangat mula sa ilalim, hanggang umabot sa 74°C ang buong mixture. Isandok sa mababaw na bowl at budburan ng chives.",
+    "it": "Incorporate delicatamente il pesce. Cuocete a fuoco basso, sollevando dal fondo, finché tutto il composto raggiunge 74°C. Versate in ciotole basse e completate con l’erba cipollina."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 106
+ },
+ "checked": [],
+ "unsure": "Fish and potatoes are listed already cooked; the 30 min does not cover cooking them."
+}

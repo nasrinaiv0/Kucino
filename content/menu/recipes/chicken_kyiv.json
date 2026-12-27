@@ -1,0 +1,251 @@
+{
+ "id": "chicken_kyiv",
+ "place": {
+  "en": "Kyiv restaurant tradition",
+  "fil": "Tradisyon ng mga restawran sa Kyiv",
+  "it": "Tradizione dei ristoranti di Kyiv"
+ },
+ "about": {
+  "en": "A hallmark of Kyiv’s restaurant cooking, this breaded chicken cutlet releases hot herb butter when sliced. Chilling the rolls before frying helps keep the seam closed.",
+  "fil": "Tatak ng lutuing restawran ng Kyiv ang breaded na chicken cutlet na ito, na naglalabas ng mainit na herb butter kapag hiniwa. Ang pagpapalamig sa mga rolyo bago iprito ay tumutulong para manatiling sarado ang dugtungan.",
+  "it": "Simbolo della cucina dei ristoranti di Kyiv, questa cotoletta di pollo impanata libera burro caldo alle erbe quando la si taglia. Raffreddare gli involtini prima di friggerli aiuta a tenere chiusa la giuntura."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 herb-butter chicken roll",
+  "fil": "1 chicken roll na may herb butter",
+  "it": "1 involtino di pollo al burro alle erbe"
+ },
+ "minutes": {
+  "total": 105,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 623,
+  "protein": 45,
+  "carbs": 27,
+  "fat": 36,
+  "saturated": 13,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Chicken breasts",
+      "fil": "Pitso ng manok",
+      "it": "Petti di pollo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "170 g each",
+      "fil": "170 g bawat isa",
+      "it": "170 g ciascuno"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinurog",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Dill",
+      "fil": "Dill",
+      "it": "Aneto"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine breadcrumbs",
+      "fil": "Pinong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral frying oil",
+      "fil": "Mantikang pamprito na walang lasa",
+      "it": "Olio neutro per friggere"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mash butter with garlic and herbs. Shape into 4 short logs on baking paper. Freeze for 20 minutes.",
+    "fil": "I-mash ang butter kasama ang bawang at herbs. Hugisin sa 4 na maiikling log sa baking paper. Ilagay sa freezer nang 20 minuto.",
+    "it": "Lavorate il burro con l’aglio e le erbe. Formate 4 cilindretti su carta da forno. Metteteli in congelatore per 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Butterfly each breast. Between sheets of baking paper, pound to an even 5 mm without tearing. Season with salt and pepper.",
+    "fil": "Hiwain nang pabukas (butterfly) ang bawat pitso. Sa pagitan ng mga baking paper, pukpukin hanggang pantay na 5 mm nang hindi napupunit. Timplahan ng asin at paminta.",
+    "it": "Aprite a libro ogni petto. Tra due fogli di carta da forno, battetelo fino a uno spessore uniforme di 5 mm senza romperlo. Condite con sale e pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Center a butter log on each piece. Fold the sides inward and roll tightly, enclosing the ends. Wrap individually and refrigerate for 30 minutes.",
+    "fil": "Ilagay ang isang log ng butter sa gitna ng bawat piraso. Itupi papasok ang mga gilid at irolyo nang mahigpit, na nakasara ang mga dulo. Balutin nang isa-isa at ilagay sa ref nang 30 minuto.",
+    "it": "Mettete un cilindretto di burro al centro di ogni pezzo. Ripiegate i lati verso l’interno e arrotolate stretto, chiudendo le estremità. Avvolgeteli uno per uno e teneteli in frigorifero per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 190°C. Unwrap chicken, dust with flour and coat in egg and crumbs. Repeat egg and crumbs, sealing the ends carefully.",
+    "fil": "Painitin ang oven sa 190°C. Alisin ang balot ng manok, budburan ng harina at balutan ng itlog at breadcrumbs. Ulitin ang itlog at breadcrumbs, at isarang maigi ang mga dulo.",
+    "it": "Scaldate il forno a 190°C. Togliete l’involucro, infarinate il pollo e passatelo nell’uovo e nel pangrattato. Ripetete uovo e pangrattato, sigillando con cura le estremità."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil to 170°C in a deep pan no more than one-third full. Fry in pairs, turning until golden all over, about 4 minutes. Transfer to a rack over a baking tray.",
+    "fil": "Painitin ang mantika sa 170°C sa malalim na kawali na hindi hihigit sa sangkatlo ang laman. Iprito nang dala-dalawa, binabaligtad hanggang golden sa lahat ng panig, mga 4 minuto. Ilipat sa rack sa ibabaw ng baking tray.",
+    "it": "Scaldate l’olio a 170°C in un tegame profondo, riempito non oltre un terzo. Friggete due involtini alla volta, girandoli finché sono dorati ovunque, circa 4 minuti. Trasferite su una griglia posta sopra una teglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 12-18 minutes until the thickest chicken reaches 74°C. Check from the end, avoiding the butter pocket. Rest for 5 minutes before cutting.",
+    "fil": "I-bake nang 12-18 minuto hanggang umabot sa 74°C ang pinakamakapal na bahagi ng manok. Magsimulang mag-check mula sa dulo, at iwasan ang bulsa ng butter. Palipasin nang 5 minuto bago hiwain.",
+    "it": "Cuocete in forno per 12-18 minuti, finché la parte più spessa del pollo raggiunge 74°C. Controllate partendo dall’estremità, evitando la sacca di burro. Lasciate riposare 5 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 161
+ },
+ "checked": [],
+ "unsure": ""
+}

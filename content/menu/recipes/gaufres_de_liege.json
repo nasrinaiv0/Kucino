@@ -1,0 +1,196 @@
+{
+ "id": "gaufres_de_liege",
+ "place": {
+  "en": "Liège",
+  "fil": "Liège",
+  "it": "Liegi"
+ },
+ "about": {
+  "en": "Bakers in Liège fold hard nuggets of Belgian pearl sugar into rich yeast dough. The nuggets partially melt against the iron, leaving crisp patches of caramel in the deep pockets.",
+  "fil": "Isinisiksik ng mga panadero sa Liège ang matitigas na butil ng Belgian pearl sugar sa malinamnam na masang may yeast. Bahagyang natutunaw ang mga butil sa iron at nag-iiwan ng malutong na caramel sa malalalim na butas.",
+  "it": "I fornai di Liegi incorporano granelli duri di zucchero perlato belga in un ricco impasto lievitato. I granelli si sciolgono in parte sulla piastra, lasciando chiazze croccanti di caramello nelle cavità profonde."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 waffle",
+  "fil": "1 waffle",
+  "it": "1 gaufre"
+ },
+ "minutes": {
+  "total": 135,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 397,
+  "protein": 7,
+  "carbs": 54,
+  "fat": 17,
+  "saturated": 10,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Strong white flour",
+      "it": "Farina di forza"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm whole milk",
+      "fil": "Maligamgam na whole milk",
+      "it": "Latte intero tiepido"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla bean",
+      "fil": "Vanilla bean",
+      "it": "Baccello di vaniglia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "seeds scraped out",
+      "fil": "kinayod ang mga buto",
+      "it": "semi raschiati"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Soft butter",
+      "fil": "Malambot na butter",
+      "it": "Burro morbido"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse Belgian pearl sugar",
+      "fil": "Magaspang na Belgian pearl sugar",
+      "it": "Zucchero perlato belga grosso"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve yeast in the milk. Mix with flour, caster sugar, eggs, vanilla seeds and salt. Knead until elastic, about 6 minutes.",
+    "fil": "Tunawin ang yeast sa gatas. Ihalo sa harina, caster sugar, itlog, buto ng vanilla at asin. Masahin hanggang elastiko, mga 6 minuto.",
+    "it": "Sciogliete il lievito nel latte. Unite farina, zucchero semolato, uova, semi di vaniglia e sale. Impastate finché è elastico, circa 6 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat in soft butter a spoonful at a time. Keep kneading until the dough looks shiny and stretches easily. Cover and let rise somewhere warm for 60-75 minutes, until almost doubled.",
+    "fil": "Ihalo ang malambot na butter nang paisa-isang kutsara. Ituloy ang pagmasa hanggang makintab at madaling mabanat ang masa. Takpan at paalsahin sa mainit-init na lugar 60-75 minuto, hanggang halos dumoble.",
+    "it": "Incorporate il burro morbido un cucchiaio alla volta. Continuate a impastare finché l’impasto è lucido e si tende facilmente. Coprite e fate lievitare al tepore per 60-75 minuti, finché è quasi raddoppiato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold the pearl sugar through the dough by hand. Divide into 8 roughly round portions. Cover and rest for 15 minutes.",
+    "fil": "Gamit ang kamay, tiklupin papasok ang pearl sugar. Hatiin sa 8 medyo bilog na bahagi. Takpan at ipahinga 15 minuto.",
+    "it": "Incorporate a mano lo zucchero perlato ripiegando l’impasto. Dividete in 8 porzioni tondeggianti. Coprite e lasciate riposare 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a deep Belgian waffle iron to medium. Set a ball in the center of each grid. Close gently and bake for 3-5 minutes until deep golden with pockets of amber caramel and a fluffy, cooked center.",
+    "fil": "Initin sa katamtaman ang malalim na Belgian waffle iron. Maglagay ng bola sa gitna ng bawat grid. Dahan-dahang isara at lutuin 3-5 minuto hanggang matingkad na ginintuan, may mga bulsa ng amber na caramel at malambot at luto ang gitna.",
+    "it": "Scaldate a calore medio una piastra profonda per waffle belgi. Mettete una pallina al centro di ogni griglia. Chiudete delicatamente e cuocete 3-5 minuti, fino a un dorato intenso con sacche di caramello ambrato e un cuore soffice e cotto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out with a heatproof spatula. Cool on a rack for several minutes before biting into the hot sugar.",
+    "fil": "Hanguin gamit ang spatula na hindi natutunaw sa init. Palamigin sa rack nang ilang minuto bago kagatin ang mainit na asukal.",
+    "it": "Sollevatele con una spatola resistente al calore. Lasciate raffreddare su una griglia qualche minuto prima di mordere lo zucchero bollente."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 138
+ },
+ "checked": [],
+ "unsure": ""
+}

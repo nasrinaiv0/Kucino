@@ -1,6 +1,7 @@
 import { animate } from 'motion/mini'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
+import { warned } from '../diet/sign.ts'
 import { dishFace } from '../home/face.ts'
 import { photoCard } from '../shell/card.ts'
 import { marksOf } from '../shell/marks.ts'
@@ -47,7 +48,7 @@ export function topDishes(kitchen: Kitchen, cards: RecipeCard[], open: (card: Re
         behind: look?.behind,
         tone: look?.tone,
         title: local(card.title),
-        note: tally(kitchen.popular, card.id, chosen),
+        note: warned(card, tally(kitchen.popular, card.id, chosen)),
         marks: marksOf(card.id),
       },
     )

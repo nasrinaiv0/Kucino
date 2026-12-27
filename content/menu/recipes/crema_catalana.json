@@ -1,0 +1,173 @@
+{
+ "id": "crema_catalana",
+ "place": {
+  "en": "Catalonia",
+  "fil": "Catalonia",
+  "it": "Catalogna"
+ },
+ "about": {
+  "en": "In Catalonia, cinnamon and lemon peel perfume this milk custard. The contrast between cold cream and warm, brittle caramel is best just after the sugar caramelizes.",
+  "fil": "Sa Catalonia, cinnamon at balat ng lemon ang nagpapabango sa gatas na custard na ito. Pinakamasarap ang salungatan ng malamig na krema at mainit na malutong na karamelo kapag kakakaramelo pa lang ng asukal.",
+  "it": "In Catalogna, cannella e scorza di limone profumano questa crema al latte. Il contrasto tra la crema fredda e il caramello caldo e croccante dà il meglio appena lo zucchero è caramellato."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 shallow dish of custard",
+  "fil": "1 mababaw na lalagyan ng custard",
+  "it": "1 cocottina bassa di crema"
+ },
+ "minutes": {
+  "total": 30,
+  "wait": 180
+ },
+ "rest": {
+  "en": "3 h in the fridge",
+  "fil": "3 oras sa ref",
+  "it": "3 h in frigo"
+ },
+ "nutrition": {
+  "energy": 216,
+  "protein": 6,
+  "carbs": 30,
+  "fat": 8,
+  "saturated": 4,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Wide strips of unwaxed lemon peel",
+      "fil": "Malapad na piraso ng balat ng lemon na walang wax",
+      "it": "Strisce larghe di scorza di limone non trattato"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon stick",
+      "fil": "Stick ng cinnamon",
+      "it": "Stecca di cannella"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg yolks",
+      "fil": "Pula ng malalaking itlog",
+      "it": "Tuorli d’uova grandi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero fine"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Cornstarch",
+      "fil": "Cornstarch",
+      "it": "Amido di mais"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Warm 500 ml milk with lemon peel and cinnamon until steaming. Remove from heat, cover and steep for 10 minutes.",
+    "fil": "Initin ang 500 ml na gatas kasama ang balat ng lemon at cinnamon hanggang umusok. Alisin sa apoy, takpan at ibabad nang 10 minuto.",
+    "it": "Scaldate 500 ml di latte con scorza di limone e cannella finché fuma. Togliete dal fuoco, coprite e lasciate in infusione 10 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk cornstarch into the remaining cold milk. In a bowl, whisk egg yolks with 90 g sugar and the cornstarch mixture until smooth.",
+    "fil": "Batihin ang cornstarch sa natirang malamig na gatas. Sa mangkok, batihin ang pula ng itlog, 90 g na asukal at ang halong cornstarch hanggang makinis.",
+    "it": "Sciogliete l’amido di mais con la frusta nel latte freddo rimasto. In una ciotola, sbattete i tuorli con 90 g di zucchero e il composto di amido finché è liscio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Strain the hot milk into the yolks in a thin stream while whisking. Return to the saucepan. Cook over medium-low heat, stirring continuously into the corners, until thick. Let it bubble gently for 1 minute.",
+    "fil": "Salain ang mainit na gatas papunta sa pula ng itlog nang manipis na buhos habang binabati. Ibalik sa kaserola. Lutuin sa medium-low, walang tigil na hinahalo pati ang mga sulok, hanggang lumapot. Pabayaang marahang bumula nang 1 minuto.",
+    "it": "Filtrate il latte caldo sui tuorli, a filo, continuando a sbattere. Rimettete nel pentolino. Cuocete a fuoco medio-basso, mescolando sempre anche negli angoli, finché si addensa. Lasciate sobbollire dolcemente per 1 minuto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide among six shallow heatproof dishes. Cover the surface of each and refrigerate promptly for at least 3 hours.",
+    "fil": "Hatiin sa anim na mababaw na lalagyang hindi natutunaw sa init. Takpan ang ibabaw ng bawat isa at agad ilagay sa ref nang hindi bababa sa 3 oras.",
+    "it": "Dividete in sei cocottine basse resistenti al calore. Coprite la superficie di ognuna e mettete subito in frigorifero per almeno 3 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove covers and blot any moisture. Sprinkle remaining sugar evenly over the tops. On a heatproof surface, sweep a kitchen torch across the sugar until amber. Let harden for 1 minute before serving.",
+    "fil": "Alisin ang takip at dampian ang anumang tubig. Ibudbod nang pantay ang natirang asukal sa ibabaw. Sa patungang hindi nasusunog, ipasada ang kitchen torch sa asukal hanggang kulay amber. Patigasin nang 1 minuto bago ihain.",
+    "it": "Scoprite e tamponate l’eventuale umidità. Spargete lo zucchero rimasto in modo uniforme. Su un piano resistente al calore, passate il cannello sullo zucchero finché diventa ambrato. Lasciate indurire 1 minuto prima di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 57
+ },
+ "checked": [],
+ "unsure": ""
+}

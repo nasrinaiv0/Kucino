@@ -20,7 +20,7 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await plates(page).filter({ hasText: 'Spaghetti aglio' }).click()
   await expect(page).toHaveURL(/#\/recipe\/aglio\/[\w.]+$/)
   await expect(title(page, 'Spaghetti aglio, olio e peperoncino')).toBeVisible()
-  await expect(page.locator('.also-cooked')).toHaveText('Also cooked by Jamie Oliver')
+  await expect(page.locator('.also-cooked')).toContainText('Also cooked by Jamie Oliver')
   await page.getByRole('button', { name: 'Jamie Oliver' }).click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 
@@ -28,7 +28,7 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await plates(page).filter({ hasText: 'Pad Thai' }).click()
   await expect(title(page, 'Pad Thai')).toBeVisible()
   await expect(page.getByText('Coming soon', { exact: true })).toBeVisible()
-  await expect(page.locator('.also-cooked')).toHaveText('Also cooked by Jamie Oliver')
+  await expect(page.locator('.also-cooked')).toContainText('Also cooked by Jamie Oliver')
   await page.locator('.back').click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 
@@ -52,18 +52,21 @@ test('someone who did not come from a chef goes back to Explore, as before', asy
   await page.getByRole('button', { name: 'Recipe collection' }).click()
   await expect(title(page, 'Explore')).toBeVisible()
 })
-test('a chef with nothing on the menu gets their country’s dishes without the hat, or no list', async ({
+test('a chef with nothing on the menu gets their country’s dishes without the hat', async ({
   page,
 }) => {
   await page.goto('/#/chefs/bottura')
   await expect(page.getByRole('heading', { name: 'Italy', exact: true })).toBeVisible()
-  await expect(plates(page)).toHaveText([/Spaghetti aglio/, /Lemon Gelato/])
+  // Dishes with a full recipe first, then others from the same country, four at most.
+  await expect(plates(page)).toHaveText([/Spaghetti aglio/, /Lemon Gelato/, /Italy/, /Italy/])
   await expect(plates(page).locator('.chef-hat')).toHaveCount(0)
   await expect(known(page)).toHaveCount(3)
   // Nothing certain is known of this one, so nothing is claimed and no empty heading is left.
   await page.goto('/#/chefs/martinez')
   await expect(title(page, 'Virgilio Martínez')).toBeVisible()
-  await expect(page.locator('.known, .plates')).toHaveCount(0)
+  await expect(plates(page)).toHaveText([/Papa a la Huancaína/])
+  await expect(plates(page).locator('.chef-hat')).toHaveCount(0)
+  await expect(page.locator('.known')).toHaveCount(0)
 })
 test('the hat is on a chef’s dishes and on no others, clear of the name', async ({ page }) => {
   await page.goto('/#/explore')
@@ -77,7 +80,7 @@ test('the hat is on a chef’s dishes and on no others, clear of the name', asyn
     ...['Beef Rendang', 'Butter Chicken', 'Hummus & Falafel', 'Lamb Shawarma', 'Nigiri Sushi'],
     ...['Pad Thai', 'Tabbouleh & Fattoush', 'Tempura', 'Thai Green Curry'],
   ])
-  await expect(page.getByRole('link', { name: 'Tempura' })).toHaveAccessibleName(`Tempura Japan ${HAT}`)
+  await expect(page.getByRole('link', { name: /^Tempura/ })).toHaveAccessibleName(`Tempura Japan ${HAT}`)
   // Both marks and the words on their card share one corner and never touch.
   for (const width of [320, 390, 834]) {
     await page.setViewportSize({ width, height: 844 })

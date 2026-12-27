@@ -1,0 +1,264 @@
+{
+ "id": "bouillabaisse_marseillaise",
+ "place": {
+  "en": "Marseille",
+  "fil": "Marseille",
+  "it": "Marsiglia"
+ },
+ "about": {
+  "en": "Marseille’s fishermen traditionally cooked several kinds of Mediterranean fish together. In this home version, fish frames give the broth depth while fillets cook briefly at the end.",
+  "fil": "Nakaugalian ng mga mangingisda ng Marseille na lutuin nang sabay ang iba-ibang isda ng Mediterranean. Sa bersyong pambahay na ito, ang tinik ng isda ang nagpapalinamnam sa sabaw at saglit lang niluluto ang fillet sa dulo.",
+  "it": "I pescatori di Marsiglia cuocevano tradizionalmente insieme diversi tipi di pesce del Mediterraneo. In questa versione di casa, le lische danno corpo al brodo e i filetti cuociono poco, alla fine."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl of fish, potato and broth",
+  "fil": "1 mangkok ng isda, patatas at sabaw",
+  "it": "1 ciotola di pesce, patate e brodo"
+ },
+ "minutes": {
+  "total": 80,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 397,
+  "protein": 45,
+  "carbs": 23,
+  "fat": 14,
+  "saturated": 3,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Rockfish, red mullet and monkfish fillets",
+      "fil": "Rockfish, red mullet at monkfish fillet",
+      "it": "Filetti di scorfano, triglia e coda di rospo"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "boned; skinless monkfish",
+      "fil": "tinanggalan ng tinik; walang balat ang monkfish",
+      "it": "spinati; coda di rospo senza pelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Cleaned lean fish frames",
+      "fil": "Nilinis na tinik ng isdang hindi mataba",
+      "it": "Lische di pesce magro pulite"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "gills removed",
+      "fil": "walang hasang",
+      "it": "senza branchie"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettata"
+     }
+    },
+    {
+     "food": {
+      "en": "Fennel bulb",
+      "fil": "Fennel bulb",
+      "it": "Finocchio"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettato"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Strip of orange zest",
+      "fil": "Hiwa ng balat ng orange",
+      "it": "Striscia di scorza d’arancia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "5 cm",
+      "fil": "5 cm",
+      "it": "5 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron threads",
+      "fil": "Hibla ng saffron",
+      "it": "Zafferano in pistilli"
+     },
+     "amount": {
+      "min": "0.25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1800",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Sea salt",
+      "fil": "Sea salt",
+      "it": "Sale marino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Ask the fishmonger to remove spines and bones. Cut fillets into serving pieces, separating thick from thin, and keep chilled.",
+    "fil": "Ipaalis sa tindero ng isda ang matutulis na tinik at mga buto. Hiwain ang fillet nang pang-serving, ihiwalay ang makapal sa manipis, at panatilihing malamig.",
+    "it": "Chiedete al pescivendolo di togliere spine e lische. Tagliate i filetti a porzioni, separando quelli spessi da quelli sottili, e teneteli al fresco."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil in a large pot. Soften onion and fennel for 8 minutes. Add garlic, tomatoes, orange zest and fish frames. Cook another 5 minutes, stirring.",
+    "fil": "Painitin ang oil sa malaking kaldero. Palambutin ang sibuyas at fennel nang 8 minuto. Idagdag ang bawang, kamatis, balat ng orange at mga tinik ng isda. Lutuin pa nang 5 minuto habang hinahalo.",
+    "it": "Scaldate l’olio in una pentola grande. Fate appassire cipolla e finocchio per 8 minuti. Unite aglio, pomodori, scorza d’arancia e lische. Cuocete altri 5 minuti, mescolando."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add water and bring to a boil. Simmer 25 minutes, skimming foam. Strain through a fine sieve into a wide pot, pressing gently. Discard solids and check for stray bones.",
+    "fil": "Magdagdag ng tubig at pakuluin. Pakuluin nang marahan nang 25 minuto habang inaalis ang bula. Salain sa pinong salaan papunta sa malapad na kaldero, pinipiga nang marahan. Itapon ang sapal at tingnan kung may naligaw na buto.",
+    "it": "Aggiungete l’acqua e portate a bollore. Fate sobbollire 25 minuti, schiumando. Filtrate con un colino fine in una pentola larga, premendo delicatamente. Gettate i residui e controllate che non ci siano lische."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir saffron and salt into broth. Cut potatoes into 8 mm rounds and boil in the broth for 10-12 minutes until nearly tender.",
+    "fil": "Ihalo ang saffron at asin sa sabaw. Hiwain ang patatas nang pabilog na 8 mm at pakuluan sa sabaw nang 10-12 minuto hanggang halos malambot.",
+    "it": "Unite zafferano e sale al brodo. Tagliate le patate a rondelle di 8 mm e lessatele nel brodo per 10-12 minuti, finché sono quasi tenere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add thick pieces of fish. After 3 minutes, add thin fillets. Simmer another 3-5 minutes until fish flakes and reaches 63°C. Divide fish and potatoes between bowls. Ladle broth over them.",
+    "fil": "Idagdag ang makakapal na isda. Pagkalipas ng 3 minuto, idagdag ang maninipis na fillet. Pakuluin nang marahan nang 3-5 minuto pa hanggang naghihimay ang isda at umabot sa 63°C. Paghatian ang isda at patatas sa mga mangkok. Sandukan ng sabaw.",
+    "it": "Aggiungete i pezzi di pesce spessi. Dopo 3 minuti, unite i filetti sottili. Fate sobbollire altri 3-5 minuti, finché il pesce si sfalda e raggiunge 63°C. Dividete pesce e patate nelle ciotole. Versatevi sopra il brodo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 34
+ },
+ "checked": [],
+ "unsure": ""
+}

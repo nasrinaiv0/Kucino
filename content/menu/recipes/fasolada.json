@@ -1,0 +1,223 @@
+{
+ "id": "fasolada",
+ "place": {
+  "en": "Greek winter kitchens",
+  "fil": "Mga kusina ng Greece tuwing taglamig",
+  "it": "Cucine greche d’inverno"
+ },
+ "about": {
+  "en": "This Greek bean soup gets its silky broth from the beans themselves. A little of the olive oil goes in just before serving so its fresh aroma carries through.",
+  "fil": "Ang beans mismo ang nagbibigay ng malasutlang sabaw sa sopas na ito ng Greece. Kaunting olive oil ang inilalagay bago ihain para manatili ang sariwang bango nito.",
+  "it": "In questa zuppa greca sono i fagioli stessi a rendere vellutato il brodo. Un po’ dell’olio d’oliva si aggiunge poco prima di servire, così resta il suo profumo fresco."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 deep bowl",
+  "fil": "1 malalim na mangkok",
+  "it": "1 ciotola fonda"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight soak",
+  "fil": "Ibabad magdamag",
+  "it": "Ammollo per una notte"
+ },
+ "nutrition": {
+  "energy": 395,
+  "protein": 17,
+  "carbs": 52,
+  "fat": 15,
+  "saturated": 2,
+  "fibre": 13
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried medium white beans",
+      "fil": "Tuyong medium na puting beans",
+      "it": "Fagioli bianchi medi secchi"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Celery stalks with leaves",
+      "fil": "Tangkay ng celery na may dahon",
+      "it": "Coste di sedano con le foglie"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra-virgin olive oil",
+      "fil": "Extra-virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato paste",
+      "fil": "Tomato paste",
+      "it": "Concentrato di pomodoro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinudkod",
+      "it": "grattugiati"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong sea salt",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the beans overnight in the fridge. Drain, rinse and place in a large pot with 2 liters fresh water and the bay leaves. Boil briskly for 30 minutes, topping up with hot water as needed.",
+    "fil": "Ibabad magdamag ang beans sa ref. Patuluin, banlawan at ilagay sa malaking kaldero na may 2 litrong bagong tubig at dahon ng laurel. Pakuluang mabuti nang 30 minuto, dagdagan ng mainit na tubig kung kailangan.",
+    "it": "Mettete i fagioli in ammollo una notte in frigo. Scolateli, sciacquateli e metteteli in una pentola grande con 2 litri di acqua fresca e l’alloro. Fate bollire vivacemente per 30 minuti, rabboccando con acqua calda se serve."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reduce to a simmer and cook for 35-60 minutes, until the beans are nearly tender. Chop the celery, reserving the leaves.",
+    "fil": "Hinaan sa mahinang kulo at lutuin nang 35-60 minuto, hanggang halos malambot ang beans. Tadtarin ang celery at itabi ang dahon.",
+    "it": "Abbassate a sobbollore e cuocete per 35-60 minuti, finché i fagioli sono quasi teneri. Tritate il sedano, tenendo da parte le foglie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In another pan soften onions, carrots and celery in 60 ml oil over medium heat for 10 minutes. Stir in the tomato paste for 1 minute and add the grated tomatoes.",
+    "fil": "Sa ibang kawali, palambutin ang sibuyas, carrot at celery sa 60 ml mantika sa katamtamang apoy nang 10 minuto. Ihalo ang tomato paste nang 1 minuto at ilagay ang kinudkod na kamatis.",
+    "it": "In un altro tegame fate appassire cipolle, carote e sedano in 60 ml di olio a fuoco medio per 10 minuti. Mescolate il concentrato di pomodoro per 1 minuto e unite i pomodori grattugiati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "When the beans are tender, stir in the vegetables and salt. Simmer uncovered for 25-35 minutes until creamy. Crush a ladleful of beans against the pot to thicken the soup.",
+    "fil": "Kapag malambot na ang beans, ihalo ang gulay at asin. Pakuluin nang mahina nang walang takip nang 25-35 minuto hanggang malapot at makinis. Durugin ang isang sandok ng beans sa gilid ng kaldero para lumapot ang sopas.",
+    "it": "Quando i fagioli sono teneri, unite le verdure e il sale. Fate sobbollire senza coperchio per 25-35 minuti fino a renderla cremosa. Schiacciate un mestolo di fagioli contro la pentola per addensare la zuppa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Discard bay leaves. Divide among six bowls and finish with the celery leaves and remaining oil.",
+    "fil": "Itapon ang dahon ng laurel. Hatiin sa anim na mangkok at tapusin ng dahon ng celery at natirang mantika.",
+    "it": "Eliminate l’alloro. Dividete in sei ciotole e completate con le foglie di sedano e l’olio rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 211
+ },
+ "checked": [],
+ "unsure": "The 2 liters of water used in step 1 are not in the ingredient list. Also holds: celery."
+}

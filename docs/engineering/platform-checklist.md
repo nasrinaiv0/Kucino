@@ -61,7 +61,7 @@ Also worth deciding soon: the tab is called "AI Plan", but today it uses fixed r
 | Rule and source | Status | What we saw |
 | --- | --- | --- |
 | Tabs should carry a short word as well as an icon. [Tab bars][tabs] | Owner's choice | Icons only, by the owner's picture. Each has a spoken name and a tooltip (`shell/tabs.ts:48-50`). Tooltips do not appear on touch. |
-| Use a tab bar for moving around, not for actions. [Tab bars][tabs] | Meets it | Home, Explore and Chefs end in the four tabs alone. The field sits above the tabs only on AI Plan (`shell/dock.ts`). |
+| Use a tab bar for moving around, not for actions. [Tab bars][tabs] | Meets it | Home, Explore and Chefs end in the five tabs alone. The field sits above the tabs only on AI Plan (`shell/dock.ts`). |
 | Use as few tabs as people need, and never hide or disable them. [Tab bars][tabs] | Meets it | Four tabs, always present on the four main pages. |
 | Filled icons are preferred in tab bars. [Tab bars][tabs] | Meets it | The open tab is solid. The others are two-tone (`shell/tabs.ts:47`). |
 | On iPad the system puts the tab bar near the top. [Tab bars][tabs] | Owner's choice | It is at the bottom on every size. The owner's picture is of a phone, so the iPad can still be decided. Smallest fix: move `.dock` to the top above 1,000 wide in `styles/pages.css:54`. |

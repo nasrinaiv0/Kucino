@@ -47,7 +47,7 @@ const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('
   ...Object.keys(known),
 ])
 // The owner's own pictures of a dish come before photos from elsewhere.
-const { cooked, soon, all } = await menuLibrary(
+const { cooked, soon, all, books } = await menuLibrary(
   'content/menu',
   recipeIds,
   emit,
@@ -92,6 +92,7 @@ const js = await build({
   define: {
     __PHOTOS__: JSON.stringify(photos),
     __MENU__: JSON.stringify(soon),
+    __BOOKS__: JSON.stringify(books),
     __VIDEOS__: JSON.stringify(videos),
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
@@ -130,6 +131,7 @@ const sheets = [
   'styles/week',
   'styles/hearts',
   'styles/shapes',
+  'styles/ask',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the sound of the introduction, the letters

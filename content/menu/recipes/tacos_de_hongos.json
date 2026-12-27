@@ -1,0 +1,330 @@
+{
+  "id": "tacos_de_hongos",
+  "about": {
+    "en": "Seared oyster mushrooms tucked into warm corn tortillas. Topped with diced onion, cilantro, salsa verde and a squeeze of lime.",
+    "fil": "Tinostang oyster mushroom sa loob ng mainit na corn tortilla. May hiniwang sibuyas, cilantro, salsa verde at piga ng dayap sa ibabaw.",
+    "it": "Funghi orecchioni rosolati dentro tortillas di mais calde. Sopra ci sono cipolla a cubetti, coriandolo, salsa verde e una spruzzata di lime."
+  },
+  "drink": {
+    "en": "Agua de jamaica",
+    "fil": "Agua de jamaica (malamig na inuming hibiscus)",
+    "it": "Agua de jamaica (bevanda fredda all'ibisco)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Oyster mushrooms",
+            "fil": "Oyster mushroom",
+            "it": "Funghi orecchioni"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cleaned and dry",
+            "fil": "malinis at tuyo",
+            "it": "puliti e asciutti"
+          }
+        },
+        {
+          "food": {
+            "en": "Small corn tortillas",
+            "fil": "Maliliit na corn tortilla",
+            "it": "Tortillas di mais piccole"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "100% corn",
+            "fil": "purong mais",
+            "it": "100% mais"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for frying",
+            "fil": "pamprito",
+            "it": "per friggere"
+          }
+        },
+        {
+          "food": {
+            "en": "White onion",
+            "fil": "Puting sibuyas",
+            "it": "Cipolla bianca"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "1/4 for the salsa, the rest diced small",
+            "fil": "1/4 para sa salsa, ang natira hiniwa nang maliliit",
+            "it": "1/4 per la salsa, il resto a cubetti piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Cilantro",
+            "fil": "Cilantro (wansoy)",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the salsa, half chopped",
+            "fil": "kalahati sa salsa, kalahati tinadtad",
+            "it": "metà per la salsa, metà tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped, for the mushrooms",
+            "fil": "tinadtad, para sa kabute",
+            "it": "tritato, per i funghi"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in wedges",
+            "fil": "hiniwa nang pahaba",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the mushrooms",
+            "fil": "para sa kabute",
+            "it": "per i funghi"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Salsa verde",
+        "fil": "Salsa verde",
+        "it": "Salsa verde"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tomatillos",
+            "fil": "Tomatillo",
+            "it": "Tomatillos"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "husks off, washed",
+            "fil": "tanggalin ang balat na papel, hugasan",
+            "it": "senza involucro, lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chiles",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "1",
+            "max": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "serrano or jalapeño, stems off",
+            "fil": "serrano o jalapeño, tanggalin ang tangkay",
+            "it": "serrano o jalapeño, senza picciolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic, for the salsa",
+            "fil": "Bawang para sa salsa",
+            "it": "Aglio per la salsa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled, whole",
+            "fil": "binalatan, buo",
+            "it": "sbucciato, intero"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "enough to cover",
+            "fil": "sapat para lumubog",
+            "it": "quanto basta per coprire"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt, for the salsa",
+            "fil": "Asin para sa salsa",
+            "it": "Sale per la salsa"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "fine",
+            "fil": "pino",
+            "it": "fino"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the tomatillos, chiles and whole garlic clove in the water until soft and dull green.",
+        "fil": "Pakuluan ang tomatillo, sili at buong bawang sa tubig hanggang lumambot at kumupas ang berde.",
+        "it": "Lessa tomatillos, peperoncini e aglio intero nell'acqua finché sono morbidi e di un verde spento."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Drain them and let them cool a little.",
+        "fil": "Salain at palamigin nang kaunti.",
+        "it": "Scola tutto e fai raffreddare un po'."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Blend them with a quarter of the onion, half of the cilantro and the salsa salt. Leave it a little chunky.",
+        "fil": "I-blend kasama ang 1/4 ng sibuyas, kalahati ng cilantro at asin para sa salsa. Huwag masyadong pino.",
+        "it": "Frulla con un quarto della cipolla, metà del coriandolo e il sale per la salsa. Lascia qualche pezzetto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Tear the mushrooms into long strips with your hands.",
+        "fil": "Himayin ang kabute nang pahaba gamit ang kamay.",
+        "it": "Strappa i funghi a strisce lunghe con le mani."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a wide pan over high heat. Fry the mushrooms in two batches until brown and crisp at the edges.",
+        "fil": "Painitin ang vegetable oil sa malapad na kawali sa malakas na apoy. Iprito ang kabute nang dalawang salang hanggang brown at malutong ang gilid.",
+        "it": "Scalda l'olio in una padella larga a fuoco alto. Rosola i funghi in due volte finché sono scuri e croccanti ai bordi."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Put all the mushrooms back in the pan. Add the chopped garlic and salt, and stir until it smells good.",
+        "fil": "Ibalik sa kawali ang lahat ng kabute. Ilagay ang tinadtad na bawang at asin, at haluin hanggang bumango.",
+        "it": "Rimetti tutti i funghi in padella. Aggiungi aglio tritato e sale, e mescola finché profuma."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Warm the tortillas in a dry pan until soft, about 30 seconds a side. Keep them in a clean cloth.",
+        "fil": "Initin ang tortilla sa tuyong kawali hanggang lumambot, mga 30 segundo bawat panig. Balutin sa malinis na tela.",
+        "it": "Scalda le tortillas in una padella asciutta finché sono morbide, circa 30 secondi per lato. Tienile in un panno pulito."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Fill the tortillas with mushrooms. Top with diced onion, cilantro and salsa verde. Serve with the lime wedges to squeeze over.",
+        "fil": "Lagyan ng kabute ang mga tortilla. Ibabaw ang sibuyas, cilantro at salsa verde. Ihain kasama ang dayap na pampiga.",
+        "it": "Riempi le tortillas con i funghi. Aggiungi cipolla, coriandolo e salsa verde. Servi con gli spicchi di lime da spremere."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Buy the mushrooms: wild ones you pick yourself can be poisonous. Hot salsa can burst out of a blender, so cool it first. Put leftovers in the fridge within 2 hours.",
+    "fil": "Bumili ng kabute: puwedeng lason ang ligaw na kabuteng pinitas mo lang. Puwedeng sumabog palabas ng blender ang mainit na salsa, kaya palamigin muna. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Compra i funghi: quelli selvatici raccolti da te possono essere velenosi. La salsa calda può schizzare fuori dal frullatore, quindi falla raffreddare. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.local10.com/soflo-taste/2021/04/30/wild-mushroom-tacos/",
+      "title": "Wild Mushroom Tacos (Local 10)"
+    },
+    {
+      "url": "https://cookingwithcocktailrings.com/crispy-adobo-mushroom-tacos/",
+      "title": "Crispy Adobo Mushroom Tacos - Cooking with Cocktail Rings"
+    },
+    {
+      "url": "https://www.isabeleats.com/homemade-tomatillo-salsa-verde/",
+      "title": "Salsa Verde Recipe - Isabel Eats"
+    }
+  ],
+  "unsure": "I could read these recipe pages only through search results, not open them, so amounts were compared with that text. Tomatillos are hard to find outside the Americas; canned ones or bought salsa verde are an option, but we did not test them. Some corn tortillas have wheat in them, so read the label. The advice on wild mushrooms and hot blenders is common knowledge, not checked at an official page."
+}

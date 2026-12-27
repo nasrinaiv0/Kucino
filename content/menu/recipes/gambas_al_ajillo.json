@@ -1,0 +1,173 @@
+{
+ "id": "gambas_al_ajillo",
+ "place": {
+  "en": "Madrid tapas tradition",
+  "fil": "Tradisyong tapas ng Madrid",
+  "it": "Tradizione delle tapas di Madrid"
+ },
+ "about": {
+  "en": "In Madrid tapas bars, gambas al ajillo often arrive in a sizzling clay dish. Slicing the garlic evenly helps it turn pale gold before the prawns go in.",
+  "fil": "Sa mga tapas bar ng Madrid, madalas dumating ang gambas al ajillo na sumasagitsit pa sa palayok na clay. Kapag pantay ang hiwa ng bawang, nagiging mapusyaw na ginto ito bago ilagay ang hipon.",
+  "it": "Nei bar di tapas di Madrid le gambas al ajillo arrivano spesso sfrigolanti in un tegame di coccio. Affettare l’aglio in modo uniforme lo aiuta a diventare dorato chiaro prima di aggiungere i gamberi."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 small dish, 100 g raw prawns each",
+  "fil": "1 maliit na plato, 100 g hilaw na hipon bawat isa",
+  "it": "1 piccola porzione, 100 g di gamberi crudi a testa"
+ },
+ "minutes": {
+  "total": 20,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 276,
+  "protein": 20,
+  "carbs": 2,
+  "fat": 21,
+  "saturated": 3,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Small raw prawns",
+      "fil": "Maliliit na hilaw na hipon",
+      "it": "Gamberetti crudi"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and deveined",
+      "fil": "binalatan at inalisan ng bituka",
+      "it": "sgusciati e puliti"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Small dried cayenne chilies",
+      "fil": "Maliit na tuyong siling cayenne",
+      "it": "Peperoncini di Cayenna secchi piccoli"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong asin-dagat",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Flat-leaf parsley",
+      "fil": "Flat-leaf parsley",
+      "it": "Prezzemolo a foglia piatta"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pat the prawns very dry with paper towels. Slice garlic into even, thin coins. Break each chili in half and shake out some seeds for gentler heat.",
+    "fil": "Tuyuing mabuti ang hipon gamit ang paper towel. Hiwain ang bawang nang pantay at manipis na pabilog. Hatiin ang bawat sili at ipagpag ang ilang buto para mas banayad ang anghang.",
+    "it": "Asciugate molto bene i gamberi con carta da cucina. Affettate l’aglio a rondelle sottili e uniformi. Spezzate a metà ogni peperoncino e scuotete via un po’ di semi per un piccante più delicato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Combine oil, garlic and chilies in a cold 26 cm skillet. Warm over medium-low heat for 3-5 minutes, stirring until garlic just begins to turn pale gold.",
+    "fil": "Pagsamahin ang mantika, bawang at sili sa malamig na 26 cm na kawali. Initin sa medium-low nang 3-5 minuto, hinahalo hanggang magsimulang maging mapusyaw na ginto ang bawang.",
+    "it": "Mettete olio, aglio e peperoncini in una padella fredda di 26 cm. Scaldate a fuoco medio-basso per 3-5 minuti, mescolando finché l’aglio comincia a diventare dorato chiaro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift garlic and chilies onto a saucer so they do not burn. Raise heat to medium-high. Salt the prawns and slide them carefully into the oil in a single layer.",
+    "fil": "Ilipat ang bawang at sili sa platito para hindi masunog. Itaas ang apoy sa medium-high. Asinan ang hipon at maingat na ilagay sa mantika nang iisang patong.",
+    "it": "Trasferite aglio e peperoncini su un piattino perché non brucino. Alzate il fuoco a medio-alto. Salate i gamberi e fateli scivolare con cautela nell’olio in un solo strato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook about 1 minute per side until the flesh is opaque and reaches 63°C. Remove from heat, return the garlic and chilies and stir in parsley.",
+    "fil": "Lutuin nang mga 1 minuto bawat gilid hanggang hindi na malinaw ang laman at umabot sa 63°C. Alisin sa apoy, ibalik ang bawang at sili at ihalo ang parsley.",
+    "it": "Cuocete circa 1 minuto per lato, finché la polpa è opaca e arriva a 63°C. Togliete dal fuoco, rimettete aglio e peperoncini e mescolate il prezzemolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spoon into four warm, heatproof dishes with the fragrant oil. Serve immediately, taking care with the hot oil.",
+    "fil": "Isandok sa apat na mainit na lalagyang hindi natutunaw sa init kasama ang mabangong mantika. Ihain agad, at mag-ingat sa mainit na mantika.",
+    "it": "Distribuite in quattro tegamini caldi resistenti al calore, con l’olio profumato. Servite subito, facendo attenzione all’olio bollente."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 53
+ },
+ "checked": [],
+ "unsure": ""
+}

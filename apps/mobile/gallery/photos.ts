@@ -24,7 +24,7 @@ declare const __PHOTOS__: unknown
 export const AI_IMAGE = 'AI image'
 const UNSOURCED: readonly unknown[] = ['Own photo', AI_IMAGE]
 
-const local = /^\/[a-zA-Z0-9_-]+\.webp$/
+const local = /^\/[a-zA-Z0-9_-]+\.(?:webp|avif)$/
 const hex = /^#[0-9a-f]{6}$/
 const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
 const secure = (value: unknown) => text(value) && value.startsWith('https://')

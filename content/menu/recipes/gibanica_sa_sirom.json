@@ -1,0 +1,163 @@
+{
+ "id": "gibanica_sa_sirom",
+ "place": {
+  "en": "Serbian home baking",
+  "fil": "Home baking ng Serbia",
+  "it": "Forno casalingo serbo"
+ },
+ "about": {
+  "en": "For the gužvara style of Serbian gibanica, cooks crumple sheets of phyllo and dip them in the cheese mixture. The loose folds trap steam and give the pie an airy crumb.",
+  "fil": "Sa istilong gužvara ng Serbian gibanica, kinukuyumos ng mga kusinero ang mga piraso ng phyllo at isinasawsaw sa halong keso. Kinukulong ng maluluwag na tupi ang singaw kaya mahangin ang loob ng pie.",
+  "it": "Nella gibanica serba in stile gužvara i cuochi stropicciano i fogli di pasta fillo e li immergono nel composto al formaggio. Le pieghe morbide trattengono il vapore e rendono la torta soffice."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 piece, one-eighth of the pie",
+  "fil": "1 piraso, ikawalong bahagi ng pie",
+  "it": "1 pezzo, un ottavo della torta"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 451,
+  "protein": 16,
+  "carbs": 34,
+  "fat": 28,
+  "saturated": 11,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Thawed thin phyllo pastry",
+      "fil": "Na-thaw na manipis na phyllo pastry",
+      "it": "Pasta fillo sottile scongelata"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "White brined cheese",
+      "fil": "Puting keso sa brine",
+      "it": "Formaggio bianco in salamoia"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain whole-milk yogurt",
+      "fil": "Plain whole-milk yogurt",
+      "it": "Yogurt bianco intero"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sparkling water",
+      "fil": "Sparkling water",
+      "it": "Acqua frizzante"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 190°C. Brush a deep 23 × 33 cm baking dish with oil. Unroll the pastry and cover it with a slightly damp towel to prevent drying.",
+    "fil": "Painitin ang oven sa 190°C. Pahiran ng mantika ang malalim na baking dish na 23 × 33 cm. Iladlad ang pastry at takpan ng bahagyang basang tuwalya para hindi matuyo.",
+    "it": "Scaldate il forno a 190°C. Ungete una pirofila profonda di 23 × 33 cm. Srotolate la pasta e copritela con un canovaccio appena umido perché non secchi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat eggs and yogurt together. Crumble in the cheese, leaving small lumps. Fold in sparkling water and 45 ml oil.",
+    "fil": "Batihin ang itlog at yogurt. Durugin ang keso sa ibabaw, na may maliliit na buo-buo. I-fold ang sparkling water at 45 ml na mantika.",
+    "it": "Sbattete uova e yogurt. Sbriciolatevi il formaggio, lasciando piccoli grumi. Incorporate l’acqua frizzante e 45 ml d’olio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reserve two sheets for the top. Lay two more in the bottom of the dish, brushing each with a little oil. Let the edges hang over the sides.",
+    "fil": "Magtabi ng dalawang piraso para sa ibabaw. Maglatag ng dalawa pa sa ilalim ng dish, pahiran ng kaunting mantika ang bawat isa. Hayaang nakalawit ang mga gilid.",
+    "it": "Tenete da parte due fogli per la superficie. Stendetene altri due sul fondo della pirofila, ungendo leggermente ciascuno. Lasciate sporgere i bordi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Loosely crumple the other sheets one by one. Dip each into the cheese mixture and nestle them side by side without pressing down. Pour over any remaining filling.",
+    "fil": "Maluwag na kuyumusin ang ibang piraso isa-isa. Isawsaw sa halong keso at ihilera nang magkakatabi nang hindi dinidiinan. Ibuhos ang natirang palaman.",
+    "it": "Stropicciate senza stringere gli altri fogli, uno alla volta. Immergete ciascuno nel composto al formaggio e accomodateli uno accanto all’altro senza schiacciare. Versate il ripieno avanzato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold the edges inward, cover with reserved sheets and brush with remaining oil. Bake for 40-45 minutes until puffed and golden and the center reaches 71°C. Rest 10 minutes before cutting.",
+    "fil": "Itupi papasok ang mga gilid, takpan ng itinabing piraso at pahiran ng natitirang mantika. Ihurno nang 40-45 minuto hanggang umalsa at golden at umabot sa 71°C ang gitna. Ipahinga nang 10 minuto bago hiwain.",
+    "it": "Ripiegate i bordi verso l’interno, coprite con i fogli tenuti da parte e spennellate con l’olio rimasto. Cuocete per 40-45 minuti finché è gonfia e dorata e il centro raggiunge 71°C. Lasciate riposare 10 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 190
+ },
+ "checked": [],
+ "unsure": "White brined cheese may be set with rennet."
+}

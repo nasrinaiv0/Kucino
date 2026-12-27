@@ -1,0 +1,214 @@
+{
+ "id": "fabada_asturiana",
+ "place": {
+  "en": "Asturias",
+  "fil": "Asturias",
+  "it": "Asturie"
+ },
+ "about": {
+  "en": "In Asturias, the large white beans are called fabes. Chorizo, morcilla and pork belly form the compango, the assortment of meats that seasons the broth.",
+  "fil": "Sa Asturias, fabes ang tawag sa malalaking white beans. Ang chorizo, morcilla at liempo ang bumubuo sa compango, ang halo ng karne na nagpapalasa sa sabaw.",
+  "it": "Nelle Asturie i grandi fagioli bianchi si chiamano fabes. Chorizo, morcilla e pancetta formano il compango, l’insieme di carni che insaporisce il brodo."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with a share of each meat",
+  "fil": "1 mangkok na may bahagi ng bawat karne",
+  "it": "1 ciotola con una parte di ogni carne"
+ },
+ "minutes": {
+  "total": 180,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight soak",
+  "fil": "Ibabad magdamag",
+  "it": "Ammollo per una notte"
+ },
+ "nutrition": {
+  "energy": 634,
+  "protein": 34,
+  "carbs": 53,
+  "fat": 32,
+  "saturated": 12,
+  "fibre": 13
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried Asturian fabes or large white beans",
+      "fil": "Tuyong Asturian fabes o malalaking white beans",
+      "it": "Fabes asturiane secche o grandi fagioli bianchi secchi"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cured pork belly",
+      "fil": "Cured na liempo",
+      "it": "Pancetta di maiale stagionata"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Asturian chorizos",
+      "fil": "Asturian chorizo",
+      "it": "Chorizo asturiani"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked Asturian morcilla",
+      "fil": "Lutong Asturian morcilla",
+      "it": "Morcilla asturiana cotta"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron threads",
+      "fil": "Hibla ng saffron",
+      "it": "Pistilli di zafferano"
+     },
+     "amount": null,
+     "how": {
+      "en": "a generous pinch",
+      "fil": "isang malaking kurot",
+      "it": "un pizzico abbondante"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "or to taste",
+      "fil": "o ayon sa panlasa",
+      "it": "o a piacere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak beans in ample cold water overnight in the refrigerator. Drain, cover generously with fresh water and boil briskly for 30 minutes, skimming foam.",
+    "fil": "Ibabad magdamag ang beans sa maraming malamig na tubig sa ref. Patuluin, lubugan nang husto ng bagong tubig at pakuluan nang malakas sa loob ng 30 minuto, inaalis ang bula.",
+    "it": "Mettete i fagioli in ammollo per una notte in abbondante acqua fredda, in frigorifero. Scolate, coprite generosamente con acqua fresca e fate bollire vivacemente per 30 minuti, schiumando."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower to a gentle simmer. Add pork belly, whole chorizos, onion and garlic. Keep beans submerged, adding water in small amounts when needed.",
+    "fil": "Hinaan sa marahang kulo. Ilagay ang liempo, buong chorizo, sibuyas at bawang. Panatilihing nakalubog ang beans, dinadagdagan ng kaunting tubig kung kailangan.",
+    "it": "Abbassate a un leggero sobbollire. Aggiungete la pancetta, i chorizo interi, la cipolla e l’aglio. Tenete i fagioli sempre coperti, unendo poca acqua quando serve."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook partly covered for 1½-2 hours until creamy inside. Swirl the pot occasionally to move the beans without breaking their skins.",
+    "fil": "Lutuin nang bahagyang nakatakip nang 1½-2 oras hanggang creamy ang loob. Paikutin ang kaldero paminsan-minsan para gumalaw ang beans nang hindi nababalatan.",
+    "it": "Cuocete a pentola semicoperta per 1½-2 ore, finché i fagioli sono cremosi dentro. Fate roteare la pentola ogni tanto per muoverli senza rompere la buccia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Steep saffron in a ladle of broth for 5 minutes. Add to the pot with the whole morcilla for the last 25 minutes. Check the meats reach 74°C.",
+    "fil": "Ibabad ang saffron sa isang sandok ng sabaw nang 5 minuto. Idagdag sa kaldero kasama ang buong morcilla sa huling 25 minuto. Siguraduhing 74°C ang mga karne.",
+    "it": "Lasciate in infusione lo zafferano in un mestolo di brodo per 5 minuti. Aggiungetelo alla pentola con la morcilla intera negli ultimi 25 minuti. Controllate che le carni arrivino a 74°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove onion and garlic. Lift out the meats and slice into six portions. Skim excess fat, taste before adding salt and let the beans rest for 15 minutes. Serve with the sliced meats.",
+    "fil": "Alisin ang sibuyas at bawang. Hanguin ang mga karne at hiwain sa anim na bahagi. Bawasan ang sobrang taba, tikman bago mag-asin at pagpahingahin ang beans nang 15 minuto. Ihain kasama ng hiniwang karne.",
+    "it": "Togliete cipolla e aglio. Estraete le carni e dividetele in sei porzioni. Eliminate il grasso in eccesso, assaggiate prima di salare e fate riposare i fagioli 15 minuti. Servite con le carni affettate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 52
+ },
+ "checked": [],
+ "unsure": "Morcilla contains pig blood. Chorizo and morcilla may hide allergens or sulphites; check labels."
+}

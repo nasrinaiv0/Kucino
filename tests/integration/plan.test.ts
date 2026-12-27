@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { type TestContext, test } from 'node:test'
 import { app } from '../../apps/api/server.ts'
+import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
 
 async function serving(t: TestContext) {
   const server = app({ db: ':memory:' })
@@ -56,6 +57,7 @@ test('the planner answers a signed-in tab from this origin, and nobody else', as
     'avoid',
     'balance',
     'budget',
+    'diet',
     'home',
     'kids',
     'like',
@@ -134,6 +136,7 @@ test('a week is worked out for a signed-in tab from this origin, and holds no da
     'avoid',
     'budget',
     'days',
+    'diet',
     'home',
     'kids',
     'origin',
@@ -176,7 +179,7 @@ test('the longest week with the longest list to leave out fits the request limit
     locale: 'en',
     // As long as the longest name a dish has today, two hundred times.
     avoid: Array.from({ length: 200 }, (_, i) => `dish_sinigang_long_${i}`),
-    allergies: ['milk', 'egg', 'peanut', 'fish', 'shrimp', 'soy', 'wheat', 'coconut'],
+    allergies: ALLERGENS,
     like: [],
     balance: true,
     home: ['salt', 'pepper', 'msg'],

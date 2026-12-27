@@ -10,7 +10,7 @@ const MOST = 4
 /** Seven dates to tap. The soft shape behind the open one goes along with the finger. */
 export function strip(choose: (index: number) => void) {
   const pill = el('span', 'strip-pill')
-  const root = el('div', 'strip', pill)
+  const root = el('div', 'week-strip', pill)
   root.setAttribute('role', 'group')
   let days: HTMLButtonElement[] = []
   let open = 0

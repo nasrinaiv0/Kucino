@@ -1,0 +1,203 @@
+{
+ "id": "blejska_kremsnita",
+ "place": {
+  "en": "Lake Bled",
+  "fil": "Lake Bled",
+  "it": "Lago di Bled"
+ },
+ "about": {
+  "en": "The cream cake of Lake Bled is famous for its tall, neat squares. Cutting the top pastry first keeps the layers of vanilla custard and whipped cream from squashing when served.",
+  "fil": "Sikat ang cream cake ng Lake Bled sa matataas at maayos na parisukat nito. Kapag inuna ang paghiwa sa pastry sa ibabaw, hindi napipisa ang vanilla custard at whipped cream kapag inihain.",
+  "it": "La torta alla crema del lago di Bled è famosa per i suoi quadrati alti e regolari. Tagliando prima la sfoglia superiore, gli strati di crema alla vaniglia e panna montata non si schiacciano al momento di servire."
+ },
+ "drink": null,
+ "serves": 9,
+ "portion": {
+  "en": "1 square of cream cake",
+  "fil": "1 parisukat ng cream cake",
+  "it": "1 quadrato di torta alla crema"
+ },
+ "minutes": {
+  "total": 75,
+  "wait": 300
+ },
+ "rest": {
+  "en": "5 h in the fridge",
+  "fil": "5 oras sa ref",
+  "it": "5 h in frigo"
+ },
+ "nutrition": {
+  "energy": 585,
+  "protein": 13,
+  "carbs": 61,
+  "fat": 33,
+  "saturated": 18,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "All-butter puff pastry",
+      "fil": "All-butter na puff pastry",
+      "it": "Pasta sfoglia al burro"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Pasteurized eggs",
+      "fil": "Pasteurized na itlog",
+      "it": "Uova pastorizzate"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "tuorli e albumi separati"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla extract",
+      "fil": "Vanilla extract",
+      "it": "Estratto di vaniglia"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold heavy cream",
+      "fil": "Malamig na heavy cream",
+      "it": "Panna fresca fredda"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 210°C. Roll two 26 cm pastry squares, prick thoroughly and bake separately for 12-16 minutes until crisp. Cool, trim to 21 cm and cut one into nine squares. Line a 21 cm square tin, 9 cm deep, with the whole piece.",
+    "fil": "Painitin ang oven sa 210°C. Palaparin ang pastry sa dalawang parisukat na 26 cm, tusukin nang mabuti at ihurno nang magkahiwalay nang 12-16 minuto hanggang malutong. Palamigin, tabasan sa 21 cm at hiwain ang isa sa siyam na parisukat. Isapin ang buong piraso sa 21 cm na parisukat na molde na 9 cm ang lalim.",
+    "it": "Scaldate il forno a 210°C. Stendete due quadrati di sfoglia di 26 cm, bucherellateli bene e cuoceteli separatamente per 12-16 minuti finché sono croccanti. Fate raffreddare, rifilate a 21 cm e tagliatene uno in nove quadrati. Foderate con il pezzo intero uno stampo quadrato di 21 cm, profondo 9 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat whites to soft peaks, then gradually beat in 80 g sugar until glossy and firm.",
+    "fil": "Batihin ang egg white hanggang malambot ang tuktok, saka unti-unting ihalo ang 80 g na asukal hanggang makintab at matigas.",
+    "it": "Montate gli albumi a neve morbida, poi incorporate poco alla volta 80 g di zucchero finché sono lucidi e fermi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk yolks, flour, vanilla, remaining sugar and 200 ml milk. Heat remaining milk to steaming. Whisk gradually into yolks and return to the pan.",
+    "fil": "I-whisk ang egg yolk, harina, vanilla, natitirang asukal at 200 ml na gatas. Initin ang natitirang gatas hanggang umusok. Dahan-dahang i-whisk sa yolk at ibalik sa kaldero.",
+    "it": "Sbattete tuorli, farina, vaniglia, lo zucchero rimasto e 200 ml di latte. Scaldate il latte rimasto finché fuma. Versatelo piano sui tuorli mescolando con la frusta e rimettete tutto nel pentolino."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook, whisking continuously, until bubbling and thick. Cook 2 minutes more. Fold in whites in three additions. Spread over pastry and refrigerate promptly for 4 hours.",
+    "fil": "Lutuin, tuloy-tuloy na wina-whisk, hanggang kumulo at lumapot. Lutuin pa nang 2 minuto. I-fold ang egg white sa tatlong dagdag. Ikalat sa pastry at ilagay agad sa ref nang 4 na oras.",
+    "it": "Cuocete, mescolando di continuo con la frusta, finché bolle e si addensa. Cuocete ancora 2 minuti. Incorporate gli albumi in tre volte. Stendete sulla sfoglia e mettete subito in frigo per 4 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whip cold cream to firm peaks. Spread over the set custard. Arrange pastry squares on top and chill another hour.",
+    "fil": "Batihin ang malamig na cream hanggang matigas ang tuktok. Ikalat sa ibabaw ng tumigas na custard. Iayos sa ibabaw ang mga parisukat na pastry at i-chill nang isa pang oras.",
+    "it": "Montate la panna fredda a neve ferma. Stendetela sulla crema rassodata. Sistemate sopra i quadrati di sfoglia e tenete in frigo un’altra ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dust with powdered sugar. Slice along the pastry joins with a hot, dry knife.",
+    "fil": "Budburan ng powdered sugar. Hiwain sa dugtungan ng pastry gamit ang mainit at tuyong kutsilyo.",
+    "it": "Spolverate con zucchero a velo. Tagliate lungo le giunture della sfoglia con un coltello caldo e asciutto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. The eggs stay raw or soft here, so use pasteurized eggs. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hilaw o malambot pa ang itlog dito, kaya pasteurized na itlog ang gamitin. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Qui le uova restano crude o morbide: usate uova pastorizzate. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 183
+ },
+ "checked": [],
+ "unsure": "Egg whites are only folded into hot custard, so they stay undercooked (pasteurized eggs are listed). Vanilla extract holds alcohol."
+}

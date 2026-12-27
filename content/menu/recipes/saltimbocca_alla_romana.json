@@ -1,0 +1,182 @@
+{
+ "id": "saltimbocca_alla_romana",
+ "place": {
+  "en": "Rome, Lazio",
+  "fil": "Rome, Lazio",
+  "it": "Roma, Lazio"
+ },
+ "about": {
+  "en": "The name of this Roman dish suggests the parcels jump into your mouth. Slices of prosciutto and sage stay pinned to the veal as the cutlets cook.",
+  "fil": "Ipinahihiwatig ng pangalan ng lutong Romanong ito na tumatalon sa bibig ang mga piraso. Nananatiling nakatusok sa veal ang hiwa ng prosciutto at sage habang naluluto.",
+  "it": "Il nome di questo piatto romano suggerisce che i bocconi saltino in bocca. Fette di prosciutto e salvia restano fissate al vitello mentre le scaloppine cuociono."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 small cutlets and pan sauce",
+  "fil": "3 maliliit na cutlet at sauce ng kawali",
+  "it": "3 piccole scaloppine e fondo di cottura"
+ },
+ "minutes": {
+  "total": 30,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 393,
+  "protein": 39,
+  "carbs": 4,
+  "fat": 22,
+  "saturated": 11,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Small veal escalopes",
+      "fil": "Maliliit na veal escalope",
+      "it": "Piccole scaloppine di vitello"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Thin slices of prosciutto",
+      "fil": "Maninipis na hiwa ng prosciutto",
+      "it": "Fette sottili di prosciutto"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large sage leaves",
+      "fil": "Malalaking dahon ng sage",
+      "it": "Foglie grandi di salvia"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Lay the veal between two sheets of baking paper and pound gently to 4 mm thick. Trim prosciutto to fit and lay one slice and a sage leaf on each escalope.",
+    "fil": "Ilagay ang veal sa pagitan ng dalawang baking paper at marahang pukpukin hanggang 4 mm ang kapal. Tabasan ang prosciutto para magkasya at patungan ang bawat escalope ng isang hiwa at isang dahon ng sage.",
+    "it": "Mettete il vitello tra due fogli di carta forno e battetelo delicatamente a 4 mm di spessore. Rifilate il prosciutto su misura e adagiate su ogni scaloppina una fetta e una foglia di salvia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pin each leaf and slice to the meat with a wooden toothpick threaded through twice. Pepper the bare side and dust just that side with flour.",
+    "fil": "Itusok ang toothpick nang dalawang beses para kumapit ang dahon at hiwa sa karne. Paminahan ang hubad na panig at harinahan lang iyon.",
+    "it": "Fissate foglia e fetta alla carne infilando due volte uno stuzzicadenti di legno. Pepate il lato scoperto e infarinate solo quello."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt 15 g butter in a 28 cm skillet over medium-high heat. Fry four cutlets, flour side down, for 1-2 minutes. Turn briefly to crisp the ham. Check the veal reaches 63°C.",
+    "fil": "Tunawin ang 15 g butter sa 28 cm na kawali sa medyo malakas na apoy. Iprito ang apat na cutlet, panig na may harina sa ilalim, nang 1-2 minuto. Baligtarin sandali para lumutong ang ham. Tiyaking umabot sa 63°C ang veal.",
+    "it": "Fate sciogliere 15 g di burro in una padella da 28 cm a fuoco medio-alto. Cuocete quattro scaloppine, con il lato infarinato sotto, per 1-2 minuti. Giratele brevemente per rendere croccante il prosciutto. Controllate che il vitello raggiunga 63°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer to a warm plate for at least 3 minutes. Repeat twice, using 15 g butter each time.",
+    "fil": "Ilipat sa mainit na plato nang kahit 3 minuto. Ulitin nang dalawang beses, gamit ang 15 g butter bawat salang.",
+    "it": "Trasferitele su un piatto caldo per almeno 3 minuti. Ripetete due volte, usando ogni volta 15 g di burro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour wine into the pan, scraping the juices loose. Boil until reduced by half. Swirl in the last butter off heat. Remove toothpicks and spoon over the sauce.",
+    "fil": "Ibuhos ang wine sa kawali at kayurin ang mga dumikit. Pakuluin hanggang kalahati. Alisin sa apoy at ihalo ang huling butter. Tanggalin ang toothpick at ibuhos ang sauce sa ibabaw.",
+    "it": "Versate il vino nella padella, raschiando il fondo. Fate bollire fino a ridurlo della metà. Fuori dal fuoco incorporate l’ultimo burro. Togliete gli stuzzicadenti e nappate con il sughetto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 16
+ },
+ "checked": [],
+ "unsure": "63°C is hard to measure with a thermometer in a 4 mm escalope. Also holds: sulphites."
+}

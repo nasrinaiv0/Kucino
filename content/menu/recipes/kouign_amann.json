@@ -1,0 +1,168 @@
+{
+ "id": "kouign_amann",
+ "place": {
+  "en": "Douarnenez, Brittany",
+  "fil": "Douarnenez, Brittany",
+  "it": "Douarnenez, Bretagna"
+ },
+ "about": {
+  "en": "The Breton words for cake and butter give kouign-amann its name. In the round cake from Douarnenez, sugar trapped in the folds bakes into thin caramel seams.",
+  "fil": "Mula sa salitang Breton para sa cake at butter ang pangalang kouign-amann. Sa bilog na cake ng Douarnenez, ang asukal na naipit sa mga tupi ay nagiging maninipis na guhit ng caramel.",
+  "it": "Il nome kouign-amann viene dalle parole bretoni per dolce e burro. Nel dolce tondo di Douarnenez, lo zucchero chiuso nelle pieghe cuoce in sottili venature di caramello."
+ },
+ "drink": null,
+ "serves": 10,
+ "portion": {
+  "en": "1 wedge, one tenth of the cake",
+  "fil": "1 hiwa, sangkasampu ng cake",
+  "it": "1 fetta, un decimo del dolce"
+ },
+ "minutes": {
+  "total": 225,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 339,
+  "protein": 4,
+  "carbs": 41,
+  "fat": 18,
+  "saturated": 11,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Strong white flour",
+      "it": "Farina di forza"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salted butter",
+      "fil": "Salted butter",
+      "it": "Burro salato"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sugar",
+      "fil": "Pinong asukal",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve yeast in water. Add flour and salt and knead 8 minutes. Cover and rise until doubled, about 1 hour. Chill 20 minutes.",
+    "fil": "Tunawin ang yeast sa tubig. Idagdag ang harina at asin at masahin nang 8 minuto. Takpan at paalsahin hanggang dumoble, mga 1 oras. Palamigin sa ref nang 20 minuto.",
+    "it": "Sciogliete il lievito nell’acqua. Unite farina e sale e impastate 8 minuti. Coprite e fate lievitare fino al raddoppio, circa 1 ora. Mettete in frigo 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pound 200 g cool, pliable butter between baking sheets into a 16 cm square. Roll dough to 26 cm square. Center butter diagonally and fold dough corners over to seal.",
+    "fil": "Pukpukin ang 200 g na malamig pero nahuhubog na butter sa pagitan ng baking paper para maging 16 cm na parisukat. Padapain ang dough nang 26 cm na parisukat. Ilagay ang butter nang padayagonal sa gitna at itupi ang mga kanto ng dough para masara.",
+    "it": "Battete 200 g di burro fresco ma plasmabile tra due fogli di carta forno, in un quadrato di 16 cm. Stendete l’impasto in un quadrato di 26 cm. Mettete il burro al centro in diagonale e ripiegatevi sopra gli angoli per sigillarlo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll to 20 × 50 cm. Fold in thirds like a letter, turn a quarter turn and chill 15 minutes. Repeat once.",
+    "fil": "Padapain nang 20 × 50 cm. Itupi sa tatlo na parang sulat, ipihit nang sangkapat at palamigin nang 15 minuto. Ulitin nang isang beses.",
+    "it": "Stendete a 20 × 50 cm. Piegate in tre come una lettera, ruotate di un quarto di giro e mettete in frigo 15 minuti. Ripetete una volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Butter a solid 24 cm tin. Roll dough out again, scatter with 90 g sugar and fold in thirds. Repeat with 90 g more. Tuck corners under, press into tin and score a shallow diamond pattern.",
+    "fil": "Pahiran ng butter ang matibay na 24 cm na tin. Padapain muli ang dough, budburan ng 90 g asukal at itupi sa tatlo. Ulitin gamit ang 90 g pa. Isuksok ang mga kanto sa ilalim, idiin sa tin at guhitan nang mababaw na diyamante.",
+    "it": "Imburrate uno stampo robusto di 24 cm. Stendete di nuovo l’impasto, cospargete con 90 g di zucchero e piegate in tre. Ripetete con altri 90 g. Rimboccate sotto gli angoli, premete nello stampo e incidete a rombi poco profondi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scatter remaining butter and sugar on top. Rest 25 minutes. Heat oven to 200°C. Bake 35-40 minutes until dark gold. Wait 5 minutes, then carefully unmold onto a tray before caramel hardens.",
+    "fil": "Ikalat sa ibabaw ang natitirang butter at asukal. Pahingahin nang 25 minuto. Painitin ang oven sa 200°C. I-bake nang 35-40 minuto hanggang maitim na golden. Maghintay ng 5 minuto, saka maingat na alisin sa tin papunta sa tray bago tumigas ang caramel.",
+    "it": "Distribuite sopra il burro e lo zucchero rimasti. Fate riposare 25 minuti. Scaldate il forno a 200°C. Cuocete 35-40 minuti, fino a un dorato scuro. Aspettate 5 minuti, poi sformate con cautela su un vassoio prima che il caramello indurisca."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 43
+ },
+ "checked": [],
+ "unsure": ""
+}

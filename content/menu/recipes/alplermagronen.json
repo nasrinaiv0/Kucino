@@ -1,0 +1,213 @@
+{
+ "id": "alplermagronen",
+ "place": {
+  "en": "Central Swiss Alps",
+  "fil": "Gitnang Alps ng Switzerland",
+  "it": "Alpi della Svizzera centrale"
+ },
+ "about": {
+  "en": "In the central Swiss Alps, pasta and potatoes share the same pot for Älplermagronen. Cool apple purée on the side gives each rich forkful a fruity counterpoint.",
+  "fil": "Sa gitnang Alps ng Switzerland, iisang kaldero ang pasta at patatas para sa Älplermagronen. Ang malamig na apple purée sa tabi ay nagbibigay ng lasang prutas sa bawat malinamnam na subo.",
+  "it": "Nelle Alpi della Svizzera centrale, pasta e patate cuociono nella stessa pentola per gli Älplermagronen. La purea di mele fresca servita a parte dà a ogni boccone ricco un contrasto fruttato."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Macaroni with onions and apple purée",
+  "fil": "Macaroni na may sibuyas at apple purée",
+  "it": "Maccheroni con cipolle e purea di mele"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 800,
+  "protein": 26,
+  "carbs": 96,
+  "fat": 36,
+  "saturated": 22,
+  "fibre": 8
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Short macaroni",
+      "fil": "Maikling macaroni",
+      "it": "Maccheroni corti"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy potatoes",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated Alpine cheese",
+      "fil": "Ginadgad na Alpine cheese",
+      "it": "Formaggio d’alpeggio grattugiato"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely sliced",
+      "fil": "hiniwa nang pino",
+      "it": "affettate sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Tart apples",
+      "fil": "Maaasim na mansanas",
+      "it": "Mele aspre"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and cored",
+      "fil": "binalatan at inalisan ng gitna",
+      "it": "sbucciate e senza torsolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na pamintang itim",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Chop the apples and simmer with 60 ml water in a covered saucepan for 12-15 minutes, until completely soft. Mash into a smooth purée and let cool.",
+    "fil": "Tadtarin ang mansanas at pakuluan nang marahan sa 60 ml tubig sa kaserolang may takip nang 12-15 minuto, hanggang sobrang lambot. Ligisin hanggang maging pinong purée at palamigin.",
+    "it": "Tagliate le mele a pezzi e fatele sobbollire con 60 ml d’acqua in una casseruola coperta per 12-15 minuti, finché sono del tutto morbide. Schiacciatele in una purea liscia e fate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile melt the butter in a wide skillet. Add the onions and cook over medium-low heat for 20-25 minutes, stirring regularly until deep golden and crisp at the edges. Transfer to a warm plate.",
+    "fil": "Samantala, tunawin ang butter sa malapad na kawali. Idagdag ang sibuyas at lutuin sa katamtaman-mahinang apoy nang 20-25 minuto, laging hinahalo hanggang matingkad na golden at malutong ang gilid. Ilipat sa mainit na plato.",
+    "it": "Intanto sciogliete il burro in una padella larga. Aggiungete le cipolle e cuocete a fuoco medio-basso per 20-25 minuti, mescolando spesso, finché sono ben dorate e croccanti ai bordi. Trasferite in un piatto caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut potatoes into 1.5 cm cubes. Boil in a large pot of salted water for 4 minutes. Add the macaroni and cook for 8-10 minutes until both are tender. Save a mug of cooking water and drain.",
+    "fil": "Hiwain ang patatas nang 1.5 cm na cube. Pakuluan sa malaking kaldero ng tubig na may asin nang 4 na minuto. Idagdag ang macaroni at lutuin nang 8-10 minuto hanggang parehong malambot. Magtabi ng isang mug ng pinagpakuluang tubig at patuluin.",
+    "it": "Tagliate le patate a cubetti di 1,5 cm. Fatele bollire in una pentola grande d’acqua salata per 4 minuti. Aggiungete i maccheroni e cuocete per 8-10 minuti, finché entrambi sono teneri. Tenete una tazza di acqua di cottura e scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Warm the cream in the empty pot. Return the macaroni and potatoes. Take off the heat and fold in the cheese, pepper and enough cooking water for a silky coating. Top with the onions and serve the apple purée separately.",
+    "fil": "Initin ang cream sa kalderong walang laman. Ibalik ang macaroni at patatas. Alisin sa apoy at i-fold ang keso, paminta at sapat na pinagpakuluang tubig para maging malasutlang balot. Ilagay sa ibabaw ang sibuyas at ihain nang hiwalay ang apple purée.",
+    "it": "Scaldate la panna nella pentola vuota. Rimettete maccheroni e patate. Togliete dal fuoco e incorporate formaggio, pepe e acqua di cottura quanto basta per un condimento cremoso. Completate con le cipolle e servite a parte la purea di mele."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 127
+ },
+ "checked": [],
+ "unsure": "Alpine cheese is normally set with animal rennet."
+}

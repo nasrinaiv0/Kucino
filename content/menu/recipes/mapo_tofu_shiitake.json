@@ -1,0 +1,400 @@
+{
+  "id": "mapo_tofu_shiitake",
+  "about": {
+    "en": "Silken tofu and minced shiitakes in a fiery chili bean sauce. Sichuan pepper brings a tingling finish. Served with steamed rice.",
+    "fil": "Malambot na silken tofu at tinadtad na shiitake sa maanghang na chili bean sauce. May kaunting pamamanhid sa dila mula sa Sichuan pepper. Kasama ang mainit na kanin.",
+    "it": "Tofu vellutato e shiitake tritati in una salsa piccante di fave e peperoncino. Il pepe di Sichuan lascia un leggero pizzicore. Servito con riso al vapore."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Silken tofu",
+            "fil": "Silken tofu",
+            "it": "Tofu vellutato (silken)"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 2 cm cubes",
+            "fil": "hiwang kubo na 2 cm",
+            "it": "a cubetti di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the tofu",
+            "fil": "Tubig para sa tofu",
+            "it": "Acqua per il tofu"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the tofu water",
+            "fil": "para sa tubig ng tofu",
+            "it": "per l'acqua del tofu"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh shiitake",
+            "fil": "Sariwang shiitake",
+            "it": "Shiitake freschi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "no stems, chopped very small",
+            "fil": "walang tangkay, tinadtad nang pino",
+            "it": "senza gambo, tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sichuan peppercorns",
+            "fil": "Sichuan peppercorns",
+            "it": "Pepe di Sichuan in grani"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole",
+            "fil": "buo",
+            "it": "interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced, white and green kept apart",
+            "fil": "hiniwa, magkahiwalay ang puti at berde",
+            "it": "a rondelle, bianco e verde separati"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chili bean paste (doubanjiang)",
+            "fil": "Chili bean paste (doubanjiang)",
+            "it": "Pasta di fave piccante (doubanjiang)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for fish, shrimp or alcohol",
+            "fil": "tingnan sa label kung may isda, hipon o alak",
+            "it": "controlla che non ci siano pesce, gamberi o alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the cornstarch",
+            "fil": "para sa cornstarch",
+            "it": "per l'amido"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "jasmine if you can, rinsed",
+            "fil": "jasmine kung meron, hinugasan",
+            "it": "jasmine se lo trovi, sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice in its water with the lid on, until soft.",
+        "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang maluto at lumambot.",
+        "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Toast the Sichuan peppercorns in a dry pan until they smell good. Crush them to a powder.",
+        "fil": "I-toast ang Sichuan peppercorns sa tuyong kawali hanggang bumango. Durugin hanggang maging pulbos.",
+        "it": "Tosta il pepe di Sichuan in padella senza olio finché profuma. Pestalo in polvere."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Warm the tofu in its water with the salt, on low heat, without a hard boil. Drain it gently.",
+        "fil": "Initin ang tofu sa tubig nito na may asin, mahinang apoy, huwag pakuluin nang malakas. Patuluin nang dahan-dahan.",
+        "it": "Scalda il tofu nella sua acqua con il sale, a fuoco basso, senza bollore forte. Scolalo con delicatezza."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Fry the shiitakes in the oil until brown and cooked through.",
+        "fil": "Iprito ang shiitake sa mantika hanggang mag-brown at maluto nang husto.",
+        "it": "Rosola gli shiitake nell'olio finché sono scuri e ben cotti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the dried chillies, garlic, ginger, white spring onion and bean paste. Stir until the oil turns red.",
+        "fil": "Ilagay ang tuyong sili, bawang, luya, puting parte ng sibuyas at bean paste. Haluin hanggang pumula ang mantika.",
+        "it": "Unisci peperoncini secchi, aglio, zenzero, bianco dei cipollotti e pasta di fave. Mescola finché l'olio diventa rosso."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Pour in the sauce water, soy sauce and sugar. Add the tofu and simmer. Move the pan, do not stir hard.",
+        "fil": "Ibuhos ang tubig para sa sauce, toyo at asukal. Ilagay ang tofu at pakuluan nang mahina. Igalaw ang kawali, huwag haluin nang malakas.",
+        "it": "Versa acqua per la salsa, salsa di soia e zucchero. Aggiungi il tofu e cuoci piano. Muovi la padella, non mescolare forte."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Mix the cornstarch with the cold water. Pour it in little by little, until the sauce is thick and shiny.",
+        "fil": "Tunawin ang cornstarch sa malamig na tubig. Ibuhos nang paunti-unti hanggang malapot at makintab ang sauce.",
+        "it": "Sciogli l'amido nell'acqua fredda. Versalo poco alla volta, finché la salsa è densa e lucida."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Sprinkle with the Sichuan pepper and green spring onion. Serve hot with the rice.",
+        "fil": "Budburan ng Sichuan pepper at berdeng dahon ng sibuyas. Ihain nang mainit kasama ang kanin.",
+        "it": "Cospargi con il pepe di Sichuan e il verde dei cipollotti. Servi caldo con il riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the shiitakes well: raw or half-cooked ones give some people an itchy rash. Put leftover tofu and rice in the fridge within 2 hours. Some bean pastes hold sesame.",
+    "fil": "Lutuin nang husto ang shiitake: may mga taong nagkaka-rash kapag hilaw o kulang sa luto. Ilagay sa ref ang tira at kanin sa loob ng 2 oras. May linga ang ilang bean paste.",
+    "it": "Cuoci bene gli shiitake: crudi o poco cotti, a qualcuno danno uno sfogo che prude. Metti in frigo tofu e riso avanzati entro 2 ore. Alcune paste di fave contengono sesamo."
+  },
+  "checked": [
+    {
+      "url": "https://blog.themalamarket.com/vegan-mapo-tofu/",
+      "title": "Vegan Mapo Tofu: Chengdu Inspired! (麻婆豆腐)"
+    },
+    {
+      "url": "https://thewoksoflife.com/vegan-mapo-tofu/",
+      "title": "Vegan Mapo Tofu: Easy Recipe! - The Woks of Life"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/cooksillustrated/recipes/9966-vegetarian-mapo-tofu",
+      "title": "Vegetarian Mapo Tofu"
+    },
+    {
+      "url": "https://www.linsfood.com/vegan-mapo-tofu/",
+      "title": "Vegan Mapo Tofu"
+    },
+    {
+      "url": "https://pro.dermnetnz.org/topics/shiitake-flagellate-dermatitis",
+      "title": "Shiitake flagellate dermatitis (DermNet)"
+    },
+    {
+      "url": "https://www.foodsafety.gov/blog/food-safety-tips-holidays",
+      "title": "Food Safety Tips for the Holidays"
+    }
+  ],
+  "unsure": "Garlic, ginger, soy sauce, sugar and cornstarch are not in the ingredients picture but belong in the sauce. The strength of bean paste differs a lot from brand to brand. Halal and vegetarian depend on the brand of bean paste and soy sauce. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

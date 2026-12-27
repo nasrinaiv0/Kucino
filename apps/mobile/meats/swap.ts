@@ -1,4 +1,5 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { offersMeat } from '../diet/choice.ts'
 import { valueName } from '../explore/labels.ts'
 import { ArrowLeftRight } from '../icons.ts'
 import { segmented } from '../shell/segments.ts'
@@ -48,8 +49,10 @@ export function swapButton(cards: RecipeCard[], card: RecipeCard, choose: (meat:
 /** The same choice in the app's options, for every dish that offers it. */
 export function meatPicker(choose: (meat: Meat) => void) {
   const row = el('div', 'segments')
-  const current = chosenMeat() ?? 'pork'
-  for (const meat of MEATS) {
+  const offered = MEATS.filter((meat) => offersMeat(meat))
+  // Without pork the first meat left is what the dish comes with, as it does on every page.
+  const current = chosenMeat() ?? offered[0]
+  for (const meat of offered) {
     const option = button('', null, () => choose(meat), valueName(meat))
     pressed(option, meat === current)
     row.append(option)

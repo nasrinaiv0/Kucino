@@ -1,0 +1,246 @@
+{
+ "id": "souvlaki_hirino",
+ "place": {
+  "en": "Greek grill houses",
+  "fil": "Mga ihawan sa Greece",
+  "it": "Griglierie greche"
+ },
+ "about": {
+  "en": "Pork souvlaki is a fixture at Greek grill houses. Cut the meat evenly so the edges pick up a little char before the centers dry out.",
+  "fil": "Hindi nawawala ang pork souvlaki sa mga ihawan sa Greece. Hiwain nang pantay ang karne para magkaroon ng kaunting sunog ang gilid bago matuyo ang gitna.",
+  "it": "Il souvlaki di maiale è un classico delle griglierie greche. Tagliate la carne in modo regolare, così i bordi si abbrustoliscono un po’ prima che il centro si asciughi."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 skewers, 1 pita and sides",
+  "fil": "3 tuhog, 1 pita at mga kasama",
+  "it": "3 spiedini, 1 pita e contorni"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 633,
+  "protein": 40,
+  "carbs": 41,
+  "fat": 33,
+  "saturated": 10,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless pork shoulder",
+      "fil": "Balikat ng baboy na walang buto",
+      "it": "Spalla di maiale disossata"
+     },
+     "amount": {
+      "min": "720",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng taba",
+      "it": "rifilata"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemons",
+      "fil": "Lemon",
+      "it": "Limoni"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra-virgin olive oil",
+      "fil": "Extra-virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinudkod",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried oregano",
+      "fil": "Tuyong oregano",
+      "it": "Origano secco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sea salt",
+      "fil": "Sea salt",
+      "it": "Sale marino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small pita breads",
+      "fil": "Maliliit na pita bread",
+      "it": "Pite piccole"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "60 g each",
+      "fil": "60 g bawat isa",
+      "it": "60 g ciascuna"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomatoes",
+      "fil": "Kamatis",
+      "it": "Pomodori"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettati"
+     }
+    },
+    {
+     "food": {
+      "en": "Red onion",
+      "fil": "Pulang sibuyas",
+      "it": "Cipolla rossa"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettata sottile"
+     }
+    },
+    {
+     "food": {
+      "en": "Tzatziki",
+      "fil": "Tzatziki",
+      "it": "Tzatziki"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "For a charcoal grill, light the coals outdoors. Soak 12 wooden skewers in water for 30 minutes. Cut the pork into even 2.5 cm cubes.",
+    "fil": "Kung uling ang gamit, magsindi ng baga sa labas. Ibabad ang 12 tuhog na kahoy sa tubig nang 30 minuto. Hiwain ang baboy nang pantay na 2.5 cm na cube.",
+    "it": "Per la griglia a carbone, accendete la brace all’aperto. Mettete a bagno 12 spiedini di legno in acqua per 30 minuti. Tagliate il maiale a cubi regolari di 2,5 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk 2 tbsp lemon juice with oil, garlic, oregano, salt and pepper. Toss with the pork and refrigerate, covered, for 30 minutes. Cut the other lemon into wedges.",
+    "fil": "I-whisk ang 2 kutsarang katas ng lemon sa mantika, bawang, oregano, asin at paminta. Ihalo sa baboy at ilagay sa ref, may takip, nang 30 minuto. Hiwain nang wedge ang isa pang lemon.",
+    "it": "Emulsionate 2 cucchiai di succo di limone con olio, aglio, origano, sale e pepe. Condite il maiale e tenetelo in frigo, coperto, per 30 minuti. Tagliate a spicchi l’altro limone."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set the grill for medium-high direct heat. Thread meat onto the skewers without packing it too tightly. Discard leftover marinade. Use a separate clean plate for cooked pork.",
+    "fil": "Ihanda ang grill sa medium-high na direktang init. Tuhugin ang karne nang hindi masyadong siksik. Itapon ang natirang marinade. Gumamit ng hiwalay na malinis na plato para sa lutong baboy.",
+    "it": "Preparate la griglia a calore diretto medio-alto. Infilate la carne negli spiedini senza stringerla troppo. Buttate la marinata avanzata. Usate un piatto pulito a parte per il maiale cotto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grill for 9-12 minutes, turning every 2-3 minutes, until the thickest piece reaches 63°C. Rest at least 3 minutes. Meanwhile, warm pita on the grill for 30 seconds per side.",
+    "fil": "Ihawin nang 9-12 minuto, binabaligtad kada 2-3 minuto, hanggang umabot sa 63°C ang pinakamakapal na piraso. Pahingahin nang hindi bababa sa 3 minuto. Samantala, initin ang pita sa grill nang 30 segundo bawat side.",
+    "it": "Grigliate per 9-12 minuti, girando ogni 2-3 minuti, finché il pezzo più spesso raggiunge 63°C. Lasciate riposare almeno 3 minuti. Intanto scaldate la pita sulla griglia 30 secondi per lato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the pita into wedges. Serve the skewers with the bread, sliced vegetables, tzatziki and lemon wedges.",
+    "fil": "Hiwain ang pita nang wedge. Ihain ang mga tuhog kasama ng tinapay, hiniwang gulay, tzatziki at wedge ng lemon.",
+    "it": "Tagliate la pita a spicchi. Servite gli spiedini con il pane, le verdure affettate, lo tzatziki e gli spicchi di limone."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 209
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,269 @@
+{
+ "id": "tafelspitz",
+ "place": {
+  "en": "Vienna",
+  "fil": "Vienna",
+  "it": "Vienna"
+ },
+ "about": {
+  "en": "Viennese Tafelspitz takes its name from the triangular cap of beef used for this gentle simmer. Apple and freshly grated horseradish make a bright accompaniment.",
+  "fil": "Ang pangalan ng Viennese Tafelspitz ay galing sa patatsulok na dulo ng baka na ginagamit sa marahang pagpapakulong ito. Nakakapreskong pampares ang mansanas at bagong gadgad na horseradish.",
+  "it": "Il Tafelspitz viennese prende il nome dalla punta triangolare del manzo usata per questo lesso delicato. Mela e rafano appena grattugiato lo accompagnano con freschezza."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "Beef, broth, roots and apple horseradish",
+  "fil": "Baka, sabaw, mga ugat na gulay at apple horseradish",
+  "it": "Manzo, brodo, radici e salsa di mele e rafano"
+ },
+ "minutes": {
+  "total": 210,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 520,
+  "protein": 46,
+  "carbs": 22,
+  "fat": 29,
+  "saturated": 11,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef rump cap",
+      "fil": "Beef rump cap",
+      "it": "Codone di manzo"
+     },
+     "amount": {
+      "min": "1.3",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "fat left on",
+      "fil": "iniwan ang taba",
+      "it": "con il suo grasso"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef marrow bones",
+      "fil": "Buto ng baka na may utak",
+      "it": "Ossa di manzo con midollo"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati",
+      "it": "a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Black peppercorns",
+      "fil": "Pamintang itim na buo",
+      "it": "Grani di pepe nero"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Celeriac",
+      "fil": "Celeriac",
+      "it": "Sedano rapa"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley root",
+      "fil": "Parsley root",
+      "it": "Radice di prezzemolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Leek",
+      "fil": "Leek",
+      "it": "Porro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavato"
+     }
+    },
+    {
+     "food": {
+      "en": "Tart apples",
+      "fil": "Maaasim na mansanas",
+      "it": "Mele aspre"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated horseradish root",
+      "fil": "Ginadgad na ugat ng horseradish",
+      "it": "Radice di rafano grattugiata"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon juice",
+      "fil": "Lemon juice",
+      "it": "Succo di limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped chives",
+      "fil": "Tinadtad na chives",
+      "it": "Erba cipollina tritata"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Brown the onion halves cut-side down in a dry skillet until dark. Bring the bones and water to a simmer in a deep pot. Skim away foam and add the onion, peppercorns, salt and beef.",
+    "fil": "I-brown ang hinating sibuyas, pababa ang hiwang panig, sa tuyong kawali hanggang maitim. Pakuluan nang marahan ang mga buto at tubig sa malalim na kaldero. Alisin ang bula at idagdag ang sibuyas, paminta, asin at baka.",
+    "it": "Rosolate le metà di cipolla, con il taglio in giù, in una padella asciutta finché sono scure. Portate a sobbollire le ossa con l’acqua in una pentola alta. Schiumate e aggiungete cipolla, pepe in grani, sale e manzo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Keep the liquid just trembling, partially covered, for 2-2½ hours. Skim occasionally and top up with hot water to keep the meat submerged.",
+    "fil": "Panatilihing bahagya lang gumagalaw ang sabaw, bahagyang nakatakip, nang 2-2½ oras. Paminsan-minsang alisan ng bula at dagdagan ng mainit na tubig para nakalubog ang karne.",
+    "it": "Tenete il liquido appena fremente, parzialmente coperto, per 2-2½ ore. Schiumate ogni tanto e aggiungete acqua calda per tenere la carne immersa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Peel and cut the root vegetables into large batons and the leek into thick rings. Add to the pot and simmer for 30-40 minutes until the beef is fork-tender. Lift out the meat and vegetables. Strain and skim the broth.",
+    "fil": "Balatan at hiwain ang mga ugat na gulay nang malalaking pahaba at ang leek nang makakapal na singsing. Idagdag sa kaldero at pakuluan nang marahan nang 30-40 minuto hanggang lumambot ang baka sa tinidor. Hanguin ang karne at gulay. Salain at alisan ng bula ang sabaw.",
+    "it": "Pelate e tagliate le radici a grossi bastoni e il porro a rondelle spesse. Aggiungeteli in pentola e fate sobbollire per 30-40 minuti, finché il manzo è tenero alla forchetta. Togliete carne e verdure. Filtrate e schiumate il brodo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Peel, core and finely grate the apples. Mix immediately with lemon juice and horseradish. Slice the beef across the grain and serve in hot broth with the vegetables and chives. Pass the apple mixture separately.",
+    "fil": "Balatan, alisan ng gitna at gadgarin nang pino ang mansanas. Ihalo agad ang lemon juice at horseradish. Hiwain ang baka nang pasalungat sa hilatsa at ihain sa mainit na sabaw kasama ang gulay at chives. Ihiwalay ang apple mixture.",
+    "it": "Sbucciate le mele, togliete il torsolo e grattugiatele finemente. Mescolatele subito con succo di limone e rafano. Affettate il manzo contro fibra e servitelo nel brodo caldo con verdure ed erba cipollina. Portate in tavola a parte la salsa di mele."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 119
+ },
+ "checked": [],
+ "unsure": " Also holds: celery."
+}

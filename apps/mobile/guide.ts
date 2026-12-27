@@ -30,7 +30,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
   const snapshot = resume?.snapshot ?? data
   const recipe = snapshot.recipe
   const title = local(recipe.title)
-  const card = kitchen.cards.find((c) => c.id === recipe.id && c.version === recipe.version)
+  const card = kitchen.every.find((c) => c.id === recipe.id && c.version === recipe.version)
   const panel = sheet(title, 'guided', () => {
     // Leaving is pausing: the place is kept, the timers run on, and "Continue cooking" waits on
     // the recipe. Nothing is lost if it cannot be noted, so a failure needs no word to anyone.

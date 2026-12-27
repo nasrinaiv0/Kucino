@@ -1,0 +1,172 @@
+{
+ "id": "pelekie_zirni_ar_speki",
+ "place": {
+  "en": "Latvian country kitchens",
+  "fil": "Mga kusina sa probinsya ng Latvia",
+  "it": "Cucine di campagna lettoni"
+ },
+ "about": {
+  "en": "Latvian gray peas are a fixture of Christmas Eve. The mottled whole peas keep their shape as they soften, making a good base for fried speķis and onions.",
+  "fil": "Hindi nawawala sa Bisperas ng Pasko ang Latvian gray peas. Nananatiling buo ang hugis ng batik-batik na gisantes habang lumalambot, kaya magandang sapin para sa pritong speķis at sibuyas.",
+  "it": "I piselli grigi lettoni sono un classico della vigilia di Natale. Questi piselli interi e screziati tengono la forma mentre si ammorbidiscono e fanno da buona base a speķis e cipolle rosolati."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl of peas with bacon",
+  "fil": "1 mangkok ng gisantes na may bacon",
+  "it": "1 ciotola di piselli con pancetta"
+ },
+ "minutes": {
+  "total": 120,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight soak",
+  "fil": "Ibabad magdamag",
+  "it": "Ammollo per una notte"
+ },
+ "nutrition": {
+  "energy": 460,
+  "protein": 24,
+  "carbs": 52,
+  "fat": 18,
+  "saturated": 6,
+  "fibre": 18
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried Latvian gray peas",
+      "fil": "Pinatuyong Latvian gray peas",
+      "it": "Piselli grigi lettoni secchi"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh water",
+      "fil": "Sariwang tubig",
+      "it": "Acqua fresca"
+     },
+     "amount": {
+      "min": "1800",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus soaking water",
+      "fil": "dagdag pa ang tubig na pambabad",
+      "it": "più l’acqua per l’ammollo"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked streaky bacon",
+      "fil": "Smoked streaky bacon",
+      "it": "Pancetta tesa affumicata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onions",
+      "fil": "Malalaking sibuyas",
+      "it": "Cipolle grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Freshly ground black pepper",
+      "fil": "Bagong giling na itim na paminta",
+      "it": "Pepe nero macinato fresco"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pick through the peas and discard any stones. Rinse, cover with plenty of cold water and refrigerate for 8-12 hours. Drain and rinse again.",
+    "fil": "Pilian ang gisantes at itapon ang anumang bato. Banlawan, takpan ng maraming malamig na tubig at ilagay sa ref nang 8-12 oras. Patuluin at banlawan ulit.",
+    "it": "Mondate i piselli ed eliminate eventuali sassolini. Sciacquateli, copriteli con abbondante acqua fredda e teneteli in frigorifero per 8-12 ore. Scolate e sciacquate di nuovo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Put peas in a large pot with the fresh water. Boil briskly for 10 minutes, skim off foam, then reduce to a steady simmer.",
+    "fil": "Ilagay ang gisantes sa malaking kaldero kasama ang sariwang tubig. Pakuluan nang malakas nang 10 minuto, alisin ang bula, saka hinaan sa tuloy-tuloy na marahang kulo.",
+    "it": "Mettete i piselli in una pentola grande con l’acqua fresca. Fate bollire vivacemente per 10 minuti, schiumate, poi abbassate a un sobbollire costante."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook partly covered for 60-90 minutes, adding hot water as needed to keep the peas submerged. Add salt toward the end. The peas should be creamy inside yet hold their shape.",
+    "fil": "Lutuin nang bahagyang may takip nang 60-90 minuto, at magdagdag ng mainit na tubig kung kailangan para laging lubog ang gisantes. Ilagay ang asin kapag malapit nang maluto. Dapat creamy sa loob pero buo pa ang hugis.",
+    "it": "Cuocete con il coperchio semichiuso per 60-90 minuti, aggiungendo acqua calda quando serve per tenere i piselli coperti. Salate verso la fine. I piselli devono essere cremosi dentro ma ancora interi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut bacon into small cubes and finely dice the onions. Fry bacon over medium heat for 8 minutes, then add onions. Cook for another 10-12 minutes until golden.",
+    "fil": "Hiwain ang bacon nang maliliit na cube at ang sibuyas nang pinong dice. Iprito ang bacon sa katamtamang apoy nang 8 minuto, saka ilagay ang sibuyas. Lutuin pa nang 10-12 minuto hanggang golden.",
+    "it": "Tagliate la pancetta a cubetti e le cipolle a dadini fini. Rosolate la pancetta a fuoco medio per 8 minuti, poi unite le cipolle. Cuocete ancora per 10-12 minuti, finché sono dorate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain peas, let them steam dry briefly and divide among warm bowls. Spoon the bacon, onions and pan juices over them. Grind pepper on top.",
+    "fil": "Patuluin ang gisantes, hayaang sumingaw at matuyo sandali at hatiin sa maiinit na mangkok. Ibuhos sa ibabaw ang bacon, sibuyas at katas mula sa kawali. Budburan ng bagong giling na paminta.",
+    "it": "Scolate i piselli, lasciateli asciugare brevemente nel loro vapore e divideteli in ciotole calde. Versate sopra pancetta, cipolle e il fondo di cottura. Completate con una macinata di pepe."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 154
+ },
+ "checked": [],
+ "unsure": ""
+}

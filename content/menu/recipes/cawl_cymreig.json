@@ -1,0 +1,242 @@
+{
+ "id": "cawl_cymreig",
+ "place": {
+  "en": "Wales",
+  "fil": "Wales",
+  "it": "Galles"
+ },
+ "about": {
+  "en": "Cawl changes with the seasons and the Welsh household. In this lamb version, adding thick leek rings near the end keeps their sweetness in the broth.",
+  "fil": "Nagbabago ang cawl ayon sa panahon at sa bawat pamilyang Welsh. Sa bersyong ito na may tupa, ang makakapal na singsing ng leek na idinadagdag sa dulo ay nagpapanatili ng tamis nito sa sabaw.",
+  "it": "Il cawl cambia con le stagioni e da una famiglia gallese all’altra. In questa versione con l’agnello, aggiungere verso la fine grossi anelli di porro ne conserva la dolcezza nel brodo."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl, one-sixth of the stew",
+  "fil": "1 mangkok, ikaanim na bahagi ng stew",
+  "it": "1 ciotola, un sesto dello stufato"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 405,
+  "protein": 28,
+  "carbs": 39,
+  "fat": 16,
+  "saturated": 7,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless lamb neck",
+      "fil": "Leeg ng tupa na walang buto",
+      "it": "Collo di agnello disossato"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng sobrang taba",
+      "it": "rifilato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1800",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "fredda"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onion",
+      "fil": "Malaking sibuyas",
+      "it": "Cipolla grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Swede",
+      "fil": "Swede (rutabaga)",
+      "it": "Rutabaga"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelata"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrots",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Leeks",
+      "fil": "Leeks",
+      "it": "Porri"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavati"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the lamb into 4 cm pieces. Put it in a deep pot with the water. Bring slowly to a simmer and skim off the foam that rises to the surface.",
+    "fil": "Hiwain ang tupa sa 4 cm na piraso. Ilagay sa malalim na kaldero kasama ng tubig. Dahan-dahang pakuluin at alisin ang bula na lumulutang.",
+    "it": "Tagliate l’agnello a pezzi di 4 cm. Mettetelo in una pentola profonda con l’acqua. Portate lentamente a leggero bollore e togliete la schiuma che sale in superficie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the onion, salt and pepper. Partially cover and simmer very gently for 75-90 minutes, until the meat is starting to soften. Skim off excess fat.",
+    "fil": "Idagdag ang sibuyas, asin at paminta. Bahagyang takpan at pakuluan nang napakahina nang 75-90 minuto, hanggang nagsisimula nang lumambot ang karne. Alisin ang sobrang taba.",
+    "it": "Aggiungete cipolla, sale e pepe. Coprite in parte e fate sobbollire molto piano per 75-90 minuti, finché la carne comincia ad ammorbidirsi. Eliminate il grasso in eccesso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the swede into 2 cm cubes, the carrots into thick rounds and the potatoes into larger chunks. Add the swede and carrots to the pot. After 10 minutes, add the potatoes and simmer for 15 minutes.",
+    "fil": "Hiwain ang swede sa 2 cm na cube, ang carrots sa makakapal na bilog at ang patatas sa mas malalaking tipak. Ilagay sa kaldero ang swede at carrots. Pagkalipas ng 10 minuto, idagdag ang patatas at pakuluan nang 15 minuto.",
+    "it": "Tagliate la rutabaga a cubi di 2 cm, le carote a rondelle spesse e le patate a pezzi più grossi. Unite rutabaga e carote alla pentola. Dopo 10 minuti aggiungete le patate e fate sobbollire per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice the leeks into 2 cm rings. Stir them in and cook for 10-15 minutes more, until the potatoes are tender and the lamb pulls apart easily. Divide the meat and vegetables among bowls, ladle in the broth and sprinkle with parsley.",
+    "fil": "Hiwain ang leeks sa 2 cm na singsing. Ihalo at lutuin pa nang 10-15 minuto, hanggang malambot ang patatas at madaling mahimay ang tupa. Hatiin ang karne at gulay sa mga mangkok, sandukan ng sabaw at budburan ng parsley.",
+    "it": "Tagliate i porri ad anelli di 2 cm. Uniteli e cuocete per altri 10-15 minuti, finché le patate sono tenere e l’agnello si sfalda facilmente. Dividete carne e verdure nelle ciotole, versate il brodo e cospargete di prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 77
+ },
+ "checked": [],
+ "unsure": ""
+}

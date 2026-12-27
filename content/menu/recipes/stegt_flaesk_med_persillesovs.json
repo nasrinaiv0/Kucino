@@ -1,0 +1,175 @@
+{
+ "id": "stegt_flaesk_med_persillesovs",
+ "place": {
+  "en": "Danish country kitchens",
+  "fil": "Mga kusina sa lalawigan ng Denmark",
+  "it": "Cucine della campagna danese"
+ },
+ "about": {
+  "en": "In the Danish dish stegt flæsk, fresh pork belly cooks until crisp. Plenty of chopped curly parsley transforms a simple milk sauce into persillesovs.",
+  "fil": "Sa Danish na stegt flæsk, niluluto ang sariwang liempo hanggang lumutong. Ang maraming tinadtad na curly parsley ang nagpapasarap sa simpleng milk sauce at ginagawa itong persillesovs.",
+  "it": "Nello stegt flæsk danese la pancetta fresca di maiale cuoce fino a diventare croccante. Tanto prezzemolo riccio tritato trasforma una semplice salsa al latte in persillesovs."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 slices, potatoes and parsley sauce",
+  "fil": "3 hiwa, patatas at parsley sauce",
+  "it": "3 fette, patate e salsa al prezzemolo"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 685,
+  "protein": 30,
+  "carbs": 47,
+  "fat": 43,
+  "saturated": 18,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Slices of uncured pork belly",
+      "fil": "Mga hiwa ng uncured na liempo",
+      "it": "Fette di pancetta di maiale non stagionata"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small potatoes",
+      "fil": "Maliliit na patatas",
+      "it": "Patate piccole"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "scrubbed",
+      "fil": "kinuskos at hinugasan",
+      "it": "ben spazzolate"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Curly parsley leaves",
+      "fil": "Dahon ng curly parsley",
+      "it": "Foglie di prezzemolo riccio"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritate"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 210°C. Pat the uncured pork slices dry. They should be about 1 cm thick. Salt both sides with ½ tsp salt and arrange in one layer on a rack over a deep roasting tin.",
+    "fil": "Painitin ang oven sa 210°C. Punasan hanggang matuyo ang mga hiwa ng uncured pork. Dapat mga 1 cm ang kapal. Asnan ang magkabilang side ng ½ tsp asin at ilatag nang isang patong sa rack sa ibabaw ng malalim na roasting tin.",
+    "it": "Scaldate il forno a 210°C. Asciugate bene le fette di maiale non stagionato. Devono essere spesse circa 1 cm. Salatele sui due lati con ½ cucchiaino di sale e disponetele in un solo strato su una griglia sopra una teglia profonda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roast for 35-45 minutes, turning halfway, until crisp at the edges and at least 63°C inside. Drain on a clean rack and rest for 3 minutes.",
+    "fil": "I-roast nang 35-45 minuto, binabaliktad sa kalagitnaan, hanggang malutong ang gilid at hindi bababa sa 63°C ang loob. Patuluin sa malinis na rack at pagpahingahin nang 3 minuto.",
+    "it": "Arrostite per 35-45 minuti, girando a metà cottura, finché i bordi sono croccanti e l’interno raggiunge almeno 63°C. Fate scolare su una griglia pulita e lasciate riposare 3 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile cover the potatoes with water, add ¼ tsp salt and boil gently for 15-20 minutes until a knife slides in easily. Drain and keep warm.",
+    "fil": "Samantala, lagyan ng tubig ang patatas hanggang lubog, dagdagan ng ¼ tsp asin at pakuluan nang mahina nang 15-20 minuto hanggang madaling tumusok ang kutsilyo. Patuluin at panatilihing mainit.",
+    "it": "Intanto coprite le patate con acqua, aggiungete ¼ di cucchiaino di sale e fatele sobbollire per 15-20 minuti, finché il coltello entra facilmente. Scolatele e tenetele in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt the butter in a saucepan. Stir in the flour for 1 minute without coloring it. Gradually whisk in the milk, bring to a simmer and cook for 5 minutes, stirring often. Add the parsley and remaining salt. Spoon over the potatoes and serve the pork alongside.",
+    "fil": "Tunawin ang butter sa saucepan. Ihalo ang harina nang 1 minuto nang hindi pinapakulay. Dahan-dahang i-whisk ang gatas, pakuluan nang mahina at lutuin nang 5 minuto, madalas haluin. Idagdag ang parsley at natitirang asin. Ibuhos sa patatas at ihain ang pork sa tabi.",
+    "it": "Fate sciogliere il burro in un pentolino. Mescolate la farina per 1 minuto senza farla colorire. Unite il latte poco a poco con la frusta, portate a leggero bollore e cuocete 5 minuti, mescolando spesso. Aggiungete il prezzemolo e il sale rimasto. Versate sulle patate e servite il maiale accanto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 90
+ },
+ "checked": [],
+ "unsure": ""
+}

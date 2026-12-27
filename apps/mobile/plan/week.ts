@@ -3,6 +3,7 @@
  * nothing reaches the planner before "Save to planner". What was changed by hand is never
  * chosen again. The week lasts as long as the app is open, so a look at a recipe keeps it.
  */
+
 import { DAILY, type Meal, type Plan, type Week } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { ApiError, type Kitchen, type WeekAnswer } from '../data.ts'
@@ -25,6 +26,7 @@ import {
 } from '../week/days.ts'
 import { dayName } from '../week/names.ts'
 import { chooseDish } from '../week/picker.ts'
+import { shownWeek, withHidden } from '../week/shown.ts'
 import { keepWeek, theWeek } from '../week/store.ts'
 import { saveToPlanner } from './keep.ts'
 import { connection } from './note.ts'
@@ -70,6 +72,7 @@ const idsOf = ({ request, days }: Week) =>
   }))
 
 export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
+  const keptWeek = () => shownWeek(theWeek(), kitchen.cards)
   let answer: WeekAnswer | null = null
   let pending: AbortController | null = null
   let failed = false
@@ -110,8 +113,8 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
   }
   function finish() {
     if (!draft) return
-    if (!sameDays(draft.shown, theWeek())) {
-      keepWeek(draft.shown)
+    if (!sameDays(draft.shown, keptWeek())) {
+      keepWeek(withHidden(draft.shown, theWeek(), kitchen.cards))
       announce(t('Saved to your planner.', 'Na-save sa planner mo.', 'Salvato nella tua settimana.'))
     }
     draft = null
@@ -181,7 +184,7 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
       cost.textContent = fill(t('Shopping: about {price}', 'Pamimili: mga {price}', 'Spesa: circa {price}'), {
         price: priced(shop.total_minor, shop.fits ?? (shop.unpriced ? 'unsure' : 'fits')),
       })
-    const kept = sameDays(shown, theWeek())
+    const kept = sameDays(shown, keptWeek())
     save.hidden = !planned(shown) || (busy && kept)
     save.lastElementChild?.replaceChildren(
       kept ? t('Open planner', 'Buksan ang planner', 'Apri la settimana') : saveToPlanner(),
@@ -289,7 +292,7 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
     paint,
     /** Begins a week, or goes on with the one on the screen. */
     start(said: Told = { you: wholeWeek(), lines: [] }) {
-      const base = theWeek()
+      const base = keptWeek()
       draft ??= { mine: base, shown: base, base, meals: [...DAILY], budget: null }
       changed()
       again(said)
@@ -297,7 +300,7 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
     /** Back from another page. Meals changed there count here as well. */
     resume() {
       if (!draft) return
-      const saved = theWeek()
+      const saved = keptWeek()
       const { base, mine, shown } = draft
       draft = {
         ...draft,
@@ -312,7 +315,7 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
       const before = wish()
       const { meal, menu, budget } = before
       keep({ ...adopt(plan), meal, menu, budget })
-      const base = theWeek()
+      const base = keptWeek()
       const read = plan.understood
       draft ??= { mine: base, shown: base, base, meals: [...DAILY], budget: null }
       if (read?.budget !== undefined) draft.budget = plan.request.budget?.amount_minor ?? null

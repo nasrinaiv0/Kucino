@@ -1,0 +1,197 @@
+{
+ "id": "cornish_pasty",
+ "place": {
+  "en": "Cornwall, England",
+  "fil": "Cornwall, Inglatera",
+  "it": "Cornovaglia, Inghilterra"
+ },
+ "about": {
+  "en": "In Cornwall the raw filling cooks inside its pastry case. A rope of crimped dough runs around the curved side, the hallmark of the Cornish shape.",
+  "fil": "Sa Cornwall, hilaw ang palaman na niluluto sa loob ng pastry. Ang tinirintas na gilid sa nakakurbang tabi ang tatak ng hugis Cornish.",
+  "it": "In Cornovaglia il ripieno crudo cuoce dentro l’involucro di pasta. Un cordone di pasta intrecciata corre lungo il lato curvo, il segno distintivo della forma della Cornovaglia."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 pasty",
+  "fil": "1 pasty",
+  "it": "1 pasty"
+ },
+ "minutes": {
+  "total": 105,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 815,
+  "protein": 26,
+  "carbs": 78,
+  "fat": 44,
+  "saturated": 19,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Chilled shortcrust pastry",
+      "fil": "Shortcrust pastry na pinalamig",
+      "it": "Pasta brisée fredda"
+     },
+     "amount": {
+      "min": "520",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef skirt",
+      "fil": "Beef skirt",
+      "it": "Diaframma di manzo (skirt)"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng sobrang taba",
+      "it": "rifilato"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Swede",
+      "fil": "Swede (rutabaga)",
+      "it": "Rutabaga"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelata"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "pinong tinadtad",
+      "it": "tritata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 200°C. Line a tray with baking paper. Cut the beef across the grain into slender strips, then into small dice. Slice the potato and swede into thin flakes, about 2 mm thick.",
+    "fil": "Painitin ang oven sa 200°C. Sapinan ng baking paper ang tray. Hiwain ang beef nang pakontra sa hibla sa manipis na strips, tapos sa maliliit na cube. Hiwain ang patatas at swede nang manipis na parang flakes, mga 2 mm ang kapal.",
+    "it": "Scaldate il forno a 200°C. Foderate una teglia con carta forno. Tagliate il manzo controfibra a striscioline sottili, poi a dadini. Affettate la patata e la rutabaga a scaglie sottili, spesse circa 2 mm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide the pastry in four. Roll each piece into a 22 cm circle. On one half of each round, layer the vegetables and beef, seasoning between layers. Leave a clean 2 cm rim.",
+    "fil": "Hatiin sa apat ang pastry. I-roll ang bawat isa sa bilog na 22 cm. Sa kalahati ng bawat bilog, ipatong nang salit-salit ang gulay at beef, timplahan sa pagitan ng mga patong. Mag-iwan ng malinis na 2 cm na gilid.",
+    "it": "Dividete la pasta in quattro. Stendete ogni pezzo in un disco di 22 cm. Su una metà di ogni disco fate strati di verdure e manzo, condendo tra uno strato e l’altro. Lasciate un bordo pulito di 2 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dampen the rim with water. Fold the bare half over the filling to make a D and press firmly. Working from one corner, pinch and fold the edge over itself in a continuous side crimp.",
+    "fil": "Basain ng tubig ang gilid. Itupi ang bakanteng kalahati sa ibabaw ng palaman para maging hugis D at diinang mabuti. Simula sa isang dulo, kurutin at itupi ang gilid nang paulit-ulit para makabuo ng tuloy-tuloy na crimp sa tabi.",
+    "it": "Inumidite il bordo con acqua. Ripiegate la metà libera sul ripieno a formare una D e premete con decisione. Partendo da un angolo, pizzicate e ripiegate il bordo su se stesso in un cordoncino continuo sul lato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Move to the tray. Brush with egg and cut a tiny steam slit. Bake for 20 minutes, then at 170°C for 35-45 minutes until golden, with tender vegetables and a piping hot center of at least 71°C. Rest for 10 minutes.",
+    "fil": "Ilipat sa tray. Pahiran ng itlog at gumawa ng maliit na hiwa para sa singaw. I-bake nang 20 minuto, tapos sa 170°C nang 35-45 minuto hanggang golden, malambot ang gulay at umuusok sa init ang gitna na hindi bababa sa 71°C. Ipahinga nang 10 minuto.",
+    "it": "Spostateli sulla teglia. Spennellate con l’uovo e fate un piccolo taglio per il vapore. Cuocete per 20 minuti, poi a 170°C per 35-45 minuti, finché sono dorati, con le verdure tenere e il centro bollente ad almeno 71°C. Fate riposare per 10 minuti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 70
+ },
+ "checked": [],
+ "unsure": "Bought shortcrust pastry may be made with lard, so check before calling any part vegetarian. Water for the rim and baking paper are not listed."
+}

@@ -1,0 +1,393 @@
+{
+  "id": "vegetable_tagine",
+  "about": {
+    "en": "Carrots, potatoes, zucchini and chickpeas braised with saffron. Green olives and preserved lemon brighten the broth.",
+    "fil": "Carrots, patatas, zucchini at garbanzos na dahan-dahang niluto na may saffron. Pinasasarap ng berdeng olives at preserved lemon ang sabaw.",
+    "it": "Carote, patate, zucchine e ceci stufati con lo zafferano. Olive verdi e limone confit rendono il sughetto più fresco."
+  },
+  "drink": {
+    "en": "Fresh mint tea",
+    "fil": "Tsaang may sariwang mint",
+    "it": "Tè alla menta fresca"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 60,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the onions",
+            "fil": "para sa sibuyas",
+            "it": "per le cipolle"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiwain",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "350",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 3, chopped",
+            "fil": "mga 3, hiwain nang maliliit",
+            "it": "circa 3, a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Carrots",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 4, in thick sticks",
+            "fil": "mga 4, hiwain nang pahaba at makapal",
+            "it": "circa 4, a bastoncini grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 3, peeled, in wedges",
+            "fil": "mga 3, balatan, hiwain sa malalaking piraso",
+            "it": "circa 3, sbucciate, a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Zucchini",
+            "fil": "Zucchini",
+            "it": "Zucchine"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 2, in thick pieces",
+            "fil": "mga 2, hiwain nang makapal",
+            "it": "circa 2, a pezzi grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked chickpeas",
+            "fil": "Lutong garbanzos",
+            "it": "Ceci cotti"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "1 can, drained and rinsed",
+            "fil": "1 lata, patuluin at hugasan",
+            "it": "1 lattina, scolati e sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Green olives",
+            "fil": "Berdeng olives",
+            "it": "Olive verdi"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pitted",
+            "fil": "walang buto",
+            "it": "snocciolate"
+          }
+        },
+        {
+          "food": {
+            "en": "Preserved lemon",
+            "fil": "Preserved lemon",
+            "it": "Limone confit"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small, rinsed, seeds out, in wedges",
+            "fil": "maliit, hugasan, alisin ang buto, hiwain",
+            "it": "piccolo, sciacquato, senza semi, a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Saffron threads",
+            "fil": "Saffron",
+            "it": "Zafferano in pistilli"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "a good pinch",
+            "fil": "isang malaking kurot",
+            "it": "un bel pizzico"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder (luyang dilaw)",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso"
+          }
+        },
+        {
+          "food": {
+            "en": "Paprika",
+            "fil": "Paprika",
+            "it": "Paprica"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "sweet",
+            "fil": "hindi maanghang",
+            "it": "dolce"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "the olives and lemon are salty too",
+            "fil": "maalat na rin ang olives at lemon",
+            "it": "anche olive e limone sono salati"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Stir the saffron into the warm water. Leave it until the water is yellow.",
+        "fil": "Haluin ang saffron sa maligamgam na tubig. Hayaan hanggang dumilaw ang tubig.",
+        "it": "Mettete lo zafferano nell'acqua tiepida. Aspettate finché l'acqua diventa gialla."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Cook the onions in the oil over medium heat, in a wide pot with a lid, until soft and golden.",
+        "fil": "Igisa ang sibuyas sa mantika sa katamtamang apoy, sa malapad na kalderong may takip, hanggang lumambot at maging ginto.",
+        "it": "Cuocete le cipolle nell'olio a fuoco medio, in una pentola larga con coperchio, finché sono morbide e dorate."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the garlic, turmeric, cumin and paprika, until they smell good.",
+        "fil": "Ihalo ang bawang, turmeric, cumin at paprika hanggang bumango.",
+        "it": "Unite aglio, curcuma, cumino e paprica e mescolate finché profumano."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes and salt. Cook until the tomatoes fall apart.",
+        "fil": "Idagdag ang kamatis at asin. Lutuin hanggang madurog ang kamatis.",
+        "it": "Aggiungete pomodori e sale. Cuocete finché i pomodori si disfano."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add the carrots, potatoes and saffron water. Cover and simmer on low heat, until almost soft.",
+        "fil": "Idagdag ang carrots, patatas at tubig na may saffron. Takpan at lutuin sa mahinang apoy hanggang halos malambot.",
+        "it": "Aggiungete carote, patate e l'acqua allo zafferano. Coprite e cuocete a fuoco basso, finché sono quasi tenere."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Add the zucchini, chickpeas, olives and preserved lemon. Cover and simmer until every vegetable is soft.",
+        "fil": "Idagdag ang zucchini, garbanzos, olives at preserved lemon. Takpan at lutuin hanggang lumambot lahat ng gulay.",
+        "it": "Aggiungete zucchine, ceci, olive e limone confit. Coprite e cuocete finché tutte le verdure sono tenere."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Scatter the coriander on top. Serve hot, straight from the pot.",
+        "fil": "Budburan ng wansoy sa ibabaw. Ihain nang mainit, diretso mula sa kaldero.",
+        "it": "Cospargete di coriandolo. Servite caldo, direttamente dalla pentola."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook in a clay pot only if you know it is safe for food: some glazes hold lead. Put leftovers in the fridge within 2 hours.",
+    "fil": "Gumamit lang ng palayok kung siguradong ligtas ito sa pagkain: may lead ang ilang glaze. Ilagay ang tira sa ref sa loob ng 2 oras.",
+    "it": "Usate una pentola di terracotta solo se è sicura per alimenti: alcuni smalti contengono piombo. Mettete gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.myjewishlearning.com/the-nosher/easy-vegetarian-moroccan-tagine-recipe/",
+      "title": "Easy Vegetarian Moroccan Tagine Recipe (My Jewish Learning)"
+    },
+    {
+      "url": "https://salimaskitchen.com/vegetable-tagine/",
+      "title": "Moroccan-Style Potato & Vegetable Tagine (Salima's Kitchen)"
+    },
+    {
+      "url": "https://smittenkitchen.com/2009/01/squash-and-chickpea-moroccan-stew/",
+      "title": "Squash and chickpea Moroccan stew (Smitten Kitchen)"
+    },
+    {
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/questions-and-answers-lead-glazed-traditional-pottery",
+      "title": "Questions and Answers on Lead-Glazed Traditional Pottery (FDA)"
+    },
+    {
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "title": "4 Steps to Food Safety (FoodSafety.gov), for the 2-hour rule"
+    }
+  ],
+  "unsure": "Sources were read as search extracts, not full pages; no one published recipe had all these foods, so the amounts join several. Garlic is not in the pictures; I added it. The green herb could be coriander or parsley; I chose coriander. The bread beside the pot is a side and is left out: with bread it would contain wheat. Preserved lemon and saffron can be hard to find in the Philippines; a little lemon peel and juice with extra salt is a near swap for the lemon. Not cooked in a test kitchen."
+}

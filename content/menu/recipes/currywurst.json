@@ -1,0 +1,203 @@
+{
+ "id": "currywurst",
+ "place": {
+  "en": "Berlin",
+  "fil": "Berlin",
+  "it": "Berlino"
+ },
+ "about": {
+  "en": "Berlin snack stands serve sliced sausage with tomato sauce and a stripe of curry powder. A little vinegar keeps the sauce sharp against the rich sausage.",
+  "fil": "Naghahain ang mga snack stand sa Berlin ng hiniwang sausage na may tomato sauce at guhit ng curry powder. Kaunting suka ang nagpapanatiling may asim ang sarsa laban sa malinamnam na sausage.",
+  "it": "Nei chioschi di Berlino si serve la salsiccia a rondelle con salsa di pomodoro e una striscia di curry in polvere. Un po’ di aceto mantiene la salsa vivace accanto alla salsiccia saporita."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bratwurst, curry sauce and fries",
+  "fil": "1 bratwurst, curry sauce at fries",
+  "it": "1 bratwurst, salsa al curry e patatine"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 700,
+  "protein": 22,
+  "carbs": 49,
+  "fat": 48,
+  "saturated": 12,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked bratwursts",
+      "fil": "Lutong bratwurst",
+      "it": "Bratwurst cotti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "480",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled floury potatoes",
+      "fil": "Binalatang floury potatoes",
+      "it": "Patate farinose sbucciate"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Strained tomatoes",
+      "fil": "Strained tomatoes",
+      "it": "Passata di pomodoro"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato ketchup",
+      "fil": "Tomato ketchup",
+      "it": "Ketchup"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cider vinegar",
+      "fil": "Cider vinegar",
+      "it": "Aceto di sidro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprica dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mild curry powder",
+      "fil": "Mild na curry powder",
+      "it": "Curry in polvere delicato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the potatoes into 1 cm sticks. Rinse in cold water and dry thoroughly. Heat the oil to 150°C in a deep pan no more than one-third full. Fry in small batches for 5-7 minutes until soft and pale. Drain on a rack.",
+    "fil": "Hiwain ang patatas sa 1 cm na pahaba. Banlawan sa malamig na tubig at patuyuing mabuti. Painitin ang mantika sa 150°C sa malalim na kaldero na hanggang sangkatlo lang ang laman. Iprito nang paunti-unti nang 5-7 minuto hanggang lumambot at maputla pa. Patuluin sa rack.",
+    "it": "Tagliate le patate a bastoncini di 1 cm. Sciacquatele in acqua fredda e asciugatele bene. Scaldate l’olio a 150°C in una pentola alta, piena non più di un terzo. Friggete poco alla volta per 5-7 minuti, finché sono morbide e chiare. Scolate su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile combine the strained tomatoes, ketchup, vinegar, sugar, paprika and 2 tsp curry powder in a small pot. Simmer for 10 minutes, stirring frequently, until the sauce coats a spoon. Keep warm.",
+    "fil": "Samantala, pagsamahin sa maliit na kaserola ang strained tomatoes, ketchup, suka, asukal, paprika at 2 kutsaritang curry powder. Pakuluan nang marahan nang 10 minuto, madalas haluin, hanggang kumapit ang sarsa sa kutsara. Panatilihing mainit.",
+    "it": "Intanto unite in un pentolino passata, ketchup, aceto, zucchero, paprica e 2 cucchiaini di curry. Fate sobbollire per 10 minuti, mescolando spesso, finché la salsa vela il cucchiaio. Tenete in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brown the sausages in a skillet over medium heat for 8-12 minutes, turning often, until heated through to 74°C. Keep warm while finishing the fries.",
+    "fil": "I-brown ang mga sausage sa kawali sa katamtamang apoy nang 8-12 minuto, madalas baligtarin, hanggang uminit hanggang loob sa 74°C. Panatilihing mainit habang tinatapos ang fries.",
+    "it": "Rosolate le salsicce in padella a fuoco medio per 8-12 minuti, girandole spesso, finché sono calde fino al cuore, a 74°C. Tenetele in caldo mentre finite le patatine."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Raise the oil to 185°C. Fry the potatoes again in batches for 2-3 minutes until crisp. Drain and salt. Slice the sausages into thick coins, cover with sauce and dust with the remaining curry powder. Serve with fries.",
+    "fil": "Itaas ang mantika sa 185°C. Iprito ulit ang patatas nang paunti-unti nang 2-3 minuto hanggang lumutong. Patuluin at asinan. Hiwain ang sausage nang makakapal na bilog, buhusan ng sarsa at budburan ng natirang curry powder. Ihain kasama ang fries.",
+    "it": "Portate l’olio a 185°C. Friggete di nuovo le patate poco alla volta per 2-3 minuti, finché sono croccanti. Scolatele e salatele. Tagliate le salsicce a rondelle spesse, copritele di salsa e spolverate con il curry rimasto. Servite con le patatine."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 114
+ },
+ "checked": [],
+ "unsure": "Bratwurst can be pork, veal or beef; marked pork. Curry powder and sausages may hold mustard or celery. Also holds: sulphites."
+}

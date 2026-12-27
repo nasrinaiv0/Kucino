@@ -18,7 +18,7 @@ for (const name of list) {
     suspect.push(name)
     continue
   }
-  if (/\.(?:png|webp|glb)$/.test(name)) continue
+  if (/\.(?:png|webp|avif|glb)$/.test(name)) continue
   const data = readFileSync(name, 'utf8')
   // Negative URL cases use the loopback port as apparent userinfo. Only redact
   // that exact literal here so a real credential in the same fixture still fails.

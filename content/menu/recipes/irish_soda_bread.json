@@ -1,0 +1,153 @@
+{
+ "id": "irish_soda_bread",
+ "place": {
+  "en": "Irish baking tradition",
+  "fil": "Tradisyon ng pagbe-bake sa Ireland",
+  "it": "La tradizione irlandese del pane"
+ },
+ "about": {
+  "en": "Wholemeal flour gives Irish brown soda bread a nutty flavor. The acid in buttermilk starts reacting with baking soda as soon as they meet, so have the oven ready.",
+  "fil": "Ang wholemeal flour ang nagbibigay ng lasang mani sa Irish brown soda bread. Nagsisimulang mag-react ang asido ng buttermilk sa baking soda pagkadikit pa lang, kaya ihanda na ang oven.",
+  "it": "La farina integrale dà al soda bread scuro irlandese un sapore di noci. L’acidità del latticello inizia a reagire con il bicarbonato appena si incontrano, perciò tenete il forno pronto."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 thick slice, one-eighth of the loaf",
+  "fil": "1 makapal na hiwa, ikawalong bahagi ng tinapay",
+  "it": "1 fetta spessa, un ottavo della pagnotta"
+ },
+ "minutes": {
+  "total": 90,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 215,
+  "protein": 9,
+  "carbs": 44,
+  "fat": 2,
+  "saturated": 0,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Wholemeal wheat flour",
+      "fil": "Wholemeal wheat flour",
+      "it": "Farina integrale di frumento"
+     },
+     "amount": {
+      "min": "325",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus dusting",
+      "fil": "dagdag pang pambudbod",
+      "it": "più un po’ per spolverare"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "also": {
+      "min": "5",
+      "unit": "g"
+     },
+     "how": {
+      "en": "level",
+      "fil": "pantay ang takal",
+      "it": "cucchiaino raso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cultured buttermilk",
+      "fil": "Cultured buttermilk",
+      "it": "Latticello fermentato"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 220°C and dust a sturdy baking tray with flour. Whisk the wholemeal flour, plain flour, baking soda and salt thoroughly, crushing any lumps of soda.",
+    "fil": "Painitin ang oven sa 220°C at budburan ng harina ang matibay na baking tray. Batihing mabuti ang wholemeal flour, plain flour, baking soda at asin, durugin ang mga buo-buong soda.",
+    "it": "Scaldate il forno a 220°C e infarinate una teglia robusta. Mescolate molto bene con la frusta la farina integrale, la farina bianca, il bicarbonato e il sale, schiacciando i grumi di bicarbonato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Make a well in the center. Pour in 350 ml buttermilk. Stir quickly with one hand, fingers spread like a rake. Add the remaining buttermilk as needed for a soft, slightly sticky dough.",
+    "fil": "Gumawa ng uka sa gitna. Ibuhos ang 350 ml buttermilk. Haluin nang mabilis gamit ang isang kamay, nakabuka ang mga daliri na parang kalaykay. Idagdag ang natirang buttermilk kung kailangan para sa malambot at medyo malagkit na dough.",
+    "it": "Fate la fontana al centro. Versate 350 ml di latticello. Mescolate velocemente con una mano, con le dita aperte come un rastrello. Aggiungete il latticello rimasto quanto basta per un impasto morbido e un po’ appiccicoso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Tip onto a floured board. With floured hands gently shape into a 20 cm round about 4 cm thick. Put on the tray and cut a deep cross about halfway through the loaf.",
+    "fil": "Ilipat sa tabla na may harina. Gamit ang kamay na may harina, dahan-dahang hubugin na bilog na 20 cm at mga 4 cm ang kapal. Ilagay sa tray at hiwaan ng malalim na krus hanggang mga kalahati ng tinapay.",
+    "it": "Rovesciate su una spianatoia infarinata. Con le mani infarinate date delicatamente la forma di un disco di 20 cm, spesso circa 4 cm. Mettetelo sulla teglia e incidete una croce profonda, fino a circa metà della pagnotta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 15 minutes. Reduce to 200°C and bake for another 25-30 minutes until the base sounds hollow when tapped. Cool on a rack for at least 30 minutes before slicing.",
+    "fil": "I-bake nang 15 minuto. Ibaba sa 200°C at i-bake pa nang 25-30 minuto hanggang tunog-hungkag ang ilalim kapag tinapik. Palamigin sa rack nang hindi bababa sa 30 minuto bago hiwain.",
+    "it": "Cuocete per 15 minuti. Abbassate a 200°C e cuocete per altri 25-30 minuti, finché il fondo suona vuoto se lo picchiettate. Fate raffreddare su una griglia per almeno 30 minuti prima di affettare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 86
+ },
+ "checked": [],
+ "unsure": ""
+}

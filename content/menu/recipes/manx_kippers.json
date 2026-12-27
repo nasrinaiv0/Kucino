@@ -1,0 +1,141 @@
+{
+ "id": "manx_kippers",
+ "place": {
+  "en": "Peel",
+  "fil": "Peel",
+  "it": "Peel"
+ },
+ "about": {
+  "en": "Smokehouses in Peel split, brine and smoke herrings over wood. Start with prepared Manx kippers to bring their distinctive oak aroma to the breakfast table.",
+  "fil": "Sa mga smokehouse ng Peel, hinihiwa, binababad sa brine at pinauusukan sa kahoy ang herring. Magsimula sa handang Manx kippers para maihatid sa almusal ang kakaibang amoy ng oak.",
+  "it": "Gli affumicatoi di Peel aprono, mettono in salamoia e affumicano le aringhe sulla legna. Partite da kipper di Man già pronti per portare a colazione il loro inconfondibile aroma di quercia."
+ },
+ "drink": null,
+ "serves": 2,
+ "portion": {
+  "en": "1 kipper with 1 slice of toast",
+  "fil": "1 kipper na may 1 hiwa ng toast",
+  "it": "1 kipper con 1 fetta di pane tostato"
+ },
+ "minutes": {
+  "total": 20,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 520,
+  "protein": 40,
+  "carbs": 20,
+  "fat": 30,
+  "saturated": 12,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Whole butterflied Manx kippers",
+      "fil": "Buong Manx kippers na nakabuka",
+      "it": "Kipper di Man interi, aperti a libro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Unsalted butter",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of brown bread",
+      "fil": "Hiwa ng brown bread",
+      "it": "Fette di pane scuro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "90",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut into wedges",
+      "fil": "hiniwang pa-wedge",
+      "it": "a spicchi"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Lay two large sheets of baking paper on a rimmed tray. Unfold each smoked herring onto a sheet, skin down, with the flesh open like a book.",
+    "fil": "Painitin ang oven sa 190°C. Maglatag ng dalawang malaking baking paper sa tray na may gilid. Ibuka ang bawat pinausukang herring sa papel, balat sa ilalim, na nakabukas ang laman na parang libro.",
+    "it": "Scaldate il forno a 190°C. Disponete due grandi fogli di carta forno su una teglia con i bordi. Aprite ogni aringa affumicata su un foglio, pelle in basso, con la polpa aperta come un libro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dot each fish with 10 g butter. Fold the paper over and crimp the edges tightly to make loose parcels with space for steam.",
+    "fil": "Lagyan ng 10 g butter na paunti-unti ang bawat isda. Itupi ang papel at kurutin nang mahigpit ang gilid para maging maluwag na balot na may puwang sa singaw.",
+    "it": "Distribuite su ogni pesce 10 g di burro a fiocchetti. Ripiegate la carta e sigillate bene i bordi, formando cartocci morbidi con spazio per il vapore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 10-15 minutes, depending on thickness. Open away from your face and check that the thickest part reaches 63°C and flakes easily. Meanwhile toast the brown bread and spread with the remaining butter.",
+    "fil": "I-bake nang 10-15 minuto, depende sa kapal. Buksan nang malayo sa mukha at tiyaking umabot sa 63°C ang pinakamakapal na bahagi at madaling mahimay. Habang ganoon, itusta ang brown bread at pahiran ng natirang butter.",
+    "it": "Cuocete per 10-15 minuti, secondo lo spessore. Aprite lontano dal viso e controllate che la parte più spessa raggiunga 63°C e si sfaldi facilmente. Nel frattempo tostate il pane scuro e spalmatelo con il burro rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slide the fish onto warm plates. Lift out the backbone if present and check for fine pin bones. Spoon the buttery juices over the flesh. Squeeze on lemon at the table and serve with toast.",
+    "fil": "Idulas ang isda sa mainit na plato. Alisin ang gulugod kung meron at tingnan kung may pinong tinik. Sandukan ang laman ng buttery na katas. Pigaan ng lemon sa mesa at ihain kasama ng toast.",
+    "it": "Fate scivolare il pesce nei piatti caldi. Togliete la lisca centrale se c’è e controllate le lische sottili. Irrorate la polpa con il sughetto al burro. Spremete il limone a tavola e servite con il pane tostato."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 87
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,44 @@
+{
+  "vegetarian": {
+    "cover": ["moqueca_de_banana", "palak_paneer", "tacos_de_hongos", "pavlova"],
+    "dishes": [
+      "palak_paneer",
+      "mapo_tofu_shiitake",
+      "vegetable_tempura",
+      "gado_gado_tempeh",
+      "falafel",
+      "imam_bayildi",
+      "koshari",
+      "vegetable_tagine",
+      "misir_wot",
+      "red_red",
+      "spanakopita",
+      "gnocchi_sorrentina",
+      "ratatouille_nicoise",
+      "pierogi_ruskie",
+      "two_bean_chili",
+      "tacos_de_hongos",
+      "papa_huancaina",
+      "moqueca_de_banana",
+      "smashed_avocado",
+      "pavlova"
+    ]
+  },
+  "europe": {
+    "cover": ["pizza_margherita", "gambas_al_ajillo", "kanelbullar", "saltibarsciai"],
+    "numbered": "e",
+    "also": { "spanakopita": 195 },
+    "regions": [
+      {"id": "italy", "called": ["IT"], "with": ["MT", "SM"], "cover": "pizza_margherita"},
+      {"id": "france", "called": ["FR"], "with": ["MC"], "cover": "boeuf_bourguignon"},
+      {"id": "spain", "called": ["ES", "PT"], "with": ["AD"], "cover": "gambas_al_ajillo"},
+      {"id": "britain", "called": ["GB", "IE"], "with": ["IM"], "cover": "fish_and_chips"},
+      {"id": "nordics", "called": ["SE", "NO"], "with": ["DK", "FI", "IS"], "cover": "kanelbullar"},
+      {"id": "germany", "called": ["DE", "AT"], "with": ["CH", "LI"], "cover": "laugenbrezel"},
+      {"id": "belgium", "called": ["BE", "PL"], "with": ["NL", "LU", "CZ", "SK"], "cover": "gaufres_de_liege"},
+      {"id": "ukraine", "called": ["UA", "LT"], "with": ["EE", "LV", "BY", "RU", "MD"], "cover": "borshch_z_pampushkamy"},
+      {"id": "hungary", "called": ["HU", "RO"], "with": ["SI", "HR", "RS", "BA"], "cover": "gulyasleves"},
+      {"id": "greece", "called": ["GR", "BG"], "with": ["AL", "XK", "ME", "MK"], "cover": "moussaka"}
+    ]
+  }
+}

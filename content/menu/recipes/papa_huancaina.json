@@ -1,0 +1,326 @@
+{
+  "id": "papa_huancaina",
+  "about": {
+    "en": "Sliced potatoes under a silky sauce of ají amarillo and fresh cheese. Served cool on lettuce with hard-boiled egg and dark olives.",
+    "fil": "Hiniwang patatas sa ilalim ng malinamnam at makinis na sauce na gawa sa ají amarillo at sariwang keso. Inihahain nang malamig sa lettuce, may nilagang itlog at maitim na olives.",
+    "it": "Patate a fette sotto una salsa vellutata di ají amarillo e formaggio fresco. Si serve fredda su foglie di lattuga, con uovo sodo e olive scure."
+  },
+  "drink": {
+    "en": "Chicha morada",
+    "fil": "Chicha morada",
+    "it": "Chicha morada"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 35,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Yellow potatoes",
+            "fil": "Dilaw na patatas",
+            "it": "Patate gialle"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed, skin on",
+            "fil": "hugasan, huwag balatan",
+            "it": "lavate, con la buccia"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole, in the shell",
+            "fil": "buo, may balat pa",
+            "it": "intere, con il guscio"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "to boil the potatoes and eggs",
+            "fil": "panlaga ng patatas at itlog",
+            "it": "per lessare patate e uova"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the water",
+            "fil": "para sa tubig",
+            "it": "per l'acqua"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce leaves",
+            "fil": "Dahon ng lettuce",
+            "it": "Foglie di lattuga"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "washed and dried",
+            "fil": "hugasan at patuyuin",
+            "it": "lavate e asciugate"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark olives",
+            "fil": "Maitim na olives",
+            "it": "Olive scure"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "such as Peruvian botija or Kalamata",
+            "fil": "gaya ng botija ng Peru o Kalamata",
+            "it": "per esempio botija peruviane o Kalamata"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Yellow pepper sauce",
+        "fil": "Sauce na dilaw na sili",
+        "it": "Salsa di peperoncino giallo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ají amarillo peppers",
+            "fil": "Sili na ají amarillo",
+            "it": "Peperoncini ají amarillo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out, cut up; or 3 tablespoons of paste from a jar",
+            "fil": "alisin ang buto at hiwain; o 3 kutsarang paste mula sa garapon",
+            "it": "senza semi, a pezzi; oppure 3 cucchiai di pasta in vasetto"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "balatan",
+            "it": "sbucciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "1 to fry, 2 for the sauce",
+            "fil": "1 panggisa, 2 para sa sauce",
+            "it": "1 per soffriggere, 2 per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Queso fresco, or feta",
+            "fil": "Queso fresco, o feta",
+            "it": "Queso fresco, o feta"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled; look for \"vegetarian rennet\" on the label",
+            "fil": "durugin; hanapin ang \"vegetarian rennet\" sa label",
+            "it": "sbriciolato; cerca \"caglio vegetale\" o \"microbico\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Evaporated milk",
+            "fil": "Evaporada",
+            "it": "Latte evaporato"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "unsweetened",
+            "fil": "walang asukal",
+            "it": "senza zucchero"
+          }
+        },
+        {
+          "food": {
+            "en": "Soda crackers",
+            "fil": "Soda crackers",
+            "it": "Cracker salati"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "made without lard",
+            "fil": "walang mantika ng baboy",
+            "it": "senza strutto"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "for the sauce, to taste",
+            "fil": "para sa sauce, ayon sa panlasa",
+            "it": "per la salsa, quanto basta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the potatoes in a pot with the water and 1 teaspoon of salt. Bring to a boil.",
+        "fil": "Ilagay ang patatas sa kaldero kasama ang tubig at 1 kutsaritang asin. Pakuluin.",
+        "it": "Metti le patate in una pentola con l'acqua e 1 cucchiaino di sale. Porta a bollore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil gently until a knife goes in easily. Add the eggs for the last 12 minutes.",
+        "fil": "Pakuluan nang mahina hanggang madaling tusukin ng kutsilyo. Isama ang itlog sa huling 12 minuto.",
+        "it": "Fai bollire piano finché il coltello entra facilmente. Aggiungi le uova negli ultimi 12 minuti."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Drain the potatoes and eggs. Let them cool, then peel them.",
+        "fil": "Hanguin ang patatas at itlog. Palamigin muna bago balatan.",
+        "it": "Scola le patate e le uova. Lasciale raffreddare, poi sbucciale."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Fry the peppers and garlic in 1 tablespoon of oil over low heat until soft.",
+        "fil": "Igisa ang sili at bawang sa 1 kutsarang mantika sa mahinang apoy hanggang lumambot.",
+        "it": "Soffriggi peperoncini e aglio in 1 cucchiaio d'olio a fuoco basso, finché sono morbidi."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Blend them with the cheese, milk, crackers and the rest of the oil until smooth. Taste, then add salt if needed.",
+        "fil": "I-blender kasama ang keso, evaporada, crackers at natirang mantika hanggang kuminis. Tikman, saka asinan kung kulang.",
+        "it": "Frulla tutto con formaggio, latte, cracker e l'olio rimasto, finché è liscio. Assaggia e aggiungi sale se serve."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lay the lettuce on four plates. Cut the potatoes into thick slices and put them on top.",
+        "fil": "Ilatag ang lettuce sa apat na plato. Hiwain nang makapal ang patatas at ipatong.",
+        "it": "Disponi la lattuga su quattro piatti. Taglia le patate a fette spesse e mettile sopra."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour the sauce over the potatoes. Cut the eggs in quarters and add them with the olives.",
+        "fil": "Ibuhos ang sauce sa patatas. Hatiin sa apat ang bawat itlog at ipatong kasama ang olives.",
+        "it": "Versa la salsa sulle patate. Taglia le uova in quarti e aggiungile con le olive."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Boil the eggs until white and yolk are firm, and put leftovers in the fridge within 2 hours. If you are pregnant, use feta made from pasteurised milk, not queso fresco.",
+    "fil": "Ilaga ang itlog hanggang matigas ang puti at pula, at ilagay sa ref ang tira sa loob ng 2 oras. Kung buntis, gumamit ng feta na gawa sa pasteurized na gatas, hindi queso fresco.",
+    "it": "Cuoci le uova finché albume e tuorlo sono sodi e metti gli avanzi in frigo entro 2 ore. In gravidanza usa feta di latte pastorizzato, non queso fresco."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/classic-papa-a-la-huanca-na-539292",
+      "title": "Classic Papa a La Huancaína (Food.com)"
+    },
+    {
+      "url": "https://www.pbs.org/food/recipes/papa-a-la-huancaina",
+      "title": "Papa a la Huancaina recipe (PBS)"
+    },
+    {
+      "url": "https://www.carolinescooking.com/wprm_print/papa-a-la-huancaina",
+      "title": "Papa a la huancaina (Caroline's Cooking)"
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety",
+      "title": "What You Need to Know About Egg Safety (FDA)"
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/queso-fresco-type-cheeses-consumer-guidance",
+      "title": "Queso Fresco-type Cheeses Consumer Guidance (FDA)"
+    }
+  ],
+  "unsure": "The recipe pages could not be opened from this session (network settings). Amounts and method were compared with the text the web search showed from the pages listed, not with the full pages. Published sauces vary a lot: from 1 tablespoon to half a cup of pepper paste, so 4 fresh peppers is a middle choice of ours and the heat should be tasted. The jug in the picture was read as evaporated milk. The boiling times for the potatoes and eggs are ordinary kitchen times, not from a source. Oil, salt and water are not in the picture."
+}

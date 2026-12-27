@@ -1,0 +1,125 @@
+{
+ "id": "pementos_de_padron",
+ "place": {
+  "en": "Herbón, Galicia",
+  "fil": "Herbón, Galicia",
+  "it": "Herbón, Galizia"
+ },
+ "about": {
+  "en": "In Herbón in Galicia, these small green peppers are picked young. Most taste mild, but an occasional hot pepper gives the dish its famous unpredictability.",
+  "fil": "Sa Herbón sa Galicia, pinipitas nang bata pa ang maliliit na berdeng siling ito. Karamihan ay banayad, pero may paminsan-minsang maanghang kaya kilala ang putaheng ito sa pagiging sorpresa.",
+  "it": "A Herbón, in Galizia, questi piccoli peperoni verdi si raccolgono giovani. Quasi tutti sono dolci, ma ogni tanto ne capita uno piccante, ed è questa la famosa sorpresa del piatto."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 small plate of blistered peppers",
+  "fil": "1 maliit na plato ng paltos-paltos na sili",
+  "it": "1 piattino di peperoni scottati"
+ },
+ "minutes": {
+  "total": 15,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 91,
+  "protein": 1,
+  "carbs": 5,
+  "fat": 7,
+  "saturated": 1,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Small Padrón peppers",
+      "fil": "Maliliit na siling Padrón",
+      "it": "Peperoni di Padrón piccoli"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Flaky sea salt",
+      "fil": "Flaky na asin-dagat",
+      "it": "Sale marino in fiocchi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the peppers and pat each one completely dry, including the hollows below the stems. Leave them whole with stems attached for picking up.",
+    "fil": "Banlawan ang mga sili at tuyuing mabuti ang bawat isa, pati ang lubak sa ilalim ng tangkay. Iwang buo at may tangkay para madaling damputin.",
+    "it": "Sciacquate i peperoni e asciugateli perfettamente, anche nelle cavità sotto il picciolo. Lasciateli interi con il picciolo, per prenderli con le dita."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a wide, heavy skillet over medium-high heat. Add half the olive oil. When it shimmers, slide in half the peppers in a single layer.",
+    "fil": "Painitin ang malapad at mabigat na kawali sa medium-high. Ilagay ang kalahati ng olive oil. Kapag kumikinang na, ilagay ang kalahati ng sili nang iisang patong.",
+    "it": "Scaldate una padella larga e pesante a fuoco medio-alto. Versate metà dell’olio d’oliva. Quando luccica, fate scivolare dentro metà dei peperoni in un solo strato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Let the skins blister undisturbed for about 1 minute, then turn with long tongs. Use a splatter guard if needed. Cook for another 2-4 minutes, turning until wrinkled with dark spots.",
+    "fil": "Pabayaang magpaltos ang balat nang mga 1 minuto, saka baligtarin gamit ang mahabang tongs. Gumamit ng splatter guard kung kailangan. Lutuin pa nang 2-4 minuto, binabaligtad hanggang kulubot at may maiitim na tuldok.",
+    "it": "Lasciate che la pelle si scotti senza toccare per circa 1 minuto, poi girate con pinze lunghe. Se serve, usate un paraschizzi. Cuocete altri 2-4 minuti, girando finché sono raggrinziti e con macchie scure."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer to a warm platter. Repeat with remaining oil and peppers, lowering the heat slightly if the oil begins to smoke.",
+    "fil": "Ilipat sa mainit na bandehado. Ulitin sa natirang mantika at sili, hinihinaan nang kaunti ang apoy kung umuusok na ang mantika.",
+    "it": "Trasferite su un piatto da portata caldo. Ripetete con l’olio e i peperoni rimasti, abbassando un po’ la fiamma se l’olio comincia a fumare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scatter flaky salt over the hot skins. Serve at once, holding each pepper by its stem and leaving the stem behind.",
+    "fil": "Budburan ng flaky na asin ang mainit na balat. Ihain agad; hawakan ang bawat sili sa tangkay at iwan ang tangkay.",
+    "it": "Cospargete il sale in fiocchi sulla pelle ancora calda. Servite subito, tenendo ogni peperone per il picciolo e lasciando il picciolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 55
+ },
+ "checked": [],
+ "unsure": ""
+}

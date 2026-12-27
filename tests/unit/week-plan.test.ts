@@ -386,7 +386,7 @@ test('a request outside the limits is refused', () => {
   refused({ text: 'plan my week' })
   refused({ adults: 0, kids: 0 })
   refused({ adults: 13 })
-  refused({ allergies: ['sesame'] })
+  refused({ allergies: ['kiwi'] })
   refused(pesos(-5))
   // An allergy must be sent, even as an empty list: nothing about one is ever assumed.
   refused({ allergies: undefined })
@@ -398,4 +398,19 @@ test('a full week is worked out quickly', () => {
   for (let i = 0; i < 5; i++) planner.week(asked)
   const each = (performance.now() - start) / 5
   assert.ok(each < 150, `${each} ms`)
+})
+
+test('a week for a vegetarian or for halal holds only dishes that suit, and what was kept by hand gives way', () => {
+  const meatless = ['aglio', 'gelato', 'halo', 'pears']
+  for (const { id } of eaten(week({ diet: 'vegetarian' }))) assert.ok(meatless.includes(id), id)
+  assert.ok(eaten(week({ diet: 'vegetarian' })).length > 0)
+  const halal = eaten(week({ diet: 'halal' })).map(({ id }) => id)
+  assert.ok(!halal.includes('sinigang'))
+  const days = empty()
+  days[0] = { lunch: 'sinigang', dinner: 'aglio' }
+  const own = eaten(week({ diet: 'vegetarian', days, fill: [] }))
+  assert.deepEqual(
+    own.map(({ id }) => id),
+    ['aglio'],
+  )
 })

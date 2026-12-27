@@ -1,0 +1,481 @@
+{
+  "id": "two_bean_chili",
+  "about": {
+    "en": "Black beans and kidney beans simmered with poblano peppers and tomato. Served with sour cream, scallions and warm buttered skillet cornbread.",
+    "fil": "Black beans at kidney beans na pinakuluan kasama ang poblano pepper at kamatis. May kasamang sour cream, dahon ng sibuyas at mainit na cornbread na may butter.",
+    "it": "Fagioli neri e fagioli rossi cotti piano con peperoni poblano e pomodoro. Si serve con panna acida, cipollotti e pane di mais caldo in padella con burro."
+  },
+  "drink": {
+    "en": "Iced black tea",
+    "fil": "Iced black tea",
+    "it": "Tè nero freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 45,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked kidney beans",
+            "fil": "Lutong kidney beans",
+            "it": "Fagioli rossi cotti"
+          },
+          "amount": {
+            "min": "480",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from 2 cans, drained and rinsed",
+            "fil": "galing sa 2 lata, sinala at hinugasan",
+            "it": "da 2 barattoli, scolati e sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked black beans",
+            "fil": "Lutong black beans",
+            "it": "Fagioli neri cotti"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from 1 can, drained and rinsed",
+            "fil": "galing sa 1 lata, sinala at hinugasan",
+            "it": "da 1 barattolo, scolati e sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Poblano peppers",
+            "fil": "Poblano pepper",
+            "it": "Peperoni poblano"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out, chopped; or green bell pepper",
+            "fil": "tanggalin ang buto, hiwain; o berdeng bell pepper",
+            "it": "senza semi, a pezzetti; o peperoni verdi"
+          }
+        },
+        {
+          "food": {
+            "en": "Jalapeño",
+            "fil": "Jalapeño",
+            "it": "Jalapeño"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small; leave out for less heat",
+            "fil": "hiniwa nang maliliit; huwag na kung ayaw ng maanghang",
+            "it": "tritato; toglilo per un piatto meno piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large, chopped",
+            "fil": "malaki, hiniwa nang maliliit",
+            "it": "grande, a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh tomatoes",
+            "fil": "Sariwang kamatis",
+            "it": "Pomodori freschi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiniwa",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed tomatoes",
+            "fil": "Crushed tomatoes",
+            "it": "Polpa di pomodoro"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "1 can",
+            "fil": "1 lata",
+            "it": "1 barattolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Chili powder",
+            "fil": "Chili powder",
+            "it": "Chili powder (miscela americana)"
+          },
+          "amount": {
+            "min": "1.5",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "the mild American mix; use only 1/2 tsp if pure chili",
+            "fil": "ang hindi gaanong maanghang na American mix; 1/2 tsp lang kung purong sili",
+            "it": "quella dolce; solo 1/2 cucchiaino se è peperoncino puro"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Cumin powder",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "ground",
+            "fil": "durog",
+            "it": "macinato"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for frying",
+            "fil": "panggisa",
+            "it": "per soffriggere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add more if it gets too thick",
+            "fil": "dagdagan kung masyadong malapot",
+            "it": "aggiungine se diventa troppo denso"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "less if the beans are salted",
+            "fil": "bawasan kung maalat na ang beans",
+            "it": "meno se i fagioli sono già salati"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour cream",
+            "fil": "Sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "without gelatine, to serve",
+            "fil": "walang gelatin, pang-ibabaw",
+            "it": "senza gelatina, per servire"
+          }
+        },
+        {
+          "food": {
+            "en": "Scallions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a rondelle sottili"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Skillet cornbread",
+        "fil": "Cornbread sa kawali",
+        "it": "Pane di mais in padella"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cornmeal",
+            "fil": "Cornmeal",
+            "it": "Farina di mais"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "yellow, fine",
+            "fil": "dilaw, pino",
+            "it": "gialla, fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Buttermilk",
+            "fil": "Buttermilk",
+            "it": "Latticello"
+          },
+          "amount": {
+            "min": "420",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "or thin plain yogurt",
+            "fil": "o malabnaw na plain yogurt",
+            "it": "o yogurt bianco liquido"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "beaten",
+            "fil": "binati",
+            "it": "sbattute"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "60 g for the bread, 20 g to spread on top",
+            "fil": "60 g para sa cornbread, 20 g na pamahid",
+            "it": "60 g per il pane, 20 g da spalmare"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito per dolci"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso, non vanigliato"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking soda",
+            "fil": "Baking soda",
+            "it": "Bicarbonato"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt, for the bread",
+            "fil": "Asin para sa cornbread",
+            "it": "Sale per il pane"
+          },
+          "amount": {
+            "min": "3/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "fine",
+            "fil": "pino",
+            "it": "fino"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oil in a big pot. Fry the onion, poblano and jalapeño until soft.",
+        "fil": "Painitin ang vegetable oil sa malaking kaldero. Igisa ang sibuyas, poblano at jalapeño hanggang lumambot.",
+        "it": "Scalda l'olio in una pentola grande. Soffriggi cipolla, poblano e jalapeño finché sono morbidi."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the garlic, chili powder and cumin. Stir until they smell good.",
+        "fil": "Ilagay ang bawang, chili powder at cumin. Haluin hanggang bumango.",
+        "it": "Aggiungi aglio, chili powder e cumino. Mescola finché profumano."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add both beans, the fresh and crushed tomatoes, water and salt. Simmer until thick, and stir now and then.",
+        "fil": "Ilagay ang dalawang klase ng beans, sariwa at crushed na kamatis, tubig at asin. Pakuluan sa mahinang apoy hanggang lumapot; haluin paminsan-minsan.",
+        "it": "Aggiungi tutti i fagioli, i pomodori freschi, la polpa, l'acqua e il sale. Cuoci piano finché è denso e mescola ogni tanto."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Meanwhile, heat the oven to 230°C. Melt 60 g of the butter in it, in a 25 cm oven-safe pan.",
+        "fil": "Habang kumukulo ang chili, painitin ang oven sa 230°C. Tunawin doon ang 60 g na butter sa 25 cm na kawaling puwede sa oven.",
+        "it": "Intanto scalda il forno a 230°C. Sciogli lì dentro 60 g di burro in una padella da forno di 25 cm."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Mix the cornmeal, baking powder, baking soda and salt in a bowl. Stir in the buttermilk and eggs.",
+        "fil": "Paghaluin sa mangkok ang cornmeal, baking powder, baking soda at asin. Ihalo ang buttermilk at itlog.",
+        "it": "Mescola in una ciotola farina di mais, lievito, bicarbonato e sale. Unisci latticello e uova."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Take the hot pan out with oven gloves. Stir most of the butter into the batter, then pour it into the pan.",
+        "fil": "Kunin ang mainit na kawali gamit ang oven gloves. Ihalo sa batter ang karamihan ng butter, tapos ibuhos ito sa kawali.",
+        "it": "Prendi la padella calda con i guanti da forno. Mescola quasi tutto il burro nell'impasto, poi versalo nella padella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake until the edges are golden and a toothpick comes out clean.",
+        "fil": "I-bake hanggang golden ang gilid at malinis ang toothpick kapag tinusok.",
+        "it": "Cuoci in forno finché i bordi sono dorati e uno stecchino esce pulito."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Cut the cornbread and spread it with the last butter. Serve with the chili, topped with sour cream and scallions.",
+        "fil": "Hiwain ang cornbread at pahiran ng natirang butter. Ihain kasama ang chili na may sour cream at dahon ng sibuyas.",
+        "it": "Taglia il pane di mais e spalma il burro rimasto. Servi con il chili, con sopra panna acida e cipollotti."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Using dried kidney beans? Soak them 5 hours, throw that water away, then boil hard for at least 10 minutes before you simmer them until soft: undercooked, they are harmful. Spice mixes may hold celery or mustard: read the label.",
+    "fil": "Tuyong kidney beans ang gamit? Ibabad nang 5 oras, itapon ang tubig, pakuluan nang malakas nang 10 minuto o higit pa, saka palambutin sa mahinang apoy: nakakasama kapag hilaw pa. Puwedeng may celery o mustard ang spice mix: basahin ang label.",
+    "it": "Usi fagioli rossi secchi? Tienili a bagno 5 ore, butta l'acqua, falli bollire forte almeno 10 minuti, poi cuocili piano finché sono morbidi: poco cotti fanno male. Le miscele di spezie possono contenere sedano o senape: leggi l'etichetta."
+  },
+  "checked": [
+    {
+      "url": "https://www.heb.com/recipe/recipe-detail/two-bean-vegetarian-chili",
+      "title": "Two-Bean Vegetarian Chili Recipe from H-E-B"
+    },
+    {
+      "url": "https://www.food.com/recipe/spicy-two-bean-vegetarian-chili-196363",
+      "title": "Spicy Two Bean Vegetarian Chili (Food.com)"
+    },
+    {
+      "url": "https://gardenandgun.com/recipe/how-to-make-the-perfect-cast-iron-cornbread",
+      "title": "How to Make the Perfect Cast-Iron Cornbread (Garden & Gun)"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/4082-southern-style-skillet-cornbread",
+      "title": "Southern-Style Skillet Cornbread (America's Test Kitchen)"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html",
+      "title": "Lectins in Dry Legumes (Health Canada)"
+    }
+  ],
+  "unsure": "I could read these recipe pages only through search results, not open them, so amounts were compared with that text. The white jug in the picture is read as buttermilk. No flour is shown, so the cornbread is cornmeal only; the cornmeal may still hold traces of wheat. One can of crushed tomatoes was added to the fresh ones for a thick sauce, and canned beans are used."
+}

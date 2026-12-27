@@ -1,0 +1,188 @@
+{
+ "id": "poronkaristys",
+ "place": {
+  "en": "Finnish Lapland",
+  "fil": "Lapland ng Finland",
+  "it": "Lapponia finlandese"
+ },
+ "about": {
+  "en": "Across Finnish Lapland, cooks shave partly frozen reindeer into thin curls for käristys. The juices from the pan soak into a hollow in the mashed potatoes.",
+  "fil": "Sa buong Finnish Lapland, inaahit ng mga kusinero ang bahagyang frozen na reindeer sa maninipis na kulot para sa käristys. Sumisipsip ang katas ng kawali sa hukay sa gitna ng mashed potato.",
+  "it": "In tutta la Lapponia finlandese si affetta la renna semicongelata in riccioli sottili per il käristys. Il sughetto della padella si raccoglie in una conca nel purè di patate."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Reindeer, mash, berries and pickles",
+  "fil": "Reindeer, mash, berries at atsara",
+  "it": "Renna, purè, mirtilli rossi e sottaceti"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 520,
+  "protein": 36,
+  "carbs": 45,
+  "fat": 22,
+  "saturated": 13,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Frozen reindeer shavings",
+      "fil": "Frozen na manipis na hiwa ng reindeer",
+      "it": "Sfilacci di renna surgelati"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Black pepper",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh lingonberries",
+      "fil": "Sariwang lingonberries",
+      "it": "Mirtilli rossi freschi"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sliced pickled cucumber",
+      "fil": "Hiniwang atsarang pipino",
+      "it": "Cetriolo sottaceto a fette"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Separate the shavings while the meat is still partly frozen. Heat a wide, heavy pan over medium-high heat. Brown the meat in three batches, using 10 g butter for each, until the moisture evaporates and the edges color.",
+    "fil": "Paghiwa-hiwalayin ang mga hiwa habang bahagya pang frozen ang karne. Painitin ang malapad at makapal na kawali sa medium-high na apoy. I-brown ang karne nang tatlong batch, 10 g butter bawat isa, hanggang matuyo ang tubig at magkakulay ang gilid.",
+    "it": "Separate le fettine mentre la carne è ancora in parte congelata. Scaldate una padella larga e pesante a fuoco medio-alto. Rosolate la carne in tre riprese, con 10 g di burro ciascuna, finché l’acqua evapora e i bordi prendono colore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return all the meat to the pan. Add ½ tsp salt, pepper and water, scraping up the browned bits. Cover and simmer gently for 30-45 minutes, until tender and cooked through to 71°C. Leave a little pan juice.",
+    "fil": "Ibalik ang lahat ng karne sa kawali. Idagdag ang ½ tsp asin, paminta at tubig, at kayurin ang nag-brown sa ilalim. Takpan at pakuluan nang mahina nang 30-45 minuto, hanggang malambot at luto hanggang 71°C. Magtira ng kaunting sarsa.",
+    "it": "Rimettete tutta la carne nella padella. Aggiungete ½ cucchiaino di sale, il pepe e l’acqua, staccando il fondo di cottura. Coprite e fate sobbollire piano per 30-45 minuti, finché la carne è tenera e cotta fino a 71°C. Lasciate un po’ di sughetto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile cut the potatoes into chunks and boil with the remaining salt for 18-20 minutes until soft. Drain and steam dry. Mash with the remaining butter and hot milk until fluffy.",
+    "fil": "Samantala, hiwain ang patatas sa malalaking piraso at pakuluan na may natitirang asin nang 18-20 minuto hanggang lumambot. Patuluin at hayaang sumingaw. Durugin kasama ang natitirang butter at mainit na gatas hanggang mahimulmol.",
+    "it": "Intanto tagliate le patate a pezzi e lessatele con il sale rimasto per 18-20 minuti, finché sono morbide. Scolatele e lasciatele asciugare nel vapore. Schiacciatele con il burro rimasto e il latte caldo fino a ottenere un purè soffice."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Make a broad hollow in each portion of mash. Heap the thin meat and its juices in the middle. Add a spoonful of tart lingonberries and a few pickled cucumber slices alongside.",
+    "fil": "Gumawa ng malapad na hukay sa bawat serving ng mash. Itumpok sa gitna ang manipis na karne at ang katas nito. Magdagdag ng isang kutsarang maasim na lingonberry at ilang hiwa ng atsarang pipino sa tabi.",
+    "it": "Fate una conca larga in ogni porzione di purè. Raccogliete al centro la carne sottile con il suo sugo. Aggiungete accanto una cucchiaiata di mirtilli rossi aspri e qualche fettina di cetriolo sottaceto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook reindeer strips to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang hiniwang reindeer hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete le strisce di renna fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 105
+ },
+ "checked": [],
+ "unsure": "QA: the whole-cut line (63°C) was taken off because it contradicts the 71°C of the recipe; a tip for game is missing."
+}

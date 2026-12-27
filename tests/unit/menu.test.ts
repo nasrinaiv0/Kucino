@@ -37,6 +37,7 @@ async function fresh(name: string) {
   await mkdir(menu)
   await writeFile(join(menu, 'dishes.json'), JSON.stringify(known))
   await writeFile(join(menu, 'pictures.json'), '{}')
+  await writeFile(join(menu, 'diet.json'), '{}')
   return { library, menu }
 }
 const emit = async (file: string) => `/${file}`
@@ -71,6 +72,32 @@ test('a picture once kept smaller than it could be is brought in again, and keep
   assert.equal((await importLibrary(library, menu)).added, 1)
   const [duck] = (await records(menu)).held.duck ?? []
   assert.deepEqual([duck?.width, duck?.height, duck?.focus], [1600, 1200, [0.3, 0.6, 1.2]])
+})
+test('a clean AVIF is kept as it came, and one that says where it was made is packed again', async () => {
+  const { library, menu } = await fresh('avif')
+  const plain = await sharp(red).avif({ effort: 0 }).toBuffer()
+  const marked = await sharp(green)
+    .withExif({ IFD0: { Copyright: 'someone' } })
+    .avif({ effort: 0 })
+    .toBuffer()
+  await writeFile(join(library, '002_duck', '02_overhead.avif'), plain)
+  await writeFile(join(library, '002_duck', '03_macro.avif'), marked)
+  await importLibrary(library, menu)
+  const duck = (await records(menu)).held.duck ?? []
+  assert.deepEqual(
+    duck.map(({ kind }) => kind),
+    [undefined, 'avif', undefined],
+  )
+  assert.deepEqual(await readFile(join(menu, 'duck-2.avif')), plain)
+  assert.equal((await sharp(join(menu, 'duck-3.webp')).metadata()).exif, undefined)
+  const { soon } = await menuLibrary(menu, [], emit)
+  const shown = soon
+    .map(unpack)
+    .find(({ id }) => id === 'duck')
+    ?.photos.find(({ src }) => src.startsWith('/duck-2-'))
+  // The large picture stays AVIF. The small one is cut from it as WebP.
+  assert.match(shown?.src ?? '', /^\/duck-2-[0-9a-f]{16}\.avif$/)
+  assert.match(shown?.thumb ?? '', /^\/duck-2-tile-[0-9a-f]{16}\.webp$/)
 })
 test('recipes get their pictures and the other dishes wait their turn', async () => {
   const { library, menu } = await fresh('build')
@@ -166,6 +193,6 @@ test('no library picture sits on a recipe it does not match', async () => {
   for (const dish of ['adobo', 'kare', 'sinigang']) assert.deepEqual(real[dish]?.shots, [], dish)
   assert.deepEqual(real.halo?.shots, [2, 3, 4, 5])
   const numbers = Object.values(real).map(({ library }) => library)
-  assert.equal(new Set(numbers).size, 116)
-  assert.equal(numbers.length, 116)
+  assert.equal(new Set(numbers).size, 332)
+  assert.equal(numbers.length, 332)
 })

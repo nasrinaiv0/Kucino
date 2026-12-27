@@ -1,0 +1,171 @@
+{
+ "id": "boxty",
+ "place": {
+  "en": "Northwest Ireland",
+  "fil": "Hilagang-kanluran ng Ireland",
+  "it": "Irlanda nord-occidentale"
+ },
+ "about": {
+  "en": "Pan boxty is a specialty of the northwestern Irish counties. Grated raw potato gives the edges a fine lacy texture, while cooked potato keeps the middle soft.",
+  "fil": "Ang pan boxty ay espesyalidad ng mga county sa hilagang-kanluran ng Ireland. Ang ginadgad na hilaw na patatas ang nagbibigay ng pinong lacy na gilid, habang ang lutong patatas ang nagpapalambot sa gitna.",
+  "it": "Il boxty in padella è una specialità delle contee nord-occidentali d’Irlanda. La patata cruda grattugiata dà ai bordi un merletto sottile, quella cotta mantiene morbido il centro."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 small pancakes",
+  "fil": "3 maliliit na pancake",
+  "it": "3 piccole frittelle"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 340,
+  "protein": 7,
+  "carbs": 53,
+  "fat": 11,
+  "saturated": 7,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "raw, peeled",
+      "fil": "hilaw, binalatan",
+      "it": "crude, pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain mashed potato",
+      "fil": "Plain na mashed potato",
+      "it": "Purè di patate semplice"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "freddo"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Buttermilk",
+      "fil": "Buttermilk",
+      "it": "Latticello"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Finely grate the raw potatoes into a clean tea towel. Wring firmly over a bowl. Leave the liquid for 5 minutes, then pour it off, keeping the white starch settled on the bottom.",
+    "fil": "Gadgarin nang pino ang hilaw na patatas sa malinis na tea towel. Pigaing mabuti sa ibabaw ng bowl. Hayaan ang katas nang 5 minuto, tapos itapon ito, itira ang puting starch na naiwan sa ilalim.",
+    "it": "Grattugiate finemente le patate crude in un canovaccio pulito. Strizzate con forza sopra una ciotola. Lasciate riposare il liquido per 5 minuti, poi versatelo via, tenendo l’amido bianco depositato sul fondo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the grated potato and mash with the starch. Stir together the flour, baking soda and salt. Add to the potato with just enough buttermilk to make a thick, spoonable batter.",
+    "fil": "Paghaluin ang ginadgad na patatas, mashed potato at starch. Paghaluin ang harina, baking soda at asin. Idagdag sa patatas kasama ng sapat na buttermilk para maging malapot na batter na nasasandok.",
+    "it": "Mescolate la patata grattugiata e il purè con l’amido. Unite farina, bicarbonato e sale. Aggiungeteli alle patate con quanto latticello basta per una pastella densa, da prendere a cucchiaiate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a wide skillet over medium-low heat. Melt 10 g butter. Spoon in four equal mounds using a third of the batter. Flatten each to a 9 cm round about 1 cm thick.",
+    "fil": "Painitin ang malapad na kawali sa medium-low na apoy. Tunawin ang 10 g butter. Sandukan ng apat na magkakapantay na tumpok gamit ang one-third ng batter. Pitpitin ang bawat isa sa bilog na 9 cm na mga 1 cm ang kapal.",
+    "it": "Scaldate una padella larga a fuoco medio-basso. Fate sciogliere 10 g di burro. Versate a cucchiaiate quattro mucchietti uguali usando un terzo della pastella. Schiacciate ognuno in un disco di 9 cm, spesso circa 1 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook for 4-5 minutes on each side, until golden and tender with no raw strands in the center. Keep warm while frying two more batches in 10 g butter each. Stack three per plate and share the remaining butter among the stacks.",
+    "fil": "Lutuin nang 4-5 minuto bawat side, hanggang golden at malambot at walang hilaw na hibla sa gitna. Panatilihing mainit habang nagpiprito ng dalawa pang batch sa tig-10 g butter. Magpatong ng tatlo bawat plato at paghatian ang natirang butter sa mga patong.",
+    "it": "Cuocete per 4-5 minuti per lato, finché sono dorate e tenere, senza filamenti crudi al centro. Tenetele in caldo mentre friggete altre due tornate con 10 g di burro ciascuna. Impilatene tre per piatto e dividete il burro rimasto tra le pile."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 83
+ },
+ "checked": [],
+ "unsure": ""
+}

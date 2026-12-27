@@ -11,6 +11,7 @@ type Household = Pick<
   | 'locale'
   | 'avoid'
   | 'allergies'
+  | 'diet'
   | 'like'
   | 'balance'
   | 'home'
@@ -26,9 +27,10 @@ type Asked = {
 }
 /** Everything but the days comes from what this person already told Kucino. No date is sent. */
 export function weekRequest(household: Household, { days, fill = [], budget = null }: Asked): WeekRequest {
-  const { adults, kids, origin, locale, avoid, allergies, like, balance, home, prices, meat } = household
+  const { adults, kids, origin, locale, avoid, allergies, diet, like, balance, home, prices, meat } =
+    household
   return {
-    ...{ adults, kids, origin, locale, avoid, allergies, like, balance, prices, meat, days },
+    ...{ adults, kids, origin, locale, avoid, allergies, diet, like, balance, prices, meat, days },
     ...(home ? { home } : {}),
     fill: [...fill],
     budget: budget === null ? null : { amount_minor: budget, currency: 'PHP' },

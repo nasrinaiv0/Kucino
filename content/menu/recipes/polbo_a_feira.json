@@ -1,0 +1,172 @@
+{
+ "id": "polbo_a_feira",
+ "place": {
+  "en": "Galicia",
+  "fil": "Galicia",
+  "it": "Galizia"
+ },
+ "about": {
+  "en": "At Galician fairs, pulpeiras snip cooked octopus directly onto wooden plates. Olive oil carries the two paprikas into every slice and pools around the potatoes.",
+  "fil": "Sa mga peryahan sa Galicia, ginugupit ng mga pulpeira ang lutong pugita nang diretso sa kahoy na plato. Dinadala ng olive oil ang dalawang paprika sa bawat hiwa at naiipon sa paligid ng patatas.",
+  "it": "Nelle fiere galiziane le pulpeiras tagliano con le forbici il polpo cotto direttamente sui piatti di legno. L’olio d’oliva porta le due paprike su ogni fetta e si raccoglie intorno alle patate."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 plate of octopus and potato rounds",
+  "fil": "1 plato ng pugita at hiwa ng patatas",
+  "it": "1 piatto di polpo e rondelle di patate"
+ },
+ "minutes": {
+  "total": 85,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 493,
+  "protein": 56,
+  "carbs": 33,
+  "fat": 14,
+  "saturated": 2,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cleaned octopus",
+      "fil": "Nalinis na pugita",
+      "it": "Polpo pulito"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thawed",
+      "fil": "tinunaw mula sa frozen",
+      "it": "scongelato"
+     }
+    },
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy na patatas",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprika dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot smoked paprika",
+      "fil": "Maanghang na smoked paprika",
+      "it": "Paprika affumicata piccante"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse sea salt",
+      "fil": "Magaspang na asin-dagat",
+      "it": "Sale marino grosso"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Use octopus thawed overnight in the refrigerator. Check the beak and innards have been removed. Bring a deep pot of water to a boil.",
+    "fil": "Gumamit ng pugita na tinunaw magdamag sa ref. Siguraduhing natanggal na ang tuka at laman-loob. Magpakulo ng tubig sa malalim na kaldero.",
+    "it": "Usate un polpo scongelato per una notte in frigorifero. Controllate che becco e interiora siano stati tolti. Portate a bollore una pentola d’acqua profonda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grip the mantle with tongs. Dip the arms into boiling water for a few seconds and lift out. Repeat twice to curl the tips, then lower the whole octopus into the water.",
+    "fil": "Hawakan ang ulo gamit ang tongs. Isawsaw ang mga galamay sa kumukulong tubig nang ilang segundo at iangat. Ulitin nang dalawang beses para kumulot ang dulo, saka ilubog ang buong pugita.",
+    "it": "Afferrate la sacca con le pinze. Immergete i tentacoli nell’acqua bollente per pochi secondi e sollevate. Ripetete due volte per arricciare le punte, poi immergete tutto il polpo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer gently 40-60 minutes until a skewer slides easily through the thickest arm and the flesh reaches at least 63°C. Rest off heat in the liquid for 10 minutes.",
+    "fil": "Pakuluin nang mahina nang 40-60 minuto hanggang madaling tumusok ang skewer sa pinakamakapal na galamay at umabot sa 63°C ang laman. Alisin sa apoy at ibabad sa sabaw nang 10 minuto.",
+    "it": "Fate sobbollire dolcemente 40-60 minuti, finché uno spiedino entra facilmente nel tentacolo più grosso e la polpa arriva ad almeno 63°C. Fate riposare 10 minuti nel liquido, fuori dal fuoco."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile slice potatoes into 1 cm rounds. Cover with cold water in another saucepan and simmer until tender, 10-14 minutes. Drain and spread on warm plates.",
+    "fil": "Samantala, hiwain ang patatas nang pabilog na 1 cm. Lubugan ng malamig na tubig sa ibang kaserola at pakuluin nang mahina hanggang malambot, 10-14 minuto. Patuluin at ikalat sa maiinit na plato.",
+    "it": "Intanto tagliate le patate a rondelle di 1 cm. Copritele di acqua fredda in un’altra casseruola e fate sobbollire finché sono tenere, 10-14 minuti. Scolate e distribuite su piatti caldi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain octopus. Snip arms and mantle into bite-sized pieces with kitchen scissors. Arrange over potatoes, scatter with both paprikas and salt and drizzle generously with oil.",
+    "fil": "Patuluin ang pugita. Gupitin ng gunting pangkusina ang galamay at ulo sa kasinlaki ng isang subo. Iayos sa ibabaw ng patatas, budburan ng dalawang paprika at asin, at buhusan nang marami ng mantika.",
+    "it": "Scolate il polpo. Con le forbici da cucina tagliate tentacoli e sacca a bocconi. Disponete sulle patate, cospargete con le due paprike e il sale e irrorate con abbondante olio."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 51
+ },
+ "checked": [],
+ "unsure": ""
+}

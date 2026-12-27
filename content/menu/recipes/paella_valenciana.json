@@ -1,0 +1,234 @@
+{
+ "id": "paella_valenciana",
+ "place": {
+  "en": "Valencian countryside",
+  "fil": "Kabukiran ng Valencia",
+  "it": "Campagna valenciana"
+ },
+ "about": {
+  "en": "In the fields around Valencia, chicken, rabbit and two kinds of beans feature in paella. Spreading rice thinly and leaving it undisturbed helps a crisp socarrat form.",
+  "fil": "Sa mga bukid sa paligid ng Valencia, may manok, kuneho at dalawang klase ng beans ang paella. Kapag manipis ang pagkalat ng bigas at hindi ito ginagalaw, mas nabubuo ang malutong na socarrat.",
+  "it": "Nei campi intorno a Valencia, nella paella ci sono pollo, coniglio e due tipi di fagioli. Stendere il riso in uno strato sottile e non toccarlo aiuta a formare un socarrat croccante."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "80 g dry rice plus meat and beans",
+  "fil": "80 g na hilaw na bigas, plus karne at beans",
+  "it": "80 g di riso a crudo, più carne e fagioli"
+ },
+ "minutes": {
+  "total": 85,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 688,
+  "protein": 36,
+  "carbs": 78,
+  "fat": 25,
+  "saturated": 6,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bomba rice",
+      "fil": "Bigas na bomba",
+      "it": "Riso bomba"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Bone-in chicken pieces",
+      "fil": "Piraso ng manok na may buto",
+      "it": "Pezzi di pollo con l’osso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Jointed rabbit",
+      "fil": "Kuneho na hiniwa sa mga piraso",
+      "it": "Coniglio a pezzi"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Flat green beans",
+      "fil": "Flat na green beans",
+      "it": "Taccole piatte"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in short pieces",
+      "fil": "hiniwa nang maiikli",
+      "it": "a pezzetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked garrofó or large white beans",
+      "fil": "Lutong garrofó o malalaking white beans",
+      "it": "Garrofó o grandi fagioli bianchi cotti"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated tomatoes",
+      "fil": "Ginadgad na kamatis",
+      "it": "Pomodori grattugiati"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprika dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron threads",
+      "fil": "Hibla ng saffron",
+      "it": "Pistilli di zafferano"
+     },
+     "amount": {
+      "min": "0.2",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "1400",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus extra as needed",
+      "fil": "at dagdag pa kung kailangan",
+      "it": "più altra al bisogno"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small rosemary sprig",
+      "fil": "Maliit na sanga ng rosemary",
+      "it": "Rametto piccolo di rosmarino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oil in a level 40 cm paella pan over even heat. Season small pieces of chicken and rabbit with half the salt. Brown all over for 15 minutes.",
+    "fil": "Painitin ang mantika sa 40 cm na paella pan na nakapatag, sa pantay na init. Timplahan ang maliliit na piraso ng manok at kuneho ng kalahati ng asin. Papulahin ang lahat ng gilid nang 15 minuto.",
+    "it": "Scaldate l’olio in una paellera di 40 cm ben in piano, su calore uniforme. Condite i pezzetti di pollo e coniglio con metà del sale. Rosolateli da tutti i lati per 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add green beans for 4 minutes. Stir in tomatoes and reduce to a thick paste. Stir in paprika and immediately add 1 liter water and white beans. Note the liquid level. Add remaining water, saffron and salt.",
+    "fil": "Ilagay ang green beans nang 4 minuto. Ihalo ang kamatis at pakuluin hanggang maging malapot na paste. Ihalo ang paprika at agad idagdag ang 1 litro ng tubig at ang white beans. Tandaan ang taas ng sabaw. Idagdag ang natitirang tubig, saffron at asin.",
+    "it": "Aggiungete i fagiolini per 4 minuti. Unite i pomodori e fateli restringere in una pasta densa. Unite la paprika e aggiungete subito 1 litro d’acqua e i fagioli bianchi. Segnate il livello del liquido. Aggiungete l’acqua rimasta, lo zafferano e il sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer for 25 minutes. Check chicken reaches 74°C and rabbit 71°C. Adjust the broth back to the marked level by reducing or adding hot water.",
+    "fil": "Pakuluin nang mahina sa loob ng 25 minuto. Siguraduhing umabot sa 74°C ang manok at 71°C ang kuneho. Ibalik ang sabaw sa markang taas: pakuluan pa para mabawasan o dagdagan ng mainit na tubig.",
+    "it": "Fate sobbollire per 25 minuti. Controllate che il pollo arrivi a 74°C e il coniglio a 71°C. Riportate il brodo al livello segnato, facendolo restringere o aggiungendo acqua calda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scatter rice evenly and leave unstirred. Boil for 8 minutes, rotating the pan for even heat. Lower heat, add rosemary and cook another 10-12 minutes until tender and dry.",
+    "fil": "Ikalat nang pantay ang bigas at huwag haluin. Pakuluin nang 8 minuto, iniikot ang kawali para pantay ang init. Hinaan ang apoy, ilagay ang rosemary at lutuin pa nang 10-12 minuto hanggang malambot at tuyo.",
+    "it": "Distribuite il riso in modo uniforme e non mescolate. Fate bollire per 8 minuti, ruotando la paellera per un calore uniforme. Abbassate la fiamma, aggiungete il rosmarino e cuocete ancora 10-12 minuti, finché il riso è tenero e asciutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "If rice is still firm, trickle hot water around the edges. Listen for a brief crackle beneath the rice, then take off heat. Rest 5 minutes.",
+    "fil": "Kung matigas pa ang kanin, magpatulo ng mainit na tubig sa mga gilid. Pakinggan ang mahinang lagutok sa ilalim ng kanin, saka alisin sa apoy. Pagpahingahin nang 5 minuto.",
+    "it": "Se il riso è ancora duro, versate a filo acqua calda lungo i bordi. Aspettate un breve crepitio sotto il riso, poi togliete dal fuoco. Fate riposare 5 minuti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook rabbit to 71°C inside. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang kuneho hanggang 71°C sa loob. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete il coniglio fino a 71°C all’interno. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 47
+ },
+ "checked": [],
+ "unsure": "Rabbit is cooked to 71°C but no safe tag covers rabbit, so only poultry and rice are kept (guessed 'whole' dropped)."
+}

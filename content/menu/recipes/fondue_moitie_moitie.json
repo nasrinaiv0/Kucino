@@ -1,0 +1,196 @@
+{
+ "id": "fondue_moitie_moitie",
+ "place": {
+  "en": "Fribourg",
+  "fil": "Fribourg",
+  "it": "Friburgo"
+ },
+ "about": {
+  "en": "Moitié-moitié means half and half. In Fribourg the balance comes from equal weights of Gruyère and Vacherin Fribourgeois. Stir in the softer Vacherin over gentle heat.",
+  "fil": "Ang ibig sabihin ng moitié-moitié ay kalahati at kalahati. Sa Fribourg, galing ang balanse sa magkasimbigat na Gruyère at Vacherin Fribourgeois. Ihalo ang mas malambot na Vacherin sa mahinang init.",
+  "it": "Moitié-moitié vuol dire metà e metà. A Friburgo l’equilibrio nasce da pesi uguali di Gruyère e Vacherin Fribourgeois. Incorporate il Vacherin, più morbido, a fuoco dolce."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "¼ of the fondue with 100 g bread",
+  "fil": "¼ ng fondue na may 100 g tinapay",
+  "it": "¼ della fonduta con 100 g di pane"
+ },
+ "minutes": {
+  "total": 30,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 920,
+  "protein": 51,
+  "carbs": 54,
+  "fat": 48,
+  "saturated": 29,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Gruyère",
+      "fil": "Gruyère",
+      "it": "Gruyère"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Vacherin Fribourgeois",
+      "fil": "Vacherin Fribourgeois",
+      "it": "Vacherin Fribourgeois"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati",
+      "it": "a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry na white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cornstarch",
+      "fil": "Cornstarch",
+      "it": "Amido di mais"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "also": {
+      "min": "9",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Kirsch",
+      "fil": "Kirsch",
+      "it": "Kirsch"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Pamintang itim",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Country bread",
+      "fil": "Country bread",
+      "it": "Pane casereccio"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwa nang pakuwadrado",
+      "it": "a dadi"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rub the cut garlic firmly around the inside of a heavy fondue pot. Reserve 2 tbsp wine and pour the rest into the pot. Heat gently until steaming.",
+    "fil": "Ikuskos nang madiin ang hiniwang bawang sa loob ng mabigat na fondue pot. Magtabi ng 2 kutsarang wine at ibuhos ang natira sa kaldero. Initin nang marahan hanggang umusok.",
+    "it": "Strofinate con forza l’aglio tagliato all’interno di una pentola da fonduta pesante. Tenete da parte 2 cucchiai di vino e versate il resto nella pentola. Scaldate piano finché fuma."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk the cornstarch with the reserved cold wine until smooth. Add to the hot wine and simmer for 1 minute, stirring constantly, until very slightly thickened.",
+    "fil": "Batihin ang cornstarch kasama ang itinabing malamig na wine hanggang makinis. Idagdag sa mainit na wine at pakuluan nang marahan nang 1 minuto, tuloy-tuloy ang halo, hanggang lumapot nang bahagya.",
+    "it": "Stemperate l’amido di mais con il vino freddo tenuto da parte. Aggiungetelo al vino caldo e fate sobbollire per 1 minuto, mescolando sempre, finché si addensa appena."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reduce the heat. Add the Gruyère a handful at a time, stirring in a figure eight until each addition melts. Turn the heat very low and gradually work in the Vacherin. Keep the mixture below a boil to prevent splitting.",
+    "fil": "Hinaan ang apoy. Idagdag ang Gruyère nang paunti-unting dakot, hinahalo nang pa-figure eight hanggang matunaw ang bawat dagdag. Gawing napakahina ang apoy at unti-unting ihalo ang Vacherin. Huwag pakuluin para hindi maghiwalay.",
+    "it": "Abbassate il fuoco. Aggiungete il Gruyère una manciata alla volta, mescolando a forma di otto finché ogni aggiunta si scioglie. Tenete il fuoco bassissimo e incorporate poco a poco il Vacherin. Non fate bollire, per evitare che si separi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in the kirsch and pepper. Move to a stable table warmer on low heat. Give each guest bread cubes with some crust attached so they stay on the fork. Stir along the bottom as you dip.",
+    "fil": "Ihalo ang kirsch at paminta. Ilipat sa matatag na pampainit sa mesa na nasa mahinang init. Bigyan ang bawat bisita ng kuwadradong tinapay na may kaunting balat para hindi mahulog sa tinidor. Haluin hanggang ilalim habang nagsasawsaw.",
+    "it": "Unite il kirsch e il pepe. Spostate su un fornelletto da tavola stabile, a fiamma bassa. Date a ogni ospite dadi di pane con un po’ di crosta, così restano sulla forchetta. Mescolate fino al fondo mentre intingete."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 124
+ },
+ "checked": [],
+ "unsure": "Both cheeses are rennet-set, and traditionally raw milk. Country bread may hold rye. Also holds: sulphites."
+}

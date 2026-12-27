@@ -1,0 +1,190 @@
+{
+ "id": "karjalanpiirakat",
+ "place": {
+  "en": "Karelian baking tradition",
+  "fil": "Tradisyon ng pagbe-bake sa Karelia",
+  "it": "Tradizione dei forni della Carelia"
+ },
+ "about": {
+  "en": "Karelian cooks pleat thin rye dough around a spoonful of porridge, leaving the center exposed to the oven heat. Chopped hard-boiled eggs and butter make the traditional spread.",
+  "fil": "Nilulupi ng mga kusinero sa Karelia ang manipis na rye dough sa paligid ng isang kutsarang lugaw, at iniiwang bukas ang gitna sa init ng oven. Tinadtad na nilagang itlog at butter ang tradisyonal na palaman.",
+  "it": "In Carelia si pizzica una sfoglia sottile di segale intorno a una cucchiaiata di porridge, lasciando il centro esposto al calore del forno. Uova sode tritate e burro formano la tradizionale crema da spalmare."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "2 rice pies with egg butter",
+  "fil": "2 rice pie na may egg butter",
+  "it": "2 tortine di riso con burro all’uovo"
+ },
+ "minutes": {
+  "total": 140,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 330,
+  "protein": 10,
+  "carbs": 41,
+  "fat": 15,
+  "saturated": 8,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Short-grain rice",
+      "fil": "Short-grain na bigas",
+      "it": "Riso a chicco corto"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "380",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole rye flour",
+      "fil": "Whole rye flour",
+      "it": "Farina di segale integrale"
+     },
+     "amount": {
+      "min": "210",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus dusting",
+      "fil": "dagdag pa para sa pagbubudbod",
+      "it": "più altra per spolverare"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "95",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer rice in 200 ml water until absorbed. Add 600 ml milk. Cook gently for 30-40 minutes, stirring often, until thick. Stir in ½ tsp salt. Spread thinly on a tray and cool promptly.",
+    "fil": "Pakuluan nang mahina ang bigas sa 200 ml tubig hanggang masipsip. Idagdag ang 600 ml gatas. Lutuin nang dahan-dahan nang 30-40 minuto, madalas haluin, hanggang malapot. Ihalo ang ½ tsp asin. Ikalat nang manipis sa tray at palamigin agad.",
+    "it": "Fate sobbollire il riso in 200 ml di acqua finché l’ha assorbita. Aggiungete 600 ml di latte. Cuocete dolcemente per 30-40 minuti, mescolando spesso, finché è denso. Unite ½ cucchiaino di sale. Stendetelo sottile su un vassoio e fatelo raffreddare subito."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix both flours, remaining water and salt. Knead until smooth. Divide into 16 and cover. Heat the oven to 250°C with a heavy tray inside.",
+    "fil": "Paghaluin ang dalawang harina, natitirang tubig at asin. Masahin hanggang makinis. Hatiin sa 16 at takpan. Painitin ang oven sa 250°C na may mabigat na tray sa loob.",
+    "it": "Mescolate le due farine con l’acqua e il sale rimasti. Impastate fino a ottenere un composto liscio. Dividete in 16 pezzi e coprite. Scaldate il forno a 250°C con dentro una teglia pesante."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll each piece on rye flour into a paper-thin 15 cm oval. Spread porridge almost to the edges. Fold both long sides inward and pinch small pleats from the middle outward, leaving the filling visible.",
+    "fil": "I-roll ang bawat piraso sa rye flour para maging kasingnipis ng papel na 15 cm na oval. Ipahid ang lugaw halos hanggang gilid. Itupi paloob ang dalawang mahabang gilid at kurutin ng maliliit na pleats mula gitna palabas, iniiwang kita ang palaman.",
+    "it": "Stendete ogni pezzo sulla farina di segale in un ovale sottilissimo di 15 cm. Spalmate il porridge quasi fino ai bordi. Ripiegate verso l’interno i due lati lunghi e pizzicate piccole pieghe dal centro verso le punte, lasciando il ripieno in vista."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake in batches on the hot unlined tray for 10-14 minutes until speckled brown. Brush with 35 g butter melted in the remaining milk. Cover with a towel to soften.",
+    "fil": "I-bake nang batch sa mainit na tray na walang sapin nang 10-14 minuto hanggang may batik-batik na brown. Pahiran ng 35 g butter na tinunaw sa natitirang gatas. Takpan ng tuwalya para lumambot.",
+    "it": "Cuocete in più riprese sulla teglia calda senza carta per 10-14 minuti, finché sono macchiettate di bruno. Spennellate con 35 g di burro sciolto nel latte rimasto. Coprite con un canovaccio per ammorbidirle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile boil the eggs for 10 minutes until firm. Cool in cold water, peel and chop. Mix with the remaining butter and serve with the pies.",
+    "fil": "Samantala, ilaga ang mga itlog nang 10 minuto hanggang matigas. Palamigin sa malamig na tubig, balatan at tadtarin. Ihalo sa natitirang butter at ihain kasama ng mga pie.",
+    "it": "Intanto lessate le uova per 10 minuti, finché sono sode. Raffreddatele in acqua fredda, sgusciatele e tritatele. Mescolatele con il burro rimasto e servitele con le tortine."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 103
+ },
+ "checked": [],
+ "unsure": " Also holds: rye."
+}

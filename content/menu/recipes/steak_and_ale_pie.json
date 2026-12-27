@@ -1,0 +1,294 @@
+{
+ "id": "steak_and_ale_pie",
+ "place": {
+  "en": "English pub kitchens",
+  "fil": "Mga kusina ng English pub",
+  "it": "Le cucine dei pub inglesi"
+ },
+ "about": {
+  "en": "Brown ale gives this English pub pie a malty gravy. Letting the filling cool a little before fitting the lid helps the pastry layers stay separate.",
+  "fil": "Ang brown ale ang nagbibigay ng malt na lasa sa gravy ng pie na ito ng English pub. Kapag pinalamig nang kaunti ang palaman bago takpan, mas nananatiling hiwa-hiwalay ang mga patong ng pastry.",
+  "it": "La birra brown ale dà a questo pie da pub inglese un sugo dal sapore di malto. Lasciare intiepidire un po’ il ripieno prima di mettere il coperchio aiuta la sfoglia a restare ben separata."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 pie with mash and peas",
+  "fil": "1 pie na may mashed potato at peas",
+  "it": "1 pie con purè e piselli"
+ },
+ "minutes": {
+  "total": 180,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 770,
+  "protein": 38,
+  "carbs": 67,
+  "fat": 38,
+  "saturated": 17,
+  "fibre": 8
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef chuck",
+      "fil": "Beef chuck",
+      "it": "Spalla di manzo"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 2 cm cubes",
+      "fil": "hiniwang 2 cm na cube",
+      "it": "a cubi di 2 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Mushrooms",
+      "fil": "Mushroom",
+      "it": "Funghi"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hinati sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Brown ale",
+      "fil": "Brown ale",
+      "it": "Birra brown ale"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh thyme leaves",
+      "fil": "Dahon ng sariwang thyme",
+      "it": "Foglioline di timo fresco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Rolled puff pastry",
+      "fil": "Puff pastry na naka-roll",
+      "it": "Pasta sfoglia stesa"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled, cubed",
+      "fil": "binalatan, hiniwang cube",
+      "it": "pelate, a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Milk",
+      "fil": "Gatas",
+      "it": "Latte"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "warm",
+      "fil": "maligamgam",
+      "it": "tiepido"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Frozen peas",
+      "fil": "Frozen peas",
+      "it": "Piselli surgelati"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Season the beef. Brown in batches in hot oil in a heavy pot, then remove. Fry the onion and mushrooms for 7 minutes. Stir in flour for 1 minute.",
+    "fil": "Timplahan ang beef. I-brown nang paunti-unti sa mainit na oil sa mabigat na kaldero, tapos hanguin. Igisa ang sibuyas at mushroom nang 7 minuto. Ihalo ang harina nang 1 minuto.",
+    "it": "Condite il manzo. Rosolatelo poco per volta nell’olio caldo in una pentola pesante, poi toglietelo. Fate soffriggere cipolla e funghi per 7 minuti. Unite la farina mescolando per 1 minuto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour in the ale gradually, scraping up the browned bits. Add stock, thyme and beef. Cover and simmer gently for 1½-2 hours until fork-tender. Uncover for the last 15 minutes to thicken.",
+    "fil": "Unti-unting ibuhos ang ale habang kinakayod ang mga namuong brown sa ilalim. Idagdag ang stock, thyme at beef. Takpan at pakuluan nang mahina nang 1½-2 oras hanggang lumambot at madaling tusukin ng tinidor. Alisin ang takip sa huling 15 minuto para lumapot.",
+    "it": "Versate la birra poco alla volta, raschiando il fondo rosolato. Aggiungete brodo, timo e manzo. Coprite e fate sobbollire piano per 1½-2 ore, finché la carne si infilza facilmente con la forchetta. Scoprite negli ultimi 15 minuti per far addensare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide among four 400 ml pie dishes and cool for 15 minutes. Heat the oven to 210°C. Cut four pastry lids slightly wider than the dishes. Brush the rims with egg, press the lids on and trim. Slash a vent and glaze with egg.",
+    "fil": "Hatiin sa apat na 400 ml na pie dish at palamigin nang 15 minuto. Painitin ang oven sa 210°C. Gumupit ng apat na takip na pastry na medyo mas malapad kaysa sa dish. Pahiran ng itlog ang gilid, idiin ang takip at gupitin ang sobra. Hiwaan para sa singaw at pahiran ng itlog.",
+    "it": "Dividete in quattro stampi da pie da 400 ml e fate raffreddare per 15 minuti. Scaldate il forno a 210°C. Ritagliate quattro coperchi di sfoglia un po’ più larghi degli stampi. Spennellate i bordi con l’uovo, premete sopra i coperchi e rifilate. Fate un taglio per il vapore e lucidate con l’uovo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake on a tray for 22-28 minutes until puffed and brown with bubbling gravy. Meanwhile boil the potatoes until soft, about 18 minutes. Drain and mash with milk and butter. Boil the peas for 3 minutes, drain and serve beside the pies.",
+    "fil": "I-bake sa tray nang 22-28 minuto hanggang umalsa, maging brown at bumubula ang gravy. Habang ganoon, pakuluan ang patatas hanggang lumambot, mga 18 minuto. Salain at durugin kasama ng gatas at butter. Pakuluan ang peas nang 3 minuto, salain at ihain katabi ng pie.",
+    "it": "Cuocete su una teglia per 22-28 minuti, finché la sfoglia è gonfia e dorata e il sugo bolle. Nel frattempo lessate le patate finché sono morbide, circa 18 minuti. Scolatele e schiacciatele con latte e burro. Lessate i piselli per 3 minuti, scolateli e serviteli accanto ai pie."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 71
+ },
+ "checked": [],
+ "unsure": "Bought puff pastry may contain animal fat. The mash is given no salt of its own. Also holds: barley."
+}

@@ -1,0 +1,327 @@
+{
+  "id": "gnocchi_sorrentina",
+  "about": {
+    "en": "Tender potato gnocchi baked in tomato sauce with fresh basil. Melted mozzarella bubbles and browns at the edges of the dish.",
+    "fil": "Malambot na potato gnocchi na bini-bake sa tomato sauce na may sariwang basil. Bumubula at nagba-brown ang tunaw na mozzarella sa gilid ng lalagyan.",
+    "it": "Teneri gnocchi di patate al forno con salsa di pomodoro e basilico fresco. La mozzarella fusa fa le bolle e si dora ai bordi della pirofila."
+  },
+  "drink": {
+    "en": "Sparkling lemon water",
+    "fil": "Sparkling water na may lemon",
+    "it": "Acqua frizzante al limone"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 65,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Floury potatoes",
+            "fil": "Patatas na pang-mash",
+            "it": "Patate farinose"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "whole, with the skin",
+            "fil": "buo, may balat",
+            "it": "intere, con la buccia"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for the table",
+            "fil": "dagdagan nang kaunti para sa mesa",
+            "it": "più un po' per il tavolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg",
+            "fil": "Itlog",
+            "it": "Uovo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the dough",
+            "fil": "para sa masa",
+            "it": "per l'impasto"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "5000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "2 litres for the potatoes, 3 for the gnocchi",
+            "fil": "2 litro sa patatas, 3 sa gnocchi",
+            "it": "2 litri per le patate, 3 per gli gnocchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the gnocchi water",
+            "fil": "para sa tubig ng gnocchi",
+            "it": "per l'acqua degli gnocchi"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tomato sauce",
+        "fil": "Tomato sauce",
+        "it": "Salsa di pomodoro"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cherry tomatoes",
+            "fil": "Cherry tomatoes",
+            "it": "Pomodorini"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cut in half",
+            "fil": "hatiin",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed tomatoes",
+            "fil": "Dinurog na kamatis (de-lata)",
+            "it": "Polpa di pomodoro"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a can or jar",
+            "fil": "de-lata o nasa garapon",
+            "it": "in scatola o in vetro"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh basil",
+            "fil": "Sariwang basil",
+            "it": "Basilico fresco"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the sauce",
+            "fil": "para sa sauce",
+            "it": "per la salsa"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "On top",
+        "fil": "Pang-ibabaw",
+        "it": "Sopra"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh mozzarella",
+            "fil": "Sariwang mozzarella",
+            "it": "Mozzarella fresca"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained and torn; made with vegetarian rennet",
+            "fil": "salain at himayin; piliin ang may vegetarian rennet",
+            "it": "scolata e a pezzi; con caglio vegetale"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian parmesan-style cheese",
+            "fil": "Parmesan-style cheese na vegetarian",
+            "it": "Formaggio tipo grana con caglio vegetale"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated; real Parmigiano is not vegetarian",
+            "fil": "kudkurin; hindi vegetarian ang tunay na Parmigiano",
+            "it": "grattugiato; il vero Parmigiano non è vegetariano"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the potatoes whole in 2 litres of water, until a knife slides in easily.",
+        "fil": "Pakuluan ang buong patatas sa 2 litrong tubig, hanggang madaling matusok ng kutsilyo.",
+        "it": "Lessa le patate intere in 2 litri di acqua, finché un coltello entra facilmente."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Fry the cherry tomatoes in the oil until soft. Add the crushed tomatoes, half the basil and the sauce salt. Simmer until thick.",
+        "fil": "Igisa ang cherry tomatoes sa oil hanggang lumambot. Idagdag ang dinurog na kamatis, kalahati ng basil at asin. Pakuluan hanggang lumapot.",
+        "it": "Cuoci i pomodorini nell'olio finché sono morbidi. Aggiungi la polpa, metà del basilico e il sale. Cuoci piano finché è densa."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Drain and peel the potatoes while still warm. Mash them until there are no lumps. Let the steam go.",
+        "fil": "Salain at balatan ang patatas habang mainit-init pa. Durugin hanggang walang buo-buo. Pasingawin.",
+        "it": "Scola e sbuccia le patate ancora calde. Schiacciale finché non ci sono grumi. Lascia uscire il vapore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix in the flour, egg and dough salt. Press together just until you have a soft dough.",
+        "fil": "Ihalo ang harina, itlog at asin na para sa masa. Pagdikit-dikitin lang hanggang maging malambot na masa.",
+        "it": "Unisci la farina, l'uovo e il sale per l'impasto. Impasta solo finché hai una massa morbida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 220 °C. Roll the dough into thumb-thick ropes on a floured table. Cut into 2 cm pieces.",
+        "fil": "Painitin ang oven sa 220 °C. Irolyo ang masa na kasingkapal ng hinlalaki sa mesang may harina. Hiwain nang tig-2 cm.",
+        "it": "Scalda il forno a 220 °C. Sul tavolo infarinato fai dei rotolini spessi come un pollice. Tagliali a pezzi di 2 cm."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil 3 litres of water with the tablespoon of salt. Cook the gnocchi in batches until they float. Lift them out.",
+        "fil": "Pakuluin ang 3 litrong tubig na may 1 kutsarang asin. Lutuin ang gnocchi nang paunti-unti hanggang lumutang. Hanguin.",
+        "it": "Fai bollire 3 litri di acqua con il cucchiaio di sale. Cuoci gli gnocchi pochi alla volta finché vengono a galla. Scolali."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Mix the gnocchi with the sauce in an oven dish. Put the mozzarella and grated cheese on top.",
+        "fil": "Haluin ang gnocchi at sauce sa lalagyang pang-oven. Ipatong ang mozzarella at kinudkod na keso.",
+        "it": "Mescola gli gnocchi con la salsa in una pirofila. Metti sopra la mozzarella e il formaggio grattugiato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake until the cheese bubbles and has brown spots. Put the rest of the basil on top.",
+        "fil": "I-bake hanggang bumula ang keso at may brown na batik. Ilagay ang natirang basil sa ibabaw.",
+        "it": "Inforna finché il formaggio fa le bolle e ha macchie dorate. Metti sopra il resto del basilico."
+      },
+      "minutes": 15
+    }
+  ],
+  "safety": {
+    "en": "Do not taste the raw dough: raw flour and raw egg can make you ill. Put leftovers in the fridge within 2 hours.",
+    "fil": "Huwag tikman ang hilaw na masa: puwede kang magkasakit sa hilaw na harina at itlog. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non assaggiare l'impasto crudo: farina e uovo crudi possono farti stare male. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.nigella.com/recipes/guests/katie-and-giancarlo-caldesis-gnocchi-alla-sorrentina",
+      "title": "Gnocchi Alla Sorrentina (Katie and Giancarlo Caldesi), Nigella"
+    },
+    {
+      "url": "https://www.greatitalianchefs.com/recipes/gnocchi-alla-sorrentina-recipe",
+      "title": "Gnocchi alla sorrentina, Great Italian Chefs"
+    },
+    {
+      "url": "https://www.recipesfromitaly.com/gnocchi-alla-sorrentina/",
+      "title": "Gnocchi alla Sorrentina, Recipes from Italy"
+    },
+    {
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know",
+      "title": "Handling Flour Safely: What You Need to Know, FDA"
+    }
+  ],
+  "unsure": "Recipe sites could not be opened from here, so amounts and method were checked against the text the search tool gave for each page in 'checked', not the full pages. Amounts are balanced for 4 people and have not been test-cooked. The oven heat is a middle way: the recipes say 200 to 250 °C. The pepper specks, the bread basket and the glass of wine in the pictures are left out: they are not in the text or the ingredients picture. The pictures show real-looking parmesan; the recipe asks for a vegetarian one. 'main' is set to pasta, because gnocchi are eaten as pasta."
+}

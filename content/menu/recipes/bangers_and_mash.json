@@ -1,0 +1,234 @@
+{
+ "id": "bangers_and_mash",
+ "place": {
+  "en": "England",
+  "fil": "Inglatera",
+  "it": "Inghilterra"
+ },
+ "about": {
+  "en": "The key to a good English onion gravy is the color of the onions. Cook them slowly until chestnut brown, then loosen the sticky bits with beef stock.",
+  "fil": "Ang sikreto ng masarap na English onion gravy ay ang kulay ng sibuyas. Lutuin nang dahan-dahan hanggang maging kulay-kastanyas, tapos tunawin ang mga dumikit gamit ang beef stock.",
+  "it": "Il segreto di un buon sugo di cipolle all’inglese è il colore delle cipolle. Cuocetele lentamente finché diventano color castagna, poi staccate il fondo con il brodo di manzo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 small sausages, mash and gravy",
+  "fil": "3 maliliit na sausage, mashed potato at gravy",
+  "it": "3 salsicce piccole, purè e sugo"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 760,
+  "protein": 29,
+  "carbs": 67,
+  "fat": 43,
+  "saturated": 18,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Small pork sausages",
+      "fil": "Maliliit na pork sausage",
+      "it": "Salsicce di maiale piccole"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "540",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwang manipis",
+      "it": "a fette sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh thyme leaves",
+      "fil": "Dahon ng sariwang thyme",
+      "it": "Foglioline di timo fresco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Milk",
+      "fil": "Gatas",
+      "it": "Latte"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Frozen peas",
+      "fil": "Frozen peas",
+      "it": "Piselli surgelati"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 200°C. Roll the sausages in oil on a rimmed tray. Roast for 25-35 minutes, turning midway, until deep gold and 71°C inside.",
+    "fil": "Painitin ang oven sa 200°C. Igulong ang sausages sa oil sa tray na may gilid. I-roast nang 25-35 minuto, baligtarin sa kalagitnaan, hanggang malalim na golden at 71°C ang loob.",
+    "it": "Scaldate il forno a 200°C. Rigirate le salsicce nell’olio in una teglia con i bordi. Arrostite per 25-35 minuti, girandole a metà, finché sono ben dorate e a 71°C all’interno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile soften the onions in 25 g butter with the thyme in a wide skillet over medium-low heat. Stir for 20-25 minutes until dark gold. Add a splash of water if the edges catch.",
+    "fil": "Habang ganoon, palambutin ang sibuyas sa 25 g butter kasama ng thyme sa malapad na kawali sa medium-low na apoy. Haluin nang 20-25 minuto hanggang maging dark gold. Magwisik ng kaunting tubig kung dumidikit ang gilid.",
+    "it": "Nel frattempo fate appassire le cipolle in 25 g di burro con il timo in una padella larga a fuoco medio-basso. Mescolate per 20-25 minuti finché diventano oro scuro. Aggiungete un goccio d’acqua se i bordi si attaccano."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the flour into the onions for 1 minute. Gradually add the stock and stir until smooth. Simmer for 8-10 minutes until the gravy coats a spoon. Add half the pepper.",
+    "fil": "Ihalo ang harina sa sibuyas nang 1 minuto. Unti-unting idagdag ang stock at haluin hanggang makinis. Pakuluan nang mahina nang 8-10 minuto hanggang kumapit ang gravy sa kutsara. Idagdag ang kalahati ng paminta.",
+    "it": "Incorporate la farina alle cipolle mescolando per 1 minuto. Aggiungete poco alla volta il brodo e mescolate fino a un sugo liscio. Fate sobbollire per 8-10 minuti, finché vela il cucchiaio. Unite metà del pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "While the onions cook, cube the potatoes and boil in salted water for 15-20 minutes until tender. Drain, steam dry and mash with the warm milk, remaining butter and pepper. Boil the peas for 3 minutes and drain. Spoon gravy over the sausages and mash, with peas alongside.",
+    "fil": "Habang niluluto ang sibuyas, hiwaing cube ang patatas at pakuluan sa tubig na may asin nang 15-20 minuto hanggang lumambot. Salain, pasingawin hanggang matuyo at durugin kasama ng maligamgam na gatas, natirang butter at paminta. Pakuluan ang peas nang 3 minuto at salain. Sandukan ng gravy ang sausages at mashed potato, at ilagay ang peas sa tabi.",
+    "it": "Mentre cuociono le cipolle, tagliate a cubetti le patate e lessatele in acqua salata per 15-20 minuti finché sono tenere. Scolatele, fatele asciugare nel loro vapore e schiacciatele con il latte tiepido, il burro e il pepe rimasti. Lessate i piselli per 3 minuti e scolateli. Versate il sugo su salsicce e purè, con i piselli accanto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 72
+ },
+ "checked": [],
+ "unsure": "Changed safe from whole to ground (sausages). Sausages often hold rusk, soy or sulphites; check the pack."
+}

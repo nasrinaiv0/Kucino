@@ -1,0 +1,226 @@
+{
+ "id": "dobostorta",
+ "place": {
+  "en": "Budapest",
+  "fil": "Budapest",
+  "it": "Budapest"
+ },
+ "about": {
+  "en": "Budapest pastry chef József Dobos gave this torte its name. Six thin sponges alternate with chocolate buttercream beneath the brittle caramel that makes the top crackle.",
+  "fil": "Ang pastry chef ng Budapest na si József Dobos ang nagbigay ng pangalan sa torte na ito. Anim na manipis na sponge ang salitan sa chocolate buttercream, sa ilalim ng malutong na caramel na lumalagutok sa ibabaw.",
+  "it": "Il pasticciere di Budapest József Dobos ha dato il nome a questa torta. Sei sottili strati di pan di Spagna si alternano a crema al burro al cioccolato, sotto il caramello fragile che fa scrocchiare la cima."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 caramel-topped wedge",
+  "fil": "1 hiwang tatsulok na may caramel sa ibabaw",
+  "it": "1 spicchio con caramello"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 120
+ },
+ "rest": {
+  "en": "2 h in the fridge",
+  "fil": "2 oras sa ref",
+  "it": "2 h in frigo"
+ },
+ "nutrition": {
+  "energy": 504,
+  "protein": 8,
+  "carbs": 48,
+  "fat": 32,
+  "saturated": 17,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "9",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "divise"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "370",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Soft butter",
+      "fil": "Malambot na butter",
+      "it": "Burro morbido"
+     },
+     "amount": {
+      "min": "280",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark chocolate",
+      "fil": "Dark chocolate",
+      "it": "Cioccolato fondente"
+     },
+     "amount": {
+      "min": "170",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted and cooled",
+      "fil": "tinunaw at pinalamig",
+      "it": "fuso e raffreddato"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsweetened cocoa",
+      "fil": "Cocoa na walang asukal",
+      "it": "Cacao amaro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Toasted hazelnuts",
+      "fil": "Tinostang hazelnut",
+      "it": "Nocciole tostate"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "pinong tinadtad",
+      "it": "tritate finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 200°C. Trace six 20 cm circles on baking paper and turn over. Whip 6 eggs with 140 g sugar until thick ribbons form. Fold in flour and 30 g melted butter.",
+    "fil": "Painitin ang oven sa 200°C. Gumuhit ng anim na bilog na 20 cm sa baking paper at baligtarin. Batihin ang 6 na itlog at 140 g na asukal hanggang lumapot at parang laso ang tulo. I-fold ang harina at 30 g na tinunaw na butter.",
+    "it": "Scaldate il forno a 200°C. Disegnate sei cerchi di 20 cm sulla carta da forno e girate il foglio. Montate 6 uova con 140 g di zucchero finché il composto è denso e scende a nastro. Incorporate la farina e 30 g di burro fuso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread evenly inside circles. Bake two trays at a time for 7-9 minutes until golden, swapping shelves halfway. Cool and peel off paper.",
+    "fil": "Ikalat nang pantay sa loob ng mga bilog. Maghurno ng dalawang tray nang sabay nang 7-9 minuto hanggang golden, pinagpapalit ang rack sa kalagitnaan. Palamigin at tanggalin ang papel.",
+    "it": "Stendete il composto in modo uniforme dentro i cerchi. Cuocete due teglie alla volta per 7-9 minuti finché sono dorate, scambiando i ripiani a metà cottura. Fate raffreddare e staccate la carta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk remaining eggs and 120 g sugar over simmering water to 71°C. Beat off heat until cool and thick.",
+    "fil": "I-whisk ang natitirang itlog at 120 g na asukal sa ibabaw ng marahang kumukulong tubig hanggang 71°C. Alisin sa init at batihin hanggang lumamig at lumapot.",
+    "it": "Sbattete le uova rimaste con 120 g di zucchero a bagnomaria fino a 71°C. Togliete dal calore e montate finché il composto è freddo e denso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat 245 g butter until fluffy. Gradually beat in egg foam, chocolate and cocoa. Stack five sponges with buttercream between, on top and around sides. Press nuts onto sides.",
+    "fil": "Batihin ang 245 g na butter hanggang malambot at mahangin. Unti-unting ihalo ang egg foam, tsokolate at cocoa. Pagpatung-patungin ang limang sponge na may buttercream sa pagitan, sa ibabaw at sa gilid. Idikit ang nuts sa gilid.",
+    "it": "Montate 245 g di burro finché è soffice. Incorporate poco alla volta la spuma di uova, il cioccolato e il cacao. Sovrapponete cinque dischi con la crema al burro tra uno e l’altro, sopra e ai lati. Fate aderire le nocciole ai lati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil remaining sugar with water without stirring to amber. Carefully spread hot caramel over last sponge on baking paper.",
+    "fil": "Pakuluin ang natitirang asukal at tubig nang hindi hinahalo hanggang maging kulay amber. Maingat na ikalat ang mainit na caramel sa huling sponge na nasa baking paper.",
+    "it": "Fate bollire lo zucchero rimasto con l’acqua, senza mescolare, fino al color ambra. Stendete con cautela il caramello bollente sull’ultimo disco posato su carta da forno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Immediately score into 12 wedges with a long knife greased with remaining butter. Keep fingers clear. Cut through before hardening, then cool.",
+    "fil": "Agad na guhitan sa 12 hiwang tatsulok gamit ang mahabang kutsilyong pinahiran ng natitirang butter. Ilayo ang mga daliri. Hiwain nang tuluyan bago tumigas, saka palamigin.",
+    "it": "Incidete subito 12 spicchi con un coltello lungo unto con il burro rimasto. Tenete lontane le dita. Tagliate fino in fondo prima che indurisca, poi lasciate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set caramel wedges on buttercream and chill 2 hours. Slice between the wedges.",
+    "fil": "Ilagay ang mga hiwang may caramel sa ibabaw ng buttercream at i-chill nang 2 oras. Hiwain sa pagitan ng mga piraso.",
+    "it": "Sistemate gli spicchi caramellati sulla crema al burro e mettete in frigo per 2 ore. Tagliate seguendo gli spazi tra gli spicchi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 176
+ },
+ "checked": [],
+ "unsure": ""
+}

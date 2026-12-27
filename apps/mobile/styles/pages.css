@@ -983,3 +983,187 @@
     transform: scale(0.97);
   }
 }
+@layer pages {
+  /* A menu as one wide card. */
+  .on-table {
+    margin-top: 28px;
+  }
+  .on-table:empty {
+    display: none;
+  }
+  .table-card .melt {
+    aspect-ratio: 4 / 3;
+  }
+  .spread {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .spread img {
+    object-position: 50% 30%;
+  }
+  .spread img + img {
+    display: none;
+  }
+  /* On a wide screen one small photo would be stretched soft, so several stand side by side,
+     each dissolving into the one before it. */
+  @media (min-width: 600px) {
+    .table-card .melt {
+      aspect-ratio: 5 / 2;
+    }
+    .spread {
+      --into: linear-gradient(to right, #0000, #0002 5%, #0008 11%, #000d 16%, #000 21%);
+    }
+    .spread img + img {
+      display: block;
+      width: 126%;
+      max-width: none;
+      margin-inline-start: -26%;
+      -webkit-mask-image: var(--into);
+      mask-image: var(--into);
+    }
+    [dir="rtl"] .spread {
+      --into: linear-gradient(to left, #0000, #0002 5%, #0008 11%, #000d 16%, #000 21%);
+    }
+  }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .spread img:nth-child(4) {
+      display: none;
+    }
+  }
+  .table-card strong {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  /* A menu too large for one page: its regions are pictures, as the kinds of dish are in Explore. */
+  .page-scroll > .regions {
+    margin-block: 10px 8px;
+  }
+  .regions .category {
+    width: 100%;
+    align-content: start;
+    border-radius: 24px;
+  }
+  .regions .category[aria-selected="true"] {
+    color: var(--sub);
+  }
+  .regions .category[aria-selected="true"] .category-photo {
+    transform: scale(1.09);
+  }
+  .regions .category[aria-selected="false"] .category-photo {
+    opacity: 0.6;
+  }
+  /* A finger that goes sideways turns to the next region (menu/swipe.ts). Up and down scrolls. */
+  .region {
+    display: grid;
+    gap: 14px;
+    touch-action: pan-y;
+  }
+  .lands {
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .row.onward {
+    justify-self: center;
+    width: min(100%, 420px);
+    margin-top: 14px;
+  }
+  /* The way back floats over the top corner, so the name starts below it. */
+  .table .page-head {
+    display: grid;
+    gap: 4px;
+    margin-top: 58px;
+  }
+  .table .fine {
+    margin-top: 24px;
+  }
+  .soon .section-top {
+    margin-top: 0;
+  }
+
+  /* The recipe on the page of a dish. */
+  .menu-recipe,
+  .menu-recipe .rest {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .menu-recipe .metadata,
+  .menu-recipe .section-top {
+    margin-block: 0;
+  }
+  .menu-recipe h2 {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .menu-recipe .rest h2 {
+    margin-top: 14px;
+  }
+  .menu-recipe .shot {
+    aspect-ratio: 4 / 3;
+  }
+  .menu-recipe .instructions {
+    margin-top: 0;
+  }
+  .all-needs {
+    transition: opacity 0.2s var(--ease);
+  }
+  .all-needs[aria-busy] {
+    opacity: 0.55;
+  }
+  .all-needs h3 {
+    margin-block: 18px 2px;
+    font-size: 1rem;
+  }
+  .needs {
+    padding: 0;
+    list-style: none;
+  }
+  .needs li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 16px;
+    padding-block: 7px;
+  }
+  .need {
+    display: grid;
+    gap: 1px;
+    overflow-wrap: anywhere;
+  }
+  .need strong {
+    font-weight: 650;
+  }
+  .need small {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .needs .amount {
+    text-align: end;
+  }
+  /* The recipe may be in another language than the page. Its numbers stay beside their words. */
+  :is(.need > *, .needs .amount, .menu-recipe .body p, .keep-safe) {
+    unicode-bidi: plaintext;
+  }
+  .keep-safe {
+    padding: 12px 14px;
+    border-radius: var(--large);
+    background: var(--warm);
+    font-size: 0.95rem;
+  }
+  /* The shape of what is coming, while it comes. */
+  .bone {
+    height: 2.4rem;
+    border-radius: 12px;
+    background: var(--soft);
+  }
+  .bone:first-child {
+    height: 5rem;
+  }
+}

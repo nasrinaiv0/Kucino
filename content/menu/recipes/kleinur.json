@@ -1,0 +1,203 @@
+{
+ "id": "kleinur",
+ "place": {
+  "en": "Icelandic home baking",
+  "fil": "Pagbe-bake sa bahay sa Iceland",
+  "it": "Dolci di casa islandesi"
+ },
+ "about": {
+  "en": "A little cardamom and lemon scent these Icelandic coffee pastries. Pulling one point through a slit in the dough makes the characteristic twisted diamond.",
+  "fil": "Kaunting cardamom at lemon ang nagpapabango sa mga Icelandic coffee pastry na ito. Ang paghila ng isang dulo sa hiwa ng dough ang gumagawa ng kakaibang pilipit na diamond.",
+  "it": "Un po’ di cardamomo e limone profuma questi dolcetti islandesi da caffè. Facendo passare una punta attraverso un taglio nella pasta si ottiene il caratteristico rombo attorcigliato."
+ },
+ "drink": null,
+ "serves": 10,
+ "portion": {
+  "en": "2 twists",
+  "fil": "2 twist",
+  "it": "2 nodini"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 275,
+  "protein": 5,
+  "carbs": 35,
+  "fat": 13,
+  "saturated": 4,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus dusting",
+      "fil": "dagdag pa para sa pagbubudbod",
+      "it": "più altra per spolverare"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking powder",
+      "fil": "Baking powder",
+      "it": "Lievito per dolci"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cardamom",
+      "fil": "Giniling na cardamom",
+      "it": "Cardamomo macinato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon zest",
+      "fil": "Balat ng lemon",
+      "it": "Scorza di limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "finely grated",
+      "fil": "pinong ginadgad",
+      "it": "grattugiata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "55",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cold, diced",
+      "fil": "malamig, hiniwang cubes",
+      "it": "freddo, a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "115",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Whisk the flour, sugar, baking powder, cardamom and zest together. Rub in the butter with your fingertips until the mixture looks like fine crumbs.",
+    "fil": "I-whisk ang harina, asukal, baking powder, cardamom at zest. Lamasin ang butter sa harina gamit ang dulo ng daliri hanggang parang pinong mumo ang mixture.",
+    "it": "Mescolate con la frusta farina, zucchero, lievito, cardamomo e scorza. Incorporate il burro con la punta delle dita, finché il composto sembra fatto di briciole fini."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat the egg with the milk and stir it into the crumbs. Bring together gently to form a soft dough. Cover and let rest for 15 minutes.",
+    "fil": "Batihin ang itlog kasama ang gatas at ihalo sa mumo. Dahan-dahang pagsamahin para maging malambot na dough. Takpan at pagpahingahin nang 15 minuto.",
+    "it": "Sbattete l’uovo con il latte e versatelo sulle briciole. Lavorate con delicatezza fino a ottenere un impasto morbido. Coprite e lasciate riposare 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll out on a lightly floured surface to 7 mm thick. Cut 5 cm strips, then cut diagonally across each strip to make about 20 diamonds. Slit the center of each lengthwise and pull one end through the opening.",
+    "fil": "I-roll sa ibabaw na may konting harina hanggang 7 mm ang kapal. Gumupit ng 5 cm na strips, saka hiwain nang pahilis ang bawat strip para makagawa ng mga 20 diamond. Hiwaan ang gitna ng bawat isa nang pahaba at hilahin ang isang dulo sa butas.",
+    "it": "Stendete l’impasto a 7 mm su un piano leggermente infarinato. Ricavate strisce di 5 cm, poi tagliatele in diagonale per ottenere circa 20 rombi. Incidete ogni rombo al centro per il lungo e fate passare un’estremità nell’apertura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a deep pan no more than one-third full, heat the oil to 175°C. Fry three or four twists at a time for 1-2 minutes per side until deep gold. Split the first to check the center is cooked. Drain on a rack and cool slightly before serving.",
+    "fil": "Sa malalim na kawali na hindi lalampas sa one-third ang laman, painitin ang mantika sa 175°C. Magprito ng tatlo o apat na twist nang sabay nang 1-2 minuto bawat side hanggang matingkad na golden. Hatiin ang una para tingnan kung luto ang gitna. Patuluin sa rack at palamigin nang bahagya bago ihain.",
+    "it": "In una pentola alta, piena non più di un terzo, scaldate l’olio a 175°C. Friggete tre o quattro nodini alla volta per 1-2 minuti per lato, finché sono ben dorati. Aprite il primo per controllare che il centro sia cotto. Fate scolare su una griglia e lasciate intiepidire prima di servire."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 108
+ },
+ "checked": [],
+ "unsure": ""
+}

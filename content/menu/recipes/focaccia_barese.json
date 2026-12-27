@@ -1,0 +1,217 @@
+{
+ "id": "focaccia_barese",
+ "place": {
+  "en": "Bari, Puglia",
+  "fil": "Bari, Puglia",
+  "it": "Bari, Puglia"
+ },
+ "about": {
+  "en": "In Bari, crushed tomatoes release their juices directly onto the dough. Mashed potato keeps the crumb soft while oil fries the edges against the hot pan.",
+  "fil": "Sa Bari, pinipisa ang kamatis para tumulo ang katas mismo sa masa. Pinananatiling malambot ng dinurog na patatas ang loob, habang pinipirito ng mantika ang gilid sa mainit na baking pan.",
+  "it": "A Bari i pomodori schiacciati rilasciano il succo direttamente sull’impasto. La patata schiacciata mantiene morbida la mollica, mentre l’olio frigge i bordi contro la teglia calda."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 wedge, one eighth of the round",
+  "fil": "1 tatsulok na hiwa, ikawalo ng bilog",
+  "it": "1 spicchio, un ottavo della focaccia"
+ },
+ "minutes": {
+  "total": 210,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 263,
+  "protein": 7,
+  "carbs": 40,
+  "fat": 8,
+  "saturated": 1,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Puting bread flour",
+      "it": "Farina di grano tenero forte"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine durum semolina",
+      "fil": "Pinong durum semolina",
+      "it": "Semola fine di grano duro"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Boiled potato",
+      "fil": "Nilagang patatas",
+      "it": "Patata lessa"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "mashed and cooled",
+      "fil": "dinurog at pinalamig",
+      "it": "schiacciata e fredda"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "260",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong asin-dagat",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "55",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Cherry tomatoes",
+      "fil": "Cherry tomatoes",
+      "it": "Pomodorini"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted black olives",
+      "fil": "Itim na olives na walang buto",
+      "it": "Olive nere denocciolate"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried oregano",
+      "fil": "Tuyong oregano",
+      "it": "Origano secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Crumble the yeast into the water. Combine flour, semolina and potato. Add yeast water, 8 g salt and 1 tbsp oil. Mix to a sticky dough.",
+    "fil": "Durugin ang yeast sa tubig. Paghaluin ang harina, semolina at patatas. Idagdag ang tubig na may yeast, 8 g asin at 1 tbsp mantika. Haluin hanggang maging malagkit na masa.",
+    "it": "Sbriciolate il lievito nell’acqua. Unite farina, semola e patata. Aggiungete l’acqua con il lievito, 8 g di sale e 1 cucchiaio d’olio. Lavorate fino a un impasto appiccicoso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead in the bowl for 8 minutes, lifting and folding with damp hands. Cover and let rise in a warm spot until doubled, about 90 minutes.",
+    "fil": "Masahin sa mangkok nang 8 minuto, iangat at itiklop gamit ang basang kamay. Takpan at paalsahin sa mainit-init na lugar hanggang dumoble, mga 90 minuto.",
+    "it": "Impastate nella ciotola per 8 minuti, sollevando e piegando con le mani umide. Coprite e fate lievitare in un luogo tiepido fino al raddoppio, circa 90 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Coat a 32 cm round metal pan with 2 tbsp oil. Ease the dough into the pan. Rest 15 minutes, then press gently to the edges.",
+    "fil": "Pahiran ng 2 tbsp mantika ang 32 cm na bilog na metal na baking pan. Dahan-dahang ilipat ang masa. Ipahinga nang 15 minuto, saka marahang idiin hanggang gilid.",
+    "it": "Ungete con 2 cucchiai d’olio una teglia tonda di metallo da 32 cm. Adagiatevi l’impasto. Lasciate riposare 15 minuti, poi stendetelo delicatamente fino ai bordi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Halve the tomatoes over the dough so their juices fall onto it. Press them and the olives into dimples. Sprinkle with oregano, remaining salt and oil.",
+    "fil": "Hatiin ang mga kamatis sa ibabaw ng masa para doon tumulo ang katas. Idiin ang mga ito at ang olives sa mga lubog. Budburan ng oregano, natirang asin at mantika.",
+    "it": "Dividete a metà i pomodorini sopra l’impasto, così il succo vi cade sopra. Premeteli insieme alle olive nelle fossette. Cospargete con origano, sale e olio rimasti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Let rise 35-45 minutes until puffy. Heat oven to 230°C. Bake on the lower rack for 25-30 minutes until the base is crisp. Cool on a rack before slicing.",
+    "fil": "Paalsahin nang 35-45 minuto hanggang umumbok. Painitin ang oven sa 230°C. I-bake sa ibabang rack nang 25-30 minuto hanggang malutong ang ilalim. Palamigin sa rack bago hiwain.",
+    "it": "Fate lievitare 35-45 minuti, finché è gonfia. Scaldate il forno a 230°C. Cuocete sul ripiano basso per 25-30 minuti, finché la base è croccante. Fate raffreddare su una griglia prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 15
+ },
+ "checked": [],
+ "unsure": ""
+}
