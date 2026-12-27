@@ -438,3 +438,15 @@ Also from 27 December, for security and privacy:
 
 - [ ] **"Erase my data"** now removes the cooking history too, except cooking tied to the append-only pantry ledger, which stays without its notes (`apps/api/store.ts`, `forget`). It reaches only the server that answers, and the public site may run more than one.
 - [ ] **iPhone backup.** The app marks the web store, which holds allergies and diet, as not to be backed up (`keepAnswersOutOfBackup` in `apps/native/ios/App.swift`). It has not been compiled for iOS or tried on a phone.
+
+## 39. Store builds and hearts kept on the device (native, privacy, release, Codex's domain)
+
+- [ ] **`apps/native/store.json`.** Is `com.nasrinai.kucino` the id the owner wants? It cannot change after the first upload.
+- [ ] **Store switch.** `KUCINO_STORE` in `apps/native/ios/Navigation.swift` and `for_store` in `apps/native/android/build.py` replace the local test address with the live one. Can any path still reach a local address, plain HTTP or another host?
+- [ ] **Target 36 on Android.** Edge to edge, back gesture and large screens were not tried on Android 16.
+- [ ] **`ITSAppUsesNonExemptEncryption` is false**, because only standard encryption is used (HTTPS and the browser's own for the offline copy). Is that the right answer?
+- [ ] **`PrivacyInfo.xcprivacy` says nothing is collected**, yet hearts and cooked dishes reach the live server under a random number. The file and the store form must agree. A test pins the empty list, so change both.
+- [ ] **YouTube's frame** may reach two of Google's advertising addresses (`apps/native/ios/Network.json`). Does "no tracking" hold?
+- [ ] **Two new keys on the device,** `kucino-loved` and `kucino-cooked`. Neither goes into iCloud. A list of cooked dishes can hint at how someone eats.
+- [ ] **Reminding the server** (`#remind` in `apps/mobile/data.ts`): one request for each heart it has lost, one after another, at the start. A profile that is no longer this person's stops it.
+- [ ] **The workflow** `.github/workflows/native-build.yml` has never run.
