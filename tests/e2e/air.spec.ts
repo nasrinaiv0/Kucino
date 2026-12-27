@@ -72,6 +72,7 @@ test('vapour rests after its rounds, under a sheet and behind another page, and 
   await openSettings(page)
   expect(await moving(page)).toEqual([])
   await leaveSettings(page)
+  await turnTo(page, 'adobo')
   await expect.poll(() => moving(page)).toEqual(['adobo'])
   await page.evaluate(() => {
     for (const animation of document.getAnimations())
