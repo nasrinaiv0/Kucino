@@ -54,10 +54,20 @@ test('with less motion nothing moves, and the vapour is still there', async ({ p
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
   await expect(page.locator('.deck li[data-alive] .vapour i').first()).toHaveCSS('opacity', '1')
 })
-test('vapour rests after its rounds and behind another page, and moves again in front', async ({ page }) => {
+test('vapour rests after its rounds, under a sheet and behind another page, and moves again in front', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#/')
   await turnTo(page, 'adobo')
+  await expect.poll(() => moving(page)).toEqual(['adobo'])
+  // Nothing on Home opens a sheet any more, so one is laid over it here.
+  await page.evaluate(() => {
+    const over = document.body.appendChild(document.createElement('dialog'))
+    over.showModal()
+  })
+  expect(await moving(page)).toEqual([])
+  await page.evaluate(() => document.querySelector('dialog[open]')?.remove())
   await expect.poll(() => moving(page)).toEqual(['adobo'])
   await openSettings(page)
   expect(await moving(page)).toEqual([])

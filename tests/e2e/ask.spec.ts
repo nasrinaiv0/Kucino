@@ -165,7 +165,10 @@ test('the answers can be changed in the settings, and the app follows at once', 
   await answer(page, 'Vegetarian')
   await openSettings(page)
   await page.getByRole('button', { name: /How you eat/ }).click()
-  await expect(page.getByRole('button', { name: 'Vegetarian', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Vegetarian', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
   // Leaving at the first question changes nothing.
   await page.keyboard.press('Escape')
   await expect(screen(page)).toHaveCount(0)
