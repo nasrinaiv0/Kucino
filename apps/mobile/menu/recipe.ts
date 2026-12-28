@@ -28,7 +28,7 @@ const facts = ({ nutrition, serves, health }: ServedDraft) =>
   nutritionFacts({
     ...nutrition,
     ...{ servings: serves, estimated: false, atLeast: [], uncounted: [], similar: [] },
-      scored: !!health,
+    scored: !!health,
   })
 const shopping = ({ parts }: ServedDraft) =>
   parts.flatMap(({ name, lines }) => [
