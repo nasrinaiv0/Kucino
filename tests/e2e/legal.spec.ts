@@ -955,6 +955,215 @@ for (const width of [320, 390, 834, 1440])
     }
   })
 
+/** How large the letters of a page are, by what they are for. */
+const sizes = (page: Page, parts: readonly string[]) =>
+  page.evaluate(
+    (all) =>
+      all.map((at) => {
+        const node = document.querySelector(at)
+        return node ? Number(Number.parseFloat(getComputedStyle(node).fontSize).toFixed(1)) : at
+      }),
+    parts,
+  )
+test('the letters are as large in the app as on the public page, on every phone, and grow with the reader', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of [
+    [320, 568],
+    [393, 852],
+    [440, 956],
+    [834, 1112],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/privacy')
+    const web = await sizes(page, [
+      '.heading p',
+      'h1',
+      '.brand',
+      '.policies a',
+      '.contents',
+      'section h2',
+      'section p',
+      '.end',
+    ])
+    await page.goto('/#/legal/privacy')
+    await expect(text(page).locator('section').first()).toBeVisible()
+    const app = () =>
+      sizes(page, [
+        '.reading-heading p',
+        'h1',
+        '.reading-brand',
+        '.reading-tabs a',
+        '.reading-contents',
+        'section h2',
+        'section p',
+        '.reading-end',
+      ])
+    expect(await app(), `${width}`).toEqual(web)
+    // Someone whose own letters are twice as large: the app's line for them, with their 100%.
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = 'clamp(180%, min(100% + 2.06vw, 100% + 1.05svh), 224%)'
+    })
+    const [day] = await sizes(page, ['.reading-day'])
+    expect(day, `${width}, twice as large`).toBeCloseTo(26.2, 0)
+  }
+})
+
+test('the name in the top line is there whole or not at all', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const seen = () =>
+    page.locator('.reading-name').evaluate((name) => {
+      const words = document.createRange()
+      words.selectNodeContents(name)
+      const [box, line] = [name.getBoundingClientRect(), words.getBoundingClientRect()]
+      if (line.top >= box.bottom - 1) return 'none'
+      return line.left >= box.left - 1 && line.right <= box.right + 1 ? 'whole' : 'cut'
+    })
+  for (const width of [320, 393, 440]) {
+    await page.setViewportSize({ width, height: 852 })
+    await page.goto('/#/legal/account')
+    // The same address again is no new page, and would keep the size set below.
+    await page.reload()
+    await expect(text(page).locator('section').first()).toBeVisible()
+    expect(await seen(), `${width}`).toBe('whole')
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%'
+    })
+    expect(await seen(), `${width} at 200%`).toBe('none')
+  }
+})
+
+test('the public pages have the name in the top line too, whole or not at all', async ({ page }) => {
+  for (const path of ['/privacy', '/terms', '/delete-data', '/delete-account', '/support'])
+    for (const width of [320, 393, 440, 834])
+      for (const size of ['100%', '200%']) {
+        await page.setViewportSize({ width, height: 852 })
+        await page.goto(path)
+        const seen = await page.locator('header p').evaluate((name, size) => {
+          document.documentElement.style.fontSize = size
+          const words = document.createRange()
+          words.selectNodeContents(name)
+          const [box, line] = [name.getBoundingClientRect(), words.getBoundingClientRect()]
+          if (line.top >= box.bottom - 1) return 'none'
+          return line.left >= box.left - 1 && line.right <= box.right + 1 ? 'whole' : 'cut'
+        }, size)
+        const where = `${path} at ${width}, ${size}`
+        expect(seen, where).not.toBe('cut')
+        if (size === '100%') expect(seen, where).toBe('whole')
+        await expect(page.getByRole('link', { name: 'Back to Kucino' })).toHaveText('Back')
+      }
+})
+
+test('the fill stays inside the bar while the tabs go under each other and back', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#/legal/delete')
+  await expect(text(page).locator('section').first()).toBeVisible()
+  for (const size of ['200%', '']) {
+    const out = await page.evaluate(async (size) => {
+      const [bar, fill] = ['.reading-tabs', '.reading-fill'].map((at) => document.querySelector(at))
+      const scroll = document.querySelector('.page-scroll')
+      if (!bar || !fill || !scroll) return ['missing']
+      document.documentElement.style.fontSize = size
+      const found: string[] = []
+      const end = performance.now() + 700
+      while (performance.now() < end) {
+        await new Promise(requestAnimationFrame)
+        const [a, b] = [bar.getBoundingClientRect(), fill.getBoundingClientRect()]
+        if (b.left < a.left - 1 || b.right > a.right + 1 || b.top < a.top - 1 || b.bottom > a.bottom + 1)
+          found.push(`${b.left} ${b.top} ${b.right} ${b.bottom}`)
+        if (scroll.scrollWidth > scroll.clientWidth) found.push(`slides to ${scroll.scrollWidth}`)
+      }
+      return found
+    }, size)
+    expect(out, size || 'back').toEqual([])
+  }
+  // Under each other it still glides, and comes to lie under the tab that is pressed.
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%'
+  })
+  await page.locator('.reading-tabs a').first().click()
+  await expect
+    .poll(async () => {
+      const [tab, fill] = await Promise.all([
+        page.locator('.reading-tabs [aria-current]').boundingBox(),
+        page.locator('.reading-fill').boundingBox(),
+      ])
+      return tab && fill ? Math.abs(tab.y - fill.y) + Math.abs(tab.height - fill.height) : 999
+    })
+    .toBeLessThan(2)
+})
+
+test('the smallest letters of the licences are 13 pixels, on the smallest phone and on its side', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of [
+    [320, 568],
+    [844, 390],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/#/legal/licences')
+    await page.locator('.reading-licence summary').first().click()
+    const small = await page
+      .locator('.reading :is(p, small, pre, strong, span)')
+      .evaluateAll((all) =>
+        all
+          .filter((one) => one.textContent && Number.parseFloat(getComputedStyle(one).fontSize) < 13)
+          .map((one) => `${one.tagName} ${one.textContent?.slice(0, 30)}`),
+      )
+    expect(small).toEqual([])
+  }
+})
+
+test('on paper there is all of the text and nothing to press, from the app and from the web', async ({
+  page,
+  browserName,
+}) => {
+  // In dark, where light letters without their dark ground would not be seen on paper.
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+  const sheets = async () => {
+    if (browserName !== 'chromium') return null
+    const file = (await page.pdf({ format: 'A4' })).toString('latin1')
+    return file.match(/\/Type\s*\/Page\b(?!s)/g)?.length ?? 0
+  }
+  const pages: Record<string, number | null> = {}
+  for (const address of ['/#/legal/privacy', '/privacy', '/#/help', '/support']) {
+    await page.emulateMedia({ media: 'screen' })
+    await page.goto(address)
+    await expect(page.locator('main h2').first()).toBeVisible()
+    await page.emulateMedia({ media: 'print' })
+    await expect(title(page)).toBeVisible()
+    const press = page.locator(
+      ':is(.reading-top, .reading-tabs, .reading-contents, .reading-mail button, .reading-end a, .reading-end button, header nav, .home, .policies, .contents, .plain, .end a)',
+    )
+    expect(await press.evaluateAll((all) => all.filter((one) => one.checkVisibility()).length)).toBe(0)
+    await expect(page.locator('main :is(p, li)').last()).toBeVisible()
+    for (const answer of await page.locator(':is(.reading-answers, .answers) details').all())
+      await expect(answer.locator('p').first()).toBeVisible()
+    const wrong = await page.evaluate(() => {
+      const found: string[] = []
+      // No box that shows only a part of the text.
+      for (let node = document.querySelector('h1')?.parentElement; node; node = node.parentElement)
+        if (node.scrollHeight > node.clientHeight + 1 && getComputedStyle(node).overflowY !== 'visible')
+          found.push(`${node.tagName} ${node.className} cuts`)
+      const dark = (color: string) =>
+        (color.match(/[\d.]+/g) ?? []).slice(0, 3).every((part) => Number(part) < 90)
+      for (const one of document.querySelectorAll('main :is(h1, h2, p, li, a)'))
+        if (!dark(getComputedStyle(one).color)) found.push(`light: ${one.textContent}`)
+      return found
+    })
+    expect(wrong, address).toEqual([])
+    pages[address] = await sheets()
+  }
+  // The two are one text, so they fill about as many sheets.
+  if (pages['/privacy']) {
+    expect(pages['/privacy']).toBeGreaterThan(3)
+    expect(Math.abs((pages['/#/legal/privacy'] ?? 0) - pages['/privacy'])).toBeLessThanOrEqual(1)
+  }
+})
+
 test('the video part of a dish says that YouTube gets the internet address, before play is pressed', async ({
   page,
 }) => {
