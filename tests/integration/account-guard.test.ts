@@ -200,7 +200,7 @@ test('signing out ends the copies of the cookies too', async (t) => {
   const thief = copyOf(one, copied, id)
   for (const [path, method, body] of [
     ['/v1/me/week', 'GET', undefined],
-    ['/v1/me/week', 'PUT', { revision: 0, days: [] }],
+    ['/v1/me/week', 'PUT', { revision: 0, days: {} }],
     ['/v1/me/bookmarks/adobo', 'DELETE', undefined],
     ['/v1/demo?stay=1', 'DELETE', undefined],
     ['/v1/account', 'DELETE', undefined],

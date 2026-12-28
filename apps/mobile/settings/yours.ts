@@ -1,7 +1,20 @@
 /** The first three groups of the settings: what this person eats, how the app looks, and cooking. */
+import { ACCOUNT, theDoor } from '../account/door.ts'
+import { accountName, signInName } from '../account/names.ts'
 import type { Asked } from '../diet/ask.ts'
 import { offersMeat } from '../diet/choice.ts'
-import { Bone, ForkKnife, Globe, Languages, Microphone, Palette, Play, Warning, Wind } from '../icons.ts'
+import {
+  Bone,
+  ForkKnife,
+  Globe,
+  Languages,
+  Microphone,
+  Palette,
+  Person,
+  Play,
+  Warning,
+  Wind,
+} from '../icons.ts'
 import { welcomeAgain } from '../intro/index.ts'
 import {
   allergiesNow,
@@ -190,8 +203,24 @@ function cooking() {
   )
   return group(t('Cooking', 'Pagluluto', 'In cucina'), [steam, voice, film])
 }
+/** Only where people can sign in. */
+function account() {
+  const { accounts, person } = theDoor()
+  if (!accounts) return []
+  const row = rowTo(ACCOUNT, {
+    glyph: Person,
+    name: person ? accountName() : signInName(),
+    about: t(
+      'Your dishes and week on every device, signing out and deleting the account',
+      'Ang mga putahe at linggo mo sa bawat device, pag-sign out at pagbura ng account',
+      'I tuoi piatti e la settimana su ogni dispositivo, uscire ed eliminare l’account',
+    ),
+  })
+  row.set(person?.email ?? '')
+  return [group(accountName(), [row])]
+}
 /** The groups, and the row of the language, which gets the focus back once the page is drawn anew. */
 export function yours(doing: Doing) {
   const { part, language } = look(doing)
-  return { groups: [food(doing), part, cooking()], language }
+  return { groups: [...account(), food(doing), part, cooking()], language }
 }

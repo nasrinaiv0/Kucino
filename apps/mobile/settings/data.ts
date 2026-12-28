@@ -12,8 +12,6 @@ import { action, announce, el, t } from '../ui.ts'
 import { eraseSheet } from './erase.ts'
 import { copyName as copyWords, dataName, eraseName } from './words.ts'
 
-export const DATA = '#/settings/data'
-
 const lines = (name: string, ...texts: string[]) =>
   el('section', 'data-part', el('h2', '', name), ...texts.map((text) => el('p', '', text)))
 

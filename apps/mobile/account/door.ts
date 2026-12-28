@@ -1,0 +1,39 @@
+/**
+ * Whether signing in is offered here, who is signed in, and what a guest may keep. The kitchen
+ * says it once the server has (data.ts); the pages only read it. Where nobody can sign in, there
+ * are no limits: nobody is told to sign in where that cannot be done.
+ */
+import { type Door, GUEST } from '../../../packages/contracts/account.ts'
+import type { Dated } from '../week/days.ts'
+
+export const ACCOUNT = '#/account'
+export const closed = (): Door => ({ person: null, accounts: false, guest: GUEST })
+let door = closed()
+
+export const theDoor = () => door
+export function setDoor(next: Door) {
+  door = next
+}
+/** A copy kept on the device, for a start without a connection. Anything odd in it is a closed door. */
+export function readDoor(kept: unknown): Door {
+  if (typeof kept !== 'object' || kept === null) return closed()
+  const accounts = Reflect.get(kept, 'accounts') === true
+  const person: unknown = Reflect.get(kept, 'person')
+  const email: unknown = typeof person === 'object' && person !== null ? Reflect.get(person, 'email') : null
+  if (!accounts || typeof email !== 'string') return { ...closed(), accounts }
+  return { ...closed(), accounts, person: { email, admin: Reflect.get(person ?? {}, 'admin') === true } }
+}
+export const isGuest = () => door.accounts && !door.person
+export const heartsFull = (saved: number) => isGuest() && saved >= door.guest.saved
+/** Whether a guest would plan more days than a guest keeps. Days that were there before stay theirs. */
+export const daysFull = (before: Dated, after: Dated) =>
+  isGuest() &&
+  Object.keys(after).length > door.guest.plannedDays &&
+  Object.keys(after).some((day) => !before[day])
+/** The days a guest may keep of a new week: what was planned already, then the earliest. */
+export function firstDays(before: Dated, after: Dated): Dated {
+  const days = Object.keys(after).sort((a, b) => Number(!before[a]) - Number(!before[b]) || (a < b ? -1 : 1))
+  const room = Math.max(door.guest.plannedDays, days.filter((day) => before[day]).length)
+  const kept = new Set(days.slice(0, room))
+  return Object.fromEntries(Object.entries(after).filter(([day]) => kept.has(day)))
+}

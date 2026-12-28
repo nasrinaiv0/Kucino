@@ -1,18 +1,16 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { z } from 'zod'
 import type { KeptWeek } from '../../../packages/contracts/account.ts'
-import { WEEK } from '../../../packages/contracts/plan.ts'
 import { body } from '../http.ts'
-import * as request from '../requests.ts'
 import { StoreError } from '../storage/errors.ts'
 import type { Accounts, Signed } from './door.ts'
-import type { Kitchen } from './kitchen.ts'
+import { type Kitchen, weekDays } from './kitchen.ts'
 
 const nothing = z.strictObject({})
 const week = z.strictObject({
   revision: z.int().min(0).max(1_000_000_000),
   // Dishes by day and meal, and nothing else: who eats and what they must not eat stays on the device.
-  days: z.array(request.menu).max(WEEK),
+  days: weekDays,
 })
 export const said = ({ email, admin }: Signed) => ({ email, admin })
 

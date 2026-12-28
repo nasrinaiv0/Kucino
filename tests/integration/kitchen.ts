@@ -58,30 +58,37 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
     assert.deepEqual((await tablet.ask('/v1/me/bookmarks/adobo', 'DELETE')).json, [])
     assert.deepEqual((await phone.ask('/v1/me/bookmarks')).json, [])
 
-    assert.deepEqual((await phone.ask('/v1/me/week')).json, { revision: 0, days: [] })
-    const days = [{ dinner: 'adobo' }, {}, { breakfast: 'adobo', lunch: 'adobo' }]
+    assert.deepEqual((await phone.ask('/v1/me/week')).json, { revision: 0, days: {} })
+    const days = { '2026-12-28': { dinner: 'adobo' }, '2026-12-30': { breakfast: 'adobo', lunch: 'adobo' } }
     assert.deepEqual((await phone.ask('/v1/me/week', 'PUT', { revision: 0, days })).json, {
       revision: 1,
       days,
     })
     assert.deepEqual((await tablet.ask('/v1/me/week')).json, { revision: 1, days })
     // The tablet has not looked since: it must not write over the phone's week.
-    const late = await tablet.ask('/v1/me/week', 'PUT', { revision: 0, days: [] })
+    const late = await tablet.ask('/v1/me/week', 'PUT', { revision: 0, days: {} })
     assert.deepEqual(
       [late.status, code(late), (late.json as { details: unknown }).details],
       [409, 'revision_conflict', { revision: 1 }],
     )
-    assert.deepEqual((await tablet.ask('/v1/me/week', 'PUT', { revision: 1, days: [] })).json, {
+    assert.deepEqual((await tablet.ask('/v1/me/week', 'PUT', { revision: 1, days: {} })).json, {
       revision: 2,
-      days: [],
+      days: {},
     })
     // Who eats and what they must not eat never goes there.
     for (const more of [{ allergies: ['peanut'] }, { diet: 'halal' }, { adults: 2 }, { budget: null }])
       assert.equal((await phone.ask('/v1/me/week', 'PUT', { revision: 2, days, ...more })).status, 400)
     assert.equal(
-      (await phone.ask('/v1/me/week', 'PUT', { revision: 2, days: [{ dinner: 'Adobo!' }] })).status,
+      (await phone.ask('/v1/me/week', 'PUT', { revision: 2, days: { '2026-12-28': { dinner: 'Adobo!' } } }))
+        .status,
       400,
     )
+    // Eight days hold a week and the other side of midnight. More, or no date, is no week.
+    const many = Object.fromEntries(
+      Array.from({ length: 9 }, (_, i) => [`2026-12-0${i + 1}`, { dinner: 'adobo' }]),
+    )
+    for (const wrong of [many, { monday: { dinner: 'adobo' } }, [{ dinner: 'adobo' }]])
+      assert.equal((await phone.ask('/v1/me/week', 'PUT', { revision: 2, days: wrong })).status, 400)
     assert.doesNotMatch(
       supabase.asked.map(({ body }) => body).join(),
       /allerg|diet|adults|kids|budget|halal|peanut/,
@@ -97,7 +104,7 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
     const ben = visitor(one)
     await ben.open()
     await ben.signIn(supabase, 'ben@kucino.test')
-    assert.deepEqual((await ben.ask('/v1/me/week')).json, { revision: 0, days: [] })
+    assert.deepEqual((await ben.ask('/v1/me/week')).json, { revision: 0, days: {} })
   })
 
   test(
@@ -273,7 +280,10 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       const fill = async () => {
         await phone.ask('/v1/me/bookmarks/adobo', 'PUT', { version })
         const week = (await phone.ask('/v1/me/week')).json as { revision: number }
-        await phone.ask('/v1/me/week', 'PUT', { revision: week.revision, days: [{ dinner: 'adobo' }] })
+        await phone.ask('/v1/me/week', 'PUT', {
+          revision: week.revision,
+          days: { '2026-12-28': { dinner: 'adobo' } },
+        })
         const { id } = cooking(
           await phone.ask('/v1/cooking-sessions', 'POST', start, { 'idempotency-key': randomUUID() }),
         )
@@ -310,7 +320,7 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       assert.equal((await phone.ask('/v1/demo?stay=1', 'DELETE')).status, 200)
       assert.deepEqual(
         [await kept(tablet), (await tablet.ask('/v1/me/week')).json],
-        [[0, 0, 0], { revision: 0, days: [] }],
+        [[0, 0, 0], { revision: 0, days: {} }],
       )
       assert.deepEqual((await phone.open()).person, { email: ANA, admin: false })
       // "Erase my data" as before: this device is a new guest afterwards.
@@ -338,7 +348,7 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       assert.deepEqual(await kept(phone), [0, 0, 0])
       for (const [path, method, body, headers] of [
         ['/v1/me/bookmarks/adobo', 'PUT', { version }, {}],
-        ['/v1/me/week', 'PUT', { revision: 0, days: [] }, {}],
+        ['/v1/me/week', 'PUT', { revision: 0, days: {} }, {}],
         ['/v1/cooking-sessions', 'POST', start, { 'idempotency-key': randomUUID() }],
       ] as const)
         assert.equal((await phone.ask(path, method, body, headers)).status, 401, path)

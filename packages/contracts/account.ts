@@ -1,4 +1,4 @@
-import type { MEALS } from './plan.ts'
+import type { DayMenu } from './plan.ts'
 
 /**
  * What a guest may keep: so many saved dishes and so many planned days. Somebody signed in has no
@@ -19,11 +19,15 @@ export type Door = {
   guest: typeof GUEST
 }
 
-/** The dishes of a week by day and meal, as a signed-in person keeps them. Nothing about who eats. */
+/**
+ * The dishes of a week by day and meal, as a signed-in person keeps them. Nothing about who eats.
+ * Each day is named, "2026-12-26" on the person's own calendar: without that a week kept on Monday
+ * and opened on another device on Wednesday would stand two days off.
+ */
 export type KeptWeek = {
   /** 0 as long as nothing was kept. Sent back with a change, so two devices cannot write over each other. */
   revision: number
-  days: Partial<Record<(typeof MEALS)[number], string>>[]
+  days: Record<string, DayMenu>
 }
 
 /** What the page puts into words. Each comes as `code` of an error answer. */

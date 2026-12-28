@@ -1,11 +1,13 @@
 /** What this person told Kucino about their food: three rows, and each is changed by a tap. */
+import { ACCOUNT, theDoor } from '../account/door.ts'
+import { accountName, signInName } from '../account/names.ts'
 import type { Asked } from '../diet/ask.ts'
 import { answers, eats } from '../diet/choice.ts'
 import { dietName } from '../diet/steps.ts'
 import { allergenWord } from '../facts/allergy.ts'
-import { ForkKnife, Globe, Warning } from '../icons.ts'
+import { ForkKnife, Globe, Person, Warning } from '../icons.ts'
 import { readWish } from '../plan/wish.ts'
-import { entry } from '../shell/entry.ts'
+import { entry, entryTo } from '../shell/entry.ts'
 import { fill, t, writing } from '../ui.ts'
 
 const listed = (names: string[]) => new Intl.ListFormat(writing, { type: 'unit' }).format(names)
@@ -66,5 +68,8 @@ export function answerRows(origin: (country: string) => string, ask: (what: Aske
     countries.set(countriesBrief(origin), countriesSaid(origin))
   }
   refresh()
-  return { rows: [eat.root, allergies.root, countries.root], refresh }
+  // Only where people can sign in. Who is signed in changes with a fresh start of the app.
+  const { accounts, person } = theDoor()
+  const account = accounts && entryTo(ACCOUNT, Person, person ? accountName() : signInName(), person?.email)
+  return { rows: [...(account ? [account] : []), eat.root, allergies.root, countries.root], refresh }
 }

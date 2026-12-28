@@ -49,7 +49,12 @@ const kept = z.strictObject({
     })
     .nullable(),
 })
-const weekDays = z.strictObject({ days: z.array(request.menu).max(7) })
+/** A week, and one day more for a device on the other side of midnight. */
+const DAYS = 8
+export const weekDays = z
+  .record(z.iso.date(), request.menu)
+  .refine((days) => Object.keys(days).length <= DAYS)
+const keptDays = z.strictObject({ days: weekDays })
 
 /**
  * The kitchen of a signed-in person. The rules of cooking stay in ONE place, the Store: a cooking
@@ -172,8 +177,8 @@ export class Kitchen {
 
   async week(): Promise<KeptWeek> {
     const row = await this.#rows.plan()
-    const read = weekDays.safeParse(row?.days)
-    return { revision: row?.revision ?? 0, days: read.success ? read.data.days : [] }
+    const read = keptDays.safeParse(row?.days)
+    return { revision: row?.revision ?? 0, days: read.success ? read.data.days : {} }
   }
   async keepWeek({ revision, days }: KeptWeek): Promise<KeptWeek> {
     if (!(await this.#rows.writePlan(revision, { days }))) {

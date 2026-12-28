@@ -6,6 +6,8 @@ import { forget, preference, stored } from '../ui.ts'
 import { type Dated, planned, readWeek } from './days.ts'
 
 const KEY = 'kucino-week'
+/** The week of a signed-in person as the server last had it (sync.ts). It goes when the week goes. */
+export const BASE = 'kucino-week-base'
 /** What storage would not take: it is full, or closed. The plan then lasts as long as the page. */
 let held: string | null = null
 const watching = new Set<() => void>()
@@ -38,4 +40,5 @@ export function onWeek(change: () => void) {
 export function forgetWeek() {
   held = null
   forget(KEY)
+  forget(BASE)
 }

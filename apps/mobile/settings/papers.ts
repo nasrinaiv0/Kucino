@@ -3,11 +3,10 @@ import { Copyright, Document, Folder, Help, Info, ShieldCheck } from '../icons.t
 import { readingName } from '../legal/page.ts'
 import { clip } from '../shell/clip.ts'
 import { announce, t } from '../ui.ts'
-import { DATA } from './data.ts'
 import { WORDS } from './everyday.ts'
 import { group, rowFor, rowTo } from './row.ts'
 import { release, releaseText } from './version.ts'
-import { dataName } from './words.ts'
+import { DATA, dataName } from './words.ts'
 
 /** The app's papers. They are pages of the app itself, made elsewhere: the settings only lead there. */
 const PRIVACY = '#/legal/privacy'
