@@ -5,6 +5,11 @@
  * (data.ts). Only the note's form and what an answer means are here, so they are tested alone.
  */
 export const OWED = 'kucino-erase'
+/**
+ * The number of a profile the app could not erase on the server after all, kept until the
+ * person has been told once, with the address to write to.
+ */
+export const LOST = 'kucino-erase-lost'
 /** How long the server's key for a profile lasts (apps/api/http.ts). Later no answer can come. */
 const LIFE = 7 * 86_400_000
 const NUMBER = /^[\w-]{1,64}$/
@@ -18,8 +23,8 @@ export type Owed = { account: string; at: number }
 export type Erased = 'both' | 'device' | 'unknown'
 
 export const writeOwed = (account: string, at: number) => JSON.stringify({ account, at })
-/** The note as kept, or nothing where there is none, it is broken, or its time has passed. */
-export function readOwed(raw: string | null, now: number): Owed | null {
+/** The note whatever its age, or nothing where there is none or it is broken. */
+function written(raw: string | null): Owed | null {
   try {
     const kept: unknown = JSON.parse(raw ?? 'null')
     if (typeof kept !== 'object' || kept === null) return null
@@ -27,10 +32,24 @@ export function readOwed(raw: string | null, now: number): Owed | null {
     const at: unknown = Reflect.get(kept, 'at')
     if (typeof account !== 'string' || !NUMBER.test(account)) return null
     if (typeof at !== 'number' || !Number.isSafeInteger(at)) return null
-    return now - at < LIFE && at <= now + LIFE ? { account, at } : null
+    return { account, at }
   } catch {
     return null
   }
+}
+const alive = ({ at }: Owed, now: number) => now - at < LIFE && at <= now + LIFE
+/** The note as kept, or nothing where there is none, it is broken, or its time has passed. */
+export function readOwed(raw: string | null, now: number): Owed | null {
+  const owed = written(raw)
+  return owed && alive(owed, now) ? owed : null
+}
+/**
+ * The number on a note whose time has passed. The server was never told and cannot be told
+ * from here any more, so the person has to hear of it. Nothing for a note that still holds.
+ */
+export function lapsed(raw: string | null, now: number): string | null {
+  const owed = written(raw)
+  return owed && !alive(owed, now) ? owed.account : null
 }
 /**
  * What the server's answer means for the note. `told`: it has erased. `unknown`: the key of this

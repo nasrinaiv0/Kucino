@@ -19,7 +19,7 @@ import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
 import { readWish } from './plan/wish.ts'
 import type { OfflineCopy, ServerCopy } from './settings/copy.ts'
-import { type Erased, OWED, readOwed, settled, writeOwed } from './settings/owed.ts'
+import { type Erased, LOST, lapsed, OWED, readOwed, settled, writeOwed } from './settings/owed.ts'
 import { forget, language, preference, stored } from './ui.ts'
 import { sameWeek } from './week/ask.ts'
 
@@ -85,10 +85,17 @@ export async function request<T>(
     settled()
   }
 }
-/** Tells the server of an erasing it has not heard of yet (settings/owed.ts), and says how that went. */
-async function tellOwed() {
-  const owed = readOwed(stored(OWED), Date.now())
+/**
+ * Tells the server of an erasing it has not heard of yet (settings/owed.ts), and says how that
+ * went. `later` is a later start than the erasing itself: where the server can then no longer
+ * be told, the number is kept for the person to be told once (settings/erase.ts).
+ */
+async function tellOwed(later = true) {
+  const raw = stored(OWED)
+  const owed = readOwed(raw, Date.now())
   if (!owed) {
+    const number = lapsed(raw, Date.now())
+    if (number) preference(LOST, number)
     forget(OWED)
     return 'none'
   }
@@ -102,6 +109,7 @@ async function tellOwed() {
     status = error instanceof ApiError ? error.status : 0
   }
   const answer = settled(status)
+  if (answer === 'unknown' && later) preference(LOST, owed.account)
   if (answer !== 'later') forget(OWED)
   return answer
 }
@@ -397,7 +405,7 @@ export class Kitchen {
    * Then the server is told. Where it cannot be, a note stays, and it is told before anything
    * else is sent (`#load`). Says which of the two happened, and the number that was erased.
    */
-  async leave(): Promise<{ erased: Erased; number: string }> {
+  async leave(cleared: () => void = () => {}): Promise<{ erased: Erased; number: string }> {
     const number = this.#account
     if (number) preference(OWED, writeOwed(number, Date.now()))
     forget(LOVED)
@@ -405,21 +413,30 @@ export class Kitchen {
     this.#left = true
     await this.purge()
     await Offline.clear().catch(() => {})
-    const answer = number ? await tellOwed() : 'unknown'
+    cleared()
+    const answer = number ? await tellOwed(false) : 'unknown'
     return { erased: answer === 'told' ? 'both' : answer === 'later' ? 'device' : 'unknown', number }
   }
-  /** What the server holds for this person, asked for now. Nothing where it cannot be reached. */
-  async held(): Promise<ServerCopy | null> {
+  /**
+   * What the server holds for this person, asked for now. Nothing where it cannot be reached,
+   * or does not answer within `wait` milliseconds: the copy says so and nobody is kept waiting.
+   */
+  async held(wait = 4000): Promise<ServerCopy | null> {
     if (this.disconnected || this.denied || !navigator.onLine) return null
+    const limit = new AbortController()
+    const timer = window.setTimeout(() => limit.abort(), wait)
+    const ask = <T>(path: string) => this.#request<T>(path, 'GET', undefined, undefined, limit.signal)
     try {
       const [hearts, cooked, cooking] = await Promise.all([
-        this.#request<Bookmark[]>('me/bookmarks'),
-        this.#request<History[]>('me/cooking-history'),
-        this.#request<Session[]>(sessions),
+        ask<Bookmark[]>('me/bookmarks'),
+        ask<History[]>('me/cooking-history'),
+        ask<Session[]>(sessions),
       ])
       return { number: this.#account, hearts, cooked, cooking }
     } catch {
       return null
+    } finally {
+      clearTimeout(timer)
     }
   }
   /** What this device keeps about them for use without a connection. */

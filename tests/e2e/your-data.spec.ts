@@ -216,9 +216,11 @@ test('erasing without a connection clears this device at once, and tells the ser
   // Said plainly: this device yes, the server not yet.
   const said = sheet.locator('.erase-said')
   await expect(said).toHaveText(
-    'Erased on this device. Kucino’s server could not be reached. Kucino will tell it the next time it is online, before it sends anything else.',
+    'Erased on this device. Kucino’s server could not be reached. Kucino will tell it the next time it is online, before it sends anything else. If 7 days pass first, Kucino will show you whom to write to.',
   )
   await expect(said).toBeFocused()
+  // Said before "Start again" is pressed: without a connection there is nothing to start.
+  await expect(sheet).toContainText('Kucino opens again once there is a connection.')
   // Nothing of the person is left here but the note of what the server is still owed.
   expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen', 'kucino-ui-glass'])
   expect(await keptOffline(page)).toBe(0)
@@ -288,4 +290,130 @@ test('where the server no longer knows this device, the app says so and says who
   await expect(said).toContainText(/write to dpo@nasrinai\.com with this number: [\w-]{8,}$/)
   // Asking again could never help, so no note is kept.
   expect(await page.evaluate(() => localStorage.getItem('kucino-erase'))).toBeNull()
+})
+
+test('with a server that does not answer, the sheet says at once that the device is cleared and what it waits for', async ({
+  page,
+}) => {
+  await love(page)
+  const sheet = await eraseSheet(page)
+  // The phone is online and the request is taken, but no answer ever comes.
+  await page.route('**/v1/demo', (route) =>
+    route.request().method() === 'DELETE' ? undefined : route.continue(),
+  )
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  const said = sheet.locator('.erase-said')
+  await expect(said).toHaveText('Erased on this device. Telling Kucino’s server…', { timeout: 3000 })
+  await expect(said).toBeFocused()
+  await expect(said).toHaveAttribute('role', 'status')
+  // Nothing is left to press that could look like a way back.
+  await expect(sheet.getByRole('button', { name: /Keep it|Erase it/ })).toHaveCount(0)
+  expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen', 'kucino-ui-glass'])
+  // The app gives up by itself, and then says how things stand.
+  await expect(said).toContainText('Kucino’s server could not be reached.', { timeout: 15_000 })
+  await expect(said).toBeFocused()
+  await expect(sheet.getByRole('button', { name: 'Start again' })).toBeVisible()
+})
+
+test('a start that can no longer tell the server of an erasing says so once, with the number and whom to write to', async ({
+  page,
+  context,
+}) => {
+  await love(page)
+  const sheet = await eraseSheet(page)
+  await context.setOffline(true)
+  await page.waitForFunction(() => !navigator.onLine)
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  await expect(sheet.locator('.erase-said')).toContainText('If 7 days pass first')
+  const number = JSON.parse((await page.evaluate(() => localStorage.getItem('kucino-erase'))) ?? '{}').account
+  expect(number).toMatch(/^[\w-]{8,}$/)
+  // The key of this device ends, as it does after seven days, before the server is reached again.
+  await context.clearCookies()
+  await context.setOffline(false)
+  const again = page.waitForEvent('load')
+  await sheet.getByRole('button', { name: 'Start again' }).click()
+  await again
+  const told = page.getByRole('dialog', { name: 'Erase my data' })
+  await expect(told.locator('.erase-said')).toHaveText(
+    `Erased on this device. Kucino’s server no longer knows this device, so the app cannot erase what it may still hold. To ask for that, write to dpo@nasrinai.com with this number: ${number}`,
+  )
+  await expect(told.locator('.erase-said')).toBeFocused()
+  await told.getByRole('button', { name: 'Close' }).last().click()
+  await expect(told).toHaveCount(0)
+  // Once: the next start says nothing of it, and the app is as on a new device.
+  expect(await page.evaluate(() => localStorage.getItem('kucino-erase-lost'))).toBeNull()
+  await page.reload()
+  await afresh(page)
+  await expect(page.getByRole('dialog', { name: 'Erase my data' })).toHaveCount(0)
+})
+
+test('a note of an erasing that waited longer than seven days is not dropped without a word', async ({
+  page,
+}) => {
+  const number = '3f2a9c10-7b1d-4e55-9a01-0c1d2e3f4a5b'
+  await page.addInitScript((account) => {
+    if (sessionStorage.getItem('seeded')) return
+    sessionStorage.setItem('seeded', 'yes')
+    localStorage.setItem('kucino-erase', JSON.stringify({ account, at: Date.now() - 8 * 86_400_000 }))
+  }, number)
+  const seen = calls(page)
+  await page.goto('/#/')
+  const told = page.getByRole('dialog', { name: 'Erase my data' })
+  await expect(told.locator('.erase-said')).toContainText(
+    `write to dpo@nasrinai.com with this number: ${number}`,
+  )
+  // Nothing was asked of the server under the old number.
+  expect(seen).not.toContain('DELETE /v1/demo')
+  expect(await page.evaluate(() => localStorage.getItem('kucino-erase'))).toBeNull()
+  await told.getByRole('button', { name: 'Close' }).last().click()
+  await expect(page.locator('.deck')).toBeVisible()
+})
+
+test('after an erasing the server could not be told of, the app opens by itself once the connection is back', async ({
+  page,
+  context,
+}) => {
+  await love(page)
+  const sheet = await eraseSheet(page)
+  // Kucino's server is out of reach. The page itself still loads, as it does from the phone's own copy.
+  await page.route('**/v1/**', (route) => route.abort())
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  await expect(sheet).toContainText('Kucino opens again once there is a connection.')
+  const again = page.waitForEvent('load')
+  await sheet.getByRole('button', { name: 'Start again' }).click()
+  await again
+  // The questions are asked, and behind them nothing could be opened.
+  await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  await expect(page.getByText('This did not open. Try again.')).toBeAttached()
+  // The connection goes and comes back, and this time the server answers.
+  await context.setOffline(true)
+  await page.waitForFunction(() => !navigator.onLine)
+  await page.unroute('**/v1/**')
+  const seen = calls(page)
+  await context.setOffline(false)
+  // Nobody presses "Try again": the page comes when the server is reached.
+  await expect(page.getByText('This did not open. Try again.')).toHaveCount(0)
+  expect(seen.slice(0, 2)).toEqual(['DELETE /v1/demo', 'POST /v1/demo'])
+  await afresh(page)
+  await expect(page.locator('.deck')).toBeVisible()
+  await expect(page.getByText('This did not open. Try again.')).toHaveCount(0)
+})
+
+test('with a server that does not answer, the copy is announced at once and comes within a few seconds', async ({
+  page,
+}) => {
+  await love(page)
+  await openData(page)
+  // Taken and never answered.
+  await page.route('**/v1/me/**', () => {})
+  const coming = page.waitForEvent('download', { timeout: 7000 })
+  const started = Date.now()
+  await page.getByRole('button', { name: 'Download a copy' }).click()
+  await expect(page.locator('.toast')).toHaveText('Making your copy…', { timeout: 1000 })
+  const copy = JSON.parse(await readFile(await (await coming).path(), 'utf8'))
+  expect(Date.now() - started).toBeLessThan(7000)
+  expect(copy.onKucinosServer).toBe('Kucino’s server could not be reached when this copy was made.')
+  await expect(page.locator('.toast')).toHaveText(
+    'Kucino’s server could not be reached. The copy holds what is on this device.',
+  )
 })

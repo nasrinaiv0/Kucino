@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readOwed, settled, writeOwed } from '../../apps/mobile/settings/owed.ts'
+import { lapsed, readOwed, settled, writeOwed } from '../../apps/mobile/settings/owed.ts'
 
 const DAY = 86_400_000
 const now = Date.UTC(2026, 11, 28, 12)
@@ -28,6 +28,15 @@ test('the note lasts as long as the server’s key for the profile, and no longe
   assert.equal(readOwed(writeOwed(number, now - 7 * DAY), now), null)
   // A clock set far back since must not keep a note alive for ever.
   assert.equal(readOwed(writeOwed(number, now + 8 * DAY), now), null)
+})
+test('a note whose time has passed still gives its number, so the person can be told', () => {
+  assert.equal(lapsed(writeOwed(number, now - 7 * DAY), now), number)
+  assert.equal(lapsed(writeOwed(number, now + 8 * DAY), now), number)
+  // One that still holds is not lost, and neither is no note or a broken one.
+  assert.equal(lapsed(writeOwed(number, now - 6 * DAY), now), null)
+  assert.equal(lapsed(null, now), null)
+  assert.equal(lapsed('{', now), null)
+  assert.equal(lapsed(writeOwed('a\r\nX-Other: 1', now - 9 * DAY), now), null)
 })
 test('the server’s answer says whether the note is done with', () => {
   assert.equal(settled(200), 'told')

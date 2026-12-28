@@ -22,6 +22,7 @@ import { soonPage } from './menu/page.ts'
 import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
+import { tellLost } from './settings/erase.ts'
 import { settingsAt } from './settings/index.ts'
 import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
@@ -123,7 +124,10 @@ function swap(meat: Meat, portions?: string) {
     active?.focusSwap()
   })
 }
+/** The app has not opened yet: no dish has reached this device. It opens by itself once one does. */
+let unopened = false
 function failure() {
+  unopened = kitchen.every.length === 0
   active?.dispose()
   active = null
   screen?.dispose?.()
@@ -378,6 +382,13 @@ const asking: Ask = {
     else if (kitchen.every.length) void route()
   },
 }
+/** The dishes are here: the iCloud copy is followed from now on, and the page asked for is shown. */
+async function opened() {
+  unopened = false
+  followCloud(kitchen, () => void route())
+  await route()
+  void comingSoon()
+}
 applyPalette()
 applyAccent()
 followPhone()
@@ -387,6 +398,11 @@ window.addEventListener('hashchange', () => void route())
 window.addEventListener('offline', disconnected)
 window.addEventListener('online', () => void kitchen.reconnect().catch(disconnected))
 kitchen.listen(() => {
+  // The connection came back behind "This did not open": nobody should have to press for it.
+  if (unopened && kitchen.every.length > 0 && !kitchen.denied) {
+    void opened().catch(failure)
+    return
+  }
   if (kitchen.denied || (current && !kitchen.has(current))) {
     ++revision
     current = null
@@ -406,11 +422,8 @@ void speak(tongue, false)
     // it wait the first questions, so no dish is seen before they are answered.
     askFirst(asking)
     welcome()
-    return kitchen.init()
+    // An erasing the server could never be told of is said once, whether or not the app opens.
+    return kitchen.init().finally(tellLost)
   })
-  .then(() => {
-    followCloud(kitchen, () => void route())
-    return route()
-  })
-  .then(() => void comingSoon())
+  .then(opened)
   .catch(failure)

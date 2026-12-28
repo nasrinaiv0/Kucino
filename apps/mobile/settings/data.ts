@@ -31,6 +31,8 @@ function keptHere() {
 }
 async function copy(kitchen: Kitchen) {
   const made = new Date()
+  // Said at once: the server is given a few seconds, and nothing else on the page would move.
+  announce(t('Making your copy…', 'Ginagawa ang kopya mo…', 'Preparo la tua copia…'))
   const [server, offline] = await Promise.all([kitchen.held(), kitchen.keptOffline()])
   const text = copyText({ kept: keptHere(), offline, server, made, release: releaseText() })
   const how = await handOver(copyName(made), text)

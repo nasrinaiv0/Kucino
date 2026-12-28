@@ -84,11 +84,19 @@ test('the terms and the privacy policy are one quiet line under the first questi
   await expect(screen(page).getByRole('button', { name: /agree|accept/i })).toHaveCount(0)
   expect(await overflow(page)).toBe(0)
   // Someone who goes to read finds the question again when they come back, and nothing was kept.
-  await line.getByRole('link', { name: 'Terms' }).click()
-  await expect(page).toHaveURL(/#\/legal\/terms$/)
-  await expect(screen(page)).toHaveCount(0)
-  await page.goBack()
-  await expect(question(page, 'How do you eat?')).toBeVisible()
+  // Each opens its own page, with the words to read, and not a page that failed.
+  for (const [name, address, heading] of [
+    ['Terms', /#\/legal\/terms$/, 'Terms of use'],
+    ['Privacy', /#\/legal\/privacy$/, 'Privacy policy'],
+  ] as const) {
+    await line.getByRole('link', { name }).click()
+    await expect(page).toHaveURL(address)
+    await expect(screen(page)).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+    await expect(page.locator('.reading-text h2').first()).toBeVisible()
+    await page.goBack()
+    await expect(question(page, 'How do you eat?')).toBeVisible()
+  }
   expect(await kept(page, 'kucino-diet')).toBeNull()
   await page.getByRole('button', { name: 'Vegetarian' }).click()
   await expect(question(page, 'Any allergies?')).toBeVisible()

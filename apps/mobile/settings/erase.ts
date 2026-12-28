@@ -9,9 +9,9 @@ import { Refresh, Trash } from '../icons.ts'
 import { forgetMeat } from '../meats/choice.ts'
 import { forgetWish } from '../plan/wish.ts'
 import { forgetCloud } from '../shell/cloud.ts'
-import { action, button, el, fill, sheet, t } from '../ui.ts'
+import { action, button, el, fill, forget, sheet, stored, t } from '../ui.ts'
 import { forgetWeek } from '../week/store.ts'
-import type { Erased } from './owed.ts'
+import { type Erased, LOST } from './owed.ts'
 
 export const eraseName = () => t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati')
 /** The app starts again from Home, as on a new device, once the step of the sheet is taken back. */
@@ -32,9 +32,9 @@ const said = (erased: Erased, number: string) => {
     )
   if (erased === 'device')
     return t(
-      'Erased on this device. Kucino’s server could not be reached. Kucino will tell it the next time it is online, before it sends anything else.',
-      'Nabura sa device na ito. Hindi naabot ang server ng Kucino. Sasabihan ito ng Kucino sa susunod na online ito, bago magpadala ng iba pa.',
-      'Cancellato su questo dispositivo. Il server di Kucino non era raggiungibile. Kucino lo avviserà appena sarà online, prima di inviare altro.',
+      'Erased on this device. Kucino’s server could not be reached. Kucino will tell it the next time it is online, before it sends anything else. If 7 days pass first, Kucino will show you whom to write to.',
+      'Nabura sa device na ito. Hindi naabot ang server ng Kucino. Sasabihan ito ng Kucino sa susunod na online ito, bago magpadala ng iba pa. Kapag lumipas muna ang 7 araw, ipapakita ng Kucino kung kanino susulat.',
+      'Cancellato su questo dispositivo. Il server di Kucino non era raggiungibile. Kucino lo avviserà appena sarà online, prima di inviare altro. Se prima passano 7 giorni, Kucino ti mostrerà a chi scrivere.',
     )
   return fill(
     t(
@@ -44,6 +44,26 @@ const said = (erased: Erased, number: string) => {
     ),
     { number: number || '-' },
   )
+}
+/**
+ * Said once, at a start that finds an erasing the server was never told of and cannot be told
+ * of any more: the key of this device ended, or the note waited longer than the key lasts.
+ */
+export function tellLost() {
+  const number = stored(LOST)
+  if (!number) return
+  try {
+    const panel = sheet(eraseName(), 'set-sheet erase-sheet', () => forget(LOST))
+    const lost = el('p', 'erase-said', said('unknown', number))
+    lost.tabIndex = -1
+    panel.body.append(
+      lost,
+      button('primary', null, () => panel.close(), t('Close', 'Isara', 'Chiudi')),
+    )
+    lost.focus({ preventScroll: true })
+  } catch {
+    // Another sheet is open. The number is kept, and this is said at the next start.
+  }
 }
 export function eraseSheet(kitchen: Kitchen) {
   let done = false
@@ -61,14 +81,37 @@ export function eraseSheet(kitchen: Kitchen) {
       forgetWeek()
       forgetMeat()
       forgetAnswers()
-      const { erased, number } = await kitchen.leave()
-      await forgetCloud().catch(() => {})
-      const result = el('p', 'erase-said', said(erased, number))
+      // iCloud is emptied now, not after the server: a server that does not answer must not
+      // leave the copy as it was, to bring every heart back at the next start.
+      void forgetCloud()
+      const result = el('p', 'erase-said')
       result.tabIndex = -1
-      panel.body.replaceChildren(
-        result,
-        action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => panel.close()),
-      )
+      result.setAttribute('role', 'status')
+      // A server that is slow to answer must not look like an app that is stuck.
+      const { erased, number } = await kitchen.leave(() => {
+        result.textContent = t(
+          'Erased on this device. Telling Kucino’s server…',
+          'Nabura sa device na ito. Sinasabihan ang server ng Kucino…',
+          'Cancellato su questo dispositivo. Avviso il server di Kucino…',
+        )
+        panel.body.replaceChildren(result)
+        result.focus({ preventScroll: true })
+      })
+      result.textContent = said(erased, number)
+      const again = action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => panel.close())
+      // Without the server the app has nothing to show: better said here than found out after.
+      const needs =
+        erased === 'device' &&
+        el(
+          'p',
+          'quiet',
+          t(
+            'Kucino opens again once there is a connection.',
+            'Magbubukas muli ang Kucino kapag may koneksyon.',
+            'Kucino si riapre appena c’è una connessione.',
+          ),
+        )
+      panel.body.replaceChildren(result, ...(needs ? [needs] : []), again)
       result.focus({ preventScroll: true })
     },
     'danger',

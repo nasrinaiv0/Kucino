@@ -24,6 +24,8 @@ const NAMES: Readonly<Record<string, string>> = {
   'kucino-intro-seen': 'Intro seen',
   'kucino-cloud': 'Notes for the iCloud copy',
   'kucino-erase': 'An erasing the server has not heard of yet',
+  'kucino-erase-lost': 'An erasing the server could not be told of',
+  'kucino-cloud-empty': 'An erasing iCloud has not had yet',
 }
 /** What this browser keeps for use without a connection, as far as it is about the person. */
 export type OfflineCopy = {
