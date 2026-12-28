@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { hueOf, levelOf } from '../../apps/mobile/health/grade.ts'
 
-test('a score is red under 50, yellow under 62 and green from there on', () => {
-  assert.deepEqual([1, 49, 50, 61, 62, 100].map(levelOf), [
+test('a score is red under 50, yellow under 64 and green from there on', () => {
+  assert.deepEqual([1, 49, 50, 63, 64, 100].map(levelOf), [
     ...['poor', 'poor', 'middling', 'middling', 'good', 'good'],
   ])
 })
@@ -15,5 +15,5 @@ test('the colour goes from red through yellow to green and never back', () => {
   )
   // Red, yellow and green stay clearly apart where they meet.
   assert.ok(hueOf(50) - hueOf(49) >= 30)
-  assert.ok(hueOf(62) - hueOf(61) >= 30)
+  assert.ok(hueOf(64) - hueOf(63) >= 30)
 })
