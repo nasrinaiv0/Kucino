@@ -811,7 +811,7 @@ The owner asked for a separate page for settings and for the person, on the patt
 
 - **Six dishes built anew from their photographs** passed the check of a second reader, who scored each 8 of 10: galbi, tteokbokki, masala dosa, dongpo pork, pav bhaji and karimeen pollichathu. The first two replace their old models. The other four had photographs only and now stand on their page in 3D, so 46 dishes to come do. Meat, bones, rice cakes, onion and sesame are bodies of their own, not a raised picture.
 - **How wet each spot is** is painted into these six by the forge, and the viewer follows it: sauce shines, bread does not (`viewer/moist.ts`). Parts the eye passes through are drawn from the lowest face up (`viewer/clear.ts`). A plate of brushed metal mirrors the lamp as a streak (`viewer/metal.ts`). Only a model that carries these marks gets them. Two of the 40 older dishes were drawn before and after, and not one dot changed.
-- **Lighter files** (`tools/slim.ts`, run by `tools/plated.ts`). It takes out triangles that move a surface by less than a tenth of a millimetre, about half a dot on a phone, and is stricter with polished vessels, whose mirrored lines broke at first. Pictures become 1024 dots wide, their bumps 720. In KB, before and after:
+- **Lighter files** (`tools/slim.ts`, run by `tools/plated.ts`). It takes out triangles that move a surface by less than a tenth of a millimetre, about half a dot on a phone, and is stricter with polished vessels, whose mirrored lines broke at first. Pictures become 1024 dots wide, their bumps 720. In KB, the rebuilt model before and after:
 
 | Dish | Full | Light | Triangles, full |
 | --- | --- | --- | --- |
@@ -822,6 +822,7 @@ The owner asked for a separate page for settings and for the person, on the patt
 | Pav bhaji | 2,205 to 1,170 | 822 to 990 | 135,266 to 71,464 |
 | Karimeen pollichathu | 2,572 to 1,248 | 1,007 to 838 | 109,304 to 37,441 |
 
+- **Heavier than what they replace.** The old galbi was 1,135 KB in full and 461 light, the old tteokbokki 1,125 and 478. The new ones are up to three times that and have about twice the triangles in full. Tteokbokki is now the heaviest dish. `content/plated` grows from 78 to 91 MB.
 - **Found by looking:** the first slimmed dongpo pork had dark tears in its skin. A fine fold has corners that look down, and once the fold was flat they lit whole triangles from the wrong side. `tools/mend.ts` turns such a corner when the surface around it has grown.
 - The limits of `tools/validate.ts` did not change. The light model of pav bhaji grew, because one photograph that many pieces wear now keeps its full size there too.
 - **Looked at** in this version's viewer, full and light, from the front, the back, low and close, beside the pictures of the check. No dish looks worse in the end, so none stayed out.
