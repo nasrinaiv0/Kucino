@@ -1,0 +1,262 @@
+{
+  "id": "rellenitos_de_platano",
+  "about": {
+    "en": "Ripe plantain fritters filled with sweet black beans and cocoa, rolled in cinnamon sugar. Served with a spoonful of crema.",
+    "fil": "Prinitong hinog na plantain na may palamang matamis na black beans at cocoa, iginulong sa asukal at cinnamon. May kasamang crema.",
+    "it": "Frittelle di platano maturo ripiene di fagioli neri dolci al cacao, passate nello zucchero alla cannella. Servite con un cucchiaio di crema acida."
+  },
+  "drink": {
+    "en": "Café de olla (spiced coffee)",
+    "fil": "Café de olla (kapeng may cinnamon)",
+    "it": "Café de olla (caffè alla cannella)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 40,
+    "wait": 15
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Ripe plantains",
+            "fil": "Hinog na plantain",
+            "it": "Platani maturi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "yellow with many black spots",
+            "fil": "dilaw na maraming itim na batik",
+            "it": "gialli con molte macchie nere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for boiling",
+            "fil": "pampakulo",
+            "it": "per la bollitura"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling and coating",
+        "fil": "Palaman at pambalot",
+        "it": "Ripieno e copertura"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked black beans",
+            "fil": "Lutong black beans",
+            "it": "Fagioli neri cotti"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained",
+            "fil": "pinatuyo",
+            "it": "scolati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the beans",
+            "fil": "Tubig para sa beans",
+            "it": "Acqua per i fagioli"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cocoa powder",
+            "fil": "Cocoa powder",
+            "it": "Cacao amaro in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "unsweetened",
+            "fil": "walang asukal",
+            "it": "non zuccherato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Cinnamon powder",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To fry and serve",
+        "fil": "Pamprito at panghain",
+        "it": "Per friggere e servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Neutral cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for pan-frying",
+            "fil": "pamprito",
+            "it": "per friggere"
+          }
+        },
+        {
+          "food": {
+            "en": "Crema (Central American sour cream)",
+            "fil": "Crema o sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "check the label: no gelatine",
+            "fil": "tingnan sa label na walang gelatine",
+            "it": "controlla in etichetta che non ci sia gelatina"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the plantains and cut them in chunks. Boil them in the salted water until very soft.",
+        "fil": "Balatan ang plantain at hiwain nang malalaki. Pakuluan sa tubig na may asin hanggang napakalambot.",
+        "it": "Sbuccia i platani e tagliali a pezzi. Lessali nell'acqua salata finché sono molto morbidi."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Drain well, mash smooth while warm, then let cool until you can handle it.",
+        "fil": "Patuluin nang mabuti, durugin habang mainit hanggang makinis, saka palamigin hanggang kaya nang hawakan.",
+        "it": "Scolali bene, schiacciali da caldi fino a un purè liscio e lasciali intiepidire per poterli lavorare."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roughly mash the beans with the water, cocoa and half of the sugar. Stir over medium heat until thick. Cool.",
+        "fil": "Durugin nang bahagya ang beans kasama ang tubig, cocoa at kalahati ng asukal. Haluin sa katamtamang apoy hanggang lumapot. Palamigin.",
+        "it": "Schiaccia grossolanamente i fagioli con l'acqua, il cacao e metà dello zucchero. Mescola a fuoco medio finché addensa. Lascia raffreddare."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Oil your hands with a little of the oil. Flatten an eighth of the mash, add a spoonful of beans, seal and shape. Make 8.",
+        "fil": "Pahiran ng kaunting mantika ang kamay. Pipiin ang ikawalo ng dinurog na plantain. Lagyan ng isang kutsarang beans, isara at hubuging pahaba. Gumawa ng 8.",
+        "it": "Ungi le mani con poco olio. Appiattisci un ottavo del purè. Metti un cucchiaio di fagioli, chiudi e forma un ovale. Fanne 8."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix the rest of the sugar with the cinnamon on a plate.",
+        "fil": "Paghaluin sa plato ang natirang asukal at cinnamon.",
+        "it": "Mescola in un piatto lo zucchero rimasto con la cannella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the rest of the oil over medium heat. Fry in two batches, turning gently, about 3 minutes per side, until deep golden.",
+        "fil": "Painitin ang natirang mantika sa katamtamang apoy. Iprito nang dalawang salang, dahan-dahang baligtarin, mga 3 minuto bawat panig, hanggang matingkad na golden.",
+        "it": "Scalda l'olio rimasto a fuoco medio. Friggi in due volte, girando piano, circa 3 minuti per lato, finché sono ben dorati."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Drain briefly, roll in the cinnamon sugar and serve warm with the crema.",
+        "fil": "Patuluin sandali, igulong sa asukal na may cinnamon at ihain nang mainit-init kasama ang crema.",
+        "it": "Scola un attimo, passa nello zucchero alla cannella e servi tiepido con la panna acida."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Stand back from the hot oil, and remember the bean centre stays very hot. If you cook the beans from dry, soak them and boil them hard for 10 minutes first. Put leftovers in the fridge within 2 hours.",
+    "fil": "Mag-ingat sa mainit na mantika, at tandaang napakainit ng palamang beans. Kung tuyong beans ang lulutuin, ibabad muna at pakuluan nang malakas sa loob ng 10 minuto. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Stai attento all'olio caldo e ricorda che il ripieno resta bollente. Se parti da fagioli secchi, mettili in ammollo e falli bollire forte per 10 minuti. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Rellenitos_de_pl%C3%A1tano",
+      "title": "Rellenitos de plátano"
+    },
+    {
+      "url": "https://www.internationalcuisine.com/guatemalan-rellenitos-de-platano/",
+      "title": "Guatemalan Rellenitos de Platano"
+    },
+    {
+      "url": "https://growingupbilingual.com/rellenitos-de-platano/",
+      "title": "Rellenitos de Platano"
+    }
+  ],
+  "unsure": "From The Vegetarian Table, Menu 02 (the owner's book), doubled from two servings to four. The salt, water, frying oil depth and count of 8 are my additions. The book's sweetening is kept; many recipes use refried beans and melted chocolate instead. The beans are mashed only roughly because the picture shows whole beans in the filling. The pictures show three fritters per plate and cinnamon on the crema: dust a little of the cinnamon sugar on it if you like. Only search extracts of the pages were read. Nobody has cooked this yet."
+}

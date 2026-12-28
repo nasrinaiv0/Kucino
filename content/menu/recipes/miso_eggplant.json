@@ -1,0 +1,188 @@
+{
+  "id": "miso_eggplant",
+  "about": {
+    "en": "Roasted eggplant halves with a sweet miso glaze browned under the grill. Topped with sesame seeds and sliced scallion.",
+    "fil": "Inihurnong hati ng talong na may matamis na miso glaze na pina-brown sa broiler. Binudburan ng linga at hiniwang spring onion.",
+    "it": "Melanzane a metà al forno con glassa dolce di miso dorata sotto il grill. Con sesamo e cipollotto a rondelle."
+  },
+  "drink": {
+    "en": "Sencha (green tea)",
+    "fil": "Sencha (green tea)",
+    "it": "Sencha (tè verde)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong (malaki at bilugan)",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "medium, halved lengthwise",
+            "fil": "katamtaman, hinati nang pahaba",
+            "it": "medie, a metà per il lungo"
+          }
+        },
+        {
+          "food": {
+            "en": "Neutral cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Miso paste",
+            "fil": "Miso paste",
+            "it": "Pasta di miso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "plain, without fish stock (dashi)",
+            "fil": "plain, walang sabaw ng isda (dashi)",
+            "it": "semplice, senza brodo di pesce (dashi)"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Sinangag na linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Scallions",
+            "fil": "Spring onion",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwa nang manipis",
+            "it": "a rondelle sottili"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 210°C. Score the cut side of each eggplant in a diamond pattern without cutting through the skin.",
+        "fil": "Painitin ang oven sa 210°C. Hiwaan nang pa-diyamante ang laman ng bawat talong nang hindi tumatagos sa balat.",
+        "it": "Scalda il forno a 210°C. Incidi a rombi la polpa di ogni melanzana senza tagliare la buccia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush the flesh with the oil. Roast cut side up until a knife slides in easily.",
+        "fil": "Pahiran ng mantika ang laman. I-roast nang nakaharap pataas ang hiwa hanggang madaling tumusok ang kutsilyo.",
+        "it": "Spennella la polpa con l'olio. Cuoci con il taglio in su finché il coltello entra senza resistenza."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Meanwhile, stir the miso, sugar and water in a small pan over low heat until slightly thick.",
+        "fil": "Samantala, haluin ang miso, asukal at tubig sa maliit na kawali sa mahinang apoy hanggang bahagyang lumapot.",
+        "it": "Intanto mescola miso, zucchero e acqua in un pentolino a fuoco basso finché si addensa un po'."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Spread the glaze over the cut side of each eggplant.",
+        "fil": "Ipahid ang glaze sa ibabaw ng bawat talong.",
+        "it": "Spalma la glassa sulla polpa di ogni melanzana."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grill close to high heat about 2 minutes until bubbling and golden. Watch it: miso burns fast.",
+        "fil": "I-broil malapit sa malakas na init, mga 2 minuto, hanggang kumulo-kulo at golden. Bantayan: mabilis masunog ang miso.",
+        "it": "Passa sotto il grill forte per circa 2 minuti, finché sfrigola ed è dorata. Controlla: il miso brucia in fretta."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Sprinkle with sesame seeds and scallions and serve hot.",
+        "fil": "Budburan ng linga at spring onion at ihain nang mainit.",
+        "it": "Completa con sesamo e cipollotto e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The tray and eggplants are very hot under the grill, so use thick oven gloves. Put leftovers in the fridge within 2 hours.",
+    "fil": "Napakainit ng tray at talong sa ilalim ng broiler, kaya gumamit ng makapal na oven gloves. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Teglia e melanzane sotto il grill sono molto calde: usa guanti spessi. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://justonecookbook.com/miso-glazed-eggplant",
+      "title": "Miso Glazed Eggplant"
+    },
+    {
+      "url": "https://norecipes.com/miso-glazed-eggplant-nasu-dengaku/",
+      "title": "Miso Glazed Eggplant (Nasu Dengaku)"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/miso-glazed-eggplant-nasu-dengaku",
+      "title": "Miso glazed eggplant (nasu dengaku)"
+    }
+  ],
+  "unsure": "From The Vegetarian Table, Menu 02 (the owner's book), doubled from two servings to four. Many recipes add mirin and sake to the glaze; both are alcohol and are left out, with water and sugar as the book has them. Warming the glaze to thicken it is my addition. The type of miso is not named in the book; miso colour and saltiness vary. Only search extracts of the pages were read. Nobody has cooked this yet."
+}

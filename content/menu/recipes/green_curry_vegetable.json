@@ -1,0 +1,273 @@
+{
+  "id": "green_curry_vegetable",
+  "about": {
+    "en": "Tofu, Thai eggplants and bamboo shoots in a green coconut curry with Thai basil and red chilli. Served with jasmine rice.",
+    "fil": "Tokwa, Thai eggplant at labong sa berdeng curry na gata, may Thai basil at pulang sili. Kasama ang jasmine rice.",
+    "it": "Tofu, melanzane thai e germogli di bambù in un curry verde al cocco con basilico thai e peperoncino rosso. Con riso jasmine."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na tanglad tea",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Central Thailand",
+    "fil": "Gitnang Thailand",
+    "it": "Thailandia centrale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in cubes",
+            "fil": "hiwang kubo",
+            "it": "a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Thai eggplants",
+            "fil": "Thai eggplant",
+            "it": "Melanzane thai"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "small round green ones",
+            "fil": "maliliit, bilog at berde",
+            "it": "piccole, tonde e verdi"
+          }
+        },
+        {
+          "food": {
+            "en": "Canned bamboo shoots",
+            "fil": "De-latang labong",
+            "it": "Germogli di bambù in scatola"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained, in strips",
+            "fil": "pinatulo, hiniwang pahaba",
+            "it": "sgocciolati, a bastoncini"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegan green curry paste",
+            "fil": "Vegan green curry paste",
+            "it": "Pasta di curry verde vegana"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "labelled vegan, with no shrimp paste",
+            "fil": "may label na vegan, walang bagoong na hipon",
+            "it": "con dicitura vegana, senza pasta di gamberetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Thai basil leaves",
+            "fil": "Dahon ng Thai basil",
+            "it": "Foglie di basilico thai"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chilli",
+            "fil": "Pulang sili",
+            "it": "Peperoncino rosso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Jasmine rice",
+            "fil": "Jasmine rice",
+            "it": "Riso jasmine"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice in its water, lid on, until soft.",
+        "fil": "Isaing ang rice sa tubig nito, may takip, hanggang lumambot.",
+        "it": "Cuoci il riso nella sua acqua, coperto, finché è tenero."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Simmer 160 ml of the coconut milk in a pan until it thickens slightly.",
+        "fil": "Pakuluan nang mahina ang 160 ml ng gata sa kaserola hanggang lumapot nang kaunti.",
+        "it": "Fai sobbollire 160 ml del latte di cocco in una casseruola finché si addensa un poco."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Stir in the curry paste and cook until it smells fragrant.",
+        "fil": "Ihalo ang curry paste at lutuin hanggang bumango.",
+        "it": "Unisci la pasta di curry e cuoci finché profuma."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the rest of the coconut milk, the stock and quartered eggplants. Simmer, stirring now and then.",
+        "fil": "Ilagay ang natirang gata, sabaw at talong na hinati sa apat. Pakuluan nang mahina at haluin paminsan-minsan.",
+        "it": "Aggiungi il resto del latte di cocco, il brodo e le melanzane in quarti. Sobbolli mescolando ogni tanto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the tofu, bamboo shoots, soy sauce and palm sugar. Cook until the eggplants are tender.",
+        "fil": "Ilagay ang tokwa, labong, toyo at palm sugar. Lutuin hanggang lumambot ang talong.",
+        "it": "Unisci tofu, bambù, salsa di soia e zucchero di palma. Cuoci finché le melanzane sono tenere."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Turn off the heat. Stir in the basil and red chilli, rest briefly and serve with the rice.",
+        "fil": "Patayin ang apoy. Ihalo ang basil at sili, pahingahin sandali at ihain kasama ang kanin.",
+        "it": "Spegni il fuoco. Unisci basilico e peperoncino, lascia riposare un attimo e servi con il riso."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Serve the rice hot and put leftover rice and curry in the fridge within 2 hours. Read the labels of the curry paste and stock for allergens.",
+    "fil": "Ihain nang mainit ang kanin at ilagay sa ref ang tirang kanin at curry sa loob ng 2 oras. Basahin ang label ng curry paste at sabaw para sa allergen.",
+    "it": "Servi il riso caldo e metti in frigo riso e curry avanzati entro 2 ore. Leggi le etichette di pasta di curry e brodo per gli allergeni."
+  },
+  "checked": [
+    {
+      "url": "https://rainbowplantlife.com/vegan-thai-green-curry",
+      "title": "Vegan Thai Green Curry - Rainbow Plant Life"
+    },
+    {
+      "url": "https://sweetpotatosoul.com/vegan-thai-green-curry/",
+      "title": "Vegan Thai Green Curry - Sweet Potato Soul"
+    }
+  ],
+  "unsure": "From the owner's book (The Vegetarian Table, Menu 03), doubled for 4. The book gives 300 g cooked rice for 2; here 200 g raw rice makes about the doubled amount. The banana leaf under the rice is decoration. Curry pastes differ in heat, so start with less if unsure. Only search extracts were read. Nobody has cooked this yet."
+}

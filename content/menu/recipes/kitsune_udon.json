@@ -1,0 +1,215 @@
+{
+  "id": "kitsune_udon",
+  "about": {
+    "en": "Thick udon in a clear kombu and shiitake broth with sweet fried tofu pockets and sliced spring onion.",
+    "fil": "Makapal na udon sa malinaw na sabaw ng kombu at shiitake, may matamis na piniritong tofu pocket at hiniwang dahon ng sibuyas.",
+    "it": "Udon spessi in un brodo chiaro di kombu e shiitake, con tasche di tofu fritto dolci e cipollotto a rondelle."
+  },
+  "drink": {
+    "en": "Roasted barley tea",
+    "fil": "Inihaw na barley tea",
+    "it": "Tè d'orzo tostato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 30,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Broth",
+        "fil": "Sabaw",
+        "it": "Brodo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1600",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Kombu (dried kelp)",
+            "fil": "Kombu (tuyong kelp)",
+            "it": "Kombu (alga essiccata)"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried shiitake",
+            "fil": "Tuyong shiitake",
+            "it": "Shiitake secchi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "light-coloured if you can, with no added alcohol",
+            "fil": "yung mapusyaw kung meron, walang dagdag na alak",
+            "it": "chiara se la trovi, senza alcol aggiunto"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Sweet seasoned tofu pockets (inari age)",
+            "fil": "Matamis na tofu pocket (inari age)",
+            "it": "Tasche di tofu dolci (inari age)"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "check the label: no fish, bonito or mirin",
+            "fil": "tingnan sa label: walang isda, bonito o mirin",
+            "it": "controlla l'etichetta: senza pesce, bonito o mirin"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked udon noodles",
+            "fil": "Lutong udon noodles",
+            "it": "Udon già cotti"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "frozen or vacuum packed",
+            "fil": "frozen o naka-vacuum pack",
+            "it": "surgelati o sottovuoto"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced in thin rings",
+            "fil": "hiniwang pabilog na maninipis",
+            "it": "a rondelle sottili"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the water, kombu and shiitakes in a pot. Leave to soak.",
+        "fil": "Ilagay sa kaserola ang tubig, kombu at shiitake. Hayaang nakababad.",
+        "it": "Metti acqua, kombu e shiitake in una pentola. Lascia in ammollo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Heat slowly. Take out the kombu just before the water boils.",
+        "fil": "Painitin nang dahan-dahan. Alisin ang kombu bago kumulo ang tubig.",
+        "it": "Scalda piano. Togli il kombu poco prima che l'acqua bolla."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Simmer the shiitakes on low heat, then take them out and keep them for another dish.",
+        "fil": "Pakuluan nang mahina ang shiitake, saka alisin at itabi para sa ibang ulam.",
+        "it": "Fai sobbollire gli shiitake, poi toglili e tienili per un altro piatto."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the soy sauce. Slide in the tofu pockets and warm them in the broth. Lift them onto a plate.",
+        "fil": "Ilagay ang toyo. Ilubog ang tofu pocket at painitin sa sabaw. Hanguin sa plato.",
+        "it": "Aggiungi la salsa di soia. Immergi le tasche di tofu e scaldale nel brodo. Toglile su un piatto."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Add the udon and simmer, loosening them gently, until hot all the way through.",
+        "fil": "Ilagay ang udon at pakuluan nang mahina, paghiwa-hiwalayin nang dahan-dahan, hanggang uminit hanggang loob.",
+        "it": "Aggiungi gli udon e cuoci piano, separandoli con delicatezza, finché sono caldi fino al centro."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Divide noodles and broth into 4 bowls. Put 2 tofu pockets on each and top with spring onion.",
+        "fil": "Hatiin ang noodles at sabaw sa 4 na mangkok. Maglagay ng 2 tofu pocket bawat isa at budburan ng dahon ng sibuyas.",
+        "it": "Dividi udon e brodo in 4 ciotole. Metti 2 tasche di tofu in ognuna e guarnisci con il cipollotto."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The broth is very hot, so carry and serve the bowls with care. Read the tofu pocket label if anyone has a fish allergy. Cool leftover broth, noodles and tofu quickly and put them in the fridge within 2 hours.",
+    "fil": "Napakainit ng sabaw, kaya ingat sa pagbuhat at paghain ng mangkok. Basahin ang label ng tofu pocket kung may allergy sa isda. Palamigin agad ang tirang sabaw, noodles at tofu at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Il brodo è molto caldo: porta e servi le ciotole con attenzione. Leggi l'etichetta delle tasche di tofu se qualcuno è allergico al pesce. Raffredda in fretta brodo, udon e tofu avanzati e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://norecipes.com/wprm_print/vegan-kitsune-udon",
+      "title": "Vegan kitsune udon"
+    },
+    {
+      "url": "https://www.justonecookbook.com/kitsune-udon/comment-page-3/",
+      "title": "Kitsune udon (Just One Cookbook)"
+    },
+    {
+      "url": "https://okonomikitchen.com/inari-age/",
+      "title": "Inari age"
+    },
+    {
+      "url": "https://www.justonecookbook.com/vegetarian-udon",
+      "title": "Vegetarian udon"
+    }
+  ],
+  "unsure": "Based on The Vegetarian Table, Menu 02, doubled to serve four. The kombu and shiitake amounts and soaking time were worked out for the broth. The tofu pockets are bought ready seasoned; many hold fish stock or mirin, so the label must be read. The broth has only the soy sauce the book names, so add a little salt if you like it stronger. Only search extracts of the compared pages were read, and nobody has cooked this yet.",
+  "place": {
+    "en": "Osaka",
+    "fil": "Osaka",
+    "it": "Osaka"
+  }
+}

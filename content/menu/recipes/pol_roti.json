@@ -1,0 +1,198 @@
+{
+  "id": "pol_roti",
+  "about": {
+    "en": "Round coconut flatbreads with red onion and green chilli, crisp at the edges and soft in the middle. Eaten warm with a cup of tea.",
+    "fil": "Bilog na flatbread na may niyog, pulang sibuyas at siling berde, malutong ang gilid at malambot ang gitna. Mainit na kinakain kasama ng tsaa.",
+    "it": "Focaccine piatte al cocco con cipolla rossa e peperoncino verde, croccanti ai bordi e morbide al centro. Si mangiano calde con il tè."
+  },
+  "drink": {
+    "en": "Ceylon tea",
+    "fil": "Ceylon tea",
+    "it": "Tè di Ceylon"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 15
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plain",
+            "fil": "all-purpose",
+            "it": "00 o 0"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coconut",
+            "fil": "Sariwang niyog",
+            "it": "Cocco fresco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated; frozen and thawed also works",
+            "fil": "kinayod; puwede ang frozen na na-thaw",
+            "it": "grattugiato; va bene anche surgelato e scongelato"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritata fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped or sliced thin",
+            "fil": "tinadtad o hiniwang manipis",
+            "it": "tritati o a rondelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "180",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add a spoonful more if the dough is dry",
+            "fil": "dagdagan ng isang kutsara kung tuyo",
+            "it": "aggiungine un cucchiaio se l'impasto è asciutto"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut oil",
+            "fil": "Mantika ng niyog",
+            "it": "Olio di cocco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the onion, chillies, coconut, flour and salt in a bowl.",
+        "fil": "Haluin sa mangkok ang sibuyas, sili, niyog, harina at asin.",
+        "it": "Mescola in una ciotola cipolla, peperoncini, cocco, farina e sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the water little by little and knead into a soft dough.",
+        "fil": "Unti-unting ilagay ang tubig at masahin hanggang maging malambot na masa.",
+        "it": "Aggiungi l'acqua poco a poco e impasta fino a un panetto morbido."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover the dough and let it rest for 15 minutes.",
+        "fil": "Takpan ang masa at pahingahin nang 15 minuto.",
+        "it": "Copri l'impasto e lascialo riposare 15 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide into 8 balls. With hands rubbed in half of the oil, pat each into a round 5 mm thick.",
+        "fil": "Hatiin sa 8 bola. Pahiran ng kalahati ng mantika ang kamay at pipiin nang bilog, 5 mm ang kapal.",
+        "it": "Dividi in 8 palline. Con le mani unte con metà dell'olio, schiaccia ognuna in un disco di 5 mm."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a griddle or pan on medium and brush it with some of the remaining oil.",
+        "fil": "Painitin ang kawali sa katamtamang apoy at pahiran ng kaunting natirang mantika.",
+        "it": "Scalda una piastra o padella a fuoco medio e ungila con un poco dell'olio rimasto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook each side about 4 minutes, until browned in spots and cooked through. Oil between batches. Serve warm.",
+        "fil": "Lutuin nang mga 4 na minuto bawat side hanggang may sunog-sunog at luto ang loob. Pahiran ulit ng mantika. Ihain nang mainit.",
+        "it": "Cuoci circa 4 minuti per lato, finché ha macchie brune ed è cotta dentro. Ungi tra le infornate. Servi calde."
+      },
+      "minutes": 24
+    }
+  ],
+  "safety": {
+    "en": "Fresh grated coconut spoils quickly: keep it cold until you use it. Cook until no raw dough is left in the middle, and put leftovers in the fridge within 2 hours.",
+    "fil": "Madaling mapanis ang sariwang niyog: panatilihing malamig hanggang gamitin. Lutuin hanggang walang hilaw na masa sa gitna, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il cocco fresco si guasta presto: tienilo al fresco fino all'uso. Cuoci finché al centro non resta impasto crudo e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.jamieoliver.com/recipes/bread/pol-roti",
+      "title": "Pol roti - Jamie Oliver"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/pol-roti-pol-sambol",
+      "title": "Pol roti and pol sambol - SBS Food"
+    },
+    {
+      "url": "https://explorer.compassion.com/pol-roti/",
+      "title": "Pol roti - Compassion"
+    }
+  ],
+  "unsure": "From the owner's book (The Vegetarian Table, Menu 03), doubled for 4 (8 flatbreads). The red coconut relish (pol sambol) in the pictures is a side the book does not list, so it is left out; the banana leaf is decoration. The dough may need more water, depending on the coconut and flour. Unsweetened dried coconut soaked in warm water could replace fresh. Only search extracts were read. Nobody has cooked this yet."
+}

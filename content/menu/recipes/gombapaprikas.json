@@ -1,0 +1,291 @@
+{
+  "id": "gombapaprikas",
+  "about": {
+    "en": "Mushrooms simmered in sweet paprika and sour cream, served with wide egg noodles.",
+    "fil": "Kabuteng pinakuluan nang mahina sa matamis na paprika at sour cream, kasama ang malapad na egg noodles.",
+    "it": "Funghi cotti con paprica dolce e panna acida, serviti con larghe tagliatelle all'uovo."
+  },
+  "drink": {
+    "en": "Sour cherry juice",
+    "fil": "Sour cherry juice (katas ng maasim na cherry)",
+    "it": "Succo di amarena"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Button mushrooms",
+            "fil": "Puting kabute (button)",
+            "it": "Funghi champignon"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced thick",
+            "fil": "hiniwa nang makapal",
+            "it": "a fette spesse"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet paprika",
+            "fil": "Matamis na paprika",
+            "it": "Paprica dolce"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "Hungarian if you can",
+            "fil": "Hungarian kung meron",
+            "it": "ungherese se la trovi"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "add more to taste",
+            "fil": "dagdagan ayon sa panlasa",
+            "it": "aggiungine a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour cream",
+            "fil": "Sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "at room temperature, without gelatine",
+            "fil": "hindi malamig, walang gelatine",
+            "it": "a temperatura ambiente, senza gelatina"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Wide egg noodles",
+            "fil": "Malapad na egg noodles",
+            "it": "Tagliatelle larghe all'uovo"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the noodles",
+            "fil": "para sa noodles",
+            "it": "per la pasta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the noodle water",
+            "fil": "Asin para sa tubig ng noodles",
+            "it": "Sale per l'acqua della pasta"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour cream for the top",
+            "fil": "Sour cream sa ibabaw",
+            "it": "Panna acida per guarnire"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soften the onions in the oil on medium heat.",
+        "fil": "Igisa ang sibuyas sa mantika sa katamtamang apoy hanggang lumambot.",
+        "it": "Fai appassire le cipolle nell'olio a fuoco medio."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add the mushrooms and cook on high heat until their water is mostly gone and they brown.",
+        "fil": "Ilagay ang kabute at lutuin sa malakas na apoy hanggang halos matuyo ang tubig at mag-brown.",
+        "it": "Aggiungi i funghi e cuoci a fuoco alto finché l'acqua è quasi evaporata e sono dorati."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Off the heat, stir in the paprika, keeping a pinch. Add the stock and salt. Simmer.",
+        "fil": "Alisin sa apoy at ihalo ang paprika, magtira ng kurot. Ilagay ang sabaw at asin. Pakuluan nang mahina.",
+        "it": "Fuori dal fuoco unisci la paprica, tenendone un pizzico. Aggiungi brodo e sale. Fai sobbollire."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Boil the water with its salt. Cook the noodles as the packet says, then drain.",
+        "fil": "Pakuluan ang tubig na may asin. Lutuin ang noodles ayon sa pakete, saka salain.",
+        "it": "Porta a bollore l'acqua salata. Cuoci la pasta come indica la confezione, poi scola."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the flour into the sour cream. Stir in a spoonful of hot sauce, then another.",
+        "fil": "Batihin ang harina sa sour cream. Ihalo ang isang kutsara ng mainit na sauce, saka isa pa.",
+        "it": "Mescola la farina con la panna acida. Aggiungi un cucchiaio di sugo caldo, poi un altro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the cream into the mushrooms. Cook gently until thick, without boiling hard.",
+        "fil": "Ihalo ang cream sa kabute. Lutuin nang mahina hanggang lumapot, huwag pakuluin nang malakas.",
+        "it": "Unisci la crema ai funghi. Cuoci dolcemente finché si addensa, senza far bollire forte."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Serve the mushrooms beside the noodles. Top with sour cream, the kept paprika and parsley.",
+        "fil": "Ihain ang kabute sa tabi ng noodles. Lagyan ng sour cream, itinirang paprika at parsley.",
+        "it": "Servi i funghi accanto alla pasta. Guarnisci con panna acida, la paprica tenuta e prezzemolo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use mushrooms bought from a shop, never ones you are not sure of. Cool leftovers quickly, put them in the fridge within 2 hours and reheat gently until steaming hot.",
+    "fil": "Gumamit ng kabuteng binili, huwag yung hindi ka sigurado. Palamigin agad ang tira, i-ref sa loob ng 2 oras at initin nang dahan-dahan hanggang umuusok.",
+    "it": "Usa funghi comprati in negozio, mai funghi di cui non sei sicuro. Raffredda subito gli avanzi, mettili in frigo entro 2 ore e riscaldali piano finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://www.hungariantidbits.com/paprika-mushroom-stew-gomba-paprikas/",
+      "title": "Paprika mushroom stew (gomba paprikás)"
+    },
+    {
+      "url": "https://cupofjo.com/2025/02/19/easy-mushroom-paprikash-recipe/",
+      "title": "Easy mushroom paprikash recipe"
+    },
+    {
+      "url": "https://recipes.cooklang.org/recipes/3553",
+      "title": "Mushroom Paprikash"
+    }
+  ],
+  "unsure": "Based on The Vegetarian Table, Menu 03, doubled to serve four. The extra sour cream and parsley on top come from the photos, not the book. The small dish of sour cherries in one photo is left out. Sweet paprika burns easily, so it goes in off the heat. Only search extracts of the compared pages were read, and nobody has cooked this yet."
+}
