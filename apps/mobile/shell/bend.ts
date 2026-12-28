@@ -4,9 +4,10 @@
  * the page anyway. Nothing of the page is copied and nothing here runs while a finger scrolls.
  *
  * Only Chromium can do this: Android, and Chrome and Edge on a computer. Safari takes the rule and
- * draws no glass at all, so there the glass draws what is behind it by itself (pane.ts). On a phone
- * that falls behind it stays as it was. The iPhone app has Apple's own.
+ * draws no glass at all, so there the frosted glass stays, unless this device was asked to try the
+ * glass that draws what is behind it by itself (pane.ts). The iPhone app has Apple's own.
  */
+import { forget, preference, stored } from '../ui.ts'
 import { type Curve, curve } from './curve.ts'
 import { quiet } from './engine.ts'
 import { wasSlow } from './pace.ts'
@@ -60,6 +61,19 @@ function safari() {
     !/Chrom(e|ium)\//.test(userAgent) &&
     !window.webkit?.messageHandlers?.glass
   )
+}
+/**
+ * Glass in Safari is off for everybody: it costs a scroll more than twice the work, and no real
+ * iPhone has shown it yet. Opening the site with `?glass=try` turns it on for this device, and
+ * `?glass=off` turns it off again.
+ */
+const TRY = 'kucino-glass-try'
+function tried() {
+  const asked = new URLSearchParams(location.search).get('glass')
+  if (asked === 'try') preference(TRY, '1')
+  if (asked === 'off') forget(TRY)
+  // Where storage is closed, it lasts as long as the address says so.
+  return asked === 'try' || stored(TRY) === '1'
 }
 export function bends() {
   return /Chrom(e|ium)\//.test(navigator.userAgent) && !quiet() && !wasSlow()
@@ -168,7 +182,7 @@ function shape(surface: HTMLElement, kind: Kind) {
   return known
 }
 export function bend(surface: HTMLElement, kind: Kind = 'glass') {
-  if (safari() && !quiet() && !wasSlow())
+  if (safari() && tried() && !quiet() && !wasSlow())
     void import('./pane.ts').then(
       ({ clear, lift }) => (kind === 'glass' ? clear(surface) : lift(surface)),
       () => {},

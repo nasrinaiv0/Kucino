@@ -11,13 +11,19 @@ The owner chose the look of React Bits' [GlassSurface](https://reactbits.dev/com
 - **Glass** (`shell/bend.ts`, `curve.ts`): the browser's own frosted glass is given a map of the shape of the piece, and the graphics chip bends what lies behind while it draws the page anyway. The edge is a quarter circle, a quarter as deep as the piece is thin, at most 20 px. The map has one dot for each px: scrolling Explore then costs the same as plain frosted glass (0.41 against 0.39 s of page work, 1.37 against 1.41 s of drawing in 4 s). With three dots it cost more than twice as much.
 - **The drop over the tabs** (`shell/drop.ts`, `spring.ts`), after a picture the owner sent on 29 December: 40 px longer than a tab and a third higher than the bar, so the page shows in it above and below. It follows the finger with a spring of 0.2 s and settles in 0.4 s. It carries marks of its own, 1.16 times as large and in the accent. The bar's marks are cut away under it, and its glass lies over its own, so they bend and part in colours where its rim crosses them.
 - **A switch** has the wide knob of iOS, clear while it is pressed.
-- **Where:** in this way Chromium only, so Android and Chrome or Edge on a computer. Safari draws it in another way, see "Glass in Safari". Firefox keeps frosted glass and gets the drop and its larger marks without the bend. The iPhone app has Apple's own glass.
+- **Where:** in this way Chromium only, so Android and Chrome or Edge on a computer. Safari can draw it in another way, which is off by default, see "Glass in Safari". Safari and Firefox keep frosted glass and get the drop and its larger marks without the bend. The iPhone app has Apple's own glass.
 - **Never** with reduced transparency, more contrast, forced colours, saved data, or on a phone that fell behind. With less motion the pill moves as before and nothing is lifted.
 - **Contrast** of the marks over 20 places each on Explore, the vegetarian menu and Home: at least 5.2 to 1 on the bar, 3.3 to 1 for the open tab in the accent, 3.2 to 1 on the round buttons.
 
 ## Glass in Safari
 
-Safari, and every browser on an iPhone, cannot bend a page while it draws it. There the app draws what lies behind the glass a second time, small and beforehand, and the graphics chip looks at that through the same shape. **It costs more than was agreed (see the table), and it has never run in a real Safari.** Whether it goes to people is the owner's decision.
+Safari, and every browser on an iPhone, cannot bend a page while it draws it. There the app draws what lies behind the glass a second time, small and beforehand, and the graphics chip looks at that through the same shape. **It is off by default.** It costs more than was agreed (see the table), and it has never run in a real Safari, so the owner tries it on an iPhone first.
+
+- **To try it:** open the site with `?glass=try`, before any `#`: `/?glass=try#/explore`. This device then keeps it (`kucino-glass-try`), also without the address. `?glass=off` turns it off again. The app on the home screen of an iPhone has a storage of its own, so there it stays off.
+- **Everybody else** in Safari has the frosted glass of before. Nothing of the new code is fetched (one file of 28 KB), only the lines that ask for the switch and a few rules of style. Chromium does not look at the switch.
+- **If nothing changes after `?glass=try`:** the phone may ask for more contrast or less transparency, or it was found slow in the last 14 days (`kucino-ui-pace`).
+
+How it works:
 
 - **Reading** (`shell/sketch.ts`, `brush.ts`): a strip of the page, 256 px high, is read once from its elements: colours, pictures, letters, marks, gradients and what fades. It is read again only when it changes. Rows that scroll sideways are read by themselves.
 - **Drawing** (`tiles.ts`, `squares.ts`, `easel.ts`, `shrink.ts`): the strips near a piece of glass are drawn one at a time, at one dot for each px, and softened once. Pictures are made small in a worker.

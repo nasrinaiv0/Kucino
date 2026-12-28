@@ -77,8 +77,10 @@ test('with less motion nothing is lifted, and with more contrast nothing is bent
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/explore$/)
 })
-/** Safari on an iPhone, as far as the app can tell: it takes the way that draws the glass. */
-const safari = (browser: Browser, baseURL = '', keys: Record<string, string> = {}) =>
+/** The key that `?glass=try` leaves behind. */
+const TRY = 'kucino-glass-try'
+/** Safari on an iPhone, as far as the app can tell. */
+const safari = (browser: Browser, baseURL = '', keys: Record<string, string> = { [TRY]: '1' }) =>
   browser.newPage({
     baseURL,
     storageState: {
@@ -101,6 +103,65 @@ const safari = (browser: Browser, baseURL = '', keys: Record<string, string> = {
     userAgent:
       'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1',
   })
+/** How often a page has asked for the part that draws the glass by itself. */
+const parts = (page: Page) => {
+  const asked: string[] = []
+  page.on('request', (one) => {
+    if (/\/part-\w+\.js$/.test(one.url())) asked.push(one.url())
+  })
+  // Parts have no names, so each is known by a word that only this one has. They are looked into
+  // here, and not as they come: what a page fetched is gone once it moves on.
+  return async () => {
+    const own = await Promise.all(
+      asked.map(async (url) => (await (await page.request.get(url)).text()).includes('tab-rim')),
+    )
+    expect(own.length).toBeGreaterThan(0)
+    return own.filter(Boolean).length
+  }
+}
+test('Safari keeps its frosted glass and fetches nothing more, until it is asked to try', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await safari(browser, baseURL, {})
+  const fetched = parts(page)
+  const bar = page.locator('.tabs')
+  await page.goto('/#/explore')
+  await expect(bar).toBeVisible()
+  await page.waitForTimeout(2000)
+  expect(await frost(page, '.tabs')).toContain('blur')
+  await expect(page.locator('.sight, .tab-rim, .bent, .clear')).toHaveCount(0)
+  expect(await fetched()).toBe(0)
+
+  await page.goto('/?glass=try#/explore')
+  await expect(bar).toHaveClass(/clear/, { timeout: 20_000 })
+  expect(await fetched()).toBeGreaterThan(0)
+  // The address said it once. From here on the device knows.
+  await page.goto('/#/explore')
+  await page.reload()
+  await expect(bar).toHaveClass(/clear/, { timeout: 20_000 })
+
+  const before = await fetched()
+  for (const address of ['/?glass=off#/explore', '/#/explore']) {
+    await page.goto(address)
+    await page.reload()
+    await expect(bar).toBeVisible()
+    await page.waitForTimeout(2000)
+    expect(await frost(page, '.tabs')).toContain('blur')
+    await expect(page.locator('.sight, .tab-rim, .clear')).toHaveCount(0)
+  }
+  expect(await fetched()).toBe(before)
+  expect(await page.evaluate((key) => localStorage.getItem(key), TRY)).toBeNull()
+  await page.close()
+})
+test('Chromium bends as before, whatever the address asks for', async ({ page }) => {
+  for (const asked of ['try', 'off']) {
+    await page.goto(`/?glass=${asked}#/explore`)
+    await expect(page.locator('.tabs')).toHaveClass(/bent/)
+    await expect(page.locator('.sight, .tab-rim')).toHaveCount(0)
+    expect(await page.evaluate((key) => localStorage.getItem(key), TRY)).toBeNull()
+  }
+})
 test('Safari draws the bend, keeps it while the page scrolls, and rests with the page', async ({
   browser,
   baseURL,
@@ -174,7 +235,10 @@ test('a phone that fell behind, or a person who wants more contrast, gets no dra
   browser,
   baseURL,
 }) => {
-  const slow = await safari(browser, baseURL, { 'kucino-ui-pace': `${Date.now() - 1000}` })
+  const slow = await safari(browser, baseURL, {
+    [TRY]: '1',
+    'kucino-ui-pace': `${Date.now() - 1000}`,
+  })
   const plain = await safari(browser, baseURL)
   await plain.emulateMedia({ contrast: 'more' })
   for (const page of [slow, plain]) {

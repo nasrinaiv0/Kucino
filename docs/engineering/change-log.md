@@ -902,10 +902,20 @@ The owner asked for a separate page for settings and for the person, on the patt
 - The owner sent a picture of a gear: six teeth and a round hole. It was drawn anew after that picture (`Settings` in `tools/icons.ts`) and takes the place of the softer wheel wherever the settings are named.
 - **Tests:** looked at beside the picture and in the app, light and dark. The browser tests of the settings and of "Me" ran again.
 
-## 29 December, the same glass in Safari, over its budget (Claude)
+## 29 December, the same glass in Safari, off by default (Claude)
 
-- **For a person:** in Safari on an iPhone, an iPad and a Mac the bar and the round buttons bend the food behind them too, and the rim of the drop shows the page above and below the bar in fine colours. Where the app cannot know what is behind, the glass stays frosted.
-- **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, all fetched behind the first page, so the opening stays at 420 KiB. See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
-- **Cost, and it misses the budget:** six swipes on Explore take 1.16 to 1.19 s of page work against 0.51 to 0.56 s for frosted glass, 120 % more where 25 % was agreed. A stop takes 19 to 60 ms (60 agreed). On a processor four times slower its longest tasks are 51 to 66 ms (50 agreed). At rest nothing runs. On a phone that falls behind it gives itself up.
-- **Not done:** it has not run in a real Safari. All of it was measured and looked at in Chromium that called itself an iPhone, with software drawing. It should not go to people before someone has tried it on an iPhone and the owner has accepted the cost.
-- **Tests:** the arithmetic of strips, crops and gradients, and in the browser: the glass appears, lasts through a scroll and rests, the rim of the drop, a dish in 3D stays frosted, and none of it on a slow phone or with more contrast.
+- **For a person:** nothing changes. Safari keeps its frosted glass. Opened with `?glass=try`, this device gets glass that bends the food behind the bar and the round buttons, and a drop whose rim shows the page above and below the bar in fine colours. `?glass=off` takes it away.
+- **Why it is off:** it costs more than was agreed, and it has never run in a real Safari. The owner tries it on an iPhone first.
+- **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, one file of 28 KB that is fetched only with the switch on. The opening did not grow (418 KiB, limit 420). See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
+
+| On Explore | Frosted | With the switch on | Agreed |
+| --- | --- | --- | --- |
+| Six swipes, work of the page | 0.51 to 0.56 s | 1.16 to 1.19 s, 120 % more | 25 % more, **missed** |
+| A stop of a scroll, main thread | 6 to 15 ms | 19 to 60 ms | 60 ms, met |
+| Longest task, processor four times slower | under 50 ms | 51 to 66 ms | 50 ms, **missed** |
+| At rest | nothing | nothing | nothing, met |
+| Memory of the browser | 960 MB | 1050 MB | |
+
+- **Measured** in Chromium that called itself an iPhone, with the graphics chip done in software, on a busy machine. On a phone that falls behind the glass gives itself up.
+- **On the device:** one more key, `kucino-glass-try`, only where the switch was used. "Download a copy" names it, "Erase my data" leaves it like the look of the app. The privacy policy lists the parts of the look and the app's own notes, and this one is not among them. The text was not changed; see [review-request.md](review-request.md).
+- **Tests:** Safari fetches nothing of it by default, the switch turns it on, lasts through a reload and turns it off, and Chromium does not mind it. The arithmetic of strips, crops and gradients. With the switch on: the glass appears, lasts through a scroll and rests, the rim of the drop, a dish in 3D stays frosted, and none of it on a slow phone or with more contrast.
