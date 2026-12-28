@@ -615,4 +615,4 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Beside a video:** "YouTube gets your internet address." (`apps/mobile/videos/player.ts`).
 - **Words cannot change unseen:** a test holds the SHA-256 of each version's words. New words need a new version.
 - **Not done:** Settings does not lead to these pages yet (built with the new settings pages). The interface words are in three languages, not 74. Erasing still needs a connection. There is no export file. The store forms are untouched.
-- **Tests:** `tests/unit/legal.test.ts`, `tests/e2e/legal.spec.ts`.
+- **Tests:** `tests/unit/legal.test.ts`, `tests/e2e/legal.spec.ts`. `tests/unit/locales.test.ts` fails until the 16 new interface texts are in the other 71 languages.
