@@ -897,6 +897,11 @@ The owner asked for a separate page for settings and for the person, on the patt
 - Later again, a decision of the session that draws the ring: where the two ends of a priced recipe lie at most 6 percentage points apart the lower end is its percentage (`CLOSE` in `packages/calculation/health.ts`), so that an estimate never flatters. Pork sinigang 62, beef 68, chicken 68, lamb 66, kare-kare 66 and pancit 62 now have one; adobo (48 to 64) and halo-halo (three foods not in the table) still have none. Ten of the twelve have a percentage. Codex is asked to confirm the 6 in section 56. The menu's 483 recipes are untouched.
 - **Tests, everything together:** 540 of 540 unit tests. In the browser 448 of 451, and the three were cards whose spoken name now ends with the score; the tests now ask for it, and their three files pass (29 of 29). New: `tests/e2e/health.spec.ts` and `tests/unit/ring.test.ts`. Not tried on a phone or in WebKit.
 
+## 29 December, a gear for the settings (Claude)
+
+- The owner sent a picture of a gear: six teeth and a round hole. It was drawn anew after that picture (`Settings` in `tools/icons.ts`) and takes the place of the softer wheel wherever the settings are named.
+- **Tests:** looked at beside the picture and in the app, light and dark. The browser tests of the settings and of "Me" ran again.
+
 ## 29 December, the pages for signing in (Claude)
 
 - The owner asked for a guest button, for the admin's address or "Not now", and for limited use without signing in. **Built and switched off:** the live site offers it only once the database's address, its public key and the admin's address stand in Vercel and an e-mail sender is chosen.
