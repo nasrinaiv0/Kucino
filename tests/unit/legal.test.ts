@@ -35,11 +35,11 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': '36db6466bca3c64fe034dcaf24a9e7d8a29321ed869214422dd45cf249b3a0a4',
-  'terms 2026-12-28.1': '74fd1310953e332cf4b64f58b689c762a6830718c48fac5698936f0a4965aefc',
-  'delete 2026-12-28.1': 'd6fe5f10743a70d089392509ac370af0ec4f6cd8bbe3fa8d853fbf10712e7429',
+  'privacy 2026-12-28.1': '0786b42bc5f6909987610ca3028ed46e0766272b1beb4ec705fe397227e3b25f',
+  'terms 2026-12-28.1': '655b18a70a306d37a0e1c4dcc7096188705fa8e321aafebdf40b31c0969b46dd',
+  'delete 2026-12-28.1': 'e3e637fc13c2e3fd164bddd579db5f2368182ea9f201f86cd97d8a5fda3bb976',
   'account 2026-12-28.1': '0a9b4a4225523a8c0abe6c781ef93687827adcfbddcc93136d9e9d5edb096c41',
-  'support 2026-12-28.1': 'a0f0f2c21b3df529bba4790ef441d068e4d3919cea26db4e499bbc7f56c90ced',
+  'support 2026-12-28.1': '6c479c73cd2e6c26ec0ba42c4c8b2f7d07c1295417b796ce66672ad6c06514b2',
 }
 
 test('the five documents are whole, and each says which version it is', () => {
@@ -216,6 +216,7 @@ test('the privacy policy has every part the stores and the law ask about', () =>
     'Microphone and speech',
     'Videos from YouTube',
     'Links to other sites',
+    'When you write to us',
     'Where Kucino runs',
     'How your information is protected',
     'AI in Kucino',
@@ -239,8 +240,17 @@ test('the privacy policy has every part the stores and the law ask about', () =>
     'Singapore',
     'National Privacy Commission',
     'YouTube gets your internet address',
+    // The country sent with a plan comes from the time zone only where Kucino knows the zone.
+    'from your device’s time zone or, where it does not know that zone, from your device’s language',
+    // The video player is told the site it plays on, so that much reaches YouTube too.
+    'which video you play and that you play it in Kucino',
+    'whether you want balanced macros',
+    'we get the address you write from and what you wrote',
+    'No native speaker has checked its Filipino and Italian yet',
   ])
     assert.ok(text.includes(fact), fact)
+  // Nothing is said to be written or checked by people when nobody has shown that it was.
+  for (const doc of all) for (const line of lines(doc)) assert.doesNotMatch(line, /written by us/i, line)
   // The sentence the stores ask of an app that touches health, where people look first: in the
   // terms and in the first answer of help.
   const device = 'Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition'

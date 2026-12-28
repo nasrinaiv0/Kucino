@@ -44,6 +44,8 @@ for (const [address, name, first] of IN_APP)
     // The phone apps open no mail, so an address is words here and never a mail link.
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0)
     await expect(text(page).locator('section').first()).toHaveAttribute('lang', 'en')
+    // In English the names of the buttons are the ones in the text, and are not said twice.
+    await expect(text(page).locator('.reading-names')).toHaveCount(0)
     // A text with nothing to press can still be scrolled from a keyboard.
     await page.locator('.reading .page-scroll').focus()
     await page.keyboard.press('PageDown')
@@ -250,7 +252,7 @@ const GOES = [
   'kucino-loved',
   'kucino-cooked',
 ]
-const STAYS = ['kucino-ui-theme', 'kucino-ui-steam', 'kucino-intro-seen']
+const STAYS = ['kucino-ui-theme', 'kucino-ui-steam', 'kucino-intro-seen', 'kucino-voice-told']
 
 test('erasing does what the texts say: nothing without a connection, then the server and the device, and the look stays', async ({
   page,
@@ -272,6 +274,7 @@ test('erasing does what the texts say: nothing without a connection, then the se
     localStorage.setItem('kucino-cooked', '[]')
     localStorage.setItem('kucino-ui-theme', 'dark')
     localStorage.setItem('kucino-ui-steam', 'off')
+    localStorage.setItem('kucino-voice-told', '1')
   })
   // A saved dish and a cooking in progress, both known to the server.
   await page.goto('/?quality=lite#/recipe/adobo')
@@ -310,7 +313,7 @@ test('erasing does what the texts say: nothing without a connection, then the se
   await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
   await expect(page).toHaveURL(/#\/$/)
   expect(await kept(page, GOES)).toEqual(GOES.map(() => null))
-  expect(await kept(page, STAYS)).toEqual(['dark', 'off', '1'])
+  expect(await kept(page, STAYS)).toEqual(['dark', 'off', '1', '1'])
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 
   // The server: the old key opens nothing any more, and the new number has no rows.
@@ -336,6 +339,146 @@ test('erasing does what the texts say: nothing without a connection, then the se
   await openMe(page)
   for (const nothing of ['Nothing planned yet.', 'Nothing saved yet.', 'Nothing cooked yet.'])
     await expect(page.getByText(nothing)).toBeVisible()
+})
+
+test('a connection that breaks off after the server erased: opening Kucino again and erasing once more clears the device', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return
+    sessionStorage.setItem('seeded', 'yes')
+    localStorage.setItem('kucino-plan', JSON.stringify({ budget: 50_000, adults: 3 }))
+    localStorage.setItem('kucino-food', JSON.stringify({ allergies: ['peanut'], like: [], avoid: [] }))
+  })
+  await page.goto('/?quality=lite#/recipe/adobo')
+  await page.getByRole('button', { name: 'Love this dish' }).click()
+  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true')
+  const { account } = Profile.parse(await asked(page, 'demo', 'POST'))
+  await expect.poll(() => asked(page, 'me/bookmarks', 'GET', account)).toHaveLength(1)
+  const mine = ['kucino-plan', 'kucino-food', 'kucino-loved']
+  expect(await kept(page, mine)).not.toContain(null)
+
+  // The order reaches the server, which erases and answers. The answer never arrives.
+  const answers: number[] = []
+  await page.route('**/v1/demo', async (route) => {
+    if (route.request().method() !== 'DELETE') return route.fallback()
+    answers.push((await route.fetch()).status())
+    await route.abort('connectionreset')
+  })
+  await openSettings(page)
+  await page.getByRole('button', { name: 'Erase my data' }).click()
+  await page
+    .getByRole('dialog', { name: 'Erase my data' })
+    .getByRole('button', { name: 'Yes, erase it' })
+    .click()
+  await expect(page.getByText('No connection. Try again.')).toBeVisible()
+  expect(answers).toEqual([200])
+  // The device still holds its part, as the texts say.
+  expect(await kept(page, mine)).not.toContain(null)
+  await page.unroute('**/v1/demo')
+
+  // Kucino is opened again, and erasing once more clears the device.
+  await page.goto('/?quality=lite#/')
+  await page.reload()
+  await expect(page.locator('.deck')).toBeVisible()
+  await openSettings(page)
+  await page.getByRole('button', { name: 'Erase my data' }).click()
+  const again = page.waitForEvent('load')
+  await page
+    .getByRole('dialog', { name: 'Erase my data' })
+    .getByRole('button', { name: 'Yes, erase it' })
+    .click()
+  await again
+  await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  expect(await kept(page, mine)).toEqual(mine.map(() => null))
+})
+
+test('in another language, the buttons a text names in English stand beside the words the app shows', async ({
+  page,
+}) => {
+  const arabic = z
+    .record(z.string(), z.string())
+    .parse(JSON.parse(await readFile('apps/mobile/locales/ar.json', 'utf8')))
+  await page.addInitScript(() => localStorage.setItem('kucino-ui-lang', 'ar'))
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/#/legal/delete')
+  const names = text(page).locator('.reading-names li')
+  await expect(names.first()).toBeVisible()
+  const shown = await names.allTextContents()
+  for (const english of [
+    'Me',
+    'Settings',
+    'Erase my data',
+    'Yes, erase it',
+    'Close',
+    'No connection. Try again.',
+  ]) {
+    const local = arabic[english]
+    expect(local, english).toBeTruthy()
+    expect(shown).toContain(`“${english}” = ${local}`)
+  }
+  // The very words of the button that erases, as the settings of this device show it.
+  await page.goto('/#/settings')
+  await expect(page.getByRole('button', { name: arabic['Erase my data'], exact: true })).toBeVisible()
+  await page.goto('/#/legal/delete')
+  await expect(names.first()).toBeVisible()
+  expect(await misfits(page)).toEqual([])
+  await reads(page)
+  await shot(page, 'names-ar-320')
+})
+
+test('the Android app says what listening does, and waits for a tap, before the phone asks for the microphone', async ({
+  page,
+}) => {
+  const orders: { do: string }[] = []
+  await page.exposeFunction('noteVoice', (order: string) => void orders.push(JSON.parse(order)))
+  await page.addInitScript(() => {
+    const post = (order: string) => void Reflect.get(window, 'noteVoice')(order)
+    Object.defineProperty(window, 'KucinoVoice', { configurable: true, value: { post } })
+  })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/?quality=lite#/recipe/adobo')
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(dialog.getByText('Step 1 of 6')).toBeVisible()
+  const ears = dialog.getByRole('button', { name: 'Talk to Kucino' })
+  const said = dialog.getByText('Kucino listens only while “Talk” is on. No sound leaves your phone.')
+  const listens = () => orders.filter((order) => order.do === 'listen').length
+
+  await ears.click()
+  await expect(said).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Continue', exact: true })).toBeFocused()
+  await shot(page, 'listening-told-320')
+  expect(await misfits(page)).toEqual([])
+  // Leaving asks the phone for nothing, and it is said again the next time.
+  await dialog.getByRole('button', { name: 'Not now' }).click()
+  await expect(said).toHaveCount(0)
+  await expect(ears).toBeFocused()
+  expect(listens()).toBe(0)
+  expect(await kept(page, ['kucino-voice-told'])).toEqual([null])
+  await ears.click()
+  await expect(said).toBeVisible()
+  expect(listens()).toBe(0)
+  for (const one of await dialog.locator('.voice-asks button').all())
+    expect((await one.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  // Going on asks the phone, and Kucino does not say it twice on this device.
+  await dialog.getByRole('button', { name: 'Continue', exact: true }).click()
+  await expect.poll(listens).toBe(1)
+  await expect(said).toHaveCount(0)
+  expect(await kept(page, ['kucino-voice-told'])).toEqual(['1'])
+  await page.evaluate(
+    () =>
+      void window.dispatchEvent(
+        new CustomEvent('kucino-voice', { detail: { event: 'refused', what: 'microphone' } }),
+      ),
+  )
+  await ears.click()
+  await expect.poll(listens).toBe(2)
+  await expect(said).toHaveCount(0)
 })
 
 test('an address that names no text shows no text', async ({ page }) => {

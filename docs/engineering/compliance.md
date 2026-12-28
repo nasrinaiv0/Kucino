@@ -134,7 +134,7 @@ Only what [platform-checklist.md](platform-checklist.md) does not already say.
 | Apple 5.1.3(ii): no personal health information in iCloud | Met in code, the phone's backup included. Not tried on a phone | |
 | Apple 5.1.1(v), and Google (from a search extract, not read): account deletion | Not needed, there are no accounts | |
 | Apple 5.1.1(ix): apps that need sensitive information should come from a company, not a person | **Open.** Which name is the store account in? | Owner |
-| Apple privacy labels: health, and belief as "sensitive information" | **Open.** An answer used once and not kept may not count as "collected". Hearts and history will, once a real database keeps them. `PrivacyInfo.xcprivacy` declares nothing today. | Codex |
+| Apple privacy labels: health, and belief as "sensitive information" | **Open.** An answer used once and not kept may not count as "collected". Hearts and history will, once a real database keeps them. `PrivacyInfo.xcprivacy` declares a user ID, other user content and product interaction since 28 December, for the hearts and the cooking, and no health data. Codex confirms. | Codex |
 | Google: Data safety form, and a health declaration that every app must fill in (from a search extract, not read) | **Open** | Codex, owner signs |
 | Google (from a search extract, not read): a way to report a bad AI answer | Missing. Needed only if the AI reader is switched on. | Code |
 | Names in the store listing | Do not use chefs' names, "certified", "AI" or health promises | Owner |
@@ -178,7 +178,7 @@ No native speaker has read the Filipino or the Italian. Whether the law also wan
 | --- | --- |
 | First questions, `apps/mobile/diet/steps.ts:72` | Kept only on this device. Sent to Kucino just to make your plan, never stored there. |
 | Plan page, `apps/mobile/plan/privacy.ts:38` | Your answers, allergies and diet too, go to Kucino's server for the sums. It keeps nothing. |
-| Settings, `apps/mobile/settings/privacy.ts` | No account. No location. Your answers stay on this device until you erase them. |
+| Settings, `apps/mobile/settings/privacy.ts` | Kept only on this device. Sent to Kucino just to make your plan, never stored there. Hearts and cooked dishes are also on Kucino's server, under a random number. |
 | Chefs and picks, `apps/mobile/shell/notice.ts:9` | Recipes are recreated or written for Kucino. No chef made them. |
 | Welcome, `apps/mobile/intro/film.ts:22` | Voice and pictures made with AI |
 | Dish page, `apps/mobile/chefs/mark.ts:42` | Not affiliated with Kucino. |

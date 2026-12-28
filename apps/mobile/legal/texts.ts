@@ -9,9 +9,10 @@ import {
   SUPPORT_MAIL,
   updatedOn,
 } from '../../../packages/domain/legal.ts'
-import { type Child, el, t, writing } from '../ui.ts'
+import { type Child, el, t, tongue, writing } from '../ui.ts'
 import { mailRow } from './copy.ts'
 import { licenceList } from './licences.ts'
+import { namesIn } from './names.ts'
 import type { Reading } from './page.ts'
 
 const TEXTS: Record<Exclude<Reading, 'licences' | 'help'>, LegalDocument> = {
@@ -70,9 +71,30 @@ function dated(version: string) {
     told(t('Version {version}', 'Bersyon {version}', 'Versione {version}'), '{version}', version),
   )
 }
+/**
+ * The texts name buttons in English, and in another language nobody sees those words. So each
+ * name a text uses stands here once beside what the app shows for it on this device.
+ */
+function named(doc: LegalDocument) {
+  if (tongue.startsWith('en')) return []
+  const pairs = namesIn(doc).filter(({ english, shown }) => english !== shown)
+  if (!pairs.length) return []
+  const list = el(
+    'ul',
+    'reading-names',
+    ...pairs.map(({ english, shown }) => {
+      const source = el('span', '', `“${english}”`)
+      source.lang = 'en'
+      source.dir = 'ltr'
+      // The sign stands between the two, whichever way the page is written.
+      return el('li', '', source, ' = ', el('bdi', '', shown))
+    }),
+  )
+  return [list]
+}
 const whole = (doc: LegalDocument) => {
   const here = LEGAL_PAGES.find(({ id }) => id === doc.id)?.inApp ?? ''
-  return [dated(doc.version), ...doc.sections.map((section) => part(section, here))]
+  return [dated(doc.version), ...named(doc), ...doc.sections.map((section) => part(section, here))]
 }
 /** The questions people ask, and then how to write to Kucino, since no mail link can be opened here. */
 function help() {

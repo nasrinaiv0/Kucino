@@ -637,6 +637,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
   - **The unit test now also holds:** the 7 days and the cookie's name against `apps/api/http.ts`, the 24 hours against the offline clock, that no other period is in a text, that every button named in “ ” exists in the app under that name, that "encrypted" is said once and "account" only behind "no".
   - **Small:** in a language written from the right the day and the version stay whole. On the public pages every link is 44 px to press. In the app the address of the page being read is words, not a link to itself.
   - **Left for others:** the mailboxes, the live project's settings, the rights, the iPhone privacy file and the store forms. See [docs/legal/README.md](../legal/README.md), "What remains".
+- **After a second check, the same day.** A reader tried the texts in a browser and found thirteen faults. What changed:
+  - **Said truly now:** the country sent with a plan comes from the time zone or, where Kucino does not know it, from the language. YouTube learns which video plays and that it plays in Kucino. Balanced macros are in the lists. "Me", "AI Plan", "Planner" and "Settings" each show part of the answers. Nobody is said to have written or checked the Filipino and Italian.
+  - **New in the texts:** what an e-mail to Kucino brings and how long it stays. What to do when the connection breaks off while erasing (tried in a browser: the server had erased, the device had not, and erasing once more after opening again cleared it). That the app and each browser have their own data.
+  - **Settings** says what the policy says: "Kept only on this device. Sent to Kucino just to make your plan, never stored there." and "Hearts and cooked dishes are also on Kucino's server, under a random number."
+  - **In another language** a text starts with the buttons it names, each beside the words the app shows (`apps/mobile/legal/names.ts`).
+  - **Android** says "Kucino listens only while “Talk” is on. No sound leaves your phone." and waits for "Continue" before the phone asks for the microphone (`apps/mobile/voice/told.ts`). Not tried on a phone.
+  - **The iPhone privacy file** declares a user ID, other user content and product interaction. Codex confirms.
+  - **Not done, and why:** the sentence on providers' equal protection and a keeping period, because nobody has the host's agreement. Apple's labels and Google's Data safety form, which are filled in the stores.
+  - **The version stays `2026-12-28.1`**, four fingerprints were replaced. The two new interface texts are in all 71 catalogues, written by machine.
 
 ## 28 December, the legal pages say what the app does today, and Settings leads to them (Claude)
 

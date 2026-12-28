@@ -52,6 +52,23 @@
     display: grid;
     gap: 2px;
   }
+  /* The buttons a text names in English, each beside its name in the language of the app. */
+  .reading-text .reading-names {
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .reading-names li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .reading-names bdi {
+    font-weight: 650;
+    color: var(--ink);
+  }
   /* An address is words to copy here: the phone apps open no mail. */
   .reading-address {
     font-weight: 650;

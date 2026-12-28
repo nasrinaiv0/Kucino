@@ -188,7 +188,21 @@ class TestNative(unittest.TestCase):
             self.assertEqual(set(re.findall(r'^"([^"]+)" = "[^"]+";$', text, re.MULTILINE)), reasons)
         privacy = plistlib.loads((IOS / "PrivacyInfo.xcprivacy").read_bytes())
         self.assertFalse(privacy["NSPrivacyTracking"])
-        self.assertEqual(privacy["NSPrivacyCollectedDataTypes"], [])
+        # The same story as the privacy policy: the server keeps saved dishes and cooking under a
+        # random number tied to a cookie. Each is for the app to work, and none is for tracking.
+        collected = {one["NSPrivacyCollectedDataType"]: one for one in privacy["NSPrivacyCollectedDataTypes"]}
+        self.assertEqual(set(collected), {
+            "NSPrivacyCollectedDataTypeUserID",
+            "NSPrivacyCollectedDataTypeOtherUserContent",
+            "NSPrivacyCollectedDataTypeProductInteraction",
+        })
+        for kind, one in collected.items():
+            self.assertIs(one["NSPrivacyCollectedDataTypeTracking"], False, kind)
+            self.assertIs(one["NSPrivacyCollectedDataTypeLinked"], True, kind)
+            self.assertEqual(
+                one["NSPrivacyCollectedDataTypePurposes"],
+                ["NSPrivacyCollectedDataTypePurposeAppFunctionality"], kind)
+        self.assertEqual(privacy["NSPrivacyTrackingDomains"], [])
 
     def test_app_icons(self):
         """The owner's icon in the forms each shop asks for. How it looks needs a device."""
