@@ -1,3 +1,5 @@
+import type { Health } from './health.ts'
+
 /**
  * Foods that most often cause allergies and that a Kucino recipe can hold, the commonest first.
  * Two ids stand for more than they say, so that answers saved long ago keep working: `shrimp` is
@@ -75,4 +77,6 @@ export type Macros = {
 export type DishFacts = {
   allergens: { contains: Allergen[]; may: Allergen[] }
   nutrition: Nutrition | null
+  /** How healthy it is, or nothing where that cannot be told. */
+  health?: Health | null
 }

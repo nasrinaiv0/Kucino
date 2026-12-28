@@ -11,6 +11,7 @@ import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
 import { halalMark } from './halal/about.ts'
 import { buying, halalName } from './halal/mark.ts'
+import { healthRing } from './health/ring.ts'
 import { heart } from './hearts/heart.ts'
 import {
   ArrowLeft,
@@ -362,7 +363,7 @@ export class Detail {
       'header',
       'intro',
       el('div', 'title-row', title, this.#heart.root, meLink()),
-      facts,
+      el('div', 'dish-head', facts, healthRing(this.#card.facts?.health?.score)),
       alsoCookedBy(this.#card.id),
     )
   }

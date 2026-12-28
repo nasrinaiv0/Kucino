@@ -95,6 +95,8 @@ function details(made: Shown, lines: readonly (Line & { label: string })[]) {
 export function nutritionFacts(made: Shown, lines: readonly (Line & { label: string })[] = []) {
   const title = el('h2', '', t('Nutrition facts', 'Nutrisyon', 'Valori nutrizionali'))
   title.id = 'nutrition'
+  // The health ring leads here (health/ring.ts).
+  title.tabIndex = -1
   const section = el(
     'section',
     'nutrition',

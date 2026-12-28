@@ -41,6 +41,8 @@ export type Soon = {
   recipe?: true
   /** Preparing, cooking and waiting together. */
   minutes?: number
+  /** How healthy it is, 1 to 100. Nothing where that cannot be told. */
+  health?: number
   /** Where it stands in the owner's menus. */
   places?: Places
 }

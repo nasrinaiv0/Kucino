@@ -1,0 +1,105 @@
+/* How healthy a dish is: a ring as full as its score, from red through yellow to green, and the
+   number in it. The colour is one flat hue (health/grade.ts). Nothing stands behind it. */
+@layer health {
+  .health {
+    --ring: oklch(0.8 0.17 var(--hue));
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.3rem;
+    aspect-ratio: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .health > * {
+    grid-area: 1 / 1;
+  }
+  .marks .health svg,
+  .health svg {
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+    overflow: visible;
+  }
+  .health circle {
+    fill: none;
+    stroke-width: 3.6;
+  }
+  .ring-track {
+    stroke: currentColor;
+    opacity: 0.2;
+  }
+  .ring-full {
+    stroke: var(--ring);
+    stroke-linecap: round;
+    transform-origin: center;
+  }
+  .ring-number {
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .ring-number small {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* The name on one side, the ring on the other. A long name takes a second line, never the ring's room. */
+  .dish-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .dish-head > :first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .chef-text .dish-head .place {
+    margin-top: 8px;
+  }
+  .health.large {
+    /* Darker on a light page, so that the yellow is seen there too. */
+    --ring: light-dark(oklch(0.62 0.17 var(--hue)), oklch(0.8 0.17 var(--hue)));
+    width: 3.7rem;
+    border-radius: 50%;
+    color: var(--ink);
+    transition: scale 0.3s var(--spring);
+  }
+  .health.large:active {
+    scale: 0.97;
+  }
+  .health.large .ring-number {
+    font-size: 1.12rem;
+  }
+  .nutrition h2:focus {
+    outline: none;
+  }
+
+  /* The halal words are lower than the ring: both stand on one middle line. */
+  .photo-card:has(.marks > .health:only-child) small {
+    padding-inline-end: 2.6rem;
+  }
+  .photo-card:has(.marks > .health):has(.marks > * + *) small {
+    padding-inline-end: calc(4rem + 8px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .health.large .ring-full {
+      animation: ring-turn 0.65s 0.15s var(--ease) both;
+    }
+  }
+  @keyframes ring-turn {
+    from {
+      opacity: 0;
+      transform: rotate(-150deg);
+    }
+  }
+  @media (forced-colors: active) {
+    .ring-full {
+      stroke: Highlight;
+    }
+  }
+}

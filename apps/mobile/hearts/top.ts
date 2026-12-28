@@ -49,7 +49,7 @@ export function topDishes(kitchen: Kitchen, cards: RecipeCard[], open: (card: Re
         tone: look?.tone,
         title: local(card.title),
         note: warned(card, tally(kitchen.popular, card.id, chosen)),
-        marks: marksOf(card.id),
+        marks: marksOf(card.id, card.facts?.health?.score),
       },
     )
     node.querySelector('.melt')?.after(number)
