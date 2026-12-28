@@ -220,18 +220,6 @@
     }
   }
 
-  /* A sheet of the settings: a few plain lines, read at the size of the page. */
-  .set-sheet .sheet-body > p:not(.quiet) {
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  .set-sheet .segments {
-    width: 100%;
-  }
-  .set-sheet .segments button {
-    min-height: var(--tap);
-  }
-
   /* The look. */
   .look-body,
   .look-parts,
@@ -282,7 +270,7 @@
     box-shadow: var(--shade);
     color: var(--ink);
   }
-  .look-sample > svg {
+  .look-sample-mark {
     flex: none;
     color: var(--sub);
   }
@@ -372,6 +360,18 @@
     -webkit-user-select: text;
     user-select: text;
   }
+  /* A sheet of the settings: a few plain lines, read at the size of the page. */
+  .set-sheet .sheet-body > p:not(.quiet) {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .set-sheet .segments {
+    width: 100%;
+  }
+  .set-sheet .segments button {
+    min-height: var(--tap);
+  }
+
   @media (prefers-contrast: more) {
     .set-find,
     .set-list,

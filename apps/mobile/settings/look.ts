@@ -24,10 +24,12 @@ export const lookNow = () => `${paletteName(chosenPalette())} · ${themeNames()[
 
 /** A little of the app in the colours chosen. It is a picture: nothing in it can be pressed. */
 function sample() {
+  const mark = icon(Heart, 22)
+  mark.classList.add('look-sample-mark')
   const figure = el(
     'div',
     'look-sample',
-    icon(Heart, 22),
+    mark,
     el(
       'span',
       'look-sample-text',
