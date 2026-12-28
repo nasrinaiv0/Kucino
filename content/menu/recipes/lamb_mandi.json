@@ -1,471 +1,471 @@
 {
- "id": "lamb_mandi",
- "about": {
-  "en": "Spiced lamb roasted slowly until tender, over long rice that takes its juices. Topped with fried almonds and raisins.",
-  "fil": "Kordero na may pampalasa, dahan-dahang inihurno hanggang lumambot, sa ibabaw ng kaning sumipsip ng katas. May pritong almonds at pasas.",
-  "it": "Agnello speziato cotto lentamente finché è tenero, su riso lungo che ne prende i succhi. Con mandorle e uvetta rosolate."
- },
- "drink": {
-  "en": "Mint tea",
-  "fil": "Mint tea",
-  "it": "Tè alla menta"
- },
- "serves": 4,
- "minutes": {
-  "prep": 30,
-  "cook": 190,
-  "wait": 30
- },
- "place": {
-  "en": "Hadramawt, Yemen",
-  "fil": "Hadramawt, Yemen",
-  "it": "Hadramaut, Yemen"
- },
- "parts": [
-  {
-   "name": {
-    "en": "Lamb",
-    "fil": "Kordero",
-    "it": "Agnello"
-   },
-   "lines": [
+  "id": "lamb_mandi",
+  "about": {
+    "en": "Spiced lamb roasted slowly until tender, over long rice that takes its juices. Topped with fried almonds and raisins.",
+    "fil": "Kordero na may pampalasa, dahan-dahang inihurno hanggang lumambot, sa ibabaw ng kaning sumipsip ng katas. May pritong almonds at pasas.",
+    "it": "Agnello speziato cotto lentamente finché è tenero, su riso lungo che ne prende i succhi. Con mandorle e uvetta rosolate."
+  },
+  "drink": {
+    "en": "Mint tea",
+    "fil": "Mint tea",
+    "it": "Tè alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 190,
+    "wait": 30
+  },
+  "place": {
+    "en": "Hadramawt",
+    "fil": "Hadramawt",
+    "it": "Hadramaut"
+  },
+  "parts": [
     {
-     "food": {
-      "en": "Lamb chops and ribs",
-      "fil": "Tadyang at chops ng kordero",
-      "it": "Costolette e costine di agnello"
-     },
-     "amount": {
-      "min": "1500",
-      "unit": "g"
-     },
-     "how": {
-      "en": "halal",
-      "fil": "halal",
-      "it": "halal"
-     }
+      "name": {
+        "en": "Lamb",
+        "fil": "Kordero",
+        "it": "Agnello"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb chops and ribs",
+            "fil": "Tadyang at chops ng kordero",
+            "it": "Costolette e costine di agnello"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Melted ghee for the lamb",
+            "fil": "Tunaw na ghee para sa kordero",
+            "it": "Ghee fuso per l'agnello"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the lamb",
+            "fil": "Asin para sa kordero",
+            "it": "Sale per l'agnello"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the tray",
+            "fil": "Tubig para sa tray",
+            "it": "Acqua per la teglia"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Melted ghee for the lamb",
-      "fil": "Tunaw na ghee para sa kordero",
-      "it": "Ghee fuso per l'agnello"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tbsp"
-     }
+      "name": {
+        "en": "Spice mix",
+        "fil": "Halong pampalasa",
+        "it": "Miscela di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom pods",
+            "fil": "Cardamom",
+            "it": "Baccelli di cardamomo verde"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clavo",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Kanela",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Salt for the lamb",
-      "fil": "Asin para sa kordero",
-      "it": "Sale per l'agnello"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     }
+      "name": {
+        "en": "Rice",
+        "fil": "Kanin",
+        "it": "Riso"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed, soaked 30 minutes",
+            "fil": "hinugasan, ibinabad ng 30 minuto",
+            "it": "sciacquato e ammollato 30 minuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee for the rice",
+            "fil": "Ghee para sa kanin",
+            "it": "Ghee per il riso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling haba",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole",
+            "fil": "buo",
+            "it": "interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried limes (loomi)",
+            "fil": "Tuyong dayap (loomi)",
+            "it": "Lime secchi (loomi)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "pierced",
+            "fil": "binutasan",
+            "it": "forati"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the rice",
+            "fil": "Mainit na tubig para sa kanin",
+            "it": "Acqua calda per il riso"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "you may not need all of it",
+            "fil": "maaaring hindi maubos lahat",
+            "it": "forse non servirà tutta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the rice",
+            "fil": "Asin para sa kanin",
+            "it": "Sale per il riso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "threads, loosely filled spoon",
+            "fil": "mga hibla, hindi siksik",
+            "it": "in pistilli, senza premere"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water for the saffron",
+            "fil": "Maligamgam na tubig para sa saffron",
+            "it": "Acqua tiepida per lo zafferano"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Water for the tray",
-      "fil": "Tubig para sa tray",
-      "it": "Acqua per la teglia"
-     },
-     "amount": {
-      "min": "250",
-      "unit": "ml"
-     }
+      "name": {
+        "en": "Topping",
+        "fil": "Pang-ibabaw",
+        "it": "Guarnizione"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ghee for the topping",
+            "fil": "Ghee para sa pang-ibabaw",
+            "it": "Ghee per la guarnizione"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Blanched almonds",
+            "fil": "Binalatang almonds",
+            "it": "Mandorle pelate"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Golden raisins",
+            "fil": "Golden na pasas",
+            "it": "Uvetta sultanina"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": {
-    "en": "Spice mix",
-    "fil": "Halong pampalasa",
-    "it": "Miscela di spezie"
-   },
-   "lines": [
+  ],
+  "steps": [
     {
-     "food": {
-      "en": "Cumin seeds",
-      "fil": "Buto ng cumin",
-      "it": "Semi di cumino"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     }
+      "text": {
+        "en": "Toast the whole spices and grind them; add turmeric. Rub lamb with the ghee, salt and half the mix. Rest in the fridge.",
+        "fil": "I-toast at gilingin ang buong pampalasa; ihalo ang turmeric. Ipahid sa kordero ang ghee, asin at kalahati ng halo. Ipahinga sa ref.",
+        "it": "Tosta e macina le spezie intere; aggiungi la curcuma. Massaggia l'agnello con ghee, sale e metà miscela. Fallo riposare in frigo."
+      },
+      "minutes": 30
     },
     {
-     "food": {
-      "en": "Coriander seeds",
-      "fil": "Buto ng wansoy",
-      "it": "Semi di coriandolo"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     }
+      "text": {
+        "en": "Set lamb on a rack over a tray with the water. Cover tightly with foil. Roast at 160°C until very tender. Keep it covered.",
+        "fil": "Ilagay ang kordero sa rack sa ibabaw ng tray na may tubig. Takpan nang mahigpit ng foil. Ihurno sa 160°C hanggang napakalambot. Huwag munang alisin ang takip.",
+        "it": "Metti l'agnello su una griglia sopra la teglia con l'acqua. Sigilla con alluminio. Cuoci a 160°C finché è tenerissimo. Tienilo coperto."
+      },
+      "minutes": 150
     },
     {
-     "food": {
-      "en": "Black peppercorns",
-      "fil": "Buong paminta",
-      "it": "Pepe nero in grani"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tsp"
-     }
+      "text": {
+        "en": "Fry onion in the rice ghee until golden. Add garlic, the rest of the spice mix, tomatoes, chillies and dried limes.",
+        "fil": "Igisa ang sibuyas sa ghee ng kanin hanggang ginintuan. Ilagay ang bawang, natirang halo, kamatis, sili at tuyong dayap.",
+        "it": "Rosola la cipolla nel ghee per il riso. Aggiungi aglio, resto delle spezie, pomodori, peperoncini e lime secchi."
+      },
+      "minutes": 10
     },
     {
-     "food": {
-      "en": "Green cardamom pods",
-      "fil": "Cardamom",
-      "it": "Baccelli di cardamomo verde"
-     },
-     "amount": {
-      "min": "8",
-      "unit": "piece"
-     }
+      "text": {
+        "en": "Skim the tray juices; top up with hot water to 800 ml. Add to the pan with drained rice, salt. Boil, cover, cook very low.",
+        "fil": "Alisan ng taba ang katas ng tray; dagdagan ng mainit na tubig hanggang 800 ml. Ilagay sa kaldero kasama ang pinatulong bigas at asin. Pakuluin, takpan, hinaan.",
+        "it": "Sgrassa i succhi della teglia; porta a 800 ml con acqua calda. Versali nella pentola con riso scolato e sale. Bollore, copri, cuoci al minimo."
+      },
+      "minutes": 15
     },
     {
-     "food": {
-      "en": "Cloves",
-      "fil": "Clavo",
-      "it": "Chiodi di garofano"
-     },
-     "amount": {
-      "min": "6",
-      "unit": "piece"
-     }
+      "text": {
+        "en": "Soak saffron in the warm water. When the rice is tender and dry, pour the saffron over. Cover and keep hot.",
+        "fil": "Ibabad ang saffron sa maligamgam na tubig. Kapag malambot at tuyo na ang kanin, ibuhos ang saffron. Takpan at panatilihing mainit.",
+        "it": "Metti lo zafferano nell'acqua tiepida. Quando il riso è tenero e asciutto, versalo sopra. Copri e tieni ben caldo."
+      },
+      "minutes": null
     },
     {
-     "food": {
-      "en": "Cinnamon stick",
-      "fil": "Kanela",
-      "it": "Stecca di cannella"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "piece"
-     }
+      "text": {
+        "en": "Uncover the lamb and brown it at 220°C. It is ready when it reads at least 63°C and pulls easily from the bone.",
+        "fil": "Alisin ang foil at papulahin ang kordero sa 220°C. Handa na kapag 63°C man lang at madaling humiwalay sa buto.",
+        "it": "Scopri l'agnello e doralo a 220°C. È pronto quando segna almeno 63°C e si stacca facilmente dall'osso."
+      },
+      "minutes": 10
     },
     {
-     "food": {
-      "en": "Ground turmeric",
-      "fil": "Turmeric powder",
-      "it": "Curcuma in polvere"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tsp"
-     }
+      "text": {
+        "en": "Fry almonds and raisins in the topping ghee. Heap rice on a platter, add lamb, then scatter nuts, raisins and coriander.",
+        "fil": "Iprito ang almonds at pasas sa ghee na pang-ibabaw. Ilagay ang kanin sa bandehado, ang kordero, saka budburan ng almonds, pasas at wansoy.",
+        "it": "Rosola mandorle e uvetta nel ghee per la guarnizione. Disponi il riso, adagia l'agnello e cospargi con mandorle, uvetta e coriandolo."
+      },
+      "minutes": 3
     }
-   ]
+  ],
+  "safety": {
+    "en": "Check the lamb with a thermometer: at least 63°C, rested 3 minutes, and for this dish soft enough to pull apart. Cool leftover meat and rice quickly and put them in the fridge within 2 hours.",
+    "fil": "Sukatin ang kordero gamit ang thermometer: 63°C man lang, ipahinga ng 3 minuto, at sa lutong ito dapat madaling himayin. Palamigin agad ang tirang karne at kanin, ilagay sa ref sa loob ng 2 oras.",
+    "it": "Controlla l'agnello con un termometro: almeno 63°C, con 3 minuti di riposo, e per questo piatto così tenero da sfaldarsi. Raffredda presto carne e riso avanzati e mettili in frigo entro 2 ore."
   },
-  {
-   "name": {
-    "en": "Rice",
-    "fil": "Kanin",
-    "it": "Riso"
-   },
-   "lines": [
+  "checked": [
     {
-     "food": {
-      "en": "Basmati rice",
-      "fil": "Basmati rice",
-      "it": "Riso basmati"
-     },
-     "amount": {
-      "min": "500",
-      "unit": "g"
-     },
-     "how": {
-      "en": "rinsed, soaked 30 minutes",
-      "fil": "hinugasan, ibinabad ng 30 minuto",
-      "it": "sciacquato e ammollato 30 minuti"
-     }
+      "url": "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
+      "title": "Here's how to make Yemeni Mandi - Gulf News"
     },
     {
-     "food": {
-      "en": "Ghee for the rice",
-      "fil": "Ghee para sa kanin",
-      "it": "Ghee per il riso"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tbsp"
-     }
+      "url": "https://www.iccadubai.ae/stockpot/lamb-mandi-recipe-authentic-yemeni-slow-cooked-lamb-and-rice",
+      "title": "Lamb mandi - ICCA Dubai"
     },
     {
-     "food": {
-      "en": "Onion",
-      "fil": "Sibuyas",
-      "it": "Cipolla"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "chopped small",
-      "fil": "tinadtad",
-      "it": "tritata"
-     }
-    },
-    {
-     "food": {
-      "en": "Garlic",
-      "fil": "Bawang",
-      "it": "Aglio"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "clove"
-     },
-     "how": {
-      "en": "chopped",
-      "fil": "tinadtad",
-      "it": "tritato"
-     }
-    },
-    {
-     "food": {
-      "en": "Tomatoes",
-      "fil": "Kamatis",
-      "it": "Pomodori"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "chopped",
-      "fil": "tinadtad",
-      "it": "a pezzetti"
-     }
-    },
-    {
-     "food": {
-      "en": "Green chillies",
-      "fil": "Siling haba",
-      "it": "Peperoncini verdi"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "whole",
-      "fil": "buo",
-      "it": "interi"
-     }
-    },
-    {
-     "food": {
-      "en": "Dried limes (loomi)",
-      "fil": "Tuyong dayap (loomi)",
-      "it": "Lime secchi (loomi)"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "pierced",
-      "fil": "binutasan",
-      "it": "forati"
-     }
-    },
-    {
-     "food": {
-      "en": "Hot water for the rice",
-      "fil": "Mainit na tubig para sa kanin",
-      "it": "Acqua calda per il riso"
-     },
-     "amount": {
-      "min": "800",
-      "unit": "ml"
-     },
-     "how": {
-      "en": "you may not need all of it",
-      "fil": "maaaring hindi maubos lahat",
-      "it": "forse non servirà tutta"
-     }
-    },
-    {
-     "food": {
-      "en": "Salt for the rice",
-      "fil": "Asin para sa kanin",
-      "it": "Sale per il riso"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     }
-    },
-    {
-     "food": {
-      "en": "Saffron",
-      "fil": "Saffron",
-      "it": "Zafferano"
-     },
-     "amount": {
-      "min": "1/2",
-      "unit": "tsp"
-     },
-     "how": {
-      "en": "threads, loosely filled spoon",
-      "fil": "mga hibla, hindi siksik",
-      "it": "in pistilli, senza premere"
-     }
-    },
-    {
-     "food": {
-      "en": "Warm water for the saffron",
-      "fil": "Maligamgam na tubig para sa saffron",
-      "it": "Acqua tiepida per lo zafferano"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "tbsp"
-     }
+      "url": "https://www.dimitrasdishes.com/lamb-mandi-with-shanks-yemeni-recipe/",
+      "title": "Lamb mandi with shanks - Dimitra's Dishes"
     }
-   ]
-  },
-  {
-   "name": {
-    "en": "Topping",
-    "fil": "Pang-ibabaw",
-    "it": "Guarnizione"
-   },
-   "lines": [
-    {
-     "food": {
-      "en": "Ghee for the topping",
-      "fil": "Ghee para sa pang-ibabaw",
-      "it": "Ghee per la guarnizione"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tbsp"
-     }
-    },
-    {
-     "food": {
-      "en": "Blanched almonds",
-      "fil": "Binalatang almonds",
-      "it": "Mandorle pelate"
-     },
-     "amount": {
-      "min": "60",
-      "unit": "g"
-     }
-    },
-    {
-     "food": {
-      "en": "Golden raisins",
-      "fil": "Golden na pasas",
-      "it": "Uvetta sultanina"
-     },
-     "amount": {
-      "min": "60",
-      "unit": "g"
-     }
-    },
-    {
-     "food": {
-      "en": "Fresh coriander",
-      "fil": "Sariwang wansoy",
-      "it": "Coriandolo fresco"
-     },
-     "amount": {
-      "min": "20",
-      "unit": "g"
-     }
-    }
-   ]
-  }
- ],
- "steps": [
-  {
-   "text": {
-    "en": "Toast the whole spices and grind them; add turmeric. Rub lamb with the ghee, salt and half the mix. Rest in the fridge.",
-    "fil": "I-toast at gilingin ang buong pampalasa; ihalo ang turmeric. Ipahid sa kordero ang ghee, asin at kalahati ng halo. Ipahinga sa ref.",
-    "it": "Tosta e macina le spezie intere; aggiungi la curcuma. Massaggia l'agnello con ghee, sale e metà miscela. Fallo riposare in frigo."
-   },
-   "minutes": 30
-  },
-  {
-   "text": {
-    "en": "Set lamb on a rack over a tray with the water. Cover tightly with foil. Roast at 160°C until very tender. Keep it covered.",
-    "fil": "Ilagay ang kordero sa rack sa ibabaw ng tray na may tubig. Takpan nang mahigpit ng foil. Ihurno sa 160°C hanggang napakalambot. Huwag munang alisin ang takip.",
-    "it": "Metti l'agnello su una griglia sopra la teglia con l'acqua. Sigilla con alluminio. Cuoci a 160°C finché è tenerissimo. Tienilo coperto."
-   },
-   "minutes": 150
-  },
-  {
-   "text": {
-    "en": "Fry onion in the rice ghee until golden. Add garlic, the rest of the spice mix, tomatoes, chillies and dried limes.",
-    "fil": "Igisa ang sibuyas sa ghee ng kanin hanggang ginintuan. Ilagay ang bawang, natirang halo, kamatis, sili at tuyong dayap.",
-    "it": "Rosola la cipolla nel ghee per il riso. Aggiungi aglio, resto delle spezie, pomodori, peperoncini e lime secchi."
-   },
-   "minutes": 10
-  },
-  {
-   "text": {
-    "en": "Skim the tray juices; top up with hot water to 800 ml. Add to the pan with drained rice, salt. Boil, cover, cook very low.",
-    "fil": "Alisan ng taba ang katas ng tray; dagdagan ng mainit na tubig hanggang 800 ml. Ilagay sa kaldero kasama ang pinatulong bigas at asin. Pakuluin, takpan, hinaan.",
-    "it": "Sgrassa i succhi della teglia; porta a 800 ml con acqua calda. Versali nella pentola con riso scolato e sale. Bollore, copri, cuoci al minimo."
-   },
-   "minutes": 15
-  },
-  {
-   "text": {
-    "en": "Soak saffron in the warm water. When the rice is tender and dry, pour the saffron over. Cover and keep hot.",
-    "fil": "Ibabad ang saffron sa maligamgam na tubig. Kapag malambot at tuyo na ang kanin, ibuhos ang saffron. Takpan at panatilihing mainit.",
-    "it": "Metti lo zafferano nell'acqua tiepida. Quando il riso è tenero e asciutto, versalo sopra. Copri e tieni ben caldo."
-   },
-   "minutes": null
-  },
-  {
-   "text": {
-    "en": "Uncover the lamb and brown it at 220°C. It is ready when it reads at least 63°C and pulls easily from the bone.",
-    "fil": "Alisin ang foil at papulahin ang kordero sa 220°C. Handa na kapag 63°C man lang at madaling humiwalay sa buto.",
-    "it": "Scopri l'agnello e doralo a 220°C. È pronto quando segna almeno 63°C e si stacca facilmente dall'osso."
-   },
-   "minutes": 10
-  },
-  {
-   "text": {
-    "en": "Fry almonds and raisins in the topping ghee. Heap rice on a platter, add lamb, then scatter nuts, raisins and coriander.",
-    "fil": "Iprito ang almonds at pasas sa ghee na pang-ibabaw. Ilagay ang kanin sa bandehado, ang kordero, saka budburan ng almonds, pasas at wansoy.",
-    "it": "Rosola mandorle e uvetta nel ghee per la guarnizione. Disponi il riso, adagia l'agnello e cospargi con mandorle, uvetta e coriandolo."
-   },
-   "minutes": 3
-  }
- ],
- "safety": {
-  "en": "Check the lamb with a thermometer: at least 63°C, rested 3 minutes, and for this dish soft enough to pull apart. Cool leftover meat and rice quickly and put them in the fridge within 2 hours.",
-  "fil": "Sukatin ang kordero gamit ang thermometer: 63°C man lang, ipahinga ng 3 minuto, at sa lutong ito dapat madaling himayin. Palamigin agad ang tirang karne at kanin, ilagay sa ref sa loob ng 2 oras.",
-  "it": "Controlla l'agnello con un termometro: almeno 63°C, con 3 minuti di riposo, e per questo piatto così tenero da sfaldarsi. Raffredda presto carne e riso avanzati e mettili in frigo entro 2 ore."
- },
- "checked": [
-  {
-   "url": "https://gulfnews.com/food/cooking-cuisines/heres-how-to-make-yemeni-mandi-1.1609266900467",
-   "title": "Here's how to make Yemeni Mandi - Gulf News"
-  },
-  {
-   "url": "https://www.iccadubai.ae/stockpot/lamb-mandi-recipe-authentic-yemeni-slow-cooked-lamb-and-rice",
-   "title": "Lamb mandi - ICCA Dubai"
-  },
-  {
-   "url": "https://www.dimitrasdishes.com/lamb-mandi-with-shanks-yemeni-recipe/",
-   "title": "Lamb mandi with shanks - Dimitra's Dishes"
-  }
- ],
- "unsure": "Mandi is often cooked in a pit or smoked with charcoal; this home version uses the oven and has less smoke. The rice liquid is an estimate; tray juices vary. The spice amounts are ordinary ones chosen from the picture. Only search extracts were read. Nobody has cooked this yet."
+  ],
+  "unsure": "Mandi is often cooked in a pit or smoked with charcoal; this home version uses the oven and has less smoke. The rice liquid is an estimate; tray juices vary. The spice amounts are ordinary ones chosen from the picture. Only search extracts were read. Nobody has cooked this yet."
 }

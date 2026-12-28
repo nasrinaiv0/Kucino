@@ -16,11 +16,6 @@
     "cook": 15,
     "wait": 30
   },
-  "place": {
-    "en": "Maldives",
-    "fil": "Maldives",
-    "it": "Maldive"
-  },
   "parts": [
     {
       "name": {

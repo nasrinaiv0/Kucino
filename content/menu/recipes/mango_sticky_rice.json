@@ -1,285 +1,280 @@
 {
- "id": "mango_sticky_rice",
- "about": {
-  "en": "Warm sticky rice soaked in sweet coconut milk, with ripe mango, a salted coconut sauce and crunchy mung beans.",
-  "fil": "Maligamgam na malagkit na ibinabad sa matamis na gata, may hinog na mangga, maalat-alat na gata sauce at malutong na munggo.",
-  "it": "Riso glutinoso tiepido impregnato di latte di cocco dolce, con mango maturo, salsa di cocco salata e fagioli mung croccanti."
- },
- "drink": {
-  "en": "Jasmine tea",
-  "fil": "Jasmine tea",
-  "it": "Tè al gelsomino"
- },
- "serves": 4,
- "minutes": {
-  "prep": 20,
-  "cook": 45,
-  "wait": 260
- },
- "place": {
-  "en": "Thailand",
-  "fil": "Thailand",
-  "it": "Thailandia"
- },
- "parts": [
-  {
-   "name": null,
-   "lines": [
+  "id": "mango_sticky_rice",
+  "about": {
+    "en": "Warm sticky rice soaked in sweet coconut milk, with ripe mango, a salted coconut sauce and crunchy mung beans.",
+    "fil": "Maligamgam na malagkit na ibinabad sa matamis na gata, may hinog na mangga, maalat-alat na gata sauce at malutong na munggo.",
+    "it": "Riso glutinoso tiepido impregnato di latte di cocco dolce, con mango maturo, salsa di cocco salata e fagioli mung croccanti."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 45,
+    "wait": 260
+  },
+  "parts": [
     {
-     "food": {
-      "en": "Sticky rice",
-      "fil": "Malagkit na bigas",
-      "it": "Riso glutinoso"
-     },
-     "amount": {
-      "min": "300",
-      "unit": "g"
-     },
-     "how": {
-      "en": "Thai long grain",
-      "fil": "Thai na mahaba ang butil",
-      "it": "thailandese a chicco lungo"
-     }
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sticky rice",
+            "fil": "Malagkit na bigas",
+            "it": "Riso glutinoso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "Thai long grain",
+            "fil": "Thai na mahaba ang butil",
+            "it": "thailandese a chicco lungo"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking the rice",
+            "fil": "Tubig na pambabad ng bigas",
+            "it": "Acqua per l'ammollo del riso"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig para sa steamer",
+            "it": "Acqua per il vapore"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan leaves",
+            "fil": "Dahon ng pandan",
+            "it": "Foglie di pandan"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "each tied in a knot",
+            "fil": "ibuhol ang bawat isa",
+            "it": "ciascuna annodata"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "full fat, stirred",
+            "fil": "purong gata, haluin",
+            "it": "intero, mescolato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "g"
+          },
+          "how": {
+            "en": "save 1 tbsp for the sauce",
+            "fil": "magtabi ng 1 tbsp para sa sauce",
+            "it": "tieni 1 tbsp per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "save a pinch for the sauce",
+            "fil": "magtabi ng kurot para sa sauce",
+            "it": "tienine un pizzico per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice flour",
+            "fil": "Galapong (rice flour)",
+            "it": "Farina di riso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the sauce",
+            "fil": "para sa sauce",
+            "it": "per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the flour",
+            "fil": "Tubig para sa rice flour",
+            "it": "Acqua per la farina"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Water for soaking the rice",
-      "fil": "Tubig na pambabad ng bigas",
-      "it": "Acqua per l'ammollo del riso"
-     },
-     "amount": {
-      "min": "900",
-      "unit": "ml"
-     }
-    },
-    {
-     "food": {
-      "en": "Water for steaming",
-      "fil": "Tubig para sa steamer",
-      "it": "Acqua per il vapore"
-     },
-     "amount": {
-      "min": "1000",
-      "unit": "ml"
-     }
-    },
-    {
-     "food": {
-      "en": "Pandan leaves",
-      "fil": "Dahon ng pandan",
-      "it": "Foglie di pandan"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "leaf"
-     },
-     "how": {
-      "en": "each tied in a knot",
-      "fil": "ibuhol ang bawat isa",
-      "it": "ciascuna annodata"
-     }
-    },
-    {
-     "food": {
-      "en": "Coconut milk",
-      "fil": "Gata",
-      "it": "Latte di cocco"
-     },
-     "amount": {
-      "min": "400",
-      "unit": "ml"
-     },
-     "how": {
-      "en": "full fat, stirred",
-      "fil": "purong gata, haluin",
-      "it": "intero, mescolato"
-     }
-    },
-    {
-     "food": {
-      "en": "Sugar",
-      "fil": "Asukal",
-      "it": "Zucchero"
-     },
-     "amount": {
-      "min": "90",
-      "unit": "g"
-     },
-     "how": {
-      "en": "save 1 tbsp for the sauce",
-      "fil": "magtabi ng 1 tbsp para sa sauce",
-      "it": "tieni 1 tbsp per la salsa"
-     }
-    },
-    {
-     "food": {
-      "en": "Salt",
-      "fil": "Asin",
-      "it": "Sale"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tsp"
-     },
-     "how": {
-      "en": "save a pinch for the sauce",
-      "fil": "magtabi ng kurot para sa sauce",
-      "it": "tienine un pizzico per la salsa"
-     }
-    },
-    {
-     "food": {
-      "en": "Rice flour",
-      "fil": "Galapong (rice flour)",
-      "it": "Farina di riso"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     },
-     "how": {
-      "en": "for the sauce",
-      "fil": "para sa sauce",
-      "it": "per la salsa"
-     }
-    },
-    {
-     "food": {
-      "en": "Water for the flour",
-      "fil": "Tubig para sa rice flour",
-      "it": "Acqua per la farina"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tbsp"
-     }
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Split yellow mung beans",
+            "fil": "Hinating dilaw na munggo",
+            "it": "Fagioli mung gialli decorticati"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the beans",
+            "fil": "Tubig para sa munggo",
+            "it": "Acqua per i fagioli"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ripe mangoes",
+            "fil": "Hinog na mangga",
+            "it": "Manghi maturi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sweet yellow ones",
+            "fil": "matamis at dilaw",
+            "it": "gialli e dolci"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": {
-    "en": "To serve",
-    "fil": "Panghain",
-    "it": "Per servire"
-   },
-   "lines": [
+  ],
+  "steps": [
     {
-     "food": {
-      "en": "Split yellow mung beans",
-      "fil": "Hinating dilaw na munggo",
-      "it": "Fagioli mung gialli decorticati"
-     },
-     "amount": {
-      "min": "30",
-      "unit": "g"
-     }
+      "text": {
+        "en": "Rinse the rice until the water runs clearer. Soak it in its water, then drain.",
+        "fil": "Hugasan ang malagkit hanggang luminaw ang tubig. Ibabad sa tubig nito, saka patuluin.",
+        "it": "Sciacqua il riso finché l'acqua è più chiara. Mettilo in ammollo nella sua acqua, poi scolalo."
+      },
+      "minutes": 240
     },
     {
-     "food": {
-      "en": "Water for the beans",
-      "fil": "Tubig para sa munggo",
-      "it": "Acqua per i fagioli"
-     },
-     "amount": {
-      "min": "500",
-      "unit": "ml"
-     }
+      "text": {
+        "en": "Steam the rice in a cloth-lined basket over the steaming water, with one pandan knot, until tender. Turn once.",
+        "fil": "I-steam ang malagkit sa steamer na may tela, sa ibabaw ng tubig, kasama ang isang pandan, hanggang lumambot. Baligtarin minsan.",
+        "it": "Cuoci il riso al vapore in un cestello foderato, con un nodo di pandan, finché è tenero. Giralo una volta."
+      },
+      "minutes": 25
     },
     {
-     "food": {
-      "en": "Ripe mangoes",
-      "fil": "Hinog na mangga",
-      "it": "Manghi maturi"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "sweet yellow ones",
-      "fil": "matamis at dilaw",
-      "it": "gialli e dolci"
-     }
+      "text": {
+        "en": "Boil the beans in their water until just tender. Drain and pat dry. Toast in a dry pan on low heat until golden and crunchy.",
+        "fil": "Pakuluan ang munggo sa tubig nito hanggang bahagyang lumambot. Patuluin at tuyuin. Isangag sa tuyong kawali sa mahinang apoy hanggang golden at malutong.",
+        "it": "Lessa i fagioli nella loro acqua finché sono appena teneri. Scolali e asciugali. Tostali in padella asciutta a fuoco basso finché sono dorati e croccanti."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Warm three quarters of the coconut milk with sugar, salt and one pandan knot until dissolved. Do not boil.",
+        "fil": "Initin ang tatlong-kapat ng gata kasama ang asukal, asin at isang pandan hanggang matunaw. Huwag pakuluin.",
+        "it": "Scalda tre quarti del latte di cocco con zucchero, sale e un nodo di pandan finché si sciolgono. Non bollire."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Pour it over the hot rice in a bowl. Stir gently, cover and let it soak in.",
+        "fil": "Ibuhos sa mainit na malagkit sa mangkok. Haluin nang dahan-dahan, takpan at hayaang sipsipin.",
+        "it": "Versalo sul riso caldo in una ciotola. Mescola piano, copri e lascia assorbire."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Simmer the rest of the coconut milk with the saved sugar, salt and last pandan. Stir in flour mixed with its water until thick.",
+        "fil": "Pakuluan nang mahina ang natirang gata, itinabing asukal, asin at huling pandan. Ihalo ang rice flour na tinunaw sa tubig hanggang lumapot.",
+        "it": "Scalda il latte di cocco rimasto con zucchero e sale tenuti da parte e l'ultimo pandan. Unisci la farina sciolta nell'acqua finché addensa."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Peel and slice the mangoes. Serve with mounds of rice, sauce on top and the crunchy beans.",
+        "fil": "Balatan at hiwain ang mangga. Ihain kasama ang hinubog na malagkit, sauce sa ibabaw at malutong na munggo.",
+        "it": "Sbuccia e affetta i manghi. Servi con cupole di riso, la salsa sopra e i fagioli croccanti."
+      },
+      "minutes": null
     }
-   ]
-  }
- ],
- "steps": [
-  {
-   "text": {
-    "en": "Rinse the rice until the water runs clearer. Soak it in its water, then drain.",
-    "fil": "Hugasan ang malagkit hanggang luminaw ang tubig. Ibabad sa tubig nito, saka patuluin.",
-    "it": "Sciacqua il riso finché l'acqua è più chiara. Mettilo in ammollo nella sua acqua, poi scolalo."
-   },
-   "minutes": 240
+  ],
+  "safety": {
+    "en": "Serve the rice within 2 hours, or put it in the fridge: cooked rice and coconut milk left out can make you ill. Wash the mangoes before you cut them.",
+    "fil": "Ihain ang malagkit sa loob ng 2 oras o ilagay sa ref: nakakasakit ang kanin at gata na iniwan sa labas. Hugasan ang mangga bago hiwain.",
+    "it": "Servi il riso entro 2 ore oppure mettilo in frigo: riso cotto e latte di cocco lasciati fuori possono far stare male. Lava i manghi prima di tagliarli."
   },
-  {
-   "text": {
-    "en": "Steam the rice in a cloth-lined basket over the steaming water, with one pandan knot, until tender. Turn once.",
-    "fil": "I-steam ang malagkit sa steamer na may tela, sa ibabaw ng tubig, kasama ang isang pandan, hanggang lumambot. Baligtarin minsan.",
-    "it": "Cuoci il riso al vapore in un cestello foderato, con un nodo di pandan, finché è tenero. Giralo una volta."
-   },
-   "minutes": 25
-  },
-  {
-   "text": {
-    "en": "Boil the beans in their water until just tender. Drain and pat dry. Toast in a dry pan on low heat until golden and crunchy.",
-    "fil": "Pakuluan ang munggo sa tubig nito hanggang bahagyang lumambot. Patuluin at tuyuin. Isangag sa tuyong kawali sa mahinang apoy hanggang golden at malutong.",
-    "it": "Lessa i fagioli nella loro acqua finché sono appena teneri. Scolali e asciugali. Tostali in padella asciutta a fuoco basso finché sono dorati e croccanti."
-   },
-   "minutes": 25
-  },
-  {
-   "text": {
-    "en": "Warm three quarters of the coconut milk with sugar, salt and one pandan knot until dissolved. Do not boil.",
-    "fil": "Initin ang tatlong-kapat ng gata kasama ang asukal, asin at isang pandan hanggang matunaw. Huwag pakuluin.",
-    "it": "Scalda tre quarti del latte di cocco con zucchero, sale e un nodo di pandan finché si sciolgono. Non bollire."
-   },
-   "minutes": 3
-  },
-  {
-   "text": {
-    "en": "Pour it over the hot rice in a bowl. Stir gently, cover and let it soak in.",
-    "fil": "Ibuhos sa mainit na malagkit sa mangkok. Haluin nang dahan-dahan, takpan at hayaang sipsipin.",
-    "it": "Versalo sul riso caldo in una ciotola. Mescola piano, copri e lascia assorbire."
-   },
-   "minutes": 20
-  },
-  {
-   "text": {
-    "en": "Simmer the rest of the coconut milk with the saved sugar, salt and last pandan. Stir in flour mixed with its water until thick.",
-    "fil": "Pakuluan nang mahina ang natirang gata, itinabing asukal, asin at huling pandan. Ihalo ang rice flour na tinunaw sa tubig hanggang lumapot.",
-    "it": "Scalda il latte di cocco rimasto con zucchero e sale tenuti da parte e l'ultimo pandan. Unisci la farina sciolta nell'acqua finché addensa."
-   },
-   "minutes": 3
-  },
-  {
-   "text": {
-    "en": "Peel and slice the mangoes. Serve with mounds of rice, sauce on top and the crunchy beans.",
-    "fil": "Balatan at hiwain ang mangga. Ihain kasama ang hinubog na malagkit, sauce sa ibabaw at malutong na munggo.",
-    "it": "Sbuccia e affetta i manghi. Servi con cupole di riso, la salsa sopra e i fagioli croccanti."
-   },
-   "minutes": null
-  }
- ],
- "safety": {
-  "en": "Serve the rice within 2 hours, or put it in the fridge: cooked rice and coconut milk left out can make you ill. Wash the mangoes before you cut them.",
-  "fil": "Ihain ang malagkit sa loob ng 2 oras o ilagay sa ref: nakakasakit ang kanin at gata na iniwan sa labas. Hugasan ang mangga bago hiwain.",
-  "it": "Servi il riso entro 2 ore oppure mettilo in frigo: riso cotto e latte di cocco lasciati fuori possono far stare male. Lava i manghi prima di tagliarli."
- },
- "checked": [
-  {
-   "url": "https://hot-thai-kitchen.com/mango-sticky-rice",
-   "title": "mango sticky rice (Hot Thai Kitchen)"
-  },
-  {
-   "url": "https://www.americastestkitchen.com/cooksillustrated/recipes/15488-khao-niaow-ma-muang-sticky-rice-with-mango",
-   "title": "Khao Niaow Ma Muang (Sticky Rice with Mango)"
-  },
-  {
-   "url": "https://www.vegrecipesofindia.com/mango-sticky-rice/",
-   "title": "Mango Sticky Rice Recipe"
-  }
- ],
- "unsure": "The pictures show pale green or white rice: pandan gives scent here and only a faint tint, if any. Rice flour is not in the ingredients picture but the sauce looks thickened. The beans are boiled first so they are done and not hard, but how crunchy they get is not tested; bought crispy mung beans are an easy swap. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+  "checked": [
+    {
+      "url": "https://hot-thai-kitchen.com/mango-sticky-rice",
+      "title": "mango sticky rice (Hot Thai Kitchen)"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/cooksillustrated/recipes/15488-khao-niaow-ma-muang-sticky-rice-with-mango",
+      "title": "Khao Niaow Ma Muang (Sticky Rice with Mango)"
+    },
+    {
+      "url": "https://www.vegrecipesofindia.com/mango-sticky-rice/",
+      "title": "Mango Sticky Rice Recipe"
+    }
+  ],
+  "unsure": "The pictures show pale green or white rice: pandan gives scent here and only a faint tint, if any. Rice flour is not in the ingredients picture but the sauce looks thickened. The beans are boiled first so they are done and not hard, but how crunchy they get is not tested; bought crispy mung beans are an easy swap. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
 }

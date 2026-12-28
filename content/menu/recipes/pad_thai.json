@@ -1,402 +1,397 @@
 {
- "id": "pad_thai",
- "about": {
-  "en": "Flat rice noodles fried with prawns, egg, tofu and a sweet and sour tamarind sauce. Served with peanuts, bean sprouts, chives and lime.",
-  "fil": "Malapad na rice noodles na ginisa sa hipon, itlog, tokwa at matamis-maasim na sampalok sauce. May mani, toge, chives at dayap.",
-  "it": "Tagliatelle di riso saltate con gamberi, uova, tofu e una salsa agrodolce al tamarindo. Servite con arachidi, germogli di fagioli mung, erba cipollina cinese e lime."
- },
- "drink": {
-  "en": "Iced lemongrass tea",
-  "fil": "Malamig na tanglad tea",
-  "it": "Tè freddo alla citronella"
- },
- "serves": 4,
- "minutes": {
-  "prep": 30,
-  "cook": 20,
-  "wait": 30
- },
- "place": {
-  "en": "Thailand",
-  "fil": "Thailand",
-  "it": "Thailandia"
- },
- "parts": [
-  {
-   "name": null,
-   "lines": [
+  "id": "pad_thai",
+  "about": {
+    "en": "Flat rice noodles fried with prawns, egg, tofu and a sweet and sour tamarind sauce. Served with peanuts, bean sprouts, chives and lime.",
+    "fil": "Malapad na rice noodles na ginisa sa hipon, itlog, tokwa at matamis-maasim na sampalok sauce. May mani, toge, chives at dayap.",
+    "it": "Tagliatelle di riso saltate con gamberi, uova, tofu e una salsa agrodolce al tamarindo. Servite con arachidi, germogli di fagioli mung, erba cipollina cinese e lime."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na tanglad tea",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 20,
+    "wait": 30
+  },
+  "parts": [
     {
-     "food": {
-      "en": "Flat rice noodles",
-      "fil": "Malapad na rice noodles",
-      "it": "Tagliatelle di riso"
-     },
-     "amount": {
-      "min": "250",
-      "unit": "g"
-     },
-     "how": {
-      "en": "dried",
-      "fil": "tuyo",
-      "it": "secche"
-     }
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flat rice noodles",
+            "fil": "Malapad na rice noodles",
+            "it": "Tagliatelle di riso"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried",
+            "fil": "tuyo",
+            "it": "secche"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        },
+        {
+          "food": {
+            "en": "Raw prawns",
+            "fil": "Hilaw na hipon",
+            "it": "Gamberi crudi"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, tails on",
+            "fil": "binalatan, may buntot",
+            "it": "sgusciati, con la coda"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "duck eggs, as in the picture, or hen eggs",
+            "fil": "itlog ng pato gaya sa larawan, o manok",
+            "it": "di anatra come nella foto, o di gallina"
+          }
+        },
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick sticks",
+            "fil": "hiniwang pahaba",
+            "it": "a bastoncini"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallot o sibuyas Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettati"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried shrimp",
+            "fil": "Hibe",
+            "it": "Gamberetti secchi"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet preserved radish",
+            "fil": "Matamis na inimbak na labanos",
+            "it": "Rapa dolce conservata"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic chives",
+            "fil": "Chinese chives (kutsay)",
+            "it": "Erba cipollina cinese"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cut in finger lengths",
+            "fil": "hiniwang kasinghaba ng daliri",
+            "it": "a pezzi lunghi un dito"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di fagioli mung"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Water for soaking",
-      "fil": "Tubig na pambabad",
-      "it": "Acqua per l'ammollo"
-     },
-     "amount": {
-      "min": "1500",
-      "unit": "ml"
-     },
-     "how": {
-      "en": "warm",
-      "fil": "maligamgam",
-      "it": "tiepida"
-     }
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tamarind paste",
+            "fil": "Sampalok paste",
+            "it": "Pasta di tamarindo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "thin kind, no seeds; use half if thick and very sour",
+            "fil": "malabnaw, walang buto; kalahati lang kung malapot at sobrang asim",
+            "it": "fluida, senza semi; metà se è densa e molto aspra"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Raw prawns",
-      "fil": "Hilaw na hipon",
-      "it": "Gamberi crudi"
-     },
-     "amount": {
-      "min": "300",
-      "unit": "g"
-     },
-     "how": {
-      "en": "peeled, tails on",
-      "fil": "binalatan, may buntot",
-      "it": "sgusciati, con la coda"
-     }
-    },
-    {
-     "food": {
-      "en": "Cooking oil",
-      "fil": "Mantika",
-      "it": "Olio di semi"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "tbsp"
-     }
-    },
-    {
-     "food": {
-      "en": "Eggs",
-      "fil": "Itlog",
-      "it": "Uova"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "duck eggs, as in the picture, or hen eggs",
-      "fil": "itlog ng pato gaya sa larawan, o manok",
-      "it": "di anatra come nella foto, o di gallina"
-     }
-    },
-    {
-     "food": {
-      "en": "Firm tofu",
-      "fil": "Matigas na tokwa",
-      "it": "Tofu compatto"
-     },
-     "amount": {
-      "min": "150",
-      "unit": "g"
-     },
-     "how": {
-      "en": "in thick sticks",
-      "fil": "hiniwang pahaba",
-      "it": "a bastoncini"
-     }
-    },
-    {
-     "food": {
-      "en": "Shallots",
-      "fil": "Shallot o sibuyas Tagalog",
-      "it": "Scalogni"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "sliced",
-      "fil": "hiniwa",
-      "it": "affettati"
-     }
-    },
-    {
-     "food": {
-      "en": "Dried shrimp",
-      "fil": "Hibe",
-      "it": "Gamberetti secchi"
-     },
-     "amount": {
-      "min": "30",
-      "unit": "g"
-     }
-    },
-    {
-     "food": {
-      "en": "Sweet preserved radish",
-      "fil": "Matamis na inimbak na labanos",
-      "it": "Rapa dolce conservata"
-     },
-     "amount": {
-      "min": "40",
-      "unit": "g"
-     },
-     "how": {
-      "en": "chopped",
-      "fil": "tinadtad",
-      "it": "tritata"
-     }
-    },
-    {
-     "food": {
-      "en": "Garlic chives",
-      "fil": "Chinese chives (kutsay)",
-      "it": "Erba cipollina cinese"
-     },
-     "amount": {
-      "min": "100",
-      "unit": "g"
-     },
-     "how": {
-      "en": "cut in finger lengths",
-      "fil": "hiniwang kasinghaba ng daliri",
-      "it": "a pezzi lunghi un dito"
-     }
-    },
-    {
-     "food": {
-      "en": "Bean sprouts",
-      "fil": "Toge",
-      "it": "Germogli di fagioli mung"
-     },
-     "amount": {
-      "min": "200",
-      "unit": "g"
-     },
-     "how": {
-      "en": "washed",
-      "fil": "hinugasan",
-      "it": "lavati"
-     }
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Sinangag na mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "tritate grosse"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli flakes",
+            "fil": "Chili flakes",
+            "it": "Peperoncino in scaglie"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in wedges",
+            "fil": "hiniwa nang pahaba",
+            "it": "a spicchi"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": {
-    "en": "Sauce",
-    "fil": "Sauce",
-    "it": "Salsa"
-   },
-   "lines": [
+  ],
+  "steps": [
     {
-     "food": {
-      "en": "Tamarind paste",
-      "fil": "Sampalok paste",
-      "it": "Pasta di tamarindo"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "tbsp"
-     },
-     "how": {
-      "en": "thin kind, no seeds; use half if thick and very sour",
-      "fil": "malabnaw, walang buto; kalahati lang kung malapot at sobrang asim",
-      "it": "fluida, senza semi; metà se è densa e molto aspra"
-     }
+      "text": {
+        "en": "Soak the noodles in the warm water until bendy but still firm. Drain.",
+        "fil": "Ibabad ang noodles sa maligamgam na tubig hanggang nababaluktot pero matigas pa. Patuluin.",
+        "it": "Metti le tagliatelle in ammollo nell'acqua tiepida finché sono flessibili ma ancora sode. Scolale."
+      },
+      "minutes": 30
     },
     {
-     "food": {
-      "en": "Palm sugar",
-      "fil": "Palm sugar",
-      "it": "Zucchero di palma"
-     },
-     "amount": {
-      "min": "60",
-      "unit": "g"
-     },
-     "how": {
-      "en": "chopped",
-      "fil": "tinadtad",
-      "it": "a pezzetti"
-     }
+      "text": {
+        "en": "Warm the tamarind, palm sugar, fish sauce and sauce water, stirring until the sugar melts.",
+        "fil": "Initin ang sampalok, palm sugar, patis at tubig para sa sauce, haluin hanggang matunaw ang asukal.",
+        "it": "Scalda tamarindo, zucchero di palma, salsa di pesce e acqua per la salsa, mescolando finché lo zucchero si scioglie."
+      },
+      "minutes": 3
     },
     {
-     "food": {
-      "en": "Fish sauce",
-      "fil": "Patis",
-      "it": "Salsa di pesce"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "tbsp"
-     }
+      "text": {
+        "en": "In your widest pan, fry the prawns in half of the oil until pink and opaque right through. Take them out.",
+        "fil": "Sa pinakamalapad mong kawali, iprito ang hipon sa kalahati ng mantika hanggang pink at luto na hanggang loob. Hanguin.",
+        "it": "Nella padella più larga, salta i gamberi in metà dell'olio finché sono rosa e opachi anche dentro. Toglili."
+      },
+      "minutes": 3
     },
     {
-     "food": {
-      "en": "Water for the sauce",
-      "fil": "Tubig para sa sauce",
-      "it": "Acqua per la salsa"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "tbsp"
-     }
+      "text": {
+        "en": "In the rest of the oil, fry the tofu until golden. Add shallots, dried shrimp and radish.",
+        "fil": "Sa natirang mantika, iprito ang tokwa hanggang golden. Ilagay ang shallot, hibe at labanos.",
+        "it": "Nell'olio rimasto rosola il tofu finché è dorato. Unisci scalogni, gamberetti secchi e rapa."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the noodles and sauce. Toss on high heat until the noodles are soft. A splash of water helps if they stick.",
+        "fil": "Ilagay ang noodles at sauce. Haluin sa malakas na apoy hanggang lumambot. Magwisik ng kaunting tubig kung dumidikit.",
+        "it": "Aggiungi tagliatelle e salsa. Salta a fuoco alto finché sono morbide. Se si attaccano, spruzza un goccio d'acqua."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Push the noodles aside. Crack in the eggs, scramble until set, then mix through.",
+        "fil": "Itabi ang noodles. Basagin ang itlog, batihin sa kawali hanggang mabuo, saka ihalo.",
+        "it": "Sposta le tagliatelle. Rompi le uova, strapazzale finché sono rapprese, poi mescola."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Return the prawns. Add half of the chives and half of the sprouts, toss briefly and take off the heat.",
+        "fil": "Ibalik ang hipon. Ilagay ang kalahati ng chives at kalahati ng toge, haluin sandali at patayin ang apoy.",
+        "it": "Rimetti i gamberi. Aggiungi metà dell'erba cipollina e metà dei germogli, salta un attimo e spegni."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Plate with the peanuts, chilli flakes, lime, and the rest of the chives and sprouts.",
+        "fil": "Ihain kasama ang mani, chili flakes, dayap, at natitirang chives at toge.",
+        "it": "Impiatta con arachidi, peperoncino, lime e il resto di erba cipollina e germogli."
+      },
+      "minutes": null
     }
-   ]
+  ],
+  "safety": {
+    "en": "Cook the prawns until opaque right through and the eggs until set. Raw sprouts can carry germs: pregnant, young, older or weak people should have them all cooked. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang hipon hanggang hindi na malinaw ang loob at ang itlog hanggang buo. Puwedeng may mikrobyo ang hilaw na toge: para sa buntis, bata, matanda o mahina, lutuin lahat. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci i gamberi finché sono opachi dentro e le uova finché sono rapprese. I germogli crudi possono portare germi: in gravidanza, per bambini, anziani o persone fragili, cuocili tutti. Metti in frigo gli avanzi entro 2 ore."
   },
-  {
-   "name": {
-    "en": "To serve",
-    "fil": "Panghain",
-    "it": "Per servire"
-   },
-   "lines": [
+  "checked": [
     {
-     "food": {
-      "en": "Roasted peanuts",
-      "fil": "Sinangag na mani",
-      "it": "Arachidi tostate"
-     },
-     "amount": {
-      "min": "60",
-      "unit": "g"
-     },
-     "how": {
-      "en": "crushed",
-      "fil": "dinurog",
-      "it": "tritate grosse"
-     }
+      "url": "https://hot-thai-kitchen.com/best-pad-thai/",
+      "title": "Pad Thai (Hot Thai Kitchen)"
     },
     {
-     "food": {
-      "en": "Chilli flakes",
-      "fil": "Chili flakes",
-      "it": "Peperoncino in scaglie"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     }
+      "url": "https://www.sbs.com.au/food/recipe/prawn-pad-thai/hnb94nief",
+      "title": "Prawn pad thai (SBS Food)"
     },
     {
-     "food": {
-      "en": "Limes",
-      "fil": "Dayap",
-      "it": "Lime"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "cut in wedges",
-      "fil": "hiniwa nang pahaba",
-      "it": "a spicchi"
-     }
+      "url": "https://www.saveur.com/article/Recipes/Pad-Thai",
+      "title": "Pad Thai (Saveur)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/fnk/recipes/pad-thai-phat-thai-7151517",
+      "title": "Pad Thai (Phat Thai)"
     }
-   ]
-  }
- ],
- "steps": [
-  {
-   "text": {
-    "en": "Soak the noodles in the warm water until bendy but still firm. Drain.",
-    "fil": "Ibabad ang noodles sa maligamgam na tubig hanggang nababaluktot pero matigas pa. Patuluin.",
-    "it": "Metti le tagliatelle in ammollo nell'acqua tiepida finché sono flessibili ma ancora sode. Scolale."
-   },
-   "minutes": 30
-  },
-  {
-   "text": {
-    "en": "Warm the tamarind, palm sugar, fish sauce and sauce water, stirring until the sugar melts.",
-    "fil": "Initin ang sampalok, palm sugar, patis at tubig para sa sauce, haluin hanggang matunaw ang asukal.",
-    "it": "Scalda tamarindo, zucchero di palma, salsa di pesce e acqua per la salsa, mescolando finché lo zucchero si scioglie."
-   },
-   "minutes": 3
-  },
-  {
-   "text": {
-    "en": "In your widest pan, fry the prawns in half of the oil until pink and opaque right through. Take them out.",
-    "fil": "Sa pinakamalapad mong kawali, iprito ang hipon sa kalahati ng mantika hanggang pink at luto na hanggang loob. Hanguin.",
-    "it": "Nella padella più larga, salta i gamberi in metà dell'olio finché sono rosa e opachi anche dentro. Toglili."
-   },
-   "minutes": 3
-  },
-  {
-   "text": {
-    "en": "In the rest of the oil, fry the tofu until golden. Add shallots, dried shrimp and radish.",
-    "fil": "Sa natirang mantika, iprito ang tokwa hanggang golden. Ilagay ang shallot, hibe at labanos.",
-    "it": "Nell'olio rimasto rosola il tofu finché è dorato. Unisci scalogni, gamberetti secchi e rapa."
-   },
-   "minutes": 5
-  },
-  {
-   "text": {
-    "en": "Add the noodles and sauce. Toss on high heat until the noodles are soft. A splash of water helps if they stick.",
-    "fil": "Ilagay ang noodles at sauce. Haluin sa malakas na apoy hanggang lumambot. Magwisik ng kaunting tubig kung dumidikit.",
-    "it": "Aggiungi tagliatelle e salsa. Salta a fuoco alto finché sono morbide. Se si attaccano, spruzza un goccio d'acqua."
-   },
-   "minutes": 4
-  },
-  {
-   "text": {
-    "en": "Push the noodles aside. Crack in the eggs, scramble until set, then mix through.",
-    "fil": "Itabi ang noodles. Basagin ang itlog, batihin sa kawali hanggang mabuo, saka ihalo.",
-    "it": "Sposta le tagliatelle. Rompi le uova, strapazzale finché sono rapprese, poi mescola."
-   },
-   "minutes": 2
-  },
-  {
-   "text": {
-    "en": "Return the prawns. Add half of the chives and half of the sprouts, toss briefly and take off the heat.",
-    "fil": "Ibalik ang hipon. Ilagay ang kalahati ng chives at kalahati ng toge, haluin sandali at patayin ang apoy.",
-    "it": "Rimetti i gamberi. Aggiungi metà dell'erba cipollina e metà dei germogli, salta un attimo e spegni."
-   },
-   "minutes": 1
-  },
-  {
-   "text": {
-    "en": "Plate with the peanuts, chilli flakes, lime, and the rest of the chives and sprouts.",
-    "fil": "Ihain kasama ang mani, chili flakes, dayap, at natitirang chives at toge.",
-    "it": "Impiatta con arachidi, peperoncino, lime e il resto di erba cipollina e germogli."
-   },
-   "minutes": null
-  }
- ],
- "safety": {
-  "en": "Cook the prawns until opaque right through and the eggs until set. Raw sprouts can carry germs: pregnant, young, older or weak people should have them all cooked. Put leftovers in the fridge within 2 hours.",
-  "fil": "Lutuin ang hipon hanggang hindi na malinaw ang loob at ang itlog hanggang buo. Puwedeng may mikrobyo ang hilaw na toge: para sa buntis, bata, matanda o mahina, lutuin lahat. Ilagay sa ref ang tira sa loob ng 2 oras.",
-  "it": "Cuoci i gamberi finché sono opachi dentro e le uova finché sono rapprese. I germogli crudi possono portare germi: in gravidanza, per bambini, anziani o persone fragili, cuocili tutti. Metti in frigo gli avanzi entro 2 ore."
- },
- "checked": [
-  {
-   "url": "https://hot-thai-kitchen.com/best-pad-thai/",
-   "title": "Pad Thai (Hot Thai Kitchen)"
-  },
-  {
-   "url": "https://www.sbs.com.au/food/recipe/prawn-pad-thai/hnb94nief",
-   "title": "Prawn pad thai (SBS Food)"
-  },
-  {
-   "url": "https://www.saveur.com/article/Recipes/Pad-Thai",
-   "title": "Pad Thai (Saveur)"
-  },
-  {
-   "url": "https://www.foodnetwork.com/fnk/recipes/pad-thai-phat-thai-7151517",
-   "title": "Pad Thai (Phat Thai)"
-  }
- ],
- "unsure": "Sauce amounts are ordinary home amounts; tamarind paste differs a lot in sourness, so taste it. Chilli flakes are seen in the finished dish, not among the ingredients. Garlic is not shown and is left out. The banana leaf and the banana blossom on the table are not included. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+  ],
+  "unsure": "Sauce amounts are ordinary home amounts; tamarind paste differs a lot in sourness, so taste it. Chilli flakes are seen in the finished dish, not among the ingredients. Garlic is not shown and is left out. The banana leaf and the banana blossom on the table are not included. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
 }

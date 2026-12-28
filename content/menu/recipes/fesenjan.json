@@ -1,340 +1,340 @@
 {
- "id": "fesenjan",
- "about": {
-  "en": "Duck simmered slowly in a thick, dark sauce of ground walnuts and pomegranate, sweet and sour. Served with saffron rice and pomegranate seeds.",
-  "fil": "Pato na dahan-dahang pinakuluan sa malapot at maitim na sauce ng giniling na walnut at pomegranate, matamis-maasim. May saffron rice at buto ng pomegranate.",
-  "it": "Anatra cotta lentamente in una salsa densa e scura di noci tritate e melagrana, agrodolce. Servita con riso allo zafferano e chicchi di melagrana."
- },
- "drink": {
-  "en": "Black tea",
-  "fil": "Black tea",
-  "it": "Tè nero"
- },
- "serves": 4,
- "minutes": {
-  "prep": 25,
-  "cook": 140,
-  "wait": 0
- },
- "place": {
-  "en": "Gilan, northern Iran",
-  "fil": "Gilan, hilagang Iran",
-  "it": "Gilan, nord dell'Iran"
- },
- "parts": [
-  {
-   "name": null,
-   "lines": [
+  "id": "fesenjan",
+  "about": {
+    "en": "Duck simmered slowly in a thick, dark sauce of ground walnuts and pomegranate, sweet and sour. Served with saffron rice and pomegranate seeds.",
+    "fil": "Pato na dahan-dahang pinakuluan sa malapot at maitim na sauce ng giniling na walnut at pomegranate, matamis-maasim. May saffron rice at buto ng pomegranate.",
+    "it": "Anatra cotta lentamente in una salsa densa e scura di noci tritate e melagrana, agrodolce. Servita con riso allo zafferano e chicchi di melagrana."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Black tea",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 140,
+    "wait": 0
+  },
+  "place": {
+    "en": "Gilan",
+    "fil": "Gilan",
+    "it": "Gilan"
+  },
+  "parts": [
     {
-     "food": {
-      "en": "Duck legs",
-      "fil": "Hita ng pato",
-      "it": "Cosce d'anatra"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "halal duck",
-      "fil": "halal na pato",
-      "it": "anatra halal"
-     }
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Duck legs",
+            "fil": "Hita ng pato",
+            "it": "Cosce d'anatra"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal duck",
+            "fil": "halal na pato",
+            "it": "anatra halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Duck breasts",
+            "fil": "Pitso ng pato",
+            "it": "Petti d'anatra"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal duck, each cut in half",
+            "fil": "halal na pato, hatiin sa dalawa",
+            "it": "anatra halal, tagliati a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Walnuts",
+            "fil": "Walnut",
+            "it": "Noci"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shelled",
+            "fil": "walang balat",
+            "it": "sgusciate"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "hiniwa nang maliliit",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Pomegranate molasses",
+            "fil": "Pomegranate molasses",
+            "it": "Melassa di melagrana"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "more if too sour",
+            "fil": "dagdagan kung maasim",
+            "it": "di più se è troppo aspra"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Cinnamon stick",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Nutmeg",
+            "fil": "Nutmeg",
+            "it": "Noce moscata"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Duck breasts",
-      "fil": "Pitso ng pato",
-      "it": "Petti d'anatra"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "halal duck, each cut in half",
-      "fil": "halal na pato, hatiin sa dalawa",
-      "it": "anatra halal, tagliati a metà"
-     }
-    },
-    {
-     "food": {
-      "en": "Walnuts",
-      "fil": "Walnut",
-      "it": "Noci"
-     },
-     "amount": {
-      "min": "300",
-      "unit": "g"
-     },
-     "how": {
-      "en": "shelled",
-      "fil": "walang balat",
-      "it": "sgusciate"
-     }
-    },
-    {
-     "food": {
-      "en": "Onions",
-      "fil": "Sibuyas",
-      "it": "Cipolle"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "chopped small",
-      "fil": "hiniwa nang maliliit",
-      "it": "tritate"
-     }
-    },
-    {
-     "food": {
-      "en": "Pomegranate molasses",
-      "fil": "Pomegranate molasses",
-      "it": "Melassa di melagrana"
-     },
-     "amount": {
-      "min": "100",
-      "unit": "ml"
-     }
-    },
-    {
-     "food": {
-      "en": "Brown sugar",
-      "fil": "Brown sugar",
-      "it": "Zucchero di canna"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tbsp"
-     },
-     "how": {
-      "en": "more if too sour",
-      "fil": "dagdagan kung maasim",
-      "it": "di più se è troppo aspra"
-     }
-    },
-    {
-     "food": {
-      "en": "Cinnamon sticks",
-      "fil": "Cinnamon stick",
-      "it": "Stecche di cannella"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     }
-    },
-    {
-     "food": {
-      "en": "Nutmeg",
-      "fil": "Nutmeg",
-      "it": "Noce moscata"
-     },
-     "amount": {
-      "min": "1/4",
-      "unit": "tsp"
-     },
-     "how": {
-      "en": "grated",
-      "fil": "ginadgad",
-      "it": "grattugiata"
-     }
-    },
-    {
-     "food": {
-      "en": "Salt",
-      "fil": "Asin",
-      "it": "Sale"
-     },
-     "amount": {
-      "min": "3/2",
-      "unit": "tsp"
-     }
-    },
-    {
-     "food": {
-      "en": "Water for the sauce",
-      "fil": "Tubig para sa sauce",
-      "it": "Acqua per la salsa"
-     },
-     "amount": {
-      "min": "750",
-      "unit": "ml"
-     },
-     "how": {
-      "en": "cold",
-      "fil": "malamig",
-      "it": "fredda"
-     }
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "350",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "550",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "threads",
+            "fil": "hibla",
+            "it": "in stimmi"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the saffron",
+            "fil": "Mainit na tubig para sa saffron",
+            "it": "Acqua calda per lo zafferano"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Pomegranate seeds",
+            "fil": "Buto ng pomegranate",
+            "it": "Chicchi di melagrana"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": {
-    "en": "To serve",
-    "fil": "Panghain",
-    "it": "Per servire"
-   },
-   "lines": [
+  ],
+  "steps": [
     {
-     "food": {
-      "en": "Basmati rice",
-      "fil": "Basmati rice",
-      "it": "Riso basmati"
-     },
-     "amount": {
-      "min": "350",
-      "unit": "g"
-     },
-     "how": {
-      "en": "rinsed",
-      "fil": "hinugasan",
-      "it": "sciacquato"
-     }
+      "text": {
+        "en": "Toast the walnuts in a dry pan, stirring, until they smell good. Cool, then grind to a fine paste.",
+        "fil": "I-toast ang walnut sa tuyong kawali habang hinahalo hanggang bumango. Palamigin, saka gilingin nang pinong-pino.",
+        "it": "Tosta le noci in padella senza olio, mescolando, finché profumano. Falle raffreddare e tritale fino a una pasta fine."
+      },
+      "minutes": 5
     },
     {
-     "food": {
-      "en": "Water for the rice",
-      "fil": "Tubig para sa kanin",
-      "it": "Acqua per il riso"
-     },
-     "amount": {
-      "min": "550",
-      "unit": "ml"
-     }
+      "text": {
+        "en": "Score the duck skin. Brown the duck in a heavy pot, skin down first. Take it out and keep 2 tbsp of the fat.",
+        "fil": "Gilitan ang balat ng pato. Papulahin sa makapal na kaldero, balat muna sa ilalim. Hanguin at magtira ng 2 tbsp ng mantika.",
+        "it": "Incidi la pelle dell'anatra. Rosolala in una pentola pesante, prima dal lato della pelle. Toglila e tieni 2 tbsp del grasso."
+      },
+      "minutes": 12
     },
     {
-     "food": {
-      "en": "Saffron",
-      "fil": "Saffron",
-      "it": "Zafferano"
-     },
-     "amount": {
-      "min": "1/4",
-      "unit": "tsp"
-     },
-     "how": {
-      "en": "threads",
-      "fil": "hibla",
-      "it": "in stimmi"
-     }
+      "text": {
+        "en": "Fry the onions in that fat until golden. The duck is not cooked through yet, so wash your hands and tongs after touching it.",
+        "fil": "Igisa ang sibuyas sa mantikang iyon hanggang golden. Hindi pa luto ang loob ng pato, kaya hugasan ang kamay at sipit pagkahawak dito.",
+        "it": "Soffriggi le cipolle in quel grasso finché sono dorate. L'anatra dentro è ancora cruda: lava mani e pinze dopo averla toccata."
+      },
+      "minutes": 10
     },
     {
-     "food": {
-      "en": "Hot water for the saffron",
-      "fil": "Mainit na tubig para sa saffron",
-      "it": "Acqua calda per lo zafferano"
-     },
-     "amount": {
-      "min": "3",
-      "unit": "tbsp"
-     }
+      "text": {
+        "en": "Add walnuts, sauce water, cinnamon, nutmeg and the duck. Bring to a boil. Cover and simmer very low, stirring often so nothing catches.",
+        "fil": "Ilagay ang walnut, tubig para sa sauce, cinnamon, nutmeg at ang pato. Pakuluin. Takpan at pakuluan sa pinakamahina, haluin madalas para hindi dumikit.",
+        "it": "Aggiungi noci, acqua per la salsa, cannella, noce moscata e l'anatra. Porta a bollore. Copri e fai sobbollire piano, mescolando spesso perché non si attacchi."
+      },
+      "minutes": 45
     },
     {
-     "food": {
-      "en": "Pomegranate seeds",
-      "fil": "Buto ng pomegranate",
-      "it": "Chicchi di melagrana"
-     },
-     "amount": {
-      "min": "80",
-      "unit": "g"
-     }
+      "text": {
+        "en": "Stir in the molasses, brown sugar and salt. Cover and simmer until the duck is very tender and reaches 74 °C.",
+        "fil": "Ihalo ang molasses, brown sugar at asin. Takpan at pakuluan nang mahina hanggang napakalambot ng pato at umabot sa 74 °C.",
+        "it": "Unisci melassa, zucchero di canna e sale. Copri e cuoci piano finché l'anatra è tenerissima e raggiunge 74 °C."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Meanwhile, cover the rice with its water. Boil, then cook on the lowest heat until tender. Keep covered.",
+        "fil": "Samantala, isaing ang bigas sa tubig nito. Pakuluan, saka hinaan nang husto hanggang lumambot. Panatilihing nakatakip.",
+        "it": "Intanto cuoci il riso nella sua acqua. Porta a bollore, poi tieni al minimo finché è tenero. Lascialo coperto."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Soak the saffron in the hot water. Toss it through a few spoonfuls of the rice.",
+        "fil": "Ibabad ang saffron sa mainit na tubig. Ihalo sa ilang kutsara ng kanin.",
+        "it": "Lascia in infusione lo zafferano nell'acqua calda. Condisci con questo qualche cucchiaio di riso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Skim extra fat off the stew. Scatter pomegranate seeds and serve with the white and yellow rice.",
+        "fil": "Salukin ang sobrang mantika sa ulam. Budburan ng buto ng pomegranate at ihain kasama ang puti at dilaw na kanin.",
+        "it": "Togli il grasso in eccesso. Cospargi con i chicchi di melagrana e servi con il riso bianco e giallo."
+      },
+      "minutes": null
     }
-   ]
-  }
- ],
- "steps": [
-  {
-   "text": {
-    "en": "Toast the walnuts in a dry pan, stirring, until they smell good. Cool, then grind to a fine paste.",
-    "fil": "I-toast ang walnut sa tuyong kawali habang hinahalo hanggang bumango. Palamigin, saka gilingin nang pinong-pino.",
-    "it": "Tosta le noci in padella senza olio, mescolando, finché profumano. Falle raffreddare e tritale fino a una pasta fine."
-   },
-   "minutes": 5
+  ],
+  "safety": {
+    "en": "Cook the duck to 74 °C in the thickest part, and wash hands and board after raw duck. Cool leftovers and put them in the fridge within 2 hours. This dish is full of walnuts, so tell your guests.",
+    "fil": "Lutuin ang pato hanggang 74 °C sa pinakamakapal na parte, at hugasan ang kamay at sangkalan pagkahawak sa hilaw. Palamigin ang tira at ilagay sa ref sa loob ng 2 oras. Puno ng walnut ang ulam, kaya sabihan ang mga bisita.",
+    "it": "Cuoci l'anatra fino a 74 °C nel punto più spesso e lava mani e tagliere dopo averla toccata cruda. Fai raffreddare gli avanzi e mettili in frigo entro 2 ore. Il piatto è pieno di noci: avvisa i tuoi ospiti."
   },
-  {
-   "text": {
-    "en": "Score the duck skin. Brown the duck in a heavy pot, skin down first. Take it out and keep 2 tbsp of the fat.",
-    "fil": "Gilitan ang balat ng pato. Papulahin sa makapal na kaldero, balat muna sa ilalim. Hanguin at magtira ng 2 tbsp ng mantika.",
-    "it": "Incidi la pelle dell'anatra. Rosolala in una pentola pesante, prima dal lato della pelle. Toglila e tieni 2 tbsp del grasso."
-   },
-   "minutes": 12
-  },
-  {
-   "text": {
-    "en": "Fry the onions in that fat until golden. The duck is not cooked through yet, so wash your hands and tongs after touching it.",
-    "fil": "Igisa ang sibuyas sa mantikang iyon hanggang golden. Hindi pa luto ang loob ng pato, kaya hugasan ang kamay at sipit pagkahawak dito.",
-    "it": "Soffriggi le cipolle in quel grasso finché sono dorate. L'anatra dentro è ancora cruda: lava mani e pinze dopo averla toccata."
-   },
-   "minutes": 10
-  },
-  {
-   "text": {
-    "en": "Add walnuts, sauce water, cinnamon, nutmeg and the duck. Bring to a boil. Cover and simmer very low, stirring often so nothing catches.",
-    "fil": "Ilagay ang walnut, tubig para sa sauce, cinnamon, nutmeg at ang pato. Pakuluin. Takpan at pakuluan sa pinakamahina, haluin madalas para hindi dumikit.",
-    "it": "Aggiungi noci, acqua per la salsa, cannella, noce moscata e l'anatra. Porta a bollore. Copri e fai sobbollire piano, mescolando spesso perché non si attacchi."
-   },
-   "minutes": 45
-  },
-  {
-   "text": {
-    "en": "Stir in the molasses, brown sugar and salt. Cover and simmer until the duck is very tender and reaches 74 °C.",
-    "fil": "Ihalo ang molasses, brown sugar at asin. Takpan at pakuluan nang mahina hanggang napakalambot ng pato at umabot sa 74 °C.",
-    "it": "Unisci melassa, zucchero di canna e sale. Copri e cuoci piano finché l'anatra è tenerissima e raggiunge 74 °C."
-   },
-   "minutes": 60
-  },
-  {
-   "text": {
-    "en": "Meanwhile, cover the rice with its water. Boil, then cook on the lowest heat until tender. Keep covered.",
-    "fil": "Samantala, isaing ang bigas sa tubig nito. Pakuluan, saka hinaan nang husto hanggang lumambot. Panatilihing nakatakip.",
-    "it": "Intanto cuoci il riso nella sua acqua. Porta a bollore, poi tieni al minimo finché è tenero. Lascialo coperto."
-   },
-   "minutes": 20
-  },
-  {
-   "text": {
-    "en": "Soak the saffron in the hot water. Toss it through a few spoonfuls of the rice.",
-    "fil": "Ibabad ang saffron sa mainit na tubig. Ihalo sa ilang kutsara ng kanin.",
-    "it": "Lascia in infusione lo zafferano nell'acqua calda. Condisci con questo qualche cucchiaio di riso."
-   },
-   "minutes": 5
-  },
-  {
-   "text": {
-    "en": "Skim extra fat off the stew. Scatter pomegranate seeds and serve with the white and yellow rice.",
-    "fil": "Salukin ang sobrang mantika sa ulam. Budburan ng buto ng pomegranate at ihain kasama ang puti at dilaw na kanin.",
-    "it": "Togli il grasso in eccesso. Cospargi con i chicchi di melagrana e servi con il riso bianco e giallo."
-   },
-   "minutes": null
-  }
- ],
- "safety": {
-  "en": "Cook the duck to 74 °C in the thickest part, and wash hands and board after raw duck. Cool leftovers and put them in the fridge within 2 hours. This dish is full of walnuts, so tell your guests.",
-  "fil": "Lutuin ang pato hanggang 74 °C sa pinakamakapal na parte, at hugasan ang kamay at sangkalan pagkahawak sa hilaw. Palamigin ang tira at ilagay sa ref sa loob ng 2 oras. Puno ng walnut ang ulam, kaya sabihan ang mga bisita.",
-  "it": "Cuoci l'anatra fino a 74 °C nel punto più spesso e lava mani e tagliere dopo averla toccata cruda. Fai raffreddare gli avanzi e mettili in frigo entro 2 ore. Il piatto è pieno di noci: avvisa i tuoi ospiti."
- },
- "checked": [
-  {
-   "url": "https://www.sbs.com.au/food/recipe/duck-fesenjan-slow-cooked-duck-in-a-pomegranate-and-walnut-sauce/3n7j7h9yk",
-   "title": "Duck fesenjan (SBS Food)"
-  },
-  {
-   "url": "https://www.themediterraneandish.com/fesenjan-persian-pomegranate-walnut-stew",
-   "title": "Fesenjan (The Mediterranean Dish)"
-  },
-  {
-   "url": "https://www.saveur.com/article/Recipes/Khoresht-e-Fesenjan/",
-   "title": "Khoresht-e Fesenjan (Chicken and Walnut Stew)"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Fesenj%C4%81n",
-   "title": "Fesenjān"
-  }
- ],
- "unsure": "There is only the ingredients picture, so the finished look is not known. Nutmeg is used because it is in the picture, though the search extracts did not list it. Pomegranate sourness varies, so adjust the sugar. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/duck-fesenjan-slow-cooked-duck-in-a-pomegranate-and-walnut-sauce/3n7j7h9yk",
+      "title": "Duck fesenjan (SBS Food)"
+    },
+    {
+      "url": "https://www.themediterraneandish.com/fesenjan-persian-pomegranate-walnut-stew",
+      "title": "Fesenjan (The Mediterranean Dish)"
+    },
+    {
+      "url": "https://www.saveur.com/article/Recipes/Khoresht-e-Fesenjan/",
+      "title": "Khoresht-e Fesenjan (Chicken and Walnut Stew)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Fesenj%C4%81n",
+      "title": "Fesenjān"
+    }
+  ],
+  "unsure": "There is only the ingredients picture, so the finished look is not known. Nutmeg is used because it is in the picture, though the search extracts did not list it. Pomegranate sourness varies, so adjust the sugar. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
 }

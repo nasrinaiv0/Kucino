@@ -39,6 +39,12 @@ test('the only dishes still to come are named here, with the reason', () => {
     ['khorkhog'],
   )
 })
+test('the place of a dish does not say its country a second time', () => {
+  const name = new Intl.DisplayNames('en', { type: 'region' })
+  for (const { id, place } of drafts)
+    for (const country of known[id]?.country ?? [])
+      assert(!place?.en.split(', ').includes(name.of(country) ?? country), `${id}: ${place?.en}`)
+})
 const foods = (draft: Draft) => draft.parts.flatMap(({ lines }) => lines.map(({ food }) => food.en))
 test('a dish vegetarians are shown names nothing that comes from an animal’s body', () => {
   // Said to warn about it ("no fish sauce", "without lard") is fine in a note, never as a food.
