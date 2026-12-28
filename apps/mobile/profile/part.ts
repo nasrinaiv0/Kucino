@@ -24,13 +24,14 @@ export function part({ title, count, more, busy }: Top, ...inside: Child[]) {
   name.id = `mine-${named++}`
   // Where the part is drawn again under a finger or a key, the heading takes the focus.
   name.tabIndex = -1
-  const top = el('div', 'section-top', name)
   if (count) {
-    // The list says how many it holds to a screen reader, so this is for the eye only.
+    // The list says how many it holds to a screen reader, so this is for the eye only. It is
+    // part of the heading's line, so it follows the last word however the name wraps.
     const number = el('span', 'me-count', new Intl.NumberFormat(writing).format(count))
     number.setAttribute('aria-hidden', 'true')
-    top.append(number)
+    name.append(' ', number)
   }
+  const top = el('div', 'section-top', name)
   if (more) top.append(more)
   const root = el('section', 'mine-part', top, ...inside)
   root.setAttribute('aria-labelledby', name.id)
@@ -49,21 +50,23 @@ export const empty = (title: string, glyph: Glyph, says: string, href: string, l
  * The server has not said yet, or could not be asked, or did not answer. Never "nothing": an
  * empty list would be a guess.
  */
+export const waitWords = () => t('One moment…', 'Sandali lang…', 'Un momento…')
+/** A server that does not answer is not a lost connection, and is not called one. */
+export const unheardWords = (heard: 'offline' | 'silent') =>
+  heard === 'offline'
+    ? t('No connection.', 'Walang koneksyon.', 'Nessuna connessione.')
+    : t('Kucino did not answer.', 'Hindi sumagot ang Kucino.', 'Kucino non ha risposto.')
 export function unheard(title: string, glyph: Glyph, heard: Exclude<Heard, 'yes'>, again: () => void) {
   if (heard === 'waiting') {
     const line = el(
       'p',
       'row entry me-wait',
       icon(glyph, 24),
-      el('span', 'row-text', el('span', '', t('One moment…', 'Sandali lang…', 'Un momento…'))),
+      el('span', 'row-text', el('span', '', waitWords())),
     )
     return part({ title, busy: true }, line)
   }
-  const says =
-    heard === 'offline'
-      ? t('No connection.', 'Walang koneksyon.', 'Nessuna connessione.')
-      : t('Kucino did not answer.', 'Hindi sumagot ang Kucino.', 'Kucino non ha risposto.')
-  const row = entry(heard === 'offline' ? WifiOff : Refresh, says, again)
+  const row = entry(heard === 'offline' ? WifiOff : Refresh, unheardWords(heard), again)
   row.set(t('Try again', 'Subukan muli', 'Riprova'))
   row.root.classList.add('me-again')
   return part({ title }, row.root)

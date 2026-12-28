@@ -15,8 +15,10 @@ import type { Page } from '../shell/page.ts'
 import { el, t } from '../ui.ts'
 import { onWeek, theWeek } from '../week/store.ts'
 import { answerRows } from './answers.ts'
-import { cookedPart, type Doing, lovedPart, weekPart } from './dishes.ts'
-import { type Heard, part } from './part.ts'
+import { allShown, cookedOf, cookedPart, FIRST } from './cooked.ts'
+import { type Doing, lovedOf, lovedPart, swipeBack, weekPart } from './dishes.ts'
+import { type Heard, unheardWords, waitWords } from './part.ts'
+import { place } from './place.ts'
 
 type Actions = Doing & {
   /** Asks one of the first questions again, and calls `refresh` once it is answered. */
@@ -29,19 +31,15 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
   const said = answerRows(actions.origin, actions.ask)
   /** The server was asked and has had its time to answer. */
   let asked = false
-  let drawn = ''
-  // Three places that stay where they are. What stands in each is drawn again when it changes.
-  let shown: HTMLElement[] = [el('div'), el('div'), el('div')]
+  // A server that stays silent is not a lost connection: only the device knows whether it has one.
   const heard = (): Heard =>
-    kitchen.told
-      ? 'yes'
-      : !asked
-        ? 'waiting'
-        : kitchen.disconnected || !navigator.onLine
-          ? 'offline'
-          : 'silent'
+    kitchen.told ? 'yes' : !asked ? 'waiting' : navigator.onLine ? 'silent' : 'offline'
+  // What a screen reader is told when someone asks again: that it waits, and how it ended.
+  const says = el('p', 'me-says')
+  says.setAttribute('role', 'status')
   function again() {
     asked = false
+    says.textContent = waitWords()
     refresh()
     void kitchen
       .reconnect()
@@ -49,36 +47,46 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
       .then(() => {
         asked = true
         refresh()
+        const now = heard()
+        says.textContent = now === 'offline' || now === 'silent' ? unheardWords(now) : ''
       })
+  }
+  const asking = () => ({ ...actions, heard: heard(), again })
+  /** What decides which dishes this person is shown, and which of them carry a sign. */
+  const food = () => [kitchen.every.length, readWish(), eats(), answers()?.countries]
+  /** What the server says matters only while the device has nothing to show. */
+  const unknown = (known: readonly unknown[]) => (known.length ? '' : heard())
+  // Three places that stay where they are. Each is drawn again only when what it shows changes.
+  const week = place(
+    () => [food(), theWeek()],
+    () => weekPart(kitchen, actions),
+  )
+  const loved = place(
+    () => [food(), kitchen.saved, unknown(lovedOf(kitchen))],
+    () => lovedPart(kitchen, asking()),
+    swipeBack,
+  )
+  const cooked = place(
+    () => [food(), kitchen.history, unknown(cookedOf(kitchen)), allShown()],
+    () => cookedPart(kitchen, asking(), showAll),
+  )
+  function showAll() {
+    cooked.refresh()
+    // The first of the rows that were not there before.
+    cooked.root.querySelectorAll<HTMLElement>('.me-list button')[FIRST]?.focus()
   }
   function refresh() {
     said.refresh()
-    // Only what changes the lists draws them again, so a finger or a keyboard keeps its place.
-    const token = JSON.stringify([
-      kitchen.every.length,
-      heard(),
-      kitchen.saved,
-      kitchen.history,
-      theWeek(),
-      eats(),
-      answers()?.countries,
-      readWish(),
-    ])
-    if (token === drawn) return
-    drawn = token
-    const asking = { ...actions, heard: heard(), again }
-    const next = [weekPart(kitchen, actions), lovedPart(kitchen, asking), cookedPart(kitchen, asking)]
-    const held = shown.findIndex((one) => one.contains(document.activeElement))
-    for (const [at, one] of shown.entries()) one.replaceWith(next[at] ?? one)
-    shown = next
-    // The row that was pressed is gone. Its heading says where the keyboard still is.
-    if (held >= 0) shown[held]?.querySelector('h2')?.focus()
+    for (const one of [week, loved, cooked]) one.refresh()
   }
+  refresh()
   const kept = el('a', '', dataName())
   kept.href = DATA
-  const food = part(
-    { title: t('Your food', 'Ang pagkain mo', 'Il tuo cibo') },
-    el('div', 'entries', ...said.rows),
+  // The three answers explain themselves, so the group has a name for a screen reader only.
+  const mine = el('section', 'mine-part', el('div', 'entries', ...said.rows))
+  mine.setAttribute(
+    'aria-label',
+    t('What you told Kucino', 'Ang sinabi mo sa Kucino', 'Cosa hai detto a Kucino'),
   )
   const root = el(
     'main',
@@ -93,30 +101,32 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
         el(
           'p',
           'quiet me-kept',
-          el(
-            'span',
-            '',
-            t(
-              'Kept on this device, and in part on Kucino’s server.',
-              'Nasa device na ito, at bahagi nito ay nasa server ng Kucino.',
-              'Resta su questo dispositivo, e in parte sul server di Kucino.',
-            ),
+          t(
+            'On this device, partly on Kucino’s server.',
+            'Nasa device na ito, bahagi sa server ng Kucino.',
+            'Su questo dispositivo, in parte sul server di Kucino.',
           ),
           ' ',
           kept,
         ),
       ),
-      el('div', 'me-cols', el('div', 'me-col', food, shown[0]), el('div', 'me-col', shown[1], shown[2])),
+      el(
+        'div',
+        'me-cols',
+        el('div', 'me-col', mine, week.root),
+        el('div', 'me-col', loved.root, cooked.root),
+      ),
+      says,
     ),
     head(name, glass(gearLink())),
     actions.back,
   )
-  refresh()
   const forget = onWeek(refresh)
   return {
     root,
     title: `${name} · Kucino`,
     attached() {
+      swipeBack(root)
       void kitchen.refresh().then(() => {
         asked = true
         refresh()

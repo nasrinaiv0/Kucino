@@ -42,7 +42,7 @@ test('while the server has not answered the parts wait, and nothing moves when i
     await expect(part(page, name).getByRole('link')).toHaveCount(0)
   }
   // What this device keeps is there at once.
-  await expect(part(page, 'Your food').getByRole('button')).toHaveCount(3)
+  await expect(part(page, 'What you told Kucino').getByRole('button')).toHaveCount(3)
   await expect(part(page, 'This week')).toContainText('Nothing planned yet.')
   const before = await places(page)
   answer()

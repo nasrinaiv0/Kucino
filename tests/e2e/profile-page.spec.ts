@@ -44,10 +44,13 @@ test('someone new finds what they answered, nothing invented, and one thing to d
   await expect(page.getByRole('button', { name: 'Allergies None chosen' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Countries you love All countries' })).toBeVisible()
   // The three answers are one group, and nothing else is in it.
-  await expect(part(page, 'Your food').getByRole('button')).toHaveCount(3)
+  await expect(part(page, 'What you told Kucino').getByRole('button')).toHaveCount(3)
   // Where it is kept is one line. What is on the server is said, and the rest is one tap away.
-  await expect(page.getByText('Kept on this device, and in part on Kucino’s server.')).toBeVisible()
-  await expect(page.locator('.page-head p')).toHaveCount(1)
+  await expect(page.locator('.page-head p')).toHaveText(
+    /^On this device, partly on Kucino’s server\. Your data$/,
+  )
+  // The group of answers needs no heading: the page has one for each of the other parts only.
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(3)
   await expect(page.locator('.page-head').getByRole('link', { name: 'Your data' })).toHaveAttribute(
     'href',
     '#/settings/data',
@@ -159,9 +162,22 @@ test('a planned dish that has something to avoid says so', async ({ page }) => {
 })
 test('without a connection it says so and offers to try again, and never claims nothing was cooked', async ({
   page,
+  context,
 }) => {
-  await page.route(LIST, (route) => route.abort())
-  await page.goto('/#/profile')
+  // The connection is lost while the server is still being asked, so it has said nothing yet.
+  let lose = () => {}
+  const lost = new Promise<void>((done) => {
+    lose = done
+  })
+  await page.route(LIST, async (route) => {
+    await lost
+    await route.abort()
+  })
+  await page.goto('/#/')
+  await expect(title(page)).toBeVisible()
+  await context.setOffline(true)
+  lose()
+  await openMe(page)
   // Each part that waits for the server says so itself, in one row with one thing to do.
   for (const name of ['Dishes you love', 'Dishes you cooked']) {
     await expect(part(page, name).getByRole('button')).toHaveText(/No connection\..*Try again/)
@@ -172,7 +188,10 @@ test('without a connection it says so and offers to try again, and never claims 
   // What this device keeps itself is still there.
   await expect(page.getByRole('button', { name: 'How you eat: Anything' })).toBeVisible()
   await expect(part(page, 'This week')).toContainText('Nothing planned yet.')
-  await page.unroute(LIST)
+  // Asked again without a connection, a screen reader hears how it ended.
+  await part(page, 'Dishes you love').getByRole('button', { name: 'Try again' }).press('Enter')
+  await expect(page.locator('.me-says')).toHaveText('No connection.')
+  await context.setOffline(false)
   await cooked(page, [['adobo', '4']])
   await part(page, 'Dishes you cooked').getByRole('button', { name: 'Try again' }).press('Enter')
   await expect(part(page, 'Dishes you cooked').getByRole('button')).toContainText('Chicken Adobo')

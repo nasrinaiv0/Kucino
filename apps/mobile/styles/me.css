@@ -22,13 +22,26 @@
   :is(.profile, .settings) .page-scroll {
     --foot: max(14px, var(--bottom));
   }
-  /* Where it is kept: one line, and the way to the page that says the rest. */
+  /* The gear is as large as the round arrow on the other side, as far from the edge, and level with it. */
+  .profile .gear {
+    width: max(46px, var(--tap));
+    height: max(46px, var(--tap));
+    margin-top: 4px;
+    margin-inline-end: calc(14px - var(--edge));
+  }
+  /* Where it is kept: one sentence, and after its last word the way to the page that says the rest. */
   .me-kept {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 8px;
     max-width: 34rem;
+  }
+  /* Said to a screen reader when someone asks the server again. Nothing to see: the row shows it. */
+  .me-says {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .me-kept a {
     display: inline-flex;
@@ -64,7 +77,7 @@
     margin: 0 6px 8px;
   }
   .mine-part h2 {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
     min-width: 0;
     font-size: 1.15rem;
     letter-spacing: -0.01em;
@@ -73,9 +86,9 @@
   .mine-part h2:focus-visible {
     box-shadow: none;
   }
-  /* How many, in plain numbers beside the name. */
+  /* How many, in plain numbers after the last word of the name. */
   .me-count {
-    flex: 1;
+    margin-inline-start: 0.3em;
     color: var(--muted);
     font-size: 0.95rem;
     font-weight: 600;
@@ -123,6 +136,13 @@
     flex: none;
     color: var(--ink);
   }
+  /* A row that says why a part is empty starts where the answers start, and is no louder. */
+  .mine-part > .entry {
+    gap: 12px;
+  }
+  .mine-part > .entry > svg:first-child {
+    color: var(--muted);
+  }
   .entry strong {
     font-weight: 680;
   }
@@ -131,7 +151,7 @@
     border-radius: 18px;
     background: none;
   }
-  /* What was answered: its name, and on the far side what it is set to, in two lines at most. */
+  /* What was answered: its name, and on the far side what it is set to. */
   .entries .entry {
     min-height: max(52px, var(--tap));
     padding: 8px 10px;
@@ -155,14 +175,18 @@
   }
   .entries .row-text small {
     min-width: 0;
+    font-size: 0.9rem;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+  /* Many countries are cut after two lines, with the sign that there are more. Allergies never
+     are: a name that is not shown would read as an answer that was not kept. */
+  .entries .entry:nth-child(3) small {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
-    font-size: 0.9rem;
-    text-align: end;
-    overflow-wrap: anywhere;
   }
   /* Too narrow for both side by side: the answer goes under its name. */
   @container (max-width: 19rem) {
@@ -256,6 +280,13 @@
   .me-swipe .photo-card:focus-visible {
     box-shadow: var(--focus-in);
   }
+  /* A sign under the name wraps before the mark in the corner. */
+  .me-swipe .photo-card:has(.marks) small {
+    padding-inline-end: 42px;
+  }
+  .me-swipe .photo-card:has(.marks > * + *) small {
+    padding-inline-end: calc(2.6rem + 37px);
+  }
   /* A mouse has nothing to swipe with, so it gets the bar to pull. */
   @media (hover: hover) and (pointer: fine) {
     .me-swipe {
@@ -268,11 +299,12 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 32px;
     }
-    /* Its column is the far one: the row starts with it, and runs out towards the edge. */
+    /* Its column is the far one: the row starts and ends with it, as the list under it does. */
     .me-swipe {
-      margin-inline-start: 0;
-      padding-inline-start: 0;
-      scroll-padding-inline-start: 0;
+      margin-inline: 0;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+      border-radius: 24px;
     }
     .me-swipe > li {
       flex-basis: clamp(8.6rem, 16vw, 11.5rem);
