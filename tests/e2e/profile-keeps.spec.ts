@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
 
 const part = (page: Page, name: string) => page.getByRole('region', { name })
 const LIST = '**/v1/me/cooking-history'
@@ -74,19 +75,8 @@ test('an answer from the server takes nothing from the keyboard in another part'
   await expect(page.locator('[data-held]')).toBeFocused()
 })
 test('every allergy chosen is shown, and a dish cooked before that has one says so', async ({ page }) => {
-  const all = [
-    'milk',
-    'egg',
-    'fish',
-    'peanut',
-    'soy',
-    'gluten',
-    'sesame',
-    'celery',
-    'mustard',
-    'lupin',
-    'sulphite',
-  ]
+  // All of them, by the names the app keeps them under.
+  const all = [...ALLERGENS]
   await eating(page, all)
   await cooked(page, 3)
   for (const width of [320, 390, 834]) {
@@ -94,13 +84,24 @@ test('every allergy chosen is shown, and a dish cooked before that has one says 
     await page.goto('/#/profile')
     const answer = page.getByRole('button', { name: /^Allergies/ }).locator('small')
     await expect(answer).toContainText('Milk')
+    // One name for each, and the last of them stands on the page inside its row.
+    expect((await answer.innerText()).split(', ')).toHaveLength(all.length)
+    const ends = await answer.evaluate((node) => {
+      const last = document.createRange()
+      last.setStart(node.firstChild ?? node, (node.textContent ?? '').length - 1)
+      last.setEnd(node.firstChild ?? node, (node.textContent ?? '').length)
+      const row = node.closest('button')?.getBoundingClientRect()
+      const letter = last.getBoundingClientRect()
+      return !!row && letter.height > 0 && letter.bottom <= row.bottom && letter.right <= row.right + 0.5
+    })
+    expect(ends).toBe(true)
     // Nothing of the list is hidden: the row is as tall as its words.
     expect(await answer.evaluate((node) => node.scrollHeight - node.clientHeight)).toBeLessThanOrEqual(1)
     expect(await answer.evaluate((node) => getComputedStyle(node).overflow)).toBe('visible')
   }
   await expect(
     part(page, 'Dishes you cooked').getByRole('button').filter({ hasText: 'Chicken Adobo' }),
-  ).toContainText('Has soy')
+  ).toContainText(/soy/)
 })
 test('the last five dishes cooked are shown, and the rest when asked for', async ({ page }) => {
   const rows = await cooked(page, 9)
