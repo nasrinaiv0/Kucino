@@ -60,10 +60,10 @@
       animation-name: tab-climb;
     }
     .tab-drop {
-      top: calc((100% - 8px) / var(--count) / -2 - 8px);
-      left: -4px;
-      width: calc(100% + 8px);
-      height: calc((100% - 8px) / var(--count) + 16px);
+      top: calc((100% - 8px) / var(--count) / -2 - 20px);
+      left: -10px;
+      width: calc(100% + 20px);
+      height: calc((100% - 8px) / var(--count) + 40px);
     }
     .tab-row > i {
       transform: translateY(calc(var(--place) - var(--at, 0px)));
