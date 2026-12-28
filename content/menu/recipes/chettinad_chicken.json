@@ -1,0 +1,460 @@
+{
+  "id": "chettinad_chicken",
+  "about": {
+    "en": "Dark, peppery South Indian chicken with freshly roasted spices, coconut and curry leaves. Served with flaky parotta and onion yogurt.",
+    "fil": "Maitim at mapamintang manok ng South India na may bagong-busang pampalasa, niyog at curry leaves. Kasama ang parotta at yogurt na may sibuyas.",
+    "it": "Pollo scuro e pepato del sud dell'India, con spezie appena tostate, cocco e foglie di curry. Con parotta sfogliata e yogurt alla cipolla."
+  },
+  "drink": {
+    "en": "Salted buttermilk",
+    "fil": "Maalat na buttermilk",
+    "it": "Latticello salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 60,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chicken and sauce",
+        "fil": "Manok at sauce",
+        "it": "Pollo e sugo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken pieces",
+            "fil": "Manok, hiwa-hiwa",
+            "it": "Pollo a pezzi"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, on the bone, skin off",
+            "fil": "halal, may buto, walang balat",
+            "it": "halal, con l'osso, senza pelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spice paste",
+        "fil": "Spice paste",
+        "it": "Pasta di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Kinayod na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fennel seeds",
+            "fil": "Buto ng haras",
+            "it": "Semi di finocchio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong sili",
+            "it": "Peperoncini secchi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clavo de olor",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise (sanke)",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Stone flower (kalpasi)",
+            "fil": "Stone flower (kalpasi)",
+            "it": "Fiore di pietra (kalpasi)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leave out if you cannot find it",
+            "fil": "puwedeng wala kung hindi mahanap",
+            "it": "si può omettere se non lo trovi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blending",
+            "fil": "Tubig na pang-blender",
+            "it": "Acqua per frullare"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ready-made parotta",
+            "fil": "Nabibiling parotta",
+            "it": "Parotta pronta"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "hiniwa nang maliliit",
+            "it": "tritata"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rub the chicken with turmeric, salt and lemon juice. Keep it in the fridge.",
+        "fil": "Pahiran ang manok ng turmeric, asin at katas ng lemon. Ilagay sa ref.",
+        "it": "Massaggia il pollo con curcuma, sale e limone. Tienilo in frigo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Toast all the whole spices and dried chillies gently in a dry pan until fragrant. Add the coconut until golden.",
+        "fil": "Ibusa nang mahina ang mga buong pampalasa at tuyong sili hanggang bumango. Idagdag ang niyog hanggang golden.",
+        "it": "Tosta piano le spezie intere e i peperoncini secchi in padella senza olio. Aggiungi il cocco fino a dorarlo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cool, then blend with the water for blending to a thick paste.",
+        "fil": "Palamigin, tapos i-blender kasama ang tubig na pang-blender hanggang maging malapot na paste.",
+        "it": "Lascia raffreddare e frulla con la sua acqua fino a una pasta densa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil. Fry the shallots and half the curry leaves until deep golden.",
+        "fil": "Painitin ang mantika. Igisa ang shallot at kalahati ng curry leaves hanggang matingkad na golden.",
+        "it": "Scalda l'olio. Soffriggi scalogni e metà delle foglie di curry fino a un bel dorato scuro."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add ginger, garlic and tomatoes. Cook until the tomatoes are soft.",
+        "fil": "Idagdag ang luya, bawang at kamatis. Lutuin hanggang lumambot ang kamatis.",
+        "it": "Unisci zenzero, aglio e pomodori. Cuoci finché i pomodori sono morbidi."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add chicken, paste and water. Cover and simmer, stirring sometimes, until the thickest piece reaches 74 °C.",
+        "fil": "Ilagay ang manok, paste at tubig. Takpan at pakuluan nang mahina, haluin paminsan-minsan, hanggang 74 °C ang pinakamakapal.",
+        "it": "Aggiungi pollo, pasta e acqua. Copri e cuoci piano, mescolando ogni tanto, finché il pezzo più grosso arriva a 74 °C."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Uncover and fry on until dark and thick. Top with the other curry leaves.",
+        "fil": "Alisin ang takip at ituloy ang gisa hanggang maitim at malapot. Ilagay ang natirang curry leaves.",
+        "it": "Scopri e continua finché il sugo è scuro e denso. Completa con le foglie di curry rimaste."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Mix the yogurt with the red onion. Warm the parotta and serve everything together.",
+        "fil": "Haluin ang yogurt at pulang sibuyas. Initin ang parotta at ihain nang sabay-sabay.",
+        "it": "Mescola yogurt e cipolla rossa. Scalda la parotta e porta tutto in tavola."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Chicken must reach 74 °C by the bone, with clear juices and no pink. Do not wash raw chicken; clean hands and tools. Fridge leftovers within 2 hours.",
+    "fil": "Dapat 74 °C malapit sa buto, malinaw ang katas at walang pink. Huwag hugasan ang hilaw na manok; linisin ang kamay at gamit. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il pollo deve arrivare a 74 °C vicino all'osso, con succhi chiari e niente rosa. Non lavare il pollo crudo; pulisci mani e utensili. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/food/chettinad-chicken-curry",
+      "title": "Chettinad Chicken Curry, Tamil Nadu Tourism"
+    },
+    {
+      "url": "https://www.indianhealthyrecipes.com/chicken-chettinad",
+      "title": "Chicken Chettinad, Indian Healthy Recipes"
+    },
+    {
+      "url": "https://www.yummytummyaarthi.com/chettinad-chicken/",
+      "title": "Chicken Chettinad, Yummy Tummy Aarthi"
+    }
+  ],
+  "unsure": "The dark flakes in the picture are read as stone flower. The soup, green chillies, lemon slices and the mustard seeds on the yogurt in the pictures are left out. Turmeric and lemon are not in the ingredients picture. The parotta is bought. Only search extracts were read. Nobody has cooked this yet.",
+  "place": {
+    "en": "Chettinad, Tamil Nadu",
+    "fil": "Chettinad, Tamil Nadu",
+    "it": "Chettinad, Tamil Nadu"
+  }
+}

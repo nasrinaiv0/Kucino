@@ -1,0 +1,378 @@
+{
+  "id": "butter_chicken",
+  "about": {
+    "en": "Tender chicken in a smooth, mild tomato sauce with butter, cream and cashews. Good with naan or basmati rice.",
+    "fil": "Malambot na manok sa makinis at banayad na tomato sauce na may mantikilya, cream at kasoy. Masarap sa naan o basmati rice.",
+    "it": "Pollo tenero in una salsa di pomodoro liscia e delicata con burro, panna e anacardi. Buono con naan o riso basmati."
+  },
+  "drink": {
+    "en": "Sweet lassi",
+    "fil": "Matamis na lassi",
+    "it": "Lassi dolce"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 50,
+    "wait": 60
+  },
+  "place": {
+    "en": "Delhi",
+    "fil": "Delhi",
+    "it": "Delhi"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chicken and marinade",
+        "fil": "Manok at marinade",
+        "it": "Pollo e marinata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken thigh",
+            "fil": "Hita ng manok",
+            "it": "Cosce di pollo"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, boneless, in big cubes",
+            "fil": "halal, walang buto, malalaking kubo",
+            "it": "halal, disossate, a cubi grandi"
+          }
+        },
+        {
+          "food": {
+            "en": "Thick yogurt",
+            "fil": "Malapot na yogurt",
+            "it": "Yogurt denso"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plain",
+            "fil": "plain",
+            "it": "bianco"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli powder, mild red",
+            "fil": "Chili powder na hindi maanghang",
+            "it": "Peperoncino rosso dolce in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the chicken, half for the sauce",
+            "fil": "kalahati sa manok, kalahati sa sauce",
+            "it": "metà per il pollo, metà per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the chicken, half for the sauce",
+            "fil": "kalahati sa manok, kalahati sa sauce",
+            "it": "metà per il pollo, metà per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "grated; half for each part",
+            "fil": "ginadgad; kalahati sa bawat bahagi",
+            "it": "grattugiato; metà per parte"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half grated, half in thin strips",
+            "fil": "kalahati ginadgad, kalahati hiniwang parang posporo",
+            "it": "metà grattugiato, metà a listarelle"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Green cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "bahagyang dinikdik",
+            "it": "leggermente schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (pampalasa)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ripe, in quarters",
+            "fil": "hinog, hiniwa sa apat",
+            "it": "maturi, in quarti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cashews",
+            "fil": "Kasoy",
+            "it": "Anacardi"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slit",
+            "fil": "hiniwaan sa gitna",
+            "it": "incisi per lungo"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cream",
+            "fil": "Cream",
+            "it": "Panna"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "keep a spoonful for the top",
+            "fil": "magtabi ng isang kutsara pang-ibabaw",
+            "it": "tienine un cucchiaio per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried fenugreek leaves",
+            "fil": "Tuyong dahon ng fenugreek (kasuri methi)",
+            "it": "Foglie di fieno greco secche"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the chicken with the yogurt and half of the chilli, salt, garlic and grated ginger. Marinate in the fridge.",
+        "fil": "Haluin ang manok sa yogurt at kalahati ng chili, asin, bawang at ginadgad na luya. Ibabad sa ref.",
+        "it": "Mescola il pollo con yogurt e metà di peperoncino, sale, aglio e zenzero grattugiato. Lascia marinare in frigo."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Fry the chicken in the ghee on high heat, in two batches, until browned outside. Set aside: it is not cooked through yet.",
+        "fil": "Iprito ang manok sa ghee sa malakas na apoy, sa dalawang salang, hanggang mamula ang labas. Itabi: hindi pa ito luto sa loob.",
+        "it": "Rosola il pollo nel ghee a fuoco alto, in due volte, finché è colorito fuori. Mettilo da parte: dentro non è ancora cotto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Melt half of the butter in the same pan. Fry the cardamom, cloves and cinnamon, then the rest of the garlic and grated ginger.",
+        "fil": "Tunawin ang kalahati ng mantikilya sa parehong kawali. Igisa ang cardamom, clove at cinnamon, saka ang natirang bawang at ginadgad na luya.",
+        "it": "Sciogli metà del burro nella stessa padella. Scalda cardamomo, chiodi e cannella, poi il resto di aglio e zenzero grattugiato."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes, cashews, green chillies, water and the rest of the chilli and salt. Cover and simmer until soft.",
+        "fil": "Ilagay ang kamatis, kasoy, siling berde, tubig at natirang chili at asin. Takpan at pakuluan hanggang lumambot.",
+        "it": "Unisci pomodori, anacardi, peperoncini verdi, acqua e il resto di peperoncino e sale. Copri e cuoci finché è morbido."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Take out the whole spices and green chillies. Cool a little, blend very smooth and push through a sieve back into the pan.",
+        "fil": "Alisin ang mga buong pampalasa at siling berde. Palamigin nang kaunti, i-blender nang pinong-pino at salain pabalik sa kawali.",
+        "it": "Togli le spezie intere e i peperoncini verdi. Lascia intiepidire, frulla finissimo e passa al setaccio nella padella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the chicken and its juices. Simmer until the biggest piece has no pink inside, 74 °C.",
+        "fil": "Ilagay ang manok at katas nito. Pakuluan nang mahina hanggang walang mapula sa loob ang pinakamalaking piraso, 74 °C.",
+        "it": "Aggiungi il pollo con i suoi succhi. Cuoci piano finché il pezzo più grande non è più rosa dentro, 74 °C."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the sugar, the rest of the butter, the cream and the fenugreek, crushed between your hands.",
+        "fil": "Ihalo ang asukal, natirang mantikilya, cream at fenugreek na dinurog sa palad.",
+        "it": "Unisci zucchero, il resto del burro, la panna e il fieno greco sbriciolato tra le mani."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Top with the spoonful of cream and the ginger strips. Serve hot.",
+        "fil": "Lagyan ng itinabing cream at hiniwang luya. Ihain nang mainit.",
+        "it": "Completa con il cucchiaio di panna e le listarelle di zenzero. Servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the chicken to 74 °C inside; no pink and clear juices. Wash hands and tools after raw chicken, and throw away leftover marinade. Fridge leftovers within 2 hours.",
+    "fil": "Lutuin ang manok hanggang 74 °C sa loob; walang mapula at malinaw ang katas. Maghugas ng kamay at gamit pagkatapos ng hilaw na manok, at itapon ang natirang marinade. Sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il pollo fino a 74 °C dentro: niente rosa e succhi chiari. Lava mani e utensili dopo il pollo crudo e butta la marinata avanzata. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/butter-chicken/",
+      "title": "Butter Chicken Recipe (Indian Chicken Makhani)"
+    },
+    {
+      "url": "https://www.recipetineats.com/butter-chicken/",
+      "title": "Butter Chicken - RecipeTin Eats"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/11519-indian-butter-chicken-murgh-makhani",
+      "title": "Murgh Makhani (Indian Butter Chicken) - America's Test Kitchen"
+    }
+  ],
+  "unsure": "There is one picture, of the ingredients only, so the finished look is inferred. Salt, sugar and water are not in the picture. Amounts are ordinary ones from search extracts; the recipe pages are blocked from here and were not read whole. Nobody has cooked this yet."
+}

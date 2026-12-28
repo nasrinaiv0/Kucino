@@ -1,0 +1,347 @@
+{
+ "id": "tom_yum_goong",
+ "about": {
+  "en": "A hot and sour prawn soup with lemongrass, galangal and lime leaves, made creamy with milk. Served with steamed rice.",
+  "fil": "Maanghang at maasim na sabaw ng hipon na may tanglad, galangal at dahon ng kaffir lime, pinakrema ng gatas. Kasama ang mainit na kanin.",
+  "it": "Zuppa di gamberi piccante e acidula con citronella, galanga e foglie di lime, resa cremosa dal latte. Servita con riso al vapore."
+ },
+ "drink": {
+  "en": "Iced lemongrass tea",
+  "fil": "Iced tanglad tea",
+  "it": "Tisana fredda alla citronella"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 25,
+  "cook": 35,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large raw prawns with heads",
+      "fil": "Malalaking hilaw na hipon na may ulo",
+      "it": "Gamberi grandi crudi con la testa"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemongrass",
+      "fil": "Tanglad",
+      "it": "Citronella"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "bashed, in 5 cm pieces",
+      "fil": "dinikdik, hiwang 5 cm",
+      "it": "schiacciata, a pezzi di 5 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Galangal",
+      "fil": "Galangal",
+      "it": "Galanga"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced thin",
+      "fil": "hiniwa nang manipis",
+      "it": "a fettine"
+     }
+    },
+    {
+     "food": {
+      "en": "Coriander roots",
+      "fil": "Ugat ng wansoy",
+      "it": "Radici di coriandolo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cleaned and bashed",
+      "fil": "nilinis at dinikdik",
+      "it": "pulite e schiacciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Shallots",
+      "fil": "Sibuyas na tagalog",
+      "it": "Scalogni"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "peeled and bashed",
+      "fil": "binalatan at dinikdik",
+      "it": "sbucciati e schiacciati"
+     }
+    },
+    {
+     "food": {
+      "en": "Kaffir lime leaves",
+      "fil": "Dahon ng kaffir lime",
+      "it": "Foglie di lime kaffir"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "torn",
+      "fil": "pinunit",
+      "it": "spezzate"
+     }
+    },
+    {
+     "food": {
+      "en": "Straw mushrooms",
+      "fil": "Kabuteng saging (straw mushroom)",
+      "it": "Funghi di paglia"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved; drain tinned ones",
+      "fil": "hinati; patuluin kung de-lata",
+      "it": "a metà; scola quelli in scatola"
+     }
+    },
+    {
+     "food": {
+      "en": "Thai roasted chilli paste",
+      "fil": "Thai roasted chilli paste",
+      "it": "Pasta di peperoncino arrostito thai"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "check the label: it often holds dried shrimp and soy, some hold peanut",
+      "fil": "tingnan sa label: madalas may tuyong hipon at soy, minsan may mani",
+      "it": "controlla l'etichetta: spesso contiene gamberetti secchi e soia, a volte arachidi"
+     }
+    },
+    {
+     "food": {
+      "en": "Bird chillies",
+      "fil": "Siling labuyo",
+      "it": "Peperoncini piccanti piccoli"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "bashed",
+      "fil": "dinikdik",
+      "it": "schiacciati"
+     }
+    },
+    {
+     "food": {
+      "en": "Evaporated milk",
+      "fil": "Evaporada",
+      "it": "Latte evaporato"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fish sauce",
+      "fil": "Patis",
+      "it": "Salsa di pesce"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Limes",
+      "fil": "Dayap",
+      "it": "Lime"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "juiced",
+      "fil": "pinigaan ng katas",
+      "it": "spremuti"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Sariwang wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Jasmine rice",
+      "fil": "Bigas na jasmine",
+      "it": "Riso jasmine"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer the rice in its water with the lid on, until soft.",
+    "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+    "it": "Cuoci il riso nella sua acqua, coperto, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Peel the prawns, leaving tails on, and take out the dark vein. Keep the heads and shells.",
+    "fil": "Balatan ang hipon, iwan ang buntot, alisin ang itim na bituka. Itabi ang ulo at balat.",
+    "it": "Sguscia i gamberi lasciando la coda e togli il filo nero. Tieni teste e gusci."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer the heads and shells in the water. Strain, keeping the stock.",
+    "fil": "Pakuluan nang mahina ang ulo at balat sa tubig. Salain at itabi ang sabaw.",
+    "it": "Fai sobbollire teste e gusci nell'acqua. Filtra e tieni il brodo."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Add lemongrass, galangal, coriander roots, shallots and lime leaves to the stock. Simmer until it smells strong.",
+    "fil": "Ilagay ang tanglad, galangal, ugat ng wansoy, sibuyas at dahon ng lime. Pakuluan hanggang bumango.",
+    "it": "Aggiungi citronella, galanga, radici, scalogni e foglie di lime. Fai sobbollire finché profuma."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Stir in the chilli paste, mushrooms and chillies. Simmer until the mushrooms are cooked.",
+    "fil": "Ihalo ang chilli paste, kabute at sili. Pakuluan hanggang maluto ang kabute.",
+    "it": "Unisci la pasta di peperoncino, i funghi e i peperoncini. Cuoci finché i funghi sono pronti."
+   },
+   "minutes": 4
+  },
+  {
+   "text": {
+    "en": "Add the prawns. Cook until pink, curled and opaque right through.",
+    "fil": "Ilagay ang hipon. Lutuin hanggang pink, kumulot at hindi na malinaw ang loob.",
+    "it": "Aggiungi i gamberi. Cuoci finché sono rosa, arricciati e opachi fino al centro."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Turn the heat low and stir in the milk and fish sauce. Turn off the heat, then add lime juice.",
+    "fil": "Hinaan ang apoy, ihalo ang gatas at patis. Patayin ang apoy, saka ilagay ang katas ng dayap.",
+    "it": "Abbassa il fuoco e unisci latte e salsa di pesce. Spegni, poi aggiungi il succo di lime."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Taste and adjust sour and salt. Top with coriander and serve with the rice. Leave the hard herbs in the bowl.",
+    "fil": "Tikman at ayusin ang asim at alat. Lagyan ng wansoy at ihain kasama ng kanin. Iwan sa mangkok ang matitigas na pampabango.",
+    "it": "Assaggia e regola acido e sale. Guarnisci con coriandolo e servi con il riso. Lascia nella ciotola gli aromi duri."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the prawns until opaque right through, and throw away any that smell bad. Keep them cold until cooking. Put leftover soup and rice in the fridge within 2 hours.",
+  "fil": "Lutuin ang hipon hanggang hindi na malinaw ang loob, at itapon ang mabaho. Panatilihing malamig bago lutuin. Ilagay sa ref ang tirang sabaw at kanin sa loob ng 2 oras.",
+  "it": "Cuoci i gamberi finché sono opachi fino al centro e butta quelli con cattivo odore. Tienili al freddo fino alla cottura. Metti in frigo zuppa e riso avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.sbs.com.au/food/recipes/tom-yum-goong",
+   "title": "Tom Yum Goong - SBS Food"
+  },
+  {
+   "url": "https://www.rnz.co.nz/collections/recipes/tom-yum-goong",
+   "title": "Tom Yum Goong - RNZ Recipes"
+  },
+  {
+   "url": "https://www.recipetineats.com/tom-yum-soup-thai/comment-page-4/",
+   "title": "Tom Yum Soup - RecipeTin Eats"
+  }
+ ],
+ "unsure": "The picture shows a jug of milk, so this is the creamy kind, made with evaporated milk. River prawns are shown; any large prawn works. Rice is added as the usual side. Halal depends on the bought chilli paste and fish sauce. Only search extracts were read. Nobody has cooked this yet."
+}

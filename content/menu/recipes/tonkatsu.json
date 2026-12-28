@@ -1,0 +1,316 @@
+{
+  "id": "tonkatsu",
+  "about": {
+    "en": "Thick pork cutlets in a crunchy panko coat, sliced and served with shredded cabbage, lemon, mustard, sesame sauce and rice.",
+    "fil": "Makapal na pork cutlet na binalutan ng malutong na panko, hiniwa at inihain kasama ang ginayat na repolyo, lemon, mustard, sesame sauce at kanin.",
+    "it": "Cotolette di maiale spesse con panatura croccante di panko, affettate e servite con cavolo tagliato fine, limone, senape, salsa al sesamo e riso."
+  },
+  "drink": {
+    "en": "Cold barley tea",
+    "fil": "Malamig na barley tea",
+    "it": "Tè d'orzo freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 30,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pork loin chops, boneless",
+            "fil": "Pork loin chop, walang buto",
+            "it": "Fettine di lonza di maiale senza osso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 2 cm thick",
+            "fil": "mga 2 cm ang kapal",
+            "it": "spesse circa 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Panko breadcrumbs",
+            "fil": "Panko breadcrumbs",
+            "it": "Pangrattato panko"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for deep frying",
+            "fil": "pang-deep fry",
+            "it": "per friggere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shredded very fine",
+            "fil": "ginayat nang napakanipis",
+            "it": "tagliato finissimo"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water for the cabbage",
+            "fil": "Malamig na tubig para sa repolyo",
+            "it": "Acqua fredda per il cavolo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tonkatsu sauce",
+            "fil": "Tonkatsu sauce",
+            "it": "Salsa tonkatsu"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronta"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa nang pa-wedge",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Japanese or yellow mustard",
+            "fil": "Japanese o dilaw na mustard",
+            "it": "Senape giapponese o gialla"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice in its water with the lid on, until soft. Soak the cabbage in the cold water, then drain well.",
+        "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang lumambot. Ibabad ang repolyo sa malamig na tubig, saka patuluin nang mabuti.",
+        "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero. Metti il cavolo nell'acqua fredda, poi scolalo bene."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Make small cuts through the fat edge of each chop. Season with salt and pepper.",
+        "fil": "Hiwaan nang maliliit ang gilid na may taba ng bawat chop. Timplahan ng asin at paminta.",
+        "it": "Fai piccoli tagli nel bordo di grasso di ogni fettina. Condisci con sale e pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Coat each chop in flour, then beaten egg, then panko. Press the crumbs on firmly. Wash your hands after.",
+        "fil": "Igulong ang bawat chop sa harina, sa binating itlog, saka sa panko. Idiin ang panko. Maghugas ng kamay pagkatapos.",
+        "it": "Passa ogni fettina nella farina, nell'uovo sbattuto e nel panko, premendo bene. Poi lavati le mani."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a deep pan to 170 °C. A crumb dropped in should sizzle at once.",
+        "fil": "Initin ang mantika sa malalim na kawali hanggang 170 °C. Dapat agad sumirit ang isang mumo ng panko.",
+        "it": "Scalda l'olio in una pentola alta a 170 °C. Una briciola deve sfrigolare subito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry two chops at a time, turning once, until deep golden and at least 63 °C in the middle.",
+        "fil": "Iprito nang dalawa-dalawa, baligtarin nang isang beses, hanggang mapula ang pagka-golden at hindi bababa sa 63 °C ang gitna.",
+        "it": "Friggi due fettine per volta, girandole una volta, finché sono ben dorate e almeno 63 °C al centro."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Rest the cutlets on a clean rack. Then cut them into thick strips with a clean, sharp knife.",
+        "fil": "Ipahinga ang cutlet sa malinis na rack. Saka hiwain nang makakapal gamit ang malinis at matalas na kutsilyo.",
+        "it": "Fai riposare le cotolette su una gratella pulita. Poi tagliale a strisce larghe con un coltello pulito e affilato."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Toast the sesame seeds in a dry pan. Grind them roughly and stir in the tonkatsu sauce.",
+        "fil": "Isangag ang linga sa tuyong kawali. Dikdikin nang bahagya at ihalo ang tonkatsu sauce.",
+        "it": "Tosta il sesamo in padella senza olio. Pestalo grossolanamente e unisci la salsa tonkatsu."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Serve the pork with cabbage, lemon, mustard, sesame sauce and rice.",
+        "fil": "Ihain ang baboy kasama ang repolyo, lemon, mustard, sesame sauce at kanin.",
+        "it": "Servi il maiale con cavolo, limone, senape, salsa al sesamo e riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the pork to at least 63 °C in the middle and rest it 3 minutes. Hot oil burns: fill the pan no more than half way, never leave it, and smother a fire with a lid, not water. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang baboy hanggang hindi bababa sa 63 °C ang gitna at ipahinga nang 3 minuto. Nakakapaso ang mantika: hanggang kalahati lang ang kawali, huwag iwanan, at takpan ang apoy, huwag buhusan ng tubig. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il maiale ad almeno 63 °C al centro e fallo riposare 3 minuti. L'olio bollente ustiona: riempi la pentola al massimo a metà, non lasciarla mai, e spegni le fiamme con un coperchio, mai con acqua. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.pbs.org/food/recipes/tonkatsu",
+      "title": "Tonkatsu (PBS Food)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/tonkatsu-with-homemade-sauce-11318941",
+      "title": "Tonkatsu with Homemade Sauce"
+    },
+    {
+      "url": "https://norecipes.com/tonkatsu-japanese-pork-cutlet/",
+      "title": "Tonkatsu Recipe, Japanese Pork Cutlet (No Recipes)"
+    }
+  ],
+  "unsure": "The pictures also show a miso pork soup and small pickles; they are sides and are left out. The sauce is bought. Frying time depends on how thick the chops are, so use a thermometer. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

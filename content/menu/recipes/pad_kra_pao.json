@@ -1,0 +1,298 @@
+{
+  "id": "pad_kra_pao",
+  "about": {
+    "en": "Thai minced pork fried fast with chilli, garlic and holy basil. Served on rice with a crisp fried egg.",
+    "fil": "Giniling na baboy ng Thailand na iginisa nang mabilis sa sili, bawang at holy basil. Nasa ibabaw ng kanin na may pritong itlog.",
+    "it": "Maiale macinato alla thai saltato in fretta con peperoncino, aglio e basilico sacro. Su riso, con un uovo fritto croccante."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na tanglad tea",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Jasmine rice",
+            "fil": "Jasmine rice",
+            "it": "Riso jasmine"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Minced pork",
+            "fil": "Giniling na baboy",
+            "it": "Maiale macinato"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Bird's eye chillies",
+            "fil": "Siling labuyo",
+            "it": "Peperoncini bird's eye"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "use fewer for mild",
+            "fil": "bawasan kung ayaw ng maanghang",
+            "it": "meno se li vuoi delicati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oyster sauce",
+            "fil": "Oyster sauce",
+            "it": "Salsa di ostriche"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the pork",
+            "fil": "Tubig para sa karne",
+            "it": "Acqua per la carne"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Holy basil leaves",
+            "fil": "Dahon ng holy basil",
+            "it": "Foglie di basilico sacro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and dried",
+            "fil": "hinugasan at pinatuyo",
+            "it": "lavate e asciugate"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil for the eggs",
+            "fil": "Mantika para sa itlog",
+            "it": "Olio per le uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the rice and its water in a pot. Cover and simmer until soft.",
+        "fil": "Ilagay ang bigas at tubig nito sa kaldero. Takpan at isaing hanggang lumambot.",
+        "it": "Metti riso e acqua in pentola. Copri e cuoci piano finché è tenero."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Pound the chillies and garlic to a rough paste.",
+        "fil": "Dikdikin ang sili at bawang hanggang magaspang.",
+        "it": "Pesta peperoncini e aglio in una pasta grossolana."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the paste in hot oil until it smells good.",
+        "fil": "Igisa ang dinikdik sa mainit na mantika hanggang bumango.",
+        "it": "Soffriggi la pasta nell'olio caldo finché profuma."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the pork and break it up. Fry on high until browned, 71 °C, with no pink left.",
+        "fil": "Ilagay ang baboy at durugin. Igisa sa malakas na apoy hanggang brown, 71 °C, at wala nang pink.",
+        "it": "Aggiungi il maiale e sgranalo. Cuoci a fuoco alto finché è dorato, a 71 °C, senza parti rosa."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Stir in oyster, fish and soy sauces, sugar and water. Add the basil and stir until just wilted.",
+        "fil": "Ihalo ang oyster sauce, patis, toyo, asukal at tubig. Ilagay ang basil at haluin hanggang bahagyang malanta.",
+        "it": "Unisci salse di ostriche, pesce e soia, zucchero e acqua. Aggiungi il basilico e mescola finché appassisce."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Fry the eggs in hot oil until the edges are crisp and the whites and yolks are set.",
+        "fil": "Iprito ang itlog sa mainit na mantika hanggang malutong ang gilid at buo ang puti at pula.",
+        "it": "Friggi le uova nell'olio caldo finché i bordi sono croccanti e albume e tuorlo rappresi."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Serve the pork on rice, top with an egg and add lime.",
+        "fil": "Ihain ang karne sa kanin, patungan ng itlog at lagyan ng dayap.",
+        "it": "Servi la carne sul riso, con sopra un uovo e il lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Minced pork must reach 71 °C with no pink. A runny yolk is safe only with pasteurised eggs, above all for children, pregnant or frail people. Cool leftover rice fast; fridge within 2 hours.",
+    "fil": "Dapat 71 °C ang giniling at walang pink. Malabnaw na pula ay ligtas lang kung pasteurised ang itlog, lalo sa bata, buntis o mahina. Palamigin agad ang tirang kanin; sa ref sa loob ng 2 oras.",
+    "it": "Il macinato deve arrivare a 71 °C, senza rosa. Il tuorlo liquido è sicuro solo con uova pastorizzate, specie per bambini, incinte o fragili. Raffredda subito il riso avanzato; in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.marionskitchen.com/thai-pork-basil-stir-fry-pad-gaprow/",
+      "title": "Thai Pork and Basil Stir-Fry, Marion's Kitchen"
+    },
+    {
+      "url": "https://takestwoeggs.com/pad-kra-pao/",
+      "title": "Pad Kra Pao, Takes Two Eggs"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/14920-pad-gra-prow-holy-basil-stir-fry",
+      "title": "Pad Gra Prow, America's Test Kitchen"
+    }
+  ],
+  "unsure": "The three bottles are read as fish, oyster and dark soy sauce, and the white bowl as sugar. If you cannot find holy basil, Thai basil works but tastes different. Only search extracts were read. Nobody has cooked this yet."
+}

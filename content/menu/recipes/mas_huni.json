@@ -1,0 +1,278 @@
+{
+  "id": "mas_huni",
+  "about": {
+    "en": "A Maldivian breakfast of smoked tuna, fresh coconut, shallots, chilli and lime. Eaten with warm homemade flatbread.",
+    "fil": "Almusal mula sa Maldives: pinausukang tuna, sariwang niyog, sibuyas-Tagalog, sili at dayap. Kinakain kasama ang mainit na lutong-bahay na flatbread.",
+    "it": "Colazione maldiviana di tonno affumicato, cocco fresco, scalogni, peperoncino e lime. Si mangia con pane piatto caldo fatto in casa."
+  },
+  "drink": {
+    "en": "Sweet black tea",
+    "fil": "Matamis na black tea",
+    "it": "Tè nero zuccherato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 15,
+    "wait": 30
+  },
+  "place": {
+    "en": "Maldives",
+    "fil": "Maldives",
+    "it": "Maldive"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Flatbread (roshi)",
+        "fil": "Flatbread (roshi)",
+        "it": "Pane piatto (roshi)"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "at kaunti pa sa pagrolyo",
+            "it": "più un po' per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tuna and coconut",
+        "fil": "Tuna at niyog",
+        "it": "Tonno e cocco"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas-Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced very thin",
+            "fil": "hiniwang napakanipis",
+            "it": "affettati sottilissimi"
+          }
+        },
+        {
+          "food": {
+            "en": "Red Scotch bonnet chilli",
+            "fil": "Pulang Scotch bonnet na sili",
+            "it": "Peperoncino Scotch bonnet rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "no seeds, chopped fine",
+            "fil": "tanggal ang buto, tinadtad",
+            "it": "senza semi, tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "one juiced, one in wedges",
+            "fil": "isang pinigaan, isang pa-wedge",
+            "it": "uno spremuto, uno a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the tuna",
+            "fil": "Asin para sa tuna",
+            "it": "Sale per il tonno"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Smoked tuna, fully cooked",
+            "fil": "Lutong pinausukang tuna",
+            "it": "Tonno affumicato ben cotto"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or drained canned tuna",
+            "fil": "o pinatulong de-latang tuna",
+            "it": "o tonno in scatola sgocciolato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coconut",
+            "fil": "Sariwang niyog",
+            "it": "Cocco fresco"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "kinayod",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng kari (curry leaves)",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "cut in thin strips",
+            "fil": "hiniwang manipis",
+            "it": "a striscioline"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix flour, salt, oil and hot water into a soft dough. Knead until smooth.",
+        "fil": "Haluin ang harina, asin, mantika at mainit na tubig hanggang maging malambot na masa. Masahin hanggang makinis.",
+        "it": "Impasta farina, sale, olio e acqua calda fino a un impasto morbido. Lavora finché è liscio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cover the dough and let it rest.",
+        "fil": "Takpan ang masa at ipahinga.",
+        "it": "Copri l'impasto e lascialo riposare."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Wear gloves or use a spoon. Crush the shallots and chilli with lime juice and salt. Wash your hands well.",
+        "fil": "Magsuot ng guwantes o gumamit ng kutsara. Lamasin ang sibuyas at sili kasama ang katas ng dayap at asin. Maghugas mabuti ng kamay.",
+        "it": "Metti i guanti o usa un cucchiaio. Schiaccia scalogni e peperoncino con succo di lime e sale. Poi lava bene le mani."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Flake the tuna into the bowl. Add the coconut and curry leaves and mix gently.",
+        "fil": "Himayin ang tuna sa mangkok. Ilagay ang niyog at dahon ng kari at haluin nang marahan.",
+        "it": "Sbriciola il tonno nella ciotola. Unisci cocco e foglie di curry e mescola con delicatezza."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the dough into 8 balls. Roll each one very thin with a little flour.",
+        "fil": "Hatiin ang masa sa 8 bola. Irolyo ang bawat isa nang napakanipis gamit ang kaunting harina.",
+        "it": "Dividi l'impasto in 8 palline. Stendi ciascuna molto sottile con poca farina."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook each flatbread in a hot dry pan, turning once, until spotted brown. Keep them under a cloth.",
+        "fil": "Lutuin ang bawat flatbread sa mainit na tuyong kawali, baligtarin nang isang beses, hanggang magka-brown spots. Takpan ng tela.",
+        "it": "Cuoci ogni pane in padella calda senza olio, girandolo una volta, finché ha macchie dorate. Tienili sotto un panno."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Serve the tuna mix at once with the warm flatbread and lime wedges.",
+        "fil": "Ihain agad ang tuna kasama ang mainit na flatbread at dayap.",
+        "it": "Servi subito il tonno con il pane caldo e spicchi di lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use only tuna that is fully cooked or canned, not cold-smoked or raw, and keep it chilled until you mix it. Fresh coconut spoils fast: eat at once or put it in the fridge within 2 hours. Scotch bonnet burns, so do not touch your eyes.",
+    "fil": "Gumamit lang ng lutong-luto o de-latang tuna, hindi cold-smoked o hilaw, at panatilihing malamig bago haluin. Madaling mapanis ang niyog: kainin agad o ilagay sa ref sa loob ng 2 oras. Mahapdi ang Scotch bonnet, kaya huwag hawakan ang mata.",
+    "it": "Usa solo tonno ben cotto o in scatola, non affumicato a freddo né crudo, e tienilo in frigo fino all'uso. Il cocco fresco si rovina presto: mangialo subito o mettilo in frigo entro 2 ore. Lo Scotch bonnet brucia, non toccarti gli occhi."
+  },
+  "checked": [
+    {
+      "url": "https://visitmaldives.com/en/experience/mas-huni-recipe",
+      "title": "mas huni recipe (Visit Maldives)"
+    },
+    {
+      "url": "https://www.saveur.com/maldivian-breakfast-mas-huni-recipe/",
+      "title": "Maldivian Breakfast (Mas Huni)"
+    },
+    {
+      "url": "https://www.msc.org/what-you-can-do/sustainable-recipes/maldivian-mas-huni",
+      "title": "Maldivian mas huni (MSC)"
+    }
+  ],
+  "unsure": "The dark paste in two pictures, probably a Maldivian tuna paste, is left out as it is hard to buy. The green strips are taken as curry leaves. Amounts are ordinary ones chosen here. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

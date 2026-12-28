@@ -1,0 +1,511 @@
+{
+  "id": "haleem",
+  "about": {
+    "en": "A thick, smooth porridge of slow-cooked lamb or goat, wheat, barley and lentils. Topped with ghee, fried onions, cashews, herbs and lemon.",
+    "fil": "Malapot at makinis na lugaw ng tupa o kambing, trigo, barley at lentils na niluto nang matagal. May ghee, pritong sibuyas, kasuy, mga dahon at lemon sa ibabaw.",
+    "it": "Una crema densa di agnello o capra, grano, orzo e legumi cotti a lungo. Completata con ghee, cipolle fritte, anacardi, erbe e limone."
+  },
+  "drink": {
+    "en": "Lemon water",
+    "fil": "Tubig na may lemon",
+    "it": "Acqua e limone"
+  },
+  "place": {
+    "en": "Hyderabad",
+    "fil": "Hyderabad",
+    "it": "Hyderabad"
+  },
+  "serves": 6,
+  "minutes": {
+    "prep": 40,
+    "cook": 180,
+    "wait": 240
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Grains and lentils",
+        "fil": "Butil at lentils",
+        "it": "Cereali e legumi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Broken wheat",
+            "fil": "Broken wheat (durog na trigo)",
+            "it": "Grano spezzato"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pearl barley",
+            "fil": "Pearl barley",
+            "it": "Orzo perlato"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Split chickpeas (chana dal)",
+            "fil": "Chana dal (hating garbanzos)",
+            "it": "Ceci spezzati (chana dal)"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red lentils",
+            "fil": "Pulang lentils",
+            "it": "Lenticchie rosse"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Split mung beans",
+            "fil": "Hating munggo",
+            "it": "Fagioli mung spezzati"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Split urad beans",
+            "fil": "Urad dal (puting hating beans)",
+            "it": "Urad spezzati"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the grains",
+            "fil": "Tubig para sa butil",
+            "it": "Acqua per i cereali"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot; add more if dry",
+            "fil": "mainit; dagdagan kung natuyo",
+            "it": "calda; aggiungine se si asciuga"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Meat",
+        "fil": "Karne",
+        "it": "Carne"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb or goat on the bone",
+            "fil": "Tupa o kambing na may buto",
+            "it": "Agnello o capra con l'osso"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in pieces",
+            "fil": "halal, hiniwa",
+            "it": "halal, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Crisp fried onions",
+            "fil": "Pritong sibuyas (malutong)",
+            "it": "Cipolle fritte croccanti"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the meat, half for the top",
+            "fil": "kalahati sa karne, kalahati pang-ibabaw",
+            "it": "metà per la carne, metà per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half grated, half in thin strips",
+            "fil": "kalahati ginadgad, kalahati hiniwang parang posporo",
+            "it": "metà grattugiato, metà a listarelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slit",
+            "fil": "hiniwa nang pahaba",
+            "it": "incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint",
+            "fil": "Mint",
+            "it": "Menta"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped, half kept for the top",
+            "fil": "tinadtad, kalahati pang-ibabaw",
+            "it": "tritata, metà per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped, half kept for the top",
+            "fil": "tinadtad, kalahati pang-ibabaw",
+            "it": "tritato, metà per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 for the meat, 4 for the end",
+            "fil": "2 sa karne, 4 sa dulo",
+            "it": "2 per la carne, 4 alla fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the meat",
+            "fil": "Tubig para sa karne",
+            "it": "Acqua per la carne"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cashews",
+            "fil": "Kasuy",
+            "it": "Anacardi"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Blanched almonds",
+            "fil": "Almonds na walang balat",
+            "it": "Mandorle pelate"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pistachios",
+            "fil": "Pistachio",
+            "it": "Pistacchi"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pa-wedge",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the grains and lentils, then soak them in the soaking water for 4 hours. Drain.",
+        "fil": "Hugasan ang butil at lentils, saka ibabad sa tubig na pambabad nang 4 na oras. Patuluin.",
+        "it": "Sciacqua cereali e legumi e mettili in ammollo nella loro acqua per 4 ore. Scolali."
+      },
+      "minutes": 240
+    },
+    {
+      "text": {
+        "en": "Toast the peppercorns, cloves, both cardamoms and cumin in a dry pan. Grind to a powder.",
+        "fil": "I-toast ang paminta, clove, dalawang cardamom at cumin sa tuyong kawali. Gilingin hanggang pulbos.",
+        "it": "Tosta pepe, chiodi di garofano, i due cardamomi e cumino senza olio. Macina in polvere."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Put meat, yogurt, half the onions, grated ginger, garlic, chillies, half the herbs and spices, salt, meat ghee, water in a pot.",
+        "fil": "Ilagay sa kaldero ang karne, yogurt, kalahati ng sibuyas, ginadgad na luya, bawang, sili, kalahati ng dahon at pampalasa, asin, ghee ng karne, tubig.",
+        "it": "In pentola metti carne, yogurt, metà cipolle, zenzero grattugiato, aglio, peperoncini, metà erbe e spezie, sale, il ghee della carne, acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and simmer until the meat falls off the bones. Stir now and then.",
+        "fil": "Takpan at pakuluan nang mahina hanggang humiwalay ang karne sa buto. Haluin paminsan-minsan.",
+        "it": "Copri e sobbolli finché la carne si stacca dalle ossa. Mescola ogni tanto."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Meanwhile, in another pot, simmer the grains in their water until mushy. Stir often so they do not burn.",
+        "fil": "Habang hinihintay, sa ibang kaldero, pakuluan ang butil sa tubig nito hanggang lumambot nang husto. Haluin madalas para hindi masunog.",
+        "it": "Intanto, in un'altra pentola cuoci cereali e legumi nella loro acqua finché si disfano. Mescola spesso perché non attacchino."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Remove every bone, shred the meat and add it with its sauce to the grains. Mash well.",
+        "fil": "Alisin ang lahat ng buto, himayin ang karne at ilagay kasama ang sarsa sa butil. Durugin nang husto.",
+        "it": "Togli tutte le ossa, sfilaccia la carne e uniscila con il sugo ai cereali. Schiaccia bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the rest of the spices. Simmer, stirring from the bottom, until thick and smooth.",
+        "fil": "Ilagay ang natirang pampalasa. Pakuluan nang mahina, haluin mula sa ilalim, hanggang lumapot at kuminis.",
+        "it": "Unisci le spezie rimaste. Sobbolli, mescolando dal fondo, finché è denso e liscio."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Fry the nuts in the remaining ghee. Pour over, with ginger strips, remaining onions and herbs. Serve with lemon.",
+        "fil": "Iprito ang mga nuts sa natirang ghee. Ibuhos sa ibabaw, kasama ang hiniwang luya, natirang sibuyas at dahon. Ihain na may lemon.",
+        "it": "Rosola la frutta secca nel ghee rimasto. Versala sopra, con lo zenzero, le cipolle e le erbe rimaste. Servi col limone."
+      },
+      "minutes": 3
+    }
+  ],
+  "safety": {
+    "en": "Cook until the meat falls apart, far past 63 °C, and check carefully for bone splinters. Cool leftovers in shallow boxes, refrigerate within 2 hours, and reheat until steaming hot throughout.",
+    "fil": "Lutuin hanggang maghiwa-hiwalay ang karne, lampas na sa 63 °C, at suriing mabuti kung may piraso ng buto. Palamigin ang tira sa mababaw na lalagyan, ilagay sa ref sa loob ng 2 oras, at initin ulit hanggang umuusok ang lahat.",
+    "it": "Cuoci finché la carne si disfa, ben oltre i 63 °C, e controlla bene le schegge d'osso. Fai raffreddare gli avanzi in contenitori bassi, mettili in frigo entro 2 ore e riscalda finché fumano fino al centro."
+  },
+  "checked": [
+    {
+      "url": "https://www.onmanorama.com/food/recipe/2020/02/29/homemade-hyderabadi-mutton-haleem-recipe.html",
+      "title": "Homemade Hyderabadi mutton haleem (Onmanorama)"
+    },
+    {
+      "url": "https://www.chefspencil.com/hyderabadi-haleem/",
+      "title": "Hyderabadi Haleem (Chef's Pencil)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Hyderabadi_haleem",
+      "title": "Hyderabadi haleem (Wikipedia)"
+    }
+  ],
+  "unsure": "The four small pulses in the picture are read as chana dal, red lentils, mung and urad, and the larger grain as barley. Cumin is not in the picture; it is added. The naan in the pictures is left out as a side. A plain pot is used instead of a pressure cooker, so times are estimates. Only search extracts were read. Nobody has cooked this yet."
+}

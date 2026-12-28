@@ -1,0 +1,454 @@
+{
+  "id": "curry_laksa",
+  "about": {
+    "en": "Thick rice noodles in a spicy coconut and dried shrimp soup, with prawns, cockles, fish cake and tofu puffs. Eaten with a spoon.",
+    "fil": "Matabang rice noodles sa maanghang na sabaw na may gata at hibe, may hipon, cockles, fish cake at tofu puffs. Kutsara ang gamit.",
+    "it": "Spaghettoni di riso in una zuppa piccante di cocco e gamberetti secchi, con gamberi, cuori di mare, tortino di pesce e tofu fritto. Si mangia col cucchiaio."
+  },
+  "drink": {
+    "en": "Iced calamansi juice",
+    "fil": "Malamig na calamansi juice",
+    "it": "Succo di calamansi freddo"
+  },
+  "place": {
+    "en": "Katong, Singapore",
+    "fil": "Katong, Singapore",
+    "it": "Katong, Singapore"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 55,
+    "wait": 20
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Spice paste",
+        "fil": "Ginisang pampalasa",
+        "it": "Pasta di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried chillies",
+            "fil": "Tuyong sili",
+            "it": "Peperoncini secchi"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds shaken out",
+            "fil": "tanggal ang buto",
+            "it": "senza semi"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried shrimp",
+            "fil": "Hibe (tuyong hipon)",
+            "it": "Gamberetti secchi"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for soaking",
+            "fil": "pambabad",
+            "it": "per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white part, sliced",
+            "fil": "puting parte, hiniwa",
+            "it": "parte bianca, a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh turmeric",
+            "fil": "Sariwang luyang dilaw",
+            "it": "Curcuma fresca"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciata"
+          }
+        },
+        {
+          "food": {
+            "en": "Galangal",
+            "fil": "Galangal (langkawas)",
+            "it": "Galanga"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and sliced",
+            "fil": "binalatan at hiniwa",
+            "it": "sbucciata e a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Candlenuts",
+            "fil": "Candlenut",
+            "it": "Noci kemiri (candlenut)"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "never eat them raw",
+            "fil": "huwag kainin nang hilaw",
+            "it": "non mangiarle crude"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Belacan",
+            "fil": "Belacan (shrimp paste na buo)",
+            "it": "Belacan (pasta di gamberi)"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Soup and bowls",
+        "fil": "Sabaw at mangkok",
+        "it": "Zuppa e ciotole"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Large prawns",
+            "fil": "Malalaking hipon",
+            "it": "Gamberoni"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the stock",
+            "fil": "Tubig para sa stock",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tofu puffs",
+            "fil": "Tofu puffs (pritong tokwa na malambot at guwang)",
+            "it": "Tofu fritto soffiato"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish cake",
+            "fil": "Fish cake",
+            "it": "Tortino di pesce (fish cake)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, sliced",
+            "fil": "halal, hiniwa",
+            "it": "halal, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Shelled cockles",
+            "fil": "Cockles na tanggal sa shell",
+            "it": "Cuori di mare sgusciati"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "very fresh",
+            "fil": "sariwang-sariwa",
+            "it": "freschissimi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the cockles",
+            "fil": "Tubig para sa cockles",
+            "it": "Acqua per i cuori di mare"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh thick rice noodles",
+            "fil": "Sariwang matabang rice noodles",
+            "it": "Spaghettoni di riso freschi"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di fagioli mung"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blanching",
+            "fil": "Tubig pambanli",
+            "it": "Acqua per scottare"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Laksa leaves",
+            "fil": "Laksa leaves (daun kesum)",
+            "it": "Foglie di laksa (coriandolo vietnamita)"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced very fine",
+            "fil": "hiniwa nang pinong-pino",
+            "it": "a striscioline sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Calamansi",
+            "fil": "Calamansi",
+            "it": "Calamansi (o lime)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the dried chillies and dried shrimp in the hot water. Drain them.",
+        "fil": "Ibabad ang tuyong sili at hibe sa mainit na tubig. Patuluin.",
+        "it": "Ammolla peperoncini e gamberetti secchi nell'acqua calda. Scolali."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Peel the prawns. Simmer the shells and heads in the stock water. Strain and keep the stock.",
+        "fil": "Balatan ang hipon. Pakuluan ang balat at ulo sa tubig para sa stock. Salain at itabi ang sabaw.",
+        "it": "Sguscia i gamberi. Sobbolli gusci e teste nell'acqua per il brodo. Filtra e tieni il brodo."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Blend the soaked things with lemongrass, turmeric, galangal, candlenuts, shallots and belacan to a paste. Loosen with a little stock.",
+        "fil": "I-blender ang ibinabad kasama ang tanglad, luyang dilaw, galangal, candlenut, shallots at belacan hanggang maging paste. Dagdagan ng kaunting stock kung tuyo.",
+        "it": "Frulla gli ingredienti ammollati con citronella, curcuma, galanga, noci kemiri, scalogni e belacan fino a una pasta. Allunga con poco brodo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the paste in the oil on low heat, stirring, until dark and very fragrant.",
+        "fil": "Igisa ang paste sa mantika sa mahinang apoy, haluin, hanggang tumingkad at napakabango.",
+        "it": "Soffriggi la pasta nell'olio a fuoco basso, mescolando, finché è scura e molto profumata."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add stock, coconut milk, salt, sugar and tofu puffs. Simmer gently without a hard boil.",
+        "fil": "Ilagay ang stock, gata, asin, asukal at tofu puffs. Pakuluan nang mahina, huwag malakas.",
+        "it": "Unisci brodo, latte di cocco, sale, zucchero e tofu. Sobbolli piano senza bollore forte."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the prawns and fish cake. Cook until the prawns are pink and white inside.",
+        "fil": "Ilagay ang hipon at fish cake. Lutuin hanggang pink ang hipon at puti ang loob.",
+        "it": "Aggiungi gamberi e tortino di pesce. Cuoci finché i gamberi sono rosa e bianchi dentro."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Boil the cockles hard in their water until firm all through. Drain.",
+        "fil": "Pakuluan nang malakas ang cockles sa tubig nito hanggang matigas at luto hanggang loob. Patuluin.",
+        "it": "Lessa a bollore forte i cuori di mare nella loro acqua finché sono sodi fino al centro. Scolali."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Boil noodles and sprouts in the blanching water for 2 minutes. Drain. Fill bowls, add soup, cockles, leaves and calamansi.",
+        "fil": "Pakuluan ang noodles at toge sa tubig pambanli nang 2 minuto. Patuluin. Ilagay sa mangkok, sabawan, lagyan ng cockles, dahon at calamansi.",
+        "it": "Lessa spaghettoni e germogli nell'acqua per scottare per 2 minuti. Scola. Riempi le ciotole, aggiungi zuppa, cuori di mare, foglie e calamansi."
+      },
+      "minutes": 2
+    }
+  ],
+  "safety": {
+    "en": "Cook cockles and prawns right through; lightly scalded cockles can carry illness. Candlenuts must be cooked, and soup with coconut milk goes in the fridge within 2 hours.",
+    "fil": "Lutuin nang husto ang cockles at hipon; puwedeng magdala ng sakit ang cockles na binanlian lang. Dapat luto ang candlenut, at i-ref ang sabaw na may gata sa loob ng 2 oras.",
+    "it": "Cuoci bene cuori di mare e gamberi: appena scottati possono trasmettere malattie. Le noci kemiri vanno cotte e la zuppa al cocco va in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://themeatmen.sg/recipes/katong-laksa/",
+      "title": "Katong Laksa"
+    },
+    {
+      "url": "https://thehoneycombers.com/singapore/laksa-recipe-singapore-style/",
+      "title": "Laksa recipe, Singapore style"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Katong_laksa",
+      "title": "Katong laksa"
+    }
+  ],
+  "unsure": "Only the ingredients picture was there, so the look of the finished bowl is not checked. Cooking oil, salt and sugar are not in the picture. Amounts are estimates, as the sources gave no clear ones. Only search extracts were read. Nobody has cooked this."
+}

@@ -1,0 +1,270 @@
+{
+ "id": "unagi_kabayaki",
+ "about": {
+  "en": "Eel grilled and brushed with a sweet, dark soy glaze until sticky and lightly charred. Served over hot rice with sansho pepper.",
+  "fil": "Inihaw na igat na pinahiran ng matamis at maitim na toyo glaze hanggang malagkit at bahagyang sunog ang gilid. Nakapatong sa mainit na kanin na may sansho pepper.",
+  "it": "Anguilla grigliata e spennellata con una glassa di soia dolce e scura, lucida e appena bruciacchiata. Servita sul riso caldo con pepe sansho."
+ },
+ "drink": {
+  "en": "Green tea",
+  "fil": "Green tea",
+  "it": "Tè verde"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 20,
+  "cook": 45,
+  "wait": 30
+ },
+ "place": {
+  "en": "Japan",
+  "fil": "Japan",
+  "it": "Giappone"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Eel fillets",
+      "fil": "Fillet ng igat",
+      "it": "Filetti di anguilla"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "raw, opened and cleaned by the fishmonger",
+      "fil": "hilaw, binuka at nilinis na ng tindera",
+      "it": "crudi, aperti e puliti dal pescivendolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for the rack",
+      "fil": "para sa ihawan",
+      "it": "per la griglia"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Glaze",
+    "fil": "Glaze",
+    "it": "Glassa"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Soy sauce",
+      "fil": "Toyo",
+      "it": "Salsa di soia"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "with no added alcohol",
+      "fil": "walang dagdag na alak",
+      "it": "senza alcol aggiunto"
+     }
+    },
+    {
+     "food": {
+      "en": "Golden sugar",
+      "fil": "Brown sugar na magaspang",
+      "it": "Zucchero di canna dorato"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Honey",
+      "fil": "Honey",
+      "it": "Miele"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the glaze",
+      "fil": "Tubig para sa glaze",
+      "it": "Acqua per la glassa"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Japanese short grain rice",
+      "fil": "Japanese rice (maikli ang butil)",
+      "it": "Riso giapponese a chicco corto"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sansho pepper",
+      "fil": "Sansho pepper",
+      "it": "Pepe sansho"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "ground",
+      "fil": "giniling",
+      "it": "in polvere"
+     }
+    },
+    {
+     "food": {
+      "en": "Kinome leaves",
+      "fil": "Dahon ng sansho (kinome)",
+      "it": "Foglie di sansho (kinome)"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "small sprigs, only if you find them",
+      "fil": "maliliit na tangkay, kung may mabili",
+      "it": "rametti, solo se li trovi"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the rice, then soak it in its water. Soak 8 wooden skewers in other water so they do not burn.",
+    "fil": "Hugasan ang bigas, saka ibabad sa tubig nito. Ibabad ang 8 stick na kahoy sa ibang tubig para hindi masunog.",
+    "it": "Sciacqua il riso, poi lascialo in ammollo nella sua acqua. Metti 8 spiedini di legno in altra acqua, così non bruciano."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Cover the rice, boil, then cook on the lowest heat until the water is gone. Rest it covered.",
+    "fil": "Takpan ang bigas, pakuluan, at isaing sa pinakamahinang apoy hanggang matuyo. Pahingahin nang may takip.",
+    "it": "Copri il riso, porta a bollore e cuoci al minimo finché l'acqua è assorbita. Lascia riposare coperto."
+   },
+   "minutes": 25
+  },
+  {
+   "text": {
+    "en": "Meanwhile, simmer soy sauce, sugar, honey and glaze water until lightly syrupy. Pour half into a second bowl to keep clean for serving.",
+    "fil": "Samantala, pakuluan nang mahina ang toyo, asukal, honey at tubig hanggang medyo malapot. Ibukod ang kalahati sa malinis na mangkok para sa paghain.",
+    "it": "Intanto fai sobbollire soia, zucchero, miele e acqua finché è leggermente sciropposo. Metti metà in una ciotola pulita da tenere per servire."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Pull out any loose bones. Cut the eel into 4 pieces. Push 2 skewers through each to keep them flat. Wash hands, knife and board.",
+    "fil": "Alisin ang nakausling tinik. Hatiin ang igat sa 4 at tuhugan ng 2 stick bawat isa para hindi kumulot. Hugasan ang kamay, kutsilyo at sangkalan.",
+    "it": "Togli le spine che sporgono. Taglia l'anguilla in 4 pezzi e infila 2 spiedini in ognuno, così restano piatti. Lava mani, coltello e tagliere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Oil the rack. Grill over coals outdoors, or under a hot oven grill, turning once, until white right through and flaking. Reach 63 °C.",
+    "fil": "Pahiran ng mantika ang ihawan. Ihawin sa baga sa labas ng bahay, o sa mainit na oven grill, minsang baligtarin, hanggang maputi hanggang loob at naghihimay. Abutin ang 63 °C.",
+    "it": "Ungi la griglia. Cuoci sulla brace all'aperto, o sotto il grill del forno caldo, girando una volta, finché è bianca dentro e si sfalda. Raggiungi 63 °C."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Brush with the first bowl of glaze and grill again. Repeat until used up, shiny and lightly charred.",
+    "fil": "Pahiran ng glaze mula sa unang mangkok at ihawin ulit. Ulitin hanggang maubos, makintab at bahagyang sunog ang gilid.",
+    "it": "Spennella con la glassa della prima ciotola e rimetti sulla griglia. Ripeti fino a finirla, finché è lucida e appena bruciacchiata."
+   },
+   "minutes": 6
+  },
+  {
+   "text": {
+    "en": "Spoon rice into bowls. Lay the eel on top, without skewers. Add the clean glaze, sansho and leaves.",
+    "fil": "Maglagay ng kanin sa mangkok. Ipatong ang igat, tanggal ang stick. Lagyan ng malinis na glaze, sansho at dahon.",
+    "it": "Metti il riso nelle ciotole. Adagia sopra l'anguilla senza spiedini. Aggiungi la glassa pulita, il sansho e le foglie."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Never eat eel raw or half cooked: its blood is harmful until heated through, so cook to 63 °C and wash hands, knife and board. Watch for small bones; the glaze has honey, so not for babies under 1 year. Put leftover eel and rice in the fridge within 2 hours.",
+  "fil": "Huwag kailanman kainin ang igat nang hilaw o kulang sa luto: nakasasama ang dugo nito hangga't hindi naluluto, kaya abutin ang 63 °C at hugasan ang kamay, kutsilyo at sangkalan. Mag-ingat sa maliliit na tinik; may honey ang glaze, kaya bawal sa sanggol na wala pang 1 taon. Ilagay sa ref ang tirang igat at kanin sa loob ng 2 oras.",
+  "it": "Non mangiare mai l'anguilla cruda o poco cotta: il suo sangue è nocivo finché non è ben scaldato, quindi arriva a 63 °C e lava mani, coltello e tagliere. Attento alle piccole spine; la glassa contiene miele, quindi non darla a bambini sotto 1 anno. Metti in frigo anguilla e riso avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://japan.recipetineats.com/unadon-grilled-eel-on-rice-bowl/",
+   "title": "Unadon (grilled eel on rice bowl)"
+  },
+  {
+   "url": "https://www.justonecookbook.com/unagi-don-unadon/",
+   "title": "Unadon (Japanese Eel Rice)"
+  },
+  {
+   "url": "https://www.justonecookbook.com/homemade-unagi-sauce/",
+   "title": "Homemade Eel Sauce (Unagi Sauce)"
+  },
+  {
+   "url": "https://sudachirecipes.com/unagi-kabayaki/",
+   "title": "Unagi Kabayaki (Japanese Grilled Freshwater Eel)"
+  },
+  {
+   "url": "https://sudachirecipes.com/homemade-unagi-sauce/",
+   "title": "Homemade Unagi Sauce (Japanese Sweet Eel Sauce)"
+  }
+ ],
+ "unsure": "The golden and clear bottles in the picture look like mirin and sake. Both are left out; honey and water stand in, so the glaze is a little less deep. The clear soup and pickles in the pictures are sides and are not made here. Grilling times depend on the thickness and are estimates. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

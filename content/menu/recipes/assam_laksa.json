@@ -1,0 +1,441 @@
+{
+  "id": "assam_laksa",
+  "about": {
+    "en": "Thick rice noodles in a sour, spicy mackerel broth with tamarind, topped with cucumber, pineapple, torch ginger and fresh herbs.",
+    "fil": "Makapal na rice noodles sa maasim at maanghang na sabaw ng alumahan na may sampalok, may pipino, pinya, torch ginger at sariwang dahon sa ibabaw.",
+    "it": "Spaghettoni di riso in un brodo di sgombro aspro e piccante al tamarindo, con cetriolo, ananas, fiore di zenzero ed erbe fresche."
+  },
+  "drink": {
+    "en": "Iced lime juice",
+    "fil": "Malamig na calamansi juice",
+    "it": "Succo di lime ghiacciato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 60,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Fish broth",
+        "fil": "Sabaw ng isda",
+        "it": "Brodo di pesce"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Small mackerel, whole",
+            "fil": "Buong alumahan",
+            "it": "Sgombri piccoli interi"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "gutted, gills removed",
+            "fil": "tanggal ang bituka at hasang",
+            "it": "eviscerati e senza branchie"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind pulp",
+            "fil": "Sampalok (tamarind pulp)",
+            "it": "Polpa di tamarindo"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the tamarind",
+            "fil": "para sa sampalok",
+            "it": "per il tamarindo"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried tamarind slices (asam keping)",
+            "fil": "Tuyong hiwa ng asam (asam keping)",
+            "it": "Fettine di asam keping essiccate"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Laksa leaves (Vietnamese coriander)",
+            "fil": "Dahon ng laksa (daun kesom)",
+            "it": "Foglie di laksa (coriandolo vietnamita)"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "on their stalks",
+            "fil": "kasama ang tangkay",
+            "it": "con i gambi"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spice paste",
+        "fil": "Spice paste",
+        "it": "Pasta di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white part, sliced",
+            "fil": "puting parte, hiniwa",
+            "it": "parte bianca, a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Galangal",
+            "fil": "Galangal",
+            "it": "Galanga"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "pelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Long red chillies",
+            "fil": "Mahahabang siling pula",
+            "it": "Peperoncini rossi lunghi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Small red chillies",
+            "fil": "Siling labuyo",
+            "it": "Peperoncini piccoli rossi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp paste (belacan)",
+            "fil": "Belacan (bagoong na buo)",
+            "it": "Pasta di gamberi (belacan)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Bowls",
+        "fil": "Sa mangkok",
+        "it": "Nelle ciotole"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Thick round rice noodles (laksa noodles)",
+            "fil": "Makapal na rice noodles (laksa noodles)",
+            "it": "Spaghettoni di riso tondi (per laksa)"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh; if dried, take 300 g and cook them first as the packet says",
+            "fil": "sariwa; kung tuyo, 300 g lang at lutuin muna ayon sa pakete",
+            "it": "freschi; se secchi, usane 300 g e cuocili prima come dice la confezione"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per gli spaghettoni"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "boiling",
+            "fil": "kumukulo",
+            "it": "bollente"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang pahaba at manipis",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Pineapple",
+            "fil": "Pinya",
+            "it": "Ananas"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in short sticks",
+            "fil": "hiniwang maiikling pahaba",
+            "it": "a bastoncini corti"
+          }
+        },
+        {
+          "food": {
+            "en": "Torch ginger flower bud",
+            "fil": "Bulaklak ng torch ginger",
+            "it": "Bocciolo di zenzero torcia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced very thin",
+            "fil": "hiniwa nang napakanipis",
+            "it": "a fettine sottilissime"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint leaves",
+            "fil": "Dahon ng mint",
+            "it": "Foglie di menta"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Black shrimp paste sauce (hae ko)",
+            "fil": "Itim na shrimp paste sauce (hae ko)",
+            "it": "Salsa nera di gamberi (hae ko)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for wheat, soy and peanuts",
+            "fil": "tingnan sa label kung may trigo, soya o mani",
+            "it": "controlla se contiene frumento, soia o arachidi"
+          }
+        },
+        {
+          "food": {
+            "en": "Calamansi or small limes",
+            "fil": "Calamansi",
+            "it": "Calamansi o lime piccoli"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the mackerel in the water until the flesh is opaque and flakes. Lift out; strain and keep the water.",
+        "fil": "Pakuluan nang mahina ang alumahan sa tubig hanggang pumuti at madaling himayin. Hanguin; salain at itabi ang sabaw.",
+        "it": "Fai sobbollire gli sgombri nell'acqua finché la carne è opaca e si sfalda. Toglili, filtra l'acqua e tienila."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Take the flesh off the bones and flake it. Pick out every small bone.",
+        "fil": "Alisin ang laman sa tinik at himayin. Kunin ang lahat ng maliliit na tinik.",
+        "it": "Stacca la polpa dalle lische e sfaldala. Togli tutte le spine piccole."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Squeeze the tamarind in the hot water, then strain. Keep the sour juice.",
+        "fil": "Pigain ang sampalok sa mainit na tubig, saka salain. Itabi ang maasim na katas.",
+        "it": "Schiaccia il tamarindo nell'acqua calda, poi filtra. Tieni il succo aspro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Blend lemongrass, galangal, shallots, all chillies and shrimp paste to a paste.",
+        "fil": "Gilingin ang tanglad, galangal, sibuyas, lahat ng sili at belacan hanggang maging paste.",
+        "it": "Frulla citronella, galanga, scalogni, tutti i peperoncini e la pasta di gamberi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add paste, tamarind juice, tamarind slices and laksa leaves to the fish water. Boil, then simmer.",
+        "fil": "Ilagay sa sabaw ang paste, katas ng sampalok, asam keping at dahon ng laksa. Pakuluan, saka hinaan.",
+        "it": "Unisci all'acqua del pesce pasta, succo di tamarindo, asam keping e foglie di laksa. Porta a bollore e sobbolli."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Lift out the tamarind slices and leaf stalks. Add the fish, sugar and salt. Simmer and taste: sour, hot and a little sweet.",
+        "fil": "Alisin ang asam keping at tangkay ng laksa. Ilagay ang isda, asukal at asin. Pakuluan nang mahina at tikman: maasim, maanghang, bahagyang matamis.",
+        "it": "Togli asam keping e gambi di laksa. Aggiungi pesce, zucchero e sale. Cuoci piano e assaggia: aspro, piccante, appena dolce."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Warm the noodles in the boiling water, drain, and share between four bowls.",
+        "fil": "Initin ang noodles sa kumukulong tubig, patuluin, at hatiin sa apat na mangkok.",
+        "it": "Scalda gli spaghettoni nell'acqua bollente, scolali e dividili in quattro ciotole."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Ladle over hot broth. Top with the cucumber, pineapple, flower, mint, black sauce and calamansi.",
+        "fil": "Sandukan ng mainit na sabaw. Lagyan ng pipino, pinya, bulaklak, mint, itim na sauce at calamansi.",
+        "it": "Versa il brodo caldo. Completa con cetriolo, ananas, fiore, menta, salsa nera e calamansi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use very fresh mackerel kept cold, and cook it to 63 °C until it flakes; spoiled mackerel stays unsafe even when cooked. Watch for small bones. Put leftover broth in the fridge within 2 hours.",
+    "fil": "Gumamit ng sariwang alumahan na nakalamig, at lutuin hanggang 63 °C at madaling himayin; delikado pa rin ang panis na isda kahit luto. Mag-ingat sa tinik. Ilagay sa ref ang tirang sabaw sa loob ng 2 oras.",
+    "it": "Usa sgombri freschissimi tenuti al freddo e cuocili a 63 °C finché si sfaldano: lo sgombro andato a male resta pericoloso anche cotto. Attento alle spine. Metti in frigo il brodo avanzato entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://blog.seasonwithspice.com/2011/09/penang-asam-laksa-recipe.html",
+      "title": "Penang Asam Laksa Recipe - Season with Spice"
+    },
+    {
+      "url": "https://rasamalaysia.com/?p=239",
+      "title": "Asam Laksa - Rasa Malaysia"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/penang-asam-laksa/v9opmhc2w",
+      "title": "Penang asam laksa - SBS Food"
+    }
+  ],
+  "unsure": "The block and the black sauce in the ingredients picture are read as belacan and hae ko. Dried slices are read as asam keping. Amounts are scaled from search extracts; the pages were not read. Torch ginger is hard to find outside South East Asia. Halal depends on the brands of the two shrimp pastes. Nobody has cooked this yet."
+}

@@ -1,0 +1,416 @@
+{
+  "id": "lanzhou_beef_noodles",
+  "about": {
+    "en": "A clear beef soup with long stretched wheat noodles and white radish. Topped with sliced beef, chili oil and fresh herbs.",
+    "fil": "Malinaw na sabaw ng baka na may mahahabang hinilang noodles at labanos. May hiniwang baka, chili oil at sariwang dahon sa ibabaw.",
+    "it": "Brodo di manzo limpido con lunghi spaghetti di grano tirati a mano e ravanello bianco. Sopra: manzo a fette, olio piccante ed erbe."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 180,
+    "wait": 120
+  },
+  "place": {
+    "en": "Lanzhou, Gansu",
+    "fil": "Lanzhou, Gansu",
+    "it": "Lanzhou, Gansu"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Broth",
+        "fil": "Sabaw",
+        "it": "Brodo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Beef shank",
+            "fil": "Kenchi ng baka",
+            "it": "Stinco di manzo (muscolo)"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Beef marrow bones",
+            "fil": "Buto ng baka na may utak",
+            "it": "Ossi di manzo con midollo"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the broth",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cracked",
+            "fil": "biniyak",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (pampalasa)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "White peppercorns",
+            "fil": "Buong puting paminta",
+            "it": "Pepe bianco in grani"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the broth",
+            "fil": "Asin para sa sabaw",
+            "it": "Sale per il brodo"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "quanto basta"
+          }
+        },
+        {
+          "food": {
+            "en": "White radish (daikon)",
+            "fil": "Labanos",
+            "it": "Ravanello daikon"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin half moons",
+            "fil": "hiniwang manipis na kalahating bilog",
+            "it": "a mezzelune sottili"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Noodles",
+        "fil": "Noodles",
+        "it": "Spaghetti"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the dough",
+            "fil": "Tubig para sa masa",
+            "it": "Acqua per l’impasto"
+          },
+          "amount": {
+            "min": "280",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the dough",
+            "fil": "Asin para sa masa",
+            "it": "Sale per l’impasto"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for the dough",
+            "fil": "Mantika para sa masa",
+            "it": "Olio per l’impasto"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per gli spaghetti"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Chili oil and toppings",
+        "fil": "Chili oil at toppings",
+        "it": "Olio piccante e guarnizioni"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chili flakes",
+            "fil": "Chili flakes",
+            "it": "Peperoncino in fiocchi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cover the beef and bones with some broth water and boil. Drain and rinse off the scum.",
+        "fil": "Ilubog ang karne at buto sa kaunting tubig ng sabaw at pakuluan. Patuluin at hugasan ang dumi.",
+        "it": "Copri carne e ossi con un po’ dell’acqua del brodo e fai bollire. Scola e sciacqua via la schiuma."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Simmer them with the rest of the water, ginger, spices and pepper, skimming, until a fork slides easily into the beef.",
+        "fil": "Pakuluan nang mahina sa natitirang tubig, luya, pampalasa at paminta, alisin ang bula, hanggang madaling tusukin ng tinidor ang karne.",
+        "it": "Falli sobbollire con il resto dell’acqua, zenzero, spezie e pepe, schiumando, finché la forchetta entra facilmente nella carne."
+      },
+      "minutes": 150
+    },
+    {
+      "text": {
+        "en": "Mix flour, dough salt and dough water. Knead until smooth, rub with the oil, cover and rest for 2 hours.",
+        "fil": "Haluin ang harina, asin at tubig ng masa. Masahin hanggang makinis, pahiran ng mantika, takpan at ipahinga nang 2 oras.",
+        "it": "Unisci farina, sale e acqua per l’impasto. Impasta finché è liscio, ungilo d’olio, copri e lascia riposare 2 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the cooking oil until it shimmers. Carefully pour it over the chili flakes and sesame seeds in a heatproof bowl.",
+        "fil": "Initin ang mantika hanggang kumintab. Maingat na ibuhos sa chili flakes at linga sa mangkok na hindi nababasag sa init.",
+        "it": "Scalda l’olio finché è lucido. Versalo con attenzione sul peperoncino e sul sesamo in una ciotola resistente al calore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Take out the beef to rest. Strain the broth, add salt and radish, and simmer until the radish is soft.",
+        "fil": "Hanguin ang karne at ipahinga. Salain ang sabaw, lagyan ng asin at labanos, at pakuluan hanggang lumambot ang labanos.",
+        "it": "Togli la carne e falla riposare. Filtra il brodo, aggiungi sale e ravanello e cuoci finché è tenero."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Cut the dough into strips. Stretch each one gently with both hands into long, thin noodles.",
+        "fil": "Hiwain ang masa nang pahaba. Dahan-dahang hilahin ang bawat isa gamit ang dalawang kamay hanggang humaba at numipis.",
+        "it": "Taglia l’impasto a strisce. Tira ognuna delicatamente con due mani in spaghetti lunghi e sottili."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the noodles in their water until cooked through. Drain and share between 4 deep bowls.",
+        "fil": "Pakuluan ang noodles sa sarili nitong tubig hanggang maluto. Patuluin at ilagay sa 4 na malalim na mangkok.",
+        "it": "Lessa gli spaghetti nella loro acqua finché sono cotti. Scolali e dividili in 4 ciotole fonde."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Slice the beef. Add radish, hot broth and beef to each bowl, then coriander, spring onions and chili oil.",
+        "fil": "Hiwain ang karne. Ilagay sa bawat mangkok ang labanos, mainit na sabaw at karne, saka wansoy, dahon ng sibuyas at chili oil.",
+        "it": "Affetta la carne. Metti in ogni ciotola ravanello, brodo bollente e carne, poi coriandolo, cipollotti e olio piccante."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The beef must be cooked until a fork goes in easily, well past 63 °C. Hot oil splashes: use a deep heatproof bowl and stand back. Cool the leftover broth and beef quickly and put them in the fridge within 2 hours.",
+    "fil": "Dapat maluto ang baka hanggang madaling tusukin ng tinidor, lampas na lampas sa 63 °C. Tumitilamsik ang mainit na mantika: gumamit ng malalim na mangkok at lumayo nang kaunti. Palamigin agad ang tirang sabaw at karne at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Il manzo va cotto finché la forchetta entra facilmente, ben oltre 63 °C. L’olio bollente schizza: usa una ciotola fonda resistente al calore e stai indietro. Raffredda subito brodo e carne avanzati e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://redhousespice.com/lanzhou-beef-noodle-soup/",
+      "title": "lanzhou beef noodle soup"
+    },
+    {
+      "url": "https://omnivorescookbook.com/lanzhou-beef-noodles/",
+      "title": "lanzhou beef noodles"
+    },
+    {
+      "url": "https://thewoksoflife.com/lanzhou-beef-noodle-soup/",
+      "title": "lanzhou beef noodle soup"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lanzhou_beef_noodles",
+      "title": "Lanzhou beef noodles"
+    }
+  ],
+  "unsure": "Pulling noodles by hand takes practice and uneven ones are normal; noodle shops also use an alkaline water that is left out here. Amounts of spice are ours. Only search extracts were read, and nobody has cooked this."
+}

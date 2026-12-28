@@ -1,0 +1,425 @@
+{
+  "id": "chapli_kebab",
+  "about": {
+    "en": "Flat, crisp-edged beef patties with coriander seeds, pomegranate seeds and tomato slices. Served with naan, mint chutney, onion and lemon.",
+    "fil": "Manipis at malutong ang gilid na patty ng baka na may buto ng wansoy, buto ng granada at hiwa ng kamatis. Kasama ang naan, mint chutney, sibuyas at lemon.",
+    "it": "Polpette piatte di manzo dai bordi croccanti con semi di coriandolo, melagrana e fette di pomodoro. Servite con naan, chutney alla menta, cipolla e limone."
+  },
+  "drink": {
+    "en": "Salted lassi",
+    "fil": "Salted lassi (maalat na yogurt drink)",
+    "it": "Lassi salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 30,
+    "wait": 30
+  },
+  "place": {
+    "en": "Peshawar, Pakistan",
+    "fil": "Peshawar, Pakistan",
+    "it": "Peshawar, Pakistan"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Minced beef",
+            "fil": "Giniling na baka",
+            "it": "Carne di manzo macinata"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, not too lean",
+            "fil": "halal, may kaunting taba",
+            "it": "halal, non troppo magra"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine and squeezed dry",
+            "fil": "tinadtad nang pino at piniga",
+            "it": "tritata fine e strizzata"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornmeal",
+            "fil": "Cornmeal (harina ng mais)",
+            "it": "Farina di mais"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg",
+            "fil": "Itlog",
+            "it": "Uovo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Pomegranate seeds",
+            "fil": "Buto ng granada",
+            "it": "Semi di melagrana"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "toasted and crushed",
+            "fil": "isinangag at dinikdik",
+            "it": "tostati e pestati"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Cumin powder",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garam masala",
+            "fil": "Garam masala",
+            "it": "Garam masala"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli flakes",
+            "fil": "Chili flakes",
+            "it": "Peperoncino in fiocchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried mint",
+            "fil": "Tuyong mint",
+            "it": "Menta secca"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin slices",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for shallow frying",
+            "fil": "pang-prito",
+            "it": "per friggere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Naan",
+            "fil": "Naan",
+            "it": "Naan"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, warmed",
+            "fil": "nabibili, ininit",
+            "it": "già pronti, scaldati"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint chutney",
+            "fil": "Mint chutney",
+            "it": "Chutney alla menta"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronto"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in rings",
+            "fil": "hiniwang pabilog",
+            "it": "ad anelli"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa nang pa-wedge",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the beef, onion, ginger, garlic, chillies, fresh coriander, cornmeal and egg in a bowl.",
+        "fil": "Ilagay sa mangkok ang baka, sibuyas, luya, bawang, sili, wansoy, cornmeal at itlog.",
+        "it": "Metti in una ciotola manzo, cipolla, zenzero, aglio, peperoncini, coriandolo fresco, farina di mais e uovo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the pomegranate, coriander seeds, cumin, garam masala, chilli flakes, mint, pepper and salt. Knead well.",
+        "fil": "Idagdag ang granada, buto ng wansoy, cumin, garam masala, chili flakes, mint, paminta at asin. Masahing mabuti.",
+        "it": "Unisci melagrana, semi di coriandolo, cumino, garam masala, peperoncino, menta, pepe e sale. Impasta bene."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cover and rest the mix in the fridge. Wash your hands.",
+        "fil": "Takpan at ipahinga sa ref ang timpla. Maghugas ng kamay.",
+        "it": "Copri e fai riposare l'impasto in frigo. Lavati le mani."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "With wet hands, make 8 thin, wide patties. Press tomato slices on top of each one.",
+        "fil": "Gamit ang basang kamay, gumawa ng 8 manipis at malapad na patty. Idiin ang hiwa ng kamatis sa ibabaw.",
+        "it": "Con le mani bagnate, forma 8 polpette larghe e sottili. Premi le fette di pomodoro su ognuna."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a wide pan on medium heat. Fry a few patties until the bottom is dark and crisp.",
+        "fil": "Initin ang mantika sa malapad na kawali sa katamtamang apoy. Iprito ang ilang patty hanggang maitim at malutong ang ilalim.",
+        "it": "Scalda l'olio in una padella larga a fuoco medio. Friggi poche polpette finché sotto sono scure e croccanti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Turn gently, tomato side down. Fry until the middle reaches 71 °C. Do the rest the same way.",
+        "fil": "Dahan-dahang baligtarin, kamatis sa ilalim. Iprito hanggang 71 °C ang gitna. Ganoon din ang iba.",
+        "it": "Gira con delicatezza, pomodoro sotto. Friggi finché il centro raggiunge 71 °C. Cuoci così anche le altre."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Serve hot with naan, mint chutney, onion rings and lemon.",
+        "fil": "Ihain nang mainit kasama ang naan, mint chutney, sibuyas at lemon.",
+        "it": "Servi caldo con naan, chutney alla menta, cipolla e limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Minced meat must reach 71 °C in the middle, with no pink and clear juices. Wash hands and tools after touching raw meat. Put leftovers in the fridge within 2 hours.",
+    "fil": "Ang giniling na karne ay dapat umabot sa 71 °C ang gitna, walang pink at malinaw ang katas. Maghugas ng kamay at gamit pagkahawak sa hilaw na karne. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La carne macinata deve arrivare a 71 °C al centro, senza rosa e con succhi limpidi. Lava mani e utensili dopo aver toccato la carne cruda. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodrepublic.com/recipes/minced-beef-chapli-kebab-with-pomegranate-chutney",
+      "title": "Minced Beef Chapli Kebab With Pomegranate Chutney"
+    },
+    {
+      "url": "https://www.teaforturmeric.com/chapli-kabab/",
+      "title": "Chapli Kabab (Tea for Turmeric)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Chapli_kebab",
+      "title": "Chapli kebab"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones chosen here. The naan and chutney are bought. Fresh pomegranate seeds are used as seen in the pictures; many recipes use dried ones. The broth bowls on the big table are left out. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

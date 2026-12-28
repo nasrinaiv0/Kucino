@@ -1,0 +1,398 @@
+{
+  "id": "karimeen_pollichathu",
+  "about": {
+    "en": "Kerala pearl spot fish with a red shallot masala, cooked in banana leaf. Served with Kerala red rice and lime.",
+    "fil": "Isdang pearl spot ng Kerala na may pulang shallot masala, niluto sa dahon ng saging. Kasama ang pulang bigas ng Kerala at dayap.",
+    "it": "Pesce perla del Kerala con masala rosso di scalogni, cotto in foglia di banano. Con riso rosso del Kerala e lime."
+  },
+  "drink": {
+    "en": "Fresh lime juice with water",
+    "fil": "Sariwang katas ng dayap na may tubig",
+    "it": "Succo di lime fresco con acqua"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 45,
+    "wait": 30
+  },
+  "place": {
+    "en": "Kerala backwaters",
+    "fil": "Backwaters ng Kerala",
+    "it": "Backwaters del Kerala"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Fish",
+        "fil": "Isda",
+        "it": "Pesce"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Whole pearl spot fish",
+            "fil": "Buong pearl spot (o tilapia)",
+            "it": "Pesce perla intero (o tilapia)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 250 g each, cleaned and slashed",
+            "fil": "mga 250 g bawat isa, nalinis at may hiwa",
+            "it": "circa 250 g l’uno, puliti e incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric powder",
+            "fil": "Luyang dilaw na pulbos",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chili powder",
+            "fil": "Pulbos ng siling pula",
+            "it": "Peperoncino in polvere"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong pamintang itim",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "pestato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut oil",
+            "fil": "Mantika ng niyog",
+            "it": "Olio di cocco"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Masala",
+        "fil": "Masala",
+        "it": "Masala"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried kokum or kudampuli",
+            "fil": "Kudampuli o kokum (pampaasim)",
+            "it": "Kudampuli o kokum essiccato"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To wrap and serve",
+        "fil": "Pambalot at panghain",
+        "it": "Per avvolgere e servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Banana leaf pieces",
+            "fil": "Dahon ng saging",
+            "it": "Pezzi di foglia di banano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large, washed",
+            "fil": "malalaki, hinugasan",
+            "it": "grandi, lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Kerala red rice",
+            "fil": "Pulang bigas",
+            "it": "Riso rosso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the kokum in the warm water. Rub fish with turmeric, most of the salt, half the chili and pepper. Chill for 30 minutes.",
+        "fil": "Ibabad ang kudampuli sa maligamgam na tubig. Kuskusin ang isda ng luyang dilaw, halos lahat ng asin, kalahati ng sili at paminta. Ilagay sa ref nang 30 minuto.",
+        "it": "Ammolla il kokum nell’acqua tiepida. Strofina il pesce con curcuma, quasi tutto il sale, metà peperoncino e pepe. Tieni in frigo per 30 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put the rice and its water in a pot. Cover and simmer until soft while you go on with the next steps.",
+        "fil": "Ilagay ang bigas at tubig nito sa kaldero. Takpan at isaing hanggang lumambot habang ginagawa ang susunod na hakbang.",
+        "it": "Metti il riso e la sua acqua in pentola. Copri e cuoci piano finché è tenero mentre vai avanti con i passi seguenti."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Sear the fish in half of the oil until lightly browned on both sides. Put it on a clean plate; it is not done yet.",
+        "fil": "I-prito sandali ang isda sa kalahati ng mantika hanggang bahagyang mapula ang magkabilang gilid. Ilagay sa malinis na plato; hindi pa ito luto.",
+        "it": "Scotta il pesce in metà dell’olio finché è appena dorato sui due lati. Mettilo su un piatto pulito; non è ancora cotto."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "In remaining oil, fry shallots, ginger, garlic, green chillies and curry leaves until soft and golden.",
+        "fil": "Sa natirang mantika, igisa ang shallots, luya, bawang, siling berde at dahon ng curry hanggang malambot at mapula.",
+        "it": "Nell’olio rimasto soffriggi scalogni, zenzero, aglio, peperoncini verdi e curry finché sono morbidi e dorati."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add tomatoes, remaining chili and pepper, kokum, its water and remaining salt. Cook down, add coconut milk and simmer until thick.",
+        "fil": "Idagdag ang kamatis, natirang sili at paminta, kudampuli, tubig nito at natirang asin. Lutuin, lagyan ng gata at pakuluan hanggang lumapot.",
+        "it": "Unisci pomodori, peperoncino e pepe rimasti, kokum, la sua acqua e il sale rimasto. Fai restringere, aggiungi il latte di cocco e addensa."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Soften the leaves briefly over a flame. Spread masala on each, add a fish, cover with more masala, wrap and tie with kitchen string.",
+        "fil": "Idaan sandali sa apoy ang dahon para lumambot. Lagyan ng masala, isda at masala ulit, saka balutin at talian ng panaling pangkusina.",
+        "it": "Passa le foglie sulla fiamma per ammorbidirle. Metti masala, un pesce e altro masala, avvolgi e lega con spago da cucina."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook the parcels in a covered pan on low heat, turning once, until the thickest flesh reaches 63 °C.",
+        "fil": "Lutuin ang mga balot sa kawaling may takip sa mahinang apoy, baligtarin minsan, hanggang 63 °C ang pinakamakapal na laman.",
+        "it": "Cuoci i pacchetti in padella coperta a fuoco basso, girandoli una volta, finché la parte più spessa arriva a 63 °C."
+      },
+      "minutes": 16
+    },
+    {
+      "text": {
+        "en": "Open the parcels and serve with the rice and lime. Watch for small bones.",
+        "fil": "Buksan ang balot at ihain kasama ang kanin at dayap. Mag-ingat sa maliliit na tinik.",
+        "it": "Apri i pacchetti e servi con riso e lime. Attenzione alle piccole spine."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The fish must reach 63 °C in the thickest part, with flesh white and flaking at the bone. Watch for small bones. Put leftover fish and rice in the fridge within 2 hours.",
+    "fil": "Dapat umabot sa 63 °C ang pinakamakapal na bahagi ng isda, puti at nahihimay ang laman sa may tinik. Mag-ingat sa maliliit na tinik. Ilagay sa ref ang tirang isda at kanin sa loob ng 2 oras.",
+    "it": "Il pesce deve arrivare a 63 °C nel punto più spesso, con carne bianca che si sfalda alla lisca. Attenzione alle spine. Metti in frigo pesce e riso avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://gulfnews.com/food/guide-cooking/guide-to-making-the-classic-kerala-karimeen-pollichathu-or-pearl-spot-fish-cooked-in-banana-leaves-at-home-1.1627894390948",
+      "title": "Guide to making the classic Kerala Karimeen Pollichathu"
+    },
+    {
+      "url": "https://www.sanjeevkapoor.com/recipe/Karimeen-Polichathu.html",
+      "title": "How to make Karimeen Polichathu"
+    },
+    {
+      "url": "https://www.cookingandme.com/karimeen-pollichathupearl-spot-kerala/",
+      "title": "Karimeen Pollichathu (pearl spot, Kerala)"
+    }
+  ],
+  "unsure": "Pearl spot is hard to find outside Kerala; tilapia is a stand-in. The coconut side dish, crisp wafers and buttermilk in the served picture are not part of this recipe. Amounts and times are ordinary ones chosen by us. Only search extracts were read, and nobody has cooked this."
+}

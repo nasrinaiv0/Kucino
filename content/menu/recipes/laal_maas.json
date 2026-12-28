@@ -1,0 +1,368 @@
+{
+  "id": "laal_maas",
+  "about": {
+    "en": "A hot, deep red meat curry with dried chillies, yogurt and ghee. Served with pearl millet flatbread and butter.",
+    "fil": "Maanghang at matingkad na pulang curry ng karne na may tuyong sili, yogurt at ghee. May tinapay na bajra (pearl millet) at butter.",
+    "it": "Un curry di carne piccante e rosso intenso con peperoncini secchi, yogurt e ghee. Con focacce di miglio perlato e burro."
+  },
+  "drink": {
+    "en": "Salted buttermilk with cumin",
+    "fil": "Maalat na buttermilk na may cumin",
+    "it": "Latticello salato al cumino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 110,
+    "wait": 60
+  },
+  "place": {
+    "en": "Rajasthan, India",
+    "fil": "Rajasthan, India",
+    "it": "Rajasthan, India"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Curry",
+        "fil": "Curry",
+        "it": "Curry"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Goat or lamb on the bone",
+            "fil": "Karne ng kambing o tupa na may buto",
+            "it": "Capra o agnello con l'osso"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in big pieces",
+            "fil": "halal, malalaking hiwa",
+            "it": "halal, a pezzi grandi"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "Kashmiri or Mathania, stems off",
+            "fil": "Kashmiri o Mathania, walang tangkay",
+            "it": "Kashmiri o Mathania, senza picciolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the chillies",
+            "fil": "para sa sili",
+            "it": "per i peperoncini"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "16",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "half crushed, half whole",
+            "fil": "kalahati dinikdik, kalahati buo",
+            "it": "metà pestati, metà interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Itim na cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Laurel",
+            "it": "Alloro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "ground",
+            "fil": "dinikdik",
+            "it": "macinati"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Flatbread",
+        "fil": "Tinapay",
+        "it": "Focacce"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pearl millet flour",
+            "fil": "Harinang bajra (pearl millet)",
+            "it": "Farina di miglio perlato"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the chillies in the hot water for 30 minutes. Blend them smooth with that water, let it cool, and stir into the yogurt.",
+        "fil": "Ibabad ang sili sa mainit na tubig ng 30 minuto. I-blend hanggang pino kasama ang tubig, palamigin, saka ihalo sa yogurt.",
+        "it": "Ammolla i peperoncini nell'acqua calda per 30 minuti. Frullali con la loro acqua, lascia raffreddare e mescola allo yogurt."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Coat the meat with this and the salt. Cover and keep it in the fridge for 30 minutes.",
+        "fil": "Ipahid ito at ang asin sa karne. Takpan at i-ref ng 30 minuto.",
+        "it": "Ricopri la carne con questo composto e il sale. Copri e tieni in frigo 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Heat the ghee. Fry the whole spices and bay leaves, then the onions until deep golden. Add all the garlic.",
+        "fil": "Painitin ang ghee. Iprito ang buong pampalasa at laurel, saka ang sibuyas hanggang mapula. Ilagay lahat ng bawang.",
+        "it": "Scalda il ghee. Rosola spezie intere e alloro, poi le cipolle finché ben dorate. Aggiungi tutto l'aglio."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Add the meat with its yogurt and the ground coriander. Stir on medium heat until the ghee shows.",
+        "fil": "Ilagay ang karne kasama ang yogurt at dinikdik na buto ng wansoy. Haluin sa katamtamang apoy hanggang lumitaw ang mantika.",
+        "it": "Unisci la carne con lo yogurt e il coriandolo macinato. Mescola a fuoco medio finché affiora il grasso."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Pour in the water, cover and simmer 80 minutes or longer, stirring now and then, until the meat leaves the bone.",
+        "fil": "Ibuhos ang tubig, takpan at pakuluan nang mahina ng 80 minuto o higit pa, haluin paminsan-minsan, hanggang humiwalay ang karne sa buto.",
+        "it": "Versa l'acqua, copri e cuoci piano 80 minuti o più, mescolando ogni tanto, finché la carne si stacca dall'osso."
+      },
+      "minutes": 80
+    },
+    {
+      "text": {
+        "en": "Knead the millet flour with warm water. Pat 8 rounds by hand and cook in a hot dry pan until spotted.",
+        "fil": "Masahin ang harinang bajra at maligamgam na tubig. Pisain sa kamay ng 8 bilog at lutuin sa mainit na tuyong kawali hanggang may batik.",
+        "it": "Impasta la farina di miglio con acqua tiepida. Forma a mano 8 dischi e cuocili in padella rovente finché macchiati."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Put butter on the hot flatbreads and serve them with the curry.",
+        "fil": "Lagyan ng mantikilya ang mainit na tinapay at ihain kasama ng curry.",
+        "it": "Metti il burro sulle focacce calde e servile con il curry."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Meat must reach at least 63 °C with 3 minutes of rest, and here it cooks until it leaves the bone. Marinate in the fridge. Put leftovers in the fridge within 2 hours. Watch for bone pieces.",
+    "fil": "Dapat hindi bababa sa 63 °C ang karne na may 3 minutong pahinga, at dito niluluto hanggang humiwalay sa buto. Sa ref mag-marinate. I-ref ang tira sa loob ng 2 oras. Mag-ingat sa maliliit na buto.",
+    "it": "La carne deve arrivare ad almeno 63 °C con 3 minuti di riposo, e qui cuoce finché si stacca dall'osso. Marina in frigo. Metti in frigo gli avanzi entro 2 ore. Attento alle schegge d'osso."
+  },
+  "checked": [
+    {
+      "url": "https://www.whiskaffair.com/rajasthani-laal-maas/",
+      "title": "Laal Maas - Whisk Affair"
+    },
+    {
+      "url": "https://ranveerbrar.com/recipes/laal-maans-2/",
+      "title": "Laal Maans"
+    },
+    {
+      "url": "https://www.sanjeevkapoor.com/Recipe/Laal-Maas.html",
+      "title": "Laal Maas"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Laal_maas",
+      "title": "Laal maas - Wikipedia"
+    }
+  ],
+  "unsure": "The grey flour in picture 1 is taken to be pearl millet for the flatbread. Picture 4 seems to show smoking the pot with a hot coal: that step is left out because coal gives off dangerous gas indoors. Jaggery, onion rings, lemon and green chilli are table extras not in the recipe. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

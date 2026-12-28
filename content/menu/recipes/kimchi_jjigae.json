@@ -1,0 +1,386 @@
+{
+ "id": "kimchi_jjigae",
+ "about": {
+  "en": "A bubbling red stew of sour kimchi, pork belly and tofu in anchovy and kelp stock. Served with steamed rice.",
+  "fil": "Kumukulong pulang sabaw ng maasim na kimchi, liempo at tofu sa sabaw ng dilis at kelp. Kasama ang mainit na kanin.",
+  "it": "Uno stufato rosso e bollente di kimchi acido, pancetta di maiale e tofu in brodo di acciughe e alga kombu. Servito con riso al vapore."
+ },
+ "drink": {
+  "en": "Roasted barley tea",
+  "fil": "Barley tea",
+  "it": "Tè d'orzo tostato"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 15,
+  "cook": 55,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Kimchi",
+      "fil": "Kimchi",
+      "it": "Kimchi"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "well soured, cut in bite pieces",
+      "fil": "maasim na, hiniwang pasubo",
+      "it": "ben acido, a bocconi"
+     }
+    },
+    {
+     "food": {
+      "en": "Kimchi juice",
+      "fil": "Katas ng kimchi",
+      "it": "Succo di kimchi"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "from the jar",
+      "fil": "galing sa garapon",
+      "it": "dal barattolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Pork belly",
+      "fil": "Liempo",
+      "it": "Pancetta fresca di maiale"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in thick slices",
+      "fil": "hiniwang makapal",
+      "it": "a fette spesse"
+     }
+    },
+    {
+     "food": {
+      "en": "Firm tofu",
+      "fil": "Matigas na tofu",
+      "it": "Tofu compatto"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in thick slices",
+      "fil": "hiniwang makapal",
+      "it": "a fette spesse"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in wedges",
+      "fil": "hiniwang pa-wedge",
+      "it": "a spicchi"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped fine",
+      "fil": "tinadtad nang pino",
+      "it": "tritato fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Dahon ng sibuyas",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced on a slant",
+      "fil": "hiniwang pahilis",
+      "it": "a rondelle oblique"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chilli",
+      "fil": "Siling berde",
+      "it": "Peperoncino verde"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Red chilli",
+      "fil": "Siling pula",
+      "it": "Peperoncino rosso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Korean chilli flakes (gochugaru)",
+      "fil": "Korean chili flakes (gochugaru)",
+      "it": "Peperoncino coreano in fiocchi (gochugaru)"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Korean chilli paste (gochujang)",
+      "fil": "Korean chili paste (gochujang)",
+      "it": "Pasta di peperoncino coreana (gochujang)"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "check the label",
+      "fil": "tingnan ang label",
+      "it": "controlla l'etichetta"
+     }
+    },
+    {
+     "food": {
+      "en": "Toasted sesame oil",
+      "fil": "Sesame oil",
+      "it": "Olio di sesamo tostato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": null,
+     "how": {
+      "en": "to taste, if needed",
+      "fil": "ayon sa panlasa, kung kailangan",
+      "it": "q.b., se serve"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Stock",
+    "fil": "Sabaw",
+    "it": "Brodo"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried anchovies",
+      "fil": "Tuyong dilis",
+      "it": "Acciughe essiccate"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "large ones",
+      "fil": "malalaki",
+      "it": "di taglia grande"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried kelp",
+      "fil": "Tuyong kelp (dashima)",
+      "it": "Alga kombu secca"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Short-grain rice",
+      "fil": "Bigas na maikli ang butil",
+      "it": "Riso a chicco corto"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pull the heads and black insides off the anchovies. Simmer them with the kelp in the water, then lift both out.",
+    "fil": "Tanggalin ang ulo at itim na laman-loob ng dilis. Pakuluan nang mahina kasama ang kelp sa tubig, tapos hanguin ang dalawa.",
+    "it": "Togli teste e interiora nere alle acciughe. Falle sobbollire nell'acqua con l'alga, poi togli entrambe."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Fry the pork in the sesame oil in a deep pot until lightly browned.",
+    "fil": "Iprito ang liempo sa sesame oil sa malalim na kaldero hanggang bahagyang mag-brown.",
+    "it": "Rosola la pancetta nell'olio di sesamo in una pentola alta finché prende un po' di colore."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Add the kimchi, onion, garlic, chilli flakes and chilli paste. Stir over medium heat until the kimchi turns glossy.",
+    "fil": "Ilagay ang kimchi, sibuyas, bawang, chili flakes at chili paste. Haluin sa katamtamang apoy hanggang kumintab ang kimchi.",
+    "it": "Aggiungi kimchi, cipolla, aglio, peperoncino in fiocchi e in pasta. Mescola a fuoco medio finché il kimchi è lucido."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Pour in the stock and kimchi juice. Cover and simmer until the kimchi is soft and the pork is tender, with no pink.",
+    "fil": "Ibuhos ang sabaw at katas ng kimchi. Takpan at pakuluan nang mahina hanggang malambot ang kimchi at liempo, walang mapula sa loob.",
+    "it": "Versa il brodo e il succo di kimchi. Copri e cuoci piano finché kimchi e carne sono teneri, senza rosa all'interno."
+   },
+   "minutes": 25
+  },
+  {
+   "text": {
+    "en": "While the stew simmers, cook the rice in its water with the lid on, until soft.",
+    "fil": "Habang kumukulo ang sabaw, isaing ang bigas sa tubig nito, may takip, hanggang maluto at lumambot.",
+    "it": "Mentre lo stufato sobbolle, cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Lay the tofu, chillies and spring onions on top. Simmer without a lid. Taste and add salt if needed.",
+    "fil": "Ayusin sa ibabaw ang tofu, sili at dahon ng sibuyas. Pakuluan nang walang takip. Tikman at dagdagan ng asin kung kailangan.",
+    "it": "Disponi sopra tofu, peperoncini e cipollotti. Cuoci senza coperchio. Assaggia e sala se serve."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Bring the pot to the table, still bubbling. Serve with the rice.",
+    "fil": "Dalhin sa mesa ang kaldero habang kumukulo pa. Ihain kasama ang kanin.",
+    "it": "Porta la pentola in tavola mentre bolle ancora. Servi con il riso."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "The pork is done when no pink is left and it reads at least 63 °C in the middle for 3 minutes. A clay pot stays very hot: set it on a board. Put leftovers in the fridge within 2 hours.",
+  "fil": "Luto na ang baboy kapag wala nang mapula at umabot ng 63 °C ang gitna sa loob ng 3 minuto. Nananatiling napakainit ng palayok: ipatong sa sangkalan. Ilagay ang tira sa ref sa loob ng 2 oras.",
+  "it": "La carne è cotta quando non è più rosa e al centro segna almeno 63 °C per 3 minuti. La pentola di coccio resta rovente: appoggiala su un tagliere. Metti gli avanzi in frigo entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.beyondkimchee.com/kimchi-jjigae/",
+   "title": "Kimchi Jjigae with Pork (Korean Kimchi Stew)"
+  },
+  {
+   "url": "https://www.maangchi.com/recipe/kimchi-jjigae",
+   "title": "Kimchi stew (Kimchi-jjigae)"
+  },
+  {
+   "url": "https://www.saveur.com/kimchi-stew-with-pork-belly-tofu-recipe",
+   "title": "Kimchi-Jjigae (Korean Kimchi Stew With Pork Belly and Tofu)"
+  },
+  {
+   "url": "https://mykoreankitchen.com/kimchi-jjigae/",
+   "title": "Kimchi Jjigae"
+  }
+ ],
+ "unsure": "The amber liquid in the ingredients picture is taken as toasted sesame oil; it could be another oil. The red and green chillies are in the finished pictures only. The enoki mushrooms of one picture and the side dishes (rolled omelette, seaweed, vegetables) are left out. The amounts are ordinary ones, not measured from the pictures. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

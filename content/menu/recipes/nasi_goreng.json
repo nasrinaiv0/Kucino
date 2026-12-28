@@ -1,0 +1,346 @@
+{
+  "id": "nasi_goreng",
+  "about": {
+    "en": "Fried rice with chicken and prawns in a sweet soy and chilli paste, topped with a fried egg. Served with prawn crackers, cucumber and tomato.",
+    "fil": "Sinangag na may manok at hipon sa matamis na toyo at sili, may pritong itlog sa ibabaw. May kropek, pipino at kamatis.",
+    "it": "Riso saltato con pollo e gamberi in una pasta di soia dolce e peperoncino, con un uovo fritto sopra. Con nuvole di gamberi, cetriolo e pomodoro."
+  },
+  "drink": {
+    "en": "Iced sweet tea",
+    "fil": "Malamig na matamis na tsaa",
+    "it": "Tè dolce freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 20,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked white rice",
+            "fil": "Kaning lamig",
+            "it": "Riso bianco cotto"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cooked the day before and kept in the fridge",
+            "fil": "sinaing kahapon at naka-ref",
+            "it": "cotto il giorno prima e tenuto in frigo"
+          }
+        },
+        {
+          "food": {
+            "en": "Chicken thigh",
+            "fil": "Hita ng manok, walang buto",
+            "it": "Coscia di pollo disossata"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in small cubes",
+            "fil": "halal, maliliit na kubo",
+            "it": "halal, a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Prawns",
+            "fil": "Hipon",
+            "it": "Gamberi"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sgusciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "fewer for less heat",
+            "fil": "bawasan kung ayaw ng maanghang",
+            "it": "meno se non ami il piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Candlenuts",
+            "fil": "Candlenut (kemiri)",
+            "it": "Noci kemiri (candlenut)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp paste",
+            "fil": "Bagoong alamang na tuyo (terasi)",
+            "it": "Pasta di gamberi (terasi)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "with a halal mark",
+            "fil": "may halal mark",
+            "it": "con marchio halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet soy sauce",
+            "fil": "Kecap manis (matamis na toyo)",
+            "it": "Salsa di soia dolce (kecap manis)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with a halal mark",
+            "fil": "may halal mark",
+            "it": "con marchio halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Prawn crackers",
+            "fil": "Kropek",
+            "it": "Nuvole di gamberi"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ready to eat, with a halal mark",
+            "fil": "luto na, may halal mark",
+            "it": "già pronte, con marchio halal"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pound or blend shallots, garlic, chillies, candlenuts and shrimp paste into a rough paste.",
+        "fil": "Dikdikin o i-blend ang sibuyas tagalog, bawang, sili, candlenut at bagoong hanggang maging paste.",
+        "it": "Pesta o frulla scalogni, aglio, peperoncini, noci kemiri e pasta di gamberi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat half of the oil in a wok. Fry the paste for 3 minutes, until it smells rich and darkens.",
+        "fil": "Painitin ang kalahati ng mantika sa kawali. Igisa ang paste ng 3 minuto, hanggang mabango at umitim nang kaunti.",
+        "it": "Scalda metà dell'olio nel wok. Soffriggi la pasta per 3 minuti, finché profuma e scurisce."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Add the chicken and stir for 4 minutes. Add prawns until chicken is white inside and prawns are pink.",
+        "fil": "Ilagay ang manok at haluin ng 4 minuto. Idagdag ang hipon hanggang puti na ang loob ng manok at pink ang hipon.",
+        "it": "Aggiungi il pollo e mescola 4 minuti. Unisci i gamberi finché il pollo è bianco dentro e i gamberi rosa."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the cold rice and break up lumps. Pour in the sweet soy and stir-fry until steaming hot.",
+        "fil": "Ilagay ang kaning lamig at durugin ang buo-buo. Ibuhos ang kecap manis at igisa hanggang umuusok sa init.",
+        "it": "Aggiungi il riso freddo e sgranalo. Versa la soia dolce e salta finché fuma."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Stir in the spring onions and taste for salt.",
+        "fil": "Ihalo ang dahon ng sibuyas at tikman kung kailangan ng asin.",
+        "it": "Unisci i cipollotti e assaggia per il sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the eggs in the rest of the oil until the whites are set.",
+        "fil": "Iprito ang itlog sa natirang mantika hanggang buo na ang puti.",
+        "it": "Friggi le uova nell'olio rimasto finché l'albume è rappreso."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Put rice on plates with an egg on top. Add cucumber, tomato and crackers.",
+        "fil": "Ilagay ang kanin sa plato at patungan ng itlog. Lagyan ng pipino, kamatis at kropek.",
+        "it": "Distribuisci il riso nei piatti con un uovo sopra. Aggiungi cetriolo, pomodoro e nuvole di gamberi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cool cooked rice fast, refrigerate it within 2 hours, use it within 1 day and heat it until steaming. Chicken must reach 74 °C. Never eat candlenuts raw, and cook yolks firm for young children and pregnant, elderly or ill people.",
+    "fil": "Palamigin agad ang sinaing, i-ref sa loob ng 2 oras, gamitin sa loob ng 1 araw at initin hanggang umuusok. Dapat 74 °C ang manok. Huwag kainin nang hilaw ang candlenut, at lutuing buo ang pula ng itlog para sa maliliit na bata, buntis, matanda at may sakit.",
+    "it": "Raffredda in fretta il riso, mettilo in frigo entro 2 ore, usalo entro 1 giorno e scaldalo finché fuma. Il pollo deve arrivare a 74 °C. Mai mangiare le noci kemiri crude; tuorlo ben cotto per bambini piccoli, donne incinte, anziani e malati."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/nasi-goreng-indonesian-fried-rice/",
+      "title": "Nasi Goreng (Indonesian Fried Rice) - RecipeTin Eats"
+    },
+    {
+      "url": "https://hot-thai-kitchen.com/nasi-goreng",
+      "title": "Nasi Goreng - Hot Thai Kitchen"
+    },
+    {
+      "url": "https://www.jamesbeard.org/recipes/nasi-goreng-indonesian-fried-rice-with-shrimp",
+      "title": "Nasi Goreng, Indonesian Fried Rice with Shrimp - James Beard Foundation"
+    }
+  ],
+  "unsure": "The pale round nuts in picture 1 are taken to be candlenuts, and the brown block to be shrimp paste. It is halal only with shrimp paste, sweet soy and crackers that carry a halal mark, as the list says. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

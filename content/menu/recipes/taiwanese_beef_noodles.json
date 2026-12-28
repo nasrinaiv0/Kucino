@@ -1,0 +1,444 @@
+{
+  "id": "taiwanese_beef_noodles",
+  "about": {
+    "en": "Tender beef in a dark, spiced broth over thick wheat noodles. Comes with bok choy, pickled mustard greens and spring onion.",
+    "fil": "Malambot na baka sa maitim at mabangong sabaw, may makapal na noodles. Kasama ang bok choy, burong mustasa at dahon ng sibuyas.",
+    "it": "Manzo tenero in un brodo scuro e speziato con spaghetti di grano spessi. Con bok choy, senape in salamoia e cipollotto."
+  },
+  "drink": {
+    "en": "Hot oolong tea",
+    "fil": "Mainit na oolong tea",
+    "it": "Tè oolong caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 185,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Beef shank",
+            "fil": "Kenchi ng baka",
+            "it": "Stinco di manzo (muscolo)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "halal, in big thick pieces",
+            "fil": "halal, malalaki at makapal",
+            "it": "halal, a pezzi grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Beef marrow bones",
+            "fil": "Buto ng baka na may utak",
+            "it": "Ossi di manzo con midollo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blanching",
+            "fil": "Tubig pang-blanch",
+            "it": "Acqua per sbollentare"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the broth",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "2500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in slices",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "pinitpit",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white in long pieces, green sliced thin",
+            "fil": "puti hiniwang mahaba, berde hiniwang manipis",
+            "it": "bianco a tocchi, verde a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in quarters",
+            "fil": "hiniwa sa apat",
+            "it": "in quarti"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli bean paste",
+            "fil": "Chili bean paste (doubanjiang)",
+            "it": "Pasta di fave piccante (doubanjiang)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Rock sugar",
+            "fil": "Asukal na bato (rock sugar)",
+            "it": "Zucchero candito"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise (sangke)",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Itim na cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Laurel",
+            "it": "Alloro"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Fennel seeds",
+            "fil": "Buto ng anis (fennel)",
+            "it": "Semi di finocchio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sichuan pepper",
+            "fil": "Sichuan pepper",
+            "it": "Pepe di Sichuan"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried tangerine peel",
+            "fil": "Tuyong balat ng dalandan",
+            "it": "Scorza di mandarino secca"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh wheat noodles",
+            "fil": "Sariwang noodles na trigo",
+            "it": "Spaghetti di grano freschi"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "thick",
+            "fil": "makapal",
+            "it": "spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per gli spaghetti"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Bok choy",
+            "fil": "Bok choy (pechay)",
+            "it": "Bok choy"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small, halved",
+            "fil": "maliit, hinati",
+            "it": "piccoli, a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled mustard greens",
+            "fil": "Burong mustasa",
+            "it": "Senape in salamoia"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed and chopped",
+            "fil": "hinugasan at tinadtad",
+            "it": "sciacquata e tritata"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cover beef and bones with the blanching water. Boil 5 minutes, drain, and rinse off the foam.",
+        "fil": "Lubugin ang baka at buto sa tubig pang-blanch. Pakuluan 5 minuto, salain, at hugasan ang bula.",
+        "it": "Copri carne e ossi con l'acqua per sbollentare. Fai bollire 5 minuti, scola e sciacqua via la schiuma."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a big pot. Fry ginger, garlic, onion whites, tomatoes and bean paste until the oil turns red.",
+        "fil": "Painitin ang mantika sa malaking kaldero. Igisa ang luya, bawang, puti ng sibuyas, kamatis at bean paste hanggang pumula ang mantika.",
+        "it": "Scalda l'olio in una pentola grande. Rosola zenzero, aglio, bianco dei cipollotti, pomodori e pasta di fave finché l'olio diventa rosso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add beef, bones, broth water, soy sauce, rock sugar and all the spices. Bring to a boil and skim.",
+        "fil": "Idagdag ang baka, buto, tubig para sa sabaw, toyo, rock sugar at lahat ng pampalasa. Pakuluan at alisin ang bula.",
+        "it": "Aggiungi carne, ossi, acqua per il brodo, salsa di soia, zucchero candito e tutte le spezie. Porta a bollore e schiuma."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and simmer very gently for 150 minutes, until a fork goes into the beef with no effort.",
+        "fil": "Takpan at pakuluan nang mahinang-mahina sa loob ng 150 minuto, hanggang madaling tusukin ng tinidor ang baka.",
+        "it": "Copri e cuoci piano piano per 150 minuti, finché la forchetta entra nella carne senza sforzo."
+      },
+      "minutes": 150
+    },
+    {
+      "text": {
+        "en": "Lift out the beef and cut it into chunks. Strain the broth, taste it, and add salt only if needed.",
+        "fil": "Hanguin ang baka at hiwain nang malalaki. Salain ang sabaw, tikman, at asinan lang kung kulang.",
+        "it": "Togli la carne e tagliala a bocconi. Filtra il brodo, assaggia e sala solo se serve."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the noodle water. Cook the bok choy 1 minute and lift it out. Cook the noodles as the pack says.",
+        "fil": "Pakuluan ang tubig para sa noodles. Lutuin ang bok choy nang 1 minuto at hanguin. Lutuin ang noodles ayon sa pakete.",
+        "it": "Fai bollire l'acqua per gli spaghetti. Cuoci il bok choy 1 minuto e toglilo. Cuoci gli spaghetti come dice la confezione."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put noodles in bowls. Add beef, bok choy and pickled greens, pour on hot broth, and top with onion greens.",
+        "fil": "Ilagay ang noodles sa mangkok. Idagdag ang baka, bok choy at burong mustasa, buhusan ng mainit na sabaw, at budburan ng berdeng sibuyas.",
+        "it": "Metti gli spaghetti nelle ciotole. Aggiungi carne, bok choy e senape, versa il brodo bollente e completa col verde dei cipollotti."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The beef is done when it is soft all through and at least 63 °C in the middle. Cool leftover broth and meat in shallow boxes and put them in the fridge within 2 hours.",
+    "fil": "Luto ang baka kapag malambot hanggang loob at hindi bababa sa 63 °C sa gitna. Palamigin ang tirang sabaw at karne sa mababaw na lalagyan at ilagay sa ref sa loob ng 2 oras.",
+    "it": "La carne è pronta quando è tenera fino al centro e ha almeno 63 °C. Fai raffreddare brodo e carne avanzati in contenitori bassi e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://omnivorescookbook.com/taiwanese-beef-noodle-soup",
+      "title": "Taiwanese beef noodle soup - Omnivore's Cookbook"
+    },
+    {
+      "url": "https://redhousespice.com/taiwanese-beef-noodle-soup/",
+      "title": "Taiwanese beef noodle soup - Red House Spice"
+    },
+    {
+      "url": "https://www.saveur.com/article/Recipes/Hong-Shao-Niu-Rou-Mian-Taiwanese-Beef-Noodle-Soup/",
+      "title": "Taiwanese Beef Noodle Soup (Hong Shao Niu Rou Mian) - Saveur"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones chosen by us. Picture 1 has an amber liquid that may be rice wine: it is left out so the pot has no alcohol. The red chilli threads, chilli sauce, pickled white radish and tofu side dish in the pictures are not in the recipe. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

@@ -1,0 +1,350 @@
+{
+  "id": "tandoori_chicken",
+  "about": {
+    "en": "Chicken legs marinated in yogurt, chilli and spices, roasted until red and charred at the edges. Served with lemon and coriander.",
+    "fil": "Hita ng manok na ibinabad sa yogurt, sili at pampalasa, ni-roast hanggang mapula at medyo sunog ang gilid. May lemon at wansoy.",
+    "it": "Cosce di pollo marinate in yogurt, peperoncino e spezie, arrostite finché rosse e bruciacchiate ai bordi. Con limone e coriandolo."
+  },
+  "drink": {
+    "en": "Salted lassi",
+    "fil": "Salted lassi (maalat na yogurt drink)",
+    "it": "Lassi salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 50,
+    "wait": 240
+  },
+  "place": {
+    "en": "North India (Punjab)",
+    "fil": "Hilagang India (Punjab)",
+    "it": "India del Nord (Punjab)"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chicken",
+        "fil": "Manok",
+        "it": "Pollo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Whole chicken legs",
+            "fil": "Buong hita ng manok na may binti",
+            "it": "Cosce intere di pollo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal, thigh and drumstick in one piece, about 1.2 kg, skin off",
+            "fil": "halal, magkadikit ang hita at binti, mga 1.2 kg, walang balat",
+            "it": "halal, sovracoscia e fuso uniti, circa 1,2 kg, senza pelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Kashmiri chilli powder",
+            "fil": "Kashmiri chilli powder",
+            "it": "Peperoncino kashmiri in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "mild and red",
+            "fil": "hindi masyadong maanghang at mapula",
+            "it": "dolce e rosso"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Marinade",
+        "fil": "Pambabad",
+        "it": "Marinata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Thick yogurt",
+            "fil": "Malapot na yogurt",
+            "it": "Yogurt denso"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted gram flour",
+            "fil": "Tinustang chickpea flour",
+            "it": "Farina di ceci tostata"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinikdik",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom pods",
+            "fil": "Green cardamom",
+            "it": "Baccelli di cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom pods",
+            "fil": "Black cardamom",
+            "it": "Baccelli di cardamomo nero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small",
+            "fil": "maliit",
+            "it": "piccola"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried fenugreek leaves",
+            "fil": "Tuyong dahon ng fenugreek",
+            "it": "Foglie secche di fieno greco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black salt",
+            "fil": "Black salt (kala namak)",
+            "it": "Sale nero (kala namak)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut 3 deep slashes in each leg. Rub with the juice of 1 lemon, salt and half of the chilli powder.",
+        "fil": "Gumawa ng 3 malalim na hiwa sa bawat hita. Kuskusan ng katas ng 1 lemon, asin at kalahati ng chilli powder.",
+        "it": "Fai 3 tagli profondi in ogni coscia. Strofina con il succo di 1 limone, il sale e metà del peperoncino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast cumin, peppercorns, both cardamoms, cloves and cinnamon in a dry pan. Grind to a powder.",
+        "fil": "I-toast ang cumin, paminta, dalawang cardamom, clove at cinnamon sa tuyong kawali. Gilingin hanggang pino.",
+        "it": "Tosta cumino, pepe, i due cardamomi, chiodi di garofano e cannella in padella asciutta. Riduci in polvere."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Mix yogurt, gram flour, garlic, ginger, ground spices, fenugreek, black salt, oil and the other chilli powder.",
+        "fil": "Haluin ang yogurt, chickpea flour, bawang, luya, giniling na pampalasa, fenugreek, black salt, mantika at natirang chilli powder.",
+        "it": "Mescola yogurt, farina di ceci, aglio, zenzero, spezie macinate, fieno greco, sale nero, olio e il resto del peperoncino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Coat the chicken well. Cover and chill for 4 hours or overnight.",
+        "fil": "Balutin nang husto ang manok. Takpan at i-ref nang 4 oras o magdamag.",
+        "it": "Ricopri bene il pollo. Copri e tieni in frigo 4 ore o tutta la notte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 220 °C. Set the chicken on a rack over a tray. Roast, turning once.",
+        "fil": "Painitin ang oven sa 220 °C. Ipatong ang manok sa rack na may tray. I-roast, baliktarin nang minsan.",
+        "it": "Scalda il forno a 220 °C. Metti il pollo su una griglia sopra una teglia. Arrostisci, girando una volta."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Grill on high until charred at the edges. Check the thickest piece is 74 °C at the bone.",
+        "fil": "I-grill sa malakas na init hanggang medyo sunog ang gilid. Siguraduhing 74 °C sa may buto ang pinakamakapal.",
+        "it": "Passa sotto il grill forte finché i bordi sono abbrustoliti. Controlla che il più grosso sia a 74 °C vicino all'osso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Scatter coriander over. Serve with wedges of the other lemon.",
+        "fil": "Budburan ng wansoy. Ihain kasama ang hiniwang natitirang lemon.",
+        "it": "Cospargi di coriandolo. Servi con l'altro limone a spicchi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the chicken to 74 °C at the bone; the red marinade hides pink meat, so measure. Keep it in the fridge while it marinates, throw away used marinade, and refrigerate leftovers within 2 hours.",
+    "fil": "Lutuin ang manok hanggang 74 °C sa may buto; natatakpan ng pulang pambabad ang hilaw na laman kaya sukatin. I-ref habang nakababad, itapon ang gamit na pambabad, at i-ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il pollo a 74 °C vicino all'osso; la marinata rossa nasconde la carne rosa, quindi misura. Tienilo in frigo mentre marina, butta la marinata usata e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/tandoori-chicken-recipe/",
+      "title": "Tandoori Chicken Recipe (Smoky Restaurant Style)"
+    },
+    {
+      "url": "https://recipetineats.com/oven-baked-tandoori-chicken/",
+      "title": "Oven baked tandoori chicken"
+    }
+  ],
+  "unsure": "An oven stands in for the clay oven. The large bowl of white flour in the picture is left out; it may be meant for flatbread. The pale yellow powder is taken as roasted gram flour and the purple salt as black salt. There is only the ingredient picture. Only search extracts were read and nobody has cooked it."
+}

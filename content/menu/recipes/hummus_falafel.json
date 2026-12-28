@@ -1,0 +1,409 @@
+{
+  "id": "hummus_falafel",
+  "about": {
+    "en": "Crisp chickpea and herb fritters with a smooth tahini chickpea dip. Served with warm pita, onion and lemon.",
+    "fil": "Malutong na bola-bolang garbanzos at herbs na may makinis na sawsawang garbanzos at tahini. Kasama ang mainit na pita, sibuyas at lemon.",
+    "it": "Polpette croccanti di ceci ed erbe con una crema liscia di ceci e tahina. Si servono con pita calda, cipolla e limone."
+  },
+  "drink": {
+    "en": "Mint lemonade",
+    "fil": "Lemonade na may mint",
+    "it": "Limonata alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 80,
+    "wait": 750
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chickpeas",
+        "fil": "Garbanzos",
+        "it": "Ceci"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried chickpeas",
+            "fil": "Tuyong garbanzos",
+            "it": "Ceci secchi"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "not canned",
+            "fil": "hindi de-lata",
+            "it": "non in scatola"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per bollire"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking soda",
+            "fil": "Baking soda",
+            "it": "Bicarbonato"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Hummus",
+        "fil": "Hummus",
+        "it": "Hummus"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tahini",
+            "fil": "Tahini (sesame paste)",
+            "it": "Tahina"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic for the hummus",
+            "fil": "Bawang para sa hummus",
+            "it": "Aglio per l'hummus"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice water",
+            "fil": "Tubig na may yelo",
+            "it": "Acqua ghiacciata"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the hummus",
+            "fil": "Asin para sa hummus",
+            "it": "Sale per l'hummus"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Falafel",
+        "fil": "Falafel",
+        "it": "Falafel"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in quarters",
+            "fil": "hiniwang apat",
+            "it": "in quarti"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and dried",
+            "fil": "hinugasan at pinatuyo",
+            "it": "lavato e asciugato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and dried",
+            "fil": "hinugasan at pinatuyo",
+            "it": "lavato e asciugato"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }, "how": {"en": "crushed", "fil": "dinurog", "it": "pestati"}
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio per friggere"
+          },
+          "amount": null,
+          "how": {
+            "en": "for frying, about 4 cm deep",
+            "fil": "pamprito, mga 4 cm ang lalim",
+            "it": "per friggere, circa 4 cm di profondità"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pita bread",
+            "fil": "Pita bread",
+            "it": "Pane pita"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "warmed",
+            "fil": "ininit",
+            "it": "scaldate"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the chickpeas in their water in the fridge for 12 hours, then drain. Set aside 500 g soaked chickpeas for the falafel.",
+        "fil": "Ibabad ang garbanzos sa tubig sa loob ng ref nang 12 oras, tapos salain. Magtabi ng 500 g na binabad para sa falafel.",
+        "it": "Ammolla i ceci nella loro acqua in frigo per 12 ore e scolali. Tieni da parte 500 g di ceci ammollati per i falafel."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the other chickpeas with the water and baking soda. Boil hard for 10 minutes, then simmer until very soft.",
+        "fil": "Pakuluan ang natirang garbanzos sa tubig at baking soda. Pakuluan nang malakas nang 10 minuto, tapos hinaan hanggang napakalambot.",
+        "it": "Cuoci gli altri ceci con acqua e bicarbonato. Falli bollire forte per 10 minuti, poi piano finché sono morbidissimi."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Drain. Blend with tahini, lemon juice, 1 garlic clove, ice water and salt until smooth. Top with olive oil and sumac.",
+        "fil": "Salain. I-blender kasama ang tahini, katas ng lemon, 1 butil ng bawang, tubig na may yelo at asin hanggang makinis. Lagyan ng olive oil at sumac.",
+        "it": "Scolali. Frullali con tahina, limone, 1 spicchio d'aglio, acqua ghiacciata e sale fino a crema. Completa con olio e sommacco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chop the raw soaked chickpeas in a food processor with half the onion, garlic, herbs, spices and salt, until like sand.",
+        "fil": "I-food processor ang hilaw na binabad na garbanzos, kalahati ng sibuyas, bawang, herbs, pampalasa at asin hanggang parang buhangin.",
+        "it": "Trita nel mixer i ceci ammollati crudi con metà della cipolla, aglio, erbe, spezie e sale, fino a grana di sabbia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chill the mix. Shape small flat patties with wet hands and press sesame seeds on top.",
+        "fil": "Palamigin sa ref. Gumawa ng maliliit na patty gamit ang basang kamay at idikit ang linga sa ibabaw.",
+        "it": "Metti in frigo l'impasto. Forma piccole polpette piatte con le mani bagnate e premici sopra il sesamo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Heat the oil to 175 °C. Fry in small batches until deep brown. Open one: hot inside, not pasty. Drain on paper.",
+        "fil": "Painitin ang mantika sa 175 °C. Iprito nang paunti-unti hanggang matingkad na brown. Buksan ang isa: mainit sa loob, hindi malagkit na parang hilaw. Patuluin sa papel.",
+        "it": "Scalda l'olio a 175 °C. Friggi poche polpette alla volta finché sono ben scure. Aprine una: calda dentro, non pastosa. Scola su carta."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Slice the rest of the onion. Serve the falafel with hummus, pita, onion and lemon wedges.",
+        "fil": "Hiwain ang natirang sibuyas. Ihain ang falafel kasama ang hummus, pita, sibuyas at lemon.",
+        "it": "Affetta il resto della cipolla. Servi i falafel con hummus, pita, cipolla e spicchi di limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never eat soaked chickpeas raw: fry until cooked through. Watch the hot oil, never leave it, and never put water on it. Fridge leftovers within 2 hours.",
+    "fil": "Huwag kainin nang hilaw ang binabad na garbanzos: lutuin hanggang gitna. Bantayan ang mainit na mantika at huwag buhusan ng tubig. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Mai mangiare crudi i ceci ammollati: friggi fino al centro. Sorveglia sempre l'olio bollente e non metterci acqua. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/falafel-recipe/",
+      "title": "Falafel, RecipeTin Eats"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/cooksillustrated/recipes/11179-falafel",
+      "title": "Falafel, Cook's Illustrated"
+    },
+    {
+      "url": "https://urbanfarmie.com/hummus-and-falafel/",
+      "title": "Hummus and Falafel, Urban Farmie"
+    }
+  ],
+  "unsure": "The picture shows no baking soda or frying oil; both are added. The bowl of tahini and the two herbs are read from the picture. Only search extracts were read. Nobody has cooked this yet."
+}

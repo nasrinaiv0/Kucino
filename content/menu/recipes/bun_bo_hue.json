@@ -1,0 +1,472 @@
+{
+  "id": "bun_bo_hue",
+  "about": {
+    "en": "A spicy lemongrass soup with beef shank, pork hock and thick rice noodles. Served with fresh herbs, banana blossom and calamansi.",
+    "fil": "Maanghang na sabaw na may tanglad, kenchi ng baka, pata ng baboy at makapal na rice noodles. May sariwang dahon, puso ng saging at calamansi.",
+    "it": "Zuppa piccante alla citronella con stinco di manzo, stinco di maiale e spaghetti di riso spessi. Con erbe fresche, fiore di banano e calamansi."
+  },
+  "drink": {
+    "en": "Iced jasmine tea",
+    "fil": "Iced jasmine tea",
+    "it": "Tè freddo al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 190,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Broth",
+        "fil": "Sabaw",
+        "it": "Brodo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Beef shank",
+            "fil": "Kenchi ng baka",
+            "it": "Stinco di manzo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "thick slice, bone in",
+            "fil": "makapal na hiwa, may buto",
+            "it": "fetta spessa con osso"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork hock",
+            "fil": "Pata ng baboy",
+            "it": "Stinco di maiale"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick rounds",
+            "fil": "hiniwang pabilog",
+            "it": "a rondelle spesse"
+          }
+        },
+        {
+          "food": {
+            "en": "Marrow bones",
+            "fil": "Buto ng bulalo",
+            "it": "Ossi con midollo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the first boil",
+            "fil": "Tubig para sa unang kulo",
+            "it": "Acqua per la prima bollitura"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the broth",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bruised and tied",
+            "fil": "dinikdik at tinali",
+            "it": "schiacciata e legata"
+          }
+        },
+        {
+          "food": {
+            "en": "Pineapple",
+            "fil": "Pinya",
+            "it": "Ananas"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, one big piece",
+            "fil": "binalatan, isang buong piraso",
+            "it": "sbucciato, in un pezzo"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fermented shrimp paste",
+            "fil": "Alamang (shrimp paste)",
+            "it": "Pasta di gamberi fermentati"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "Vietnamese type if you can",
+            "fil": "Vietnamese kung meron",
+            "it": "vietnamita se la trovi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the shrimp paste",
+            "fil": "Tubig para sa alamang",
+            "it": "Acqua per la pasta di gamberi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Chili oil",
+        "fil": "Chili oil",
+        "it": "Olio piccante"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Annatto seeds",
+            "fil": "Atsuete",
+            "it": "Semi di annatto"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas na tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass for the oil",
+            "fil": "Tanglad para sa mantika",
+            "it": "Citronella per l'olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white part, chopped fine",
+            "fil": "puting bahagi, tinadtad nang pino",
+            "it": "parte bianca tritata fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Chili paste in oil",
+            "fil": "Chili garlic sa mantika",
+            "it": "Pasta di peperoncino sott'olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Thick rice noodles",
+            "fil": "Makapal na rice noodles",
+            "it": "Spaghetti di riso spessi"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried",
+            "fil": "tuyo",
+            "it": "secchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per gli spaghetti"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana blossom",
+            "fil": "Puso ng saging",
+            "it": "Fiore di banano"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shredded and washed",
+            "fil": "ginayat at hinugasan",
+            "it": "a striscioline, lavato"
+          }
+        },
+        {
+          "food": {
+            "en": "Thai basil or Vietnamese mint",
+            "fil": "Thai basil o Vietnamese mint",
+            "it": "Basilico thai o menta vietnamita"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Calamansi",
+            "fil": "Calamansi",
+            "it": "Calamansi o lime"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the shank, hock and bones in the first water. Drain and rinse off the scum.",
+        "fil": "Pakuluan ang kenchi, pata at buto sa unang tubig. Patuluin at hugasan ang dumi.",
+        "it": "Fai bollire stinchi e ossi nella prima acqua. Scola e sciacqua via la schiuma."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Put them in the fresh broth water with lemongrass, pineapple and salt. Simmer gently and skim.",
+        "fil": "Ilagay sa bagong tubig para sa sabaw kasama ang tanglad, pinya at asin. Pakuluan nang mahina at alisin ang bula.",
+        "it": "Rimettili nell'acqua per il brodo con citronella, ananas e sale. Cuoci a fuoco dolce e schiuma."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Stir the shrimp paste into its water and let it settle. Pour only the clear part into the pot.",
+        "fil": "Haluin ang alamang sa tubig nito at hayaang tumining. Ibuhos sa kaldero ang malinaw na bahagi lang.",
+        "it": "Sciogli la pasta di gamberi nella sua acqua e lascia depositare. Versa in pentola solo la parte limpida."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Heat the oil with the annatto until red, then remove the seeds.",
+        "fil": "Initin ang mantika na may atsuete hanggang pumula, tapos alisin ang mga buto.",
+        "it": "Scalda l'olio con l'annatto finché diventa rosso, poi togli i semi."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Fry shallots, garlic, chopped lemongrass, chillies and chili paste in the red oil. Add to the pot.",
+        "fil": "Igisa sa pulang mantika ang sibuyas, bawang, tinadtad na tanglad, sili at chili paste. Ilagay sa kaldero.",
+        "it": "Rosola scalogni, aglio, citronella tritata, peperoncini e pasta di peperoncino nell'olio rosso. Versa in pentola."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add fish sauce and sugar. Simmer until a knife slides easily into the shank and hock.",
+        "fil": "Ilagay ang patis at asukal. Pakuluan hanggang madaling matusok ng kutsilyo ang kenchi at pata.",
+        "it": "Aggiungi salsa di pesce e zucchero. Cuoci finché un coltello entra facilmente negli stinchi."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Boil the noodles in their water until tender, then drain. Slice the beef. Take the lemongrass, pineapple and bones out of the broth.",
+        "fil": "Pakuluan ang noodles sa tubig nito hanggang lumambot, tapos patuluin. Hiwain ang baka. Alisin sa sabaw ang tanglad, pinya at buto.",
+        "it": "Cuoci gli spaghetti nella loro acqua finché sono teneri, poi scolali. Affetta il manzo. Togli dal brodo citronella, ananas e ossi."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Fill bowls with noodles, meat and boiling broth. Add banana blossom, herbs and calamansi at the table.",
+        "fil": "Lagyan ang mga mangkok ng noodles, karne at kumukulong sabaw. Idagdag sa mesa ang puso ng saging, dahon at calamansi.",
+        "it": "Riempi le ciotole con spaghetti, carne e brodo bollente. A tavola aggiungi fiore di banano, erbe e calamansi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the meat until a knife slides in easily and it reads well above 63 °C. Shrimp paste is very salty, so taste before adding more. Cool leftover broth in shallow pots and put it in the fridge within 2 hours.",
+    "fil": "Lutuin ang karne hanggang madaling tusukin at lampas na sa 63 °C. Napakaalat ng alamang kaya tikman muna bago dagdagan. Palamigin ang tirang sabaw sa mababaw na lalagyan at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Cuoci la carne finché il coltello entra facilmente e supera di molto i 63 °C. La pasta di gamberi è molto salata: assaggia prima di aggiungerne. Raffredda il brodo avanzato in contenitori bassi e mettilo in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/bun-bo-hue-3364567",
+      "title": "Bun Bo Hue (Food Network)"
+    },
+    {
+      "url": "https://takestwoeggs.com/bun-bo-hue-vietnamese-spicy-beef-noodle-soup/",
+      "title": "Bun Bo Hue (Takes Two Eggs)"
+    },
+    {
+      "url": "https://www.theblindcook.com/blog/2016/11/03/recipe-vietnamese-spicy-lemongrass-beef-noodle-soup-bun-bo-hue",
+      "title": "Bun bo Hue (The Blind Cook)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF",
+      "title": "Bún bò Huế (Wikipedia)"
+    }
+  ],
+  "unsure": "There is only a picture of the ingredients, none of the finished bowl. Pig blood cakes, often added, are not in the picture and are left out. Sugar and salt are not in the picture either. Amounts are ordinary ones from search extracts; the pages were not read. Nobody has cooked this yet.",
+  "place": {
+    "en": "Hue, central Vietnam",
+    "fil": "Hue, gitnang Vietnam",
+    "it": "Hue, Vietnam centrale"
+  }
+}

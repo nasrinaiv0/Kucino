@@ -1,0 +1,463 @@
+{
+  "id": "nasi_lemak",
+  "about": {
+    "en": "Coconut rice with spiced fried chicken, chili sambal, crisp anchovies, peanuts, egg and cucumber.",
+    "fil": "Kaning niluto sa gata na may pritong manok na maraming pampalasa, maanghang na sambal, malutong na dilis, mani, itlog at pipino.",
+    "it": "Riso al cocco con pollo fritto speziato, sambal piccante, alici croccanti, arachidi, uovo e cetriolo."
+  },
+  "drink": {
+    "en": "Iced lime tea",
+    "fil": "Malamig na tsaa na may calamansi",
+    "it": "Tè freddo al lime"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 75,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Fried chicken",
+        "fil": "Pritong manok",
+        "it": "Pollo fritto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken thighs and drumsticks",
+            "fil": "Hita at binti ng manok",
+            "it": "Sovracosce e fusi di pollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white part, chopped",
+            "fil": "puting parte, tinadtad",
+            "it": "parte bianca, tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Galangal",
+            "fil": "Galangal",
+            "it": "Galanga"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the paste",
+            "fil": "Tubig para sa paste",
+            "it": "Acqua per la pasta"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for frying",
+            "fil": "pamprito",
+            "it": "per friggere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Coconut rice",
+        "fil": "Kanin sa gata",
+        "it": "Riso al cocco"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Jasmine rice",
+            "fil": "Jasmine rice",
+            "it": "Riso jasmine"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "350",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan leaves",
+            "fil": "Dahon ng pandan",
+            "it": "Foglie di pandan"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "tied in a knot",
+            "fil": "itinali",
+            "it": "annodate"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the rice",
+            "fil": "Asin para sa kanin",
+            "it": "Sale per il riso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sambal",
+        "fil": "Sambal",
+        "it": "Sambal"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for soaking",
+            "fil": "pambabad",
+            "it": "per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp paste (belacan)",
+            "fil": "Belacan (bagoong na buo)",
+            "it": "Pasta di gamberi (belacan)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Panutsa (palm sugar)",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "kinudkod",
+            "it": "grattugiato"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried small anchovies (ikan bilis)",
+            "fil": "Maliliit na tuyong dilis",
+            "it": "Alici piccole secche"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Raw peanuts",
+            "fil": "Hilaw na mani",
+            "it": "Arachidi crude"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the eggs",
+            "fil": "Tubig para sa itlog",
+            "it": "Acqua per le uova"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana leaf",
+            "fil": "Dahon ng saging",
+            "it": "Foglia di banano"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "washed, for the plates",
+            "fil": "hinugasan, pangsapin",
+            "it": "lavata, per i piatti"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Blend lemongrass, galangal, ginger, turmeric, salt and paste water. Rub onto the chicken and chill.",
+        "fil": "Gilingin ang tanglad, galangal, luya, turmeric, asin at tubig para sa paste. Ipahid sa manok at palamigin sa ref.",
+        "it": "Frulla citronella, galanga, zenzero, curcuma, sale e la sua acqua. Massaggia il pollo e mettilo in frigo."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Cook rice with coconut milk, its water, pandan and salt, covered, on low heat.",
+        "fil": "Isaing ang bigas sa gata, tubig, pandan at asin, may takip, mahinang apoy.",
+        "it": "Cuoci il riso con latte di cocco, acqua, pandan e sale, coperto, a fuoco basso."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Boil the eggs in their water until firm. Cool, peel and halve them.",
+        "fil": "Ilaga ang itlog sa tubig nito hanggang tumigas. Palamigin, balatan at hatiin.",
+        "it": "Lessa le uova nella loro acqua finché sono sode. Raffreddale, sgusciale e tagliale a metà."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Soak the dried chillies in the hot water until soft. Drain and blend with shallots and shrimp paste.",
+        "fil": "Ibabad ang tuyong sili sa mainit na tubig hanggang lumambot. Patuluin at i-blend kasama ang sibuyas at belacan.",
+        "it": "Ammolla i peperoncini nell'acqua calda. Scolali e frullali con scalogni e pasta di gamberi."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Fry anchovies, then peanuts, in some of the oil until crisp. Lift out and drain.",
+        "fil": "Iprito ang dilis, saka ang mani, sa kaunting mantika hanggang malutong. Hanguin at patuluin.",
+        "it": "Friggi le alici, poi le arachidi, in un po' dell'olio finché sono croccanti. Scolale."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fry the chili paste in 3 tbsp oil until dark. Stir in the palm sugar.",
+        "fil": "Igisa ang chili paste sa 3 kutsarang mantika hanggang umitim nang kaunti. Ihalo ang panutsa.",
+        "it": "Soffriggi la pasta di peperoncino in 3 cucchiai d'olio finché scurisce. Unisci lo zucchero di palma."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Heat the rest of the oil to 170 °C. Fry the chicken in batches until 74 °C at the bone, curry leaves last.",
+        "fil": "Initin ang natirang mantika sa 170 °C. Iprito ang manok nang paunti-unti hanggang 74 °C sa may buto, dahon ng curry sa huli.",
+        "it": "Scalda l'olio rimasto a 170 °C. Friggi il pollo pochi pezzi alla volta fino a 74 °C vicino all'osso, foglie di curry alla fine."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Put rice on banana leaf. Add chicken, sambal, anchovies, peanuts, egg and cucumber.",
+        "fil": "Ilagay ang kanin sa dahon ng saging. Idagdag ang manok, sambal, dilis, mani, itlog at pipino.",
+        "it": "Disponi il riso sulla foglia di banano. Aggiungi pollo, sambal, alici, arachidi, uovo e cetriolo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fry until the thickest chicken piece reads 74 °C at the bone. Fill the pot no more than a third with oil, never leave it alone and keep water out. Put leftover rice and chicken in the fridge within 2 hours.",
+    "fil": "Iprito hanggang 74 °C ang pinakamakapal na piraso ng manok sa may buto. Hanggang sangkatlo lang ng kaldero ang mantika, huwag itong iwan at huwag lagyan ng tubig. Ilagay sa ref ang tirang kanin at manok sa loob ng 2 oras.",
+    "it": "Friggi finché il pezzo di pollo più grosso segna 74 °C vicino all'osso. Riempi la pentola d'olio per non più di un terzo, non lasciarla mai da sola e non versarci acqua. Metti in frigo riso e pollo avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/nasi-lemak/gw5nqvm6d",
+      "title": "Nasi lemak - SBS Food"
+    },
+    {
+      "url": "https://rasamalaysia.com/nasi-lemak-recipe",
+      "title": "Nasi Lemak - Rasa Malaysia"
+    },
+    {
+      "url": "https://www.vice.com/en/article/evj7ja/nasi-lemak-recipe",
+      "title": "Nasi Lemak Recipe - Vice"
+    }
+  ],
+  "unsure": "Shallots and turmeric are not in the ingredients picture but are added for the sambal and chicken. Many sambals also hold tamarind; the picture shows none. The picture shows two eggs; four are used so each person gets one. Amounts come from search extracts; the pages were not read. Nobody has cooked this yet."
+}

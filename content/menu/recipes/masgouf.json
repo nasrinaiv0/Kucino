@@ -1,0 +1,344 @@
+{
+  "id": "masgouf",
+  "about": {
+    "en": "Whole carp opened flat, brushed with tamarind and turmeric and roasted until charred. Served with flatbread, onion salad and mango pickle.",
+    "fil": "Buong carp na binuka nang palapad, pinahiran ng sampalok at turmeric at inihaw hanggang may sunog-sunog. Kasama ang flatbread, salad na sibuyas at atsarang mangga.",
+    "it": "Carpa intera aperta a libro, spennellata con tamarindo e curcuma e arrostita finché è ben abbrustolita. Servita con pane piatto, insalata di cipolla e mango sott'aceto."
+  },
+  "drink": {
+    "en": "Black tea with cardamom",
+    "fil": "Black tea na may cardamom",
+    "it": "Tè nero al cardamomo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 45,
+    "wait": 30
+  },
+  "place": {
+    "en": "Baghdad, Iraq",
+    "fil": "Baghdad, Iraq",
+    "it": "Baghdad, Iraq"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole carp",
+            "fil": "Buong carp",
+            "it": "Carpa intera"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cleaned and split open from the back, by the fishmonger",
+            "fil": "nilinis at biniyak sa likod ng tindero",
+            "it": "pulita e aperta dal dorso in pescheria"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind pulp",
+            "fil": "Sampalok na pulp",
+            "it": "Polpa di tamarindo"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the tamarind",
+            "fil": "para sa sampalok",
+            "it": "per il tamarindo"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Cumin powder",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Coarse salt",
+            "fil": "Magaspang na asin",
+            "it": "Sale grosso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Salad and to serve",
+        "fil": "Salad at panghain",
+        "it": "Insalata e per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "affettata sottile"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh parsley",
+            "fil": "Sariwang parsley",
+            "it": "Prezzemolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves",
+            "fil": "dahon",
+            "it": "foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Flatbread or samoon bread",
+            "fil": "Flatbread o tinapay na samoon",
+            "it": "Pane piatto o pane samoon"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronto"
+          }
+        },
+        {
+          "food": {
+            "en": "Mango pickle (amba)",
+            "fil": "Atsarang mangga (amba)",
+            "it": "Mango sott'aceto (amba)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronto"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the tamarind in the hot water, mash it, then strain out the seeds and fibres.",
+        "fil": "Ibabad ang sampalok sa mainit na tubig, lamasin, saka salain ang buto at hibla.",
+        "it": "Ammolla il tamarindo nell'acqua calda, schiaccialo e filtra via semi e fibre."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Mix the tamarind water with oil, turmeric, cumin, garlic and salt.",
+        "fil": "Haluin ang katas ng sampalok, mantika, turmeric, cumin, bawang at asin.",
+        "it": "Mescola l'acqua di tamarindo con olio, curcuma, cumino, aglio e sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lay the fish flat, skin down, in a lined tray. Rub it with the sauce. Chill it. Wash your hands.",
+        "fil": "Ilatag ang isda, balat sa ilalim, sa tray na may sapin. Pahiran ng timpla. Ilagay sa ref. Maghugas ng kamay.",
+        "it": "Apri il pesce, pelle sotto, su una teglia foderata. Spalmaci sopra la salsa. Mettilo in frigo. Lavati le mani."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 220 °C. Roast the fish on a high shelf.",
+        "fil": "Initin ang oven sa 220 °C. Ihurno ang isda sa itaas na bahagi.",
+        "it": "Scalda il forno a 220 °C. Cuoci il pesce nella parte alta."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Scatter tomato and onion over the fish. Roast until the edges char and the thickest flesh is at least 63 °C.",
+        "fil": "Ikalat ang kamatis at sibuyas sa isda. Ihurno hanggang may sunog ang gilid at hindi bababa sa 63 °C ang pinakamakapal.",
+        "it": "Spargi pomodoro e cipolla sul pesce. Cuoci finché i bordi si scuriscono e la parte più spessa è almeno 63 °C."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Mix the red onion, parsley, sumac and juice of half a lemon.",
+        "fil": "Haluin ang pulang sibuyas, parsley, sumac at katas ng kalahating lemon.",
+        "it": "Mescola cipolla rossa, prezzemolo, sommacco e il succo di mezzo limone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Warm the bread. Serve the fish whole with the salad, mango pickle and the other lemon halves. Watch for bones.",
+        "fil": "Initin ang tinapay. Ihain nang buo ang isda kasama ang salad, atsarang mangga at natirang lemon. Ingat sa tinik.",
+        "it": "Scalda il pane. Servi il pesce intero con insalata, mango sott'aceto e gli altri mezzi limoni. Fai attenzione alle spine."
+      },
+      "minutes": 3
+    }
+  ],
+  "safety": {
+    "en": "Cook the fish to at least 63 °C; it should flake and no longer look clear. Carp has many small bones, so check carefully before giving it to children. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang isda hanggang hindi bababa sa 63 °C; dapat humihimay at hindi na malinaw ang laman. Maraming maliliit na tinik ang carp, kaya suriin bago ibigay sa bata. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il pesce ad almeno 63 °C: deve sfaldarsi e non essere più traslucido. La carpa ha molte spine piccole, controlla bene prima di darla ai bambini. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Masgouf",
+      "title": "Masgouf"
+    },
+    {
+      "url": "https://boroughmarket.org.uk/recipes/masgouf/",
+      "title": "masgouf (Borough Market)"
+    },
+    {
+      "url": "https://www.internationalcuisine.com/iraqi-grilled-fish/",
+      "title": "Iraqi grilled fish (International Cuisine)"
+    }
+  ],
+  "unsure": "Masgouf is cooked beside an open wood fire; the oven is used here, with a time and heat chosen here. The brown powder in the picture is taken as cumin and the yellow sauce as mango pickle. There is only the ingredients picture. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

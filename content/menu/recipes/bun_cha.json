@@ -1,0 +1,442 @@
+{
+  "id": "bun_cha",
+  "about": {
+    "en": "Hanoi grilled pork patties and belly in a sweet sour fish sauce dip. Eaten with rice noodles, pickles and fresh herbs.",
+    "fil": "Inihaw na pork patty at liempo mula Hanoi sa matamis-asim na sawsawang patis. Kasama ang bihon, atsara at sariwang dahon.",
+    "it": "Polpette e pancetta di maiale alla griglia di Hanoi in un intingolo agrodolce di salsa di pesce. Con spaghetti di riso, sottaceti ed erbe."
+  },
+  "drink": {
+    "en": "Iced green tea",
+    "fil": "Malamig na green tea",
+    "it": "Tè verde freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 30,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Pork",
+        "fil": "Baboy",
+        "it": "Maiale"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork shoulder",
+            "fil": "Kasim",
+            "it": "Spalla di maiale"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "minced, with some fat",
+            "fil": "giniling, may kaunting taba",
+            "it": "macinata, con un po' di grasso"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta di maiale fresca"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin slices",
+            "fil": "hiniwang manipis",
+            "it": "a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "pestato"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pickles",
+        "fil": "Atsara",
+        "it": "Sottaceti"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Green papaya",
+            "fil": "Hilaw na papaya",
+            "it": "Papaya verde"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, seeds out, thinly sliced",
+            "fil": "binalatan, walang buto, hiniwang manipis",
+            "it": "sbucciata, senza semi, a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Carrot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar",
+            "fil": "Sukang puti",
+            "it": "Aceto di riso"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dipping sauce",
+        "fil": "Sawsawan",
+        "it": "Salsa per intingere"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce for the dip",
+            "fil": "Patis para sa sawsawan",
+            "it": "Salsa di pesce per intingere"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime juice",
+            "fil": "Katas ng dayap",
+            "it": "Succo di lime"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic for the dip",
+            "fil": "Bawang para sa sawsawan",
+            "it": "Aglio per la salsa"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Rice vermicelli",
+            "fil": "Bihon (rice noodles)",
+            "it": "Spaghettini di riso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried",
+            "fil": "tuyo",
+            "it": "secchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa bihon",
+            "it": "Acqua per gli spaghettini"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce",
+            "fil": "Lettuce",
+            "it": "Lattuga"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "head"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavata"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint, perilla and coriander",
+            "fil": "Mint, perilla at wansoy",
+            "it": "Menta, perilla e coriandolo"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix fish sauce, soy sauce, brown sugar, shallots, garlic and pepper. Divide between minced pork and belly. Chill.",
+        "fil": "Paghaluin ang patis, toyo, brown sugar, shallot, bawang at paminta. Hatiin sa giniling at liempo. Ilagay sa ref.",
+        "it": "Mescola salsa di pesce, soia, zucchero di canna, scalogni, aglio e pepe. Dividi tra macinato e pancetta. Tieni in frigo."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Rub papaya and carrot with salt, rinse and squeeze. Soak them in the vinegar.",
+        "fil": "Lamasin ng asin ang papaya at carrot, banlawan at pigain. Ibabad sa suka.",
+        "it": "Strofina papaya e carota con il sale, sciacquale e strizzale. Lasciale nell'aceto."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Stir the sugar into the warm water. Add fish sauce, lime juice, garlic, chillies and the drained pickles.",
+        "fil": "Tunawin ang asukal sa maligamgam na tubig. Idagdag ang patis, katas ng dayap, bawang, sili at piniga na atsara.",
+        "it": "Sciogli lo zucchero nell'acqua tiepida. Unisci salsa di pesce, lime, aglio, peperoncini e i sottaceti scolati."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the vermicelli in its water until soft. Rinse under cold water and drain.",
+        "fil": "Pakuluan ang bihon sa tubig hanggang lumambot. Banlawan sa malamig at salain.",
+        "it": "Cuoci gli spaghettini nella loro acqua finché sono morbidi. Sciacquali sotto l'acqua fredda e scolali."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Shape small flat patties. Grill them, turning, until 71 °C in the middle and no pink remains.",
+        "fil": "Gumawa ng maliliit na patty. Ihawin, binabaligtad, hanggang 71 °C ang gitna at wala nang pink.",
+        "it": "Forma piccole polpette piatte. Grigliale, girandole, finché al centro sono a 71 °C e non più rosa."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Grill the belly until golden with charred edges and no pink left, at least 63 °C. Rest it at least 3 minutes.",
+        "fil": "Ihawin ang liempo hanggang golden, medyo sunog ang gilid at wala nang pink, 63 °C man lang. Pagpahingahin nang 3 minuto man lang.",
+        "it": "Griglia la pancetta finché è dorata, bruciacchiata ai bordi e non più rosa, almeno 63 °C. Falla riposare almeno 3 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Put the hot pork in the bowls of sauce. Serve with noodles, lettuce and herbs.",
+        "fil": "Ilagay ang mainit na karne sa mga mangkok ng sawsawan. Ihain kasama ang bihon, lettuce at dahon.",
+        "it": "Metti la carne calda nelle ciotole di salsa. Servi con spaghettini, lattuga ed erbe."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Patties must reach 71 °C in the middle; belly at least 63 °C with 3 minutes of rest. Wash herbs well and use clean tools for cooked meat. Fridge leftovers within 2 hours.",
+    "fil": "Dapat 71 °C ang gitna ng patty; ang liempo 63 °C man lang at 3 minutong pahinga. Hugasan ang dahon at gumamit ng malinis na gamit sa luto. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Le polpette devono arrivare a 71 °C al centro; la pancetta almeno a 63 °C e 3 minuti di riposo. Lava bene le erbe e usa utensili puliti. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://e.vnexpress.net/news/food-recipes/how-to-make-hanoi-bun-cha-4687307.html",
+      "title": "How to make Hanoi bun cha, VnExpress"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/bun-cha-hanoi/2st9xdfta",
+      "title": "Bun cha Hanoi, SBS Food"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/bun-cha-9635684",
+      "title": "Bun Cha, Food Network"
+    }
+  ],
+  "unsure": "The dark bottle is read as dark soy sauce; some cooks use caramel sauce. The vinegar and salt for the pickles are not in the picture. Only search extracts were read. Nobody has cooked this yet.",
+  "place": {
+    "en": "Hanoi",
+    "fil": "Hanoi",
+    "it": "Hanoi"
+  }
+}

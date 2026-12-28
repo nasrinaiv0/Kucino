@@ -1,0 +1,415 @@
+{
+ "id": "laap_gai",
+ "about": {
+  "en": "Warm minced chicken salad with lime, fish sauce, toasted rice powder and many fresh herbs. Eaten with sticky rice and vegetables.",
+  "fil": "Maligamgam na salad ng giniling na manok na may dayap, patis, sinangag na giniling na bigas at maraming sariwang dahon. Kasama ang malagkit at gulay.",
+  "it": "Insalata tiepida di pollo tritato con lime, salsa di pesce, riso tostato in polvere e tante erbe fresche. Si mangia con riso glutinoso e verdure."
+ },
+ "drink": {
+  "en": "Iced lemongrass tea",
+  "fil": "Malamig na tanglad tea",
+  "it": "Tè freddo alla citronella"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 35,
+  "cook": 40,
+  "wait": 240
+ },
+ "place": {
+  "en": "Laos",
+  "fil": "Laos",
+  "it": "Laos"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Chicken",
+      "fil": "Manok",
+      "it": "Pollo"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal chicken, minced or chopped small",
+      "fil": "halal na manok, giniling o tinadtad",
+      "it": "pollo halal, macinato o tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the chicken",
+      "fil": "Tubig para sa manok",
+      "it": "Acqua per il pollo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sticky rice for the powder",
+      "fil": "Malagkit para sa pulbos",
+      "it": "Riso glutinoso per la polvere"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "raw and dry",
+      "fil": "hilaw at tuyo",
+      "it": "crudo e asciutto"
+     }
+    },
+    {
+     "food": {
+      "en": "Fish sauce",
+      "fil": "Patis",
+      "it": "Salsa di pesce"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Limes",
+      "fil": "Dayap",
+      "it": "Lime"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "juiced",
+      "fil": "katas",
+      "it": "spremuti"
+     }
+    },
+    {
+     "food": {
+      "en": "Chilli flakes",
+      "fil": "Chili flakes",
+      "it": "Peperoncino in scaglie"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Shallots",
+      "fil": "Shallot o sibuyas Tagalog",
+      "it": "Scalogni"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "a fettine sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Galangal",
+      "fil": "Langkawas",
+      "it": "Galanga"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped very fine",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finissima"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemongrass",
+      "fil": "Tanglad",
+      "it": "Citronella"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "tender part, sliced very thin",
+      "fil": "malambot na parte, hiniwa nang manipis",
+      "it": "parte tenera, a rondelle sottilissime"
+     }
+    },
+    {
+     "food": {
+      "en": "Lime leaves",
+      "fil": "Dahon ng kaffir lime",
+      "it": "Foglie di lime kaffir"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "cut in hair-thin strips",
+      "fil": "hiniwang parang buhok",
+      "it": "a filini"
+     }
+    },
+    {
+     "food": {
+      "en": "Sawtooth coriander",
+      "fil": "Kulantro",
+      "it": "Coriandolo dentato"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettate"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Dahon ng sibuyas",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Mint",
+      "fil": "Mint (yerba buena)",
+      "it": "Menta"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "leaves",
+      "fil": "dahon",
+      "it": "foglie"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Sticky rice",
+      "fil": "Malagkit na bigas",
+      "it": "Riso glutinoso"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for soaking",
+      "fil": "Tubig na pambabad",
+      "it": "Acqua per l'ammollo"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for steaming",
+      "fil": "Tubig para sa steamer",
+      "it": "Acqua per il vapore"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thai eggplants",
+      "fil": "Maliliit na bilog na talong",
+      "it": "Melanzane thailandesi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in quarters",
+      "fil": "hinati sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Long beans",
+      "fil": "Sitaw",
+      "it": "Fagiolini lunghi"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in finger lengths",
+      "fil": "hiniwang kasinghaba ng daliri",
+      "it": "a pezzi lunghi un dito"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the beans",
+      "fil": "Tubig para sa sitaw",
+      "it": "Acqua per i fagiolini"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the sticky rice for serving in its soaking water. Drain.",
+    "fil": "Ibabad ang malagkit na panghain sa tubig na pambabad. Patuluin.",
+    "it": "Metti in ammollo il riso glutinoso da servire nella sua acqua. Scolalo."
+   },
+   "minutes": 240
+  },
+  {
+   "text": {
+    "en": "Put the rice in a cloth-lined basket over the steaming water. Cover and steam, turning once, until tender.",
+    "fil": "Ilagay ang malagkit sa steamer na may sapin na tela, sa ibabaw ng kumukulong tubig. Takpan, baligtarin minsan, hanggang lumambot.",
+    "it": "Metti il riso in un cestello foderato sopra l'acqua per il vapore. Copri e cuoci, girando una volta, finché è tenero."
+   },
+   "minutes": 25
+  },
+  {
+   "text": {
+    "en": "Meanwhile, boil the long beans hard in their water for 10 minutes. Drain and cool.",
+    "fil": "Samantala, pakuluan nang malakas ang sitaw sa tubig nito nang 10 minuto. Patuluin at palamigin.",
+    "it": "Intanto fai bollire forte i fagiolini nella loro acqua per 10 minuti. Scolali e falli raffreddare."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Toast the raw rice for the powder in a dry pan until deep golden. Pound it to a coarse powder.",
+    "fil": "Isangag ang hilaw na malagkit para sa pulbos hanggang golden. Dikdikin nang medyo magaspang.",
+    "it": "Tosta il riso crudo per la polvere in padella asciutta finché è ben dorato. Pestalo in polvere grossolana."
+   },
+   "minutes": 8
+  },
+  {
+   "text": {
+    "en": "Cook the chicken with its water, stirring and breaking it up, until no pink is left and it reaches 74 °C.",
+    "fil": "Lutuin ang manok kasama ang tubig, haluin at paghiwa-hiwalayin, hanggang walang pink at umabot sa 74 °C.",
+    "it": "Cuoci il pollo con la sua acqua, mescolando e sgranandolo, finché non resta rosa e raggiunge 74 °C."
+   },
+   "minutes": 7
+  },
+  {
+   "text": {
+    "en": "Off the heat, move it to a clean bowl. Add fish sauce, lime juice, chilli, galangal and lemongrass.",
+    "fil": "Alisin sa apoy at ilipat sa malinis na mangkok. Ilagay ang patis, katas ng dayap, sili, langkawas at tanglad.",
+    "it": "Fuori dal fuoco, passalo in una ciotola pulita. Aggiungi salsa di pesce, succo di lime, peperoncino, galanga e citronella."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Wash all the herbs well. Toss in shallots, lime leaves, sawtooth coriander, spring onions, coriander, mint and rice powder. Taste.",
+    "fil": "Hugasang mabuti ang lahat ng dahon. Ihalo ang shallot, dahon ng lime, kulantro, dahon ng sibuyas, wansoy, mint at pulbos na bigas. Tikman.",
+    "it": "Lava bene tutte le erbe. Unisci scalogni, foglie di lime, coriandolo dentato, cipollotti, coriandolo, menta e polvere di riso. Assaggia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Serve at once with the sticky rice, long beans and well washed raw eggplants.",
+    "fil": "Ihain agad kasama ang malagkit, sitaw at hilaw na talong na hinugasang mabuti.",
+    "it": "Servi subito con riso glutinoso, fagiolini e melanzane crude ben lavate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the chicken to 74 °C with no pink left, season it in a clean bowl, and wash hands, knife and board after raw chicken. Do not eat the long beans raw: boil them 10 minutes. Put leftover chicken and rice in the fridge within 2 hours; cooked rice left warm can make you ill.",
+  "fil": "Lutuin ang manok hanggang 74 °C na walang pink, timplahan sa malinis na mangkok, at hugasan ang kamay, kutsilyo at sangkalan pagkahawak sa hilaw. Huwag kainin nang hilaw ang sitaw: pakuluan nang 10 minuto. Ilagay sa ref ang tirang manok at kanin sa loob ng 2 oras; nakakasakit ang kaning iniwang maligamgam.",
+  "it": "Cuoci il pollo a 74 °C senza parti rosa, condiscilo in una ciotola pulita e lava mani, coltello e tagliere dopo il pollo crudo. Non mangiare i fagiolini crudi: falli bollire 10 minuti. Metti in frigo pollo e riso avanzati entro 2 ore; il riso cotto lasciato tiepido può far stare male."
+ },
+ "checked": [
+  {
+   "url": "https://hot-thai-kitchen.com/laab-gai",
+   "title": "laab gai (Hot Thai Kitchen)"
+  },
+  {
+   "url": "https://www.wandercooks.com/laotian-chicken-salad-lao-larb-gai/",
+   "title": "Laotian Chicken Salad (Lao Larb Gai)"
+  },
+  {
+   "url": "https://oacc.cc/wp-content/uploads/2021/04/Laap-Recipe-by-Christy-Innouvong-.pdf",
+   "title": "Laap Recipe by Christy Innouvong"
+  },
+  {
+   "url": "https://www.npr.org/2011/10/18/141469615/chicken-laap",
+   "title": "Recipe: Chicken Laap"
+  }
+ ],
+ "unsure": "There is only the ingredients picture, so the finished look is not known. The tan powder in the picture is taken to be toasted rice. Lao fermented fish sauce (padaek) is not shown and is left out. The long beans are often eaten raw, but a food safety office warns against that, so they are boiled here; the small eggplants stay raw. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

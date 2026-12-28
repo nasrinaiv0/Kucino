@@ -1,0 +1,557 @@
+{
+  "id": "dim_sum",
+  "about": {
+    "en": "Two steamed Cantonese dumplings: clear-skinned shrimp har gow and open-topped pork and shrimp siu mai. Served with soy sauce, chili oil and pickled ginger.",
+    "fil": "Dalawang klase ng steamed dumpling mula Canton: har gow na hipon na may malinaw na balat, at siu mai na baboy at hipon na bukas sa itaas. May toyo, chili oil at inatsarang luya.",
+    "it": "Due ravioli cantonesi al vapore: har gow ai gamberi con pasta trasparente e siu mai aperti di maiale e gamberi. Serviti con salsa di soia, olio al peperoncino e zenzero sottaceto."
+  },
+  "drink": {
+    "en": "Hot black tea or pu-erh tea",
+    "fil": "Mainit na black tea o pu-erh",
+    "it": "Tè nero o tè pu-erh caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 90,
+    "cook": 45,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Har gow filling",
+        "fil": "Palaman ng har gow",
+        "it": "Ripieno degli har gow"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Raw peeled shrimp",
+            "fil": "Hilaw na binalatang hipon",
+            "it": "Gamberi crudi sgusciati"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "patted very dry, roughly chopped",
+            "fil": "pinatuyong mabuti, tinadtad nang magaspang",
+            "it": "asciugati bene, tritati grossolanamente"
+          }
+        },
+        {
+          "food": {
+            "en": "Bamboo shoots",
+            "fil": "Labong",
+            "it": "Germogli di bambù"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained, small dice",
+            "fil": "pinatulo, maliliit na kubo",
+            "it": "sgocciolati, a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "White pepper",
+            "fil": "Puting paminta",
+            "it": "Pepe bianco"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Har gow skin",
+        "fil": "Balat ng har gow",
+        "it": "Pasta degli har gow"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Wheat starch",
+            "fil": "Wheat starch",
+            "it": "Amido di frumento"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "not ordinary flour",
+            "fil": "hindi karaniwang harina",
+            "it": "non la farina normale"
+          }
+        },
+        {
+          "food": {
+            "en": "Tapioca starch",
+            "fil": "Tapioca starch",
+            "it": "Amido di tapioca"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the skin",
+            "fil": "Asin para sa balat",
+            "it": "Sale per la pasta"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water",
+            "fil": "Kumukulong tubig",
+            "it": "Acqua bollente"
+          },
+          "amount": {
+            "min": "180",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Siu mai",
+        "fil": "Siu mai",
+        "it": "Siu mai"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried shiitake",
+            "fil": "Tuyong shiitake",
+            "it": "Shiitake secchi"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for soaking",
+            "fil": "pambabad",
+            "it": "per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork shoulder",
+            "fil": "Kasim ng baboy",
+            "it": "Spalla di maiale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped small or coarsely minced",
+            "fil": "tinadtad nang maliit o giniling nang magaspang",
+            "it": "tritata a coltello o macinata grossa"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork fat",
+            "fil": "Taba ng baboy",
+            "it": "Lardo fresco di maiale"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tiny cubes",
+            "fil": "napakaliliit na kubo",
+            "it": "a cubetti piccolissimi"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp for siu mai",
+            "fil": "Hipon para sa siu mai",
+            "it": "Gamberi per i siu mai"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "raw, peeled, chopped",
+            "fil": "hilaw, binalatan, tinadtad",
+            "it": "crudi, sgusciati, tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Bamboo shoots for siu mai",
+            "fil": "Labong para sa siu mai",
+            "it": "Germogli di bambù per i siu mai"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "small dice",
+            "fil": "maliliit na kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for siu mai",
+            "fil": "Asukal para sa siu mai",
+            "it": "Zucchero per i siu mai"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for siu mai",
+            "fil": "Asin para sa siu mai",
+            "it": "Sale per i siu mai"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch for siu mai",
+            "fil": "Cornstarch para sa siu mai",
+            "it": "Amido di mais per i siu mai"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil for siu mai",
+            "fil": "Sesame oil para sa siu mai",
+            "it": "Olio di sesamo per i siu mai"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Round yellow dumpling wrappers",
+            "fil": "Bilog na dilaw na dumpling wrapper",
+            "it": "Sfoglie tonde gialle per ravioli"
+          },
+          "amount": {
+            "min": "24",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thin, check the label for egg",
+            "fil": "manipis, tingnan sa label kung may itlog",
+            "it": "sottili, controlla se contengono uovo"
+          }
+        },
+        {
+          "food": {
+            "en": "Flying fish roe (tobiko)",
+            "fil": "Itlog ng flying fish (tobiko)",
+            "it": "Uova di pesce volante (tobiko)"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "check the label for alcohol",
+            "fil": "tingnan sa label kung may alak",
+            "it": "controlla che non contengano alcol"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To cook and serve",
+        "fil": "Panluto at panghain",
+        "it": "Per cuocere e servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig para sa pag-steam",
+            "it": "Acqua per il vapore"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce for dipping",
+            "fil": "Toyo na sawsawan",
+            "it": "Salsa di soia per intingere"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Chili oil",
+            "fil": "Chili oil",
+            "it": "Olio al peperoncino"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste, check the label for peanuts and nuts",
+            "fil": "ayon sa panlasa, tingnan sa label kung may mani o ibang nuts",
+            "it": "a piacere, controlla se contiene arachidi o frutta a guscio"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled ginger",
+            "fil": "Inatsarang luya",
+            "it": "Zenzero sottaceto"
+          },
+          "amount": null,
+          "how": {
+            "en": "a few slices, if you like",
+            "fil": "ilang hiwa, kung gusto",
+            "it": "qualche fettina, se ti piace"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the shiitake in the hot water until soft. Squeeze them, cut off stems, and chop small.",
+        "fil": "Ibabad ang shiitake sa mainit na tubig hanggang lumambot. Pigain, alisin ang tangkay, at tadtarin nang maliit.",
+        "it": "Ammolla gli shiitake nell'acqua calda finché sono morbidi. Strizzali, togli i gambi e tritali."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Har gow filling: mix its shrimp, bamboo, salt, sugar, pepper, cornstarch and sesame oil until sticky. Chill.",
+        "fil": "Palaman ng har gow: haluin ang hipon, labong, asin, asukal, paminta, cornstarch at sesame oil nito hanggang dumikit. Palamigin sa ref.",
+        "it": "Ripieno har gow: mescola i suoi gamberi, bambù, sale, zucchero, pepe, amido e olio di sesamo finché è appiccicoso. Metti in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the siu mai meat, fat, shrimp, vegetables, shiitake and seasonings one way until sticky. Keep cold.",
+        "fil": "Haluin ang karne, taba, hipon, gulay, shiitake at pampalasa ng siu mai nang iisang direksyon hanggang dumikit. Panatilihing malamig.",
+        "it": "Mescola carne, lardo, gamberi, verdure, shiitake e condimenti dei siu mai in un solo verso finché legano. Tieni al fresco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill each yellow wrapper and squeeze it into an open cup. Flatten the top, add a little roe and chill.",
+        "fil": "Palamanan ang bawat dilaw na wrapper at pisilin na parang bukas na tasa. Patagin ang ibabaw, lagyan ng kaunting tobiko at ilagay sa ref.",
+        "it": "Riempi ogni sfoglia gialla e stringila a forma di cestino aperto. Appiattisci la cima, aggiungi un po' di uova e metti in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix both starches and the salt. Stir in the boiling water, then the oil. When cool enough to touch, knead smooth and cover.",
+        "fil": "Paghaluin ang dalawang starch at asin. Ihalo ang kumukulong tubig, saka ang mantika. Kapag kaya nang hawakan, masahin hanggang makinis at takpan.",
+        "it": "Mescola i due amidi e il sale. Unisci l'acqua bollente, poi l'olio. Quando non scotta più, impasta finché è liscio e copri."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut 24 pieces and press into thin rounds. Fill, pleat one side, and pinch closed.",
+        "fil": "Hatiin sa 24 at patagin nang manipis at bilog. Palamanan, itupi-tupi ang isang gilid, at pisiling sarado.",
+        "it": "Dividi in 24 pezzi e schiacciali in dischi sottili. Riempi, pieghetta un lato e chiudi pizzicando."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam the siu mai in batches on pierced baking paper over boiling water until the centre reaches 71 °C.",
+        "fil": "I-steam ang siu mai nang paunti-unti sa butas-butas na baking paper sa kumukulong tubig hanggang umabot sa 71 °C ang gitna.",
+        "it": "Cuoci i siu mai al vapore, pochi alla volta, su carta forno forata sopra acqua bollente, finché il centro raggiunge 71 °C."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Steam the har gow in batches until the skin is clear and the shrimp pink and firm inside. Serve both with the dips and ginger.",
+        "fil": "I-steam ang har gow nang paunti-unti hanggang luminaw ang balat at maging pink at buo ang hipon sa loob. Ihain ang dalawa kasama ang sawsawan at luya.",
+        "it": "Cuoci gli har gow al vapore, pochi alla volta, finché la pasta è trasparente e i gamberi sono rosa e sodi all'interno. Servi tutto con salse e zenzero."
+      },
+      "minutes": 8
+    }
+  ],
+  "safety": {
+    "en": "Check that the middle of a siu mai reaches 71 °C; time alone is no proof. Keep raw fillings cold and wash hands and boards. Put leftovers in the fridge within 2 hours.",
+    "fil": "Tiyaking umabot sa 71 °C ang gitna ng siu mai; hindi sapat ang oras lang. Panatilihing malamig ang hilaw na palaman at hugasan ang kamay at sangkalan. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Controlla che il centro dei siu mai arrivi a 71 °C: il tempo da solo non basta. Tieni i ripieni crudi al freddo e lava mani e taglieri. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.americastestkitchen.com/recipes/15323-har-gow-crystal-shrimp-dumplings",
+      "title": "Har gow crystal shrimp dumplings"
+    },
+    {
+      "url": "https://thewoksoflife.com/2015/10/har-gow/",
+      "title": "Har Gow - The Woks of Life"
+    },
+    {
+      "url": "https://redhousespice.com/shrimp-pork-shumai/",
+      "title": "Shrimp pork shumai - Red House Spice"
+    },
+    {
+      "url": "https://www.recipetineats.com/siu-mai-shumai-steamed-dumplings/",
+      "title": "Siu Mai - RecipeTin Eats"
+    }
+  ],
+  "unsure": "The amber bottle in the ingredients picture is read as sesame oil; it could be rice wine, which is left out. The orange beads are read as flying fish roe, steamed on the siu mai. The fillings are shared over 24 pieces of each. The dough water and steaming times are judged from search extracts; the pages were not read. The dips and pickled ginger are only for serving. Nobody has cooked this yet."
+}
