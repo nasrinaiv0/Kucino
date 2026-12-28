@@ -30,7 +30,10 @@ test('home turns through the dishes and opens the one in front', async ({ page }
   await page.waitForFunction(() => !document.documentElement.matches(':active-view-transition'))
   // A dish at the side comes to the front first; it does not open by surprise.
   await page
-    .getByRole('button', { name: `${SIDE} Italy Chef’s specialty Halal-friendly`, exact: true })
+    .getByRole('button', {
+      name: `${SIDE} Italy Chef’s specialty Halal-friendly Health score 72%, Healthier`,
+      exact: true,
+    })
     .click({ position: { x: 8, y: 200 } })
   await expect(name).toHaveText(SIDE)
   expect(page.url()).not.toContain('recipe')
