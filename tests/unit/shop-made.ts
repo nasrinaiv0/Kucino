@@ -78,7 +78,7 @@ export type ChainAsked = {
 /** A root, the certificate under it and the one that signs, with the marks Apple puts on its own. */
 export function authority(asked: ChainAsked = {}) {
   const [root, middle, leaf] = [pair(), pair(), pair()]
-  const x5c = [
+  const x5c: [string, string, string] = [
     certificate({
       subject: 'Test signer',
       issuer: 'Test middle',
@@ -105,8 +105,7 @@ export function authority(asked: ChainAsked = {}) {
       ca: true,
     }),
   ]
-  const [, , last = ''] = x5c
-  const print = new X509Certificate(Buffer.from(last, 'base64')).fingerprint256
+  const print = new X509Certificate(Buffer.from(x5c[2], 'base64')).fingerprint256
     .replaceAll(':', '')
     .toLowerCase()
   return { x5c, key: leaf.privateKey, open: leaf.publicKey, roots: [print] }

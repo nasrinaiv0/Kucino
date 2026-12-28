@@ -109,22 +109,17 @@ test('waiting, on hold, paused and expired purchases open nothing', async () => 
     google.answers[TOKEN] = answer({ subscriptionState: state })
     await assert.rejects(bring(shop, ANA), refused(code), state)
   }
-  google.answers[TOKEN] = answer({
-    lineItems: [
-      {
-        productId: 'premium',
-        expiryTime: new Date(NOW - 1).toISOString(),
-        offerDetails: { basePlanId: 'monthly' },
-      },
-    ],
-  })
-  await assert.rejects(bring(shop, ANA), refused('shop_expired'))
-  google.answers[TOKEN] = {
-    ...answer(),
-    ...google.answers[TOKEN],
-    subscriptionState: 'SUBSCRIPTION_STATE_EXPIRED',
+  const past = [
+    {
+      productId: 'premium',
+      expiryTime: new Date(NOW - 1).toISOString(),
+      offerDetails: { basePlanId: 'monthly' },
+    },
+  ]
+  for (const state of ['SUBSCRIPTION_STATE_CANCELED', 'SUBSCRIPTION_STATE_EXPIRED']) {
+    google.answers[TOKEN] = answer({ subscriptionState: state, lineItems: past })
+    await assert.rejects(bring(shop, ANA), refused('shop_expired'), state)
   }
-  await assert.rejects(bring(shop, ANA), refused('shop_expired'))
   assert.deepEqual(google.acknowledged, [])
   // Cancelled, and still paid for until the end of the month.
   google.answers[TOKEN] = answer({ subscriptionState: 'SUBSCRIPTION_STATE_CANCELED' })
