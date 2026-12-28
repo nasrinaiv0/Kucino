@@ -24,14 +24,27 @@ create function probe.same(what text, got bigint, wanted bigint) returns void la
 begin
   if got is distinct from wanted then raise exception 'WRONG: % (wanted %, got %)', what, wanted, got; end if;
 end $$;
-create function probe.write_on() returns void language plpgsql as $$
+-- Writes the same thing over and over ($1 counts from 1) until the allowance refuses it, and says
+-- how often it went well.
+create function probe.until_refused(statement text) returns bigint language plpgsql as $$
 begin
-  for n in 2..400 loop
-    update public.cooking_sessions set revision = n, data = jsonb_build_object('a', repeat('x', 130000))
-      where id = md5('open1')::uuid;
+  for n in 1..1000 loop
+    begin
+      execute statement using n;
+    exception when sqlstate 'PT429' then
+      return n - 1;
+    end;
+  end loop;
+  return 1000;
+end $$;
+-- One statement each, as the Data API sends them ($1 counts from 1).
+create function probe.times(count int, statement text) returns void language plpgsql as $$
+begin
+  for n in 1..count loop
+    execute statement using n;
   end loop;
 end $$;
-grant usage on schema probe to anon, authenticated;
+grant usage on schema probe to anon, authenticated, owner_like;
 
 insert into auth.users (id, email)
 select ('00000000-0000-4000-8000-00000000000' || n)::uuid, 'person' || n || '@example.test'
@@ -45,12 +58,23 @@ from generate_series(1, 4) n;
 select probe.act('authenticated', :ana);
 insert into public.hearts (recipe_id, version, dish) values ('adobo', '1.0.0', 'adobo'), ('sinigang_beef', '1.0.0', 'sinigang');
 insert into public.week_plans (days) values ('{"2026-12-28":{"dinner":"adobo"}}');
-insert into public.cooking_sessions (id, recipe_id, version, state, revision, data)
-  values ('10000000-0000-4000-8000-000000000001', 'adobo', '1.0.0', 'in_progress', 1, '{}');
+insert into public.cooking_sessions (id, recipe_id, version, state, data)
+  values ('10000000-0000-4000-8000-000000000001', 'adobo', '1.0.0', 'in_progress', '{}');
 select probe.refused('a cooking finished without its meal',
   $$update public.cooking_sessions set state = 'completed', revision = 2$$, 'PT409');
-select probe.refused('a cooking born finished', $$insert into public.cooking_sessions (id, recipe_id, version, state, revision, data)
-  values ('10000000-0000-4000-8000-000000000009', 'adobo', '1.0.0', 'completed', 1, '{}')$$, '42501');
+select probe.refused('a cooking born finished', $$insert into public.cooking_sessions (id, recipe_id, version, state, data)
+  values ('10000000-0000-4000-8000-000000000009', 'adobo', '1.0.0', 'completed', '{}')$$, '42501');
+-- When a row was written and its first revision are not the person's to say.
+select probe.refused('a cooking dated for ever', $$insert into public.cooking_sessions (id, recipe_id, version, state, data, updated_at)
+  values ('10000000-0000-4000-8000-000000000009', 'adobo', '1.0.0', 'paused', '{}', 'infinity')$$, '42501');
+select probe.refused('a cooking born at a late revision', $$insert into public.cooking_sessions (id, recipe_id, version, state, data, revision)
+  values ('10000000-0000-4000-8000-000000000009', 'adobo', '1.0.0', 'paused', '{}', 7)$$, '42501');
+select probe.refused('a plan that can never be written again',
+  $$insert into public.week_plans (days, revision) values ('{}', 999999999)$$, '42501');
+select probe.refused('a plan dated by hand',
+  $$insert into public.week_plans (days, updated_at) values ('{}', '9999-01-01')$$, '42501');
+select probe.same('both begin at revision 1, now', (select count(*) from public.week_plans where revision = 1
+  and updated_at = now()) + (select count(*) from public.cooking_sessions where revision = 1 and updated_at = now()), 2);
 select probe.refused('a meal without a cooking', $$insert into public.cooking_history
   (id, session_id, recipe_id, version, dish, portions) values ('20000000-0000-4000-8000-000000000009',
   '10000000-0000-4000-8000-000000000009', 'adobo', '1.0.0', 'adobo', '4')$$, '42501');
@@ -89,6 +113,19 @@ select probe.refused('the list of people', 'select * from auth.sessions', '42501
 select probe.refused('Ana''s cooking finished by Ben', $$select public.finish_cooking('10000000-0000-4000-8000-000000000001',
   '20000000-0000-4000-8000-000000000003', 'adobo', '4', '{}')$$, 'PT404');
 select probe.refused('who wrote how much', 'select * from private.written', '42501');
+select probe.refused('a cooking in Ana''s name', $$insert into public.cooking_sessions (user_id, id, recipe_id, version, state, data)
+  values ('00000000-0000-4000-8000-000000000001', md5('b')::uuid, 'adobo', '1', 'paused', '{}')$$, '42501');
+select probe.refused('a cooking in nobody''s name', $$insert into public.cooking_sessions (user_id, id, recipe_id, version, state, data)
+  values ('00000000-0000-4000-8000-00000000000f', md5('b')::uuid, 'adobo', '1', 'paused', '{}')$$, '42501');
+-- The counter of writing runs with the owner's rights, so it has to refuse by itself, and in the
+-- same way for a person who exists and one who does not. The owner's role meets no other lock.
+select probe.act('owner_like', :ben);
+select probe.refused('the counter counts for Ana', $$insert into public.cooking_sessions (user_id, id, recipe_id, version, state, data)
+  values ('00000000-0000-4000-8000-000000000001', md5('b')::uuid, 'adobo', '1', 'paused', '{}')$$, '42501');
+select probe.refused('the counter counts for nobody', $$insert into public.hearts (user_id, recipe_id, version, dish)
+  values ('00000000-0000-4000-8000-00000000000f', 'kare', '1', 'kare')$$, '42501');
+select probe.refused('the counter counts a plan for nobody', $$insert into public.week_plans (user_id, days)
+  values ('00000000-0000-4000-8000-00000000000f', '{}')$$, '42501');
 
 -- A guest has nothing here.
 select probe.act('anon');
@@ -116,33 +153,71 @@ select probe.act('authenticated', :ana);
 select probe.refused('a dish that is no dish', $$insert into public.hearts (recipe_id, version, dish)
   values ('<script>', '1', 'x')$$, '23514');
 select probe.refused('a plan too big', $$update public.week_plans
-  set revision = 2, days = jsonb_build_object('a', repeat('x', 9000))$$, '23514');
+  set revision = 2, days = jsonb_build_object('a', repeat('x', 4100))$$, '23514');
 select probe.refused('a plan written over', $$update public.week_plans set days = '{}'$$, 'PT409');
 select probe.refused('a finished meal changed', $$update public.cooking_history set portions = '9'$$, '42501');
 update public.week_plans set days = '{}', revision = 2;
 select probe.refused('a finished cooking reopened',
   $$update public.cooking_sessions set state = 'in_progress', revision = 3$$, 'PT409');
-insert into public.hearts (recipe_id, version, dish) select 'x' || n, '1', 'x' from generate_series(1, 998) n;
-select probe.refused('heart 1001', $$insert into public.hearts (recipe_id, version, dish)
+select probe.times(498, $$insert into public.hearts (recipe_id, version, dish) values ('x' || $1, '1', 'x')$$);
+select probe.refused('heart 501', $$insert into public.hearts (recipe_id, version, dish)
   values ('one_more', '1', 'x')$$, 'PT422');
+insert into public.hearts (recipe_id, version, dish) values ('x7', '2', 'x')
+  on conflict (user_id, recipe_id) do update set version = excluded.version;
+select probe.same('one of the 500 is still given again', (select count(*) from public.hearts where version = '2'), 1);
 delete from public.hearts where recipe_id ~ '^x[0-9]+$';
-select probe.refused('two thousand hearts at once', $$insert into public.hearts (recipe_id, version, dish)
-  select 'y' || n, '1', 'x' from generate_series(1, 2000) n$$, 'PT422');
--- Forty dishes cooked one after another are no trouble. Thirty-one under way at once are.
+-- One statement writes a guest's twenty hearts, twice over. What is beyond is left out, so that a
+-- statement which is refused in the end cannot have written much before.
+insert into public.hearts (recipe_id, version, dish) select 'y' || n, '1', 'x' from generate_series(1, 2000) n;
+select probe.same('of two thousand hearts at once, forty', (select count(*) from public.hearts where recipe_id ~ '^y'), 40);
+update public.hearts set version = '3';
+select probe.same('and forty are changed at once', (select count(*) from public.hearts where version = '3'), 40);
+delete from public.hearts where recipe_id ~ '^y';
+insert into public.cooking_sessions (id, recipe_id, version, state, data)
+  select md5('two' || n)::uuid, 'adobo', '1.0.0', 'paused', '{}' from generate_series(1, 5) n;
+select probe.same('of five cookings at once, one', (select count(*) from public.cooking_sessions where state = 'paused'), 1);
+select probe.refused('a cooking begun twice', $$insert into public.cooking_sessions (id, recipe_id, version, state, data)
+  values (md5('two1')::uuid, 'adobo', '1.0.0', 'paused', '{}')$$, '23505');
+select probe.refused('a second plan', $$insert into public.week_plans (days) values ('{}')$$, '23505');
+insert into public.cooking_sessions (id, recipe_id, version, state, data) values (md5('two2')::uuid, 'adobo', '1.0.0', 'paused', '{}');
+update public.cooking_sessions set state = 'abandoned', revision = 2 where state = 'paused';
+select probe.same('of two cookings changed at once, one', (select count(*) from public.cooking_sessions where state = 'paused'), 1);
+delete from public.cooking_sessions where state in ('paused', 'abandoned');
+-- Forty dishes cooked one after another are no trouble. Eleven under way at once are.
 do $$
 begin
   for n in 1..40 loop
-    insert into public.cooking_sessions (id, recipe_id, version, state, revision, data)
-      values (md5('done' || n)::uuid, 'adobo', '1.0.0', 'in_progress', 1, '{}');
+    insert into public.cooking_sessions (id, recipe_id, version, state, data)
+      values (md5('done' || n)::uuid, 'adobo', '1.0.0', 'in_progress', '{}');
     perform public.finish_cooking(md5('done' || n)::uuid, md5('meal' || n)::uuid, 'adobo', '2', '{}');
   end loop;
 end $$;
 select probe.same('every meal is remembered', (select count(*) from public.cooking_history), 41);
-select probe.same('old cookings go', (select count(*) from public.cooking_sessions where state = 'completed'), 11);
-insert into public.cooking_sessions (id, recipe_id, version, state, revision, data)
-  select md5('open' || n)::uuid, 'adobo', '1.0.0', 'paused', 1, '{}' from generate_series(1, 20) n;
-select probe.refused('thirty-one cookings at once', $$insert into public.cooking_sessions
-  (id, recipe_id, version, state, revision, data) values (md5('open21')::uuid, 'adobo', '1.0.0', 'paused', 1, '{}')$$, 'PT422');
+select probe.same('old cookings go', (select count(*) from public.cooking_sessions where state = 'completed'), 10);
+-- The ten that ended do not take the room of the ten under way.
+select probe.times(10, $$insert into public.cooking_sessions (id, recipe_id, version, state, data)
+  values (md5('open' || $1)::uuid, 'adobo', '1.0.0', 'paused', '{}')$$);
+select probe.refused('eleven cookings at once', $$insert into public.cooking_sessions
+  (id, recipe_id, version, state, data) values (md5('open11')::uuid, 'adobo', '1.0.0', 'paused', '{}')$$, 'PT422');
+-- Ended in another way than by finishing, old cookings go as well.
+update public.cooking_sessions set state = 'abandoned', revision = 2 where id = md5('open10')::uuid;
+select probe.same('ten ended are kept, however they ended',
+  (select count(*) from public.cooking_sessions where state in ('completed', 'abandoned')), 10);
+-- A cooking removed and begun again under its old id is a new cooking, and its id has one meal.
+delete from public.cooking_sessions where id = md5('done39')::uuid;
+insert into public.cooking_sessions (id, recipe_id, version, state, data) values (md5('done39')::uuid, 'adobo', '1.0.0', 'paused', '{}');
+select probe.refused('a second meal for one cooking', $$select public.finish_cooking(md5('done39')::uuid,
+  md5('again')::uuid, 'adobo', '2', '{}')$$, '23505');
+delete from public.cooking_sessions where id = md5('done39')::uuid;
+select probe.same('still one meal each', (select count(*) from public.cooking_history), 41);
+-- A thousand meals are kept, and no more.
+reset role;
+insert into public.cooking_history (user_id, id, session_id, recipe_id, version, dish, portions)
+  select :ana, md5('m' || n)::uuid, md5('s' || n)::uuid, 'adobo', '1', 'adobo', '2' from generate_series(1, 959) n;
+select probe.act('authenticated', :ana);
+insert into public.cooking_sessions (id, recipe_id, version, state, data) values (md5('late')::uuid, 'adobo', '1.0.0', 'paused', '{}');
+select probe.refused('meal 1001', $$select public.finish_cooking(md5('late')::uuid, md5('meal1001')::uuid, 'adobo', '2', '{}')$$, 'PT422');
+delete from public.cooking_sessions where id = md5('late')::uuid;
 -- A meal taken away stays away, also when the old request comes once more.
 delete from public.cooking_history where id = '20000000-0000-4000-8000-000000000001';
 select probe.same('not logged again', (select count(*) from public.finish_cooking(md5('done40')::uuid,
@@ -151,9 +226,41 @@ delete from public.cooking_history where id = md5('meal40')::uuid;
 select probe.same('taken away for good', (select count(*) from public.finish_cooking(md5('done40')::uuid,
   md5('meal40')::uuid, 'adobo', '2', '{}')), 0);
 -- Writing one cooking over and over stops before it fills the database.
-select probe.refused('writing without end', 'select probe.write_on()', 'PT429');
 select probe.refused('a cooking too big', $$update public.cooking_sessions set revision = 2,
-  data = jsonb_build_object('a', repeat('x', 140000)) where id = md5('open1')::uuid$$, '23514');
+  data = jsonb_build_object('a', repeat('x', 66000)) where id = md5('open1')::uuid$$, '23514');
+select probe.same('writing a cooking without end stops within the allowance', (probe.until_refused(
+  $$update public.cooking_sessions set revision = $1 + 1, data = jsonb_build_object('a', repeat('x', 60000))
+  where id = md5('open1')::uuid$$) between 200 and 275)::int, 1);
+-- It is ONE allowance: what the cooking left of it is all there is for the plan, then for hearts.
+select probe.same('little is left for the plan', (probe.until_refused($$update public.week_plans
+  set revision = revision + 1, days = jsonb_build_object('a', repeat('x', 4000 + 0 * $1))$$) <= 12)::int, 1);
+select probe.same('less for hearts', (probe.until_refused($$insert into public.hearts (recipe_id, version, dish)
+  values ('z' || $1, '1', 'x')$$) <= 5)::int, 1);
+select probe.refused('then no heart', $$update public.hearts set saved_at = now() where recipe_id = 'adobo'$$, 'PT429');
+select probe.refused('no plan', $$update public.week_plans set revision = revision + 1, days = '{}'$$, 'PT429');
+select probe.refused('and no cooking', $$update public.cooking_sessions set revision = revision + 1, data = '{}'
+  where id = md5('open1')::uuid$$, 'PT429');
+-- That Ana has written all she may this hour is nobody else's to learn.
+select probe.act('owner_like', :ben);
+select probe.refused('the counter tells of Ana', $$insert into public.cooking_sessions (user_id, id, recipe_id, version, state, data)
+  values ('00000000-0000-4000-8000-000000000001', md5('b')::uuid, 'adobo', '1', 'paused', jsonb_build_object('a', repeat('x', 60000)))$$, '42501');
+-- The next hour she writes again.
+reset role;
+update private.written set hour = hour - interval '1 hour' where user_id = :ana;
+select probe.act('authenticated', :ana);
+update public.hearts set saved_at = now() where recipe_id = 'adobo';
+reset role;
+select probe.same('the new hour begins at nothing', (select count(*) from private.written
+  where user_id = :ana and hour = date_trunc('hour', now()) and spent between 1024 and 2048), 1);
+select probe.act('authenticated', :ana);
+
+-- Somebody whose account is gone, with a token that still lives for an hour, writes nothing.
+select probe.act('authenticated', '00000000-0000-4000-8000-00000000000f');
+select probe.refused('a heart of nobody', $$insert into public.hearts (recipe_id, version, dish)
+  values ('kare', '1.0.0', 'kare')$$, '42501');
+select probe.refused('a cooking of nobody', $$insert into public.cooking_sessions (id, recipe_id, version, state, data)
+  values (md5('n')::uuid, 'adobo', '1', 'paused', '{}')$$, '42501');
+select probe.refused('a plan of nobody', $$insert into public.week_plans (days) values ('{}')$$, '42501');
 
 -- An account without a name (anonymous sign-in, should it ever be turned on) is a guest.
 select set_config('request.jwt.claims', json_build_object('sub', :dan, 'role', 'authenticated', 'is_anonymous', true)::text, true);

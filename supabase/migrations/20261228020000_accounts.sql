@@ -25,7 +25,8 @@ create table public.hearts (
 -- The planner: dishes by day and meal, one plan for each person.
 create table public.week_plans (
   user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
-  days jsonb not null check (jsonb_typeof(days) = 'object' and octet_length(days::text) <= 8192),
+  -- Seven days of four meals with the longest names are 2.4 kB.
+  days jsonb not null check (jsonb_typeof(days) = 'object' and octet_length(days::text) <= 4096),
   revision integer not null default 1 check (revision between 1 and 1000000000),
   updated_at timestamptz not null default now()
 );
@@ -37,9 +38,10 @@ create table public.cooking_sessions (
   recipe_id text not null check (recipe_id ~ '^[a-z0-9_]{1,64}$'),
   version text not null check (version ~ '^[A-Za-z0-9._-]{1,64}$'),
   state text not null check (state in ('in_progress', 'paused', 'completed', 'abandoned')),
-  revision integer not null check (revision between 1 and 1000000000),
-  -- The session as the server keeps it (apps/api/store.ts), with its command receipts.
-  data jsonb not null check (jsonb_typeof(data) = 'object' and octet_length(data::text) <= 131072),
+  revision integer not null default 1 check (revision between 1 and 1000000000),
+  -- The session as the server keeps it (apps/api/store.ts), with its command receipts. The biggest
+  -- recipe of today is 16 kB of it.
+  data jsonb not null check (jsonb_typeof(data) = 'object' and octet_length(data::text) <= 65536),
   updated_at timestamptz not null default now(),
   primary key (user_id, id)
 );
@@ -68,11 +70,15 @@ alter table public.week_plans enable row level security;
 alter table public.cooking_sessions enable row level security;
 alter table public.cooking_history enable row level security;
 
--- recipe_id is among them only because the Data API writes every column it was sent when a dish is
--- hearted twice. The policies below keep the row with its person.
-grant select, insert, update (recipe_id, version, dish, saved_at), delete on public.hearts to authenticated;
-grant select, insert, update (days, revision), delete on public.week_plans to authenticated;
-grant select, insert, update (state, revision, data), delete on public.cooking_sessions to authenticated;
+-- Column by column: whose a row is, when it was written and its first revision are never the
+-- person's to say. recipe_id may be updated only because the Data API writes every column it was
+-- sent when a dish is hearted twice. The policies below keep the row with its person.
+grant select, delete on public.hearts, public.week_plans, public.cooking_sessions to authenticated;
+grant insert (recipe_id, version, dish, saved_at), update (recipe_id, version, dish, saved_at)
+  on public.hearts to authenticated;
+grant insert (days), update (days, revision) on public.week_plans to authenticated;
+grant insert (id, recipe_id, version, state, data), update (state, revision, data)
+  on public.cooking_sessions to authenticated;
 -- A finished cooking is never changed, only taken away. finish_cooking() alone writes one.
 grant select, delete on public.cooking_history to authenticated;
 
@@ -150,7 +156,11 @@ create trigger cooking_sessions_open before update on public.cooking_sessions
   for each row execute function private.still_cooking();
 
 -- Finishing and logging the meal are one step, and the same request gives the same answer however
--- often it is sent. A meal that was taken away since is not logged again.
+-- often it is sent. A meal that was taken away since is not logged again, as long as its cooking is
+-- kept. Somebody who removes the cooking too and begins one with the same id has begun a new
+-- cooking: it can be finished, and there is never more than one meal for an id. A thousand meals
+-- are kept. The small meal is written before the big cooking, so a finish that is refused leaves
+-- next to nothing behind.
 create function private.finish_cooking(session uuid, meal uuid, dish text, portions text, data jsonb, cooked_at timestamptz)
 returns setof public.cooking_history
 language plpgsql security definer set search_path = '' as $$
@@ -169,42 +179,105 @@ begin
     raise exception 'no_such_cooking' using errcode = 'PT404';
   end if;
   if s.state <> 'completed' then
-    update public.cooking_sessions c set state = 'completed', revision = s.revision + 1, data = finish_cooking.data
-      where c.user_id = me and c.id = s.id;
+    perform pg_advisory_xact_lock(hashtextextended('meals' || me::text, 0));
+    if (select count(*) from public.cooking_history h where h.user_id = me) >= 1000 then
+      raise exception 'too_many' using errcode = 'PT422';
+    end if;
     insert into public.cooking_history (user_id, id, session_id, recipe_id, version, dish, portions, completed_at)
       values (me, meal, s.id, s.recipe_id, s.version, finish_cooking.dish, finish_cooking.portions, cooked_at);
+    update public.cooking_sessions c set state = 'completed', revision = s.revision + 1, data = finish_cooking.data
+      where c.user_id = me and c.id = s.id;
   end if;
   return query select h.* from public.cooking_history h where h.user_id = me and h.session_id = s.id;
 end $$;
 
 -- The database is free and small, so one person cannot fill it. No honest cook meets these numbers.
--- Counted after the whole statement, so many rows at once cannot slip by, and one person's writes
--- wait for each other, so many statements at once cannot either. A migration that fills in rows for
--- thousands of people has to disable these three triggers meanwhile: each person takes a lock.
-create function private.room_for_more() returns trigger
-language plpgsql set search_path = '' as $$
+--
+-- Every write leaves its old copy behind for a while, so writing over and over could fill the
+-- database as well as keeping much. One person has ONE allowance for an hour, 16 MiB, and every row
+-- put into or changed in the three tables takes its size and 1 kB from it, so that many small
+-- writes count too. (A heart given twice counts twice.) A cook who moves six long recipes step by
+-- step in an hour uses about half of it.
+create table private.written (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  hour timestamptz not null,
+  spent bigint not null
+);
+alter table private.written enable row level security;
+revoke all on private.written from public, anon, authenticated;
+
+-- A refused statement is undone, and what it had written by then is left behind all the same,
+-- uncounted. So everything is refused BEFORE the row is written, and one statement writes one plan,
+-- one cooking, or a guest's twenty hearts (given twice: forty). Rows beyond that are left out, not
+-- refused, and the answer of the Data API has fewer rows.
+--   1. A row that is not the caller's, or whose person is gone: refused in the words of row level
+--      security, whoever else exists and however much they wrote.
+--   2. The allowance. Taking from it also makes one person's writes wait for each other, so the
+--      counts below cannot be raced.
+--   3. Room: 500 hearts (there are 340 dishes), ten cookings under way, one plan.
+-- A migration that fills in rows for other people has to disable these triggers meanwhile.
+create function private.count_writing() returns trigger
+language plpgsql security definer set search_path = '' as $$
 declare
-  person uuid;
-  held bigint;
+  me uuid := auth.uid();
+  mark text := 'kucino.' || tg_table_name;
+  total bigint;
 begin
-  for person in select distinct a.user_id from added a loop
-    perform pg_advisory_xact_lock(hashtextextended(tg_table_name || person::text, 0));
-    execute format('select count(*) from public.%I where user_id = $1', tg_table_name) into held using person;
-    if held > tg_argv[0]::bigint then
+  if tg_level = 'STATEMENT' then
+    perform set_config(mark, '0', true);
+    return null;
+  end if;
+  if new.user_id is distinct from me or not exists (select from auth.users u where u.id = me) then
+    raise exception 'new row violates row-level security policy for table "%"', tg_table_name
+      using errcode = '42501';
+  end if;
+  if current_setting(mark)::int >= tg_argv[0]::int then
+    return null;
+  end if;
+  perform set_config(mark, (current_setting(mark)::int + 1)::text, true);
+  insert into private.written as w (user_id, hour, spent)
+    values (me, date_trunc('hour', now()), 1024 + pg_column_size(new))
+    on conflict (user_id) do update set hour = excluded.hour,
+      spent = case when w.hour = excluded.hour then w.spent else 0 end + excluded.spent
+    returning w.spent into total;
+  if total > 16777216 then
+    raise exception 'too_much_writing' using errcode = 'PT429';
+  end if;
+  if tg_op = 'UPDATE' then
+    return new;
+  end if;
+  if tg_table_name = 'hearts' then
+    if (select count(*) from public.hearts h where h.user_id = me and h.recipe_id <> new.recipe_id) >= 500 then
       raise exception 'too_many' using errcode = 'PT422';
     end if;
-  end loop;
-  return null;
+  elsif tg_table_name = 'week_plans' then
+    if exists (select from public.week_plans p where p.user_id = me) then
+      raise exception 'made_before' using errcode = '23505';
+    end if;
+  elsif exists (select from public.cooking_sessions c where c.user_id = me and c.id = new.id) then
+    raise exception 'begun_before' using errcode = '23505';
+  elsif (select count(*) from public.cooking_sessions c
+      where c.user_id = me and c.state in ('in_progress', 'paused')) >= 10 then
+    raise exception 'too_many' using errcode = 'PT422';
+  end if;
+  return new;
 end $$;
-create trigger hearts_room after insert on public.hearts
-  referencing new table as added for each statement execute function private.room_for_more('1000');
-create trigger cooking_sessions_room after insert on public.cooking_sessions
-  referencing new table as added for each statement execute function private.room_for_more('30');
-create trigger cooking_history_room after insert on public.cooking_history
-  referencing new table as added for each statement execute function private.room_for_more('5000');
+-- By their names these run before the other triggers of a table.
+create trigger hearts_allowance before insert or update on public.hearts
+  for each row execute function private.count_writing('40');
+create trigger week_plans_allowance before insert or update on public.week_plans
+  for each row execute function private.count_writing('1');
+create trigger cooking_sessions_allowance before insert or update on public.cooking_sessions
+  for each row execute function private.count_writing('1');
+create trigger hearts_statement before insert or update on public.hearts
+  for each statement execute function private.count_writing();
+create trigger week_plans_statement before insert or update on public.week_plans
+  for each statement execute function private.count_writing();
+create trigger cooking_sessions_statement before insert or update on public.cooking_sessions
+  for each statement execute function private.count_writing();
 
--- Thirty cookings under way, not thirty in a lifetime: of those that ended, the newest ten stay.
--- The meal itself is in the history. (By its name this runs before cooking_sessions_room.)
+-- Of the cookings that ended, the newest ten stay, so that a late request still finds its answer.
+-- The meal itself is in the history.
 create function private.forget_old_cookings() returns trigger
 language plpgsql set search_path = '' as $$
 begin
@@ -217,37 +290,14 @@ begin
 end $$;
 create trigger cooking_sessions_forget after insert on public.cooking_sessions
   referencing new table as added for each statement execute function private.forget_old_cookings();
+create trigger cooking_sessions_forget_ended after update on public.cooking_sessions
+  referencing new table as added for each statement execute function private.forget_old_cookings();
 
--- Every rewrite leaves its old copy behind for a while, so writing over and over could fill the
--- database too. One person may write 32 MiB of cooking an hour.
-create table private.written (
-  user_id uuid primary key references auth.users (id) on delete cascade,
-  hour timestamptz not null,
-  bytes bigint not null
-);
-alter table private.written enable row level security;
-revoke all on private.written from public, anon, authenticated;
-create function private.count_writing() returns trigger
-language plpgsql security definer set search_path = '' as $$
-declare
-  spent bigint;
-begin
-  insert into private.written as w (user_id, hour, bytes)
-    values (new.user_id, date_trunc('hour', now()), octet_length(new.data::text))
-    on conflict (user_id) do update set hour = excluded.hour,
-      bytes = case when w.hour = excluded.hour then w.bytes else 0 end + excluded.bytes
-    returning w.bytes into spent;
-  if spent > 33554432 then
-    raise exception 'too_much_writing' using errcode = 'PT429';
-  end if;
-  return new;
-end $$;
-create trigger cooking_sessions_writing before insert or update on public.cooking_sessions
-  for each row execute function private.count_writing();
-
--- The Data API can answer with Postgres' own estimate of a count, which is made from everybody's
--- rows and knows no row level security. Without statistics there is nothing to estimate from. The
--- keys still find a person's rows.
+-- Postgres keeps numbers about everybody's rows that know no row level security: which values are
+-- common in a column, and how big a table is. The first are not kept here at all. The second cannot
+-- be hidden: asked for an estimated count, the Data API answers with a number that grows with the
+-- hearts, plans, cookings and meals of all people together. How many there are in all is not secret.
+-- Nothing in it tells about one person or one dish.
 do $$
 declare
   one record;

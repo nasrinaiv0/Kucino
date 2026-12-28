@@ -59,6 +59,104 @@ after(() => {
 test('a person reaches their own things, a guest reaches none, and nobody reaches another’s', options, () => {
   assert.match(psql(readFileSync('supabase/tests/accounts.sql', 'utf8')), /all kept/)
 })
+/**
+ * What the security review did: one signed-in person rewrites their plan and all their hearts as
+ * fast as the database takes it, every write kept (committed), so nothing is undone. It took the
+ * database past 500 MB. Says how it ended, how often each went well, and what the database weighs.
+ */
+const PERSON = '00000000-0000-4000-8000-0000000000aa'
+const REWRITING = `
+select set_config('request.jwt.claims', '{"sub":"${PERSON}","role":"authenticated"}', false);
+set role authenticated;
+insert into public.week_plans (days) values ('{}');
+insert into public.hearts (recipe_id, version, dish) select 'dish' || n, '1', 'dish' from generate_series(1, 40) n;
+do $$
+declare
+  plans int := 0;
+  hearts int := 0;
+begin
+  loop
+    begin
+      update public.week_plans set revision = revision + 1, days = jsonb_build_object('a',
+        (select string_agg(md5(random()::text), '') from generate_series(1, 120)));
+      plans := plans + 1;
+      update public.hearts set saved_at = now();
+      hearts := hearts + 1;
+    exception when others then
+      perform set_config('probe.ended', concat_ws(' ', sqlstate, plans, hearts), false);
+      exit;
+    end;
+    commit;
+    exit when plans >= 100000;
+  end loop;
+end $$;
+reset role;
+select current_setting('probe.ended', true);`
+const gone = () => psql(`delete from auth.users where id = '${PERSON}'`)
+const megabytes = () => Number(psql('select pg_database_size(current_database())')) / 2 ** 20
+
+test(
+  'a person who rewrites plan and hearts without end is stopped, and the database stays small',
+  options,
+  (t) => {
+    psql(`insert into auth.users (id) values ('${PERSON}')`)
+    t.after(gone)
+    const before = megabytes()
+    const [code, plans, hearts] = psql(REWRITING).trim().split('\n').at(-1)?.split(' ') ?? []
+    const grown = megabytes() - before
+    t.diagnostic(
+      `${plans} plans and ${hearts} times 40 hearts rewritten, then ${code}: ${grown.toFixed(1)} MB more`,
+    )
+    assert.equal(code, 'PT429')
+    assert.ok(Number(plans) > 250 && Number(hearts) > 250, 'an honest heavy hour has to fit')
+    // The allowance is 16 MiB an hour. Twice that is room for indexes and for what is not tidied yet.
+    assert.ok(grown < 32, `the database grew by ${grown.toFixed(1)} MB`)
+  },
+)
+
+/**
+ * A statement that is refused is undone, and what it wrote before the refusal stays behind
+ * uncounted. So nothing may be written before a refusal: here an eleventh cooking of 64 kB and a
+ * cooking begun twice, each tried 1000 times. (Before, 3000 of them in ten seconds were 190 MB.)
+ */
+const BIG = `jsonb_build_object('a', (select string_agg(md5(random()::text), '') from generate_series(1, 2000)))`
+const REFUSED = `
+select set_config('request.jwt.claims', '{"sub":"${PERSON}","role":"authenticated"}', false);
+set role authenticated;
+do $$
+declare
+  refused int := 0;
+begin
+  for n in 1..10 loop
+    insert into public.cooking_sessions (id, recipe_id, version, state, data)
+      values (md5('open' || n)::uuid, 'adobo', '1', 'paused', '{}');
+  end loop;
+  commit;
+  for n in 1..2000 loop
+    begin
+      insert into public.cooking_sessions (id, recipe_id, version, state, data)
+        values (case when n % 2 = 0 then gen_random_uuid() else md5('open1')::uuid end, 'adobo', '1', 'paused', ${BIG});
+      raise exception 'kept after all';
+    exception when sqlstate 'PT422' or sqlstate '23505' then
+      refused := refused + 1;
+    end;
+    commit;
+  end loop;
+  perform set_config('probe.ended', refused::text, false);
+end $$;
+reset role;
+select current_setting('probe.ended', true);`
+
+test('what is refused was not written first', options, (t) => {
+  psql(`insert into auth.users (id) values ('${PERSON}')`)
+  t.after(gone)
+  const before = megabytes()
+  const refused = psql(REFUSED).trim().split('\n').at(-1)
+  const grown = megabytes() - before
+  t.diagnostic(`${refused} writes of 64 kB refused: ${grown.toFixed(1)} MB more`)
+  assert.equal(refused, '2000')
+  assert.ok(grown < 8, `the database grew by ${grown.toFixed(1)} MB`)
+})
 test('the tests leave nothing behind', options, () => {
   assert.equal(psql('select count(*) from auth.users').trim(), '0')
 })
