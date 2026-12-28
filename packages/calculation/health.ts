@@ -2,17 +2,7 @@ import type { Draft, Stated } from '../contracts/draft.ts'
 import { GOOD, type Health, MIDDLING } from '../contracts/health.ts'
 import type { Nutrient, Nutrition } from '../contracts/nutrition.ts'
 import type { Recipe } from '../contracts/recipe.ts'
-import {
-  eaten,
-  type Food,
-  type FoodBook,
-  gather,
-  heap,
-  type Pile,
-  pile,
-  round,
-  type Sizes,
-} from './nutrition.ts'
+import { eaten, type Food, type FoodBook, heap, type Pile, pile, round, type Sizes } from './nutrition.ts'
 
 /**
  * The points of the UK nutrient profiling model of 2004/2005, for 100 g of a food as it is eaten.
@@ -43,17 +33,23 @@ const MUCH = 11
 const over = (value: number, bounds: readonly number[]) => bounds.filter((bound) => value > bound).length
 
 export type Per100 = Record<'energy' | 'saturated' | 'sugar' | 'sodium' | 'fibre' | 'protein', number>
+/** The points one by one. While none of them moves, the percentage cannot move. */
+export function partsOf(per100: Per100, produce: number) {
+  return {
+    energy: over(per100.energy * KJ, BAD.energy),
+    saturated: over(per100.saturated, BAD.saturated),
+    sugar: over(per100.sugar, BAD.sugar),
+    sodium: over(per100.sodium, BAD.sodium),
+    grown: PRODUCE.find(([percent]) => produce * 100 > percent)?.[1] ?? 0,
+    fibre: over(per100.fibre, GOOD_FOR.fibre),
+    protein: over(per100.protein, GOOD_FOR.protein),
+  }
+}
 /** The points: fewer is better. `produce` is the share of the weight, from 0 to 1. */
 export function pointsOf(per100: Per100, produce: number) {
-  const bad =
-    over(per100.energy * KJ, BAD.energy) +
-    over(per100.saturated, BAD.saturated) +
-    over(per100.sugar, BAD.sugar) +
-    over(per100.sodium, BAD.sodium)
-  const grown = PRODUCE.find(([percent]) => produce * 100 > percent)?.[1] ?? 0
-  const fibre = over(per100.fibre, GOOD_FOR.fibre)
-  const protein = bad >= MUCH && grown < 5 ? 0 : over(per100.protein, GOOD_FOR.protein)
-  return bad - grown - fibre - protein
+  const { energy, saturated, sugar, sodium, grown, fibre, protein } = partsOf(per100, produce)
+  const bad = energy + saturated + sugar + sodium
+  return bad - grown - fibre - (bad >= MUCH && grown < 5 ? 0 : protein)
 }
 /** How healthy 100 g of a food is, as a percentage: 70 less two for every point, from 1 to 100. */
 export function healthOf(per100: Per100, produce: number): Health {
@@ -98,6 +94,8 @@ export type MenuBook = {
   names: Record<string, Record<string, number>>
   /** By recipe and then by part and line ("0.4"), what was decided about a line. "*" is the dish. */
   lines: Record<string, Record<string, Decision>>
+  /** The same for the priced recipes (content/recipes), by recipe and by the id of the line. */
+  priced: Record<string, Record<string, Decision>>
 }
 export type Decision = {
   /** The line's English name when it was decided, so that a changed recipe is noticed. */
@@ -112,6 +110,11 @@ export type Decision = {
   shrinks?: number | undefined
   /** The food of the table it is counted as in this recipe, where its name says too little. */
   as?: string | undefined
+  /**
+   * The recipe gives no amount: the fewest and the most grams that could be eaten. The dish gets a
+   * percentage only if it is the same from one end to the other.
+   */
+  between?: [number, number] | undefined
   /** Nobody can say how much of it is eaten: the dish gets no percentage. */
   unknown?: true | undefined
   why?: string | undefined
@@ -129,99 +132,168 @@ export type Worked = {
   /** Of the weight, counted as a similar food. */
   similar: number
 }
-/** A menu recipe on one pile, as it is eaten. Every doubt is named in `missing`. */
-export function draftPile(draft: Draft, book: MenuBook) {
+/** A line of a recipe, ready to be weighed. */
+type Entry = {
+  key: string
+  name: string
+  /** The foods it is made of, in shares. Empty where it brings nothing; null where nobody knows it. */
+  made: [Food, number][] | null
+  /** The grams of it that are eaten, as this food, going by the recipe's amount. */
+  weigh: ((food: Food) => number | null) | null
+}
+type Settled = { pile: Pile; missing: string[]; similar: number; open: string[] }
+/** Puts the lines on one pile, as they are eaten. `most` says which end an open line is taken at. */
+function settle(
+  entries: Entry[],
+  decided: Record<string, Decision>,
+  book: Pick<MenuBook, 'rules' | 'foods'>,
+  people: number | null,
+  most: (key: string) => boolean,
+): Settled {
   const onto = pile()
   const missing: string[] = []
-  const decided = book.lines[draft.id] ?? {}
+  const open: string[] = []
   let similar = 0
   if (decided['*']?.unknown) missing.push(decided['*'].why ?? 'unknown')
-  for (const [p, part] of draft.parts.entries())
-    for (const [l, line] of part.lines.entries()) {
-      const said = decided[`${p}.${l}`]
-      const name = line.food.en
-      const made = said?.as ? { [said.as]: 1 } : book.names[name]
-      if (said?.food !== undefined && said.food !== name)
-        missing.push(`${name}: the recipe changed since it was decided`)
-      if (!made) {
-        missing.push(`${name}: not in the list of foods`)
-        continue
-      }
-      if (said?.unknown) {
-        missing.push(`${name}: ${said.why ?? 'unknown'}`)
-        continue
-      }
-      const rule = typeof said?.keep === 'string' ? book.rules[said.keep] : undefined
-      if (typeof said?.keep === 'string' && rule === undefined) {
-        missing.push(`${name}: no rule ${said.keep}`)
-        continue
-      }
-      const perPerson = said?.keep === 'tasteSalt'
-      const keep = perPerson ? 1 : (rule ?? (said?.keep as number | undefined) ?? 1)
-      const weight = line.also && ['g', 'kg'].includes(line.also.unit) ? line.also : line.amount
-      for (const [id, share] of Object.entries(made)) {
-        const food = book.foods[id]
-        if (!food) {
-          missing.push(`${name}: no food ${id}`)
-          continue
-        }
-        const whole = perPerson
-          ? (rule ?? 0) * draft.serves
+  for (const { key, name, made: listed, weigh } of entries) {
+    const said = decided[key]
+    const swapped = said?.as ? book.foods[said.as] : undefined
+    const made = swapped ? ([[swapped, 1]] as [Food, number][]) : said?.as ? null : listed
+    if (said?.food !== undefined && said.food !== name)
+      missing.push(`${name}: the recipe changed since it was decided`)
+    if (said?.unknown) {
+      missing.push(`${name}: ${said.why ?? 'unknown'}`)
+      continue
+    }
+    if (!made) {
+      if (said?.keep !== 0) missing.push(`${name}: not in the list of foods`)
+      continue
+    }
+    const rule = typeof said?.keep === 'string' ? book.rules[said.keep] : undefined
+    if (typeof said?.keep === 'string' && rule === undefined) {
+      missing.push(`${name}: no rule ${said.keep}`)
+      continue
+    }
+    const perPerson = said?.keep === 'tasteSalt'
+    if (perPerson && people === null) {
+      missing.push(`${name}: to taste, and nobody says how many it feeds`)
+      continue
+    }
+    const keep = perPerson ? 1 : (rule ?? (said?.keep as number | undefined) ?? 1)
+    if (said?.between && made.length) open.push(key)
+    for (const [food, share] of made) {
+      const whole = perPerson
+        ? (rule ?? 0) * (people ?? 0)
+        : said?.between
+          ? said.between[most(key) ? 1 : 0]
           : said?.grams !== undefined
             ? said.grams * (food.edible ?? 1)
-            : weight
-              ? eaten({ ingredientId: id, amount: weight }, food, {})
-              : null
-        if (whole === null) {
-          if (said?.keep !== 0)
-            missing.push(`${name}: ${line.amount ? 'no weight for its unit' : 'no amount'}`)
-          continue
-        }
-        const grams = whole * share * keep
-        heap(onto, food, grams)
-        if (food.similar) similar += grams
-        if (said?.shrinks !== undefined) {
-          const lost = grams * (1 - said.shrinks)
-          onto.grams -= lost
-          if (food.produce) onto.produce[food.produce] -= lost
-        }
-        if (said?.boiled && food.swells) {
-          // Boiled pulses count at the weight they are eaten at, not double as dry ones do.
-          const water = grams * (food.swells - 1)
-          onto.grams += water
-          if (food.produce === 'dried') {
-            onto.produce.dried -= grams
-            onto.produce.fresh += grams + water
-          }
+            : (weigh?.(food) ?? null)
+      if (whole === null) {
+        if (said?.keep !== 0) missing.push(`${name}: ${weigh ? 'no weight for its unit' : 'no amount'}`)
+        continue
+      }
+      const grams = whole * share * keep
+      heap(onto, food, grams)
+      if (food.similar) similar += grams
+      if (said?.shrinks !== undefined) {
+        const lost = grams * (1 - said.shrinks)
+        onto.grams -= lost
+        if (food.produce) onto.produce[food.produce] -= lost
+      }
+      if (said?.boiled && food.swells) {
+        // Boiled pulses count at the weight they are eaten at, not double as dry ones do.
+        const water = grams * (food.swells - 1)
+        onto.grams += water
+        if (food.produce === 'dried') {
+          onto.produce.dried -= grams
+          onto.produce.fresh += grams + water
         }
       }
     }
+  }
   const dried = decided['*']?.shrinks ?? 1
   onto.grams *= dried
   onto.produce.fresh *= dried
   onto.produce.dried *= dried
-  return { pile: onto, missing, similar: similar * dried }
+  return { pile: onto, missing, similar: similar * dried, open }
+}
+/** More open lines than this and the dish is called unknown without trying every end. */
+const OPEN = 8
+/**
+ * Weighs a recipe at every end of its open lines. What 100 g holds rises or falls steadily with
+ * each open line, so its extremes are at the ends: if no single point moves between them, the
+ * percentage is the same whatever the amounts were.
+ */
+function weighed(
+  entries: Entry[],
+  decided: Record<string, Decision>,
+  book: Pick<MenuBook, 'rules' | 'foods'>,
+  people: number | null,
+) {
+  const least = settle(entries, decided, book, people, () => false)
+  const { open, missing } = least
+  if (missing.length || !open.length || !(least.pile.grams > 0)) return { ...least, steady: true, span: null }
+  if (open.length > OPEN) return { ...least, steady: false, span: null }
+  const ends = Array.from({ length: 2 ** open.length }, (_, mask) =>
+    settle(entries, decided, book, people, (key) => ((mask >> open.indexOf(key)) & 1) === 1),
+  )
+  const parts = ends.map(({ pile: one }) => partsOf(per100(one), produceOf(one)))
+  const names = Object.keys(parts[0] ?? {}) as (keyof (typeof parts)[number])[]
+  const steady = names.every((name) => parts.every((one) => one[name] === parts[0]?.[name]))
+  const scores = ends.map(({ pile: one }) => healthOf(per100(one), produceOf(one)).score)
+  return { ...least, steady, span: [Math.min(...scores), Math.max(...scores)] as const }
+}
+const UNSTEADY = 'no amount, and the percentage depends on how much it is'
+const told = (entries: Entry[], open: string[]) =>
+  entries.filter(({ key }) => open.includes(key)).map(({ name }) => `${name}: ${UNSTEADY}`)
+
+/** A menu recipe on one pile, as it is eaten. Every doubt is named in `missing`. */
+export function draftPile(draft: Draft, book: MenuBook) {
+  const entries = draft.parts.flatMap((part, p) =>
+    part.lines.map((line, l): Entry => {
+      const names = book.names[line.food.en]
+      const weight = line.also && ['g', 'kg'].includes(line.also.unit) ? line.also : line.amount
+      const made = names && Object.entries(names).map(([id, share]) => [book.foods[id], share] as const)
+      return {
+        key: `${p}.${l}`,
+        name: line.food.en,
+        made: made?.every((one): one is [Food, number] => one[0] !== undefined) ? made : null,
+        weigh: weight && ((food) => eaten({ ingredientId: line.food.en, amount: weight }, food, {})),
+      }
+    }),
+  )
+  const found = weighed(entries, book.lines[draft.id] ?? {}, book, draft.serves)
+  const missing = found.steady ? found.missing : [...found.missing, ...told(entries, found.open)]
+  return { pile: found.pile, missing, similar: found.similar, open: found.open }
 }
 /** How healthy a menu recipe is, and what a serving holds. Cooking for more people changes nothing. */
 export function draftHealth(draft: Draft, book: MenuBook): Worked {
-  const { pile: onto, missing, similar } = draftPile(draft, book)
+  const { pile: onto, missing, similar, open } = draftPile(draft, book)
   const found = missing.length ? null : pileHealth(onto)
   const share = (name: Nutrient) => onto.totals[name] / draft.serves
   return {
     health: found?.health ?? null,
     missing,
     unsure: found?.unsure ?? false,
-    serving: found
-      ? {
-          ...{ energy: share('energy'), protein: share('protein'), carbs: share('carbs'), fat: share('fat') },
-          ...{
-            saturated: share('saturated'),
-            fibre: share('fibre'),
-            sugar: share('sugar'),
-            sodium: share('sodium'),
-          },
-        }
-      : null,
+    // With an open line the percentage is sure and the serving is not.
+    serving:
+      found && !open.length
+        ? {
+            ...{
+              energy: share('energy'),
+              protein: share('protein'),
+              carbs: share('carbs'),
+              fat: share('fat'),
+            },
+            ...{
+              saturated: share('saturated'),
+              fibre: share('fibre'),
+              sugar: share('sugar'),
+              sodium: share('sodium'),
+            },
+          }
+        : null,
     grams: onto.grams,
     similar: onto.grams ? similar / onto.grams : 0,
   }
@@ -234,9 +306,34 @@ export function stated(serving: Record<Nutrient, number>): Required<Stated> {
     ...{ saturated: of('saturated'), fibre: of('fibre'), sugar: of('sugar'), sodium: of('sodium') },
   }
 }
-/** How healthy a priced recipe is. Nothing where a line could not be counted or weighed. */
-export function recipeHealth(recipe: Recipe, book: FoodBook, sizes: Sizes): Health | null {
-  const { pile: onto, counted, unplaced, unweighed } = gather(recipe, book, sizes)
-  if (!counted || unplaced || unweighed) return null
-  return pileHealth(onto)?.health ?? null
+/**
+ * How healthy a priced recipe is, with the reasons where nobody can say. The foods are those of the
+ * serving the page shows (content/nutrition.json); the menu's file adds what was decided about each
+ * line and the foods that table lacks. `people` is how many it feeds, for salt to taste. Where a
+ * line without an amount could change the percentage there is none, and `span` says what it is at
+ * the two ends.
+ */
+export function recipeHealth(
+  recipe: Recipe,
+  book: FoodBook,
+  sizes: Sizes,
+  menu: Pick<MenuBook, 'rules' | 'foods' | 'priced'> | null,
+  people: number | null,
+): { health: Health | null; missing: string[]; span: readonly [number, number] | null } {
+  const entries = recipe.ingredients.map((line): Entry => {
+    const id = book.instead[recipe.id]?.[line.ingredientId] ?? line.ingredientId
+    const food = book.foods[id]
+    return {
+      key: line.id,
+      name: line.name.en,
+      made: food ? [[food, 1]] : book.nothing.includes(id) ? [] : null,
+      weigh: line.amount && ((one) => eaten(line, one, sizes)),
+    }
+  })
+  const decided = menu?.priced[recipe.id] ?? {}
+  const found = weighed(entries, decided, menu ?? { rules: {}, foods: {} }, recipe.servings ?? people)
+  const missing = found.steady ? found.missing : [...found.missing, ...told(entries, found.open)]
+  const health = missing.length ? null : (pileHealth(found.pile)?.health ?? null)
+  // The span is what the percentage is at the ends of the open lines, for whoever reviews it.
+  return { health, missing, span: found.steady ? null : found.span }
 }

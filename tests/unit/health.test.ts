@@ -108,6 +108,7 @@ const small: MenuBook = {
     Carrot: { carrot: 1 },
   },
   lines: {},
+  priced: {},
 }
 const say = (en: string) => ({ en, fil: en })
 const dish = (lines: Draft['parts'][number]['lines'], serves = 4): Draft => ({
@@ -281,13 +282,75 @@ test('the server sends the percentage, and the food tables where the book gives 
   }
   assert.equal(new Drafts(drafts, null).serve('adas_polo', 'en').health, null, 'without the food list')
 })
-test('a priced recipe gets a percentage only when every line that is eaten is counted and weighed', () => {
+test('a line without an amount may be anything between two ends, if the percentage is the same at both', () => {
+  // 100 g of beans with between 0 and 1 g of water stay between the same bounds; with a litre they do not.
+  const draft = dish([g('Beans', '100'), { food: say('Water'), amount: null }])
+  const little = draftHealth(draft, decided({ '0.1': { between: [0, 1] } }))
+  assert.deepEqual(little.health, draftHealth(dish([g('Beans', '100')]), small).health)
+  assert.equal(little.serving, null, 'the serving is not known, only the percentage')
+  const much = draftHealth(draft, decided({ '0.1': { between: [0, 1000] } }))
+  assert.equal(much.health, null)
+  assert.deepEqual(much.missing, ['Water: no amount, and the percentage depends on how much it is'])
+})
+
+const NO_AMOUNT = 'no amount, and the percentage depends on how much it is'
+const NOT_LISTED = 'sweetened, and not in the food table'
+const SOUR = { missing: [`Tamarind paste: ${NO_AMOUNT}`, `Water: ${NO_AMOUNT}`] }
+/** Each priced recipe: its percentage, or why it has none and what it is at the ends of what is open. */
+const PRICED: Record<string, { score: number } | { missing: string[]; span?: [number, number] }> = {
+  adobo: { missing: [`Cooking oil: ${NO_AMOUNT}`], span: [48, 64] },
+  aglio: { score: 72 },
+  gelato: { score: 54 },
+  halo: { missing: ['Nata de coco', 'Kaong', 'Ube jam'].map((name) => `${name}: ${NOT_LISTED}`) },
+  kare: { missing: [`Water: ${NO_AMOUNT}`, `Fish sauce: ${NO_AMOUNT}`], span: [66, 70] },
+  pancit: { missing: [`Water: ${NO_AMOUNT}`], span: [62, 64] },
+  pears: { score: 74 },
+  sinigang: { ...SOUR, span: [62, 64] },
+  sinigang_beef: { ...SOUR, span: [68, 70] },
+  sinigang_chicken: { ...SOUR, span: [68, 72] },
+  sinigang_lamb: { ...SOUR, span: [66, 70] },
+  tinola: { score: 68 },
+}
+test('every priced recipe has a percentage, or a reason for having none', () => {
   const facts = new Facts()
-  const health = Object.fromEntries(readCandidates().map((recipe) => [recipe.id, facts.of(recipe).health]))
-  // Spaghetti boiled in water that is poured away; a sorbet of sugar, water and lemon.
-  assert.deepEqual(health.aglio, { score: 74, level: 'good' })
-  assert.deepEqual(health.gelato, { score: 54, level: 'middling' })
-  // Broth without an amount, oil without an amount, foods the table does not list.
-  for (const id of ['sinigang', 'adobo', 'halo', 'kare', 'tinola', 'pears', 'pancit'])
-    assert.equal(health[id], null, id)
+  const recipes = readCandidates()
+  assert.deepEqual(recipes.map(({ id }) => id).sort(), Object.keys(PRICED).sort())
+  for (const recipe of recipes) {
+    const { health, missing, span } = facts.health(recipe)
+    const expected = PRICED[recipe.id]
+    assert.ok(expected)
+    if ('score' in expected) {
+      assert.equal(health?.score, expected.score, recipe.id)
+      assert.deepEqual(missing, [], recipe.id)
+    } else {
+      assert.equal(health, null, recipe.id)
+      assert.deepEqual(missing, expected.missing, recipe.id)
+      assert.deepEqual(span, expected.span ?? null, recipe.id)
+    }
+    assert.deepEqual(facts.of(recipe).health, health, recipe.id)
+  }
+})
+test('every decision about a priced recipe names a line that is still there, and says why', () => {
+  const held = new Map(readCandidates().map((recipe) => [recipe.id, recipe]))
+  for (const [id, lines] of Object.entries(book.priced)) {
+    const recipe = held.get(id)
+    assert.ok(recipe, id)
+    for (const [line, said] of Object.entries(lines)) {
+      assert.equal(recipe.ingredients.find((one) => one.id === line)?.name.en, said.food, `${id} ${line}`)
+      if (typeof said.keep === 'string') assert.ok(said.keep in book.rules, `${id} ${line}: ${said.keep}`)
+      if (said.as) assert.ok(book.foods[said.as], `${id} ${line}: ${said.as}`)
+      if (said.between) assert.ok(said.between[0] < said.between[1], `${id} ${line}`)
+      assert.ok(said.why, `${id} ${line} does not say why`)
+    }
+  }
+})
+test('the decisions change the percentage only: the serving a page shows stays as it was', () => {
+  const facts = new Facts()
+  const energy = Object.fromEntries(
+    readCandidates().map((recipe) => [recipe.id, facts.of(recipe).nutrition?.amounts.energy]),
+  )
+  assert.deepEqual(energy, {
+    ...{ adobo: 300, sinigang: 910, sinigang_beef: 500, sinigang_chicken: 350, sinigang_lamb: 530 },
+    ...{ pancit: 470, tinola: 400, kare: 750, halo: 710, aglio: 390, pears: 170, gelato: 200 },
+  })
 })
