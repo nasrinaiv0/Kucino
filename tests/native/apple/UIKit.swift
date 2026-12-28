@@ -59,6 +59,7 @@ public enum UIUserInterfaceStyle: Int, Sendable { case unspecified, light, dark 
     open var superview: UIView? { nil }
     open var window: UIWindow? { nil }
     open var backgroundColor: UIColor?
+    open var isOpaque = true
     open var tintColor: UIColor!
     open var autoresizingMask: AutoresizingMask = []
     open var translatesAutoresizingMaskIntoConstraints = true
@@ -115,6 +116,7 @@ extension NSObject {
 // MARK: Colour and glass
 open class UIColor: NSObject, @unchecked Sendable {
     public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {}
+    public init?(named name: String) {}
     public static var systemBackground: UIColor { .init(red: 1, green: 1, blue: 1, alpha: 1) }
     public static var label: UIColor { .init(red: 0, green: 0, blue: 0, alpha: 1) }
 }

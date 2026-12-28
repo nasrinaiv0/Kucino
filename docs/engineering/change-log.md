@@ -635,6 +635,11 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Earlier speed checks were wrong about scrolling.** Their made-up scroll gesture never moved the page. The new ones send real touches and check that the page went somewhere.
 - **The browser tests now start as everybody does,** with the page's own glass. The tests of the kit turn it on themselves.
 - Not measured on a real phone.
+- **The phone apps open the page again by themselves** when iOS or Android took its process away for memory, which happens mostly while the app is out of sight. Before, the person saw "Recipes unavailable" and a button. A second loss within a minute still asks. Android comes back to the page it was on.
+- **No white between the launch screen and the page on iPhone:** the web view, what is under it and the cover over it have the launch colour, and the web view lets it through until the first page is there.
+- **iPhones below iOS 26 get no boxes for Apple's glass.** The app said "no" to each after a quarter of a second; by then every bar, sheet and field had one more scrolling layer under it.
+- **120 Hz for the app's own animations on iPhone** (`CADisableMinimumFrameDurationOnPhone`). How often WebKit draws a page is not changed by it.
+- Checked with `tests/native/check.py` (24, Swift against stand-in SDKs) and `tests/native/host/run.py` (13, with a renderer taken away once and twice). None of it ran on a phone or was built with Xcode. Open questions for Codex: [review-request.md](review-request.md), section 51.
 
 ## 28 December, the legal pages are joined (Claude)
 
