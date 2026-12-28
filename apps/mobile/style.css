@@ -326,6 +326,9 @@
      tablet. The percentages are the reader's own text size, which goes on counting. */
   html {
     font-size: clamp(90%, min(50% + 2.06vw, 50% + 1.05svh), 112%);
+    /* The same line read backwards: the reader's own 100%, 16px unless they changed it, for a page
+       that must look the same on every screen. */
+    --letter: min(1rem / 0.9, max(2 * (1rem - min(2.06vw, 1.05svh)), 1rem / 1.12));
   }
   /* On Apple's devices the reader's text size only reaches a page through these two names, so
      there it is one step and not a slope. */
@@ -333,11 +336,13 @@
     html {
       /* biome-ignore lint/a11y/useGenericFontNames: The Apple Dynamic Type shorthand supplies a scalable root size and requires this exact value. */
       font: -apple-system-body;
+      --letter: calc(1rem * 16 / 17);
     }
     @media (max-width: 374px) or (max-height: 700px) {
       html {
         /* biome-ignore lint/a11y/useGenericFontNames: As above, one text style smaller. */
         font: -apple-system-subheadline;
+        --letter: calc(1rem * 16 / 15);
       }
     }
   }

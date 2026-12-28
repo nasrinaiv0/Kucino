@@ -173,7 +173,7 @@ main {
   line-height: 1.35;
 }
 h1 {
-  margin-block: 0.3rem 0.35rem;
+  margin-block: 0.35rem 0.4rem;
   font-size: clamp(1.28rem, 4.8cqw, 1.75rem);
   font-weight: 740;
   line-height: 1.2;
@@ -375,5 +375,63 @@ footer p a {
   .policies a[aria-current="page"] {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+}
+/*
+ * On paper only the words: no ways to press, and dark letters on white. The answers of Help stand
+ * open.
+ */
+@media print {
+  :root {
+    color-scheme: light;
+    --ground: #ffffff;
+    --card: #ffffff;
+    --ink: #1f1511;
+    --muted: #3b2f29;
+    --sub: #1f1511;
+    --pad: 0px;
+  }
+  body {
+    padding: 0;
+  }
+  header,
+  .skip,
+  .policies,
+  .contents,
+  .plain,
+  .end a,
+  summary svg {
+    display: none;
+  }
+  header,
+  main,
+  footer {
+    max-width: none;
+  }
+  main {
+    display: block;
+  }
+  .card {
+    margin-bottom: 22px;
+  }
+  :is(section, details, .heading, footer) {
+    break-inside: avoid;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  .answers details {
+    padding-bottom: 16px;
+  }
+  .answers ::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  summary,
+  footer p {
+    min-height: 0;
+  }
+  footer {
+    padding-inline: 0;
   }
 }
