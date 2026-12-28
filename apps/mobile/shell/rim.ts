@@ -127,6 +127,8 @@ export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told)
     const [squares, tint] = [behind(own), look()]
     if (squares && tint) draw(own, squares, tint)
     else hide()
+    // A finger can be down before the graphics chip is ready to draw, so it is asked for again.
+    if (!squares) wanted()
     requestAnimationFrame(() => careful(step))
   }
   const watch = new MutationObserver(() => {
