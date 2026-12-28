@@ -511,3 +511,14 @@ The owner asked for these directly on 28 December 2026, so a coding assistant wr
 - [ ] **Two checks wait for the merge with the settings pages:** five button names are excused in the unit test until `apps/mobile/settings/erase.ts` exists, and one browser test is skipped until `apps/mobile/settings/papers.ts` does. Both must pass on the merged app.
 - [ ] **Both mailboxes** are unconfirmed, and every text sends people to them.
 - [ ] **Languages:** the legal texts are English only. The app says so in the person's language, in three languages so far.
+
+## 47. Settings after review: erasing, iCloud and what a row shows (privacy, Codex's domain)
+
+The legal pages are merged into this branch, so the rows of Settings open them. Review of 28 December found eleven faults; the eight that had to be fixed are, each with a test.
+
+- [ ] **iCloud is emptied before the server is told** (`apps/mobile/shell/cloud.ts`, `forgetCloud`). A note `kucino-cloud-empty` stays until iCloud has answered. A start that finds it empties the copy before reading it. Is the order right, and should the Swift side confirm the write?
+- [ ] **A lost erasing is said once** (`kucino-erase-lost`, `tellLost` in `apps/mobile/settings/erase.ts`): when a start finds the note older than 7 days, or the server answers 401 or 403 to it. The words are those of the sheet for a device the server no longer knows.
+- [ ] **One case reads worse than it is:** the server erased, but its answer never arrived. The next start gets 401 and the person is told the server "may still hold" their data. The app cannot tell the two apart. Could `DELETE /v1/demo` answer the old key once more with "already erased"?
+- [ ] **Two new notes are not named in the privacy policy:** `kucino-cloud-empty` and `kucino-erase-lost`. The policy speaks of "a few notes the app keeps for itself" and of the one note of an erasing. The texts are pinned and were not changed here.
+- [ ] **The copy waits 4 seconds for the server**, not 10, and the file says when that part is missing.
+- [ ] **Not done:** a second open tab is not told that the data was erased, "Your data" still has five paragraphs, and the search hint is still cut at its last letter at 200 percent text and 320 px.

@@ -645,3 +645,14 @@ The owner asked for a separate page for settings and for the person, on the patt
   - **The unit test now also holds:** the 7 days and the cookie's name against `apps/api/http.ts`, the 24 hours against the offline clock, that no other period is in a text, that every button named in “ ” exists in the app under that name, that "encrypted" is said once and "account" only behind "no".
   - **Small:** in a language written from the right the day and the version stay whole. On the public pages every link is 44 px to press. In the app the address of the page being read is words, not a link to itself.
   - **Left for others:** the mailboxes, the live project's settings, the rights, the iPhone privacy file and the store forms. See [docs/legal/README.md](../legal/README.md), "What remains".
+
+## 28 December, Settings after review (Claude)
+
+- The legal and help pages are merged in. The one conflict in code was `apps/mobile/main.ts`.
+- Erasing empties the iCloud copy first and keeps a note until iCloud has answered. The sheet says at once that the device is cleared, names the 7 day limit, and says that Kucino needs a connection to open again.
+- A start that can no longer tell the server of an erasing says so once, with the number and dpo@nasrinai.com.
+- Behind "This did not open" the page comes by itself when the connection returns.
+- "Download a copy" is announced at once and waits 4 seconds for the server.
+- Allergies are all shown under the name. More than two countries read "Philippines, Italy +2".
+- Very large text: the theme tiles wrap, and the link to the privacy policy and a sheet's title wrap.
+- Tests: `tests/e2e/settings-values.spec.ts` is new; `your-data`, `phone`, `ask` and `settings-owed` grew.
