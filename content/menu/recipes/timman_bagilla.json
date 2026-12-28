@@ -1,0 +1,215 @@
+{
+  "id": "timman_bagilla",
+  "about": {
+    "en": "Basmati rice steamed with green fava beans and plenty of dill, with a soft sheen from butter.",
+    "fil": "Basmati rice na pinasingawan kasama ang berdeng fava beans at maraming dill, makintab sa butter.",
+    "it": "Riso basmati cotto al vapore con fave verdi e tanto aneto, lucido di burro."
+  },
+  "drink": {
+    "en": "Cardamom tea",
+    "fil": "Cardamom tea",
+    "it": "Tè al cardamomo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 40,
+    "wait": 20
+  },
+  "place": {
+    "en": "Spring kitchens, in fava season",
+    "fil": "Mga kusina tuwing tagsibol, panahon ng fava",
+    "it": "Le cucine di primavera, nella stagione delle fave"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Green fava beans",
+            "fil": "Berdeng fava beans",
+            "it": "Fave verdi"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shelled and peeled; frozen ones work",
+            "fil": "balat at talop na; puwede ang frozen",
+            "it": "sgranate e pelate; vanno bene surgelate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig pampakulo",
+            "it": "Acqua per la bollitura"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Giniling na turmeric",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the boiling water",
+            "fil": "para sa kumukulong tubig",
+            "it": "per l'acqua di cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh dill",
+            "fil": "Sariwang dill",
+            "it": "Aneto fresco"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 2 loosely filled cups, chopped",
+            "fil": "mga 2 tasang hindi siksik, tinadtad",
+            "it": "circa 2 tazze non pressate, tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the rice until the water runs clear. Soak it in the soaking water, then drain.",
+        "fil": "Hugasan ang bigas hanggang luminaw ang tubig. Ibabad sa tubig pambabad, saka salain.",
+        "it": "Sciacqua il riso finché l'acqua è limpida. Mettilo in ammollo, poi scolalo."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Boil the fava beans in the boiling water.",
+        "fil": "Pakuluan ang fava beans sa tubig pampakulo.",
+        "it": "Scotta le fave nell'acqua bollente."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the rice, turmeric and salt to the beans. Boil until the rice is partly tender, then drain.",
+        "fil": "Idagdag ang bigas, turmeric at asin sa beans. Pakuluan hanggang medyo malambot ang bigas, saka salain.",
+        "it": "Aggiungi riso, curcuma e sale alle fave. Lessa finché il riso è quasi a metà cottura, poi scolalo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Melt the butter in a heavy pot. Layer in the rice and beans with the dill, then sprinkle with the hot water.",
+        "fil": "Tunawin ang butter sa makapal na kaldero. Ipatong-patong ang kanin, beans at dill, saka wisikan ng mainit na tubig.",
+        "it": "Sciogli il burro in una pentola pesante. Stratifica riso e fave con l'aneto, poi spruzza l'acqua calda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover tightly and steam on the lowest heat.",
+        "fil": "Takpang mabuti at pasingawan sa pinakamahinang apoy.",
+        "it": "Copri bene e cuoci a fuoco bassissimo."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Rest it off the heat, then fluff gently with a fork.",
+        "fil": "Pagpahingahin nang wala sa apoy, saka hinay na buhaghagin gamit ang tinidor.",
+        "it": "Lascia riposare fuori dal fuoco, poi sgrana delicatamente con una forchetta."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "Fava beans can make some people very ill (G6PD deficiency, or favism): ask before serving. Chill leftover rice within 2 hours and reheat until steaming.",
+    "fil": "May mga taong nagkakasakit nang malala sa fava beans (G6PD deficiency o favism): magtanong muna. Ilagay sa ref ang tirang kanin sa loob ng 2 oras at initin hanggang umusok.",
+    "it": "Le fave possono far stare molto male alcune persone (carenza di G6PD, o favismo): chiedi prima di servire. Metti in frigo il riso avanzato entro 2 ore e riscaldalo finché fuma."
+  },
+  "checked": [
+    {
+      "url": "https://www.hungrypaprikas.com/baghali-polo-dill-rice/",
+      "title": "Baghali Polo or Timman Bagilla (Dill Rice)"
+    },
+    {
+      "url": "https://pandemoniumnoshery.blogspot.com/2019/05/tamman-bagilla.html",
+      "title": "Tamman Bagilla"
+    },
+    {
+      "url": "https://cupofyum.com/recipes/timman-bagilla",
+      "title": "Timman Bagilla"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The water for soaking and boiling and the amount of salt are added. The pictures show white rice, but the book's turmeric is kept, so yours will be yellower. The pickles, yogurt, salad and bread on the table are sides and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the book's cup of chopped dill, doubled, was written as 480 ml; it is now 40 g, an estimate."
+}

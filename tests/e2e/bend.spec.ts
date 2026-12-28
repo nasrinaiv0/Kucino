@@ -1,0 +1,103 @@
+import { expect, type Page, test } from '@playwright/test'
+
+test.use({ serviceWorkers: 'block' })
+const tab = async (page: Page, index: number) => {
+  const link = page.locator('.tab-link').nth(index)
+  // The first screen lies over the tabs for a moment.
+  await expect
+    .poll(() =>
+      link.evaluate((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return !!document.elementFromPoint(x + width / 2, y + height / 2)?.closest('.tabs')
+      }),
+    )
+    .toBe(true)
+  const box = await link.boundingBox()
+  if (!box) throw new Error('not on the page')
+  return [box.x + box.width / 2, box.y + box.height / 2] as const
+}
+const frost = (page: Page, name: string) =>
+  page
+    .locator(name)
+    .first()
+    .evaluate((node) => getComputedStyle(node).backdropFilter)
+
+test('the bar and the buttons bend what is behind them, and glass that holds words does not', async ({
+  page,
+}) => {
+  const wrong: string[] = []
+  page.on('console', (told) => told.type() === 'error' && wrong.push(told.text()))
+  await page.goto('/#/explore')
+  await expect(page.locator('.tabs')).toHaveClass(/bent/)
+  await expect(page.locator('.top > .material').first()).toHaveClass(/bent/)
+  expect(await frost(page, '.tabs')).toContain('url(')
+  expect(await frost(page, '.search label')).not.toContain('url(')
+  expect(await frost(page, '.search label')).toContain('blur')
+  await expect(page.locator('svg.bends')).toHaveCount(1)
+  expect(wrong).toEqual([])
+})
+test('a finger lifts a drop off the open tab, and the tab it is let go over opens', async ({ page }) => {
+  await page.goto('/')
+  const bar = page.locator('.tabs')
+  await expect(bar).toHaveClass(/bent/)
+  await page.mouse.move(...(await tab(page, 0)))
+  await page.mouse.down()
+  await expect(bar).toHaveClass(/held/)
+  await page.mouse.move(...(await tab(page, 3)), { steps: 8 })
+  // The mark under it is larger and has the accent, and the bar's own is cut away there.
+  const drop = page.locator('.tab-drop')
+  await expect(drop).toBeVisible()
+  await expect(drop.locator('.tab-row > i')).toHaveCount(5)
+  await expect(page.locator('.tab-link').nth(3).locator('svg')).toHaveAttribute('style', /clip-path/)
+  await expect
+    .poll(async () => ((await drop.boundingBox())?.height ?? 0) - ((await bar.boundingBox())?.height ?? 0))
+    .toBeGreaterThan(4)
+  await expect(page).toHaveURL(/\/(#\/)?$/)
+  await page.mouse.up()
+  await expect(page).toHaveURL(/#\/planner$/)
+  await expect(bar).not.toHaveClass(/held/)
+  await expect(page.locator('.tab-link[aria-current]')).toHaveAttribute('href', '#/planner')
+  await expect(drop).toBeHidden()
+  await expect(page.locator('.tab-link svg[style*="clip-path"]')).toHaveCount(0)
+})
+test('a tap and the keyboard open a tab as before', async ({ page }) => {
+  await page.goto('/')
+  await page.touchscreen.tap(...(await tab(page, 1)))
+  await expect(page).toHaveURL(/#\/explore$/)
+  await page.locator('.tab-link').nth(4).focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#\/chefs$/)
+})
+test('with less motion nothing is lifted, and with more contrast nothing is bent', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', contrast: 'more' })
+  await page.goto('/')
+  await page.mouse.move(...(await tab(page, 1)))
+  await page.mouse.down()
+  await expect(page.locator('.tabs')).not.toHaveClass(/held|bent/)
+  await page.mouse.up()
+  await expect(page).toHaveURL(/#\/explore$/)
+})
+test('a browser that cannot bend keeps the plain frosted glass', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    ...(baseURL && { baseURL }),
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: baseURL ?? '',
+          localStorage: [
+            { name: 'kucino-intro-seen', value: '1' },
+            { name: 'kucino-diet', value: '{"eat":"any","countries":[]}' },
+          ],
+        },
+      ],
+    },
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1',
+  })
+  await page.goto('/')
+  await expect(page.locator('.tabs')).toBeVisible()
+  expect(await frost(page, '.tabs')).toContain('blur')
+  await expect(page.locator('.bent')).toHaveCount(0)
+  await page.close()
+})

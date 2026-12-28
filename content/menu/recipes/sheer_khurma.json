@@ -1,0 +1,196 @@
+{
+  "id": "sheer_khurma",
+  "about": {
+    "en": "Fine wheat vermicelli in warm milk with dates and raisins, topped with toasted almonds and pistachios. A dish made for Eid.",
+    "fil": "Pinong wheat vermicelli sa mainit na gatas na may dates at pasas, may tinostang almond at pistachio sa ibabaw. Inihahanda tuwing Eid.",
+    "it": "Vermicelli sottili di grano nel latte caldo con datteri e uvetta, con mandorle e pistacchi tostati. Un dolce della festa di Eid."
+  },
+  "drink": {
+    "en": "Kashmiri pink tea",
+    "fil": "Kashmiri pink tea",
+    "it": "Tè rosa del Kashmir"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "All over the country and the wider South Asian region",
+    "fil": "Sa buong bansa at sa mas malawak na Timog Asya",
+    "it": "Tutto il paese e l'Asia meridionale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole milk",
+            "fil": "Whole milk",
+            "it": "Latte intero"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine wheat vermicelli",
+            "fil": "Pinong wheat vermicelli",
+            "it": "Vermicelli sottili di grano"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Soft dates",
+            "fil": "Malambot na dates",
+            "it": "Datteri morbidi"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Raisins",
+            "fil": "Pasas",
+            "it": "Uvetta"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Slivered almonds",
+            "fil": "Hiniwang almond",
+            "it": "Mandorle a filetti"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Slivered pistachios",
+            "fil": "Hiniwang pistachio",
+            "it": "Pistacchi a filetti"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cardamom",
+            "fil": "Giniling na cardamom",
+            "it": "Cardamomo in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pit and slice the dates. Warm the ghee in a heavy pot.",
+        "fil": "Alisan ng buto at hiwain ang dates. Initin ang ghee sa makapal na kaldero.",
+        "it": "Snocciola e affetta i datteri. Scalda il ghee in una pentola dal fondo spesso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the almonds and pistachios in the ghee for 2 minutes, then remove them.",
+        "fil": "Isangag ang almond at pistachio sa ghee nang 2 minuto, saka hanguin.",
+        "it": "Tosta mandorle e pistacchi nel ghee per 2 minuti, poi toglili."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Break the vermicelli into short lengths and toast in the remaining ghee for 2 minutes, stirring constantly.",
+        "fil": "Putul-putulin ang vermicelli at isangag sa natirang ghee nang 2 minuto, tuloy-tuloy ang halo.",
+        "it": "Spezza corti i vermicelli e tostali nel ghee rimasto per 2 minuti, mescolando sempre."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Pour in the milk and add the dates, raisins and cardamom. Simmer 8 to 10 minutes until the noodles are tender.",
+        "fil": "Ibuhos ang gatas at idagdag ang dates, pasas at cardamom. Pakuluan nang mahina nang 8 hanggang 10 minuto hanggang lumambot ang vermicelli.",
+        "it": "Versa il latte e unisci datteri, uvetta e cardamomo. Fai sobbollire 8-10 minuti finché i vermicelli sono teneri."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the sugar and half of the nuts and cook for 2 minutes.",
+        "fil": "Ihalo ang asukal at kalahati ng mani at lutuin nang 2 minuto.",
+        "it": "Unisci lo zucchero e metà della frutta secca e cuoci per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Ladle into bowls and sprinkle with the remaining nuts.",
+        "fil": "Isandok sa mga mangkok at budburan ng natirang mani.",
+        "it": "Distribuisci nelle ciotole e cospargi con la frutta secca rimasta."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Milk boils over fast: keep the heat low and stir. Check the dates for stones. Refrigerate leftovers within 2 hours and eat within 2 days.",
+    "fil": "Mabilis umapaw ang gatas: mahinang apoy at haluin. Tingnan kung may buto pa ang dates. Ilagay sa ref ang tira sa loob ng 2 oras at ubusin sa loob ng 2 araw.",
+    "it": "Il latte trabocca in fretta: tieni il fuoco basso e mescola. Controlla che i datteri non abbiano noccioli. Metti gli avanzi in frigo entro 2 ore e consumali entro 2 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/sheer-khurma-recipe-sheer-korma-recipe/",
+      "title": "Sheer Khurma Recipe"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/sheer-khorma/w1cmr1ru8",
+      "title": "Sheer khorma"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Nothing was added to the ingredients. Some compared recipes reduce the milk first; the book does not, so it stays thin and creamy. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

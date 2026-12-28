@@ -1,0 +1,149 @@
+{
+  "id": "mishti_doi",
+  "about": {
+    "en": "Thick set yogurt sweetened with caramelised sugar, chilled in cups until silky and amber.",
+    "fil": "Malapot at buong yogurt na pinatamis ng caramel, pinalamig sa tasa hanggang maging makinis at kulay-amber.",
+    "it": "Yogurt denso e compatto addolcito con zucchero caramellato, raffreddato in coppette finché è setoso e ambrato."
+  },
+  "drink": {
+    "en": "Bengali milk tea",
+    "fil": "Bengali milk tea (tsaang may gatas)",
+    "it": "Tè al latte bengalese"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 5,
+    "cook": 40,
+    "wait": 540
+  },
+  "place": {
+    "en": "Bengal, above all Bogura, known for sweet yogurt set in earthen pots",
+    "fil": "Bengal, lalo na sa Bogura, kilala sa matamis na yogurt na binubuo sa palayok",
+    "it": "Il Bengala, soprattutto Bogura, nota per lo yogurt dolce fatto rassodare in vasi di terracotta"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole milk",
+            "fil": "Whole milk",
+            "it": "Latte intero"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt with live cultures",
+            "fil": "Plain yogurt na may live cultures",
+            "it": "Yogurt bianco con fermenti vivi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the milk 20 to 25 minutes, stirring often, until reduced to about 700 ml. Keep warm.",
+        "fil": "Pakuluan nang mahina ang gatas nang 20 hanggang 25 minuto, haluin nang madalas, hanggang mga 700 ml na lang. Panatilihing mainit.",
+        "it": "Fai sobbollire il latte per 20-25 minuti, mescolando spesso, finché si riduce a circa 700 ml. Tienilo caldo."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Heat the sugar and water in a large pan until amber.",
+        "fil": "Initin ang asukal at tubig sa malaking kaserola hanggang maging kulay-amber.",
+        "it": "Scalda zucchero e acqua in una pentola grande fino a un colore ambrato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Take it off the heat and carefully whisk in the warm milk, a little at a time.",
+        "fil": "Alisin sa apoy at maingat na ibati ang mainit na gatas, paunti-unti.",
+        "it": "Togli dal fuoco e incorpora con la frusta il latte caldo, poco alla volta e con cautela."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer 2 minutes until smooth.",
+        "fil": "Pakuluan nang mahina nang 2 minuto hanggang pino.",
+        "it": "Fai sobbollire per 2 minuti finché è liscio."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Cool to 42°C, checking with a thermometer. Stir in the yogurt and divide between 4 clean cups.",
+        "fil": "Palamigin sa 42°C, sukatin sa thermometer. Ihalo ang yogurt at hatiin sa 4 na malinis na tasa.",
+        "it": "Raffredda a 42°C, controllando col termometro. Unisci lo yogurt e dividi in 4 coppette pulite."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and hold at 40 to 43°C in a yogurt maker for 6 to 8 hours, until set.",
+        "fil": "Takpan at panatilihin sa 40 hanggang 43°C sa yogurt maker nang 6 hanggang 8 oras, hanggang mabuo.",
+        "it": "Copri e tieni a 40-43°C nella yogurtiera per 6-8 ore, finché rassoda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Refrigerate at least 3 hours before serving.",
+        "fil": "Ilagay sa ref nang hindi bababa sa 3 oras bago ihain.",
+        "it": "Metti in frigo almeno 3 ore prima di servire."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Milk spits violently when it meets hot caramel. Use clean cups and keep the warmth steady. Discard it if it has not set or smells wrong.",
+    "fil": "Malakas tumilamsik ang gatas pagtama sa mainit na caramel. Gumamit ng malinis na tasa at panatilihin ang init. Itapon kung hindi nabuo o kakaiba ang amoy.",
+    "it": "Il latte schizza con forza a contatto col caramello bollente. Usa coppette pulite e mantieni il calore costante. Buttalo se non rassoda o ha un odore strano."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/mishti-doi-recipe",
+      "title": "Mishti Doi recipe"
+    },
+    {
+      "url": "https://gulfnews.com/food/recipe-for-bengali-sweet-shop-style-authentic-mishti-doi-or-sweet-yoghurt-1.1659606919627",
+      "title": "Bengali sweet shop style mishti doi"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Nothing was added to the ingredients. A thermometer is added. Some compared recipes set it in a warm place for 10 to 12 hours; the book's yogurt maker and 6 to 8 hours are kept. The pictures show clay cups; any clean heatproof cup works. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { openSettings } from './ways.ts'
+import { eraseSheet } from './ways.ts'
 
 async function recipe(page: Page) {
   await page.goto('/#/recipe/adobo')
@@ -34,11 +34,7 @@ test.describe('Edition and profile transport faults', () => {
   })
 })
 
-async function resetPrompt(page: Page) {
-  await openSettings(page)
-  await page.getByRole('button', { name: 'Erase my data' }).click()
-  return page.getByRole('button', { name: 'Yes, erase it' })
-}
+const SERVER_TOO = 'Erased on this device and on Kucino’s server.'
 
 /** After a reset the app starts from Home and asks its first questions, as it does of a new device. */
 async function afresh(page: Page) {
@@ -51,7 +47,7 @@ async function afresh(page: Page) {
 
 test.describe('Profile lifecycle', () => {
   test.use({ serviceWorkers: 'block' })
-  test('a failed profile reset is retryable and preserves unsynchronized local steps across reload', async ({
+  test('a reset without a connection clears this device at once, unsent steps too, and says the server is still to be told', async ({
     page,
     context,
   }) => {
@@ -61,17 +57,28 @@ test.describe('Profile lifecycle', () => {
     await dialog.getByRole('button', { name: 'Next', exact: true }).click()
     await expect(dialog.getByText('Step 2 of 6')).toBeVisible()
     await dialog.getByRole('button', { name: 'Close' }).click()
-    const reset = await resetPrompt(page)
+    const sheet = await eraseSheet(page)
     await context.setOffline(true)
-    await reset.click()
-    await expect(page.getByText('No connection. Try again.')).toBeVisible()
-    await expect(reset).toBeEnabled()
+    await page.waitForFunction(() => !navigator.onLine)
+    await sheet.getByRole('button', { name: 'Erase it' }).click()
+    // It used to say "No connection. Try again." and erase nothing at all.
+    // Nothing is claimed for the server that it has not done.
+    await expect(sheet).toContainText(
+      'Erased on this device. Kucino’s server will be told as soon as it can be reached.',
+    )
+    await expect(sheet.getByText(SERVER_TOO)).toHaveCount(0)
+    await expect(page.getByText('No connection. Try again.')).toHaveCount(0)
+    expect(await page.evaluate(() => localStorage.getItem('kucino-diet'))).toBeNull()
     await context.setOffline(false)
-    await page.reload()
+    await page.unroute('**/v1/cooking-sessions/*/events')
+    const again = page.waitForEvent('load')
+    await sheet.getByRole('button', { name: 'Start again' }).click()
+    await again
+    await afresh(page)
+    // The step that never reached the server is not waiting anywhere: the dish starts from its beginning.
     await recipe(page)
-    await page.getByRole('button', { name: 'Continue cooking' }).click()
-    await page.getByRole('button', { name: 'Resume', exact: true }).click()
-    await expect(page.getByText('Step 2 of 6')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Continue cooking' })).toHaveCount(0)
   })
   test('a confirmed reset also forgets the household, what it avoids and the meat it chose', async ({
     page,
@@ -85,10 +92,12 @@ test.describe('Profile lifecycle', () => {
       localStorage.setItem('kucino-ui-meat', 'beef')
     })
     await recipe(page)
-    const reset = await resetPrompt(page)
+    const sheet = await eraseSheet(page)
+    await sheet.getByRole('button', { name: 'Erase it' }).click()
+    await expect(sheet).toContainText(SERVER_TOO)
     // The reset ends by loading the page again. Looking sooner would look while it still works.
     const again = page.waitForEvent('load')
-    await reset.click()
+    await sheet.getByRole('button', { name: 'Start again' }).click()
     await again
     await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
     expect(
@@ -111,10 +120,16 @@ test.describe('Profile lifecycle', () => {
     const other = await context.newPage()
     await recipe(other)
     await guide(other)
-    const reset = await resetPrompt(page)
-    await reset.click()
+    const sheet = await eraseSheet(page)
+    await sheet.getByRole('button', { name: 'Erase it' }).click()
+    await expect(sheet).toContainText(SERVER_TOO)
     await expect(other.getByRole('dialog')).toHaveCount(0)
-    await expect(other.getByRole('button', { name: 'Try again' })).toBeVisible()
+    // The other tab is told why it is empty. "This did not open" would send someone looking for a fault.
+    await expect(other.getByText('Your data was erased on this device.')).toBeVisible()
+    await expect(other.getByText('This did not open.')).toHaveCount(0)
+    await expect(other.getByRole('button', { name: 'Try again' })).toHaveCount(0)
+    await expect(other.getByRole('button', { name: 'Start again' })).toBeVisible()
+    await sheet.getByRole('button', { name: 'Start again' }).click()
     await afresh(page)
     await recipe(page)
     await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()

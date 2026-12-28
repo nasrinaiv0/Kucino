@@ -348,7 +348,7 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 
 - [ ] **Rights.** The surfaces of these models are the owner's photographs, which look made by AI. The question in section 23 about how they were made now covers the models too.
 - [ ] **What is shown but was never seen.** The outside of bowls and the far side of food are inferred. Is a line about it needed beside "AI image made for Kucino", which stays on the page?
-- [ ] **App size.** `content/plated` adds about 75 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
+- [ ] **App size.** `content/plated` adds about 91 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
 - [ ] `apps/api/server.ts`: `.glb` is served as a plain static file with its length, under the same hashed names and cache rule as the pictures.
 - [ ] `apps/mobile/viewer/load.ts` accepts a reply without `Content-Length`, because a proxy may drop it. The SHA-256 from the build is still checked before a model is used.
 - [ ] `content/plated/plates.json` pins each file and the photograph it came from. It is not part of `content/bindings.json`, which holds only dishes with a recipe.
@@ -445,7 +445,7 @@ Also from 27 December, for security and privacy:
 - [ ] **Store switch.** `KUCINO_STORE` in `apps/native/ios/Navigation.swift` and `for_store` in `apps/native/android/build.py` replace the local test address with the live one. Can any path still reach a local address, plain HTTP or another host?
 - [ ] **Target 36 on Android.** Edge to edge, back gesture and large screens were not tried on Android 16.
 - [ ] **`ITSAppUsesNonExemptEncryption` is false**, because only standard encryption is used (HTTPS and the browser's own for the offline copy). Is that the right answer?
-- [ ] **`PrivacyInfo.xcprivacy` says nothing is collected**, yet hearts and cooked dishes reach the live server under a random number. The file and the store form must agree. A test pins the empty list, so change both.
+- [ ] **`PrivacyInfo.xcprivacy` said nothing is collected**, yet hearts and cooked dishes reach the live server under a random number. Since 28 December it declares a user ID, other user content and product interaction, and the test pins those (section 44). The store form must agree.
 - [ ] **YouTube's frame** may reach two of Google's advertising addresses (`apps/native/ios/Network.json`). Does "no tracking" hold?
 - [ ] **Two new keys on the device,** `kucino-loved` and `kucino-cooked`. Neither goes into iCloud. A list of cooked dishes can hint at how someone eats.
 - [ ] **Reminding the server** (`#remind` in `apps/mobile/data.ts`): one request for each heart it has lost, one after another, at the start. A profile that is no longer this person's stops it.
@@ -454,7 +454,7 @@ Also from 27 December, for security and privacy:
 ## 40. Speed (frontend, Claude's domain; for a reviewer who did not build it)
 
 - [ ] **`apps/mobile/shell/decode.ts` replaces `window.createImageBitmap`** for the glass kit, and only for pictures of this site. Can another library be surprised by it?
-- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Are its limits right on a real, older Android phone?
+- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Since 28 December it only decides on the light 3D model, and looks on from the first page. The glass kit is off for everybody. Are its limits right on a real, older Android phone?
 - [ ] **The 3D view shows its still picture until everything is ready** (`#ready` in `apps/mobile/viewer/stage.ts`). Is the wait acceptable on a slow phone?
 - [ ] **Field numbers.** LCP, INP and CLS were measured only in a slowed browser. Nothing collects them from real people, and doing so would need a privacy decision.
 
@@ -469,6 +469,66 @@ Also from 27 December, for security and privacy:
 
 - Steam over a hot dish is decoration. Nothing in the app may read it as "hot enough". `apps/mobile/viewer/airs.ts` says so in one line.
 - `tests/unit/backdrops.test.ts` compares each picture's list with the recipe. The list was written by hand; please look at the eight pictures once with the allergens in mind.
+
+## 45. Settings, "Your data" and erasing without a connection (privacy and release, Codex's domain)
+
+Built on the owner's direct request, 28 December 2026. No lawyer has read any text named here.
+
+- [ ] **The lines on "Your data"** (`apps/mobile/settings/data.ts`) say what is on the device and what is on the server. Please check each against `apps/api/store.ts`, `apps/api/server.ts`, `apps/mobile/data.ts` and `apps/mobile/kept.ts`, and against the privacy policy once it exists. They must say the same.
+- [ ] **Erasing offline** (`Kitchen.leave` and `tellOwed` in `apps/mobile/data.ts`, `apps/mobile/settings/owed.ts`). The device is cleared first. A note `kucino-erase` keeps the random number and a time until the server has answered. `#load` sends the erasing before the first `POST /v1/demo`. Is "before anything else is sent" true for every request the app can make at start? The browser test `tests/e2e/your-data.spec.ts` counts them on one path only.
+- [ ] **The note holds the profile number in `localStorage`** for up to seven days. It is the only thing about the person left on the device after erasing. Is that acceptable, and is seven days right?
+- [ ] **A key that has ended.** After seven days the cookie is gone and `DELETE /v1/demo` answers 401. The app then says it cannot erase what the server may still hold and gives dpo@nasrinai.com with the number. On the hosted copy the data is in memory and the number is a hash, so nobody may be able to act on such a letter. A real database needs a way to erase by number, or a keeping period. This limit was known before (section 39 and `compliance.md`) and is not solved here.
+- [ ] **On the hosted copy erasing reaches only the server that answers.** Unchanged.
+- [ ] **The copy of the data** (`apps/mobile/settings/copy.ts`) is made on the device. It holds what `GET /v1/me/bookmarks`, `/v1/me/cooking-history` and `/v1/cooking-sessions` return, not `cooking_events` or `outbox_events`, because no route returns them. The file says so. Is that enough for a right of access, or is a server route needed?
+- [ ] **Sharing the copy from the phone apps** uses `navigator.share` with a file. Whether the iPhone and Android web views allow it was not tried on a phone. Where they do not, the text is shown with a copy button.
+- [ ] **The voice sheet** (`apps/mobile/settings/sheets.ts`) says only the phone apps listen, on the phone, after "Talk". Please check it against `apps/native/ios/Voice.swift` and `apps/native/android/Voice.java`.
+- [ ] **The version row** takes the commit from `VERCEL_GIT_COMMIT_SHA` on the web host and from git elsewhere (`tools/release.ts`). Should the store builds show the store's build number instead of, or beside, the commit?
+- [ ] **`docs/engineering/compliance.md` lines 21, 123, 179 and 191** still describe the old Privacy part and `apps/mobile/settings/privacy.ts`, which no longer exists. They were left for whoever owns that file.
+- [ ] **Words in 71 languages** for every new text are missing. Until then those texts are in English there, the erase sheet included.
+
+## 44. Legal pages (legal documents and store compliance, Codex's domain)
+
+The owner asked for these directly on 28 December 2026, so a coding assistant wrote them. Legal documents are Codex's by AGENTS.md. **No lawyer and no second reviewer has read them.** The map is [docs/legal/README.md](../legal/README.md).
+
+- [ ] **Read the four texts** in `content/legal/documents.json` against the table of claims in docs/legal/README.md. Is any sentence untrue of the code, or true only on one platform?
+- [ ] **Rows marked "code only":** phone backup, the iCloud copy, the microphone and speech on the device. None was tried on a phone, and the policy states them.
+- [ ] **"The server does not write it to a log."** True of `apps/api`. What the web host logs was not looked at. The policy says that Vercel records addresses with city and country, that the log it shows us is kept one day, and that no other period is known. This was read in search results only. Is it right, and is it enough?
+- [ ] **Allergies and diet:** the policy treats choosing an answer as permission, and names health and belief. Should the first questions ask a separate "yes" (`apps/mobile/diet/steps.ts`)?
+- [ ] **Erasing.** The texts now describe this app, not the new settings pages (`work/ux`): a connection is needed, the server is told first, the device is cleared after its answer, and without a connection nothing goes (`apps/mobile/settings/privacy.ts`, `Kitchen.leave` in `apps/mobile/data.ts`). A browser test erases for real (`tests/e2e/legal.spec.ts`). Is anything left on the device or the server that the erase page does not name?
+- [ ] **Requests by e-mail.** The texts say a person can ask `dpo@nasrinai.com` for a copy or for erasing, and that Kucino may not be able to tell which rows are theirs. Today it never can, since rows hang on a number worked out from the cookie. Is saying so enough where a law gives a right to a copy?
+- [ ] **"A copy of your data"** says there is no button for one today, points to "Me" and to the e-mail address. The new settings pages bring "Download a copy"; the texts must follow in the same release.
+- [ ] **"How your information is protected"** is new: HTTPS only, the cookie's marks, the number worked out from the key, nothing loaded from other addresses. It is the one place a text says "encrypted". The live site was read on 28 December: plain HTTP answered 301 to HTTPS with `Strict-Transport-Security`. Is every sentence of it true on the host?
+- [ ] **The AI reader "is switched off today".** True only while the three settings of `apps/api/reader.ts:23-26` are not all set on the live project. Nobody looked. Look before publishing, and make it a release rule: no reader setting without a new policy version first.
+- [ ] **Store forms must agree with the policy.** It says the server keeps saved and cooked dishes under a random number tied to a cookie, and that allergies and diet are sent with each plan and not kept. `apps/native/ios/PrivacyInfo.xcprivacy` now declares a user ID, other user content and product interaction, each for the app to work, linked and not for tracking, and `tests/native/check.py` holds that. Are these the right three kinds for a random number in a cookie, and is "linked" right? Google's Data safety form and health declaration are not filled in; allergies and diet belong there as sent with a plan and not kept.
+- [ ] **"No tracking" beside YouTube.** The policy says YouTube "may load Google's advertising services" after play. The phone apps let two advertising addresses through inside the video frame.
+- [ ] **The terms set no governing law, no place for disputes and no limit of liability,** and say so. Is the responsibility section safe to publish as it stands?
+- [ ] **The terms and the first answer of help say Kucino "is not a medical device"** and gives no medical or nutrition advice, for Google's health rule. The store description needs the same sentence and does not have it.
+- [ ] **`tools/host.ts`:** four new routes send `/privacy`, `/terms`, `/delete-data` and `/support` to their files. The layout was made on one machine and the routes were there; nothing was run on the host. Every page there still answers "noindex, nofollow". Do the stores accept a policy page that search engines are told to skip?
+- [ ] **`apps/api/server.ts`:** `staticFile` now maps the four short addresses to their files (`publicFile` in `packages/domain/legal.ts`) and serves `.json`, for `licences.json`. The guard in `apps/api/http.ts:56` still refuses a page other than `/` to a visit that comes from another site, on the local server only.
+- [ ] **`tools/build.ts`:** the legal texts are a part of the code that is not in the first load, and that part is added to the offline list after the size check. Does anything else now slip past the check the same way?
+- [ ] **Licences:** `tools/licences.ts` leaves out `zod` and the AI company's kit because they run on the server only. The Apache text for the icons comes from `content/legal/apache-2.0.txt`, since the package has no licence file. Right?
+- [ ] **The pin:** `tests/unit/legal.test.ts` holds one SHA-256 for each text. The texts were never published, so these first fingerprints may still be replaced until the owner says yes. They were replaced once, after the review of 28 December.
+- [ ] **Nothing waits any more:** the unit test excuses no name and no browser test is skipped. When the new settings pages are merged, five texts must be rewritten for them (docs/legal/README.md, "Whoever merges the new settings pages").
+- [ ] **One message for two things:** erasing after the cookie ended while the app was open fails with "No connection. Try again." (`apps/mobile/settings/privacy.ts:33-38`). The texts say so. Should the app tell the two apart?
+- [ ] **Five links at the end of Settings** (`apps/mobile/settings/papers.ts`): Privacy policy, Terms of use, Erase your data, Licences, Help. Is "Erase your data" beside the button "Erase my data" clear enough for a store reviewer who looks for the way to delete?
+- [ ] **Both mailboxes** are unconfirmed, and every text sends people to them.
+- [ ] **Languages:** the legal texts are English only. The app says so in the person's language. Above the English text it now lists each button the text names beside the words the app shows for it (`apps/mobile/legal/names.ts`). The public pages have no such list.
+- [ ] **After a second check, 28 December** (a reader who tried the texts in a browser). Changed in the texts: the country sent with a plan (time zone, else language), what YouTube learns after play, balanced macros in every list, what "Me", "AI Plan", "Planner" and "Settings" each show, a part about e-mail, a connection that breaks off while erasing, the app and each browser having their own data, and no claim that people wrote or checked the Filipino and Italian. Read each against docs/legal/README.md.
+- [ ] **Android says what listening does before the microphone question** (`apps/mobile/voice/controls.ts`, `apps/mobile/voice/told.ts`): one line, "Continue" and "Not now", shown until it has been accepted once on the device. It is the page's doing, not `Voice.java`'s. Is that enough for Google's rule on a disclosure before a permission, and does it come first on a real phone?
+- [ ] **Two store requirements are still open in the policy:** no sentence that providers give equal protection, and no keeping period for the server or the host. Neither can be written without the host's agreement.
+
+## 50. Settings after review: erasing, iCloud and what a row shows (privacy, Codex's domain)
+
+The legal pages are merged into this branch, so the rows of Settings open them. Review of 28 December found eleven faults; the eight that had to be fixed are, each with a test.
+
+- [ ] **iCloud is emptied before the server is told** (`apps/mobile/shell/cloud.ts`, `forgetCloud`). A note `kucino-cloud-empty` stays until iCloud has answered. A start that finds it empties the copy before reading it. Is the order right, and should the Swift side confirm the write?
+- [ ] **A lost erasing is said once** (`kucino-erase-lost`, `tellLost` in `apps/mobile/settings/erase.ts`): when a start finds the note older than 7 days, or the server answers 401 or 403 to it. The words are those of the sheet for a device the server no longer knows.
+- [ ] **One case reads worse than it is:** the server erased, but its answer never arrived. The next start gets 401 and the person is told the server "may still hold" their data. The app cannot tell the two apart. Could `DELETE /v1/demo` answer the old key once more with "already erased"?
+- [ ] **Two new notes are not named in the privacy policy:** `kucino-cloud-empty` and `kucino-erase-lost`. The policy speaks of "a few notes the app keeps for itself" and of the one note of an erasing. The texts are pinned and were not changed here.
+- [ ] **The copy waits 4 seconds for the server**, not 10, and the file says when that part is missing.
+- [x] **Done afterwards:** a second open tab is told that the data was erased (a message `{ erased: number }` on the channel `kucino-demo-profile`, before the old one), and the search hint is "Find".
+- [ ] **The privacy policy says something the code does not do.** It reads "The country your device’s time zone belongs to … This comes from the time zone setting." `placeOf()` in `apps/mobile/plan/wish.ts` knows three time zones (Manila, Rome, London) and otherwise sends the country of the browser's language. "Your data" now says "a country taken from your time zone or language". The pinned legal text in `content/legal/documents.json` was not changed here and has to follow.
+- [ ] **"Your data" still has five lines.** Each is true of the code as read on 28 December; the two about a plan became one, and "Kucino never asks where you are." stands alone. It names what a plan sends in general words ("what you asked for, your answers and allergies, the hour and a country"), not field by field; the policy has the list.
 
 ## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
 
@@ -543,3 +603,66 @@ The owner's steps, in this order. I could not open either dashboard, so the name
 6. **Afterwards:** look at the database size in Supabase now and then (free plan: 500 MB), and switch on its usage mails.
 7. **Supabase, limits on new accounts.** Authentication, rate limits: keep the limits on sign-ups and on mails low, and consider the captcha on sign-in. About fifteen accounts writing at once can fill the free database, and a few hundred can keep most people from writing (above). Kucino's server has no page for a captcha yet: turning it on needs work on both sides, so say so first.
 
+
+## 49. 31 more vegetarian recipes, poutine and tacos al pastor (food safety, allergens and halal, Codex's domain)
+
+The owner's two new vegetarian menus and their North American book gave the dish, the ingredients, short steps and the pictures. Helpers wrote the 33 recipes from them and others checked them on paper.
+
+- [ ] **Someone has to cook these.** Where a recipe leaves the book, `unsure` says so.
+- [ ] **Safety lines:** look first at yuca con mojo (cassava), aloo tama (bamboo shoots), lobio, ful medames and rellenitos (dried beans), onigiri (warm rice), kuku sabzi and okonomiyaki (egg), agedashi tofu and peixinhos da horta (deep oil), tacos al pastor (pork at 63 °C and three minutes of rest) and agedashi tofu's kombu (iodine).
+- [ ] **Halal is undecided for 19 of them and no for the pork.** Bought soy sauce, miso, pastes, stock, sour cream and wine vinegar decide it. Some older recipes with soy sauce are marked true because they ask for one without added alcohol. The two ways of judging should become one.
+- [ ] **Vegetarian** counts on labels: crema and sour cream without gelatine, tofu pockets and kimchi without fish, flatbread without lard, cheese without animal rennet.
+- [ ] **Things in a picture that the recipe leaves out:** cinnamon on the rellenitos, bread beside the caponata, coconut relish beside the pol roti, raw sprouts beside the pad thai.
+- [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+## 51. The phone shells and speed (native build configuration, Codex's domain)
+
+Small changes by Claude in Codex's files, 28 December, for the owner's "make sure kucino is super optimized for ios and android". Compiled against the stand-in SDKs and run in the host tests only. No Mac, no Xcode build, no phone.
+
+- [ ] **`Info.plist` has `CADisableMinimumFrameDurationOnPhone`.** A build setting. It lets the app's own animations use 120 Hz on ProMotion iPhones. It does not change how often WebKit draws a page. Does it cost battery worth naming, and is it wanted on iPad (the key is for phones only)?
+- [ ] **A page whose process was taken away opens again by itself** (`App.swift` `webViewWebContentProcessDidTerminate`, `RecipeActivity.java` `reopen`). Before, both showed "Recipes unavailable" with a button. A second loss within 60 seconds still asks the person. A timer or a cooking in progress is lost with the page as before; voice is closed and the screen may sleep again. Android now also remembers the page it was on for "Try again". Is one silent reopening right when the renderer crashed instead of being killed (`RenderProcessGoneDetail.didCrash`)?
+- [ ] **The web view is not opaque until the first page has finished** (`App.swift`), and the view, the cover and the area under the page have the colour of the launch screen (`Launch` in the asset catalogue) instead of the system's white or black. To see on a phone: no white frame between launch screen and page, light and dark.
+- [ ] **The glass bridge is not registered below iOS 26** (`Glass.isOffered`). It answered `false` there after up to 15 frames, and the page had already put a scrolling box under every bar, sheet and field. Now the page makes none.
+- [ ] **Not done, to decide with a phone in hand:** Android `setRendererPriorityPolicy`, `setOffscreenPreRaster`, a display mode above 60 Hz, a warm web view before the first screen, answering memory warnings by telling the page to drop 3D. Each needs a device to show that it helps.
+
+
+## 53. Legal texts, version 2026-12-28.2 (legal documents, Codex's domain)
+
+- **What changed:** the privacy policy, the erase page, the account page and help were reworded for the joined settings: erasing without a connection, the note of the random number, "Your data", "Download a copy", "Erase it", "Keep it", "Start again". The terms did not change. Every changed sentence is listed against its code in [docs/legal/README.md](../legal/README.md).
+- **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
+- **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.
+
+## 54. Legal texts, version 2026-12-28.3 (legal documents, Codex's domain)
+
+- [ ] **"What Kucino stores" and "What Kucino does not store"** (privacy policy) are short forms of the parts below them. Please check each line against the table in [docs/legal/README.md](../legal/README.md), above all "It uses them to work out a plan and does not keep them".
+- [ ] **Signing in changes them.** The version that opens it has to add the e-mail address, hearts, the week plan, cooking in progress and the history, and Supabase as the company that keeps them.
+- **Not done:** no lawyer has read them.
+
+## 55. Seven more vegetarian menus: what each dish holds (allergens and halal, Codex's domain)
+
+The owner's menus 4 to 10 of The Vegetarian Table gave 127 new dishes. Their rows in `content/menu/diet.json` were read from the book's short line of ingredients, before any recipe was written.
+
+- [ ] **The rows are a first reading.** A recipe that adds a bought part (a sauce, a stock, a pastry) can hold more. The writers report where their recipe differs.
+- [ ] **Vegetarian is true for all 127** because the book says its cheeses have vegetarian rennet or are set with acid, and names "vegetarian" before Worcestershire sauce and stock. Labels decide in the shop.
+- [ ] **Halal:** no for Three-Cup Mushrooms (rice wine is written). Undecided for 35: soy sauce, kecap manis, stock, sour cream and crema, wine or cider vinegar, vanilla, bought ice cream, sponge, pastry, sprinkles and bought sauces. The book's Bananas Foster, poached pears and rarebit are written without alcohol.
+- [ ] **Pictures that show more than the book lists:** a scoop of ice cream beside the apple crisp and the blueberry grunt, a flame behind the Bananas Foster, flags in some table pictures. A cook is seen in every fourth picture.
+- [ ] **Dried beans, cassava leaves, hot sugar and deep oil** come up in many of these dishes; the recipes are still to be written and checked.
+- [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+### The 126 recipes, written and read a second time (food safety, Codex's domain)
+
+Helpers wrote the recipes from the owner's book and from search extracts; another session read all 126 on paper and changed 42. Nobody has cooked one. `unsure` in each file says what was added or changed.
+
+- [ ] **Someone has to cook these.** The book is for two and every amount is doubled: pans, batches and times were worked out, not tried.
+- [ ] **Dried beans:** rajma chawal, githeri, maharage ya nazi, ibiharage, porotos granados, prebranac, gallo pinto and rice and peas ask for tinned beans or a soak and a hard boil of 10 minutes. Is that sentence enough where the book says only "cooked"?
+- [ ] **Cassava:** isombe and matapa allow only leaves sold cooked and ready to eat, kondowole only flour sold for cooking, vakalolo only sweet cassava, grated, squeezed and steamed 60 minutes. Can these be bought safely where Kucino's cooks live, and should vakalolo be published at all?
+- [ ] **Fava beans:** ta'ameya and timman bagilla warn about G6PD deficiency. The wording needs a medical reader.
+- [ ] **Unripe papaya and raw yardlong beans** in Som Tam Jay: the note warns pregnant people and those allergic to latex. The beans stay raw, as the book says.
+- [ ] **Soaked and fermented at home:** pesarattu, akara, koki and ta'ameya soak in the fridge (the book says so); num ansom chek now does too (the book does not). Canjeero and mofo gasy ferment 2 hours at room temperature. Mishti doi sets at 40 to 43 °C for 6 to 8 hours in a yogurt maker.
+- [ ] **Egg custards** (watalappan, leche flan) ask for 71 °C in the centre; cachapas, raggmunk, štruklji and clafoutis ask to be set through.
+- [ ] **Hot sugar and deep oil:** hokey pokey at 150 °C, maple taffy at 115 °C, mishti doi's and leche flan's caramel; akara, ta'ameya, luqaimat, doubles, alloco, bannann peze, malai kofta and smažený sýr fry at 160 to 180 °C; where the oil is deep the pan is a third full at most.
+- [ ] **Rice, sago and millet that are eaten cold** (Shwe Yin Aye, sago gula melaka, dégué): kept cold and eaten the same day or the next. Is that right?
+- [ ] **Choking:** whole peanuts and cashews (poha, Som Tam Jay, bisi bele bath), klepon and maple taffy carry a line for small children. Other dishes with nuts on top do not.
+- [ ] **Halal, two ways of judging again:** bought phyllo, kataifi, pandan paste and jelly leave it undecided; bought pita, flatbread, chapati, tortillas and dumpling wrappers (fattoush, galayet bandora, rolex, quesillo, vegetable momo) are still called halal although some are kept fresh with alcohol. Cheese decides it for mămăligă but not for the other cheese dishes. One rule is needed.
+- [ ] **`tools/allergy-facts.ts`:** "Vegetarian Worcestershire sauce" now gives sulphites, and wheat, celery and soy as possible, not fish. Rye flour in sklandrausis is listed as wheat, for gluten. Please confirm both.
+- [ ] **Pictures that still disagree with the recipe:** the apple crisp sits in a pastry shell in three pictures; pouding chômeur and watalappan are shown as one large pudding, not cups; mouhalabieh as a turned-out dome; knafeh deep orange; pista kulfi clear green; timman bagilla white where the book's turmeric makes it yellow; ibiharage without its bananas.

@@ -374,12 +374,20 @@ public final class RecipeActivityTest {
             controller.resume();
             assertEquals(View.VISIBLE, frame(activity).getVisibility());
             assertSame(web, frame(activity).getChildAt(0));
+            // Android took the renderer: the page comes back by itself, where it was.
             assertTrue(shadowOf(web).getWebViewClient().onRenderProcessGone(web, null));
+            shadowOf(Looper.getMainLooper()).idle();
+            assertEquals(1, frame(activity).getChildCount());
+            WebView again = (WebView) frame(activity).getChildAt(0);
+            assertNotSame(web, again);
+            assertEquals(detail, shadowOf(again).getLastLoadedUrl());
+            // A second time at once is a page that cannot stay, so the person is asked.
+            assertTrue(shadowOf(again).getWebViewClient().onRenderProcessGone(again, null));
             shadowOf(Looper.getMainLooper()).idle();
             retry(activity);
             WebView fresh = (WebView) frame(activity).getChildAt(0);
-            assertNotSame(web, fresh);
-            assertEquals(Navigation.HOME, shadowOf(fresh).getLastLoadedUrl());
+            assertNotSame(again, fresh);
+            assertEquals(detail, shadowOf(fresh).getLastLoadedUrl());
         }
     }
 

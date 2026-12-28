@@ -1,0 +1,233 @@
+{
+  "id": "isombe",
+  "about": {
+    "en": "Cassava leaves stewed with eggplant, onion, red palm oil and peanut butter until creamy. Served with steamed rice.",
+    "fil": "Dahon ng kamoteng kahoy na nilaga kasama ang talong, sibuyas, red palm oil at peanut butter hanggang maging malinamnam at malapot. May kasamang kanin.",
+    "it": "Foglie di manioca stufate con melanzana, cipolla, olio di palma rosso e burro di arachidi fino a diventare cremose. Con riso al vapore."
+  },
+  "drink": {
+    "en": "Tree tomato juice",
+    "fil": "Katas ng tamarillo (tree tomato)",
+    "it": "Succo di tamarillo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Great Lakes region",
+    "fil": "Rehiyon ng Great Lakes",
+    "it": "La regione dei Grandi Laghi"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cassava leaves, fully cooked and ready to eat",
+            "fil": "Dahon ng kamoteng kahoy, lutong-luto na at puwede nang kainin",
+            "it": "Foglie di manioca già cotte, pronte da mangiare"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "the label must say cooked and ready to eat; frozen pounded leaves are often raw, do not use those",
+            "fil": "dapat nakasulat sa label na luto na at ready to eat; madalas hilaw ang frozen na dinikdik, huwag iyon",
+            "it": "l'etichetta deve dire cotte e pronte; quelle pestate surgelate sono spesso crude, non usarle"
+          }
+        },
+        {
+          "food": {
+            "en": "Red palm oil",
+            "fil": "Red palm oil",
+            "it": "Olio di palma rosso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small, diced",
+            "fil": "maliit, hiniwang kubo",
+            "it": "piccole, a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "keep 100 ml for the peanut butter",
+            "fil": "magtabi ng 100 ml para sa peanut butter",
+            "it": "tieni 100 ml per il burro di arachidi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Peanut butter",
+            "fil": "Peanut butter",
+            "it": "Burro di arachidi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "unsweetened",
+            "fil": "walang asukal",
+            "it": "senza zucchero"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked rice",
+            "fil": "Kanin",
+            "it": "Riso cotto"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "freshly cooked and hot",
+            "fil": "bagong saing at mainit",
+            "it": "appena cotto e caldo"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Dice the onions and eggplants. Soften them in the palm oil.",
+        "fil": "Hiwain nang kubo ang sibuyas at talong. Igisa sa palm oil hanggang lumambot.",
+        "it": "Taglia a dadini cipolle e melanzane. Falle ammorbidire nell'olio di palma."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the cooked cassava leaves, salt and 400 ml of water.",
+        "fil": "Ilagay ang lutong dahon, asin at 400 ml na tubig.",
+        "it": "Aggiungi le foglie cotte, il sale e 400 ml di acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and simmer until the eggplant is tender.",
+        "fil": "Takpan at pakuluan nang mahina hanggang lumambot ang talong.",
+        "it": "Copri e cuoci piano finché la melanzana è tenera."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Whisk the peanut butter with the last 100 ml of water and stir it in.",
+        "fil": "Batihin ang peanut butter sa natirang 100 ml na tubig at ihalo.",
+        "it": "Sbatti il burro di arachidi con gli ultimi 100 ml di acqua e uniscilo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer without a lid, stirring, until creamy.",
+        "fil": "Pakuluan nang walang takip, haluin, hanggang maging malapot at makinis.",
+        "it": "Cuoci senza coperchio, mescolando, finché è cremoso."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Serve hot with the rice.",
+        "fil": "Ihain nang mainit kasama ang kanin.",
+        "it": "Servi caldo con il riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Raw or half-cooked cassava leaves are poisonous (they give off cyanide). Use only leaves sold fully cooked; if the label is unclear, do not use them. Chill leftovers within 2 hours.",
+    "fil": "Nakakalason ang hilaw o kulang sa luto na dahon ng kamoteng kahoy (naglalabas ng cyanide). Lutong-luto lang ang gamitin; kung hindi malinaw ang label, huwag gamitin. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Le foglie di manioca crude o poco cotte sono velenose (liberano cianuro). Usa solo quelle vendute già cotte; se l'etichetta non è chiara, non usarle. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://worldvision.org/economic-empowerment-news-stories/isombe-recipe",
+      "title": "Isombe recipe (World Vision)"
+    },
+    {
+      "url": "https://www.food.com/recipe/isombe-cassava-leaves-stew-burundian-dish-284117",
+      "title": "Isombe (Cassava Leaves Stew)"
+    },
+    {
+      "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+      "title": "Cassava (Food Standards Australia New Zealand)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amount of salt is added. The pictures show whole peanuts and bits of tomato on the stew; the book has only peanut butter and no tomato, so they are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

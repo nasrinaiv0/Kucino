@@ -1,12 +1,11 @@
 /**
  * The engine of the glass kit the owner chose (docs/design/ui-kit.md), for browsers and the
- * Android app. It is fetched after the first screen is up and shared by every piece of glass.
+ * Android app, where it is turned on. It is fetched after the first screen is up and shared by every piece of glass.
  */
 import type { GlassScene, GlassSurfaceHandle } from '@moerat/liquid-glass'
 
 import { curtainUp } from './curtain.ts'
 import { decodeAside } from './decode.ts'
-import { judgePace, wasSlow } from './pace.ts'
 
 export type Kit = typeof import('@moerat/liquid-glass')
 /** A piece of glass that the kit is drawing, for what moves on it: a lens (lens.ts), a press (press.ts). */
@@ -14,7 +13,12 @@ export type Live = { kit: Kit; scene: GlassScene; handle: GlassSurfaceHandle }
 /** Something that moves on a piece of glass. It is told when the glass is there, and returns how to stop. */
 export type Part = (live: Live) => () => void
 
-/** `drawn` keeps the page's own glass, `kit` the kit's on any phone. Switches for support, not settings. */
+/**
+ * `kit` turns the kit's glass on. Everybody else has the page's own, which the graphics chip draws
+ * by itself. The kit copies the page and every picture on it, and draws them again in each frame
+ * that moves: measured on Home and Explore, four times the work of the page, five to seven times
+ * the drawing, and about 450 MB of memory more. Phones stuttered. A switch for support, no setting.
+ */
 const KEY = 'kucino-ui-glass'
 const QUIET = [
   '(prefers-reduced-transparency: reduce)',
@@ -25,15 +29,18 @@ const QUIET = [
 let engine: Promise<Omit<Live, 'handle'> | null> | undefined
 const look = () => (document.documentElement.dataset.appearance === 'dark' ? 'dark' : 'light')
 
+/** Whether the person asked for less glass, or for more contrast. */
+export const quiet = () => QUIET.some((query) => matchMedia(query).matches)
+
 /** Whether the kit may draw here. If not, the page's own glass stays. */
 export function wanted() {
   try {
-    const asked = localStorage.getItem(KEY)
-    if (asked === 'drawn' || (asked !== 'kit' && wasSlow())) return false
+    if (localStorage.getItem(KEY) !== 'kit') return false
   } catch {
-    // Storage is closed to the page. The glass does not depend on it.
+    // Storage is closed to the page, so nobody can have asked.
+    return false
   }
-  if (QUIET.some((query) => matchMedia(query).matches)) return false
+  if (quiet()) return false
   return 'OffscreenCanvas' in window && 'transferControlToOffscreen' in HTMLCanvasElement.prototype
 }
 async function open() {
@@ -48,7 +55,6 @@ async function open() {
   new MutationObserver(() => scene.configure({ appearance: look() })).observe(document.documentElement, {
     attributeFilter: ['data-appearance', 'data-palette'],
   })
-  judgePace()
   return { kit, scene }
 }
 export function load() {

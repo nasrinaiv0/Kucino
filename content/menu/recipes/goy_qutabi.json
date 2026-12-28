@@ -1,0 +1,238 @@
+{
+  "id": "goy_qutabi",
+  "about": {
+    "en": "Very thin half-moon flatbreads filled with spinach, spring onion, parsley and dill, cooked on a dry pan. Butter and sour sumac go on top while hot.",
+    "fil": "Napakanipis na tinapay na hugis kalahating buwan, may palamang spinach, dahon ng sibuyas, parsley at dill, niluluto sa tuyong kawali. Pinapahiran ng butter at sumac habang mainit.",
+    "it": "Mezzelune sottilissime ripiene di spinaci, cipollotti, prezzemolo e aneto, cotte in padella asciutta. Ancora calde si condiscono con burro e sommacco."
+  },
+  "drink": {
+    "en": "Black tea with lemon",
+    "fil": "Black tea na may lemon",
+    "it": "Tè nero al limone"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 60,
+    "wait": 25
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "dagdagan nang kaunti sa pagrolyo",
+            "it": "più un poco per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "210",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the dough, half for the greens",
+            "fil": "kalahati sa masa, kalahati sa gulay",
+            "it": "metà nell'impasto, metà nelle verdure"
+          }
+        },
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and dried well",
+            "fil": "hinugasan at pinatuyong mabuti",
+            "it": "lavati e asciugati bene"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "25",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 1 loosely filled cup of leaves",
+            "fil": "mga 1 tasang dahon, hindi siksik",
+            "it": "circa 1 tazza di foglie non pressate"
+          }
+        },
+        {
+          "food": {
+            "en": "Dill",
+            "fil": "Dill",
+            "it": "Aneto"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about half a loosely filled cup",
+            "fil": "mga kalahating tasa, hindi siksik",
+            "it": "circa mezza tazza non pressata"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead the flour, warm water and half the salt until smooth.",
+        "fil": "Masahin ang harina, maligamgam na tubig at kalahati ng asin hanggang kuminis.",
+        "it": "Impasta farina, acqua tiepida e metà del sale finché è liscio."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Cover the dough and let it rest.",
+        "fil": "Takpan ang masa at pagpahingahin.",
+        "it": "Copri l'impasto e lascialo riposare."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Chop the spinach, spring onions, parsley and dill finely and mix them.",
+        "fil": "Tadtarin nang pino ang spinach, dahon ng sibuyas, parsley at dill at paghaluin.",
+        "it": "Trita fini spinaci, cipollotti, prezzemolo e aneto e mescolali."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide the dough into 12 balls and roll each into a paper-thin round.",
+        "fil": "Hatiin ang masa sa 12 bola at irolyo ang bawat isa nang kasing-nipis ng papel.",
+        "it": "Dividi l'impasto in 12 palline e stendi ognuna sottile come carta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Salt the greens just before filling. Spread them over half of each round, fold and press the edges shut.",
+        "fil": "Asnan ang gulay bago magpalaman. Ikalat sa kalahati ng bawat bilog, itupi at diinan ang gilid.",
+        "it": "Sala le verdure solo ora. Distribuiscile su metà di ogni disco, richiudi e sigilla i bordi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook on a hot dry pan, 2 to 3 minutes per side, until brown spots form and the dough is cooked.",
+        "fil": "Lutuin sa mainit at tuyong kawali, 2 hanggang 3 minuto bawat panig, hanggang may brown na batik at luto ang masa.",
+        "it": "Cuoci in padella calda e asciutta, 2-3 minuti per lato, finché compaiono macchie scure e la pasta è cotta."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Brush each hot one with butter, dust with sumac and serve.",
+        "fil": "Pahiran ng butter ang bawat isa habang mainit, budburan ng sumac at ihain.",
+        "it": "Spennella ogni mezzaluna calda con il burro, spolvera di sommacco e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash the greens well, as grit and germs hide in the leaves. Chill leftovers within 2 hours.",
+    "fil": "Hugasang mabuti ang mga dahon dahil may nakatagong buhangin at mikrobyo. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lava bene le verdure: tra le foglie restano terra e germi. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/azerbaijani-herb-filled-pancakes-goyarti-gutabi/iwlw497n6",
+      "title": "Azerbaijani herb-filled pancakes (goyarti gutabi)"
+    },
+    {
+      "url": "https://www.euronews.com/2017/08/01/tutorial-how-to-make-your-own-stuffed-qutabs",
+      "title": "Tutorial: how to make your own stuffed qutabs"
+    },
+    {
+      "url": "https://tarasmulticulturaltable.com/wprm_print/qutab-azerbaijani-stuffed-flatbread",
+      "title": "Qutab, Azerbaijani stuffed flatbread"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The book rolls six rounds for two, so there are 12 here. The split of the salt is added. The herbs on the side in the pictures are a garnish and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the book's cups of parsley and dill, doubled, were written as ml; they are now 25 g and 10 g, estimates."
+}

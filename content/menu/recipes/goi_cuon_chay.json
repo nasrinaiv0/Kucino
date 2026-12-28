@@ -1,0 +1,366 @@
+{
+  "id": "goi_cuon_chay",
+  "about": {
+    "en": "Fresh rice paper rolls with golden tofu, rice vermicelli, mint and crunchy vegetables. Served with a lime and peanut dipping sauce.",
+    "fil": "Sariwang rice paper roll na may golden na tokwa, bihon, mint at malulutong na gulay. Kasama ang sawsawang mani at dayap.",
+    "it": "Involtini freschi di carta di riso con tofu dorato, vermicelli, menta e verdure croccanti. Serviti con salsa di arachidi e lime."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "Southern Vietnam",
+    "fil": "Timog Vietnam",
+    "it": "Vietnam del Sud"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Rolls",
+        "fil": "Rolls",
+        "it": "Involtini"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Rice papers",
+            "fil": "Rice paper",
+            "it": "Fogli di carta di riso"
+          },
+          "amount": {
+            "min": "16",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 22 cm",
+            "fil": "mga 22 cm",
+            "it": "di circa 22 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "patted dry",
+            "fil": "pinunasan",
+            "it": "asciugato"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vermicelli",
+            "fil": "Bihon",
+            "it": "Vermicelli di riso"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di soia"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water",
+            "fil": "Kumukulong tubig",
+            "it": "Acqua bollente"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for noodles and sprouts",
+            "fil": "para sa bihon at toge",
+            "it": "per vermicelli e germogli"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Carrot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumbers",
+            "fil": "Pipino",
+            "it": "Cetrioli"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Red cabbage",
+            "fil": "Pulang repolyo",
+            "it": "Cavolo cappuccio rosso"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "finely shredded",
+            "fil": "ginayat nang pino",
+            "it": "tagliato sottile"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce leaves",
+            "fil": "Dahon ng lettuce",
+            "it": "Foglie di lattuga"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint leaves",
+            "fil": "Dahon ng mint",
+            "it": "Foglie di menta"
+          },
+          "amount": {
+            "min": "32",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Lukewarm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the rice papers",
+            "fil": "para sa rice paper",
+            "it": "per la carta di riso"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Peanut sauce",
+        "fil": "Sawsawang mani",
+        "it": "Salsa di arachidi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Smooth peanut butter",
+            "fil": "Peanut butter",
+            "it": "Burro di arachidi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "pinigaan",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the sauce",
+            "fil": "para sa sawsawan",
+            "it": "per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed peanuts",
+            "fil": "Dinurog na mani",
+            "it": "Arachidi tritate"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the tofu into 16 strips. Fry in the oil for 3 minutes per side until golden. Cool.",
+        "fil": "Hiwain ang tokwa sa 16 na piraso. Iprito sa mantika nang 3 minuto bawat side hanggang golden. Palamigin.",
+        "it": "Taglia il tofu in 16 listarelle. Friggile nell'olio 3 minuti per lato finché sono dorate. Lasciale raffreddare."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Cook the vermicelli in boiling water as the packet says. Lift out, rinse cold and drain.",
+        "fil": "Lutuin ang bihon sa kumukulong tubig ayon sa pakete. Hanguin, banlawan ng malamig at patuluin.",
+        "it": "Cuoci i vermicelli in acqua bollente come indica la confezione. Toglili, sciacquali in acqua fredda e scolali."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the sprouts in the same water for 1 minute. Rinse cold and drain well.",
+        "fil": "Pakuluan ang toge sa parehong tubig nang 1 minuto. Banlawan ng malamig at patuluing mabuti.",
+        "it": "Sbollenta i germogli nella stessa acqua per 1 minuto. Sciacquali in acqua fredda e scolali bene."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Cut the carrots and cucumbers into thin sticks. Rinse and dry the cabbage, lettuce and mint.",
+        "fil": "Hiwain ang carrot at pipino nang pahaba at manipis. Hugasan at patuyuin ang repolyo, lettuce at mint.",
+        "it": "Taglia carote e cetrioli a bastoncini sottili. Lava e asciuga cavolo, lattuga e menta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the peanut butter, lime juice, soy sauce and warm water until smooth. Top with crushed peanuts.",
+        "fil": "Haluin ang peanut butter, katas ng dayap, toyo at maligamgam na tubig hanggang makinis. Budburan ng dinurog na mani.",
+        "it": "Mescola burro di arachidi, succo di lime, salsa di soia e acqua calda fino a una crema. Completa con le arachidi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dip 1 rice paper briefly in lukewarm water and lay it on a damp board. It softens as you work.",
+        "fil": "Isawsaw sandali ang 1 rice paper sa maligamgam na tubig at ilatag sa basang sangkalan. Lalambot ito habang gumagawa.",
+        "it": "Immergi brevemente 1 foglio nell'acqua tiepida e stendilo su un tagliere umido. Si ammorbidisce mentre lavori."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lay mint and tofu in a row, then lettuce, vegetables, sprouts and noodles. Fold in the sides and roll firmly.",
+        "fil": "Ihanay ang mint at tokwa, tapos lettuce, gulay, toge at bihon. Itupi ang gilid at irolyo nang mahigpit.",
+        "it": "Disponi menta e tofu in fila, poi lattuga, verdure, germogli e vermicelli. Chiudi i lati e arrotola stretto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Make the rest of the rolls the same way. Serve with the peanut sauce.",
+        "fil": "Gawin ang iba pang roll sa parehong paraan. Ihain kasama ang sawsawang mani.",
+        "it": "Prepara allo stesso modo gli altri involtini. Servi con la salsa di arachidi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The sauce has peanuts and soy. Wash your hands and all greens well, boil the sprouts, and eat the rolls within 2 hours or keep them covered in the fridge and eat the same day.",
+    "fil": "May mani at soya ang sawsawan. Hugasang mabuti ang kamay at mga gulay, pakuluan ang toge, at kainin ang rolls sa loob ng 2 oras o itago sa ref nang may takip at ubusin sa araw na iyon.",
+    "it": "La salsa contiene arachidi e soia. Lava bene mani e verdure, sbollenta i germogli e mangia gli involtini entro 2 ore, oppure tienili coperti in frigo e consumali in giornata."
+  },
+  "checked": [
+    {
+      "url": "https://www.myplantifulcooking.com/vegan-rice-paper-summer-rolls-goi-cuon-chay/",
+      "title": "Vegan rice paper summer rolls (goi cuon chay)"
+    },
+    {
+      "url": "https://www.connoisseurusveg.com/wprm_print/vegan-summer-rolls-with-peanut-dipping-sauce",
+      "title": "Vegan summer rolls with peanut dipping sauce"
+    },
+    {
+      "url": "https://onceuponachef.com/recipes/vietnamese-summer-rolls.html",
+      "title": "Vietnamese Summer Rolls"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/food-safety-fruits-vegetables/sprouts.html",
+      "title": "Food safety tips for sprouts"
+    }
+  ],
+  "unsure": "Based on the owner's book, The Vegetarian Table, Menu 03, doubled for four. Lettuce, red cabbage, bean sprouts and the crushed peanuts on the sauce are seen in the pictures, not in the book; the sprouts are boiled for safety, also the ones shown beside the rolls. The jasmine tea has no recipe here. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

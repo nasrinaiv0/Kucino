@@ -2,6 +2,8 @@
 const EYE = 0.3
 /** Nearer to the top than this, the page simply stays at its top. */
 const TOP = 24
+/** So long after the last step of a scroll, in milliseconds, the page rests. */
+const REST = 120
 
 /** In the space between two parts of a page the part that is nearest is the one being read. */
 function nearest(node: Element, y: number) {
@@ -23,9 +25,9 @@ function nearest(node: Element, y: number) {
 export function keepPlace(scroll: HTMLElement) {
   let held: { node: Element; share: number } | null = null
   let width = scroll.clientWidth
-  let waiting = false
+  let waiting = 0
   const hold = () => {
-    waiting = false
+    waiting = 0
     if (scroll.scrollTop < TOP) {
       held = null
       return
@@ -42,9 +44,9 @@ export function keepPlace(scroll: HTMLElement) {
   scroll.addEventListener(
     'scroll',
     () => {
-      if (waiting) return
-      waiting = true
-      requestAnimationFrame(hold)
+      // Looked up once the page rests. In every frame of a scroll it was the largest work of all.
+      clearTimeout(waiting)
+      waiting = window.setTimeout(hold, REST)
     },
     { passive: true },
   )

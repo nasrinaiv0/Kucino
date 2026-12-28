@@ -1,0 +1,231 @@
+{
+  "id": "som_tam_jay",
+  "about": {
+    "en": "Crisp shreds of green papaya pounded lightly with lime, chilli, palm sugar and soy, with cherry tomatoes, long beans and peanuts.",
+    "fil": "Malutong na ginayat na hilaw na papaya na bahagyang dinikdik kasama ang dayap, sili, palm sugar at toyo, may cherry tomatoes, sitaw at mani.",
+    "it": "Filetti croccanti di papaya verde pestati leggermente con lime, peperoncino, zucchero di palma e soia, con pomodorini, fagiolini lunghi e arachidi."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na lemongrass tea (tanglad)",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 0,
+    "wait": 0
+  },
+  "place": {
+    "en": "The northeast, home of green papaya salad; this one is meat-free",
+    "fil": "Hilagang-silangan, pinagmulan ng papaya salad; ito ay walang karne",
+    "it": "Il nord-est, patria dell'insalata di papaya verde; questa è senza carne"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Green papaya",
+            "fil": "Hilaw na papaya",
+            "it": "Papaya verde"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "unripe, peeled, seeded",
+            "fil": "hilaw pa, binalatan, inalisan ng buto",
+            "it": "acerba, sbucciata e senza semi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cherry tomatoes",
+            "fil": "Cherry tomatoes",
+            "it": "Pomodorini"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati sa dalawa",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Yardlong beans",
+            "fil": "Sitaw",
+            "it": "Fagiolini lunghi (yardlong)"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "fresh and young, in 3 cm lengths",
+            "fil": "sariwa at mura, hiwang 3 cm",
+            "it": "freschi e teneri, a pezzi di 3 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Bird's eye chillies",
+            "fil": "Siling labuyo",
+            "it": "Peperoncini bird's eye"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "fewer if you like it mild",
+            "fil": "bawasan kung ayaw ng maanghang",
+            "it": "di meno se la vuoi delicata"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar (asukal sa niyog o kaong)",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "shaved",
+            "fil": "kinayod",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted peanuts",
+            "fil": "Tinustang mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half in, half on top",
+            "fil": "kalahati ihalo, kalahati sa ibabaw",
+            "it": "metà nell'insalata, metà sopra"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Shred the papaya into fine matchsticks. Halve the tomatoes and cut the beans into 3 cm lengths.",
+        "fil": "Gayatin ang papaya nang pino at pahaba. Hatiin ang kamatis at hiwain ang sitaw nang 3 cm.",
+        "it": "Riduci la papaya a fiammiferi sottili. Taglia a metà i pomodorini e i fagiolini a pezzi di 3 cm."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Crush the garlic and chillies lightly in a large mortar.",
+        "fil": "Dikdikin nang bahagya ang bawang at sili sa malaking almires.",
+        "it": "Pesta leggermente aglio e peperoncini in un grande mortaio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the palm sugar, lime juice and soy sauce and stir until the sugar dissolves.",
+        "fil": "Idagdag ang palm sugar, katas ng dayap at toyo at haluin hanggang matunaw ang asukal.",
+        "it": "Aggiungi zucchero di palma, succo di lime e soia e mescola finché lo zucchero si scioglie."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the beans and tomatoes and bruise them lightly, keeping some crunch in the beans.",
+        "fil": "Ilagay ang sitaw at kamatis at dikdikin nang bahagya, panatilihing malutong ang sitaw.",
+        "it": "Unisci fagiolini e pomodorini e schiacciali leggermente, lasciando i fagiolini croccanti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the papaya and half of the peanuts. Toss while pressing gently with the pestle.",
+        "fil": "Idagdag ang papaya at kalahati ng mani. Haluin habang marahang dinidiin ng pambayo.",
+        "it": "Aggiungi la papaya e metà delle arachidi. Mescola premendo piano con il pestello."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Top with the rest of the peanuts and eat at once.",
+        "fil": "Ibudbod sa ibabaw ang natirang mani at kainin agad.",
+        "it": "Cospargi con le arachidi rimaste e mangia subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash all the raw produce well and use a clean board. The sap of unripe papaya can irritate; people who are pregnant or allergic to latex should avoid it. Eat fresh, keep whole peanuts from small children, and refrigerate leftovers within 2 hours.",
+    "fil": "Hugasang mabuti ang lahat ng hilaw na sangkap at gumamit ng malinis na sangkalan. Nakakairita ang dagta ng hilaw na papaya; iwasan ito kung buntis o allergic sa latex. Kainin agad, huwag bigyan ng buong mani ang maliliit na bata, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lava bene tutti i vegetali crudi e usa un tagliere pulito. Il lattice della papaya acerba può irritare: evitala in gravidanza o se sei allergico al lattice. Mangia subito, niente arachidi intere ai bambini piccoli, e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/thai-green-papaya-salad",
+      "title": "Som Tam Recipe (Thai Green Papaya Salad)"
+    },
+    {
+      "url": "https://cinnamonsnail.com/som-tam-vegan-papaya-salad/",
+      "title": "Som Tam (Vegan Papaya Salad)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients; the dried shrimp and fish sauce of many published recipes are left out. The beans are eaten raw, as the book says. Some soy sauces hold alcohol, so halal is left open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: a warning about whole peanuts and small children is added. The pictures also show a wedge of raw cabbage and lettuce beside the salad, which the book does not name and are left out."
+}

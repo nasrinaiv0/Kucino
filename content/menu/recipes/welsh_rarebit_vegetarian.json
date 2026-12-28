@@ -1,0 +1,194 @@
+{
+  "id": "welsh_rarebit_vegetarian",
+  "about": {
+    "en": "A thick, sharp cheddar and mustard sauce grilled on toast until it bubbles and browns.",
+    "fil": "Malapot na sauce ng matapang na cheddar at mustasa, inihaw sa tinapay hanggang kumulo at mag-brown.",
+    "it": "Una crema densa di cheddar stagionato e senape, gratinata sul pane tostato finché sobbolle e si colora."
+  },
+  "drink": {
+    "en": "Welsh breakfast tea",
+    "fil": "Welsh breakfast tea (matapang na tsaa)",
+    "it": "Tè nero gallese del mattino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 15,
+    "wait": 0
+  },
+  "place": {
+    "en": "Wales",
+    "fil": "Wales",
+    "it": "Galles"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Bread",
+            "fil": "Tinapay",
+            "it": "Pane"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thick slices",
+            "fil": "makakapal na hiwa",
+            "it": "fette spesse"
+          }
+        },
+        {
+          "food": {
+            "en": "Mature cheddar",
+            "fil": "Mature cheddar",
+            "it": "Cheddar stagionato"
+          },
+          "amount": {
+            "min": "260",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated; vegetarian, so look for \"vegetarian\" on the label",
+            "fil": "ginadgad; vegetarian, kaya hanapin ang \"vegetarian\" sa label",
+            "it": "grattugiato; vegetariano, quindi cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Mustard",
+            "fil": "Mustasa",
+            "it": "Senape"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "English or wholegrain",
+            "fil": "English o wholegrain",
+            "it": "inglese o in grani"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian Worcestershire sauce",
+            "fil": "Vegetarian na Worcestershire sauce",
+            "it": "Salsa Worcestershire vegetariana"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "without anchovy; look for \"vegetarian\" on the label",
+            "fil": "walang dilis; hanapin ang \"vegetarian\" sa label",
+            "it": "senza acciughe; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Melt the butter in a pan and stir in the flour. Cook for 1 minute.",
+        "fil": "Tunawin ang butter sa kaserola at ihalo ang harina. Lutuin nang 1 minuto.",
+        "it": "Sciogli il burro in un pentolino e unisci la farina. Cuoci per 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Whisk in the milk a little at a time. Simmer for 3 minutes until thick.",
+        "fil": "Unti-unting ibati ang gatas. Pakuluan nang mahina nang 3 minuto hanggang lumapot.",
+        "it": "Aggiungi il latte poco a poco, mescolando con la frusta. Fai sobbollire 3 minuti finché si addensa."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Take off the heat and stir in the cheese, mustard and vegetarian Worcestershire sauce until smooth.",
+        "fil": "Alisin sa apoy at ihalo ang keso, mustasa at vegetarian Worcestershire sauce hanggang makinis.",
+        "it": "Togli dal fuoco e unisci formaggio, senape e salsa Worcestershire vegetariana fino a renderla liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast both sides of the bread under a hot grill.",
+        "fil": "I-toast ang magkabilang panig ng tinapay sa ilalim ng mainit na grill.",
+        "it": "Tosta il pane da entrambi i lati sotto il grill caldo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread the cheese sauce right to the edges of each slice.",
+        "fil": "Ipahid ang cheese sauce hanggang sa gilid ng bawat hiwa.",
+        "it": "Spalma la crema di formaggio fino ai bordi di ogni fetta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grill 2-3 minutes, watching closely, until bubbling and browned. Serve at once.",
+        "fil": "I-grill nang 2-3 minuto, bantayang mabuti, hanggang kumulo at mag-brown. Ihain agad.",
+        "it": "Gratina 2-3 minuti, controllando da vicino, finché sobbolle e si colora. Servi subito."
+      },
+      "minutes": 3
+    }
+  ],
+  "safety": {
+    "en": "The grill burns toast and cheese fast, so stay beside it. The hot topping can burn your mouth: wait a moment before eating.",
+    "fil": "Mabilis makasunog ang grill, kaya huwag umalis. Nakakapaso ang mainit na keso: maghintay sandali bago kumain.",
+    "it": "Il grill brucia in fretta: non allontanarti. Il formaggio caldo può scottare la bocca: aspetta un attimo prima di mangiare."
+  },
+  "checked": [
+    {
+      "url": "https://www.easycheesyvegetarian.com/classic-welsh-rarebit/",
+      "title": "Perfect Welsh rarebit"
+    },
+    {
+      "url": "https://safefood.net/recipes/welsh-rarebit",
+      "title": "Welsh rarebit"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. Nothing is added to the ingredients. The watercress, radishes, tomato, chives and pepper in the pictures are not in the book and are left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

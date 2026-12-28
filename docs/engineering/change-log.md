@@ -605,6 +605,67 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
 - **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.
 
+## 28 December, Settings and Me again (Claude)
+
+The owner asked for a separate page for settings and for the person, on the pattern of their other two apps, and for an easier app overall.
+
+- **Two pages with clear jobs.** "Me" (`#/profile`) is about the person. Settings (`#/settings`) is about the app. The round person button is now on all five tabs (Explore and Chefs had none). "Me" has one gear at its top; the "Settings" row at the end of its list is gone.
+- **Settings is one list of short rows** in six groups: Food, Look, Cooking, Privacy, Help, About (`apps/mobile/settings/yours.ts`, `papers.ts`, `row.ts`). A row is 48 px or more, with a small bare mark, its name, what it is set to on the far side, and one chevron or one switch, never both. Groups are a quiet heading over one soft surface, with no lines. One column on a phone, two from 834 px, three from 1200 px, and a group is never split.
+- **A field to find a setting** (`settings/find.ts`). It reads a row's name, one hidden line about what the row does, and the heading of its group. Capitals and accents do not matter. The hidden line is also what a screen reader says after the name. What was typed is gone when the page is left.
+- **The way back** leads to the page Settings was opened from and to the place that was scrolled to (`apps/mobile/shell/trail.ts`).
+- **Appearance** (`#/settings/look`): the three themes, light or dark or auto, the colour, a small sample that changes with them, and "Reset look". No choice was taken away. The glass was never a choice in Settings and is not one now.
+- **Meat in pork dishes** is a row that opens a sheet with the same picker. **Steam** is a switch. **Voice while cooking** opens a sheet that says what the code does: reading uses a voice of the device, only the phone apps listen, on the phone, after "Talk", and how to stop it. It is not a switch, because nothing there turns a microphone on.
+- **Your data** (`#/settings/data`): what is on this device and what is on Kucino's server under a random number, in a few lines. Three lines that could mislead are gone with the old Privacy part: "Your answers stay on this device until you erase them" (they travel with each plan), "No location" (the hour and the country of the time zone are sent), and "Hearts and cooked dishes are counted" (not true on the hosted copy).
+- **Download a copy** (`settings/copy.ts`, `save.ts`): one JSON file with everything Kucino keeps about the person on the device and what the server returns for them, under names that can be read, with the date and the version. No new server route. The phone apps cannot save a file, so there it is shared, and failing that shown with a button to copy it. The file says what is not in it: the cookie, the server's receipts, the iCloud copy, the web host.
+- **Erase my data now works without a connection** (`settings/erase.ts`, `owed.ts`, `Kitchen.leave` in `apps/mobile/data.ts`). The device is cleared at once. If the server cannot be told, a note stays (`kucino-erase`, the random number and a time) and the server is told the next time it is reached, before anything else is sent. The sheet says which of the two happened. If the server no longer knows the device, because its key ended after seven days, the sheet says that too and gives the address to write to. "Keep it" is the safe choice and has the focus.
+- **Version** shows the version from `apps/native/store.json` and the commit the app was built from, for example "1.0.0 (40a6e25)", and copies it when pressed (`tools/release.ts`). A plus after the commit means files had changed since.
+- **First questions:** one quiet line "Terms · Privacy" under the first question. No box to tick, nothing waits for it.
+- **Links only:** `#/legal/privacy`, `#/legal/terms`, `#/legal/licences` and `#/help` are built in another piece of work. Until that is merged these four rows lead nowhere.
+- **Words:** every new text is in English, Filipino and Italian in the code. The other 71 languages show them in English until someone adds them.
+- **Tests:** `tests/unit/settings-find.test.ts`, `settings-copy.test.ts`, `settings-owed.test.ts`, `trail.test.ts`; `tests/e2e/settings.spec.ts`, `settings-find.spec.ts`, `your-data.spec.ts`, and changes in `profile.spec.ts`, `ask.spec.ts` and six more.
+
+## 28 December, legal pages (Claude)
+
+- **Kucino has a privacy policy, terms of use, a page on erasing and help.** The words are in one file, `content/legal/documents.json`, each text with a version (`2026-12-28.1`). They are short sentences, in English. **No lawyer has read them.**
+- **They say what the code does**, and what is not done: no account, what stays on the device, what a plan sends and that it is not kept, what the server keeps under a random number, the cookie of 7 days, allergies and diet as sensitive information, the offline copy, the iCloud copy, the microphone, YouTube, the web host, AI. No keeping period is promised, because none is set. [docs/legal/README.md](../legal/README.md) sets each sentence against file and line.
+- **Four public pages in the web build:** `/privacy`, `/terms`, `/delete-data` and `/support` (`tools/legal.ts`). Plain documents with one stylesheet, no script and no style of their own, light and dark, readable at 320 px. They do not load the app. **Not on the live site: nothing was deployed.**
+- **Five pages of the app:** `#/legal/privacy`, `#/legal/terms`, `#/legal/delete`, `#/legal/licences` and `#/help` (`apps/mobile/legal`). One round arrow, no tabs. The words are fetched only when such a page opens and are kept for use without a connection. The phone apps open no mail link, so an address is words with a "Copy" button.
+- **Licences:** `tools/licences.ts` lists what really ships, from the build's own record: the code packages in the browser's files, two fonts, the icon set, and notices for the Wikibooks recipes, two recipes from old cookbooks, the chef portraits, the food values and the kitchen sounds. A package nobody has described stops the build.
+- **Beside a video:** "YouTube gets your internet address." (`apps/mobile/videos/player.ts`).
+- **Words cannot change unseen:** a test holds the SHA-256 of each version's words. New words need a new version.
+- **Not done:** Settings does not lead to these pages yet (built with the new settings pages). The interface words are in three languages, not 74. Erasing still needs a connection. There is no export file. The store forms are untouched.
+- **Tests:** `tests/unit/legal.test.ts`, `tests/e2e/legal.spec.ts`. `tests/unit/locales.test.ts` fails until the 16 new interface texts are in the other 71 languages.
+- **After a review, the same day.** Someone who did not write the texts read them against the code. What changed:
+  - **Erasing and the copy of the data** are now told as the app with the new settings pages does them (branch `work/ux`): Me, the gear, Settings, "Your data", "Erase my data", "Erase it" or "Keep it", "Start again", and "Download a copy". Erasing clears the device at once, with or without a connection. **These sentences are not true of this branch alone.** The two branches must be merged before anything is published.
+  - **Two new parts in the policy:** "How your information is protected" (HTTPS only, the cookie, the number worked out from its key, nothing loaded from other addresses, and no promise that nothing ever goes wrong) and "Links to other sites".
+  - **Said more exactly:** what a week sends, the line the server writes for each change to the cooking, that opening a recipe tells the server which dish, what else the device keeps, that a typed allergy would go to the AI reader with the line, "no advertising profile", the host's country.
+  - **Promises taken back:** a complaint is confirmed within 30 days as an aim. Notices are given "on this page", because the app has no notice. The terms no longer say who owns each picture and mark.
+  - **Help** carries "Kucino is not a medical device…" in its first answer.
+  - **The version stays `2026-12-28.1`** and the four fingerprints were replaced, because nobody had been shown the texts.
+  - **The unit test now also holds:** the 7 days and the cookie's name against `apps/api/http.ts`, the 24 hours against the offline clock, that no other period is in a text, that every button named in “ ” exists in the app under that name, that "encrypted" is said once and "account" only behind "no".
+  - **Small:** in a language written from the right the day and the version stay whole. On the public pages every link is 44 px to press. In the app the address of the page being read is words, not a link to itself.
+  - **Left for others:** the mailboxes, the live project's settings, the rights, the iPhone privacy file and the store forms. See [docs/legal/README.md](../legal/README.md), "What remains".
+
+## 28 December, Settings after review (Claude)
+
+- The legal and help pages are merged in. The one conflict in code was `apps/mobile/main.ts`.
+- Erasing empties the iCloud copy first and keeps a note until iCloud has answered. The sheet says at once that the device is cleared, names the 7 day limit, and says that Kucino needs a connection to open again.
+- A start that can no longer tell the server of an erasing says so once, with the number and dpo@nasrinai.com.
+- Behind "This did not open" the page comes by itself when the connection returns.
+- "Download a copy" is announced at once and waits 4 seconds for the server.
+- Allergies are all shown under the name. More than two countries read "Philippines, Italy +2".
+- Very large text: the theme tiles wrap, and the link to the privacy policy and a sheet's title wrap.
+- Tests: `tests/e2e/settings-values.spec.ts` is new; `your-data`, `phone`, `ask` and `settings-owed` grew.
+## 28 December, Settings and Me joined, and their words checked against the code (Claude)
+
+- Main and the "Me" page are merged in. The review section of the settings repairs is now number 50, because main took 47.
+- "Me": "Show all" never gets narrower than its words, goes under the heading where the text is very large, and has the colour of things to press. The number stays with the last word of its heading. Many countries read "Philippines, Italy +2", as in Settings. While the server is asked again after a lost connection the parts say "One moment…". The line about where things are kept is one line at 390 px in Filipino and Italian too.
+- A second open tab is told "Your data was erased on this device." and offers "Start again".
+- The hint in the search field of Settings is "Find", which is read to its end at very large text. A screen reader still hears "Search settings".
+- "Your data" no longer says "the country of your device's time zone". `placeOf()` in `apps/mobile/plan/wish.ts` knows three time zones and otherwise takes the country of the browser's language, so the line says "a country taken from your time zone or language". The two lines about a plan are one.
+- The voice sheet shows a browser two lines and a phone app three: nobody reads about a button they do not have.
+- Tests: `tests/e2e/profile-fits.spec.ts` is new; `settings`, `settings-values`, `your-data`, `profile` and `profile-page` changed with what the app now says.
+
 ## 28 December, 110 more recipes (Claude)
 
 - **Nearly every dish of the menu has a recipe now:** 327 written ones in `content/menu/recipes`, and four full ones. Only Khorkhog still says "coming soon": it needs stones at 230 °C in a closed pot, and nothing found shows that this is safe in a home kitchen.
@@ -615,3 +676,210 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Tests:** `tests/unit/drafts.test.ts` names the one dish that is still to come; the other rules for written recipes hold for all of them.
 - **Explore:** the dishes that got a recipe have a shelf of their own. Only Khorkhog stands under "Coming soon".
 - **Fixed, an old fault:** a page is drawn a moment before the browser shows it. What the server said in between was lost, so about one visit in twelve to Home had no favourites, and could have missed saved dishes. The page now catches up when it appears. `tests/e2e/hearts.spec.ts` holds the page back on purpose to prove it.
+
+## 28 December, three vegetarian menus and two North American dishes (Claude)
+
+- **The Vegetarian Table has 60 dishes instead of 20.** The owner sent two more menus. 31 dishes are new, nine were already in Kucino from another menu and now stand in both.
+- **Sharper pictures:** the first menu's pictures were cut from small pages (358 to 544 px). 16 dishes now have the owner's 1200 by 1600 ones. Each picture has its best part chosen by eye.
+- **Missing pictures found:** Chole Bhature and Adjarian Khachapuri had only a picture of their ingredients and now have all five. Colcannon has a fifth picture again, one without ham.
+- **Poutine and Tacos al Pastor** are the first two from the owner's North American book. Its other 278 recipes wait for pictures. Tacos al Pastor has four pictures: the one of the cooking has not come.
+- **Written and checked by different helpers:** five wrote the 33 recipes from the owner's pages, five others read them for food safety, allergens and equal numbers in three languages. Among what they changed: too much salt in the vegetable bibimbap, a filling that would have been left over, beans soaked before use, cassava water thrown away.
+- **What nobody has done:** cooked them, or checked them as a food authority.
+- **Large pictures:** `tools/library.ts` packs a picture that would be above 512 KB a little tighter, because the build takes none above that.
+- **The menu says how many dishes it holds** by counting them.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.
+
+## 28 December, clearer glass, and a swipe that went back (Claude)
+
+- **React Bits' GlassSurface was tried and is not used.** The owner asked for it. Its version of today (reactbits.dev/r/GlassSurface-TS-CSS, 251 KB of source, 49 KB to download on top of React) paints the page a second time into a canvas in every frame that moves, like the kit that made Kucino lag. On Kucino's own pages with a finger scrolling, processor seconds for the page and for drawing: Explore 5.1 and 6.1, against 0.95 and 1.44 with the page's own glass and 1.85 and 5.25 with the old kit; Home 3.6 and 3.2 against 0.56 and 0.68. One run each, with software drawing, while tests ran on the same machine; no real phone. No licence was found on its site or in the file, and none of its code is in Kucino.
+- **Its look is there without its engine:** small glass catches light in a fine line at its edge, and the bar at the foot is clearer (62 % instead of 72 % of the paper). The accent of the open tab is deeper there, so by calculation it stands out from food of any darkness better than before.
+- **A sideways swipe while a page still fades in no longer leads back.** Until the fade ends a finger lies on nothing of ours, and the browser took the swipe for its own way back. It happened in 4 of 32 tries of a script, and in 0 of 48 since.
+- **News is told once after a lost connection,** when the answer is known, so "Me" cannot stay at "One moment…".
+- Tests: a new one for the swipe. All are counted in the pull request.
+
+## 28 December, the lag (Claude)
+
+- Owner: "the site is lagging", "make sure kucino is super optimized for ios and android".
+- **The glass kit is off for everybody.** It copied the page and drew it again in every frame that moved: about three times the page's work and five to seven times the drawing while a finger scrolls, and 300 to 500 MB more memory. The page's own frosted glass is there instead and looks nearly the same. See [ui-kit.md](../design/ui-kit.md).
+- **Earlier speed checks were wrong about scrolling.** Their made-up scroll gesture never moved the page. The new ones send real touches and check that the page went somewhere.
+- **The browser tests now start as everybody does,** with the page's own glass. The tests of the kit turn it on themselves.
+- Not measured on a real phone.
+- **The 3D view, how it was measured:** in Chromium with software drawing, a window of 440 by 956 at 3x, old and new build by turns, three times each. Seconds are processor time, not time on a clock. A real phone draws with its own chip, so only the direction carries over.
+- **Turning a dish costs about 40 percent less drawing** when the phone falls behind: 28.5, 25.1 and 25.9 s before, 15.6, 15.7 and 11.8 s after, for the same swipes over a recipe. The slowest twentieth of the frames went from 750, 617 and 417 ms to 283, 283 and 217 ms. The old rule judged only frames that came close together, so the slowest phones were never noticed and drew every moving picture at full sharpness. Now it counts how long a move of the finger waits (`viewer/effort.ts`). On such a phone the dish is softer while it moves, and sharp again at rest. That was always meant to be so.
+- **A dish opens with half the shaders,** 15 instead of 31 for adobo. One set draws it turning, resting and refined. Opening on a processor four times slower kept the page busy 2522, 2044 and 2174 ms before and 2213, 1596 and 1708 ms after. The longest single stop went from 512, 657 and 742 ms to 305, 213 and 212 ms, because the page may answer a finger between the steps.
+- **The model is fetched while the 3D code is still loading,** not after it (`viewer/bytes.ts`). The time won on a slow connection was not measured.
+- **A finger comes first:** refining the resting picture stops at once when the page is touched or scrolled. A finished picture is kept behind a sheet and is not drawn again.
+- **Memory:** the graphics side holds 283 MB instead of 361 after one recipe, and 311 instead of 414 after ten dishes, since the working pictures and those of replaced materials are let go. The highest point while a dish is made is the same as before. The page's own share still grows by about 25 MB a dish, as before. The browser gives most of it back when memory is short: 574 MB went to 402.
+- **Scrolling a recipe past its dish** takes about a tenth less drawing (1.67, 1.82 and 1.72 s before, 1.57, 1.60 and 1.45 s after). The page's own work did not change measurably.
+- **A resting dish costs the same as before.** The vapour wakes the page less often on a screen of 120 frames a second; that could not be measured here.
+- **The still picture is the same:** adobo, adobo turned, sinigang and tonkotsu ramen at 3x, and adobo in the light version, differ by at most 1 of 255 in any dot.
+- **Tests:** `tests/e2e/still.spec.ts` counts and does not time: one set of shaders, no drawing after a sheet, refining waits for a finger, fewer dots while a slow phone turns a dish. All four fail on the build before. `tests/unit/effort.test.ts` holds the rule itself.
+
+- **The phone apps open the page again by themselves** when iOS or Android took its process away for memory, which happens mostly while the app is out of sight. Before, the person saw "Recipes unavailable" and a button. A second loss within a minute still asks. Android comes back to the page it was on.
+- **No white between the launch screen and the page on iPhone:** the web view, what is under it and the cover over it have the launch colour, and the web view lets it through until the first page is there.
+- **iPhones below iOS 26 get no boxes for Apple's glass.** The app said "no" to each after a quarter of a second; by then every bar, sheet and field had one more scrolling layer under it.
+- **120 Hz for the app's own animations on iPhone** (`CADisableMinimumFrameDurationOnPhone`). How often WebKit draws a page is not changed by it.
+- Checked with `tests/native/check.py` (24, Swift against stand-in SDKs) and `tests/native/host/run.py` (13, with a renderer taken away once and twice). None of it ran on a phone or was built with Xcode. Open questions for Codex: [review-request.md](review-request.md), section 51.
+- **A page is made once.** Every page asks the server again when it opens, and each of its three or four answers made the whole page anew, although they mostly said what was known. Explore was built twice on every visit, and more often on the first. The kitchen now tells pages only what is new (`apps/mobile/data.ts`). Tap on Explore from Home, processor slowed four times: the page's own code 372 ms before and 40 ms after, layout 237 and 88 ms, style 143 and 49 ms, all work of the page in the 2.5 s after the tap 2.07 s and 1.10 s.
+- **The names of countries** were made by building the device's whole list of names for each one: 142 ms of the 372 on Explore, which asks for several hundred. The list is built once for a language (`origin` in `apps/mobile/detail.ts`).
+- **Scrolling no longer looks up what is under the eye in every frame** (`apps/mobile/shell/place.ts`). That look is for a phone that is turned, and was the largest single piece of the page's work in a scroll. It is done once the page rests for 120 ms. Six swipes on Explore: 581 ms of work on the page's thread before, 325 ms after; on a region of the European menu 371 and 286 ms. Home did not change (399 and 397 ms).
+- **Opening takes two trips to the server less.** The letters and the five parts of the app that the first file needs are named in the page itself (`rel="preload"` and `rel="modulepreload"`, `tools/build.ts`). Before, the browser learned of the letters from the styles and of the parts from the first file. Explore, a dish and a menu opened by their address ask for the list of the menu at once and no longer after the collection has come. Plan, Planner and Explore opened by their address asked the server for the saved dishes twice, and ask once. Bytes did not change: 388 KiB of code before the app opens, 116 KB of styles, 67 KB of letters (not compressed).
+- **Looked at and left alone, with numbers:** pictures on cards are of the right size already (1.05 to 1.33 times what a screen with three dots to a pixel shows, 12 to 24 MB decoded for a first screen); nothing is left behind after 99 changes of page (the same nodes, listeners and memory as after 9); at rest the pages use no processor; there are at most four pieces of glass on a screen, the largest 400 by 58 px; nothing jumps (CLS 0 on ten pages).
+- **Not done:** the portraits on Chefs are up to twice the size their cards need (35 MB decoded for eight; their small copies are too small for a sharp phone, a middle size would have to be made). The two dishes beside a recipe are 1280 px pictures in places of 126 and 157 px (329 KB, 13 MB decoded): that is the 3D view's file. While one page fades into the next, about a quarter of a second and longer on a slow phone, a tap goes nowhere, as in a native app; letting it through is one line of CSS, but a second tap of an impatient finger would then land on the new page.
+- **Tests:** `tests/e2e/speed.spec.ts` counts, without a clock: every part the first file needs is named in the page and fetched once; a page is not made again when the server says the same; a scroll looks under the eye at most four times in two swipes and a turned phone still keeps its place; a page opened by its address asks once. The first three fail on the version before. All 330 browser tests ran once on this branch: one failed, because its click came while Home was still fading in; it waits for that now.
+- **Measured** in Chromium on a shared machine with drawing in software, so only counts, bytes and processor time are given. No WebKit and no phone: that the fewer trips show as time on a phone's network, and that the scroll is smoother there, is not shown.
+
+## 28 December, the legal pages are joined (Claude)
+
+- **Texts and layout are one now.** The top line of the public pages is the owner's picture: the way back at the left and the name of the page in the middle. "Delete account" and "Help" went to the end.
+- **The policy names the host's records** instead of saying "not yet confirmed": Vercel records addresses with city and country, the log it shows us is kept one day, and no other period is known. Read in search results, since Vercel's pages could not be opened from here.
+- **In another language** the list of button names is a card like the others.
+- **Tests:** legal, settings, profile and profile-page in the browser (80), all unit tests.
+
+## 28 December, legal pages (Claude)
+
+- **Kucino has a privacy policy, terms of use, a page on erasing and help.** The words are in one file, `content/legal/documents.json`, each text with a version (`2026-12-28.1`). They are short sentences, in English. **No lawyer has read them.**
+- **They say what the code does**, and what is not done: no account, what stays on the device, what a plan sends and that it is not kept, what the server keeps under a random number, the cookie of 7 days, allergies and diet as sensitive information, the offline copy, the iCloud copy, the microphone, YouTube, the web host, AI. No keeping period is promised, because none is set. [docs/legal/README.md](../legal/README.md) sets each sentence against file and line.
+- **Four public pages in the web build:** `/privacy`, `/terms`, `/delete-data` and `/support` (`tools/legal.ts`). Plain documents with one stylesheet, no script and no style of their own, light and dark, readable at 320 px. They do not load the app. **Not on the live site: nothing was deployed.**
+- **Five pages of the app:** `#/legal/privacy`, `#/legal/terms`, `#/legal/delete`, `#/legal/licences` and `#/help` (`apps/mobile/legal`). One round arrow, no tabs. The words are fetched only when such a page opens and are kept for use without a connection. The phone apps open no mail link, so an address is words with a "Copy" button.
+- **Licences:** `tools/licences.ts` lists what really ships, from the build's own record: the code packages in the browser's files, two fonts, the icon set, and notices for the Wikibooks recipes, two recipes from old cookbooks, the chef portraits, the food values and the kitchen sounds. A package nobody has described stops the build.
+- **Beside a video:** "YouTube gets your internet address." (`apps/mobile/videos/player.ts`).
+- **Words cannot change unseen:** a test holds the SHA-256 of each version's words. New words need a new version.
+- **Not done:** Settings does not lead to these pages yet (built with the new settings pages). The interface words are in three languages, not 74. Erasing still needs a connection. There is no export file. The store forms are untouched.
+- **Tests:** `tests/unit/legal.test.ts`, `tests/e2e/legal.spec.ts`. `tests/unit/locales.test.ts` fails until the 16 new interface texts are in the other 71 languages.
+- **After a review, the same day.** Someone who did not write the texts read them against the code. What changed:
+  - **Erasing and the copy of the data** are now told as the app with the new settings pages does them (branch `work/ux`): Me, the gear, Settings, "Your data", "Erase my data", "Erase it" or "Keep it", "Start again", and "Download a copy". Erasing clears the device at once, with or without a connection. **These sentences are not true of this branch alone.** The two branches must be merged before anything is published.
+  - **Two new parts in the policy:** "How your information is protected" (HTTPS only, the cookie, the number worked out from its key, nothing loaded from other addresses, and no promise that nothing ever goes wrong) and "Links to other sites".
+  - **Said more exactly:** what a week sends, the line the server writes for each change to the cooking, that opening a recipe tells the server which dish, what else the device keeps, that a typed allergy would go to the AI reader with the line, "no advertising profile", the host's country.
+  - **Promises taken back:** a complaint is confirmed within 30 days as an aim. Notices are given "on this page", because the app has no notice. The terms no longer say who owns each picture and mark.
+  - **Help** carries "Kucino is not a medical device…" in its first answer.
+  - **The version stays `2026-12-28.1`** and the four fingerprints were replaced, because nobody had been shown the texts.
+  - **The unit test now also holds:** the 7 days and the cookie's name against `apps/api/http.ts`, the 24 hours against the offline clock, that no other period is in a text, that every button named in “ ” exists in the app under that name, that "encrypted" is said once and "account" only behind "no".
+  - **Small:** in a language written from the right the day and the version stay whole. On the public pages every link is 44 px to press. In the app the address of the page being read is words, not a link to itself.
+  - **Left for others:** the mailboxes, the live project's settings, the rights, the iPhone privacy file and the store forms. See [docs/legal/README.md](../legal/README.md), "What remains".
+- **After a second check, the same day.** A reader tried the texts in a browser and found thirteen faults. What changed:
+  - **Said truly now:** the country sent with a plan comes from the time zone or, where Kucino does not know it, from the language. YouTube learns which video plays and that it plays in Kucino. Balanced macros are in the lists. "Me", "AI Plan", "Planner" and "Settings" each show part of the answers. Nobody is said to have written or checked the Filipino and Italian.
+  - **New in the texts:** what an e-mail to Kucino brings and how long it stays. What to do when the connection breaks off while erasing (tried in a browser: the server had erased, the device had not, and erasing once more after opening again cleared it). That the app and each browser have their own data.
+  - **Settings** says what the policy says: "Kept only on this device. Sent to Kucino just to make your plan, never stored there." and "Hearts and cooked dishes are also on Kucino's server, under a random number."
+  - **In another language** a text starts with the buttons it names, each beside the words the app shows (`apps/mobile/legal/names.ts`).
+  - **Android** says "Kucino listens only while “Talk” is on. No sound leaves your phone." and waits for "Continue" before the phone asks for the microphone (`apps/mobile/voice/told.ts`). Not tried on a phone.
+  - **The iPhone privacy file** declares a user ID, other user content and product interaction. Codex confirms.
+  - **Not done, and why:** the sentence on providers' equal protection and a keeping period, because nobody has the host's agreement. Apple's labels and Google's Data safety form, which are filled in the stores.
+  - **The version stays `2026-12-28.1`**, four fingerprints were replaced. The two new interface texts are in all 71 catalogues, written by machine.
+
+## 28 December, the legal pages say what the app does today, and Settings leads to them (Claude)
+
+- **The texts were ahead of the app.** They described settings pages that are not live: a page "Your data", a button "Download a copy", "Erase it", "Keep it", "Start again", erasing without a connection, and a random number shown to the person. Every such sentence was rewritten in `content/legal/documents.json`, in the policy, the erase page, the account page and help. The terms did not change.
+- **Erasing, as it is:** Me, the gear, "Erase my data", "Yes, erase it". It needs a connection. The server is told first and the device is cleared only after its answer. Without a connection nothing is erased and Kucino says "No connection. Try again." Language, looks and a few notes of the app stay.
+- **A copy:** there is no button for one. The texts say so, and that a request by e-mail may fail because Kucino knows no name. No text asks for a number a person cannot see.
+- **The version stays `2026-12-28.1`**, because nobody has been shown the texts. Four fingerprints are new in `tests/unit/legal.test.ts` and `docs/legal/README.md`. The test awaits no name any more, and refuses the names of the pages that are not here.
+- **Settings ends with five plain links:** Privacy policy, Terms of use, Erase your data, Licences, Help (`apps/mobile/settings/papers.ts`). Words only, 44 px to press, no frame and no fill. Both stores ask for the policy inside the app.
+- **Languages:** the 17 interface texts of these pages are now in all 71 catalogues, written by machine. No native speaker has read them.
+- **Tests:** `tests/e2e/legal.spec.ts` walks Home, Me, Settings, each link and back, and erases for real: with a saved dish and a cooking on the server, nothing goes without a connection, and with one the device and the server are empty and the look stays.
+- **Not done:** no lawyer has read the texts. Nothing was put on the live site, so the five public addresses still answer 404 there until the owner says yes to a deployment. When the cookie ended while the app was open, erasing says "No connection" although there is one; the texts say so.
+
+## 28 December, the legal pages in the layout the owner showed (Claude)
+
+- **The owner sent a picture of the same kind of page in their other app and said: "follow exactly the layout here".** Only its layout was taken, no word of it. The pages in the app and the public pages now share it, from top to bottom:
+  - A plain top line: an arrow and "Back", and the name of the page in the middle. No round button and no glass. On the public pages it is an arrow and "Kucino", with "Delete account" and "Help" at the right.
+  - A card with "Kucino by NasrinAI", the title and the day, and Kucino's own mark at its end.
+  - One bar with three equal tabs: Terms, Privacy, Erase data. In the app the fill glides by `transform`, the text changes in place, and one step back leaves all three.
+  - "On this page", folded shut. Open it is a card with the name of every part. A name leads to its part and takes the focus along.
+  - One flat card for every part. The page makes the numbers, so the texts and their fingerprints did not change, and a screen reader is not told them.
+  - The version, "Delete account" and "Back to contents" ("Back to top" on the public pages).
+- **"Delete your account" and Help** have no tabs and no list. Help is one card of questions that unfold. Licences has the same top line and heading card.
+- **Colours:** Kucino's own. In dark the ground is `--night`, the darkest tone, and the cards are `--paper`. In light the ground is `--soft` and the cards are white, because white on `--paper` can hardly be seen. The open tab is `--action` with white in light and `--gold` with dark words in dark, over 4.5:1 in every theme and accent.
+- **Sizes:** the picture is from a phone 440 px wide. The letters are measured against it there: "Back" is 14 px and the page's name 16 px, because Kucino's letters are wider than those of the other app. A text is never under 14 px and a label never under 13 px. Tabs stay 44 px high, so on a narrower phone they look a little taller than in the picture.
+- **The same in the app and on the web:** the rest of the app grows a little with the screen (17 px on a 440 px phone). These pages do not. They start from the reader's own size, 16 px unless they changed it (`--letter` in `apps/mobile/style.css`), and still grow with it. On Apple devices that size comes from Dynamic Type; that part was not tried on an iPhone.
+- **On paper:** both sheets have print rules. There is all of the text, dark on white, without tabs, lists, links of the frame or buttons, and the answers of Help stand open. That last part needs a browser of 2025 or later; in an older one, open the answers first.
+- **Large text:** a name that does not fit in the top line is left out whole instead of cut, since the same words are in the card below. When the tabs go under each other the fill stays inside their bar.
+- **The public pages still have no script** and no style written into them. The line that they are in English moved from the top to the foot, so the heading card is the one in the picture. The three contacts stay.
+- **Code:** `apps/mobile/legal/frame.ts` (top line, card, tabs), `contents.ts` (list and foot), `apps/mobile/shell/mark.ts` (the mark as numbers, for the app and the build), `tools/legal.ts`, `content/legal/pages.css`.
+- **Languages:** five new texts in all 71 catalogues, written by machine. No native speaker has read them.
+- **Tests:** the tabs and their one step back, the glide and its absence with reduced motion, contrast in every theme and accent, "On this page", the public pages with scripts switched off, the mirrored frame in Arabic, and nothing wider than the screen at 320, 390, 834 and 1440 with text at 100 and 200 percent.
+
+## 28 December, Me and Settings joined with the legal pages (Claude)
+
+- **For a person:** Settings and "Me" are two pages, each with its own way in. "Your data" is two short lines, the policy, "Download a copy" and "Erase my data". The copy is a page that opens by a tap. Erasing works without a connection and says in two sentences what happened. Find in Settings knows everyday words ("delete", "dark mode", "nuts") in every language. "Me" shows what is cooking now, and says why dishes are hidden.
+- **Joined:** the legal pages, their layout and the glass kit switched off came from `claude/wonderful-newton-7jushj`. Settings keeps its own rows and leads to the policy, help, the terms and the licences. "Erase your data" is on "Your data", beside the policy.
+- **Legal texts:** the privacy policy, the erase page, the account page and help say what the joined app does, as version 2026-12-28.2. The terms did not change. See [docs/legal/README.md](../legal/README.md).
+- **Opening:** the making of the copy is fetched behind the first page and kept, so the code before the app opens stays under its limit (416 of 420 KiB).
+- **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
+- **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.
+
+## 28 December, seven more vegetarian menus (Claude)
+
+- **The Vegetarian Table has 200 dishes instead of 60.** The owner sent menus 4 to 10 of the book: 140 dishes, five pictures each, all 700 there. 127 are new to Kucino (library numbers v060 to v186, in the book's order). 13 were already in Kucino without meat and keep their recipe, their 3D and their pictures: pav bhaji, ema datshi, rømmegrøt, karjalanpiirakat, æbleskiver, Kaiserschmarrn, shopska salata, fërgesë, varenyky with cherries, šaltibarščiai, Eton mess, gulab jamun and mango sticky rice.
+- **A dish of its own where Kucino's has meat or fish:** Poutine with Mushroom Gravy, Vegetarian Welsh Rarebit, Bryndzové Halušky with Smoked Tofu, Vegetable Momo, Three-Cup Mushrooms and Som Tam Jay.
+- **Rømmegrøt has five pictures again.** Its fifth showed cured ham and was hidden; the new one shows the same porridge on the table without it.
+- **Pictures:** 636 new ones, 1200 by 1600, made by `tools/library.ts` as before. Each has its best part chosen by eye, and the cut cards were looked at on sheets.
+- **126 dishes say "Coming soon"** until their recipes are written; they show their pictures and their country. Humita en Cazuela is written, from the owner's page, doubled to four.
+- **What each dish holds** (`diet.json`) is read from the book's line of ingredients only: all vegetarian, as the book means its cheeses; halal is undecided for 35 where a bought thing decides (soy sauce, stock, vinegar, vanilla, ice cream, bought sauces) and no for Three-Cup Mushrooms, which names rice wine.
+- **41 countries are new to Kucino.** Their names come from the phone itself, as for the others; Kucino keeps no list of names or flags.
+- **The menu page is long:** 100 rows of two cards on a phone, about 33 screens. It scrolls as before and loads each picture only when it comes near. It has no parts and no search of its own; nothing was redesigned.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers. The test of dishes still to come allows the new vegetarian ones and nothing else.
+
+## 28 December, the 126 recipes of menus 4 to 10 (Claude)
+
+- **Every dish of The Vegetarian Table has its recipe:** 126 new ones, in English, Filipino and Italian. The ingredients, origin, drink and steps are the owner's book, doubled from two to four; water, salt, frying oil and bought parts are added and named in `unsure`. Helpers wrote them from the book and search extracts; nobody has cooked one.
+- **A second reader went through all 126** against the book, the pictures and the safety list, and changed 42. The main ones: Gallo Pinto's safety note now says how dried beans are made safe; Rice and Peas says why its beans are tinned; Num Ansom Chek soaks its rice in the fridge; Luqaimat fills the pan a third with oil, not half; poha, Som Tam Jay and bisi bele bath warn about whole nuts and small children; crema and sour cream ask for one without gelatine; herbs written in millilitres are in grams; Italian ranges said "25 o 30" and now say "25-30".
+- **What each dish holds:** the writers' facts are in `diet.json`. Halal is undecided for 40 of the 127 (was 35): pistachio baklava, knafeh, krompiruša (bought pastry), klepon (pandan paste) and Shwe Yin Aye (bought jelly and bread) are no longer called halal. Fifteen rows changed; `tools/allergy-facts.ts` then added sulphites to Three-Cup Mushrooms and changed no other dish.
+- **A Worcestershire sauce called vegetarian** no longer counts as fish in `tools/allergy-facts.ts` (Codex's domain: section 55 of the review request).
+- **Tests:** `tests/unit/drafts.test.ts` asks for a recipe for every vegetarian dish again and allows only khorkhog to be missing. 403 unit tests pass.
+
+## 29 December, the vegetarian menu by part of the world (Claude)
+
+- **For a person:** 200 dishes in one list were 33 screens. They now stand in eight parts, chosen by picture as in the European menu: East, Southeast, South and West Asia, Africa, Europe, the Americas, and the sweets of everywhere.
+- **How:** `content/menu/menus.json` keeps the dishes in that order and says where each part ends. The names of the parts are in all 71 catalogues, from the Unicode language data (CLDR).
+- **Waiting:** vakalolo, isombe, matapa and kondowole show their pictures and "coming soon". Their recipes are in `content/menu/held` until a food expert has read them: raw cassava is poisonous.
+- **Tests:** every dish is in one part, each part has the picture of its own dish, and only sweets stand under sweets.
+
+## 29 December, glass that bends and a drop that magnifies (Claude)
+
+- **For a person:** the bar and the round buttons bend the food behind them at the edge, as on iOS 27. A finger on the tabs lifts a drop of clear glass that stands proud of the bar, magnifies the mark under it, follows, and opens the tab it is let go over. Switches have the wide iOS knob, clear while pressed.
+- **How:** `apps/mobile/shell/{bend,curve,drop,spring}.ts`, all fetched behind the first page. See "The glass that bends" in [ui-kit.md](../design/ui-kit.md). React Bits' GlassSurface was the model for look, sizes and springs. No code of it is in the repository.
+- **Speed:** the first version cost twice the page work of a scroll, because the map of the shape was three times as fine as it had to be and went along with every frame. Now it costs what frosted glass costs.
+- **Not done:** Safari cannot bend this way and keeps frosted glass, with the drop. Measured with software drawing only, never on a phone.
+- **Tests:** the shape, the springs on a slow and a fast screen, the drop with a finger, a tap and the keyboard, less motion, more contrast, and a browser that cannot bend.
+
+## 29 December, what is stored and what is not (Claude)
+
+- **Legal texts:** the privacy policy says it in two short lists after "In short", and help points there. Version 2026-12-28.3 of both. How Kucino works did not change. The lists for signed-in people are named in the version that opens signing in.
+- **Less code before the app opens:** the part that splits a large menu by region is fetched when such a menu is opened (418 KiB, limit 420). Without it the menu is one long list.
+- **Tests:** the fingerprints of both texts, all 200 vegetarian dishes counted over eight parts, and the menu without the code that splits it.
+
+## 29 December, one warning triangle (Claude)
+
+- **Owner:** "make this the triangle warning icon", with a picture of the round mark in the allergy notice.
+- **Every allergy mark** is now the soft triangle that already stood on the cards with a warning: the notice on a dish, the list under Safety, Me, Settings and the line in the plan chat. The round one left the icon file.
+- **Tests:** see the pull request.
+
+## 28 December, six rebuilt dishes in 3D (Claude)
+
+- **Six dishes built anew from their photographs** passed the check of a second reader, who scored each 8 of 10: galbi, tteokbokki, masala dosa, dongpo pork, pav bhaji and karimeen pollichathu. The first two replace their old models. The other four had photographs only and now stand on their page in 3D, so 46 dishes to come do. Meat, bones, rice cakes, onion and sesame are bodies of their own, not a raised picture.
+- **How wet each spot is** is painted into these six by the forge, and the viewer follows it: sauce shines, bread does not (`viewer/moist.ts`). Parts the eye passes through are drawn from the lowest face up (`viewer/clear.ts`). A plate of brushed metal mirrors the lamp as a streak (`viewer/metal.ts`). Only a model that carries these marks gets them. Two of the 40 older dishes were drawn before and after, and not one dot changed.
+- **Lighter files** (`tools/slim.ts`, run by `tools/plated.ts`). It takes out triangles that move a surface by less than a tenth of a millimetre, about half a dot on a phone, and is stricter with polished vessels, whose mirrored lines broke at first. Pictures become 1024 dots wide, their bumps 720. In KB, the rebuilt model before and after:
+
+| Dish | Full | Light | Triangles, full |
+| --- | --- | --- | --- |
+| Galbi | 6,727 to 1,905 | 2,079 to 1,220 | 291,726 to 121,909 |
+| Tteokbokki | 6,593 to 2,266 | 2,072 to 1,463 | 252,143 to 137,252 |
+| Masala dosa | 3,071 to 1,576 | 1,119 to 1,051 | 131,213 to 60,359 |
+| Dongpo pork | 2,582 to 1,293 | 1,080 to 955 | 112,047 to 48,613 |
+| Pav bhaji | 2,205 to 1,170 | 822 to 990 | 135,266 to 71,464 |
+| Karimeen pollichathu | 2,572 to 1,248 | 1,007 to 838 | 109,304 to 37,441 |
+
+- **Heavier than what they replace.** The old galbi was 1,135 KB in full and 461 light, the old tteokbokki 1,125 and 478. The new ones are up to three times that and have about twice the triangles in full. Tteokbokki is now the heaviest dish. `content/plated` grows from 78 to 91 MB.
+- **Found by looking:** the first slimmed dongpo pork had dark tears in its skin. A fine fold has corners that look down, and once the fold was flat they lit whole triangles from the wrong side. `tools/mend.ts` turns such a corner when the surface around it has grown.
+- The limits of `tools/validate.ts` did not change. The light model of pav bhaji grew, because one photograph that many pieces wear now keeps its full size there too.
+- **Looked at** in this version's viewer, full and light, from the front, the back, low and close, beside the pictures of the check. No dish looks worse in the end, so none stayed out.
+- **What the check left open,** none of it stopped a dish:
+  - Galbi: from behind, a smooth orange-brown band along the cut edge. The plate is yellower and flatter than in the photograph.
+  - Tteokbokki: a raised pale ring round the yolk. The rice cakes have round ends and a dull tan surface, not slanting cuts.
+  - Masala dosa: the potato is smooth and waxy, the tear a clean cut. A thin seam runs along the side, and the pattern inside the open end is mirrored.
+  - Dongpo pork: one band of fat and one of meat, where the photograph has several with fibres. The skin is lighter and less wet.
+  - Pav bhaji: the sides of the buns are smooth and shine like wax. The coriander is wet and lumpy, the lemons have no peel.
+  - Karimeen pollichathu: tail and fins are thick and ribbed like shells. From above, dark notches in the rim beside the leaf.
+- **The builder and the forge that made these six are not in this branch.** The scripts here cannot make them again. See [tools/plated/README.md](../../tools/plated/README.md).
+- **Not done:** nothing was tried on a phone. The other rebuilt dishes did not pass the check and stay out.
+- **Tests:** `tests/unit/moist.test.ts`, `tests/unit/slim.test.ts`, `tests/unit/mend.test.ts`, and two of the six in `tests/e2e/plated.spec.ts`.

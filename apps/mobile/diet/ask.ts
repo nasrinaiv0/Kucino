@@ -14,7 +14,9 @@ import { button, el, fill, icon, motion, t } from '../ui.ts'
 import { answers, keepAnswers } from './choice.ts'
 import { landsFor } from './countries.ts'
 import { anything } from './kept.ts'
-import { allergies, countries, type Draft, eating, type Question } from './steps.ts'
+import { countries } from './loved.ts'
+import { isPaper, papersLine } from './papers.ts'
+import { allergies, type Draft, eating, type Question } from './steps.ts'
 
 const ORDER = ['eat', 'allergies', 'countries'] as const
 export type Asked = (typeof ORDER)[number]
@@ -45,12 +47,11 @@ function keeps() {
     return false
   }
 }
-/** The same questions again, from the settings, with the answers given before. */
-export const askAgain = (ask: Ask) => open(ask, false)
-/** One of them by itself, from the page about this person. */
+/** One of them by itself, with the answer given before, from "Me" or from the settings. */
 export const askOne = (ask: Ask, what: Asked) => open(ask, false, ORDER.indexOf(what))
 
-function open({ kitchen, origin, done }: Ask, first: boolean, only?: number) {
+function open(ask: Ask, first: boolean, only?: number) {
+  const { kitchen, origin, done } = ask
   const start = only ?? 0
   const end = only ?? STEPS - 1
   let step = start
@@ -73,7 +74,7 @@ function open({ kitchen, origin, done }: Ask, first: boolean, only?: number) {
   const page = el('div', 'ask-page')
   const go = button('primary', null, () => later())
   const pass = button('plain ask-pass', null, () => {
-    question?.pass.does()
+    question?.pass?.does()
     later()
   })
   let question: Question | null = null
@@ -85,7 +86,7 @@ function open({ kitchen, origin, done }: Ask, first: boolean, only?: number) {
       answered = true
       setTimeout(later, motion() ? SEEN : 0)
     }
-    if (at === 0) return eating(draft, soon, set, next, answered)
+    if (at === 0) return eating(draft, soon, set, next, answered, first && papersLine(read), first)
     const last = first ? t('Start', 'Simulan', 'Inizia') : t('Done', 'Tapos', 'Fatto')
     if (at === 1) return allergies(draft, set, at === end ? last : t('Next', 'Susunod', 'Avanti'))
     return countries(draft, landsFor(draft.eat, kitchen.every, soon), origin, set, last)
@@ -103,7 +104,8 @@ function open({ kitchen, origin, done }: Ask, first: boolean, only?: number) {
     back.hidden = first && at === start
     go.hidden = next.go === null
     go.textContent = next.go
-    pass.textContent = next.pass.label
+    pass.hidden = next.pass === null
+    pass.textContent = next.pass?.label ?? ''
     const status = fill(t('Step {n} of {total}', 'Hakbang {n} sa {total}', 'Passaggio {n} di {total}'), {
       n: at + 1,
       total: STEPS,
@@ -130,6 +132,17 @@ function open({ kitchen, origin, done }: Ask, first: boolean, only?: number) {
     // The app is drawn again with the answers before it is shown.
     done()
     leave()
+  }
+  /** Someone goes to read the terms or the policy first. The questions come back when they do. */
+  function read(href: string) {
+    leave()
+    location.hash = href
+    const back = () => {
+      if (isPaper(location.hash)) return
+      window.removeEventListener('hashchange', back)
+      open(ask, first, only)
+    }
+    window.addEventListener('hashchange', back)
   }
   function leave() {
     if (gone) return

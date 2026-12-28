@@ -4,7 +4,7 @@
  */
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { allergenWord } from '../facts/allergy.ts'
-import { ChartPie, ChevronRight, type Glyph, Heart, WarningCircle } from '../icons.ts'
+import { ChartPie, ChevronRight, type Glyph, Heart, Warning } from '../icons.ts'
 import { button, el, fill, icon, inSentence, t, writing } from '../ui.ts'
 import type { Food } from './food.ts'
 import { balanceName, foodSheet, foodTitle } from './food-sheet.ts'
@@ -44,7 +44,7 @@ export function foodLine({ cards, food, change }: Options) {
       const parts = [
         out.length > 0 &&
           part(
-            WarningCircle,
+            Warning,
             fill(t('No {foods}', 'Walang {foods}', 'Senza {foods}'), { foods: short(out, 'disjunction') }),
           ),
         liked.length > 0 &&

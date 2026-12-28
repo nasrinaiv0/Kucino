@@ -9,6 +9,7 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.util.AndroidRuntimeException;
 import android.view.Gravity;
 import android.view.View;
@@ -44,6 +45,7 @@ import java.util.Set;
 
 public final class RecipeActivity extends Activity {
     private static final String PLACE = "place";
+    private static final long MINUTE = 60_000;
 
     private FrameLayout frame;
     private WebView page;
@@ -55,6 +57,8 @@ public final class RecipeActivity extends Activity {
     private String place = Navigation.HOME;
     /** Kept registered only while the page can go back, so Android can show its own way home. */
     private OnBackInvokedCallback back;
+    /** When Android last took the page's renderer away. */
+    private long lost = -MINUTE;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -234,7 +238,7 @@ public final class RecipeActivity extends Activity {
 
         @Override
         public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-            fail(view);
+            reopen(view);
             return true;
         }
     }
@@ -260,6 +264,26 @@ public final class RecipeActivity extends Activity {
             if (failed != page || isFinishing() || isDestroyed()) return;
             disposePage();
             showRetry(R.string.offline);
+        });
+    }
+
+    /**
+     * Android takes the page's renderer away when memory runs short, mostly while the app is out
+     * of sight. The page opens again by itself where it was. Twice within a minute is a page that
+     * cannot stay, and then the person is asked.
+     */
+    private void reopen(WebView gone) {
+        // Do not destroy a WebView inside its own callback.
+        frame.post(() -> {
+            if (gone != page || isFinishing() || isDestroyed()) return;
+            String shown = gone.getUrl();
+            if (Navigation.isPage(shown)) place = shown;
+            long now = SystemClock.elapsedRealtime();
+            boolean again = now - lost < MINUTE;
+            lost = now;
+            disposePage();
+            if (again) showRetry(R.string.offline);
+            else startPage();
         });
     }
 

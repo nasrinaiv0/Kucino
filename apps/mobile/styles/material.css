@@ -37,6 +37,39 @@
   /* Bars, buttons and fields are clearer than a sheet, so their quiet words are less quiet. */
   .material:not(.sheet-panel) {
     --muted: color-mix(in srgb, var(--ink) 92%, transparent);
+    /* Light from above on the left, which glass this small catches in a fine line at its edge
+       and once more, weaker, where it leaves again. After React Bits' glass surface, whose own
+       engine draws the page a second time in every frame that moves. This is drawn once. */
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #fffffff2, inset -1px -1px 1px -0.5px #ffffff99, inset 0 0 14px #ffffff66,
+      inset 0 10px 16px -12px #ffffffbf;
+  }
+  :root[data-appearance="dark"] .material:not(.sheet-panel) {
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #ffffff80, inset -1px -1px 1px -0.5px #ffffff40, inset 0 0 16px #fbf7f212,
+      inset 0 12px 18px -14px #fbf7f247;
+  }
+  /* Glass that bends what is behind it at its edge (shell/bend.ts). One even veil, not a rim and
+     a middle: the colour of the food goes through all of it, and the bend shows by itself. */
+  .bends {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .material.bent {
+    --glass: color-mix(in srgb, var(--paper) 40%, transparent);
+    --frost: var(--bend) saturate(1.7) brightness(1.12);
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #ffffff, inset -1px -1px 1px -0.5px #ffffffb3, inset 0 0 6px #ffffff66,
+      0 0 0 0.5px #2b1a1414;
+  }
+  :root[data-appearance="dark"] .material.bent {
+    --glass: color-mix(in srgb, color-mix(in srgb, var(--paper) 78%, #ffffff) 30%, transparent);
+    --frost: var(--bend) saturate(1.7) brightness(0.74);
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #ffffff8c, inset -1px -1px 1px -0.5px #ffffff4d, inset 0 0 6px #ffffff1f,
+      0 0 0 0.5px #00000066;
   }
   /* Small glass turns with what is behind it, and what stands on it turns with the glass. */
   :root:not([data-appearance="dark"]) .material[data-lg-tone="dark"] {

@@ -1,0 +1,423 @@
+/*
+ * The settings: one list of short rows in soft groups with a field to find one in, the page
+ * about the look, and "Your data". Nothing here has a line around it or between its rows:
+ * groups are told apart by space and by the tone of their surface.
+ */
+@layer settings {
+  :root {
+    /* The one red thing: erasing. Checked on paper and on the soft surface of every theme. */
+    --danger: #a3261c;
+  }
+  :root[data-appearance="dark"] {
+    --danger: #ffb4a8;
+  }
+  .settings .page-scroll > :is(.set-find, .set-none, .look-body, .data-body) {
+    max-width: 34rem;
+  }
+  /* The field: a soft fill, a mark, and the words typed. */
+  .set-find {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 16px;
+    border-radius: 22px;
+    background: var(--soft);
+    color: var(--muted);
+  }
+  .set-find svg {
+    flex: none;
+  }
+  .set-find input {
+    flex: 1;
+    min-width: 0;
+    min-height: max(48px, var(--tap));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 500;
+    appearance: none;
+  }
+  /* The browser's own cross has its own colour in every theme and is too small for a thumb. */
+  .set-find input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .set-find input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .set-find:focus-within {
+    box-shadow: var(--focus-in);
+  }
+  .set-none {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  /* One column on a phone. Wider, the groups flow into two and three, and none is ever split. */
+  .set-groups {
+    margin-top: 22px;
+    column-gap: 28px;
+    columns: 1;
+  }
+  .set-group {
+    break-inside: avoid;
+    padding-bottom: 22px;
+  }
+  .set-group h2 {
+    margin: 0 14px 8px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .set-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: var(--large);
+    background: var(--soft);
+    /* Measured in letters below, so very large text is told apart from a narrow phone. */
+    container-type: inline-size;
+  }
+  .set-list > .set-out {
+    display: none;
+  }
+  .set-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: max(48px, var(--tap));
+    padding: 8px 10px;
+    border-radius: 18px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 560;
+    line-height: 1.3;
+    text-align: start;
+    text-decoration: none;
+    transition: transform 0.4s var(--snap);
+  }
+  .set-row:active {
+    transform: scale(0.985);
+  }
+  .set-row:focus-visible {
+    box-shadow: var(--focus-in);
+  }
+  .set-row > svg:first-child {
+    flex: none;
+    color: var(--muted);
+  }
+  .set-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    /* A long word breaks with a hyphen where the language has rules for it, not just anywhere. */
+    hyphens: auto;
+  }
+  .settings :is(.primary, .danger, .secondary) > span {
+    hyphens: auto;
+  }
+  /*
+   * What it is set to, on the far side, in as many as two lines. Where both do not fit on one
+   * line it gives way first, down to its longest word, so the name stays whole while it can.
+   */
+  .set-now {
+    flex: 0 100000 auto;
+    min-width: min-content;
+    max-width: 50%;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: end;
+    overflow-wrap: break-word;
+    font-variant-numeric: tabular-nums;
+  }
+  .set-go {
+    flex: none;
+    color: var(--muted);
+  }
+  /* A value of which no word may be hidden: it goes under the name and takes the lines it needs. */
+  .set-whole {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .set-whole > .set-name {
+    flex-basis: 40%;
+  }
+  .set-whole > .set-go {
+    order: 1;
+  }
+  .set-whole > .set-now {
+    order: 2;
+    flex-basis: 100%;
+    display: block;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    padding-inline-start: 34px;
+    text-align: start;
+  }
+  [dir="rtl"] .set-go {
+    transform: scaleX(-1);
+  }
+  /* The switch. The whole row is pressed; this only shows which way it stands. Its shape
+     is that of every switch (plan.css). */
+  .set-track {
+    background: color-mix(in srgb, var(--ink) 26%, transparent);
+  }
+  [aria-checked="true"] > .set-track {
+    background: var(--action);
+  }
+  :root[data-appearance="dark"] [aria-checked="true"] > .set-track {
+    background: var(--gold);
+  }
+  :root[data-appearance="dark"] [aria-checked="true"]:not(:active) > .set-track i {
+    background: var(--roast);
+  }
+  /* With very large text there is no room side by side: what a row is set to goes under its name. */
+  @container (max-width: 15em) {
+    .set-row {
+      flex-wrap: wrap;
+      row-gap: 2px;
+    }
+    .set-name {
+      flex-basis: 40%;
+    }
+    .set-go,
+    .set-track {
+      order: 1;
+    }
+    .set-now {
+      order: 2;
+      flex-basis: 100%;
+      min-width: 0;
+      max-width: none;
+      overflow-wrap: anywhere;
+      padding-inline-start: 34px;
+      text-align: start;
+    }
+  }
+  .set-maker {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  /* On a phone with very large text a long name, "Appearance", stays in one piece. */
+  @media (max-width: 480px) {
+    .settings .page-head h1 {
+      font-size: min(2.3rem, 11vw);
+    }
+  }
+  @media (min-width: 834px) {
+    .set-groups {
+      columns: 2;
+    }
+  }
+  @media (min-width: 1200px) {
+    .set-groups {
+      columns: 3;
+    }
+  }
+
+  /* The look. */
+  .look-body,
+  .look-parts,
+  .look-part,
+  .data-body,
+  .data-part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .look-body {
+    gap: 26px;
+    justify-items: start;
+  }
+  .look-body > :not(.secondary) {
+    width: 100%;
+  }
+  .look-parts {
+    gap: 22px;
+  }
+  .look-part {
+    gap: 10px;
+  }
+  :is(.look-part, .data-part) h2 {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  /* With very large text or long names the third theme goes to a second row, and stays whole. */
+  .look-part .looks {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .look-part .look {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+  .look-part .swatches {
+    width: 100%;
+    margin-top: 0;
+  }
+  .look-part .segments button {
+    min-height: var(--tap);
+  }
+  /* A little of the app in the colours chosen: a card, its words, and the colour of a button. */
+  .look-sample {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: var(--large);
+    background: var(--card);
+    box-shadow: var(--shade);
+    color: var(--ink);
+  }
+  .look-sample-mark {
+    flex: none;
+    color: var(--sub);
+  }
+  /* With very large text the button goes below, and no word is cut. */
+  .look-sample-text {
+    flex: 1 1 auto;
+    min-width: min-content;
+    display: grid;
+    line-height: 1.3;
+  }
+  .look-sample-text strong {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .look-sample-button {
+    flex: 0 1 auto;
+    padding: 0.55rem 1rem;
+    border-radius: var(--round);
+    background: var(--action);
+    color: var(--button);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* Your data: two short parts, the way to the policy, and the two things to do. */
+  .data-body {
+    gap: 22px;
+    justify-items: start;
+  }
+  .data-part {
+    gap: 6px;
+  }
+  .data-part p {
+    line-height: 1.5;
+  }
+  /* A long name in very large text goes on to a second line, and is read to its end. */
+  .data-links > .more {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* The two texts to read, side by side where they fit and under each other where they do not. */
+  .data-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 28px;
+  }
+  .data-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  /* Erasing is the one red thing. Red words on the soft surface, never a red slab. */
+  .danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 52px;
+    padding: 0.7rem 1.3rem;
+    border-radius: var(--round);
+    background: var(--soft);
+    color: var(--danger);
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+  .erase-choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .erase-choice > * {
+    flex: 1 1 9rem;
+  }
+  .erase-said {
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .erase-said:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  /* The copy, shown where it can be neither saved nor shared. */
+  .copy-text {
+    max-height: 40dvh;
+    margin: 0;
+    padding: 14px;
+    overflow: auto;
+    border-radius: 18px;
+    background: var(--soft);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  /* A sheet of the settings: a few plain lines, read at the size of the page. */
+  .set-sheet .sheet-body > p:not(.quiet) {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  /* A long word in very large text: the title grows no further than the phone is wide, and may be hyphenated. */
+  .set-sheet .sheet-header h2 {
+    font-size: min(1.5rem, 7.5vw);
+    hyphens: auto;
+  }
+  .set-sheet .segments {
+    width: 100%;
+  }
+  .set-sheet .segments button {
+    min-height: var(--tap);
+  }
+
+  @media (prefers-contrast: more) {
+    .set-find,
+    .set-list,
+    .danger {
+      outline: 1px solid var(--ink);
+    }
+  }
+}

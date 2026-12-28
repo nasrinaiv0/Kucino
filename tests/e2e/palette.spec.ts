@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
-import { leaveMe, leaveSettings, openMe, openSettings } from './ways.ts'
+import { leaveMe, leaveSettings, leaveUnder, openLook, openMe } from './ways.ts'
 
 const value = (page: Page, name: string) =>
   page.evaluate((token) => getComputedStyle(document.documentElement).getPropertyValue(token).trim(), name)
@@ -10,7 +10,7 @@ test('a theme changes the whole look at once, is kept, and an accent still goes 
   await page.goto('/#/')
   await expect(root(page)).toHaveAttribute('data-palette', 'cozy')
   const cozy = await value(page, '--paper')
-  await openSettings(page)
+  await openLook(page)
   const themes = page.getByRole('group', { name: 'Theme', exact: true })
   await expect(themes.getByRole('button')).toHaveText(['Cozy', 'Mono', 'Olive'])
   await expect(themes.getByRole('button', { name: 'Cozy' })).toHaveAttribute('aria-pressed', 'true')
@@ -33,7 +33,7 @@ test('a theme changes the whole look at once, is kept, and an accent still goes 
   // The browser's own bars take the new paper too.
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', olive)
   await accents.getByRole('button', { name: 'Plum' }).click()
-  await leaveSettings(page)
+  await leaveUnder(page)
   await page.reload()
   await expect(root(page)).toHaveAttribute('data-palette', 'olive')
   await expect(root(page)).toHaveAttribute('data-accent', 'plum')
@@ -78,8 +78,15 @@ for (const palette of ['mono', 'olive'] as const)
       await openMe(page)
       await scan('me')
       await leaveMe(page)
-      await openSettings(page)
+      await openLook(page)
+      await scan('look')
+      await page.getByRole('link', { name: 'Settings', exact: true }).click()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
       await scan('settings')
+      await page.getByRole('link', { name: /^Your data/ }).click()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your data')
+      await scan('data')
+      await page.goBack()
       await leaveSettings(page)
       await page.getByRole('button', { name: 'Start cooking' }).click()
       await expect(page.getByRole('dialog').getByRole('button', { name: 'Start', exact: true })).toBeVisible()

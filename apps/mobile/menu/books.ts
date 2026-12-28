@@ -10,11 +10,14 @@ export type Places = { [book in Book]?: number }
 export type Region = {
   /** As it stands in the address. */
   id: string
-  /** The one or two countries it is called after, and the others in it. */
+  /** The one or two countries it is called after, and the others in it. None for a part of the
+   * world, which has a name of its own (regions.ts). */
   called: string[]
   with: string[]
   /** The dish whose picture stands for it. */
   cover: string
+  /** The place of its last dish. Without it, each region has as many as the others. */
+  till?: number
 }
 export type Shape = { cover: string[]; regions: Region[] }
 
@@ -23,7 +26,7 @@ const none: Shape = { cover: [], regions: [] }
 export const books: Record<Book, Shape> =
   typeof __BOOKS__ === 'undefined' ? { europe: none, vegetarian: none } : __BOOKS__
 
-/** Each region has this many dishes, one after another. */
+/** Each region of a menu that does not say otherwise has this many dishes, one after another. */
 export const EACH = 20
 /** The menu an address names. An old address without a name is the vegetarian one. */
 export const bookAt = (id: string | undefined): Book => BOOKS.find((book) => book === id) ?? 'vegetarian'
@@ -35,11 +38,19 @@ export function inBook<Dish extends Placed>(dishes: readonly Dish[], book: Book)
   const at = ({ places }: Dish) => places?.[book] ?? 0
   return dishes.filter((dish) => at(dish) > 0).sort((one, other) => at(one) - at(other))
 }
-/** The dishes of each region of a menu, for as many regions as it has. A region can be empty. */
-export function byRegion<Dish extends Placed>(dishes: readonly Dish[], book: Book, regions: number) {
+/** The dishes of each region of a menu. A region can be empty. */
+export function byRegion<Dish extends Placed>(
+  dishes: readonly Dish[],
+  book: Book,
+  regions: readonly Pick<Region, 'till'>[],
+) {
   const all = inBook(dishes, book)
-  return Array.from({ length: regions }, (_, region) =>
-    all.filter(({ places }) => Math.ceil((places?.[book] ?? 0) / EACH) === region + 1),
+  const ends = regions.map(({ till }, at) => till ?? (at + 1) * EACH)
+  return ends.map((end, at) =>
+    all.filter(({ places }) => {
+      const place = places?.[book] ?? 0
+      return place > (ends[at - 1] ?? 0) && place <= end
+    }),
   )
 }
 /** The next region that has a dish, going round after the last. Null when no other has one. */

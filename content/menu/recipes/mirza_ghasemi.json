@@ -1,0 +1,285 @@
+{
+  "id": "mirza_ghasemi",
+  "about": {
+    "en": "Smoky broiled eggplant cooked with garlic, tomato, turmeric and eggs. Scooped up with warm flatbread.",
+    "fil": "Mausok na inihaw na talong na niluto kasama ng bawang, kamatis, turmeric at itlog. Kinakain gamit ang mainit na flatbread.",
+    "it": "Melanzane affumicate al grill cotte con aglio, pomodoro, curcuma e uova. Si raccolgono con pane piatto caldo."
+  },
+  "drink": {
+    "en": "Persian black tea",
+    "fil": "Persian black tea",
+    "it": "Tè nero persiano"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 55,
+    "wait": 10
+  },
+  "place": {
+    "en": "Gilan",
+    "fil": "Gilan",
+    "it": "Gilan"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "medium, about 1200 g in all",
+            "fil": "katamtaman, mga 1200 g lahat",
+            "it": "medie, circa 1200 g in tutto"
+          }
+        },
+        {
+          "food": {
+            "en": "Ripe tomatoes",
+            "fil": "Hinog na kamatis",
+            "it": "Pomodori maturi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "ground",
+            "fil": "giniling",
+            "it": "in polvere"
+          }
+        },
+        {
+          "food": {
+            "en": "Neutral cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Dill",
+            "fil": "Dill",
+            "it": "Aneto"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint",
+            "fil": "Mint",
+            "it": "Menta"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Flatbread",
+            "fil": "Flatbread",
+            "it": "Pane piatto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, warmed; check there is no lard",
+            "fil": "nabibili, ininit; tiyaking walang lard",
+            "it": "già pronto, scaldato; controlla che non ci sia strutto"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pierce each eggplant several times. Grill on a foil-lined metal tray, turning often, 25 to 35 minutes, until black and collapsed.",
+        "fil": "Tusukin nang ilang beses ang talong. I-broil sa metal tray na may sapin na foil, madalas baligtarin, 25 hanggang 35 minuto, hanggang sunog ang balat at lupaypay.",
+        "it": "Buca più volte le melanzane. Cuocile sotto il grill su una teglia rivestita di alluminio, girandole spesso, da 25 a 35 minuti, finché sono nere e afflosciate."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Cool a little, peel and mash the flesh. Grate the tomatoes and throw away the skins.",
+        "fil": "Palamigin nang kaunti, balatan at durugin ang laman. Kayurin ang kamatis at itapon ang balat.",
+        "it": "Lascia intiepidire, sbuccia e schiaccia la polpa. Grattugia i pomodori ed elimina le bucce."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the garlic gently with the turmeric in the oil. Do not let it burn.",
+        "fil": "Igisa nang dahan-dahan ang bawang at turmeric sa mantika. Huwag hayaang masunog.",
+        "it": "Soffriggi piano aglio e curcuma nell'olio, senza bruciarli."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the tomato pulp and cook until thick.",
+        "fil": "Ilagay ang dinurog na kamatis at lutuin hanggang lumapot.",
+        "it": "Unisci la polpa di pomodoro e cuoci finché si addensa."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fold in the eggplant, salt and pepper and cook, stirring now and then.",
+        "fil": "Ihalo ang talong, asin at paminta at lutuin, haluin paminsan-minsan.",
+        "it": "Unisci melanzane, sale e pepe e cuoci mescolando ogni tanto."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Beat the eggs, stir them in and cook 3 to 4 minutes until completely set, with nothing runny.",
+        "fil": "Batihin ang itlog, ihalo at lutuin nang 3 hanggang 4 minuto hanggang buo na, walang malabnaw na natira.",
+        "it": "Sbatti le uova, uniscile e cuoci da 3 a 4 minuti finché sono ben rapprese, senza parti liquide."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Scatter the parsley, dill and mint on top and serve with the warm flatbread.",
+        "fil": "Budburan ng parsley, dill at mint at ihain kasama ang mainit na flatbread.",
+        "it": "Cospargi con prezzemolo, aneto e menta e servi con il pane caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the eggs until fully set. Line the tray with foil, never baking paper, which can catch fire under the grill, and pierce the eggplants so they do not burst. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang itlog hanggang buong-buo. Foil ang isapin sa tray, huwag baking paper dahil puwede itong magliyab sa broiler, at tusukin ang talong para hindi pumutok. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci le uova finché sono ben rapprese. Rivesti la teglia con alluminio, mai con carta forno, che sotto il grill può prendere fuoco, e buca le melanzane perché non scoppino. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.unicornsinthekitchen.com/mirza-ghasemi-eggplants-tomatoes/",
+      "title": "Mirza Ghasemi Persian Eggplants and Tomatoes"
+    },
+    {
+      "url": "https://persianmama.com/mirza-ghasemi-eggplant-tomato-dip/",
+      "title": "Mirza Ghasemi Eggplant Tomato Dip"
+    },
+    {
+      "url": "https://cookingwithayeh.com/mirza-ghasemi/",
+      "title": "Mirza Ghasemi"
+    }
+  ],
+  "unsure": "From The Vegetarian Table, Menu 03 (the owner's book), doubled from two servings to four. The herbs are not named in the book; parsley, dill and mint follow the ingredients picture, and the finished pictures show mostly parsley. The book says only a lined tray; foil is named because baking paper can burn under a grill. The oven grill gives less smoke than a flame. Only search extracts of the pages were read. Nobody has cooked this yet."
+}

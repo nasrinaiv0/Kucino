@@ -19,7 +19,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func sceneWillResignActive(_ scene: UIScene) {
         guard let window else { return }
-        cover.backgroundColor = .systemBackground
+        cover.backgroundColor = RecipeController.surface
         cover.accessibilityViewIsModal = true
         cover.frame = window.bounds
         cover.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -40,6 +40,10 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     private var page: WKWebView?
     private var voice: Voice?
     private var status: UIContentUnavailableView?
+    /// When iOS last took the page's process away.
+    private var lost = Date.distantPast
+    /// The launch screen's colour, which is the page's own. White in between would be a flash.
+    static let surface = UIColor(named: "Launch") ?? .systemBackground
     private lazy var statusTap = StatusTap { [weak self] in
         self?.page?.evaluateJavaScript("document.dispatchEvent(new Event('scroll-top'))",
                                        completionHandler: nil)
@@ -47,7 +51,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = Self.surface
         start()
     }
 
@@ -109,7 +113,9 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         config.websiteDataStore = .default()
         config.limitsNavigationsToAppBoundDomains = true
         config.userContentController.add(rules)
-        config.userContentController.addScriptMessageHandler(Glass(), contentWorld: .page, name: Glass.name)
+        if Glass.isOffered {
+            config.userContentController.addScriptMessageHandler(Glass(), contentWorld: .page, name: Glass.name)
+        }
         config.userContentController.add(Shell(), name: Shell.name)
         let voice = Voice()
         config.userContentController.add(voice, name: Voice.name)
@@ -125,7 +131,10 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         web.navigationDelegate = self
         web.uiDelegate = self
         web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        web.underPageBackgroundColor = .systemBackground
+        web.underPageBackgroundColor = Self.surface
+        // Until the page has drawn, the web view shows what is behind it and not its own white.
+        web.isOpaque = false
+        web.backgroundColor = Self.surface
         // The recipe viewport uses viewport-fit=cover and CSS safe-area insets.
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.scrollView.keyboardDismissMode = .interactive
@@ -229,6 +238,11 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         UIAccessibility.post(notification: .screenChanged, argument: nil)
     }
 
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        // The page covers everything now, so nothing has to be blended with what is behind it.
+        if webView === page { webView.isOpaque = true }
+    }
+
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!,
                  withError error: Error) {
         navigationFailed(webView, error)
@@ -245,8 +259,20 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         unavailable()
     }
 
+    /// iOS takes the page's process away when memory runs short, mostly while the app is out of
+    /// sight. The page opens again by itself where it was. Twice within a minute is a page that
+    /// cannot stay, and then the person is asked.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
-        if webView === page { unavailable() }
+        guard webView === page else { return }
+        let before = lost
+        lost = Date()
+        guard lost.timeIntervalSince(before) > 60, let home = URL(string: Navigation.home)
+        else { return unavailable() }
+        voice?.close()
+        UIApplication.shared.isIdleTimerDisabled = false
+        webView.isOpaque = false
+        if webView.url == nil { webView.load(URLRequest(url: home, timeoutInterval: 15)) }
+        else { webView.reload() }
     }
 
     /// Only the app's own voice control uses the microphone. No web page may, the video

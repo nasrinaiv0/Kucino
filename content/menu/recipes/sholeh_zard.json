@@ -1,0 +1,200 @@
+{
+  "id": "sholeh_zard",
+  "about": {
+    "en": "A saffron yellow rice pudding with rose water, decorated with almond slivers and cinnamon and served cool.",
+    "fil": "Dilaw na lugaw na matamis na may saffron at rose water, pinalamutian ng almond at cinnamon at inihahain nang malamig.",
+    "it": "Un dolce di riso giallo zafferano all'acqua di rose, decorato con filetti di mandorle e cannella e servito fresco."
+  },
+  "drink": {
+    "en": "Persian tea",
+    "fil": "Persian tea",
+    "it": "Tè persiano"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 65,
+    "wait": 60
+  },
+  "place": {
+    "en": "Communal celebrations all over the country",
+    "fil": "Mga pagdiriwang ng komunidad sa buong bansa",
+    "it": "Le celebrazioni comunitarie in tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Short-grain rice",
+            "fil": "Bigas na maikli ang butil",
+            "it": "Riso a chicco corto"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "plus more to wash the rice",
+            "fil": "at dagdag para sa paghugas ng bigas",
+            "it": "più altra per lavare il riso"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "130",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron threads",
+            "fil": "Saffron",
+            "it": "Zafferano in pistilli"
+          },
+          "amount": null,
+          "how": {
+            "en": "2 pinches",
+            "fil": "2 kurot",
+            "it": "2 pizzichi"
+          }
+        },
+        {
+          "food": {
+            "en": "Rose water",
+            "fil": "Rose water",
+            "it": "Acqua di rose"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Slivered almonds",
+            "fil": "Hiniwang almond",
+            "it": "Mandorle a filetti"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Wash the rice until the water runs nearly clear.",
+        "fil": "Hugasan ang bigas hanggang halos malinaw na ang tubig.",
+        "it": "Lava il riso finché l'acqua è quasi limpida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Crush the saffron and steep it for 15 minutes in 4 tbsp of hot water from the measured amount.",
+        "fil": "Durugin ang saffron at ibabad nang 15 minuto sa 4 tbsp ng mainit na tubig mula sa sukat.",
+        "it": "Pesta lo zafferano e lascialo 15 minuti in 4 cucchiai d'acqua calda presi dalla dose."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Simmer the rice in the rest of the water for 40 to 50 minutes, until the grains collapse. Stir often towards the end.",
+        "fil": "Pakuluan nang mahina ang bigas sa natirang tubig nang 40 hanggang 50 minuto, hanggang madurog ang butil. Haluin nang madalas sa dulo.",
+        "it": "Fai sobbollire il riso nell'acqua rimasta per 40-50 minuti, finché i chicchi si disfano. Verso la fine mescola spesso."
+      },
+      "minutes": 50
+    },
+    {
+      "text": {
+        "en": "Add the sugar, saffron water, butter and most of the almonds. Cook 12 minutes until softly thickened.",
+        "fil": "Idagdag ang asukal, tubig na may saffron, mantikilya at karamihan ng almond. Lutuin nang 12 minuto hanggang lumapot.",
+        "it": "Aggiungi zucchero, acqua allo zafferano, burro e quasi tutte le mandorle. Cuoci 12 minuti finché si addensa."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Stir in the rose water and divide between bowls.",
+        "fil": "Ihalo ang rose water at hatiin sa mga mangkok.",
+        "it": "Unisci l'acqua di rose e dividi nelle ciotole."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cool, then refrigerate for 1 hour.",
+        "fil": "Palamigin, saka ilagay sa ref nang 1 oras.",
+        "it": "Lascia raffreddare, poi metti in frigo per 1 ora."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Decorate with the cinnamon and the remaining almonds.",
+        "fil": "Palamutian ng cinnamon at natirang almond.",
+        "it": "Decora con la cannella e le mandorle rimaste."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Hot sweet rice sticks and burns: stir carefully. Do not leave it warm on the counter; get it into the fridge within 2 hours and eat within 2 days.",
+    "fil": "Dumidikit at nakakapaso ang mainit na matamis na kanin: maingat sa paghalo. Huwag iwang maligamgam sa mesa; ilagay sa ref sa loob ng 2 oras at ubusin sa loob ng 2 araw.",
+    "it": "Il riso dolce bollente si attacca e scotta: mescola con attenzione. Non lasciarlo tiepido fuori: mettilo in frigo entro 2 ore e consumalo entro 2 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/shole-zard-12470116",
+      "title": "Shole Zard"
+    },
+    {
+      "url": "https://www.food.com/recipe/saffron-rice-pudding-sholeh-zard-103808",
+      "title": "Saffron rice pudding (sholeh zard)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The water for washing is added. If it gets very thick before the grains have collapsed, a little more hot water helps. The rose petals in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

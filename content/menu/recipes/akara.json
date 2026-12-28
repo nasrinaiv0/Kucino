@@ -1,0 +1,209 @@
+{
+  "id": "akara",
+  "about": {
+    "en": "Light fritters of whipped black-eyed pea batter with onion, red pepper and a little hot chile, crisp and golden outside.",
+    "fil": "Malambot na pritong bola ng binating black-eyed peas na may sibuyas, pulang bell pepper at kaunting sili, malutong at ginintuan sa labas.",
+    "it": "Frittelle soffici di pastella montata di fagioli dall'occhio con cipolla, peperone rosso e un po' di peperoncino, croccanti e dorate fuori."
+  },
+  "drink": {
+    "en": "Zobo",
+    "fil": "Zobo (inuming hibiscus)",
+    "it": "Zobo (bevanda di ibisco)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 30,
+    "wait": 180
+  },
+  "place": {
+    "en": "West Africa",
+    "fil": "Kanlurang Africa",
+    "it": "L'Africa occidentale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Dried peeled split black-eyed peas",
+            "fil": "Tuyong binalatan at biniyak na black-eyed peas",
+            "it": "Fagioli dall'occhio secchi, decorticati e spezzati"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper",
+            "fil": "Pulang bell pepper",
+            "it": "Peperone rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Scotch bonnet chile",
+            "fil": "Scotch bonnet na sili",
+            "it": "Peperoncino Scotch bonnet"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "very hot; seeds out",
+            "fil": "napakaanghang; alisin ang buto",
+            "it": "molto piccante; senza semi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blending",
+            "fil": "Tubig pang-blender",
+            "it": "Acqua per frullare"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add only as much as needed",
+            "fil": "dagdagan lang kung kailangan",
+            "it": "aggiungine solo quanta serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough for 5 cm in a deep pot",
+            "fil": "sapat para sa 5 cm sa malalim na kaldero",
+            "it": "quanto basta per 5 cm in una pentola fonda"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the peas in their water in the fridge. Drain and rinse well.",
+        "fil": "Ibabad ang peas sa tubig sa loob ng ref. Salain at banlawan nang mabuti.",
+        "it": "Metti i fagioli a bagno in frigo. Scolali e sciacquali bene."
+      },
+      "minutes": 180
+    },
+    {
+      "text": {
+        "en": "Chop a spoonful of the onion and pepper finely and set aside.",
+        "fil": "Tadtarin nang pino at itabi ang isang kutsara ng sibuyas at bell pepper.",
+        "it": "Trita fine un cucchiaio di cipolla e peperone e mettilo da parte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Blend the peas with the rest of the vegetables, the chile and just enough water to a thick paste.",
+        "fil": "I-blender ang peas, natirang gulay at sili, na sapat lang ang tubig para maging malapot na paste.",
+        "it": "Frulla i fagioli con il resto delle verdure, il peperoncino e poca acqua, fino a una pasta densa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the salt and beat hard to trap air. Fold in the chopped vegetables.",
+        "fil": "Lagyan ng asin at batihin nang malakas para magkahangin. Ihalo ang tinadtad na gulay.",
+        "it": "Sala e sbatti con forza per inglobare aria. Unisci le verdure tritate."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Heat 5 cm of oil to 170°C in a deep pot.",
+        "fil": "Initin ang 5 cm na mantika sa 170°C sa malalim na kaldero.",
+        "it": "Scalda 5 cm di olio a 170°C in una pentola fonda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry small spoonfuls in batches, turning, until deep golden and cooked inside.",
+        "fil": "Iprito nang paunti-unti ang maliliit na kutsara, baligtarin, hanggang matingkad na ginintuan at luto ang loob.",
+        "it": "Friggi a gruppi piccole cucchiaiate, girandole, finché sono ben dorate e cotte dentro."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Drain well on paper and serve hot.",
+        "fil": "Patuluin sa papel at ihain nang mainit.",
+        "it": "Scola bene su carta e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never fill the pot more than a third with oil, keep a lid nearby and never put water on burning oil. Break one fritter open: the middle must not be raw.",
+    "fil": "Huwag lalampas sa sangkatlo ng kaldero ang mantika, maghanda ng takip at huwag kailanman buhusan ng tubig ang nagliliyab na mantika. Biyakin ang isa: dapat hindi hilaw ang gitna.",
+    "it": "Non riempire d'olio più di un terzo della pentola, tieni vicino un coperchio e mai acqua sull'olio in fiamme. Apri una frittella: il centro non deve essere crudo."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/akara-recipe-1945417.amp",
+      "title": "Akara"
+    },
+    {
+      "url": "https://holycowvegan.net/akara-west-african-black-eyed-pea-fritters/",
+      "title": "Akara, West African black-eyed pea fritters"
+    },
+    {
+      "url": "https://cheflolaskitchen.com/akara-acaraje/",
+      "title": "Akara (Acaraje)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The soaking water and the frying oil are added. A little chopped onion and pepper is folded in whole so the fritters look as in the pictures. The raw onion rings, chile slices and leaf on the plate are left out. Many versions use crayfish or stock cubes; the book has none. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

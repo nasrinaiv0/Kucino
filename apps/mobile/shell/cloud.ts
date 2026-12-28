@@ -1,5 +1,5 @@
 import type { Kitchen } from '../data.ts'
-import { applyTheme, modalOpen, offered, preference, speak, stored, tongue } from '../ui.ts'
+import { applyTheme, forget, modalOpen, offered, preference, speak, stored, tongue } from '../ui.ts'
 import { ACCENTS, applyAccent, chosenAccent } from './accent.ts'
 import {
   type Choice,
@@ -37,6 +37,13 @@ type Journal = { fence: number; saves: Saves; choices: Partial<Record<Name, Kept
 
 const JOURNAL = 'kucino-cloud'
 const QUIET = 1000
+/**
+ * When the person erased their data, kept until iCloud has been emptied. Should the app close
+ * before that, the next start empties the copy before it reads it.
+ */
+const EMPTY = 'kucino-cloud-empty'
+/** Set by an erasing. Nothing is read from the copy or written to it afterwards. */
+let stopped = false
 const chosen = (key: string, now: () => string) => (stored(key) === null ? undefined : now())
 const THEMES = ['system', 'light', 'dark'] as const
 let render = () => {}
@@ -132,7 +139,6 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
   let seen: Map<string, string> | null = null
   let ready = false
   let starting = true
-  let stopped = false
   let timer = 0
   let queue: Promise<void> = Promise.resolve()
 
@@ -161,7 +167,7 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
   }
   async function matchSaves() {
     for (const [id, { version, on }] of Object.entries(journal.saves.items)) {
-      if (kitchen.disconnected || kitchen.denied) return
+      if (kitchen.disconnected || kitchen.denied || stopped) return
       const has = saved().get(id)
       if (on === (has !== undefined)) continue
       const card = kitchen.every.find((one) => one.id === id && one.version === (has ?? version))
@@ -172,7 +178,7 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
     }
   }
   async function syncSaves(bridge: Handler, raw: unknown) {
-    if (!ready || !(await certain())) return
+    if (!ready || !(await certain()) || stopped) return
     noteSaves()
     const theirs = readSaves(raw, Date.now())
     const after = (all: Saves): Saves => ({
@@ -205,12 +211,19 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
   }
   async function sync(bridge: Handler) {
     if (stopped) return
+    // An erasing that iCloud has not had yet comes before anything is read from it.
+    const erased = Number(stored(EMPTY))
+    if (erased) {
+      journal.saves = noSaves(erased)
+      writeJournal(journal)
+      await empty(bridge, erased)
+    }
     const kept = await read(bridge)
-    if (!kept) return
+    if (!kept || stopped) return
     for (const name of NAMES) await syncChoice(bridge, name, kept[name])
     starting = false
     await syncSaves(bridge, kept.saved)
-    writeJournal(journal)
+    if (!stopped) writeJournal(journal)
   }
   const next = () => {
     queue = queue.then(() => sync(bridge)).catch(() => {})
@@ -219,15 +232,6 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
     clearTimeout(timer)
     timer = window.setTimeout(next, QUIET)
   }
-  forget = async () => {
-    stopped = true
-    await queue
-    const at = Date.now()
-    journal.saves = noSaves(at)
-    writeJournal(journal)
-    await write(bridge, 'saved', writeSaves(noSaves(at)))
-  }
-
   kitchen.listen(soon)
   // Every setting is changed by a tap, and this looks only after the last one.
   document.addEventListener('click', soon)
@@ -252,6 +256,24 @@ export function followCloud(kitchen: Kitchen, rerender: () => void) {
     next()
   })
 }
-let forget = async () => {}
-/** Empties the copy when the person forgets this profile, or it would bring everything back. */
-export const forgetCloud = () => forget().catch(() => {})
+/** Empties the saved dishes in iCloud, and drops the note that this is still to do. */
+async function empty(bridge: Handler, at: number) {
+  await write(bridge, 'saved', writeSaves(noSaves(at)))
+  if (Number(stored(EMPTY)) === at) forget(EMPTY)
+}
+/**
+ * Empties the copy when the person erases their data, or it would bring everything back. It
+ * waits for nothing: not for the server and not for a look at the copy that is under way. The
+ * note is written first, so an app that is closed before iCloud answers finishes at its next start.
+ */
+export function forgetCloud() {
+  const bridge = find('cloud')
+  if (!bridge) return Promise.resolve()
+  stopped = true
+  const at = Date.now()
+  preference(EMPTY, String(at))
+  const journal = readJournal()
+  journal.saves = noSaves(at)
+  writeJournal(journal)
+  return empty(bridge, at).catch(() => {})
+}

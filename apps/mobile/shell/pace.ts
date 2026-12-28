@@ -1,7 +1,7 @@
 /**
- * Whether this phone keeps up with the glass. It is judged by what a person would notice: how
- * evenly the page moves under their finger. One that does not keep up gets the page's own frosted
- * glass from the next start on, which costs next to nothing, and is judged afresh after a while.
+ * Whether this phone keeps up. It is judged by what a person would notice: how evenly the page
+ * moves under their finger. One that does not gets the light 3D model from the next start on
+ * (viewer/tier.ts), and is judged afresh after a while.
  */
 const KEY = 'kucino-ui-pace'
 const DAYS = 14

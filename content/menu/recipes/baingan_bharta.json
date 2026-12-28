@@ -1,0 +1,210 @@
+{
+  "id": "baingan_bharta",
+  "about": {
+    "en": "Smoky broiled eggplant mashed into tomatoes and sweet onion, with green chilli and fresh cilantro.",
+    "fil": "Inihaw at mausok na talong na dinurog at inihalo sa kamatis at sibuyas, may siling berde at sariwang wansoy.",
+    "it": "Melanzane affumicate al grill, schiacciate con pomodori e cipolla dolce, con peperoncino verde e coriandolo fresco."
+  },
+  "drink": {
+    "en": "Cumin buttermilk",
+    "fil": "Cumin buttermilk (chaas na may cumin)",
+    "it": "Latticello al cumino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 55,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Punjab",
+    "fil": "Punjab",
+    "it": "Il Punjab"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Large eggplants",
+            "fil": "Malalaking talong",
+            "it": "Melanzane grandi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato",
+            "fil": "Kamatis",
+            "it": "Pomodoro"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh cilantro",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Prick the eggplants. Broil on a lined tray, turning, for 25 to 35 minutes until blistered and collapsed.",
+        "fil": "Tusok-tusukin ang talong. I-broil sa tray, baligtarin, nang 25 hanggang 35 minuto hanggang sunog ang balat at lumambot.",
+        "it": "Bucherella le melanzane. Cuocile sotto il grill su una teglia, girandole, 25-35 minuti, finché collassate."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Cool, peel and mash the flesh.",
+        "fil": "Palamigin, balatan at durugin ang laman.",
+        "it": "Lascia intiepidire, sbuccia e schiaccia la polpa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil and cumin for 30 seconds.",
+        "fil": "Painitin ang mantika at cumin nang 30 segundo.",
+        "it": "Scalda olio e cumino per 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add diced onion, minced garlic and sliced chilli. Stir for 6 minutes.",
+        "fil": "Idagdag ang hiniwang sibuyas, bawang at sili. Haluin nang 6 minuto.",
+        "it": "Aggiungi cipolla a dadini, aglio tritato e peperoncino a fette. Mescola 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add the chopped tomatoes and salt. Fry for 7 minutes into a thick sauce.",
+        "fil": "Idagdag ang tinadtad na kamatis at asin. Igisa nang 7 minuto hanggang maging malapot na sauce.",
+        "it": "Unisci pomodori a pezzi e sale. Cuoci 7 minuti fino a una salsa densa."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Mix in the eggplant and cook uncovered for 5 minutes. Stir in cilantro before serving.",
+        "fil": "Ihalo ang talong at lutuin nang walang takip nang 5 minuto. Ilagay ang wansoy bago ihain.",
+        "it": "Incorpora la melanzana e cuoci scoperto 5 minuti. Aggiungi il coriandolo prima di servire."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "Prick the eggplants well or they can burst under the heat. The flesh stays very hot inside: cool before peeling. Fridge leftovers within 2 hours.",
+    "fil": "Tusuking mabuti ang talong dahil puwedeng pumutok sa init. Napakainit ng laman sa loob: palamigin bago balatan. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Bucherella bene le melanzane, altrimenti possono scoppiare. Dentro restano bollenti: falle raffreddare prima di sbucciarle. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/baingan-bharta-recipe-punjabi-baingan-bharta-recipe/",
+      "title": "Baingan Bharta Recipe"
+    },
+    {
+      "url": "https://www.cookwithmanali.com/baingan-bharta/comment-page-1/",
+      "title": "Baingan Bharta, Roasted Eggplant Mash"
+    },
+    {
+      "url": "https://www.indianhealthyrecipes.com/baingan-bharta",
+      "title": "Baingan Bharta Recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the salt amount. The flatbread, yogurt and onion slices beside one bowl are not in the book. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

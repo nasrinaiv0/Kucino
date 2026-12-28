@@ -1,0 +1,186 @@
+{
+  "id": "vakalolo",
+  "about": {
+    "en": "Grated cassava with coconut and brown sugar, steamed firm in flat banana leaf parcels and unwrapped at the table.",
+    "fil": "Ginadgad na kamoteng kahoy na may niyog at brown sugar, pinasingawan sa patag na balot ng dahon ng saging at binubuksan sa hapag.",
+    "it": "Manioca grattugiata con cocco e zucchero di canna, cotta al vapore in pacchetti piatti di foglie di banano da aprire a tavola."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Salabat (tsaang luya)",
+    "it": "Tisana allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 60,
+    "wait": 0
+  },
+  "place": {
+    "en": "Island home kitchens",
+    "fil": "Mga kusina sa mga isla",
+    "it": "Le cucine di casa delle isole"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sweet cassava",
+            "fil": "Matamis na kamoteng kahoy",
+            "it": "Manioca dolce"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled weight; thick skin and core removed",
+            "fil": "timbang na balat na; alis ang makapal na balat at gitnang hibla",
+            "it": "peso già sbucciata; via la buccia spessa e il filamento centrale"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Kinayod na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut cream",
+            "fil": "Kakang gata",
+            "it": "Crema di cocco"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana leaves",
+            "fil": "Dahon ng saging",
+            "it": "Foglie di banano"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large squares, washed",
+            "fil": "malalaking parisukat, hinugasan",
+            "it": "grandi quadrati, lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the steamer",
+            "fil": "Tubig sa steamer",
+            "it": "Acqua per la vaporiera"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add more if it runs low",
+            "fil": "dagdagan kung nauubos",
+            "it": "aggiungine se cala"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Finely grate the peeled cassava. Squeeze out the moisture in a cloth and pour the liquid away.",
+        "fil": "Gadgarin nang pino ang binalatang kamoteng kahoy. Pigain sa tela at itapon ang katas.",
+        "it": "Grattugia fine la manioca sbucciata. Strizzala in un telo e butta via il liquido."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix it with the coconut, brown sugar and coconut cream.",
+        "fil": "Ihalo sa niyog, brown sugar at kakang gata.",
+        "it": "Mescolala con cocco, zucchero di canna e crema di cocco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Soften the banana leaves briefly over the steam of the water.",
+        "fil": "Ilaga sa singaw ang dahon ng saging sandali para lumambot.",
+        "it": "Ammorbidisci le foglie di banano per poco sul vapore dell'acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Wrap the mixture in 8 flat parcels, no thicker than 2 cm.",
+        "fil": "Balutin ang halo sa 8 patag na balot, hindi lalampas sa 2 cm ang kapal.",
+        "it": "Avvolgi l'impasto in 8 pacchetti piatti, spessi al massimo 2 cm."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lay them seam down in the steamer without crowding.",
+        "fil": "Iayos sa steamer na nasa ilalim ang tupi, huwag siksikan.",
+        "it": "Disponili nella vaporiera con la chiusura in basso, senza ammassarli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam for 60 minutes until firm, with no raw white cassava inside. Keep the pot from running dry.",
+        "fil": "Pasingawan 60 minuto hanggang matigas at walang hilaw na puti sa loob. Huwag hayaang matuyuan ng tubig.",
+        "it": "Cuoci al vapore 60 minuti, finché sono sodi e senza manioca cruda. Non far asciugare la pentola."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Cool a little before unwrapping at the table.",
+        "fil": "Palamigin nang kaunti bago buksan sa hapag.",
+        "it": "Lascia intiepidire prima di aprirli a tavola."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use only sweet cassava, peel it thickly and never taste it raw: it can poison. It must be cooked right through. Put leftovers in the fridge within 2 hours.",
+    "fil": "Matamis na kamoteng kahoy lang, balatan nang makapal at huwag tikman nang hilaw: nakakalason. Dapat luto hanggang loob. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa solo manioca dolce, sbucciala abbondantemente e non assaggiarla cruda: può intossicare. Deve cuocere fino in fondo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/vakalolo-fijian-pudding-458450",
+      "title": "Vakalolo, Fijian pudding"
+    },
+    {
+      "url": "https://www.simplyblissfulliving.net/2018/05/vakalolo-steamed-coconut-cassava-dessert.html",
+      "title": "Vakalolo, Fiji style steamed coconut and cassava dessert"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The water for the steamer is added. The pictures show extra coconut and brown sugar scattered on the opened parcels and string around them; the book mixes both into the cassava and ties nothing. A food expert should confirm the cassava handling. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

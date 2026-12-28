@@ -1,0 +1,233 @@
+{
+  "id": "aloo_tama",
+  "about": {
+    "en": "A tangy potato stew with fermented bamboo shoots and black-eyed peas in a turmeric broth with cumin.",
+    "fil": "Maasim-asim na sabaw ng patatas na may binurong labong at black-eyed peas, kulay luyang dilaw at may cumin.",
+    "it": "Uno stufato di patate dal gusto acidulo con germogli di bambù fermentati e fagioli dall'occhio, in un brodo alla curcuma e cumino."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Salabat",
+    "it": "Tisana allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in 3 cm chunks",
+            "fil": "binalatan, hiwang 3 cm",
+            "it": "sbucciate, a pezzi di 3 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Fermented bamboo shoots",
+            "fil": "Binurong labong",
+            "it": "Germogli di bambù fermentati"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sold ready to eat; rinsed and sliced",
+            "fil": "yung handa nang kainin; binanlawan at hiniwa",
+            "it": "pronti da mangiare; sciacquati e affettati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked black-eyed peas",
+            "fil": "Lutong black-eyed peas",
+            "it": "Fagioli dall'occhio cotti"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "canned is fine, drained",
+            "fil": "puwede ang de-lata, salado",
+            "it": "anche in scatola, sgocciolati"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cilantro",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped, for on top",
+            "fil": "tinadtad, pang-ibabaw",
+            "it": "tritato, per completare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and cube the potatoes. Rinse the bamboo shoots and cut them into thin strips. Chop the tomatoes.",
+        "fil": "Balatan at hiwain ang patatas. Banlawan ang labong at hiwain nang manipis. Tadtarin ang kamatis.",
+        "it": "Sbuccia e taglia le patate. Sciacqua i germogli di bambù e tagliali a listarelle. Trita i pomodori."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil over medium heat. Toast the cumin seeds for 30 seconds until fragrant.",
+        "fil": "Initin ang mantika sa katamtamang apoy. Isangag ang cumin nang 30 segundo hanggang bumango.",
+        "it": "Scalda l'olio a fuoco medio. Tosta i semi di cumino per 30 secondi finché profumano."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes and turmeric. Cook for 4 minutes until the tomatoes soften.",
+        "fil": "Ilagay ang kamatis at turmeric. Lutuin nang 4 na minuto hanggang lumambot ang kamatis.",
+        "it": "Aggiungi pomodori e curcuma. Cuoci 4 minuti finché i pomodori si ammorbidiscono."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the potatoes, bamboo shoots, water and salt. Cover and simmer for 15 minutes.",
+        "fil": "Ilagay ang patatas, labong, tubig at asin. Takpan at pakuluan nang mahina nang 15 minuto.",
+        "it": "Unisci patate, germogli, acqua e sale. Copri e fai sobbollire 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Add the black-eyed peas and simmer for 8 minutes more, until the potatoes are tender.",
+        "fil": "Ilagay ang black-eyed peas at pakuluan pa nang 8 minuto, hanggang malambot ang patatas.",
+        "it": "Aggiungi i fagioli dall'occhio e cuoci altri 8 minuti, finché le patate sono tenere."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Mash a few potato pieces to thicken the broth. Scatter cilantro on top and serve.",
+        "fil": "Durugin ang ilang patatas para lumapot ang sabaw. Budburan ng wansoy at ihain.",
+        "it": "Schiaccia qualche pezzo di patata per addensare il brodo. Cospargi di coriandolo e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never eat bamboo shoots raw: if the pack does not say ready to eat, boil them for 10 minutes and throw that water away first. Cut away green or sprouted parts of potatoes, and put leftovers in the fridge within 2 hours.",
+    "fil": "Huwag kainin nang hilaw ang labong: kung hindi nakasulat sa pakete na handa nang kainin, pakuluan muna nang 10 minuto at itapon ang tubig. Tanggalin ang berde o may usbong na parte ng patatas, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non mangiare mai i germogli di bambù crudi: se la confezione non dice che sono pronti, bollili prima 10 minuti e butta l'acqua. Elimina le parti verdi o germogliate delle patate e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.souschef.co.uk/blogs/the-bureau-of-taste/aloo-bodi-tama",
+      "title": "Aloo Bodi Tama Recipe"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/potato-with-bamboo-shoots-and-black-eyed-beans-aaloo-tama/qt340c0wr",
+      "title": "Potato with bamboo shoots and black-eyed beans (aaloo tama)"
+    },
+    {
+      "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+      "title": "Cassava and bamboo shoots (Food Standards Australia New Zealand)"
+    }
+  ],
+  "unsure": "Ingredients follow The Vegetarian Table, Menu 03, doubled for four. The cilantro is only in the finished pictures. Other recipes add onion, garlic, ginger or chilli; the book does not, so they are left out. Nepali cooks often use mustard oil; the book says only oil, so plain vegetable oil is written, which also keeps mustard out. Only search extracts were read, and nobody has cooked this yet."
+}

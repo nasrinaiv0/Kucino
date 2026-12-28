@@ -1,0 +1,206 @@
+{
+  "id": "mujadara",
+  "about": {
+    "en": "Brown lentils and rice cooked together with a hint of cumin, piled with deeply browned onions.",
+    "fil": "Brown lentil at bigas na sabay niluto na may kaunting cumin, pinatungan ng sibuyas na pinapulang-mabuti.",
+    "it": "Lenticchie e riso cotti insieme con un tocco di cumino, coperti di cipolle ben rosolate."
+  },
+  "drink": {
+    "en": "Mint lemonade",
+    "fil": "Lemonade na may mint",
+    "it": "Limonata alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 70,
+    "wait": 10
+  },
+  "place": {
+    "en": "A home version of the lentil and grain dish of the Levant",
+    "fil": "Bersiyong lokal ng lentil at butil ng Levant",
+    "it": "La versione locale del piatto levantino di lenticchie e cereali"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Brown lentils",
+            "fil": "Brown lentil",
+            "it": "Lenticchie marroni"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the lentils",
+            "fil": "Tubig para sa lentil",
+            "it": "Acqua per le lenticchie"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Long-grain rice",
+            "fil": "Long-grain na bigas",
+            "it": "Riso a chicco lungo"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Large onions",
+            "fil": "Malalaking sibuyas",
+            "it": "Cipolle grandi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the lentils in plenty of water for 15 minutes until partly tender, then drain. Rinse the rice separately.",
+        "fil": "Pakuluan ang lentil sa maraming tubig nang 15 minuto hanggang medyo malambot, saka salain. Hugasan nang hiwalay ang bigas.",
+        "it": "Fai sobbollire le lenticchie in abbondante acqua 15 minuti, finché sono quasi tenere, poi scolale. Sciacqua il riso a parte."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Cook the onions in the olive oil over medium heat for 25 to 30 minutes until dark golden, stirring often.",
+        "fil": "Lutuin ang sibuyas sa olive oil sa katamtamang apoy nang 25 hanggang 30 minuto hanggang maging matingkad na golden, haluin nang madalas.",
+        "it": "Cuoci le cipolle nell'olio a fuoco medio da 25 a 30 minuti, mescolando spesso, finché sono dorate scure."
+      },
+      "minutes": 28
+    },
+    {
+      "text": {
+        "en": "Lift out half of the onions for the top.",
+        "fil": "Hanguin ang kalahati ng sibuyas para sa ibabaw.",
+        "it": "Togli metà delle cipolle e tienile per guarnire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the cumin, rice, lentils, hot water, salt and pepper to the pan.",
+        "fil": "Idagdag sa kawali ang cumin, bigas, lentil, mainit na tubig, asin at paminta.",
+        "it": "Unisci nella pentola cumino, riso, lenticchie, acqua calda, sale e pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and cook gently for 18 minutes. Check that rice and lentils are tender.",
+        "fil": "Takpan at lutuin sa mahinang apoy nang 18 minuto. Tingnan kung malambot na ang kanin at lentil.",
+        "it": "Copri e cuoci piano 18 minuti. Controlla che riso e lenticchie siano teneri."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Leave covered off the heat for 10 minutes. Fluff with a fork and pile the onions on top.",
+        "fil": "Iwang may takip, patay ang apoy, nang 10 minuto. Himulmulin ng tinidor at ipatong ang sibuyas.",
+        "it": "Lascia coperto fuori dal fuoco 10 minuti. Sgrana con una forchetta e copri con le cipolle."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cooked rice must not sit warm: refrigerate leftovers within 2 hours and reheat until steaming all through. Watch the onions near the end, when they burn quickly.",
+    "fil": "Huwag iwang mainit-init ang lutong kanin: ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang umuusok. Bantayan ang sibuyas sa dulo dahil mabilis masunog.",
+    "it": "Il riso cotto non deve restare tiepido: metti gli avanzi in frigo entro 2 ore e scaldali finché fumano. Sorveglia le cipolle verso la fine, bruciano in fretta."
+  },
+  "checked": [
+    {
+      "url": "https://cookieandkate.com/mujaddara-recipe/",
+      "title": "Mujadara (Lentils and Rice with Caramelized Onions)"
+    },
+    {
+      "url": "https://feelgoodfoodie.net/recipe/mujadara/",
+      "title": "Lebanese Mujadara"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The water for the first simmer is given an amount and the onions are taken out before the rice goes in, as the book reserves half. The cumin is used ground. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

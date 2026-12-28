@@ -1,0 +1,171 @@
+{
+  "id": "faina",
+  "about": {
+    "en": "A thin chickpea flatbread baked in a hot oiled pan until crisp and golden, cut into wedges and seasoned with cracked black pepper.",
+    "fil": "Manipis na tinapay na gawa sa harina ng garbanzos, niluto sa mainit at mamantikang kawali hanggang malutong at ginintuan, hiniwang tatsulok at binudburan ng paminta.",
+    "it": "Una sottile focaccia di ceci cotta in padella rovente e unta finché è croccante e dorata, tagliata a spicchi e condita con pepe nero."
+  },
+  "drink": {
+    "en": "Yerba mate",
+    "fil": "Yerba mate",
+    "it": "Yerba mate"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 40,
+    "wait": 60
+  },
+  "place": {
+    "en": "Montevideo, from the Ligurian farinata",
+    "fil": "Montevideo, hango sa farinata ng Liguria",
+    "it": "Montevideo, dalla farinata ligure"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Chickpea flour",
+            "fil": "Harina ng garbanzos",
+            "it": "Farina di ceci"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "680",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 tbsp for the batter, 4 tbsp for the pans",
+            "fil": "2 tbsp sa batter, 4 tbsp sa kawali",
+            "it": "2 tbsp nella pastella, 4 tbsp per le padelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Pamintang itim",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "freshly cracked, to taste",
+            "fil": "bagong durog, ayon sa panlasa",
+            "it": "macinato al momento, a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk the chickpea flour and salt with the water until there are no lumps.",
+        "fil": "Batihin ang harina ng garbanzos, asin at tubig hanggang walang buo-buo.",
+        "it": "Sbatti farina di ceci, sale e acqua finché non ci sono grumi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and rest for 1 hour. Skim off any foam.",
+        "fil": "Takpan at pagpahingahin nang 1 oras. Alisin ang bula sa ibabaw.",
+        "it": "Copri e fai riposare 1 ora. Togli l'eventuale schiuma."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 230°C with two 28 cm cast-iron skillets inside for 15 minutes.",
+        "fil": "Painitin ang oven sa 230°C kasama ang dalawang cast-iron na kawaling 28 cm sa loob nang 15 minuto.",
+        "it": "Scalda il forno a 230°C con dentro due padelle di ghisa da 28 cm per 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir 2 tbsp of the oil into the batter.",
+        "fil": "Ihalo ang 2 tbsp ng mantika sa batter.",
+        "it": "Mescola 2 tbsp di olio nella pastella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "With thick oven gloves, coat each skillet with half of the remaining oil and pour in half of the batter.",
+        "fil": "Gamit ang makapal na oven gloves, pahiran ang bawat kawali ng kalahati ng natitirang mantika at ibuhos ang kalahati ng batter.",
+        "it": "Con guanti spessi, ungi ogni padella con metà dell'olio rimasto e versa metà della pastella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake for 20 to 25 minutes until firm and deeply golden.",
+        "fil": "I-bake nang 20 hanggang 25 minuto hanggang matigas at matingkad na ginintuan.",
+        "it": "Inforna per 20-25 minuti, finché è soda e ben dorata."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Rest for 5 minutes, cut into wedges and add the cracked pepper.",
+        "fil": "Pagpahingahin nang 5 minuto, hiwaing tatsulok at budburan ng paminta.",
+        "it": "Fai riposare 5 minuti, taglia a spicchi e aggiungi il pepe."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "The iron pans and handles are very hot and the oil can spit: use dry, thick gloves. Bake until the middle is firm. Put leftovers in the fridge within 2 hours.",
+    "fil": "Napakainit ng kawali at hawakan at puwedeng tumilamsik ang mantika: gumamit ng tuyo at makapal na gloves. I-bake hanggang matigas ang gitna. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Padelle e manici sono roventi e l'olio può schizzare: usa guanti spessi e asciutti. Cuoci finché il centro è sodo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Faina",
+      "title": "Cookbook: Faina (Chickpea Flatbread)"
+    },
+    {
+      "url": "https://www.themediterraneandish.com/farinata-recipe/",
+      "title": "Farinata recipe"
+    },
+    {
+      "url": "https://www.oneindia.com/lifestyle/faina-a-traditional-chickpea-flatbread-recipe-from-uruguay-011-4167737.html",
+      "title": "Faina, a traditional chickpea flatbread recipe from Uruguay"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. The book uses one 28 cm skillet for two, so four need two skillets (or two bakes one after the other); this is added. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

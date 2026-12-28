@@ -1,0 +1,181 @@
+{
+  "id": "leche_flan",
+  "about": {
+    "en": "Silky steamed egg yolk custard under a dark caramel glaze, chilled and turned out into a pool of golden syrup.",
+    "fil": "Makinis na leche flan mula sa pula ng itlog, pinasingawan, may maitim na caramel, pinalamig at itinaob sa gintong arnibal.",
+    "it": "Un budino di tuorli setoso cotto al vapore, con caramello scuro, freddo e capovolto in un velo di sciroppo dorato."
+  },
+  "drink": {
+    "en": "Calamansi cooler",
+    "fil": "Calamansi juice na malamig",
+    "it": "Bibita fresca al calamansi"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 240
+  },
+  "place": {
+    "en": "All over the country, shaped in the oval llanera",
+    "fil": "Sa buong bansa, hinuhubog sa bilohabang llanera",
+    "it": "In tutto il paese, nel tipico stampo ovale chiamato llanera"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Egg yolks",
+            "fil": "Pula ng itlog",
+            "it": "Tuorli d'uovo"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweetened condensed milk",
+            "fil": "Condensada",
+            "it": "Latte condensato zuccherato"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Evaporated milk",
+            "fil": "Evaporada",
+            "it": "Latte evaporato"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the caramel",
+            "fil": "para sa caramel",
+            "it": "per il caramello"
+          }
+        },
+        {
+          "food": {
+            "en": "Vanilla extract",
+            "fil": "Vanilla extract",
+            "it": "Estratto di vaniglia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the steamer",
+            "fil": "Tubig para sa steamer",
+            "it": "Acqua per la vaporiera"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough to steam",
+            "fil": "sapat pang-steam",
+            "it": "quanta basta per il vapore"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the sugar and 2 tbsp of water until amber. Carefully pour into 2 oval moulds and tilt to coat.",
+        "fil": "Initin ang asukal at 2 tbsp na tubig hanggang kulay-amber. Maingat na ibuhos sa 2 llanera at ikiling para kumalat.",
+        "it": "Scalda lo zucchero con 2 cucchiai d'acqua fino all'ambra. Versa con cautela in 2 stampi ovali e inclina per coprire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Gently stir the yolks with both milks and the vanilla.",
+        "fil": "Dahan-dahang haluin ang pula ng itlog, dalawang gatas at vanilla.",
+        "it": "Mescola piano i tuorli con i due tipi di latte e la vaniglia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Strain into the moulds to remove bubbles and strands.",
+        "fil": "Salain papunta sa llanera para alisin ang bula at buo-buo.",
+        "it": "Filtra negli stampi per togliere bolle e filamenti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover tightly with foil and steam gently for 25 to 35 minutes, until barely set and at least 71°C.",
+        "fil": "Takpan nang mahigpit ng foil at pasingawan nang mahina nang 25 hanggang 35 minuto, hanggang bahagyang buo at hindi bababa sa 71°C.",
+        "it": "Chiudi bene con alluminio e cuoci a vapore dolce 25-35 minuti, finché è appena rassodato e almeno a 71°C."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Cool briefly, then refrigerate for 4 hours.",
+        "fil": "Palamigin sandali, saka ilagay sa ref nang 4 na oras.",
+        "it": "Lascia intiepidire, poi metti in frigo per 4 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Run a thin knife around the edge and turn out onto a rimmed plate.",
+        "fil": "Padaanin ang manipis na kutsilyo sa gilid at itaob sa platong may gilid.",
+        "it": "Passa un coltellino lungo il bordo e capovolgi su un piatto con il bordo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Caramel burns badly: do not touch or taste it. The custard must reach 71°C. Refrigerate within 2 hours and eat within 3 days.",
+    "fil": "Matinding pumaso ang caramel: huwag hawakan o tikman. Dapat umabot sa 71°C ang flan. Ilagay sa ref sa loob ng 2 oras at ubusin sa loob ng 3 araw.",
+    "it": "Il caramello scotta molto: non toccarlo né assaggiarlo. Il budino deve arrivare a 71°C. Metti in frigo entro 2 ore e consuma entro 3 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://panlasangpinoy.com/leche-flan/",
+      "title": "Leche Flan"
+    },
+    {
+      "url": "https://wiki.ubc.ca/Leche_Flan",
+      "title": "Leche Flan"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The water for the steamer is added. The book uses one small mould for two, so two here. Check the vanilla label if alcohol matters. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

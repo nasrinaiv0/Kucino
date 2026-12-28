@@ -27,12 +27,12 @@ test('dishes with a recipe show finished plates first and the rest when asked', 
   const places = await ready(page).locator('small').allTextContents()
   expect(new Set(places.slice(0, 8)).size).toBe(8)
   await page.getByRole('button', { name: 'Show all dishes' }).press('Enter')
-  await expect(ready(page)).toHaveCount(110)
+  await expect(ready(page)).toHaveCount(105)
   // The keyboard goes on with the first dish the button brought.
   await expect(ready(page).nth(24)).toBeFocused()
   // The recipes are asked for again when the page opens, and the list stays open when they come.
   await page.waitForLoadState('networkidle')
-  await expect(ready(page)).toHaveCount(110)
+  await expect(ready(page)).toHaveCount(105)
   await expect(page.getByRole('button', { name: 'Show all dishes' })).toBeHidden()
   // Only a dish without a recipe is said to be still to come.
   await expect(waiting(page)).toHaveText([/Khorkhog\s*Mongolia/])

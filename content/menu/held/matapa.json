@@ -1,0 +1,239 @@
+{
+  "id": "matapa",
+  "about": {
+    "en": "Cassava leaves simmered in coconut milk with ground peanuts, onion and garlic. Spooned beside hot white rice.",
+    "fil": "Dahon ng kamoteng kahoy na pinakuluan sa gata na may giniling na mani, sibuyas at bawang. Inihahain katabi ng mainit na puting kanin.",
+    "it": "Foglie di manioca cotte nel latte di cocco con arachidi macinate, cipolla e aglio. Si servono accanto a riso bianco caldo."
+  },
+  "drink": {
+    "en": "Pineapple juice",
+    "fil": "Pineapple juice",
+    "it": "Succo d'ananas"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinikdik",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cassava leaves, fully cooked and ready to eat",
+            "fil": "Dahon ng kamoteng kahoy, lutong-luto na at puwede nang kainin",
+            "it": "Foglie di manioca già cotte, pronte da mangiare"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "the label must say cooked and ready to eat; frozen pounded leaves are often raw, do not use those",
+            "fil": "dapat nakasulat sa label na luto na at ready to eat; madalas hilaw ang frozen na dinikdik, huwag iyon",
+            "it": "l'etichetta deve dire cotte e pronte; quelle pestate surgelate sono spesso crude, non usarle"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts, ground",
+            "fil": "Giniling na inihaw na mani",
+            "it": "Arachidi tostate macinate"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "unsalted; keep a spoonful for the top",
+            "fil": "walang asin; magtabi ng isang kutsara pang-ibabaw",
+            "it": "non salate; tienine un cucchiaio per guarnire"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked rice",
+            "fil": "Kanin",
+            "it": "Riso cotto"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "freshly cooked and hot",
+            "fil": "bagong saing at mainit",
+            "it": "appena cotto e caldo"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soften the onions and garlic in the oil.",
+        "fil": "Igisa ang sibuyas at bawang sa mantika hanggang lumambot.",
+        "it": "Fai appassire cipolle e aglio nell'olio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Stir in the cooked leaves and water. Cover and simmer.",
+        "fil": "Ihalo ang lutong dahon at tubig. Takpan at pakuluan nang mahina.",
+        "it": "Unisci le foglie cotte e l'acqua. Copri e cuoci piano."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Mix the coconut milk with most of the peanuts and the salt.",
+        "fil": "Haluin ang gata, karamihan ng mani at asin.",
+        "it": "Mescola il latte di cocco con quasi tutte le arachidi e il sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour it into the pot and stir until evenly blended.",
+        "fil": "Ibuhos sa kaldero at haluin hanggang pantay.",
+        "it": "Versalo nella pentola e mescola finché è tutto amalgamato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer gently, stirring often so it does not stick.",
+        "fil": "Pakuluan nang mahina, haluin nang madalas para hindi dumikit.",
+        "it": "Cuoci piano, mescolando spesso perché non si attacchi."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Spoon beside the hot rice and scatter the last peanuts on top.",
+        "fil": "Ilagay katabi ng mainit na kanin at ibudbod ang natirang mani.",
+        "it": "Servi accanto al riso caldo e spargi sopra le ultime arachidi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Raw or half-cooked cassava leaves are poisonous (they give off cyanide). Use only leaves sold fully cooked; if the label is unclear, do not use them. Chill leftovers within 2 hours.",
+    "fil": "Nakakalason ang hilaw o kulang sa luto na dahon ng kamoteng kahoy (naglalabas ng cyanide). Lutong-luto lang ang gamitin; kung hindi malinaw ang label, huwag gamitin. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Le foglie di manioca crude o poco cotte sono velenose (liberano cianuro). Usa solo quelle vendute già cotte; se l'etichetta non è chiara, non usarle. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/carb-and-coconut-matapa/rb3a1eke4",
+      "title": "Crab and coconut matapa (SBS Food)"
+    },
+    {
+      "url": "https://afrifoodnetwork.com/recipes/soup-stew-recipes/matapa-recipe/",
+      "title": "Matapa recipe"
+    },
+    {
+      "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+      "title": "Cassava (Food Standards Australia New Zealand)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amount of salt is added. A spoonful of the peanuts goes on top, as the pictures show; the coriander on the rice in one picture is left out. Many versions have shellfish; the book has none. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

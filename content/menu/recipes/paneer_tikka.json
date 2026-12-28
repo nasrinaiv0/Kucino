@@ -1,0 +1,229 @@
+{
+  "id": "paneer_tikka",
+  "about": {
+    "en": "Cubes of paneer marinated in spiced yogurt and grilled until charred, with pepper and onion on short skewers.",
+    "fil": "Kubo ng paneer na ibinabad sa yogurt at pampalasa, inihaw hanggang may sunog na gilid, kasama ang bell pepper at sibuyas sa maiikling tuhog.",
+    "it": "Cubetti di paneer marinati nello yogurt speziato e grigliati fino a segnarsi, con peperone e cipolla su spiedini corti."
+  },
+  "drink": {
+    "en": "Mint lemonade",
+    "fil": "Mint lemonade (limonada na may mint)",
+    "it": "Limonata alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 10,
+    "wait": 30
+  },
+  "place": {
+    "en": "The north, from tandoor cooking to the home grill",
+    "fil": "Ang hilaga, mula sa tandoor hanggang ihawan sa bahay",
+    "it": "Il nord, dal forno tandoor alla griglia di casa"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Paneer",
+            "fil": "Paneer (kesong puti ng India)",
+            "it": "Paneer"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Bell peppers",
+            "fil": "Bell pepper",
+            "it": "Peperoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Thick yogurt",
+            "fil": "Malapot na yogurt",
+            "it": "Yogurt denso"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Garam masala",
+            "fil": "Garam masala",
+            "it": "Garam masala"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Kashmiri chilli powder",
+            "fil": "Kashmiri chilli powder",
+            "it": "Peperoncino del Kashmir in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated ginger",
+            "fil": "Ginadgad na luya",
+            "it": "Zenzero grattugiato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juice of 1, the other in wedges",
+            "fil": "katas ng 1, hiwa ang isa",
+            "it": "succo di 1, l'altro a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the paneer, pepper and onion into similar bite-size chunks. Heat the grill to high.",
+        "fil": "Hiwain ang paneer, bell pepper at sibuyas nang magkakasinlaki. Painitin ang grill sa pinakamainit.",
+        "it": "Taglia paneer, peperoni e cipolle a bocconi simili. Scalda il grill al massimo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix yogurt, spices, ginger, oil, salt and the juice of 1 lemon.",
+        "fil": "Paghaluin ang yogurt, pampalasa, luya, mantika, asin at katas ng 1 lemon.",
+        "it": "Mescola yogurt, spezie, zenzero, olio, sale e il succo di 1 limone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Gently coat the cheese and vegetables. Chill for 30 minutes.",
+        "fil": "Dahan-dahang balutin ang keso at gulay. Ilagay sa ref nang 30 minuto.",
+        "it": "Ricopri delicatamente formaggio e verdure. Lascia in frigo 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Thread alternating chunks onto metal skewers and set over a lined tray.",
+        "fil": "Tuhugin nang salitan sa metal na stick at ipatong sa tray na may sapin.",
+        "it": "Infila i pezzi alternati su spiedi di metallo e appoggiali su una teglia rivestita."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grill close to the heat for 5 minutes.",
+        "fil": "I-grill malapit sa init nang 5 minuto.",
+        "it": "Griglia vicino al calore per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Turn and grill for 4 to 5 minutes more until charred at the edges.",
+        "fil": "Baligtarin at i-grill pa nang 4 hanggang 5 minuto hanggang may sunog na gilid.",
+        "it": "Gira e griglia altri 4-5 minuti, finché i bordi sono abbrustoliti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Serve with the other lemon cut into wedges.",
+        "fil": "Ihain kasama ang hiniwang natitirang lemon.",
+        "it": "Servi con l'altro limone a spicchi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Metal skewers get very hot: use a cloth. Use pasteurised paneer and yogurt, keep them chilled while marinating and throw away leftover marinade.",
+    "fil": "Napakainit ng metal na stick: gumamit ng basahan. Gumamit ng pasteurized na paneer at yogurt, panatilihing malamig habang binababad at itapon ang natirang marinade.",
+    "it": "Gli spiedi di metallo scottano: usa un panno. Usa paneer e yogurt pastorizzati, tienili in frigo durante la marinatura e butta la marinata avanzata."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/paneer-tikka-recipe-paneer-tikka/",
+      "title": "Paneer Tikka Recipe (Oven and Tawa)"
+    },
+    {
+      "url": "https://www.indianhealthyrecipes.com/paneer-tikka-on-stove-top/",
+      "title": "Paneer Tikka Recipe in Oven, Air Fryer, Stovetop"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/paneer-tikka-kebabs-10035443.amp",
+      "title": "Paneer Tikka Kebabs"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the salt amount. The pictures show wooden skewers in places, onion rings and a green chutney; the book says metal skewers and names no chutney, so both are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

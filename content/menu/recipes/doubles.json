@@ -1,0 +1,276 @@
+{
+  "id": "doubles",
+  "about": {
+    "en": "Soft turmeric flatbreads, fried until puffed, filled with curried chickpeas and topped with grated cucumber and tamarind chutney.",
+    "fil": "Malambot na pritong tinapay na may turmeric, pinalamanan ng curry na garbanzos at nilagyan ng ginadgad na pipino at tamarind chutney.",
+    "it": "Morbide focaccine fritte alla curcuma con ceci al curry, cetriolo grattugiato e chutney di tamarindo."
+  },
+  "drink": {
+    "en": "Mauby",
+    "fil": "Mauby (inumin mula sa balat ng puno ng mauby)",
+    "it": "Mauby (bevanda di corteccia)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 35,
+    "wait": 60
+  },
+  "place": {
+    "en": "Trinidad, sold by street vendors",
+    "fil": "Trinidad, ibinebenta ng mga tindero sa kalye",
+    "it": "Trinidad, dai venditori di strada"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plain wheat flour",
+            "fil": "all-purpose flour",
+            "it": "farina 00"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito istantaneo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "1 tsp for the dough, 1 tsp for the chickpeas",
+            "fil": "1 tsp sa masa, 1 tsp sa garbanzos",
+            "it": "1 tsp per l'impasto, 1 tsp per i ceci"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika na pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "2 tbsp of it for the chickpeas, a little for your fingers",
+            "fil": "2 tbsp nito sa garbanzos, kaunti sa daliri",
+            "it": "2 tbsp per i ceci, un po' per le dita"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked chickpeas",
+            "fil": "Lutong garbanzos",
+            "it": "Ceci cotti"
+          },
+          "amount": {
+            "min": "480",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned and drained",
+            "fil": "de-lata at sinala",
+            "it": "in scatola e scolati"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry powder",
+            "fil": "Curry powder",
+            "it": "Curry in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinikdik",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "grated and squeezed",
+            "fil": "ginadgad at piniga",
+            "it": "grattugiato e strizzato"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind chutney",
+            "fil": "Tamarind chutney",
+            "it": "Chutney di tamarindo"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "comprato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix flour, yeast, turmeric and half of the salt with the warm water. Knead for 4 minutes.",
+        "fil": "Paghaluin ang harina, yeast, turmeric, kalahati ng asin at maligamgam na tubig. Masahin nang 4 minuto.",
+        "it": "Impasta farina, lievito, curcuma, metà del sale e acqua tiepida. Lavora 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Cover and let the dough rise for 1 hour.",
+        "fil": "Takpan at paalsahin ang masa nang 1 oras.",
+        "it": "Copri e lascia lievitare 1 ora."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Sizzle garlic and curry powder in 2 tbsp of the oil for 30 seconds.",
+        "fil": "Igisa ang bawang at curry powder sa 2 tbsp ng mantika nang 30 segundo.",
+        "it": "Fai sfrigolare aglio e curry in 2 tbsp di olio per 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add chickpeas, water and the rest of the salt. Simmer for 15 minutes, crushing some chickpeas.",
+        "fil": "Idagdag ang garbanzos, tubig at natitirang asin. Pakuluan nang mahina nang 15 minuto, durugin ang ilan.",
+        "it": "Aggiungi ceci, acqua e il sale rimasto. Sobbolli 15 minuti, schiacciandone alcuni."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Divide the dough into 16 small balls. Stretch each one thin with oiled fingers.",
+        "fil": "Hatiin ang masa sa 16 na maliliit na bola. Banatin nang manipis gamit ang daliring may mantika.",
+        "it": "Dividi l'impasto in 16 palline. Stendile sottili con le dita unte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in the remaining oil at 175°C for about 30 seconds per side until puffed. Drain.",
+        "fil": "Iprito sa natitirang mantika sa 175°C nang mga 30 segundo bawat side hanggang umalsa. Patuluin.",
+        "it": "Friggi nell'olio rimasto a 175°C per circa 30 secondi per lato finché gonfie. Scola."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pair the breads into 8. Spoon chickpeas in the centre and finish with cucumber and chutney.",
+        "fil": "Ipares ang tinapay nang 8. Maglagay ng garbanzos sa gitna at lagyan ng pipino at chutney.",
+        "it": "Accoppia le focaccine in 8 porzioni. Metti i ceci al centro e completa con cetriolo e chutney."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use a deep, heavy pot no more than a third full of oil, and never leave it. Keep water away from the oil. Put leftovers in the fridge within 2 hours.",
+    "fil": "Gumamit ng malalim at makapal na kaldero na hanggang sangkatlo lang ang mantika, at huwag iwan. Ilayo ang tubig sa mantika. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa una pentola alta e pesante, piena d'olio al massimo per un terzo, e non lasciarla mai. Tieni l'acqua lontana dall'olio. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://theweek.com/culture-life/food-drink/trinidadian-doubles-recipe",
+      "title": "Trinidadian doubles recipe"
+    },
+    {
+      "url": "https://www.sainsburysmagazine.co.uk/recipes/snacks/doubles-and-cucumber-chutney",
+      "title": "Doubles and cucumber chutney"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Doubles_(food)",
+      "title": "Doubles (food)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: salt for the chickpeas, the amount of frying oil, tinned chickpeas, squeezing the cucumber and a bought tamarind chutney. The book's 'four doubles' for two becomes eight. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

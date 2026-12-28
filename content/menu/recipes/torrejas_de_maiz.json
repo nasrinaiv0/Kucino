@@ -1,0 +1,177 @@
+{
+  "id": "torrejas_de_maiz",
+  "about": {
+    "en": "Small fresh corn fritters with lacy, crisp edges and tender middles, lightly salted and sweetened.",
+    "fil": "Maliliit na okoy ng sariwang mais na may malutong na gilid at malambot na gitna, bahagyang maalat at matamis.",
+    "it": "Piccole frittelle di mais fresco con i bordi croccanti e frastagliati e il cuore tenero, appena salate e dolci."
+  },
+  "drink": {
+    "en": "Pineapple juice",
+    "fil": "Pineapple juice",
+    "it": "Succo di ananas"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "The countryside, a popular breakfast",
+    "fil": "Sa mga probinsya, paboritong almusal",
+    "it": "Nelle campagne, a colazione"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh sweet corn kernels",
+            "fil": "Sariwang butil ng matamis na mais",
+            "it": "Chicchi di mais dolce fresco"
+          },
+          "amount": {
+            "min": "640",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg",
+            "fil": "Itlog",
+            "it": "Uovo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "plain wheat flour",
+            "fil": "all-purpose flour",
+            "it": "farina 00"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika na pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "a neutral one; add a little if the pan runs dry",
+            "fil": "walang lasa; dagdagan kung matuyo ang kawali",
+            "it": "dal gusto neutro; aggiungine se la padella si asciuga"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pulse the corn to a coarse paste, keeping some kernels whole.",
+        "fil": "I-pulse ang mais hanggang magaspang na paste, may natitirang buong butil.",
+        "it": "Frulla a impulsi il mais in una pasta grossolana, lasciando alcuni chicchi interi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the eggs with the salt and sugar. Fold in the corn and flour to a thick batter.",
+        "fil": "Batihin ang itlog kasama ang asin at asukal. Ihalo ang mais at harina hanggang malapot.",
+        "it": "Sbatti le uova con sale e zucchero. Unisci mais e farina in una pastella densa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a shallow layer of oil in a wide pan on medium heat.",
+        "fil": "Painitin ang mababaw na mantika sa malapad na kawali sa katamtamang apoy.",
+        "it": "Scalda un velo alto di olio in una padella larga a fuoco medio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Drop in heaped tablespoons of batter and flatten them a little.",
+        "fil": "Maglagay ng punong kutsara ng batter at pipiin nang kaunti.",
+        "it": "Versa cucchiaiate colme di pastella e appiattiscile un po'."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in batches for 3 minutes per side, until golden and cooked through in the middle.",
+        "fil": "Iprito nang paunti-unti, 3 minuto bawat side, hanggang ginintuan at luto ang gitna.",
+        "it": "Friggi poche alla volta, 3 minuti per lato, finché dorate e cotte al centro."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Drain on a rack and serve warm.",
+        "fil": "Patuluin sa rack at ihain habang mainit.",
+        "it": "Scola su una griglia e servi calde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fresh corn can pop and spit in hot oil: keep the heat at medium and stand back. Cut one open to see the egg is cooked. Fridge leftovers within 2 hours.",
+    "fil": "Puwedeng pumutok ang mais sa mainit na mantika: panatilihing katamtaman ang apoy at lumayo nang kaunti. Hiwain ang isa para makitang luto ang itlog. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il mais fresco può scoppiettare nell'olio: tieni il fuoco medio e stai un po' indietro. Apri una frittella per vedere che l'uovo sia cotto. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://thecookscook.com/recipes/corn-fritters-torrejas-de-maiz/",
+      "title": "Corn Fritters (Torrejas de Maiz)"
+    },
+    {
+      "url": "https://goya.com/en/recipes/torrejitas-de-maiz-corn-fritters",
+      "title": "Torrejitas de Maíz (Corn Fritters)"
+    },
+    {
+      "url": "https://www.telemetro.com/alex-s-clicks/2015/11/18/llega-noviembre-mucha-tradicion/1516810.html",
+      "title": "Telemetro: llega noviembre, mucha tradición"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: that the flour is plain wheat flour. The herbs and salad beside the fritters in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

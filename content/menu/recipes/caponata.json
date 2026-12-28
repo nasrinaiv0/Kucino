@@ -1,0 +1,257 @@
+{
+  "id": "caponata",
+  "about": {
+    "en": "Fried eggplant in a sweet and sour tomato sauce with green olives, celery and capers. Served at room temperature.",
+    "fil": "Prinitong talong sa matamis-asim na sarsang kamatis na may green olives, celery at capers. Inihahain nang hindi mainit.",
+    "it": "Melanzane fritte in salsa di pomodoro agrodolce con olive verdi, sedano e capperi. Si serve a temperatura ambiente."
+  },
+  "drink": {
+    "en": "Blood orange soda",
+    "fil": "Blood orange soda",
+    "it": "Aranciata rossa"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 50,
+    "wait": 30
+  },
+  "place": {
+    "en": "Sicily",
+    "fil": "Sicilia",
+    "it": "Sicilia"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong (malaki)",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large, about 350 g each, in 2 cm cubes",
+            "fil": "malaki, mga 350 g bawat isa, hiwang 2 cm na kubo",
+            "it": "grandi, circa 350 g l'una, a cubi di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwa nang manipis",
+            "it": "a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Celery stalks",
+            "fil": "Tangkay ng celery",
+            "it": "Gambi di sedano"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Chopped tomatoes",
+            "fil": "Tinadtad na kamatis",
+            "it": "Pomodori a pezzi"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pitted green olives",
+            "fil": "Green olives na walang buto",
+            "it": "Olive verdi snocciolate"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "some halved",
+            "fil": "hinati ang ilan",
+            "it": "alcune a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Capers",
+            "fil": "Capers",
+            "it": "Capperi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "binanlawan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Red wine vinegar",
+            "fil": "Red wine vinegar (suka)",
+            "it": "Aceto di vino rosso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Basil leaves",
+            "fil": "Dahon ng basil",
+            "it": "Foglie di basilico"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "leaf"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat 2 tbsp oil in a wide pan. Fry a third of the eggplant for 8 to 10 minutes until golden and tender. Set aside.",
+        "fil": "Painitin ang 2 tbsp na mantika sa malapad na kawali. Iprito ang ikatlo ng talong nang 8 hanggang 10 minuto hanggang golden at malambot. Itabi.",
+        "it": "Scalda 2 tbsp d'olio in una padella larga. Friggi un terzo delle melanzane da 8 a 10 minuti finché sono dorate e tenere. Metti da parte."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Fry the other two thirds the same way, with 2 tbsp oil for each batch.",
+        "fil": "Iprito sa parehong paraan ang natitirang dalawang bahagi, 2 tbsp na mantika bawat salang.",
+        "it": "Friggi allo stesso modo gli altri due terzi, con 2 tbsp d'olio per volta."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Soften the onion and celery in the rest of the oil.",
+        "fil": "Palambutin ang sibuyas at celery sa natirang mantika.",
+        "it": "Ammorbidisci cipolla e sedano nell'olio rimasto."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes and simmer until thick.",
+        "fil": "Ilagay ang kamatis at pakuluan nang mahina hanggang lumapot.",
+        "it": "Unisci i pomodori e fai sobbollire finché la salsa si addensa."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the olives, capers, vinegar and sugar and cook.",
+        "fil": "Ihalo ang olives, capers, suka at asukal at lutuin.",
+        "it": "Aggiungi olive, capperi, aceto e zucchero e cuoci."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Gently fold in the eggplant and simmer. Taste, then add salt if needed.",
+        "fil": "Dahan-dahang ihalo ang talong at pakuluan nang mahina. Tikman, saka lagyan ng asin kung kailangan.",
+        "it": "Unisci piano le melanzane e fai sobbollire. Assaggia e sala se serve."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Rest until it is at room temperature. Top with the basil and serve.",
+        "fil": "Pahingahin hanggang hindi na mainit. Lagyan ng basil at ihain.",
+        "it": "Lascia riposare finché è a temperatura ambiente. Completa con il basilico e servi."
+      },
+      "minutes": 30
+    }
+  ],
+  "safety": {
+    "en": "Do not leave caponata out of the fridge for more than 2 hours. Check olives for stray stones before serving.",
+    "fil": "Huwag iwan ang caponata sa labas ng ref nang lampas 2 oras. Tingnan kung may naiwang buto ang olives bago ihain.",
+    "it": "Non lasciare la caponata fuori dal frigo per più di 2 ore. Controlla che nelle olive non siano rimasti noccioli."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/article/Recipes/Caponata",
+      "title": "Caponata (Sicilian Sweet-Sour Vegetables)"
+    },
+    {
+      "url": "https://www.onceuponachef.com/recipes/caponata.html",
+      "title": "Caponata"
+    },
+    {
+      "url": "https://www.splendidtable.org/recipes/caponata",
+      "title": "Caponata"
+    }
+  ],
+  "unsure": "From The Vegetarian Table, Menu 03 (the owner's book), doubled from two servings to four. The eggplant is fried in three batches because the doubled amount crowds a pan in two. Basil is in the pictures but not the book. The bread and water in the picture are not part of the recipe. Many cooks add pine nuts or raisins; the book does not. Only search extracts of the pages were read. Nobody has cooked this yet."
+}

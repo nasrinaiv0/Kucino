@@ -1,0 +1,200 @@
+{
+  "id": "raggmunk",
+  "about": {
+    "en": "Thin, lacy pancakes of grated potato in batter, served with browned mushrooms and lingonberry jam.",
+    "fil": "Manipis na pancake ng ginadgad na patatas sa batter, malutong ang gilid, may kasamang ginisang kabute at lingonberry jam.",
+    "it": "Frittelle sottili di patate grattugiate in pastella, con bordi a merletto, servite con funghi rosolati e confettura di mirtilli rossi."
+  },
+  "drink": {
+    "en": "Lingonberry cordial",
+    "fil": "Lingonberry cordial (matamis na inumin)",
+    "it": "Sciroppo di mirtilli rossi allungato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Östergötland",
+    "fil": "Östergötland",
+    "it": "Östergötland"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "firm or floury",
+            "fil": "matigas man o mabuhaghag",
+            "it": "a pasta soda o farinosa"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "a third for the mushrooms, the rest for the pancakes",
+            "fil": "isang-katlo sa kabute, ang natira sa pancake",
+            "it": "un terzo per i funghi, il resto per le frittelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Mushrooms",
+            "fil": "Kabute",
+            "it": "Funghi"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Lingonberry jam",
+            "fil": "Lingonberry jam",
+            "it": "Confettura di mirtilli rossi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk the flour, eggs, milk and salt until smooth.",
+        "fil": "Batihin ang harina, itlog, gatas at asin hanggang makinis.",
+        "it": "Sbatti farina, uova, latte e sale fino a una pastella liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Peel the potatoes and grate them straight into the batter. Stir at once.",
+        "fil": "Balatan ang patatas at gadgarin diretso sa batter. Haluin agad.",
+        "it": "Sbuccia le patate e grattugiale direttamente nella pastella. Mescola subito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brown the mushrooms in a third of the butter over high heat. Set aside and keep warm.",
+        "fil": "Igisa ang kabute sa isang-katlo ng butter sa malakas na apoy hanggang mag-brown. Itabi at panatilihing mainit.",
+        "it": "Rosola i funghi in un terzo del burro a fuoco alto. Tienili da parte al caldo."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Melt a little butter in a skillet. Spread a small ladleful of potato batter into a thin pancake.",
+        "fil": "Magtunaw ng kaunting butter sa kawali. Ikalat nang manipis ang isang maliit na sandok ng batter.",
+        "it": "Sciogli poco burro in padella. Stendi un mestolino di pastella in una frittella sottile."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry on medium heat, 3-4 minutes per side, until the potato is cooked through and the edges are crisp.",
+        "fil": "Iprito sa katamtamang apoy, 3-4 minuto bawat panig, hanggang luto ang patatas at malutong ang gilid.",
+        "it": "Cuoci a fuoco medio, 3-4 minuti per lato, finché la patata è cotta e i bordi sono croccanti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Repeat with the rest, adding butter each time. Serve with the mushrooms and lingonberry jam.",
+        "fil": "Ulitin sa natirang batter, dagdagan ng butter bawat salang. Ihain kasama ang kabute at lingonberry jam.",
+        "it": "Ripeti con il resto, aggiungendo burro ogni volta. Servi con i funghi e la confettura."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The batter holds raw egg: cook every pancake right through, and wash your hands and the bowl after. Put leftovers in the fridge within 2 hours.",
+    "fil": "May hilaw na itlog ang batter: lutuin nang husto ang bawat pancake, at hugasan ang kamay at mangkok pagkatapos. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La pastella contiene uova crude: cuoci bene ogni frittella e poi lava mani e ciotola. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://visitsweden.com/what-to-do/food-drink/recipes/potato-pancakes-aka-raggmunk-recipe/",
+      "title": "Potato pancakes aka raggmunk"
+    },
+    {
+      "url": "https://skjalden.com/raggmunk/",
+      "title": "Raggmunk, Swedish potato pancakes"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. Medium heat is added. The chopped parsley in the pictures is not in the book and is left out; the pictures show whole red berries, the book a jam. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

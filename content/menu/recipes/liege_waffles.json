@@ -1,0 +1,198 @@
+{
+  "id": "liege_waffles",
+  "about": {
+    "en": "Dense, buttery yeast waffles with pockets of caramelised Belgian pearl sugar, eaten warm.",
+    "fil": "Siksik at mabutter na yeast waffle na may mga bulsa ng caramelized na Belgian pearl sugar, kinakain nang mainit-init.",
+    "it": "Waffle lievitati, densi e burrosi, con granella di zucchero perlato belga caramellata, da mangiare tiepidi."
+  },
+  "drink": {
+    "en": "Hot chocolate",
+    "fil": "Mainit na tsokolate",
+    "it": "Cioccolata calda"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 20,
+    "wait": 90
+  },
+  "place": {
+    "en": "Liège",
+    "fil": "Liège",
+    "it": "Liegi"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito di birra istantaneo"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "lukewarm, not hot",
+            "fil": "maligamgam, hindi mainit",
+            "it": "tiepido, non caldo"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "at room temperature",
+            "fil": "hindi galing ref",
+            "it": "a temperatura ambiente"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "130",
+            "unit": "g"
+          },
+          "how": {
+            "en": "very soft",
+            "fil": "malambot na malambot",
+            "it": "molto morbido"
+          }
+        },
+        {
+          "food": {
+            "en": "Belgian pearl sugar",
+            "fil": "Belgian pearl sugar",
+            "it": "Zucchero perlato belga"
+          },
+          "amount": {
+            "min": "110",
+            "unit": "g"
+          },
+          "how": {
+            "en": "large grains",
+            "fil": "malalaking butil",
+            "it": "a granella grossa"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the flour, yeast and salt. Add the milk and eggs and knead for 5 minutes. It is sticky.",
+        "fil": "Paghaluin ang harina, yeast at asin. Idagdag ang gatas at itlog at masahin nang 5 minuto. Malagkit ito.",
+        "it": "Mescola farina, lievito e sale. Aggiungi latte e uova e impasta per 5 minuti. È appiccicoso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Knead in the butter a spoonful at a time, until the dough is smooth and glossy.",
+        "fil": "Isama ang butter nang paunti-unti habang minamasa, hanggang makinis at makintab ang masa.",
+        "it": "Incorpora il burro un cucchiaio alla volta, finché l'impasto è liscio e lucido."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and let rise in a warm spot for 75 minutes, until about doubled.",
+        "fil": "Takpan at paalsahin sa mainit-init na lugar nang 75 minuto, hanggang halos dumoble.",
+        "it": "Copri e fai lievitare in un posto tiepido per 75 minuti, fino a circa il doppio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold in the pearl sugar. Shape into 8 balls, cover and rest for 15 minutes.",
+        "fil": "Ihalo ang pearl sugar. Gumawa ng 8 bola, takpan at pahingahin nang 15 minuto.",
+        "it": "Incorpora lo zucchero perlato. Forma 8 palline, copri e lascia riposare 15 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a Belgian waffle iron to medium. Cook each ball for 3 to 5 minutes, until deep golden and baked inside.",
+        "fil": "Painitin ang Belgian waffle iron sa medium. Lutuin ang bawat bola nang 3 hanggang 5 minuto, hanggang golden at luto ang loob.",
+        "it": "Scalda la piastra per waffle a temperatura media. Cuoci ogni pallina da 3 a 5 minuti, finché è ben dorata e cotta dentro."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Lift out with tongs. Let cool for a few minutes, as the melted sugar burns. Eat warm.",
+        "fil": "Hanguin gamit ang sipit. Palamigin nang ilang minuto dahil nakakapaso ang tunaw na asukal. Kainin nang mainit-init.",
+        "it": "Toglili con le pinze. Falli intiepidire qualche minuto, perché lo zucchero fuso scotta. Mangiali tiepidi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Melted sugar on a waffle can burn badly, so do not touch or bite it straight from the iron. Do not taste the raw egg dough, and put leftovers away within 2 hours.",
+    "fil": "Nakakapaso nang husto ang tunaw na asukal, kaya huwag hawakan o kagatin agad pagkaluto. Huwag tikman ang hilaw na masang may itlog, at iligpit ang tira sa loob ng 2 oras.",
+    "it": "Lo zucchero fuso può ustionare: non toccare né mordere il waffle appena tolto. Non assaggiare l'impasto crudo con uova e riponi gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://smittenkitchen.com/2015/05/liege-waffles/",
+      "title": "Liege waffles"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/15818-liege-waffles",
+      "title": "Liege waffles"
+    },
+    {
+      "url": "https://www.thelittleepicurean.com/belgian-liege-waffles/",
+      "title": "Belgian Liege Waffles"
+    }
+  ],
+  "unsure": "Based on the owner's book, The Vegetarian Table, Menu 03, doubled for four, so eight waffles. The chocolate shavings and the extra bowl of pearl sugar in the pictures belong to the hot chocolate and the table setting, and are not in the recipe. The hot chocolate has no recipe here. Irons differ, so watch the first waffle. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

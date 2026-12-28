@@ -1,0 +1,268 @@
+{
+  "id": "agedashi_tofu",
+  "about": {
+    "en": "Lightly fried tofu with a soft middle in a mushroom and kelp broth, topped with grated daikon, ginger and green onions.",
+    "fil": "Bahagyang piniritong tofu na malambot ang loob sa sabaw ng kabute at kombu, may ginadgad na daikon, luya at dahon ng sibuyas sa ibabaw.",
+    "it": "Tofu fritto leggero, morbido dentro, in un brodo di funghi e alga kombu, con daikon grattugiato, zenzero e cipollotti."
+  },
+  "drink": {
+    "en": "Hojicha",
+    "fil": "Hojicha (inihaw na green tea)",
+    "it": "Hojicha (tè verde tostato)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 35,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the broth",
+            "fil": "pang-sabaw",
+            "it": "per il brodo"
+          }
+        },
+        {
+          "food": {
+            "en": "Kombu (dried kelp)",
+            "fil": "Kombu (tuyong kelp)",
+            "it": "Alga kombu secca"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried shiitake mushrooms",
+            "fil": "Tuyong shiitake",
+            "it": "Funghi shiitake secchi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown beech mushrooms (shimeji)",
+            "fil": "Kabuteng shimeji",
+            "it": "Funghi shimeji"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pulled apart",
+            "fil": "pinaghiwa-hiwalay",
+            "it": "separati"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check that it has no added alcohol",
+            "fil": "tiyaking walang dagdag na alcohol",
+            "it": "controlla che non abbia alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Firm tofu",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Potato starch",
+            "fil": "Potato starch",
+            "it": "Fecola di patate"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Neutral oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": null,
+          "how": {
+            "en": "for frying, about 3 cm deep",
+            "fil": "pamprito, mga 3 cm ang lalim",
+            "it": "per friggere, circa 3 cm di profondità"
+          }
+        },
+        {
+          "food": {
+            "en": "Daikon (white radish)",
+            "fil": "Labanos (daikon)",
+            "it": "Daikon"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated, gently squeezed",
+            "fil": "ginadgad, bahagyang piniga",
+            "it": "grattugiato e strizzato piano"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Green onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a rondelle sottili"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the kombu and dried shiitakes in the water for 30 minutes, until the mushrooms soften.",
+        "fil": "Ibabad ang kombu at tuyong shiitake sa tubig nang 30 minuto, hanggang lumambot ang kabute.",
+        "it": "Metti in ammollo kombu e shiitake secchi nell'acqua per 30 minuti, finché i funghi si ammorbidiscono."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Meanwhile, wrap the tofu in a clean towel and drain for 15 minutes.",
+        "fil": "Samantala, balutin ang tofu sa malinis na tuwalya at patuluin nang 15 minuto.",
+        "it": "Intanto avvolgi il tofu in un panno pulito e lascialo scolare 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Warm the pot gently. Lift out the kombu just before boiling and cut it in thin strips. Slice the shiitakes without stems.",
+        "fil": "Initin nang dahan-dahan. Hanguin ang kombu bago kumulo at hiwain nang manipis. Hiwain ang shiitake, alisin ang tangkay.",
+        "it": "Scalda piano. Togli il kombu poco prima del bollore e taglialo a striscioline. Affetta gli shiitake senza gambi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put shiitakes, shimeji, kombu strips, soy sauce and sugar in the broth. Simmer for 10 minutes and keep hot.",
+        "fil": "Ilagay sa sabaw ang shiitake, shimeji, kombu, toyo at asukal. Pakuluan nang mahina nang 10 minuto at panatilihing mainit.",
+        "it": "Metti nel brodo shiitake, shimeji, striscioline di kombu, soia e zucchero. Fai sobbollire 10 minuti e tieni in caldo."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Cut the tofu into 8 blocks and pat dry. Coat them in potato starch just before frying.",
+        "fil": "Hiwain ang tofu sa 8 bloke at punasan. Igulong sa potato starch bago mismo iprito.",
+        "it": "Taglia il tofu in 8 blocchi e asciugali. Passali nella fecola subito prima di friggerli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil to 175°C in a deep pot. Fry in small batches for 3 to 4 minutes until crisp. Drain.",
+        "fil": "Initin ang mantika sa 175°C sa malalim na kaserola. Iprito nang paunti-unti nang 3 hanggang 4 minuto hanggang malutong. Patuluin.",
+        "it": "Scalda l'olio a 175°C in una pentola alta. Friggi pochi pezzi per volta da 3 a 4 minuti, finché sono croccanti. Scola."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Put 2 blocks in each bowl and pour the hot broth around. Top with daikon, ginger and green onions.",
+        "fil": "Maglagay ng 2 bloke sa bawat mangkok at ibuhos ang mainit na sabaw sa paligid. Lagyan ng daikon, luya at dahon ng sibuyas.",
+        "it": "Metti 2 blocchi in ogni ciotola e versa intorno il brodo caldo. Completa con daikon, zenzero e cipollotti."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Keep the oil no higher than one third of the pot, dry the tofu well and never use water on an oil fire. Cook the shiitakes through, and put leftovers in the fridge within 2 hours. Kombu is very rich in iodine: leave the strips out if you must limit iodine.",
+    "fil": "Huwag lalampas sa one third ng kaserola ang mantika, patuyuing mabuti ang tofu at huwag buhusan ng tubig ang nagliliyab na mantika. Lutuing mabuti ang shiitake, at ilagay sa ref ang tira sa loob ng 2 oras. Napakayaman sa iodine ang kombu: huwag isama ang mga hiwa kung kailangan mong bawasan ang iodine.",
+    "it": "L'olio non deve superare un terzo della pentola, asciuga bene il tofu e non versare mai acqua sull'olio in fiamme. Cuoci bene gli shiitake e metti in frigo gli avanzi entro 2 ore. Il kombu è ricchissimo di iodio: lascia fuori le striscioline se devi limitare lo iodio."
+  },
+  "checked": [
+    {
+      "url": "https://downtoearth.org/recipes/appetizers-sides/agedashi-tofu",
+      "title": "Agedashi Tofu (Down to Earth)"
+    },
+    {
+      "url": "https://japan.recipetineats.com/agedashi-tofu-deep-fried-tofu-in-sauce/",
+      "title": "Agedashi Tofu (deep fried tofu in sauce)"
+    },
+    {
+      "url": "https://kikkomanusa.com/homecooks/recipes/agedashi-tofu",
+      "title": "Agedashi Tofu"
+    }
+  ],
+  "unsure": "Ingredients follow The Vegetarian Table, Menu 02, doubled for four. The shimeji mushrooms are only in the finished pictures. Mirin is left out because it is alcohol, and a little sugar takes its place. The amounts of kombu, dried shiitake and water are ours. Only search extracts were read, and nobody has cooked this yet."
+}

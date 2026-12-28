@@ -1,0 +1,274 @@
+{
+  "id": "ful_medames",
+  "about": {
+    "en": "Warm fava beans mashed roughly with cumin, lemon and sesame oil, topped with tomato, red onion and peanuts. Served with flatbread.",
+    "fil": "Mainit na fava beans na bahagyang dinurog, may cumin, lemon at sesame oil, at may kamatis, pulang sibuyas at mani sa ibabaw. Kasama ang flatbread.",
+    "it": "Fave calde schiacciate grossolanamente con cumino, limone e olio di sesamo, con pomodoro, cipolla rossa e arachidi. Servite con pane piatto."
+  },
+  "drink": {
+    "en": "Iced hibiscus tea",
+    "fil": "Malamig na hibiscus tea",
+    "it": "Tè di ibisco freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 12,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked fava beans",
+            "fil": "Lutong fava beans",
+            "it": "Fave cotte"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "small brown ones from a can, drained weight; dried beans must first be soaked overnight and boiled until soft",
+            "fil": "yung maliliit na kulay-kape mula sa lata, timbang na walang sabaw; ang tuyong beans ay ibabad muna magdamag at pakuluan hanggang lumambot",
+            "it": "quelle piccole e scure in barattolo, peso sgocciolato; le fave secche vanno prima ammollate una notte e bollite finché sono morbide"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "add more to taste",
+            "fil": "dagdagan ayon sa panlasa",
+            "it": "aggiungine a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "2 for juice, 1 cut into wedges",
+            "fil": "2 para sa katas, 1 hiwain nang pahaba",
+            "it": "2 da spremere, 1 a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil (langis ng linga)",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Topping",
+        "fil": "Pang-ibabaw",
+        "it": "Per guarnire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in small cubes",
+            "fil": "hiwang maliliit na kubo",
+            "it": "a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Inihaw na mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "crushed, unsalted",
+            "fil": "dinurog, walang asin",
+            "it": "tritate grosse, non salate"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Flatbread",
+            "fil": "Flatbread",
+            "it": "Pane piatto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "made with oil, without lard",
+            "fil": "gawa sa mantika, walang mantika ng baboy",
+            "it": "fatto con olio, senza strutto"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the beans and drain them. Dice the tomatoes and chop the onion. Squeeze 2 lemons and cut 1 into wedges.",
+        "fil": "Banlawan at salain ang beans. Hiwain ang kamatis at sibuyas. Pigain ang 2 lemon at hiwain ang 1 nang pahaba.",
+        "it": "Sciacqua e scola le fave. Taglia i pomodori e trita la cipolla. Spremi 2 limoni e taglia 1 a spicchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put the beans and water in a pot. Simmer on low heat until very soft, stirring now and then.",
+        "fil": "Ilagay ang beans at tubig sa kaserola. Pakuluan nang mahina hanggang napakalambot, haluin paminsan-minsan.",
+        "it": "Metti fave e acqua in una pentola. Cuoci a fuoco basso finché sono morbidissime, mescolando ogni tanto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the ground cumin and salt. Mash about half of the beans with a fork, leaving the rest whole.",
+        "fil": "Ilagay ang giniling na cumin at asin. Durugin ang halos kalahati ng beans gamit ang tinidor; iwang buo ang iba.",
+        "it": "Aggiungi cumino in polvere e sale. Schiaccia circa metà delle fave con una forchetta, lasciando intere le altre."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the lemon juice and half of the sesame oil. Taste and add salt if needed.",
+        "fil": "Ihalo ang katas ng lemon at kalahati ng sesame oil. Tikman at dagdagan ng asin kung kailangan.",
+        "it": "Unisci il succo di limone e metà dell'olio di sesamo. Assaggia e aggiungi sale se serve."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the cumin seeds in a dry pan until they smell good.",
+        "fil": "I-toast ang buto ng cumin sa tuyong kawali hanggang bumango.",
+        "it": "Tosta i semi di cumino in una padella asciutta finché profumano."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Spoon into bowls. Top with tomato, onion, peanuts, cumin seeds and the remaining oil. Serve with lemon wedges and flatbread.",
+        "fil": "Isalin sa mga mangkok. Ilagay ang kamatis, sibuyas, mani, buto ng cumin at natirang langis. Ihain kasama ang lemon at flatbread.",
+        "it": "Versa nelle ciotole. Guarnisci con pomodoro, cipolla, arachidi, semi di cumino e l'olio rimasto. Servi con limone e pane."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fava beans are dangerous for people with G6PD deficiency (favism), so they must not eat this. Keep peanuts away from anyone with a peanut allergy. Put leftover beans in the fridge within 2 hours.",
+    "fil": "Delikado ang fava beans sa may G6PD deficiency (favism), kaya hindi sila dapat kumain nito. Ilayo ang mani sa may allergy. Ilagay sa ref ang tirang beans sa loob ng 2 oras.",
+    "it": "Le fave sono pericolose per chi ha il deficit di G6PD (favismo): non deve mangiare questo piatto. Tieni le arachidi lontane da chi è allergico. Metti in frigo le fave avanzate entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Sudanese_Ful_Medames",
+      "title": "Cookbook:Sudanese Ful Medames"
+    },
+    {
+      "url": "https://www.aljazeera.com/features/2023/4/7/ramadan-recipe-in-sudan-fuul-completes-the-iftar-table",
+      "title": "Ramadan recipe: In Sudan, fuul completes the iftar table"
+    },
+    {
+      "url": "https://sudanese.kitchen/recipe/fuul",
+      "title": "Fuul (sudanese.kitchen)"
+    },
+    {
+      "url": "https://www.kch.nhs.uk/wp-content/uploads/2023/01/pl-296.2-glucose-6-phosphate-dehydrogenase-deficiency-favism-or-g6pd-deficiency.pdf",
+      "title": "G6PD deficiency leaflet, King's College Hospital NHS"
+    }
+  ],
+  "unsure": "Based on The Vegetarian Table, Menu 02, doubled to serve four. The beans are canned, not soaked dried ones. The juice of 2 lemons keeps the book's amount; start with less if you like it milder. The first photo shows greener, larger beans than the small brown ones in the finished bowl; the recipe follows the bowl. The cumin seeds and lemon wedges come from the pictures; flatbread comes from the pictures, not the book. Peanuts are the book's choice and the compared Sudanese pages did not show them. Only search extracts of the compared pages were read, and nobody has cooked this yet."
+}

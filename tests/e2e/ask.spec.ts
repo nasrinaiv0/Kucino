@@ -66,6 +66,43 @@ test('three questions come before any dish, one tap each, and are asked once', a
   await expect(page.locator('.deck')).toBeVisible()
   await expect(screen(page)).toHaveCount(0)
 })
+test('the terms and the privacy policy are one quiet line under the first question, and nothing waits for them', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(question(page, 'How do you eat?')).toBeVisible()
+  const line = screen(page).locator('.ask-papers')
+  await expect(line).toHaveText('Terms · Privacy')
+  await expect(line.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '#/legal/terms')
+  await expect(line.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '#/legal/privacy')
+  for (const name of ['Terms', 'Privacy']) {
+    const box = await line.getByRole('link', { name }).boundingBox()
+    expect(Math.min(box?.width ?? 0, box?.height ?? 0), name).toBeGreaterThanOrEqual(44)
+  }
+  // No box to tick and no button that agrees to anything: the answers are there to be tapped.
+  await expect(screen(page).locator('input')).toHaveCount(0)
+  await expect(screen(page).getByRole('button', { name: /agree|accept/i })).toHaveCount(0)
+  expect(await overflow(page)).toBe(0)
+  // Someone who goes to read finds the question again when they come back, and nothing was kept.
+  // Each opens its own page, with the words to read, and not a page that failed.
+  for (const [name, address, heading] of [
+    ['Terms', /#\/legal\/terms$/, 'Terms of use'],
+    ['Privacy', /#\/legal\/privacy$/, 'Privacy policy'],
+  ] as const) {
+    await line.getByRole('link', { name }).click()
+    await expect(page).toHaveURL(address)
+    await expect(screen(page)).toHaveCount(0)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+    await expect(page.locator('.reading-text h2').first()).toBeVisible()
+    await page.goBack()
+    await expect(question(page, 'How do you eat?')).toBeVisible()
+  }
+  expect(await kept(page, 'kucino-diet')).toBeNull()
+  await page.getByRole('button', { name: 'Vegetarian' }).click()
+  await expect(question(page, 'Any allergies?')).toBeVisible()
+  // The line stands where the answers are first given, and only there.
+  await expect(screen(page).locator('.ask-papers')).toHaveCount(0)
+})
 test('a vegetarian is never shown meat: not on Home, in Explore, on a chef, in a plan or by address', async ({
   page,
 }) => {
@@ -149,6 +186,7 @@ test('the rarer allergies wait behind one press, and one that was chosen never h
     ...['sesame', 'celery', 'mustard', 'lupin', 'sulphites'],
   ])
   await page.goto('/#/explore')
+  await page.getByRole('searchbox').fill('Falafel')
   await expect(page.locator('.photo-card', { hasText: 'Falafel' }).first()).toContainText('Has sesame')
   await page.goto('/#/dish/falafel')
   await expect(page.getByRole('region', { name: 'Allergy notice' })).toContainText('Has sesame')
@@ -173,13 +211,93 @@ test('the answers can be changed in the settings, and the app follows at once', 
   await page.keyboard.press('Escape')
   await expect(screen(page)).toHaveCount(0)
   expect(await kept(page, 'kucino-diet')).toContain('vegetarian')
+  // Each row asks its own question again, and nothing more.
   await page.getByRole('button', { name: /How you eat/ }).click()
   await page.getByRole('button', { name: 'Anything' }).click()
+  await expect(screen(page)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'How you eat: Anything' })).toBeFocused()
+  await page.getByRole('button', { name: /^Allergies/ }).click()
+  await expect(page.getByRole('heading', { name: 'Any allergies?' })).toBeVisible()
   await page.getByRole('button', { name: 'No allergies' }).click()
-  await page.getByRole('button', { name: 'All countries' }).click()
+  await expect(screen(page)).toHaveCount(0)
+  await page.getByRole('button', { name: /^Countries you love/ }).click()
+  await page.getByRole('button', { name: 'All countries', exact: true }).click()
   await expect(screen(page)).toHaveCount(0)
   await leaveSettings(page)
   await expect(page.locator('.deck')).toContainText('Chicken Adobo')
+})
+test('asked again, "How do you eat?" has no Skip: leaving by any way keeps Halal', async ({ page }) => {
+  await page.goto('/')
+  await answer(page, 'Halal')
+  for (const from of ['settings', 'profile']) {
+    await page.goto(`/#/${from}`)
+    const row = page.getByRole('button', { name: 'How you eat: Halal' })
+    for (const leave of ['arrow', 'Escape']) {
+      await row.click()
+      await expect(question(page, 'How do you eat?')).toBeVisible()
+      // The only things to press are the arrow and the three answers.
+      await expect(page.getByRole('button', { name: 'Skip' })).toHaveCount(0)
+      await expect(screen(page).locator('.ask-foot button:visible')).toHaveCount(0)
+      await expect(screen(page).getByRole('button')).toHaveCount(4)
+      if (leave === 'arrow') await screen(page).getByRole('button', { name: 'Back' }).click()
+      else await page.keyboard.press('Escape')
+      await expect(screen(page)).toHaveCount(0)
+      expect(JSON.parse((await kept(page, 'kucino-diet')) ?? '').eat, `${from} ${leave}`).toBe('halal')
+      await expect(row).toBeVisible()
+    }
+    // Pork did not come back.
+    if (from === 'settings')
+      await expect(page.getByRole('button', { name: /^Meat in pork dishes Pork/ })).toHaveCount(0)
+  }
+  // The other two questions keep their quiet answer, which says what it does.
+  await page.goto('/#/settings')
+  await page.getByRole('button', { name: /^Allergies/ }).click()
+  await expect(screen(page).locator('.ask-foot button:visible')).toHaveText(['Done', 'No allergies'])
+})
+test('the long list of countries has the chosen ones first and a field to find one in', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('loved')) return
+    sessionStorage.setItem('loved', 'once')
+    localStorage.setItem('kucino-diet', JSON.stringify({ eat: 'any', countries: ['IT', 'GB'] }))
+  })
+  await page.goto('/#/settings')
+  await page.getByRole('button', { name: /^Countries you love/ }).click()
+  await expect(question(page, 'Which food do you love?')).toBeVisible()
+  const tiles = screen(page).locator('.ask-countries button:visible')
+  // What was chosen before stands first, so changing it is no search.
+  await expect(tiles.nth(0)).toHaveAttribute('aria-pressed', 'true')
+  await expect(tiles.nth(1)).toHaveAttribute('aria-pressed', 'true')
+  await expect(tiles.nth(2)).toHaveAttribute('aria-pressed', 'false')
+  expect(
+    new Set(
+      await tiles
+        .locator('strong')
+        .allTextContents()
+        .then((all) => all.slice(0, 2)),
+    ),
+  ).toEqual(new Set(['Italy', 'United Kingdom']))
+  // A dozen pictures need no field. It comes with the long list.
+  const find = page.getByRole('searchbox', { name: 'Find: Countries you love' })
+  await expect(find).toBeHidden()
+  const more = page.getByRole('button', { name: 'More', exact: true })
+  if (await more.count()) {
+    await more.click()
+    await expect(find).toBeVisible()
+    await expect(find).toHaveAttribute('placeholder', 'Find')
+    const all = await tiles.count()
+    await find.fill('ÍTAL')
+    await expect(tiles).toHaveCount(1)
+    await expect(tiles.first()).toContainText('Italy')
+    await find.fill('zzz')
+    await expect(tiles).toHaveCount(0)
+    await expect(screen(page).getByRole('status')).toHaveText('No match.')
+    await find.fill('')
+    await expect(tiles).toHaveCount(all)
+    await expect(screen(page).getByRole('status')).toBeHidden()
+    expect(await overflow(page)).toBeLessThanOrEqual(0)
+  }
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+  expect(JSON.parse((await kept(page, 'kucino-diet')) ?? '').countries.sort()).toEqual(['GB', 'IT'])
 })
 for (const [width, height, theme] of [
   [320, 568, 'light'],

@@ -58,6 +58,11 @@ void main(){
 }`
 
 const FRAME = 1000 / 30
+/**
+ * Between two frames of vapour the page is left alone for this long, so a screen of 120 frames a
+ * second does not wake it for every one. On one of 60 it makes no difference that could be measured.
+ */
+const REST = FRAME - 7
 /** Vapour has no fine edges, so a third of the screen's resolution is plenty. */
 const SCALE = { full: 0.6, lite: 0.36 } as const
 const STILL_TIME = 7.4
@@ -77,22 +82,28 @@ function compile(gl: WebGL2RenderingContext) {
     gl.deleteShader(shader)
   }
   gl.linkProgram(program)
-  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null
+  return program
 }
 
 export class Steam {
   readonly root = document.createElement('canvas')
   #gl: WebGL2RenderingContext | null
+  #program: WebGLProgram | null
+  /** Tells whether the driver is done, without waiting for it. Not every browser can. */
+  #parallel: KHR_parallel_shader_compile | null
+  #ready = false
   #at: Partial<Record<(typeof names)[number], WebGLUniformLocation | null>> = {}
   #air: Air
   #scale: number
   #frame = 0
+  #timer = 0
   #last = 0
   #time = 3
   #wind = 0
   #gust = 0
   #burst = 0
   #running = false
+  #standing = false
   constructor(air: Air, tier: keyof typeof SCALE) {
     this.#air = air
     this.#scale = SCALE[tier]
@@ -104,10 +115,19 @@ export class Steam {
       powerPreference: 'low-power',
     })
     const gl = this.#gl
-    const program = gl && compile(gl)
-    if (!gl || !program) {
+    this.#parallel = gl?.getExtension('KHR_parallel_shader_compile') ?? null
+    this.#program = gl && compile(gl)
+    if (!this.#program) this.#gl = null
+    this.root.addEventListener('webglcontextlost', () => this.stop())
+  }
+  /** False until the driver has made the shader. Asking for more than that would stop the page. */
+  #made(gl: WebGL2RenderingContext) {
+    const program = this.#program
+    if (this.#ready || !program) return this.#ready
+    if (this.#parallel && !gl.getProgramParameter(program, this.#parallel.COMPLETION_STATUS_KHR)) return false
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       this.#gl = null
-      return
+      return false
     }
     gl.useProgram(program)
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
@@ -115,13 +135,18 @@ export class Steam {
     gl.enableVertexAttribArray(0)
     gl.vertexAttribPointer(gl.getAttribLocation(program, 'at'), 2, gl.FLOAT, false, 0, 0)
     for (const name of names) this.#at[name] = gl.getUniformLocation(program, name)
-    this.root.addEventListener('webglcontextlost', () => this.stop())
+    this.#ready = true
+    return true
   }
   resize(width: number, height: number) {
-    this.root.width = Math.max(1, Math.round(width * this.#scale))
-    this.root.height = Math.max(1, Math.round(height * this.#scale))
+    const w = Math.max(1, Math.round(width * this.#scale))
+    const h = Math.max(1, Math.round(height * this.#scale))
+    // Setting even the same size takes new memory and wipes the picture.
+    if (this.root.width === w && this.root.height === h) return
+    this.root.width = w
+    this.root.height = h
     this.#gl?.viewport(0, 0, this.root.width, this.root.height)
-    if (!this.#running) this.#draw()
+    if (!this.#running && (this.#ready || this.#standing)) this.#draw()
   }
   /** Sideways movement of the dish, in pixels, drags the vapour behind it. */
   blow(pixels: number) {
@@ -133,6 +158,7 @@ export class Steam {
   run(moving: boolean) {
     if (!moving) {
       this.stop()
+      this.#standing = true
       this.#time = Math.max(this.#time, STILL_TIME)
       this.#draw()
       return
@@ -144,13 +170,25 @@ export class Steam {
   }
   stop() {
     this.#running = false
+    this.#standing = false
+    clearTimeout(this.#timer)
     cancelAnimationFrame(this.#frame)
+  }
+  #next(ask: () => void, wait = REST) {
+    clearTimeout(this.#timer)
+    this.#timer = window.setTimeout(ask, wait)
   }
   #tick = (now: number) => {
     if (!this.#running) return
-    this.#frame = requestAnimationFrame(this.#tick)
     const passed = now - this.#last
-    if (passed < FRAME - 2) return
+    // A page that wakes may be handed the frame it has just missed, which is too early.
+    if (passed < FRAME - 2) {
+      this.#frame = requestAnimationFrame(this.#tick)
+      return
+    }
+    this.#next(() => {
+      this.#frame = requestAnimationFrame(this.#tick)
+    })
     this.#last = now
     const step = Math.min(passed, 100) / 1000
     this.#time += step
@@ -162,6 +200,11 @@ export class Steam {
   #draw() {
     const gl = this.#gl
     if (!gl || gl.isContextLost()) return
+    if (!this.#made(gl)) {
+      // Vapour that stands still is drawn once, so it has to ask again.
+      if (this.#standing) this.#next(() => this.#draw())
+      return
+    }
     const at = this.#at
     gl.uniform1f(at.time ?? null, this.#time)
     gl.uniform1f(at.aspect ?? null, this.root.width / this.root.height)

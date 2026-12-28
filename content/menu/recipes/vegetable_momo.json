@@ -1,0 +1,285 @@
+{
+  "id": "vegetable_momo",
+  "about": {
+    "en": "Steamed dumplings filled with cabbage, carrot and ginger. They come with a roasted tomato and sesame dip that adds a little heat.",
+    "fil": "Pinasingawang dumpling na may palamang repolyo, karot at luya. May kasamang sawsawang inihaw na kamatis at linga na may kaunting anghang.",
+    "it": "Ravioli al vapore ripieni di cavolo, carota e zenzero. Si servono con una salsa di pomodoro arrostito e sesamo, un po' piccante."
+  },
+  "drink": {
+    "en": "Masala tea",
+    "fil": "Masala tea (tsaang may pampalasa at gatas)",
+    "it": "Tè masala"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 45,
+    "wait": 0
+  },
+  "place": {
+    "en": "A home version of the dumplings shared across the Himalayas",
+    "fil": "Lokal na bersiyon ng dumpling ng rehiyong Himalaya",
+    "it": "La versione locale dei ravioli di tutta la regione himalayana"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Filling and wrappers",
+        "fil": "Palaman at balat",
+        "it": "Ripieno e sfoglie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Round dumpling wrappers",
+            "fil": "Bilog na dumpling wrapper",
+            "it": "Sfoglie tonde per ravioli"
+          },
+          "amount": {
+            "min": "32",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronte"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shredded fine",
+            "fil": "ginayat nang pino",
+            "it": "tagliato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "shredded",
+            "fil": "ginadgad",
+            "it": "a julienne"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "chopped; half for the filling, half for the dip",
+            "fil": "tinadtad; kalahati sa palaman, kalahati sa sawsawan",
+            "it": "tritato; metà nel ripieno, metà nella salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": null,
+          "how": {
+            "en": "for the wrapper edges and for steaming",
+            "fil": "pang-gilid ng balat at pampasingaw",
+            "it": "per i bordi e per la vaporiera"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tomato dip",
+        "fil": "Sawsawang kamatis",
+        "it": "Salsa di pomodoro"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the dip",
+            "fil": "Asin para sa sawsawan",
+            "it": "Sale per la salsa"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the dip",
+            "fil": "Tubig para sa sawsawan",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Fry the cabbage, carrots, spring onions, half of the ginger and the salt in the oil for 5 minutes. Cool completely.",
+        "fil": "Igisa sa mantika ang repolyo, karot, dahon ng sibuyas, kalahati ng luya at asin nang 5 minuto. Palamigin nang lubos.",
+        "it": "Salta nell'olio cavolo, carote, cipollotti, metà dello zenzero e il sale per 5 minuti. Lascia raffreddare del tutto."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Char the tomatoes and chillies in a dry pan for 8 minutes. Toast the sesame seeds for 1 minute.",
+        "fil": "Isangag ang kamatis at sili sa tuyong kawali nang 8 minuto hanggang magkasunog nang kaunti. Itusta ang linga nang 1 minuto.",
+        "it": "Abbrustolisci pomodori e peperoncini in padella asciutta per 8 minuti. Tosta il sesamo 1 minuto."
+      },
+      "minutes": 9
+    },
+    {
+      "text": {
+        "en": "Blend them with the rest of the ginger, the dip salt and the dip water.",
+        "fil": "I-blender ang mga ito kasama ang natirang luya, asin at tubig para sa sawsawan.",
+        "it": "Frulla tutto con lo zenzero rimasto, il sale e l'acqua per la salsa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Share the filling among the wrappers. Wet each rim with water, pleat and pinch it firmly shut.",
+        "fil": "Hatiin ang palaman sa mga balat. Basain ng tubig ang gilid, itupi-tupi at pisiling mabuti para sumara.",
+        "it": "Distribuisci il ripieno sulle sfoglie. Bagna i bordi, fai le pieghe e chiudi bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Set the dumplings apart in a lined steamer, in batches, and bring water to the boil underneath.",
+        "fil": "Ayusin ang momo nang hindi dikit-dikit sa steamer na may sapin, paisa-isang salang, at pakuluin ang tubig sa ilalim.",
+        "it": "Disponi i ravioli distanziati nella vaporiera foderata, a più riprese, e porta a bollore l'acqua sotto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam 10 to 12 minutes until the wrappers are tender and no longer sticky. Serve with the dip.",
+        "fil": "Pasingawan nang 10 hanggang 12 minuto hanggang malambot ang balat at hindi na madikit. Ihain kasama ang sawsawan.",
+        "it": "Cuoci a vapore da 10 a 12 minuti, finché la sfoglia è tenera e non appiccica. Servi con la salsa."
+      },
+      "minutes": 11
+    }
+  ],
+  "safety": {
+    "en": "Cool the filling before wrapping and do not leave filled dumplings out. Lift the steamer lid away from you. Refrigerate leftovers within 2 hours.",
+    "fil": "Palamigin ang palaman bago ibalot at huwag iwang nakatiwangwang ang nabalot. Buksan ang takip ng steamer palayo sa iyo. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Raffredda il ripieno prima di chiudere e non lasciare i ravioli fuori dal frigo. Apri la vaporiera allontanando il coperchio da te. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/veg-momos-recipe-vegetable-momos/",
+      "title": "Momos Recipe | Veg Momos (Indian Street Style)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/momo-tibetan-dumpling-17149706.amp",
+      "title": "Momo (Tibetan Dumpling)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The amounts of dip salt and water and the water for steaming are added. The wrappers are bought; some hold egg, so read the label. The coriander leaves in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cooking time is 45 minutes, not 30: 32 dumplings steam in batches. Some bought wrappers are kept fresh with alcohol, which a halal cook must read on the label."
+}

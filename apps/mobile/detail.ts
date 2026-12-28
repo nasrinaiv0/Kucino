@@ -23,7 +23,7 @@ import {
   ShieldCheck,
   Tiles,
   Timer,
-  WarningCircle,
+  Warning,
 } from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
@@ -75,8 +75,15 @@ export type Surroundings = {
 const dish = (card: RecipeCard | null) =>
   card && { id: card.id, title: local(card.title), image: card.preview?.url ?? null }
 const SECTION_GAP = 80
+/** A long list asks for hundreds of names, and making the list of all names anew each time took most of that. */
+const lands = new Map<string, Intl.DisplayNames>()
 export function origin(country: string) {
-  return new Intl.DisplayNames([writing, 'en'], { type: 'region' }).of(country) ?? country
+  let names = lands.get(writing)
+  if (!names) {
+    names = new Intl.DisplayNames([writing, 'en'], { type: 'region' })
+    lands.set(writing, names)
+  }
+  return names.of(country) ?? country
 }
 function tradition(recipe: Recipe) {
   return recipe.cuisine === 'Italian'
@@ -114,12 +121,7 @@ export function warnings(r: Recipe) {
     el('h3', '', icon(ShieldCheck, 20), t('Food safety', 'Kaligtasan sa pagkain', 'Sicurezza alimentare')),
     el('p', '', local(r.safety)),
     link(r.safetyURL, t('Safety guidance', 'Patnubay sa kaligtasan', 'Indicazioni di sicurezza')),
-    el(
-      'h3',
-      '',
-      icon(WarningCircle, 19),
-      t('Allergens to check', 'Mga allergen', 'Allergeni da controllare'),
-    ),
+    el('h3', '', icon(Warning, 19), t('Allergens to check', 'Mga allergen', 'Allergeni da controllare')),
     el('ul', 'tags', ...r.allergens.map((a) => el('li', '', local(a)))),
     el(
       'p',
@@ -202,6 +204,7 @@ export class Detail {
   #sections: HTMLElement[] = []
   #method = el('ol', 'instructions')
   #frame = 0
+  #marked = -1
   #data: Scaled
   #card: RecipeCard
   #kitchen: Kitchen
@@ -383,6 +386,8 @@ export class Detail {
     this.#mark(0)
   }
   #mark(index: number) {
+    if (index === this.#marked) return
+    this.#marked = index
     this.#nav.style.setProperty('--at', String(index))
     this.#nav.querySelectorAll('.tab').forEach((tab, i) => {
       if (i === index) tab.setAttribute('aria-current', 'true')
@@ -399,8 +404,10 @@ export class Detail {
       this.#sections.forEach((section, i) => {
         if (section.getBoundingClientRect().top <= top) current = i
       })
+      // All is read before anything is written, or the page would be laid out twice in every frame.
+      const stuck = this.#nav.getBoundingClientRect().top <= top - SECTION_GAP
       this.#mark(end ? this.#sections.length - 1 : current)
-      this.#nav.classList.toggle('stuck', this.#nav.getBoundingClientRect().top <= top - SECTION_GAP)
+      this.#nav.classList.toggle('stuck', stuck)
     })
   }
   #equipment() {

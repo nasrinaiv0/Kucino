@@ -1,0 +1,316 @@
+{
+  "id": "baleadas_sencillas",
+  "about": {
+    "en": "Warm, soft flour tortillas folded around mashed red beans, crumbled salty cheese and a drizzle of cream.",
+    "fil": "Mainit at malambot na flour tortilla na may dinurog na pulang beans, maalat na keso at kaunting crema.",
+    "it": "Tortillas di farina calde e morbide, piegate con fagioli rossi schiacciati, formaggio salato sbriciolato e un filo di panna acida."
+  },
+  "drink": {
+    "en": "Tamarind cooler",
+    "fil": "Malamig na sampalok juice",
+    "it": "Bevanda fresca al tamarindo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 30,
+    "wait": 20
+  },
+  "place": {
+    "en": "Northern Honduras",
+    "fil": "Hilagang Honduras",
+    "it": "Honduras settentrionale"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Tortillas",
+        "fil": "Tortilla",
+        "it": "Tortillas"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plain, plus a little for rolling",
+            "fil": "all-purpose, dagdagan ng kaunti pang-rolyo",
+            "it": "00 o 0, più un poco per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito per dolci"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "the unsweetened, plain kind",
+            "fil": "plain, walang tamis",
+            "it": "istantaneo, non vanigliato"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for the dough",
+            "fil": "Mantika para sa masa",
+            "it": "Olio per l'impasto"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "instead of lard",
+            "fil": "kapalit ng mantika ng baboy",
+            "it": "al posto dello strutto"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "220",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Refried beans",
+        "fil": "Refried beans",
+        "it": "Fagioli rifritti"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Canned red beans",
+            "fil": "De-latang pulang beans",
+            "it": "Fagioli rossi in scatola"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained weight",
+            "fil": "timbang na walang sabaw",
+            "it": "peso sgocciolato"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritata fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for the beans",
+            "fil": "Mantika para sa beans",
+            "it": "Olio per i fagioli"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the beans",
+            "fil": "Tubig para sa beans",
+            "it": "Acqua per i fagioli"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the beans",
+            "fil": "Asin para sa beans",
+            "it": "Sale per i fagioli"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To fill",
+        "fil": "Palaman",
+        "it": "Per farcire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh white cheese",
+            "fil": "Sariwang puting keso",
+            "it": "Formaggio bianco fresco"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "salty and crumbly, from pasteurized milk; look for \"vegetarian\" on the label",
+            "fil": "maalat at nadudurog, gawa sa pasteurized na gatas; hanapin ang \"vegetarian\" sa label",
+            "it": "salato e friabile, di latte pastorizzato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Crema or sour cream",
+            "fil": "Crema o sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "from pasteurized milk, with no gelatine on the label",
+            "fil": "gawa sa pasteurized na gatas, walang gelatine sa label",
+            "it": "di latte pastorizzato, senza gelatina in etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the flour, salt, baking powder, dough oil and warm water. Knead until smooth.",
+        "fil": "Haluin ang harina, asin, baking powder, mantika para sa masa at maligamgam na tubig. Masahin hanggang makinis.",
+        "it": "Impasta farina, sale, lievito, olio per l'impasto e acqua tiepida fino a un panetto liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut into 8 balls. Cover them with a cloth and let them rest for 20 minutes.",
+        "fil": "Hatiin sa 8 bola. Takpan ng tela at pahingahin nang 20 minuto.",
+        "it": "Dividi in 8 palline. Coprile con un panno e lasciale riposare 20 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the onion and garlic in the bean oil until soft.",
+        "fil": "Igisa ang sibuyas at bawang sa mantika para sa beans hanggang lumambot.",
+        "it": "Rosola cipolla e aglio nell'olio per i fagioli finché sono morbidi."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the beans and water. Mash and stir until thick and bubbling hot, then add salt to taste.",
+        "fil": "Ilagay ang beans at tubig. Durugin at haluin hanggang lumapot at kumulo, tapos timplahan ng asin.",
+        "it": "Aggiungi fagioli e acqua. Schiaccia e mescola finché è denso e bollente, poi sala a piacere."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Roll each ball into a thin round on a floured board.",
+        "fil": "I-rolyo nang manipis at bilog ang bawat bola sa harinang sangkalan.",
+        "it": "Stendi ogni pallina in un disco sottile su un piano infarinato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook each in a hot dry pan, about 1 minute a side, until puffed and spotted brown. Keep covered.",
+        "fil": "Lutuin ang bawat isa sa mainit na kawaling walang mantika, mga 1 minuto bawat side, hanggang umalsa at may batik. Takpan.",
+        "it": "Cuoci ogni disco in padella calda senza olio, circa 1 minuto per lato, finché si gonfia e si macchia. Tieni coperto."
+      },
+      "minutes": 16
+    },
+    {
+      "text": {
+        "en": "Spread beans on each tortilla. Crumble cheese over, drizzle with crema, fold in half and serve.",
+        "fil": "Pahiran ng beans ang bawat tortilla. Budburan ng keso, lagyan ng crema, tiklupin sa gitna at ihain.",
+        "it": "Spalma i fagioli su ogni tortilla. Sbriciola il formaggio, versa la panna acida, piega a metà e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use cheese and cream made from pasteurized milk and keep them cold until serving. Heat the beans until bubbling, and put leftovers in the fridge within 2 hours.",
+    "fil": "Gumamit ng keso at crema na gawa sa pasteurized na gatas at panatilihing malamig hanggang ihain. Initin ang beans hanggang kumulo, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa formaggio e panna di latte pastorizzato e tienili al fresco fino a servire. Scalda i fagioli finché sobbollono e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://foreignfork.com/baleadas-hondurenas/",
+      "title": "Baleadas Hondurenas - The Foreign Fork"
+    },
+    {
+      "url": "https://themom100.com/recipe/baleadas",
+      "title": "Baleadas - The Mom 100"
+    },
+    {
+      "url": "https://tasteatlas.com/baleada/recipe",
+      "title": "Baleada recipe - TasteAtlas"
+    }
+  ],
+  "unsure": "From the owner's book (The Vegetarian Table, Menu 02), doubled for 4 (8 tortillas). The book and the ingredients picture use ready tortillas and ready refried beans; here both are made at home, with amounts chosen from usual ones. Bought lard-free tortillas (30 seconds a side) and 500 g vegetarian refried beans also work. Some bought sour cream is thickened with gelatine, so read the label. Only search extracts were read. Nobody has cooked this yet."
+}

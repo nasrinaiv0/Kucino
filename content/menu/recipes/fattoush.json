@@ -1,0 +1,247 @@
+{
+  "id": "fattoush",
+  "about": {
+    "en": "Crisp toasted pita, lettuce, tomato, cucumber and radish tossed with fresh herbs in a lemon, sumac and olive oil dressing.",
+    "fil": "Malutong na tinustang pita, lettuce, kamatis, pipino at labanos na hinaluan ng sariwang herbs sa dressing na lemon, sumac at olive oil.",
+    "it": "Pita tostata e croccante, lattuga, pomodori, cetriolo e ravanelli con erbe fresche e un condimento di limone, sumac e olio."
+  },
+  "drink": {
+    "en": "Rose water lemonade",
+    "fil": "Lemonade na may rose water",
+    "it": "Limonata all'acqua di rose"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 10,
+    "wait": 0
+  },
+  "place": {
+    "en": "A bread salad of the Levant, common in home cooking",
+    "fil": "Ensaladang may tinapay ng Levant, karaniwan sa bahay",
+    "it": "Insalata di pane del Levante, comune nelle case"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pita breads",
+            "fil": "Pita bread",
+            "it": "Pane pita"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "torn into pieces",
+            "fil": "pinunit-punit",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Romaine hearts",
+            "fil": "Puso ng romaine lettuce",
+            "it": "Cuori di lattuga romana"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiniwa",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumbers",
+            "fil": "Pipino",
+            "it": "Cetrioli"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiniwa",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Radishes",
+            "fil": "Labanos na maliit (radish)",
+            "it": "Ravanelli"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh mint and parsley",
+            "fil": "Sariwang mint at parsley",
+            "it": "Menta e prezzemolo freschi"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves",
+            "fil": "dahon",
+            "it": "foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 tbsp for the pita, the rest for the dressing",
+            "fil": "2 tbsp sa pita, ang natira sa dressing",
+            "it": "2 tbsp per la pita, il resto per il condimento"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 190°C. Brush the pita pieces with 2 tbsp of the oil and spread them on a tray.",
+        "fil": "Initin ang oven sa 190°C. Pahiran ang pita ng 2 tbsp ng olive oil at ikalat sa tray.",
+        "it": "Scalda il forno a 190°C. Spennella la pita con 2 tbsp d'olio e distribuiscila su una teglia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast them for 7 to 9 minutes until golden, then cool completely.",
+        "fil": "Itusta nang 7 hanggang 9 minuto hanggang mag-golden, saka palamigin nang lubos.",
+        "it": "Tostala da 7 a 9 minuti, finché è dorata, poi lasciala raffreddare del tutto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Wash and dry the lettuce and herbs. Tear the lettuce, chop the tomatoes and cucumbers and slice the radishes.",
+        "fil": "Hugasan at patuyuin ang lettuce at herbs. Punitin ang lettuce, hiwain ang kamatis at pipino at hiwain nang manipis ang labanos.",
+        "it": "Lava e asciuga lattuga ed erbe. Spezza la lattuga, taglia pomodori e cetrioli e affetta i ravanelli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the lemon juice with the rest of the oil, the sumac and salt.",
+        "fil": "Batihin ang katas ng lemon kasama ang natirang olive oil, sumac at asin.",
+        "it": "Sbatti il succo di limone con l'olio rimasto, il sommacco e il sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toss the vegetables and herbs in the dressing.",
+        "fil": "Haluin ang gulay at herbs sa dressing.",
+        "it": "Condisci verdure ed erbe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Just before serving, fold in half of the pita and scatter the rest on top.",
+        "fil": "Bago ihain, ihalo ang kalahati ng pita at ibudbod ang natira sa ibabaw.",
+        "it": "Poco prima di servire unisci metà della pita e spargi il resto sopra."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash the raw leaves, herbs and vegetables well and use a clean board. Refrigerate leftovers within 2 hours.",
+    "fil": "Hugasang mabuti ang hilaw na dahon, herbs at gulay at gumamit ng malinis na sangkalan. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lava bene foglie, erbe e verdure crude e usa un tagliere pulito. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.onceuponachef.com/recipes/fattoush-middle-eastern-bread-salad.html",
+      "title": "Fattoush (Middle Eastern Bread Salad)"
+    },
+    {
+      "url": "https://www.recipetineats.com/lebanese-fattoush-salad/",
+      "title": "Lebanese Fattoush Salad"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients but a weight for the cup of herbs. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

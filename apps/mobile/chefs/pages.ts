@@ -1,6 +1,7 @@
 import { backLink } from '../shell/back.ts'
 import { head } from '../shell/chrome.ts'
 import { glass } from '../shell/material.ts'
+import { meLink } from '../shell/me.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
@@ -55,7 +56,7 @@ export function chefsPage(origin: Origin, bar: (tab: Tab) => HTMLElement): Page 
           recipeNotice(),
         ),
     ),
-    head(title, filter && glass(filter.root)),
+    head(title, filter && glass(filter.root), glass(meLink())),
     bar('chefs'),
   )
   return { root, title: `${title} · Kucino` }

@@ -1,0 +1,222 @@
+{
+  "id": "githeri",
+  "about": {
+    "en": "Maize kernels and kidney beans simmered with onion, tomatoes and a little curry powder, finished with fresh coriander.",
+    "fil": "Butil ng mais at kidney beans na pinakuluan kasama ang sibuyas, kamatis at kaunting curry powder, tinapos ng sariwang wansoy.",
+    "it": "Chicchi di mais e fagioli rossi cotti piano con cipolla, pomodori e un poco di curry, completati con coriandolo fresco."
+  },
+  "drink": {
+    "en": "Kenyan black tea",
+    "fil": "Kenyan black tea",
+    "it": "Tè nero del Kenya"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "The central region, among the Kikuyu",
+    "fil": "Gitnang rehiyon, sa mga Kikuyu",
+    "it": "La regione centrale, tra i Kikuyu"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "White maize kernels, cooked",
+            "fil": "Nilutong puting butil ng mais",
+            "it": "Chicchi di mais bianco, cotti"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin, drained, or boiled soft at home",
+            "fil": "de-lata na pinatulo, o pinakuluan hanggang lumambot",
+            "it": "in scatola e scolati, o lessati morbidi in casa"
+          }
+        },
+        {
+          "food": {
+            "en": "Kidney beans, cooked",
+            "fil": "Nilutong kidney beans",
+            "it": "Fagioli rossi, cotti"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin, drained; dried ones must be soaked, boiled hard 10 minutes, then simmered soft",
+            "fil": "de-lata na pinatulo; kung tuyo, ibabad, pakuluan nang malakas nang 10 minuto, saka palambutin",
+            "it": "in scatola e scolati; quelli secchi vanno ammollati, bolliti forte 10 minuti e poi cotti piano fino a teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry powder",
+            "fil": "Curry powder",
+            "it": "Curry in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soften the onions in the oil over medium heat.",
+        "fil": "Palambutin ang sibuyas sa mantika sa katamtamang apoy.",
+        "it": "Fai appassire le cipolle nell'olio a fuoco medio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes, curry powder and salt. Cook until the tomatoes collapse.",
+        "fil": "Ilagay ang kamatis, curry powder at asin. Lutuin hanggang madurog ang kamatis.",
+        "it": "Aggiungi pomodori, curry e sale. Cuoci finché i pomodori si disfano."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Stir in the maize, beans and water. Cover and simmer.",
+        "fil": "Ihalo ang mais, beans at tubig. Takpan at pakuluan nang mahina.",
+        "it": "Unisci mais, fagioli e acqua. Copri e cuoci piano."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Uncover and simmer until some of the liquid has gone.",
+        "fil": "Alisin ang takip at pakuluan hanggang mabawasan ang sabaw.",
+        "it": "Scopri e cuoci finché il liquido si riduce un po'."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Stir in most of the coriander, scatter the rest on top and serve.",
+        "fil": "Ihalo ang karamihan ng wansoy, ibudbod ang natira sa ibabaw at ihain.",
+        "it": "Mescola quasi tutto il coriandolo, spargi il resto sopra e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never use dried kidney beans without soaking and boiling them hard for 10 minutes first: undercooked ones make people ill. Chill leftovers within 2 hours.",
+    "fil": "Huwag gumamit ng tuyong kidney beans nang hindi ibinababad at pinakukuluan nang malakas nang 10 minuto: nakakasakit ang kulang sa luto. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non usare fagioli rossi secchi senza ammollo e 10 minuti di bollore forte: poco cotti fanno stare male. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Githeri",
+      "title": "Cookbook: Githeri"
+    },
+    {
+      "url": "https://africanbites.com/githeri",
+      "title": "Githeri"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Githeri",
+      "title": "Githeri"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. How to prepare dried beans is added. The maize and beans are bought or cooked ahead, as the book says cooked. The curry powder dusted on top in the pictures is not a book step and is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

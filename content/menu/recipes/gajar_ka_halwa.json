@@ -1,0 +1,181 @@
+{
+  "id": "gajar_ka_halwa",
+  "about": {
+    "en": "Grated carrots cooked slowly in whole milk and ghee until soft and glossy, scented with cardamom and served warm with golden cashews.",
+    "fil": "Kinayod na karot na dahan-dahang niluto sa gatas at ghee hanggang lumambot at kumintab, may cardamom, at inihahain nang mainit kasama ang ginintuang kasoy.",
+    "it": "Carote grattugiate cotte piano in latte intero e ghee fino a diventare morbide e lucide, profumate al cardamomo e servite calde con anacardi dorati."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Salabat",
+    "it": "Tisana allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 55,
+    "wait": 0
+  },
+  "place": {
+    "en": "The north, above all Punjab",
+    "fil": "Sa hilaga, lalo na sa Punjab",
+    "it": "Il nord, soprattutto il Punjab"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "red ones if you find them",
+            "fil": "pulang karot kung meron",
+            "it": "rosse, se le trovi"
+          }
+        },
+        {
+          "food": {
+            "en": "Whole milk",
+            "fil": "Whole milk",
+            "it": "Latte intero"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cashews",
+            "fil": "Kasoy",
+            "it": "Anacardi"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "roughly chopped",
+            "fil": "tinadtad nang magaspang",
+            "it": "tritati grossolanamente"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cardamom",
+            "fil": "Giniling na cardamom",
+            "it": "Cardamomo in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and grate the carrots.",
+        "fil": "Balatan at kayurin ang karot.",
+        "it": "Pela e grattugia le carote."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the cashews in 2 tbsp of the ghee in a wide heavy pan for 2 minutes, then lift out.",
+        "fil": "Isangag ang kasoy sa 2 tbsp ng ghee sa malapad at makapal na kawali nang 2 minuto, saka hanguin.",
+        "it": "Tosta gli anacardi in 2 cucchiai di ghee in una padella larga e spessa per 2 minuti, poi toglili."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Stir the carrots in the hot ghee for 5 minutes.",
+        "fil": "Igisa ang karot sa mainit na ghee nang 5 minuto.",
+        "it": "Fai saltare le carote nel ghee caldo per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the milk and bring to a gentle simmer.",
+        "fil": "Idagdag ang gatas at pakuluan nang mahina.",
+        "it": "Aggiungi il latte e porta a un leggero bollore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook 25 to 35 minutes, stirring often, until nearly all the milk has gone.",
+        "fil": "Lutuin nang 25 hanggang 35 minuto, haluin nang madalas, hanggang halos maubos ang gatas.",
+        "it": "Cuoci per 25-35 minuti, mescolando spesso, finché il latte è quasi tutto evaporato."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Add the sugar, the remaining 2 tbsp of ghee and the cardamom. Stir for 6 minutes until glossy.",
+        "fil": "Idagdag ang asukal, natitirang 2 tbsp ng ghee at cardamom. Haluin nang 6 minuto hanggang kumintab.",
+        "it": "Unisci lo zucchero, i restanti 2 cucchiai di ghee e il cardamomo. Mescola per 6 minuti finché è lucido."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Serve warm, topped with the toasted cashews.",
+        "fil": "Ihain nang mainit, may inihaw na kasoy sa ibabaw.",
+        "it": "Servi caldo, con gli anacardi tostati sopra."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The thick halwa spits: stir with a long spoon and keep the heat moderate. Refrigerate leftovers within 2 hours and reheat until steaming.",
+    "fil": "Tumitilamsik ang malapot na halwa: gumamit ng mahabang sandok at katamtamang apoy. Ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang umusok.",
+    "it": "L'halwa densa schizza: mescola con un cucchiaio lungo e tieni il fuoco moderato. Metti gli avanzi in frigo entro 2 ore e riscaldali finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/gajar-halwa-recipe-gajar-ka-halwa/",
+      "title": "Gajar Ka Halwa (Carrot Halwa)"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/carrot-pudding-gajar-ka-halwa/pdpom3pmu",
+      "title": "Carrot pudding (gajar ka halwa)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Nothing was added to the ingredients. The pictures also show slivered almonds and pistachio pieces, which the book does not name, so they are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

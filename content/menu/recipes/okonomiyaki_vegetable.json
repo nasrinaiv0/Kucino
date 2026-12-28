@@ -1,0 +1,240 @@
+{
+  "id": "okonomiyaki_vegetable",
+  "about": {
+    "en": "A thick cabbage pancake with egg and a crisp golden crust. Topped with vegan brown sauce, mayonnaise and seaweed flakes.",
+    "fil": "Makapal na pancake na repolyo at itlog, malutong at golden sa labas. May vegan brown sauce, mayonnaise at seaweed flakes sa ibabaw.",
+    "it": "Una frittella spessa di cavolo e uova con crosta dorata. Coperta di salsa scura vegana, maionese e alga in fiocchi."
+  },
+  "drink": {
+    "en": "Yuzu soda",
+    "fil": "Yuzu soda",
+    "it": "Soda allo yuzu"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 40,
+    "wait": 30
+  },
+  "place": {
+    "en": "Osaka",
+    "fil": "Osaka",
+    "it": "Osaka"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Kombu (dried kelp)",
+            "fil": "Kombu (tuyong kelp)",
+            "it": "Alga kombu secca"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "finely shredded",
+            "fil": "ginayat nang pino",
+            "it": "tagliato a striscioline fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Toppings",
+        "fil": "Pang-ibabaw",
+        "it": "Per finire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Vegan okonomiyaki or brown sauce",
+            "fil": "Vegan na okonomiyaki sauce o brown sauce",
+            "it": "Salsa per okonomiyaki vegana o salsa scura"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for fish and alcohol",
+            "fil": "tingnan sa label kung may isda o alak",
+            "it": "controlla sull'etichetta pesce e alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Mayonnaise",
+            "fil": "Mayonnaise",
+            "it": "Maionese"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "from pasteurized egg",
+            "fil": "gawa sa pasteurized na itlog",
+            "it": "con uova pastorizzate"
+          }
+        },
+        {
+          "food": {
+            "en": "Aonori (green seaweed flakes)",
+            "fil": "Aonori (berdeng seaweed flakes)",
+            "it": "Aonori (alga verde in fiocchi)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the kombu in the cold water for 30 minutes. Take it out and keep 200 ml of this stock.",
+        "fil": "Ibabad ang kombu sa malamig na tubig nang 30 minuto. Alisin ito at magtabi ng 200 ml ng sabaw.",
+        "it": "Metti in ammollo la kombu nell'acqua fredda per 30 minuti. Toglila e tieni 200 ml di questo brodo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the flour, salt, eggs and the stock until smooth.",
+        "fil": "Batihin ang harina, asin, itlog at sabaw hanggang makinis.",
+        "it": "Sbatti farina, sale, uova e brodo fino a una pastella liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold in the cabbage gently until every strip is coated.",
+        "fil": "Ihalo nang dahan-dahan ang repolyo hanggang mabalot lahat.",
+        "it": "Incorpora piano il cavolo finché ogni strisciolina è coperta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat some oil on medium. Spread a quarter of the mix into a round and cook until golden underneath.",
+        "fil": "Painitin ang kaunting mantika sa katamtamang apoy. Ikalat nang bilog ang sangkapat at lutuin hanggang golden ang ilalim.",
+        "it": "Scalda un poco d'olio a fuoco medio. Stendi un quarto del composto in un disco e cuoci finché sotto è dorato."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Flip and cook, covered, until the middle is set and reads 71 °C. Repeat to make 4.",
+        "fil": "Baliktarin, takpan at lutuin hanggang buo ang gitna at umabot sa 71 °C. Ulitin hanggang makagawa ng 4.",
+        "it": "Gira, copri e cuoci finché il centro è sodo e arriva a 71 °C. Ripeti fino ad averne 4."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Brush with the sauce, zigzag the mayonnaise over and sprinkle with aonori. Serve hot.",
+        "fil": "Pahiran ng sauce, mag-zigzag ng mayonnaise at budburan ng aonori. Ihain nang mainit.",
+        "it": "Spennella con la salsa, disegna zigzag di maionese e cospargi di aonori. Servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until the middle is set with no wet batter, 71 °C inside, because of the egg. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin hanggang buo ang gitna at walang basang batter, 71 °C sa loob, dahil may itlog. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci finché il centro è sodo, senza pastella cruda, 71 °C all'interno, per via delle uova. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://japan.recipetineats.com/?p=1305",
+      "title": "Okonomiyaki - RecipeTin Japan"
+    },
+    {
+      "url": "https://www.foodrepublic.com/2013/12/05/osaka-style-okonomiyaki-recipe",
+      "title": "Osaka-Style Okonomiyaki Recipe - Food Republic"
+    },
+    {
+      "url": "https://norecipes.com/vegan-okonomiyaki/",
+      "title": "Vegan Okonomiyaki - No Recipes"
+    }
+  ],
+  "unsure": "From the owner's book (The Vegetarian Table, Menu 02), doubled for 4. Salt, the soaking of the kombu and the 4 rounds are added. The ingredients picture shows the cabbage in squares; it is shredded here as the book and the finished pictures show. Some mayonnaise or sauce holds alcohol or fish, so read the labels. The 40 minutes of cooking are for one pan, one round after another. Only search extracts were read. Nobody has cooked this yet."
+}
