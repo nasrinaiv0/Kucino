@@ -52,6 +52,8 @@ let lastDish: string | null = null
 /** The chef or the planner that led to the dish on screen, so that the way back leads there again. */
 let through: Way | null = null
 let shownAt = ''
+/** Whether a first page has been asked for. */
+let opened = false
 /** The page "Me" was opened from, as it was left. A recipe is made again, so it says what it showed. */
 type Left = {
   address: string
@@ -287,6 +289,8 @@ const waits = (kind?: string, id?: string) =>
   kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && !!id)
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
+  const first = !opened
+  opened = true
   const [kind, id, version] = parts(location.hash)
   const soon = waits(kind, id) ? await comingSoon() : []
   if (token !== revision) return
@@ -308,7 +312,8 @@ async function route(portions?: string, arrival = 0) {
     lastDish = dish
     if (!dish) through = wayBack(kind, id, version)
     // The kitchen tells the page on the screen itself when the server said something new.
-    if (kind === 'explore' || kind === 'plan' || kind === 'planner') void kitchen.refresh()
+    // The first page needs no look of its own: the kitchen has only just asked.
+    if (!first && (kind === 'explore' || kind === 'plan' || kind === 'planner')) void kitchen.refresh()
     return
   }
   const back = beside && left?.address === here() ? left : null

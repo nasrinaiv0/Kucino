@@ -131,3 +131,16 @@ test('scrolling a page does not look up what is under the eye in every frame', a
   await page.setViewportSize({ width: 600, height: 844 })
   await expect.poll(() => scroll.evaluate((node) => node.scrollTop)).not.toBe(before)
 })
+test('a page opened by its address asks the server once', async ({ page }) => {
+  const asked: string[] = []
+  page.on('request', (request) => {
+    if (request.url().endsWith('/v1/me/bookmarks')) asked.push(request.url())
+  })
+  await page.goto('/#/plan')
+  await expect(page.getByRole('navigation').getByRole('link').first()).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  expect(asked).toHaveLength(1)
+  // Coming to it later does ask: something may have changed meanwhile.
+  await page.getByRole('navigation').getByRole('link', { name: 'Explore' }).click()
+  await expect.poll(() => asked.length).toBe(2)
+})
