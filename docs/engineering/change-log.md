@@ -628,6 +628,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **The menu says how many dishes it holds** by counting them.
 - **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.
 
+## 28 December, the lag (Claude)
+
+- Owner: "the site is lagging", "make sure kucino is super optimized for ios and android".
+- **The glass kit is off for everybody.** It copied the page and drew it again in every frame that moved: about three times the page's work and five to seven times the drawing while a finger scrolls, and 300 to 500 MB more memory. The page's own frosted glass is there instead and looks nearly the same. See [ui-kit.md](../design/ui-kit.md).
+- **Earlier speed checks were wrong about scrolling.** Their made-up scroll gesture never moved the page. The new ones send real touches and check that the page went somewhere.
+- **The browser tests now start as everybody does,** with the page's own glass. The tests of the kit turn it on themselves.
+- Not measured on a real phone.
+
 ## 28 December, the legal pages are joined (Claude)
 
 - **Texts and layout are one now.** The top line of the public pages is the owner's picture: the way back at the left and the name of the page in the middle. "Delete account" and "Help" went to the end.

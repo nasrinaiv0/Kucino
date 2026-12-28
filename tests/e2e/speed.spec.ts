@@ -47,11 +47,7 @@ test('nothing on Home jumps when the rest of it arrives', async ({ page }) => {
   // Good is under 0.1 (CLAUDE.md, targets for the web).
   expect(Number((await page.locator('html').getAttribute('data-moved')) ?? 0)).toBeLessThan(0.1)
 })
-test('a phone that cannot keep up gets the page’s own glass, and nothing else changes', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.removeItem('kucino-ui-glass')
-    localStorage.setItem('kucino-ui-pace', String(Date.now()))
-  })
+test('the glass is the page’s own: no picture is copied and no kit is fetched', async ({ page }) => {
   const kit: string[] = []
   page.on('request', (request) => {
     if (/liquid|glass/i.test(request.url())) kit.push(request.url())
