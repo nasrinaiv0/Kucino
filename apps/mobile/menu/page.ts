@@ -6,6 +6,7 @@ import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
 import type { Photo } from '../gallery/photos.ts'
 import { photoStrip } from '../gallery/strip.ts'
+import { healthRing } from '../health/ring.ts'
 import { backLink, type Way } from '../shell/back.ts'
 import type { Page } from '../shell/page.ts'
 import { button, el, picture, t } from '../ui.ts'
@@ -55,8 +56,7 @@ export function soonPage(
       el(
         'article',
         'chef-text',
-        el('h1', '', name),
-        home,
+        el('div', 'dish-head', el('div', '', el('h1', '', name), home), healthRing(dish.health)),
         recipe
           ? allergyNotice(dish, sign)
           : caution && el('p', 'dish-caution', warning(caution), el('span', 'quiet', labelNote())),

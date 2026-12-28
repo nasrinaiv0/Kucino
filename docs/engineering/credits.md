@@ -41,6 +41,7 @@ The 3D dishes in `content/plated` are raised from the overhead pictures among th
 - Recipe videos (`content/videos.json`) play from YouTube in its own player, after a press. Nothing is copied. YouTube's terms have not been checked.
 - Chef portraits come from Wikimedia Commons under free licences. Each is credited in the app (`content/chefs/manifest.json`). The chefs have not agreed to appear.
 - Food values per 100 g are from the USDA National Nutrient Database, Release 28, public domain (`content/nutrition.json`). The book's recipes show the book's own figures instead.
+- The health percentage follows the UK nutrient profiling model (Department of Health, Nutrient Profiling Technical Guidance, January 2011; its licence was not read, only the method is used). The menu's food values are from the same USDA release (`content/menu/foods.json`).
 
 ## Code packages
 

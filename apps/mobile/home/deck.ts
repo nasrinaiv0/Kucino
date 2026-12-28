@@ -48,7 +48,7 @@ export function deck(
       tone: look?.tone,
       title: local(card.title),
       note: note(card),
-      marks: marksOf(card.id),
+      marks: marksOf(card.id, card.facts?.health?.score),
     })
     face.addEventListener('focus', () => {
       if (face.matches(':focus-visible')) centre(item, true)

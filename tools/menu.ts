@@ -8,7 +8,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { z } from 'zod'
-import { readDrafts } from '../apps/api/drafts.ts'
+import { Drafts, readDrafts, readMenuBook } from '../apps/api/drafts.ts'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { miniOf } from '../apps/mobile/gallery/mini.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
@@ -181,7 +181,10 @@ export async function menuLibrary(
     books,
     named: listed,
   } = shelved(known, menus.partial().parse(await optionalJSON(join(directory, 'menus.json'), {})))
-  const written = new Map(readDrafts(join(directory, 'recipes')).map((draft) => [draft.id, wholeTime(draft)]))
+  const drafts = readDrafts(join(directory, 'recipes'))
+  const written = new Map(drafts.map((draft) => [draft.id, wholeTime(draft)]))
+  const counted = new Drafts(drafts, readMenuBook(join(directory, 'foods.json')))
+  const healthy = (dish: string) => counted.worked(dish)?.health?.score
   const stray = [...Object.keys(held), ...Object.keys(eaten), ...listed, ...written.keys()].filter(
     (one) => !known[one],
   )
@@ -231,6 +234,7 @@ export async function menuLibrary(
         contains: eaten[dish]?.contains ?? [],
         may: eaten[dish]?.may ?? [...ALLERGENS],
         ...(written.has(dish) && { recipe: true as const, minutes: written.get(dish) ?? 0 }),
+        ...(healthy(dish) !== undefined && { health: healthy(dish) }),
         ...(places.has(dish) && { places: places.get(dish) ?? {} }),
         plate: await raised(dish, held[dish]?.find((one) => one.shot === SHOTS.above)?.from),
         shots: photos.map((one) => [

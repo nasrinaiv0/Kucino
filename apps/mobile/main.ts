@@ -41,7 +41,6 @@ import { followPhone } from './shell/phone.ts'
 import { plannerName, type Tab } from './shell/tabs.ts'
 import { action, dismissSheet, el, local, modalOpen, speak, stored, t, tongue } from './ui.ts'
 import { weekPage } from './week/page.ts'
-import { shoppingPage } from './week/shop.ts'
 
 const app = document.querySelector('#app') as HTMLElement
 const kitchen = new Kitchen()
@@ -207,13 +206,24 @@ function returnTo(page: Page, top: number) {
     if (scroll.scrollTop === reached) scroll.scrollTo(0, top)
   })
 }
+/** What only one page needs, and is fetched when that page is asked for. */
+type Late = {
+  split: Awaited<ReturnType<typeof splitter>>
+  shop: typeof import('./week/shop.ts').shoppingPage | null
+}
+/** Kept on the phone from the start (tools/build.ts), so the list also opens in a shop without a signal. */
+const shopping = (): Promise<Late['shop']> =>
+  import('./week/shop.ts').then(
+    ({ shoppingPage }) => shoppingPage,
+    () => null,
+  )
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
 function pageFor(
   kind: string | undefined,
   id: string | undefined,
   part: string | undefined,
   soon: readonly Soon[],
-  split: Awaited<ReturnType<typeof splitter>>,
+  { split, shop }: Late,
 ): Page | null {
   switch (kind) {
     case undefined:
@@ -239,7 +249,7 @@ function pageFor(
     case 'plan':
       return planPage(kitchen, { open, origin }, id === 'week')
     case 'planner':
-      return id === 'shopping' ? shoppingPage(kitchen) : weekPage(kitchen, { open, bar })
+      return id === 'shopping' ? (shop?.(kitchen) ?? null) : weekPage(kitchen, { open, bar })
     case 'chefs': {
       const chef = chefById(id)
       if (!chef) return chefsPage(origin, bar)
@@ -322,15 +332,16 @@ async function route(portions?: string, arrival = 0) {
   const first = !opened
   opened = true
   const [kind, id, version] = parts(location.hash)
-  const [soon, split] = await Promise.all([
+  const [soon, split, shop] = await Promise.all([
     waits(kind, id) ? comingSoon() : [],
     kind === 'menu' ? splitter(id) : null,
+    kind === 'planner' && id === 'shopping' ? shopping() : null,
   ])
   if (token !== revision) return
   const reading = readingAt(kind, id) !== null
   const aside = reading || isBeside(kind)
   if (aside && !beside) leave()
-  const page = pageFor(kind, id, version, soon, split)
+  const page = pageFor(kind, id, version, soon, { split, shop })
   if (page) {
     const before = shownAt
     const chef = kind === 'chefs' ? (id ?? lastChef) : null

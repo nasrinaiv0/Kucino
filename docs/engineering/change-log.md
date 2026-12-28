@@ -883,3 +883,13 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **The builder and the forge that made these six are not in this branch.** The scripts here cannot make them again. See [tools/plated/README.md](../../tools/plated/README.md).
 - **Not done:** nothing was tried on a phone. The other rebuilt dishes did not pass the check and stay out.
 - **Tests:** `tests/unit/moist.test.ts`, `tests/unit/slim.test.ts`, `tests/unit/mend.test.ts`, and two of the six in `tests/e2e/plated.spec.ts`.
+
+## 29 December, how healthy a dish is (Claude)
+
+- The owner asked for a percentage on every dish, in a red, yellow or green ring. This is the number; the ring is drawn in another branch. Actual model: Claude Fable 5.2 (claude-fable-5-2). Calculations and food claims are Codex's domain: [section 56 of the review request](review-request.md) is open and nobody has reviewed this.
+- The rule is the UK nutrient profiling model of 2004/2005 for 100 g as eaten, turned into 70 less 2 a point (`packages/calculation/health.ts`). Its table was confirmed from search extracts; the official PDF could not be opened. [How it works](health.md).
+- `content/menu/foods.json`: 1,660 food names of the 483 menu recipes mapped to 473 foods of the USDA table, values copied by `tools/nutrition.ts`, and 498 decisions about single lines and whole dishes. `content/nutrition.json` gained water as a weight, `produce` marks and the boiled spaghetti of aglio e olio.
+- Result: 314 green, 77 yellow, 79 red, 13 without a percentage and a reason for each. Of the 12 priced recipes two have one. Against the owner's book the energy of a serving is within 10 % for 149 of 200 recipes and within 20 % for 184.
+- The server sends it on the recipe, the card and the packed menu, and a serving from the food tables where the book gives none. `eaten` now measures a spoon of a food whose density is known.
+- Checks: `npm test` 524 tests, 521 pass; the three that fail need `build/library/index.json`, which this worktree does not build, and fail the same way without this change. Typecheck clean, Biome without errors. Not run: the menu pack with pictures, a browser, the hosted build.
+- Known to be rough: cooking losses are applied to a hand-picked 81 lines and dishes only; water that boils off is counted; about 60 dishes were read line by line, not all 483.

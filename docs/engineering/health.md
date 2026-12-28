@@ -1,0 +1,62 @@
+# How healthy a dish is
+
+The owner asked for a percentage on every dish, in a red, yellow or green ring. This page says how the number is worked out. Nobody qualified in nutrition has checked it yet: [the review request](review-request.md), section 56, lists what they must look at. It is an estimate from a recipe on paper and not advice for a person.
+
+## The rule
+
+The UK nutrient profiling model of 2004/2005, for 100 g of the dish as it is eaten (`packages/calculation/health.ts`).
+
+- **Bad points, 0 to 10 each**, one for every bound the dish is over: energy in kJ 335, 670, 1005, 1340, 1675, 2010, 2345, 2680, 3015, 3350; saturated fat in g 1 to 10; sugar in g 4.5, 9, 13.5, 18, 22.5, 27, 31, 36, 40, 45; sodium in mg 90, 180 and so on to 900.
+- **Good points, 0 to 5 each**: fruit, vegetables and nuts over 40 % of the weight 1, over 60 % 2, over 80 % 5; fibre in g over 0.9, 1.9, 2.8, 3.7, 4.7; protein in g over 1.6, 3.2, 4.8, 6.4, 8.0. With 11 or more bad points protein counts only when fruit, vegetables and nuts have their 5.
+- **Points** are bad less good. **The percentage** is 70 less 2 for every point, kept between 1 and 100. 64 and more is green, 50 to 63 yellow, less is red (`packages/contracts/health.ts`).
+
+The table of points was confirmed from search extracts of the Department of Health's technical guidance of January 2011 and of [a paper that reprints it](https://pmc.ncbi.nlm.nih.gov/articles/PMC8336824); the guidance's own PDF on [gov.uk](https://www.gov.uk/government/publications/the-nutrient-profiling-model) could not be opened from here. The model has other bounds for drinks. The menu has no plain drink, so they are not built.
+
+In the UK model a food with 4 points or more is "less healthy". 4 points is 62 %, so green starts at 64: green is what the model does not call less healthy.
+
+## What is counted
+
+- **Menu recipes** (`content/menu/recipes`): `content/menu/foods.json` gives every food a recipe names a food of the USDA National Nutrient Database, Release 28, or a mix of them, or nothing (bay, whole spices, bones). The values for 100 g are copied by `node tools/nutrition.ts ABBREV.txt content/menu/foods.json` and never typed. 52 of the 473 foods are a similar food because the table does not list theirs; 34 names are a mix (kecap manis as soy sauce and sugar, desalted cod as fresh cod with a little salt cod).
+- **Priced recipes** (`content/recipes`): `content/nutrition.json`, through the same adder (`gather` and `heap` in `packages/calculation/nutrition.ts`).
+- **Fruit, vegetables, pulses and nuts** are marked `produce` on the food. Dried ones count double; pulses boiled and drained count at their boiled weight. Potatoes, cassava, yam, plantain, coconut, seeds, tofu, juice and jam are not marked. Olives, mushrooms and tomato puree are.
+- **Weight** is the weight of what goes in, with the decisions below. A line that gives its weight a second way (`also`) is counted by that weight.
+
+## What is decided line by line
+
+`lines` in `content/menu/foods.json` says, by recipe and line, what is not simply eaten, and why. The code guesses nothing from words. The decisions were drafted with rules over the recipe's own words and then read; the file is what counts.
+
+| Decision | Meaning | How many |
+| --- | --- | --- |
+| `keep: 0` | water for soaking, boiling, blanching and steaming; kombu, bonito and anchovies strained out of a stock; a line with no amount | 216 |
+| `boiled` | rice, pasta, noodles or pulses boiled in water that is poured away or not listed: the water they take up is added (`swells` on the food) | 59 |
+| `keep: "fryingOil"` | deep-frying oil: 5 % of it is eaten | 31 |
+| `keep: "panOil"` | oil the food is lifted out of: 30 % | 12 |
+| `keep: "boilingSalt"` | salt for cooking water: 10 % stays | 25 |
+| `keep: "tasteSalt"` | salt "to taste": 1.5 g a person | 24 |
+| `keep: "brine"` | a pickling liquid: 25 % | 4 |
+| a share | part of a line, as the steps say: "250 ml of the cooking water is kept" | 12 |
+| `shrinks` | weight lost in cooking dry: potatoes fried from raw 0.55, grilled or roasted meat 0.75, a baked dish 0.88 | 81 |
+| `grams` | a weight the recipe gives in words, or a stated guess for a piece | 20 |
+| `unknown` | nobody can tell how much is eaten: no percentage | 13 |
+
+The shares are rules of thumb, not measurements. 5 % for deep-frying oil is the middle of what the owner's book implies for 18 fried dishes, so those dishes cannot also be used to check it. The cooking losses are typical figures from memory and were not checked against an opened source.
+
+## When there is no percentage
+
+A dish gets none when a food is not in the list, a line has no amount and no decision, the recipe changed since a line was decided, or a decision says `unknown`. 13 of the 483 menu recipes have none: eight fry in oil without an amount (agedashi tofu, akara, alloco, hummus with falafel, luqaimat, peixinhos da horta, smažený sýr, ta'ameya), three sit in a sugar syrup that is partly left (gulab jamun, rasmalai, poached pears), roujiamo leaves a salty braising liquid, and tonkotsu ramen gets its fat from bones the table does not list. Of the 12 priced recipes only two have every eaten line counted and weighed (aglio e olio 74, lemon gelato 54); the others have broth, oil or salt without an amount, or foods the table lacks.
+
+46 other lines without an amount (a pinch of saffron, pepper to taste, sugar for dusting) are left out and the dish keeps its percentage.
+
+## What makes the numbers kinder or harsher than the plate
+
+- **Kinder:** water that boils off a soup, a stew or a syrup is still counted as weight. Cooking loss is taken off only for the 81 lines and dishes decided by hand; every other fried, roasted or baked dish is weighed raw. Fat that renders out of pork belly or duck and is poured off is not known and stays in.
+- **Harsher:** all of a dipping sauce, a broth and a marinade counts as eaten. Soy sauce on the table brings most of the sodium of sushi and dumplings.
+- **Either way:** a blank in the USDA table counts as nothing. For 17 dishes the blanks (sugar in fresh pasta, wrappers and some pulses) could change the percentage if they hid all they could.
+
+## Against the owner's book
+
+200 recipes carry the book's own numbers for a serving. Ours, from the food tables, against them: energy within 10 % for 149 and within 20 % for 184, the middle one 1 % higher; protein within 20 % for 92 %, fat for 70 %, saturated fat for 72 %, fibre for 76 %. Seven are more than 30 % higher in energy: the lamb stews kjötsúpa, fårikål and Irish stew (shoulder and neck with their fat), zeamă (chicken with skin), confit de canard and stegt flæsk (fat that renders out), pementos de Padrón (frying oil). The page still shows the book's numbers for these 200; the percentage always comes from the food tables.
+
+## Where it travels
+
+`ServedDraft.health` and, for the 283 recipes without the book's numbers, `ServedDraft.nutrition` with sugar, sodium and `source` (`apps/api/drafts.ts`); `DishFacts.health` on the cards of priced recipes (`apps/api/facts.ts`); `Soon.health` in the packed menu (`tools/menu.ts`). Cooking for more people changes nothing. `tools/host.ts` takes `content/menu/foods.json` along.

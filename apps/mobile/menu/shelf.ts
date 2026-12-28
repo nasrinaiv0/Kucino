@@ -19,7 +19,7 @@ export function soonCard(dish: Soon, origin: (country: string) => string, hat = 
   return photoCard(node, {
     ...{ subject: dish.id, image, tone: photo?.tone, title: dish.name },
     note: caution ? warning(caution) : from(dish, origin),
-    marks: marksOf(dish.id, hat),
+    marks: marksOf(dish.id, dish.health, hat),
   })
 }
 /** Enough to look through without a long scroll, and full rows for two, three, four or six in a row. */

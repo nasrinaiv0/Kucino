@@ -8,6 +8,8 @@ import { el, fill, icon, link, motion, t, writing } from '../ui.ts'
 type Shown = Omit<Nutrition, 'amounts' | 'source'> & {
   amounts: Record<'energy' | Macro, number> & Partial<Record<Nutrient, number>>
   source: Nutrition['source'] | null
+  /** Whether the dish has a health ring, which is explained here. */
+  scored?: boolean
 }
 const plain = new Intl.NumberFormat(writing)
 const grams = new Intl.NumberFormat(writing, { style: 'unit', unit: 'gram' })
@@ -74,6 +76,12 @@ function details(made: Shown, lines: readonly (Line & { label: string })[]) {
         ),
         { amount: quantityLabel(made.servings, String(made.servings)) },
       ),
+    made.scored &&
+      t(
+        'The score comes from the energy, saturated fat, sugar, salt, fibre, protein and vegetables in 100 g.',
+        'Galing ang iskor sa enerhiya, saturated fat, asukal, asin, fiber, protina at gulay sa 100 g.',
+        'Il punteggio viene da energia, grassi saturi, zuccheri, sale, fibre, proteine e verdure in 100 g.',
+      ),
     t('Not medical advice.', 'Hindi ito payong medikal.', 'Non è un consiglio medico.'),
   ]
   return el(
@@ -95,6 +103,8 @@ function details(made: Shown, lines: readonly (Line & { label: string })[]) {
 export function nutritionFacts(made: Shown, lines: readonly (Line & { label: string })[] = []) {
   const title = el('h2', '', t('Nutrition facts', 'Nutrisyon', 'Valori nutrizionali'))
   title.id = 'nutrition'
+  // The health ring leads here (health/ring.ts).
+  title.tabIndex = -1
   const section = el(
     'section',
     'nutrition',
