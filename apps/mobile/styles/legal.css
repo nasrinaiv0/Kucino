@@ -1,0 +1,142 @@
+/* The pages to read: privacy, terms, erasing, licences and help. One calm column of words. */
+@layer legal {
+  /* The round arrow stands over the title, as on the settings. */
+  .reading .page-head {
+    display: grid;
+    gap: 6px;
+    margin-top: 58px;
+  }
+  .reading .page-scroll {
+    --foot: max(14px, var(--bottom));
+  }
+  /* The whole text takes the keyboard, so its glow lies inside the page. */
+  .reading .page-scroll:focus-visible {
+    box-shadow: var(--focus-in);
+  }
+  .reading-text,
+  .reading-text section,
+  .reading-licences {
+    display: grid;
+    /* A long address never makes the page wider than the screen. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reading-text {
+    gap: 28px;
+    max-width: 40rem;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .reading-text section {
+    gap: 10px;
+  }
+  .reading-text h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+  }
+  .reading-text :is(p, li) {
+    overflow-wrap: anywhere;
+  }
+  /* English in a page that reads from the right: a long text starts at its own left edge. */
+  .reading-text :is(section, details)[dir="ltr"] {
+    text-align: left;
+  }
+  .reading-text ul {
+    display: grid;
+    gap: 8px;
+    padding-inline-start: 1.25rem;
+    line-height: 1.6;
+  }
+  .reading-dated {
+    display: grid;
+    gap: 2px;
+  }
+  /* The buttons a text names in English, each beside its name in the language of the app. */
+  .reading-text .reading-names {
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .reading-names li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .reading-names bdi {
+    font-weight: 650;
+    color: var(--ink);
+  }
+  /* An address is words to copy here: the phone apps open no mail. */
+  .reading-address {
+    font-weight: 650;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  /* A page of Kucino's own named in a text: a link, tall enough for a thumb. */
+  .reading-text :is(p, li) > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 650;
+  }
+  .reading-mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    min-height: 64px;
+    padding: 10px 16px;
+    border-radius: var(--large);
+    background: var(--card);
+  }
+  .reading-mail p {
+    display: grid;
+    line-height: 1.35;
+  }
+  .reading-text > .secondary {
+    justify-self: start;
+  }
+  .reading-licences {
+    gap: 8px;
+  }
+  .reading-licence {
+    padding: 0 16px;
+    border-radius: var(--large);
+    background: var(--card);
+  }
+  .reading-licence summary {
+    display: grid;
+    align-content: center;
+    min-height: 64px;
+    padding-block: 10px;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+  }
+  .reading-licence summary::-webkit-details-marker {
+    display: none;
+  }
+  .reading-licence summary:focus-visible {
+    border-radius: 12px;
+  }
+  .reading-licence pre {
+    margin: 8px 0 0;
+    padding-bottom: 16px;
+    font: inherit;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  /* On its side a phone has no height to spare. */
+  @media (min-width: 560px) and (max-height: 500px) {
+    .reading .page-head {
+      margin-top: 8px;
+      margin-inline-start: calc(var(--edge) + 56px);
+    }
+  }
+}

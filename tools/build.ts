@@ -7,6 +7,8 @@ import { prepareAssets } from './assets.ts'
 import { backdropLibrary, cardStills } from './backdrops.ts'
 import { chefLibrary } from './chefs.ts'
 import { introLibrary } from './intro.ts'
+import { legalPages } from './legal.ts'
+import { licences, shipped } from './licences.ts'
 import { menuLibrary, records } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
@@ -130,6 +132,9 @@ for (const item of js.outputFiles) {
 }
 if (!main) throw new Error('Missing entry module')
 await writeFile('build/esbuild.json', JSON.stringify(js.metafile))
+// Whose work is in what was just written, for the licences page. It is read when that page opens.
+const owed = JSON.stringify(await licences(shipped(js.metafile)))
+cache.push(await emit('licences.json', owed))
 /** Each font's axes, and which of its files to take. The first is asked first, so the second
  * only ever supplies what the first has no letters for: Cyrillic, and signs such as the peso. */
 const fonts = {
@@ -153,6 +158,7 @@ const sheets = [
   'styles/shapes',
   'styles/air',
   'styles/ask',
+  'styles/legal',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the sound of the introduction, the letters
@@ -212,9 +218,14 @@ function include(name: string) {
   for (const link of entry.imports) if (link.kind !== 'dynamic-import') include(link.path)
 }
 include(dest + main)
-const waited = [...needed].reduce((sum, name) => sum + (js.metafile.outputs[name]?.bytes ?? 0), 0)
+const opening = new Set(needed)
+const waited = [...opening].reduce((sum, name) => sum + (js.metafile.outputs[name]?.bytes ?? 0), 0)
 console.log(`${Math.ceil(waited / 1024)} KiB of code before the app opens`)
 if (waited > OPENING) throw new Error('Too much code before the app opens. What pulled it in?')
+// The legal texts are not part of the opening. They are fetched behind it and kept, so the
+// privacy policy, the terms and the help open later without a connection as well.
+for (const [name, output] of entries)
+  if (Object.keys(output.inputs).some((input) => input.startsWith('content/legal/'))) include(name)
 for (const name of needed) cache.push(`/${basename(name)}`)
 // A language's words are fetched when it is chosen and kept from then on, so that the app
 // still opens in that language with no connection. The other languages are never fetched.
@@ -240,15 +251,20 @@ const manifest = JSON.stringify({
     { src: await image('app-512'), sizes: '512x512', type: 'image/png' },
   ],
 })
+const favicon = await image('favicon')
+const letters = cache.find((url) => url.startsWith('/google-sans-flex-latin-rond-normal-'))
+if (!letters) throw new Error('No letters for the legal pages')
+// Privacy, terms, erasing and help as plain pages of their own, without the app (tools/legal.ts).
+await legalPages(emit, { favicon, letters, stamp })
 const html = shell
   .replace('@style@', stylesheet)
   .replace('@entry@', main)
-  .replace('@favicon@', await image('favicon'))
+  .replace('@favicon@', favicon)
   .replace('@touch@', await image('touch'))
   .replace('@manifest@', await emit(`app-${stamp(manifest)}.webmanifest`, manifest))
 await emit('index.html', html)
 const worker = await readFile('apps/mobile/worker.js', 'utf8')
-const version = stamp(worker + html + cache.join(','))
+const version = stamp(worker + html + cache.join(',') + owed)
 await emit(
   'worker.js',
   worker

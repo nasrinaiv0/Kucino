@@ -66,7 +66,7 @@ export function eating(
   }
 }
 /** Where these answers go. It is said while they are asked for, because they are about health and belief. */
-const kept = () =>
+export const kept = () =>
   t(
     'Kept only on this device. Sent to Kucino just to make your plan, never stored there.',
     'Nasa device mo lang ito. Ipinapadala sa Kucino para lang gawin ang plano mo, at hindi iniimbak doon.',

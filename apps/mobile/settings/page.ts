@@ -15,6 +15,7 @@ import type { Page } from '../shell/page.ts'
 import { TONGUES } from '../shell/tongues.ts'
 import { el, fill, icon, speak, t, tongue } from '../ui.ts'
 import { steam, theme } from './look.ts'
+import { papers } from './papers.ts'
 import { privacy } from './privacy.ts'
 
 type Actions = {
@@ -81,7 +82,7 @@ export function settingsPage(kitchen: Kitchen, { ask, again, back }: Actions): P
         'div',
         'setting-parts',
         el('div', '', el('div', 'entries', language.root, eat.root, film.root), meat),
-        el('div', '', theme(), steam(), privacy(kitchen)),
+        el('div', '', theme(), steam(), privacy(kitchen), papers()),
       ),
     ),
     head(name),

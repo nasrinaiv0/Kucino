@@ -20,8 +20,13 @@ test('settings are a page of their own with everything the pop-up had, and lead 
     await expect(page.getByRole('button', { name })).toBeVisible()
   for (const name of ['Pork', 'Beef', 'Cozy', 'Olive', 'Auto', 'Light', 'Dark', 'Theme colour', 'On', 'Off'])
     await expect(page.getByRole('button', { name, exact: true })).toBeVisible()
-  await expect(page.getByText('Your answers stay on this device until you erase them.')).toBeVisible()
-  await expect(page.getByText('Hearts and cooked dishes are counted, without names.')).toBeVisible()
+  // What the policy below these lines says, in the words of the first questions.
+  await expect(
+    page.getByText('Kept only on this device. Sent to Kucino just to make your plan, never stored there.'),
+  ).toBeVisible()
+  await expect(
+    page.getByText('Hearts and cooked dishes are also on Kucino’s server, under a random number.'),
+  ).toBeVisible()
   await leaveSettings(page)
   await expect(page).toHaveURL(/\/#\/$/)
   await expect.poll(() => scrolled(page)).toBe(420)

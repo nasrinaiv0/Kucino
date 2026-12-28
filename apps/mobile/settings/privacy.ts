@@ -1,12 +1,14 @@
-/** What Kucino keeps, in three short lines, and the way to take all of it away. */
+/** What Kucino keeps and where, in three short lines, and the way to take all of it away. */
 import type { Kitchen } from '../data.ts'
 import { forgetAnswers } from '../diet/choice.ts'
+import { kept } from '../diet/steps.ts'
 import { ShieldCheck, Trash } from '../icons.ts'
 import { forgetMeat } from '../meats/choice.ts'
 import { forgetWish } from '../plan/wish.ts'
 import { forgetCloud } from '../shell/cloud.ts'
 import { action, announce, el, icon, sheet, t } from '../ui.ts'
 import { forgetWeek } from '../week/store.ts'
+import { eraseName, eraseYes, noConnection } from './words.ts'
 
 /** The app starts again from Home, once the step of the sheet is taken back. */
 function restart() {
@@ -20,7 +22,7 @@ function restart() {
 /** Asks once more in a sheet, which can be closed. It stays open if the server cannot be told. */
 function erase(kitchen: Kitchen, name: string) {
   const { body } = sheet(name)
-  const confirm = action(t('Yes, erase it', 'Oo, burahin', 'Sì, cancella'), Trash, async () => {
+  const confirm = action(eraseYes(), Trash, async () => {
     confirm.disabled = true
     try {
       await kitchen.leave()
@@ -32,9 +34,7 @@ function erase(kitchen: Kitchen, name: string) {
       restart()
     } catch {
       confirm.disabled = false
-      announce(
-        t('No connection. Try again.', 'Walang koneksyon. Subukan muli.', 'Nessuna connessione. Riprova.'),
-      )
+      announce(noConnection())
     }
   })
   body.append(
@@ -51,7 +51,7 @@ function erase(kitchen: Kitchen, name: string) {
   )
 }
 export function privacy(kitchen: Kitchen) {
-  const name = t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati')
+  const name = eraseName()
   const offline = kitchen.recovery?.persistent
     ? t(
         'Works offline for up to 24 hours.',
@@ -67,22 +67,15 @@ export function privacy(kitchen: Kitchen) {
     'section',
     'keeps',
     el('h2', '', icon(ShieldCheck), t('Privacy', 'Privacy', 'Privacy')),
+    // The same words as the first questions, and as the policy these lines stand above.
+    el('p', 'quiet', kept()),
     el(
       'p',
       'quiet',
       t(
-        'No account. No location. Your answers stay on this device until you erase them.',
-        'Walang account. Walang lokasyon. Nasa device mo lang ang mga sagot mo hanggang burahin mo.',
-        'Nessun account. Nessuna posizione. Le tue risposte restano su questo dispositivo finché non le cancelli.',
-      ),
-    ),
-    el(
-      'p',
-      'quiet',
-      t(
-        'Hearts and cooked dishes are counted, without names.',
-        'Binibilang ang mga puso at nalutong putahe, walang pangalan.',
-        'Cuori e piatti cucinati si contano, senza nomi.',
+        'Hearts and cooked dishes are also on Kucino’s server, under a random number.',
+        'Nasa server din ng Kucino ang mga puso at nalutong putahe, sa ilalim ng random na numero.',
+        'Cuori e piatti cucinati sono anche sul server di Kucino, sotto un numero casuale.',
       ),
     ),
     el('p', 'quiet', offline),

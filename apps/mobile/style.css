@@ -2200,6 +2200,20 @@
     display: block;
     animation: rise 0.4s var(--ease) both;
   }
+  /* Before Android asks for the microphone: what listening does, and a tap to go on or to leave. */
+  .voice-note > .voice-asks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 10px;
+  }
+  .voice-asks button {
+    min-height: var(--tap);
+  }
+  .voice-asks .plain {
+    padding-inline: 12px;
+  }
   .voice-said {
     margin-top: 2px;
     font-size: 1.15rem;
