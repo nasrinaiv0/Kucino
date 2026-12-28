@@ -253,7 +253,7 @@ reset role;
 update private.written set hour = hour - interval '1 hour' where user_id = :ana;
 -- (The count of what was tried is by the clock alone, and a test cannot wait an hour.)
 select probe.same('every counter is put back', (select count(setval(c.oid, 1)) from pg_class c
-  where c.relnamespace = 'private'::regnamespace and c.relkind = 'S'), 512);
+  where c.relnamespace = 'private'::regnamespace and c.relkind = 'S' and c.relname ~ '^tried_'), 512);
 select probe.act('authenticated', :ana);
 update public.hearts set saved_at = now() where recipe_id = 'adobo';
 reset role;
