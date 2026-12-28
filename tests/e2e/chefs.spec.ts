@@ -79,7 +79,9 @@ test('the hat is on a chef’s dishes and on no others, clear of the name', asyn
     ...['Beef Rendang', 'Butter Chicken', 'Hummus & Falafel', 'Lamb Shawarma', 'Nigiri Sushi'],
     ...['Pad Thai', 'Tabbouleh & Fattoush', 'Tempura', 'Thai Green Curry'],
   ])
-  await expect(page.getByRole('link', { name: /^Tempura/ })).toHaveAccessibleName(`Tempura Japan ${HAT}`)
+  await expect(page.getByRole('link', { name: /^Tempura/ })).toHaveAccessibleName(
+    `Tempura Japan ${HAT} Health score 74%, Healthier`,
+  )
   // Both marks and the words on their card share one corner and never touch.
   for (const width of [320, 390, 834]) {
     await page.setViewportSize({ width, height: 844 })
