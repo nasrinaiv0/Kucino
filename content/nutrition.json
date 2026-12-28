@@ -101,7 +101,8 @@
         "fibre": 2.7,
         "sugar": 3.26,
         "sodium": 6
-      }
+      },
+      "produce": "fresh"
     },
     "beef": {
       "usda": "13809",
@@ -144,7 +145,8 @@
         "fibre": 2.5,
         "sugar": 3.2,
         "sodium": 18
-      }
+      },
+      "produce": "fresh"
     },
     "carrot": {
       "usda": "11124",
@@ -159,7 +161,8 @@
         "fibre": 2.8,
         "sugar": 4.74,
         "sodium": 69
-      }
+      },
+      "produce": "fresh"
     },
     "chicken": {
       "usda": "05006",
@@ -210,7 +213,8 @@
         "fibre": 7.6,
         "sugar": 4.8,
         "sodium": 7
-      }
+      },
+      "produce": "fresh"
     },
     "chili": {
       "usda": "11670",
@@ -225,7 +229,8 @@
         "fibre": 1.5,
         "sugar": 5.1,
         "sodium": 7
-      }
+      },
+      "produce": "fresh"
     },
     "eggplant": {
       "usda": "11209",
@@ -240,7 +245,8 @@
         "fibre": 3,
         "sugar": 3.53,
         "sodium": 2
-      }
+      },
+      "produce": "fresh"
     },
     "fish_sauce": {
       "usda": "06179",
@@ -288,7 +294,8 @@
         "fibre": 2.1,
         "sugar": 1,
         "sodium": 17
-      }
+      },
+      "produce": "fresh"
     },
     "ginger": {
       "usda": "11216",
@@ -302,7 +309,8 @@
         "fibre": 2,
         "sugar": 1.7,
         "sodium": 13
-      }
+      },
+      "produce": "fresh"
     },
     "ground_rice": {
       "usda": "20061",
@@ -332,7 +340,8 @@
         "fibre": 1.6,
         "sugar": 2.5,
         "sodium": 21
-      }
+      },
+      "produce": "fresh"
     },
     "kangkong": {
       "usda": "11503",
@@ -346,7 +355,8 @@
         "fibre": 2.1,
         "sugar": null,
         "sodium": 113
-      }
+      },
+      "produce": "fresh"
     },
     "lamb": {
       "usda": "17035",
@@ -457,7 +467,8 @@
         "fibre": 1.7,
         "sugar": 4.24,
         "sodium": 4
-      }
+      },
+      "produce": "fresh"
     },
     "oxtail": {
       "usda": "13147",
@@ -488,7 +499,8 @@
         "fibre": 1.7,
         "sugar": 7.82,
         "sodium": 8
-      }
+      },
+      "produce": "fresh"
     },
     "peanuts": {
       "usda": "16087",
@@ -502,7 +514,8 @@
         "fibre": 8.5,
         "sugar": 4.72,
         "sodium": 18
-      }
+      },
+      "produce": "fresh"
     },
     "pear": {
       "usda": "09252",
@@ -520,7 +533,8 @@
         "fibre": 3.1,
         "sugar": 9.75,
         "sodium": 1
-      }
+      },
+      "produce": "fresh"
     },
     "peperoncino": {
       "usda": "11819",
@@ -538,7 +552,8 @@
         "fibre": 1.5,
         "sugar": 5.3,
         "sodium": 9
-      }
+      },
+      "produce": "fresh"
     },
     "pepper": {
       "usda": "02030",
@@ -654,7 +669,8 @@
         "fibre": 3.2,
         "sugar": 2.67,
         "sodium": 6
-      }
+      },
+      "swells": 2.3
     },
     "stock": {
       "usda": "06172",
@@ -698,7 +714,8 @@
         "fibre": 4.1,
         "sugar": 0.4,
         "sodium": 11
-      }
+      },
+      "produce": "fresh"
     },
     "tomato": {
       "usda": "11529",
@@ -713,7 +730,8 @@
         "fibre": 1.2,
         "sugar": 2.63,
         "sodium": 5
-      }
+      },
+      "produce": "fresh"
     },
     "ube_ice": {
       "usda": "19095",
@@ -746,6 +764,24 @@
         "fibre": 0,
         "sugar": 0.04,
         "sodium": 2
+      }
+    },
+    "water": {
+      "usda": "14429",
+      "density": 1,
+      "measures": {
+        "cup": 240
+      },
+      "listed": "BEVERAGES,H2O,TAP,MUNICIPAL",
+      "per100": {
+        "energy": 0,
+        "protein": 0,
+        "carbs": 0,
+        "fat": 0,
+        "saturated": 0,
+        "fibre": 0,
+        "sugar": 0,
+        "sodium": 3
       }
     }
   }

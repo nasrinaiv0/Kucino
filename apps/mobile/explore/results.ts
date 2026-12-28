@@ -26,7 +26,7 @@ export function tile(
     tone: look?.tone,
     title: local(card.title),
     note: warned(card, note, food),
-    marks: marksOf(card.id, hat),
+    marks: marksOf(card.id, card.facts?.health?.score, hat),
   })
 }
 function emptyShelf(shelf: Shelf) {

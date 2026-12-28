@@ -49,7 +49,8 @@ export function topDishes(kitchen: Kitchen, cards: RecipeCard[], open: (card: Re
         tone: look?.tone,
         title: local(card.title),
         note: warned(card, tally(kitchen.popular, card.id, chosen)),
-        marks: marksOf(card.id),
+        // Three abreast on a phone leave no room for a ring beside the numbers.
+        marks: marksOf(card.id, undefined),
       },
     )
     node.querySelector('.melt')?.after(number)

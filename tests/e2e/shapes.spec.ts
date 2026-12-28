@@ -112,7 +112,7 @@ test('turning the phone keeps the dish in front', async ({ page }) => {
   await expect(name).toHaveText('Halo-Halo')
   await page
     .getByRole('button', {
-      name: 'Spaghetti aglio, olio e peperoncino Italy Chef’s specialty Halal-friendly',
+      name: 'Spaghetti aglio, olio e peperoncino Italy Chef’s specialty Halal-friendly Health score 72%, Healthier',
       exact: true,
     })
     .click({ position: { x: 8, y: 160 } })
