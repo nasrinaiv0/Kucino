@@ -10,8 +10,8 @@ export type Places = { [book in Book]?: number }
 export type Region = {
   /** As it stands in the address. */
   id: string
-  /** The one or two countries or parts of the world it is called after, and the others in it. None
-   * for the sweets, which come from everywhere. */
+  /** The one or two countries it is called after, and the others in it. None for a part of the
+   * world, which has a name of its own (regions.ts). */
   called: string[]
   with: string[]
   /** The dish whose picture stands for it. */

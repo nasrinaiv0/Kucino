@@ -75,12 +75,10 @@ test('the vegetarian menu is told apart by parts of the world, and its sweets st
   const { regions } = books.vegetarian
   const parts = byRegion(dishes, 'vegetarian', regions)
   assert.deepEqual(parts.flat(), inBook(dishes, 'vegetarian'))
-  const lands = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' })
-  for (const [at, { id, called, cover }] of regions.entries()) {
+  for (const [at, { id, cover }] of regions.entries()) {
     const part = (parts[at] ?? []).map((dish) => dish.id)
     assert.ok(part.length >= 8, id)
     assert.ok(part.includes(cover), id)
-    for (const land of called) assert.ok(lands.of(land), land)
     for (const dish of part) assert.equal(known[dish]?.type === 'dessert', id === 'sweets', dish)
   }
 })

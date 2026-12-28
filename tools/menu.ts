@@ -96,8 +96,7 @@ function named(file: string, data: Buffer, part = '') {
   return `${name}${part}-${mark}.${part ? 'webp' : kind}`
 }
 const cover = z.array(id).min(1).max(4)
-/** A country, or a part of the world by the number the United Nations gave it: every phone knows both. */
-const lands = z.array(z.string().regex(/^([A-Z]{2}|\d{3})$/))
+const lands = z.array(z.string().regex(/^[A-Z]{2}$/))
 const region = z.strictObject({ id, called: lands.min(1).max(2), with: lands, cover: id })
 /**
  * The owner's menus. One is a list of its dishes, each region a stretch of it. The other is a book
@@ -107,9 +106,9 @@ export const menus = z.strictObject({
   vegetarian: z.strictObject({
     cover,
     dishes: z.array(id).min(1),
-    /** Sweets come from everywhere, so their region is called after no land. */
+    /** These are parts of the world and the sweets, and the app has names for them. */
     regions: z.array(
-      region.extend({ called: lands.max(2), till: z.int().positive() }) satisfies z.ZodType<Region>,
+      region.extend({ called: lands.max(0), till: z.int().positive() }) satisfies z.ZodType<Region>,
     ),
   }),
   europe: z.strictObject({

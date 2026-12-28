@@ -830,7 +830,7 @@ The owner asked for a separate page for settings and for the person, on the patt
 ## 29 December, the vegetarian menu by part of the world (Claude)
 
 - **For a person:** 200 dishes in one list were 33 screens. They now stand in eight parts, chosen by picture as in the European menu: East, Southeast, South and West Asia, Africa, Europe, the Americas, and the sweets of everywhere.
-- **How:** `content/menu/menus.json` keeps the dishes in that order and says where each part ends. The names of the parts come from the phone, by the numbers of the United Nations, so nothing had to be translated.
+- **How:** `content/menu/menus.json` keeps the dishes in that order and says where each part ends. The names of the parts are in all 71 catalogues, from the Unicode language data (CLDR).
 - **Waiting:** vakalolo, isombe, matapa and kondowole show their pictures and "coming soon". Their recipes are in `content/menu/held` until a food expert has read them: raw cassava is poisonous.
 - **Tests:** every dish is in one part, each part has the picture of its own dish, and only sweets stand under sweets.
 

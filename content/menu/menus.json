@@ -211,69 +211,49 @@
     "regions": [
       {
         "id": "east_asia",
-        "called": [
-          "030"
-        ],
+        "called": [],
         "with": [],
         "cover": "bibimbap_vegetable",
         "till": 17
       },
       {
         "id": "southeast_asia",
-        "called": [
-          "035"
-        ],
-        "with": [
-          "AU"
-        ],
+        "called": [],
+        "with": [],
         "cover": "pad_thai_tofu",
         "till": 27
       },
       {
         "id": "south_asia",
-        "called": [
-          "034"
-        ],
+        "called": [],
         "with": [],
         "cover": "palak_paneer",
         "till": 48
       },
       {
         "id": "west_asia",
-        "called": [
-          "145"
-        ],
-        "with": [
-          "IR",
-          "AF",
-          "UZ"
-        ],
+        "called": [],
+        "with": [],
         "cover": "falafel",
         "till": 69
       },
       {
         "id": "africa",
-        "called": [
-          "002"
-        ],
+        "called": [],
         "with": [],
         "cover": "vegetable_tagine",
         "till": 95
       },
       {
         "id": "europe",
-        "called": [
-          "150"
-        ],
+        "called": [],
         "with": [],
         "cover": "gnocchi_sorrentina",
         "till": 125
       },
       {
         "id": "americas",
-        "called": [
-          "019"
-        ],
+        "called": [],
         "with": [],
         "cover": "tacos_de_hongos",
         "till": 151

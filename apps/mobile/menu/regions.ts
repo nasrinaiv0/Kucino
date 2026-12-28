@@ -17,8 +17,18 @@ function named(countries: readonly string[], style: 'long' | 'short') {
   const all = countries.map((country) => lands.of(country) ?? country)
   return new Intl.ListFormat(writing, { type: 'conjunction', style }).format(all)
 }
-const sweets = () => t('Desserts', 'Panghimagas', 'Dolci')
-const called = (region: Region) => named(region.called, 'short') || sweets()
+/** No browser is sure to know the parts of the world, so the app does. */
+const PARTS: Record<string, () => string> = {
+  east_asia: () => t('East Asia', 'Silangang Asya', 'Asia orientale'),
+  southeast_asia: () => t('Southeast Asia', 'Timog-Silangang Asya', 'Sud-est asiatico'),
+  south_asia: () => t('South Asia', 'Katimugang Asya', 'Asia del Sud'),
+  west_asia: () => t('West Asia', 'Kanlurang Asya', 'Asia occidentale'),
+  africa: () => t('Africa', 'Aprika', 'Africa'),
+  europe: () => t('Europe', 'Europa', 'Europa'),
+  americas: () => t('Americas', 'Amerika', 'Americhe'),
+  sweets: () => t('Desserts', 'Panghimagas', 'Dolci'),
+}
+const called = (region: Region) => PARTS[region.id]?.() ?? named(region.called, 'short')
 
 function face(dishes: readonly Soon[], { cover }: Region) {
   const [photo] = (dishes.find(({ id }) => id === cover) ?? dishes[0])?.photos ?? []
@@ -107,7 +117,9 @@ export function regionPages(
     }
     const next = onward()
     panel.replaceChildren(
-      el('h2', 'lands', named([...region.called, ...region.with], 'long') || sweets()),
+      region.called.length
+        ? el('h2', 'lands', named([...region.called, ...region.with], 'long'))
+        : el('h2', 'sr', called(region)),
       shown.length
         ? el('div', 'collection', ...shown.map((dish) => soonCard(dish, origin)))
         : el(
