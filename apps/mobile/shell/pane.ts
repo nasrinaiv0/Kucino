@@ -11,8 +11,10 @@ import { curtainUp } from './curtain.ts'
 import { quiet } from './engine.ts'
 import { keepsUp } from './pace.ts'
 import { presence } from './presence.ts'
+import { rim } from './rim.ts'
 import { shrinker } from './shrink.ts'
-import { type Glass, tiles } from './tiles.ts'
+import type { Glass } from './squares.ts'
+import { tiles } from './tiles.ts'
 import { type View, view } from './view.ts'
 import { watch } from './watch.ts'
 
@@ -31,6 +33,8 @@ let off = false
 let ticking = 0
 let working = 0
 let until = 0
+/** The edge of the drop over the tabs. */
+let edge: ReturnType<typeof rim> | undefined
 let shrink: ReturnType<typeof shrinker> | undefined
 
 const pace = { last: 0, gaps: [] as number[], cost: 0, frames: 0 }
@@ -57,6 +61,7 @@ function retire() {
   off = true
   leave()
   for (const one of views) one.leave()
+  edge?.hide()
 }
 function wake(time = 0) {
   until = Math.max(until, performance.now() + time)
@@ -96,7 +101,10 @@ function work() {
     if (one.optics.ready()) glasses.push({ optics: one.optics, box, hidden })
     else working ||= window.setTimeout(() => careful(work), SETTLE / 4)
   }
+  const lifted = edge?.glass
+  if (lifted) glasses.push({ ...lifted, hidden: true })
   const shows = store.next(glasses)
+  if (shows === null) edge?.make()
   if (shows) wake()
   // While the page moves, the next frame asks for the next square.
   if (shows !== null && performance.now() >= until) working ||= window.setTimeout(() => careful(work))
@@ -147,6 +155,17 @@ function open(whole: HTMLElement, scroll: HTMLElement) {
     leave = () => {}
   }
   wake()
+}
+/** The drop a finger lifts off the open tab. */
+export function lift(gloss: HTMLElement) {
+  edge = rim(gloss, {
+    behind: (one) => store?.behind(one) ?? null,
+    look: () => [...views].find(({ surface }) => surface.matches('.tabs'))?.look,
+    wanted() {
+      working ||= window.setTimeout(() => careful(work))
+    },
+    careful,
+  })
 }
 const arrivals = new MutationObserver(follow)
 

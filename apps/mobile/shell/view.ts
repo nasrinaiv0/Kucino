@@ -4,8 +4,9 @@
  */
 import type { Box } from './behind.ts'
 import { pane } from './bend.ts'
+import type { Laid, Look } from './chip.ts'
 import { channels } from './colour.ts'
-import { type Laid, type Look, type Optics, optics } from './optics.ts'
+import { type Optics, optics } from './optics.ts'
 
 /** What is soft needs no more dots than this, and the round ends are cut by the browser itself. */
 const FINEST = 2
@@ -37,6 +38,10 @@ export function view(surface: HTMLElement) {
     hide,
     get optics() {
       return drawing
+    },
+    /** What it looks like, once it is seen. */
+    get look() {
+      return shown ? look : undefined
     },
     /** The folded tabs, or the round button that stands for them: one of them is always away. The
         name of the page is away with what holds it. */

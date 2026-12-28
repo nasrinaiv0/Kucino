@@ -38,7 +38,7 @@ export const pane = (thin: number): Look => ({
 })
 /** What a finger lifts off the open tab: clear, and bent so little that the edge of the bar shows
     in it as well, with a fine rainbow along it. */
-const drop = (thin: number): Look => ({
+export const drop = (thin: number): Look => ({
   depth: thin * 0.2,
   reach: thin * 0.09,
   blur: 0.15,
@@ -168,9 +168,9 @@ function shape(surface: HTMLElement, kind: Kind) {
   return known
 }
 export function bend(surface: HTMLElement, kind: Kind = 'glass') {
-  if (safari() && kind === 'glass' && !quiet() && !wasSlow())
+  if (safari() && !quiet() && !wasSlow())
     void import('./pane.ts').then(
-      ({ clear }) => clear(surface),
+      ({ clear, lift }) => (kind === 'glass' ? clear(surface) : lift(surface)),
       () => {},
     )
   if (!bends()) return

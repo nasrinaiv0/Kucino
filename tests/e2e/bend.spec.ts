@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test'
+import { type Browser, expect, type Page, test } from '@playwright/test'
 
 test.use({ serviceWorkers: 'block' })
 const tab = async (page: Page, index: number) => {
@@ -77,27 +77,113 @@ test('with less motion nothing is lifted, and with more contrast nothing is bent
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/explore$/)
 })
-test('a browser that cannot bend keeps the plain frosted glass', async ({ browser, baseURL }) => {
-  const page = await browser.newPage({
-    ...(baseURL && { baseURL }),
+/** Safari on an iPhone, as far as the app can tell: it takes the way that draws the glass. */
+const safari = (browser: Browser, baseURL = '', keys: Record<string, string> = {}) =>
+  browser.newPage({
+    baseURL,
     storageState: {
       cookies: [],
       origins: [
         {
-          origin: baseURL ?? '',
-          localStorage: [
-            { name: 'kucino-intro-seen', value: '1' },
-            { name: 'kucino-diet', value: '{"eat":"any","countries":[]}' },
-          ],
+          origin: baseURL,
+          localStorage: Object.entries({
+            'kucino-intro-seen': '1',
+            'kucino-diet': '{"eat":"any","countries":[]}',
+            ...keys,
+          }).map(([name, value]) => ({ name, value })),
         },
       ],
     },
+    serviceWorkers: 'block',
+    viewport: { width: 440, height: 956 },
+    hasTouch: true,
+    isMobile: true,
     userAgent:
       'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1',
   })
-  await page.goto('/')
-  await expect(page.locator('.tabs')).toBeVisible()
-  expect(await frost(page, '.tabs')).toContain('blur')
+test('Safari draws the bend, keeps it while the page scrolls, and rests with the page', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await safari(browser, baseURL)
+  const wrong: string[] = []
+  page.on('console', (told) => told.type() === 'error' && wrong.push(told.text()))
+  await page.addInitScript(() => {
+    const plain = window.requestAnimationFrame
+    let frames = 0
+    window.requestAnimationFrame = (work) => {
+      document.documentElement.dataset.frames = `${++frames}`
+      return plain(work)
+    }
+  })
+  await page.goto('/#/explore')
+  const bar = page.locator('.tabs')
+  await expect(bar).toHaveClass(/clear/, { timeout: 20_000 })
+  await expect(bar.locator('.sight.seen > canvas')).toBeVisible()
+  await expect(page.locator('.top > .material').first()).toHaveClass(/clear/)
+  expect(await frost(page, '.tabs')).toBe('none')
   await expect(page.locator('.bent')).toHaveCount(0)
+  // The bar folds to its round button, which has glass of its own.
+  for (const top of [300, 700]) {
+    await page.locator('.page-scroll').evaluate((node, top) => {
+      node.scrollTo({ top, behavior: 'instant' })
+    }, top)
+    await page.waitForTimeout(200)
+  }
+  await expect(page.locator('.fold')).toHaveClass(/clear/)
+  const frames = () => page.evaluate(() => Number(document.documentElement.dataset.frames))
+  await expect
+    .poll(
+      async () => {
+        const before = await frames()
+        await page.waitForTimeout(600)
+        return (await frames()) - before
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(0)
+  expect(wrong).toEqual([])
   await page.close()
+})
+test('Safari draws the rim of the drop while a finger holds it', async ({ browser, baseURL }) => {
+  const page = await safari(browser, baseURL)
+  await page.goto('/')
+  await expect(page.locator('.tabs')).toHaveClass(/clear/, { timeout: 20_000 })
+  await expect(page.locator('.tab-rim')).toHaveCount(1, { timeout: 20_000 })
+  await page.mouse.move(...(await tab(page, 0)))
+  await page.mouse.down()
+  await expect(page.locator('.tab-rim')).toHaveClass(/seen/)
+  await expect(page.locator('.tab-rim')).toBeVisible()
+  await page.mouse.up()
+  await expect(page.locator('.tab-rim')).not.toHaveClass(/seen/)
+  await page.close()
+})
+test('where Safari cannot know what is behind the glass, it stays frosted', async ({ browser, baseURL }) => {
+  const page = await safari(browser, baseURL)
+  await page.goto('/#/explore')
+  await expect(page.locator('.tabs')).toHaveClass(/clear/, { timeout: 20_000 })
+  // A dish in 3D.
+  await page.goto('/#/recipe/adobo')
+  await expect(page.locator('.recipe .shelf')).toBeVisible()
+  await page.waitForTimeout(800)
+  expect(await frost(page, '.recipe .shelf')).toContain('blur')
+  await expect(page.locator('.sight.seen')).toHaveCount(0)
+  await page.close()
+})
+test('a phone that fell behind, or a person who wants more contrast, gets no drawn glass', async ({
+  browser,
+  baseURL,
+}) => {
+  const slow = await safari(browser, baseURL, { 'kucino-ui-pace': `${Date.now() - 1000}` })
+  const plain = await safari(browser, baseURL)
+  await plain.emulateMedia({ contrast: 'more' })
+  for (const page of [slow, plain]) {
+    await page.goto('/')
+    await expect(page.locator('.tabs')).toBeVisible()
+    await page.waitForTimeout(1500)
+    await expect(page.locator('.sight, .tab-rim, .bent')).toHaveCount(0)
+  }
+  expect(await frost(slow, '.tabs')).toContain('blur')
+  await slow.close()
+  await plain.close()
 })

@@ -4,9 +4,11 @@
  * page is cut into rows, of which each piece of glass gets the part that passes behind it. A row
  * that scrolls sideways by itself is a page of its own, cut into squares and laid over the first.
  */
-import { apart, type Box, grown, meet, moved, type Point, shared, TILE, tilesOver } from './behind.ts'
-import { LAP, type Laid, type Optics, type Taken } from './optics.ts'
-import { type Shrink, type Sketch, sketch } from './sketch.ts'
+import { apart, type Box, grown, meet, moved, shared, TILE, tilesOver } from './behind.ts'
+import { LAP, type Laid } from './chip.ts'
+import { easel } from './easel.ts'
+import { type Shrink, sketch } from './sketch.ts'
+import { blank, type Eye, forget, type Glass, type Layer, type Tile } from './squares.ts'
 
 /** Pieces are ready this many screens ahead. What is drawn for the bar at the bottom is kept for the
     buttons at the top as well, which come to it later. */
@@ -16,54 +18,17 @@ const GIVEN_UP = 2
 /** The page has to go this far, in px, before pieces are looked for again. */
 const STEP = 64
 const FAR = 1e6
-type Tile = {
-  area: Box
-  /** Its picture for each piece of glass, and those whose picture is still right. */
-  pictures: Map<Optics, Taken & { part: Box }>
-  fresh: Set<Optics>
-  /** The page there as it was read. It is read once, and again when it has changed. */
-  read: Sketch | null
-  /** Pictures it waits for, and whether it waits for the page itself to show its own. */
-  waits: string[]
-  bare: boolean
-  /** Counts up with every drawing. */
-  stamp: number
-  /** How far its row had scrolled then. */
-  slid: number
-}
-/** A piece of glass: where it is on the screen, what draws it, and whether it is there but not seen. */
-export type Glass = { box: Box; optics: Optics; hidden?: boolean }
-type Layer = {
-  node: HTMLElement
-  /** The part of its parent, or of the screen, that it shows itself in. */
-  box: Box
-  within: Layer | null
-  tiles: Map<string, Tile>
-  /** Where its own first dot is on the screen. */
-  at: Point
-}
-const blank = (area: Box): Tile => ({
-  ...{ area, pictures: new Map(), fresh: new Set(), read: null },
-  ...{ waits: [], bare: false, stamp: 0, slid: 0 },
-})
-function forget(tile: Tile, optics: Optics) {
-  const picture = tile.pictures.get(optics)
-  if (picture) optics.drop(picture)
-  tile.pictures.delete(optics)
-  tile.fresh.delete(optics)
-}
+/** Counts every drawing, on every page. */
+let stamp = 0
 
 export function tiles(page: HTMLElement, shrink: Shrink) {
-  const paper = document.createElement('canvas')
-  // Kept beside the page's own work: it is read at once, for the graphics chip.
-  const pen = paper.getContext('2d', { willReadFrequently: true })
+  const draw = easel(page)
   const seen = () => {
     const { left, top } = page.getBoundingClientRect()
     return { x: left, y: top, width: page.clientWidth, height: page.clientHeight }
   }
   const first: Layer = { node: page, box: seen(), within: null, tiles: new Map(), at: { x: 0, y: 0 } }
   let layers: Layer[] = [first]
-  let stamp = 0
   /** Where the page was when nothing was left to draw. */
   let calm: string | null = null
   /** Reads how far everything has scrolled. This is all that a frame asks of the page. */
@@ -81,7 +46,6 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
   const cut = (layer: Layer, area: Box) => tilesOver(layer === first ? { ...area, x: 0, width: 1 } : area)
 
   const paint = (layer: Layer, tile: Tile, wanted: readonly Glass[], near: boolean) => {
-    if (!pen) throw new Error('No canvas')
     const from = layer.at
     const side = layer === first ? { x: 0, width: page.scrollWidth } : {}
     if (!tile.read) {
@@ -113,23 +77,12 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
           : tile.area,
     }))
     const left = Math.min(...parts.map(({ part }) => part.x))
-    const right = Math.max(...parts.map(({ part }) => part.x + part.width))
-    // Setting a size also empties the paper.
-    paper.width = right - left + 2 * LAP
-    paper.height = tile.area.height + 2 * LAP
-    pen.translate(LAP - left, LAP - tile.area.y)
-    // Between two buttons there is much that no glass will show.
-    pen.beginPath()
-    for (const { part } of parts) {
-      const { x, y, width, height } = grown(part, LAP, LAP)
-      pen.rect(x, y, width, height)
-    }
-    pen.clip()
-    if (layer === first) {
-      pen.fillStyle = plain(page)
-      pen.fillRect(left - LAP, tile.area.y - LAP, paper.width, paper.height)
-    }
-    for (const stroke of read.strokes) stroke(pen)
+    const paper = draw(
+      read,
+      parts.map(({ part }) => part),
+      wanted[0]?.optics.fine ?? 1,
+      layer === first,
+    )
     for (const { optics, part } of parts) {
       const old = tile.pictures.get(optics)
       if (old) optics.drop(old)
@@ -222,11 +175,13 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
       const { layer, tile, far } = best
       layer.tiles.set(key(layer, tile.area), tile)
       const wanted = needs(layer, tile.area, KEPT).filter(({ optics }) => !tile.fresh.has(optics))
-      paint(layer, tile, wanted, !far)
+      // The drop over the tabs wants it finer than the others.
+      const finer = wanted.filter(({ optics }) => optics.fine > 1)
+      paint(layer, tile, finer.length ? finer : wanted, !far)
       return !far
     },
     /** A piece of glass has gone from the page. */
-    gone(optics: Optics) {
+    gone(optics: Eye) {
       for (const { tiles } of layers) for (const tile of tiles.values()) forget(tile, optics)
     },
     /** A picture has arrived for those that waited for it. */
@@ -272,12 +227,4 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
       calm = null
     },
   }
-}
-/** The colour a page lies on: its own, or that of the nearest thing around it that has one. */
-function plain(page: HTMLElement) {
-  for (let node: Element | null = page; node; node = node.parentElement) {
-    const { backgroundColor } = getComputedStyle(node)
-    if (backgroundColor !== 'rgba(0, 0, 0, 0)' && backgroundColor !== 'transparent') return backgroundColor
-  }
-  return '#fff'
 }
