@@ -58,14 +58,14 @@
     pointer-events: none;
   }
   .material.bent {
-    --glass: color-mix(in srgb, var(--paper) 58%, transparent);
-    --frost: var(--bend) saturate(1.9);
+    --glass: color-mix(in srgb, var(--paper) 40%, transparent);
+    --frost: var(--bend) saturate(1.7) brightness(1.12);
     --gleam:
       inset 1px 1.5px 1px -0.5px #ffffff, inset -1px -1px 1px -0.5px #ffffffb3, inset 0 0 6px #ffffff66,
       0 0 0 0.5px #2b1a1414;
   }
   :root[data-appearance="dark"] .material.bent {
-    --glass: color-mix(in srgb, color-mix(in srgb, var(--paper) 78%, #ffffff) 42%, transparent);
+    --glass: color-mix(in srgb, color-mix(in srgb, var(--paper) 78%, #ffffff) 30%, transparent);
     --frost: var(--bend) saturate(1.7) brightness(0.74);
     --gleam:
       inset 1px 1.5px 1px -0.5px #ffffff8c, inset -1px -1px 1px -0.5px #ffffff4d, inset 0 0 6px #ffffff1f,

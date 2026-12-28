@@ -206,11 +206,11 @@
   .tab-drop {
     --rise: calc(var(--lift, 0) * 100%);
     position: absolute;
-    top: -4px;
-    left: calc((100% - 8px) / var(--count) / -2 - 8px);
-    width: calc((100% - 8px) / var(--count) + 16px);
-    height: calc(100% + 8px);
-    border-radius: 34px;
+    top: -10px;
+    left: calc((100% - 8px) / var(--count) / -2 - 20px);
+    width: calc((100% - 8px) / var(--count) + 40px);
+    height: calc(100% + 20px);
+    border-radius: 40px;
     overflow: hidden;
     visibility: hidden;
     pointer-events: none;
@@ -229,8 +229,8 @@
     box-shadow:
       inset 1px 1.5px 1.5px -0.5px #ffffffe6,
       inset -1px -1px 1.5px -0.5px #ffffff99,
-      inset 0 0 8px #ffffff33,
-      inset 0 0 0 0.6px #2b1a1466;
+      inset 0 0 6px #ffffff1f,
+      inset 0 0 0 0.6px #2b1a1480;
   }
   .tab-gloss.bent {
     -webkit-backdrop-filter: var(--bend);

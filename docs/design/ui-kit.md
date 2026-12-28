@@ -9,11 +9,11 @@ Owner direction: use [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moe
 The owner chose the look of React Bits' [GlassSurface](https://reactbits.dev/components/glass-surface) (MIT with Commons Clause) and how iOS 27 behaves. Kucino follows its look, sizes and springs with code of its own, none is copied: that component draws the page again in script, which held the page up for 0.6 to 1.2 s at every stop of a scroll, against 0.01 to 0.05 s here.
 
 - **Glass** (`shell/bend.ts`, `curve.ts`): the browser's own frosted glass is given a map of the shape of the piece, and the graphics chip bends what lies behind while it draws the page anyway. The edge is a quarter circle, a quarter as deep as the piece is thin, at most 20 px. The map has one dot for each px: scrolling Explore then costs the same as plain frosted glass (0.41 against 0.39 s of page work, 1.37 against 1.41 s of drawing in 4 s). With three dots it cost more than twice as much.
-- **The drop over the tabs** (`shell/drop.ts`, `spring.ts`): a tab plus 16 px each way, it stands proud of the bar, follows the finger with a spring of 0.2 s, and settles in 0.4 s. It carries marks of its own, 1.16 times as large and in the accent, and the bar's marks are cut away under it, so they stay sharp.
+- **The drop over the tabs** (`shell/drop.ts`, `spring.ts`), after a picture the owner sent on 29 December: 40 px longer than a tab and a third higher than the bar, so the page shows in it above and below. It follows the finger with a spring of 0.2 s and settles in 0.4 s. It carries marks of its own, 1.16 times as large and in the accent. The bar's marks are cut away under it, and its glass lies over its own, so they bend and part in colours where its rim crosses them.
 - **A switch** has the wide knob of iOS, clear while it is pressed.
 - **Where:** Chromium only, so Android and Chrome or Edge on a computer. Other browsers keep frosted glass and get the drop and its larger marks without the bend. The iPhone app has Apple's own glass.
 - **Never** with reduced transparency, more contrast, forced colours, saved data, or on a phone that fell behind. With less motion the pill moves as before and nothing is lifted.
-- **Contrast** of the marks on the bar over 20 places each on Explore, the vegetarian menu and Home: at least 5.3 to 1, and 3.3 to 1 for the open tab in the accent.
+- **Contrast** of the marks over 20 places each on Explore, the vegetarian menu and Home: at least 5.2 to 1 on the bar, 3.3 to 1 for the open tab in the accent, 3.2 to 1 on the round buttons.
 
 ## Install
 

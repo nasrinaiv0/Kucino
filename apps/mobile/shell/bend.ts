@@ -31,7 +31,7 @@ const DEEPEST = 20
 const pane = (thin: number): Look => ({
   depth: Math.min(DEEPEST, thin * 0.25),
   reach: Math.min(thin * 0.5, DEEPEST * 3),
-  blur: 2,
+  blur: 1.5,
   split: 0,
   spare: 0,
   fine: 1,
@@ -40,9 +40,9 @@ const pane = (thin: number): Look => ({
     in it as well, with a fine rainbow along it. */
 const drop = (thin: number): Look => ({
   depth: thin * 0.2,
-  reach: thin * 0.07,
-  blur: 0.7,
-  split: 0.28,
+  reach: thin * 0.09,
+  blur: 0.15,
+  split: 0.2,
   spare: 0.25,
   fine: 3,
 })
