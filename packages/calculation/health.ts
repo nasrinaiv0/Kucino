@@ -233,8 +233,9 @@ function weighed(
 ) {
   const least = settle(entries, decided, book, people, () => false)
   const { open, missing } = least
-  if (missing.length || !open.length || !(least.pile.grams > 0)) return { ...least, steady: true, span: null }
-  if (open.length > OPEN) return { ...least, steady: false, span: null }
+  if (missing.length || !open.length || !(least.pile.grams > 0))
+    return { ...least, steady: true, span: null, lowest: null }
+  if (open.length > OPEN) return { ...least, steady: false, span: null, lowest: null }
   const ends = Array.from({ length: 2 ** open.length }, (_, mask) =>
     settle(entries, decided, book, people, (key) => ((mask >> open.indexOf(key)) & 1) === 1),
   )
@@ -242,8 +243,16 @@ function weighed(
   const names = Object.keys(parts[0] ?? {}) as (keyof (typeof parts)[number])[]
   const steady = names.every((name) => parts.every((one) => one[name] === parts[0]?.[name]))
   const scores = ends.map(({ pile: one }) => healthOf(per100(one), produceOf(one)).score)
-  return { ...least, steady, span: [Math.min(...scores), Math.max(...scores)] as const }
+  const span = [Math.min(...scores), Math.max(...scores)] as const
+  return { ...least, steady, span, lowest: ends[scores.indexOf(span[0])]?.pile ?? null }
 }
+/**
+ * A priced recipe whose two ends lie at most this many percentage points apart is shown at the
+ * lower one: the percentage is an estimate anyway, and the lower end never flatters the dish.
+ * Further apart than this, nobody can say and there is none. Decided by the coordinating session
+ * on 29 December 2026; open for Codex to confirm (review request, section 56).
+ */
+export const CLOSE = 6
 const UNSTEADY = 'no amount, and the percentage depends on how much it is'
 const told = (entries: Entry[], open: string[]) =>
   entries.filter(({ key }) => open.includes(key)).map(({ name }) => `${name}: ${UNSTEADY}`)
@@ -310,8 +319,8 @@ export function stated(serving: Record<Nutrient, number>): Required<Stated> {
  * How healthy a priced recipe is, with the reasons where nobody can say. The foods are those of the
  * serving the page shows (content/nutrition.json); the menu's file adds what was decided about each
  * line and the foods that table lacks. `people` is how many it feeds, for salt to taste. Where a
- * line without an amount could change the percentage there is none, and `span` says what it is at
- * the two ends.
+ * line without an amount could change the percentage, `span` says what it is at the two ends: at
+ * most `CLOSE` apart the lower end is the percentage, further apart there is none.
  */
 export function recipeHealth(
   recipe: Recipe,
@@ -332,8 +341,11 @@ export function recipeHealth(
   })
   const decided = menu?.priced[recipe.id] ?? {}
   const found = weighed(entries, decided, menu ?? { rules: {}, foods: {} }, recipe.servings ?? people)
+  const span = found.steady ? null : found.span
+  if (span && found.lowest && span[1] - span[0] <= CLOSE)
+    return { health: pileHealth(found.lowest)?.health ?? null, missing: [], span }
   const missing = found.steady ? found.missing : [...found.missing, ...told(entries, found.open)]
   const health = missing.length ? null : (pileHealth(found.pile)?.health ?? null)
   // The span is what the percentage is at the ends of the open lines, for whoever reviews it.
-  return { health, missing, span: found.steady ? null : found.span }
+  return { health, missing, span }
 }

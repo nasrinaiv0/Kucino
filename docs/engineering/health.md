@@ -37,7 +37,7 @@ In the UK model a food with 4 points or more is "less healthy". 4 points is 62 %
 | a share | part of a line, as the steps say: "250 ml of the cooking water is kept" | 12 |
 | `shrinks` | weight lost in cooking dry: potatoes fried from raw 0.55, grilled or roasted meat 0.75, a baked dish 0.88 | 81 |
 | `grams` | a weight the recipe gives in words, or a stated guess for a piece | 20 |
-| `between` | no amount in the recipe: the fewest and the most grams that could be eaten. The dish gets a percentage only if no single point moves from one end to the other | priced recipes only, 13 |
+| `between` | no amount in the recipe: the fewest and the most grams that could be eaten. The dish gets its percentage if no single point moves from one end to the other, the lower end if the two are at most 6 apart, and none beyond that | priced recipes only, 13 |
 | `unknown` | nobody can tell how much is eaten: no percentage | 13 |
 
 The shares are rules of thumb, not measurements. 5 % for deep-frying oil is the middle of what the owner's book implies for 18 fried dishes, so those dishes cannot also be used to check it. The cooking losses are typical figures from memory and were not checked against an opened source.
@@ -57,16 +57,16 @@ A dish gets none when a food is not in the list, a line has no amount and no dec
 | Lemon gelato | 54 | sugar, water and lemon, all eaten |
 | Pears in syrup | 74 | all of the syrup is served; "a tiny drop" of water is between none and a tablespoon, and the percentage is the same at both ends |
 | Tinola | 68 | 4 cups of rice rinse water count as water and stay as broth; chili leaves are counted as 15 g of spinach |
-| Adobo | none | the oil for browning has no amount: 64 with none, 48 with 3 tablespoons. The rice under it has no amount and is left out |
-| Sinigang, pork | none | "cover the meat with water" and tamarind paste without an amount: 62 to 64 between 1 and 3 litres. Salt to taste is 1.5 g a person |
-| Sinigang, beef | none | the same: 68 to 70 |
-| Sinigang, chicken | none | the same: 68 to 72 |
-| Sinigang, lamb | none | the same: 66 to 70 |
-| Kare-kare | none | the steps do not say whether the oxtail's broth goes into the sauce, and fish sauce is to taste: 66 to 70. Banana blossom is counted as cabbage; rice and shrimp paste on the side are left out |
-| Pancit | none | nobody can say how much soaking water the noodles take up: 62 to 64 |
+| Adobo | none | the oil for browning has no amount: 64 with none, 48 with 3 tablespoons, too far apart. The rice under it has no amount and is left out |
+| Sinigang, pork | 62 | the lower end. "Cover the meat with water" and tamarind paste without an amount: 62 to 64 between 1 and 3 litres. Salt to taste is 1.5 g a person |
+| Sinigang, beef | 68 | the same: 68 to 70 |
+| Sinigang, chicken | 68 | the same: 68 to 72 |
+| Sinigang, lamb | 66 | the same: 66 to 70 |
+| Kare-kare | 66 | the lower end. The steps do not say whether the oxtail's broth goes into the sauce, and fish sauce is to taste: 66 to 70. Banana blossom is counted as cabbage; rice and shrimp paste on the side are left out |
+| Pancit | 62 | the lower end. Nobody can say how much soaking water the noodles take up: 62 to 64 |
 | Halo-halo | none | nata de coco, kaong and ube jam are sweetened and not in the food table |
 
-The figures after "none" are what the percentage is at the two ends of what is open. They are kept by `recipeHealth` as `span` and are not shown to anyone. Four of the eight are green at both ends (the beef, chicken and lamb sinigang and kare-kare) and two stand on the edge of green (pork sinigang, pancit). Showing the lower end is a choice the owner could make; it is not made here.
+Where a line has no amount the dish is weighed at the two ends of what is open, and `recipeHealth` keeps both as `span`. If no point moves between them the percentage is simply that. If the ends lie at most 6 percentage points apart (`CLOSE` in `packages/calculation/health.ts`) the lower end is the dish's percentage: it is an estimate anyway, and this way it never flatters. That gives one to the four sinigang, kare-kare and pancit; pork sinigang and pancit are yellow at 62 although their upper end, 64, is green. Further apart there is none: adobo runs from 48 to 64. Halo-halo has none because three of its foods are not in the table. So ten of the twelve have a percentage. The 6 was decided by the session that draws the ring on 29 December 2026 and waits for Codex to confirm. The rule holds for the priced recipes only; the menu has no `between` lines.
 
 ## What makes the numbers kinder or harsher than the plate
 

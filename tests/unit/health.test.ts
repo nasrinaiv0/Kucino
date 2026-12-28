@@ -5,6 +5,7 @@ import { Drafts, readDrafts, readMenuBook } from '../../apps/api/drafts.ts'
 import { Facts } from '../../apps/api/facts.ts'
 import { serveDraft } from '../../packages/calculation/draft.ts'
 import {
+  CLOSE,
   draftHealth,
   draftPile,
   healthOf,
@@ -15,6 +16,7 @@ import {
 } from '../../packages/calculation/health.ts'
 import { type Food, pile } from '../../packages/calculation/nutrition.ts'
 import type { Draft } from '../../packages/contracts/draft.ts'
+import { GOOD } from '../../packages/contracts/health.ts'
 
 const none: Per100 = { energy: 0, saturated: 0, sugar: 0, sodium: 0, fibre: 0, protein: 0 }
 const KJ = 4.184
@@ -295,20 +297,25 @@ test('a line without an amount may be anything between two ends, if the percenta
 
 const NO_AMOUNT = 'no amount, and the percentage depends on how much it is'
 const NOT_LISTED = 'sweetened, and not in the food table'
-const SOUR = { missing: [`Tamarind paste: ${NO_AMOUNT}`, `Water: ${NO_AMOUNT}`] }
-/** Each priced recipe: its percentage, or why it has none and what it is at the ends of what is open. */
-const PRICED: Record<string, { score: number } | { missing: string[]; span?: [number, number] }> = {
+/**
+ * Each priced recipe: its percentage, or why it has none. `span` is what it is at the ends of what
+ * is open: at most six apart the lower end is the percentage, further apart there is none.
+ */
+const PRICED: Record<
+  string,
+  { score: number; span?: [number, number] } | { missing: string[]; span?: [number, number] }
+> = {
   adobo: { missing: [`Cooking oil: ${NO_AMOUNT}`], span: [48, 64] },
   aglio: { score: 72 },
   gelato: { score: 54 },
   halo: { missing: ['Nata de coco', 'Kaong', 'Ube jam'].map((name) => `${name}: ${NOT_LISTED}`) },
-  kare: { missing: [`Water: ${NO_AMOUNT}`, `Fish sauce: ${NO_AMOUNT}`], span: [66, 70] },
-  pancit: { missing: [`Water: ${NO_AMOUNT}`], span: [62, 64] },
+  kare: { score: 66, span: [66, 70] },
+  pancit: { score: 62, span: [62, 64] },
   pears: { score: 74 },
-  sinigang: { ...SOUR, span: [62, 64] },
-  sinigang_beef: { ...SOUR, span: [68, 70] },
-  sinigang_chicken: { ...SOUR, span: [68, 72] },
-  sinigang_lamb: { ...SOUR, span: [66, 70] },
+  sinigang: { score: 62, span: [62, 64] },
+  sinigang_beef: { score: 68, span: [68, 70] },
+  sinigang_chicken: { score: 68, span: [68, 72] },
+  sinigang_lamb: { score: 66, span: [66, 70] },
   tinola: { score: 68 },
 }
 test('every priced recipe has a percentage, or a reason for having none', () => {
@@ -321,12 +328,14 @@ test('every priced recipe has a percentage, or a reason for having none', () => 
     assert.ok(expected)
     if ('score' in expected) {
       assert.equal(health?.score, expected.score, recipe.id)
+      assert.equal(health?.level, expected.score >= GOOD ? 'good' : 'middling', recipe.id)
       assert.deepEqual(missing, [], recipe.id)
     } else {
       assert.equal(health, null, recipe.id)
       assert.deepEqual(missing, expected.missing, recipe.id)
-      assert.deepEqual(span, expected.span ?? null, recipe.id)
     }
+    assert.deepEqual(span, expected.span ?? null, recipe.id)
+    if (span) assert.equal(!!health, span[1] - span[0] <= CLOSE, recipe.id)
     assert.deepEqual(facts.of(recipe).health, health, recipe.id)
   }
 })
