@@ -75,6 +75,8 @@ export type Macros = {
   atLeast: Macro[]
 }
 export type DishFacts = {
+  /** How healthy it is. Null where too much of it could not be counted. Missing on an old card. */
+  health?: Health | null
   allergens: { contains: Allergen[]; may: Allergen[] }
   nutrition: Nutrition | null
   /** How healthy it is, or nothing where that cannot be told. */

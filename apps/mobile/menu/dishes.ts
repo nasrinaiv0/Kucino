@@ -45,6 +45,8 @@ export type Soon = {
   health?: number
   /** Where it stands in the owner's menus. */
   places?: Places
+  /** How healthy its recipe is, 1 to 100 (packages/contracts/health.ts). None where nobody can say. */
+  health?: number
 }
 type Shot = [
   shot: number,
