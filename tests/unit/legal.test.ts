@@ -6,7 +6,9 @@ import { Documents, type LegalDocument, Licences } from '../../packages/contract
 import {
   addressesIn,
   dayOf,
+  isPolicy,
   LEGAL_PAGES,
+  POLICIES,
   PRIVACY_MAIL,
   publicFile,
   SUPPORT_MAIL,
@@ -35,10 +37,10 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': '0786b42bc5f6909987610ca3028ed46e0766272b1beb4ec705fe397227e3b25f',
+  'privacy 2026-12-28.1': '7aa8afb8f70166abe3daa0aec9ea245b738ed6df51b89b7523b8b88cfa6593d6',
   'terms 2026-12-28.1': '655b18a70a306d37a0e1c4dcc7096188705fa8e321aafebdf40b31c0969b46dd',
   'delete 2026-12-28.1': 'e3e637fc13c2e3fd164bddd579db5f2368182ea9f201f86cd97d8a5fda3bb976',
-  'account 2026-12-28.1': '0a9b4a4225523a8c0abe6c781ef93687827adcfbddcc93136d9e9d5edb096c41',
+  'account 2026-12-28.1': 'e91f20d1a2149f435589fc752e3282bea696c53c338be7b79b69c0f9c80813c9',
   'support 2026-12-28.1': '6c479c73cd2e6c26ec0ba42c4c8b2f7d07c1295417b796ce66672ad6c06514b2',
 }
 
@@ -292,7 +294,7 @@ test('a public page is a plain document: its title, its date and version, and no
     assert.ok(html.includes(`<title>${doc.title} · Kucino</title>`), page.id)
     assert.ok(html.includes(`Updated ${updatedOn(doc.version)}`), page.id)
     assert.ok(html.includes(`Version ${doc.version}`), page.id)
-    assert.equal(html.match(/<h2>/g)?.length, doc.sections.length, page.id)
+    assert.equal(html.match(/<h2\b/g)?.length, doc.sections.length, page.id)
     // The site's security policy lets no script and no written-in style through.
     assert.doesNotMatch(html, /<script|<style|\sstyle=|\son[a-z]+=|javascript:/i, page.id)
     assert.equal(html.match(/rel="stylesheet"/g)?.length, 1, page.id)
@@ -307,6 +309,45 @@ test('a public page is a plain document: its title, its date and version, and no
   const [terms] = LEGAL_PAGES.filter(({ id }) => id === 'terms')
   assert.ok(terms)
   assert.ok(legalPage(odd, terms, '/s.css', '/f.png').includes('<h1>A &lt;b&gt; &amp; &quot;c&quot;</h1>'))
+})
+test('a public page says whose it is, has the three policies as tabs, and numbers its parts itself', () => {
+  assert.deepEqual([...POLICIES], ['terms', 'privacy', 'delete'])
+  for (const page of LEGAL_PAGES) {
+    const doc = documents[page.id]
+    const html = legalPage(doc, page, '/s.css', '/f.png')
+    const policy = isPolicy(page.id)
+    assert.ok(html.includes('<p>Kucino by NasrinAI</p>'), page.id)
+    // Kucino's own mark is drawn into the page, and nothing there is read twice.
+    assert.match(html, /<span class="brand" aria-hidden="true"><svg [^>]*fill="currentColor"/, page.id)
+    for (const [svg] of html.matchAll(/<svg [^>]*>/g)) assert.ok(svg.includes('aria-hidden="true"'), page.id)
+    // Every page leads to all five, the open one among them.
+    for (const { address } of LEGAL_PAGES) assert.ok(html.includes(`<a href="${address}"`), page.id)
+    assert.equal(html.match(/<nav class="policies"/g)?.length ?? 0, policy ? 1 : 0, page.id)
+    if (policy) {
+      const [tabs = ''] = html.match(/<nav class="policies".*?<\/nav>/) ?? []
+      assert.deepEqual(
+        [...tabs.matchAll(/>([^<]+)<\/a>/g)].map(([, name]) => name),
+        ['Terms', 'Privacy', 'Erase data'],
+      )
+      assert.equal(tabs.match(/aria-current="page"/g)?.length, 1, page.id)
+    }
+    // "On this page" names every part, folded shut, and every link has its part.
+    const links = [...html.matchAll(/<a href="#(section-\d+)">/g)].map(([, id]) => id)
+    assert.equal(links.length, policy ? doc.sections.length : 0, page.id)
+    for (const id of links) assert.ok(html.includes(`<h2 id="${id}" tabindex="-1">`), `${page.id}: ${id}`)
+    assert.equal(html.includes('On this page'), policy, page.id)
+    assert.doesNotMatch(html, /<details[^>]* open/, page.id)
+    // The numbers are the page's, never the text's, and a screen reader is spared them.
+    if (page.id === 'support') assert.doesNotMatch(html, /<h2[^>]*><span/)
+    else
+      doc.sections.forEach((_, at) => {
+        assert.ok(html.includes(`tabindex="-1"><span aria-hidden="true">${at + 1}. </span>`), page.id)
+      })
+    for (const { heading } of doc.sections) assert.doesNotMatch(heading, /^\d/, heading)
+    assert.ok(html.includes('<a href="#text">Back to top</a>'), page.id)
+    assert.ok(html.includes('This page is in English.'), page.id)
+    assert.ok(html.includes('Nasa Ingles ang pahinang ito.'), page.id)
+  }
 })
 test('the stylesheet of the public pages has light and dark, and nothing the look forbids', async () => {
   const sheet = (await readFile('content/legal/pages.css', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')

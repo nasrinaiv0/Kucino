@@ -1,13 +1,14 @@
 /**
  * The pages to read: the privacy policy, the terms, how to erase, the licences and help. Each is
  * a page of the app, because the phone apps open no other address. Only this frame is part of
- * the app's first load. The words come when such a page is opened (texts.ts).
+ * the app's first load. The words come when such a page is opened (texts.ts). The public pages
+ * have the same layout (tools/legal.ts).
  */
+import { isPolicy, type Policy } from '../../../packages/domain/legal.ts'
 import { Refresh } from '../icons.ts'
-import { head } from '../shell/chrome.ts'
-import { SETTINGS, stepBack } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
-import { action, el, t, tongue } from '../ui.ts'
+import { action, el, t } from '../ui.ts'
+import { headingCard, policyTabs, topLine } from './frame.ts'
 
 export type Reading = 'privacy' | 'terms' | 'delete' | 'account' | 'licences' | 'help'
 const NAMES: Record<Reading, () => string> = {
@@ -28,15 +29,36 @@ export function readingAt(kind: string | undefined, id: string | undefined): Rea
     ? id
     : null
 }
-export function readingPage(what: Reading): Page {
-  const name = readingName(what)
+/**
+ * `moved` is told the new address when a tab is pressed. The page stays, so the fill can glide to
+ * the tab, and the way back is still one step.
+ */
+export function readingPage(first: Reading, moved: (address: string) => void): Page {
+  let what = first
+  let turn = 0
+  const title = () => `${readingName(what)} · Kucino`
+  const top = topLine()
+  const heading = headingCard()
   const text = el('div', 'reading-text')
+  const name = () => {
+    top.call(readingName(what))
+    heading.call(readingName(what))
+  }
   async function write() {
+    const mine = ++turn
     text.setAttribute('aria-busy', 'true')
+    // Licences have no day, so no room is kept for one.
+    if (what === 'licences') heading.date(null)
     try {
       const texts = await import('./texts.ts')
-      text.replaceChildren(...(await texts.written(what)))
+      const { day, parts } = await texts.written(what)
+      // Another tab was pressed while these words were on their way.
+      if (mine !== turn) return
+      heading.date(day)
+      text.replaceChildren(...parts)
     } catch {
+      if (mine !== turn) return
+      heading.date(null)
       // Never opened with a connection, so the words are not on this device yet.
       text.replaceChildren(
         el(
@@ -53,28 +75,21 @@ export function readingPage(what: Reading): Page {
     }
     text.removeAttribute('aria-busy')
   }
-  void write()
-  // The law's words are kept in the one language they were written in.
-  const english =
-    !tongue.startsWith('en') &&
-    el(
-      'p',
-      'quiet',
-      t('This text is in English.', 'Nasa Ingles ang tekstong ito.', 'Questo testo è in inglese.'),
-    )
-  const title = el('h1', '', name)
-  title.id = 'reading-title'
-  const scroll = el('div', 'page-scroll', el('header', 'page-head', title, english), text)
+  function choose(next: Policy, address: string) {
+    what = next
+    name()
+    moved(address)
+    document.title = title()
+    scroll.scrollTo(0, 0)
+    void write()
+  }
+  const column = el('div', 'reading-column', heading.root, isPolicy(first) && policyTabs(first, choose), text)
+  const scroll = el('div', 'page-scroll', column)
   // A long text may hold nothing to press, and a keyboard must still be able to scroll it.
   scroll.tabIndex = 0
   scroll.setAttribute('role', 'region')
-  scroll.setAttribute('aria-labelledby', title.id)
-  const root = el(
-    'main',
-    'page reading',
-    scroll,
-    head(name),
-    stepBack(SETTINGS, t('Back', 'Bumalik', 'Indietro')),
-  )
-  return { root, title: `${name} · Kucino` }
+  scroll.setAttribute('aria-labelledby', heading.id)
+  name()
+  void write()
+  return { root: el('main', 'page reading', top.root, scroll), title: title() }
 }

@@ -6,10 +6,10 @@ Written on 28 December 2026 by a coding assistant. **No lawyer has read any of t
 
 | Text | Version | Public address | In the app | Fingerprint (SHA-256 of its words) |
 | --- | --- | --- | --- | --- |
-| Privacy policy | 2026-12-28.1 | `/privacy` | `#/legal/privacy` | `0786b42bc5f69099…` |
+| Privacy policy | 2026-12-28.1 | `/privacy` | `#/legal/privacy` | `7aa8afb8f70166ab…` |
 | Terms of use | 2026-12-28.1 | `/terms` | `#/legal/terms` | `655b18a70a306d37…` |
 | Erase your Kucino data | 2026-12-28.1 | `/delete-data` | `#/legal/delete` | `e3e637fc13c2e3fd…` |
-| Delete your Kucino account | 2026-12-28.1 | `/delete-account` | `#/legal/account` | `0a9b4a4225523a8c…` |
+| Delete your Kucino account | 2026-12-28.1 | `/delete-account` | `#/legal/account` | `e91f20d1a2149f43…` |
 | Help | 2026-12-28.1 | `/support` | `#/help` | `6c479c73cd2e6c26…` |
 | Licences | made by the build | none | `#/legal/licences` | none |
 
@@ -27,6 +27,7 @@ Written on 28 December 2026 by a coding assistant. **No lawyer has read any of t
 | 2026-12-28.1 | all four | Changed the same day after a review, before anyone was shown them, so the version stays and the four fingerprints were replaced. Erasing and the copy of the data now say what the app with the new settings pages does. New parts "How your information is protected" and "Links to other sites". The answer to a complaint is something "we aim" for. Notices are promised "on this page", not in the app. The host's country. The terms no longer say who owns each picture and mark. Help carries the "not a medical device" sentence. |
 | 2026-12-28.1 | all five | Changed once more the same day, still before anyone was shown them, so the version stays and four fingerprints were replaced (the terms did not change). The texts had described settings pages that are not in the app yet. They now say what the app does today: Me, the gear, "Erase my data", "Yes, erase it"; erasing needs a connection, the server is told first and the device is cleared only after its answer; without a connection nothing is erased and Kucino says "No connection. Try again."; there is no button for a copy, and a request by e-mail may fail because Kucino knows no name. No text asks a person for a number they cannot see. |
 | 2026-12-28.1 | all five | Changed a third time the same day, after a second checker read the texts against the running app, still before anyone was shown them. The version stays and four fingerprints were replaced (the account page did not change). The country sent with a plan comes from the time zone or, where Kucino does not know the zone, from the device's language. YouTube learns which video is played and that it is played in Kucino. The wish for balanced macros is in every list. What is shown where: "Me", "AI Plan", "Planner", "Settings". A new part, "When you write to us". A connection that breaks off in the middle. The app and each browser have their own data. Nobody is said to have written or checked the Filipino and Italian. The Android app says what listening does before the phone asks. |
+| 2026-12-28.1 | privacy, delete | Changed a fourth time the same day, still before anyone was shown them. The host is named with what it says it records (address, city, country), and that the log it shows us is kept one day. Read in search results of Vercel's own pages, which could not be opened from the build machine: Codex or the owner should confirm them, and whether its data processing terms cover the plan in use. |
 
 ## How they are made
 
@@ -100,7 +101,7 @@ Read on 28 December 2026 in this branch. "Code only" means it was read in the fi
 | The cookie goes only to Kucino and only over HTTPS, and scripts cannot read it | `apps/api/http.ts:107`, `172` | Confirmed in code |
 | The rows are kept under a number worked out from the cookie's key, and the key is not kept | `apps/api/http.ts:162-181` | Confirmed in code for the hosted copy |
 | Pages load code, fonts and pictures only from Kucino's own address, except the video player | `apps/api/http.ts:21-36` | Confirmed in code |
-| The host sees internet addresses, what it records is not confirmed | Not in the code | **Open.** Said as open in the policy. |
+| The host records internet addresses with city and country, the log it shows us is kept one day, no other period is known | Not in the code | **Read only in search results** of vercel.com/legal/privacy-notice and vercel.com/docs/observability/runtime-logs (Pro plan). The pages could not be opened. Owner or Codex confirms. |
 | Fonts come from Kucino's own address, no outside service is loaded | `apps/api/http.ts:22` (`default-src 'self'`), `tools/build.ts` (fonts copied into the build) | Confirmed in code |
 | Pictures and the welcome voice were made with AI beforehand | `docs/engineering/credits.md`, `apps/mobile/gallery/made.ts:5`, `apps/mobile/intro/film.ts:22` | By the owner's word and the credits |
 | Plans are made by fixed rules. "On the public site no AI model reads your answers today", and the reader "is switched off today" | `apps/api/reader.ts:23-26` (rules unless three settings are set) | Confirmed in code. **Whether the live project has those three settings was not checked. The owner or Codex must look before the policy is published.** |
@@ -176,7 +177,7 @@ Nothing below is done. Each line names who has to do it.
 ### Codex (legal, store and release are its domain)
 
 - **Check every row of the table above**, and try the "code only" rows on real phones: backup, iCloud, microphone, speech.
-- **The web host:** what it logs, for how long, where, and under which agreement. Then the policy's two "not yet confirmed" sentences can be replaced, with a new version. **Both stores can refuse the policy as it stands:** Apple asks for a sentence that providers give the same protection, and Google for a keeping and deletion period. Neither was written, because nobody has the host's agreement to show for it.
+- **The web host:** what it logs, for how long, where, and under which agreement. **Both stores can refuse the policy as it stands:** Apple asks for a sentence that providers give the same protection, and Google for a keeping and deletion period. Neither was written, because nobody has the host's agreement to show for it.
 - **The mailbox:** which company runs `dpo@` and `support@`, where, and for how long mail is kept. The policy's part "When you write to us" says this is not confirmed.
 - **Android, on a phone:** that the words about listening come before Android's own question, and that "Not now" asks the phone for nothing. Seen in a browser with a stand-in only. The policy now names the host as a company in the United States whose network sends pages from many countries: confirm that too.
 - **Requests by e-mail.** The texts say a person can ask at `dpo@nasrinai.com` for a copy or for erasing, and that Kucino may not be able to tell which rows are theirs. Today it never can: rows hang on a number worked out from the cookie, which nobody can see or send. With the memory-only server there is usually nothing to find. With a real database a way to prove "this is my device" is needed, and a tool to copy and erase by it.

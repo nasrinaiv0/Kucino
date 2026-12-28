@@ -162,7 +162,7 @@
         "heading": "Where Kucino runs",
         "paragraphs": [
           "Kucino’s website and server are hosted by Vercel, a hosting company in the United States. Its network sends Kucino’s pages from many countries, usually from one near you. The server that works out plans runs in Singapore. The phone apps show the same website.",
-          "The host sees your internet address with every request, as every web host does. We have not yet confirmed what the host records and for how long.",
+          "Vercel sees your internet address with every request, as every web host does. It says that it records the address of visitors and works out their city and country from it. The log of requests that Vercel shows us is kept for one day. We know of no period that Vercel names for its own records.",
           "Kucino’s fonts come from Kucino’s own address. Kucino loads no outside font, statistics or advertising service.",
           "We stay responsible for your information when a provider handles it for us. We are still confirming provider contracts and how long providers keep their records. We will update this policy when they are set."
         ]
@@ -220,7 +220,7 @@
           "What you send for a plan: not kept.",
           "On the server: today the public server keeps saved dishes and cooking only in its working memory. A restart clears it, and we cannot say when that happens. More than one server may be running, and each knows only what it was told.",
           "E-mails you send us: in our mailbox until you ask us to delete them.",
-          "The host’s own records of internet addresses: not yet confirmed."
+          "The log of requests that our host Vercel shows us: one day. Vercel’s own records of internet addresses: we know of no period that it names."
         ],
         "after": [
           "We have not set fixed periods for the server. If Kucino gets a lasting database, we will set them, state them here and publish a new version of this policy first."
@@ -557,7 +557,7 @@
       {
         "heading": "What we may still hold",
         "paragraphs": [
-          "The company that hosts Kucino may keep its own records of internet addresses. We have not yet confirmed what it records and for how long.",
+          "Vercel, the company that hosts Kucino, keeps its own records of internet addresses. We know of no period that it names for them.",
           "E-mails you sent us stay in our mailbox until you ask us to delete them."
         ]
       },

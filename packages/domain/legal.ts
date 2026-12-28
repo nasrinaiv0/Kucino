@@ -28,6 +28,10 @@ export const LEGAL_PAGES: readonly LegalPage[] = [
   },
   { id: 'support', address: '/support', file: 'support.html', inApp: '#/help', short: 'Help' },
 ]
+/** The three texts that share one bar of tabs, in its order. The others are pages of their own. */
+export const POLICIES = ['terms', 'privacy', 'delete'] as const
+export type Policy = (typeof POLICIES)[number]
+export const isPolicy = (id: string): id is Policy => POLICIES.some((one) => one === id)
 /** The file behind a short address such as `/privacy`, with or without a slash at its end. */
 export function publicFile(path: string) {
   const address = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path

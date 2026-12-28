@@ -628,6 +628,13 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **The menu says how many dishes it holds** by counting them.
 - **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.
 
+## 28 December, the legal pages are joined (Claude)
+
+- **Texts and layout are one now.** The top line of the public pages is the owner's picture: the way back at the left and the name of the page in the middle. "Delete account" and "Help" went to the end.
+- **The policy names the host's records** instead of saying "not yet confirmed": Vercel records addresses with city and country, the log it shows us is kept one day, and no other period is known. Read in search results, since Vercel's pages could not be opened from here.
+- **In another language** the list of button names is a card like the others.
+- **Tests:** legal, settings, profile and profile-page in the browser (80), all unit tests.
+
 ## 28 December, legal pages (Claude)
 
 - **Kucino has a privacy policy, terms of use, a page on erasing and help.** The words are in one file, `content/legal/documents.json`, each text with a version (`2026-12-28.1`). They are short sentences, in English. **No lawyer has read them.**
@@ -669,3 +676,20 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Languages:** the 17 interface texts of these pages are now in all 71 catalogues, written by machine. No native speaker has read them.
 - **Tests:** `tests/e2e/legal.spec.ts` walks Home, Me, Settings, each link and back, and erases for real: with a saved dish and a cooking on the server, nothing goes without a connection, and with one the device and the server are empty and the look stays.
 - **Not done:** no lawyer has read the texts. Nothing was put on the live site, so the five public addresses still answer 404 there until the owner says yes to a deployment. When the cookie ended while the app was open, erasing says "No connection" although there is one; the texts say so.
+
+## 28 December, the legal pages in the layout the owner showed (Claude)
+
+- **The owner sent a picture of the same kind of page in their other app and said: "follow exactly the layout here".** Only its layout was taken, no word of it. The pages in the app and the public pages now share it, from top to bottom:
+  - A plain top line: an arrow and "Back", and the name of the page in the middle. No round button and no glass. On the public pages it is an arrow and "Kucino", with "Delete account" and "Help" at the right.
+  - A card with "Kucino by NasrinAI", the title and the day, and Kucino's own mark at its end.
+  - One bar with three equal tabs: Terms, Privacy, Erase data. In the app the fill glides by `transform`, the text changes in place, and one step back leaves all three.
+  - "On this page", folded shut. Open it is a card with the name of every part. A name leads to its part and takes the focus along.
+  - One flat card for every part. The page makes the numbers, so the texts and their fingerprints did not change, and a screen reader is not told them.
+  - The version, "Delete account" and "Back to contents" ("Back to top" on the public pages).
+- **"Delete your account" and Help** have no tabs and no list. Help is one card of questions that unfold. Licences has the same top line and heading card.
+- **Colours:** Kucino's own. In dark the ground is `--night`, the darkest tone, and the cards are `--paper`. In light the ground is `--soft` and the cards are white, because white on `--paper` can hardly be seen. The open tab is `--action` with white in light and `--gold` with dark words in dark, over 4.5:1 in every theme and accent.
+- **Sizes:** the picture is from a phone 440 px wide. Letters are close to the picture's size there, and never under 14 px in a text and 13 px in a label. Tabs stay 44 px high, so on a narrower phone they look a little taller than in the picture.
+- **The public pages still have no script** and no style written into them. The line that they are in English moved from the top to the foot, so the heading card is the one in the picture. The three contacts stay.
+- **Code:** `apps/mobile/legal/frame.ts` (top line, card, tabs), `contents.ts` (list and foot), `apps/mobile/shell/mark.ts` (the mark as numbers, for the app and the build), `tools/legal.ts`, `content/legal/pages.css`.
+- **Languages:** five new texts in all 71 catalogues, written by machine. No native speaker has read them.
+- **Tests:** the tabs and their one step back, the glide and its absence with reduced motion, contrast in every theme and accent, "On this page", the public pages with scripts switched off, the mirrored frame in Arabic, and nothing wider than the screen at 320, 390, 834 and 1440 with text at 100 and 200 percent.
