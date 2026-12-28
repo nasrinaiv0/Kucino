@@ -1,0 +1,225 @@
+{
+  "id": "ibiharage",
+  "about": {
+    "en": "Pinto beans fried with sweet onion and garlic, kept creamy with a little bean broth. Served with boiled green cooking bananas.",
+    "fil": "Pinto beans na iginisa sa matamis na sibuyas at bawang, pinanatiling malinamnam sa kaunting sabaw ng beans. May kasamang nilagang saging na saba na hilaw.",
+    "it": "Fagioli borlotti rosolati con cipolla dolce e aglio, resi cremosi da un poco del loro brodo. Con banane verdi da cottura lessate."
+  },
+  "drink": {
+    "en": "Lemon tea",
+    "fil": "Lemon tea",
+    "it": "Tè al limone"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pinto beans, cooked",
+            "fil": "Nilutong pinto beans",
+            "it": "Fagioli pinto (tipo borlotti), cotti"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin, drained and broth kept; dried ones must be soaked, boiled hard 10 minutes, then simmered soft",
+            "fil": "de-lata na pinatulo, itabi ang sabaw; kung tuyo, ibabad, pakuluan nang malakas nang 10 minuto, saka palambutin",
+            "it": "in scatola, scolati tenendo il liquido; quelli secchi vanno ammollati, bolliti forte 10 minuti e cotti piano"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean cooking liquid",
+            "fil": "Sabaw ng beans",
+            "it": "Brodo dei fagioli"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "kept from the beans; top up with water",
+            "fil": "itinabi mula sa beans; dagdagan ng tubig kung kulang",
+            "it": "tenuto da parte; allunga con acqua se serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cooking bananas",
+            "fil": "Hilaw na saging na saba",
+            "it": "Banane verdi da cottura"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the bananas",
+            "fil": "Tubig para sa saging",
+            "it": "Acqua per le banane"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the water",
+            "fil": "Asin para sa tubig",
+            "it": "Sale per l'acqua"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the bananas with a knife and cut them into chunks.",
+        "fil": "Balatan ang saging gamit ang kutsilyo at hiwain nang malalaki.",
+        "it": "Sbuccia le banane con un coltello e tagliale a pezzi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the bananas in the salted water until tender.",
+        "fil": "Pakuluan ang saging sa inasnang tubig hanggang lumambot.",
+        "it": "Lessa le banane nell'acqua salata finché sono tenere."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Meanwhile, fry the onions in the oil until golden.",
+        "fil": "Samantala, igisa ang sibuyas sa mantika hanggang maging ginintuan.",
+        "it": "Intanto soffriggi le cipolle nell'olio finché sono dorate."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Stir in the garlic briefly, then add the beans and fry them.",
+        "fil": "Ihalo sandali ang bawang, saka ilagay ang beans at igisa.",
+        "it": "Unisci l'aglio per un attimo, poi i fagioli e rosolali."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Pour in the bean liquid and simmer, crushing a few beans.",
+        "fil": "Ibuhos ang sabaw at pakuluan nang mahina, habang dinudurog ang ilang beans.",
+        "it": "Versa il brodo e cuoci piano, schiacciando qualche fagiolo."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Season with the salt. Drain the bananas and serve them with the beans.",
+        "fil": "Timplahan ng asin. Patuluin ang saging at ihain kasama ng beans.",
+        "it": "Regola di sale. Scola le banane e servile con i fagioli."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Dried beans need soaking and a hard 10 minute boil before simmering. Green bananas must be boiled until soft inside. Chill leftovers within 2 hours.",
+    "fil": "Kailangang ibabad ang tuyong beans at pakuluan nang malakas nang 10 minuto. Dapat malambot hanggang loob ang saging. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "I fagioli secchi vogliono ammollo e 10 minuti di bollore forte. Le banane verdi vanno lessate fino a morbide dentro. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/ibiharage-burundi-484418",
+      "title": "Ibiharage (Burundi)"
+    },
+    {
+      "url": "https://www.internationalcuisine.com/burundi-beans-and-bananas",
+      "title": "Burundi beans and bananas"
+    },
+    {
+      "url": "https://martymadeit.com/2017/05/14/028-burundi-ibiharage/",
+      "title": "028 Burundi, Ibiharage"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The water and salt for the bananas and how to prepare dried beans are added. The pictures of the finished dish show only the beans, with parsley on top: the bananas are cooked and served as the book says, and the parsley is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the bean broth is now called bean cooking liquid, so that nobody reads it as a bought stock."
+}

@@ -1,0 +1,247 @@
+{
+  "id": "mercimek_corbasi",
+  "about": {
+    "en": "A smooth red lentil soup with a swirl of warm paprika butter, served with lemon wedges to squeeze over.",
+    "fil": "Makinis na sopas ng pulang lentil na may pinaikot na mainit na mantikilyang paprika, may hiwa ng lemon na pipigain.",
+    "it": "Una vellutata di lenticchie rosse con un filo di burro caldo alla paprica e spicchi di limone da spremere."
+  },
+  "drink": {
+    "en": "Ayran",
+    "fil": "Ayran (maalat na inuming yogurt)",
+    "it": "Ayran"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Served in homes and traditional soup shops",
+    "fil": "Inihahain sa mga bahay at tradisyonal na kainan ng sopas",
+    "it": "Si serve nelle case e nelle zuppiere tradizionali"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Red lentils",
+            "fil": "Pulang lentil",
+            "it": "Lenticchie rosse"
+          },
+          "amount": {
+            "min": "260",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed well",
+            "fil": "hinugasang mabuti",
+            "it": "sciacquate bene"
+          }
+        },
+        {
+          "food": {
+            "en": "Small carrots",
+            "fil": "Maliliit na karot",
+            "it": "Carote piccole"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the vegetables, half for the top",
+            "fil": "kalahati sa gulay, kalahati sa ibabaw",
+            "it": "metà per le verdure, metà per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato paste",
+            "fil": "Tomato paste",
+            "it": "Concentrato di pomodoro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay (vegetable stock)",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "1400",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for thinning, as needed",
+            "fil": "pampalabnaw, kung kailangan",
+            "it": "per allungare, se serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Paprika",
+            "fil": "Paprika",
+            "it": "Paprica"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pahiwa-hiwa",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the lentils. Cook the onions and carrots in half of the butter for 6 minutes.",
+        "fil": "Hugasan ang lentil. Igisa ang sibuyas at karot sa kalahati ng mantikilya nang 6 minuto.",
+        "it": "Sciacqua le lenticchie. Cuoci cipolle e carote in metà del burro per 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add the tomato paste and cook for 1 minute.",
+        "fil": "Idagdag ang tomato paste at lutuin nang 1 minuto.",
+        "it": "Aggiungi il concentrato e cuoci 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the lentils and stock and simmer gently for 25 minutes until completely soft.",
+        "fil": "Ilagay ang lentil at sabaw at pakuluan nang mahina nang 25 minuto hanggang lambot na lambot.",
+        "it": "Unisci lenticchie e brodo e fai sobbollire 25 minuti, finché sono del tutto morbide."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Blend until smooth. Add salt to taste and thin with hot water as needed.",
+        "fil": "I-blender hanggang makinis. Timplahan ng asin at palabnawin ng mainit na tubig kung kailangan.",
+        "it": "Frulla finché è liscia. Regola di sale e allunga con acqua calda se serve."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt the rest of the butter and stir in the paprika for 20 seconds.",
+        "fil": "Tunawin ang natirang mantikilya at ihalo ang paprika nang 20 segundo.",
+        "it": "Sciogli il burro rimasto e mescolaci la paprica per 20 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Swirl it over the soup and serve with the lemon wedges.",
+        "fil": "Iikot sa ibabaw ng sopas at ihain na may hiwa ng lemon.",
+        "it": "Versalo a filo sulla zuppa e servi con gli spicchi di limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Blend hot soup carefully, with the blender head under the surface. Do not let the paprika burn. Refrigerate leftovers within 2 hours.",
+    "fil": "Mag-ingat sa pag-blender ng mainit na sopas, nakalubog ang talim. Huwag sunugin ang paprika. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Frulla la zuppa calda con attenzione, con il frullatore immerso. Non bruciare la paprica. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.hungrypaprikas.com/mercimek-corbasi/",
+      "title": "Creamy Turkish Red Lentil Soup (Mercimek Corbasi)"
+    },
+    {
+      "url": "https://www.wgbh.org/lifestyle/food/recipes/2021-03-25/a-simple-yet-robust-recipe-for-turkish-red-lentil-soup",
+      "title": "A simple yet robust recipe for Turkish red lentil soup"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. An amount of salt to start and of hot water for thinning is added. The stock is bought, so halal is left open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

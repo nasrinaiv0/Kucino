@@ -1,0 +1,170 @@
+{
+  "id": "lamingtons",
+  "about": {
+    "en": "Soft sponge squares dipped in chocolate icing and rolled in desiccated coconut.",
+    "fil": "Malambot na parisukat na sponge cake na inilubog sa tsokolateng icing at iginulong sa desiccated coconut.",
+    "it": "Quadrotti di pan di Spagna soffice tuffati nella glassa al cacao e rotolati nel cocco grattugiato."
+  },
+  "drink": {
+    "en": "Flat white",
+    "fil": "Flat white (kape na may gatas)",
+    "it": "Flat white (caffè con latte)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 2,
+    "wait": 50
+  },
+  "place": {
+    "en": "Bakeries, especially in Queensland",
+    "fil": "Mga panaderya, lalo na sa Queensland",
+    "it": "Le pasticcerie, soprattutto nel Queensland"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain sponge cake squares",
+            "fil": "Parisukat na plain sponge cake",
+            "it": "Quadrotti di pan di Spagna semplice"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, about 5 cm; vegetarian, so look for \"vegetarian\" on the label",
+            "fil": "nabibili, mga 5 cm; vegetarian, kaya hanapin ang \"vegetarian\" sa label",
+            "it": "pronti, di circa 5 cm; vegetariani, quindi cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Icing sugar",
+            "fil": "Icing sugar",
+            "it": "Zucchero a velo"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cocoa powder",
+            "fil": "Cocoa powder",
+            "it": "Cacao amaro in polvere"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "4 tbsp; a few drops more if the icing sets",
+            "fil": "4 tbsp; dagdagan ng ilang patak kung tumitigas",
+            "it": "4 cucchiai; qualche goccia in più se si rassoda"
+          }
+        },
+        {
+          "food": {
+            "en": "Desiccated coconut",
+            "fil": "Desiccated coconut",
+            "it": "Cocco grattugiato essiccato"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Chill the sponge squares for 30 minutes so the edges stay neat.",
+        "fil": "Palamigin sa ref ang sponge nang 30 minuto para manatiling maayos ang gilid.",
+        "it": "Tieni i quadrotti in frigo per 30 minuti così i bordi restano netti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Sift the icing sugar and cocoa together. Whisk in the melted butter and hot water until smooth.",
+        "fil": "Salain nang magkasama ang icing sugar at cocoa. Ihalo ang tinunaw na butter at mainit na tubig hanggang makinis.",
+        "it": "Setaccia zucchero a velo e cacao. Unisci burro fuso e acqua calda mescolando fino a una glassa liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dip each square into the icing with two forks and let the extra drip off.",
+        "fil": "Ilubog ang bawat parisukat sa icing gamit ang dalawang tinidor at patuluin ang sobra.",
+        "it": "Immergi ogni quadrotto nella glassa con due forchette e lascia colare l'eccesso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll each one in the coconut, covering every side.",
+        "fil": "Igulong sa niyog ang bawat isa hanggang balot ang lahat ng panig.",
+        "it": "Rotola ciascuno nel cocco, coprendo tutti i lati."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Set on a rack for 20 minutes before serving.",
+        "fil": "Ilagay sa rack nang 20 minuto bago ihain.",
+        "it": "Lascia su una gratella per 20 minuti prima di servire."
+      },
+      "minutes": 20
+    }
+  ],
+  "safety": {
+    "en": "Bought sponge can hold egg, nut, soy or lupin, so read the label. Keep leftovers covered and follow the date on the sponge packet.",
+    "fil": "Puwedeng may itlog, nuts, soya o lupin ang nabibiling sponge, kaya basahin ang label. Takpan ang tira at sundin ang petsa sa pakete ng sponge.",
+    "it": "Il pan di Spagna pronto può contenere uova, frutta a guscio, soia o lupini: leggi l'etichetta. Copri gli avanzi e rispetta la data sulla confezione."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/classic-lamingtons/",
+      "title": "Classic lamingtons"
+    },
+    {
+      "url": "https://www.deliciousmagazine.co.uk/recipes/lamingtons/",
+      "title": "Lamingtons"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The sponge is bought ready, as the book has it. The two forks are added. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

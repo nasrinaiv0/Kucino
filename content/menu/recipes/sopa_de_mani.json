@@ -1,0 +1,254 @@
+{
+  "id": "sopa_de_mani",
+  "about": {
+    "en": "A creamy peanut soup with potatoes, carrot and green peas. A tangle of thin crisp potatoes and parsley goes on top.",
+    "fil": "Malinamnam at malapot na sopas na mani na may patatas, carrot at gisantes. May malutong na manipis na patatas at parsley sa ibabaw.",
+    "it": "Una vellutata zuppa di arachidi con patate, carota e piselli. Sopra, un ciuffo di patatine fini e croccanti e prezzemolo."
+  },
+  "drink": {
+    "en": "Peach refresco",
+    "fil": "Peach refresco (malamig na inuming peach)",
+    "it": "Refresco di pesca"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 55,
+    "wait": 0
+  },
+  "place": {
+    "en": "Countrywide, a popular Sunday dish",
+    "fil": "Sa buong bansa, paboritong ulam kapag Linggo",
+    "it": "In tutto il paese, un piatto amato della domenica"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Raw blanched peanuts",
+            "fil": "Hilaw na mani, binalatan",
+            "it": "Arachidi crude spellate"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay (vegetable stock)",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "1400",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label; 600 ml of it for blending",
+            "fil": "hanapin ang \"vegetarian\" sa label; 600 ml nito para sa pag-blender",
+            "it": "cerca \"vegetariano\" sull'etichetta; 600 ml servono per frullare"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "2 for dicing, 2 for the crisp topping",
+            "fil": "2 para sa kubo, 2 para sa malutong na toppings",
+            "it": "2 a dadini, 2 per la guarnizione croccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Carrot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green peas",
+            "fil": "Gisantes",
+            "it": "Piselli"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh or frozen",
+            "fil": "sariwa o frozen",
+            "it": "freschi o surgelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Cumin powder",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 tbsp for the pot, 4 tbsp for frying",
+            "fil": "2 tbsp sa kaldero, 4 tbsp pamprito",
+            "it": "2 tbsp in pentola, 4 tbsp per friggere"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh parsley",
+            "fil": "Sariwang parsley",
+            "it": "Prezzemolo fresco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Blend the peanuts with 600 ml of the stock until very smooth.",
+        "fil": "I-blender ang mani kasama ang 600 ml ng sabaw hanggang pinong-pino.",
+        "it": "Frulla le arachidi con 600 ml di brodo fino a una crema molto liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dice the carrot, the onion and 2 of the potatoes.",
+        "fil": "Hiwaing kubo ang carrot, sibuyas at 2 sa patatas.",
+        "it": "Taglia a dadini carote, cipolla e 2 patate."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Soften the onion and carrot in 2 tbsp of the oil in a big pot for 6 minutes.",
+        "fil": "Igisa ang sibuyas at carrot sa 2 tbsp ng mantika sa malaking kaldero nang 6 minuto.",
+        "it": "Fai appassire cipolla e carota in 2 tbsp di olio in una pentola grande per 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add the cumin, peanut mixture and remaining stock. Simmer for 20 minutes, stirring often so it does not catch.",
+        "fil": "Idagdag ang cumin, giniling na mani at natitirang sabaw. Pakuluan nang mahina nang 20 minuto, haluin nang madalas para hindi dumikit.",
+        "it": "Aggiungi cumino, crema di arachidi e brodo rimasto. Sobbolli 20 minuti, mescolando spesso perché non si attacchi."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Add the diced potatoes and simmer for 13 minutes.",
+        "fil": "Idagdag ang patatas na kubo at pakuluan nang mahina nang 13 minuto.",
+        "it": "Unisci le patate a dadini e sobbolli 13 minuti."
+      },
+      "minutes": 13
+    },
+    {
+      "text": {
+        "en": "Add the peas and simmer for 5 minutes more, until the potatoes are tender. Season with salt.",
+        "fil": "Idagdag ang gisantes at pakuluan pa nang 5 minuto hanggang lumambot ang patatas. Timplahan ng asin.",
+        "it": "Aggiungi i piselli e sobbolli altri 5 minuti, finché le patate sono tenere. Regola di sale."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cut the other potatoes into matchsticks and pat very dry. Fry in the remaining oil, in batches, for 6 to 8 minutes until crisp.",
+        "fil": "Hiwaing palito ang natitirang patatas at patuyuing mabuti. Iprito sa natitirang mantika, paunti-unti, nang 6 hanggang 8 minuto hanggang malutong.",
+        "it": "Taglia a fiammifero le altre patate e asciugale bene. Friggile nell'olio rimasto, poche alla volta, per 6-8 minuti finché croccanti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Drain on paper. Top each bowl of soup with crisp potatoes and parsley.",
+        "fil": "Patuluin sa paper towel. Lagyan ang bawat mangkok ng malutong na patatas at parsley.",
+        "it": "Scola su carta. Completa ogni ciotola con patatine croccanti e prezzemolo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "This soup is full of peanut: tell everyone at the table. Dry the potato sticks well, as wet ones make hot oil spit. Put leftovers in the fridge within 2 hours.",
+    "fil": "Puno ng mani ang sopas na ito: sabihan ang lahat ng kakain. Patuyuin ang patatas dahil tumitilamsik ang mantika kapag basa. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Questa zuppa è piena di arachidi: avvisa chi è a tavola. Asciuga bene le patate, perché se umide fanno schizzare l'olio. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/recipes/sopa-de-mani-recipe",
+      "title": "Sopa de Maní"
+    },
+    {
+      "url": "https://veggiefestchicago.org/recipe/bolivian-peanut-soup/",
+      "title": "Bolivian Peanut Soup"
+    },
+    {
+      "url": "https://oldwayspt.org/recipe/sopa-de-mani-bolivian-peanut-soup/",
+      "title": "Sopa de Maní (Bolivian Peanut Soup)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: that peas may be frozen and that the potato sticks are fried in batches. The peanuts in a side bowl in one picture are decoration. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,198 @@
+{
+  "id": "dikgobe",
+  "about": {
+    "en": "Samp and black-eyed peas warmed gently together with butter and golden onion until soft and creamy.",
+    "fil": "Samp (durog na mais) at black-eyed peas na dahan-dahang niluto kasama ang butter at ginintuang sibuyas hanggang malambot at malinamnam.",
+    "it": "Samp (mais spezzato) e fagioli dall'occhio scaldati piano con burro e cipolla dorata fino a diventare morbidi e cremosi."
+  },
+  "drink": {
+    "en": "Bush tea",
+    "fil": "Bush tea (tsaang dahon)",
+    "it": "Tè di erbe (bush tea)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Samp, cooked",
+            "fil": "Nilutong samp (durog na butil ng mais)",
+            "it": "Samp (mais spezzato), cotto"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin, or soaked overnight and boiled until soft",
+            "fil": "de-lata, o ibinabad magdamag at pinakuluan hanggang lumambot",
+            "it": "in scatola, o ammollato una notte e lessato fino a tenero"
+          }
+        },
+        {
+          "food": {
+            "en": "Black-eyed peas, cooked",
+            "fil": "Nilutong black-eyed peas",
+            "it": "Fagioli dall'occhio, cotti"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin, drained, or boiled until soft",
+            "fil": "de-lata na pinatulo, o pinakuluan hanggang lumambot",
+            "it": "in scatola e scolati, o lessati fino a teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the onions, half to finish",
+            "fil": "kalahati sa sibuyas, kalahati pangwakas",
+            "it": "metà per le cipolle, metà alla fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Break up any clumps in the samp with a fork. Slice the onions thinly.",
+        "fil": "Himayin ang mga buo-buo sa samp gamit ang tinidor. Hiwain nang manipis ang sibuyas.",
+        "it": "Sgrana con una forchetta i grumi del samp. Affetta sottili le cipolle."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt half the butter in a deep pan. Cook the onions on medium-low until golden.",
+        "fil": "Tunawin ang kalahati ng butter sa malalim na kawali. Lutuin ang sibuyas sa katamtamang hinang apoy hanggang ginintuan.",
+        "it": "Sciogli metà del burro in una padella fonda. Cuoci le cipolle a fuoco medio-basso finché sono dorate."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Set a few onions aside for the top.",
+        "fil": "Magtabi ng kaunting sibuyas para pang-ibabaw.",
+        "it": "Metti da parte un po' di cipolle per guarnire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the samp, peas, water and salt. Cover and cook gently, stirring twice.",
+        "fil": "Ilagay ang samp, peas, tubig at asin. Takpan at lutuin nang mahina, haluin nang dalawang beses.",
+        "it": "Aggiungi samp, fagioli, acqua e sale. Copri e cuoci piano, mescolando due volte."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Uncover and stir until the liquid is soaked up.",
+        "fil": "Alisin ang takip at haluin hanggang masipsip ang sabaw.",
+        "it": "Scopri e mescola finché il liquido è assorbito."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Stir in the rest of the butter and the pepper. Top with the onions.",
+        "fil": "Ihalo ang natirang butter at paminta. Ipatong ang sibuyas.",
+        "it": "Unisci il burro rimasto e il pepe. Completa con le cipolle."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Heat tinned or cooked samp and peas until steaming all through. Chill leftovers within 2 hours.",
+    "fil": "Initin ang samp at peas hanggang umuusok hanggang gitna. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Scalda samp e fagioli finché fumano fino al centro. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://arejengbw.blogspot.com/2018/04/dikgobe.html",
+      "title": "Dikgobe (A Re Jeng)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Dikgobe",
+      "title": "Dikgobe"
+    },
+    {
+      "url": "https://taste.co.za/recipes/umngqusho/",
+      "title": "Umngqusho"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. How to cook dry samp and peas and the amount of salt are added. A few onions are kept back for the top, as the pictures show. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

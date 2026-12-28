@@ -1,0 +1,197 @@
+{
+  "id": "panipopo",
+  "about": {
+    "en": "Soft yeast buns baked in sweetened coconut milk, served upside down so the bases soak up the sauce.",
+    "fil": "Malambot na tinapay na may lebadura na hinurno sa matamis na gata, inihahain nang pabaligtad para masipsip ng ilalim ang sauce.",
+    "it": "Panini lievitati soffici cotti nel latte di cocco zuccherato, serviti capovolti perché le basi si impregnino di salsa."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Black tea",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 25,
+    "wait": 90
+  },
+  "place": {
+    "en": "Bakeries and family tables across the islands",
+    "fil": "Mga panaderya at hapag-pamilya sa mga isla",
+    "it": "Forni e tavole di famiglia nelle isole"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito di birra istantaneo"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the dough, half for the sauce",
+            "fil": "kalahati sa masa, kalahati sa sauce",
+            "it": "metà per l'impasto, metà per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "plus a little for the dish if it sticks",
+            "fil": "at kaunti sa hulmahan kung dumidikit",
+            "it": "più un filo per la teglia se serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "tinned, well stirred",
+            "fil": "de-lata, haluing mabuti",
+            "it": "in lattina, ben mescolato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead the flour, yeast, half the sugar, warm water, salt and oil for 8 minutes.",
+        "fil": "Masahin ang harina, lebadura, kalahati ng asukal, maligamgam na tubig, asin at mantika nang 8 minuto.",
+        "it": "Impasta farina, lievito, metà dello zucchero, acqua tiepida, sale e olio per 8 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Cover and let rise until doubled, about 1 hour.",
+        "fil": "Takpan at paalsahin hanggang dumoble, mga 1 oras.",
+        "it": "Copri e lascia lievitare fino al raddoppio, circa 1 ora."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Shape 8 buns and set them in a baking dish.",
+        "fil": "Bumuo ng 8 tinapay at iayos sa hulmahan.",
+        "it": "Forma 8 panini e disponili in una teglia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Leave the buns to rise 30 minutes. Heat the oven to 180°C.",
+        "fil": "Paalsahin ang tinapay nang 30 minuto. Painitin ang oven sa 180°C.",
+        "it": "Fai lievitare i panini 30 minuti. Scalda il forno a 180°C."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Mix the coconut milk with the remaining sugar and pour it around the buns.",
+        "fil": "Haluin ang gata at natirang asukal at ibuhos sa paligid ng tinapay.",
+        "it": "Mescola il latte di cocco con lo zucchero rimasto e versalo intorno ai panini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 25 minutes until golden and cooked through in the middle.",
+        "fil": "Ihurno nang 25 minuto hanggang ginintuan at luto ang gitna.",
+        "it": "Inforna per 25 minuti, finché sono dorati e cotti al centro."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Serve warm, upside down, with the sauce spooned over.",
+        "fil": "Ihain nang mainit-init, pabaligtad, at sandukan ng sauce.",
+        "it": "Servi tiepidi, capovolti, con la salsa versata sopra."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The hot coconut sauce can burn: lift the dish with dry cloths and hold it level. Put leftovers in the fridge within 2 hours.",
+    "fil": "Nakakapaso ang mainit na sauce ng gata: buhatin ang hulmahan gamit ang tuyong basahan at panatilihing pantay. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La salsa di cocco calda scotta: solleva la teglia con presine asciutte e tienila in piano. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://kingarthurbaking.com/recipes/pani-popo-samoan-coconut-buns-recipe",
+      "title": "Pani popo, Samoan coconut buns"
+    },
+    {
+      "url": "https://tarasmulticulturaltable.com/panipopo-samoan-sweet-coconut-buns/",
+      "title": "Panipopo, Samoan sweet coconut buns"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Eight buns are made for four. Nothing else is added. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

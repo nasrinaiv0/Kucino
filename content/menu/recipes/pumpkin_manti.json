@@ -1,0 +1,296 @@
+{
+  "id": "pumpkin_manti",
+  "about": {
+    "en": "Steamed parcels of thin dough filled with finely diced pumpkin, onion, butter and cumin. They are served with cool plain yogurt.",
+    "fil": "Pinasingawang balot ng manipis na masa na may pinong kubo ng kalabasa, sibuyas, butter at cumin. Inihahain kasama ang malamig na plain yogurt.",
+    "it": "Fagottini di pasta sottile al vapore, ripieni di zucca a dadini, cipolla, burro e cumino. Si servono con yogurt bianco fresco."
+  },
+  "drink": {
+    "en": "Green tea",
+    "fil": "Green tea",
+    "it": "Tè verde"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 50,
+    "cook": 40,
+    "wait": 30
+  },
+  "place": {
+    "en": "Autumn kitchens of Central Asia",
+    "fil": "Mga kusina ng Gitnang Asya tuwing taglagas",
+    "it": "Le cucine d'autunno dell'Asia centrale"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Dough",
+        "fil": "Masa",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "dagdagan nang kaunti sa pagrolyo",
+            "it": "più un poco per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the dough",
+            "fil": "Asin para sa masa",
+            "it": "Sale per l'impasto"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling",
+        "fil": "Palaman",
+        "it": "Ripieno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pumpkin",
+            "fil": "Kalabasa",
+            "it": "Zucca"
+          },
+          "amount": {
+            "min": "520",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and seeded weight, cut very small",
+            "fil": "timbang na balat at buto ay tanggal na, hiniwa nang napakaliit",
+            "it": "pesata pulita, a dadini piccolissimi"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut very small",
+            "fil": "hiniwa nang napakaliit",
+            "it": "a dadini piccolissimi"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in small bits",
+            "fil": "pira-pirasong maliliit",
+            "it": "a pezzettini"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the filling",
+            "fil": "Asin para sa palaman",
+            "it": "Sale per il ripieno"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To cook and serve",
+        "fil": "Pagluto at paghain",
+        "it": "Per cuocere e servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the steamer",
+            "fil": "para sa steamer",
+            "it": "per la vaporiera"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig para sa steamer",
+            "it": "Acqua per il vapore"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead the flour, water and dough salt into a firm, smooth dough.",
+        "fil": "Masahin ang harina, tubig at asin hanggang maging matigas at makinis na masa.",
+        "it": "Impasta farina, acqua e sale fino a un impasto sodo e liscio."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Cover the dough and let it rest.",
+        "fil": "Takpan ang masa at pagpahingahin.",
+        "it": "Copri l'impasto e lascialo riposare."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Mix the pumpkin, onions, butter, cumin, pepper and filling salt.",
+        "fil": "Haluin ang kalabasa, sibuyas, butter, cumin, paminta at asin.",
+        "it": "Mescola zucca, cipolle, burro, cumino, pepe e sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll the dough very thin and cut it into squares of 10 cm, about 24.",
+        "fil": "Irolyo ang masa nang napakanipis at hiwain sa parisukat na 10 cm, mga 24.",
+        "it": "Stendi la pasta sottilissima e tagliala in quadrati di 10 cm, circa 24."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon filling on each square. Bring all 4 corners together and pinch the seams shut.",
+        "fil": "Lagyan ng palaman ang bawat parisukat. Pagdikitin ang 4 na kanto at kurutin pasara ang mga dugtong.",
+        "it": "Metti il ripieno su ogni quadrato. Unisci i 4 angoli e pizzica le giunture per chiuderle."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the steaming water. Oil the steamer trays and set the dumplings apart in them.",
+        "fil": "Pakuluan ang tubig. Pahiran ng mantika ang steamer at ilagay ang mga manti nang hindi nagdidikit.",
+        "it": "Porta a bollore l'acqua. Ungi i cestelli e disponi i manti ben distanziati."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam, covered, until the pumpkin and dough are tender. Top up with boiling water if needed.",
+        "fil": "Pasingawan nang may takip hanggang malambot ang kalabasa at masa. Dagdagan ng kumukulong tubig kung kailangan.",
+        "it": "Cuoci al vapore, coperto, finché zucca e pasta sono tenere. Se serve, aggiungi acqua bollente."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Serve hot with the yogurt.",
+        "fil": "Ihain nang mainit kasama ang yogurt.",
+        "it": "Servi caldo con lo yogurt."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Lift the steamer lid away from you: the steam burns. Keep the yogurt cold and chill leftovers within 2 hours.",
+    "fil": "Buksan ang takip ng steamer nang palayo sa iyo: nakakapaso ang singaw. Panatilihing malamig ang yogurt at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Solleva il coperchio lontano da te: il vapore scotta. Tieni lo yogurt al freddo e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.kashevar.com/en/recipes/pumpkin-manti",
+      "title": "Pumpkin Manti"
+    },
+    {
+      "url": "https://www.rnz.co.nz/collections/recipes/uzbek-manti-steamed-dumplings",
+      "title": "Uzbek Manti (steamed dumplings)"
+    },
+    {
+      "url": "https://food52.com/recipes/84504-best-uzbek-manti-recipe-with-squash-onions",
+      "title": "Uzbek manti with squash and onions"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The oil for the steamer, the steaming water and the split of the salt are added. The herbs and red pepper sprinkled on top in the pictures are not in the book and are left out. Some pictures show the parcels open at the top; the book seals them. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

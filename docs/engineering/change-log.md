@@ -818,3 +818,11 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **41 countries are new to Kucino.** Their names come from the phone itself, as for the others; Kucino keeps no list of names or flags.
 - **The menu page is long:** 100 rows of two cards on a phone, about 33 screens. It scrolls as before and loads each picture only when it comes near. It has no parts and no search of its own; nothing was redesigned.
 - **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers. The test of dishes still to come allows the new vegetarian ones and nothing else.
+
+## 28 December, the 126 recipes of menus 4 to 10 (Claude)
+
+- **Every dish of The Vegetarian Table has its recipe:** 126 new ones, in English, Filipino and Italian. The ingredients, origin, drink and steps are the owner's book, doubled from two to four; water, salt, frying oil and bought parts are added and named in `unsure`. Helpers wrote them from the book and search extracts; nobody has cooked one.
+- **A second reader went through all 126** against the book, the pictures and the safety list, and changed 42. The main ones: Gallo Pinto's safety note now says how dried beans are made safe; Rice and Peas says why its beans are tinned; Num Ansom Chek soaks its rice in the fridge; Luqaimat fills the pan a third with oil, not half; poha, Som Tam Jay and bisi bele bath warn about whole nuts and small children; crema and sour cream ask for one without gelatine; herbs written in millilitres are in grams; Italian ranges said "25 o 30" and now say "25-30".
+- **What each dish holds:** the writers' facts are in `diet.json`. Halal is undecided for 40 of the 127 (was 35): pistachio baklava, knafeh, krompiruša (bought pastry), klepon (pandan paste) and Shwe Yin Aye (bought jelly and bread) are no longer called halal. Fifteen rows changed; `tools/allergy-facts.ts` then added sulphites to Three-Cup Mushrooms and changed no other dish.
+- **A Worcestershire sauce called vegetarian** no longer counts as fish in `tools/allergy-facts.ts` (Codex's domain: section 55 of the review request).
+- **Tests:** `tests/unit/drafts.test.ts` asks for a recipe for every vegetarian dish again and allows only khorkhog to be missing. 403 unit tests pass.

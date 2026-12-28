@@ -1,0 +1,121 @@
+{
+  "id": "maple_taffy",
+  "about": {
+    "en": "Boiled maple syrup poured in lines onto crushed ice and rolled onto sticks as a soft, chewy candy.",
+    "fil": "Pinakuluang maple syrup na ibinuhos nang pahaba sa dinurog na yelo at inirolyo sa stick bilang malambot at makunat na kendi.",
+    "it": "Sciroppo d'acero bollito, colato a strisce sul ghiaccio tritato e arrotolato su bastoncini come caramella morbida."
+  },
+  "drink": {
+    "en": "Hot apple cider (without alcohol)",
+    "fil": "Mainit na apple cider (walang alak)",
+    "it": "Succo di mela caldo speziato (senza alcol)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 15,
+    "wait": 30
+  },
+  "place": {
+    "en": "Québec sugar shacks",
+    "fil": "Mga sugar shack sa Québec",
+    "it": "Le capanne dello zucchero del Québec"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Crushed drinking-water ice",
+            "fil": "Dinurog na yelo mula sa inuming tubig",
+            "it": "Ghiaccio tritato di acqua potabile"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough to fill 2 shallow metal trays",
+            "fil": "sapat para punuin ang 2 mababaw na metal na tray",
+            "it": "quanto basta per riempire 2 teglie basse di metallo"
+          }
+        },
+        {
+          "food": {
+            "en": "Pure maple syrup",
+            "fil": "Purong maple syrup",
+            "it": "Sciroppo d'acero puro"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pack the crushed ice into 2 shallow metal trays and keep them in the freezer until needed.",
+        "fil": "Isiksik ang dinurog na yelo sa 2 mababaw na metal na tray at itago sa freezer hanggang kailanganin.",
+        "it": "Compatta il ghiaccio tritato in 2 teglie basse di metallo e tienile in freezer fino all'uso."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Bring the syrup to a steady boil in a deep saucepan.",
+        "fil": "Pakuluin nang tuloy-tuloy ang syrup sa malalim na kaserola.",
+        "it": "Porta lo sciroppo a un bollore costante in un pentolino alto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook to 115°C on a sugar thermometer, watching that it does not foam over.",
+        "fil": "Lutuin hanggang 115°C sa candy thermometer, bantayang hindi umapaw.",
+        "it": "Cuoci fino a 115°C con il termometro da zucchero, controllando che non trabocchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Take off the heat and let the bubbles settle.",
+        "fil": "Alisin sa apoy at hintaying humupa ang bula.",
+        "it": "Togli dal fuoco e aspetta che le bolle si calmino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Carefully pour thin lines of syrup over the ice.",
+        "fil": "Maingat na magbuhos ng manipis na guhit ng syrup sa yelo.",
+        "it": "Versa con cautela strisce sottili di sciroppo sul ghiaccio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Once cool enough to set, roll each line onto a wooden stick and serve.",
+        "fil": "Kapag lumamig at kumapal, irolyo ang bawat guhit sa kahoy na stick at ihain.",
+        "it": "Quando è abbastanza fredda da rapprendersi, arrotola ogni striscia su un bastoncino di legno e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Boiling syrup burns badly and sticks to skin: an adult pours, with children well back. Let it cool before tasting. Sticky taffy can choke small children.",
+    "fil": "Matindi ang paso ng kumukulong syrup at dumidikit sa balat: matanda ang magbuhos, malayo ang bata. Palamigin bago tikman. Puwedeng makabulon sa maliit na bata ang taffy.",
+    "it": "Lo sciroppo bollente ustiona e si attacca alla pelle: versa un adulto, con i bambini lontani. Lascia raffreddare. La caramella appiccicosa può soffocare i più piccoli."
+  },
+  "checked": [
+    {
+      "url": "https://houseandhome.com/food/maple-taffy-recipe/",
+      "title": "Maple taffy recipe"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Maple_taffy",
+      "title": "Maple taffy"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The number of trays and the sticks are from the book and pictures; letting the bubbles settle is added. Water boils lower at altitude, so the thermometer target then needs adjusting. The book calls the drink hot apple cider and it is meant without alcohol. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

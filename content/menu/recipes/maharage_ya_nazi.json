@@ -1,0 +1,229 @@
+{
+  "id": "maharage_ya_nazi",
+  "about": {
+    "en": "Red beans simmered in coconut milk with onion, tomato, green pepper and ginger. Served over hot rice to catch the creamy sauce.",
+    "fil": "Pulang beans na pinakuluan sa gata kasama ang sibuyas, kamatis, berdeng bell pepper at luya. Inihahain sa mainit na kanin.",
+    "it": "Fagioli rossi cotti piano nel latte di cocco con cipolla, pomodoro, peperone verde e zenzero. Si servono sul riso caldo."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Salabat",
+    "it": "Tisana allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "The coast and Zanzibar",
+    "fil": "Baybayin at Zanzibar",
+    "it": "La costa e Zanzibar"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Red beans, cooked",
+            "fil": "Nilutong pulang beans",
+            "it": "Fagioli rossi, cotti"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin, drained; dried ones must be soaked, boiled hard 10 minutes, then simmered soft",
+            "fil": "de-lata na pinatulo; kung tuyo, ibabad, pakuluan nang malakas nang 10 minuto, saka palambutin",
+            "it": "in scatola e scolati; quelli secchi vanno ammollati, bolliti forte 10 minuti e poi cotti piano fino a teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green pepper",
+            "fil": "Berdeng bell pepper",
+            "it": "Peperone verde"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked rice",
+            "fil": "Kanin",
+            "it": "Riso cotto"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "freshly cooked and hot",
+            "fil": "bagong saing at mainit",
+            "it": "appena cotto e caldo"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Dice the onions, tomatoes and green pepper.",
+        "fil": "Hiwain nang kubo ang sibuyas, kamatis at bell pepper.",
+        "it": "Taglia a dadini cipolle, pomodori e peperone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Soften the onions and pepper in the oil.",
+        "fil": "Palambutin ang sibuyas at bell pepper sa mantika.",
+        "it": "Fai appassire cipolle e peperone nell'olio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the ginger and tomatoes and cook them down.",
+        "fil": "Ilagay ang luya at kamatis at lutuin hanggang lumambot.",
+        "it": "Aggiungi zenzero e pomodori e falli disfare."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Stir in the beans, coconut milk and salt. Simmer gently without a lid.",
+        "fil": "Ihalo ang beans, gata at asin. Pakuluan nang mahina nang walang takip.",
+        "it": "Unisci fagioli, latte di cocco e sale. Cuoci piano senza coperchio."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Mash a spoonful of beans into the sauce to thicken it.",
+        "fil": "Ligisin ang isang kutsarang beans sa sauce para lumapot.",
+        "it": "Schiaccia un cucchiaio di fagioli nella salsa per addensarla."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve over the hot rice.",
+        "fil": "Ihain sa ibabaw ng mainit na kanin.",
+        "it": "Servi sul riso caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Do not use dried kidney beans without soaking and a hard 10 minute boil. Do not leave rice standing warm; chill leftovers within 2 hours.",
+    "fil": "Huwag gamitin ang tuyong kidney beans nang walang babad at 10 minutong malakas na kulo. Huwag hayaang nakatengga ang kanin; ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non usare fagioli rossi secchi senza ammollo e 10 minuti di bollore forte. Non lasciare il riso al tiepido; metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://mayuris-jikoni.com/2019/12/09/maharage-ya-nazi-kidney-beans-in-coconut-milk/",
+      "title": "Maharage Ya Nazi, kidney beans in coconut milk"
+    },
+    {
+      "url": "https://cookpad.com/us/recipes/7014253",
+      "title": "Maharagwe ya Nazi (coconut beans)"
+    },
+    {
+      "url": "https://www.the-star.co.ke/sasa/food/2022-11-09-how-to-prepare-coconut-beans-stew/",
+      "title": "How to prepare coconut beans stew"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. How to prepare dried beans and the amount of salt are added. The ginger strips and green leaves on top in the pictures are a garnish the book does not name, and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

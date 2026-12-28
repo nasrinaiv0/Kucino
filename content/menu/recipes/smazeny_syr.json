@@ -1,0 +1,236 @@
+{
+  "id": "smazeny_syr",
+  "about": {
+    "en": "Thick slices of double-crumbed Edam fried golden until soft inside, with boiled potatoes and tartar sauce.",
+    "fil": "Makakapal na hiwa ng Edam na dobleng binalot sa breadcrumbs at pinritong ginintuan, malambot ang loob, may nilagang patatas at tartar sauce.",
+    "it": "Fette spesse di Edam doppiamente impanate e fritte, dorate fuori e morbide dentro, con patate lesse e salsa tartara."
+  },
+  "drink": {
+    "en": "Lemon soda",
+    "fil": "Lemon soda",
+    "it": "Gassosa al limone"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 15
+  },
+  "place": {
+    "en": "Pubs and cafés across the country",
+    "fil": "Mga pub at café sa buong bansa",
+    "it": "Birrerie e caffè di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Edam",
+            "fil": "Edam",
+            "it": "Edam"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "4 thick slices of 100 g; vegetarian, so look for \"vegetarian\" on the label",
+            "fil": "4 makapal na hiwa na tig-100 g; vegetarian, kaya hanapin ang \"vegetarian\" sa label",
+            "it": "4 fette spesse da 100 g; vegetariano, quindi cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "beaten",
+            "fil": "binati",
+            "it": "sbattute"
+          }
+        },
+        {
+          "food": {
+            "en": "Breadcrumbs",
+            "fil": "Breadcrumbs",
+            "it": "Pangrattato"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in chunks",
+            "fil": "binalatan, malalaking hiwa",
+            "it": "sbucciate, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the potatoes",
+            "fil": "para sa patatas",
+            "it": "per le patate"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the water",
+            "fil": "para sa tubig",
+            "it": "per l'acqua"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": null,
+          "how": {
+            "en": "for frying, 2 cm deep",
+            "fil": "pang-prito, 2 cm ang lalim",
+            "it": "per friggere, 2 cm di altezza"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian tartar sauce",
+            "fil": "Vegetarian na tartar sauce",
+            "it": "Salsa tartara vegetariana"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought; look for \"vegetarian\" on the label",
+            "fil": "nabibili; hanapin ang \"vegetarian\" sa label",
+            "it": "pronta; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the potatoes in the salted water for 15-20 minutes until tender. Drain and keep warm.",
+        "fil": "Pakuluan ang patatas sa inasnang tubig nang 15-20 minuto hanggang lumambot. Patuluin at panatilihing mainit.",
+        "it": "Lessa le patate in acqua salata per 15-20 minuti finché sono tenere. Scola e tieni in caldo."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Coat each cheese slice in flour, beaten egg and breadcrumbs.",
+        "fil": "Ibalot ang bawat hiwa ng keso sa harina, binating itlog at breadcrumbs.",
+        "it": "Passa ogni fetta di formaggio nella farina, nell'uovo sbattuto e nel pangrattato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Repeat the egg and crumb layers, pressing to seal every edge.",
+        "fil": "Ulitin ang itlog at breadcrumbs, diinan para sarado ang lahat ng gilid.",
+        "it": "Ripeti uovo e pangrattato, premendo per sigillare tutti i bordi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chill the breaded cheese for 15 minutes.",
+        "fil": "Palamigin sa ref ang binalot na keso nang 15 minuto.",
+        "it": "Tieni il formaggio impanato in frigo per 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Heat 2 cm of oil in a deep skillet to 175°C.",
+        "fil": "Initin ang 2 cm na mantika sa malalim na kawali hanggang 175°C.",
+        "it": "Scalda 2 cm di olio in una padella fonda a 175°C."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the cheese 1-2 minutes per side until golden. Take it out before it starts to leak.",
+        "fil": "Iprito ang keso nang 1-2 minuto bawat panig hanggang ginintuan. Hanguin bago tumagas.",
+        "it": "Friggi il formaggio 1-2 minuti per lato finché è dorato. Toglilo prima che inizi a uscire."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Drain and serve at once with the potatoes and tartar sauce.",
+        "fil": "Patuluin ang mantika at ihain agad kasama ang patatas at tartar sauce.",
+        "it": "Scola e servi subito con le patate e la salsa tartara."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Hot oil burns: keep water away and never leave the pan. The melted cheese inside is very hot. Put leftovers and tartar sauce in the fridge within 2 hours.",
+    "fil": "Nakakapaso ang mainit na mantika: ilayo ang tubig at huwag iwan ang kawali. Sobrang init ng tunaw na keso sa loob. Ilagay sa ref ang tira at tartar sauce sa loob ng 2 oras.",
+    "it": "L'olio bollente scotta: tieni lontana l'acqua e non lasciare la padella. Il formaggio fuso dentro è bollente. Metti in frigo avanzi e salsa entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/sma-en-s-r-fried-cheese-392541",
+      "title": "Czech fried cheese (smažený sýr)"
+    },
+    {
+      "url": "https://catvusa.com/czech-cookbook/main-dishes/fried-cheese-with-tartar-sauce/",
+      "title": "Fried cheese with tartar sauce"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. The water and salt for the potatoes are added; the tartar sauce is taken as bought. The parsley on the potatoes and the lemon wedge in the pictures are not in the book and are left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

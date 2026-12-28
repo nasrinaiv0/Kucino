@@ -30,7 +30,13 @@ const RULES: readonly Rule[] = [
   { food: /\b(?:ale|lager|beer|stout)\b/, contains: ['wheat'], may: ['sulphites'] },
   { food: /\boats?\b|buckwheat/, may: ['wheat'] },
   { food: /soy sauce|kecap manis/, contains: ['soy', 'wheat'] },
-  { food: /worcestershire/, contains: ['fish', 'wheat', 'sulphites'], may: ['celery', 'soy'] },
+  // The usual one is made with anchovies. One sold as vegetarian has none: its vinegar and soy differ by maker.
+  {
+    food: /(?<!vegetarian )worcestershire/,
+    contains: ['fish', 'wheat', 'sulphites'],
+    may: ['celery', 'soy'],
+  },
+  { food: /vegetarian worcestershire/, contains: ['sulphites'], may: ['wheat', 'celery', 'soy'] },
 
   // Wine keeps with sulphites, and so does what is made of it. Dried and candied fruit too.
   {

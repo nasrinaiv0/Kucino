@@ -1,0 +1,223 @@
+{
+  "id": "prebranac",
+  "about": {
+    "en": "White beans baked under soft slow-cooked onions and sweet paprika until the top browns and the middle stays creamy.",
+    "fil": "Puting beans na hinurno sa ilalim ng malambot na sibuyas at matamis na paprika hanggang mag-brown ang ibabaw at manatiling malambot ang loob.",
+    "it": "Fagioli bianchi al forno sotto cipolle stufate e paprica dolce: la superficie si colora e sotto restano cremosi."
+  },
+  "drink": {
+    "en": "Plum juice",
+    "fil": "Plum juice",
+    "it": "Succo di prugna"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 70,
+    "wait": 0
+  },
+  "place": {
+    "en": "Tables set for meatless fasting days",
+    "fil": "Mga hapag sa araw ng pag-aayuno na walang karne",
+    "it": "Le tavole dei giorni di magro"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked white beans",
+            "fil": "Lutong puting beans",
+            "it": "Fagioli bianchi cotti"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned, or soaked, boiled hard 10 minutes, then simmered tender",
+            "fil": "de-lata, o ibinabad, pinakulo nang husto 10 minuto, saka pinalambot",
+            "it": "in scatola, oppure ammollati, bolliti forte 10 minuti e poi cotti teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean cooking liquid",
+            "fil": "Sabaw ng beans",
+            "it": "Liquido di cottura dei fagioli"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "from the pot or the tin; top up with water",
+            "fil": "mula sa kaldero o lata; dagdagan ng tubig kung kulang",
+            "it": "della pentola o della scatola; allunga con acqua"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Sunflower oil",
+            "fil": "Sunflower oil",
+            "it": "Olio di girasole"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet paprika",
+            "fil": "Matamis na paprika",
+            "it": "Paprica dolce"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Dahon ng laurel",
+            "it": "Alloro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "less if the beans are salted",
+            "fil": "bawasan kung maalat na ang beans",
+            "it": "meno se i fagioli sono già salati"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 180°C. Slice the onions thinly.",
+        "fil": "Painitin ang oven sa 180°C. Hiwain nang manipis ang sibuyas.",
+        "it": "Scalda il forno a 180°C. Affetta sottili le cipolle."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook the onions in the oil over medium-low heat, stirring now and then, until soft.",
+        "fil": "Lutuin ang sibuyas sa mantika sa mahina-katamtamang apoy, haluin paminsan-minsan, hanggang lumambot.",
+        "it": "Cuoci le cipolle nell'olio a fuoco medio-basso, mescolando ogni tanto, finché sono morbide."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Stir in the garlic for 1 minute. Off the heat, stir in the paprika, salt and pepper.",
+        "fil": "Ihalo ang bawang nang 1 minuto. Alisin sa apoy at ihalo ang paprika, asin at paminta.",
+        "it": "Unisci l'aglio per 1 minuto. Fuori dal fuoco aggiungi paprica, sale e pepe."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Layer the beans and onions in a shallow dish, ending with onions. Tuck in the bay and pour over the liquid.",
+        "fil": "Salitan ang beans at sibuyas sa mababaw na hulmahan, sibuyas sa ibabaw. Isingit ang laurel at ibuhos ang sabaw.",
+        "it": "Fai strati di fagioli e cipolle in una teglia bassa, chiudendo con le cipolle. Infila l'alloro e versa il liquido."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake uncovered for 30-40 minutes until golden on top and thick.",
+        "fil": "Ihurno nang walang takip 30-40 minuto hanggang ginintuan ang ibabaw at malapot.",
+        "it": "Inforna scoperto per 30-40 minuti, finché è dorato sopra e denso."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Take out the bay leaves and rest 10 minutes before serving.",
+        "fil": "Alisin ang laurel at pahingahin nang 10 minuto bago ihain.",
+        "it": "Togli l'alloro e lascia riposare 10 minuti prima di servire."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "If you cook dried beans, soak them overnight, throw the water away and boil hard for 10 minutes before simmering; undercooked beans make people ill. Put leftovers in the fridge within 2 hours.",
+    "fil": "Kung tuyong beans, ibabad magdamag, itapon ang tubig at pakuluin nang husto 10 minuto bago pahinain; nakakasakit ang kulang sa luto. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Se usi fagioli secchi, ammollali una notte, butta l'acqua e falli bollire forte 10 minuti prima di abbassare: poco cotti fanno male. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://deliciousmagazine.co.uk/recipes/prebranac-caramelised-onion-baked-beans",
+      "title": "Prebranac, caramelised-onion baked beans"
+    },
+    {
+      "url": "https://food52.com/recipes/19697-prebranac-serbian-baked-beans",
+      "title": "Prebranac, Serbian baked beans"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. Water to make up the bean liquid is added, and the card for dried beans in the safety note. The bread and the side salad in the pictures are not in the book and are left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

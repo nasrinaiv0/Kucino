@@ -1,0 +1,262 @@
+{
+  "id": "chakalaka",
+  "about": {
+    "en": "A bright relish of red pepper, grated carrot, tomato and baked beans with curry powder. Served with thick white maize porridge.",
+    "fil": "Makulay na relish ng pulang bell pepper, ginadgad na karot, kamatis at baked beans na may curry powder. Kasama ang malapot na lugaw ng puting mais.",
+    "it": "Un contorno vivace di peperone rosso, carote grattugiate, pomodoro e fagioli in salsa con curry. Si serve con una polenta bianca soda."
+  },
+  "drink": {
+    "en": "Rooibos tea",
+    "fil": "Rooibos tea",
+    "it": "Tè rooibos"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Township kitchens",
+    "fil": "Mga kusina sa township",
+    "it": "Le cucine delle township"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Maize porridge (pap)",
+        "fil": "Lugaw na mais (pap)",
+        "it": "Polenta di mais (pap)"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "960",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the porridge",
+            "fil": "Asin para sa lugaw",
+            "it": "Sale per la polenta"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "White maize meal",
+            "fil": "Giniling na puting mais",
+            "it": "Farina di mais bianco"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Relish",
+        "fil": "Ulam na gulay",
+        "it": "Contorno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Red peppers",
+            "fil": "Pulang bell pepper",
+            "it": "Peperoni rossi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry powder",
+            "fil": "Curry powder",
+            "it": "Curry in polvere"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "coarsely grated",
+            "fil": "ginadgad nang magaspang",
+            "it": "grattugiate grosse"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian baked beans",
+            "fil": "Vegetarian na baked beans",
+            "it": "Fagioli in salsa vegetariani"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from a tin; look for \"vegetarian\" on the label",
+            "fil": "de-lata; hanapin ang \"vegetarian\" sa label",
+            "it": "in scatola; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Bring the water and porridge salt to a simmer. Whisk in the maize meal slowly.",
+        "fil": "Pakuluan nang mahina ang tubig na may asin. Dahan-dahang ibuhos ang giniling na mais habang binabati.",
+        "it": "Porta a lieve bollore l'acqua salata. Versa piano la farina di mais, mescolando con la frusta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and cook on low, stirring often, until thick.",
+        "fil": "Takpan at lutuin sa mahinang apoy, haluin nang madalas, hanggang lumapot.",
+        "it": "Copri e cuoci a fuoco basso, mescolando spesso, finché è densa."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Meanwhile, fry the onions and peppers in the oil.",
+        "fil": "Samantala, igisa ang sibuyas at bell pepper sa mantika.",
+        "it": "Intanto soffriggi cipolle e peperoni nell'olio."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Stir in the curry powder briefly. Add the carrots and tomatoes and cook until tender.",
+        "fil": "Ihalo sandali ang curry powder. Ilagay ang karot at kamatis at lutuin hanggang lumambot.",
+        "it": "Unisci il curry per un attimo. Aggiungi carote e pomodori e cuoci finché sono teneri."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fold in the baked beans and simmer.",
+        "fil": "Ihalo ang baked beans at pakuluan nang mahina.",
+        "it": "Aggiungi i fagioli in salsa e cuoci piano."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Season with salt and serve with the thick porridge.",
+        "fil": "Timplahan ng asin at ihain kasama ang malapot na lugaw.",
+        "it": "Regola di sale e servi con la polenta soda."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Thick maize porridge spits: keep the heat low and use a long spoon. Chill leftovers within 2 hours.",
+    "fil": "Tumitilamsik ang malapot na lugaw: mahina lang ang apoy at gumamit ng mahabang sandok. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La polenta densa schizza: fuoco basso e cucchiaio lungo. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodandhome.co.za/recipes/chakalaka-and-pap",
+      "title": "Chakalaka and pap"
+    },
+    {
+      "url": "https://www.checkers.co.za/recipes/pap-chakalaka-and-wors",
+      "title": "Pap, chakalaka and wors"
+    },
+    {
+      "url": "https://www.tesco.com/recipes/en-GB/recipe/chakalaka",
+      "title": "Chakalaka recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amounts of salt are added. The pictures show green and yellow pepper, plain brown beans and coriander on top; the book has red pepper and baked beans and no coriander. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

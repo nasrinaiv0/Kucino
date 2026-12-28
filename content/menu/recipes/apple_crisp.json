@@ -1,0 +1,184 @@
+{
+  "id": "apple_crisp",
+  "about": {
+    "en": "Tart apples baked under a buttery oat and brown sugar crumble until the edges caramelise.",
+    "fil": "Maasim na mansanas na hinurno sa ilalim ng crumble na may oats, butter at brown sugar hanggang mag-caramelize ang gilid.",
+    "it": "Mele asprigne al forno sotto un crumble di avena, burro e zucchero di canna, con i bordi caramellati."
+  },
+  "drink": {
+    "en": "Apple cider (without alcohol)",
+    "fil": "Apple cider (walang alak)",
+    "it": "Succo di mela torbido (senza alcol)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 5
+  },
+  "place": {
+    "en": "New England",
+    "fil": "New England",
+    "it": "Il New England"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Tart apples",
+            "fil": "Maasim na mansanas",
+            "it": "Mele asprigne"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled, cored and sliced",
+            "fil": "binalatan, inalis ang gitna at hiniwa",
+            "it": "sbucciate, senza torsolo, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cold, in small cubes",
+            "fil": "malamig, hiniwang maliliit",
+            "it": "freddo, a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Rolled oats",
+            "fil": "Rolled oats",
+            "it": "Fiocchi d'avena"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 185°C. Peel, core and slice the apples.",
+        "fil": "Painitin ang oven sa 185°C. Balatan, alisin ang gitna at hiwain ang mansanas.",
+        "it": "Scalda il forno a 185°C. Sbuccia, togli il torsolo e affetta le mele."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix the apples with the lemon juice and cinnamon in a baking dish.",
+        "fil": "Haluin ang mansanas sa katas ng lemon at cinnamon sa hulmahan.",
+        "it": "Mescola le mele con succo di limone e cannella in una pirofila."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rub the cold butter into the oats, flour and brown sugar until it forms clumps.",
+        "fil": "Lamasin ang malamig na butter sa oats, harina at brown sugar hanggang magbuo-buo.",
+        "it": "Sfrega il burro freddo con avena, farina e zucchero di canna fino a grosse briciole."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Scatter the topping over the fruit.",
+        "fil": "Ibudbod ang topping sa ibabaw ng prutas.",
+        "it": "Distribuisci il crumble sulla frutta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 30 minutes until bubbling and the apples are tender.",
+        "fil": "Ihurno 30 minuto hanggang kumukulo at malambot ang mansanas.",
+        "it": "Inforna 30 minuti, finché sobbolle e le mele sono tenere."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Cool for 5 minutes before serving.",
+        "fil": "Palamigin nang 5 minuto bago ihain.",
+        "it": "Lascia intiepidire 5 minuti prima di servire."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "Bubbling fruit and sugar are very hot, so wait before tasting. Put leftovers in the fridge within 2 hours.",
+    "fil": "Napakainit ng kumukulong prutas at asukal, kaya maghintay bago tikman. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Frutta e zucchero in ebollizione scottano: aspetta prima di assaggiare. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sallysbakingaddiction.com/apple-crisp",
+      "title": "Classic apple crisp"
+    },
+    {
+      "url": "https://www.loveandlemons.com/apple-crisp/?lctg=mnzemkwq",
+      "title": "Apple crisp"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing is added to the ingredients. Three of the pictures show the crumble in a fluted pastry shell, and one a scoop of ice cream: the book names neither, so both are left out. The owner should decide whether those pictures are redone or a pastry base is wanted. Apple cider is meant without alcohol. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

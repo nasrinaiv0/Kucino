@@ -1,0 +1,216 @@
+{
+  "id": "musabaha",
+  "about": {
+    "en": "Warm chickpeas lightly crushed in a loose lemon and tahini sauce, with whole chickpeas, parsley and olive oil on top.",
+    "fil": "Mainit na garbansos na bahagyang dinurog sa malabnaw na sarsang lemon at tahini, may buong garbansos, parsley at olive oil sa ibabaw.",
+    "it": "Ceci caldi appena schiacciati in una salsa fluida di limone e tahina, con ceci interi, prezzemolo e olio sopra."
+  },
+  "drink": {
+    "en": "Mint tea",
+    "fil": "Mint tea",
+    "it": "Tè alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 15,
+    "wait": 0
+  },
+  "place": {
+    "en": "A home preparation of a chickpea dish loved across the Levant",
+    "fil": "Luto ng garbansos na kinagigiliwan sa buong Levant",
+    "it": "Una preparazione dei ceci amata in tutto il Levante"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked chickpeas",
+            "fil": "Lutong garbansos",
+            "it": "Ceci cotti"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained, from a tin or home-cooked",
+            "fil": "salado, de-lata o nilutong sarili",
+            "it": "scolati, in scatola o cotti in casa"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Tahini",
+            "fil": "Tahini (linga paste)",
+            "it": "Tahina"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the chickpeas in the water for 10 minutes until very soft. Drain and keep the liquid.",
+        "fil": "Pakuluan ang garbansos sa tubig nang 10 minuto hanggang napakalambot. Salain at itabi ang sabaw.",
+        "it": "Fai sobbollire i ceci nell'acqua 10 minuti, finché sono molto morbidi. Scolali e tieni il liquido."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Crush the garlic with the salt.",
+        "fil": "Dikdikin ang bawang kasama ang asin.",
+        "it": "Schiaccia l'aglio con il sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk it with the lemon juice, tahini and 120 ml of the hot liquid until smooth.",
+        "fil": "Batihin kasama ang katas ng lemon, tahini at 120 ml ng mainit na sabaw hanggang makinis.",
+        "it": "Sbattilo con succo di limone, tahina e 120 ml del liquido caldo fino a una salsa liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Keep a handful of chickpeas aside. Lightly crush the rest with the cumin, leaving plenty whole.",
+        "fil": "Magtabi ng isang dakot na garbansos. Durugin nang bahagya ang natira kasama ang cumin, maraming iwang buo.",
+        "it": "Tieni da parte una manciata di ceci. Schiaccia appena gli altri con il cumino, lasciandone molti interi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold them into the tahini and thin with a little more liquid if needed.",
+        "fil": "Ihalo sa tahini at dagdagan ng kaunting sabaw kung kailangan.",
+        "it": "Uniscili alla tahina e allunga con altro liquido se serve."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve warm with the kept chickpeas, parsley and olive oil on top.",
+        "fil": "Ihain nang mainit na may itinabing garbansos, parsley at olive oil sa ibabaw.",
+        "it": "Servi tiepido con i ceci tenuti, prezzemolo e olio sopra."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook from dried only after a long soak and until soft; tinned chickpeas are ready. Tahini is sesame. Refrigerate leftovers within 2 hours.",
+    "fil": "Kung mula sa tuyo, ibabad muna nang matagal at lutuin hanggang lumambot; handa na ang de-lata. Linga ang tahini. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Se parti da ceci secchi, ammollali a lungo e cuocili fino a teneri; quelli in scatola sono pronti. La tahina è sesamo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://moonandspoonandyum.com/musabaha/",
+      "title": "Musabaha (Warm Chickpea and Tahini Dish)"
+    },
+    {
+      "url": "https://vidarbergum.com/recipe/hummus-msabbaha",
+      "title": "Musabaha / Masabacha (Warm chickpeas in tahini sauce)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The hot cooking liquid is doubled with the rest. The cumin is used ground. The bread or pickles some tables add are not in the book. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

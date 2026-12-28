@@ -1,0 +1,178 @@
+{
+  "id": "chokladbollar",
+  "about": {
+    "en": "Unbaked chocolate and oat balls rolled in fine coconut, the kind eaten with a cup of coffee.",
+    "fil": "Mga bilog na tsokolate at oats na hindi niluluto, pinagulong sa pinong niyog, masarap kasabay ng kape.",
+    "it": "Palline di cioccolato e avena senza cottura, passate nel cocco fine, da mangiare con una tazza di caffè."
+  },
+  "drink": {
+    "en": "Brewed coffee",
+    "fil": "Brewed coffee",
+    "it": "Caffè filtro"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 0,
+    "wait": 45
+  },
+  "place": {
+    "en": "The fika coffee break, all over the country",
+    "fil": "Ang fika, ang pahingang may kape, sa buong bansa",
+    "it": "La pausa caffè chiamata fika, in tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Rolled oats",
+            "fil": "Rolled oats",
+            "it": "Fiocchi d'avena"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soft",
+            "fil": "malambot",
+            "it": "morbido"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cocoa powder",
+            "fil": "Cocoa powder",
+            "it": "Cacao in polvere"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold coffee",
+            "fil": "Malamig na kape",
+            "it": "Caffè freddo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "brewed",
+            "fil": "tinimpla",
+            "it": "già preparato"
+          }
+        },
+        {
+          "food": {
+            "en": "Shredded coconut",
+            "fil": "Kinayod na tuyong niyog",
+            "it": "Cocco rapé"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fine, dried",
+            "fil": "pino, tuyo",
+            "it": "fine, essiccato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Beat the butter and sugar together until smooth.",
+        "fil": "Batihin ang mantikilya at asukal hanggang pino.",
+        "it": "Lavora il burro con lo zucchero fino a un composto liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix in the oats, cocoa and coffee.",
+        "fil": "Ihalo ang oats, cocoa at kape.",
+        "it": "Incorpora avena, cacao e caffè."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chill the mixture for 15 minutes.",
+        "fil": "Palamigin sa ref ang halo nang 15 minuto.",
+        "it": "Metti il composto in frigo per 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "With clean hands, shape it into 16 balls.",
+        "fil": "Gamit ang malinis na kamay, hubugin ito sa 16 na bilog.",
+        "it": "Con le mani pulite, forma 16 palline."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll each ball in the coconut, pressing lightly.",
+        "fil": "Pagulungin ang bawat bilog sa niyog at diinan nang bahagya.",
+        "it": "Passa ogni pallina nel cocco, premendo un poco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chill for 30 minutes before serving.",
+        "fil": "Palamigin sa ref nang 30 minuto bago ihain.",
+        "it": "Metti in frigo per 30 minuti prima di servire."
+      },
+      "minutes": 30
+    }
+  ],
+  "safety": {
+    "en": "Nothing is cooked here: use clean hands and tools, and oats within their date. Keep the balls covered in the fridge and eat within 3 days.",
+    "fil": "Walang lulutuin dito: malinis na kamay at gamit, at oats na hindi pa expired. Itago nang may takip sa ref at ubusin sa loob ng 3 araw.",
+    "it": "Qui non si cuoce nulla: mani e utensili puliti, e avena non scaduta. Conserva le palline coperte in frigo e consumale entro 3 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://food52.com/recipes/90152-no-bake-swedish-chocolate-balls",
+      "title": "No-bake Swedish chocolate balls"
+    },
+    {
+      "url": "https://carolinescooking.com/chokladbollar-swedish-chocolate-oat-balls",
+      "title": "Swedish Chocolate Balls (Chokladbollar)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing was added to the ingredients. The cup of coffee in the pictures is the drink. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,227 @@
+{
+  "id": "dubu_jorim",
+  "about": {
+    "en": "Pan-seared slices of firm tofu braised in a soy and red chilli sauce, topped with spring onion and sesame seeds. A familiar side dish.",
+    "fil": "Piniritong hiwa ng matigas na tokwa na pinakuluan sa sarsang toyo at pulang sili, may dahon ng sibuyas at linga. Kilalang pandagdag na ulam.",
+    "it": "Fette di tofu compatto rosolate e brasate in una salsa di soia e peperoncino rosso, con cipollotto e sesamo. Un contorno di casa."
+  },
+  "drink": {
+    "en": "Barley tea",
+    "fil": "Barley tea",
+    "it": "Tè d'orzo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "A familiar banchan, or side dish, in home cooking",
+    "fil": "Kilalang banchan, o pandagdag na ulam, sa lutong-bahay",
+    "it": "Un banchan, cioè un contorno, della cucina di casa"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "patted dry, in 1 cm slices",
+            "fil": "pinatuyo, hiwang 1 cm",
+            "it": "tamponato, a fette di 1 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Neutral oil",
+            "fil": "Mantikang walang lasa",
+            "it": "Olio neutro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Gochugaru",
+            "fil": "Gochugaru (dinurog na siling Koreano)",
+            "it": "Gochugaru (peperoncino coreano in fiocchi)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced; half for the sauce, half for the top",
+            "fil": "hiniwa; kalahati sa sarsa, kalahati sa ibabaw",
+            "it": "affettati; metà per la salsa, metà per guarnire"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "toasted",
+            "fil": "tinusta",
+            "it": "tostati"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pat the tofu dry and cut it into 1 cm slices. Mince the garlic and slice the spring onions.",
+        "fil": "Patuyuin ang tokwa at hiwain nang 1 cm. Tadtarin ang bawang at hiwain ang dahon ng sibuyas.",
+        "it": "Tampona il tofu e taglialo a fette di 1 cm. Trita l'aglio e affetta i cipollotti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Sear the tofu in the neutral oil in a wide pan until golden, about 4 minutes on each side.",
+        "fil": "Iprito ang tokwa sa mantika sa malapad na kawali hanggang mag-golden, mga 4 minuto bawat panig.",
+        "it": "Rosola il tofu nell'olio neutro in una padella larga, circa 4 minuti per lato, finché è dorato."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Mix the soy sauce, gochugaru, sugar, garlic, half of the spring onions and the water.",
+        "fil": "Paghaluin ang toyo, gochugaru, asukal, bawang, kalahati ng dahon ng sibuyas at tubig.",
+        "it": "Mescola soia, gochugaru, zucchero, aglio, metà dei cipollotti e l'acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour it over the tofu and simmer gently for 6 minutes.",
+        "fil": "Ibuhos sa tokwa at pakuluan nang mahina nang 6 minuto.",
+        "it": "Versala sul tofu e fai sobbollire piano 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Turn the slices and reduce the sauce for 2 minutes.",
+        "fil": "Baligtarin ang mga hiwa at palaputin ang sarsa nang 2 minuto.",
+        "it": "Gira le fette e fai restringere la salsa per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Finish with the sesame oil, sesame seeds and the rest of the spring onions.",
+        "fil": "Lagyan sa huli ng sesame oil, linga at natirang dahon ng sibuyas.",
+        "it": "Completa con olio di sesamo, semi di sesamo e i cipollotti rimasti."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Dry the tofu well so the oil does not spit. Keep uncooked tofu cold and refrigerate leftovers within 2 hours.",
+    "fil": "Patuyuing mabuti ang tokwa para hindi tumilamsik ang mantika. Panatilihing malamig ang hilaw na tokwa at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Asciuga bene il tofu perché l'olio non schizzi. Tieni il tofu al freddo e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.maangchi.com/recipe/dubu-jorim",
+      "title": "Dubu Jorim"
+    },
+    {
+      "url": "https://www.jamesbeard.org/recipes/dubu-jorim-spicy-braised-tofu-ahnest-kitchen",
+      "title": "Dubu Jorim (Spicy Braised Tofu)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Nothing is added to the book ingredients. Some soy sauces are brewed with alcohol, so halal is left open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

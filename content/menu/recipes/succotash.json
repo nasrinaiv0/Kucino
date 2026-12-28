@@ -1,0 +1,198 @@
+{
+  "id": "succotash",
+  "about": {
+    "en": "Sweet corn, lima beans and cherry tomatoes tossed in warm butter and finished with torn basil and black pepper.",
+    "fil": "Matamis na mais, lima beans at cherry tomatoes na iginisa sa mantikilya, tinapos sa pinunit na basil at paminta.",
+    "it": "Mais dolce, fagioli di Lima e pomodorini saltati nel burro caldo, con basilico spezzettato e pepe nero."
+  },
+  "drink": {
+    "en": "Iced mint tea",
+    "fil": "Iced mint tea",
+    "it": "Tè freddo alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 15,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Northeast, with Indigenous roots",
+    "fil": "Ang Hilagang-silangan, mula sa mga katutubo",
+    "it": "Il Nord-est, con radici indigene"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fully cooked lima beans",
+            "fil": "Lutong-luto na lima beans (patani)",
+            "it": "Fagioli di Lima già cotti"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned and drained, or frozen and cooked as the packet says",
+            "fil": "de-lata at sinala, o frozen na niluto ayon sa pakete",
+            "it": "in scatola e scolati, o surgelati cotti come indica la confezione"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh sweet corn kernels",
+            "fil": "Sariwang butil ng matamis na mais",
+            "it": "Chicchi di mais dolce fresco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cherry tomatoes",
+            "fil": "Cherry tomatoes",
+            "it": "Pomodorini"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Basil leaves",
+            "fil": "Dahon ng basil",
+            "it": "Foglie di basilico"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Pamintang itim",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Dice the onion finely and halve the tomatoes.",
+        "fil": "Hiwaing pino ang sibuyas at hatiin ang kamatis.",
+        "it": "Taglia fine la cipolla e dimezza i pomodorini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt the butter in a wide skillet over medium heat.",
+        "fil": "Tunawin ang mantikilya sa malapad na kawali sa katamtamang apoy.",
+        "it": "Sciogli il burro in una padella larga a fuoco medio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Soften the onion for 5 minutes.",
+        "fil": "Igisa ang sibuyas nang 5 minuto hanggang lumambot.",
+        "it": "Fai appassire la cipolla per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the corn and sauté for 4 minutes.",
+        "fil": "Idagdag ang mais at igisa nang 4 minuto.",
+        "it": "Unisci il mais e saltalo 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Fold in the beans and tomatoes. Cook for 4 minutes until hot and the tomatoes soften.",
+        "fil": "Ihalo ang lima beans at kamatis. Lutuin nang 4 minuto hanggang mainit at malambot ang kamatis.",
+        "it": "Aggiungi fagioli e pomodorini. Cuoci 4 minuti, finché caldi e i pomodori morbidi."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Season with salt and pepper. Tear the basil over just before serving.",
+        "fil": "Timplahan ng asin at paminta. Punitin ang basil sa ibabaw bago ihain.",
+        "it": "Regola di sale e pepe. Spezzetta il basilico appena prima di servire."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Lima beans must be fully cooked, never raw: use tinned, or boil them as directed until soft. Put leftovers in the fridge within 2 hours.",
+    "fil": "Dapat lutong-luto ang lima beans, huwag hilaw: gumamit ng de-lata, o pakuluan hanggang lumambot. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "I fagioli di Lima vanno cotti bene, mai crudi: usa quelli in scatola o lessali finché teneri. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.loveandlemons.com/succotash/",
+      "title": "Succotash"
+    },
+    {
+      "url": "https://stripedspatula.com/sweet-corn-succotash/",
+      "title": "Sweet Corn Succotash"
+    },
+    {
+      "url": "https://www.food.com/recipe/simple-succotash-340359",
+      "title": "Simple Succotash"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: tinned or packet-cooked beans (the book says fully cooked). The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

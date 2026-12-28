@@ -1,0 +1,219 @@
+{
+  "id": "muhammara",
+  "about": {
+    "en": "A coarse, smoky dip of roasted red peppers and walnuts, with pomegranate molasses for a sweet and tart finish.",
+    "fil": "Magaspang at mausok na sawsawang inihaw na pulang bell pepper at walnut, may pomegranate molasses na matamis-asim.",
+    "it": "Una crema rustica e affumicata di peperoni arrostiti e noci, con melassa di melagrana dolce e asprigna."
+  },
+  "drink": {
+    "en": "Pomegranate juice",
+    "fil": "Katas ng granada (pomegranate)",
+    "it": "Succo di melagrana"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 25,
+    "wait": 25
+  },
+  "place": {
+    "en": "Aleppo, known for its sweet and mildly hot red peppers",
+    "fil": "Aleppo, kilala sa matamis at bahagyang maanghang na pulang sili",
+    "it": "Aleppo, nota per i suoi peperoni rossi dolci e appena piccanti"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Red bell peppers",
+            "fil": "Pulang bell pepper",
+            "it": "Peperoni rossi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Walnuts",
+            "fil": "Walnut",
+            "it": "Noci"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Breadcrumbs",
+            "fil": "Breadcrumbs",
+            "it": "Pangrattato"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Pomegranate molasses",
+            "fil": "Pomegranate molasses",
+            "it": "Melassa di melagrana"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Aleppo pepper",
+            "fil": "Aleppo pepper (dinurog na sili)",
+            "it": "Peperoncino di Aleppo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuto"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half in, half on top",
+            "fil": "kalahati ihalo, kalahati sa ibabaw",
+            "it": "metà dentro, metà sopra"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Broil the peppers, turning, for 15 to 20 minutes until blackened on all sides.",
+        "fil": "Ihawin sa broiler ang bell pepper nang 15 hanggang 20 minuto, binabaligtad, hanggang umitim ang lahat ng panig.",
+        "it": "Cuoci i peperoni sotto il grill da 15 a 20 minuti, girandoli, finché sono neri su tutti i lati."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Cover them for 10 minutes. Peel, seed and drain them.",
+        "fil": "Takpan nang 10 minuto. Balatan, alisan ng buto at patuluin.",
+        "it": "Coprili 10 minuti. Spellali, togli i semi e scolali."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the walnuts in a dry pan for 3 minutes. Keep a few for the top.",
+        "fil": "Itusta ang walnut sa tuyong kawali nang 3 minuto. Magtabi ng ilan pang-ibabaw.",
+        "it": "Tosta le noci in padella asciutta 3 minuti. Tienine alcune per guarnire."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Pulse the other walnuts with the breadcrumbs and garlic.",
+        "fil": "I-pulse sa food processor ang natirang walnut kasama ang breadcrumbs at bawang.",
+        "it": "Trita a impulsi le altre noci con pangrattato e aglio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add peppers, molasses, Aleppo pepper, lemon juice, salt and half of the oil. Pulse briefly to keep some texture.",
+        "fil": "Idagdag ang bell pepper, molasses, Aleppo pepper, katas ng lemon, asin at kalahati ng olive oil. I-pulse nang maikli para may butil pa.",
+        "it": "Unisci peperoni, melassa, peperoncino, limone, sale e metà dell'olio. Frulla a impulsi brevi, lasciando consistenza."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rest 15 minutes so the crumbs soak up the juices.",
+        "fil": "Pahingahin nang 15 minuto para masipsip ng breadcrumbs ang katas.",
+        "it": "Fai riposare 15 minuti perché il pangrattato assorba i succhi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread on a plate and finish with the rest of the oil and walnuts.",
+        "fil": "Ikalat sa plato at lagyan ng natirang olive oil at walnut.",
+        "it": "Stendi su un piatto e completa con l'olio e le noci rimasti."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The peppers hold hot steam and juice, so open them with care. Walnuts are a tree nut. Keep the dip cold and refrigerate within 2 hours.",
+    "fil": "May mainit na singaw at katas sa loob ng bell pepper kaya buksan nang maingat. Tree nut ang walnut. Panatilihing malamig ang sawsawan at ilagay sa ref sa loob ng 2 oras.",
+    "it": "I peperoni trattengono vapore e succo bollenti: aprili con cura. Le noci sono frutta a guscio. Tieni la salsa al freddo e mettila in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/aarti-sequeira/roasted-red-pepper-and-walnut-dip-muhummara-recipe-1952472",
+      "title": "Roasted Red Pepper and Walnut Dip (Muhummara)"
+    },
+    {
+      "url": "https://www.loveandlemons.com/MUHAMMARA",
+      "title": "Muhammara"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients. The half lemon of the book, doubled, is one lemon. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the pictures show pomegranate seeds and parsley on top, which the book does not name and are left out."
+}

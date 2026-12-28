@@ -1,0 +1,260 @@
+{
+  "id": "ghapama",
+  "about": {
+    "en": "Small pumpkins baked whole with a filling of rice, apricots, raisins and walnuts, sweetened with honey and cinnamon. Each is cut into wedges at the table.",
+    "fil": "Maliliit na kalabasang inihurno nang buo, may palamang kanin, apricot, pasas at walnut, pinatamis ng honey at cinnamon. Hinihiwa sa mesa.",
+    "it": "Piccole zucche cotte intere in forno, ripiene di riso, albicocche, uvetta e noci, profumate di miele e cannella. Si tagliano a spicchi in tavola."
+  },
+  "drink": {
+    "en": "Apricot juice",
+    "fil": "Apricot juice",
+    "it": "Succo di albicocca"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 115,
+    "wait": 10
+  },
+  "place": {
+    "en": "Celebration tables across the country",
+    "fil": "Mga handaan sa buong bansa",
+    "it": "Le tavole di festa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sugar pumpkins",
+            "fil": "Maliliit na matamis na kalabasa",
+            "it": "Zucche dolci piccole"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 900 g each",
+            "fil": "mga 900 g bawat isa",
+            "it": "circa 900 g l'una"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice",
+            "fil": "Bigas",
+            "it": "Riso"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          },
+          "how": {
+            "en": "short or medium grain",
+            "fil": "short o medium grain",
+            "it": "a chicco tondo o medio"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa bigas",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried apricots",
+            "fil": "Tuyong apricot",
+            "it": "Albicocche secche"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Raisins",
+            "fil": "Pasas",
+            "it": "Uvetta"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Walnuts",
+            "fil": "Walnut",
+            "it": "Noci"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "broken",
+            "fil": "pinira-piraso",
+            "it": "spezzettate"
+          }
+        },
+        {
+          "food": {
+            "en": "Honey",
+            "fil": "Honey (pulot)",
+            "it": "Miele"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted; half for the pumpkins, half for the filling",
+            "fil": "tinunaw; kalahati sa kalabasa, kalahati sa palaman",
+            "it": "fuso; metà per le zucche, metà per il ripieno"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "half in each pumpkin",
+            "fil": "hatiin sa dalawang kalabasa",
+            "it": "metà in ogni zucca"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 180°C. Cut a lid off each pumpkin and scrape out all seeds and strings.",
+        "fil": "Painitin ang oven sa 180°C. Putulin ang takip ng bawat kalabasa at alisin ang lahat ng buto at himaymay.",
+        "it": "Scalda il forno a 180°C. Taglia la calotta a ogni zucca e togli semi e filamenti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush the insides with half the butter and sprinkle with half the salt.",
+        "fil": "Pahiran ang loob ng kalahati ng butter at budburan ng kalahati ng asin.",
+        "it": "Spennella l'interno con metà del burro e cospargi con metà del sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the rice in its water until half cooked, then drain.",
+        "fil": "Pakuluan ang bigas sa tubig nito hanggang kalahating luto, saka salain.",
+        "it": "Lessa il riso nella sua acqua fino a metà cottura, poi scolalo."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Mix the rice with the apricots, raisins, walnuts, honey, cinnamon, remaining butter and salt.",
+        "fil": "Haluin ang kanin sa apricot, pasas, walnut, honey, cinnamon, natirang butter at asin.",
+        "it": "Mescola il riso con albicocche, uvetta, noci, miele, cannella, burro e sale rimasti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill the pumpkins loosely, leaving room for the rice to swell. Add the hot water and put the lids on.",
+        "fil": "Punuin nang maluwag ang kalabasa at mag-iwan ng puwang para umalsa ang kanin. Ibuhos ang mainit na tubig at takpan.",
+        "it": "Riempi le zucche senza premere, lasciando spazio al riso. Versa l'acqua calda e rimetti i coperchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake on a tray for 75 to 100 minutes, until a knife slides into the flesh and the rice is soft.",
+        "fil": "Ihurno sa tray nang 75 hanggang 100 minuto, hanggang tumusok nang madali ang kutsilyo sa laman at malambot ang kanin.",
+        "it": "Cuoci su una teglia per 75-100 minuti, finché il coltello entra facilmente nella polpa e il riso è tenero."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Let them rest, then slice into wedges and serve.",
+        "fil": "Pagpahingahin, saka hiwain at ihain.",
+        "it": "Lascia riposare, poi taglia a spicchi e servi."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "Cut the pumpkins on a steady board with the blade moving away from your hand. Honey is not for babies under 1. Chill leftover rice and pumpkin within 2 hours.",
+    "fil": "Hiwain ang kalabasa sa matatag na sangkalan, palayo sa kamay ang talim. Bawal ang honey sa batang wala pang 1 taon. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Taglia le zucche su un tagliere stabile, con la lama lontana dalla mano. Niente miele ai bambini sotto 1 anno. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://festival.si.edu/blog/armenian-recipe-ghapama-stuffed-pumpkin",
+      "title": "Armenian recipe: ghapama, stuffed pumpkin"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/ghapama/856h8t8zl",
+      "title": "Ghapama (SBS Food)"
+    },
+    {
+      "url": "https://tasteofbeirut.com/stuffed-pumpkin-ghapama",
+      "title": "Stuffed pumpkin (Ghapama)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The water for the rice and the oven going on first are added. Two small pumpkins are used, not one big one, so that the book's baking time holds. One picture shows apple pieces in the filling; the book has none, so they are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

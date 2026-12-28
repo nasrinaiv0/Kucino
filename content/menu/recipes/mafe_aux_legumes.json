@@ -1,0 +1,265 @@
+{
+  "id": "mafe_aux_legumes",
+  "about": {
+    "en": "Sweet potato, carrots and cabbage simmered in a peanut and tomato sauce, spooned over steamed rice.",
+    "fil": "Kamote, karot at repolyo na pinakuluan sa sauce na mani at tomato paste, ibinubuhos sa mainit na kanin.",
+    "it": "Patata dolce, carote e cavolo cotti in una salsa di arachidi e pomodoro, serviti sul riso al vapore."
+  },
+  "drink": {
+    "en": "Bissap",
+    "fil": "Bissap (inuming hibiscus)",
+    "it": "Bissap (bevanda di ibisco)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "West Africa",
+    "fil": "Kanlurang Africa",
+    "it": "L'Africa occidentale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato paste",
+            "fil": "Tomato paste",
+            "it": "Concentrato di pomodoro"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Peanut butter",
+            "fil": "Peanut butter",
+            "it": "Burro di arachidi"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "unsweetened",
+            "fil": "walang asukal",
+            "it": "senza zucchero"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot; look for \"vegetarian\" on the label if bought",
+            "fil": "mainit; hanapin ang \"vegetarian\" sa label kung nabili",
+            "it": "caldo; se comprato, cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet potatoes",
+            "fil": "Kamote",
+            "it": "Patate dolci"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled and cubed",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "sbucciate e a cubi"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiniwa",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked rice",
+            "fil": "Kanin",
+            "it": "Riso cotto"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "freshly cooked and hot",
+            "fil": "bagong saing at mainit",
+            "it": "appena cotto e caldo"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Fry the onions in the oil until soft.",
+        "fil": "Igisa ang sibuyas sa mantika hanggang lumambot.",
+        "it": "Soffriggi le cipolle nell'olio finché sono morbide."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the tomato paste and stir.",
+        "fil": "Ilagay ang tomato paste at haluin.",
+        "it": "Aggiungi il concentrato di pomodoro e mescola."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Whisk the peanut butter with some hot stock until smooth.",
+        "fil": "Batihin ang peanut butter sa kaunting mainit na sabaw hanggang makinis.",
+        "it": "Sbatti il burro di arachidi con un po' di brodo caldo finché è liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add it to the pan with the rest of the stock, sweet potatoes and carrots.",
+        "fil": "Ilagay sa kaldero kasama ang natirang sabaw, kamote at karot.",
+        "it": "Versalo nella pentola con il resto del brodo, patate dolci e carote."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer gently.",
+        "fil": "Pakuluan nang mahina.",
+        "it": "Cuoci a fuoco dolce."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Add the cabbage and cook until all is tender, stirring often.",
+        "fil": "Ilagay ang repolyo at lutuin hanggang malambot lahat, haluin nang madalas.",
+        "it": "Aggiungi il cavolo e cuoci finché tutto è tenero, mescolando spesso."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Season with salt and spoon over the hot rice.",
+        "fil": "Timplahan ng asin at ibuhos sa mainit na kanin.",
+        "it": "Regola di sale e versa sul riso caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Peanut sauce catches easily and spits: keep the heat low. This has peanuts: tell everyone. Chill leftovers within 2 hours.",
+    "fil": "Madaling dumikit at tumilamsik ang peanut sauce: mahina ang apoy. May mani ito: sabihan ang lahat. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La salsa di arachidi si attacca e schizza: fuoco basso. Ci sono arachidi: avvisa tutti. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.lovefood.com/recipes/amp/168794/vegetable-mafe-stew-recipe",
+      "title": "Vegetable mafe stew recipe"
+    },
+    {
+      "url": "https://thehealthyfoodie.com/senegalese-mafe/",
+      "title": "Senegalese Mafé"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/senegalese-mafe-recipe-1951422.amp",
+      "title": "Senegalese Mafé"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. Nothing is added to the book's list; part of the stock thins the peanut butter first. The peanuts and parsley on top in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

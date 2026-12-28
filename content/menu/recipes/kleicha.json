@@ -1,0 +1,214 @@
+{
+  "id": "kleicha",
+  "about": {
+    "en": "Tender spiral date cookies scented with cardamom, with toasted sesame seeds on the buttery rolls.",
+    "fil": "Malambot na cookies na pa-ikid na may palamang dates at bango ng cardamom, may linga sa ibabaw.",
+    "it": "Teneri biscotti a spirale ai datteri, profumati al cardamomo, con semi di sesamo sulla pasta burrosa."
+  },
+  "drink": {
+    "en": "Iraqi black tea",
+    "fil": "Iraqi black tea",
+    "it": "Tè nero iracheno"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 22,
+    "wait": 45
+  },
+  "place": {
+    "en": "Family kitchens all over the country, for holidays and special days",
+    "fil": "Mga kusina ng pamilya sa buong bansa, tuwing pista at espesyal na araw",
+    "it": "Le cucine di famiglia di tutto il paese, per le feste e le occasioni"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted and cooled",
+            "fil": "tinunaw at pinalamig",
+            "it": "fuso e raffreddato"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito di birra istantaneo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm milk",
+            "fil": "Maligamgam na gatas",
+            "it": "Latte tiepido"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Date paste",
+            "fil": "Date paste",
+            "it": "Pasta di datteri"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cardamom",
+            "fil": "Giniling na cardamom",
+            "it": "Cardamomo in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "only if the date paste is stiff",
+            "fil": "kung matigas lang ang date paste",
+            "it": "solo se la pasta di datteri è dura"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the flour, yeast and sugar. Rub in the butter, add most of the milk and knead for 5 minutes.",
+        "fil": "Paghaluin ang harina, yeast at asukal. Ihalo ang mantikilya gamit ang daliri, idagdag ang karamihan ng gatas at masahin nang 5 minuto.",
+        "it": "Mescola farina, lievito e zucchero. Lavora dentro il burro, aggiungi quasi tutto il latte e impasta per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cover and rest for 45 minutes. Heat the oven to 180°C.",
+        "fil": "Takpan at pahingahin nang 45 minuto. Painitin ang oven sa 180°C.",
+        "it": "Copri e lascia riposare 45 minuti. Scalda il forno a 180°C."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Work the cardamom into the date paste, softening it with the warm water if needed.",
+        "fil": "Ihalo ang cardamom sa date paste, palambutin gamit ang maligamgam na tubig kung kailangan.",
+        "it": "Lavora il cardamomo nella pasta di datteri, ammorbidendola con l'acqua tiepida se serve."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the dough in 2. Roll each into a thin rectangle between sheets of baking paper.",
+        "fil": "Hatiin ang masa sa 2. Igulong ang bawat isa na manipis na parihaba sa pagitan ng baking paper.",
+        "it": "Dividi l'impasto in 2. Stendi ognuno in un rettangolo sottile tra due fogli di carta forno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread the date paste over, roll up tightly and cut each log into 8 thick slices.",
+        "fil": "Ipahid ang date paste, igulong nang mahigpit at hatiin ang bawat rolyo sa 8 makakapal na hiwa.",
+        "it": "Spalma i datteri, arrotola stretto e taglia ogni rotolo in 8 fette spesse."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lay on a lined tray, brush with the remaining milk and add the sesame seeds.",
+        "fil": "Ilatag sa tray na may papel, pahiran ng natirang gatas at budburan ng linga.",
+        "it": "Disponi su una teglia rivestita, spennella col latte rimasto e aggiungi il sesamo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 18 to 22 minutes until lightly browned.",
+        "fil": "Ihurno nang 18 hanggang 22 minuto hanggang bahagyang mamula.",
+        "it": "Cuoci per 18-22 minuti finché sono appena dorati."
+      },
+      "minutes": 22
+    }
+  ],
+  "safety": {
+    "en": "The date filling gets very hot: let the cookies cool before eating. Check the date paste for bits of stone. Store airtight and eat within 4 days.",
+    "fil": "Napakainit ng palamang dates: palamigin muna ang cookies. Tingnan kung may piraso ng buto ang date paste. Itago sa saradong lalagyan at ubusin sa loob ng 4 na araw.",
+    "it": "Il ripieno di datteri scotta: lascia raffreddare i biscotti. Controlla che la pasta di datteri non abbia pezzi di nocciolo. Conserva chiusi e consuma entro 4 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://boroughmarket.org.uk/recipes/kleicha",
+      "title": "Kleicha (date and cardamom cookies)"
+    },
+    {
+      "url": "https://www.unicornsinthekitchen.com/kleicha-iraqi-date-cookies/",
+      "title": "Kleicha (Iraqi date cookies)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The date paste is bought ready. The spoon of warm water is added. Two logs of 8 give the book's eight slices for two, doubled. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

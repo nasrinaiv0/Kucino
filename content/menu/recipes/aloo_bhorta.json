@@ -1,0 +1,202 @@
+{
+  "id": "aloo_bhorta",
+  "about": {
+    "en": "Warm potatoes mashed by hand with mustard oil, toasted red chilli, red onion and coriander. A side dish, usually eaten with rice.",
+    "fil": "Mainit na patatas na niligis na may mustard oil, tinustang pulang sili, pulang sibuyas at wansoy. Ulam-pandagdag na karaniwang kasabay ng kanin.",
+    "it": "Patate calde schiacciate a mano con olio di senape, peperoncino rosso tostato, cipolla rossa e coriandolo. Un contorno che di solito accompagna il riso."
+  },
+  "drink": {
+    "en": "Lemon tea",
+    "fil": "Lemon tea (tsaang may lemon)",
+    "it": "Tè al limone"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking all over the country",
+    "fil": "Lutong-bahay sa buong bansa",
+    "it": "Cucina di casa in tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and cubed",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "sbucciate e a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per la cottura"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the water",
+            "fil": "Asin para sa tubig",
+            "it": "Sale per l'acqua"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Mustard oil",
+            "fil": "Mustard oil",
+            "it": "Olio di senape"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "food grade, one sold for cooking",
+            "fil": "pang-pagkain, iyong ibinebentang panluto",
+            "it": "alimentare, venduto per cucinare"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and cube the potatoes. Boil them in the salted water until a knife goes in easily, then drain.",
+        "fil": "Balatan at hiwaing kubo ang patatas. Pakuluan sa tubig na may asin hanggang madaling matusok ng kutsilyo, saka salain.",
+        "it": "Sbuccia le patate e tagliale a cubetti. Lessale nell'acqua salata finché il coltello entra facilmente, poi scolale."
+      },
+      "minutes": 17
+    },
+    {
+      "text": {
+        "en": "Leave the potatoes in the hot empty pot for a moment so the steam dries them.",
+        "fil": "Iwan sandali ang patatas sa mainit na kalderong walang tubig para matuyo sa singaw.",
+        "it": "Lascia un momento le patate nella pentola calda vuota, così si asciugano."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the chillies in a dry pan for 30 seconds on each side. Cool, then crush them coarsely.",
+        "fil": "Itusta ang sili sa tuyong kawali nang 30 segundo bawat panig. Palamigin, saka durugin nang magaspang.",
+        "it": "Tosta i peperoncini in padella asciutta 30 secondi per lato. Lasciali raffreddare e sbriciolali grossi."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Mix the sliced onion, coriander, crushed chillies, mustard oil and salt with clean hands.",
+        "fil": "Paghaluin ng malinis na kamay ang sibuyas, wansoy, dinurog na sili, mustard oil at asin.",
+        "it": "Mescola con le mani pulite cipolla, coriandolo, peperoncini, olio di senape e sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mash the warm potatoes with a fork, fold in the onion mixture and shape into small mounds.",
+        "fil": "Ligisin ng tinidor ang mainit na patatas, ihalo ang timpladang sibuyas at hubugin nang maliliit na bunton.",
+        "it": "Schiaccia le patate calde con una forchetta, incorpora il condimento e forma piccoli mucchietti."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash your hands before mixing by hand. Toasting chillies gives off sharp smoke, so open a window. Put leftovers in the fridge within 2 hours.",
+    "fil": "Maghugas ng kamay bago maghalo. Matapang ang usok ng tinutustang sili kaya magbukas ng bintana. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lava le mani prima di impastare. I peperoncini tostati fanno un fumo pungente: apri la finestra. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/recipes/aloo-bhorta-spiced-potato-mash",
+      "title": "Aloo Bhorta (Spiced Potato Mash)"
+    },
+    {
+      "url": "https://bongeats.com/recipe/aloo-bhorta",
+      "title": "Aloo Bhorta"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The water and salt for boiling are added. In some countries pure mustard oil is sold only marked for external use; the book asks for a food-grade one, so check the label. The onion bowl and the drink in the table picture are not part of the recipe. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

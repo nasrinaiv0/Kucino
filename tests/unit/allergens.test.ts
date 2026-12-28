@@ -69,6 +69,7 @@ test('the rules read a line as a cook would', () => {
   assert.deepEqual(of('White vinegar'), ['', 'sulphites'])
   assert.deepEqual(of('Soy sauce')[0], 'soy wheat')
   assert.deepEqual(of('Worcestershire sauce')[0], 'fish wheat sulphites')
+  assert.deepEqual(of('Vegetarian Worcestershire sauce'), ['sulphites', 'soy wheat celery'])
   // Near one of the words, and none of them.
   for (const line of ['Shortbread', 'Buckwheat flour', 'Strong white flour', 'Fresh horseradish root'])
     assert.ok(!heldBy([line]).contains.includes('sesame') && !heldBy([line]).may.includes('sesame'), line)

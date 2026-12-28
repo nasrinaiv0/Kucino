@@ -1,0 +1,189 @@
+{
+  "id": "peach_cobbler",
+  "about": {
+    "en": "Ripe peach slices bubbling under a golden biscuit crust with a little cinnamon.",
+    "fil": "Hinog na hiwa ng peach na kumukulo sa ilalim ng ginintuang biskwit na balat na may kaunting cinnamon.",
+    "it": "Fette di pesca matura che sobbollono sotto una crosta dorata di frolla soffice, con un po' di cannella."
+  },
+  "drink": {
+    "en": "Iced tea",
+    "fil": "Iced tea",
+    "it": "Tè freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 10
+  },
+  "place": {
+    "en": "The South",
+    "fil": "Ang Timog",
+    "it": "Il Sud"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Peaches",
+            "fil": "Peach",
+            "it": "Pesche"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "ripe, pitted and sliced",
+            "fil": "hinog, alis ang buto at hiniwa",
+            "it": "mature, senza nocciolo, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the fruit, half for the topping",
+            "fil": "kalahati sa prutas, kalahati sa topping",
+            "it": "metà per la frutta, metà per la copertura"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito in polvere per dolci"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "freddo"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 190°C. Slice the peaches and remove the pits.",
+        "fil": "Painitin ang oven sa 190°C. Hiwain ang peach at alisin ang buto.",
+        "it": "Scalda il forno a 190°C. Affetta le pesche e togli i noccioli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toss them with half the sugar and the cinnamon in a baking dish.",
+        "fil": "Haluin sa kalahati ng asukal at cinnamon sa hulmahan.",
+        "it": "Mescolale in una pirofila con metà dello zucchero e la cannella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rub the cold butter into the flour, baking powder and remaining sugar until crumbly.",
+        "fil": "Lamasin ang malamig na butter sa harina, baking powder at natirang asukal hanggang parang buhangin.",
+        "it": "Sbriciola il burro freddo con farina, lievito e lo zucchero rimasto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix in the milk and drop spoonfuls of the dough over the peaches.",
+        "fil": "Ihalo ang gatas at maglagay ng kutsara-kutsarang masa sa ibabaw ng peach.",
+        "it": "Unisci il latte e distribuisci l'impasto a cucchiaiate sulle pesche."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 30-35 minutes until the top is golden and cooked through in the thickest spot.",
+        "fil": "Ihurno 30-35 minuto hanggang ginintuan at luto ang pinakamakapal na parte.",
+        "it": "Inforna 30-35 minuti, finché è dorata e cotta nel punto più spesso."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Rest for 10 minutes before serving.",
+        "fil": "Pahingahin nang 10 minuto bago ihain.",
+        "it": "Lascia riposare 10 minuti prima di servire."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "The fruit juices under the crust stay very hot, so rest it before serving. Put leftovers in the fridge within 2 hours.",
+    "fil": "Napakainit pa ng katas ng prutas sa ilalim kaya pahingahin muna. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il succo di frutta sotto la crosta resta bollente: lasciala riposare. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.livewellbakeoften.com/homemade-peach-cobbler/",
+      "title": "Homemade peach cobbler"
+    },
+    {
+      "url": "https://www.onceuponachef.com/recipes/peach-cobbler.html",
+      "title": "Peach cobbler"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing is added to the ingredients. The scoop of ice cream in one picture is not in the book and is left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}
