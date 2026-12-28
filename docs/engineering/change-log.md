@@ -806,3 +806,32 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Opening:** the making of the copy is fetched behind the first page and kept, so the code before the app opens stays under its limit (416 of 420 KiB).
 - **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
 - **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.
+
+## 28 December, six rebuilt dishes in 3D (Claude)
+
+- **Six dishes built anew from their photographs** passed the check of a second reader, who scored each 8 of 10: galbi, tteokbokki, masala dosa, dongpo pork, pav bhaji and karimeen pollichathu. The first two replace their old models. The other four had photographs only and now stand on their page in 3D, so 46 dishes to come do. Meat, bones, rice cakes, onion and sesame are bodies of their own, not a raised picture.
+- **How wet each spot is** is painted into these six by the forge, and the viewer follows it: sauce shines, bread does not (`viewer/moist.ts`). Parts the eye passes through are drawn from the lowest face up (`viewer/clear.ts`). A plate of brushed metal mirrors the lamp as a streak (`viewer/metal.ts`). Only a model that carries these marks gets them. Two of the 40 older dishes were drawn before and after, and not one dot changed.
+- **Lighter files** (`tools/slim.ts`, run by `tools/plated.ts`). It takes out triangles that move a surface by less than a tenth of a millimetre, about half a dot on a phone, and is stricter with polished vessels, whose mirrored lines broke at first. Pictures become 1024 dots wide, their bumps 720. In KB, before and after:
+
+| Dish | Full | Light | Triangles, full |
+| --- | --- | --- | --- |
+| Galbi | 6,727 to 1,905 | 2,079 to 1,220 | 291,726 to 121,909 |
+| Tteokbokki | 6,593 to 2,266 | 2,072 to 1,463 | 252,143 to 137,252 |
+| Masala dosa | 3,071 to 1,576 | 1,119 to 1,051 | 131,213 to 60,359 |
+| Dongpo pork | 2,582 to 1,293 | 1,080 to 955 | 112,047 to 48,613 |
+| Pav bhaji | 2,205 to 1,170 | 822 to 990 | 135,266 to 71,464 |
+| Karimeen pollichathu | 2,572 to 1,248 | 1,007 to 838 | 109,304 to 37,441 |
+
+- **Found by looking:** the first slimmed dongpo pork had dark tears in its skin. A fine fold has corners that look down, and once the fold was flat they lit whole triangles from the wrong side. `tools/mend.ts` turns such a corner when the surface around it has grown.
+- The limits of `tools/validate.ts` did not change. The light model of pav bhaji grew, because one photograph that many pieces wear now keeps its full size there too.
+- **Looked at** in this version's viewer, full and light, from the front, the back, low and close, beside the pictures of the check. No dish looks worse in the end, so none stayed out.
+- **What the check left open,** none of it stopped a dish:
+  - Galbi: from behind, a smooth orange-brown band along the cut edge. The plate is yellower and flatter than in the photograph.
+  - Tteokbokki: a raised pale ring round the yolk. The rice cakes have round ends and a dull tan surface, not slanting cuts.
+  - Masala dosa: the potato is smooth and waxy, the tear a clean cut. A thin seam runs along the side, and the pattern inside the open end is mirrored.
+  - Dongpo pork: one band of fat and one of meat, where the photograph has several with fibres. The skin is lighter and less wet.
+  - Pav bhaji: the sides of the buns are smooth and shine like wax. The coriander is wet and lumpy, the lemons have no peel.
+  - Karimeen pollichathu: tail and fins are thick and ribbed like shells. From above, dark notches in the rim beside the leaf.
+- **The builder and the forge that made these six are not in this branch.** The scripts here cannot make them again. See [tools/plated/README.md](../../tools/plated/README.md).
+- **Not done:** nothing was tried on a phone. The other rebuilt dishes did not pass the check and stay out.
+- **Tests:** `tests/unit/moist.test.ts`, `tests/unit/slim.test.ts`, `tests/unit/mend.test.ts`, and two of the six in `tests/e2e/plated.spec.ts`.

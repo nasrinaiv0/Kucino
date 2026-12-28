@@ -33,7 +33,7 @@ export async function loadModel(buffer: ArrayBuffer, shadow: boolean, signal?: A
   discard(brought, texturesOf(scene))
   scene.traverse((node) => {
     if (!(node instanceof Mesh)) return
-    node.castShadow = shadow && !node.material.transparent
+    node.castShadow = shadow && (!node.material.transparent || node.userData.casts === true)
     node.receiveShadow = shadow
   })
   return scene
