@@ -1,0 +1,202 @@
+{
+  "id": "che_chuoi",
+  "about": {
+    "en": "Soft banana slices and small tapioca pearls in sweet coconut milk, topped with roasted peanuts.",
+    "fil": "Malambot na hiwa ng saging at maliliit na sago sa matamis na gata, may inihaw na mani sa ibabaw.",
+    "it": "Fette di banana morbide e piccole perle di tapioca nel latte di cocco dolce, con arachidi tostate."
+  },
+  "drink": {
+    "en": "Iced lotus tea",
+    "fil": "Malamig na lotus tea",
+    "it": "Tè al loto freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 20,
+    "wait": 20
+  },
+  "place": {
+    "en": "The south, where small sweet bananas are simmered in coconut milk",
+    "fil": "Sa timog, kung saan niluluto sa gata ang maliliit na matamis na saging",
+    "it": "Il sud, dove le piccole banane dolci si cuociono nel latte di cocco"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Firm ripe bananas",
+            "fil": "Hinog pero matigas na saging",
+            "it": "Banane mature ma sode"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "or 8 small ones",
+            "fil": "o 8 maliliit",
+            "it": "oppure 8 piccole"
+          }
+        },
+        {
+          "food": {
+            "en": "Small tapioca pearls",
+            "fil": "Maliliit na sago",
+            "it": "Perle piccole di tapioca"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": null,
+          "how": {
+            "en": "cool, to cover",
+            "fil": "malamig, lubog",
+            "it": "fresca, a coprire"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "plus a splash if needed",
+            "fil": "at kaunti pa kung kailangan",
+            "it": "più un goccio se serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Inihaw na mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "tritate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the tapioca pearls in cool water for 20 minutes and drain.",
+        "fil": "Ibabad ang sago sa malamig na tubig nang 20 minuto at salain.",
+        "it": "Metti la tapioca in acqua fresca per 20 minuti e scolala."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Peel the bananas and slice them on the diagonal.",
+        "fil": "Balatan ang saging at hiwain nang pahilis.",
+        "it": "Sbuccia le banane e tagliale in diagonale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the pearls in the 300 ml of water for 8 to 10 minutes, stirring often. Add a splash if needed.",
+        "fil": "Pakuluan ang sago sa 300 ml na tubig nang 8 hanggang 10 minuto, haluin nang madalas. Dagdagan ng kaunting tubig kung kailangan.",
+        "it": "Fai sobbollire le perle nei 300 ml d'acqua per 8-10 minuti, mescolando spesso. Aggiungi un goccio se serve."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the coconut milk, sugar and salt. Simmer gently until the pearls turn translucent, about 5 minutes.",
+        "fil": "Ihalo ang gata, asukal at asin. Pakuluan nang mahina hanggang lumiwanag ang sago, mga 5 minuto.",
+        "it": "Unisci latte di cocco, zucchero e sale. Fai sobbollire piano finché le perle sono traslucide, circa 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the bananas and poach for 3 minutes, until soft but still whole.",
+        "fil": "Idagdag ang saging at lutuin nang 3 minuto, hanggang malambot pero buo pa.",
+        "it": "Aggiungi le banane e cuoci per 3 minuti, finché sono morbide ma intere."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Ladle into bowls and top with the crushed peanuts.",
+        "fil": "Isandok sa mangkok at lagyan ng dinurog na mani.",
+        "it": "Distribuisci nelle ciotole e completa con le arachidi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Peanuts are a strong allergen: leave them off if unsure. Refrigerate leftovers within 2 hours and eat within a day, reheating until steaming.",
+    "fil": "Matinding allergen ang mani: huwag lagyan kung hindi sigurado. Ilagay sa ref ang tira sa loob ng 2 oras at ubusin sa loob ng isang araw, initin hanggang umusok.",
+    "it": "Le arachidi sono un allergene forte: non metterle se hai dubbi. Metti gli avanzi in frigo entro 2 ore e consumali entro un giorno, scaldandoli finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://www.pbs.org/food/recipes/che-chuoi-warm-bananas-and-tapioca-pearls-in-coconut",
+      "title": "Che chuoi (warm bananas and tapioca pearls in coconut)"
+    },
+    {
+      "url": "https://www.hungryhuy.com/vietnamese-banana-coconut-tapioca-dessert-che-chuoi/",
+      "title": "Vietnamese banana coconut tapioca dessert"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The soaking water is added. The book's pinch of salt is given as 1/4 tsp. The pictures show small bananas. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

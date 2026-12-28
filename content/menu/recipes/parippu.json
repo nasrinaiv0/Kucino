@@ -1,0 +1,256 @@
+{
+  "id": "parippu",
+  "about": {
+    "en": "Red lentils cooked soft with turmeric and garlic, then enriched with coconut milk. Mustard seeds and curry leaves sizzled in coconut oil go on top.",
+    "fil": "Pulang lentil na pinalambot na may turmeric at bawang, saka nilagyan ng gata. Sa ibabaw, mustard seeds at curry leaves na iginisa sa mantika ng niyog.",
+    "it": "Lenticchie rosse cotte morbide con curcuma e aglio, poi arricchite con latte di cocco. Sopra, semi di senape e foglie di curry sfrigolati in olio di cocco."
+  },
+  "drink": {
+    "en": "Ceylon tea",
+    "fil": "Ceylon tea",
+    "it": "Tè di Ceylon"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking all over the island",
+    "fil": "Lutong-bahay sa buong isla",
+    "it": "Cucina di casa in tutta l'isola"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Red lentils",
+            "fil": "Pulang lentil",
+            "it": "Lenticchie rosse"
+          },
+          "amount": {
+            "min": "280",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquate"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced; one for the pot, one for the top",
+            "fil": "hiniwa; isa sa kaldero, isa sa ibabaw",
+            "it": "affettate; una in pentola, una per il condimento"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "ground",
+            "fil": "giniling",
+            "it": "in polvere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata ng niyog",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut oil",
+            "fil": "Mantika ng niyog",
+            "it": "Olio di cocco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Mustard seeds",
+            "fil": "Mustard seeds (buto ng mustasa)",
+            "it": "Semi di senape"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "broken up",
+            "fil": "pinagpira-piraso",
+            "it": "spezzati"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Curry leaves",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "leaf"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the lentils. Slice the onions and garlic.",
+        "fil": "Hugasan ang lentil. Hiwain ang sibuyas at bawang.",
+        "it": "Sciacqua le lenticchie. Affetta cipolle e aglio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put the lentils, half of the onion, the garlic, turmeric and water in a pot.",
+        "fil": "Ilagay sa kaldero ang lentil, kalahati ng sibuyas, bawang, turmeric at tubig.",
+        "it": "Metti in pentola lenticchie, metà delle cipolle, aglio, curcuma e acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer for 15 to 18 minutes until very soft, stirring now and then.",
+        "fil": "Pakuluan nang mahina nang 15 hanggang 18 minuto hanggang napakalambot, haluin paminsan-minsan.",
+        "it": "Fai sobbollire da 15 a 18 minuti, finché sono molto morbide, mescolando ogni tanto."
+      },
+      "minutes": 17
+    },
+    {
+      "text": {
+        "en": "Add the coconut milk and salt and cook gently for 5 minutes more.",
+        "fil": "Idagdag ang gata at asin at lutuin nang mahina nang 5 minuto pa.",
+        "it": "Aggiungi latte di cocco e sale e cuoci piano altri 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Heat the coconut oil in a small pan, add the mustard seeds and cover while they pop.",
+        "fil": "Initin ang mantika ng niyog sa maliit na kawali, ilagay ang mustard seeds at takpan habang pumuputok.",
+        "it": "Scalda l'olio di cocco in un pentolino, unisci i semi di senape e copri mentre scoppiettano."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the rest of the onion, the chillies and curry leaves. Fry 4 minutes until the onion edges turn golden.",
+        "fil": "Ilagay ang natirang sibuyas, sili at curry leaves. Igisa nang 4 minuto hanggang mag-golden ang gilid ng sibuyas.",
+        "it": "Aggiungi la cipolla rimasta, i peperoncini e il curry. Friggi 4 minuti, finché i bordi della cipolla dorano."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Spoon the hot tempering over the lentils and serve.",
+        "fil": "Ibuhos ang mainit na ginisa sa ibabaw ng lentil at ihain.",
+        "it": "Versa il condimento caldo sulle lenticchie e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Mustard seeds and curry leaves spit in hot oil, so keep a lid near. Refrigerate leftover dal within 2 hours and reheat until it bubbles.",
+    "fil": "Tumitilamsik ang mustard seeds at curry leaves sa mainit na mantika kaya maghanda ng takip. Ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang kumulo.",
+    "it": "Senape e foglie di curry schizzano nell'olio caldo: tieni un coperchio vicino. Metti il dal avanzato in frigo entro 2 ore e scaldalo finché bolle."
+  },
+  "checked": [
+    {
+      "url": "https://hungrylankan.com/recipes/red-lentil-curry-in-three-ways/",
+      "title": "Red Lentil Curry (In three ways)"
+    },
+    {
+      "url": "https://mildlyindian.com/srilankan-daal-parippu-curry/",
+      "title": "Srilankan parippu curry"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The garlic all goes in the pot, as the book only halves the onion for the top. The rice, greens, potatoes and crisp wafer in the pictures are sides the book does not list, so they are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,204 @@
+{
+  "id": "krompirusa",
+  "about": {
+    "en": "Thin pastry rolled around diced potato and onion, coiled into a spiral and baked crisp.",
+    "fil": "Manipis na pastry na binalot sa patatas at sibuyas na hiniwang kubo, inikot nang paikid at hinurnong malutong.",
+    "it": "Sfoglia sottile arrotolata intorno a dadini di patate e cipolla, avvolta a spirale e cotta croccante."
+  },
+  "drink": {
+    "en": "Plain yogurt drink",
+    "fil": "Plain na yogurt drink",
+    "it": "Bevanda allo yogurt bianco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 45,
+    "wait": 10
+  },
+  "place": {
+    "en": "Home bakeries and family kitchens",
+    "fil": "Mga panaderya at kusinang pampamilya",
+    "it": "Forni e cucine di famiglia"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Phyllo sheets",
+            "fil": "Phyllo sheets",
+            "it": "Fogli di pasta fillo"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large; thawed if frozen, kept under a damp cloth",
+            "fil": "malalaki; pinalambot kung frozen, takpan ng basang tela",
+            "it": "grandi; scongelati, coperti con un panno umido"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in 5 mm dice",
+            "fil": "binalatan, hiniwang kubo na 5 mm",
+            "it": "sbucciate, a dadini di 5 mm"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 tbsp in the filling, the rest for the pastry and tins",
+            "fil": "2 tbsp sa palaman, ang iba sa pastry at hulmahan",
+            "it": "2 tbsp nel ripieno, il resto per pasta e teglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 200°C. Mix the potatoes, onions, salt, plenty of pepper and 2 tbsp of the oil.",
+        "fil": "Painitin ang oven sa 200°C. Haluin ang patatas, sibuyas, asin, maraming paminta at 2 tbsp ng mantika.",
+        "it": "Scalda il forno a 200°C. Mescola patate, cipolle, sale, abbondante pepe e 2 tbsp di olio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stack 2 sheets and brush with oil. Lay a sixth of the filling along a long edge and roll into a rope.",
+        "fil": "Pagpatungin ang 2 sheets at pahiran ng mantika. Ilagay ang ikaanim ng palaman sa mahabang gilid at irolyo na parang lubid.",
+        "it": "Sovrapponi 2 fogli e ungili. Metti un sesto del ripieno lungo il lato lungo e arrotola a cordone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Coil the rope in an oiled round dish. Make 2 more and extend the spiral.",
+        "fil": "Ipaikot ang lubid sa bilog na hulmahang may mantika. Gumawa ng 2 pa at ituloy ang paikid.",
+        "it": "Avvolgi il cordone in una teglia tonda unta. Prepara altri 2 e prolunga la spirale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Repeat with the other 6 sheets in a second dish. Brush both pies with oil.",
+        "fil": "Ulitin sa natirang 6 na sheets sa pangalawang hulmahan. Pahiran ng mantika ang dalawa.",
+        "it": "Ripeti con gli altri 6 fogli in una seconda teglia. Ungi entrambe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake for 35 minutes.",
+        "fil": "Ihurno nang 35 minuto.",
+        "it": "Inforna per 35 minuti."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Pour the hot water evenly over both pies. Bake 10 minutes more until the potatoes are tender and the crust crisp.",
+        "fil": "Ibuhos nang pantay ang mainit na tubig sa dalawa. Ihurno pa nang 10 minuto hanggang malambot ang patatas at malutong ang balat.",
+        "it": "Versa l'acqua calda uniformemente sulle due. Cuoci altri 10 minuti, finché le patate sono tenere e la crosta croccante."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Rest the pies before slicing.",
+        "fil": "Pahingahin bago hiwain.",
+        "it": "Lascia riposare prima di tagliare."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "Check that a cube of potato is soft right through. Hot water on a hot dish spits and steams, so pour from a little distance. Put leftovers in the fridge within 2 hours.",
+    "fil": "Tiyaking malambot hanggang loob ang patatas. Tumitilamsik at umuusok ang mainit na tubig sa hulmahan, kaya ibuhos nang may distansya. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Controlla che un dadino di patata sia tenero fino al centro. L'acqua calda sulla teglia schizza e fuma: versala da un po' lontano. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/potato-pies-pita-sa-krompirom/qqv590fqe",
+      "title": "Potato pies (pita sa krompirom)"
+    },
+    {
+      "url": "https://balkanlunchbox.com/make-homemade-phyllo-jufka-potato-pie-recipe-krompirusa",
+      "title": "Make homemade phyllo potato pie, krompirusa"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. Four servings are made as two coiled pies. The 10 minute rest is added. The pictures show a yogurt drink, which is the book's drink and is not in the pie. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: halal is left open, as for the baklava: bought phyllo differs and some holds alcohol."
+}

@@ -8,7 +8,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { z } from 'zod'
-import { readDrafts } from '../apps/api/drafts.ts'
+import { Drafts, readDrafts, readMenuBook } from '../apps/api/drafts.ts'
 import { MAINS, TYPES } from '../apps/mobile/explore/facets.ts'
 import { miniOf } from '../apps/mobile/gallery/mini.ts'
 import { AI_IMAGE, type Photo } from '../apps/mobile/gallery/photos.ts'
@@ -97,20 +97,26 @@ function named(file: string, data: Buffer, part = '') {
 }
 const cover = z.array(id).min(1).max(4)
 const lands = z.array(z.string().regex(/^[A-Z]{2}$/))
+const region = z.strictObject({ id, called: lands.min(1).max(2), with: lands, cover: id })
 /**
- * The owner's menus. One is a list of its dishes in order. The other is a book in regions of the
- * same size: a dish has its place there by its number in the library, so new ones find theirs.
+ * The owner's menus. One is a list of its dishes, each region a stretch of it. The other is a book
+ * in regions of the same size: a dish has its place there by its number in the library, so new ones find theirs.
  */
 export const menus = z.strictObject({
-  vegetarian: z.strictObject({ cover, dishes: z.array(id).min(1) }),
+  vegetarian: z.strictObject({
+    cover,
+    dishes: z.array(id).min(1),
+    /** These are parts of the world and the sweets, and the app has names for them. */
+    regions: z.array(
+      region.extend({ called: lands.max(0), till: z.int().positive() }) satisfies z.ZodType<Region>,
+    ),
+  }),
   europe: z.strictObject({
     cover,
     numbered: z.string().regex(/^[a-z]$/),
     /** Dishes that have their number from another menu. */
     also: z.record(id, z.int().positive()),
-    regions: z.array(
-      z.strictObject({ id, called: lands.min(1).max(2), with: lands, cover: id }) satisfies z.ZodType<Region>,
-    ),
+    regions: z.array(region satisfies z.ZodType<Region>),
   }),
 })
 /** The place of each dish in the menus, and what the app has to know about the menus themselves. */
@@ -128,7 +134,7 @@ export function shelved(known: Dishes, { vegetarian, europe }: Partial<z.infer<t
   }
   const books: Record<Book, Shape> = {
     europe: { cover: europe?.cover ?? [], regions: europe?.regions ?? [] },
-    vegetarian: { cover: vegetarian?.cover ?? [], regions: [] },
+    vegetarian: { cover: vegetarian?.cover ?? [], regions: vegetarian?.regions ?? [] },
   }
   return { places, books, named: [...listed, ...Object.keys(europe?.also ?? {})] }
 }
@@ -175,7 +181,10 @@ export async function menuLibrary(
     books,
     named: listed,
   } = shelved(known, menus.partial().parse(await optionalJSON(join(directory, 'menus.json'), {})))
-  const written = new Map(readDrafts(join(directory, 'recipes')).map((draft) => [draft.id, wholeTime(draft)]))
+  const drafts = readDrafts(join(directory, 'recipes'))
+  const written = new Map(drafts.map((draft) => [draft.id, wholeTime(draft)]))
+  const counted = new Drafts(drafts, readMenuBook(join(directory, 'foods.json')))
+  const healthy = (dish: string) => counted.worked(dish)?.health?.score
   const stray = [...Object.keys(held), ...Object.keys(eaten), ...listed, ...written.keys()].filter(
     (one) => !known[one],
   )
@@ -225,6 +234,7 @@ export async function menuLibrary(
         contains: eaten[dish]?.contains ?? [],
         may: eaten[dish]?.may ?? [...ALLERGENS],
         ...(written.has(dish) && { recipe: true as const, minutes: written.get(dish) ?? 0 }),
+        ...(healthy(dish) !== undefined && { health: healthy(dish) }),
         ...(places.has(dish) && { places: places.get(dish) ?? {} }),
         plate: await raised(dish, held[dish]?.find((one) => one.shot === SHOTS.above)?.from),
         shots: photos.map((one) => [

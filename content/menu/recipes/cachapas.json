@@ -1,0 +1,207 @@
+{
+  "id": "cachapas",
+  "about": {
+    "en": "Tender yellow pancakes of ground fresh corn, folded around milky white cheese and brushed with butter.",
+    "fil": "Malambot na dilaw na pancake na gawa sa giniling na sariwang mais, itinupi sa malinamnam na puting keso at pinahiran ng mantikilya.",
+    "it": "Tenere frittelle gialle di mais fresco macinato, ripiegate su formaggio bianco dolce e spennellate di burro."
+  },
+  "drink": {
+    "en": "Papelón con limón",
+    "fil": "Papelón con limón (tubig ng panutsa na may dayap)",
+    "it": "Papelón con limón (acqua di zucchero di canna e lime)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 10
+  },
+  "place": {
+    "en": "The farming plains of Los Llanos",
+    "fil": "Ang mga kapatagang sakahan ng Los Llanos",
+    "it": "Le pianure agricole di Los Llanos"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh sweet corn kernels",
+            "fil": "Sariwang butil ng matamis na mais",
+            "it": "Chicchi di mais dolce fresco"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "frozen ones, thawed and patted dry, also work",
+            "fil": "puwede ang frozen na pinalambot at pinatuyo",
+            "it": "vanno bene anche surgelati, scongelati e asciugati"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg",
+            "fil": "Itlog",
+            "it": "Uovo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine cornmeal",
+            "fil": "Pinong cornmeal",
+            "it": "Farina di mais fine"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Queso de mano or fresh mozzarella",
+            "fil": "Queso de mano o sariwang mozzarella",
+            "it": "Queso de mano o mozzarella fresca"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced and patted dry; look for \"vegetarian\" on the label",
+            "fil": "hiniwa at pinatuyo; hanapin ang \"vegetarian\" sa label",
+            "it": "a fette, tamponata; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pulse the corn, egg, milk, cornmeal, sugar and salt to a thick, slightly coarse batter.",
+        "fil": "I-pulse ang mais, itlog, gatas, cornmeal, asukal at asin hanggang maging malapot at medyo magaspang na batter.",
+        "it": "Frulla a impulsi mais, uova, latte, farina, zucchero e sale fino a una pastella densa e un po' grossolana."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Let the batter rest for 10 minutes so the cornmeal can swell.",
+        "fil": "Pagpahingahin ang batter nang 10 minuto para lumapot ang cornmeal.",
+        "it": "Lascia riposare la pastella 10 minuti, così la farina si gonfia."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Melt a little butter in a skillet on medium-low heat. Spread a quarter of the batter into a thick pancake.",
+        "fil": "Magtunaw ng kaunting mantikilya sa kawali sa mahina-katamtamang apoy. Ikalat ang sangkapat ng batter na makapal.",
+        "it": "Sciogli un po' di burro in padella a fuoco medio-basso. Stendi un quarto della pastella in una frittella spessa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook for 5 minutes, until set around the edges.",
+        "fil": "Lutuin nang 5 minuto hanggang mabuo ang gilid.",
+        "it": "Cuoci 5 minuti, finché i bordi sono rappresi."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Turn carefully and cook for 3 minutes more, until the middle is firm.",
+        "fil": "Baligtarin nang dahan-dahan at lutuin pa nang 3 minuto hanggang buo ang gitna.",
+        "it": "Gira con delicatezza e cuoci altri 3 minuti, finché il centro è sodo."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Lay cheese slices on half, fold over and warm for 1 minute.",
+        "fil": "Ipatong ang keso sa kalahati, itupi at painitin nang 1 minuto.",
+        "it": "Metti le fette di formaggio su metà, ripiega e scalda 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Brush with butter. Repeat with the rest of the batter and serve warm.",
+        "fil": "Pahiran ng mantikilya. Ulitin sa natitirang batter at ihain habang mainit.",
+        "it": "Spennella di burro. Ripeti con la pastella rimasta e servi calde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The batter holds raw egg: cook until the middle is firm and no longer wet. Use cheese made from pasteurised milk. Put leftovers in the fridge within 2 hours.",
+    "fil": "May hilaw na itlog ang batter: lutuin hanggang buo at hindi na basa ang gitna. Gumamit ng kesong gawa sa pasteurized na gatas. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La pastella contiene uovo crudo: cuoci finché il centro è sodo e non più umido. Usa formaggio di latte pastorizzato. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/fnk/recipes/cachapas-venezuelan-corn-pancakes-9388354",
+      "title": "Cachapas (Venezuelan Corn Pancakes)"
+    },
+    {
+      "url": "https://enrilemoine.com/2016/07/05/cachapas-con-queso-de-mano/",
+      "title": "Cachapas con queso de mano"
+    },
+    {
+      "url": "https://tastingtable.com/1651546/classic-venezuelan-cachapas-recipe",
+      "title": "Classic Venezuelan Cachapas Recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: patting the cheese and thawed corn dry. The corn cobs shown beside the plate are decoration. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

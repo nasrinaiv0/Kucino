@@ -1,17 +1,7 @@
 /** The first three groups of the settings: what this person eats, how the app looks, and cooking. */
 import type { Asked } from '../diet/ask.ts'
 import { offersMeat } from '../diet/choice.ts'
-import {
-  Bone,
-  ForkKnife,
-  Globe,
-  Languages,
-  Microphone,
-  Palette,
-  Play,
-  WarningCircle,
-  Wind,
-} from '../icons.ts'
+import { Bone, ForkKnife, Globe, Languages, Microphone, Palette, Play, Warning, Wind } from '../icons.ts'
 import { welcomeAgain } from '../intro/index.ts'
 import {
   allergiesNow,
@@ -55,7 +45,7 @@ function food({ ask, origin }: Doing) {
   )
   const allergies = rowFor(
     {
-      glyph: WarningCircle,
+      glyph: Warning,
       name: NAMES.allergies(),
       words: WORDS.allergies(),
       about: t(

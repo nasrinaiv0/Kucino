@@ -186,6 +186,7 @@ test('the rarer allergies wait behind one press, and one that was chosen never h
     ...['sesame', 'celery', 'mustard', 'lupin', 'sulphites'],
   ])
   await page.goto('/#/explore')
+  await page.getByRole('searchbox').fill('Falafel')
   await expect(page.locator('.photo-card', { hasText: 'Falafel' }).first()).toContainText('Has sesame')
   await page.goto('/#/dish/falafel')
   await expect(page.getByRole('region', { name: 'Allergy notice' })).toContainText('Has sesame')

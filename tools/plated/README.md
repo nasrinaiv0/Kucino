@@ -9,7 +9,8 @@ These scripts raise a dish of the menu from the owner's own picture of it, taken
 3. **Raise the food** (`solid.py`, `skin.py`). The food becomes a surface with the measured heights. Lamp spots and broad shade are taken out of its colour, because the app brings its own light. Broth stays level and wet around what lies in it.
 4. **Set the pieces** (`make.py`). A large piece, such as a slice of pork, can be a solid of its own.
 5. **Finish in C++** (`../forge`). Rounds edges, adds fine relief, and works out where light is shut out and where it passes through.
-6. **Pack and picture** (`../plated.ts`). A full and a lighter model, and a still for phones without 3D.
+6. **Slim** (`../slim.ts`). Takes out triangles that move a surface by less than a tenth of a millimetre, and makes the pictures as large as a phone can show. `../mend.ts` turns corners that would then light a large triangle from the wrong side.
+7. **Pack and picture** (`../plated.ts`). A full and a lighter model, and a still for phones without 3D.
 
 Three.js then lights the dish, with steam or cold mist over those marked in `dishes.json`.
 
@@ -38,6 +39,17 @@ node tools/plated.ts <made> [dish ...]
 ```
 
 Then look at every picture beside its photograph.
+
+Six dishes were made by a newer builder and a newer forge, which are not in this branch: galbi, tteokbokki, masala_dosa, dongpo_pork, pav_bhaji and karimeen_pollichathu. Their models say so (`forge` in the extras) and `plated.ts` then only slims, packs and pictures them. **Do not make them again with the scripts here:** they would lose their look.
+
+A material may carry these words from that forge, and `apps/mobile/viewer` follows them:
+
+| Word | Meaning |
+| --- | --- |
+| `moist` | The shine picture says for each spot how wet it is: a film in red, roughness in green, liquid in blue |
+| `clear` | The eye passes through: glassy noodles, a film of juice. The corners say how much |
+| `poured` | The bumps on its liquid are the liquid's own |
+| `metal` | How much of a mirror, how worn, how clear the scratches, and which way they run in degrees (-1: round the middle) |
 
 ## `dishes.json`
 

@@ -807,6 +807,33 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
 - **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.
 
+## 28 December, seven more vegetarian menus (Claude)
+
+- **The Vegetarian Table has 200 dishes instead of 60.** The owner sent menus 4 to 10 of the book: 140 dishes, five pictures each, all 700 there. 127 are new to Kucino (library numbers v060 to v186, in the book's order). 13 were already in Kucino without meat and keep their recipe, their 3D and their pictures: pav bhaji, ema datshi, rømmegrøt, karjalanpiirakat, æbleskiver, Kaiserschmarrn, shopska salata, fërgesë, varenyky with cherries, šaltibarščiai, Eton mess, gulab jamun and mango sticky rice.
+- **A dish of its own where Kucino's has meat or fish:** Poutine with Mushroom Gravy, Vegetarian Welsh Rarebit, Bryndzové Halušky with Smoked Tofu, Vegetable Momo, Three-Cup Mushrooms and Som Tam Jay.
+- **Rømmegrøt has five pictures again.** Its fifth showed cured ham and was hidden; the new one shows the same porridge on the table without it.
+- **Pictures:** 636 new ones, 1200 by 1600, made by `tools/library.ts` as before. Each has its best part chosen by eye, and the cut cards were looked at on sheets.
+- **126 dishes say "Coming soon"** until their recipes are written; they show their pictures and their country. Humita en Cazuela is written, from the owner's page, doubled to four.
+- **What each dish holds** (`diet.json`) is read from the book's line of ingredients only: all vegetarian, as the book means its cheeses; halal is undecided for 35 where a bought thing decides (soy sauce, stock, vinegar, vanilla, ice cream, bought sauces) and no for Three-Cup Mushrooms, which names rice wine.
+- **41 countries are new to Kucino.** Their names come from the phone itself, as for the others; Kucino keeps no list of names or flags.
+- **The menu page is long:** 100 rows of two cards on a phone, about 33 screens. It scrolls as before and loads each picture only when it comes near. It has no parts and no search of its own; nothing was redesigned.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers. The test of dishes still to come allows the new vegetarian ones and nothing else.
+
+## 28 December, the 126 recipes of menus 4 to 10 (Claude)
+
+- **Every dish of The Vegetarian Table has its recipe:** 126 new ones, in English, Filipino and Italian. The ingredients, origin, drink and steps are the owner's book, doubled from two to four; water, salt, frying oil and bought parts are added and named in `unsure`. Helpers wrote them from the book and search extracts; nobody has cooked one.
+- **A second reader went through all 126** against the book, the pictures and the safety list, and changed 42. The main ones: Gallo Pinto's safety note now says how dried beans are made safe; Rice and Peas says why its beans are tinned; Num Ansom Chek soaks its rice in the fridge; Luqaimat fills the pan a third with oil, not half; poha, Som Tam Jay and bisi bele bath warn about whole nuts and small children; crema and sour cream ask for one without gelatine; herbs written in millilitres are in grams; Italian ranges said "25 o 30" and now say "25-30".
+- **What each dish holds:** the writers' facts are in `diet.json`. Halal is undecided for 40 of the 127 (was 35): pistachio baklava, knafeh, krompiruša (bought pastry), klepon (pandan paste) and Shwe Yin Aye (bought jelly and bread) are no longer called halal. Fifteen rows changed; `tools/allergy-facts.ts` then added sulphites to Three-Cup Mushrooms and changed no other dish.
+- **A Worcestershire sauce called vegetarian** no longer counts as fish in `tools/allergy-facts.ts` (Codex's domain: section 55 of the review request).
+- **Tests:** `tests/unit/drafts.test.ts` asks for a recipe for every vegetarian dish again and allows only khorkhog to be missing. 403 unit tests pass.
+
+## 29 December, the vegetarian menu by part of the world (Claude)
+
+- **For a person:** 200 dishes in one list were 33 screens. They now stand in eight parts, chosen by picture as in the European menu: East, Southeast, South and West Asia, Africa, Europe, the Americas, and the sweets of everywhere.
+- **How:** `content/menu/menus.json` keeps the dishes in that order and says where each part ends. The names of the parts are in all 71 catalogues, from the Unicode language data (CLDR).
+- **Waiting:** vakalolo, isombe, matapa and kondowole show their pictures and "coming soon". Their recipes are in `content/menu/held` until a food expert has read them: raw cassava is poisonous.
+- **Tests:** every dish is in one part, each part has the picture of its own dish, and only sweets stand under sweets.
+
 ## 29 December, glass that bends and a drop that magnifies (Claude)
 
 - **For a person:** the bar and the round buttons bend the food behind them at the edge, as on iOS 27. A finger on the tabs lifts a drop of clear glass that stands proud of the bar, magnifies the mark under it, follows, and opens the tab it is let go over. Switches have the wide iOS knob, clear while pressed.
@@ -814,6 +841,66 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Speed:** the first version cost twice the page work of a scroll, because the map of the shape was three times as fine as it had to be and went along with every frame. Now it costs what frosted glass costs.
 - **Not done:** Safari cannot bend this way and keeps frosted glass, with the drop. Measured with software drawing only, never on a phone.
 - **Tests:** the shape, the springs on a slow and a fast screen, the drop with a finger, a tap and the keyboard, less motion, more contrast, and a browser that cannot bend.
+
+## 29 December, what is stored and what is not (Claude)
+
+- **Legal texts:** the privacy policy says it in two short lists after "In short", and help points there. Version 2026-12-28.3 of both. How Kucino works did not change. The lists for signed-in people are named in the version that opens signing in.
+- **Less code before the app opens:** the part that splits a large menu by region is fetched when such a menu is opened (418 KiB, limit 420). Without it the menu is one long list.
+- **Tests:** the fingerprints of both texts, all 200 vegetarian dishes counted over eight parts, and the menu without the code that splits it.
+
+## 29 December, one warning triangle (Claude)
+
+- **Owner:** "make this the triangle warning icon", with a picture of the round mark in the allergy notice.
+- **Every allergy mark** is now the soft triangle that already stood on the cards with a warning: the notice on a dish, the list under Safety, Me, Settings and the line in the plan chat. The round one left the icon file.
+- **Tests:** see the pull request.
+
+## 28 December, six rebuilt dishes in 3D (Claude)
+
+- **Six dishes built anew from their photographs** passed the check of a second reader, who scored each 8 of 10: galbi, tteokbokki, masala dosa, dongpo pork, pav bhaji and karimeen pollichathu. The first two replace their old models. The other four had photographs only and now stand on their page in 3D, so 46 dishes to come do. Meat, bones, rice cakes, onion and sesame are bodies of their own, not a raised picture.
+- **How wet each spot is** is painted into these six by the forge, and the viewer follows it: sauce shines, bread does not (`viewer/moist.ts`). Parts the eye passes through are drawn from the lowest face up (`viewer/clear.ts`). A plate of brushed metal mirrors the lamp as a streak (`viewer/metal.ts`). Only a model that carries these marks gets them. Two of the 40 older dishes were drawn before and after, and not one dot changed.
+- **Lighter files** (`tools/slim.ts`, run by `tools/plated.ts`). It takes out triangles that move a surface by less than a tenth of a millimetre, about half a dot on a phone, and is stricter with polished vessels, whose mirrored lines broke at first. Pictures become 1024 dots wide, their bumps 720. In KB, the rebuilt model before and after:
+
+| Dish | Full | Light | Triangles, full |
+| --- | --- | --- | --- |
+| Galbi | 6,727 to 1,905 | 2,079 to 1,220 | 291,726 to 121,909 |
+| Tteokbokki | 6,593 to 2,266 | 2,072 to 1,463 | 252,143 to 137,252 |
+| Masala dosa | 3,071 to 1,576 | 1,119 to 1,051 | 131,213 to 60,359 |
+| Dongpo pork | 2,582 to 1,293 | 1,080 to 955 | 112,047 to 48,613 |
+| Pav bhaji | 2,205 to 1,170 | 822 to 990 | 135,266 to 71,464 |
+| Karimeen pollichathu | 2,572 to 1,248 | 1,007 to 838 | 109,304 to 37,441 |
+
+- **Heavier than what they replace.** The old galbi was 1,135 KB in full and 461 light, the old tteokbokki 1,125 and 478. The new ones are up to three times that and have about twice the triangles in full. Tteokbokki is now the heaviest dish. `content/plated` grows from 78 to 91 MB.
+- **Found by looking:** the first slimmed dongpo pork had dark tears in its skin. A fine fold has corners that look down, and once the fold was flat they lit whole triangles from the wrong side. `tools/mend.ts` turns such a corner when the surface around it has grown.
+- The limits of `tools/validate.ts` did not change. The light model of pav bhaji grew, because one photograph that many pieces wear now keeps its full size there too.
+- **Looked at** in this version's viewer, full and light, from the front, the back, low and close, beside the pictures of the check. No dish looks worse in the end, so none stayed out.
+- **What the check left open,** none of it stopped a dish:
+  - Galbi: from behind, a smooth orange-brown band along the cut edge. The plate is yellower and flatter than in the photograph.
+  - Tteokbokki: a raised pale ring round the yolk. The rice cakes have round ends and a dull tan surface, not slanting cuts.
+  - Masala dosa: the potato is smooth and waxy, the tear a clean cut. A thin seam runs along the side, and the pattern inside the open end is mirrored.
+  - Dongpo pork: one band of fat and one of meat, where the photograph has several with fibres. The skin is lighter and less wet.
+  - Pav bhaji: the sides of the buns are smooth and shine like wax. The coriander is wet and lumpy, the lemons have no peel.
+  - Karimeen pollichathu: tail and fins are thick and ribbed like shells. From above, dark notches in the rim beside the leaf.
+- **The builder and the forge that made these six are not in this branch.** The scripts here cannot make them again. See [tools/plated/README.md](../../tools/plated/README.md).
+- **Not done:** nothing was tried on a phone. The other rebuilt dishes did not pass the check and stay out.
+- **Tests:** `tests/unit/moist.test.ts`, `tests/unit/slim.test.ts`, `tests/unit/mend.test.ts`, and two of the six in `tests/e2e/plated.spec.ts`.
+
+## 29 December, how healthy a dish is (Claude)
+
+- The owner asked for a percentage on every dish, in a red, yellow or green ring. The ring closes the line of marks on every dish card and stands beside the name on a dish's page; pressing it opens the nutrition facts with a line on what the score comes from. No ring is shown where there is no number. The words and the number say it as well as the colour. Calculations and food claims are Codex's domain: [section 56 of the review request](review-request.md) is open and nobody has reviewed this.
+- The rule is the UK nutrient profiling model of 2004/2005 for 100 g as eaten, turned into 70 less 2 a point (`packages/calculation/health.ts`). Its table was confirmed from search extracts; the official PDF could not be opened. [How it works](health.md).
+- `content/menu/foods.json`: 1,660 food names of the 483 menu recipes mapped to 473 foods of the USDA table, values copied by `tools/nutrition.ts`, and 498 decisions about single lines and whole dishes. `content/nutrition.json` gained water as a weight, `produce` marks and the boiled spaghetti of aglio e olio.
+- Result: 314 green, 77 yellow, 79 red, 13 without a percentage and a reason for each. Of the 12 priced recipes four have one (see below). Against the owner's book the energy of a serving is within 10 % for 149 of 200 recipes and within 20 % for 184.
+- The server sends it on the recipe, the card and the packed menu, and a serving from the food tables where the book gives none. `eaten` now measures a spoon of a food whose density is known.
+- Checks: `npm test` 524 tests, 521 pass; the three that fail need `build/library/index.json`, which this worktree does not build, and fail the same way without this change. Typecheck clean, Biome without errors. Not run: the menu pack with pictures, a browser, the hosted build.
+- Known to be rough: cooking losses are applied to a hand-picked 81 lines and dishes only; water that boils off is counted; about 60 dishes were read line by line, not all 483.
+- Later the same day, the priced recipes: their decisions stand in `priced` of `content/menu/foods.json`, and a line without an amount can be weighed at a fewest and a most (`between`): the dish gets a percentage only if no point moves between the two. Aglio e olio 72, lemon gelato 54, pears 74 and tinola 68 have one; adobo, the four sinigang, kare-kare, pancit and halo-halo have none, each with its reason in [the table](health.md). The serving shown on their pages is unchanged, and so are `content/recipes` and the pins in `content/bindings.json`. `npm test`: 538 tests, 535 pass, the same three need the built library.
+- Later again, a decision of the session that draws the ring: where the two ends of a priced recipe lie at most 6 percentage points apart the lower end is its percentage (`CLOSE` in `packages/calculation/health.ts`), so that an estimate never flatters. Pork sinigang 62, beef 68, chicken 68, lamb 66, kare-kare 66 and pancit 62 now have one; adobo (48 to 64) and halo-halo (three foods not in the table) still have none. Ten of the twelve have a percentage. Codex is asked to confirm the 6 in section 56. The menu's 483 recipes are untouched.
+- **Tests, everything together:** 540 of 540 unit tests. In the browser 448 of 451, and the three were cards whose spoken name now ends with the score; the tests now ask for it, and their three files pass (29 of 29). New: `tests/e2e/health.spec.ts` and `tests/unit/ring.test.ts`. Not tried on a phone or in WebKit.
+
+## 29 December, a gear for the settings (Claude)
+
+- The owner sent a picture of a gear: six teeth and a round hole. It was drawn anew after that picture (`Settings` in `tools/icons.ts`) and takes the place of the softer wheel wherever the settings are named.
+- **Tests:** looked at beside the picture and in the app, light and dark. The browser tests of the settings and of "Me" ran again.
 
 ## 29 December, the same glass in Safari, over its budget (Claude)
 

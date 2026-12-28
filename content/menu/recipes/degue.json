@@ -1,0 +1,192 @@
+{
+  "id": "degue",
+  "about": {
+    "en": "Tender millet grains folded into cool, lightly sweetened yogurt with a hint of vanilla and nutmeg.",
+    "fil": "Malambot na butil ng millet na inihalo sa malamig at bahagyang matamis na yogurt na may vanilla at nutmeg.",
+    "it": "Grani teneri di miglio immersi in uno yogurt fresco appena zuccherato, con vaniglia e noce moscata."
+  },
+  "drink": {
+    "en": "Mint tea",
+    "fil": "Mint tea",
+    "it": "Tè alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 5,
+    "wait": 60
+  },
+  "place": {
+    "en": "West Africa",
+    "fil": "Kanlurang Africa",
+    "it": "L'Africa occidentale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Instant millet couscous",
+            "fil": "Instant millet couscous",
+            "it": "Cuscus di miglio istantaneo"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or millet pearls; follow the packet",
+            "fil": "o millet pearls; sundin ang pakete",
+            "it": "o perle di miglio; segui la confezione"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water",
+            "fil": "Kumukulong tubig",
+            "it": "Acqua bollente"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pasteurised",
+            "fil": "pasteurized",
+            "it": "pastorizzato"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "pasteurised",
+            "fil": "pasteurized",
+            "it": "pastorizzato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vanilla extract",
+            "fil": "Vanilla extract",
+            "it": "Estratto di vaniglia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "alcohol-free if you need it",
+            "fil": "walang alkohol kung kailangan",
+            "it": "senza alcol se ti serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground nutmeg",
+            "fil": "Giniling na nutmeg",
+            "it": "Noce moscata in polvere"
+          },
+          "amount": null,
+          "how": {
+            "en": "2 pinches",
+            "fil": "2 kurot",
+            "it": "2 pizzichi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pour the boiling water over the millet. Cover until tender, as the packet says.",
+        "fil": "Buhusan ng kumukulong tubig ang millet. Takpan hanggang lumambot, ayon sa pakete.",
+        "it": "Versa l'acqua bollente sul miglio. Copri finché è tenero, come dice la confezione."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fluff with a fork. Spread on a shallow tray and refrigerate at once.",
+        "fil": "Buhaghagin gamit ang tinidor. Ikalat sa mababaw na tray at ilagay agad sa ref.",
+        "it": "Sgrana con una forchetta. Stendi su un vassoio basso e metti subito in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the yogurt, milk, sugar, vanilla and nutmeg until smooth.",
+        "fil": "Batihin ang yogurt, gatas, asukal, vanilla at nutmeg hanggang makinis.",
+        "it": "Sbatti yogurt, latte, zucchero, vaniglia e noce moscata finché è liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold the cold millet into the yogurt.",
+        "fil": "Ihalo ang malamig na millet sa yogurt.",
+        "it": "Incorpora il miglio freddo nello yogurt."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chill, then divide between 4 glasses.",
+        "fil": "Palamigin, saka hatiin sa 4 na baso.",
+        "it": "Fai raffreddare in frigo, poi dividi in 4 bicchieri."
+      },
+      "minutes": 30
+    }
+  ],
+  "safety": {
+    "en": "Cool the millet fast and keep it in the fridge: warm cooked grain can grow germs. Use pasteurised milk and yogurt. Eat within 1 day.",
+    "fil": "Palamigin agad ang millet at itago sa ref: puwedeng dumami ang mikrobyo sa mainit-init na butil. Pasteurized na gatas at yogurt ang gamitin. Ubusin sa loob ng 1 araw.",
+    "it": "Raffredda subito il miglio e tienilo in frigo: nei cereali cotti tiepidi crescono i germi. Usa latte e yogurt pastorizzati. Consuma entro 1 giorno."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/tiakri-steamed-millet-couscous-recipe-1970963.amp",
+      "title": "Tiakri (steamed millet couscous)"
+    },
+    {
+      "url": "https://afrifoodnetwork.com/recipes/thiakry-couscous/",
+      "title": "Thiakry couscous"
+    },
+    {
+      "url": "https://glutenevasion.fr/en/recipe/thiakry-or-degue-milk-dessert-with-millet/",
+      "title": "Thiakry or degue, milk dessert with millet"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. No ingredient is added. The mint leaf and the vanilla pod on the bowls in the pictures are not in the book and are left out. The book fills two glasses, so there are 4 here. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

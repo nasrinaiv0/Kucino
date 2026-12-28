@@ -1,0 +1,189 @@
+{
+  "id": "num_ansom_chek",
+  "about": {
+    "en": "Sticky rice wrapped round a tender banana and steamed in banana leaves, then sliced into sweet rounds.",
+    "fil": "Malagkit na bumabalot sa malambot na saging, pinasingawan sa dahon ng saging, saka hiniwang pabilog.",
+    "it": "Riso glutinoso avvolto attorno a una banana tenera, cotto al vapore in foglie di banano e tagliato a rondelle."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na tsaang tanglad",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 90,
+    "wait": 360
+  },
+  "place": {
+    "en": "All over the country, for Pchum Ben and other holidays",
+    "fil": "Sa buong bansa, tuwing Pchum Ben at iba pang pista",
+    "it": "In tutto il paese, per il Pchum Ben e altre feste"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Glutinous rice",
+            "fil": "Bigas na malagkit",
+            "it": "Riso glutinoso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": null,
+          "how": {
+            "en": "for soaking, blanching and steaming",
+            "fil": "pambabad, pambanli at pang-steam",
+            "it": "per ammollo, sbollentatura e vapore"
+          }
+        },
+        {
+          "food": {
+            "en": "Small ripe bananas",
+            "fil": "Maliliit na hinog na saging",
+            "it": "Banane piccole mature"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana leaf squares",
+            "fil": "Parisukat na dahon ng saging",
+            "it": "Quadrati di foglia di banano"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 25 cm, wiped clean",
+            "fil": "mga 25 cm, pinunasan",
+            "it": "circa 25 cm, puliti"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the rice in plenty of water in the fridge for 6 hours and drain.",
+        "fil": "Ibabad ang malagkit sa maraming tubig sa loob ng ref nang 6 na oras at salain.",
+        "it": "Metti il riso in molta acqua in frigo per 6 ore e scolalo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Blanch the leaves in boiling water for 1 minute and pat dry.",
+        "fil": "Banlian ang dahon sa kumukulong tubig nang 1 minuto at punasan.",
+        "it": "Sbollenta le foglie per 1 minuto e asciugale."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Simmer the rice with the coconut milk, sugar and salt for 6 to 8 minutes, stirring until absorbed. Cool slightly.",
+        "fil": "Lutuin ang malagkit sa gata, asukal at asin nang 6 hanggang 8 minuto, haluin hanggang masipsip. Palamigin nang kaunti.",
+        "it": "Cuoci il riso con latte di cocco, zucchero e sale per 6-8 minuti, mescolando finché assorbe. Lascia intiepidire."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Layer the leaves in 4 pairs and spread rice on each. Peel the bananas and lay one on the rice.",
+        "fil": "Pagpatungin ang dahon sa 4 na pares at latagan ng malagkit. Balatan ang saging at ipatong ang isa sa bawat isa.",
+        "it": "Sovrapponi le foglie in 4 coppie e stendi il riso. Sbuccia le banane e posane una su ognuna."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll tightly so the rice encloses the banana. Fold in the ends and tie with kitchen twine.",
+        "fil": "Irolyo nang mahigpit para mabalot ng malagkit ang saging. Itupi ang dulo at talian ng tali pangkusina.",
+        "it": "Arrotola stretto in modo che il riso chiuda la banana. Ripiega le estremità e lega con spago da cucina."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam covered for 60 to 75 minutes until the rice is tender, topping up with boiling water.",
+        "fil": "Pasingawan nang may takip nang 60 hanggang 75 minuto hanggang lumambot ang malagkit, dagdagan ng kumukulong tubig.",
+        "it": "Cuoci a vapore, coperto, per 60-75 minuti finché il riso è tenero, rabboccando con acqua bollente."
+      },
+      "minutes": 75
+    },
+    {
+      "text": {
+        "en": "Rest for 10 minutes, then unwrap and slice.",
+        "fil": "Pahingahin nang 10 minuto, saka buksan at hiwain.",
+        "it": "Lascia riposare 10 minuti, poi scarta e affetta."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "The steam scalds: open the lid away from you and never let the pot boil dry. Refrigerate leftovers within 2 hours and steam until hot through before eating.",
+    "fil": "Nakakapaso ang singaw: buksan ang takip nang palayo at huwag hayaang matuyo ang kaldero. Ilagay sa ref ang tira sa loob ng 2 oras at i-steam hanggang uminit ang loob bago kainin.",
+    "it": "Il vapore scotta: apri il coperchio lontano da te e non far asciugare la pentola. Metti gli avanzi in frigo entro 2 ore e riscaldali al vapore fino al cuore."
+  },
+  "checked": [
+    {
+      "url": "https://amcarmenskitchen.com/2021/02/24/num-ansom-chek-rolled-banana-rice-cake/",
+      "title": "Num Ansom Chek (rolled banana rice cake)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Num_ansom",
+      "title": "Num ansom"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The water, the size of the leaf squares and the kitchen twine are added. The leaves turn dull olive after steaming, as in the pictures. The orchid in one picture is decoration. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the 6 hour soak is now in the fridge, which the book does not say; six hours in a warm kitchen is too long for wet rice."
+}

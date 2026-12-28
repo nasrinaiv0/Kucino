@@ -1,0 +1,193 @@
+{
+  "id": "quesillo",
+  "about": {
+    "en": "Warm corn tortillas rolled around soft white cheese, with tangy pickled onion and a spoonful of crema.",
+    "fil": "Mainit na corn tortilla na nakarolyo sa malambot na puting keso, may maasim na adobong sibuyas at isang kutsarang crema.",
+    "it": "Tortillas di mais calde arrotolate intorno a formaggio bianco morbido, con cipolla marinata e un cucchiaio di crema acida."
+  },
+  "drink": {
+    "en": "Cacao con leche",
+    "fil": "Cacao con leche (tsokolate na may gatas)",
+    "it": "Cacao con leche (cacao e latte)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 8,
+    "wait": 15
+  },
+  "place": {
+    "en": "Nagarote and La Paz Centro, in the west",
+    "fil": "Nagarote at La Paz Centro, sa kanluran",
+    "it": "Nagarote e La Paz Centro, nell'ovest"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Soft corn tortillas",
+            "fil": "Malambot na corn tortilla",
+            "it": "Tortillas di mais morbide"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "String cheese",
+            "fil": "String cheese",
+            "it": "Formaggio a pasta filata"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pulled into strips; look for \"vegetarian\" on the label",
+            "fil": "hinimay na pahaba; hanapin ang \"vegetarian\" sa label",
+            "it": "sfilacciato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small",
+            "fil": "maliit",
+            "it": "piccole"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per bollire"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "White vinegar",
+            "fil": "Puting suka",
+            "it": "Aceto bianco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Crema",
+            "fil": "Crema (Latin na sour cream)",
+            "it": "Crema acida (crema)"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "or thinned sour cream; without gelatine: read the label",
+            "fil": "o pinalabnaw na sour cream; walang gelatine: basahin ang label",
+            "it": "o panna acida diluita; senza gelatina: leggi l'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the onion very fine, into thin slivers as the pictures show.",
+        "fil": "Hiwain nang napakanipis ang sibuyas, gaya ng nasa larawan.",
+        "it": "Taglia la cipolla a fettine sottilissime, come nelle foto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Blanch it in the boiling water for 30 seconds, then drain.",
+        "fil": "Ibabad sa kumukulong tubig nang 30 segundo, saka salain.",
+        "it": "Scottala nell'acqua bollente per 30 secondi, poi scolala."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toss with the vinegar and salt. Leave for 15 minutes, then drain off the extra vinegar.",
+        "fil": "Haluin sa suka at asin. Iwan nang 15 minuto, saka patuluin ang sobrang suka.",
+        "it": "Condisci con aceto e sale. Lascia 15 minuti, poi scola l'aceto in eccesso."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Warm the tortillas in a dry pan for 30 seconds per side.",
+        "fil": "Painitin ang tortilla sa tuyong kawali nang 30 segundo bawat side.",
+        "it": "Scalda le tortillas in padella senza grassi per 30 secondi per lato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lay cheese strips down the centre of each tortilla.",
+        "fil": "Ilagay ang hinimay na keso sa gitna ng bawat tortilla.",
+        "it": "Disponi il formaggio al centro di ogni tortilla."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon on pickled onion and crema, roll loosely and serve warm right away.",
+        "fil": "Lagyan ng adobong sibuyas at crema, irolyo nang maluwag at ihain agad.",
+        "it": "Aggiungi cipolla e crema, arrotola senza stringere e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use cheese and cream made from pasteurised milk and keep them cold until you use them. Put leftovers in the fridge within 2 hours.",
+    "fil": "Gumamit ng keso at cream na gawa sa pasteurized na gatas at panatilihing malamig hanggang gamitin. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa formaggio e crema di latte pastorizzato e tienili al fresco fino all'uso. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.internationalcuisine.com/nicaraguan-quesillo/",
+      "title": "Nicaraguan quesillo"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Quesillo",
+      "title": "Quesillo"
+    },
+    {
+      "url": "https://nicaraguanrecipes.com/?p=144",
+      "title": "Nicaraguan Quesillo Recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the water for blanching and the sour cream choice. The book says to chop the onion finely; the pictures show thin slivers, and the step follows the pictures for the shape. The banana leaf under the rolls in the pictures is only serving. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cream line now asks for one without gelatine, which some thickened creams hold."
+}

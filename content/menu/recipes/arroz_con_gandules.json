@@ -1,0 +1,235 @@
+{
+  "id": "arroz_con_gandules",
+  "about": {
+    "en": "Annatto-orange rice and pigeon peas simmered with sofrito, brightened with green olives and sweet pepper.",
+    "fil": "Kulay-atsuete na kanin at kadyos na niluto sa sofrito, may berdeng oliba at matamis na sili.",
+    "it": "Riso color annatto e piselli gandules cotti nel sofrito, ravvivati da olive verdi e peperone dolce."
+  },
+  "drink": {
+    "en": "Tamarind juice",
+    "fil": "Tamarind juice (sampalok juice)",
+    "it": "Succo di tamarindo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Island-wide, at holiday tables",
+    "fil": "Sa buong isla, sa handaan tuwing pista",
+    "it": "In tutta l'isola, alle tavole delle feste"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Medium-grain rice",
+            "fil": "Medium-grain na bigas",
+            "it": "Riso a chicco medio"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fredda, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked pigeon peas",
+            "fil": "Lutong kadyos (pigeon peas)",
+            "it": "Piselli gandules cotti"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned and drained",
+            "fil": "de-lata at sinala",
+            "it": "in scatola e scolati"
+          }
+        },
+        {
+          "food": {
+            "en": "Sofrito",
+            "fil": "Sofrito",
+            "it": "Sofrito"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought, or onion, pepper, garlic and herbs chopped fine; look for \"vegetarian\" on the label",
+            "fil": "nabibili, o pinong tinadtad na sibuyas, sili, bawang at herbs; hanapin ang \"vegetarian\" sa label",
+            "it": "comprato, o cipolla, peperone, aglio ed erbe tritati; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Annatto oil",
+            "fil": "Mantikang atsuete",
+            "it": "Olio di annatto"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato sauce",
+            "fil": "Tomato sauce",
+            "it": "Salsa di pomodoro"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Green olives",
+            "fil": "Berdeng oliba",
+            "it": "Olive verdi"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet pepper",
+            "fil": "Matamis na sili (bell pepper)",
+            "it": "Peperone dolce"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced, some red and green if you like",
+            "fil": "hiniwang kubo, puwedeng halong pula at berde",
+            "it": "a dadini, anche rosso e verde"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable broth",
+            "fil": "Vegetable broth",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "540",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste, lightly",
+            "fil": "kaunti, ayon sa panlasa",
+            "it": "poco, a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse and drain the rice. Sauté the sofrito and diced pepper in the annatto oil for 4 minutes.",
+        "fil": "Hugasan at salain ang bigas. Igisa ang sofrito at sili sa mantikang atsuete nang 4 minuto.",
+        "it": "Sciacqua e scola il riso. Soffriggi sofrito e peperone nell'olio di annatto per 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Stir in the tomato sauce, pigeon peas and olives.",
+        "fil": "Ihalo ang tomato sauce, kadyos at oliba.",
+        "it": "Unisci salsa di pomodoro, gandules e olive."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the broth, season lightly and bring to a boil.",
+        "fil": "Ibuhos ang broth, timplahan nang kaunti at pakuluin.",
+        "it": "Aggiungi il brodo, sala poco e porta a bollore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the rice and simmer uncovered for about 6 minutes, until the liquid sits just below the surface.",
+        "fil": "Ilagay ang bigas at pakuluan nang walang takip nang mga 6 minuto hanggang bumaba ang sabaw.",
+        "it": "Versa il riso e sobbolli scoperto per circa 6 minuti, finché il liquido è appena sotto."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Cover and cook on low heat for 18 minutes.",
+        "fil": "Takpan at lutuin sa mahinang apoy nang 18 minuto.",
+        "it": "Copri e cuoci a fuoco basso per 18 minuti."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Rest off the heat for 10 minutes, then fluff gently. Check that the grains are tender.",
+        "fil": "Pagpahingahin nang 10 minuto, saka dahan-dahang himayin. Tingnan kung malambot na.",
+        "it": "Lascia riposare 10 minuti, poi sgrana piano. Controlla che il riso sia tenero."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "Cool leftover rice fast, put it in the fridge within 1 hour, use it within a day and reheat only once until steaming. Mind stones in olives.",
+    "fil": "Palamigin agad ang tirang kanin, ilagay sa ref sa loob ng 1 oras, gamitin sa loob ng isang araw at initin nang minsan hanggang umuusok. Ingat sa buto ng oliba.",
+    "it": "Raffredda subito il riso avanzato, in frigo entro 1 ora, consumalo entro un giorno e riscalda una sola volta finché fumante. Attenzione ai noccioli."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/arroz-con-gandules-21409622",
+      "title": "Arroz con Gandules"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Arroz_con_gandules",
+      "title": "Arroz con gandules"
+    },
+    {
+      "url": "https://themom100.com/recipe/arroz-con-gandules",
+      "title": "Arroz con Gandules"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: tinned peas, the rinsing water and a home way to make sofrito. The salad and fried plantain beside one plate are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

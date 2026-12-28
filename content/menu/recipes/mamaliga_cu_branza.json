@@ -1,0 +1,183 @@
+{
+  "id": "mamaliga_cu_branza",
+  "about": {
+    "en": "Golden cornmeal porridge layered with crumbled brined white cheese, with sour cream and melted butter on top.",
+    "fil": "Ginintuang lugaw ng cornmeal na pinatungan ng durog na maalat na puting keso, may sour cream at tinunaw na butter.",
+    "it": "Polenta dorata a strati con formaggio bianco in salamoia sbriciolato, con panna acida e burro fuso."
+  },
+  "drink": {
+    "en": "Elderflower cordial",
+    "fil": "Elderflower cordial (inuming bulaklak)",
+    "it": "Sciroppo di sambuco allungato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 5,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Village tables across the country",
+    "fil": "Mga hapag sa nayon sa buong bansa",
+    "it": "Le tavole dei paesi di tutta la nazione"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Medium cornmeal",
+            "fil": "Medium na cornmeal",
+            "it": "Farina di mais media"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "not the instant kind",
+            "fil": "hindi instant",
+            "it": "non istantanea"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half beaten in, half melted for the top",
+            "fil": "kalahati ihahalo, kalahati tutunawin pang-ibabaw",
+            "it": "metà nella polenta, metà fuso sopra"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian brined white cheese",
+            "fil": "Vegetarian na maalat na puting keso",
+            "it": "Formaggio bianco in salamoia vegetariano"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "telemea or feta type, pasteurised; look for \"vegetarian\" on the label",
+            "fil": "uring telemea o feta, pasteurized; hanapin ang \"vegetarian\" sa label",
+            "it": "tipo telemea o feta, pastorizzato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour cream",
+            "fil": "Sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "without gelatine: read the label",
+            "fil": "walang gelatine: basahin ang label",
+            "it": "senza gelatina: leggi l'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Bring the water and salt to a boil in a heavy saucepan.",
+        "fil": "Pakuluin ang tubig at asin sa makapal na kaserola.",
+        "it": "Porta a bollore l'acqua salata in una casseruola dal fondo spesso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour in the cornmeal slowly, whisking all the time to stop lumps. Turn the heat to low.",
+        "fil": "Dahan-dahang ibuhos ang cornmeal habang binabati para walang buo-buo. Hinaan ang apoy.",
+        "it": "Versa la farina di mais a pioggia, mescolando con la frusta per evitare grumi. Abbassa il fuoco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook 25-30 minutes, stirring often, until thick and the grains are tender.",
+        "fil": "Lutuin nang 25-30 minuto, haluin nang madalas, hanggang lumapot at lumambot ang butil.",
+        "it": "Cuoci 25-30 minuti, mescolando spesso, finché è densa e i granelli sono teneri."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Beat in half of the butter. Melt the rest in a small pan.",
+        "fil": "Ihalo nang husto ang kalahati ng butter. Tunawin ang natira sa maliit na kawali.",
+        "it": "Manteca con metà del burro. Sciogli il resto in un pentolino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Layer the hot cornmeal with crumbled cheese in warm bowls.",
+        "fil": "Salitan ang mainit na cornmeal at durog na keso sa mainit na mangkok.",
+        "it": "Alterna in ciotole calde strati di polenta bollente e formaggio sbriciolato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Top with the sour cream and the melted butter. Serve at once.",
+        "fil": "Ilagay sa ibabaw ang sour cream at tinunaw na butter. Ihain agad.",
+        "it": "Completa con la panna acida e il burro fuso. Servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Thick cornmeal spits as it cooks and burns the skin: keep the heat low and use a long spoon. Use pasteurised cheese. Put leftovers in the fridge within 2 hours.",
+    "fil": "Tumitilamsik ang malapot na cornmeal at nakakapaso: mahinang apoy at mahabang sandok. Gumamit ng pasteurized na keso. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La polenta schizza e scotta: tieni il fuoco basso e usa un cucchiaio lungo. Usa formaggio pastorizzato. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.chefspencil.com/mamaliga-romanian-polenta/",
+      "title": "Mămăligă, Romanian polenta"
+    },
+    {
+      "url": "https://www.food.com/recipe/mamaliga-cu-branza-cornmeal-mush-with-cheese-122683",
+      "title": "Mamaliga cu branza"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. Nothing is added to the ingredients. The elderflowers in the pictures are only with the drink. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cream line now asks for one without gelatine, which some thickened creams hold."
+}

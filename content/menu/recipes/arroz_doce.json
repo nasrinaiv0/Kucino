@@ -1,0 +1,178 @@
+{
+  "id": "arroz_doce",
+  "about": {
+    "en": "Soft, creamy rice pudding scented with lemon peel and cinnamon, finished with a dusting of ground cinnamon.",
+    "fil": "Malambot at creamy na arroz con leche na may bango ng balat ng lemon at cinnamon, binudburan ng cinnamon sa ibabaw.",
+    "it": "Riso al latte morbido e cremoso, profumato con scorza di limone e cannella, finito con una spolverata di cannella."
+  },
+  "drink": {
+    "en": "Espresso",
+    "fil": "Espresso",
+    "it": "Caffè espresso"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 5,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Family kitchens all over the country",
+    "fil": "Mga kusina ng pamilya sa buong bansa",
+    "it": "Le cucine di famiglia di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Short-grain rice",
+            "fil": "Bigas na maikli ang butil",
+            "it": "Riso a chicco corto"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "whole milk gives the creamiest pudding",
+            "fil": "mas creamy kapag whole milk",
+            "it": "il latte intero dà il dolce più cremoso"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon peel strips",
+            "fil": "Hiniwang balat ng lemon",
+            "it": "Strisce di scorza di limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "yellow part only",
+            "fil": "dilaw na bahagi lang",
+            "it": "solo la parte gialla"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Cinnamon stick",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": null,
+          "how": {
+            "en": "for dusting",
+            "fil": "pambudbod",
+            "it": "per spolverare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice with the water in a heavy pot for 8 minutes.",
+        "fil": "Pakuluan nang mahina ang bigas sa tubig sa makapal na kaldero nang 8 minuto.",
+        "it": "Fai sobbollire il riso con l'acqua in una pentola dal fondo spesso per 8 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Meanwhile warm the milk with the lemon peel and cinnamon sticks. Do not let it boil.",
+        "fil": "Samantala, painitin ang gatas kasama ang balat ng lemon at cinnamon stick. Huwag pakuluin.",
+        "it": "Intanto scalda il latte con la scorza di limone e le stecche di cannella. Non farlo bollire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the milk to the rice a ladle at a time over 25 minutes, stirring, until soft and creamy.",
+        "fil": "Idagdag ang gatas sa kanin nang paisa-isang sandok sa loob ng 25 minuto, habang hinahalo, hanggang lumambot at maging creamy.",
+        "it": "Aggiungi il latte al riso un mestolo alla volta in 25 minuti, mescolando, finché è morbido e cremoso."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Take out the lemon peel and cinnamon sticks. Stir in the sugar and cook for 3 minutes.",
+        "fil": "Alisin ang balat ng lemon at cinnamon stick. Ihalo ang asukal at lutuin nang 3 minuto.",
+        "it": "Togli la scorza di limone e le stecche di cannella. Unisci lo zucchero e cuoci per 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Divide into bowls and dust the top with ground cinnamon.",
+        "fil": "Hatiin sa mga mangkok at budburan ng giniling na cinnamon.",
+        "it": "Dividi nelle ciotole e spolvera con la cannella in polvere."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Milk catches and boils over easily: keep the heat low and stir often. If not eating now, cool and refrigerate within 2 hours, and eat within 2 days.",
+    "fil": "Madaling dumikit at umapaw ang gatas: mahinang apoy lang at haluin nang madalas. Kung hindi pa kakainin, palamigin at ilagay sa ref sa loob ng 2 oras, at ubusin sa loob ng 2 araw.",
+    "it": "Il latte si attacca e trabocca facilmente: tieni il fuoco basso e mescola spesso. Se non lo mangi subito, raffredda e metti in frigo entro 2 ore, e consuma entro 2 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.williams-sonoma.com/recipe/arroz-doce.html",
+      "title": "Portuguese Rice Pudding"
+    },
+    {
+      "url": "https://www.visitportugal.com/en/content/traditional-portuguese-recipes-arroz-doce-rice-pudding",
+      "title": "Traditional Portuguese recipes: arroz doce"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing was added to the ingredients; compared recipes often use egg yolks, butter or salt, which the book does not name. The curl of lemon peel on top and the lattice of cinnamon in the pictures are decoration and left out of the steps. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

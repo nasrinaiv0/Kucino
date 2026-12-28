@@ -1,0 +1,173 @@
+{
+  "id": "cherry_clafoutis",
+  "about": {
+    "en": "Juicy cherries baked in a soft custard batter. Served slightly warm with a dusting of icing sugar.",
+    "fil": "Makatas na cherry na inihurno sa malambot na parang custard. Inihahain nang bahagyang mainit, binudburan ng icing sugar.",
+    "it": "Ciliegie succose cotte al forno in una pastella morbida come una crema. Si serve tiepido, spolverato di zucchero a velo."
+  },
+  "drink": {
+    "en": "Linden tea",
+    "fil": "Linden tea",
+    "it": "Tisana al tiglio"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Limousin, in the middle of the country",
+    "fil": "Limousin, sa gitna ng bansa",
+    "it": "Il Limosino, nel centro del paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pitted cherries",
+            "fil": "Cherry na walang buto",
+            "it": "Ciliegie snocciolate"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soft, for the dish",
+            "fil": "malambot, pampahid sa hulmahan",
+            "it": "morbido, per la teglia"
+          }
+        },
+        {
+          "food": {
+            "en": "Icing sugar",
+            "fil": "Icing sugar",
+            "it": "Zucchero a velo"
+          },
+          "amount": null,
+          "how": {
+            "en": "for dusting",
+            "fil": "pambudbod",
+            "it": "per spolverare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 180°C. Butter a shallow baking dish about 26 cm wide.",
+        "fil": "Painitin ang oven sa 180°C. Pahiran ng mantikilya ang mababaw na hulmahan na mga 26 cm ang lapad.",
+        "it": "Scalda il forno a 180°C. Imburra una teglia bassa di circa 26 cm."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Scatter the cherries across the base.",
+        "fil": "Ikalat ang cherry sa ilalim ng hulmahan.",
+        "it": "Distribuisci le ciliegie sul fondo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the eggs, sugar and flour until smooth, then add the milk gradually. Pour over the fruit.",
+        "fil": "Batihin ang itlog, asukal at harina hanggang pino, saka unti-unting idagdag ang gatas. Ibuhos sa prutas.",
+        "it": "Sbatti uova, zucchero e farina fino a un composto liscio, poi aggiungi il latte poco a poco. Versa sulla frutta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 25 to 30 minutes, until golden and set: a knife in the middle comes out clean.",
+        "fil": "Ihurno nang 25 hanggang 30 minuto, hanggang ginintuan at buo na: malinis ang kutsilyong itinusok sa gitna.",
+        "it": "Cuoci per 25-30 minuti, finché è dorato e rassodato: un coltello al centro esce pulito."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Let it cool a little and dust with icing sugar before serving.",
+        "fil": "Palamigin nang kaunti at budburan ng icing sugar bago ihain.",
+        "it": "Lascia intiepidire e spolvera di zucchero a velo prima di servire."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "It holds egg and milk: bake until the middle is set, not liquid. Watch for stray cherry stones. Refrigerate leftovers within 2 hours.",
+    "fil": "May itlog at gatas ito: ihurno hanggang buo ang gitna, hindi na likido. Mag-ingat sa naiwang buto ng cherry. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Ci sono uova e latte: cuoci finché il centro è rassodato, non liquido. Attento ai noccioli rimasti. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://ontario.ca/foodland/recipes/cherry-clafouti",
+      "title": "Cherry Clafouti"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/adams-cherry-clafoutis",
+      "title": "Adam's cherry clafoutis"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The size of the dish is added; in a smaller, deeper dish it takes longer than the book's 25 to 30 minutes. The cherries with stems and the leaves beside the slice in the pictures are decoration. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

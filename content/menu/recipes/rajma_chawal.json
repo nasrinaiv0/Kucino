@@ -1,0 +1,269 @@
+{
+  "id": "rajma_chawal",
+  "about": {
+    "en": "Kidney beans in a thick tomato and ginger gravy, with a few beans crushed to make it creamy. Served beside basmati rice.",
+    "fil": "Kidney beans sa malapot na sarsang kamatis at luya, may ilang butil na dinurog para lumapot. Kasama ng basmati rice.",
+    "it": "Fagioli rossi in un sugo denso di pomodoro e zenzero, con qualche fagiolo schiacciato per renderlo cremoso. Accanto, riso basmati."
+  },
+  "drink": {
+    "en": "Salted lassi",
+    "fil": "Salted lassi (maalat na yogurt drink)",
+    "it": "Lassi salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Northern India",
+    "fil": "Hilagang India",
+    "it": "India del Nord"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "480",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "or as the packet says",
+            "fil": "o ayon sa nakasulat sa pakete",
+            "it": "o come indica la confezione"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Garam masala",
+            "fil": "Garam masala",
+            "it": "Garam masala"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked red kidney beans",
+            "fil": "Lutong red kidney beans",
+            "it": "Fagioli rossi cotti"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained; from a tin, or cooked from dried as in the safety note",
+            "fil": "salado; de-lata, o niluto mula sa tuyo gaya ng nasa paalala",
+            "it": "scolati; in scatola, o cotti da secchi come nella nota di sicurezza"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cook the rice in its water as the packet says, then leave it covered for 5 minutes. Dice the onions and tomatoes.",
+        "fil": "Isaing ang bigas sa tubig nito ayon sa pakete, saka iwang may takip nang 5 minuto. Hiwain ang sibuyas at kamatis.",
+        "it": "Cuoci il riso nella sua acqua come indica la confezione, poi lascialo coperto 5 minuti. Taglia cipolle e pomodori."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the ghee in a wide pot and sizzle the cumin in it for 30 seconds.",
+        "fil": "Initin ang ghee sa malapad na kaldero at igisa ang cumin nang 30 segundo.",
+        "it": "Scalda il ghee in una pentola larga e fai sfrigolare il cumino per 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the onions and brown them for 7 minutes. Add the garlic and ginger and stir for 1 minute.",
+        "fil": "Ilagay ang sibuyas at igisa nang 7 minuto hanggang magkulay. Idagdag ang bawang at luya, haluin nang 1 minuto.",
+        "it": "Aggiungi le cipolle e rosolale 7 minuti. Unisci aglio e zenzero e mescola 1 minuto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Stir in the tomatoes, garam masala and salt. Cook for 7 minutes until thick.",
+        "fil": "Ihalo ang kamatis, garam masala at asin. Lutuin nang 7 minuto hanggang lumapot.",
+        "it": "Unisci pomodori, garam masala e sale. Cuoci 7 minuti finché il sugo si addensa."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the beans and water and simmer for 15 minutes, stirring now and then.",
+        "fil": "Idagdag ang beans at tubig at pakuluan nang mahina sa loob ng 15 minuto, haluin paminsan-minsan.",
+        "it": "Aggiungi fagioli e acqua e fai sobbollire 15 minuti, mescolando ogni tanto."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Press a few beans against the pot to thicken the gravy. Spoon it alongside the rice.",
+        "fil": "Durugin ang ilang butil sa gilid ng kaldero para lumapot ang sarsa. Isandok katabi ng kanin.",
+        "it": "Schiaccia qualche fagiolo contro la pentola per addensare il sugo. Servilo accanto al riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Dried kidney beans must soak overnight and boil hard for 10 minutes before any gentle cooking, then cook until soft; tinned ones are ready. Do not leave rice warm: refrigerate leftovers within 2 hours.",
+    "fil": "Ang tuyong kidney beans ay kailangang ibabad magdamag at pakuluan nang malakas nang 10 minuto bago ang mahinang pagluluto, hanggang lumambot; handa na ang de-lata. Huwag iwang mainit-init ang kanin: ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "I fagioli rossi secchi vanno ammollati una notte e bolliti forte 10 minuti prima di ogni cottura dolce, poi cotti fino a teneri; quelli in scatola sono pronti. Non lasciare il riso tiepido: metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/rajma-chawal/",
+      "title": "Rajma Chawal Recipe (Easy One Pot)"
+    },
+    {
+      "url": "https://indianhealthyrecipes.com/rajma-recipe-rajma-masala-recipe",
+      "title": "Rajma Recipe | Rajma Masala | Rajma Chawal"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The water for the rice is added. The word spice in the book step is read as the garam masala of its ingredient line. The coriander leaves and ginger strips on top in the pictures, and the onion and lemon side, are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -6,7 +6,7 @@ This page lists outside work that ships inside the app, with its licence. It is 
 
 Four marks of the bottom bar (house, tiles, chat bubbles and chef hat) were traced from pictures the owner supplied on 25 December 2026. In the tiles, the first quadrant is a pot, drawn for Kucino at the owner's request. **The owner still has to confirm the right to use the four pictures they came from.**
 
-The planner's calendar, the filter's two spoons, the snack's cookie and ten of the allergy marks were drawn for Kucino (`tools/icons.ts`).
+The planner's calendar, the filter's two spoons, the snack's cookie, the gear of the settings (after a picture the owner sent) and ten of the allergy marks were drawn for Kucino (`tools/icons.ts`).
 
 Every other icon is the solid style of [MingCute Icon](https://github.com/Richard9394/MingCute), Apache Licence 2.0, read from the `@iconify-json/mingcute` 1.2.10 package. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts` unchanged; the package itself is needed only to run that tool. The licence text is on the app's licences page (`content/legal/apache-2.0.txt`, because the package carries no licence file of its own).
 
@@ -41,6 +41,7 @@ The 3D dishes in `content/plated` are raised from the overhead pictures among th
 - Recipe videos (`content/videos.json`) play from YouTube in its own player, after a press. Nothing is copied. YouTube's terms have not been checked.
 - Chef portraits come from Wikimedia Commons under free licences. Each is credited in the app (`content/chefs/manifest.json`). The chefs have not agreed to appear.
 - Food values per 100 g are from the USDA National Nutrient Database, Release 28, public domain (`content/nutrition.json`). The book's recipes show the book's own figures instead.
+- The health percentage follows the UK nutrient profiling model (Department of Health, Nutrient Profiling Technical Guidance, January 2011; its licence was not read, only the method is used). The menu's food values are from the same USDA release (`content/menu/foods.json`).
 
 ## Code packages
 

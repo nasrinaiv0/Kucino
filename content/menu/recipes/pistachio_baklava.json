@@ -1,0 +1,178 @@
+{
+  "id": "pistachio_baklava",
+  "about": {
+    "en": "Buttered phyllo layered with finely chopped pistachios, soaked with lemon syrup into crisp golden diamonds.",
+    "fil": "Patong-patong na phyllo na may mantikilya at pinong tinadtad na pistachio, ibinabad sa lemon syrup at hiniwang malutong na hugis diyamante.",
+    "it": "Pasta fillo imburrata a strati con pistacchi tritati, bagnata di sciroppo al limone, in rombi croccanti e dorati."
+  },
+  "drink": {
+    "en": "Turkish coffee",
+    "fil": "Turkish coffee",
+    "it": "Caffè turco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 45,
+    "wait": 120
+  },
+  "place": {
+    "en": "Gaziantep, in the southeast, renowned for pistachio baklava",
+    "fil": "Gaziantep sa timog-silangan, tanyag sa pistachio baklava",
+    "it": "Gaziantep, nel sud-est, famosa per il baklava al pistacchio"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Phyllo sheets",
+            "fil": "Mga pirasong phyllo",
+            "it": "Fogli di pasta fillo"
+          },
+          "amount": {
+            "min": "24",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut to fit two 15 cm square tins",
+            "fil": "ginupit na kasya sa dalawang 15 cm na parisukat na hulmahan",
+            "it": "tagliati a misura di due teglie quadrate di 15 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Unsalted pistachios",
+            "fil": "Pistachio na walang asin",
+            "it": "Pistacchi non salati"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "finely chopped",
+            "fil": "pinong tinadtad",
+            "it": "tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "130",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the sugar, water and lemon juice for 8 minutes. Cool completely. Heat the oven to 175°C.",
+        "fil": "Pakuluan nang mahina ang asukal, tubig at katas ng lemon nang 8 minuto. Palamiging lubos. Painitin ang oven sa 175°C.",
+        "it": "Fai sobbollire zucchero, acqua e limone per 8 minuti. Raffredda del tutto. Scalda il forno a 175°C."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Butter both tins. Layer 6 phyllo sheets in each, lightly buttering every sheet.",
+        "fil": "Pahiran ng mantikilya ang dalawang hulmahan. Maglatag ng 6 na phyllo sa bawat isa, pahiran ang bawat piraso.",
+        "it": "Imburra le due teglie. Stendi 6 fogli in ciascuna, spennellando ognuno con poco burro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread the chopped pistachios over, keeping back 1 tbsp for the top.",
+        "fil": "Ikalat ang tinadtad na pistachio, magtabi ng 1 tbsp para sa ibabaw.",
+        "it": "Distribuisci i pistacchi tritati, tenendone da parte 1 cucchiaio per finire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add 6 more buttered sheets to each tin. With a sharp knife, cut small diamonds right down to the base.",
+        "fil": "Magdagdag pa ng 6 na may mantikilya sa bawat hulmahan. Gamit ang matalas na kutsilyo, hiwaing hugis diyamante hanggang ilalim.",
+        "it": "Aggiungi altri 6 fogli imburrati per teglia. Con un coltello affilato taglia piccoli rombi fino al fondo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 30 to 35 minutes until deeply golden.",
+        "fil": "Ihurno nang 30 hanggang 35 minuto hanggang matingkad na ginintuan.",
+        "it": "Cuoci per 30-35 minuti fino a un bel colore dorato."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Pour the cold syrup over the hot pastry, scatter the kept pistachios and rest 2 hours before serving.",
+        "fil": "Ibuhos ang malamig na syrup sa mainit na pastry, budburan ng itinabing pistachio at pahingahin nang 2 oras bago ihain.",
+        "it": "Versa lo sciroppo freddo sulla pasta calda, cospargi i pistacchi tenuti e lascia riposare 2 ore prima di servire."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Hot sugar syrup and the sizzle when it meets the pastry can burn: pour slowly with oven gloves nearby. Keep covered and eat within 3 days.",
+    "fil": "Nakakapaso ang mainit na syrup at ang pagsirit nito sa pastry: dahan-dahang magbuhos at maghanda ng oven gloves. Takpan at ubusin sa loob ng 3 araw.",
+    "it": "Lo sciroppo caldo e lo sfrigolio sulla pasta possono scottare: versa piano, con i guanti da forno a portata. Conserva coperto e consuma entro 3 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/pistachio-baklava-14024677",
+      "title": "Pistachio Baklava"
+    },
+    {
+      "url": "https://www.unicornsinthekitchen.com/pistachio-baklava/",
+      "title": "Pistachio Baklava"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Phyllo is bought ready. Two tins are used so the doubled amount keeps the book's height. Keeping back a spoonful of pistachios for the top follows the pictures. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

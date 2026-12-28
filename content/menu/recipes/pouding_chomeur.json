@@ -1,0 +1,179 @@
+{
+  "id": "pouding_chomeur",
+  "about": {
+    "en": "A soft sponge baked in maple syrup and cream, which sink to make a warm sauce. Spoon the syrup from the bottom over each serving.",
+    "fil": "Malambot na cake na inihurno sa maple syrup at cream na lumulubog at nagiging mainit na sauce. Isandok ang syrup sa ilalim sa bawat serving.",
+    "it": "Un soffice dolce cotto nello sciroppo d'acero con panna, che scendono e diventano una salsa calda. Versa lo sciroppo del fondo su ogni porzione."
+  },
+  "drink": {
+    "en": "Black coffee",
+    "fil": "Black coffee",
+    "it": "Caffè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "Québec",
+    "fil": "Québec",
+    "it": "Il Québec"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito per dolci"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soft",
+            "fil": "malambot",
+            "it": "morbido"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Maple syrup",
+            "fil": "Maple syrup",
+            "it": "Sciroppo d'acero"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cream",
+            "fil": "Cream",
+            "it": "Panna"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 180°C. Mix the flour and baking powder.",
+        "fil": "Painitin ang oven sa 180°C. Paghaluin ang harina at baking powder.",
+        "it": "Scalda il forno a 180°C. Mescola farina e lievito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Beat the butter and sugar until pale, then stir in the dry ingredients and the milk.",
+        "fil": "Batihin ang mantikilya at asukal hanggang pumutla, saka ihalo ang tuyong sangkap at gatas.",
+        "it": "Lavora burro e zucchero finché sono chiari, poi unisci le polveri e il latte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide the batter between 4 deep ramekins of about 300 ml, filling them less than halfway.",
+        "fil": "Hatiin ang batter sa 4 na malalim na ramekin na mga 300 ml, na hindi lalampas sa kalahati.",
+        "it": "Dividi l'impasto in 4 cocotte profonde da circa 300 ml, riempiendole meno di metà."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the cream with the maple syrup until steaming and pour it over the batter.",
+        "fil": "Painitin ang cream at maple syrup hanggang umusok at ibuhos sa ibabaw ng batter.",
+        "it": "Scalda la panna con lo sciroppo d'acero finché fuma e versala sull'impasto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Set on a tray and bake 25 to 30 minutes, until a skewer in the cake comes out clean.",
+        "fil": "Ipatong sa tray at ihurno nang 25 hanggang 30 minuto, hanggang malinis ang toothpick na itinusok sa cake.",
+        "it": "Metti su una teglia e cuoci per 25-30 minuti, finché uno stecco nel dolce esce pulito."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Rest for 10 minutes before serving.",
+        "fil": "Pahingahin nang 10 minuto bago ihain.",
+        "it": "Lascia riposare per 10 minuti prima di servire."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "The syrup under the cake stays much hotter than the top: wait, and use a cloth for the ramekins. Refrigerate leftovers within 2 hours.",
+    "fil": "Mas mainit ang syrup sa ilalim kaysa sa ibabaw ng cake: maghintay, at gumamit ng pamunas sa paghawak ng ramekin. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lo sciroppo sotto resta molto più caldo della superficie: aspetta e usa un canovaccio per le cocotte. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://gg.ca/en/pouding-chomeur-recipe",
+      "title": "Pouding chômeur recipe"
+    },
+    {
+      "url": "https://foodnouveau.com/pouding-chomeur-maple-pudding/",
+      "title": "Pouding chômeur (maple pudding)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The size of the ramekins is added. The pictures show squares cut from one baking dish; the book bakes in ramekins, which is kept (one dish of about 20 cm would give squares, with a longer bake). The scoop of cream or ice cream in one picture is not in the book and is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,218 @@
+{
+  "id": "dau_hu_sot_ca_chua",
+  "about": {
+    "en": "Crisp-edged tofu simmered in a light, fresh tomato sauce and finished with spring onion greens and black pepper. Eaten with steamed rice.",
+    "fil": "Tokwang malutong ang gilid na pinakuluan sa magaan at sariwang sarsang kamatis, may dahon ng sibuyas at paminta. Kinakain kasama ng kanin.",
+    "it": "Tofu dai bordi croccanti cotto in un sugo di pomodoro leggero e fresco, con verde di cipollotto e pepe nero. Si mangia con riso al vapore."
+  },
+  "drink": {
+    "en": "Lotus tea",
+    "fil": "Lotus tea (tsaang lotus)",
+    "it": "Tè al loto"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking all over the country",
+    "fil": "Lutong-bahay sa buong bansa",
+    "it": "Cucina di casa in tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried, in thick rectangles",
+            "fil": "pinatuyo, hiwang makakapal na parihaba",
+            "it": "asciugato, a rettangoli spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Ripe tomatoes",
+            "fil": "Hinog na kamatis",
+            "it": "Pomodori maturi"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced, white and green kept apart",
+            "fil": "hiniwa, magkahiwalay ang puti at berde",
+            "it": "affettati, parte bianca e verde separate"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "freshly ground, to taste",
+            "fil": "bagong giling, ayon sa panlasa",
+            "it": "macinato al momento, a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Dry the tofu and cut it into thick rectangles. Dice the tomatoes, mince the garlic and slice the spring onions.",
+        "fil": "Patuyuin ang tokwa at hiwain nang makakapal na parihaba. Hiwain ang kamatis, tadtarin ang bawang at hiwain ang dahon ng sibuyas.",
+        "it": "Asciuga il tofu e taglialo a rettangoli spessi. Taglia i pomodori, trita l'aglio e affetta i cipollotti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the tofu in the oil for 4 minutes on each side until golden. Lift it onto a plate.",
+        "fil": "Iprito ang tokwa sa mantika nang 4 minuto bawat panig hanggang mag-golden. Ilipat sa plato.",
+        "it": "Friggi il tofu nell'olio 4 minuti per lato, finché è dorato. Mettilo su un piatto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Soften the garlic and spring onion whites in the same pan for 30 seconds.",
+        "fil": "Igisa sa parehong kawali ang bawang at puti ng dahon ng sibuyas nang 30 segundo.",
+        "it": "Nella stessa padella fai appassire aglio e parte bianca dei cipollotti per 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes, soy sauce, sugar and water. Cook down for 8 minutes.",
+        "fil": "Ilagay ang kamatis, toyo, asukal at tubig. Lutuin nang 8 minuto hanggang madurog.",
+        "it": "Unisci pomodori, soia, zucchero e acqua. Fai restringere per 8 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Return the tofu and simmer 5 minutes, turning it once.",
+        "fil": "Ibalik ang tokwa at pakuluan nang mahina nang 5 minuto, baligtarin nang isang beses.",
+        "it": "Rimetti il tofu e fai sobbollire 5 minuti, girandolo una volta."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Garnish with the spring onion greens and black pepper.",
+        "fil": "Budburan ng berdeng dahon ng sibuyas at paminta.",
+        "it": "Completa con il verde dei cipollotti e pepe nero."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Dry the tofu well so the oil does not spit, and stand back as it goes in. Refrigerate leftovers within 2 hours.",
+    "fil": "Patuyuing mabuti ang tokwa para hindi tumilamsik ang mantika, at dumistansiya pag inilagay. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Asciuga bene il tofu perché l'olio non schizzi e tieniti a distanza quando lo metti. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.hungryhuy.com/how-to-make-dau-sot-ca-vietnamese-tofu-with-tomato-sauce/",
+      "title": "Vietnamese Fried Tofu w/ Tomato Sauce"
+    },
+    {
+      "url": "https://messyvegancook.com/vietnamese-tofu-and-tomato-sauce/",
+      "title": "Vietnamese Tofu and Tomato Sauce"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients, and the fish sauce some published recipes use is left out. No salt is added: the soy sauce seasons it. Some soy sauces are brewed with alcohol, so halal is left open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

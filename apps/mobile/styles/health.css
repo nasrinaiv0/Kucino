@@ -1,0 +1,133 @@
+/* How healthy a dish is: a ring as full as its score, from red through yellow to green, and the
+   number in it. The colour is one flat hue (health/grade.ts). Nothing stands behind it. */
+@layer health {
+  .health {
+    --ring: oklch(0.8 0.17 var(--hue));
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.05rem;
+    aspect-ratio: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .health > * {
+    grid-area: 1 / 1;
+  }
+  .marks .health svg,
+  .face .marks .health svg,
+  .health svg {
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+    overflow: visible;
+  }
+  .health circle {
+    fill: none;
+    stroke-width: 3.6;
+  }
+  .ring-track {
+    stroke: currentColor;
+    opacity: 0.2;
+  }
+  .ring-full {
+    stroke: var(--ring);
+    stroke-linecap: round;
+    transform-origin: center;
+  }
+  .ring-number {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .ring-number .sign {
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* The name on one side, the ring on the other. A long name takes a second line, never the ring's room. */
+  .dish-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .dish-head > :first-child {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .chef-text .dish-head .place {
+    margin-top: 8px;
+  }
+  .health.large {
+    width: 3.7rem;
+    border-radius: 50%;
+    color: var(--ink);
+    transition: scale 0.3s var(--spring);
+  }
+  /* On a light page a red and a green are deeper. A yellow stays light, or it would be brown. */
+  :root:not([data-appearance="dark"]) .health.large {
+    --ring: oklch(0.64 0.19 var(--hue));
+  }
+  :root:not([data-appearance="dark"]) .health.large[data-level="middling"] {
+    --ring: oklch(0.78 0.165 var(--hue));
+  }
+  .health.large:active {
+    scale: 0.97;
+  }
+  .health.large .ring-number {
+    font-size: 1.12rem;
+  }
+  .nutrition h2:focus {
+    outline: none;
+  }
+
+  /* On a card the ring ends the line under the name, and that line grows to its height. So a long
+     name keeps the whole width above it. */
+  .photo-card:has(.marks > .health) {
+    padding-bottom: 9px;
+  }
+  .photo-card:has(.marks > .health) .marks {
+    bottom: 9px;
+    inset-inline-end: 11px;
+  }
+  .photo-card:has(.marks > .health) > small {
+    margin-top: 0;
+    padding-block: calc((2.05rem - 1lh) / 2);
+    padding-inline-end: calc(2.05rem + 17px);
+  }
+  .photo-card:has(.marks > * + .health) > small {
+    padding-inline-end: calc(3.6rem + 21px);
+  }
+  .photo-card:has(.marks > * + * + .health) > small {
+    padding-inline-end: calc(5.1rem + 27px);
+  }
+  .face.photo-card:has(.marks > .health) {
+    padding-bottom: 18px;
+  }
+  .face.photo-card:has(.marks > .health) .marks {
+    bottom: 18px;
+    inset-inline-end: 18px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .health.large .ring-full {
+      animation: ring-turn 0.65s 0.15s var(--ease) both;
+    }
+  }
+  @keyframes ring-turn {
+    from {
+      opacity: 0;
+      transform: rotate(-150deg);
+    }
+  }
+  @media (forced-colors: active) {
+    .ring-full {
+      stroke: Highlight;
+    }
+  }
+}

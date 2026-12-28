@@ -2,7 +2,6 @@ import {
   Box3,
   Color,
   type Material,
-  type Matrix4,
   Mesh,
   MeshStandardMaterial,
   type Object3D,
@@ -10,10 +9,13 @@ import {
   Vector4,
 } from 'three'
 import { arrange } from './arrange.ts'
+import { ClearMaterial, layered } from './clear.ts'
 import { DewMaterial } from './dew.ts'
 import { type Bath, FoodMaterial } from './food.ts'
 import { GlassMaterial } from './glass.ts'
 import { LiquidMaterial } from './liquid.ts'
+import { MetalMaterial, metalOf } from './metal.ts'
+import { MoistMaterial } from './moist.ts'
 
 // How light meets each food. The authored colour, normal and roughness maps stay
 // as published; this only adds the optical layer glTF core cannot describe.
@@ -36,6 +38,17 @@ type Finish = {
   blur?: number
 }
 const WET = { coat: 0.8, coatRoughness: 0.12 } as const
+const PICTURED = /^pictured/i
+/** Those pictures were taken in warm light. Ours is warm too, and one of the two is enough. */
+const DAY = '#f3faff'
+/** For dishes whose photograph the forge has also read for how wet each spot of it is. */
+const MOIST: readonly (readonly [RegExp, Finish])[] = [
+  [/^glazed (?:in|out)side/i, { coat: 0.55, coatRoughness: 0.16, tint: DAY, vivid: 0.84 }],
+  [
+    PICTURED,
+    { coat: 1, coatRoughness: 0.13, soft: 0.34, patches: 0.05, pores: 0.03, vivid: 1.04, tint: DAY },
+  ],
+]
 const FINISHES: readonly (readonly [RegExp, Finish])[] = [
   // Raised from a photograph (tools/plated). Colour, grain and shine are its own, so little is added.
   [/^glazed/i, { coat: 0.55, coatRoughness: 0.16 }],
@@ -176,7 +189,8 @@ const COLOURFUL = /tomato|chile|greens|stem|bean/i
 /** An open bowl of liquid in the ingredient set. */
 const BOWLFUL = /^MAT_liquid/
 const PLAIN: Finish = { soft: 0.4, patches: 0.25, pores: 0.05 }
-const finishFor = (name: string) => FINISHES.find(([pattern]) => pattern.test(name))?.[1] ?? PLAIN
+const finishFor = (name: string, moist: boolean) =>
+  [...(moist ? MOIST : []), ...FINISHES].find(([pattern]) => pattern.test(name))?.[1] ?? PLAIN
 
 // The body of a stock hides the inside of the bowl; a clear bath replaces it. The
 // thin layer above it stays and becomes the reflecting surface.
@@ -213,30 +227,43 @@ const STOCKS: readonly Stock[] = [
   },
 ]
 
-function upgrade(source: MeshStandardMaterial, place: Matrix4, bath: Bath | null, gleam: number) {
-  const finish = finishFor(source.name)
-  const next = new FoodMaterial(
-    {
-      soft: finish.soft ?? 0,
-      thin: finish.thin ?? 0,
-      pores: finish.pores ?? 0,
-      patches: finish.patches ?? 0,
-      vivid: finish.vivid ?? 1,
-      tint: new Color(finish.tint ?? '#ffffff').multiplyScalar(finish.lift ?? 1),
-      blur: finish.blur ?? 0,
-      steeped: COLOURFUL.test(source.name) ? 0.12 : 0.62,
-      gleam,
-    },
-    place,
-    bath,
-  )
+function upgrade(source: MeshStandardMaterial, mesh: Mesh, bath: Bath | null, gleam: number, moist: boolean) {
+  const finish = finishFor(source.name, moist)
+  const { userData } = source
+  const nature = {
+    soft: finish.soft ?? 0,
+    thin: finish.thin ?? 0,
+    pores: finish.pores ?? 0,
+    patches: finish.patches ?? 0,
+    vivid: finish.vivid ?? 1,
+    tint: new Color(finish.tint ?? '#ffffff').multiplyScalar(finish.lift ?? 1),
+    blur: finish.blur ?? 0,
+    steeped: COLOURFUL.test(source.name) ? 0.12 : 0.62,
+    gleam,
+  }
+  const place = mesh.matrixWorld.clone()
+  const metal = metalOf(userData.metal)
+  const clear = moist && userData.clear === 1
+  const Wet = clear ? ClearMaterial : MoistMaterial
+  const next =
+    moist && PICTURED.test(source.name)
+      ? new Wet(nature, place, userData.poured === 1)
+      : metal
+        ? new MetalMaterial(nature, place, metal)
+        : new FoodMaterial(nature, place, bath)
   MeshStandardMaterial.prototype.copy.call(next, source)
+  if (clear) next.transparent = next.premultipliedAlpha = true
   // Copying the standard half resets the shader defines, so restore both.
   next.defines = { STANDARD: '', PHYSICAL: '' }
   next.normalScale.multiplyScalar(finish.relief ?? 1)
   next.clearcoat = finish.coat ?? 0
   next.clearcoatRoughness = finish.coatRoughness ?? 0
   next.sheen = finish.sheen ?? 0
+  if (metal) {
+    next.clearcoat = 0
+    next.metalness = metal[0]
+    next.metalnessMap = null
+  }
   next.sheenRoughness = 0.6
   if (finish.glow && !source.transparent) {
     next.emissive.copy(source.color)
@@ -304,6 +331,7 @@ export function dress(root: Object3D) {
       parts.push({ mesh: node, source: node.material })
   })
   const found = bathFor(parts)
+  const moist = parts.some(({ source }) => source.userData.moist === 1)
   const done = new Map<string, Material>()
   for (const { mesh, source } of parts) {
     if (found?.stock.hidden.test(source.name)) {
@@ -341,12 +369,20 @@ export function dress(root: Object3D) {
       done.get(key) ??
       upgrade(
         source,
-        mesh.matrixWorld.clone(),
+        mesh,
         soak(found?.bath, source),
-        BOWLFUL.test(source.name) ? new Box3().setFromObject(mesh).max.x : 0,
+        BOWLFUL.test(source.name) || (moist && PICTURED.test(source.name))
+          ? new Box3().setFromObject(mesh).max.x
+          : 0,
+        moist,
       )
     done.set(key, next)
     mesh.material = next
+    if (next instanceof ClearMaterial) {
+      // A film throws no shadow on the plate it lies on. A noodle still does. See loadModel.
+      mesh.userData.casts = layered(mesh) >= 0.5
+      mesh.renderOrder = 1
+    }
   }
   for (const source of new Set(parts.map((part) => part.source))) source.dispose()
 }

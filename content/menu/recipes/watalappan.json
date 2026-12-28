@@ -1,0 +1,196 @@
+{
+  "id": "watalappan",
+  "about": {
+    "en": "A dark steamed coconut custard sweetened with palm jaggery, perfumed with cardamom and topped with cashews.",
+    "fil": "Maitim na custard na gata, pinasingawan at pinatamis ng palm jaggery, may bango ng cardamom at kasoy sa ibabaw.",
+    "it": "Un budino scuro di cocco al vapore, dolcificato con zucchero di palma, profumato al cardamomo e coperto di anacardi."
+  },
+  "drink": {
+    "en": "Ceylon black tea",
+    "fil": "Ceylon black tea",
+    "it": "Tè nero di Ceylon"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 120
+  },
+  "place": {
+    "en": "Malay and Muslim communities of the island",
+    "fil": "Mga pamayanang Malay at Muslim sa isla",
+    "it": "Le comunità malesi e musulmane dell'isola"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated kithul jaggery",
+            "fil": "Kinayod na kithul jaggery",
+            "it": "Jaggery di kithul grattugiato"
+          },
+          "amount": {
+            "min": "130",
+            "unit": "g"
+          },
+          "how": {
+            "en": "palm sugar from the kithul palm",
+            "fil": "asukal mula sa palmang kithul",
+            "it": "zucchero della palma kithul"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the syrup",
+            "fil": "para sa syrup",
+            "it": "per lo sciroppo"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cardamom",
+            "fil": "Giniling na cardamom",
+            "it": "Cardamomo in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground nutmeg",
+            "fil": "Giniling na nutmeg",
+            "it": "Noce moscata"
+          },
+          "amount": null,
+          "how": {
+            "en": "2 pinches",
+            "fil": "2 kurot",
+            "it": "2 pizzichi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cashews",
+            "fil": "Kasoy",
+            "it": "Anacardi"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the steamer",
+            "fil": "Tubig para sa steamer",
+            "it": "Acqua per la vaporiera"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough to steam",
+            "fil": "sapat pang-steam",
+            "it": "quanta basta per il vapore"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the jaggery with the 4 tbsp of water until dissolved, about 3 minutes. Strain and cool.",
+        "fil": "Initin ang jaggery sa 4 tbsp ng tubig hanggang matunaw, mga 3 minuto. Salain at palamigin.",
+        "it": "Scalda il jaggery con i 4 cucchiai d'acqua finché si scioglie, circa 3 minuti. Filtra e raffredda."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Beat the eggs gently without foaming. Stir in the coconut milk, cardamom, nutmeg and cooled syrup.",
+        "fil": "Batihin nang dahan-dahan ang itlog nang hindi bumubula. Ihalo ang gata, cardamom, nutmeg at pinalamig na syrup.",
+        "it": "Sbatti piano le uova senza fare schiuma. Unisci latte di cocco, cardamomo, noce moscata e lo sciroppo freddo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Strain into 4 heatproof cups. Top with the chopped cashews and cover each with foil.",
+        "fil": "Salain sa 4 na tasang pwede sa init. Lagyan ng tinadtad na kasoy at takpan ng foil.",
+        "it": "Filtra in 4 coppette da forno. Copri con gli anacardi tritati e chiudi con alluminio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Set in a steamer over simmering water and steam gently for 25 to 35 minutes, until the centres reach 71°C.",
+        "fil": "Ilagay sa steamer sa kumukulong tubig at pasingawan nang mahina nang 25 hanggang 35 minuto, hanggang 71°C ang gitna.",
+        "it": "Metti nella vaporiera sopra acqua in leggero bollore e cuoci 25-35 minuti, finché il centro arriva a 71°C."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Cool briefly, then chill for 2 hours.",
+        "fil": "Palamigin sandali, saka ilagay sa ref nang 2 oras.",
+        "it": "Lascia intiepidire, poi metti in frigo per 2 ore."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The custard holds egg: the centre must reach 71°C and only wobble, not flow. Mind the steam. Refrigerate within 2 hours and eat within 3 days.",
+    "fil": "May itlog ang custard: dapat umabot sa 71°C ang gitna at umalog lang, hindi umaagos. Ingat sa singaw. Ilagay sa ref sa loob ng 2 oras at ubusin sa loob ng 3 araw.",
+    "it": "Il budino contiene uova: il centro deve arrivare a 71°C e solo tremolare, non colare. Attento al vapore. Metti in frigo entro 2 ore e consuma entro 3 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/watalappan/iq95yipxs",
+      "title": "Watalappan"
+    },
+    {
+      "url": "https://www.archanaskitchen.com/watalappan-recipe-steamed-egg-pudding-with-jaggery/amp",
+      "title": "Watalappan, steamed egg pudding with jaggery"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The water for the steamer is added. The pictures show one larger custard turned out on a plate, with whole cardamom pods on it; the book steams in cups, which is kept, and the pods are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

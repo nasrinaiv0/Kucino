@@ -9,6 +9,7 @@ import { compile } from './forge/engine.ts'
 import { finish } from './forge/finish.ts'
 import { compile as pack } from './pack.ts'
 import { digest, filesOf, type Plate, plate, plates, RECORD, TIERS } from './plates.ts'
+import { slim } from './slim.ts'
 import { takeStills } from './stills.ts'
 import { parseGlb } from './validate.ts'
 
@@ -17,7 +18,12 @@ const ELEVATION = 40
 const STILL = 1280
 /** What tools/plated/make.py wrote into the model about where it came from. */
 const authored = z.object({
-  asset: z.object({ extras: plate.pick({ photo: true, yaw: true, air: true }) }),
+  asset: z.object({
+    extras: z.object({
+      ...plate.pick({ photo: true, yaw: true, air: true }).shape,
+      forge: z.literal(1).optional(),
+    }),
+  }),
 })
 
 const [from, ...asked] = process.argv.slice(2)
@@ -36,8 +42,10 @@ const tool = await compile()
 const made = new Map<string, Omit<Plate, 'still' | 'shape'>>()
 for (const dish of names) {
   const source = await readFile(join(from, `${dish}.glb`))
-  const { extras } = authored.parse(parseGlb(source).json).asset
-  const result = await pack(await finish(tool, `plated/${dish}`, source), 'cooked')
+  const { forge, ...extras } = authored.parse(parseGlb(source).json).asset.extras
+  // One that comes from a newer forge than this one is finished already.
+  const finished = forge ? source : await finish(tool, `plated/${dish}`, source)
+  const result = await pack(await slim(finished), 'cooked', true)
   const files = filesOf(dish)
   const [full, lite] = await Promise.all(
     TIERS.map(async (tier) => {

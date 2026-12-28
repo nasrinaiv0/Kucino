@@ -1,0 +1,281 @@
+{
+  "id": "malai_kofta",
+  "about": {
+    "en": "Tender dumplings of potato and paneer, fried golden and served in a creamy tomato gravy thickened with cashews.",
+    "fil": "Malambot na bola-bola ng patatas at paneer, pinirito hanggang ginintuan, sa malapot na tomato gravy na may kasoy at cream.",
+    "it": "Morbide polpette di patate e paneer, fritte e dorate, in una salsa cremosa di pomodoro e anacardi."
+  },
+  "drink": {
+    "en": "Rose lassi",
+    "fil": "Rose lassi",
+    "it": "Lassi alla rosa"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 55,
+    "wait": 15
+  },
+  "place": {
+    "en": "The north, with roots in Mughlai cooking",
+    "fil": "Ang hilaga, may ugat sa lutuing Mughlai",
+    "it": "Il nord, con radici nella cucina moghul"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Paneer",
+            "fil": "Paneer (kesong puti ng India)",
+            "it": "Paneer"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per bollire"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "part for the balls, part for the sauce",
+            "fil": "hati sa bola at sa sauce",
+            "it": "in parte per le polpette, in parte per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated ginger",
+            "fil": "Ginadgad na luya",
+            "it": "Zenzero grattugiato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato",
+            "fil": "Kamatis",
+            "it": "Pomodoro"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cashews",
+            "fil": "Kasoy",
+            "it": "Anacardi"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Garam masala",
+            "fil": "Garam masala",
+            "it": "Garam masala"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cream",
+            "fil": "Cream",
+            "it": "Panna"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika na pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the potatoes in the boiling water until a knife slides in. Peel and mash.",
+        "fil": "Pakuluan ang patatas hanggang madaling tusukin ng kutsilyo. Balatan at durugin.",
+        "it": "Lessa le patate finché un coltello entra facilmente. Sbucciale e schiacciale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Crumble in the paneer, add cornstarch and some salt. Shape 16 firm balls and chill 15 minutes.",
+        "fil": "Durugin ang paneer sa patatas, lagyan ng cornstarch at asin. Bumuo ng 16 na siksik na bola at palamigin nang 15 minuto.",
+        "it": "Sbriciolaci il paneer, unisci amido e sale. Forma 16 polpette sode e lasciale in frigo 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Sauté chopped onion and ginger in the 2 tbsp oil for 6 minutes.",
+        "fil": "Igisa ang tinadtad na sibuyas at luya sa 2 tbsp na mantika nang 6 minuto.",
+        "it": "Soffriggi cipolla tritata e zenzero in 2 tbsp di olio per 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add tomatoes, cashews, garam masala and the water. Simmer for 15 minutes.",
+        "fil": "Idagdag ang kamatis, kasoy, garam masala at tubig. Pakuluan nang mahina nang 15 minuto.",
+        "it": "Aggiungi pomodori, anacardi, garam masala e acqua. Sobbolli 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Cool a little and blend until smooth, with the lid vented.",
+        "fil": "Palamigin nang kaunti at i-blender hanggang makinis, may singawan ang takip.",
+        "it": "Lascia intiepidire e frulla fino a liscio, con il coperchio socchiuso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Return to the pan with cream and the rest of the salt. Simmer gently for 3 minutes.",
+        "fil": "Ibalik sa kawali kasama ang cream at natitirang asin. Pakuluan nang mahina nang 3 minuto.",
+        "it": "Rimetti in pentola con panna e il sale rimasto. Sobbolli piano 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Fry the balls in batches in oil at 175°C for 4 to 5 minutes until golden. Drain.",
+        "fil": "Iprito ang bola nang paunti-unti sa mantikang 175°C nang 4 hanggang 5 minuto hanggang ginintuan. Patuluin.",
+        "it": "Friggi le polpette poche alla volta nell'olio a 175°C per 4-5 minuti, finché dorate. Scola."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Arrange the balls and spoon the warm sauce around them.",
+        "fil": "Ayusin ang bola at isandok ang mainit na sauce sa paligid.",
+        "it": "Disponi le polpette e versa intorno la salsa calda."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fry one ball first: if it breaks, add a little cornstarch. Fill the pan no more than a third with oil. Put leftovers in the fridge within 2 hours.",
+    "fil": "Magprito muna ng isang bola: kung magkadurog, dagdagan ng kaunting cornstarch. Hanggang sangkatlo lang ang mantika. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Friggi prima una polpetta: se si rompe, aggiungi un po' di amido. Riempi la pentola d'olio al massimo per un terzo. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/malai-kofta/",
+      "title": "Malai Kofta Recipe"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/malai-kofta-11185213",
+      "title": "Malai Kofta"
+    },
+    {
+      "url": "https://www.masterclass.com/articles/malai-kofta-recipe",
+      "title": "Malai Kofta Recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the water and boiling of the potatoes, the amount of frying oil and the salt. The cream swirl and cilantro on top in the pictures: the cream is the book's own, the cilantro is not in the book and is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cooking time is 55 minutes, not 40: the potatoes boil before the sauce and the balls fry in batches."
+}

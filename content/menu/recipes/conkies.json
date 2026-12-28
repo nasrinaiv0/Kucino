@@ -1,0 +1,252 @@
+{
+  "id": "conkies",
+  "about": {
+    "en": "Sweet cornmeal parcels with pumpkin, sweet potato, coconut and raisins, steamed in banana leaves.",
+    "fil": "Matamis na balot ng cornmeal na may kalabasa, kamote, niyog at pasas, pinasingawan sa dahon ng saging.",
+    "it": "Fagottini dolci di farina di mais con zucca, patata dolce, cocco e uvetta, cotti al vapore in foglie di banano."
+  },
+  "drink": {
+    "en": "Ginger beer",
+    "fil": "Ginger beer (inuming luya, walang alkohol)",
+    "it": "Ginger beer analcolica"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 65,
+    "wait": 0
+  },
+  "place": {
+    "en": "Island-wide, for the November Independence celebrations",
+    "fil": "Sa buong isla, tuwing pagdiriwang ng Kalayaan sa Nobyembre",
+    "it": "In tutta l'isola, per le feste dell'Indipendenza a novembre"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fine cornmeal",
+            "fil": "Pinong cornmeal",
+            "it": "Farina di mais fine"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pumpkin",
+            "fil": "Kalabasa",
+            "it": "Zucca"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet potato",
+            "fil": "Kamote",
+            "it": "Patata dolce"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Kinayod na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh or unsweetened dried",
+            "fil": "sariwa o tuyong walang asukal",
+            "it": "fresco o essiccato senza zucchero"
+          }
+        },
+        {
+          "food": {
+            "en": "Raisins",
+            "fil": "Pasas",
+            "it": "Uvetta"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Pulang asukal",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Cinnamon powder",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana leaf squares",
+            "fil": "Parisukat na dahon ng saging",
+            "it": "Quadrati di foglia di banano"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 25 cm, sold for cooking",
+            "fil": "mga 25 cm, para sa pagluluto",
+            "it": "circa 25 cm, per uso alimentare"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per bollire"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the leaves and the steamer",
+            "fil": "para sa dahon at sa steamer",
+            "it": "per le foglie e la vaporiera"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Wash the leaves and blanch them in boiling water for 1 minute to soften. Pat dry.",
+        "fil": "Hugasan ang dahon at ibabad sa kumukulong tubig nang 1 minuto para lumambot. Punasan.",
+        "it": "Lava le foglie e scottale in acqua bollente per 1 minuto. Asciugale."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Mix cornmeal, pumpkin, sweet potato, coconut, raisins, sugar and cinnamon.",
+        "fil": "Paghaluin ang cornmeal, kalabasa, kamote, niyog, pasas, asukal at cinnamon.",
+        "it": "Mescola farina, zucca, patata dolce, cocco, uvetta, zucchero e cannella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the milk and melted butter.",
+        "fil": "Ihalo ang gatas at tinunaw na mantikilya.",
+        "it": "Unisci latte e burro fuso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide among the 8 leaves. Fold the sides in, then the ends underneath to close.",
+        "fil": "Hatiin sa 8 dahon. Itupi ang gilid papaloob, saka ang dulo pailalim para maisara.",
+        "it": "Dividi tra le 8 foglie. Piega i lati verso l'interno, poi le estremità sotto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam, seam side down, over boiling water for 55 to 65 minutes until firm. Top up the water.",
+        "fil": "Pasingawan, nakataob ang tupi, nang 55 hanggang 65 minuto hanggang matigas. Dagdagan ang tubig kung kailangan.",
+        "it": "Cuoci al vapore, chiusura in basso, per 55-65 minuti finché sodi. Aggiungi acqua se serve."
+      },
+      "minutes": 65
+    },
+    {
+      "text": {
+        "en": "Cool for 10 minutes before unwrapping.",
+        "fil": "Palamigin nang 10 minuto bago buksan.",
+        "it": "Lascia intiepidire 10 minuti prima di aprire."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "Steam burns: lift the lid away from you and never let the pot boil dry. Open one to see the middle is set and cooked. Fridge leftovers within 2 hours.",
+    "fil": "Nakakapaso ang singaw: iangat ang takip palayo sa iyo at huwag hayaang matuyo ang kaldero. Buksan ang isa para makitang luto ang gitna. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il vapore scotta: alza il coperchio lontano da te e non far mai asciugare la pentola. Aprine uno per controllare che il centro sia cotto. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://barbados.org/barbados-recipes-conkies.htm",
+      "title": "Barbados recipes: conkies"
+    },
+    {
+      "url": "https://thatgirlcookshealthy.com/conkies",
+      "title": "Conkies"
+    },
+    {
+      "url": "https://www.food.com/recipe/conkies-138799",
+      "title": "Conkies"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the size of the leaves and the water. The pictures show the parcels tied with string, which the book does not use; it may be tied if a parcel will not stay shut. Some compared recipes add egg, flour or salt; the book does not. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

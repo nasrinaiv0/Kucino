@@ -1,6 +1,6 @@
 /**
  * Writes apps/mobile/icons.ts. The five marks of the bottom bar, the filter's spoons, ten of
- * the allergy marks and the snack's cookie are Kucino's own drawings.
+ * the allergy marks, the snack's cookie and the gear are Kucino's own drawings.
  * Everything else is the solid style of MingCute Icon (Apache 2.0, see
  * docs/engineering/credits.md), which has the same heavy shapes and round corners. Only the
  * shapes named here reach the app, as plain path data, so the icon package is needed to run
@@ -14,7 +14,8 @@ import { z } from 'zod'
  * The first four are traced from the pictures the owner sent; in Tiles the first quadrant is a
  * pot. Spoons was drawn for Kucino: the usual filter sliders, laid out as two spoons. The next
  * ten were drawn for Kucino too, to stand beside MingCute's milk, egg, fish and grapes, and so were
- * the last two: the planner's calendar, and the cookie of a snack beside MingCute's sun and moon.
+ * the planner's calendar, and the cookie of a snack beside MingCute's sun and moon. The gear of
+ * the settings, with six teeth, follows a picture the owner sent.
  */
 const OWN: readonly (readonly [name: string, path: string])[] = [
   [
@@ -85,6 +86,10 @@ const OWN: readonly (readonly [name: string, path: string])[] = [
     'Cookie',
     'M12 2.4A9.6 9.6 0 1 0 21.6 12A3.4 3.4 0 0 1 17.6 9.3A3.6 3.6 0 0 1 13.9 5.2A3.2 3.2 0 0 1 12 2.4ZM8.6 8A1.4 1.4 0 1 1 8.6 10.8A1.4 1.4 0 0 1 8.6 8ZM13.4 11.4A1.2 1.2 0 1 1 13.4 13.8A1.2 1.2 0 0 1 13.4 11.4ZM8.4 14A1.2 1.2 0 1 1 8.4 16.4A1.2 1.2 0 0 1 8.4 14ZM14.6 16A1.3 1.3 0 1 1 14.6 18.6A1.3 1.3 0 0 1 14.6 16Z',
   ],
+  [
+    'Settings',
+    'M8.88 4.91Q9.2 4.77 9.25 4.43L9.57 2.44Q9.7 1.6 10.55 1.6L13.45 1.6Q14.3 1.6 14.43 2.44L14.75 4.43Q14.8 4.77 15.12 4.91A7.75 7.75 0 0 1 16.58 5.75Q16.86 5.96 17.18 5.84L19.06 5.11Q19.86 4.81 20.28 5.54L21.73 8.06Q22.16 8.79 21.5 9.33L19.93 10.59Q19.66 10.81 19.7 11.16A7.75 7.75 0 0 1 19.7 12.84Q19.66 13.19 19.93 13.41L21.5 14.67Q22.16 15.21 21.73 15.94L20.28 18.46Q19.86 19.19 19.06 18.89L17.18 18.16Q16.86 18.04 16.58 18.25A7.75 7.75 0 0 1 15.12 19.09Q14.8 19.23 14.75 19.57L14.43 21.56Q14.3 22.4 13.45 22.4L10.55 22.4Q9.7 22.4 9.57 21.56L9.25 19.57Q9.2 19.23 8.88 19.09A7.75 7.75 0 0 1 7.42 18.25Q7.14 18.04 6.82 18.16L4.94 18.89Q4.14 19.19 3.72 18.46L2.27 15.94Q1.84 15.21 2.5 14.67L4.07 13.41Q4.34 13.19 4.3 12.84A7.75 7.75 0 0 1 4.3 11.16Q4.34 10.81 4.07 10.59L2.5 9.33Q1.84 8.79 2.27 8.06L3.72 5.54Q4.14 4.81 4.94 5.11L6.82 5.84Q7.14 5.96 7.42 5.75A7.75 7.75 0 0 1 8.88 4.91ZM12 8.3A3.7 3.7 0 1 0 12 15.7A3.7 3.7 0 1 0 12 8.3Z',
+  ],
 ]
 /** Our name and MingCute's, whose solid shapes all end in "-fill". */
 const ICONS: readonly (readonly [name: string, file: string])[] = [
@@ -133,7 +138,6 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Plus', 'add'],
   ['Refresh', 'refresh-2'],
   ['Search', 'search-3'],
-  ['Settings', 'settings-3'],
   ['Share', 'share-2'],
   ['ShieldCheck', 'safety-certificate'],
   ['Speaker', 'volume'],
@@ -145,7 +149,6 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Undo', 'back-2'],
   ['Wallet', 'wallet-4'],
   ['Warning', 'alert'],
-  ['WarningCircle', 'warning'],
   ['WifiOff', 'wifi-off'],
   ['Wind', 'wind'],
   ['X', 'close'],
@@ -173,7 +176,7 @@ const lines = all.map(([name, path]) => `export const ${name}: Glyph = '${path}'
 const text = `/**
  * Icons, written by tools/icons.ts. Do not edit by hand. House, Tiles, Chats and ChefHat are
  * the owner's. Spoons, Shrimp, Peanut, Nut, SoyPod, Wheat, Coconut, Sesame, Celery, Mustard,
- * Lupin, CalendarHeart and Cookie were drawn for Kucino. The others are from MingCute Icon (Apache 2.0). Each is one solid shape on a 24-unit square.
+ * Lupin, CalendarHeart, Cookie and Settings were drawn for Kucino. The others are from MingCute Icon (Apache 2.0). Each is one solid shape on a 24-unit square.
  */
 export type Glyph = string
 

@@ -24,17 +24,43 @@ test('Home and Explore lead to the vegetarian menu, and each dish back to it', a
   await page.goto('/')
   await page.getByRole('link', { name: /The Vegetarian Table/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'The Vegetarian Table' })).toBeVisible()
-  const dishes = page.locator('.table .catalog-item')
-  await expect(dishes).toHaveCount(60)
-  await expect(dishes.first()).toContainText('Palak Paneer')
-  await expect(dishes.last()).toContainText('Colcannon')
+  await expect(page.locator('.table .place')).toHaveText('200 dishes')
+  // Eight parts of the world, and every dish stands in one of them.
+  const dishes = page.locator('.region .catalog-item')
+  const tabs = page.getByRole('tab')
+  await expect(tabs).toHaveCount(8)
+  let counted = 0
+  for (const tab of await tabs.all()) {
+    await tab.click()
+    await expect(tab).toHaveAttribute('aria-selected', 'true')
+    counted += await dishes.count()
+  }
+  expect(counted).toBe(200)
+  await page.getByRole('tab', { name: 'West Asia', exact: true }).click()
   await dishes.filter({ hasText: 'Falafel' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Falafel' })).toBeVisible()
   await page.getByRole('link', { name: 'The Vegetarian Table' }).click()
-  await expect(dishes).toHaveCount(60)
+  await expect(page.getByRole('tab', { name: 'West Asia', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
   await page.goto('/#/explore')
   await page.getByRole('link', { name: 'See all' }).click()
-  await expect(dishes).toHaveCount(60)
+  await expect(tabs).toHaveCount(8)
+})
+test.describe('without the code that splits a menu', () => {
+  test.use({ serviceWorkers: 'block' })
+  test('all its dishes stand in one list', async ({ page }) => {
+    const parts = (await readdir('build/web')).filter((name) => /^part-.*\.js$/.test(name))
+    const texts = await Promise.all(parts.map((name) => readFile(`build/web/${name}`, 'utf8')))
+    const split = parts.filter((_, at) => texts[at]?.includes('region-dishes'))
+    // An earlier build may have left its own copy beside it.
+    expect(split.length).toBeGreaterThan(0)
+    for (const name of split) await page.route(`**/${name}`, (route) => route.abort())
+    await page.goto('/#/menu/vegetarian')
+    await expect(page.locator('.table .catalog-item')).toHaveCount(200)
+    await expect(page.getByRole('tab')).toHaveCount(0)
+  })
 })
 test('a dish on the menu can be cooked: amounts for any number of people, steps and safety', async ({
   page,

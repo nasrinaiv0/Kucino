@@ -1,0 +1,202 @@
+{
+  "id": "roti_canai",
+  "about": {
+    "en": "Flaky griddled flatbread with a crisp crust and tender layers, torn and dipped into a warm lentil curry.",
+    "fil": "Patong-patong na flatbread sa griddle, malutong sa labas at malambot sa loob, pinipilas at isinasawsaw sa mainit na lentil curry.",
+    "it": "Pane piatto sfogliato cotto sulla piastra, croccante fuori e morbido dentro, da strappare e intingere in un curry di lenticchie caldo."
+  },
+  "drink": {
+    "en": "Teh tarik",
+    "fil": "Teh tarik (hinilang tsaang may gatas)",
+    "it": "Teh tarik (tè al latte \"tirato\")"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 40,
+    "wait": 135
+  },
+  "place": {
+    "en": "A flatbread closely tied to Indian Muslim food stalls",
+    "fil": "Flatbread na kilala sa mga puwesto ng Indian Muslim",
+    "it": "Pane legato ai banchi di cucina dei musulmani indiani"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain wheat flour",
+            "fil": "Harina (all-purpose)",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "440",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "lukewarm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "2 tbsp for the dough, the rest melted",
+            "fil": "2 tbsp sa masa, tunawin ang natira",
+            "it": "2 tbsp nell'impasto, il resto fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the balls and the surface",
+            "fil": "para sa bola at mesa",
+            "it": "per le palline e il piano"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian lentil curry",
+            "fil": "Vegetarian na lentil curry",
+            "it": "Curry di lenticchie vegetariano"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "ready-made or your own; look for \"vegetarian\" on the label",
+            "fil": "nabibili o sariling luto; hanapin ang \"vegetarian\" sa label",
+            "it": "pronto o fatto in casa; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead the flour, water, salt, sugar and 2 tbsp of the ghee for 8 minutes until smooth and stretchy.",
+        "fil": "Masahin ang harina, tubig, asin, asukal at 2 tbsp ng ghee nang 8 minuto hanggang makinis at nababanat.",
+        "it": "Impasta farina, acqua, sale, zucchero e 2 tbsp di ghee per 8 minuti, fino a un impasto liscio ed elastico."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Divide into 8 balls, coat them with oil, cover and rest for 2 hours at room temperature.",
+        "fil": "Hatiin sa 8 bola, pahiran ng mantika, takpan at pahingahin nang 2 oras sa temperatura ng kuwarto.",
+        "it": "Dividi in 8 palline, ungile, coprile e falle riposare 2 ore a temperatura ambiente."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stretch each ball on an oiled surface until paper thin. Small tears are fine.",
+        "fil": "Banatin ang bawat bola sa nilangisang mesa hanggang kasinnipis ng papel. Ayos lang ang maliliit na punit.",
+        "it": "Stendi ogni pallina sul piano unto fino a renderla sottile come carta. Piccoli strappi vanno bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush with melted ghee, gather into a loose rope and coil it. Rest the coils for 15 minutes.",
+        "fil": "Pahiran ng tunaw na ghee, tipunin na parang lubid at ipulupot. Pahingahin ang mga rolyo nang 15 minuto.",
+        "it": "Spennella di ghee fuso, raccogli in un cordone morbido e arrotola a chiocciola. Fai riposare 15 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Flatten each coil into a disc. Cook in a hot skillet 2 to 3 minutes per side until browned and cooked through.",
+        "fil": "Pitpitin ang bawat rolyo nang pabilog. Lutuin sa mainit na kawali nang 2 hanggang 3 minuto bawat panig hanggang pumula at maluto.",
+        "it": "Appiattisci ogni chiocciola. Cuoci in padella ben calda da 2 a 3 minuti per lato, finché è dorata e cotta."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fluff the layers by pushing the edges together with your hands, protected by a cloth.",
+        "fil": "Paghiwalayin ang mga patong: itulak papaloob ang gilid, gamit ang kamay na may tela.",
+        "it": "Apri gli strati spingendo i bordi verso il centro, con le mani protette da un panno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the curry until it bubbles all over and serve it with the hot roti.",
+        "fil": "Initin ang curry hanggang kumulo ang buong kaldero at ihain kasama ang mainit na roti.",
+        "it": "Scalda il curry finché bolle ovunque e servilo con le roti calde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The roti is very hot when you fluff it, so use a cloth. Heat the curry to a full bubble. Refrigerate leftover curry within 2 hours.",
+    "fil": "Sobrang init ng roti kapag pinapatong-patong, kaya gumamit ng tela. Pakuluin nang husto ang curry. Ilagay sa ref ang tirang curry sa loob ng 2 oras.",
+    "it": "La roti scotta mentre la apri: usa un panno. Porta il curry a pieno bollore. Metti il curry avanzato in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.kingarthurbaking.com/recipes/roti-canai-recipe",
+      "title": "Roti Canai"
+    },
+    {
+      "url": "https://rasamalaysia.com/roti-canai-roti-paratha-recipe/",
+      "title": "Roti Canai (Roti Paratha)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The book gives no recipe for its lentil curry, so it is bought or made from your own. The book 40 g of ghee, doubled, covers both the dough and the brushing. Warm water and the heating of the curry are added. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: coconut is listed as possible, as many lentil curries hold coconut milk."
+}

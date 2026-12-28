@@ -1,0 +1,234 @@
+{
+  "id": "mucver",
+  "about": {
+    "en": "Golden zucchini fritters with dill and little pockets of feta, served with a spoonful of garlicky yogurt.",
+    "fil": "Ginintuang tortang zucchini na may dill at keso feta, may kasamang yogurt na may bawang.",
+    "it": "Frittelle dorate di zucchine con aneto e piccole tasche di feta, con yogurt all'aglio."
+  },
+  "drink": {
+    "en": "Mint ayran",
+    "fil": "Mint ayran (inuming yogurt na may mint)",
+    "it": "Ayran alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 25,
+    "wait": 15
+  },
+  "place": {
+    "en": "Especially the vegetable-rich cooking of the Aegean coast",
+    "fil": "Lalo na sa lutong maraming gulay sa baybayin ng Aegean",
+    "it": "Soprattutto la cucina ricca di verdure della costa egea"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Zucchini",
+            "fil": "Zucchini",
+            "it": "Zucchine"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiate"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the zucchini",
+            "fil": "para sa zucchini",
+            "it": "per le zucchine"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian feta",
+            "fil": "Vegetarian na feta",
+            "it": "Feta vegetariana"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled; look for \"vegetarian\" on the label",
+            "fil": "dinurog; hanapin ang \"vegetarian\" sa label",
+            "it": "sbriciolata; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh dill",
+            "fil": "Sariwang dill",
+            "it": "Aneto fresco"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "a thin layer for each batch",
+            "fil": "manipis na patong bawat salang",
+            "it": "un velo per ogni tornata"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Grate the zucchini, salt it lightly and leave it in a sieve for 15 minutes.",
+        "fil": "Gadgarin ang zucchini, asinan nang bahagya at iwan sa salaan nang 15 minuto.",
+        "it": "Grattugia le zucchine, salale leggermente e lasciale in un colino 15 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Squeeze out as much liquid as you can.",
+        "fil": "Pigain nang husto para maalis ang katas.",
+        "it": "Strizzale bene per togliere più liquido possibile."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix it with the eggs, flour, crumbled feta and dill.",
+        "fil": "Ihalo sa itlog, harina, dinurog na feta at dill.",
+        "it": "Mescolale con uova, farina, feta sbriciolata e aneto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the grated garlic into the yogurt and keep it in the fridge.",
+        "fil": "Ihalo ang bawang sa yogurt at ilagay muna sa ref.",
+        "it": "Mescola l'aglio nello yogurt e tienilo in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a thin layer of oil in a skillet. Drop in spoonfuls of batter and flatten them slightly.",
+        "fil": "Initin ang manipis na mantika sa kawali. Maghulog ng kutsara-kutsarang batter at pisain nang bahagya.",
+        "it": "Scalda un velo d'olio in padella. Versa cucchiaiate d'impasto e appiattiscile un po'."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in batches over medium heat for 3 to 4 minutes per side until golden and set in the middle.",
+        "fil": "Iprito nang paisa-isang salang sa katamtamang apoy nang 3 hanggang 4 minuto bawat panig hanggang golden at buo ang gitna.",
+        "it": "Friggi a tornate a fuoco medio da 3 a 4 minuti per lato, finché sono dorate e cotte al centro."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Drain on paper and serve with the garlic yogurt.",
+        "fil": "Patuluin sa papel at ihain kasama ang yogurt na may bawang.",
+        "it": "Scola su carta e servi con lo yogurt all'aglio."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cut one fritter open: no wet egg or raw batter inside. Use pasteurised feta and yogurt. Refrigerate leftovers and the yogurt within 2 hours.",
+    "fil": "Hiwain ang isa para masigurong walang malasadong itlog o hilaw na batter. Gumamit ng pasteurized na feta at yogurt. Ilagay sa ref ang tira at yogurt sa loob ng 2 oras.",
+    "it": "Apri una frittella: dentro niente uovo liquido né impasto crudo. Usa feta e yogurt pastorizzati. Metti in frigo avanzi e yogurt entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.giverecipe.com/zucchini-fritters/print/11271",
+      "title": "Mucver (Turkish Fritters)"
+    },
+    {
+      "url": "https://vidarbergum.com/recipe/mucver-turkish-courgette-zucchini-fritters",
+      "title": "Mucver, Turkish courgette (zucchini) fritters"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients; the salt is the salt for drawing water from the zucchini. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

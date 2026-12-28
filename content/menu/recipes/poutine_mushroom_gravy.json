@@ -1,0 +1,254 @@
+{
+  "id": "poutine_mushroom_gravy",
+  "about": {
+    "en": "Crisp potato fries under fresh white cheese curds and a glossy mushroom gravy that softens the curds at the edges.",
+    "fil": "Malutong na fries na may sariwang puting cheese curds at makintab na mushroom gravy na bahagyang nagpapalambot sa keso.",
+    "it": "Patatine croccanti coperte di cagliata di formaggio bianco e di una salsa lucida ai funghi che ammorbidisce appena i bocconcini."
+  },
+  "drink": {
+    "en": "Sparkling apple cider",
+    "fil": "Sparkling apple cider (walang alkohol)",
+    "it": "Succo di mela frizzante"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 50,
+    "wait": 0
+  },
+  "place": {
+    "en": "Québec, where it emerged in the 1950s",
+    "fil": "Québec, kung saan ito lumitaw noong dekada 1950",
+    "it": "Québec, dove nacque negli anni 1950"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "kg"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fredda, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cheese curds",
+            "fil": "Cheese curds",
+            "it": "Cagliata di formaggio (cheese curds)"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh; look for \"vegetarian\" on the label",
+            "fil": "sariwa; hanapin ang \"vegetarian\" sa label",
+            "it": "fresca; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Mushrooms",
+            "fil": "Kabute",
+            "it": "Funghi"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "plain wheat flour",
+            "fil": "all-purpose flour",
+            "it": "farina 00"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay (vegetable stock)",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Pamintang itim",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 220°C. Cut potatoes into fries, rinse, dry well and toss with oil and salt.",
+        "fil": "Painitin ang oven sa 220°C. Hiwain ang patatas pang-fries, hugasan, patuyuing mabuti, ihalo sa mantika at asin.",
+        "it": "Scalda il forno a 220°C. Taglia le patate a bastoncini, sciacquale, asciugale bene, condisci con olio e sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread on two trays and roast for 35 to 40 minutes, turning halfway, until golden and crisp.",
+        "fil": "Ikalat sa dalawang tray at i-roast nang 35 hanggang 40 minuto, baligtarin sa gitna, hanggang malutong.",
+        "it": "Distribuisci su due teglie e cuoci 35-40 minuti, girando a metà, finché dorate e croccanti."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Brown the sliced mushrooms in the butter for 7 minutes.",
+        "fil": "Igisa ang kabute sa mantikilya nang 7 minuto hanggang mamula.",
+        "it": "Rosola i funghi nel burro per 7 minuti."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Stir in the flour and cook for 1 minute.",
+        "fil": "Ihalo ang harina at lutuin nang 1 minuto.",
+        "it": "Unisci la farina e cuoci 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Whisk in the stock and soy sauce. Simmer for 5 minutes until glossy.",
+        "fil": "Batihin papasok ang sabaw at toyo. Pakuluan nang mahina nang 5 minuto hanggang kumintab.",
+        "it": "Versa brodo e salsa di soia frustando. Sobbolli 5 minuti finché lucida."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Blend a little of the gravy carefully, keeping most mushroom slices whole. Season with pepper.",
+        "fil": "Maingat na i-blender ang kaunti lang ng gravy, iwang buo ang karamihan ng kabute. Lagyan ng paminta.",
+        "it": "Frulla con cautela solo un po' di salsa, lasciando intere quasi tutte le fette. Pepa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Scatter the curds over the hot fries and pour on the hot gravy.",
+        "fil": "Ikalat ang curds sa mainit na fries at buhusan ng mainit na gravy.",
+        "it": "Spargi la cagliata sulle patatine calde e versa sopra la salsa calda."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Blend hot gravy only a little at a time with the lid vented and a cloth over it. Use pasteurised curds. Put leftovers in the fridge within 2 hours.",
+    "fil": "Kaunti lang ang i-blender na mainit na gravy, may singawan ang takip at may basahan. Gumamit ng pasteurized na curds. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Frulla poca salsa calda alla volta, con il coperchio socchiuso e un panno sopra. Usa cagliata pastorizzata. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://healthy-delicious.com/?p=7265",
+      "title": "Vegetarian Poutine with Mushroom Gravy"
+    },
+    {
+      "url": "https://www.budgetbytes.com/poutine/",
+      "title": "Poutine"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/poutine-with-mushroom-gravy-20796288",
+      "title": "Poutine with Mushroom Gravy"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the two trays and the rinsing water. The pictures show whole mushroom slices, so only a little of the gravy is blended although the book says to blend; a herb on top in the pictures is not in the book and is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

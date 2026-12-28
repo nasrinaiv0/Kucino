@@ -1,0 +1,183 @@
+{
+  "id": "sopa_paraguaya",
+  "about": {
+    "en": "A dense, savoury corn bread with sweet onion and fresh cheese, under a golden crust. Despite its name, it is not a soup.",
+    "fil": "Siksik at malinamnam na tinapay na mais na may matamis na sibuyas at sariwang keso, may ginintuang balat. Kahit \"sopa\" ang pangalan, hindi ito sabaw.",
+    "it": "Un pane di mais salato e compatto, con cipolla dolce e formaggio fresco sotto una crosta dorata. Nonostante il nome, non è una zuppa."
+  },
+  "drink": {
+    "en": "Mint tereré",
+    "fil": "Mint tereré (malamig na yerba mate na may mint)",
+    "it": "Tereré alla menta (mate freddo)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 45,
+    "wait": 0
+  },
+  "place": {
+    "en": "Countrywide, served with family meals",
+    "fil": "Sa buong bansa, kasabay ng kainang pampamilya",
+    "it": "In tutto il paese, ai pasti in famiglia"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fine cornmeal",
+            "fil": "Pinong cornmeal",
+            "it": "Farina di mais fine"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Large onion",
+            "fil": "Malaking sibuyas",
+            "it": "Cipolla grande"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg",
+            "fil": "Itlog",
+            "it": "Uovo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Queso fresco",
+            "fil": "Queso fresco (malambot na kesong puti)",
+            "it": "Queso fresco (formaggio bianco fresco)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled; look for \"vegetarian\" on the label",
+            "fil": "dinurog; hanapin ang \"vegetarian\" sa label",
+            "it": "sbriciolato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 190°C. Butter a baking dish of about 20 by 20 cm with a little of the butter.",
+        "fil": "Painitin ang oven sa 190°C. Pahiran ng kaunting mantikilya ang baking dish na mga 20 by 20 cm.",
+        "it": "Scalda il forno a 190°C. Imburra una teglia di circa 20 per 20 cm con un po' di burro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Slice the onion thinly. Sweat it in the remaining butter on low heat for 10 minutes until soft.",
+        "fil": "Hiwain nang manipis ang sibuyas. Igisa sa natitirang mantikilya sa mahinang apoy nang 10 minuto hanggang lumambot.",
+        "it": "Affetta fine le cipolle. Falle appassire nel burro rimasto a fuoco basso per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Let the onion cool for 5 minutes.",
+        "fil": "Palamigin ang sibuyas nang 5 minuto.",
+        "it": "Lascia intiepidire la cipolla 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Whisk the eggs, milk and salt. Stir in the cornmeal, onion and crumbled queso fresco. Spread in the dish.",
+        "fil": "Batihin ang itlog, gatas at asin. Ihalo ang cornmeal, sibuyas at dinurog na queso fresco. Ikalat sa baking dish.",
+        "it": "Sbatti uova, latte e sale. Unisci farina, cipolla e queso fresco sbriciolato. Versa nella teglia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake for 30 to 35 minutes until browned and set in the centre.",
+        "fil": "I-bake nang 30 hanggang 35 minuto hanggang mamula at buo ang gitna.",
+        "it": "Inforna per 30-35 minuti, finché è dorato e sodo al centro."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Rest for 10 minutes before cutting into squares.",
+        "fil": "Pagpahingahin nang 10 minuto bago hiwaing parisukat.",
+        "it": "Fai riposare 10 minuti prima di tagliare a quadrotti."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "This bread holds eggs and milk: bake until a knife in the centre comes out clean. Use cheese made from pasteurised milk. Put leftovers in the fridge within 2 hours.",
+    "fil": "May itlog at gatas ito: i-bake hanggang malinis ang kutsilyong itinusok sa gitna. Gumamit ng kesong gawa sa pasteurized na gatas. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Ci sono uova e latte: cuoci finché un coltello infilato al centro esce pulito. Usa formaggio di latte pastorizzato. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/sopa-paraguaya/hr3je0c2l",
+      "title": "Sopa paraguaya"
+    },
+    {
+      "url": "https://camilamade.com/sopa-paraguaya/",
+      "title": "Sopa paraguaya"
+    },
+    {
+      "url": "https://www.food.com/recipe/paraguayan-cheese-cornbread-sopa-paraguaya-161878",
+      "title": "Paraguayan Cheese Cornbread (Sopa Paraguaya)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the size of the baking dish (the book says small), and low heat for the onion. The herb sprig beside the slice in one picture is not in the book. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

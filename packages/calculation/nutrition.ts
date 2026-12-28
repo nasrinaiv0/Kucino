@@ -13,6 +13,10 @@ export type Food = {
   measures?: Partial<Record<string, number>> | undefined
   /** The table lists a similar food and not this one. */
   similar?: boolean | undefined
+  /** Fruit, vegetables, pulses and nuts, for the health percentage. Dried ones count double. */
+  produce?: 'fresh' | 'dried' | undefined
+  /** Grams it weighs once boiled and drained, for one gram dry. */
+  swells?: number | undefined
 }
 export type FoodBook = {
   source: Nutrition['source']
@@ -30,6 +34,8 @@ export type FoodBook = {
 export type Sizes = Record<string, { unit: string; measures: Record<string, string> }>
 
 const GRAMS: Partial<Record<Unit, number>> = { g: 1, kg: 1000, lb: 453.592 }
+/** Millilitres in a spoon. */
+const SPOONS: Partial<Record<Unit, number>> = { tsp: 5, tbsp: 15 }
 /** Bought whole, so peel and bone still have to come off. A cup or a spoon holds what is eaten. */
 const WHOLE: readonly Unit[] = ['g', 'kg', 'lb', 'piece', 'head', 'clove']
 const ENERGY: Record<Macro, number> = { protein: 4, carbs: 4, fat: 9 }
@@ -50,6 +56,7 @@ export function eaten(line: Pick<Line, 'ingredientId' | 'amount'>, food: Food, s
     GRAMS[unit] ??
     food.measures?.[unit] ??
     (unit === 'ml' ? food.density : null) ??
+    (SPOONS[unit] && food.density ? SPOONS[unit] * food.density : null) ??
     (bought && priced.unit === 'g' ? number(bought) : null) ??
     (bought && priced.unit === 'ml' && food.density ? number(bought) * food.density : null)
   if (grams === null) return null
@@ -72,8 +79,32 @@ const forEach = (value: (name: Nutrient) => number): Record<Nutrient, number> =>
   sugar: value('sugar'),
   sodium: value('sodium'),
 })
+/** What a pile of food holds, and what it weighs. `blanks` is the most the table's gaps could hide. */
+export type Pile = {
+  totals: Record<Nutrient, number>
+  blanks: Record<Nutrient, number>
+  grams: number
+  /** Of the grams, fruit, vegetables, pulses and nuts: fresh, and dried. */
+  produce: { fresh: number; dried: number }
+}
+export const pile = (): Pile => ({
+  totals: forEach(() => 0),
+  blanks: forEach(() => 0),
+  grams: 0,
+  produce: { fresh: 0, dried: 0 },
+})
+/** Puts this many grams of a food on the pile. The one place where food values are added up. */
+export function heap(onto: Pile, food: Food, grams: number) {
+  onto.grams += grams
+  if (food.produce) onto.produce[food.produce] += grams
+  for (const name of NUTRIENTS) {
+    const value = food.per100[name]
+    onto.totals[name] += ((value ?? 0) * grams) / 100
+    if (value === null) onto.blanks[name] += (hidden(name, food.per100) * grams) / 100
+  }
+}
 /** As finely as the estimate deserves, the way food labels round. */
-function round(name: Nutrient, value: number) {
+export function round(name: Nutrient, value: number) {
   const step = name === 'energy' || name === 'sodium' ? (value < 50 ? 5 : 10) : 1
   return Math.round(value / step) * step
 }
@@ -86,40 +117,46 @@ export function shareOut(amounts: Record<Macro, number>): Record<Macro, number> 
   if (total) shares[largest] += 100 - shares.protein - shares.carbs - shares.fat
   return shares
 }
+/** A recipe's ingredients on one pile, and the lines that could not be put there. */
+export type Gathered = {
+  pile: Pile
+  counted: number
+  uncounted: string[]
+  similar: string[]
+  more: Set<Nutrient>
+}
 /**
- * Adds up what the raw ingredients hold and divides it by the people it feeds. Nothing is guessed:
- * a line without an amount, or without a food in the tables, is named and left out.
+ * Adds up what the raw ingredients hold. Nothing is guessed: a line without an amount, or without
+ * a food in the tables, is named and left out.
  */
+export function gather(recipe: Recipe, book: FoodBook, sizes: Sizes): Gathered {
+  const onto = pile()
+  const found: Gathered = { pile: onto, counted: 0, uncounted: [], similar: [], more: new Set() }
+  for (const line of recipe.ingredients) {
+    const id = book.instead[recipe.id]?.[line.ingredientId] ?? line.ingredientId
+    const food = book.foods[id]
+    if (book.nothing.includes(id)) continue
+    const grams = food && !book.discarded[recipe.id]?.includes(line.id) ? eaten(line, food, sizes) : null
+    if (!food || grams === null) {
+      found.uncounted.push(line.id)
+      for (const name of book.adds[id] ?? []) found.more.add(name)
+      continue
+    }
+    found.counted++
+    if (food.similar) found.similar.push(line.id)
+    heap(onto, food, grams)
+  }
+  return found
+}
+/** What one serving holds, from what the raw ingredients hold, divided by the people it feeds. */
 export function nutritionOf(
   recipe: Recipe,
   book: FoodBook,
   sizes: Sizes,
   feeds: number | null,
 ): Nutrition | null {
-  const totals = forEach(() => 0)
-  const blanks = forEach(() => 0)
-  const uncounted: string[] = []
-  const similar: string[] = []
-  const more = new Set<Nutrient>()
-  let counted = 0
-  for (const line of recipe.ingredients) {
-    const id = book.instead[recipe.id]?.[line.ingredientId] ?? line.ingredientId
-    if (book.nothing.includes(id)) continue
-    const food = book.foods[id]
-    const grams = food && !book.discarded[recipe.id]?.includes(line.id) ? eaten(line, food, sizes) : null
-    if (!food || grams === null) {
-      uncounted.push(line.id)
-      for (const name of book.adds[id] ?? []) more.add(name)
-      continue
-    }
-    counted++
-    if (food.similar) similar.push(line.id)
-    for (const name of NUTRIENTS) {
-      const value = food.per100[name]
-      totals[name] += ((value ?? 0) * grams) / 100
-      if (value === null) blanks[name] += (hidden(name, food.per100) * grams) / 100
-    }
-  }
+  const { pile, counted, uncounted, similar, more } = gather(recipe, book, sizes)
+  const { totals, blanks } = pile
   if (!counted) return null
   const servings = recipe.servings ?? feeds
   const people = servings ?? 1

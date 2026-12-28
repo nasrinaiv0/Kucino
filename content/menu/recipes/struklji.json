@@ -1,0 +1,251 @@
+{
+  "id": "struklji",
+  "about": {
+    "en": "Soft rolled dumplings filled with fresh curd cheese, sliced into spirals and covered in buttery golden crumbs.",
+    "fil": "Malambot na nirolyong dumpling na may palamang sariwang curd cheese, hiniwang paikot at binudburan ng ginintuang breadcrumbs sa butter.",
+    "it": "Morbidi rotoli di pasta ripieni di formaggio fresco, tagliati a girelle e coperti di pangrattato dorato al burro."
+  },
+  "drink": {
+    "en": "Apple juice",
+    "fil": "Apple juice",
+    "it": "Succo di mela"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 35,
+    "wait": 30
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa mga bahay sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half in the dough, half in the filling",
+            "fil": "kalahati sa masa, kalahati sa palaman",
+            "it": "metà nell'impasto, metà nel ripieno"
+          }
+        },
+        {
+          "food": {
+            "en": "Drained curd cheese",
+            "fil": "Pinatuyong curd cheese",
+            "it": "Formaggio fresco scolato"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pasteurised; look for \"vegetarian\" on the label",
+            "fil": "pasteurized; hanapin ang \"vegetarian\" sa label",
+            "it": "pastorizzato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour for dusting",
+            "fil": "Harinang pambudbod",
+            "it": "Farina per spolverare"
+          },
+          "amount": null,
+          "how": {
+            "en": "for the table and cloths",
+            "fil": "para sa mesa at tela",
+            "it": "per il piano e i teli"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for simmering",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per la cottura"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "in a wide pot",
+            "fil": "sa malapad na kaldero",
+            "it": "in una pentola larga"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the water",
+            "fil": "Asin para sa tubig",
+            "it": "Sale per l'acqua"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Breadcrumbs",
+            "fil": "Breadcrumbs",
+            "it": "Pangrattato"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead the flour, warm water, oil and half the salt for 6 minutes.",
+        "fil": "Masahin ang harina, maligamgam na tubig, mantika at kalahati ng asin nang 6 minuto.",
+        "it": "Impasta farina, acqua tiepida, olio e metà del sale per 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Cover the dough and rest it 30 minutes.",
+        "fil": "Takpan ang masa at pahingahin nang 30 minuto.",
+        "it": "Copri l'impasto e lascialo riposare 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Mix the cheese, eggs and remaining salt. Halve the dough and roll each half into a thin rectangle on floured surface.",
+        "fil": "Haluin ang keso, itlog at natirang asin. Hatiin ang masa at igulong ang bawat isa nang manipis na parihaba.",
+        "it": "Mescola formaggio, uova e sale rimasto. Dividi l'impasto e stendi due rettangoli sottili sul piano infarinato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread the filling, roll each snugly and pinch the ends shut.",
+        "fil": "Ipahid ang palaman, irolyo nang mahigpit at pisilin ang mga dulo para sumara.",
+        "it": "Spalma il ripieno, arrotola stretto e pizzica le estremità."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Wrap each loosely in a floured clean cotton cloth and tie the ends.",
+        "fil": "Balutin nang maluwag ang bawat rolyo sa malinis na telang cotton na may harina at talian ang dulo.",
+        "it": "Avvolgi ogni rotolo, non stretto, in un telo di cotone pulito infarinato e lega le estremità."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer in the salted water for 30 minutes, until the dough is cooked and the filling set.",
+        "fil": "Pakuluan nang mahina sa inasnang tubig nang 30 minuto, hanggang luto ang masa at buo ang palaman.",
+        "it": "Fai sobbollire in acqua salata per 30 minuti, finché la pasta è cotta e il ripieno rassodato."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Toast the breadcrumbs in the butter until golden.",
+        "fil": "I-toast ang breadcrumbs sa butter hanggang ginintuan.",
+        "it": "Tosta il pangrattato nel burro finché è dorato."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Unwrap carefully, cut into rounds and spoon the crumbs over.",
+        "fil": "Maingat na alisin ang tela, hiwain nang pabilog at lagyan ng breadcrumbs.",
+        "it": "Scarta con cura, taglia a rondelle e versa sopra il pangrattato."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The filling holds raw egg: cut one roll in the middle and check it is set. Lift the hot cloths with tongs. Put leftovers in the fridge within 2 hours.",
+    "fil": "May hilaw na itlog ang palaman: hiwain ang gitna ng isang rolyo at tiyaking buo na. Iangat ang mainit na tela gamit ang sipit. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il ripieno contiene uova crude: taglia un rotolo al centro e controlla che sia rassodato. Solleva i teli caldi con le pinze. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://jernejkitchen.com/recipes/cheese-dumplings-struklji",
+      "title": "Cheese dumplings štruklji"
+    },
+    {
+      "url": "https://jre.eu/en/recipes/struklji-traditional-slovenian-rolled-dumplings",
+      "title": "Štruklji, traditional Slovenian rolled dumplings"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. The simmering water, its salt and the dusting flour are added, and the dough is made as two rolls for four. The apples in the pictures are only beside the drink. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

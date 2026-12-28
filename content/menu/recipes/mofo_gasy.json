@@ -1,0 +1,191 @@
+{
+  "id": "mofo_gasy",
+  "about": {
+    "en": "Small yeasted rice cakes cooked in round wells, with a caramelized crust and a soft, airy middle.",
+    "fil": "Maliliit na kakaning bigas na pinaalsa at niluto sa bilog na hulmahan, may mamula-mulang balat at malambot at mahangin na loob.",
+    "it": "Piccole focaccine di riso lievitate, cotte in stampi rotondi, con crosta caramellata e cuore soffice."
+  },
+  "drink": {
+    "en": "Malagasy coffee",
+    "fil": "Kapeng Malagasy",
+    "it": "Caffè malgascio"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 25,
+    "wait": 105
+  },
+  "place": {
+    "en": "Street stalls across the island",
+    "fil": "Mga tindahan sa kalye sa buong isla",
+    "it": "Le bancarelle di tutta l'isola"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Rice flour",
+            "fil": "Harinang bigas",
+            "it": "Farina di riso"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Wheat flour",
+            "fil": "Harina ng trigo",
+            "it": "Farina di grano"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito istantaneo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweetened condensed milk",
+            "fil": "Kondensada",
+            "it": "Latte condensato zuccherato"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the wells",
+            "fil": "para sa hulmahan",
+            "it": "per gli incavi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix both flours, sugar, yeast and warm water until smooth. Cover.",
+        "fil": "Haluin ang dalawang harina, asukal, yeast at maligamgam na tubig hanggang makinis. Takpan.",
+        "it": "Mescola le due farine, zucchero, lievito e acqua tiepida finché è liscio. Copri."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Leave it until bubbly.",
+        "fil": "Iwan hanggang bumula.",
+        "it": "Lascia riposare finché è piena di bolle."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Stir in the condensed milk and rest it again.",
+        "fil": "Ihalo ang kondensada at pagpahingahin ulit.",
+        "it": "Unisci il latte condensato e lascia riposare ancora."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Oil the wells of a small pancake pan on medium-low heat. Fill them three-quarters full.",
+        "fil": "Pahiran ng mantika ang hulmahan sa katamtamang hinang apoy. Punuin nang tatlong-kapat.",
+        "it": "Ungi gli incavi di una padella da frittelle a fuoco medio-basso. Riempili per tre quarti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook covered until the bottoms are golden.",
+        "fil": "Lutuin nang may takip hanggang ginintuan ang ilalim.",
+        "it": "Cuoci coperto finché sotto sono dorate."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Turn and cook until the middles are set, 2 to 3 minutes more.",
+        "fil": "Baligtarin at lutuin pa nang 2 hanggang 3 minuto hanggang buo ang gitna.",
+        "it": "Gira e cuoci ancora 2-3 minuti, finché il centro è rappreso."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Repeat with the rest of the batter and serve warm.",
+        "fil": "Ulitin sa natirang batter at ihain nang mainit.",
+        "it": "Ripeti con il resto della pastella e servi calde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The pan and oil are very hot: turn with a skewer or thin spatula and keep the handle turned in. Chill leftovers within 2 hours.",
+    "fil": "Napakainit ng hulmahan at mantika: gumamit ng stick o manipis na siyanse at ipihit paloob ang hawakan. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Padella e olio scottano: gira con uno stecco o una spatola sottile e tieni il manico verso l'interno. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://karenskitchenstories.com/2023/12/mofo-gasy-madagascar-yeasted-pancakes.html",
+      "title": "Mofo gasy, Madagascar yeasted pancakes"
+    },
+    {
+      "url": "https://mayuris-jikoni.com/2018/11/26/mofo-gasy/",
+      "title": "Mofo gasy"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mofo_gasy",
+      "title": "Mofo gasy (Wikipedia)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. Nothing is added to the book's list; a small pan with round wells is needed. The banana leaf under the cakes in the pictures is only for serving. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

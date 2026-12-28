@@ -348,7 +348,7 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 
 - [ ] **Rights.** The surfaces of these models are the owner's photographs, which look made by AI. The question in section 23 about how they were made now covers the models too.
 - [ ] **What is shown but was never seen.** The outside of bowls and the far side of food are inferred. Is a line about it needed beside "AI image made for Kucino", which stays on the page?
-- [ ] **App size.** `content/plated` adds about 75 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
+- [ ] **App size.** `content/plated` adds about 91 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
 - [ ] `apps/api/server.ts`: `.glb` is served as a plain static file with its length, under the same hashed names and cache rule as the pictures.
 - [ ] `apps/mobile/viewer/load.ts` accepts a reply without `Content-Length`, because a proxy may drop it. The SHA-256 from the build is still checked before a model is used.
 - [ ] `content/plated/plates.json` pins each file and the photograph it came from. It is not part of `content/bindings.json`, which holds only dishes with a recipe.
@@ -571,3 +571,62 @@ Small changes by Claude in Codex's files, 28 December, for the owner's "make sur
 - **What changed:** the privacy policy, the erase page, the account page and help were reworded for the joined settings: erasing without a connection, the note of the random number, "Your data", "Download a copy", "Erase it", "Keep it", "Start again". The terms did not change. Every changed sentence is listed against its code in [docs/legal/README.md](../legal/README.md).
 - **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
 - **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.
+
+## 54. Legal texts, version 2026-12-28.3 (legal documents, Codex's domain)
+
+- [ ] **"What Kucino stores" and "What Kucino does not store"** (privacy policy) are short forms of the parts below them. Please check each line against the table in [docs/legal/README.md](../legal/README.md), above all "It uses them to work out a plan and does not keep them".
+- [ ] **Signing in changes them.** The version that opens it has to add the e-mail address, hearts, the week plan, cooking in progress and the history, and Supabase as the company that keeps them.
+- **Not done:** no lawyer has read them.
+
+## 55. Seven more vegetarian menus: what each dish holds (allergens and halal, Codex's domain)
+
+The owner's menus 4 to 10 of The Vegetarian Table gave 127 new dishes. Their rows in `content/menu/diet.json` were read from the book's short line of ingredients, before any recipe was written.
+
+- [ ] **The rows are a first reading.** A recipe that adds a bought part (a sauce, a stock, a pastry) can hold more. The writers report where their recipe differs.
+- [ ] **Vegetarian is true for all 127** because the book says its cheeses have vegetarian rennet or are set with acid, and names "vegetarian" before Worcestershire sauce and stock. Labels decide in the shop.
+- [ ] **Halal:** no for Three-Cup Mushrooms (rice wine is written). Undecided for 35: soy sauce, kecap manis, stock, sour cream and crema, wine or cider vinegar, vanilla, bought ice cream, sponge, pastry, sprinkles and bought sauces. The book's Bananas Foster, poached pears and rarebit are written without alcohol.
+- [ ] **Pictures that show more than the book lists:** a scoop of ice cream beside the apple crisp and the blueberry grunt, a flame behind the Bananas Foster, flags in some table pictures. A cook is seen in every fourth picture.
+- [ ] **Dried beans, cassava leaves, hot sugar and deep oil** come up in many of these dishes; the recipes are still to be written and checked.
+- [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+### The 126 recipes, written and read a second time (food safety, Codex's domain)
+
+Helpers wrote the recipes from the owner's book and from search extracts; another session read all 126 on paper and changed 42. Nobody has cooked one. `unsure` in each file says what was added or changed.
+
+- [ ] **Someone has to cook these.** The book is for two and every amount is doubled: pans, batches and times were worked out, not tried.
+- [ ] **Dried beans:** rajma chawal, githeri, maharage ya nazi, ibiharage, porotos granados, prebranac, gallo pinto and rice and peas ask for tinned beans or a soak and a hard boil of 10 minutes. Is that sentence enough where the book says only "cooked"?
+- [ ] **Cassava:** isombe and matapa allow only leaves sold cooked and ready to eat, kondowole only flour sold for cooking, vakalolo only sweet cassava, grated, squeezed and steamed 60 minutes. Can these be bought safely where Kucino's cooks live, and should vakalolo be published at all?
+- [ ] **Fava beans:** ta'ameya and timman bagilla warn about G6PD deficiency. The wording needs a medical reader.
+- [ ] **Unripe papaya and raw yardlong beans** in Som Tam Jay: the note warns pregnant people and those allergic to latex. The beans stay raw, as the book says.
+- [ ] **Soaked and fermented at home:** pesarattu, akara, koki and ta'ameya soak in the fridge (the book says so); num ansom chek now does too (the book does not). Canjeero and mofo gasy ferment 2 hours at room temperature. Mishti doi sets at 40 to 43 °C for 6 to 8 hours in a yogurt maker.
+- [ ] **Egg custards** (watalappan, leche flan) ask for 71 °C in the centre; cachapas, raggmunk, štruklji and clafoutis ask to be set through.
+- [ ] **Hot sugar and deep oil:** hokey pokey at 150 °C, maple taffy at 115 °C, mishti doi's and leche flan's caramel; akara, ta'ameya, luqaimat, doubles, alloco, bannann peze, malai kofta and smažený sýr fry at 160 to 180 °C; where the oil is deep the pan is a third full at most.
+- [ ] **Rice, sago and millet that are eaten cold** (Shwe Yin Aye, sago gula melaka, dégué): kept cold and eaten the same day or the next. Is that right?
+- [ ] **Choking:** whole peanuts and cashews (poha, Som Tam Jay, bisi bele bath), klepon and maple taffy carry a line for small children. Other dishes with nuts on top do not.
+- [ ] **Halal, two ways of judging again:** bought phyllo, kataifi, pandan paste and jelly leave it undecided; bought pita, flatbread, chapati, tortillas and dumpling wrappers (fattoush, galayet bandora, rolex, quesillo, vegetable momo) are still called halal although some are kept fresh with alcohol. Cheese decides it for mămăligă but not for the other cheese dishes. One rule is needed.
+- [ ] **`tools/allergy-facts.ts`:** "Vegetarian Worcestershire sauce" now gives sulphites, and wheat, celery and soy as possible, not fish. Rye flour in sklandrausis is listed as wheat, for gluten. Please confirm both.
+- [ ] **Pictures that still disagree with the recipe:** the apple crisp sits in a pastry shell in three pictures; pouding chômeur and watalappan are shown as one large pudding, not cups; mouhalabieh as a turned-out dome; knafeh deep orange; pista kulfi clear green; timman bagilla white where the book's turmeric makes it yellow; ibiharage without its bananas.
+
+## 56. How healthy a dish is (authoritative calculations and food claims, Codex's domain)
+
+The owner asked for a percentage on every dish. Claude built the rule, the data and the server side because the ring needed them; calculations and food claims are Codex's, so nothing here is accepted until Codex and someone qualified in nutrition have read it. [How it works](health.md).
+
+- [ ] **The rule is the UK nutrient profiling model of 2004/2005**, and its table of points was confirmed from search extracts only: the gov.uk PDF could not be opened. Please check every bound in `packages/calculation/health.ts` against the guidance itself.
+- [ ] **Green starts at 64 %, which is 3 points.** The UK model calls 4 points (62 %) and more "less healthy". Yellow, from 50 to 63, is Kucino's own step between.
+- [ ] **The model is kind to protein and fibre and blind to the kind of fat.** Fish and chips reaches 80, tonkatsu 72, patbingsu 72, cassoulet 70. That is the rule working as written. Is it what the owner means by healthy?
+- [ ] **Is a model made to judge advertising to children the right one for a plate of food?** It judges 100 g, not a serving: a soup is diluted by its water, a small rich sweet is not helped by being small.
+- [ ] **Shares that are rules of thumb** (`rules` in `content/menu/foods.json`): deep-frying oil 5 %, oil the food is lifted out of 30 %, salt of cooking water 10 %, pickling liquid 25 %, salt to taste 1.5 g a person. The 5 % was fitted to the owner's book.
+- [ ] **Cooking losses from memory, not from an opened source:** potatoes fried from raw keep 55 % of their weight, grilled meat 75 %, a baked dish 88 %. They are applied to 81 lines and dishes chosen by hand. Every other dish is weighed raw, which flatters it. One consistent table of yields is needed.
+- [ ] **Water that boils away is counted as weight** in every soup, stew, dal and syrup.
+- [ ] **All of a broth, a dipping sauce and a marinade counts as eaten.** Bún bò Huế comes to about 4 g of sodium a serving that way.
+- [ ] **Foods counted as another food:** 52 are marked `similar`. The ones that matter most: kashk as thick yogurt (too little salt), shrimp paste as anchovies in oil, umeboshi as capers, paneer as mozzarella (too much salt), Vietnamese pork roll as frankfurter, potato dumplings as potato and flour, desalted cod as fresh cod with 8 % salt cod, sticky rice and semolina as plain rice and flour.
+- [ ] **Blanks in the USDA table count as nothing.** For 17 dishes they could change the percentage.
+- [ ] **What counts as fruit, vegetables and nuts** (`produce` on each food): olives, mushrooms and tomato puree do; potatoes, plantain, cassava, coconut, seeds and tofu do not. Boiled pulses count at their boiled weight, dried ones in a stew count double.
+- [ ] **13 menu dishes and 2 of the 12 priced recipes (adobo, halo-halo) have no percentage.** Is each reason right, and should a stated share replace any of them?
+- [ ] **The priced recipes** have their decisions in `priced` of `content/menu/foods.json`; [the table](health.md) gives each one. Where a recipe gives no amount (water to cover, oil for browning, fish sauce to taste) the line is weighed at a fewest and a most. Are the ends wide enough: 1 to 3 litres of broth for sinigang, none to 3 tablespoons of oil for adobo, none to a tablespoon for "a tiny drop"?
+- [ ] **Decision to confirm: where the two ends lie at most 6 percentage points apart, the lower end is the dish's percentage** (`CLOSE` in `packages/calculation/health.ts`; decided by the session that draws the ring, 29 December 2026, not by Codex). It is an estimate anyway and the lower end never flatters. It gives pork sinigang 62 (62 to 64), beef 68 (68 to 70), chicken 68 (68 to 72), lamb 66 (66 to 70), kare-kare 66 (66 to 70) and pancit 62 (62 to 64). Pork sinigang and pancit are yellow although their upper end is green. Is 6 the right width, and is the lower end the right one to show without a word that it is one end of a range?
+- [ ] **Adobo falls from 64 to 48 with 3 tablespoons of palm oil**, because at 11 bad points the model stops counting protein. One spoon decides the colour, so adobo has no percentage (16 apart, more than the 6 allowed). Is that right?
+- [ ] **216 lines are counted as not eaten and 59 as boiled and drained.** They were drafted by rules over the recipe's words and about 60 dishes were read line by line. The other dishes were not read.
+- [ ] **A percentage on a dish is a health claim.** Whether it may be shown at all, and with which words, is a legal and store question.
+- [ ] **The page of a recipe without the book's numbers now shows a serving from the food tables**, with sugar and sodium. The 200 book recipes keep the book's numbers although the percentage comes from the tables: seven differ by more than 30 % in energy.
+

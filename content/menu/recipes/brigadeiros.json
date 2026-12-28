@@ -1,0 +1,151 @@
+{
+  "id": "brigadeiros",
+  "about": {
+    "en": "Soft, fudgy chocolate balls made with condensed milk and rolled in chocolate sprinkles.",
+    "fil": "Malambot at mala-fudge na bola ng tsokolate na gawa sa condensed milk at iginulong sa chocolate sprinkles.",
+    "it": "Palline morbide al cioccolato fatte con latte condensato e passate nelle codette al cioccolato."
+  },
+  "drink": {
+    "en": "Coffee",
+    "fil": "Kape",
+    "it": "Caffè"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 15,
+    "wait": 90
+  },
+  "place": {
+    "en": "Children's birthday tables",
+    "fil": "Mga handaan sa birthday",
+    "it": "Le tavole delle feste di compleanno"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sweetened condensed milk",
+            "fil": "Kondensada",
+            "it": "Latte condensato zuccherato"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cocoa powder",
+            "fil": "Cocoa powder",
+            "it": "Cacao amaro in polvere"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "keep a little back for the plate and hands",
+            "fil": "magtabi ng kaunti para sa plato at kamay",
+            "it": "tienine un po' per il piatto e le mani"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian chocolate sprinkles",
+            "fil": "Vegetarian na chocolate sprinkles",
+            "it": "Codette al cioccolato vegetariane"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Keep a little butter aside. Whisk the condensed milk and cocoa together in a heavy saucepan.",
+        "fil": "Magtabi ng kaunting butter. Batihin ang kondensada at cocoa sa makapal na kaserola.",
+        "it": "Tieni da parte un po' di burro. Mescola con la frusta latte condensato e cacao in un pentolino pesante."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the remaining butter and cook over medium-low heat, stirring all the time.",
+        "fil": "Idagdag ang natirang butter at lutuin sa mahina-katamtamang apoy, haluin nang walang tigil.",
+        "it": "Unisci il burro rimasto e cuoci a fuoco medio-basso, mescolando sempre."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook 10-15 minutes until the mixture pulls away and leaves the pan clean.",
+        "fil": "Lutuin 10-15 minuto hanggang humiwalay ang halo at malinis ang ilalim ng kaserola.",
+        "it": "Cuoci 10-15 minuti finché il composto si stacca e lascia pulito il fondo."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Spread on a buttered plate and let it cool.",
+        "fil": "Ikalat sa platong may butter at palamigin.",
+        "it": "Stendi su un piatto imburrato e lascia raffreddare."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Refrigerate for 1 hour until firm enough to roll.",
+        "fil": "Ilagay sa ref nang 1 oras hanggang kaya nang bilugin.",
+        "it": "Tieni in frigo 1 ora, finché si può modellare."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Butter your hands lightly, roll small balls and coat them in the sprinkles.",
+        "fil": "Pahiran ng kaunting butter ang kamay, bumilog ng maliliit at igulong sa sprinkles.",
+        "it": "Imburra appena le mani, forma palline e passale nelle codette."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The thick mixture is very hot and clings to skin: never touch it until cool. Keep the finished balls in the fridge if not eaten within 2 hours.",
+    "fil": "Napakainit ng malapot na halo at dumidikit sa balat: huwag hawakan hanggang lumamig. Ilagay sa ref ang mga bola kung hindi makakain sa loob ng 2 oras.",
+    "it": "Il composto denso è bollente e si attacca alla pelle: non toccarlo finché non è freddo. Se non le mangi entro 2 ore, tieni le palline in frigo."
+  },
+  "checked": [
+    {
+      "url": "https://www.americastestkitchen.com/recipes/10812-brigadeiros",
+      "title": "Brigadeiros"
+    },
+    {
+      "url": "https://www.pbs.org/food/recipes/brigadeiro",
+      "title": "Brigadeiro recipe"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing is added to the ingredients. The paper cups in the pictures are only for serving. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

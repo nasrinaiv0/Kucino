@@ -1,0 +1,166 @@
+{
+  "id": "arepas_de_queso",
+  "about": {
+    "en": "Golden white corn cakes with a soft, stretchy cheese centre. A little butter melts over the toasted crust.",
+    "fil": "Ginintuang arepa na gawa sa puting mais, may malambot at humahabang keso sa gitna. Natutunaw ang kaunting mantikilya sa ibabaw.",
+    "it": "Focaccine dorate di mais bianco con un cuore di formaggio morbido e filante. Un velo di burro si scioglie sulla crosta tostata."
+  },
+  "drink": {
+    "en": "Lulo juice",
+    "fil": "Lulo juice",
+    "it": "Succo di lulo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Countrywide, for breakfast and afternoon snacks",
+    "fil": "Sa buong bansa, pang-almusal at meryenda",
+    "it": "In tutto il paese, a colazione e a merenda"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Precooked white cornmeal for arepas",
+            "fil": "Precooked na puting cornmeal para sa arepa",
+            "it": "Farina di mais bianco precotta per arepas"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Shredded mozzarella",
+            "fil": "Ginadgad na mozzarella",
+            "it": "Mozzarella a filetti"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "firm, low-moisture; look for \"vegetarian\" on the label",
+            "fil": "matigas at hindi matubig; hanapin ang \"vegetarian\" sa label",
+            "it": "soda e asciutta; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted; half for the dough, half for cooking",
+            "fil": "tinunaw; kalahati sa masa, kalahati sa pagluluto",
+            "it": "fuso; metà per l'impasto, metà per la cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Stir the salt and half of the melted butter into the warm water.",
+        "fil": "Haluin ang asin at kalahati ng tinunaw na mantikilya sa maligamgam na tubig.",
+        "it": "Mescola il sale e metà del burro fuso nell'acqua tiepida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix in the cornmeal into a soft dough. Let it rest for 5 minutes.",
+        "fil": "Ihalo ang cornmeal hanggang maging malambot na masa. Pagpahingahin nang 5 minuto.",
+        "it": "Unisci la farina fino a un impasto morbido. Lascialo riposare 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Divide into 8 balls. Press a hollow into each one and fill it with shredded mozzarella.",
+        "fil": "Hatiin sa 8 bola. Gumawa ng uka sa bawat isa at lagyan ng ginadgad na mozzarella.",
+        "it": "Dividi in 8 palline. Fai un incavo in ognuna e riempilo di mozzarella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Close the dough over the cheese and pat into discs 1.5 cm thick. Smooth any cracks with damp fingers.",
+        "fil": "Isara ang masa sa keso at pipiin na 1.5 cm ang kapal. Pakinisin ang mga bitak gamit ang basang daliri.",
+        "it": "Richiudi l'impasto e schiaccia in dischi spessi 1.5 cm. Liscia le crepe con le dita umide."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush a griddle with some butter. Cook on medium-low heat for 6 to 8 minutes per side, in batches.",
+        "fil": "Pahiran ng kaunting mantikilya ang kawali. Lutuin sa mahina-katamtamang apoy nang 6 hanggang 8 minuto bawat side, paunti-unti.",
+        "it": "Ungi la piastra con un po' di burro. Cuoci a fuoco medio-basso per 6-8 minuti per lato, poche alla volta."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Brush with the rest of the butter and serve hot.",
+        "fil": "Pahiran ng natitirang mantikilya at ihain nang mainit.",
+        "it": "Spennella con il burro rimasto e servi calde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The melted cheese inside stays very hot: wait a minute before you bite. Put leftovers in the fridge within 2 hours.",
+    "fil": "Napakainit ng tunaw na keso sa loob: maghintay ng isang minuto bago kumagat. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il formaggio fuso all'interno resta bollente: aspetta un momento prima di addentare. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.laylita.com/recipes/colombian-cheese-arepas/",
+      "title": "Colombian cheese arepas"
+    },
+    {
+      "url": "https://sweetysalado.com/en/colombian-arepas/",
+      "title": "Colombian arepas"
+    },
+    {
+      "url": "https://tarasmulticulturaltable.com/arepas-rellenas-de-queso-colombian-cheese-stuffed-corn-cakes/",
+      "title": "Arepas rellenas de queso"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Nothing is added to the book's ingredients; that the mozzarella should be the firm kind and that the arepas cook in batches are added. A cup of hot chocolate in one picture is not part of the dish. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,249 @@
+{
+  "id": "taameya",
+  "about": {
+    "en": "Small fried patties of soaked dried fava beans and fresh herbs, bright green inside, with a crisp sesame crust.",
+    "fil": "Maliliit na pritong patty ng binabad na tuyong fava beans at sariwang herbs, matingkad na berde sa loob at malutong sa linga ang labas.",
+    "it": "Piccole polpette fritte di fave secche ammollate ed erbe fresche, verde vivo dentro, con una crosta croccante di sesamo."
+  },
+  "drink": {
+    "en": "Fresh mint lemonade",
+    "fil": "Sariwang lemonade na may mint",
+    "it": "Limonata fresca alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 25,
+    "wait": 720
+  },
+  "place": {
+    "en": "Home kitchens and street stalls all over the country",
+    "fil": "Mga kusina at tindahan sa kalye sa buong bansa",
+    "it": "Cucine di casa e banchi di strada in tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Dried split fava beans",
+            "fil": "Tuyong hating fava beans",
+            "it": "Fave secche spezzate"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled; not tinned and not cooked",
+            "fil": "balat na; hindi de-lata at hindi luto",
+            "it": "decorticate; non in scatola e non cotte"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Scallions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "roughly cut",
+            "fil": "hiniwa nang magaspang",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 1 cup, leaves and thin stems",
+            "fil": "mga 1 tasa, dahon at manipis na tangkay",
+            "it": "circa 1 tazza, foglie e gambi sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 1 cup",
+            "fil": "mga 1 tasa",
+            "it": "circa 1 tazza"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito in polvere per dolci"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": null,
+          "how": {
+            "en": "for frying, about 3 cm deep",
+            "fil": "pang-prito, mga 3 cm ang lalim",
+            "it": "per friggere, circa 3 cm di altezza"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the beans in the cold water in the fridge for 12 hours. Drain and rinse.",
+        "fil": "Ibabad ang beans sa malamig na tubig sa ref nang 12 oras. Patuluin at banlawan.",
+        "it": "Metti in ammollo le fave nell'acqua fredda in frigo per 12 ore. Scola e sciacqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Process the beans with scallions, parsley, coriander, garlic, cumin and salt into a moist, fine paste.",
+        "fil": "I-food processor ang beans, dahon ng sibuyas, parsley, wansoy, bawang, cumin at asin hanggang maging pino at basang paste.",
+        "it": "Frulla le fave con cipollotti, prezzemolo, coriandolo, aglio, cumino e sale fino a una pasta fine e umida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix in the baking powder. Shape small flat patties and press sesame seeds onto both sides.",
+        "fil": "Ihalo ang baking powder. Bumuo ng maliliit at patag na patty at idikit ang linga sa magkabilang panig.",
+        "it": "Unisci il lievito. Forma piccole polpette piatte e premi il sesamo su entrambi i lati."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a deep pan to 170°C.",
+        "fil": "Initin ang mantika sa malalim na kawali hanggang 170°C.",
+        "it": "Scalda l'olio in una padella fonda a 170°C."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in batches for 5-6 minutes, turning, until crisp and cooked through. Break one open to check.",
+        "fil": "Iprito nang paunti-unti nang 5-6 minuto, binabaligtad, hanggang malutong at luto ang loob. Biyakin ang isa para tingnan.",
+        "it": "Friggi poche alla volta per 5-6 minuti, girandole, finché sono croccanti e cotte dentro. Aprine una per controllare."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Drain on a rack and serve hot.",
+        "fil": "Patuluin sa rack at ihain nang mainit.",
+        "it": "Scola su una gratella e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fava beans can cause a dangerous reaction in people with G6PD deficiency (favism); cooking does not remove it, so they must not eat these. Never leave hot oil unattended. The centre must be cooked and not raw or pasty.",
+    "fil": "Delikado ang fava beans sa may kakulangan sa G6PD (favism); hindi ito nawawala sa pagluluto, kaya bawal sa kanila. Huwag iwan ang mainit na mantika. Dapat luto ang gitna, hindi hilaw o parang paste.",
+    "it": "Le fave possono causare una reazione pericolosa a chi ha il deficit di G6PD (favismo); la cottura non la elimina, quindi non devono mangiarle. Non lasciare mai l'olio caldo incustodito. Il centro deve essere cotto, non crudo né pastoso."
+  },
+  "checked": [
+    {
+      "url": "https://hodmedods.co.uk/blogs/recipes/egyptian-falafels-taamia-split-fava-beans",
+      "title": "Egyptian falafels (ta'amia) with split fava beans"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/17647-fava-bean-falafel-ta-ameya-with-tahini-yogurt-sauce",
+      "title": "Fava bean falafel (ta'ameya) with tahini yogurt sauce"
+    },
+    {
+      "url": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/the-arch-enemy-of-g6pd-deficient-individuals-fava-beans",
+      "title": "The arch enemy of G6PD deficient individuals: fava beans"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amount of soaking water and the frying depth are added. The bread, sesame sauce, salad, pickles and green beans in the pictures are not in the book and are left out. A food expert should confirm the favism warning wording. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

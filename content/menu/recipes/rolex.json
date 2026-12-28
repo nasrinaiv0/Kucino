@@ -1,0 +1,209 @@
+{
+  "id": "rolex",
+  "about": {
+    "en": "A thin vegetable omelet with cabbage, tomato and red onion, rolled tightly inside a warm chapati and cut in half.",
+    "fil": "Manipis na torta na may repolyo, kamatis at pulang sibuyas, nirolyo nang masikip sa mainit na chapati at hinati.",
+    "it": "Una frittata sottile con cavolo, pomodoro e cipolla rossa, arrotolata stretta in un chapati caldo e tagliata a metà."
+  },
+  "drink": {
+    "en": "Passion fruit juice",
+    "fil": "Passion fruit juice",
+    "it": "Succo di frutto della passione"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "Street vendors across the country",
+    "fil": "Mga nagtitinda sa kalye sa buong bansa",
+    "it": "I venditori di strada di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Large chapatis",
+            "fil": "Malalaking chapati",
+            "it": "Chapati grandi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, warmed",
+            "fil": "nabibili, ininit",
+            "it": "già pronti, scaldati"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "finely shredded",
+            "fil": "ginayat nang pino",
+            "it": "a listarelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Shred the cabbage and dice the tomatoes and onion.",
+        "fil": "Gayatin ang repolyo at hiwain nang kubo ang kamatis at sibuyas.",
+        "it": "Taglia il cavolo a listarelle e pomodori e cipolla a dadini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the eggs with the salt and pepper, then mix in the vegetables.",
+        "fil": "Batihin ang itlog na may asin at paminta, saka ihalo ang gulay.",
+        "it": "Sbatti le uova con sale e pepe, poi unisci le verdure."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a quarter of the oil in a wide nonstick pan. Pour in a quarter of the mix.",
+        "fil": "Initin ang sangkapat ng mantika sa malapad na nonstick na kawali. Ibuhos ang sangkapat ng timpla.",
+        "it": "Scalda un quarto dell'olio in una padella antiaderente larga. Versa un quarto del composto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook, turn, and cook until the egg is fully set.",
+        "fil": "Lutuin, baligtarin, at lutuin hanggang buo at walang malasado.",
+        "it": "Cuoci, gira e cuoci finché l'uovo è del tutto rappreso."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Lay a warm chapati on the omelet and turn them out onto a plate.",
+        "fil": "Ipatong ang mainit na chapati sa torta at itaob sa plato.",
+        "it": "Appoggia un chapati caldo sulla frittata e capovolgi su un piatto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll it up tightly. Repeat for 4 wraps, then cut each in half.",
+        "fil": "Irolyo nang masikip. Ulitin hanggang 4 na rolyo, saka hatiin ang bawat isa.",
+        "it": "Arrotola stretto. Ripeti fino a 4 rotoli, poi tagliali a metà."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the egg until no part is runny, above all for children, pregnant women and older people. Eat straight away or chill within 2 hours.",
+    "fil": "Lutuin ang itlog hanggang walang malasado, lalo na para sa bata, buntis at matanda. Kainin agad o ilagay sa ref sa loob ng 2 oras.",
+    "it": "Cuoci l'uovo finché nessuna parte è liquida, soprattutto per bambini, donne incinte e anziani. Mangia subito o metti in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Rolex_(Ugandan_Flatbread-Rolled_Omelet)",
+      "title": "Cookbook: Rolex (Ugandan flatbread-rolled omelet)"
+    },
+    {
+      "url": "https://www.emmymade.com/wprm_print/ugandan-rolex",
+      "title": "Ugandan Rolex"
+    },
+    {
+      "url": "https://www.theregister.com/2015/08/23/post_pub_nosh_ugandan_rolex",
+      "title": "Post-pub nosh: Ugandan rolex"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The chapatis are bought. The book's half of the mix for two becomes a quarter at a time. Some pictures show green pepper in the egg, raw cabbage rolled inside and a salad beside it; the book has no green pepper and cooks the cabbage in the egg. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

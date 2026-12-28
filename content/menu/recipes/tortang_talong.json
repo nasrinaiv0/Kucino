@@ -1,0 +1,170 @@
+{
+  "id": "tortang_talong",
+  "about": {
+    "en": "Smoky broiled eggplants, flattened with the stem left on, dipped in egg and pan-fried until golden. Served with banana ketchup.",
+    "fil": "Inihaw na talong na pinisa habang may tangkay pa, isinawsaw sa itlog at ipiniritong ginintuan. May kasamang banana ketchup.",
+    "it": "Melanzane abbrustolite, appiattite con il picciolo, passate nell'uovo e fritte in padella fino a dorare. Con ketchup di banana."
+  },
+  "drink": {
+    "en": "Calamansi juice",
+    "fil": "Calamansi juice",
+    "it": "Succo di calamansi"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking all over the country",
+    "fil": "Lutong-bahay sa buong bansa",
+    "it": "Cucina di casa in tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Long Asian eggplants",
+            "fil": "Mahahabang talong",
+            "it": "Melanzane lunghe asiatiche"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana ketchup",
+            "fil": "Banana ketchup",
+            "it": "Ketchup di banana"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "to serve",
+            "fil": "panghain",
+            "it": "per servire"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Prick the eggplants. Broil them for 12 to 18 minutes, turning, until blistered and soft.",
+        "fil": "Tusukin ang talong. Ihawin sa broiler nang 12 hanggang 18 minuto, binabaligtad, hanggang magpaltos ang balat at lumambot.",
+        "it": "Bucherella le melanzane. Cuocile sotto il grill da 12 a 18 minuti, girandole, finché sono morbide e bruciacchiate."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Let them cool, then peel them, leaving the stems on.",
+        "fil": "Palamigin, saka balatan nang hindi tinatanggal ang tangkay.",
+        "it": "Lasciale raffreddare e pelale, lasciando il picciolo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Flatten the flesh gently with a fork. Beat the eggs in a wide dish with the salt and pepper.",
+        "fil": "Pisain nang marahan ng tinidor ang laman. Batihin ang itlog sa malapad na pinggan kasama ang asin at paminta.",
+        "it": "Appiattisci piano la polpa con una forchetta. Sbatti le uova in un piatto largo con sale e pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a skillet on medium heat. Dip each eggplant in egg, slide it in and spoon extra egg on top.",
+        "fil": "Initin ang mantika sa kawali sa katamtamang apoy. Isawsaw ang talong sa itlog, ilagay sa kawali at dagdagan ng itlog sa ibabaw.",
+        "it": "Scalda l'olio in padella a fuoco medio. Passa ogni melanzana nell'uovo, falla scivolare dentro e versa sopra altro uovo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry about 3 minutes per side until golden and the egg is set. Cook the rest the same way.",
+        "fil": "Iprito nang mga 3 minuto bawat panig hanggang mag-golden at buo ang itlog. Ganoon din ang natira.",
+        "it": "Friggi circa 3 minuti per lato, finché è dorata e l'uovo è rappreso. Procedi così con le altre."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Serve hot with the banana ketchup.",
+        "fil": "Ihain nang mainit kasama ang banana ketchup.",
+        "it": "Servi calde con il ketchup di banana."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until no runny egg is left. Wash your hands and tools after touching raw egg, and use fresh egg for any top-up. Refrigerate leftovers within 2 hours.",
+    "fil": "Lutuin hanggang wala nang malasadong itlog. Maghugas ng kamay at gamit pagkahawak sa hilaw na itlog. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci finché non resta uovo liquido. Lava mani e utensili dopo l'uovo crudo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://panlasangpinoy.com/basic-tortang-talong-recipe/",
+      "title": "Basic Tortang Talong"
+    },
+    {
+      "url": "https://omnivorescookbook.com/tortang-talong/",
+      "title": "Tortang Talong"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients. Banana ketchup is bought, and some hold vinegar or other things that leave halal open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}
