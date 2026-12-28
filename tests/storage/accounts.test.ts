@@ -92,7 +92,11 @@ begin
 end $$;
 reset role;
 select current_setting('probe.ended', true);`
-const gone = () => psql(`delete from auth.users where id = '${PERSON}'`)
+// What a person tried is counted by the clock alone, and a test cannot wait an hour.
+const gone = () =>
+  psql(`delete from auth.users where id = '${PERSON}';
+    select count(setval(c.oid, 1)) from pg_class c
+      where c.relnamespace = 'private'::regnamespace and c.relkind = 'S'`)
 const megabytes = () => Number(psql('select pg_database_size(current_database())')) / 2 ** 20
 
 test(
@@ -156,6 +160,84 @@ test('what is refused was not written first', options, (t) => {
   t.diagnostic(`${refused} writes of 64 kB refused: ${grown.toFixed(1)} MB more`)
   assert.equal(refused, '2000')
   assert.ok(grown < 8, `the database grew by ${grown.toFixed(1)} MB`)
+})
+/**
+ * What the second attack did: a write that passes every check and is then undone by the caller.
+ * The Data API undoes the whole statement when its answer cannot be made (here: the name of the
+ * dish asked for as a number), and an allowance counted in the same statement is undone with it.
+ * 26,603 of these in a minute took the database from 9 MB to 1832 MB. Tried here exactly so, each
+ * in a statement of its own, until the database refuses, and then 300 times more.
+ */
+const UNDONE = (statement: string) => `
+select set_config('request.jwt.claims', '{"sub":"${PERSON}","role":"authenticated"}', false);
+set role authenticated;
+do $$
+declare
+  undone int := 0;
+  refused int := 0;
+begin
+  for n in 1..60000 loop
+    begin
+      ${statement}
+      raise exception 'kept after all';
+    exception when sqlstate '22P02' then
+      undone := undone + 1;
+    when sqlstate 'PT429' then
+      refused := refused + 1;
+    end;
+    commit;
+    exit when refused >= 300;
+  end loop;
+  perform set_config('probe.ended', concat_ws(' ', undone, refused), false);
+end $$;
+reset role;
+select current_setting('probe.ended', true);`
+// As the Data API sends a write: the rows first, and the answer made from what they returned.
+const COOKING = `execute $q$ with written as (
+    insert into public.cooking_sessions (id, recipe_id, version, state, data)
+      values (gen_random_uuid(), 'adobo', '1', 'in_progress', ${BIG}) returning recipe_id)
+    select recipe_id::int from written $q$;`
+const HEARTS = `execute $q$ with written as (
+    insert into public.hearts (recipe_id, version, dish)
+      select 'dish' || h, '1', 'dish' from generate_series(1, 40) h returning dish)
+    select dish::int from written $q$;`
+const undone = (statement: string) => {
+  const before = megabytes()
+  const [written, refused] = psql(UNDONE(statement)).trim().split('\n').at(-1)?.split(' ') ?? []
+  return { written: Number(written), refused: Number(refused), grown: megabytes() - before }
+}
+
+test('a cooking that is written and then undone by the caller is counted all the same', options, (t) => {
+  psql(`insert into auth.users (id) values ('${PERSON}')`)
+  t.after(gone)
+  const { written, refused, grown } = undone(COOKING)
+  t.diagnostic(`${written} cookings of 64 kB written and undone, then refused: ${grown.toFixed(1)} MB more`)
+  assert.equal(refused, 300, 'it is never refused')
+  assert.ok(written >= 240 && written <= 520, `${written} went through`)
+  assert.ok(grown < 48, `the database grew by ${grown.toFixed(1)} MB`)
+  // Nothing was kept, so the count of kept writes knows nothing. The other one has to.
+  assert.equal(psql(`select count(*) from private.written where user_id = '${PERSON}'`).trim(), '0')
+  assert.equal(psql(`select count(*) from public.cooking_sessions`).trim(), '0')
+})
+test('hearts written and undone, over and over, are counted too', options, (t) => {
+  psql(`insert into auth.users (id) values ('${PERSON}')`)
+  t.after(gone)
+  const { written, refused, grown } = undone(HEARTS)
+  // The answer fails at the first of the forty, so one heart is written each time.
+  t.diagnostic(`${written} hearts written and undone, then refused: ${grown.toFixed(1)} MB more`)
+  assert.equal(refused, 300, 'it is never refused')
+  assert.ok(grown < 16, `the database grew by ${grown.toFixed(1)} MB`)
+})
+/** Somebody else, who did nothing, goes on writing while the first is refused. */
+test('one person who is refused does not stop another', options, (t) => {
+  const other = '00000000-0000-4000-8000-0000000000ab'
+  psql(`insert into auth.users (id) values ('${PERSON}'), ('${other}')`)
+  t.after(gone)
+  t.after(() => psql(`delete from auth.users where id = '${other}'`))
+  undone(COOKING)
+  psql(`select set_config('request.jwt.claims', '{"sub":"${other}","role":"authenticated"}', false);
+    set role authenticated;
+    insert into public.hearts (recipe_id, version, dish) values ('adobo', '1', 'adobo');`)
 })
 test('the tests leave nothing behind', options, () => {
   assert.equal(psql('select count(*) from auth.users').trim(), '0')

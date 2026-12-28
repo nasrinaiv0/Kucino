@@ -113,6 +113,10 @@ select probe.refused('the list of people', 'select * from auth.sessions', '42501
 select probe.refused('Ana''s cooking finished by Ben', $$select public.finish_cooking('10000000-0000-4000-8000-000000000001',
   '20000000-0000-4000-8000-000000000003', 'adobo', '4', '{}')$$, 'PT404');
 select probe.refused('who wrote how much', 'select * from private.written', '42501');
+select probe.refused('who tried how much', 'select last_value from private.tried_0', '42501');
+select probe.refused('a counter moved by hand', $$select nextval('private.tried_0')$$, '42501');
+select probe.refused('a counter put back by hand', $$select setval('private.tried_0', 1)$$, '42501');
+select probe.refused('counting in another name', $$select private.count_trying('00000000-0000-4000-8000-000000000001', 1)$$, '42501');
 select probe.refused('a cooking in Ana''s name', $$insert into public.cooking_sessions (user_id, id, recipe_id, version, state, data)
   values ('00000000-0000-4000-8000-000000000001', md5('b')::uuid, 'adobo', '1', 'paused', '{}')$$, '42501');
 select probe.refused('a cooking in nobody''s name', $$insert into public.cooking_sessions (user_id, id, recipe_id, version, state, data)
@@ -247,6 +251,9 @@ select probe.refused('the counter tells of Ana', $$insert into public.cooking_se
 -- The next hour she writes again.
 reset role;
 update private.written set hour = hour - interval '1 hour' where user_id = :ana;
+-- (The count of what was tried is by the clock alone, and a test cannot wait an hour.)
+select probe.same('every counter is put back', (select count(setval(c.oid, 1)) from pg_class c
+  where c.relnamespace = 'private'::regnamespace and c.relkind = 'S'), 512);
 select probe.act('authenticated', :ana);
 update public.hearts set saved_at = now() where recipe_id = 'adobo';
 reset role;

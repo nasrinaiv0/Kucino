@@ -206,6 +206,50 @@ create table private.written (
 alter table private.written enable row level security;
 revoke all on private.written from public, anon, authenticated;
 
+-- The allowance above is counted in the statement it bounds, so it only counts what is KEPT. A
+-- caller can have a write undone after it passed every check: the Data API undoes the statement
+-- when its answer cannot be made (a name asked for as a number is enough). The row was written, the
+-- allowance is undone with it, and what was written stays behind until it is tidied: 26,603 such
+-- cookings in a minute were 1.8 GB.
+--
+-- So every write that is TRIED is counted a second time, by something a database never undoes: a
+-- sequence. One for each person would be 8 kB for each account, so there are 512 for everybody, and
+-- a person counts on two of them, picked by their id (which nobody chooses). The smaller of the two
+-- is theirs, and it can only say too much, never too little. It may reach 32 MiB in an hour: twice
+-- the allowance, so that people who share a sequence do not meet it by cooking. Somebody refused
+-- by it can stop another person only if that one shares BOTH sequences, one in 65,536.
+-- A sequence holds the hour (times 2^32) and what was tried in it, in halves of a kilobyte: the
+-- size of each row and 1 kB as above, rounded up.
+do $$
+begin
+  for n in 0..511 loop
+    execute format('create sequence private.tried_%s as bigint minvalue 1', n);
+  end loop;
+end $$;
+revoke all on all sequences in schema private from public, anon, authenticated;
+
+create function private.count_trying(who uuid, halves int) returns bigint
+language plpgsql set search_path = '' as $$
+declare
+  hour bigint := floor(extract(epoch from now()) / 3600)::bigint * 4294967296;
+  place bytea := sha256(uuid_send(who));
+  counter regclass;
+  reached bigint;
+  least_reached bigint;
+begin
+  for side in 0..1 loop
+    counter := format('private.tried_%s', side * 256 + get_byte(place, side))::regclass;
+    select max(nextval(counter)) into reached from generate_series(1, halves);
+    if reached < hour then
+      -- The first write of an hour. Two at the very same moment may count one of them short.
+      perform setval(counter, hour + halves);
+      reached := hour + halves;
+    end if;
+    least_reached := least(least_reached, reached - hour);
+  end loop;
+  return least_reached;
+end $$;
+
 -- A refused statement is undone, and what it had written by then is left behind all the same,
 -- uncounted. So everything is refused BEFORE the row is written, and one statement writes one plan,
 -- one cooking, or a guest's twenty hearts (given twice: forty). Rows beyond that are left out, not
@@ -215,6 +259,7 @@ revoke all on private.written from public, anon, authenticated;
 --   2. The allowance. Taking from it also makes one person's writes wait for each other, so the
 --      counts below cannot be raced.
 --   3. Room: 500 hearts (there are 340 dishes), ten cookings under way, one plan.
+--   4. What was tried this hour, kept or not (above).
 -- A migration that fills in rows for other people has to disable these triggers meanwhile.
 create function private.count_writing() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -244,9 +289,8 @@ begin
     raise exception 'too_much_writing' using errcode = 'PT429';
   end if;
   if tg_op = 'UPDATE' then
-    return new;
-  end if;
-  if tg_table_name = 'hearts' then
+    null;
+  elsif tg_table_name = 'hearts' then
     if (select count(*) from public.hearts h where h.user_id = me and h.recipe_id <> new.recipe_id) >= 500 then
       raise exception 'too_many' using errcode = 'PT422';
     end if;
@@ -259,6 +303,10 @@ begin
   elsif (select count(*) from public.cooking_sessions c
       where c.user_id = me and c.state in ('in_progress', 'paused')) >= 10 then
     raise exception 'too_many' using errcode = 'PT422';
+  end if;
+  -- Last, so that only a row which is about to be written counts as tried.
+  if private.count_trying(me, 3 + pg_column_size(new) / 512) > 65536 then
+    raise exception 'too_much_writing' using errcode = 'PT429';
   end if;
   return new;
 end $$;
