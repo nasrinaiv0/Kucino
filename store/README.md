@@ -103,7 +103,7 @@ Answer **No** to the rest, for these reasons:
 | Saved recipes and looks in iCloud | They go to the person's own iCloud. We cannot read them. Off unless the build carries the entitlement |
 | Name, e-mail, telephone, contacts, photos, camera, location, purchases, advertising number | Never asked for |
 
-Change the answers before a build that does one of these:
+Change the answers before a build or a server setting that does one of these. The AI reader is a setting of the web host (`KUCINO_READER`, `apps/api/reader.ts`), so it can change with no upload; nobody here has looked at the host's settings:
 
 | When Kucino… | Also declare |
 | --- | --- |
@@ -156,6 +156,11 @@ Every app has to fill it in. Tick **Nutrition and Weight Management** and nothin
 | Content rating | No violence, fear, sexual content, gambling or bad language. No talk between people and nothing people write is shown to others. Hearts are counts. Yes to references to alcohol: wine, beer and rum are ingredients in some recipes |
 | Target audience | 18 and over. The terms say Kucino is made for adults |
 | News, government, financial features | No |
+| Advertising ID | **No.** The form is asked of every app that aims at Android 13 or later. The manifest asks for no `AD_ID` permission and the app has no advertising code. See the YouTube point above. (From memory of the console, not from the rules that were read) |
+
+### Apple: Content Rights
+
+Under App Information, App Store Connect asks whether the app contains, shows or reaches third-party content. Answer **Yes**: cooking videos play in YouTube's player, and chefs' names and pictures are shown. It then asks whether you hold the rights to that content or may otherwise use it. Only the owner can answer that, and it has to be a true yes before review: see rule 5.2 below. (From memory of the form, not from the rules that were read.)
 
 ### Apple: age rating
 
@@ -202,7 +207,7 @@ What a reviewer is likely to check, and where Kucino stands. **Missing** means d
 | 5.1.1(ii) | A yes before data is collected, and a way to take it back | The microphone asks. Hearts are a press of the person's own. *Erase my data* takes everything back |
 | 5.1.1(v) | Apps with accounts let people delete them | No account. *Erase my data* is there all the same |
 | 5.1.1(ix) | Apps that need sensitive information should come from a company | **Open**: is the Apple account a company's or a person's? |
-| 5.1.2(i) | Name any outside AI company and ask first | None receives anything. The reader is off |
+| 5.1.2(i) | Name any outside AI company and ask first | None receives anything while the web host has no `KUCINO_READER` set. That is a server setting, not part of a build, and was **not checked** at the host. [OWNER.md](OWNER.md) asks the owner to look before review |
 | 5.1.3(ii) | No health information in iCloud | Met in code. The iCloud copy holds saved recipes and looks only, and the backup leaves the answers out. Not tried on a phone |
 | 5.2 | Only content we may use | **Open** for the owner: chefs' names and pictures in the app, the recipe book, and AI-made pictures (`docs/engineering/credits.md`) |
 | Upload | Built with Xcode 26 or later and an iOS 26 SDK; a privacy file | Xcode 27.2 is pinned in both pipelines, and `check_ipa.py` refuses an older one. The privacy file is in the app |

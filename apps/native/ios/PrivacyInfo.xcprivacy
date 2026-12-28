@@ -3,7 +3,6 @@
 <plist version="1.0">
 <dict>
     <!-- The same answers as App Privacy in App Store Connect. The reason for each: store/README.md -->
-    <!-- Open for Codex: YouTube's player may reach two advertising addresses (Network.json). -->
     <key>NSPrivacyTracking</key><false/>
     <key>NSPrivacyTrackingDomains</key><array/>
     <key>NSPrivacyCollectedDataTypes</key>

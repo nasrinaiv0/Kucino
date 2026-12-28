@@ -133,6 +133,8 @@ class TestNative(unittest.TestCase):
         # Uploading is asked for each time, and only ever reaches TestFlight.
         self.assertEqual(len(re.findall(r"testflight\.sh", text)), 1)
         self.assertNotRegex(text, r"(?i)submit|altool|fastlane")
+        self.assertEqual(len(re.findall(r"(?m)^    environment: \$\{\{ inputs\.sign && 'app-stores' \|\| '' \}\}$", text)), 2)
+        self.assertEqual(len(re.findall(r'test "\$GITHUB_REF" = refs/heads/main', text)), 5)
         workflow = parsed(folder / "native-build.yml")
         if workflow is None:
             self.skipTest("No YAML reader here. The text checks above passed.")
@@ -155,8 +157,15 @@ class TestNative(unittest.TestCase):
             self.assertEqual(used[name], ["inputs.testflight", "inputs.sign && inputs.testflight"])
         self.assertTrue(all(conditions == ["inputs.sign"] for name, conditions in used.items()
                             if name not in APPLE_KEYS))
+        # Every step that is handed a secret first refuses any branch but main, and the secrets sit
+        # in an environment the owner guards. A build that signs nothing names no environment.
+        for job in workflow["jobs"].values():
+            self.assertEqual(job["environment"], "${{ inputs.sign && 'app-stores' || '' }}")
+            for step in job["steps"]:
+                if "secrets." in str(step.get("env", "")):
+                    self.assertRegex(step["run"], r'\A(test "\$SIGNED" = true [^\n]+\n)?'
+                                                  r'test "\$GITHUB_REF" = refs/heads/main( \|\| [^\n]+)?\n')
         upload = workflow["jobs"]["ios"]["steps"][-1]
-        self.assertIn('test "$GITHUB_REF" = refs/heads/main\n', upload["run"])
         self.assertIn("sh apps/native/ios/testflight.sh artifacts/Kucino-signed.ipa\n", upload["run"])
 
     def test_codemagic(self):

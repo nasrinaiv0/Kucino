@@ -16,6 +16,9 @@ printf %s "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$secret/upload.keystore"
 # Passwords go by name, so no list of running programs shows them.
 jarsigner -keystore "$secret/upload.keystore" -storepass:env ANDROID_KEYSTORE_PASSWORD \
     -keypass:env ANDROID_KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 \
-    -signedjar "$2" "$1" "$ANDROID_KEY_ALIAS" > /dev/null
+    -signedjar "$2" "$1" "$ANDROID_KEY_ALIAS" > /dev/null || {
+    echo "The bundle could not be signed: check the keystore password, the alias and that the key is RSA." >&2
+    exit 1
+}
 jarsigner -verify "$2" | grep -q "jar verified" || { echo "The signature could not be checked." >&2; exit 1; }
 sha256sum "$2"

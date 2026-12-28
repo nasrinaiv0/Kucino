@@ -145,7 +145,7 @@ Brought up to date on 28 December 2026. What goes into which store field, both p
 
 | Where | How it starts | What it can do |
 | --- | --- | --- |
-| `.github/workflows/native-build.yml` | **Run workflow** in GitHub's Actions tab, once the file is on the default branch | Unsigned or signed AAB, unsigned archive or signed IPA, kept with the run for 7 days. With **testflight** ticked, from `main` only: the signed IPA goes to App Store Connect and shows under TestFlight |
+| `.github/workflows/native-build.yml` | **Run workflow** in GitHub's Actions tab, once the file is on the default branch | Unsigned or signed AAB, unsigned archive or signed IPA, kept with the run for 7 days. Signing only from `main`, and only after the owner approves the run. With **testflight** ticked as well: the signed IPA goes to App Store Connect and shows under TestFlight |
 | `codemagic.yaml` | **Start new build** in Codemagic | `kucino-ios-verify` (unsigned, run it first), `kucino-ios-ipa`, `kucino-android-aab`, and `kucino-ios-testflight`, which is the only one that uploads |
 
 | Choice | Android | iOS |
@@ -170,16 +170,16 @@ sh apps/native/ios/archive.sh unsigned   # on a Mac with Xcode 26 or later
 
 `archive.sh` writes `build/Info.plist` first (`store_plist.py`). Someone who opens the project in Xcode has to run that once, or Xcode finds no Info.plist.
 
-Secrets on GitHub, under Settings, Secrets and variables, Actions. Files go in as Base64 text.
+Secrets on GitHub live in a protected environment named `app-stores` (Settings, Environments), with the owner as required reviewer and `main` as the only branch allowed, as in the owner's Vayad. Both jobs name that environment only when **sign** is ticked, so a signed run waits for the owner's approval, a workflow file on another branch cannot read the keys, and an unsigned run asks for nothing. Each step that is handed a secret also refuses any branch but `main` first. The environment does not exist yet: the owner makes it. That GitHub reads an empty environment name as "none" is remembered, not tried; if it does not, the unsigned run fails at once and costs nothing. Files go in as Base64 text.
 
 | Secret | What |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | The upload keystore |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore. The key in it has to be RSA: `sign.sh` signs with SHA256withRSA and says so when it cannot |
 | `ANDROID_KEYSTORE_PASSWORD` | Its password |
 | `ANDROID_KEY_ALIAS` | The name of the upload key in it |
 | `ANDROID_KEY_PASSWORD` | The password of that key |
 | `IOS_TEAM_ID` | The Apple team |
-| `IOS_CERTIFICATE_BASE64` | An Apple Distribution certificate with its private key, as `.p12` |
+| `IOS_CERTIFICATE_BASE64` | A store distribution certificate with its private key, as `.p12`. `archive.sh` reads from it whether it is named "Apple Distribution" or the older "iPhone Distribution" |
 | `IOS_CERTIFICATE_PASSWORD` | The password of the `.p12` |
 | `IOS_PROFILE_BASE64` | An App Store provisioning profile for the app and that certificate |
 | `APP_STORE_CONNECT_ISSUER_ID` | Only for **testflight**: the issuer of an App Store Connect API key |
@@ -188,7 +188,7 @@ Secrets on GitHub, under Settings, Secrets and variables, Actions. Files go in a
 
 | Variable | What |
 | --- | --- |
-| `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability |
+| `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability. A variable of the repository or of the environment |
 
 A step gets its secrets by name and deletes the files it makes from them. The three App Store Connect secrets reach a step only when **testflight** is ticked. Both actions are pinned to a commit. A Mac is billed by the minute, so iOS is never the default. Look up the current price before the first run.
 

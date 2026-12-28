@@ -85,8 +85,14 @@ security import "$secret/certificate.p12" -P "$IOS_CERTIFICATE_PASSWORD" -k "$ke
 security set-key-partition-list -S apple-tool:,apple: -s -k "$lock" "$keychain" > /dev/null
 security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
 
+# Apple has issued two kinds of store certificate, and an older one is named "iPhone Distribution".
+# The kind is read from the keychain just filled. Where it cannot be read, the newer name is tried.
+identity=$(security find-identity -p codesigning "$keychain" |
+    grep -o -E '(Apple|iPhone) Distribution' | head -n 1)
+identity=${identity:-Apple Distribution}
+echo "Signing as $identity"
 xcodebuild archive "$@" -archivePath "$archive" "DEVELOPMENT_TEAM=$IOS_TEAM_ID" \
-    "CODE_SIGN_IDENTITY=Apple Distribution" "PROVISIONING_PROFILE_SPECIFIER=$profile"
+    "CODE_SIGN_IDENTITY=$identity" "PROVISIONING_PROFILE_SPECIFIER=$profile"
 
 options="$secret/export.plist"
 plutil -create xml1 "$options"
