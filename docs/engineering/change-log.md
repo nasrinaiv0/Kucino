@@ -613,3 +613,5 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Diet facts** in `content/menu/diet.json` now follow the written recipes. Where halal turns on a bought sauce, the dish is not marked.
 - **Chilli crab:** the seller kills and cleans the crab, so that nobody has to do it at home.
 - **Tests:** `tests/unit/drafts.test.ts` names the one dish that is still to come; the other rules for written recipes hold for all of them.
+- **Explore:** the dishes that got a recipe have a shelf of their own. Only Khorkhog stands under "Coming soon".
+- **Fixed, an old fault:** a page is drawn a moment before the browser shows it. What the server said in between was lost, so about one visit in twelve to Home had no favourites, and could have missed saved dishes. The page now catches up when it appears. `tests/e2e/hearts.spec.ts` holds the page back on purpose to prove it.
