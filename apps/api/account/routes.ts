@@ -16,10 +16,37 @@ const week = z.strictObject({
 })
 export const said = ({ email, admin }: Signed) => ({ email, admin })
 
-/** Whoever cannot be told just now, because the project is away, is neither a guest nor signed in. */
-export async function whoIs(accounts: Accounts | null, req: IncomingMessage, res: ServerResponse) {
+/**
+ * What everybody may have, signed in or not: the recipes, the menu, a plan worked out afresh, and
+ * the door itself. Here nobody waits for the project, and nobody can make the server ask it.
+ */
+export function forEverybody(method: string | undefined, path: string) {
+  if (method === 'GET')
+    return (
+      path === '/v1/recipes' ||
+      path.startsWith('/v1/recipes/') ||
+      path.startsWith('/v1/menu/') ||
+      path === '/v1/popular'
+    )
+  return (
+    method === 'POST' &&
+    ['/v1/plans/generate', '/v1/plans/week', '/v1/account/code', '/v1/account/enter'].includes(path)
+  )
+}
+
+/**
+ * Whoever cannot be told just now is neither a guest nor signed in: the project is away, or, with
+ * `renew` false, the answer would need asking it.
+ */
+export async function whoIs(
+  accounts: Accounts | null,
+  req: IncomingMessage,
+  res: ServerResponse,
+  caller: string,
+  renew: boolean,
+) {
   if (!accounts) return null
-  return accounts.person(req, res).catch((error: unknown) => {
+  return accounts.person(req, res, caller, renew).catch((error: unknown) => {
     if (error instanceof StoreError && error.code === 'accounts_unavailable') return 'away' as const
     throw error
   })
@@ -47,12 +74,11 @@ export async function door(
   }
   if (asked === 'POST /v1/account/leave') {
     await body(req, nothing)
-    await accounts.leave(req, res, signed)
-    return { left: true }
+    return { left: true, ended: await accounts.leave(req, res, signed) }
   }
   if (asked === 'DELETE /v1/account') {
     if (!signed) throw new StoreError(401, 'sign_in')
-    await accounts.remove(res, signed)
+    await accounts.remove(req, res, signed)
     return { deleted: true }
   }
   throw new StoreError(404, 'unavailable')

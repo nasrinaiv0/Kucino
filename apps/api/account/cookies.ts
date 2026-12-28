@@ -7,6 +7,9 @@ import type { Session } from './auth.ts'
  * itself refuse a cookie of that name from any other place or without `Secure`.
  */
 const STAY = 60 * 86400
+/** How the two tokens look. Anything else is neither kept in a cookie nor read from one. */
+export const ACCESS = /^[A-Za-z0-9_-]{2,2000}\.[A-Za-z0-9_-]{2,3000}\.[A-Za-z0-9_-]{16,1024}$/
+export const REFRESH = /^[A-Za-z0-9_-]{10,512}$/
 const names = (secure: boolean) =>
   // A local server speaks plain http, where a browser accepts no `__Host-` cookie.
   secure ? { in: '__Host-kucino-in', stay: '__Host-kucino-stay' } : { in: 'kucino-in', stay: 'kucino-stay' }
@@ -20,13 +23,14 @@ export function addCookie(res: ServerResponse, cookie: string) {
 
 export function readCookies(req: IncomingMessage, secure: boolean): Partial<Session> {
   const name = names(secure)
-  const found = (wanted: string) => {
+  const found = (wanted: string, looks: RegExp) => {
     const all = (req.headers.cookie ?? '').split('; ').filter((one) => one.startsWith(`${wanted}=`))
     const value = all[0]?.slice(wanted.length + 1) ?? ''
     // Two cookies of one name are somebody's trick. Neither is believed.
-    return all.length === 1 && /^[A-Za-z0-9._-]{6,4096}$/.test(value) ? value : undefined
+    return all.length === 1 && looks.test(value) ? value : undefined
   }
-  return { access: found(name.in), refresh: found(name.stay) }
+  // What cannot be a token is not there at all: the project is never asked about it.
+  return { access: found(name.in, ACCESS), refresh: found(name.stay, REFRESH) }
 }
 
 export function writeCookies(res: ServerResponse, secure: boolean, session: Session | null, life = 3600) {

@@ -44,6 +44,10 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     reuse: 10,
     /** Makes sending to an address slow, to see that nobody can tell by the time. */
     slow: new Map<string, number>(),
+    /** Answers every request to a path that begins so with this status, whatever was asked. */
+    refuse: new Map<string, number>(),
+    /** Other keys the project publishes before its own, of kinds Kucino may not know. */
+    otherKeys: [] as unknown[],
     /** How a sign-in is said to have happened. */
     method: 'otp',
     /** A token as this project would sign it, with anything changed that a forger might change. */
@@ -89,7 +93,9 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     if (path === '/auth/v1/.well-known/jwks.json')
       return {
         status: 200,
-        body: { keys: [{ ...publicKey.export({ format: 'jwk' }), kid, alg: 'ES256', use: 'sig' }] },
+        body: {
+          keys: [...it.otherKeys, { ...publicKey.export({ format: 'jwk' }), kid, alg: 'ES256', use: 'sig' }],
+        },
       }
     if (path === '/auth/v1/otp') {
       const email = String(body.email)
@@ -99,7 +105,7 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
         users.set(email, id)
         born?.(id)
       }
-      codes.set(email, String(100000 + Math.floor(Math.random() * 900000)))
+      codes.set(email, String(10000000 + Math.floor(Math.random() * 90000000)))
       return { status: 200, body: {} }
     }
     if (path === '/auth/v1/verify') {
@@ -157,7 +163,9 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     const bearer = String(req.headers.authorization ?? '').replace(/^Bearer /, '')
     const body = sent ? JSON.parse(sent) : {}
     let answer: Reply
-    if (req.headers.apikey !== key) answer = { status: 401, body: { message: 'Invalid API key' } }
+    const refused = [...it.refuse].find(([begins]) => path.startsWith(begins))?.[1]
+    if (refused) answer = { status: refused, body: { message: 'Invalid API key' } }
+    else if (req.headers.apikey !== key) answer = { status: 401, body: { message: 'Invalid API key' } }
     else if (path.startsWith('/auth/v1/')) answer = await auth(path, body, bearer)
     else {
       const who = read(bearer)

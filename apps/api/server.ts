@@ -7,7 +7,7 @@ import { GUEST } from '../../packages/contracts/account.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
 import { Accounts } from './account/door.ts'
 import { type Project, readProject } from './account/project.ts'
-import { door, keptWeek, said, whoIs } from './account/routes.ts'
+import { door, forEverybody, keptWeek, said, whoIs } from './account/routes.ts'
 import { away } from './account/wire.ts'
 import { Catalog } from './catalog.ts'
 import { Drafts } from './drafts.ts'
@@ -108,7 +108,13 @@ export function app(options: Options) {
           return
         }
         const guest = profiles.actor(req)
-        const signed = await whoIs(accounts, req, res)
+        const forwarded = String(req.headers['x-forwarded-for'] ?? '')
+          .split(',')[0]
+          ?.trim()
+        const caller = (options.hosts ? forwarded : req.socket.remoteAddress) || 'unknown'
+        // Recipes and cooking never wait for the project that keeps accounts, awake or asleep.
+        const open = forEverybody(method, path)
+        const signed = await whoIs(accounts, req, res, caller, !open)
         const person = signed === 'away' ? null : signed
         // Signed in, a person is who their checked token says. Otherwise the guest of this device.
         const actor = person?.id ?? guest
@@ -119,20 +125,20 @@ export function app(options: Options) {
           path === '/v1/account' ||
           (path === '/v1/demo' && method === 'DELETE')
         if (path === '/v1/account/leave' && signed === 'away')
-          return reply(res, await door(accounts, req, res, path, null, ''))
+          return reply(res, await door(accounts, req, res, path, null, caller))
         // The device goes on from its own copy and asks again. It must not be taken for a guest.
-        if (signed === 'away' && (privateRoute || expected !== undefined || path === '/v1/demo')) throw away()
+        if (signed === 'away' && !open && (privateRoute || expected !== undefined || path === '/v1/demo'))
+          throw away()
         // The cookie determines identity. A tab must prove it still expects
         // that identity before it can read, change, or clear private state.
-        if ((privateRoute || expected !== undefined) && (!actor || actor !== expected))
+        // Only where everybody gets the same is a tab that cannot be told just now let through.
+        if (
+          (privateRoute || (expected !== undefined && !(open && signed === 'away'))) &&
+          (!actor || actor !== expected)
+        )
           throw new StoreError(401, 'changed_profile')
-        if (path.startsWith('/v1/account')) {
-          const forwarded = String(req.headers['x-forwarded-for'] ?? '')
-            .split(',')[0]
-            ?.trim()
-          const caller = (options.hosts ? forwarded : req.socket.remoteAddress) || 'unknown'
+        if (path.startsWith('/v1/account'))
           return reply(res, await door(accounts, req, res, path, person, caller))
-        }
         const mine = person && accounts ? accounts.kitchen(person, catalog) : null
         if (path === '/v1/demo') {
           if (method === 'POST') {
@@ -155,6 +161,8 @@ export function app(options: Options) {
           }
           if (method === 'DELETE') {
             // Erasing takes every row. The account stays, and so does the sign-in if the page asks.
+            // A token of a sign-in that is over erases nothing, wherever it was ended.
+            if (person) await accounts?.sure(person)
             await mine?.erase()
             if (mine && url.searchParams.get('stay') === '1') return reply(res, { closed: true })
             if (person) await accounts?.leave(req, res, person)

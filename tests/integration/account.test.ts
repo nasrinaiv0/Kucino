@@ -91,13 +91,14 @@ test('a code signs in; the page gets cookies it cannot read, and no token', asyn
   assert.deepEqual((await page.ask('/v1/account/code', 'POST', { email: ` ${ANA.toUpperCase()} ` })).json, {
     sent: true,
   })
-  const wrong = await page.ask('/v1/account/enter', 'POST', { email: ANA, code: '000000' })
+  const wrong = await page.ask('/v1/account/enter', 'POST', { email: ANA, code: '00000000' })
   assert.deepEqual([wrong.status, code(wrong), wrong.cookies], [401, 'code_wrong', []])
-  for (const bad of ['12345', '12345678901', '12345a', ' 123456'])
+  // Eight digits at least: six are too few once guesses are counted place by place.
+  for (const bad of ['123456', '1234567', '12345678901', '1234567a', ' 12345678'])
     assert.equal((await page.ask('/v1/account/enter', 'POST', { email: ANA, code: bad })).status, 400, bad)
 
   const mailed = supabase.mail.get(ANA)
-  assert.match(mailed ?? '', /^[0-9]{6}$/)
+  assert.match(mailed ?? '', /^[0-9]{8}$/)
   const entered = await page.ask('/v1/account/enter', 'POST', { email: ANA, code: mailed })
   assert.equal(entered.status, 200, entered.text)
   assert.deepEqual(entered.json, { account: supabase.id(ANA), person: { email: ANA, admin: false } })
@@ -232,10 +233,11 @@ test('codes are not asked for, or guessed, without end', async (t) => {
   const before = supabase.asked.filter(({ path }) => path === '/auth/v1/otp').length
   assert.equal(before, 8)
 
-  // Five guesses at one address in a quarter of an hour, and then even the right code has to wait.
+  // Five guesses at one address from one place in a quarter of an hour, and then even the right
+  // code has to wait there.
   for (let n = 0; n < 5; n++)
     assert.equal(
-      code(await page.ask('/v1/account/enter', 'POST', { email: ANA, code: `11111${n}` })),
+      code(await page.ask('/v1/account/enter', 'POST', { email: ANA, code: `1111111${n}` })),
       'code_wrong',
     )
   const right = await page.ask('/v1/account/enter', 'POST', { email: ANA, code: supabase.mail.get(ANA) })

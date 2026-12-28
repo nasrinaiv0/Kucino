@@ -319,7 +319,13 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       assert.deepEqual([...phone.jar.keys()], [])
       assert.deepEqual(await kept(tablet), [0, 0, 0])
 
-      // "Delete my account" on the tablet.
+      // "Delete my account" on the tablet. The sign-in it shared with the phone ended when the
+      // phone left, and what is over deletes nothing: it signs in itself first.
+      assert.deepEqual(
+        [(await tablet.ask('/v1/account', 'DELETE')).status, supabase.id(ANA) !== undefined],
+        [401, true],
+      )
+      await tablet.signIn(supabase, ANA)
       await tablet.ask('/v1/me/bookmarks/adobo', 'PUT', { version })
       const second = new Map(tablet.jar)
       const id = supabase.id(ANA)
@@ -336,8 +342,9 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
         ['/v1/cooking-sessions', 'POST', start, { 'idempotency-key': randomUUID() }],
       ] as const)
         assert.equal((await phone.ask(path, method, body, headers)).status, 401, path)
-      // Deleting what is gone deletes nothing, and says nothing more.
-      assert.deepEqual((await phone.ask('/v1/account', 'DELETE')).json, { deleted: true })
+      // Deleting what is gone is refused like every other change: the token is nobody's any more.
+      const gone = await phone.ask('/v1/account', 'DELETE')
+      assert.deepEqual([gone.status, code(gone)], [401, 'changed_profile'])
       phone.profile = ''
       const opened = (await phone.ask('/v1/demo', 'POST', {})).json as { person: unknown; account: string }
       assert.deepEqual(

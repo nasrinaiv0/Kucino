@@ -11,6 +11,8 @@ export type Claims = {
   expires: number
   /** Whether this very sign-in was by a code sent to the address, and not in some other way. */
   byCode: boolean
+  /** The sign-in this token belongs to, which it keeps when renewed. */
+  session: string | null
 }
 
 // A fixed list. `none` and anything signed with a shared secret (HS256) are not in it.
@@ -24,10 +26,10 @@ const said = z.object({
   email: z.email().max(254),
   is_anonymous: z.boolean().optional(),
   amr: z.array(z.object({ method: z.string() })).optional(),
+  session_id: z.uuid().optional(),
 })
-const published = z.object({
-  keys: z.array(z.looseObject({ kid: z.string().min(1).max(200), kty: z.enum(['EC', 'RSA']) })).max(16),
-})
+const published = z.object({ keys: z.array(z.unknown()).max(64) })
+const usable = z.looseObject({ kid: z.string().min(1).max(200), kty: z.enum(['EC', 'RSA']) })
 const part = /^[A-Za-z0-9_-]+$/
 const AGAIN = 60_000
 
@@ -36,6 +38,24 @@ function fits(alg: 'ES256' | 'RS256', key: KeyObject) {
   return alg === 'ES256'
     ? key.asymmetricKeyType === 'ec' && namedCurve === 'prime256v1'
     : key.asymmetricKeyType === 'rsa' && modulusLength >= 2048
+}
+/**
+ * The keys of a published list that this code can check a token with. The list is read key by
+ * key: one of another kind, or a broken one, is left out and does not cost the others.
+ */
+function readable(body: unknown) {
+  const keys = new Map<string, KeyObject>()
+  for (const one of published.parse(body).keys) {
+    const jwk = usable.safeParse(one)
+    if (!jwk.success) continue
+    try {
+      const key = createPublicKey({ key: jwk.data, format: 'jwk' })
+      if (fits('ES256', key) || fits('RS256', key)) keys.set(jwk.data.kid, key)
+    } catch {
+      // Not a key after all.
+    }
+  }
+  return keys
 }
 
 /**
@@ -62,9 +82,9 @@ export class Keys {
     this.#asking ??= this.#fetch()
       .then(({ status, body }) => {
         if (status !== 200) throw away()
-        const keys = new Map<string, KeyObject>()
-        for (const jwk of published.parse(body).keys)
-          keys.set(jwk.kid, createPublicKey({ key: jwk, format: 'jwk' }))
+        const keys = readable(body)
+        // A list without one usable key is an answer that cannot be read: the old keys stay.
+        if (!keys.size) throw away()
         this.#keys = keys
       })
       .catch(() => {
@@ -105,7 +125,7 @@ export class Keys {
         : verify('sha256', signed, key, signature)
     const claims = good ? said.safeParse(read(second)) : null
     if (!claims?.success) return null
-    const { iss, aud, exp, sub, email, is_anonymous, amr } = claims.data
+    const { iss, aud, exp, sub, email, is_anonymous, amr, session_id } = claims.data
     if (
       iss !== `${this.#project.origin}/auth/v1` ||
       ![aud].flat().includes('authenticated') ||
@@ -118,6 +138,7 @@ export class Keys {
       email: email.trim().toLowerCase(),
       expires: exp * 1000,
       byCode: amr?.some(({ method }) => method === 'otp') ?? false,
+      session: session_id ?? null,
     }
   }
 }
