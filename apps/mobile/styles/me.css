@@ -19,21 +19,90 @@
     gap: 6px;
     margin-top: 58px;
   }
-  .profile .page-head .quiet {
-    max-width: 34rem;
-  }
   :is(.profile, .settings) .page-scroll {
     --foot: max(14px, var(--bottom));
   }
-  /* A mark, what it is, and what it is set to. */
-  .entries,
-  .mine-parts {
+  /* Where it is kept: one line, and the way to the page that says the rest. */
+  .me-kept {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+    max-width: 34rem;
+  }
+  .me-kept a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    color: var(--sub);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  /* One column on a phone. Wider, what was said and planned stands beside what is loved and
+     cooked, and what arrives late in one column moves nothing in the other. */
+  .me-cols,
+  .me-col,
+  .entries {
     display: grid;
     /* A long word never makes the page wider than the screen. */
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
+  .me-cols,
+  .me-col {
+    gap: 26px;
+  }
+  .me-cols {
+    max-width: 70rem;
+  }
+  .mine-part {
+    min-width: 0;
+  }
+  .mine-part .section-top {
+    flex-wrap: nowrap;
+    margin: 0 6px 8px;
+  }
+  .mine-part h2 {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  /* It takes the focus when its rows are drawn again, and shows nothing for it: it is not pressed. */
+  .mine-part h2:focus-visible {
+    box-shadow: none;
+  }
+  /* How many, in plain numbers beside the name. */
+  .me-count {
+    flex: 1;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Its touch area is taller than the line, and takes no more room for it. */
+  .mine-part .section-top .more {
+    margin-block: -10px;
+    margin-inline-start: auto;
+  }
+
+  /* Rows on one soft surface: no line between them, only their own room. */
+  .entries,
+  .me-list {
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    border-radius: var(--large);
+    background: var(--soft);
+  }
+  .me-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Measured in letters, so very large text is told apart from a narrow phone. */
   .entries {
-    gap: 8px;
+    container-type: inline-size;
   }
   .entry {
     align-items: center;
@@ -51,28 +120,83 @@
     transform: scale(0.98);
   }
   .entry > svg:first-child {
+    flex: none;
     color: var(--ink);
-  }
-  [dir="rtl"] .entry > svg:first-child {
-    transform: none;
   }
   .entry strong {
     font-weight: 680;
   }
-
-  .mine-parts {
-    margin-top: 26px;
-    gap: 26px;
+  :is(.entries, .me-list) .row {
+    width: 100%;
+    border-radius: 18px;
+    background: none;
   }
-  .mine-parts .section-top {
-    margin: 0 0 10px;
+  /* What was answered: its name, and on the far side what it is set to, in two lines at most. */
+  .entries .entry {
+    min-height: max(52px, var(--tap));
+    padding: 8px 10px;
+    gap: 12px;
   }
-  /* Its touch area is taller than the line, and takes no more room for it. */
-  .mine-parts .section-top .more {
-    margin-block: -10px;
+  .entries .entry > svg:first-child,
+  .entry.me-wait > svg:first-child {
+    color: var(--muted);
   }
-  .mine-parts .mine {
-    margin-top: 0;
+  .entries .row-text {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 14px;
+  }
+  .entries .row-text strong {
+    flex: none;
+    max-width: 60%;
+    font-weight: 560;
+    overflow-wrap: anywhere;
+  }
+  .entries .row-text small {
+    min-width: 0;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 0.9rem;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+  /* Too narrow for both side by side: the answer goes under its name. */
+  @container (max-width: 19rem) {
+    .entries .row-text {
+      display: grid;
+    }
+    .entries .row-text strong {
+      max-width: none;
+    }
+    .entries .row-text small {
+      text-align: start;
+    }
+  }
+  /* A dish in a list: a small picture, when or why, and its name. */
+  .me-list .row {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 6px 10px 6px 6px;
+  }
+  [dir="rtl"] .me-list .row {
+    padding: 6px 6px 6px 10px;
+  }
+  .me-list .row-photo {
+    width: 52px;
+    height: 52px;
+  }
+  .me-list .row-text {
+    flex: 1 1 7rem;
+    overflow-wrap: anywhere;
+  }
+  .me-list .row-text strong {
+    font-weight: 620;
+    line-height: 1.25;
   }
   .row > .row-text > .caution {
     font-size: 0.86rem;
@@ -86,9 +210,72 @@
     font-weight: 700;
     text-align: end;
   }
-  @media (min-width: 700px) {
-    .entries {
+  .me-list .row-does {
+    flex: 0 1 auto;
+    max-width: 100%;
+    margin-inline-start: auto;
+  }
+  /* Asking again leads nowhere else, so it shows no way onward. */
+  .entry.me-again > svg:last-child {
+    display: none;
+  }
+  /* The server has not said yet. As tall as the row that follows it, so nothing moves. */
+  .me-wait {
+    margin: 0;
+    color: var(--muted);
+  }
+  :is(.entries, .me-list) .row:focus-visible {
+    box-shadow: var(--focus-in);
+  }
+  /* These marks are not arrows, so they do not turn with the reading. */
+  [dir="rtl"] .entry > svg:first-child {
+    transform: none;
+  }
+
+  /* The dishes loved, side by side, as far as they go. A finger moves them; so do the keys. */
+  .me-swipe {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(var(--edge) * -1);
+    padding: 0 var(--edge);
+    list-style: none;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .me-swipe > li {
+    flex: 0 0 clamp(8.6rem, 40vw, 11.5rem);
+    max-width: 78%;
+    scroll-snap-align: start;
+  }
+  .me-swipe .photo-card {
+    width: 100%;
+  }
+  .me-swipe .photo-card:focus-visible {
+    box-shadow: var(--focus-in);
+  }
+  /* A mouse has nothing to swipe with, so it gets the bar to pull. */
+  @media (hover: hover) and (pointer: fine) {
+    .me-swipe {
+      padding-bottom: 8px;
+      scrollbar-width: thin;
+    }
+  }
+  @media (min-width: 834px) {
+    .me-cols {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+    /* Its column is the far one: the row starts with it, and runs out towards the edge. */
+    .me-swipe {
+      margin-inline-start: 0;
+      padding-inline-start: 0;
+      scroll-padding-inline-start: 0;
+    }
+    .me-swipe > li {
+      flex-basis: clamp(8.6rem, 16vw, 11.5rem);
     }
   }
   /* On its side a phone has no height to spare. */

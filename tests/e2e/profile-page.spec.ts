@@ -43,11 +43,20 @@ test('someone new finds what they answered, nothing invented, and one thing to d
   await expect(page.getByRole('button', { name: 'How you eat: Anything' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Allergies None chosen' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Countries you love All countries' })).toBeVisible()
-  await expect(page.getByText('Kept on this device.')).toHaveCount(1)
-  // What is on the server is said, and not claimed for this device.
-  await expect(
-    page.getByText('Hearts and cooked dishes are also on Kucino’s server, under a random number.'),
-  ).toBeVisible()
+  // The three answers are one group, and nothing else is in it.
+  await expect(part(page, 'Your food').getByRole('button')).toHaveCount(3)
+  // Where it is kept is one line. What is on the server is said, and the rest is one tap away.
+  await expect(page.getByText('Kept on this device, and in part on Kucino’s server.')).toBeVisible()
+  await expect(page.locator('.page-head p')).toHaveCount(1)
+  await expect(page.locator('.page-head').getByRole('link', { name: 'Your data' })).toHaveAttribute(
+    'href',
+    '#/settings/data',
+  )
+  // The app itself is set behind the one gear.
+  await expect(page.getByRole('link', { name: 'Settings', exact: true })).toHaveAttribute(
+    'href',
+    '#/settings',
+  )
   await expect(page.locator('main img')).toHaveCount(0)
   for (const [name, says, leads] of [
     ['This week', 'Nothing planned yet.', '#/planner'],
@@ -153,7 +162,11 @@ test('without a connection it says so and offers to try again, and never claims 
 }) => {
   await page.route(LIST, (route) => route.abort())
   await page.goto('/#/profile')
-  await expect(page.getByText('No connection.')).toBeVisible()
+  // Each part that waits for the server says so itself, in one row with one thing to do.
+  for (const name of ['Dishes you love', 'Dishes you cooked']) {
+    await expect(part(page, name).getByRole('button')).toHaveText(/No connection\..*Try again/)
+    await expect(part(page, name).getByRole('link')).toHaveCount(0)
+  }
   await expect(page.getByText('Nothing cooked yet.')).toHaveCount(0)
   await expect(page.getByText('Nothing saved yet.')).toHaveCount(0)
   // What this device keeps itself is still there.
@@ -161,9 +174,12 @@ test('without a connection it says so and offers to try again, and never claims 
   await expect(part(page, 'This week')).toContainText('Nothing planned yet.')
   await page.unroute(LIST)
   await cooked(page, [['adobo', '4']])
-  await page.getByRole('button', { name: 'Try again' }).click()
+  await part(page, 'Dishes you cooked').getByRole('button', { name: 'Try again' }).press('Enter')
   await expect(part(page, 'Dishes you cooked').getByRole('button')).toContainText('Chicken Adobo')
   await expect(page.getByText('No connection.')).toHaveCount(0)
+  await expect(part(page, 'Dishes you love')).toContainText('Nothing saved yet.')
+  // The row that was pressed is gone, and the keyboard is still in its part.
+  await expect(part(page, 'Dishes you cooked').getByRole('heading')).toBeFocused()
 })
 for (const [width, height, theme] of [
   [320, 568, 'dark'],
