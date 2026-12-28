@@ -1,0 +1,240 @@
+{
+  "id": "shakshuka",
+  "about": {
+    "en": "Eggs poached in a thick sauce of tomatoes, peppers and harissa, with parsley on top. Served with warm bread.",
+    "fil": "Itlog na niluto sa malapot na sauce ng kamatis, bell pepper at harissa, may parsley sa ibabaw. Kasama ang mainit na tinapay.",
+    "it": "Uova cotte in un sugo denso di pomodori, peperoni e harissa, con prezzemolo. Servite con pane caldo."
+  },
+  "drink": {
+    "en": "Pine nut mint tea",
+    "fil": "Mint tea na may pine nuts",
+    "it": "Tè alla menta con pinoli"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pasteurized eggs",
+            "fil": "Pasteurized na itlog",
+            "it": "Uova pastorizzate"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed tomatoes",
+            "fil": "Dinurog na kamatis",
+            "it": "Polpa di pomodoro"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "canned",
+            "fil": "de-lata",
+            "it": "in scatola"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper",
+            "fil": "Pulang bell pepper",
+            "it": "Peperone rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Green pepper",
+            "fil": "Berdeng bell pepper",
+            "it": "Peperone verde"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in strips",
+            "fil": "hiniwang pahaba",
+            "it": "a listarelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Harissa paste",
+            "fil": "Harissa paste",
+            "it": "Harissa in pasta"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "use less if you do not like heat",
+            "fil": "bawasan kung ayaw ng anghang",
+            "it": "usane meno se non ami il piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli flakes",
+            "fil": "Chili flakes",
+            "it": "Peperoncino in fiocchi"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Crusty bread",
+            "fil": "Tinapay na malutong ang balat",
+            "it": "Pane con crosta"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thick slices, warmed",
+            "fil": "makapal na hiwa, ininit",
+            "it": "fette spesse, scaldate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Warm the oil in a wide pan. Cook the onions and both peppers until soft.",
+        "fil": "Painitin ang mantika sa malapad na kawali. Igisa ang sibuyas at dalawang klaseng bell pepper hanggang lumambot.",
+        "it": "Scalda l'olio in una padella larga. Cuoci le cipolle e i due peperoni finché sono morbidi."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Stir in the harissa. Add the tomatoes and salt, then simmer until the sauce is thick.",
+        "fil": "Ihalo ang harissa. Ilagay ang kamatis at asin, tapos pakuluan nang mahina hanggang lumapot.",
+        "it": "Unisci la harissa. Aggiungi pomodori e sale e cuoci piano finché il sugo è denso."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Make 8 hollows in the sauce with a spoon. Break 1 egg into each.",
+        "fil": "Gumawa ng 8 butas sa sauce gamit ang kutsara. Magbasag ng 1 itlog sa bawat isa.",
+        "it": "Fai 8 incavi nel sugo con un cucchiaio. Rompi 1 uovo in ciascuno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and cook on low heat until the whites are set. Cook longer if you want firm yolks.",
+        "fil": "Takpan at lutuin sa mahinang apoy hanggang buo na ang puti. Tagalan pa kung gusto mong luto ang pula.",
+        "it": "Copri e cuoci a fuoco basso finché gli albumi sono rappresi. Cuoci di più se vuoi i tuorli sodi."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Scatter the parsley and chilli flakes on top. Serve from the pan with the warm bread.",
+        "fil": "Budburan ng parsley at chili flakes. Ihain sa kawali kasama ang mainit na tinapay.",
+        "it": "Cospargi prezzemolo e peperoncino. Porta in tavola la padella con il pane caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Runny yolks are only for pasteurized eggs; with other eggs, cook until white and yolk are firm, especially for children, pregnant or older people. Put leftovers in the fridge within 2 hours.",
+    "fil": "Malabnaw na pula ay para lang sa pasteurized na itlog; kung hindi, lutuin hanggang buo ang puti at pula, lalo na para sa bata, buntis o matanda. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il tuorlo morbido va bene solo con uova pastorizzate; con altre uova cuoci finché albume e tuorlo sono sodi, soprattutto per bambini, donne incinte e anziani. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.theendlessmeal.com/harissa-shakshuka/",
+      "title": "Harissa Shakshuka - The Endless Meal"
+    },
+    {
+      "url": "https://www.loveandlemons.com/shakshuka-recipe/comment-page-7/",
+      "title": "Best Shakshuka - Love and Lemons"
+    }
+  ],
+  "unsure": "From the owner's book (The Vegetarian Table, Menu 02), doubled for 4. The pictures show green pepper strips, parsley and chilli flakes that the book does not list: they are added, and one of the 2 peppers is green. A pan about 30 cm wide is needed for 8 eggs, or use two pans. The pine nuts are in the drink only. Only search extracts were read. Nobody has cooked this yet."
+}

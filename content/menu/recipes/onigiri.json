@@ -1,0 +1,210 @@
+{
+  "id": "onigiri",
+  "about": {
+    "en": "Hand-shaped triangles of Japanese rice with salty sour pickled plum inside, wrapped in a strip of crisp nori.",
+    "fil": "Hinugis-kamay na tatsulok na kaning Hapon na may maalat-maasim na umeboshi sa loob, binalot ng malutong na nori.",
+    "it": "Triangoli di riso giapponese modellati a mano, con cuore di prugna salata e acidula, avvolti in una striscia di nori croccante."
+  },
+  "drink": {
+    "en": "Iced green tea",
+    "fil": "Malamig na green tea",
+    "it": "Tè verde freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 20,
+    "wait": 40
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Japanese short-grain rice",
+            "fil": "Japanese short-grain rice (bigas na bilog)",
+            "it": "Riso giapponese a chicco corto"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "430",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "to cook the rice",
+            "fil": "pangsaing",
+            "it": "per cuocere il riso"
+          }
+        },
+        {
+          "food": {
+            "en": "Pitted umeboshi plums",
+            "fil": "Umeboshi na walang buto",
+            "it": "Prugne umeboshi snocciolate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "plain, without bonito",
+            "fil": "plain, walang bonito",
+            "it": "semplici, senza bonito"
+          }
+        },
+        {
+          "food": {
+            "en": "Nori sheets",
+            "fil": "Nori",
+            "it": "Fogli di nori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "plain",
+            "fil": "plain",
+            "it": "al naturale"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for your hands",
+            "fil": "para sa kamay",
+            "it": "per le mani"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for your hands",
+            "fil": "Tubig para sa kamay",
+            "it": "Acqua per le mani"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "in a small bowl",
+            "fil": "sa maliit na mangkok",
+            "it": "in una ciotolina"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Tinostang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the rice until the water runs nearly clear. Drain, then soak in the cooking water for 30 minutes.",
+        "fil": "Hugasan ang bigas hanggang halos malinaw ang tubig. Patuluin, tapos ibabad sa tubig na pangsaing nang 30 minuto.",
+        "it": "Sciacqua il riso finché l'acqua è quasi limpida. Scolalo e lascialo in ammollo nell'acqua di cottura per 30 minuti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover, bring to a boil, then cook on the lowest heat for 12 minutes, until the water is gone.",
+        "fil": "Takpan at pakuluan, tapos lutuin sa pinakamahinang apoy nang 12 minuto, hanggang matuyo ang tubig.",
+        "it": "Copri, porta a bollore, poi cuoci al minimo per 12 minuti, finché l'acqua è assorbita."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Take off the heat and rest, still covered, for 10 minutes.",
+        "fil": "Alisin sa apoy at pahingahin nang 10 minuto, nakatakip pa rin.",
+        "it": "Togli dal fuoco e lascia riposare, coperto, per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Chop the plums. Cut each nori sheet into 4 strips. Divide the warm rice into 8 portions.",
+        "fil": "Tadtarin ang umeboshi. Gupitin ang bawat nori sa 4 na piraso. Hatiin ang mainit-init na kanin sa 8.",
+        "it": "Trita le prugne. Taglia ogni foglio di nori in 4 strisce. Dividi il riso caldo in 8 porzioni."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Wash your hands, wet them and rub with a little salt. Put plum in the middle of each portion.",
+        "fil": "Maghugas ng kamay, basain at pahiran ng kaunting asin. Lagyan ng umeboshi ang gitna ng bawat parte.",
+        "it": "Lavati le mani, bagnale e strofinale con un po' di sale. Metti un po' di prugna al centro di ogni porzione."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Press gently into a triangle, turning it a few times. It should hold without being squashed.",
+        "fil": "Pisilin nang marahan para maging tatsulok, iniikot nang ilang beses. Dapat buo pero hindi pisat.",
+        "it": "Premi con delicatezza a triangolo, girandolo qualche volta. Deve tenere senza essere schiacciato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Sprinkle sesame on the tips, wrap a nori strip around each base and serve at once.",
+        "fil": "Budburan ng linga ang tuktok, balutan ng nori ang ilalim at ihain agad.",
+        "it": "Cospargi le punte di sesamo, avvolgi una striscia di nori alla base e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cooked rice left warm can grow bacteria that reheating does not make safe. Eat within 2 hours or cover and put in the fridge, and eat within 1 day.",
+    "fil": "Ang kaning naiwang mainit-init ay puwedeng pamahayan ng bakterya na hindi naaalis ng pag-init. Kainin sa loob ng 2 oras o takpan at ilagay sa ref, at ubusin sa loob ng 1 araw.",
+    "it": "Il riso cotto lasciato tiepido può sviluppare batteri che il riscaldamento non rende innocui. Mangialo entro 2 ore o copri e metti in frigo, e consuma entro 1 giorno."
+  },
+  "checked": [
+    {
+      "url": "https://www.justonecookbook.com/onigiri/",
+      "title": "Onigiri (Japanese rice balls)"
+    },
+    {
+      "url": "https://www.justonecookbook.com/plum-rice-ball/",
+      "title": "Plum rice ball"
+    },
+    {
+      "url": "https://www.torbay.gov.uk/business/food-safety/handling-rice-safely",
+      "title": "Handling rice safely"
+    },
+    {
+      "url": "https://cfs.gov.hk/english/programme/programme_rafs/files/report_rice_balls_en_final.pdf",
+      "title": "Report on rice balls"
+    }
+  ],
+  "unsure": "Based on the owner's book, The Vegetarian Table, Menu 02, doubled for four. The sesame on the tips is seen in the pictures, not in the book. The cucumber, yellow pickled radish, shiso leaf, red pickle, whole plum, miso soup and hot tea in the pictures are sides the book does not ask for, and are left out. Water and time for the rice follow the usual method; check the packet too. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

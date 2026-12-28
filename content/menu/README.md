@@ -14,7 +14,7 @@ A dish with a recipe shows these pictures ahead of any added in the photo consol
 
 ## Menus and their recipes
 
-`menus.json` lists the owner's two menus: The Vegetarian Table (`#/menu/vegetarian`) in its own order, and The European Table (`#/menu/europe`) in regions of the dishes' countries. A dish keeps its place in the European book by its library number, which begins with e (`also` gives a place to a dish numbered otherwise). The number of a dish that came with the vegetarian menu begins with v. Those pictures were cut from its pages and may be small.
+`menus.json` lists the owner's two menus: The Vegetarian Table (`#/menu/vegetarian`) in its own order, and The European Table (`#/menu/europe`) in regions of the dishes' countries. A dish keeps its place in the European book by its library number, which begins with e (`also` gives a place to a dish numbered otherwise). The number of a dish that came with the vegetarian menus begins with v, and of one from the North American book with n.
 
 `recipes/` holds the recipe of each dish on a menu, in English, Filipino and Italian, checked by `packages/domain/draft.ts`. A recipe with `book` is the English of the owner's book, word for word (at most 60 words a step, 25 otherwise). The others were written for Kucino after comparing published recipes. Nobody has cooked any of them, and they have no 3D ingredients. The server works out the amounts: [`GET /v1/menu/{id}`](../../docs/data-api.md#6-implemented-recipe-evaluation-contract).
 

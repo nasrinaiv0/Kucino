@@ -615,3 +615,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Tests:** `tests/unit/drafts.test.ts` names the one dish that is still to come; the other rules for written recipes hold for all of them.
 - **Explore:** the dishes that got a recipe have a shelf of their own. Only Khorkhog stands under "Coming soon".
 - **Fixed, an old fault:** a page is drawn a moment before the browser shows it. What the server said in between was lost, so about one visit in twelve to Home had no favourites, and could have missed saved dishes. The page now catches up when it appears. `tests/e2e/hearts.spec.ts` holds the page back on purpose to prove it.
+
+## 28 December, three vegetarian menus and two North American dishes (Claude)
+
+- **The Vegetarian Table has 60 dishes instead of 20.** The owner sent two more menus. 31 dishes are new, nine were already in Kucino from another menu and now stand in both.
+- **Sharper pictures:** the first menu's pictures were cut from small pages (358 to 544 px). 16 dishes now have the owner's 1200 by 1600 ones. Each picture has its best part chosen by eye.
+- **Missing pictures found:** Chole Bhature and Adjarian Khachapuri had only a picture of their ingredients and now have all five. Colcannon has a fifth picture again, one without ham.
+- **Poutine and Tacos al Pastor** are the first two from the owner's North American book. Its other 278 recipes wait for pictures. Tacos al Pastor has four pictures: the one of the cooking has not come.
+- **Written and checked by different helpers:** five wrote the 33 recipes from the owner's pages, five others read them for food safety, allergens and equal numbers in three languages. Among what they changed: too much salt in the vegetable bibimbap, a filling that would have been left over, beans soaked before use, cassava water thrown away.
+- **What nobody has done:** cooked them, or checked them as a food authority.
+- **Large pictures:** `tools/library.ts` packs a picture that would be above 512 KB a little tighter, because the build takes none above that.
+- **The menu says how many dishes it holds** by counting them.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.

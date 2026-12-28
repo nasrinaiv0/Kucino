@@ -17,14 +17,15 @@ const vegetarian = z.object({ vegetarian: z.object({ dishes: z.array(z.string())
   .vegetarian.dishes
 const [known, eaten] = [dishes.parse(json('dishes')), diets.parse(json('diet'))]
 
-test('every dish on The Vegetarian Table has a recipe, a country of its own and no meat', () => {
-  assert.equal(vegetarian.length, 20)
+test('every dish on The Vegetarian Table has a recipe and no meat, and the first menu goes round twenty countries', () => {
+  assert.equal(vegetarian.length, 60)
+  assert.equal(new Set(vegetarian).size, 60)
   const written = new Set(drafts.map(({ id }) => id))
   assert.deepEqual(
     vegetarian.filter((id) => !written.has(id)),
     [],
   )
-  assert.equal(new Set(vegetarian.map((id) => known[id]?.country.join())).size, 20)
+  assert.equal(new Set(vegetarian.slice(0, 20).map((id) => known[id]?.country.join())).size, 20)
   for (const id of vegetarian) {
     assert.equal(eaten[id]?.vegetarian, true, id)
     assert(!eaten[id]?.contains.some((name) => name === 'fish' || name === 'shrimp'), id)
