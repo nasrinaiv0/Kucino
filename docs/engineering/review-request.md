@@ -525,3 +525,14 @@ The owner's two new vegetarian menus and their North American book gave the dish
 - [ ] **Vegetarian** counts on labels: crema and sour cream without gelatine, tofu pockets and kimchi without fish, flatbread without lard, cheese without animal rennet.
 - [ ] **Things in a picture that the recipe leaves out:** cinnamon on the rellenitos, bread beside the caponata, coconut relish beside the pol roti, raw sprouts beside the pad thai.
 - [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+## 51. The phone shells and speed (native build configuration, Codex's domain)
+
+Small changes by Claude in Codex's files, 28 December, for the owner's "make sure kucino is super optimized for ios and android". Compiled against the stand-in SDKs and run in the host tests only. No Mac, no Xcode build, no phone.
+
+- [ ] **`Info.plist` has `CADisableMinimumFrameDurationOnPhone`.** A build setting. It lets the app's own animations use 120 Hz on ProMotion iPhones. It does not change how often WebKit draws a page. Does it cost battery worth naming, and is it wanted on iPad (the key is for phones only)?
+- [ ] **A page whose process was taken away opens again by itself** (`App.swift` `webViewWebContentProcessDidTerminate`, `RecipeActivity.java` `reopen`). Before, both showed "Recipes unavailable" with a button. A second loss within 60 seconds still asks the person. A timer or a cooking in progress is lost with the page as before; voice is closed and the screen may sleep again. Android now also remembers the page it was on for "Try again". Is one silent reopening right when the renderer crashed instead of being killed (`RenderProcessGoneDetail.didCrash`)?
+- [ ] **The web view is not opaque until the first page has finished** (`App.swift`), and the view, the cover and the area under the page have the colour of the launch screen (`Launch` in the asset catalogue) instead of the system's white or black. To see on a phone: no white frame between launch screen and page, light and dark.
+- [ ] **The glass bridge is not registered below iOS 26** (`Glass.isOffered`). It answered `false` there after up to 15 frames, and the page had already put a scrolling box under every bar, sheet and field. Now the page makes none.
+- [ ] **Not done, to decide with a phone in hand:** Android `setRendererPriorityPolicy`, `setOffscreenPreRaster`, a display mode above 60 Hz, a warm web view before the first screen, answering memory warnings by telling the page to drop 3D. Each needs a device to show that it helps.
+

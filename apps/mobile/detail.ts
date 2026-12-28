@@ -75,8 +75,15 @@ export type Surroundings = {
 const dish = (card: RecipeCard | null) =>
   card && { id: card.id, title: local(card.title), image: card.preview?.url ?? null }
 const SECTION_GAP = 80
+/** A long list asks for hundreds of names, and making the list of all names anew each time took most of that. */
+const lands = new Map<string, Intl.DisplayNames>()
 export function origin(country: string) {
-  return new Intl.DisplayNames([writing, 'en'], { type: 'region' }).of(country) ?? country
+  let names = lands.get(writing)
+  if (!names) {
+    names = new Intl.DisplayNames([writing, 'en'], { type: 'region' })
+    lands.set(writing, names)
+  }
+  return names.of(country) ?? country
 }
 function tradition(recipe: Recipe) {
   return recipe.cuisine === 'Italian'

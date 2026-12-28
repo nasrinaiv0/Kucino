@@ -256,7 +256,18 @@ const letters = cache.find((url) => url.startsWith('/google-sans-flex-latin-rond
 if (!letters) throw new Error('No letters for the legal pages')
 // Privacy, terms, erasing and help as plain pages of their own, without the app (tools/legal.ts).
 await legalPages(emit, { favicon, letters, stamp })
+// Asked for with the page itself. Otherwise the browser learns of the letters only when it has
+// read the styles, and of the parts of the app only when it has read its first file: two more
+// trips to the server before anything can be shown.
+const early = [
+  `<link rel="preload" as="font" type="font/woff2" href="${letters}" crossorigin>`,
+  ...[...opening]
+    .map((name) => `/${basename(name)}`)
+    .filter((url) => url !== main)
+    .map((url) => `<link rel="modulepreload" href="${url}">`),
+]
 const html = shell
+  .replace('@early@', early.map((link) => ` ${link}`).join('\n'))
   .replace('@style@', stylesheet)
   .replace('@entry@', main)
   .replace('@favicon@', favicon)

@@ -52,6 +52,8 @@ let lastDish: string | null = null
 /** The chef or the planner that led to the dish on screen, so that the way back leads there again. */
 let through: Way | null = null
 let shownAt = ''
+/** Whether a first page has been asked for. */
+let opened = false
 /** The page "Me" was opened from, as it was left. A recipe is made again, so it says what it showed. */
 type Left = {
   address: string
@@ -282,11 +284,15 @@ function withMeat(card: RecipeCard | undefined, back: Left | null) {
   if (!card || !back || meat === back.meat) return card
   return versionsOf(kitchen.cards, card.id).find((one) => one.meat === meat)?.card ?? card
 }
+/** Pages that show dishes of the menu, and so wait for its list. */
+const waits = (kind?: string, id?: string) =>
+  kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && !!id)
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
+  const first = !opened
+  opened = true
   const [kind, id, version] = parts(location.hash)
-  const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
-  const soon = waits ? await comingSoon() : []
+  const soon = waits(kind, id) ? await comingSoon() : []
   if (token !== revision) return
   const reading = readingAt(kind, id) !== null
   const aside = kind === 'profile' || kind === 'settings' || reading
@@ -305,8 +311,9 @@ async function route(portions?: string, arrival = 0) {
     lastChef = chef
     lastDish = dish
     if (!dish) through = wayBack(kind, id, version)
-    if (kind === 'explore' || kind === 'plan' || kind === 'planner')
-      void kitchen.refresh().then(() => screen === page && page.refresh?.())
+    // The kitchen tells the page on the screen itself when the server said something new.
+    // The first page needs no look of its own: the kitchen has only just asked.
+    if (!first && (kind === 'explore' || kind === 'plan' || kind === 'planner')) void kitchen.refresh()
     return
   }
   const back = beside && left?.address === here() ? left : null
@@ -407,6 +414,12 @@ kitchen.listen(() => {
 })
 if ('serviceWorker' in navigator)
   void navigator.serviceWorker.register('/worker.js', { updateViaCache: 'none' }).catch(() => {})
+// A page of the menu opened by its address would ask for the list only after the collection has
+// come. Asked for now, both are on their way together.
+{
+  const [kind, id] = parts(location.hash)
+  if (waits(kind, id)) void everyDish()
+}
 // The words of the chosen language come first, so the first screen is not drawn in English
 // and then again. For the three written languages nothing is fetched.
 void speak(tongue, false)
