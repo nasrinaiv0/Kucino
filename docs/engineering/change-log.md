@@ -806,3 +806,11 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Opening:** the making of the copy is fetched behind the first page and kept, so the code before the app opens stays under its limit (416 of 420 KiB).
 - **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
 - **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.
+
+## 29 December, glass that bends and a drop that magnifies (Claude)
+
+- **For a person:** the bar and the round buttons bend the food behind them at the edge, as on iOS 27. A finger on the tabs lifts a drop of clear glass that stands proud of the bar, magnifies the mark under it, follows, and opens the tab it is let go over. Switches have the wide iOS knob, clear while pressed.
+- **How:** `apps/mobile/shell/{bend,curve,drop,spring}.ts`, all fetched behind the first page. See "The glass that bends" in [ui-kit.md](../design/ui-kit.md). React Bits' GlassSurface was the model for look, sizes and springs. No code of it is in the repository.
+- **Speed:** the first version cost twice the page work of a scroll, because the map of the shape was three times as fine as it had to be and went along with every frame. Now it costs what frosted glass costs.
+- **Not done:** Safari cannot bend this way and keeps frosted glass, with the drop. Measured with software drawing only, never on a phone.
+- **Tests:** the shape, the springs on a slow and a fast screen, the drop with a finger, a tap and the keyboard, less motion, more contrast, and a browser that cannot bend.

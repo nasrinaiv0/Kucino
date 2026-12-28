@@ -29,6 +29,9 @@ const QUIET = [
 let engine: Promise<Omit<Live, 'handle'> | null> | undefined
 const look = () => (document.documentElement.dataset.appearance === 'dark' ? 'dark' : 'light')
 
+/** Whether the person asked for less glass, or for more contrast. */
+export const quiet = () => QUIET.some((query) => matchMedia(query).matches)
+
 /** Whether the kit may draw here. If not, the page's own glass stays. */
 export function wanted() {
   try {
@@ -37,7 +40,7 @@ export function wanted() {
     // Storage is closed to the page, so nobody can have asked.
     return false
   }
-  if (QUIET.some((query) => matchMedia(query).matches)) return false
+  if (quiet()) return false
   return 'OffscreenCanvas' in window && 'transferControlToOffscreen' in HTMLCanvasElement.prototype
 }
 async function open() {

@@ -12,7 +12,7 @@ export type Finger = {
   up(kept: boolean): void
 }
 
-export function finger(bar: HTMLElement, scene: GlassScene, told: Finger) {
+export function finger(bar: HTMLElement, scene: GlassScene | undefined, told: Finger) {
   const done = new AbortController()
   const options = { signal: done.signal }
   let held: number | null = null
@@ -23,7 +23,7 @@ export function finger(bar: HTMLElement, scene: GlassScene, told: Finger) {
     return { x: clientX - left, y: clientY - top }
   }
   // Safari on iPhone reports touches at half the speed of the screen. The kit has a way round it.
-  const pad = scene.createDragPad(bar, {
+  const pad = scene?.createDragPad(bar, {
     down: told.down,
     move: told.move,
     up: told.up,

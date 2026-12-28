@@ -82,7 +82,7 @@ export function rowSwitch(told: Told, on: boolean, change: (on: boolean) => void
     node.setAttribute('aria-checked', String(next))
     change(next)
   })
-  return row(node, told, el('span', 'set-track', el('i')))
+  return row(node, told, el('span', 'toggle-track set-track', el('i')))
 }
 /** A quiet heading over one soft surface. */
 export function group(name: string, rows: readonly Row[]) {

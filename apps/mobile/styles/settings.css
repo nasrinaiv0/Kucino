@@ -177,37 +177,18 @@
   [dir="rtl"] .set-go {
     transform: scaleX(-1);
   }
-  /* The switch. The whole row is pressed; this only shows which way it stands. */
+  /* The switch. The whole row is pressed; this only shows which way it stands. Its shape
+     is that of every switch (plan.css). */
   .set-track {
-    flex: none;
-    width: 50px;
-    height: 30px;
-    padding: 3px;
-    border-radius: 15px;
     background: color-mix(in srgb, var(--ink) 26%, transparent);
-    transition: background-color 0.25s var(--ease);
-  }
-  .set-track i {
-    display: block;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform 0.3s var(--ease);
   }
   [aria-checked="true"] > .set-track {
     background: var(--action);
   }
-  [aria-checked="true"] > .set-track i {
-    transform: translateX(20px);
-  }
-  [dir="rtl"] [aria-checked="true"] > .set-track i {
-    transform: translateX(-20px);
-  }
   :root[data-appearance="dark"] [aria-checked="true"] > .set-track {
     background: var(--gold);
   }
-  :root[data-appearance="dark"] [aria-checked="true"] > .set-track i {
+  :root[data-appearance="dark"] [aria-checked="true"]:not(:active) > .set-track i {
     background: var(--roast);
   }
   /* With very large text there is no room side by side: what a row is set to goes under its name. */
