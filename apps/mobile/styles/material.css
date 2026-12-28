@@ -49,6 +49,28 @@
       inset 1px 1.5px 1px -0.5px #ffffff80, inset -1px -1px 1px -0.5px #ffffff40, inset 0 0 16px #fbf7f212,
       inset 0 12px 18px -14px #fbf7f247;
   }
+  /* Glass that bends what is behind it at its edge (shell/bend.ts). One even veil, not a rim and
+     a middle: the colour of the food goes through all of it, and the bend shows by itself. */
+  .bends {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+  .material.bent {
+    --glass: color-mix(in srgb, var(--paper) 58%, transparent);
+    --frost: var(--bend) saturate(1.9);
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #ffffff, inset -1px -1px 1px -0.5px #ffffffb3, inset 0 0 6px #ffffff66,
+      0 0 0 0.5px #2b1a1414;
+  }
+  :root[data-appearance="dark"] .material.bent {
+    --glass: color-mix(in srgb, color-mix(in srgb, var(--paper) 80%, #ffffff) 46%, transparent);
+    --frost: var(--bend) saturate(1.7) brightness(0.68);
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #ffffff8c, inset -1px -1px 1px -0.5px #ffffff4d, inset 0 0 6px #ffffff1f,
+      0 0 0 0.5px #00000066;
+  }
   /* Small glass turns with what is behind it, and what stands on it turns with the glass. */
   :root:not([data-appearance="dark"]) .material[data-lg-tone="dark"] {
     --ink: var(--butter);

@@ -6,8 +6,9 @@
  * glass kit draws it (liquid.ts). Either way the page keeps its own glass until the other one
  * is really there.
  */
+
 import { channels } from './colour.ts'
-import type { Part } from './engine.ts'
+import { type Part, wanted } from './engine.ts'
 import { liquid } from './liquid.ts'
 
 type Order = { height: number; radius: number; dark: boolean; tint: number[] }
@@ -73,11 +74,17 @@ function lay(surface: HTMLElement, bridge: Bridge) {
   surface.prepend(box)
   watch()
 }
+/** The bend did not arrive, so the page's own frosted glass stays. */
+const plain = () => {}
+
 /** `part` is what moves on the glass where the kit draws it. A button is pressed like glass anyway. */
 export function glass<Surface extends HTMLElement>(surface: Surface, part?: Part): Surface {
   surface.classList.add('material')
   const bridge = window.webkit?.messageHandlers?.glass
   if (bridge) lay(surface, bridge)
-  else liquid(surface, part)
+  else if (wanted()) liquid(surface, part)
+  // Glass that carries marks. A sheet and a field hold words, which want an even ground.
+  else if (surface.matches('nav, button, a'))
+    void import('./bend.ts').then(({ bend }) => bend(surface), plain)
   return surface
 }
