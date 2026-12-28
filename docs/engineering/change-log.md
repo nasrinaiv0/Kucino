@@ -635,6 +635,16 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Earlier speed checks were wrong about scrolling.** Their made-up scroll gesture never moved the page. The new ones send real touches and check that the page went somewhere.
 - **The browser tests now start as everybody does,** with the page's own glass. The tests of the kit turn it on themselves.
 - Not measured on a real phone.
+- **The 3D view, how it was measured:** in Chromium with software drawing, a window of 440 by 956 at 3x, old and new build by turns, three times each. Seconds are processor time, not time on a clock. A real phone draws with its own chip, so only the direction carries over.
+- **Turning a dish costs about 40 percent less drawing** when the phone falls behind: 28.5, 25.1 and 25.9 s before, 15.6, 15.7 and 11.8 s after, for the same swipes over a recipe. The slowest twentieth of the frames went from 750, 617 and 417 ms to 283, 283 and 217 ms. The old rule judged only frames that came close together, so the slowest phones were never noticed and drew every moving picture at full sharpness. Now it counts how long a move of the finger waits (`viewer/effort.ts`). On such a phone the dish is softer while it moves, and sharp again at rest. That was always meant to be so.
+- **A dish opens with half the shaders,** 15 instead of 31 for adobo. One set draws it turning, resting and refined. Opening on a processor four times slower kept the page busy 2522, 2044 and 2174 ms before and 2213, 1596 and 1708 ms after. The longest single stop went from 512, 657 and 742 ms to 305, 213 and 212 ms, because the page may answer a finger between the steps.
+- **The model is fetched while the 3D code is still loading,** not after it (`viewer/bytes.ts`). The time won on a slow connection was not measured.
+- **A finger comes first:** refining the resting picture stops at once when the page is touched or scrolled. A finished picture is kept behind a sheet and is not drawn again.
+- **Memory:** the graphics side holds 283 MB instead of 361 after one recipe, and 311 instead of 414 after ten dishes, since the working pictures and those of replaced materials are let go. The highest point while a dish is made is the same as before. The page's own share still grows by about 25 MB a dish, as before. The browser gives most of it back when memory is short: 574 MB went to 402.
+- **Scrolling a recipe past its dish** takes about a tenth less drawing (1.67, 1.82 and 1.72 s before, 1.57, 1.60 and 1.45 s after). The page's own work did not change measurably.
+- **A resting dish costs the same as before.** The vapour wakes the page less often on a screen of 120 frames a second; that could not be measured here.
+- **The still picture is the same:** adobo, adobo turned, sinigang and tonkotsu ramen at 3x, and adobo in the light version, differ by at most 1 of 255 in any dot.
+- **Tests:** `tests/e2e/still.spec.ts` counts and does not time: one set of shaders, no drawing after a sheet, refining waits for a finger, fewer dots while a slow phone turns a dish. All four fail on the build before. `tests/unit/effort.test.ts` holds the rule itself.
 
 ## 28 December, the legal pages are joined (Claude)
 

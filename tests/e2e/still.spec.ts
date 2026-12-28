@@ -82,3 +82,35 @@ test('refining the picture waits while a finger is on the page', async ({ page }
   expect((await drawn(page)).draws).toBe(draws)
   await expect(viewer).toHaveAttribute('data-still', 'false')
 })
+test('a phone that falls behind the finger draws the moving dish with fewer dots, and the resting one with all', async ({
+  browser,
+}) => {
+  test.setTimeout(150_000)
+  // As many dots as a large phone has. Drawn by software each picture then takes so long that no
+  // two come close together, which is the case that was once never noticed.
+  const context = await browser.newContext({
+    viewport: { width: 440, height: 956 },
+    deviceScaleFactor: 3,
+    storageState: test.info().project.use.storageState,
+  })
+  const page = await context.newPage()
+  await page.goto('/?quality=full&probe=1#/recipe/adobo')
+  const viewer = page.locator('.viewer')
+  await expect(viewer).toHaveAttribute('data-still', 'true', { timeout: 90_000 })
+  const dots = () =>
+    viewer.evaluate((host) => {
+      const told: unknown = JSON.parse(host.dataset.probe ?? '{}')
+      return told && typeof told === 'object' && 'dpr' in told ? Number(told.dpr) : 0
+    })
+  const resting = await dots()
+  const box = await page.locator('canvas.turntable').boundingBox()
+  if (!box) throw new Error('The dish has no place')
+  const y = box.y + box.height / 2
+  await page.mouse.move(box.x + 60, y)
+  await page.mouse.down()
+  for (let step = 1; step <= 14; step++) await page.mouse.move(box.x + 60 + step * 12, y)
+  await expect.poll(dots, { timeout: 30_000 }).toBeLessThan(resting * 0.85)
+  await page.mouse.up()
+  await expect.poll(dots, { timeout: 30_000 }).toBe(resting)
+  await context.close()
+})

@@ -59,8 +59,8 @@ void main(){
 
 const FRAME = 1000 / 30
 /**
- * Between two frames of vapour the page is left alone for this long. Asking for every frame of the
- * screen, only to let most go by, kept the whole page at work 60 or 120 times a second.
+ * Between two frames of vapour the page is left alone for this long, so a screen of 120 frames a
+ * second does not wake it for every one. On one of 60 it makes no difference that could be measured.
  */
 const REST = FRAME - 7
 /** Vapour has no fine edges, so a third of the screen's resolution is plenty. */
@@ -180,10 +180,15 @@ export class Steam {
   }
   #tick = (now: number) => {
     if (!this.#running) return
+    const passed = now - this.#last
+    // A page that wakes may be handed the frame it has just missed, which is too early.
+    if (passed < FRAME - 2) {
+      this.#frame = requestAnimationFrame(this.#tick)
+      return
+    }
     this.#next(() => {
       this.#frame = requestAnimationFrame(this.#tick)
     })
-    const passed = now - this.#last
     this.#last = now
     const step = Math.min(passed, 100) / 1000
     this.#time += step
