@@ -4,7 +4,7 @@ import { valueName } from '../explore/labels.ts'
 import { chosenMeat, rememberMeat } from '../meats/choice.ts'
 import { MEATS } from '../meats/family.ts'
 import { meatPicker } from '../meats/swap.ts'
-import { el, sheet, t } from '../ui.ts'
+import { el, motion, sheet, t } from '../ui.ts'
 import { listens } from '../voice/driver.ts'
 
 export const meatName = () =>
@@ -14,13 +14,19 @@ export function meatNow() {
   const meat = chosenMeat() ?? MEATS.find((one) => offersMeat(one))
   return meat ? valueName(meat) : ''
 }
-/** The picker the settings always had, now behind its row. A choice counts at once. */
+/** As long as a choice is seen pressed before its sheet closes, as after "How you eat". */
+const SEEN = 220
+/**
+ * The picker the settings always had, now behind its row. A choice counts at once, and the
+ * sheet closes by itself a moment later: left open, it looked as if something were still to do.
+ */
 export function meatSheet(changed: () => void) {
-  const { body } = sheet(meatName(), 'set-sheet')
-  body.append(
+  const panel = sheet(meatName(), 'set-sheet')
+  panel.body.append(
     meatPicker((meat) => {
       rememberMeat(meat)
       changed()
+      setTimeout(() => panel.close(), motion() ? SEEN : 0)
     }),
   )
 }

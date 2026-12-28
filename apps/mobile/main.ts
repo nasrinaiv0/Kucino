@@ -22,7 +22,7 @@ import { soonPage } from './menu/page.ts'
 import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
-import { tellLost } from './settings/erase.ts'
+import { opensOnline, tellLost } from './settings/erase.ts'
 import { settingsAt } from './settings/index.ts'
 import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
@@ -36,7 +36,7 @@ import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
 import { plannerName, type Tab } from './shell/tabs.ts'
-import { action, dismissSheet, el, local, modalOpen, speak, t, tongue } from './ui.ts'
+import { action, dismissSheet, el, local, modalOpen, speak, stored, t, tongue } from './ui.ts'
 import { weekPage } from './week/page.ts'
 import { shoppingPage } from './week/shop.ts'
 
@@ -147,11 +147,14 @@ function failure() {
               'Nabura ang datos mo sa device na ito.',
               'I tuoi dati sono stati cancellati su questo dispositivo.',
             )
-          : t(
-              'This did not open. Try again.',
-              'Hindi ito nabuksan. Subukan muli.',
-              'Non si è aperta. Riprova.',
-            ),
+          : // Nothing is wrong with the app: it has no dish to show until it reaches Kucino.
+            unopened && !navigator.onLine
+            ? opensOnline()
+            : t(
+                'This did not open. Try again.',
+                'Hindi ito nabuksan. Subukan muli.',
+                'Non si è aperta. Riprova.',
+              ),
       ),
       kitchen.erasedElsewhere
         ? action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => {
@@ -241,6 +244,7 @@ function pageFor(
         open,
         origin,
         ask: (what) => askOne(asking, what),
+        cook: (session) => cook(session.snapshot, session),
         back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
       })
     case 'settings': {
@@ -403,9 +407,34 @@ const asking: Ask = {
     else if (kitchen.every.length) void route()
   },
 }
+/**
+ * The first questions, once. Without a connection they wait for the dishes: their pictures
+ * would be empty tiles, and after them the app could still not open.
+ */
+let questioned = false
+function question() {
+  if (questioned) return
+  questioned = true
+  askFirst(asking)
+}
+/**
+ * Another tab of this browser changed what is kept, or this one is looked at again. The look
+ * follows, and "Me" and the settings read their rows again, so no row shows what is no longer so.
+ */
+function elsewhere() {
+  applyPalette()
+  applyAccent()
+  const kept = stored('kucino-ui-lang')
+  if (kept && kept !== tongue)
+    void speak(kept, 'follow').then((done) => {
+      if (done && screen) void route()
+    })
+  else if (beside) screen?.refresh?.()
+}
 /** The dishes are here: the iCloud copy is followed from now on, and the page asked for is shown. */
 async function opened() {
   unopened = false
+  question()
   followCloud(kitchen, () => void route())
   await route()
   void comingSoon()
@@ -416,6 +445,12 @@ followPhone()
 feel()
 if (history.state?.sheet) history.replaceState(null, '', location.href)
 window.addEventListener('hashchange', () => void route())
+window.addEventListener('storage', ({ key }) => {
+  if (key === null || key.startsWith('kucino-')) elsewhere()
+})
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) elsewhere()
+})
 window.addEventListener('offline', disconnected)
 window.addEventListener('online', () => void kitchen.reconnect().catch(disconnected))
 kitchen.listen(() => {
@@ -438,11 +473,11 @@ if ('serviceWorker' in navigator)
   void navigator.serviceWorker.register('/worker.js', { updateViaCache: 'none' }).catch(() => {})
 // The words of the chosen language come first, so the first screen is not drawn in English
 // and then again. For the three written languages nothing is fetched.
-void speak(tongue, false)
+void speak(tongue, 'start')
   .then(() => {
     // A first visit is welcomed at once. The dishes go on loading behind the welcome, and under
     // it wait the first questions, so no dish is seen before they are answered.
-    askFirst(asking)
+    if (navigator.onLine) question()
     welcome()
     // An erasing the server could never be told of is said once, whether or not the app opens.
     return kitchen.init().finally(tellLost)

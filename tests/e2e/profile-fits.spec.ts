@@ -1,3 +1,4 @@
+import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 test.use({ reducedMotion: 'reduce' })
@@ -103,10 +104,62 @@ for (const lang of ['en', 'de'] as const)
       expect(past).toBeLessThanOrEqual(0)
     if (lang !== 'en') return
     await expect(answer).toHaveText('Philippines, Italy +2')
-    // A screen reader hears every one of them.
+    // A screen reader and voice control are given the very words that are seen.
     await expect(page.locator('.entries .entry').nth(2)).toHaveAccessibleName(
-      /^Countries you love: Philippines, Italy, United Kingdom, Japan$/,
+      'Countries you love: Philippines, Italy +2',
     )
+    const { violations } = await new AxeBuilder({ page }).include('.entries').analyze()
+    expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
+  })
+
+for (const width of [390, 834])
+  test(`chosen allergies and countries stand under their name and start where it starts at ${width}, as in the settings`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 })
+    /** Where the name and the answer of a row stand. */
+    const laid = (at: number) =>
+      page
+        .locator('.entries .entry')
+        .nth(at)
+        .evaluate((row) => {
+          const box = (one: Element | null) => {
+            const range = document.createRange()
+            if (one) range.selectNodeContents(one)
+            return range.getBoundingClientRect()
+          }
+          const [name, answer] = [box(row.querySelector('strong')), box(row.querySelector('small'))]
+          return {
+            under: answer.top >= name.bottom - 1,
+            start: Math.round(answer.left - name.left),
+          }
+        })
+    await page.goto('/#/profile')
+    // Nothing chosen: a short word on the far side of its name, as before.
+    for (const at of [1, 2]) expect((await laid(at)).under, String(at)).toBe(false)
+    await page.evaluate(() => {
+      localStorage.setItem(
+        'kucino-food',
+        JSON.stringify({ allergies: ['milk', 'egg', 'fish', 'shrimp', 'peanut', 'nut', 'soy'] }),
+      )
+      localStorage.setItem('kucino-diet', JSON.stringify({ eat: 'any', countries: ['GB', 'BA', 'PH', 'IT'] }))
+    })
+    await page.reload()
+    const answer = page.locator('.entries .entry').nth(2).locator('small')
+    await expect(answer).toHaveText('United Kingdom, Bosnia & Herzegovina +2')
+    for (const at of [1, 2]) {
+      const row = await laid(at)
+      expect(row.under, String(at)).toBe(true)
+      expect(row.start, String(at)).toBe(0)
+    }
+    // The count is never left alone on a line of its own at the far side.
+    const words = await answer.evaluate((node) => {
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      return [...range.getClientRects()].length
+    })
+    expect(words).toBeLessThanOrEqual(2)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   })
 
 test('when the connection comes back the parts wait for the answer, and do not say Kucino did not answer', async ({

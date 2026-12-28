@@ -198,6 +198,24 @@
       text-align: start;
     }
   }
+  /* A list that was chosen goes under its name and starts where the name starts, as in the settings. */
+  .entries .entry-whole .row-text {
+    display: grid;
+  }
+  .entries .entry-whole .row-text strong {
+    max-width: none;
+  }
+  .entries .entry-whole .row-text small {
+    text-align: start;
+  }
+  /* How many dishes are kept and not shown, under the list they are missing from. */
+  .me-hidden {
+    margin: 8px 12px 0;
+  }
+  /* A dish that is only shown as history has nothing to press. */
+  .row-still {
+    align-items: center;
+  }
   /* A dish in a list: a small picture, when or why, and its name. */
   .me-list .row {
     flex-wrap: wrap;
@@ -313,6 +331,12 @@
     :is(.profile, .settings) .page-head {
       margin-top: 8px;
       margin-inline-start: calc(var(--edge) + 56px);
+    }
+    /* The title stands beside the round arrow here. What follows it starts clear below both. */
+    .settings .page-head {
+      min-height: 50px;
+      align-content: center;
+      margin-bottom: 14px;
     }
   }
 }

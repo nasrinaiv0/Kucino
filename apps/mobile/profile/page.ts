@@ -3,6 +3,7 @@
  * accounts, so it has no name, no picture and no points. The app itself is set in the settings,
  * behind the gear; where all of this is kept is one line, and "Your data" says the rest.
  */
+import type { Session } from '../../../packages/contracts/cooking.ts'
 import type { Kitchen } from '../data.ts'
 import type { Asked } from '../diet/ask.ts'
 import { answers, eats } from '../diet/choice.ts'
@@ -16,13 +17,16 @@ import { el, t } from '../ui.ts'
 import { onWeek, theWeek } from '../week/store.ts'
 import { answerRows } from './answers.ts'
 import { allShown, cookedOf, cookedPart, FIRST } from './cooked.ts'
-import { type Doing, lovedOf, lovedPart, swipeBack, weekPart } from './dishes.ts'
+import { cookingNow, cookingPart } from './cooking.ts'
+import { type Doing, lovedHidden, lovedOf, lovedPart, swipeBack, weekPart } from './dishes.ts'
 import { type Heard, unheardWords, waitWords } from './part.ts'
 import { place } from './place.ts'
 
 type Actions = Doing & {
   /** Asks one of the first questions again, and calls `refresh` once it is answered. */
   ask: (what: Asked) => void
+  /** Goes on with a dish that is being cooked, at the step it was left at. */
+  cook: (session: Session) => void
   back: HTMLElement
 }
 
@@ -57,12 +61,16 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
   /** What the server says matters only while the device has nothing to show. */
   const unknown = (known: readonly unknown[]) => (known.length ? '' : heard())
   // Three places that stay where they are. Each is drawn again only when what it shows changes.
+  const stove = place(
+    () => [kitchen.every.length, cookingNow(kitchen)],
+    () => cookingPart(kitchen, actions.cook),
+  )
   const week = place(
     () => [food(), theWeek()],
     () => weekPart(kitchen, actions),
   )
   const loved = place(
-    () => [food(), kitchen.saved, unknown(lovedOf(kitchen))],
+    () => [food(), kitchen.saved, lovedHidden(kitchen) ? '' : unknown(lovedOf(kitchen))],
     () => lovedPart(kitchen, asking()),
     swipeBack,
   )
@@ -73,11 +81,13 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
   function showAll() {
     cooked.refresh()
     // The first of the rows that were not there before.
-    cooked.root.querySelectorAll<HTMLElement>('.me-list button')[FIRST]?.focus()
+    const row = cooked.root.querySelectorAll<HTMLElement>('.me-list .row')[FIRST]
+    if (row && !(row instanceof HTMLButtonElement)) row.tabIndex = -1
+    row?.focus()
   }
   function refresh() {
     said.refresh()
-    for (const one of [week, loved, cooked]) one.refresh()
+    for (const one of [stove, week, loved, cooked]) one.refresh()
   }
   refresh()
   const kept = el('a', '', dataName())
@@ -113,7 +123,7 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
       el(
         'div',
         'me-cols',
-        el('div', 'me-col', mine, week.root),
+        el('div', 'me-col', stove.root, mine, week.root),
         el('div', 'me-col', loved.root, cooked.root),
       ),
       says,

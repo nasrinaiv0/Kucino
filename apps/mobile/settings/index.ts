@@ -24,6 +24,6 @@ export function settingsAt(address: string, before: string, kitchen: Kitchen, ac
       ? lookPage(back)
       : known === DATA
         ? dataPage(kitchen, back)
-        : settingsPage({ ...actions, back })
+        : settingsPage({ ...actions, back, from: before })
   return { page, behind }
 }

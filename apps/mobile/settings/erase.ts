@@ -31,10 +31,12 @@ const said = (erased: Erased, number: string) => {
       'Cancellato su questo dispositivo e sul server di Kucino.',
     )
   if (erased === 'device')
+    // Two short sentences, true without a connection and with a server that does not answer.
+    // What happens if it can never be told is said then, by `tellLost`.
     return t(
-      'Erased on this device. Kucino’s server could not be reached. Kucino will tell it the next time it is online, before it sends anything else. If 7 days pass first, Kucino will show you whom to write to.',
-      'Nabura sa device na ito. Hindi naabot ang server ng Kucino. Sasabihan ito ng Kucino sa susunod na online ito, bago magpadala ng iba pa. Kapag lumipas muna ang 7 araw, ipapakita ng Kucino kung kanino susulat.',
-      'Cancellato su questo dispositivo. Il server di Kucino non era raggiungibile. Kucino lo avviserà appena sarà online, prima di inviare altro. Se prima passano 7 giorni, Kucino ti mostrerà a chi scrivere.',
+      'Erased on this device. Kucino’s server will be told as soon as it can be reached.',
+      'Nabura sa device na ito. Sasabihan ang server ng Kucino sa sandaling maabot ito.',
+      'Cancellato su questo dispositivo. Il server di Kucino verrà avvisato appena sarà raggiungibile.',
     )
   return fill(
     t(
@@ -65,8 +67,17 @@ export function tellLost() {
     // Another sheet is open. The number is kept, and this is said at the next start.
   }
 }
+/** Without a connection the app has nothing to show. Said in the sheet, and again where it would open. */
+export const opensOnline = () =>
+  t(
+    'Kucino opens again once there is a connection.',
+    'Magbubukas muli ang Kucino kapag may koneksyon.',
+    'Kucino si riapre appena c’è una connessione.',
+  )
 export function eraseSheet(kitchen: Kitchen) {
   let done = false
+  // Read before anything is cleared: afterwards nothing is on the stove.
+  const cooking = kitchen.active.length > 0
   const panel = sheet(eraseName(), 'set-sheet erase-sheet', () => done && restart())
   const keep = button('primary', null, () => panel.close(), t('Keep it', 'Panatilihin', 'Tienili'))
   const erase = action(
@@ -100,17 +111,7 @@ export function eraseSheet(kitchen: Kitchen) {
       result.textContent = said(erased, number)
       const again = action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => panel.close())
       // Without the server the app has nothing to show: better said here than found out after.
-      const needs =
-        erased === 'device' &&
-        el(
-          'p',
-          'quiet',
-          t(
-            'Kucino opens again once there is a connection.',
-            'Magbubukas muli ang Kucino kapag may koneksyon.',
-            'Kucino si riapre appena c’è una connessione.',
-          ),
-        )
+      const needs = erased === 'device' && el('p', 'quiet', opensOnline())
       panel.body.replaceChildren(result, ...(needs ? [needs] : []), again)
       result.focus({ preventScroll: true })
     },
@@ -126,6 +127,20 @@ export function eraseSheet(kitchen: Kitchen) {
         'Va via: le tue risposte, le allergie, la settimana, i cuori, i piatti cucinati e tutto ciò che è conservato per l’uso offline, su questo dispositivo e sul server di Kucino.',
       ),
     ),
+    // Only said to someone who is cooking: their dish and its timers end with the rest.
+    ...(cooking
+      ? [
+          el(
+            'p',
+            '',
+            t(
+              'The dish you are cooking stops too.',
+              'Titigil din ang niluluto mo.',
+              'Si ferma anche il piatto che stai cucinando.',
+            ),
+          ),
+        ]
+      : []),
     el(
       'p',
       '',

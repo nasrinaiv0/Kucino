@@ -26,7 +26,8 @@ import {
 import { afterClose } from '../shell/after.ts'
 import { languageSheet } from '../shell/language.ts'
 import { TONGUES } from '../shell/tongues.ts'
-import { fill, setSteam, speak, steamWanted, t, tongue } from '../ui.ts'
+import { announce, fill, setSteam, speak, steamWanted, t, tongue } from '../ui.ts'
+import { WORDS } from './everyday.ts'
 import { LOOK, lookName, lookNow } from './look.ts'
 import { group, rowFor, rowSwitch, rowTo } from './row.ts'
 import { meatName, meatNow, meatSheet, voiceName, voiceSheet } from './sheets.ts'
@@ -43,6 +44,7 @@ function food({ ask, origin }: Doing) {
     {
       glyph: ForkKnife,
       name: NAMES.eat(),
+      words: WORDS.eat(),
       about: t(
         'Anything, vegetarian or halal: which dishes Kucino shows you',
         'Kahit ano, vegetarian o halal: aling mga putahe ang ipinapakita ng Kucino',
@@ -55,6 +57,7 @@ function food({ ask, origin }: Doing) {
     {
       glyph: WarningCircle,
       name: NAMES.allergies(),
+      words: WORDS.allergies(),
       about: t(
         'The foods Kucino warns you about',
         'Ang mga pagkaing binabalaan ka ng Kucino',
@@ -67,6 +70,7 @@ function food({ ask, origin }: Doing) {
     {
       glyph: Globe,
       name: NAMES.countries(),
+      words: WORDS.countries(),
       about: t(
         'The kitchens of the world you like best',
         'Ang mga lutuin ng mundo na pinakagusto mo',
@@ -110,6 +114,7 @@ function look({ spoken }: Doing) {
   const appearance = rowTo(LOOK, {
     glyph: Palette,
     name: lookName(),
+    words: WORDS.look(),
     about: t(
       'Theme, light or dark, and colour',
       'Tema, maliwanag o madilim, at kulay',
@@ -122,6 +127,7 @@ function look({ spoken }: Doing) {
     {
       glyph: Languages,
       name,
+      words: WORDS.language(),
       about: t(
         'The language Kucino speaks to you in',
         'Ang wikang gamit ng Kucino sa iyo',
@@ -129,7 +135,24 @@ function look({ spoken }: Doing) {
       ),
     },
     () => {
-      const panel = languageSheet((tag) => afterClose(panel, () => void speak(tag).then(spoken)))
+      const panel = languageSheet((tag) =>
+        afterClose(
+          panel,
+          () =>
+            // Without its words the app would stay as it is under another language's name.
+            void speak(tag).then((done) =>
+              done
+                ? spoken()
+                : announce(
+                    t(
+                      'No connection. Try again later.',
+                      'Walang koneksyon. Subukan mamaya.',
+                      'Nessuna connessione. Riprova più tardi.',
+                    ),
+                  ),
+            ),
+        ),
+      )
     },
   )
   const own = TONGUES.find(({ tag }) => tag === tongue)?.own ?? 'English'
@@ -141,6 +164,7 @@ function cooking() {
     {
       glyph: Wind,
       name: t('Steam', 'Singaw', 'Vapore'),
+      words: WORDS.steam(),
       about: t(
         'Moving vapour over hot dishes',
         'Gumagalaw na singaw sa ibabaw ng mainit na putahe',
@@ -150,10 +174,13 @@ function cooking() {
     steamWanted(),
     setSteam,
   )
+  // Another tab may have turned it since.
+  steam.refresh = () => steam.root.setAttribute('aria-checked', String(steamWanted()))
   const voice = rowFor(
     {
       glyph: Microphone,
       name: voiceName(),
+      words: WORDS.voice(),
       about: t(
         'Reading aloud, the microphone, and how to stop listening',
         'Pagbasa nang malakas, ang mikropono, at kung paano ihinto ang pakikinig',
@@ -166,6 +193,7 @@ function cooking() {
     {
       glyph: Play,
       name: t('Watch the intro', 'Panoorin ang pambungad', 'Guarda l’introduzione'),
+      words: WORDS.intro(),
       about: t('The short welcome film', 'Ang maikling pelikula ng pagbati', 'Il breve film di benvenuto'),
     },
     welcomeAgain,

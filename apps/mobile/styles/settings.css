@@ -120,6 +120,11 @@
     flex: 1 1 auto;
     min-width: 0;
     overflow-wrap: anywhere;
+    /* A long word breaks with a hyphen where the language has rules for it, not just anywhere. */
+    hyphens: auto;
+  }
+  .settings :is(.primary, .danger, .secondary) > span {
+    hyphens: auto;
   }
   /*
    * What it is set to, on the far side, in as many as two lines. Where both do not fit on one

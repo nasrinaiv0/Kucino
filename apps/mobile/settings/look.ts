@@ -3,7 +3,7 @@
  * a small sample that changes with them, and one way back to the look Kucino came with.
  */
 import { Heart, Undo } from '../icons.ts'
-import { accentPicker, applyAccent } from '../shell/accent.ts'
+import { accentPicker, applyAccent, chosenAccent } from '../shell/accent.ts'
 import { head } from '../shell/chrome.ts'
 import type { Page } from '../shell/page.ts'
 import { applyPalette, chosenPalette, paletteName, palettePicker } from '../shell/palette.ts'
@@ -67,6 +67,9 @@ export function lookPage(back: HTMLElement): Page {
       part(t('Colour', 'Kulay', 'Colore'), accents.row),
     )
   }
+  /** What the pickers show. Another tab may have changed it since they were made. */
+  const look = () => [chosenPalette(), chosenTheme(), chosenAccent()].join()
+  let drawn = look()
   draw()
   const reset = action(
     t('Reset look', 'Ibalik ang itsura', 'Ripristina aspetto'),
@@ -92,5 +95,13 @@ export function lookPage(back: HTMLElement): Page {
     head(name),
     back,
   )
-  return { root, title: `${name} · Kucino` }
+  return {
+    root,
+    title: `${name} · Kucino`,
+    refresh() {
+      if (drawn === look()) return
+      drawn = look()
+      draw()
+    },
+  }
 }

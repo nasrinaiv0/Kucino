@@ -35,6 +35,104 @@ test('a setting is found by its name, by what it does, and by the heading over i
   await expect(rows(page)).toHaveCount(ALL)
 })
 
+/** What people type when they do not know what a row is called, and the rows it must bring. */
+const EVERYDAY: Record<string, [string, string[]][]> = {
+  en: [
+    ['erase', ['Your data']],
+    ['delete', ['Your data']],
+    ['remove', ['Your data']],
+    ['Delete account', ['Your data']],
+    ['clear', ['Your data']],
+    ['download', ['Your data']],
+    ['backup', ['Your data']],
+    ['my data', ['Your data']],
+    ['email', ['Help and contact']],
+    ['support', ['Help and contact']],
+    ['nuts', ['Allergies']],
+    ['peanut', ['Allergies']],
+    ['sesame', ['Allergies']],
+    ['allergy', ['Allergies']],
+    ['vegan', ['How you eat']],
+    ['dark mode', ['Appearance']],
+    ['color', ['Appearance']],
+    ['reset', ['Appearance', 'Your data']],
+    ['sound', ['Voice while cooking']],
+    ['country', ['Countries you love']],
+    ['deutsch', ['Language']],
+    ['licenses', ['Licences']],
+  ],
+  fil: [
+    ['burahin', ['Ang datos mo']],
+    ['tanggalin', ['Ang datos mo']],
+    ['kopya', ['Ang datos mo']],
+    ['delete', ['Ang datos mo']],
+    ['mani', ['Mga allergy']],
+    ['gatas', ['Mga allergy']],
+    ['madilim', ['Anyo']],
+    ['kulay', ['Anyo']],
+    ['tunog', ['Boses habang nagluluto']],
+    ['suporta', ['Tulong at pakikipag-ugnayan']],
+  ],
+  it: [
+    ['cancellare', ['I tuoi dati']],
+    ['eliminare', ['I tuoi dati']],
+    ['scaricare', ['I tuoi dati']],
+    ['erase', ['I tuoi dati']],
+    ['arachidi', ['Allergie']],
+    ['glutine', ['Allergie']],
+    ['vegano', ['Come mangi']],
+    ['scuro', ['Tema e colori']],
+    ['colore', ['Tema e colori']],
+    ['assistenza', ['Aiuto e contatti']],
+  ],
+  de: [
+    ['löschen', ['Deine Daten']],
+    ['entfernen', ['Deine Daten']],
+    ['Konto', ['Deine Daten']],
+    ['herunterladen', ['Deine Daten']],
+    ['Sicherung', ['Deine Daten']],
+    ['delete', ['Deine Daten']],
+    ['Nüsse', ['Allergien']],
+    ['Erdnuss', ['Allergien']],
+    ['dunkel', ['Darstellung']],
+    ['Farbe', ['Darstellung']],
+    ['E-Mail', ['Hilfe und Kontakt']],
+    ['Ton', ['Stimme beim Kochen']],
+  ],
+  ar: [
+    ['حذف', ['بياناتك']],
+    ['مسح', ['بياناتك']],
+    ['تنزيل', ['بياناتك']],
+    ['delete', ['بياناتك']],
+    ['مكسرات', ['الحساسية']],
+    ['داكن', ['العرض']],
+    ['لون', ['العرض']],
+    ['بريد', ['المساعدة والتواصل']],
+  ],
+}
+for (const [lang, words] of Object.entries(EVERYDAY))
+  test(`a setting is found by the everyday words people type, in ${lang}`, async ({ page }) => {
+    await page.addInitScript((tongue) => localStorage.setItem('kucino-ui-lang', tongue), lang)
+    await page.goto('/#/settings')
+    const find = page.locator('.set-find input')
+    await expect(rows(page)).toHaveCount(ALL)
+    for (const [typed, found] of words) {
+      await find.fill(typed)
+      await expect(rows(page), typed).toHaveText(found)
+    }
+    // The words are for the search alone: nobody sees them, and no screen reader says them.
+    await find.fill('')
+    await expect(page.locator('.set-groups')).not.toContainText(/backup|wipe/i)
+    const said = await page
+      .locator('.set-row')
+      .evaluateAll((all) =>
+        all
+          .map((row) => `${row.getAttribute('aria-label')} ${row.getAttribute('aria-describedby')}`)
+          .join(' '),
+      )
+    expect(said).not.toMatch(/backup|wipe/i)
+  })
+
 test('capitals and accents do not matter, in English or in another language', async ({ page }) => {
   await page.goto('/#/settings')
   await field(page).fill('ÀLLÉRGIES')

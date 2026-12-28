@@ -44,10 +44,14 @@ export function countriesBrief(origin: (country: string) => string) {
   if (loved.length <= 2) return countriesNow(origin)
   return `${listed(loved.slice(0, 2).map(origin))} +${loved.length - 2}`
 }
-/** The row about countries in one phrase with every one of them, for a screen reader. */
+/**
+ * The row about countries in one phrase, for a screen reader and for voice control. It holds
+ * the very words that are seen, so a long list is two names and a count here too: the rest is
+ * one press away, and nobody has to hear ninety names first.
+ */
 export const countriesSaid = (origin: (country: string) => string) =>
   fill(t('Countries you love: {names}', 'Mga bansang gusto mo: {names}', 'Paesi che ami: {names}'), {
-    names: countriesNow(origin),
+    names: countriesBrief(origin),
   })
 export function answerRows(origin: (country: string) => string, ask: (what: Asked) => void) {
   const eat = entry(ForkKnife, NAMES.eat(), () => ask('eat'))
@@ -55,8 +59,10 @@ export function answerRows(origin: (country: string) => string, ask: (what: Aske
   const countries = entry(Globe, NAMES.countries(), () => ask('countries'))
   const refresh = () => {
     eat.set(eatNow(), eatSaid())
+    allergies.root.classList.toggle('entry-whole', hasAllergies())
     allergies.set(allergiesNow())
     // Two names and how many more, as in the settings: a list cut short would look half kept.
+    countries.root.classList.toggle('entry-whole', hasCountries())
     countries.set(countriesBrief(origin), countriesSaid(origin))
   }
   refresh()

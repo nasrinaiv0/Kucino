@@ -47,6 +47,18 @@ function calls(page: Page) {
   })
   return seen
 }
+const TOLD = 'Erased on this device. Kucino’s server will be told as soon as it can be reached.'
+/** The exact data at the end of the page that was downloaded. */
+async function exact(path: string) {
+  const page = await readFile(path, 'utf8')
+  const data = /<pre id="exact">([\s\S]*)<\/pre>/.exec(page)?.[1] ?? ''
+  const plain = data
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+  return { page, copy: JSON.parse(plain) }
+}
 /** The first questions, answered as a new device would. */
 async function afresh(page: Page) {
   await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
@@ -61,19 +73,17 @@ test('"Your data" says in a few lines what is where, and has two things to do', 
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(['On this device', 'On Kucino’s server'])
   const body = page.locator('.data-body')
   await expect(body).toContainText('Your answers, allergies, planner, hearts and cooked dishes.')
-  await expect(body).toContainText('Hearts, cooked dishes and cooking in progress, under a random number.')
-  // What the old lines left out: the answers travel with a plan, and so do the hour and a country.
   await expect(body).toContainText(
-    'Each plan sends what you asked for, your answers and allergies, the hour and',
+    'Hearts, cooked dishes and what you are cooking, without your name. Your answers are sent to make a plan and not kept.',
   )
-  // The country is not always that of the time zone (plan/wish.ts, placeOf), so it is not called that.
-  await expect(body).toContainText('a country taken from your time zone or language. None of it is kept.')
-  await expect(body).toContainText('Kucino never asks where you are.')
-  await expect(page.getByText('the country of your device’s time zone')).toHaveCount(0)
-  // Two short parts, and no more than three lines in the longer one.
-  await expect(body.locator('.data-part p')).toHaveCount(5)
-  for (const gone of ['No location', 'are counted', 'stay on this device until'])
+  // Two parts of one line each. The rest stands in the privacy policy, one press below.
+  await expect(body.locator('.data-part p')).toHaveCount(2)
+  for (const gone of ['random number', 'up to 24 hours', 'time zone', 'No location', 'are counted'])
     await expect(page.getByText(gone)).toHaveCount(0)
+  // Short enough to be seen whole on a phone, buttons included, without scrolling.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.getByRole('button', { name: 'Erase my data' })).toBeInViewport({ ratio: 1 })
+  expect(await page.locator('.page-scroll').evaluate((node) => node.scrollHeight - node.clientHeight)).toBe(0)
   await expect(body.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '#/legal/privacy')
   await expect(body.getByRole('button')).toHaveText(['Download a copy', 'Erase my data'])
   // One main button. Erasing is the one red thing, as words on the soft surface.
@@ -82,8 +92,9 @@ test('"Your data" says in a few lines what is where, and has two things to do', 
   expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
 })
 
-test('a copy of my data is one file with names that can be read, from this device and from the server', async ({
+test('a copy of my data is one page that opens by a tap and reads in plain words, from this device and from the server', async ({
   page,
+  context,
 }) => {
   await love(page)
   await openData(page)
@@ -92,8 +103,29 @@ test('a copy of my data is one file with names that can be read, from this devic
   const file = await coming
   await expect(page.locator('.toast')).toHaveText('Download started')
   const today = new Date().toISOString().slice(0, 10)
-  expect(file.suggestedFilename()).toBe(`kucino-my-data-${today}.json`)
-  const copy = JSON.parse(await readFile(await file.path(), 'utf8'))
+  expect(file.suggestedFilename()).toBe(`kucino-my-data-${today}.html`)
+  // Opened as a person would: a page with headings, and the dish by its name, not by a code.
+  const read = await context.newPage()
+  await read.setContent(await readFile(await file.path(), 'utf8'))
+  await expect(read.getByRole('heading', { level: 1 })).toHaveText('Your Kucino data')
+  await expect(read.getByRole('heading', { level: 2 })).toHaveText([
+    'How you eat',
+    'Allergies',
+    'Countries you love',
+    'Dishes you love',
+    'Dishes you cooked',
+    'Planner',
+    'On Kucino’s server',
+    'Not in this file',
+    'The exact data',
+  ])
+  await expect(read.locator('h2:text-is("Dishes you love") + ul li')).toHaveText(['Chicken Adobo'])
+  await expect(read.locator('h2:text-is("How you eat") + ul li')).toHaveText(['Anything'])
+  await expect(read.locator('h2:text-is("On Kucino’s server") + ul')).toContainText(
+    'Dishes you love: Chicken Adobo',
+  )
+  await read.close()
+  const { copy } = await exact(await file.path())
   expect(Object.keys(copy)).toEqual([
     'about',
     'made',
@@ -121,7 +153,8 @@ test('with the server out of reach the copy still comes, and says what it lacks'
   await page.route('**/v1/me/**', (route) => route.abort())
   const coming = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Download a copy' }).click()
-  const copy = JSON.parse(await readFile(await (await coming).path(), 'utf8'))
+  const { copy, page: read } = await exact(await (await coming).path())
+  expect(read).toContain('<li>Kucino’s server could not be reached when this copy was made.</li>')
   await expect(page.locator('.toast')).toHaveText(
     'Kucino’s server could not be reached. The copy holds what is on this device.',
   )
@@ -150,7 +183,7 @@ test('in the phone app the copy is shared, and where that cannot be done it is s
   await page.getByRole('button', { name: 'Download a copy' }).click()
   await expect(page.locator('body')).toHaveAttribute(
     'data-shared',
-    /^kucino-my-data-\d{4}-\d\d-\d\d\.json application\/json$/,
+    /^kucino-my-data-\d{4}-\d\d-\d\d\.html text\/html$/,
   )
   await expect(page.locator('dialog')).toHaveCount(0)
   // No way to share: the text itself, and one press to take it along.
@@ -159,10 +192,15 @@ test('in the phone app the copy is shared, and where that cannot be done it is s
   )
   await page.getByRole('button', { name: 'Download a copy' }).click()
   const sheet = page.getByRole('dialog', { name: 'Your copy' })
+  // Plain words first, and no mark-up where a page cannot be opened.
+  await expect(sheet.locator('.copy-text')).toContainText('Your Kucino data')
+  await expect(sheet.locator('.copy-text')).toContainText('How you eat\n- Anything')
   await expect(sheet.locator('.copy-text')).toContainText('"about": "A copy of what Kucino holds about you.')
+  await expect(sheet.locator('.copy-text')).not.toContainText('<h2>')
   await sheet.getByRole('button', { name: 'Copy', exact: true }).click()
   await expect(page.locator('.toast')).toHaveText('Copied')
-  const taken = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()))
+  const text = await page.evaluate(() => navigator.clipboard.readText())
+  const taken = JSON.parse(text.slice(text.indexOf('The exact data') + 'The exact data'.length))
   expect(taken.onThisDevice['How you eat and countries you love']).toEqual({ eat: 'any', countries: [] })
 })
 
@@ -182,6 +220,38 @@ test('the sheet before erasing says what goes and what stays, and "Keep it" is t
   expect(await keys(page)).toEqual(before)
   await page.goto('/#/recipe/adobo')
   await expect(heart(page)).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('to someone who is cooking the sheet says that the dish stops too, and to nobody else', async ({
+  page,
+}) => {
+  await love(page)
+  const quiet = await eraseSheet(page)
+  await expect(quiet.getByText('The dish you are cooking stops too.')).toHaveCount(0)
+  await quiet.getByRole('button', { name: 'Keep it' }).click()
+  await page.goto('/#/recipe/adobo')
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  const guide = page.getByRole('dialog')
+  await guide.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(guide.getByText('Step 1 of 6')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('dialog[open]')).toHaveCount(0)
+  const sheet = await eraseSheet(page)
+  await expect(sheet.locator('p')).toContainText([
+    'This goes:',
+    'The dish you are cooking stops too.',
+    'This stays:',
+  ])
+  const again = page.waitForEvent('load')
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  await expect(sheet).toContainText('Erased on this device and on Kucino’s server.')
+  await sheet.getByRole('button', { name: 'Start again' }).click()
+  await again
+  await afresh(page)
+  // It did stop: nothing is left to go on with.
+  await page.goto('/#/profile')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Me')
+  await expect(page.locator('.me-cooking')).toBeHidden()
 })
 
 test('erasing with a connection clears this device and the server, and leaves the language and the look', async ({
@@ -222,9 +292,8 @@ test('erasing without a connection clears this device at once, and tells the ser
   await sheet.getByRole('button', { name: 'Erase it' }).click()
   // Said plainly: this device yes, the server not yet.
   const said = sheet.locator('.erase-said')
-  await expect(said).toHaveText(
-    'Erased on this device. Kucino’s server could not be reached. Kucino will tell it the next time it is online, before it sends anything else. If 7 days pass first, Kucino will show you whom to write to.',
-  )
+  // Two short sentences, and nothing about days or about what is sent in which order.
+  await expect(said).toHaveText(TOLD)
   await expect(said).toBeFocused()
   // Said before "Start again" is pressed: without a connection there is nothing to start.
   await expect(sheet).toContainText('Kucino opens again once there is a connection.')
@@ -262,7 +331,7 @@ test('while the server cannot be told, nothing else is sent to it, however often
   // The phone is online, and Kucino's server does not answer.
   await page.route('**/v1/**', (route) => route.abort())
   await sheet.getByRole('button', { name: 'Erase it' }).click()
-  await expect(sheet.locator('.erase-said')).toContainText('Kucino’s server could not be reached.')
+  await expect(sheet.locator('.erase-said')).toHaveText(TOLD)
   expect(JSON.parse((await page.evaluate(() => localStorage.getItem('kucino-erase'))) ?? '{}').account).toBe(
     number,
   )
@@ -317,7 +386,7 @@ test('with a server that does not answer, the sheet says at once that the device
   await expect(sheet.getByRole('button', { name: /Keep it|Erase it/ })).toHaveCount(0)
   expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen', 'kucino-ui-glass'])
   // The app gives up by itself, and then says how things stand.
-  await expect(said).toContainText('Kucino’s server could not be reached.', { timeout: 15_000 })
+  await expect(said).toHaveText(TOLD, { timeout: 15_000 })
   await expect(said).toBeFocused()
   await expect(sheet.getByRole('button', { name: 'Start again' })).toBeVisible()
 })
@@ -331,7 +400,7 @@ test('a start that can no longer tell the server of an erasing says so once, wit
   await context.setOffline(true)
   await page.waitForFunction(() => !navigator.onLine)
   await sheet.getByRole('button', { name: 'Erase it' }).click()
-  await expect(sheet.locator('.erase-said')).toContainText('If 7 days pass first')
+  await expect(sheet.locator('.erase-said')).toHaveText(TOLD)
   const number = JSON.parse((await page.evaluate(() => localStorage.getItem('kucino-erase'))) ?? '{}').account
   expect(number).toMatch(/^[\w-]{8,}$/)
   // The key of this device ends, as it does after seven days, before the server is reached again.
@@ -417,7 +486,7 @@ test('with a server that does not answer, the copy is announced at once and come
   const started = Date.now()
   await page.getByRole('button', { name: 'Download a copy' }).click()
   await expect(page.locator('.toast')).toHaveText('Making your copy…', { timeout: 1000 })
-  const copy = JSON.parse(await readFile(await (await coming).path(), 'utf8'))
+  const { copy } = await exact(await (await coming).path())
   expect(Date.now() - started).toBeLessThan(7000)
   expect(copy.onKucinosServer).toBe('Kucino’s server could not be reached when this copy was made.')
   await expect(page.locator('.toast')).toHaveText(

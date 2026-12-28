@@ -8,6 +8,7 @@ import { readWish } from '../plan/wish.ts'
 import { dishRow } from '../shell/row.ts'
 import { button, t, writing } from '../ui.ts'
 import type { Asking } from './dishes.ts'
+import { unfit } from './hidden.ts'
 import { empty, part, rows, unheard } from './part.ts'
 
 /** As many as are shown before "Show all". The list can hold a year of cooking. */
@@ -16,14 +17,19 @@ export const FIRST = 5
 let all = false
 export const allShown = () => all
 
-/** Every dish once, as it was cooked last, and only those this person can still open. */
+/**
+ * Every dish once, as it was cooked last. What was cooked is history: a dish stays in it when
+ * how this person eats has changed since. `open` says whether it is still offered to them.
+ */
 export function cookedOf(kitchen: Kitchen) {
   const last = new Map<string, History>()
   for (const meal of [...kitchen.history].sort((one, other) => other.completedAt - one.completedAt))
     if (!last.has(meal.recipeId)) last.set(meal.recipeId, meal)
   return [...last.values()].flatMap((meal) => {
-    const card = kitchen.cards.find((one) => one.id === meal.recipeId && one.version === meal.version)
-    return card ? [{ card, meal }] : []
+    const is = (one: { id: string; version: string }) =>
+      one.id === meal.recipeId && one.version === meal.version
+    const card = kitchen.every.find(is)
+    return card ? [{ card, meal, open: kitchen.cards.some(is) }] : []
   })
 }
 /** `shown` is called once the rest stands on the page. */
@@ -43,11 +49,14 @@ export function cookedPart(kitchen: Kitchen, { open, heard, again }: Asking, sho
   }
   const day = new Intl.DateTimeFormat(writing, { day: 'numeric', month: 'long' })
   const food = readWish()
-  const done = (all ? cooked : cooked.slice(0, FIRST)).map(({ card, meal }) => {
+  const done = (all ? cooked : cooked.slice(0, FIRST)).map(({ card, meal, open: offered }) => {
+    const note = day.format(meal.completedAt)
+    // It was cooked, so it is shown. It is not offered again, and the row says why.
+    if (!offered) return dishRow({ card, note, under: unfit() })
     const caution = cautionOf(card, food)
     return dishRow({
       card,
-      note: day.format(meal.completedAt),
+      note,
       // For as many people as last time.
       open: () => open(card, meal.actualPortions),
       under: caution && warning(caution),

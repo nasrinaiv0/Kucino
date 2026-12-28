@@ -14,6 +14,7 @@ import { el, fill, icon, t } from '../ui.ts'
 import { daysFrom, keyOf } from '../week/days.ts'
 import { dayName } from '../week/names.ts'
 import { theWeek } from '../week/store.ts'
+import { hiddenLine, hiddenWords } from './hidden.ts'
 import { empty, type Heard, part, rows, unheard } from './part.ts'
 
 export type Doing = {
@@ -34,25 +35,35 @@ export function swipeBack(within: ParentNode) {
 /** The dishes with a heart that this person is shown. */
 export const lovedOf = (kitchen: Kitchen) =>
   kitchen.cards.filter(({ id, version }) => kitchen.bookmarked(id, version))
+/** How many dishes with a heart are kept and not shown, because of how this person eats now. */
+export const lovedHidden = (kitchen: Kitchen) =>
+  kitchen.every.filter(({ id, version }) => kitchen.bookmarked(id, version)).length - lovedOf(kitchen).length
 
 /** Kept on this device, so it is there at once and without a connection. */
 export function weekPart(kitchen: Kitchen, { open }: Doing) {
   const title = t('This week', 'Ngayong linggo', 'Questa settimana')
   const week = theWeek()
   const food = readWish()
+  // A meal that is planned and no longer offered to this person is counted, never passed over.
+  let hidden = 0
   const meals = daysFrom(new Date()).flatMap((date, ahead) =>
     MEALS.flatMap((meal) => {
-      const card = standIn(kitchen.cards, week[keyOf(date)]?.[meal])
+      const id = week[keyOf(date)]?.[meal]
+      const card = standIn(kitchen.cards, id)
+      if (!card && standIn(kitchen.every, id)) hidden += 1
       return card ? [{ card, day: dayName(date, ahead), meal: mealIn(meal) }] : []
     }),
   )
+  const leads = t('Open planner', 'Buksan ang planner', 'Apri la settimana')
   if (!meals.length)
     return empty(
       title,
       CalendarHeart,
-      t('Nothing planned yet.', 'Wala pang nakaplano.', 'Ancora niente in programma.'),
+      hidden
+        ? hiddenWords(hidden)
+        : t('Nothing planned yet.', 'Wala pang nakaplano.', 'Ancora niente in programma.'),
       '#/planner',
-      t('Open planner', 'Buksan ang planner', 'Apri la settimana'),
+      leads,
     )
   const next = meals.slice(0, AHEAD).map(({ card, day, meal }) => {
     const caution = cautionOf(card, food)
@@ -62,12 +73,13 @@ export function weekPart(kitchen: Kitchen, { open }: Doing) {
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   more.href = '#/planner'
   // The number only where the rows do not show them all.
-  return part({ title, count: meals.length > AHEAD ? meals.length : 0, more }, rows(next))
+  return part({ title, count: meals.length > AHEAD ? meals.length : 0, more }, rows(next), hiddenLine(hidden))
 }
 /** A row to swipe sideways. Hearts are kept on this device too, so they show without the server. */
 export function lovedPart(kitchen: Kitchen, { open, origin, heard, again }: Asking) {
   const title = t('Dishes you love', 'Mga putaheng gusto mo', 'Piatti che ami')
   const cards = lovedOf(kitchen)
+  const hidden = lovedHidden(kitchen)
   if (cards.length) {
     const tiles = cards.map((card) => el('li', '', tile({ card, note: origin(card.country) }, open)))
     const row = el('ul', 'me-swipe', ...tiles)
@@ -77,13 +89,15 @@ export function lovedPart(kitchen: Kitchen, { open, origin, heard, again }: Aski
     }
     row.addEventListener('scroll', note, { passive: true })
     // The number only where the row holds more than a phone shows at once.
-    return part({ title, count: cards.length > 2 ? cards.length : 0 }, row)
+    return part({ title, count: cards.length > 2 ? cards.length : 0 }, row, hiddenLine(hidden))
   }
-  if (heard !== 'yes') return unheard(title, Heart, heard, again)
+  if (heard !== 'yes' && !hidden) return unheard(title, Heart, heard, again)
   return empty(
     title,
     Heart,
-    t('Nothing saved yet.', 'Wala pang naka-save.', 'Ancora niente di salvato.'),
+    hidden
+      ? hiddenWords(hidden)
+      : t('Nothing saved yet.', 'Wala pang naka-save.', 'Ancora niente di salvato.'),
     '#/explore',
     t('Explore', 'Tuklasin', 'Esplora'),
   )

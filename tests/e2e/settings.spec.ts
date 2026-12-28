@@ -214,15 +214,15 @@ test('a recipe is found again for as many people, at the same place, with the me
   // The picker the settings always had, now in a sheet behind its row.
   await page.getByRole('button', { name: 'Meat in pork dishes Pork' }).click()
   const sheet = page.getByRole('dialog', { name: 'Meat in pork dishes' })
-  const beef = sheet.getByRole('button', { name: 'Beef', exact: true })
-  await beef.click()
-  await expect(beef).toHaveAttribute('aria-pressed', 'true')
   await expect(sheet.getByRole('button', { name: 'Pork', exact: true })).toHaveAttribute(
     'aria-pressed',
-    'false',
+    'true',
   )
-  await sheet.getByRole('button', { name: 'Close' }).click()
+  await sheet.getByRole('button', { name: 'Beef', exact: true }).click()
+  // The choice is kept and the sheet closes by itself, as after "How you eat": nothing is left to do.
+  await expect(page.locator('dialog')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Meat in pork dishes Beef' })).toBeFocused()
+  expect(await page.evaluate(() => localStorage.getItem('kucino-ui-meat'))).toBe('beef')
   await expect(title(page)).toHaveText('Settings')
   await leaveSettings(page)
   await expect(title(page)).toHaveText('Beef Sinigang')
@@ -280,7 +280,7 @@ test('in a browser the voice row says it cannot listen, and promises nothing mor
   await sheet.getByRole('button', { name: 'Close' }).click()
   await expect(row).toBeFocused()
 })
-test('the version row shows the real version and build, and copies it when pressed', async ({
+test('the version row shows the version people know, and copies it with the build when pressed', async ({
   page,
   context,
 }) => {
@@ -288,13 +288,14 @@ test('the version row shows the real version and build, and copies it when press
   await page.goto('/#/settings')
   const { version } = JSON.parse(await readFile('apps/native/store.json', 'utf8'))
   const row = page.getByRole('button', { name: /^Version/ })
-  const shown = (await row.locator('.set-now').textContent()) ?? ''
-  // The commit the app was built from, with a plus where files had changed since.
-  expect(shown).toMatch(/^\d+\.\d+\.\d+ \([0-9a-f]{7}\+?\)$/)
-  expect(shown.startsWith(`${version} (`)).toBe(true)
+  // Only the number from the store: a row of letters and brackets means nothing to most people.
+  await expect(row.locator('.set-now')).toHaveText(version)
   await row.click()
   await expect(page.locator('.toast')).toHaveText('Copied')
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`Kucino ${shown}`)
+  // What is copied also names the commit the app was built from, with a plus where files had changed since.
+  const copied = await page.evaluate(() => navigator.clipboard.readText())
+  expect(copied).toMatch(/^Kucino \d+\.\d+\.\d+ \([0-9a-f]{7}\+?\)$/)
+  expect(copied.startsWith(`Kucino ${version} (`)).toBe(true)
   // It does its one thing at once, so it shows no way onward.
   await expect(row.locator('.set-go')).toHaveCount(0)
 })

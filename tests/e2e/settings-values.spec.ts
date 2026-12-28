@@ -1,3 +1,4 @@
+import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 
 test.use({ reducedMotion: 'reduce' })
@@ -83,10 +84,12 @@ for (const width of [320, 390])
     const value = await whole(page, 'Countries you love')
     expect(value.text).toBe('Philippines, Italy +2')
     expect(value.inside).toBe(true)
-    // A screen reader hears every one of them.
+    // A screen reader and voice control are given the very words that are seen, not ninety names.
     await expect(
-      page.getByRole('button', { name: 'Countries you love: Philippines, Italy, Japan, France' }),
+      page.getByRole('button', { name: 'Countries you love: Philippines, Italy +2' }),
     ).toBeVisible()
+    const { violations } = await new AxeBuilder({ page }).include('.set-groups').analyze()
+    expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
     // Two are simply named.
     await page.evaluate(() =>
       localStorage.setItem('kucino-diet', JSON.stringify({ eat: 'any', countries: ['PH', 'IT'] })),

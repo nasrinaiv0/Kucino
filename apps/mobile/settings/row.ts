@@ -1,7 +1,8 @@
 /**
  * One row of the settings: a small bare mark, its name, what it is set to on the far side, and
  * either a chevron or a switch, never both. What it does is one hidden line: the search reads
- * it, and a screen reader says it after the name.
+ * it, and a screen reader says it after the name. The search also reads a list of everyday
+ * words (everyday.ts) that nobody sees or hears.
  */
 import { ChevronRight, type Glyph } from '../icons.ts'
 import { el, icon } from '../ui.ts'
@@ -13,15 +14,17 @@ export type Row = {
   root: HTMLElement
   name: string
   about: string
+  /** Everyday words it is also found by. Neither shown nor spoken. */
+  words: string
   /** What it is set to now. `said` is the whole row in one phrase, where the app has one. */
   set(value: string, said?: string): void
   /** Reads its value again, after something else changed it. */
   refresh(): void
 }
-type Told = { glyph: Glyph; name: string; about: string }
+type Told = { glyph: Glyph; name: string; about: string; words?: string }
 let made = 0
 
-function row(root: HTMLElement, { glyph, name, about }: Told, end: Element | null): Row {
+function row(root: HTMLElement, { glyph, name, about, words = '' }: Told, end: Element | null): Row {
   const now = el('span', 'set-now')
   now.hidden = true
   const said = el('span', '', about)
@@ -36,6 +39,7 @@ function row(root: HTMLElement, { glyph, name, about }: Told, end: Element | nul
     root,
     name,
     about,
+    words,
     set(value, phrase) {
       now.textContent = value
       now.hidden = !value
