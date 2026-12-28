@@ -149,6 +149,37 @@
   "yaw": 0,
   "air": "hot"
  },
+ "dongpo_pork": {
+  "photo": "bf3f35a80eed956a93e7703fc58eb04a315f3716c5b01070f01bdd83120b1325",
+  "full": {
+   "sha256": "f69a5e0e32e34f438fd16b09329cc20e6a0625dd6c54410feeb4bca5226b002b",
+   "bytes": 1293460,
+   "triangles": 48613,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_pork",
+    "food_cord",
+    "vessel_handles"
+   ]
+  },
+  "lite": {
+   "sha256": "529c6bb0a23448bb26d684fe36b9049f52f592dfaef721c1b4d16576857a4672",
+   "bytes": 955056,
+   "triangles": 34021,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_pork",
+    "food_cord",
+    "vessel_handles"
+   ]
+  },
+  "still": "6f16ebf26f14c6b9e50b2a1abcd8b3af31b79160497e574233cc57e97741af6c",
+  "shape": 1.458,
+  "yaw": 0,
+  "air": "hot"
+ },
  "egg_hopper": {
   "photo": "42c361986a4b6a6178b43f5dc74bac5663fffc1d93b6d282019dbd595b861bef",
   "full": {
@@ -202,25 +233,41 @@
  "galbi": {
   "photo": "03b9dea96ab540084b11c85827f4c3f1ded8410e150ec919506e720109b44882",
   "full": {
-   "sha256": "af996a6affe702d8f23d0ad5654283b8e3b63b79c2c834d96ca9569bb9592b37",
-   "bytes": 1134564,
-   "triangles": 63248,
+   "sha256": "ed0568ff48b5e01b7959a839dc444852c0afaaefd38f5351915c5034472acfa8",
+   "bytes": 1904988,
+   "triangles": 121909,
    "nodes": [
     "vessel",
-    "food_bed"
+    "food_middle",
+    "food_meat",
+    "food_bone",
+    "food_rib",
+    "food_scallion",
+    "food_white",
+    "food_onion",
+    "food_juice",
+    "food_sesame"
    ]
   },
   "lite": {
-   "sha256": "3ed7baa0409917cd4a8487c9644b1f50b993c339b1eb9ed292eda70884683f69",
-   "bytes": 460772,
-   "triangles": 27194,
+   "sha256": "04d285f924123972a6f5149ad991134e2e2e80f84d279d4f9b15bdb87b7c62e0",
+   "bytes": 1220136,
+   "triangles": 42008,
    "nodes": [
     "vessel",
-    "food_bed"
+    "food_middle",
+    "food_meat",
+    "food_bone",
+    "food_rib",
+    "food_scallion",
+    "food_white",
+    "food_onion",
+    "food_juice",
+    "food_sesame"
    ]
   },
-  "still": "457bc20ed12d8ff36afa40abd4df88ea1df94a93308ae7a1f68788372a4babb5",
-  "shape": 1.5442,
+  "still": "66763c1b97389dd07ea5947e02456c5b8e226b1445a4a639d825379112c5a531",
+  "shape": 1.5283,
   "yaw": 0,
   "air": "hot"
  },
@@ -371,6 +418,35 @@
   },
   "still": "baa83894da71c71059b48a28c44bcc16a523ec369f2a36ad0aed5d2ea98292b9",
   "shape": 1.4939,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "karimeen_pollichathu": {
+  "photo": "685947eaaa94839a0f1e755d9328169712dd8fbb3fae3d5ab0676ed00282829e",
+  "full": {
+   "sha256": "5647515bc2839ef270ccd2cd9498fe20d64105a85a0afa76cd58c034b5033e96",
+   "bytes": 1248412,
+   "triangles": 37441,
+   "nodes": [
+    "vessel",
+    "food_leaf",
+    "food_fish",
+    "food_twine"
+   ]
+  },
+  "lite": {
+   "sha256": "66f896d36f6e9c1ca9c172d8260727e7a9916ab36c2ae3cf85906f76a5a4617a",
+   "bytes": 838312,
+   "triangles": 26202,
+   "nodes": [
+    "vessel",
+    "food_leaf",
+    "food_fish",
+    "food_twine"
+   ]
+  },
+  "still": "0ccfcee402d90d3384ed83324e6ab225d8c0a335c90bbdc735bb413bec903355",
+  "shape": 1.5423,
   "yaw": 0,
   "air": "hot"
  },
@@ -674,6 +750,37 @@
   "yaw": 0,
   "air": null
  },
+ "masala_dosa": {
+  "photo": "1e7107c32cf5bd815d3ea3e9ca8e7b83aecc1531cd62eede6181c3c31a4b6e3b",
+  "full": {
+   "sha256": "b6ebf31d17ad722753aae7fb724eb70a9e035fd336ed7b00d621f06f3e6547f6",
+   "bytes": 1575832,
+   "triangles": 60359,
+   "nodes": [
+    "food_leaf",
+    "vessel",
+    "food_chutney",
+    "food_roll",
+    "food_filling"
+   ]
+  },
+  "lite": {
+   "sha256": "01843a57ce6df239fcb755c923909a6833c32757354a9943b98593d73cdca51b",
+   "bytes": 1050784,
+   "triangles": 42002,
+   "nodes": [
+    "food_leaf",
+    "vessel",
+    "food_chutney",
+    "food_roll",
+    "food_filling"
+   ]
+  },
+  "still": "d2eb0fd554a6c634645107269075c5a7f90d1b510adc5a927e6b34f6c1bc3f69",
+  "shape": 1.4126,
+  "yaw": 0,
+  "air": "hot"
+ },
  "matcha_anmitsu": {
   "photo": "64b0827a4aa44067193f80793f2fbd840e7ea5f6d6378fead2accb66d258da81",
   "full": {
@@ -746,6 +853,51 @@
   },
   "still": "43536f3a27d1bda0e16692425451dff10002af952e40c927fe73f005a17dc97c",
   "shape": 1.5407,
+  "yaw": 0,
+  "air": "hot"
+ },
+ "pav_bhaji": {
+  "photo": "3af405ffd3dcdc05a98aa6ae6955d0b1382f56e6f1851d75bff0e470334c44c4",
+  "full": {
+   "sha256": "86c616f6288eeb5554e7fb592fc533480a61e318e81b866bcd20e8cf941041d1",
+   "bytes": 1170484,
+   "triangles": 71464,
+   "nodes": [
+    "vessel",
+    "food_bhaji",
+    "food_butter",
+    "food_onion",
+    "food_herb",
+    "food_melted",
+    "food_chutney",
+    "food_pat",
+    "food_lemon_a",
+    "food_lemon_b",
+    "vessel_tray",
+    "food_buns"
+   ]
+  },
+  "lite": {
+   "sha256": "e92fb3fd9ee716ff064855dc7385cea655893be8513433d6a788f58fc48ed4b8",
+   "bytes": 989732,
+   "triangles": 42006,
+   "nodes": [
+    "vessel",
+    "food_bhaji",
+    "food_butter",
+    "food_onion",
+    "food_herb",
+    "food_melted",
+    "food_chutney",
+    "food_pat",
+    "food_lemon_a",
+    "food_lemon_b",
+    "vessel_tray",
+    "food_buns"
+   ]
+  },
+  "still": "b060948d8b4a4990cbb2ab3fb48d09265b325dde01181f6d81c5c30049485cc6",
+  "shape": 1.5044,
   "yaw": 0,
   "air": "hot"
  },
@@ -1006,25 +1158,49 @@
  "tteokbokki": {
   "photo": "feb9ac1da9a8c6101e07105f1e72eb21b51ac9985821ee1a5259ebdfd20c4351",
   "full": {
-   "sha256": "9705431f2a806540f19f8a93da0a10a8d1dab373396f17283ab73442db87e140",
-   "bytes": 1124944,
-   "triangles": 65935,
+   "sha256": "50b7510bee1140f0d361150a98b1ad5c73212f8cc3a7d29ee856ee416e9ee1c9",
+   "bytes": 2266360,
+   "triangles": 137252,
    "nodes": [
     "vessel",
-    "food_bed"
+    "food_bed",
+    "food_under",
+    "food_sunk",
+    "food_tteok",
+    "food_fold",
+    "food_sheet",
+    "food_egg",
+    "food_scallion",
+    "food_yolk",
+    "food_bubble",
+    "food_sesame",
+    "food_chilli",
+    "vessel_handles"
    ]
   },
   "lite": {
-   "sha256": "362c9d12d9b240eadc8581e8d1ffdf2db1dd29645c113802247109eaaa3dbe6b",
-   "bytes": 477616,
-   "triangles": 28349,
+   "sha256": "c356d2e973113346fbbeefd8eee2e63244685c579963d9f689b7c95f18892fdb",
+   "bytes": 1463148,
+   "triangles": 41972,
    "nodes": [
     "vessel",
-    "food_bed"
+    "food_bed",
+    "food_under",
+    "food_sunk",
+    "food_tteok",
+    "food_fold",
+    "food_sheet",
+    "food_egg",
+    "food_scallion",
+    "food_yolk",
+    "food_bubble",
+    "food_sesame",
+    "food_chilli",
+    "vessel_handles"
    ]
   },
-  "still": "9b2a37819f78326665d6c0427c41d931de6b2cea8dd3138b5f8d8c702746bcc5",
-  "shape": 1.3882,
+  "still": "d46ff907edaa3ccd8fece67702005037a84d4cc52b8c00e691b33e08f3dbc8f3",
+  "shape": 1.5207,
   "yaw": 0,
   "air": "hot"
  },

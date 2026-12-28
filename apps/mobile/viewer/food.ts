@@ -320,7 +320,7 @@ ${bath ? web : ''}`,
     )
     shader.fragmentShader = fragment
   }
-  override customProgramCacheKey() {
+  override customProgramCacheKey(): string {
     return this.#bath ? 'food-bath' : 'food'
   }
 }

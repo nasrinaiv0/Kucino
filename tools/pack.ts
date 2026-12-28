@@ -5,21 +5,40 @@ import { encodeGlb, type Kind, parseGlb, validateUpload } from './validate.ts'
 
 /** Small phones get this share of a model, and never more than this many triangles. */
 const LITE = { share: 0.43, most: 42_000 }
+/** One that `slim.ts` went over has no triangles to spare, so more of them stay. */
+const SLIM_SHARE = 0.7
+/** The longest side of a picture for small phones, and of a photograph that so many parts of a dish wear. */
+const SIDE = { own: 512, shared: 1024, parts: 6 }
 
 type AuthoringFile = Awaited<ReturnType<typeof validateUpload>>
-async function mip({ doc, bin }: AuthoringFile) {
+/** How many parts of a model take their colour from each of its pictures. */
+function wearers({ doc }: AuthoringFile) {
+  const { textures = [], materials } = sheets.parse(doc)
+  const counts = new Map<number, number>()
+  for (const { material } of doc.meshes.flatMap(({ primitives }) => primitives)) {
+    const worn = materials[material]?.pbrMetallicRoughness?.baseColorTexture
+    const image = worn && textures[worn.index]?.source
+    if (image !== undefined) counts.set(image, (counts.get(image) ?? 0) + 1)
+  }
+  return counts
+}
+async function mip(source: AuthoringFile, slimmed: boolean) {
+  const { doc, bin } = source
+  const worn = slimmed ? wearers(source) : null
   const copy = structuredClone(doc)
   const parts: Buffer[] = []
   let offset = 0,
     texels = 0
   for (const [index, view] of copy.bufferViews.entries()) {
     const start = view.byteOffset ?? 0
-    const image = copy.images?.find((i) => i.bufferView === index)
+    const at = copy.images?.findIndex((i) => i.bufferView === index) ?? -1
+    const image = copy.images?.[at]
     let bytes = bin.subarray(start, start + view.byteLength)
     if (image) {
+      const side = (worn?.get(at) ?? 0) >= SIDE.parts ? SIDE.shared : SIDE.own
       const raster = sharp(bytes, { limitInputPixels: 1024 ** 2 }).resize({
-        width: 512,
-        height: 512,
+        width: side,
+        height: side,
         fit: 'inside',
         withoutEnlargement: true,
       })
@@ -39,6 +58,16 @@ async function mip({ doc, bin }: AuthoringFile) {
   copy.buffers = [{ byteLength: offset }]
   return { data: encodeGlb(copy, Buffer.concat(parts)), texels }
 }
+const sheets = z.object({
+  textures: z.array(z.object({ source: z.number() })).optional(),
+  materials: z.array(
+    z.object({
+      pbrMetallicRoughness: z
+        .object({ baseColorTexture: z.object({ index: z.number() }).optional() })
+        .optional(),
+    }),
+  ),
+})
 const packed = z.object({
   extensionsRequired: z.array(
     z.enum(['EXT_meshopt_compression', 'KHR_mesh_quantization', 'KHR_texture_transform']),
@@ -95,11 +124,16 @@ async function optimize(data: Buffer, texels: number, share: number) {
     materials: result.materials.map((m) => m.name),
   }
 }
-export async function compile(data: Buffer, kind: Kind) {
+/** `slimmed` for a dish that went through `slim.ts`. */
+export async function compile(data: Buffer, kind: Kind, slimmed = false) {
   const source = await validateUpload(data, kind)
-  const lower = await mip(source)
+  const lower = await mip(source, slimmed)
   const full = await optimize(data, source.texels, 1)
-  const lite = await optimize(lower.data, lower.texels, Math.min(LITE.share, LITE.most / source.triangles))
+  const lite = await optimize(
+    lower.data,
+    lower.texels,
+    Math.min(slimmed ? SLIM_SHARE : LITE.share, LITE.most / source.triangles),
+  )
   for (const model of [full, lite]) {
     if (source.doc.nodes.some((n) => !model.nodes.includes(n.name)) || model.triangles > source.triangles)
       throw new Error('Lost an authored node or exceeded the source geometry')
