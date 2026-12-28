@@ -154,11 +154,11 @@ const sheets = [
   'styles/intro',
   'styles/frames',
   'styles/facts',
-  'styles/health',
   'styles/week',
   'styles/hearts',
   'styles/me',
   'styles/settings',
+  'styles/health',
   'styles/shapes',
   'styles/air',
   'styles/ask',
@@ -228,8 +228,10 @@ console.log(`${Math.ceil(waited / 1024)} KiB of code before the app opens`)
 if (waited > OPENING) throw new Error('Too much code before the app opens. What pulled it in?')
 // The legal texts are not part of the opening. They are fetched behind it and kept, so the
 // privacy policy, the terms and the help open later without a connection as well.
-// So is the making of a copy of one's data, which must work without a connection as well.
-const kept = (input: string) => input.startsWith('content/legal/') || input === 'apps/mobile/settings/hand.ts'
+// So are the making of a copy of one's data and the shopping list, which must work without a
+// connection as well.
+const APART = ['apps/mobile/settings/hand.ts', 'apps/mobile/week/shop.ts']
+const kept = (input: string) => input.startsWith('content/legal/') || APART.includes(input)
 for (const [name, output] of entries) if (Object.keys(output.inputs).some(kept)) include(name)
 for (const name of needed) cache.push(`/${basename(name)}`)
 // A language's words are fetched when it is chosen and kept from then on, so that the app

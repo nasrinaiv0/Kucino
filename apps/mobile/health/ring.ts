@@ -34,12 +34,13 @@ function ring(score: number) {
   number.append(
     ...percent
       .formatToParts(score / 100)
-      .map(({ type, value }) => (type === 'percentSign' ? el('small', '', value) : value)),
+      .map(({ type, value }) => (type === 'percentSign' ? el('span', 'sign', value) : value)),
   )
   return [drawn, number]
 }
 const coloured = <Node extends HTMLElement>(node: Node, score: number) => {
   node.style.setProperty('--hue', String(hueOf(score)))
+  node.dataset.level = levelOf(score)
   return node
 }
 /** On a card, in the corner beside the name (shell/marks.ts). */
