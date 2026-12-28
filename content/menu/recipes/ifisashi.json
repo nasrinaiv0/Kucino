@@ -1,0 +1,228 @@
+{
+  "id": "ifisashi",
+  "about": {
+    "en": "Pumpkin leaves simmered with tomato, onion and ground roasted peanuts. Scooped up beside thick white maize nshima.",
+    "fil": "Dahon ng kalabasa na pinakuluan kasama ang kamatis, sibuyas at giniling na inihaw na mani. Kasama ang malapot na nshima ng puting mais.",
+    "it": "Foglie di zucca cotte con pomodoro, cipolla e arachidi tostate macinate. Si gustano con la nshima, una polenta bianca soda."
+  },
+  "drink": {
+    "en": "Hibiscus tea",
+    "fil": "Hibiscus tea",
+    "it": "Tè di ibisco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Nshima",
+        "fil": "Nshima",
+        "it": "Nshima"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water for the nshima",
+            "fil": "Tubig para sa nshima",
+            "it": "Acqua per la nshima"
+          },
+          "amount": {
+            "min": "960",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the nshima",
+            "fil": "Asin para sa nshima",
+            "it": "Sale per la nshima"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "White maize meal",
+            "fil": "Giniling na puting mais",
+            "it": "Farina di mais bianco"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Greens",
+        "fil": "Gulay",
+        "it": "Verdura"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Young pumpkin leaves",
+            "fil": "Murang talbos ng kalabasa",
+            "it": "Foglie tenere di zucca"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the greens",
+            "fil": "Tubig para sa gulay",
+            "it": "Acqua per la verdura"
+          },
+          "amount": {
+            "min": "440",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the greens",
+            "fil": "Asin para sa gulay",
+            "it": "Sale per la verdura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts, finely ground",
+            "fil": "Giniling na inihaw na mani",
+            "it": "Arachidi tostate macinate fini"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "unsalted",
+            "fil": "walang asin",
+            "it": "non salate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Bring the nshima water and salt to a simmer. Stir in the maize meal gradually.",
+        "fil": "Pakuluan nang mahina ang tubig at asin ng nshima. Unti-unting ihalo ang giniling na mais.",
+        "it": "Porta a lieve bollore acqua e sale per la nshima. Unisci la farina di mais poco alla volta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook on low, stirring often, until it holds a shape. If still soft, cook longer.",
+        "fil": "Lutuin sa mahinang apoy, haluin nang madalas, hanggang kaya nang hubugin. Kung malambot pa, lutuin pa.",
+        "it": "Cuoci a fuoco basso, mescolando spesso, finché tiene la forma. Se è ancora molle, cuoci di più."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Pull the stringy fibres off the leaf stems. Wash the leaves and chop them finely.",
+        "fil": "Alisin ang himaymay sa tangkay. Hugasan at tadtarin nang pino ang dahon.",
+        "it": "Togli i filamenti dai gambi. Lava le foglie e tritale fini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put the leaves, tomatoes, onions, water and salt in a second pot. Cover and simmer.",
+        "fil": "Ilagay sa isa pang kaldero ang dahon, kamatis, sibuyas, tubig at asin. Takpan at pakuluan nang mahina.",
+        "it": "Metti foglie, pomodori, cipolle, acqua e sale in un'altra pentola. Copri e cuoci piano."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Sprinkle in the ground peanuts. Simmer gently, stirring often so it does not catch.",
+        "fil": "Ibudbod ang giniling na mani. Pakuluan nang mahina, haluin nang madalas para hindi dumikit.",
+        "it": "Cospargi con le arachidi macinate. Cuoci piano, mescolando spesso perché non si attacchi."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Serve beside scoops of nshima.",
+        "fil": "Ihain kasama ang nshima.",
+        "it": "Servi accanto a cucchiaiate di nshima."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Thick maize porridge spits: keep the heat low. This has peanuts: tell everyone. Chill leftovers within 2 hours.",
+    "fil": "Tumitilamsik ang malapot na lugaw: mahina ang apoy. May mani ito: sabihan ang lahat. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La polenta densa schizza: fuoco basso. Ci sono arachidi: avvisa tutti. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Ifisashi_(Zambian_Peanut_and_Spinach_Stew)",
+      "title": "Cookbook: Ifisashi"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Ifisashi",
+      "title": "Ifisashi"
+    },
+    {
+      "url": "https://taste.co.za/recipes/fisashi-vegetables-in-groundnut-sauce",
+      "title": "Fisashi, vegetables in groundnut sauce"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The book's 700 ml of water for two becomes 960 ml for the nshima and 440 ml for the greens; the amounts of salt are added. The book's four parts water to one of maize makes a soft nshima, so cooking longer may be needed to scoop it as in the pictures. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

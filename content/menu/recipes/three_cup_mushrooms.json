@@ -1,0 +1,205 @@
+{
+  "id": "three_cup_mushrooms",
+  "about": {
+    "en": "Thick slices of king oyster mushroom seared with ginger and garlic, then glazed with soy, rice wine and sesame oil and tossed with Thai basil.",
+    "fil": "Makakapal na hiwa ng king oyster mushroom na ginisa sa luya at bawang, pinakintab ng toyo, rice wine at sesame oil, at hinaluan ng Thai basil.",
+    "it": "Spesse fette di cardoncelli rosolate con zenzero e aglio, glassate con soia, vino di riso e olio di sesamo e saltate con basilico thai."
+  },
+  "drink": {
+    "en": "Cold oolong tea",
+    "fil": "Malamig na oolong tea",
+    "it": "Tè oolong freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "A meat-free take on the island's three-cup cooking style",
+    "fil": "Bersiyong walang karne ng lutong \"three-cup\" ng isla",
+    "it": "Versione senza carne della cucina \"a tre tazze\" dell'isola"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "King oyster mushrooms",
+            "fil": "King oyster mushroom",
+            "it": "Funghi cardoncelli"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick coins, lightly scored",
+            "fil": "hiniwang makakapal na bilog, bahagyang ginuhitan",
+            "it": "a rondelle spesse, incise leggermente"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin coins",
+            "fil": "hiniwang manipis na bilog",
+            "it": "a rondelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice wine",
+            "fil": "Rice wine",
+            "it": "Vino di riso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Thai basil leaves",
+            "fil": "Dahon ng Thai basil",
+            "it": "Foglie di basilico thai"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 2 cups, loosely filled",
+            "fil": "mga 2 tasa, hindi siksik",
+            "it": "circa 2 tazze, non pressate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Slice the mushrooms into thick coins and score them lightly. Peel the garlic and cut the ginger into thin coins.",
+        "fil": "Hiwain nang makakapal na bilog ang kabute at bahagyang guhitan. Balatan ang bawang at hiwain nang manipis ang luya.",
+        "it": "Taglia i funghi a rondelle spesse e incidile. Sbuccia l'aglio e taglia lo zenzero a rondelle sottili."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Warm the sesame oil in a wide pan and cook the ginger over medium heat for 2 minutes.",
+        "fil": "Painitin ang sesame oil sa malapad na kawali at igisa ang luya sa katamtamang apoy nang 2 minuto.",
+        "it": "Scalda l'olio di sesamo in una padella larga e cuoci lo zenzero a fuoco medio per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the garlic and cook 1 minute more.",
+        "fil": "Idagdag ang bawang at lutuin nang 1 minuto pa.",
+        "it": "Aggiungi l'aglio e cuoci ancora 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Lay the mushrooms in one layer and brown both sides for 6 minutes, in two batches if needed.",
+        "fil": "Ilatag ang kabute nang isang patong at papulahin ang magkabilang panig nang 6 minuto, dalawang salang kung kailangan.",
+        "it": "Disponi i funghi in un solo strato e rosolali sui due lati per 6 minuti, in due volte se serve."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Stir in the soy sauce, rice wine and sugar. Simmer 4 minutes until the glaze clings to the mushrooms.",
+        "fil": "Ihalo ang toyo, rice wine at asukal. Pakuluan nang 4 minuto hanggang kumapit ang sarsa sa kabute.",
+        "it": "Unisci soia, vino di riso e zucchero. Fai sobbollire 4 minuti, finché la glassa avvolge i funghi."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Toss in the basil, cover for 30 seconds and serve.",
+        "fil": "Ihalo ang basil, takpan nang 30 segundo at ihain.",
+        "it": "Unisci il basilico, copri 30 secondi e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The rice wine does not all cook off, so keep this from anyone who avoids alcohol. Refrigerate leftovers within 2 hours.",
+    "fil": "Hindi lahat ng alak sa rice wine ay sumisingaw, kaya huwag ihain sa umiiwas sa alak. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "L'alcol del vino di riso non evapora tutto: non servirlo a chi lo evita. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://teczcape.blogspot.com/2013/02/three-cup-mushrooms.html",
+      "title": "Three Cup Mushrooms"
+    },
+    {
+      "url": "https://bakewithpaws.com/2019/03/three-cups-mushroom-san-bei-ku.html",
+      "title": "MISC RECIPES - Vegetarian: Three Cups Mushroom"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The cup of basil in the book is given in grams. The book names rice wine, so it is kept. The bowl of rice in the table picture is not in the book. A salt bowl in the ingredients picture is not in the book and no salt is added. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

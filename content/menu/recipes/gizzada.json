@@ -1,0 +1,184 @@
+{
+  "id": "gizzada",
+  "about": {
+    "en": "Little pastry shells with pinched rims, filled with coconut, brown sugar, nutmeg and fresh ginger.",
+    "fil": "Maliliit na pastry na may piniping gilid, puno ng niyog, brown sugar, nutmeg at sariwang luya.",
+    "it": "Piccoli gusci di frolla dal bordo pizzicato, ripieni di cocco, zucchero di canna, noce moscata e zenzero fresco."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Salabat (tsaang luya)",
+    "it": "Tisana allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Pastry shops across the island",
+    "fil": "Mga pastry shop sa buong isla",
+    "it": "Le pasticcerie di tutta l'isola"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Vegetarian shortcrust pastry",
+            "fil": "Vegetarian na shortcrust pastry",
+            "it": "Pasta frolla brisée vegetariana"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought; look for \"vegetarian\" on the label",
+            "fil": "nabibili; hanapin ang \"vegetarian\" sa label",
+            "it": "pronta; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Kinayod na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "180",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground nutmeg",
+            "fil": "Giniling na nutmeg",
+            "it": "Noce moscata in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oven to 190°C. Roll the pastry thinly and cut 8 circles.",
+        "fil": "Painitin ang oven sa 190°C. Igulong nang manipis ang pastry at gumupit ng 8 bilog.",
+        "it": "Scalda il forno a 190°C. Stendi sottile la pasta e ricava 8 dischi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pinch the edges up into raised, wavy rims and set on a lined tray.",
+        "fil": "Pisilin pataas ang gilid para maging alon-alon at ilagay sa tray na may sapin.",
+        "it": "Pizzica i bordi verso l'alto a onde e disponi su una teglia foderata."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Prick the bases and bake for 10 minutes.",
+        "fil": "Tusukin ng tinidor ang ilalim at ihurno nang 10 minuto.",
+        "it": "Bucherella il fondo e cuoci per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Cook coconut, sugar, ginger, butter, nutmeg and water for 6 minutes, stirring.",
+        "fil": "Lutuin ang niyog, asukal, luya, butter, nutmeg at tubig nang 6 minuto, habang hinahalo.",
+        "it": "Cuoci cocco, zucchero, zenzero, burro, noce moscata e acqua per 6 minuti, mescolando."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Spoon the filling into the shells.",
+        "fil": "Isandok ang palaman sa mga pastry.",
+        "it": "Riempi i gusci con il composto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 15 minutes until golden. Cool before serving.",
+        "fil": "Ihurno 15 minuto hanggang ginintuan. Palamigin bago ihain.",
+        "it": "Inforna 15 minuti finché sono dorati. Lascia raffreddare prima di servire."
+      },
+      "minutes": 15
+    }
+  ],
+  "safety": {
+    "en": "The sugary filling stays very hot, so let the tarts cool before eating. If you use fresh coconut, keep leftovers in the fridge, within 2 hours.",
+    "fil": "Matagal mainit ang matamis na palaman kaya palamigin muna. Kung sariwang niyog ang gamit, ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il ripieno zuccherino resta molto caldo: lascia raffreddare. Con cocco fresco, metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Gizzada",
+      "title": "Gizzada"
+    },
+    {
+      "url": "https://seasonedskilletblog.com/gizzada/",
+      "title": "Gizzada"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Eight tarts are made for four. The pastry is taken as bought, and the nutmeg amount is added. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

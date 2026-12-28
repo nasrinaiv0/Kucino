@@ -1,0 +1,167 @@
+{
+  "id": "hokey_pokey_ice_cream",
+  "about": {
+    "en": "Vanilla ice cream with crunchy pieces of golden honeycomb candy folded through and scattered on top.",
+    "fil": "Vanilla ice cream na hinaluan at binudburan ng malulutong na piraso ng ginintuang honeycomb candy.",
+    "it": "Gelato alla vaniglia con pezzetti croccanti di caramello a nido d'ape, dentro e sopra."
+  },
+  "drink": {
+    "en": "Espresso",
+    "fil": "Espresso",
+    "it": "Caffè espresso"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 10,
+    "wait": 165
+  },
+  "place": {
+    "en": "Ice cream parlours",
+    "fil": "Mga tindahan ng ice cream",
+    "it": "Le gelaterie"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Vegetarian vanilla ice cream",
+            "fil": "Vegetarian na vanilla ice cream",
+            "it": "Gelato alla vaniglia vegetariano"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Golden syrup",
+            "fil": "Golden syrup",
+            "it": "Golden syrup (sciroppo di zucchero dorato)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking soda",
+            "fil": "Baking soda",
+            "it": "Bicarbonato di sodio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "sifted; not baking powder",
+            "fil": "sinala; hindi baking powder",
+            "it": "setacciato; non lievito per dolci"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Line a small pan with baking paper.",
+        "fil": "Sapinan ng baking paper ang maliit na hulmahan.",
+        "it": "Fodera una piccola teglia con carta forno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt the sugar and syrup gently in a deep saucepan.",
+        "fil": "Dahan-dahang tunawin ang asukal at syrup sa malalim na kaserola.",
+        "it": "Sciogli piano zucchero e sciroppo in un pentolino dai bordi alti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil without stirring until amber, about 150°C.",
+        "fil": "Pakuluan nang hindi hinahalo hanggang kulay amber, mga 150°C.",
+        "it": "Fai bollire senza mescolare fino a un colore ambrato, circa 150°C."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Take off the heat and whisk in the baking soda. Stand back as it foams.",
+        "fil": "Alisin sa apoy at ihalo ang baking soda. Lumayo nang kaunti dahil bubula.",
+        "it": "Togli dal fuoco e incorpora il bicarbonato. Stai indietro mentre si gonfia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour carefully onto the paper. Cool completely, about 45 minutes, without touching.",
+        "fil": "Maingat na ibuhos sa papel. Palamigin nang husto, mga 45 minuto, huwag galawin.",
+        "it": "Versa con attenzione sulla carta. Lascia raffreddare del tutto, circa 45 minuti, senza toccare."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "Break into small pieces. Soften the ice cream just enough to stir.",
+        "fil": "Basagin sa maliliit na piraso. Palambutin ang ice cream nang sapat lang para mahalo.",
+        "it": "Rompi in pezzetti. Ammorbidisci il gelato quanto basta per mescolarlo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold most of the pieces into the ice cream and keep the rest for the top.",
+        "fil": "Ihalo ang karamihan ng piraso sa ice cream at itabi ang iba pang-ibabaw.",
+        "it": "Incorpora al gelato quasi tutti i pezzi e tieni il resto per la superficie."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Freeze for 2 hours. Scoop and scatter the kept candy on top.",
+        "fil": "I-freeze nang 2 oras. Isandok at ibudbod ang itinabing candy.",
+        "it": "Metti in freezer per 2 ore. Forma le palline e cospargi con il caramello tenuto da parte."
+      },
+      "minutes": 120
+    }
+  ],
+  "safety": {
+    "en": "Boiling sugar at 150°C burns badly: use a deep pan and keep children away. Never leave the ice cream to melt fully and refreeze it.",
+    "fil": "Matindi ang paso ng kumukulong asukal sa 150°C: malalim na kaserola at ilayo ang bata. Huwag hayaang matunaw nang husto ang ice cream at i-freeze ulit.",
+    "it": "Lo zucchero a 150°C ustiona gravemente: usa una pentola alta e tieni lontani i bambini. Non far sciogliere del tutto il gelato per poi ricongelarlo."
+  },
+  "checked": [
+    {
+      "url": "https://nigella.com/recipes/hokey-pokey",
+      "title": "Hokey pokey"
+    },
+    {
+      "url": "https://www.goodfood.com.au/drinks/how-to-make-hokey-pokey-icecream-20130322-2gklh",
+      "title": "How to make hokey pokey ice cream"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Not stirring the boiling sugar is added. The ice cream is bought. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

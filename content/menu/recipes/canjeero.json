@@ -1,0 +1,196 @@
+{
+  "id": "canjeero",
+  "about": {
+    "en": "Soft fermented flatbreads cooked on one side until covered in tiny holes, with melted ghee and sugar on top.",
+    "fil": "Malambot na pinaalsang flatbread na niluluto sa isang panig hanggang mapuno ng maliliit na butas, may tunaw na ghee at asukal sa ibabaw.",
+    "it": "Focaccine fermentate e morbide, cotte da un solo lato finché si riempiono di bollicine, con ghee fuso e zucchero."
+  },
+  "drink": {
+    "en": "Spiced Somali tea",
+    "fil": "Shaah (tsaang Somali na may pampalasa)",
+    "it": "Tè somalo speziato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 30,
+    "wait": 120
+  },
+  "place": {
+    "en": "Breakfast tables across the country",
+    "fil": "Mga almusal sa buong bansa",
+    "it": "Le colazioni di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sorghum flour",
+            "fil": "Harina ng sorghum",
+            "it": "Farina di sorgo"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito istantaneo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 tsp go into the batter, the rest on top",
+            "fil": "2 kutsarita sa batter, ang natira pang-ibabaw",
+            "it": "2 cucchiaini nella pastella, il resto sopra"
+          }
+        },
+        {
+          "food": {
+            "en": "Lukewarm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk the flours, yeast, salt, 2 tsp of sugar and water to a smooth pourable batter.",
+        "fil": "Batihin ang mga harina, yeast, asin, 2 kutsaritang asukal at tubig hanggang makinis at naibubuhos.",
+        "it": "Sbatti farine, lievito, sale, 2 cucchiaini di zucchero e acqua fino a una pastella liscia e fluida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and leave at room temperature until bubbly.",
+        "fil": "Takpan at iwan sa temperatura ng kuwarto hanggang bumula.",
+        "it": "Copri e lascia a temperatura ambiente finché è piena di bolle."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Stir gently. Warm a nonstick pan on medium-low heat.",
+        "fil": "Haluin nang marahan. Initin ang nonstick na kawali sa katamtamang hinang apoy.",
+        "it": "Mescola piano. Scalda una padella antiaderente a fuoco medio-basso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour in a small ladleful and spread it in a spiral from the middle.",
+        "fil": "Magbuhos ng isang maliit na sandok at ikalat nang paikot mula sa gitna.",
+        "it": "Versa un piccolo mestolo e stendilo a spirale partendo dal centro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover until holes form and the top is fully set. Do not turn it.",
+        "fil": "Takpan hanggang magkabutas at matuyo ang ibabaw. Huwag baligtarin.",
+        "it": "Copri finché si formano i buchi e la superficie è rappresa. Non girare."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Repeat with the rest of the batter.",
+        "fil": "Ulitin sa natirang batter.",
+        "it": "Ripeti con il resto della pastella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve warm with the melted ghee and the rest of the sugar.",
+        "fil": "Ihain nang mainit kasama ang tunaw na ghee at natirang asukal.",
+        "it": "Servi calde con il ghee fuso e il resto dello zucchero."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until no wet batter is left on top. Do not leave the batter out longer than a few hours; chill leftover breads within 2 hours.",
+    "fil": "Lutuin hanggang walang basang batter sa ibabaw. Huwag iwan sa labas ang batter nang higit sa ilang oras; ilagay sa ref ang tirang tinapay sa loob ng 2 oras.",
+    "it": "Cuoci finché sopra non resta pastella liquida. Non lasciare la pastella fuori più di qualche ora; metti in frigo le focaccine avanzate entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Canjeero_(Somali_Pancake)",
+      "title": "Cookbook: Canjeero (Somali Pancake)"
+    },
+    {
+      "url": "https://penguinrandomhouse.ca/recipes/2042/canjeero-sourdough-pancakes",
+      "title": "Canjeero (Sourdough Pancakes)"
+    },
+    {
+      "url": "https://www.the-star.co.ke/health/2024-10-16-somali-cuisine-how-to-make-anjero",
+      "title": "Somali cuisine: how to make anjero"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The medium-low heat is added. Nothing else is added to the book's list. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

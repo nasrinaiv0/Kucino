@@ -1,0 +1,170 @@
+{
+  "id": "tomato_and_egg_stir_fry",
+  "about": {
+    "en": "Soft folds of scrambled egg in a juicy, sweet and savoury sauce of ripe tomatoes, brightened with spring onion.",
+    "fil": "Malambot na piniritong itlog sa makatas na sarsang hinog na kamatis, matamis-alat, na may dahon ng sibuyas.",
+    "it": "Uova strapazzate morbide in un sugo succoso di pomodori maturi, dolce e sapido, ravvivato dal cipollotto."
+  },
+  "drink": {
+    "en": "Chrysanthemum tea",
+    "fil": "Chrysanthemum tea",
+    "it": "Tè al crisantemo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 10,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking across many regions",
+    "fil": "Lutong-bahay sa maraming rehiyon",
+    "it": "Cucina di casa in molte regioni"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Ripe tomatoes",
+            "fil": "Hinog na kamatis",
+            "it": "Pomodori maturi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pahiwa-hiwa",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced, white and green kept apart",
+            "fil": "hiniwa, magkahiwalay ang puti at berde",
+            "it": "affettati, parte bianca e verde separate"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "a third for the eggs, the rest for the tomatoes",
+            "fil": "sangkatlo sa itlog, ang natira sa kamatis",
+            "it": "un terzo per le uova, il resto per i pomodori"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the tomatoes into wedges and slice the spring onions. Lightly beat the eggs with a third of the salt.",
+        "fil": "Hiwain ang kamatis at dahon ng sibuyas. Batihin nang bahagya ang itlog kasama ang sangkatlo ng asin.",
+        "it": "Taglia i pomodori a spicchi e affetta i cipollotti. Sbatti leggermente le uova con un terzo del sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat half of the oil in a wok. Stir the eggs gently for 1 to 2 minutes until nearly set, then bowl them.",
+        "fil": "Initin ang kalahati ng mantika sa wok. Haluin nang marahan ang itlog nang 1 hanggang 2 minuto hanggang halos buo, saka ilipat sa mangkok.",
+        "it": "Scalda metà dell'olio nel wok. Mescola piano le uova da 1 a 2 minuti, finché sono quasi rapprese, poi mettile in una ciotola."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the rest of the oil and the spring onion whites and stir for 30 seconds.",
+        "fil": "Idagdag ang natirang mantika at puting bahagi ng dahon ng sibuyas, haluin nang 30 segundo.",
+        "it": "Aggiungi l'olio rimasto e la parte bianca dei cipollotti e mescola 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes, sugar and the rest of the salt. Cook 4 minutes until juicy.",
+        "fil": "Ilagay ang kamatis, asukal at natirang asin. Lutuin nang 4 minuto hanggang magkatas.",
+        "it": "Unisci pomodori, zucchero e il sale rimasto. Cuoci 4 minuti, finché sono succosi."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Fold the eggs back in and cook 1 minute more until fully set. Top with the spring onion greens.",
+        "fil": "Ibalik ang itlog at lutuin nang 1 minuto pa hanggang buong-buo na. Budburan ng berdeng dahon ng sibuyas.",
+        "it": "Rimetti le uova e cuoci ancora 1 minuto, finché sono ben rapprese. Completa con il verde dei cipollotti."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Cook the eggs until no liquid egg is left, above all for children, pregnant people and the elderly. Refrigerate leftovers within 2 hours.",
+    "fil": "Lutuin ang itlog hanggang wala nang malasadong likido, lalo na para sa bata, buntis at matanda. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci le uova finché non resta parte liquida, soprattutto per bambini, donne in gravidanza e anziani. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://thewoksoflife.com/stir-fried-tomato-and-egg/",
+      "title": "Stir Fried Tomato and Egg"
+    },
+    {
+      "url": "https://redhousespice.com/tomato-egg-stir-fry/",
+      "title": "Tomato and Egg Stir-Fry"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Only the split of the salt is added; the book ingredients are kept as they are. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

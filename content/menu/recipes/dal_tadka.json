@@ -1,0 +1,247 @@
+{
+  "id": "dal_tadka",
+  "about": {
+    "en": "Soft yellow moong lentils with tomato and turmeric, under sizzling ghee with garlic, cumin and dried red chillies.",
+    "fil": "Malambot na dilaw na moong lentils na may kamatis at turmeric, binuhusan ng sumasagitsit na ghee na may bawang, cumin at tuyong sili.",
+    "it": "Lenticchie moong gialle e morbide con pomodoro e curcuma, sotto ghee sfrigolante con aglio, cumino e peperoncini secchi."
+  },
+  "drink": {
+    "en": "Masala tea",
+    "fil": "Masala tea (may gatas at pampalasa)",
+    "it": "Tè masala (tè speziato con latte)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "The north, finished with a tempering",
+    "fil": "Ang hilaga, tinatapos sa tempering",
+    "it": "Il nord, con il soffritto finale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Split yellow moong lentils",
+            "fil": "Hinating dilaw na monggo (moong dal)",
+            "it": "Lenticchie moong gialle decorticate"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fredda, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato",
+            "fil": "Kamatis",
+            "it": "Pomodoro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add a little hot water if it gets too thick",
+            "fil": "dagdagan ng mainit na tubig kung lumapot",
+            "it": "aggiungi acqua calda se si addensa troppo"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh cilantro",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the lentils in cold water until it runs fairly clear. Dice the tomato and slice the garlic thinly.",
+        "fil": "Hugasan ang monggo sa malamig na tubig hanggang luminaw. Hiwaing kubo ang kamatis at hiwain nang manipis ang bawang.",
+        "it": "Sciacqua le lenticchie in acqua fredda finché è quasi limpida. Taglia a dadini i pomodori e affetta fine l'aglio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the lentils, tomato and turmeric in the water for 25 to 30 minutes until soft. Skim the foam.",
+        "fil": "Pakuluan nang mahina ang monggo, kamatis at turmeric sa tubig nang 25 hanggang 30 minuto. Alisin ang bula.",
+        "it": "Sobbolli lenticchie, pomodoro e curcuma nell'acqua per 25-30 minuti finché morbide. Schiuma."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Whisk lightly and add salt to taste.",
+        "fil": "Batihin nang bahagya at asinan ayon sa panlasa.",
+        "it": "Frusta leggermente e sala a piacere."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt the ghee in a small skillet.",
+        "fil": "Tunawin ang ghee sa maliit na kawali.",
+        "it": "Sciogli il ghee in un padellino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the cumin, garlic and chillies for 1 minute until the garlic turns golden.",
+        "fil": "Iprito ang cumin, bawang at sili nang 1 minuto hanggang ginintuan ang bawang.",
+        "it": "Friggi cumino, aglio e peperoncini per 1 minuto, finché l'aglio è dorato."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Pour the sizzling ghee over the lentils. Cover for 2 minutes to trap the aroma.",
+        "fil": "Ibuhos ang sumasagitsit na ghee sa monggo. Takpan nang 2 minuto para manatili ang bango.",
+        "it": "Versa il ghee sfrigolante sulle lenticchie. Copri 2 minuti per trattenere il profumo."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Scatter with cilantro and serve.",
+        "fil": "Budburan ng wansoy at ihain.",
+        "it": "Cospargi di coriandolo e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Watch the pot, as lentils foam over. Hot ghee spits when it meets the dal: pour away from you. Fridge leftovers within 2 hours and reheat until boiling.",
+    "fil": "Bantayan ang kaldero dahil umaapaw ang bula. Tumitilamsik ang mainit na ghee: ibuhos palayo sa iyo. Ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang kumulo.",
+    "it": "Sorveglia la pentola: le lenticchie fanno schiuma. Il ghee bollente schizza: versalo lontano da te. Avanzi in frigo entro 2 ore; riscaldali fino a bollore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/moong-dal-tadka/",
+      "title": "Moong Dal Tadka"
+    },
+    {
+      "url": "https://hebbarskitchen.com/moong-dal-recipe-moong-dal-tadka/",
+      "title": "Moong Dal Tadka Recipe"
+    },
+    {
+      "url": "https://www.whiskaffair.com/punjabi-dal-tadka-recipe/",
+      "title": "Punjabi Yellow Dal Tadka"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the rinsing water, the salt amount and extra hot water if thick. The flatbread and salad beside one bowl are not in the book. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,214 @@
+{
+  "id": "hutspot",
+  "about": {
+    "en": "Potatoes, carrots and onions mashed into a soft orange mound, topped with sweet browned onions and butter.",
+    "fil": "Niligis na patatas, karot at sibuyas na naging malambot at kahel na bunton, may malinamnam na brown na sibuyas at butter sa ibabaw.",
+    "it": "Patate, carote e cipolle schiacciate in un morbido purè arancio, con cipolle dorate e burro sopra."
+  },
+  "drink": {
+    "en": "Apple juice",
+    "fil": "Apple juice",
+    "it": "Succo di mela"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Leiden",
+    "fil": "Leiden",
+    "it": "Leida"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Floury potatoes",
+            "fil": "Patatas na mabuhaghag",
+            "it": "Patate farinose"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and diced",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "sbucciate e a dadi"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and diced",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "pelate e a dadi"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced; half is for the topping",
+            "fil": "hiniwa; kalahati ay pang-ibabaw",
+            "it": "a fette; metà per sopra"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "or enough to cover",
+            "fil": "o sapat para lumubog",
+            "it": "o quanta basta a coprire"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "in the water, then more to taste",
+            "fil": "sa tubig, saka dagdagan ayon sa panlasa",
+            "it": "nell'acqua, poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the onions, half for the mash",
+            "fil": "kalahati sa sibuyas, kalahati sa mash",
+            "it": "metà per le cipolle, metà per il purè"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warmed",
+            "fil": "ininit",
+            "it": "scaldato"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and dice the potatoes and carrots. Slice the onions and keep half the slices aside.",
+        "fil": "Balatan at hiwaing kubo ang patatas at karot. Hiwain ang sibuyas at itabi ang kalahati.",
+        "it": "Sbuccia e taglia a dadi patate e carote. Affetta le cipolle e tienine metà da parte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover the vegetables and the other onions with the salted water. Simmer 20-25 minutes until very tender.",
+        "fil": "Lubugin ng inasnang tubig ang gulay at ang isang kalahati ng sibuyas. Pakuluan nang mahina 20-25 minuto hanggang lambot na lambot.",
+        "it": "Copri le verdure e il resto delle cipolle con l'acqua salata. Fai sobbollire 20-25 minuti finché sono molto tenere."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Meanwhile, cook the onions you kept in half the butter over medium-low heat until caramelised.",
+        "fil": "Habang kumukulo, lutuin ang itinabing sibuyas sa kalahati ng butter sa mahina-katamtamang apoy hanggang ma-caramelize.",
+        "it": "Intanto cuoci le cipolle tenute da parte in metà del burro a fuoco medio-basso finché caramellano."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Drain the vegetables well. Mash with the warm milk and the rest of the butter.",
+        "fil": "Patuluing mabuti ang gulay. Ligisin kasama ang mainit na gatas at natirang butter.",
+        "it": "Scola bene le verdure. Schiacciale con il latte caldo e il burro rimasto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Season with salt and black pepper and top with the browned onions.",
+        "fil": "Timplahan ng asin at paminta at ilagay ang brown na sibuyas sa ibabaw.",
+        "it": "Regola di sale e pepe e completa con le cipolle dorate."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Drain the hot pot with the lid held away from you, as the steam burns. Put leftovers in the fridge within 2 hours.",
+    "fil": "Patuluin ang mainit na kaldero nang palayo sa iyo ang takip dahil nakakapaso ang singaw. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Scola la pentola tenendo il coperchio lontano da te: il vapore scotta. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Hutspot_(Dutch_Mashed_Vegetables)",
+      "title": "Cookbook: Hutspot (Dutch mashed vegetables)"
+    },
+    {
+      "url": "https://mission-food.com/hutspot-dutch-mashed-potatoes-onions-carrots/",
+      "title": "Hutspot, Dutch mashed potatoes, onions and carrots"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. The amounts of water and salt are added. The pictures show a pat of butter on top: take it from the mash's half if you like. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

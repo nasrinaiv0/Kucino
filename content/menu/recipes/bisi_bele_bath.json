@@ -1,0 +1,261 @@
+{
+  "id": "bisi_bele_bath",
+  "about": {
+    "en": "Soft, savoury rice cooked with pigeon peas, carrot and beans, tamarind and spices, topped with cashews fried in ghee.",
+    "fil": "Malambot at malasang kanin na niluto kasama ang kadyos, carrot at beans, sampalok at pampalasa, may kasoy na pinirito sa ghee.",
+    "it": "Riso morbido e saporito cotto con piselli toor, carota e fagiolini, tamarindo e spezie, con anacardi fritti nel ghee."
+  },
+  "drink": {
+    "en": "Spiced buttermilk",
+    "fil": "Spiced buttermilk (chaas)",
+    "it": "Latticello speziato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 60,
+    "wait": 0
+  },
+  "place": {
+    "en": "Karnataka, particularly the Mysuru region",
+    "fil": "Karnataka, lalo na sa rehiyon ng Mysuru",
+    "it": "Karnataka, in particolare la zona di Mysuru"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Rice",
+            "fil": "Bigas",
+            "it": "Riso"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Split pigeon peas (toor dal)",
+            "fil": "Hinating kadyos (toor dal)",
+            "it": "Piselli toor spezzati (toor dal)"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fredda, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Carrot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green beans",
+            "fil": "Baguio beans",
+            "it": "Fagiolini"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "as needed to keep it loose",
+            "fil": "ayon sa kailangan para manatiling malambot",
+            "it": "quanta serve per tenerlo morbido"
+          }
+        },
+        {
+          "food": {
+            "en": "Bisi bele bath powder",
+            "fil": "Bisi bele bath powder",
+            "it": "Miscela di spezie bisi bele bath"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "comprata"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind paste",
+            "fil": "Tamarind paste (sampalok)",
+            "it": "Pasta di tamarindo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cashews",
+            "fil": "Kasoy",
+            "it": "Anacardi"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh curry leaves",
+            "fil": "Sariwang dahon ng curry",
+            "it": "Foglie di curry fresche"
+          },
+          "amount": {
+            "min": "16",
+            "unit": "leaf"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the pigeon peas and simmer in the water for 25 minutes.",
+        "fil": "Hugasan ang kadyos at pakuluan nang mahina sa tubig nang 25 minuto.",
+        "it": "Sciacqua i piselli toor e sobbolli nell'acqua per 25 minuti."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Add rinsed rice, diced carrot and trimmed, chopped beans.",
+        "fil": "Idagdag ang hinugasang bigas, carrot na kubo at hiniwang beans.",
+        "it": "Aggiungi riso sciacquato, carote a dadini e fagiolini mondati a pezzi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer for 20 to 25 minutes until rice and lentils are soft. Add hot water to keep it loose.",
+        "fil": "Pakuluan nang 20 hanggang 25 minuto hanggang malambot. Dagdagan ng mainit na tubig para hindi manigas.",
+        "it": "Sobbolli 20-25 minuti finché riso e legumi sono morbidi. Aggiungi acqua calda se serve."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Stir in the spice powder, salt and tamarind. Simmer for 6 minutes on low heat, stirring.",
+        "fil": "Ihalo ang spice powder, asin at tamarind. Pakuluan sa mahinang apoy nang 6 minuto, haluin.",
+        "it": "Unisci spezie, sale e tamarindo. Sobbolli a fuoco basso per 6 minuti, mescolando."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Fry the cashews and curry leaves in the ghee for 2 minutes until golden.",
+        "fil": "Iprito ang kasoy at dahon ng curry sa ghee nang 2 minuto hanggang ginintuan.",
+        "it": "Friggi anacardi e foglie di curry nel ghee per 2 minuti, finché dorati."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Spoon over the hot rice and serve.",
+        "fil": "Isandok sa mainit na kanin at ihain.",
+        "it": "Versa sul riso caldo e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The thick mixture spits and sticks: keep the heat low and stir. Whole cashews can choke small children. Cool leftovers fast, fridge within 1 hour and reheat once until steaming.",
+    "fil": "Tumitilamsik at dumidikit ang malapot na halo: mahinang apoy at haluin. Puwedeng mabulunan ang maliliit na bata sa buong kasoy. Palamigin agad ang tira, ilagay sa ref sa loob ng 1 oras at initin nang minsan hanggang umuusok.",
+    "it": "Il composto denso schizza e si attacca: fuoco basso e mescola. Gli anacardi interi possono soffocare i bambini piccoli. Raffredda subito gli avanzi, in frigo entro 1 ora, e riscalda una sola volta finché fumanti."
+  },
+  "checked": [
+    {
+      "url": "https://hebbarskitchen.com/bisi-bele-bath-recipe-bisibelabath-rice/",
+      "title": "Bisi Bele Bath Recipe with Homemade Masala"
+    },
+    {
+      "url": "https://www.vegrecipesofindia.com/bisi-bele-bath-recipe/",
+      "title": "Bisi Bele Bath Recipe"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Bisi_Bele_Bath",
+      "title": "Bisi Bele Bath"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the rinsing water, the amount of hot water, salt and a bought spice powder. The pictures also show potato-like cubes, tomato pieces and small dark seeds, which the book does not name and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: a warning about whole cashews and small children is added."
+}

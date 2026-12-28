@@ -1,0 +1,242 @@
+{
+  "id": "aloo_palak",
+  "about": {
+    "en": "Golden potato cubes folded into chopped spinach with cumin and garlic. A green chilli gives a gentle heat.",
+    "fil": "Ginintuang kubo ng patatas na inihalo sa tinadtad na spinach na may cumin at bawang. May banayad na anghang mula sa siling berde.",
+    "it": "Cubetti di patate dorate mescolati agli spinaci tritati con cumino e aglio. Un peperoncino verde dà un piccante delicato."
+  },
+  "drink": {
+    "en": "Cardamom tea",
+    "fil": "Tsaang may cardamom",
+    "it": "Tè al cardamomo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking; a relative of a dish also cooked across India",
+    "fil": "Lutong-bahay; kamag-anak ng ulam na niluluto rin sa buong India",
+    "it": "Cucina di casa; parente di un piatto che si fa anche in tutta l'India"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in small cubes",
+            "fil": "binalatan, maliliit na kubo",
+            "it": "sbucciate, a cubetti piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed well and chopped",
+            "fil": "hinugasang mabuti at hiniwa",
+            "it": "lavati bene e tagliati"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettate"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced; keep one whole for the top if you like",
+            "fil": "hiniwa; magtira ng isang buo sa ibabaw kung gusto",
+            "it": "a rondelle; se vuoi tienine uno intero per guarnire"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "ground",
+            "fil": "giniling",
+            "it": "in polvere"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and cube the potatoes. Wash the spinach well and chop it. Slice the onions and garlic.",
+        "fil": "Balatan at hiwaing kubo ang patatas. Hugasang mabuti at hiwain ang spinach. Hiwain ang sibuyas at bawang.",
+        "it": "Sbuccia e taglia a cubetti le patate. Lava bene gli spinaci e tagliali. Affetta cipolle e aglio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a wide pan and toast the cumin for 30 seconds. Add the onions and cook for 6 minutes.",
+        "fil": "Initin ang mantika sa malapad na kawali at itusta ang cumin nang 30 segundo. Ilagay ang sibuyas at igisa nang 6 minuto.",
+        "it": "Scalda l'olio in una padella larga e tosta il cumino 30 secondi. Aggiungi le cipolle e cuoci 6 minuti."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the garlic, chillies and turmeric and stir for 1 minute.",
+        "fil": "Idagdag ang bawang, sili at turmeric at haluin nang 1 minuto.",
+        "it": "Unisci aglio, peperoncini e curcuma e mescola 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the potatoes, salt and water. Cover and cook 12 to 15 minutes until a knife goes in easily.",
+        "fil": "Ilagay ang patatas, asin at tubig. Takpan at lutuin nang 12 hanggang 15 minuto hanggang madaling matusok.",
+        "it": "Aggiungi patate, sale e acqua. Copri e cuoci da 12 a 15 minuti, finché il coltello entra facilmente."
+      },
+      "minutes": 14
+    },
+    {
+      "text": {
+        "en": "Stir in the spinach by the handful, letting each one wilt.",
+        "fil": "Ihalo ang spinach nang paunti-unti, hayaang malanta ang bawat dakot.",
+        "it": "Unisci gli spinaci a manciate, lasciando appassire ognuna."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook uncovered for 6 minutes until the extra liquid is gone and the greens cling to the potatoes.",
+        "fil": "Lutuin nang walang takip nang 6 minuto hanggang matuyo ang sabaw at kumapit ang dahon sa patatas.",
+        "it": "Cuoci scoperto 6 minuti, finché il liquido in più evapora e il verde avvolge le patate."
+      },
+      "minutes": 6
+    }
+  ],
+  "safety": {
+    "en": "Wash spinach in several changes of water to get the grit out. Cool leftovers quickly, refrigerate within 2 hours and reheat only once, until steaming.",
+    "fil": "Hugasan ang spinach nang ilang ulit para maalis ang buhangin. Palamigin agad ang tira, ilagay sa ref sa loob ng 2 oras at isang beses lang initin, hanggang umuusok.",
+    "it": "Lava gli spinaci in più acque per togliere la terra. Raffredda presto gli avanzi, mettili in frigo entro 2 ore e scaldali una volta sola, finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/aloo-palak-recipe-quick-and-easy/",
+      "title": "Aloo Palak Recipe (Spinach and Potato)"
+    },
+    {
+      "url": "https://www.teaforturmeric.com/easy-spinach-potato-curry-aloo-palak/comment-page-1/",
+      "title": "30-Minute Aloo Palak (Spinach and Potato Curry)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Nothing is added to the book ingredients. The whole chilli on top follows the pictures. The bread, yogurt drink and lemon on the table in the pictures are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

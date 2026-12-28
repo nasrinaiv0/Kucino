@@ -1,0 +1,181 @@
+{
+  "id": "bananas_foster",
+  "about": {
+    "en": "Warm banana halves in a dark brown sugar caramel with vanilla, with ice cream melting into the sauce. No alcohol and no flame.",
+    "fil": "Mainit na hinating saging sa maitim na caramel ng brown sugar na may vanilla, at natutunaw na ice cream. Walang alak at walang apoy sa ibabaw.",
+    "it": "Mezze banane calde in un caramello scuro di zucchero di canna e vaniglia, con il gelato che si scioglie nella salsa. Senza alcol né fiamma."
+  },
+  "drink": {
+    "en": "Chicory coffee",
+    "fil": "Kape na may chicory",
+    "it": "Caffè di cicoria"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 5,
+    "cook": 8,
+    "wait": 0
+  },
+  "place": {
+    "en": "New Orleans",
+    "fil": "New Orleans",
+    "it": "New Orleans"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Bananas",
+            "fil": "Saging",
+            "it": "Banane"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "ripe but firm",
+            "fil": "hinog pero matigas",
+            "it": "mature ma sode"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vanilla extract",
+            "fil": "Vanilla extract",
+            "it": "Estratto di vaniglia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "use an alcohol-free one if you avoid alcohol",
+            "fil": "gumamit ng walang alak kung umiiwas sa alak",
+            "it": "usane uno senza alcol se lo eviti"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian vanilla ice cream",
+            "fil": "Vegetarian na vanilla ice cream",
+            "it": "Gelato alla vaniglia vegetariano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "scoops; look for \"vegetarian\" on the label",
+            "fil": "scoop; hanapin ang \"vegetarian\" sa label",
+            "it": "palline; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the bananas and halve them lengthwise.",
+        "fil": "Balatan ang saging at hatiin nang pahaba.",
+        "it": "Sbuccia le banane e dividile a metà per il lungo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt the butter with the sugar, cinnamon and water in a wide skillet. Simmer 2 minutes.",
+        "fil": "Tunawin ang butter kasama ang asukal, cinnamon at tubig sa malapad na kawali. Pakuluan nang mahina 2 minuto.",
+        "it": "Sciogli il burro con zucchero, cannella e acqua in una padella larga. Fai sobbollire 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Lay the bananas in the caramel and spoon it over them for 2 minutes.",
+        "fil": "Ilatag ang saging sa caramel at buhusan ng sauce gamit ang kutsara nang 2 minuto.",
+        "it": "Adagia le banane nel caramello e irrorale con il cucchiaio per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Take off the heat and stir the vanilla gently into the sauce.",
+        "fil": "Alisin sa apoy at dahan-dahang ihalo ang vanilla sa sauce.",
+        "it": "Togli dal fuoco e unisci delicatamente la vaniglia alla salsa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve warm with the ice cream and the rest of the sauce.",
+        "fil": "Ihain nang mainit kasama ang ice cream at natirang sauce.",
+        "it": "Servi calde con il gelato e la salsa rimasta."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Hot caramel sticks and burns, so keep the heat moderate and do not taste from the pan. Put unused ice cream straight back in the freezer.",
+    "fil": "Dumidikit at nakakapaso ang mainit na caramel, kaya katamtamang apoy at huwag tumikim mula sa kawali. Ibalik agad sa freezer ang natirang ice cream.",
+    "it": "Il caramello caldo si attacca e scotta: fuoco moderato e non assaggiare dalla padella. Rimetti subito in freezer il gelato avanzato."
+  },
+  "checked": [
+    {
+      "url": "https://preppykitchen.com/bananas-foster/",
+      "title": "Bananas Foster"
+    },
+    {
+      "url": "https://www.spendwithpennies.com/bananas-foster/",
+      "title": "Bananas Foster"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing is added to the ingredients: the book's version has no alcohol and no flambé. A flame in the background of one picture is not part of the dish. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

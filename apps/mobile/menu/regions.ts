@@ -17,7 +17,8 @@ function named(countries: readonly string[], style: 'long' | 'short') {
   const all = countries.map((country) => lands.of(country) ?? country)
   return new Intl.ListFormat(writing, { type: 'conjunction', style }).format(all)
 }
-const called = (region: Region) => named(region.called, 'short')
+const sweets = () => t('Desserts', 'Panghimagas', 'Dolci')
+const called = (region: Region) => named(region.called, 'short') || sweets()
 
 function face(dishes: readonly Soon[], { cover }: Region) {
   const [photo] = (dishes.find(({ id }) => id === cover) ?? dishes[0])?.photos ?? []
@@ -41,7 +42,7 @@ export function regionPages(
   moved: (address: string) => void,
 ) {
   const { regions } = books[book]
-  const parts = byRegion(dishes, book, regions.length)
+  const parts = byRegion(dishes, book, regions)
   const faces = regions.map((region, at) => face(parts[at] ?? [], region))
   let now = regionAt(regions, asked)
 
@@ -106,7 +107,7 @@ export function regionPages(
     }
     const next = onward()
     panel.replaceChildren(
-      el('h2', 'lands', named([...region.called, ...region.with], 'long')),
+      el('h2', 'lands', named([...region.called, ...region.with], 'long') || sweets()),
       shown.length
         ? el('div', 'collection', ...shown.map((dish) => soonCard(dish, origin)))
         : el(

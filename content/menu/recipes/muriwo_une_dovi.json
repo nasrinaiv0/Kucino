@@ -1,0 +1,203 @@
+{
+  "id": "muriwo_une_dovi",
+  "about": {
+    "en": "Ribbons of collard greens cooked with onion and soft tomato, then folded into a smooth peanut sauce.",
+    "fil": "Hiniwang pahaba na collard greens na niluto kasama ang sibuyas at malambot na kamatis, saka inihalo sa makinis na peanut sauce.",
+    "it": "Striscioline di cavolo a foglia cotte con cipolla e pomodoro morbido, poi avvolte in una salsa liscia di arachidi."
+  },
+  "drink": {
+    "en": "Lemon ginger tea",
+    "fil": "Salabat na may lemon",
+    "it": "Tisana a limone e zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home kitchens; dovi is Shona for peanut butter",
+    "fil": "Mga kusina sa bahay; sa wikang Shona, ang dovi ay peanut butter",
+    "it": "Le cucine di casa; in lingua shona dovi è il burro di arachidi"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Collard greens",
+            "fil": "Collard greens",
+            "it": "Cavolo a foglia (collard)"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or another firm leafy green",
+            "fil": "o ibang matigas na madahong gulay",
+            "it": "o un'altra verdura a foglia soda"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "half for the greens, half for the peanut butter",
+            "fil": "kalahati sa gulay, kalahati sa peanut butter",
+            "it": "metà per la verdura, metà per il burro di arachidi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Unsweetened peanut butter",
+            "fil": "Peanut butter na walang asukal",
+            "it": "Burro di arachidi senza zucchero"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut out the tough ribs. Stack the leaves and slice them into thin ribbons.",
+        "fil": "Alisin ang matitigas na tangkay. Pagpatungin ang dahon at gayatin nang manipis.",
+        "it": "Togli le coste dure. Impila le foglie e tagliale a striscioline."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the onions in the oil until soft.",
+        "fil": "Igisa ang sibuyas sa mantika hanggang lumambot.",
+        "it": "Soffriggi le cipolle nell'olio finché sono morbide."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes and cook them down.",
+        "fil": "Ilagay ang kamatis at lutuin hanggang lumambot.",
+        "it": "Aggiungi i pomodori e falli ammorbidire."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Stir in the greens, salt and half the water. Cover and simmer until tender.",
+        "fil": "Ihalo ang gulay, asin at kalahati ng tubig. Takpan at pakuluan hanggang lumambot.",
+        "it": "Unisci verdura, sale e metà dell'acqua. Copri e cuoci piano finché è tenera."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Whisk the peanut butter with the rest of the water until smooth.",
+        "fil": "Batihin ang peanut butter at natirang tubig hanggang makinis.",
+        "it": "Sbatti il burro di arachidi con l'acqua rimasta finché è liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir it into the greens and cook until thick and glossy.",
+        "fil": "Ihalo sa gulay at lutuin hanggang malapot at makintab.",
+        "it": "Uniscilo alla verdura e cuoci finché è densa e lucida."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "Wash the leaves well. This has peanuts: tell everyone at the table. Chill leftovers within 2 hours.",
+    "fil": "Hugasang mabuti ang dahon. May mani ito: sabihan ang lahat ng kakain. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lava bene le foglie. C'è l'arachide: dillo a chi mangia. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://zimbokitchen.com/traditional-spinach-nedovi-in-peanut-butter",
+      "title": "Traditional spinach nedovi in peanut butter"
+    },
+    {
+      "url": "https://oldwayspt.org/recipe/dovi-collard-greens-greens-peanut-sauce/",
+      "title": "Dovi collard greens, greens in peanut sauce"
+    },
+    {
+      "url": "https://www.food.com/amp/recipe/zimbabwe-greens-200972",
+      "title": "Zimbabwe Greens"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amount of salt is added. The pictures show a white maize porridge (sadza) beside the greens and tomato served apart; the book names neither, so the porridge is left out and the tomato is cooked in. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

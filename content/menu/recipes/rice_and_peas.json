@@ -1,0 +1,226 @@
+{
+  "id": "rice_and_peas",
+  "about": {
+    "en": "Long-grain rice cooked with red kidney beans in coconut milk, perfumed with spring onion, thyme and a whole Scotch bonnet.",
+    "fil": "Mahabang butil na bigas na niluto kasama ang red kidney beans sa gata, pinabango ng dahon ng sibuyas, thyme at buong Scotch bonnet na sili.",
+    "it": "Riso a chicco lungo cotto con fagioli rossi nel latte di cocco, profumato con cipollotto, timo e un peperoncino Scotch bonnet intero."
+  },
+  "drink": {
+    "en": "Sorrel drink",
+    "fil": "Sorrel drink (inumin mula sa roselle)",
+    "it": "Bevanda di sorrel (karkadè)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 35,
+    "wait": 0
+  },
+  "place": {
+    "en": "Island-wide, often at Sunday lunch",
+    "fil": "Sa buong isla, madalas sa tanghalian ng Linggo",
+    "it": "In tutta l'isola, spesso al pranzo della domenica"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Long-grain rice",
+            "fil": "Long-grain na bigas",
+            "it": "Riso a chicco lungo"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fredda, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked red kidney beans",
+            "fil": "Lutong red kidney beans",
+            "it": "Fagioli rossi cotti"
+          },
+          "amount": {
+            "min": "340",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned and drained",
+            "fil": "de-lata at sinala",
+            "it": "in scatola e scolati"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas (spring onion)",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh thyme sprigs",
+            "fil": "Sanga ng sariwang thyme",
+            "it": "Rametti di timo fresco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Scotch bonnet chillies",
+            "fil": "Siling Scotch bonnet",
+            "it": "Peperoncini Scotch bonnet"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole, skin unbroken",
+            "fil": "buo, walang butas",
+            "it": "interi, senza tagli"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground allspice",
+            "fil": "Allspice powder",
+            "it": "Pimento della Giamaica in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse and drain the rice. Bruise the spring onions and crush the garlic. Keep the chillies whole.",
+        "fil": "Hugasan at salain ang bigas. Dikdikin nang bahagya ang dahon ng sibuyas at bawang. Panatilihing buo ang sili.",
+        "it": "Sciacqua e scola il riso. Schiaccia un po' i cipollotti e l'aglio. Lascia interi i peperoncini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the beans with coconut milk, water, spring onion, thyme, garlic, chillies, allspice and salt for 5 minutes.",
+        "fil": "Pakuluan nang mahina ang beans kasama ang gata, tubig, dahon ng sibuyas, thyme, bawang, sili, allspice at asin nang 5 minuto.",
+        "it": "Sobbolli i fagioli con latte di cocco, acqua, cipollotti, timo, aglio, peperoncini, pimento e sale per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Stir in the rice. Cover tightly and cook on low heat for 18 minutes until the liquid is absorbed.",
+        "fil": "Ihalo ang bigas. Takpang mabuti at lutuin sa mahinang apoy nang 18 minuto hanggang masipsip ang sabaw.",
+        "it": "Unisci il riso. Copri bene e cuoci a fuoco basso per 18 minuti, finché il liquido è assorbito."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Rest, covered, off the heat for 10 minutes.",
+        "fil": "Pagpahingahin nang nakatakip, wala sa apoy, nang 10 minuto.",
+        "it": "Lascia riposare coperto, fuori dal fuoco, per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Lift out the chillies, thyme and spring onions, then fluff the rice.",
+        "fil": "Alisin ang sili, thyme at dahon ng sibuyas, saka himayin ang kanin.",
+        "it": "Togli peperoncini, timo e cipollotti, poi sgrana il riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Do not break the very hot chillies; wash your hands after touching them. Use tinned beans: dried kidney beans are unsafe unless soaked and boiled hard for 10 minutes. Cool leftover rice fast and put it in the fridge within 1 hour.",
+    "fil": "Huwag butasin ang napakaanghang na sili; maghugas ng kamay pagkahawak. Gumamit ng de-latang beans: delikado ang tuyong kidney beans kung hindi ibinabad at pinakuluan nang malakas nang 10 minuto. Palamigin agad ang tirang kanin at ilagay sa ref sa loob ng 1 oras.",
+    "it": "Non rompere i peperoncini, molto piccanti; lavati le mani dopo averli toccati. Usa fagioli in scatola: i fagioli rossi secchi non sono sicuri senza ammollo e 10 minuti di bollore forte. Raffredda subito il riso avanzato e mettilo in frigo entro 1 ora."
+  },
+  "checked": [
+    {
+      "url": "https://www.cbc.ca/1.7375919",
+      "title": "Rice and peas: a classic Jamaican side dish"
+    },
+    {
+      "url": "https://theforkedspoon.com/rice-and-peas",
+      "title": "Rice and peas"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/14164-jamaican-rice-and-peas",
+      "title": "Jamaican Rice and Peas"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: tinned beans and the rinsing water; the two Scotch bonnets are the book's one doubled. The ingredient picture shows whole allspice berries; the book's ground allspice is used. The pictures show a serving plate with plantain, greens, cabbage and avocado, which the book does not name and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the safety note now says why the beans are tinned."
+}

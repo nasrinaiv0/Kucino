@@ -1,0 +1,199 @@
+{
+  "id": "shwe_yin_aye",
+  "about": {
+    "en": "Cold sweet coconut milk with pandan jelly, sago and sticky rice, and a soft slice of white bread to soak it up.",
+    "fil": "Malamig na matamis na gata na may pandan jelly, sago at malagkit, at malambot na tinapay na sumisipsip nito.",
+    "it": "Latte di cocco dolce e freddo con gelatina al pandan, sago e riso glutinoso, e una fetta di pane morbido che lo assorbe."
+  },
+  "drink": {
+    "en": "Green tea",
+    "fil": "Green tea",
+    "it": "Tè verde"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 5,
+    "wait": 60
+  },
+  "place": {
+    "en": "All over the country, above all at the Thingyan water festival",
+    "fil": "Sa buong bansa, lalo na sa Thingyan, ang pista ng tubig",
+    "it": "In tutto il paese, soprattutto alla festa dell'acqua Thingyan"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked sticky rice",
+            "fil": "Lutong malagkit",
+            "it": "Riso glutinoso cotto"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cooked today from about 100 g raw, soaked and steamed, then chilled",
+            "fil": "niluto ngayong araw mula sa mga 100 g na bigas, ibinabad at pinasingawan, saka pinalamig",
+            "it": "cotto oggi da circa 100 g crudo, ammollato e al vapore, poi raffreddato"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan jelly made with agar",
+            "fil": "Pandan jelly na gawa sa gulaman",
+            "it": "Gelatina al pandan fatta con agar agar"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought or made ahead; agar, never gelatine",
+            "fil": "binili o ginawa na; gulaman (agar), hindi gelatin",
+            "it": "comprata o fatta prima; agar agar, mai gelatina animale"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked sago pearls",
+            "fil": "Lutong sago",
+            "it": "Perle di sago cotte"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "from about 40 g dry, boiled until clear, then chilled",
+            "fil": "mula sa mga 40 g na tuyo, pinakuluan hanggang luminaw, saka pinalamig",
+            "it": "da circa 40 g secche, lessate finché trasparenti, poi raffreddate"
+          }
+        },
+        {
+          "food": {
+            "en": "White bread",
+            "fil": "Puting tinapay",
+            "it": "Pane bianco in cassetta"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "soft slices",
+            "fil": "malambot na hiwa",
+            "it": "fette morbide"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed ice",
+            "fil": "Dinurog na yelo",
+            "it": "Ghiaccio tritato"
+          },
+          "amount": null,
+          "how": {
+            "en": "from drinking water",
+            "fil": "gawa sa inuming tubig",
+            "it": "di acqua potabile"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Stir the coconut milk, water and sugar over low heat for 4 minutes, until dissolved.",
+        "fil": "Haluin ang gata, tubig at asukal sa mahinang apoy nang 4 na minuto, hanggang matunaw.",
+        "it": "Mescola latte di cocco, acqua e zucchero a fuoco basso per 4 minuti, finché si scioglie."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Cool and refrigerate for 1 hour.",
+        "fil": "Palamigin at ilagay sa ref nang 1 oras.",
+        "it": "Lascia raffreddare e metti in frigo per 1 ora."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the pandan jelly into small cubes. Cut each bread slice into 2 triangles.",
+        "fil": "Hiwain ang pandan jelly sa maliliit na kubo. Hatiin ang bawat tinapay sa 2 tatsulok.",
+        "it": "Taglia la gelatina a cubetti. Taglia ogni fetta di pane in 2 triangoli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide the chilled sticky rice, sago and jelly between 4 glasses or bowls. Add a spoonful of ice to each.",
+        "fil": "Hatiin ang malamig na malagkit, sago at jelly sa 4 na baso o mangkok. Lagyan ng isang kutsarang yelo ang bawat isa.",
+        "it": "Dividi riso, sago e gelatina freddi in 4 bicchieri o ciotole. Aggiungi un cucchiaio di ghiaccio in ognuno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour in the cold coconut milk and top with a bread triangle. Serve at once with long spoons.",
+        "fil": "Ibuhos ang malamig na gata at ipatong ang tatsulok na tinapay. Ihain agad na may mahabang kutsara.",
+        "it": "Versa il latte di cocco freddo e metti sopra un triangolo di pane. Servi subito con cucchiai lunghi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cooked rice can grow harmful germs: chill it within 1 hour and use it the same day. Keep everything cold, and use ice made from safe water.",
+    "fil": "Puwedeng tubuan ng mikrobyo ang lutong kanin: ilagay sa ref sa loob ng 1 oras at gamitin sa araw ding iyon. Panatilihing malamig ang lahat, at yelong gawa sa malinis na tubig ang gamitin.",
+    "it": "Il riso cotto può sviluppare batteri pericolosi: mettilo in frigo entro 1 ora e usalo lo stesso giorno. Tieni tutto freddo e usa ghiaccio di acqua sicura."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Shwe_yin_aye",
+      "title": "Shwe yin aye"
+    },
+    {
+      "url": "https://soul-spoon.pages.dev/r/cuisine/burmese/desserts/shwe-yin-aye",
+      "title": "Shwe Yin Aye"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The book gives the rice, jelly and sago already cooked; how to get them is added, and the times do not count cooking them. The pictures show bowls as well as glasses. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

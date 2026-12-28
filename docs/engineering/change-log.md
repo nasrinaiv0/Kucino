@@ -807,6 +807,33 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
 - **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.
 
+## 28 December, seven more vegetarian menus (Claude)
+
+- **The Vegetarian Table has 200 dishes instead of 60.** The owner sent menus 4 to 10 of the book: 140 dishes, five pictures each, all 700 there. 127 are new to Kucino (library numbers v060 to v186, in the book's order). 13 were already in Kucino without meat and keep their recipe, their 3D and their pictures: pav bhaji, ema datshi, rømmegrøt, karjalanpiirakat, æbleskiver, Kaiserschmarrn, shopska salata, fërgesë, varenyky with cherries, šaltibarščiai, Eton mess, gulab jamun and mango sticky rice.
+- **A dish of its own where Kucino's has meat or fish:** Poutine with Mushroom Gravy, Vegetarian Welsh Rarebit, Bryndzové Halušky with Smoked Tofu, Vegetable Momo, Three-Cup Mushrooms and Som Tam Jay.
+- **Rømmegrøt has five pictures again.** Its fifth showed cured ham and was hidden; the new one shows the same porridge on the table without it.
+- **Pictures:** 636 new ones, 1200 by 1600, made by `tools/library.ts` as before. Each has its best part chosen by eye, and the cut cards were looked at on sheets.
+- **126 dishes say "Coming soon"** until their recipes are written; they show their pictures and their country. Humita en Cazuela is written, from the owner's page, doubled to four.
+- **What each dish holds** (`diet.json`) is read from the book's line of ingredients only: all vegetarian, as the book means its cheeses; halal is undecided for 35 where a bought thing decides (soy sauce, stock, vinegar, vanilla, ice cream, bought sauces) and no for Three-Cup Mushrooms, which names rice wine.
+- **41 countries are new to Kucino.** Their names come from the phone itself, as for the others; Kucino keeps no list of names or flags.
+- **The menu page is long:** 100 rows of two cards on a phone, about 33 screens. It scrolls as before and loads each picture only when it comes near. It has no parts and no search of its own; nothing was redesigned.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers. The test of dishes still to come allows the new vegetarian ones and nothing else.
+
+## 28 December, the 126 recipes of menus 4 to 10 (Claude)
+
+- **Every dish of The Vegetarian Table has its recipe:** 126 new ones, in English, Filipino and Italian. The ingredients, origin, drink and steps are the owner's book, doubled from two to four; water, salt, frying oil and bought parts are added and named in `unsure`. Helpers wrote them from the book and search extracts; nobody has cooked one.
+- **A second reader went through all 126** against the book, the pictures and the safety list, and changed 42. The main ones: Gallo Pinto's safety note now says how dried beans are made safe; Rice and Peas says why its beans are tinned; Num Ansom Chek soaks its rice in the fridge; Luqaimat fills the pan a third with oil, not half; poha, Som Tam Jay and bisi bele bath warn about whole nuts and small children; crema and sour cream ask for one without gelatine; herbs written in millilitres are in grams; Italian ranges said "25 o 30" and now say "25-30".
+- **What each dish holds:** the writers' facts are in `diet.json`. Halal is undecided for 40 of the 127 (was 35): pistachio baklava, knafeh, krompiruša (bought pastry), klepon (pandan paste) and Shwe Yin Aye (bought jelly and bread) are no longer called halal. Fifteen rows changed; `tools/allergy-facts.ts` then added sulphites to Three-Cup Mushrooms and changed no other dish.
+- **A Worcestershire sauce called vegetarian** no longer counts as fish in `tools/allergy-facts.ts` (Codex's domain: section 55 of the review request).
+- **Tests:** `tests/unit/drafts.test.ts` asks for a recipe for every vegetarian dish again and allows only khorkhog to be missing. 403 unit tests pass.
+
+## 29 December, the vegetarian menu by part of the world (Claude)
+
+- **For a person:** 200 dishes in one list were 33 screens. They now stand in eight parts, chosen by picture as in the European menu: East, Southeast, South and West Asia, Africa, Europe, the Americas, and the sweets of everywhere.
+- **How:** `content/menu/menus.json` keeps the dishes in that order and says where each part ends. The names of the parts come from the phone, by the numbers of the United Nations, so nothing had to be translated.
+- **Waiting:** vakalolo, isombe, matapa and kondowole show their pictures and "coming soon". Their recipes are in `content/menu/held` until a food expert has read them: raw cassava is poisonous.
+- **Tests:** every dish is in one part, each part has the picture of its own dish, and only sweets stand under sweets.
+
 ## 29 December, glass that bends and a drop that magnifies (Claude)
 
 - **For a person:** the bar and the round buttons bend the food behind them at the edge, as on iOS 27. A finger on the tabs lifts a drop of clear glass that stands proud of the bar, magnifies the mark under it, follows, and opens the tab it is let go over. Switches have the wide iOS knob, clear while pressed.

@@ -1,0 +1,263 @@
+{
+  "id": "chilaquiles_verdes",
+  "about": {
+    "en": "Crisp tortilla triangles tossed in a tangy roasted tomatillo salsa, topped with crema, crumbled fresh cheese and sliced onion.",
+    "fil": "Malutong na tatsulok na tortilla chips na hinalo sa maasim na inihaw na tomatillo salsa, may crema, dinurog na keso at hiniwang sibuyas.",
+    "it": "Triangoli di tortilla croccanti in una salsa di tomatillo arrostiti, con crema acida, formaggio fresco sbriciolato e cipolla a fette."
+  },
+  "drink": {
+    "en": "Agua de jamaica",
+    "fil": "Agua de jamaica (malamig na roselle)",
+    "it": "Agua de jamaica (infuso freddo di karkadè)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "Countrywide, a breakfast of leftover tortillas",
+    "fil": "Sa buong bansa, almusal mula sa tirang tortilla",
+    "it": "In tutto il paese, colazione con tortillas avanzate"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain corn tortilla chips",
+            "fil": "Plain na corn tortilla chips",
+            "it": "Tortilla chips di mais al naturale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatillos",
+            "fil": "Tomatillo",
+            "it": "Tomatillo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "husked",
+            "fil": "tinanggalan ng balat-papel",
+            "it": "senza il cartoccio"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fredda, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Serrano chillies",
+            "fil": "Siling serrano",
+            "it": "Peperoncini serrano"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "White onion",
+            "fil": "Puting sibuyas",
+            "it": "Cipolla bianca"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "half for the salsa, half for the top",
+            "fil": "kalahati sa salsa, kalahati sa ibabaw",
+            "it": "metà per la salsa, metà per guarnire"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh cilantro",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "most for the salsa, some for the top",
+            "fil": "karamihan sa salsa, kaunti sa ibabaw",
+            "it": "quasi tutto nella salsa, un po' per guarnire"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay (vegetable stock)",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Queso fresco",
+            "fil": "Queso fresco (malambot na kesong puti)",
+            "it": "Queso fresco (formaggio bianco fresco)"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Crema",
+            "fil": "Crema (Latin na sour cream)",
+            "it": "Crema acida (crema)"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "or thinned sour cream; without gelatine: read the label",
+            "fil": "o pinalabnaw na sour cream; walang gelatine: basahin ang label",
+            "it": "o panna acida diluita; senza gelatina: leggi l'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the tomatillos. Broil them with the chillies and half of the onion for 8 to 10 minutes, turning.",
+        "fil": "Hugasan ang tomatillo. I-broil kasama ang sili at kalahati ng sibuyas nang 8 hanggang 10 minuto, baligtarin.",
+        "it": "Sciacqua i tomatillo. Passali sotto il grill con i peperoncini e metà cipolla per 8-10 minuti, girandoli."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Blend the roasted vegetables with garlic, most of the cilantro and the stock. Season with salt.",
+        "fil": "I-blender ang inihaw na gulay kasama ang bawang, karamihan ng wansoy at sabaw. Timplahan ng asin.",
+        "it": "Frulla le verdure arrostite con aglio, quasi tutto il coriandolo e brodo. Sala."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the salsa in the oil in a wide pan for 5 minutes.",
+        "fil": "Pakuluan ang salsa sa mantika sa malapad na kawali nang 5 minuto.",
+        "it": "Sobbolli la salsa nell'olio in una padella larga per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fold in the chips for 30 seconds, so they keep some crunch.",
+        "fil": "Ihalo ang chips nang 30 segundo para may lutong pa.",
+        "it": "Unisci le tortilla chips per 30 secondi, così restano un po' croccanti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide between plates. Top with crumbled queso fresco and crema.",
+        "fil": "Hatiin sa mga plato. Lagyan ng dinurog na queso fresco at crema.",
+        "it": "Dividi nei piatti. Completa con queso fresco sbriciolato e crema."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Scatter the rest of the onion, thinly sliced, and the cilantro on top. Serve at once.",
+        "fil": "Ibudbod ang natitirang sibuyas na hiniwa nang manipis at wansoy. Ihain agad.",
+        "it": "Aggiungi la cipolla rimasta affettata fine e il coriandolo. Servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The broiler is very hot and the salsa spits in the pan: stand back. Use cheese and cream from pasteurised milk. Fridge leftover salsa within 2 hours.",
+    "fil": "Napakainit ng broiler at tumitilamsik ang salsa sa kawali: lumayo nang kaunti. Gumamit ng pasteurized na keso at cream. Ilagay sa ref ang tirang salsa sa loob ng 2 oras.",
+    "it": "Il grill è rovente e la salsa schizza in padella: stai un po' indietro. Usa formaggio e crema pastorizzati. Metti la salsa avanzata in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/marcela-valladolid/chilaquiles-with-roasted-tomatillo-salsa-recipe-1948902",
+      "title": "Chilaquiles with Roasted Tomatillo Salsa"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/16962-chilaquiles-verdes",
+      "title": "Chilaquiles Verdes"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the sour cream choice and the amount of cilantro. Nothing in the pictures is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cream line now asks for one without gelatine, which some thickened creams hold."
+}

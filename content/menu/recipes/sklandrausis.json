@@ -1,0 +1,250 @@
+{
+  "id": "sklandrausis",
+  "about": {
+    "en": "Little open rye tarts with a layer of mashed potato under sweet carrot purée, dusted with cinnamon.",
+    "fil": "Maliliit na bukas na rye tart na may niligis na patatas sa ilalim ng matamis na carrot purée, binudburan ng cinnamon.",
+    "it": "Piccole crostate aperte di segale con purè di patate sotto una crema dolce di carote, spolverate di cannella."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Black tea",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 45,
+    "wait": 0
+  },
+  "place": {
+    "en": "Kurzeme, in the west",
+    "fil": "Kurzeme, sa kanluran",
+    "it": "Curlandia (Kurzeme), a ovest"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and diced",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "sbucciate e a dadi"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and diced",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "pelate e a dadi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for two pots",
+            "fil": "para sa dalawang kaldero",
+            "it": "per due pentole"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "divide among water, mash and dough",
+            "fil": "hatiin sa tubig, mash at masa",
+            "it": "da dividere tra acqua, purè e impasto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour cream",
+            "fil": "Sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half for the potato, half for the carrot; without gelatine: read the label",
+            "fil": "kalahati sa patatas, kalahati sa karot; walang gelatine: basahin ang label",
+            "it": "metà per le patate, metà per le carote; senza gelatina: leggi l'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rye flour",
+            "fil": "Harina ng rye",
+            "it": "Farina di segale"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the dough",
+            "fil": "Mainit na tubig para sa masa",
+            "it": "Acqua calda per l'impasto"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "a spoonful more if it crumbles",
+            "fil": "dagdagan ng isang kutsara kung gumuguho",
+            "it": "un cucchiaio in più se si sbriciola"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for dusting",
+            "fil": "pambudbod",
+            "it": "per spolverare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the potatoes and carrots separately in salted water until soft, 15-20 minutes. Drain well.",
+        "fil": "Pakuluan nang magkahiwalay ang patatas at karot sa inasnang tubig hanggang lumambot, 15-20 minuto. Patuluing mabuti.",
+        "it": "Lessa separatamente patate e carote in acqua salata finché sono tenere, 15-20 minuti. Scola bene."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Mash the potatoes with salt and half the sour cream. Purée the carrots with sugar and the rest.",
+        "fil": "Ligisin ang patatas na may asin at kalahati ng sour cream. I-purée ang karot na may asukal at natirang sour cream.",
+        "it": "Schiaccia le patate con sale e metà della panna acida. Frulla le carote con zucchero e la panna rimasta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 200°C. Mix the rye flour, hot water, butter and a pinch of salt.",
+        "fil": "Painitin ang oven sa 200°C. Haluin ang harina ng rye, mainit na tubig, butter at kurot ng asin.",
+        "it": "Scalda il forno a 200°C. Impasta farina di segale, acqua calda, burro e un pizzico di sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll into 8 thin rounds. Pinch the rims up to make shallow tart shells on a lined tray.",
+        "fil": "Igulong sa 8 manipis na bilog. Pisilin pataas ang gilid para maging mababaw na tart sa tray na may sapin.",
+        "it": "Stendi 8 dischi sottili. Pizzica i bordi verso l'alto per formare gusci bassi su una teglia foderata."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread potato over the bases and top with carrot purée.",
+        "fil": "Ipahid ang patatas sa ilalim at patungan ng carrot purée.",
+        "it": "Stendi le patate sul fondo e coprile con la crema di carote."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake 20-25 minutes, until the rims are firm.",
+        "fil": "Ihurno nang 20-25 minuto, hanggang tumigas ang gilid.",
+        "it": "Cuoci 20-25 minuti, finché i bordi sono sodi."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Cool a little and dust with cinnamon.",
+        "fil": "Palamigin nang kaunti at budburan ng cinnamon.",
+        "it": "Lascia intiepidire e spolvera di cannella."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The dough starts with very hot water, so mix it with a spoon until warm. Put leftover tarts in the fridge within 2 hours.",
+    "fil": "Napakainit ng tubig sa masa, kaya haluin muna ng kutsara hanggang maligamgam. Ilagay sa ref ang tirang tart sa loob ng 2 oras.",
+    "it": "L'impasto parte con acqua molto calda: mescola con un cucchiaio finché è tiepido. Metti le crostatine avanzate in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/sklandrausis-latvian-vegetable-tart-498740",
+      "title": "Sklandrausis, Latvian vegetable tart"
+    },
+    {
+      "url": "https://latvianeats.com/sklandrausis/",
+      "title": "Sklandrausis"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. Eight tarts are made for four. The boiling water and salt are added. A baker should check that the dough of rye, water and butter alone holds its rim. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cream line now asks for one without gelatine, which some thickened creams hold."
+}

@@ -1,0 +1,198 @@
+{
+  "id": "luqaimat",
+  "about": {
+    "en": "Small yeast-raised dumplings with a crisp golden shell, coated in date syrup and toasted sesame.",
+    "fil": "Maliliit na dumpling na pinaalsa ng yeast, malutong at ginintuan sa labas, may date syrup at tinostang linga.",
+    "it": "Piccole frittelle lievitate con un guscio croccante e dorato, coperte di sciroppo di datteri e sesamo tostato."
+  },
+  "drink": {
+    "en": "Arabic coffee",
+    "fil": "Arabic coffee",
+    "it": "Caffè arabo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 25,
+    "wait": 60
+  },
+  "place": {
+    "en": "The Emirates and the neighbouring Gulf coast, often at sunset in Ramadan",
+    "fil": "Ang Emirates at karatig na baybayin ng Gulf, madalas sa paglubog ng araw tuwing Ramadan",
+    "it": "Gli Emirati e la vicina costa del Golfo, spesso al tramonto nel Ramadan"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito di birra istantaneo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cardamom",
+            "fil": "Giniling na cardamom",
+            "it": "Cardamomo in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lukewarm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": null,
+          "how": {
+            "en": "for deep frying",
+            "fil": "pamprito nang lubog",
+            "it": "per friggere"
+          }
+        },
+        {
+          "food": {
+            "en": "Date syrup",
+            "fil": "Date syrup",
+            "it": "Sciroppo di datteri"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Tinostang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk together the flour, cornstarch, yeast, sugar and cardamom. Beat in the water until thick and sticky.",
+        "fil": "Paghaluin ang harina, cornstarch, yeast, asukal at cardamom. Batihin kasama ang tubig hanggang lumapot at dumikit.",
+        "it": "Mescola farina, amido, lievito, zucchero e cardamomo. Sbatti con l'acqua fino a una pastella densa e appiccicosa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and leave in a warm spot for 1 hour, until bubbly and doubled.",
+        "fil": "Takpan at iwan sa mainit na lugar nang 1 oras, hanggang bumula at dumoble.",
+        "it": "Copri e lascia al caldo per 1 ora, finché fa bolle e raddoppia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat plenty of oil in a deep pan to 170°C, no more than a third full.",
+        "fil": "Painitin ang maraming mantika sa malalim na kaserola sa 170°C, hindi lalampas sa sangkatlo.",
+        "it": "Scalda abbondante olio in una pentola alta a 170°C, riempiendola al massimo per un terzo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "With 2 oiled teaspoons, drop small balls of batter into the oil, a few at a time.",
+        "fil": "Gamit ang 2 kutsaritang nilangisan, maghulog ng maliliit na bilog ng batter sa mantika, kaunti lang bawat salang.",
+        "it": "Con 2 cucchiaini unti, fai cadere nell'olio palline di pastella, poche per volta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry 4 to 5 minutes, turning, until golden and cooked through. Break one open to check.",
+        "fil": "Iprito nang 4 hanggang 5 minuto, binabaligtad, hanggang ginintuan at luto ang loob. Magbiyak ng isa para masiguro.",
+        "it": "Friggi 4-5 minuti, girando, finché sono dorate e cotte dentro. Aprine una per controllare."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Drain briefly, drizzle with the date syrup and sprinkle with sesame.",
+        "fil": "Patuluin sandali, buhusan ng date syrup at budburan ng linga.",
+        "it": "Scola un momento, irrora con lo sciroppo di datteri e cospargi di sesamo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Hot oil is dangerous: never leave the pan, keep water away, and cover with a lid if it flares. The dumplings stay very hot inside for a while.",
+    "fil": "Delikado ang mainit na mantika: huwag iwanan, ilayo ang tubig, at takpan kapag nagliyab. Matagal na napakainit ng loob ng dumpling.",
+    "it": "L'olio bollente è pericoloso: non lasciare la pentola, tieni lontana l'acqua e copri con un coperchio se prende fuoco. Dentro le frittelle restano a lungo roventi."
+  },
+  "checked": [
+    {
+      "url": "https://gulfnews.com/food/guide-cooking/guide-to-making-the-traditional-emirati-sweet---luqaimat-1.1627206667842",
+      "title": "Guide to making luqaimat"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/luqaimat-13116765",
+      "title": "Luqaimat"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The oil for frying is bought and its amount left open. The book's 170°C was not shown by the compared pages; it is kept. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the pan is filled a third with oil at most, not half, as in the other fried dishes."
+}

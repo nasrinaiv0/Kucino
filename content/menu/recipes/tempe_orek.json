@@ -1,0 +1,226 @@
+{
+  "id": "tempe_orek",
+  "about": {
+    "en": "Thin batons of tempeh fried until golden and nutty, then tossed with shallot, chilli, lime leaf and sweet soy that clings to the crisp edges.",
+    "fil": "Manipis na pahabang tempeh na ipiniritong ginintuan, saka hinaluan ng shallot, sili, dahon ng kaffir lime at matamis na toyo.",
+    "it": "Bastoncini sottili di tempeh fritti fino a dorare, poi saltati con scalogno, peperoncino, foglie di lime e soia dolce."
+  },
+  "drink": {
+    "en": "Iced jasmine tea",
+    "fil": "Malamig na jasmine tea",
+    "it": "Tè freddo al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "Java, where tempeh is made from fermented soybeans",
+    "fil": "Java, kung saan gawa sa pinaasim na soybeans ang tempeh",
+    "it": "Giava, dove il tempeh si fa con soia fermentata"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Tempeh",
+            "fil": "Tempeh",
+            "it": "Tempeh"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin batons",
+            "fil": "hiniwang manipis at pahaba",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Kaffir lime leaves",
+            "fil": "Dahon ng kaffir lime",
+            "it": "Foglie di lime kaffir"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "tough ribs removed",
+            "fil": "inalis ang matigas na tangkay",
+            "it": "senza la nervatura dura"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "mostly for the tempeh",
+            "fil": "karamihan para sa tempeh",
+            "it": "per lo più per il tempeh"
+          }
+        },
+        {
+          "food": {
+            "en": "Kecap manis",
+            "fil": "Kecap manis (matamis na toyo)",
+            "it": "Kecap manis (soia dolce)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind paste",
+            "fil": "Tamarind paste (sampalok)",
+            "it": "Pasta di tamarindo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the tempeh into thin batons. Slice the shallots, garlic and chillies. Remove the tough ribs from the lime leaves.",
+        "fil": "Hiwain nang manipis at pahaba ang tempeh. Hiwain ang shallot, bawang at sili. Alisin ang matigas na tangkay ng dahon ng lime.",
+        "it": "Taglia il tempeh a bastoncini. Affetta scalogni, aglio e peperoncini. Togli la nervatura dura alle foglie di lime."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry half of the tempeh in most of the oil for 6 to 8 minutes until golden. Drain.",
+        "fil": "Iprito ang kalahati ng tempeh sa karamihan ng mantika nang 6 hanggang 8 minuto hanggang mag-golden. Patuluin.",
+        "it": "Friggi metà del tempeh in quasi tutto l'olio da 6 a 8 minuti, finché è dorato. Scolalo."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Fry the other half for 6 to 8 minutes until golden and cooked through. Drain.",
+        "fil": "Iprito ang natirang kalahati nang 6 hanggang 8 minuto hanggang mag-golden at luto ang loob. Patuluin.",
+        "it": "Friggi l'altra metà da 6 a 8 minuti, finché è dorata e cotta dentro. Scolala."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Fry the shallots, garlic, chillies and lime leaves in the remaining oil for 2 minutes.",
+        "fil": "Igisa ang shallot, bawang, sili at dahon ng lime sa natirang mantika nang 2 minuto.",
+        "it": "Soffriggi scalogni, aglio, peperoncini e foglie di lime nell'olio rimasto per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the kecap manis, tamarind and water. Simmer 1 minute to thicken.",
+        "fil": "Idagdag ang kecap manis, tamarind at tubig. Pakuluan nang 1 minuto para lumapot.",
+        "it": "Unisci kecap manis, tamarindo e acqua. Fai sobbollire 1 minuto per addensare."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Toss in the tempeh and cook 1 minute until coated. Take out the leaves before serving.",
+        "fil": "Ihalo ang tempeh at lutuin nang 1 minuto hanggang mabalutan. Alisin ang dahon bago ihain.",
+        "it": "Unisci il tempeh e cuoci 1 minuto, finché è avvolto. Togli le foglie prima di servire."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Keep tempeh cold and use it by its date; white mould is normal, slime or a sour rotten smell is not. Refrigerate leftovers within 2 hours.",
+    "fil": "Panatilihing malamig ang tempeh at gamitin bago ang petsa; normal ang puting amag, hindi ang malansa o bulok na amoy. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Tieni il tempeh al freddo e usalo entro la data; la muffa bianca è normale, la patina viscida o l'odore di marcio no. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/sweet-soy-tempeh-tempe-manis/h7ppwr9ps",
+      "title": "Sweet soy tempeh (tempe manis)"
+    },
+    {
+      "url": "https://somethingcurated.com/2024/11/08/rahel-stephanie-javanese-tempe-orek",
+      "title": "Javanese tempe orek"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients. Kecap manis and tamarind paste are bought; some soy products are brewed with alcohol, so halal is left open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

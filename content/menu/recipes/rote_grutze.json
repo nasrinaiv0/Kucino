@@ -1,0 +1,154 @@
+{
+  "id": "rote_grutze",
+  "about": {
+    "en": "A glossy spoon dessert of tart red berries, softened with a little cold cream on top.",
+    "fil": "Makintab na panghimagas na gawa sa maaasim na pulang berry, pinalalambot ng kaunting malamig na cream sa ibabaw.",
+    "it": "Un dolce al cucchiaio lucido di frutti rossi aciduli, addolcito da un filo di panna fredda."
+  },
+  "drink": {
+    "en": "Peppermint tea",
+    "fil": "Peppermint tea",
+    "it": "Tisana alla menta piperita"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 10,
+    "wait": 150
+  },
+  "place": {
+    "en": "The north, shared with neighbouring Denmark",
+    "fil": "Sa hilaga, gayundin sa karatig na Denmark",
+    "it": "Il nord, come nella vicina Danimarca"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Mixed red berries",
+            "fil": "Halo-halong pulang berry",
+            "it": "Frutti rossi misti"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "such as redcurrants, raspberries, strawberries and pitted cherries; frozen ones work",
+            "fil": "gaya ng redcurrant, raspberry, strawberry at cherry na walang buto; puwede ang frozen",
+            "it": "per esempio ribes, lamponi, fragole e ciliegie snocciolate; vanno bene anche surgelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Red grape juice",
+            "fil": "Katas ng pulang ubas",
+            "it": "Succo d'uva rossa"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "24",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cream",
+            "fil": "Cream",
+            "it": "Panna"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold, pasteurised",
+            "fil": "malamig, pasteurized",
+            "it": "fredda, pastorizzata"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Set aside 6 tbsp of the cold juice. Bring the rest to a simmer with the sugar.",
+        "fil": "Magtabi ng 6 tbsp ng malamig na katas. Pakuluan nang mahina ang natira kasama ang asukal.",
+        "it": "Tieni da parte 6 cucchiai di succo freddo. Porta il resto a sobbollire con lo zucchero."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the berries and simmer for 4 minutes.",
+        "fil": "Idagdag ang mga berry at pakuluan nang mahina nang 4 minuto.",
+        "it": "Aggiungi i frutti e fai sobbollire per 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Mix the cornstarch with the reserved juice, stir it gently into the fruit and let it bubble for 1 minute.",
+        "fil": "Tunawin ang cornstarch sa itinabing katas, dahan-dahang ihalo sa prutas at hayaang kumulo nang 1 minuto.",
+        "it": "Sciogli l'amido nel succo tenuto da parte, uniscilo piano alla frutta e fai bollire per 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Cool, then refrigerate for 2 hours.",
+        "fil": "Palamigin, saka ilagay sa ref nang 2 oras.",
+        "it": "Lascia raffreddare, poi metti in frigo per 2 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon into bowls and pour cold cream over each serving.",
+        "fil": "Isandok sa mga mangkok at buhusan ng malamig na cream ang bawat isa.",
+        "it": "Distribuisci nelle ciotole e versa la panna fredda su ogni porzione."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The hot fruit spits and burns. Frozen berries must boil well before serving, never eat them straight from the bag here. Refrigerate within 2 hours.",
+    "fil": "Tumitilamsik at nakakapaso ang mainit na prutas. Ang frozen na berry ay kailangang kumulong mabuti, huwag kainin nang diretso mula sa pakete. Ilagay sa ref sa loob ng 2 oras.",
+    "it": "La frutta bollente schizza e scotta. I frutti di bosco surgelati devono bollire bene, non mangiarli direttamente dalla busta. Metti in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/rote-gr-tze-german-mixed-berry-pudding-91355",
+      "title": "Rote Grütze German Mixed Berry Pudding"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/red-berry-pudding-rote-grutze",
+      "title": "Red berry pudding (Rote Grütze)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The kinds of berry are read from the pictures; the book says only mixed red berries. The mint sprig and extra redcurrants on top in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

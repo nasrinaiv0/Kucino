@@ -1,0 +1,229 @@
+{
+  "id": "kashk_e_bademjan",
+  "about": {
+    "en": "Soft roasted eggplant folded with tangy kashk, a fermented dairy, and topped with golden onion, mint oil and crushed walnuts.",
+    "fil": "Malambot na inihaw na talong na hinaluan ng maasim na kashk (pinaasim na produktong gatas), may ginintuang sibuyas, mint at walnut sa ibabaw.",
+    "it": "Melanzane arrostite morbide con il kashk, un latticino fermentato e acidulo, con cipolla dorata, olio alla menta e noci."
+  },
+  "drink": {
+    "en": "Persian tea",
+    "fil": "Persian tea (matapang na black tea)",
+    "it": "Tè persiano"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 70,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home cooking; kashk gives the eggplant its sour note",
+    "fil": "Lutong-bahay; ang kashk ang nagpapaasim sa talong",
+    "it": "Cucina di casa; il kashk dà alle melanzane la nota acida"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettate"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Liquid kashk",
+            "fil": "Likidong kashk",
+            "it": "Kashk liquido"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pasteurised; look for \"vegetarian\" on the label",
+            "fil": "pasteurized; hanapin ang \"vegetarian\" sa label",
+            "it": "pastorizzato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "kashk is salty, so taste first",
+            "fil": "maalat na ang kashk kaya tikman muna",
+            "it": "il kashk è salato: assaggia prima"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried mint",
+            "fil": "Tuyong mint",
+            "it": "Menta secca"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Walnuts",
+            "fil": "Walnut",
+            "it": "Noci"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "tritate grosse"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Prick the eggplants and roast them at 220°C for 35 to 45 minutes until collapsed.",
+        "fil": "Tusukin ang talong at i-roast sa 220°C nang 35 hanggang 45 minuto hanggang lumambot at lumapat.",
+        "it": "Bucherella le melanzane e arrostiscile a 220°C da 35 a 45 minuti, finché collassano."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Scoop out the flesh and mash it.",
+        "fil": "Kayurin ang laman at ligisin.",
+        "it": "Preleva la polpa e schiacciala."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brown the sliced onions in the oil for 15 minutes. Lift out half of them and a little oil.",
+        "fil": "Papulahin ang sibuyas sa mantika nang 15 minuto. Hanguin ang kalahati at kaunting mantika.",
+        "it": "Rosola le cipolle nell'olio per 15 minuti. Metti da parte metà e un po' d'olio."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Add the garlic and turmeric to the pan and cook for 1 minute.",
+        "fil": "Idagdag sa kawali ang bawang at turmeric at lutuin nang 1 minuto.",
+        "it": "Aggiungi aglio e curcuma e cuoci 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Stir in the eggplant and kashk. Let it bubble gently for 8 minutes, following the kashk label. Add salt.",
+        "fil": "Ihalo ang talong at kashk. Hayaang kumulo nang mahina nang 8 minuto, sundin ang label ng kashk. Lagyan ng asin.",
+        "it": "Unisci melanzane e kashk. Fai sobbollire piano 8 minuti, seguendo l'etichetta del kashk. Regola di sale."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Warm the mint in the kept oil for 15 seconds.",
+        "fil": "Painitin ang mint sa itinabing mantika nang 15 segundo.",
+        "it": "Scalda la menta nell'olio tenuto per 15 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Top the dip with the mint oil, golden onion and crushed walnuts.",
+        "fil": "Lagyan ang ibabaw ng mint oil, ginintuang sibuyas at dinurog na walnut.",
+        "it": "Completa con l'olio alla menta, la cipolla dorata e le noci."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use pasteurised kashk, keep an opened jar cold, and let it bubble in the pan before eating. Refrigerate leftovers within 2 hours.",
+    "fil": "Gumamit ng pasteurized na kashk, ilagay sa ref ang bukas na garapon at pakuluin muna bago kainin. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa kashk pastorizzato, tieni al freddo il vasetto aperto e fallo sobbollire prima di mangiarlo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.alphafoodie.com/kashke-bademjan-persian-eggplant-dip/",
+      "title": "Kashke Bademjan (Persian Eggplant Dip)"
+    },
+    {
+      "url": "https://www.unicornsinthekitchen.com/kashke-bademjan-persian-eggplant-dip",
+      "title": "Kashke Bademjan"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients but a starting amount of salt. Some kashk is made with wheat, so wheat is listed as possible. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the safety note no longer lists milk and walnuts, which the allergen notice of the app says."
+}

@@ -1,0 +1,266 @@
+{
+  "id": "adas_polo",
+  "about": {
+    "en": "Basmati rice steamed with brown lentils, cinnamon and saffron, crowned with slowly browned onions and golden raisins.",
+    "fil": "Basmati rice na pinasingawan kasama ang brown lentils, cinnamon at saffron, may ibabaw na dahan-dahang pinakulay na sibuyas at golden raisins.",
+    "it": "Riso basmati cotto al vapore con lenticchie marroni, cannella e zafferano, coronato da cipolle dorate lentamente e uvetta chiara."
+  },
+  "drink": {
+    "en": "Rose tea",
+    "fil": "Rose tea",
+    "it": "Tè alla rosa"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 70,
+    "wait": 0
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "280",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown lentils",
+            "fil": "Brown lentils",
+            "it": "Lenticchie marroni"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the lentils",
+            "fil": "Tubig para sa lentils",
+            "it": "Acqua per le lenticchie"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa bigas",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the rice water, then more to taste",
+            "fil": "para sa tubig ng bigas, saka ayon sa panlasa",
+            "it": "per l'acqua del riso, poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": null,
+          "how": {
+            "en": "2 pinches, crushed",
+            "fil": "2 kurot, dinurog",
+            "it": "2 pizzichi, pestati"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the saffron",
+            "fil": "Mainit na tubig para sa saffron",
+            "it": "Acqua calda per lo zafferano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half for the pot, half for the onions",
+            "fil": "kalahati sa kaldero, kalahati sa sibuyas",
+            "it": "metà per la pentola, metà per le cipolle"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig para sa pagpapasingaw",
+            "it": "Acqua per la cottura a vapore"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Golden raisins",
+            "fil": "Golden raisins",
+            "it": "Uvetta chiara"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the lentils. Simmer them in their water until tender but whole, then drain.",
+        "fil": "Hugasan ang lentils. Pakuluan nang mahina sa tubig nito hanggang malambot pero buo pa, saka salain.",
+        "it": "Sciacqua le lenticchie. Cuocile piano nella loro acqua finché sono tenere ma intere, poi scolale."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Steep the saffron in its hot water.",
+        "fil": "Ibabad ang saffron sa mainit na tubig nito.",
+        "it": "Lascia in infusione lo zafferano nella sua acqua calda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rinse the rice. Boil it in the salted water until still firm in the middle, then drain.",
+        "fil": "Hugasan ang bigas. Pakuluan sa inasnang tubig hanggang matigas pa ang gitna, saka salain.",
+        "it": "Sciacqua il riso. Lessalo nell'acqua salata finché il centro è ancora sodo, poi scolalo."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Mix the rice with the lentils and cinnamon.",
+        "fil": "Haluin ang kanin sa lentils at cinnamon.",
+        "it": "Mescola il riso con le lenticchie e la cannella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Melt half the butter in a heavy pot. Pile in the rice. Pour the saffron water over in patches, then add the steaming water.",
+        "fil": "Tunawin ang kalahati ng butter sa makapal na kaldero. Ilagay ang kanin. Ibuhos nang patse-patse ang tubig na may saffron, saka ang tubig pampasingaw.",
+        "it": "Sciogli metà del burro in una pentola pesante. Versa il riso a cupola. Spargi a chiazze l'acqua allo zafferano, poi l'acqua per il vapore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover tightly and steam on the lowest heat.",
+        "fil": "Takpang mabuti at pasingawan sa pinakamahinang apoy.",
+        "it": "Copri bene e cuoci a fuoco bassissimo."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Meanwhile, brown the onions in the rest of the butter, stirring often.",
+        "fil": "Samantala, igisa ang sibuyas sa natirang butter hanggang maging brown, haluin nang madalas.",
+        "it": "Intanto fai dorare le cipolle nel resto del burro, mescolando spesso."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Add the raisins to the onions until they swell. Heap the rice on a plate and scatter them over.",
+        "fil": "Idagdag ang raisins sa sibuyas hanggang bumintog. Ilagay ang kanin sa plato at ibudbod sa ibabaw.",
+        "it": "Unisci l'uvetta alle cipolle finché si gonfia. Metti il riso nel piatto e spargi tutto sopra."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Do not leave cooked rice and lentils standing warm: chill leftovers within 2 hours and reheat until steaming hot all through.",
+    "fil": "Huwag hayaang nakatengga nang mainit-init ang kanin at lentils: ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang umuusok hanggang gitna.",
+    "it": "Non lasciare riso e lenticchie cotti al tiepido: metti in frigo gli avanzi entro 2 ore e riscaldali finché fumano fino al centro."
+  },
+  "checked": [
+    {
+      "url": "https://themediterraneandish.com/adas-polo-rice-and-lentils-recipe",
+      "title": "Adas polo, rice and lentils recipe"
+    },
+    {
+      "url": "https://www.food.com/recipe/adas-polo-persian-lentil-rice-w-caramelized-onions-and-raisins-510213",
+      "title": "Adas Polo (Persian Lentil Rice W/Caramelized Onions and Raisins)"
+    },
+    {
+      "url": "https://www.unicornsinthekitchen.com/adas-polo-persian-lentil-rice",
+      "title": "Adas Polo (Persian Lentil Rice)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The water for the lentils, the rice and the saffron, and the amount of salt, are added. The yogurt, herbs and radishes on the table in the pictures are sides and are left out. The book says 1 pinch of saffron for two. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

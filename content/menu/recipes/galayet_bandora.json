@@ -1,0 +1,199 @@
+{
+  "id": "galayet_bandora",
+  "about": {
+    "en": "Ripe tomatoes cooked down in olive oil with garlic and green chilli, eaten from the pan with warm flatbread.",
+    "fil": "Hinog na kamatis na niluto sa olive oil kasama ang bawang at siling berde, kinakain mula sa kawali gamit ang mainit na flatbread.",
+    "it": "Pomodori maturi cotti nell'olio con aglio e peperoncino verde, da mangiare dalla padella con pane piatto caldo."
+  },
+  "drink": {
+    "en": "Sage tea",
+    "fil": "Sage tea (tsaang sage)",
+    "it": "Tè alla salvia"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "A shared tomato skillet of home cooking",
+    "fil": "Kamatis sa kawali na pinagsasaluhan",
+    "it": "Padellata di pomodori da condividere"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Ripe tomatoes",
+            "fil": "Hinog na kamatis",
+            "it": "Pomodori maturi"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cored, in small chunks",
+            "fil": "inalisan ng ubod, hiniwang maliliit",
+            "it": "senza torsolo, a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Flatbreads",
+            "fil": "Flatbread",
+            "it": "Pane piatto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronto"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Core the tomatoes and cut them into small chunks, keeping the juice. Slice the garlic and chillies thinly.",
+        "fil": "Alisan ng ubod ang kamatis at hiwaing maliliit, itabi ang katas. Hiwain nang manipis ang bawang at sili.",
+        "it": "Togli il torsolo ai pomodori e tagliali a pezzetti, tenendo il succo. Affetta sottili aglio e peperoncini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the olive oil in a wide skillet. Soften the chillies and garlic for 1 minute without browning.",
+        "fil": "Initin ang olive oil sa malapad na kawali. Igisa ang sili at bawang nang 1 minuto, huwag papulahin.",
+        "it": "Scalda l'olio in una padella larga. Fai appassire peperoncini e aglio 1 minuto senza dorarli."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes with their juice, salt and pepper.",
+        "fil": "Ilagay ang kamatis kasama ang katas, asin at paminta.",
+        "it": "Aggiungi i pomodori con il succo, sale e pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer uncovered for 15 to 20 minutes until thick but still chunky.",
+        "fil": "Pakuluan nang walang takip nang 15 hanggang 20 minuto hanggang lumapot pero buo-buo pa.",
+        "it": "Fai sobbollire scoperto da 15 a 20 minuti, finché il sugo è denso ma ancora a pezzi."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Warm the flatbreads in a dry pan for 30 seconds on each side.",
+        "fil": "Painitin ang flatbread sa tuyong kawali nang 30 segundo bawat panig.",
+        "it": "Scalda il pane in padella asciutta 30 secondi per lato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve the tomatoes in their skillet, with the bread for dipping.",
+        "fil": "Ihain ang kamatis sa kawali nito, may tinapay na pansawsaw.",
+        "it": "Servi i pomodori nella padella, con il pane da intingere."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The skillet stays very hot at the table, so set it on a board and wrap the handle. Refrigerate leftovers within 2 hours.",
+    "fil": "Mananatiling napakainit ang kawali sa mesa kaya ipatong sa sangkalan at balutan ang hawakan. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La padella resta bollente in tavola: appoggiala su un tagliere e avvolgi il manico. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.spinneys.com/en-ae/recipes/galayet-bandora-jordanian-fried-tomatoes/",
+      "title": "Galayet bandora (Jordanian fried tomatoes)"
+    },
+    {
+      "url": "https://littlesunnykitchen.com/galayet-bandora/",
+      "title": "Galayet bandora"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. Nothing is added to the book ingredients; the onion and pine nuts of some published recipes are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

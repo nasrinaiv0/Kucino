@@ -1,0 +1,149 @@
+{
+  "id": "poached_pears",
+  "about": {
+    "en": "Whole pears poached in a vanilla and lemon syrup until tender. Served cool, with a little of the syrup around them.",
+    "fil": "Buong peras na niluto sa syrup na may vanilla at lemon hanggang lumambot. Inihahain nang malamig, may kaunting syrup sa paligid.",
+    "it": "Pere intere cotte in uno sciroppo di vaniglia e limone fino a diventare tenere. Si servono fresche, con un po' di sciroppo."
+  },
+  "drink": {
+    "en": "Verbena tea",
+    "fil": "Verbena tea",
+    "it": "Tisana alla verbena"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 30,
+    "wait": 60
+  },
+  "place": {
+    "en": "Home kitchens all over the country",
+    "fil": "Mga kusina sa bahay sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Firm pears",
+            "fil": "Matigas pang peras",
+            "it": "Pere sode"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Vanilla pod",
+            "fil": "Vanilla pod",
+            "it": "Baccello di vaniglia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "split lengthwise",
+            "fil": "hiniwa nang pahaba",
+            "it": "inciso per il lungo"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon peel strips",
+            "fil": "Hiniwang balat ng lemon",
+            "it": "Strisce di scorza di limone"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the pears and leave the stems on. Cut a thin slice off each base so they can stand.",
+        "fil": "Balatan ang peras at iwan ang tangkay. Hiwaan nang manipis ang puwitan para makatayo.",
+        "it": "Sbuccia le pere lasciando il picciolo. Taglia una fettina alla base perché stiano in piedi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "In a pot that holds the pears snugly, dissolve the sugar in the water with the vanilla and lemon peel.",
+        "fil": "Sa kalderong kasya lang ang peras, tunawin ang asukal sa tubig kasama ang vanilla at balat ng lemon.",
+        "it": "In una pentola che contenga le pere di misura, sciogli lo zucchero nell'acqua con vaniglia e scorza di limone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the pears and cover them with a circle of baking paper with a small hole in the middle.",
+        "fil": "Ilagay ang peras at takpan ng bilog na baking paper na may maliit na butas sa gitna.",
+        "it": "Aggiungi le pere e coprile con un disco di carta forno con un piccolo foro al centro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer gently for 20 minutes, turning once, until a thin knife slides in easily.",
+        "fil": "Pakuluan nang mahina nang 20 minuto, baligtarin nang isang beses, hanggang madaling tumusok ang manipis na kutsilyo.",
+        "it": "Fai sobbollire piano per 20 minuti, girando una volta, finché un coltellino entra senza fatica."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Let the pears cool in the syrup, then chill them. Serve with a little of the syrup.",
+        "fil": "Palamigin ang peras sa syrup, saka ilagay sa ref. Ihain nang may kaunting syrup.",
+        "it": "Lascia raffreddare le pere nello sciroppo, poi mettile in frigo. Servile con un po' di sciroppo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The hot syrup burns: lift the pears gently with a slotted spoon. Put them in the fridge within 2 hours, in their syrup, and eat within 3 days.",
+    "fil": "Nakakapaso ang mainit na syrup: dahan-dahang hanguin ang peras gamit ang butas-butas na sandok. Ilagay sa ref sa loob ng 2 oras, kasama ang syrup, at ubusin sa loob ng 3 araw.",
+    "it": "Lo sciroppo bollente scotta: solleva le pere con delicatezza con una schiumarola. Mettile in frigo nel loro sciroppo entro 2 ore e consumale entro 3 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.onceuponachef.com/recipes/poached-pears.html",
+      "title": "Poached Pears"
+    },
+    {
+      "url": "https://thehappyfoodie.co.uk/recipes/poached-pears-with-vanilla-and-cinnamon/",
+      "title": "Poached pears with vanilla and cinnamon"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The slice off the base and the turning are added. Firm pears can need longer than the book's 20 minutes, so the knife test decides. The mint leaf and lemon slice in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

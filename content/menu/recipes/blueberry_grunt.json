@@ -1,0 +1,184 @@
+{
+  "id": "blueberry_grunt",
+  "about": {
+    "en": "Soft dumplings steamed on top of juicy stewed blueberries, stained deep violet where they meet.",
+    "fil": "Malambot na dumpling na pinasingawan sa ibabaw ng makatas na nilutong blueberry, nagkukulay ube kung saan nagdidikit.",
+    "it": "Morbidi gnocchi di pasta cotti sopra mirtilli succosi stufati, tinti di viola dove si toccano."
+  },
+  "drink": {
+    "en": "Breakfast tea",
+    "fil": "Breakfast tea (matapang na tsaa)",
+    "it": "Tè nero del mattino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Atlantic provinces",
+    "fil": "Mga lalawigang Atlantiko",
+    "it": "Le province atlantiche"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Blueberries",
+            "fil": "Blueberry",
+            "it": "Mirtilli"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh or frozen",
+            "fil": "sariwa o frozen",
+            "it": "freschi o surgelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito in polvere per dolci"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "freddo"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the berries with the sugar and water in a wide covered pot for 5 minutes.",
+        "fil": "Pakuluan nang mahina ang berries, asukal at tubig sa malapad na kalderong may takip nang 5 minuto.",
+        "it": "Fai sobbollire i mirtilli con zucchero e acqua in una pentola larga coperta per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Rub the butter into the flour and baking powder.",
+        "fil": "Lamasin ang butter sa harina at baking powder.",
+        "it": "Sfrega il burro con farina e lievito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the milk to make a soft dough.",
+        "fil": "Ihalo ang gatas para maging malambot na masa.",
+        "it": "Unisci il latte fino a un impasto morbido."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Drop 8 spoonfuls of dough onto the fruit and cover tightly.",
+        "fil": "Maglagay ng 8 kutsarang masa sa ibabaw ng prutas at takpan nang mahigpit.",
+        "it": "Versa 8 cucchiaiate di impasto sulla frutta e copri bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer gently for 15 minutes without lifting the lid.",
+        "fil": "Pakuluan nang mahina 15 minuto nang hindi binubuksan ang takip.",
+        "it": "Fai sobbollire piano 15 minuti senza sollevare il coperchio."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Split one dumpling to check it is cooked through, then serve warm.",
+        "fil": "Biyakin ang isang dumpling para matiyak na luto, saka ihain nang mainit-init.",
+        "it": "Apri uno gnocco per controllare che sia cotto, poi servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Open the lid away from you, as the steam burns, and keep the heat low so the sugary fruit does not catch. Put leftovers in the fridge within 2 hours.",
+    "fil": "Buksan ang takip nang palayo dahil nakakapaso ang singaw, at mahinang apoy para hindi masunog ang matamis na prutas. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Apri il coperchio lontano da te, il vapore scotta, e tieni il fuoco basso perché la frutta zuccherata non attacchi. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://thecanadianencyclopedia.ca/en/article/blueberry-grunt",
+      "title": "Blueberry grunt"
+    },
+    {
+      "url": "https://www.kellyneil.com/nova-scotia-blueberry-grunt/",
+      "title": "Nova Scotia blueberry grunt"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Eight dumplings are made for four. Nothing is added to the ingredients. The scoop of ice cream in one picture is not in the book and is left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

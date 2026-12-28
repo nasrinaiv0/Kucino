@@ -1,0 +1,224 @@
+{
+  "id": "gallo_pinto",
+  "about": {
+    "en": "Black beans and rice fried with red pepper and onion, finished with cilantro and a splash of tangy salsa Lizano.",
+    "fil": "Sinangag na may black beans, pulang bell pepper at sibuyas, tinapos sa wansoy at kaunting maasim-asim na salsa Lizano.",
+    "it": "Fagioli neri e riso saltati con peperone rosso e cipolla, con coriandolo e un tocco di salsa Lizano dal gusto vivace."
+  },
+  "drink": {
+    "en": "Costa Rican coffee",
+    "fil": "Kapeng Costa Rica",
+    "it": "Caffè della Costa Rica"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 15,
+    "wait": 0
+  },
+  "place": {
+    "en": "Countrywide, a breakfast staple",
+    "fil": "Sa buong bansa, karaniwang almusal",
+    "it": "In tutto il paese, a colazione"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked rice, chilled",
+            "fil": "Lutong kanin, pinalamig",
+            "it": "Riso cotto, freddo di frigo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cooked the day before and kept in the fridge",
+            "fil": "niluto kahapon at itinago sa ref",
+            "it": "cotto il giorno prima e tenuto in frigo"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked black beans",
+            "fil": "Lutong black beans",
+            "it": "Fagioli neri cotti"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned, or cooked from dried as the safety note says",
+            "fil": "de-lata, o niluto mula sa tuyo ayon sa paalala sa kaligtasan",
+            "it": "in scatola, o cotti da secchi come indica la nota di sicurezza"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean cooking liquid",
+            "fil": "Sabaw ng beans",
+            "it": "Liquido di cottura dei fagioli"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "or the liquid from the tin",
+            "fil": "o ang sabaw mula sa lata",
+            "it": "o il liquido della scatola"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper",
+            "fil": "Pulang bell pepper",
+            "it": "Peperone rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "vegetable oil",
+            "fil": "vegetable oil",
+            "it": "olio vegetale"
+          }
+        },
+        {
+          "food": {
+            "en": "Salsa Lizano",
+            "fil": "Salsa Lizano",
+            "it": "Salsa Lizano"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh cilantro",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Dice the onion and red pepper finely. Fry them in the oil on medium heat for 5 minutes.",
+        "fil": "Hiwaing pino ang sibuyas at bell pepper. Igisa sa mantika sa katamtamang apoy nang 5 minuto.",
+        "it": "Taglia fine cipolla e peperone. Soffriggili nell'olio a fuoco medio per 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Stir in the beans, their liquid and the salsa Lizano. Simmer for 3 minutes.",
+        "fil": "Ihalo ang beans, ang sabaw nito at salsa Lizano. Pakuluan nang mahina nang 3 minuto.",
+        "it": "Unisci fagioli, il loro liquido e la salsa Lizano. Sobbolli 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Break up the cold rice with your fingers or a fork and fold it into the pan.",
+        "fil": "Paghiwa-hiwalayin ang malamig na kanin gamit ang daliri o tinidor at ihalo sa kawali.",
+        "it": "Sgrana il riso freddo con le dita o una forchetta e uniscilo in padella."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir-fry for 5 minutes, until steaming hot all the way through.",
+        "fil": "Igisa nang 5 minuto hanggang umuusok sa init hanggang gitna.",
+        "it": "Salta per 5 minuti, finché è fumante anche al centro."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Season with salt. Fold in the chopped cilantro just before serving.",
+        "fil": "Timplahan ng asin. Ihalo ang tinadtad na wansoy bago ihain.",
+        "it": "Regola di sale. Unisci il coriandolo poco prima di servire."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cool cooked rice fast, put it in the fridge within 1 hour and use it within a day. Reheat until steaming hot, and only once. Dried beans must soak overnight and boil hard for 10 minutes before any gentle simmer.",
+    "fil": "Palamigin agad ang lutong kanin, ilagay sa ref sa loob ng 1 oras at gamitin sa loob ng isang araw. Initin hanggang umuusok, at minsan lang. Ang tuyong beans ay ibabad magdamag at pakuluan nang malakas nang 10 minuto bago hinaan ang apoy.",
+    "it": "Raffredda subito il riso cotto, mettilo in frigo entro 1 ora e usalo entro un giorno. Riscaldalo finché è fumante, e una volta sola. I fagioli secchi vanno ammollati una notte e bolliti forte 10 minuti prima di sobbollire."
+  },
+  "checked": [
+    {
+      "url": "https://stripedspatula.com/gallo-pinto",
+      "title": "Gallo pinto"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/16071-gallo-pinto-costa-rican-beans-and-rice",
+      "title": "Gallo Pinto (Costa Rican Beans and Rice)"
+    },
+    {
+      "url": "https://www.fao.org/3/br127e/br127e.pdf",
+      "title": "FAO recipe card with gallo pinto"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: that the rice is from the day before, the tinned liquid as a choice and how to break up the rice. The pictures also show fried plantain, avocado and a tomato salsa as sides, which the book does not name and are left out. Salsa Lizano labels differ, so its allergens must be read from the bottle. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the safety note now says how dried beans are made safe, which the bean line already pointed to."
+}

@@ -1,0 +1,173 @@
+{
+  "id": "mouhalabieh",
+  "about": {
+    "en": "A cool white milk pudding scented with orange blossom water, topped with chopped pistachios and dried rose petals.",
+    "fil": "Malamig at puting pudding na gatas na may bango ng orange blossom water, may tinadtad na pistachio at tuyong talulot ng rosas.",
+    "it": "Un fresco budino bianco di latte profumato ai fiori d'arancio, con pistacchi tritati e petali di rosa essiccati."
+  },
+  "drink": {
+    "en": "Mint tea",
+    "fil": "Mint tea",
+    "it": "Tè alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 10,
+    "wait": 180
+  },
+  "place": {
+    "en": "The whole country and the wider Levant, often in small glasses",
+    "fil": "Sa buong bansa at sa Levant, madalas sa maliliit na baso",
+    "it": "Tutto il paese e il Levante, spesso in piccoli bicchieri"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole milk",
+            "fil": "Whole milk",
+            "it": "Latte intero"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "160 ml of it cold, to start",
+            "fil": "160 ml nito malamig, pang-umpisa",
+            "it": "160 ml freddi, per cominciare"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Orange blossom water",
+            "fil": "Orange blossom water",
+            "it": "Acqua di fiori d'arancio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Pistachios",
+            "fil": "Pistachio",
+            "it": "Pistacchi"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shelled, unsalted",
+            "fil": "walang balat, walang asin",
+            "it": "sgusciati, non salati"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried culinary rose petals",
+            "fil": "Tuyong talulot ng rosas na pangkain",
+            "it": "Petali di rosa essiccati per uso alimentare"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk the cornstarch with 160 ml of the milk, cold, until smooth. Coarsely chop the pistachios.",
+        "fil": "Batihin ang cornstarch sa 160 ml ng malamig na gatas hanggang pino. Tadtarin nang magaspang ang pistachio.",
+        "it": "Sciogli l'amido in 160 ml di latte freddo fino a che è liscio. Trita grossolanamente i pistacchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the remaining milk with the sugar until steaming. Slowly whisk in the cornstarch mixture.",
+        "fil": "Initin ang natirang gatas at asukal hanggang umusok. Dahan-dahang ibati ang tinunaw na cornstarch.",
+        "it": "Scalda il latte rimasto con lo zucchero finché fuma. Versa piano l'amido sciolto, mescolando con la frusta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bring to a gentle bubble and whisk continuously for 2 minutes.",
+        "fil": "Pakuluin nang mahina at tuloy-tuloy na batihin nang 2 minuto.",
+        "it": "Porta a un leggero bollore e mescola senza sosta per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Off the heat, stir in the orange blossom water.",
+        "fil": "Alisin sa apoy at ihalo ang orange blossom water.",
+        "it": "Fuori dal fuoco, unisci l'acqua di fiori d'arancio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide between 4 glasses. Cool briefly, then chill for 3 hours.",
+        "fil": "Hatiin sa 4 na baso. Palamigin sandali, saka ilagay sa ref nang 3 oras.",
+        "it": "Dividi in 4 bicchieri. Lascia intiepidire, poi metti in frigo per 3 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Finish with the pistachios and rose petals.",
+        "fil": "Lagyan ng pistachio at talulot ng rosas sa ibabaw.",
+        "it": "Completa con pistacchi e petali di rosa."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Milk puddings must chill: put them in the fridge within 2 hours and eat within 2 days. Use only rose petals sold as food.",
+    "fil": "Kailangang palamigin ang pudding na gatas: ilagay sa ref sa loob ng 2 oras at ubusin sa loob ng 2 araw. Talulot na ibinebentang pangkain lang ang gamitin.",
+    "it": "I budini di latte vanno al freddo: mettili in frigo entro 2 ore e consumali entro 2 giorni. Usa solo petali venduti per uso alimentare."
+  },
+  "checked": [
+    {
+      "url": "https://tasteofbeirut.com/milk-pudding-muhallabiyeh-2",
+      "title": "Milk pudding (muhallabiyeh)"
+    },
+    {
+      "url": "https://feelgoodfoodie.net/recipe/muhallabia/",
+      "title": "Muhallabia"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Nothing was added to the ingredients. Two pictures show a pudding turned out as a dome on a plate; the book sets it in glasses, which is kept (a mould would need more starch). The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,222 @@
+{
+  "id": "dholl_puri",
+  "about": {
+    "en": "Thin soft flatbreads filled with finely ground yellow split peas, turmeric and cumin, folded around warm bean curry.",
+    "fil": "Manipis at malambot na flatbread na may palamang giniling na dilaw na split peas, turmeric at cumin, itinutupi sa mainit na bean curry.",
+    "it": "Sottili focaccine morbide ripiene di piselli gialli spezzati macinati, curcuma e cumino, piegate attorno a un curry di fagioli caldo."
+  },
+  "drink": {
+    "en": "Vanilla tea",
+    "fil": "Vanilla tea",
+    "it": "Tè alla vaniglia"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 60,
+    "wait": 20
+  },
+  "place": {
+    "en": "Street stalls across the island",
+    "fil": "Mga tindahan sa kalye sa buong isla",
+    "it": "Le bancarelle di tutta l'isola"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Yellow split peas",
+            "fil": "Dilaw na split peas",
+            "it": "Piselli gialli spezzati"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Giniling na turmeric",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the peas",
+            "fil": "Tubig para sa peas",
+            "it": "Acqua per i piselli"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the peas, half for the dough",
+            "fil": "kalahati sa peas, kalahati sa masa",
+            "it": "metà per i piselli, metà per l'impasto"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "dagdagan nang kaunti sa pagrolyo",
+            "it": "più un poco per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half in the dough, half for cooking",
+            "fil": "kalahati sa masa, kalahati sa pagluluto",
+            "it": "metà nell'impasto, metà per la cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked vegetarian bean curry",
+            "fil": "Lutong vegetarian na bean curry",
+            "it": "Curry di fagioli vegetariano già cotto"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought or made ahead; look for \"vegetarian\" on the label",
+            "fil": "nabibili o niluto na; hanapin ang \"vegetarian\" sa label",
+            "it": "comprato o già fatto; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the split peas with the turmeric in water until tender but whole, about 30 minutes.",
+        "fil": "Pakuluan nang mahina ang split peas at turmeric sa tubig hanggang malambot pero buo, mga 30 minuto.",
+        "it": "Cuoci i piselli con la curcuma nell'acqua finché sono teneri ma interi, circa 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Keep 200 ml of the water. Drain the peas very well and let them cool.",
+        "fil": "Magtabi ng 200 ml ng tubig. Patuluing mabuti ang peas at palamigin.",
+        "it": "Tieni 200 ml di acqua di cottura. Scola benissimo i piselli e lasciali raffreddare."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grind the peas to fine dry crumbs with the cumin and half the salt.",
+        "fil": "Gilingin ang peas nang pino at tuyo kasama ang cumin at kalahati ng asin.",
+        "it": "Macina i piselli in briciole fini e asciutte con cumino e metà del sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Knead flour, half the oil, remaining salt and enough kept pea water to a soft dough. Rest.",
+        "fil": "Masahin ang harina, kalahati ng mantika, natirang asin at sapat na itinabing tubig ng peas hanggang malambot. Pagpahingahin.",
+        "it": "Impasta farina, metà dell'olio, il sale rimasto e l'acqua dei piselli tenuta da parte quanto basta. Lascia riposare."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Make 12 balls. Fill each with peas, seal and roll out thin on a floured surface.",
+        "fil": "Gumawa ng 12 bola. Palamanan ng peas, isara at irolyo nang manipis sa hinarinahang mesa.",
+        "it": "Fai 12 palline. Riempile di piselli, sigilla e stendile sottili su un piano infarinato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush with oil and cook on a hot griddle, 1 to 2 minutes per side.",
+        "fil": "Pahiran ng mantika at lutuin sa mainit na kawali, 1 hanggang 2 minuto bawat panig.",
+        "it": "Spennella d'olio e cuoci su una piastra calda, 1-2 minuti per lato."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Heat the curry until bubbling. Fold the flatbreads around it and serve.",
+        "fil": "Initin ang curry hanggang kumulo. Itupi ang flatbread sa palibot nito at ihain.",
+        "it": "Scalda il curry fino al bollore. Piega le focaccine attorno e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Heat the curry until it bubbles all through. Chill leftover peas and curry within 2 hours.",
+    "fil": "Initin ang curry hanggang kumulo ang lahat. Ilagay sa ref ang tirang peas at curry sa loob ng 2 oras.",
+    "it": "Scalda il curry finché bolle tutto. Metti in frigo piselli e curry avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/dholl-puri/b2etefbe6",
+      "title": "Dholl puri (SBS Food)"
+    },
+    {
+      "url": "https://www.cookshideout.com/mauritian-dholl-puri-recipe",
+      "title": "Mauritian dholl puri"
+    },
+    {
+      "url": "https://www.internationalcuisine.com/mauritius-dholl-puri/",
+      "title": "Mauritius dholl puri"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The water for the peas is added; the bean curry is bought or made ahead, with no recipe here. Peas may need more than 30 minutes. The cabbage salad in one picture is a side and is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

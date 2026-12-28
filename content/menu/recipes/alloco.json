@@ -1,0 +1,245 @@
+{
+  "id": "alloco",
+  "about": {
+    "en": "Chunks of ripe plantain fried until the edges caramelize, with a hot tomato, onion and chile sauce.",
+    "fil": "Malalaking hiwa ng hinog na saging na saba, piniprito hanggang mag-caramelize ang gilid, may maanghang na sawsawang kamatis, sibuyas at sili.",
+    "it": "Pezzi di platano maturo fritti finché i bordi caramellano, con una salsa piccante di pomodoro, cipolla e peperoncino."
+  },
+  "drink": {
+    "en": "Fresh pineapple juice",
+    "fil": "Sariwang pineapple juice",
+    "it": "Succo d'ananas fresco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Street stalls and open-air eateries",
+    "fil": "Mga tindahan sa kalye at kainang bukas",
+    "it": "Bancarelle e trattorie all'aperto"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sawsawan",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Oil for the sauce",
+            "fil": "Mantika para sa sawsawan",
+            "it": "Olio per la salsa"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiati"
+          }
+        },
+        {
+          "food": {
+            "en": "Scotch bonnet chile",
+            "fil": "Scotch bonnet na sili",
+            "it": "Peperoncino Scotch bonnet"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "very hot; minced",
+            "fil": "napakaanghang; tinadtad",
+            "it": "molto piccante; tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime juice",
+            "fil": "Katas ng dayap",
+            "it": "Succo di lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Plantains",
+        "fil": "Saging",
+        "it": "Platani"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ripe plantains",
+            "fil": "Hinog na saging na saba (plantain)",
+            "it": "Platani maturi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "yellow with black spots",
+            "fil": "dilaw na may itim na batik",
+            "it": "gialli con macchie nere"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough for 4 cm in a deep pan",
+            "fil": "sapat para sa 4 cm sa malalim na kawali",
+            "it": "quanto basta per 4 cm in una padella fonda"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the plantain",
+            "fil": "Asin para sa saging",
+            "it": "Sale per i platani"
+          },
+          "amount": null,
+          "how": {
+            "en": "a light sprinkle",
+            "fil": "kaunting budbod",
+            "it": "un pizzico"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soften the onion in the sauce oil. Add the tomatoes, chile and salt.",
+        "fil": "Igisa ang sibuyas sa mantika hanggang lumambot. Ilagay ang kamatis, sili at asin.",
+        "it": "Fai appassire la cipolla nell'olio. Unisci pomodori, peperoncino e sale."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Simmer until thick.",
+        "fil": "Pakuluan nang mahina hanggang lumapot.",
+        "it": "Cuoci a fuoco dolce finché è densa."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the lime juice and set aside.",
+        "fil": "Ihalo ang katas ng dayap at itabi.",
+        "it": "Unisci il succo di lime e metti da parte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Peel the plantains and cut thick diagonal pieces.",
+        "fil": "Balatan ang saging at hiwain nang makapal at pahilis.",
+        "it": "Sbuccia i platani e tagliali a pezzi spessi in diagonale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat 4 cm of oil in a deep pan to 175°C.",
+        "fil": "Initin ang 4 cm na mantika sa malalim na kawali sa 175°C.",
+        "it": "Scalda 4 cm di olio in una padella fonda a 175°C."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in batches until golden brown, turning.",
+        "fil": "Iprito nang paunti-unti hanggang golden brown, baligtarin.",
+        "it": "Friggi a gruppi finché sono dorati e bruni, girandoli."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Drain on paper, salt lightly and serve with the sauce.",
+        "fil": "Patuluin sa papel, asnan nang bahagya at ihain kasama ang sawsawan.",
+        "it": "Scola su carta, sala appena e servi con la salsa."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never fill the pan more than a third with oil, keep a lid nearby and never put water on burning oil. Wash your hands after cutting the chile.",
+    "fil": "Huwag lalampas sa sangkatlo ng kawali ang mantika, maghanda ng takip at huwag buhusan ng tubig ang nagliliyab na mantika. Maghugas ng kamay pagkahiwa ng sili.",
+    "it": "Non riempire d'olio più di un terzo della padella, tieni vicino un coperchio e mai acqua sull'olio in fiamme. Lava le mani dopo il peperoncino."
+  },
+  "checked": [
+    {
+      "url": "https://arousingappetites.com/alloco-ivorian-fried-plantains/",
+      "title": "Alloco: Ivorian Fried Plantains"
+    },
+    {
+      "url": "https://www.theafricangourmet.com/2013/12/alloco-fried-plantains-with-tomato.html",
+      "title": "Alloco, fried plantains with tomato"
+    },
+    {
+      "url": "https://kelianfood.com/en/the-best-alloco-recipe-with-all-my-tips",
+      "title": "The best alloco recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amount of salt and the frying oil are added. The pineapple in the pictures belongs to the juice and is not in the dish. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

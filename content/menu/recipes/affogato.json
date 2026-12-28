@@ -1,0 +1,113 @@
+{
+  "id": "affogato",
+  "about": {
+    "en": "Cold vanilla gelato with hot espresso poured over it. Eat it at once, while the edges melt.",
+    "fil": "Malamig na vanilla gelato na binuhusan ng mainit na espresso. Kainin agad habang natutunaw ang gilid.",
+    "it": "Gelato alla vaniglia freddo con sopra un espresso bollente. Si mangia subito, mentre i bordi si sciolgono."
+  },
+  "drink": {
+    "en": "Sparkling water",
+    "fil": "Sparkling water",
+    "it": "Acqua frizzante"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 5,
+    "cook": 5,
+    "wait": 10
+  },
+  "place": {
+    "en": "Cafés and ice cream parlours",
+    "fil": "Mga café at gelateria",
+    "it": "Caffè e gelaterie"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Vanilla gelato, scoops",
+            "fil": "Vanilla gelato, mga scoop",
+            "it": "Gelato alla vaniglia, palline"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Espresso",
+            "fil": "Espresso",
+            "it": "Caffè espresso"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "4 short shots, freshly made",
+            "fil": "4 na maikling shot, bagong gawa",
+            "it": "4 caffè ristretti, appena fatti"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Chill 4 small cups or glasses in the freezer or fridge for 10 minutes.",
+        "fil": "Palamigin ang 4 na maliit na tasa o baso sa freezer o ref nang 10 minuto.",
+        "it": "Raffredda 4 coppette o bicchieri in freezer o in frigo per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Put 2 scoops of gelato into each chilled cup.",
+        "fil": "Maglagay ng 2 scoop ng gelato sa bawat malamig na tasa.",
+        "it": "Metti 2 palline di gelato in ogni coppetta fredda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brew 4 short, hot espresso shots.",
+        "fil": "Magtimpla ng 4 na maikli at mainit na shot ng espresso.",
+        "it": "Prepara 4 caffè espresso ristretti e bollenti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour one shot over each serving and eat immediately.",
+        "fil": "Ibuhos ang isang shot sa bawat serving at kainin agad.",
+        "it": "Versa un caffè su ogni porzione e mangia subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The espresso is very hot: pour with care. Keep the gelato frozen until you serve, and do not freeze it again once it has melted.",
+    "fil": "Napakainit ng espresso: mag-ingat sa pagbuhos. Panatilihing frozen ang gelato hanggang ihain, at huwag nang i-freeze ulit kapag natunaw na.",
+    "it": "Il caffè è bollente: versa con attenzione. Tieni il gelato in freezer fino al momento di servire e non ricongelarlo se si è sciolto."
+  },
+  "checked": [
+    {
+      "url": "https://www.onceuponachef.com/recipes/affogato.html",
+      "title": "Affogato"
+    },
+    {
+      "url": "https://loveandlemons.com/affogato-recipe/",
+      "title": "Affogato recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. The gelato is bought ready. The coffee beans and vanilla pods on the counter in the pictures are props and left out. The book gives 60 ml of espresso for two, so 120 ml here. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}
