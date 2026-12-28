@@ -1,9 +1,26 @@
 import { isIPv4, isIPv6 } from 'node:net'
 
+/** The eight groups of an address of the new kind, written out: `::` filled in, a dotted end as two. */
+function groups(text: string): number[] {
+  const [head = '', tail] = text.split('::')
+  const read = (part: string) =>
+    (part ? part.split(':') : []).flatMap((group) => {
+      if (!group.includes('.')) return [Number.parseInt(group, 16)]
+      const [a = 0, b = 0, c = 0, d = 0] = group.split('.').map(Number)
+      return [a * 256 + b, c * 256 + d]
+    })
+  const [first, last] = [read(head), read(tail ?? '')]
+  // `::` stands for as many empty groups as are missing from eight, wherever it is written.
+  return [...first, ...Array<number>(Math.max(0, 8 - first.length - last.length)).fill(0), ...last]
+}
+
 /**
  * Who a request comes from, for the brakes: the address it was sent from, and nothing a caller
  * can make up. One home connection has a whole /64 of the new kind of address, so all of it is one
- * caller. What is no address is one caller for everybody, so that words open no new count.
+ * caller, and no more than that: the address is written out first, so that `2001:db8::5:…` and
+ * `2001:db8::6:…`, two different connections, are not taken for one. An old address inside a new
+ * one is the old address, however it is spelled. What is no address is one caller for everybody,
+ * so that words open no new count.
  */
 export function callerOf(address: string | undefined): string {
   const text =
@@ -14,15 +31,13 @@ export function callerOf(address: string | undefined): string {
   if (text.length > 64) return 'unknown'
   if (isIPv4(text)) return text
   if (!isIPv6(text)) return 'unknown'
-  const old = /^::ffff:([0-9.]+)$/i.exec(text)?.[1]
-  if (old && isIPv4(old)) return old
-  const [head = '', tail] = text.split('::')
-  const first = head ? head.split(':') : []
-  // `::` stands for the groups that are missing. Only the first four are looked at.
-  const groups = tail === undefined ? first : [...first, '0', '0', '0', '0']
-  return `${groups
+  const all = groups(text)
+  const [high = 0, low = 0] = all.slice(6)
+  if (all.slice(0, 5).every((group) => group === 0) && all[5] === 0xffff)
+    return [high >> 8, high & 255, low >> 8, low & 255].join('.')
+  return `${all
     .slice(0, 4)
-    .map((group) => Number.parseInt(group, 16).toString(16))
+    .map((group) => group.toString(16))
     .join(':')}::/64`
 }
 

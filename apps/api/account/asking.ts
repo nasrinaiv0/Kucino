@@ -25,11 +25,13 @@ export class Asking {
   #brake: Brake
   #pace: number
   #now: () => number
-  /** No mail went out the last time it was tried, for a reason that holds for every address. */
-  #down = false
+  /** The project took no request of Kucino's the last time it was tried: that holds for every address. */
+  #shut = false
   #tried = -Infinity
-  /** The one sending that finds out whether mail is back. */
+  /** The one sending that finds out whether the project takes requests again. */
   #probe: Promise<unknown> | null = null
+  /** When a code last went out, to whatever address. */
+  #good = -Infinity
 
   constructor(auth: Auth, brake: Brake, pace: number, now: () => number) {
     this.#auth = auth
@@ -50,9 +52,13 @@ export class Asking {
    * asking in turn would use up the twenty, and the owner of the address would be told "sent"
    * all hour with no mail coming.
    *
-   * While no mail goes out, everybody is told so, for a minute without the project being asked
-   * again, whatever the address: "sent" for the one address somebody else just tried would tell
-   * of that somebody.
+   * "No mail just now" is said in two cases, and in neither does it tell of an address.
+   * The project takes nothing from Kucino (`shut`): everybody is told so, for a minute without the
+   * project being asked again, whatever the address.
+   * Sending failed at the project (`failed`): that may be about the one address, so it is said for
+   * that sending only. The next address is tried all the same, and one that was tried within the
+   * minute, and so cannot be tried again, is answered as its own last try ended, unless a code
+   * went out to anybody since: then the failure is over as far as anybody knows.
    */
   async code(req: IncomingMessage, caller: string): Promise<void> {
     const asked = await body(req, asking)
@@ -68,34 +74,35 @@ export class Asking {
     if (failed) throw failed
   }
 
-  /** What went wrong for everybody, or nothing: sent, or kept back without a word. */
+  /** What to say went wrong, or nothing: sent, or kept back without a word. */
   async #send(to: string, first: boolean): Promise<unknown> {
-    // Somebody is finding out this moment whether mail is back: that answer is waited for.
-    for (let seen: unknown; this.#down && this.#probe !== seen; ) {
+    // Somebody is finding out this moment whether the project takes requests again: that answer is waited for.
+    for (let seen: unknown; this.#shut && this.#probe !== seen; ) {
       seen = this.#probe
       await seen
     }
     const now = this.#now()
-    if (this.#down && now - this.#tried < MINUTE) return noMail()
+    if (this.#shut && now - this.#tried < MINUTE) return noMail()
     const spent = this.#brake.full('ask at address', to, 20, HOUR)
     const spare = first && !this.#brake.full('first ask at address', to, 10, HOUR)
-    if (this.#brake.full('ask again at address', to, 1, MINUTE) || (spent && !spare))
-      return this.#down ? noMail() : null
+    if (this.#brake.full('ask again at address', to, 1, MINUTE) || (spent && !spare)) {
+      if (this.#shut) return noMail()
+      const failed = this.#brake.last('no mail at address', to)
+      return failed !== null && now - failed < MINUTE && failed > this.#good ? noMail() : null
+    }
     this.#brake.take('ask again at address', to, 1, MINUTE)
     if (spent) this.#brake.take('first ask at address', to, 10, HOUR)
     else this.#brake.take('ask at address', to, 20, HOUR)
     this.#tried = now
-    const sent = this.#auth.send(to).then(
-      () => {
-        this.#down = false
-        return null
-      },
-      (error: unknown) => {
-        this.#down = true
-        return error
-      },
-    )
-    if (this.#down) this.#probe = sent
+    const sent = this.#auth.send(to).then((how) => {
+      this.#shut = how === 'shut'
+      this.#brake.forget('no mail at address', to)
+      if (how === 'sent') this.#good = this.#now()
+      // Remembered for the minute in which this address is not tried again.
+      else if (how === 'failed') this.#brake.take('no mail at address', to, 1, MINUTE)
+      return how === 'sent' ? null : noMail()
+    })
+    if (this.#shut) this.#probe = sent
     return sent
   }
 }

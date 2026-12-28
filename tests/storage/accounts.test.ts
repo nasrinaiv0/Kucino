@@ -216,23 +216,30 @@ reset role;
 select concat_ws(' ', current_setting('probe.ended', true),
   pg_total_relation_size('public.cooking_history') - current_setting('probe.before')::bigint,
   (select count(*) from public.cooking_history), (select state from public.cooking_sessions where id = md5('open')::uuid));`
-const finishing = (meal: string, between: string, code: string) =>
-  psql(FINISHING(meal, between, code))
-    .trim()
-    .split('\n')
-    .at(-1)
+// Postgres may add a page or two of its own book-keeping to a table while it tidies (8,192 bytes
+// were seen). A meal left behind by each refusal would be a megabyte and a half.
+const SLACK = 65536
+const finishing = (meal: string, between: string, code: string) => {
+  const [refused, grown, ...rest] =
+    psql(FINISHING(meal, between, code))
+      .trim()
+      .split('\n')
+      .at(-1)
+      ?.split(' ') ?? []
+  return [refused, Number(grown) <= SLACK ? 'no bigger' : `${grown} bytes bigger`, ...rest].join(' ')
+}
 
 test('a finish refused for its meal has not written the meal first', options, (t) => {
   psql(`insert into auth.users (id) values ('${PERSON}')`)
   t.after(gone)
-  // Refused 5000 times, the history not one byte bigger, one meal in it, the cooking still open.
-  assert.equal(finishing('meal', '', '23505'), '5000 0 1 paused')
+  // Refused 5000 times, the history no bigger, one meal in it, the cooking still open.
+  assert.equal(finishing('meal', '', '23505'), '5000 no bigger 1 paused')
 })
 test('a finish refused for the allowance has not written the meal first', options, (t) => {
   psql(`insert into auth.users (id) values ('${PERSON}')`)
   t.after(gone)
   const spent = `update private.written set spent = 16777216 where user_id = '${PERSON}';`
-  assert.equal(finishing('another', spent, 'PT429'), '5000 0 1 paused')
+  assert.equal(finishing('another', spent, 'PT429'), '5000 no bigger 1 paused')
 })
 /** Somebody else, who did nothing, goes on writing while the first is refused. */
 test('one person who is refused does not stop another', options, (t) => {

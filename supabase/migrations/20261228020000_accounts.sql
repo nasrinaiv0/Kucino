@@ -6,9 +6,13 @@
 
 create schema if not exists private;
 revoke all on schema private from public;
--- What a later migration adds is closed until that migration opens it.
+-- Tables, sequences and functions that a later migration adds to the public schema are closed to
+-- guests and to signed-in people until that migration opens them. That holds for what the role
+-- running this file makes, not for what another role makes (the dashboard's own), and not for
+-- another schema: one that the Data API is shown later has to close its own things.
 alter default privileges revoke execute on functions from public;
 alter default privileges in schema public revoke all on tables from anon, authenticated;
+alter default privileges in schema public revoke all on sequences from anon, authenticated;
 alter default privileges in schema public revoke execute on functions from anon, authenticated;
 
 -- A heart is also how a dish is saved: in Kucino they are one and the same.
@@ -164,7 +168,14 @@ create trigger cooking_sessions_open before update on public.cooking_sessions
 -- The history has no allowance of its own, so a finish that is refused must not have written its
 -- meal first: a meal or a cooking that is logged already is looked for, not run into, the meal is
 -- counted as tried (below) before anything is written, and the cooking is written first, because
--- its own trigger refuses before it writes. Then nothing is left that could refuse the meal.
+-- its own trigger refuses before it writes. What the history's own checks would refuse in a meal
+-- (no id, a dish or portions that are not written as they must be) is refused at the top for the
+-- same reason, in the same words. After that only the cooking can still be refused: its trigger
+-- does so before it writes, and its checks (data that is no object, or too long) before the row
+-- is put down.
+--
+-- A year is told in hours: "1 year" before now is not the same moment in every time zone, and the
+-- Data API lets the caller choose the time zone of a request.
 --
 -- The person's row is taken first, here and in every write (count_writing below): "delete my
 -- account" takes the person and then their rows, and a write that took a row and then asked for
@@ -179,8 +190,12 @@ begin
   if me is null or coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) then
     raise exception 'sign_in' using errcode = 'PT401';
   end if;
-  if cooked_at is null or cooked_at > now() + interval '5 minutes' or cooked_at < now() - interval '1 year' then
+  if cooked_at is null or cooked_at > now() + interval '5 minutes' or cooked_at < now() - interval '8760 hours' then
     raise exception 'wrong_time' using errcode = 'PT422';
+  end if;
+  if meal is null or (finish_cooking.dish ~ '^[a-z0-9_]{1,64}$'
+      and finish_cooking.portions ~ '^[0-9]{1,3}(\.[0-9]{1,3})?$') is not true then
+    raise exception 'wrong_meal' using errcode = '23514';
   end if;
   perform from auth.users u where u.id = me for key share;
   if not found then
@@ -241,8 +256,9 @@ revoke all on private.written from public, anon, authenticated;
 -- if that one shares BOTH, one in 65,536. Several accounts add up, because one can fill a victim's
 -- first sequence and another the second: n accounts stop (1 - (255/256)^n)^2 of everybody. Worked
 -- out with this very hash on 200,000 random ids: 10 accounts stop 0.14 %, 30 stop 1.2 %, 100 stop
--- 10 %, 256 stop 39 %, 600 stop 82 %, for as long as they keep it up (about 510 requests an hour
--- each). Honest crowds meet it too: taking one long recipe as 1.4 MB, 3,000 people who all cook
+-- 10 %, 256 stop 39 %, 600 stop 82 %, for as long as they keep it up (about 250 requests an hour
+-- each: a row may be 128 kB when it is counted, 259 halves of a kilobyte, and 65,536 fill a
+-- sequence). Honest crowds meet it too: taking one long recipe as 1.4 MB, 3,000 people who all cook
 -- in one hour are not refused, of 4,000 one in 200 is, of 5,000 one in ten, of 6,000 four in ten.
 -- More sequences move these numbers (the accounts needed grow with the sequences on each side) at
 -- 8 kB each. What keeps many accounts from being made is not here: it is the project's limit on
@@ -283,12 +299,18 @@ end $$;
 -- uncounted. So everything is refused BEFORE the row is written, and one statement writes one plan,
 -- one cooking, or a guest's twenty hearts (given twice: forty). Rows beyond that are left out, not
 -- refused, and the answer of the Data API has fewer rows.
+--   0. A row bigger than 128 kB: no table takes one (the biggest, a cooking, holds 64 kB of text),
+--      and each table's own check would refuse it, but only after this trigger had counted it as
+--      tried with its whole size: two requests of 15 MB filled a person's two sequences. Refused
+--      here in the words of that check, before anything is counted.
 --   1. A row that is not the caller's, or whose person is gone: refused in the words of row level
 --      security, whoever else exists and however much they wrote. The person's row is held from
 --      before the statement touches its first row until it ends, so that "delete my account"
 --      waits for a write, or the write for it, and neither holds what the other wants.
 --   2. The allowance. Taking from it also makes one person's writes wait for each other, so the
---      counts below cannot be raced.
+--      counts below cannot be raced. Its hour is the hour in UTC, said so: cut off in the time
+--      zone of the request, which the caller may choose (Prefer: timezone), half an hour off was
+--      a new hour with nothing spent in it.
 --   3. Room: 500 hearts (there are 340 dishes), ten cookings under way, one plan.
 --   4. What was tried this hour, kept or not (above).
 -- A migration that fills in rows for other people has to disable these triggers meanwhile.
@@ -310,12 +332,15 @@ begin
     raise exception 'new row violates row-level security policy for table "%"', tg_table_name
       using errcode = '42501';
   end if;
+  if pg_column_size(new) > 131072 then
+    raise exception 'too_big' using errcode = '23514';
+  end if;
   if current_setting(mark)::int >= tg_argv[0]::int then
     return null;
   end if;
   perform set_config(mark, (current_setting(mark)::int + 1)::text, true);
   insert into private.written as w (user_id, hour, spent)
-    values (me, date_trunc('hour', now()), 1024 + pg_column_size(new))
+    values (me, date_trunc('hour', now(), 'UTC'), 1024 + pg_column_size(new))
     on conflict (user_id) do update set hour = excluded.hour,
       spent = case when w.hour = excluded.hour then w.spent else 0 end + excluded.spent
     returning w.spent into total;
@@ -357,6 +382,25 @@ create trigger week_plans_statement before insert or update on public.week_plans
   for each statement execute function private.count_writing();
 create trigger cooking_sessions_statement before insert or update on public.cooking_sessions
   for each statement execute function private.count_writing();
+
+-- Taking rows away holds the person's row first as well. "Erase" takes all hearts in one statement
+-- and "delete my account" takes them through the references, each in the order its plan gives, and
+-- two orders met in a deadlock (40P01). With the person held first, one waits for the other. In
+-- the deletion of an account itself the person is gone already and nothing is held.
+create function private.hold_person() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  perform from auth.users u where u.id = auth.uid() for key share;
+  return null;
+end $$;
+create trigger hearts_person before delete on public.hearts
+  for each statement execute function private.hold_person();
+create trigger week_plans_person before delete on public.week_plans
+  for each statement execute function private.hold_person();
+create trigger cooking_sessions_person before delete on public.cooking_sessions
+  for each statement execute function private.hold_person();
+create trigger cooking_history_person before delete on public.cooking_history
+  for each statement execute function private.hold_person();
 
 -- Of the cookings that ended, the newest ten stay, so that a late request still finds its answer.
 -- The meal itself is in the history.

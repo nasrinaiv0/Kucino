@@ -258,7 +258,7 @@ select probe.act('authenticated', :ana);
 update public.hearts set saved_at = now() where recipe_id = 'adobo';
 reset role;
 select probe.same('the new hour begins at nothing', (select count(*) from private.written
-  where user_id = :ana and hour = date_trunc('hour', now()) and spent between 1024 and 2048), 1);
+  where user_id = :ana and hour = date_trunc('hour', now(), 'UTC') and spent between 1024 and 2048), 1);
 select probe.act('authenticated', :ana);
 
 -- Somebody whose account is gone, with a token that still lives for an hour, writes nothing.
@@ -304,9 +304,12 @@ set local role owner_like;
 create function private.later() returns int language sql as 'select 1';
 create function public.later() returns int language sql as 'select 1';
 create table public.later_table (n int);
+create sequence public.later_sequence;
 reset role;
 select probe.same('later things start closed', has_function_privilege('anon', 'private.later()', 'execute')::int
   + has_function_privilege('anon', 'public.later()', 'execute')::int
-  + has_table_privilege('authenticated', 'public.later_table', 'select')::int, 0);
+  + has_table_privilege('authenticated', 'public.later_table', 'select')::int
+  + has_sequence_privilege('authenticated', 'public.later_sequence', 'usage')::int
+  + has_sequence_privilege('anon', 'public.later_sequence', 'select')::int, 0);
 select 'all kept' as promises;
 rollback;

@@ -46,6 +46,8 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     reuse: 10,
     /** Makes sending to an address slow, to see that nobody can tell by the time. */
     slow: new Map<string, number>(),
+    /** Addresses the project cannot mail: asking for a code for one of them alone is answered 500. */
+    bounce: new Set<string>(),
     /** Answers every request to a path that begins so with this status, whatever was asked. */
     refuse: new Map<string, number>(),
     /** Other keys the project publishes before its own, of kinds Kucino may not know. */
@@ -102,6 +104,7 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     if (path === '/auth/v1/otp') {
       const email = String(body.email)
       await sleep(it.slow.get(email) ?? 0)
+      if (it.bounce.has(email)) return { status: 500, body: { code: 500, error_code: 'unexpected_failure' } }
       if (!users.has(email)) {
         const id = randomUUID()
         users.set(email, id)

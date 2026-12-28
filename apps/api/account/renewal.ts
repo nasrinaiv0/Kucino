@@ -10,8 +10,14 @@ const SHARED = 30_000
 const REFUSED = 10 * MINUTE
 /** How long a stay cookie stays refused here after its device signed out. */
 const LEFT = 24 * 60 * MINUTE
-/** How long nobody waits for a project that just failed to answer. */
+/**
+ * How long nobody waits for a project that is away. One renewal that fails says little: the
+ * project may fail for that one person. Renewals of this many different sign-ins failing within
+ * half a minute is taken for a project that is away for everybody.
+ */
 const AWAY = 10_000
+const SEVERAL = 3
+const TOGETHER = 30_000
 const QUARTER = 15 * MINUTE
 /**
  * Renewals of stay cookies this server does not know that the project refuses or brakes: ten in a
@@ -24,6 +30,12 @@ const UNKNOWN = 60
 /** Renewals of one sign-in, and all renewals from one caller, in a quarter of an hour. An honest device renews once an hour. */
 const OF_ONE = 6
 const BY_CALLER = 60
+/**
+ * A sign-in whose renewal failed is not asked about again for ten seconds, and after a second
+ * failure in a row not for as long as leaves it its six in a quarter of an hour: somebody alone
+ * with a project that is away then does not use them up, and is renewed soon after it is back.
+ */
+const AGAIN = QUARTER / OF_ONE
 const MOST = 20_000
 
 /**
@@ -42,6 +54,8 @@ export class Renewals {
   /** The stay cookies this server handed out itself, each with the sign-in it belongs to. */
   #known = new Map<string, string>()
   #awayUntil = -Infinity
+  /** Sign-ins whose last renewal got no answer or a failure of the project's: when, and how long each waits. */
+  #failures = new Map<string, { at: number; until: number }>()
 
   constructor(auth: Auth, brake: Brake, now: () => number) {
     this.#auth = auth
@@ -61,6 +75,18 @@ export class Renewals {
         this.#refused.delete(old)
     }
     this.#refused.set(name, Math.max(until, this.#refused.get(name) ?? 0))
+  }
+
+  /** Remembers a failure of the project for one sign-in, and says whether several had one lately. */
+  #failed(who: string) {
+    const now = this.#now()
+    const again = this.#failures.delete(who)
+    this.#failures.set(who, { at: now, until: now + (again ? AGAIN : AWAY) })
+    let lately = 0
+    for (const [old, { at }] of this.#failures)
+      if (now - at >= QUARTER || this.#failures.size > MOST) this.#failures.delete(old)
+      else if (now - at < TOGETHER) lately++
+    return lately >= SEVERAL
   }
 
   /**
@@ -99,7 +125,11 @@ export class Renewals {
           ['renewal of a stranger', '', UNKNOWN, 5 * MINUTE],
         ]
     counts.push(['renewed by caller', caller, BY_CALLER, QUARTER])
-    if (now < this.#awayUntil || counts.some((count) => this.#brake.full(...count)))
+    const who = signIn ?? name
+    if (
+      now < Math.max(this.#awayUntil, this.#failures.get(who)?.until ?? 0) ||
+      counts.some((count) => this.#brake.full(...count))
+    )
       return Promise.reject(away())
     for (const count of counts) this.#brake.take(...count)
     const back = (...kinds: string[]) => {
@@ -111,8 +141,8 @@ export class Renewals {
     const pair = this.#auth.renew(refresh).then(
       (session) => {
         if (session === 'braked') {
-          // The project asks Kucino to slow down. It stays counted against whoever made it ask,
-          // and nobody else waits for it.
+          // The project refuses this one, to slow Kucino down or for a reason of its own. It stays
+          // counted against whoever made it ask, and nobody else waits for it.
           forget()
           throw away()
         }
@@ -122,15 +152,18 @@ export class Renewals {
         }
         // A stranger's cookie that was good after all: from another server, and known from now on.
         back('renewal refused', 'renewal of a stranger')
+        this.#failures.delete(who)
         if (!signIn) this.#brake.take('renewed', name, OF_ONE, QUARTER)
         this.#known.delete(name)
         this.issued(session.refresh, signIn ?? name)
         return session
       },
       (error: unknown) => {
-        // No answer at all: nobody's doing, and nobody waits for the project for a while.
-        back('renewed', 'renewal refused', 'renewal of a stranger', 'renewed by caller')
-        this.#awayUntil = this.#now() + AWAY
+        // No answer, or a failure of the project's. It may be for this one person only, so it
+        // stays counted against whoever made Kucino ask, like every other renewal, and only this
+        // sign-in waits before it is asked about again. Several sign-ins it happens to at once:
+        // then the project is away, and for a while nobody waits for it or is counted for asking.
+        if (this.#failed(who)) this.#awayUntil = this.#now() + AWAY
         forget()
         throw error
       },

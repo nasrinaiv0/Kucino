@@ -159,8 +159,9 @@ test('while no mail goes out, nobody can tell an address that was just asked for
   const tried = await stranger.ask('/v1/account/code', 'POST', { email: ANA })
   const untried = await stranger.ask('/v1/account/code', 'POST', { email: NOBODY })
   assert.deepEqual([what(tried), what(untried)], ['503 mail_unavailable', '503 mail_unavailable'])
-  // And the project, which just said it cannot, is not asked again for each of them.
-  assert.equal(calls(supabase, '/otp'), 1)
+  // A failure of the project's may be about one address, so the other address was tried. Ana's,
+  // which just was, is not tried again for each who asks (account-outage.test.ts).
+  assert.equal(calls(supabase, '/otp'), 2)
   // Mail is back. It is tried again after a minute, and both are told the same once more.
   supabase.refuse.clear()
   ahead += MINUTE + 1

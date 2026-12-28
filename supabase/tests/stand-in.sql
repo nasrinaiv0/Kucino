@@ -21,3 +21,4 @@ grant usage, create on schema public to owner_like;
 grant usage on schema public to anon, authenticated, service_role;
 alter default privileges for role owner_like in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges for role owner_like in schema public grant all on functions to anon, authenticated, service_role;
+alter default privileges for role owner_like in schema public grant all on sequences to anon, authenticated, service_role;
