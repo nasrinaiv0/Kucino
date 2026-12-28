@@ -209,6 +209,12 @@
     color: var(--muted);
     font-size: 0.86rem;
   }
+  /* On a phone with very large text a long name, "Appearance", stays in one piece. */
+  @media (max-width: 480px) {
+    .settings .page-head h1 {
+      font-size: min(2.3rem, 11vw);
+    }
+  }
   @media (min-width: 834px) {
     .set-groups {
       columns: 2;
@@ -262,6 +268,7 @@
   /* A little of the app in the colours chosen: a card, its words, and the colour of a button. */
   .look-sample {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     padding: 16px;
@@ -274,9 +281,10 @@
     flex: none;
     color: var(--sub);
   }
+  /* With very large text the button goes below, and no word is cut. */
   .look-sample-text {
-    flex: 1;
-    min-width: 0;
+    flex: 1 1 auto;
+    min-width: min-content;
     display: grid;
     line-height: 1.3;
   }

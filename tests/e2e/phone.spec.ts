@@ -157,15 +157,17 @@ test('a browser has no app to talk to', async ({ page }) => {
 })
 test('very large text keeps every word whole and nothing runs off the screen', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  for (const [path, words] of [
-    ['/#/recipe/adobo', '.title-row h1'],
-    ['/#/plan', '.plan-label, .drawn button'],
-    ['/#/profile', '.profile :is(h1, h2, strong, small)'],
-    ['/#/settings', '.settings :is(h1, h2, strong, small, button, a)'],
-    ['/#/settings/look', '.settings :is(h1, h2, strong, small, button)'],
-    ['/#/settings/data', '.settings :is(h1, h2, p, button, a)'],
+  for (const [path, words, name] of [
+    ['/#/recipe/adobo', '.title-row h1', ''],
+    ['/#/plan', '.plan-label, .drawn button', ''],
+    ['/#/profile', '.profile :is(h1, h2, strong, small)', 'Me'],
+    ['/#/settings', '.settings :is(h1, h2, strong, small, button, a)', 'Settings'],
+    ['/#/settings/look', '.settings :is(h1, h2, strong, small, button, span)', 'Appearance'],
+    ['/#/settings/data', '.settings :is(h1, h2, p, button, a)', 'Your data'],
   ] as const) {
     await page.goto(path)
+    // One page gives way to the next without a reload: the words looked at are those of the page asked for.
+    if (name) await expect(page.getByRole('heading', { level: 1, name, exact: true })).toBeVisible()
     await expect(page.locator(words).first()).toBeVisible()
     await page.evaluate(() => {
       const root = document.documentElement
