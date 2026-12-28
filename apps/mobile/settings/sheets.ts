@@ -25,17 +25,18 @@ export function meatSheet(changed: () => void) {
 }
 export const voiceName = () => t('Voice while cooking', 'Boses habang nagluluto', 'Voce mentre cucini')
 /**
- * What the voice does, as the code has it (voice/driver.ts, apps/native): reading uses a voice
- * of the device, and only the phone apps listen, on the device, after "Talk" and until it is
- * pressed again or the recipe is closed. A browser is never given the microphone.
+ * What the voice does, as the code has it (voice/driver.ts, voice/controls.ts, apps/native):
+ * reading uses a voice of the device and is not offered where there is none, and only the phone
+ * apps listen, on the device, after "Talk" and until it is pressed again or the recipe is
+ * closed. A browser is never given the microphone.
  */
 export function voiceSheet() {
   const { body } = sheet(voiceName(), 'set-sheet')
   const lines = [
     t(
-      'While you cook, press Listen and Kucino reads the step aloud, with a voice of this device.',
-      'Habang nagluluto, pindutin ang Pakinggan at babasahin ng Kucino ang hakbang, gamit ang boses ng device na ito.',
-      'Mentre cucini, premi Ascolta e Kucino legge il passaggio ad alta voce, con una voce di questo dispositivo.',
+      'While you cook, press Listen and Kucino reads the step aloud. It uses a voice of this device, where there is one for your language.',
+      'Habang nagluluto, pindutin ang Pakinggan at babasahin ng Kucino ang hakbang. Boses ng device na ito ang gamit, kung mayroon para sa wika mo.',
+      'Mentre cucini, premi Ascolta e Kucino legge il passaggio ad alta voce. Usa una voce di questo dispositivo, se ce n’è una per la tua lingua.',
     ),
     t(
       'In the phone apps you can also press Talk. Only then does Kucino listen, and what it hears stays on your phone.',

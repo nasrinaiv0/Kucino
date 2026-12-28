@@ -315,14 +315,12 @@ for (const [width, height, theme, columns] of [
     }
     await page.goto('/#/settings')
     // One column on a phone, two from 834 and three from 1200. A group is never split over two.
-    const groups = await page
-      .locator('.set-group')
-      .evaluateAll((all) =>
-        all.map((group) => ({
-          left: Math.round(group.getBoundingClientRect().left),
-          pieces: group.getClientRects().length,
-        })),
-      )
+    const groups = await page.locator('.set-group').evaluateAll((all) =>
+      all.map((group) => ({
+        left: Math.round(group.getBoundingClientRect().left),
+        pieces: group.getClientRects().length,
+      })),
+    )
     expect(new Set(groups.map(({ left }) => left)).size).toBe(columns)
     expect(groups.every(({ pieces }) => pieces === 1)).toBe(true)
   })

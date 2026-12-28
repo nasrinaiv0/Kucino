@@ -39,6 +39,10 @@
     font-weight: 500;
     appearance: none;
   }
+  /* The browser's own cross has its own colour in every theme and is too small for a thumb. */
+  .set-find input::-webkit-search-cancel-button {
+    display: none;
+  }
   .set-find input::placeholder {
     color: var(--muted);
     opacity: 1;

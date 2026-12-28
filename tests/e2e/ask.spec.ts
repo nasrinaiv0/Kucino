@@ -212,7 +212,7 @@ test('the answers can be changed in the settings, and the app follows at once', 
   await page.getByRole('button', { name: 'No allergies' }).click()
   await expect(screen(page)).toHaveCount(0)
   await page.getByRole('button', { name: /^Countries you love/ }).click()
-  await page.getByRole('button', { name: 'All countries' }).click()
+  await page.getByRole('button', { name: 'All countries', exact: true }).click()
   await expect(screen(page)).toHaveCount(0)
   await leaveSettings(page)
   await expect(page.locator('.deck')).toContainText('Chicken Adobo')
