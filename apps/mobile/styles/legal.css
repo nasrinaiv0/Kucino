@@ -9,6 +9,10 @@
   .reading .page-scroll {
     --foot: max(14px, var(--bottom));
   }
+  /* The whole text takes the keyboard, so its glow lies inside the page. */
+  .reading .page-scroll:focus-visible {
+    box-shadow: var(--focus-in);
+  }
   .reading-text,
   .reading-text section,
   .reading-licences {

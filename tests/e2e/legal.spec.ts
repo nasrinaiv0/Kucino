@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 import { z } from 'zod'
-import { misfits } from './ways.ts'
+import { misfits, scrolled } from './ways.ts'
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const text = (page: Page) => page.locator('.reading-text')
@@ -43,6 +43,10 @@ for (const [address, name, first] of IN_APP)
     // The phone apps open no mail, so an address is words here and never a mail link.
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0)
     await expect(text(page).locator('section').first()).toHaveAttribute('lang', 'en')
+    // A text with nothing to press can still be scrolled from a keyboard.
+    await page.locator('.reading .page-scroll').focus()
+    await page.keyboard.press('PageDown')
+    await expect.poll(() => scrolled(page)).toBeGreaterThan(0)
     expect(await misfits(page)).toEqual([])
     await reads(page)
   })

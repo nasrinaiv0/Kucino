@@ -106,7 +106,7 @@ The erase page adds two claims. Cooking tied to a pantry record is never deleted
 - The four public pages are plain documents: one heading, date and version, one stylesheet, no script, no inline style, readable at 320 px, light and dark (`tests/e2e/legal.spec.ts`).
 - The five pages of the app open, have one heading, one round arrow, no tabs, pass the accessibility check, and open without a connection after one visit with one (same spec).
 - The video part of a dish says "YouTube gets your internet address." before play is pressed (`apps/mobile/videos/player.ts`).
-- The licences page lists only what ships: six code packages, the 3D decoder inside `three`, two fonts, the icon set, and four notices (Wikibooks recipes, chef portraits, food values, kitchen sounds).
+- The licences page lists only what ships: six code packages, the 3D decoder inside `three`, two fonts, the icon set, and five notices (Wikibooks recipes, two recipes from old cookbooks, chef portraits, food values, kitchen sounds).
 
 ## What remains
 

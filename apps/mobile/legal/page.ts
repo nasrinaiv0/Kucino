@@ -59,10 +59,17 @@ export function readingPage(what: Reading): Page {
       'quiet',
       t('This text is in English.', 'Nasa Ingles ang tekstong ito.', 'Questo testo è in inglese.'),
     )
+  const title = el('h1', '', name)
+  title.id = 'reading-title'
+  const scroll = el('div', 'page-scroll', el('header', 'page-head', title, english), text)
+  // A long text may hold nothing to press, and a keyboard must still be able to scroll it.
+  scroll.tabIndex = 0
+  scroll.setAttribute('role', 'region')
+  scroll.setAttribute('aria-labelledby', title.id)
   const root = el(
     'main',
     'page reading',
-    el('div', 'page-scroll', el('header', 'page-head', el('h1', '', name), english), text),
+    scroll,
     head(name),
     stepBack(SETTINGS, t('Back', 'Bumalik', 'Indietro')),
   )
