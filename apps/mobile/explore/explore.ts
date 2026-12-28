@@ -10,7 +10,9 @@ import { soonValues } from '../menu/find.ts'
 import { soonShelf } from '../menu/shelf.ts'
 import { bookCard, bookLink, bookName } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
+import { head } from '../shell/chrome.ts'
 import { glass } from '../shell/material.ts'
+import { meLink } from '../shell/me.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
 import type { Tab } from '../shell/tabs.ts'
@@ -215,6 +217,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       served.root,
       waiting.root,
     ),
+    head(title, glass(meLink())),
     actions.bar('explore'),
   )
   show()

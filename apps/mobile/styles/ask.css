@@ -233,6 +233,27 @@
     margin-top: 14px;
     line-height: 1.45;
   }
+  /* The terms and the policy: one quiet line, and each word large enough for a thumb. */
+  .ask-papers {
+    display: flex;
+    align-items: center;
+    margin-top: -8px;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .ask-papers a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    color: var(--sub);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .ask-papers span {
+    padding-inline: 6px;
+  }
   @media (min-width: 640px) {
     .ask-diets {
       grid-template-columns: repeat(3, minmax(0, 1fr));

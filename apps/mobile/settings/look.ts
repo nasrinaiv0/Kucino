@@ -1,49 +1,94 @@
-/** How the app looks: theme, light or dark, accent, and the steam over a hot dish. */
-import { Palette, Wind } from '../icons.ts'
-import { accentPicker } from '../shell/accent.ts'
-import { palettePicker } from '../shell/palette.ts'
-import { applyTheme, el, icon, setSteam, steamWanted, stored, t } from '../ui.ts'
+/**
+ * Everything about how the app looks, on one page: the three themes, light or dark, the colour,
+ * a small sample that changes with them, and one way back to the look Kucino came with.
+ */
+import { Heart, Undo } from '../icons.ts'
+import { accentPicker, applyAccent } from '../shell/accent.ts'
+import { head } from '../shell/chrome.ts'
+import type { Page } from '../shell/page.ts'
+import { applyPalette, chosenPalette, paletteName, palettePicker } from '../shell/palette.ts'
+import { action, announce, applyTheme, el, icon, stored, t } from '../ui.ts'
 import { pick } from './pick.ts'
 
+export const LOOK = '#/settings/look'
+export const lookName = () => t('Appearance', 'Anyo', 'Tema e colori')
 const THEMES = ['system', 'light', 'dark'] as const
 const chosenTheme = () => THEMES.find((theme) => theme === stored('kucino-ui-theme')) ?? 'system'
+const themeNames = () => ({
+  system: t('Auto', 'Awto', 'Auto'),
+  light: t('Light', 'Maliwanag', 'Chiaro'),
+  dark: t('Dark', 'Madilim', 'Scuro'),
+})
+/** What the row in the settings shows: "Cozy · Auto". */
+export const lookNow = () => `${paletteName(chosenPalette())} · ${themeNames()[chosenTheme()]}`
 
-/** The three belong together, so one name and one look over all of them is enough. */
-export function theme() {
-  const accents = accentPicker()
-  const names = {
-    system: t('Auto', 'Awto', 'Auto'),
-    light: t('Light', 'Maliwanag', 'Chiaro'),
-    dark: t('Dark', 'Madilim', 'Scuro'),
-  }
-  return el(
-    'section',
-    '',
-    el('h2', '', icon(Palette), t('Theme', 'Tema', 'Tema')),
-    palettePicker(accents.mark),
-    pick(
-      t('Light or dark', 'Maliwanag o madilim', 'Chiaro o scuro'),
-      THEMES.map((one) => [one, names[one]] as const),
-      chosenTheme(),
-      applyTheme,
+/** A little of the app in the colours chosen. It is a picture: nothing in it can be pressed. */
+function sample() {
+  const figure = el(
+    'div',
+    'look-sample',
+    icon(Heart, 22),
+    el(
+      'span',
+      'look-sample-text',
+      el('strong', '', 'Kucino'),
+      el('small', '', t('Dinner for four', 'Hapunan para sa apat', 'Cena per quattro')),
     ),
-    accents.row,
+    el('span', 'look-sample-button', t('Start cooking', 'Simulan ang pagluto', 'Inizia a cucinare')),
   )
+  figure.setAttribute('role', 'img')
+  figure.setAttribute('aria-label', t('Sample', 'Halimbawa', 'Esempio'))
+  return figure
 }
-export function steam() {
-  const name = t('Steam', 'Singaw', 'Vapore')
-  return el(
-    'section',
-    '',
-    el('h2', '', icon(Wind), name),
-    pick(
-      name,
-      [
-        ['on', t('On', 'Bukas', 'Attivo')],
-        ['off', t('Off', 'Sarado', 'Disattivo')],
-      ],
-      steamWanted() ? 'on' : 'off',
-      (value) => setSteam(value === 'on'),
-    ),
+function part(name: string, ...kids: HTMLElement[]) {
+  return el('section', 'look-part', el('h2', '', name), ...kids)
+}
+export function lookPage(back: HTMLElement): Page {
+  const name = lookName()
+  const parts = el('div', 'look-parts')
+  /** Made again after a reset, so each picker shows what is chosen now. */
+  function draw() {
+    const accents = accentPicker()
+    const names = themeNames()
+    const dark = t('Light or dark', 'Maliwanag o madilim', 'Chiaro o scuro')
+    parts.replaceChildren(
+      part(t('Theme', 'Tema', 'Tema'), palettePicker(accents.mark)),
+      part(
+        dark,
+        pick(
+          dark,
+          THEMES.map((one) => [one, names[one]] as const),
+          chosenTheme(),
+          applyTheme,
+        ),
+      ),
+      part(t('Colour', 'Kulay', 'Colore'), accents.row),
+    )
+  }
+  draw()
+  const reset = action(
+    t('Reset look', 'Ibalik ang itsura', 'Ripristina aspetto'),
+    Undo,
+    () => {
+      applyPalette('cozy')
+      applyAccent('own')
+      applyTheme('system')
+      draw()
+      announce(t('Look reset', 'Naibalik ang itsura', 'Aspetto ripristinato'))
+    },
+    'secondary',
   )
+  const root = el(
+    'main',
+    'page settings look-page',
+    el(
+      'div',
+      'page-scroll',
+      el('header', 'page-head', el('h1', '', name)),
+      el('div', 'look-body', sample(), parts, reset),
+    ),
+    head(name),
+    back,
+  )
+  return { root, title: `${name} · Kucino` }
 }

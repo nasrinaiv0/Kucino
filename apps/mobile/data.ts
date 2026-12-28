@@ -18,6 +18,8 @@ import { joinMeals, marked, match, readMeals, readSaves, writeSaves } from './ke
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
 import { readWish } from './plan/wish.ts'
+import type { OfflineCopy, ServerCopy } from './settings/copy.ts'
+import { type Erased, OWED, readOwed, settled, writeOwed } from './settings/owed.ts'
 import { forget, language, preference, stored } from './ui.ts'
 import { sameWeek } from './week/ask.ts'
 
@@ -83,6 +85,26 @@ export async function request<T>(
     settled()
   }
 }
+/** Tells the server of an erasing it has not heard of yet (settings/owed.ts), and says how that went. */
+async function tellOwed() {
+  const owed = readOwed(stored(OWED), Date.now())
+  if (!owed) {
+    forget(OWED)
+    return 'none'
+  }
+  let status = 0
+  try {
+    if (navigator.onLine) {
+      await request('demo', 'DELETE', undefined, undefined, owed.account)
+      status = 200
+    }
+  } catch (error) {
+    status = error instanceof ApiError ? error.status : 0
+  }
+  const answer = settled(status)
+  if (answer !== 'later') forget(OWED)
+  return answer
+}
 const LOVED = 'kucino-loved'
 const COOKED = 'kucino-cooked'
 /** Read each time: another tab may have changed it. */
@@ -111,6 +133,7 @@ export class Kitchen {
   disconnected = false
   denied = false
   #account = ''
+  #left = false
   #expires = 0
   #counting = 0
   #inFlight: Promise<void> | null = null
@@ -156,6 +179,8 @@ export class Kitchen {
     return this.#request<Session>(`${sessions}/${id}${finish ? '/complete' : '/events'}`, 'POST', body, key)
   }
   #notify() {
+    // Once everything is erased the page only waits to be started again.
+    if (this.#left) return
     for (const cb of this.#listeners) cb()
   }
   /**
@@ -211,6 +236,8 @@ export class Kitchen {
   async #load() {
     let profile: SnapshotMeta | null = null
     try {
+      // An erasing the server has not heard of goes first. Until it has, nothing else is sent.
+      if ((await tellOwed()) === 'later') throw new TypeError('owed')
       profile = await this.#request<SnapshotMeta>('demo', 'POST', {})
       if (this.#account && this.#account !== profile.account) {
         await this.purge()
@@ -365,12 +392,39 @@ export class Kitchen {
     this.#notify()
     await recovery?.forget()
   }
-  async leave() {
-    if (!navigator.onLine || this.disconnected) throw new ApiError(503, 'offline')
-    await this.#request('demo', 'DELETE')
+  /**
+   * "Erase my data". Everything about this person leaves the device at once, connection or not.
+   * Then the server is told. Where it cannot be, a note stays, and it is told before anything
+   * else is sent (`#load`). Says which of the two happened, and the number that was erased.
+   */
+  async leave(): Promise<{ erased: Erased; number: string }> {
+    const number = this.#account
+    if (number) preference(OWED, writeOwed(number, Date.now()))
     forget(LOVED)
     forget(COOKED)
+    this.#left = true
     await this.purge()
+    await Offline.clear().catch(() => {})
+    const answer = number ? await tellOwed() : 'unknown'
+    return { erased: answer === 'told' ? 'both' : answer === 'later' ? 'device' : 'unknown', number }
+  }
+  /** What the server holds for this person, asked for now. Nothing where it cannot be reached. */
+  async held(): Promise<ServerCopy | null> {
+    if (this.disconnected || this.denied || !navigator.onLine) return null
+    try {
+      const [hearts, cooked, cooking] = await Promise.all([
+        this.#request<Bookmark[]>('me/bookmarks'),
+        this.#request<History[]>('me/cooking-history'),
+        this.#request<Session[]>(sessions),
+      ])
+      return { number: this.#account, hearts, cooked, cooking }
+    } catch {
+      return null
+    }
+  }
+  /** What this device keeps about them for use without a connection. */
+  async keptOffline(): Promise<OfflineCopy | null> {
+    return (await this.recovery?.held().catch(() => null)) ?? null
   }
   async detail(card: RecipeCard, portions?: string, locale: Locale = language) {
     const path = pathFor(card)

@@ -10,6 +10,7 @@ import { introLibrary } from './intro.ts'
 import { menuLibrary, records } from './menu.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
+import { release } from './release.ts'
 import { shelfLibrary } from './shelves.ts'
 import { toneOfModel } from './tone.ts'
 import { videoLibrary } from './videos.ts'
@@ -119,6 +120,7 @@ const js = await build({
     __SOUNDS__: JSON.stringify(sounds),
     __INTRO__: JSON.stringify(introLibrary(all)),
     __TONGUES__: JSON.stringify(catalogues),
+    __RELEASE__: JSON.stringify(await release()),
   },
 })
 let main = ''
@@ -150,6 +152,7 @@ const sheets = [
   'styles/week',
   'styles/hearts',
   'styles/me',
+  'styles/settings',
   'styles/shapes',
   'styles/air',
   'styles/ask',

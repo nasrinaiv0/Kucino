@@ -5,7 +5,7 @@ import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin } from './detail.ts'
-import { type Ask, askAgain, askFirst, askOne } from './diet/ask.ts'
+import { type Ask, type Asked, askFirst, askOne } from './diet/ask.ts'
 import { eats } from './diet/choice.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
@@ -21,14 +21,14 @@ import { soonPage } from './menu/page.ts'
 import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
-import { settingsPage } from './settings/page.ts'
+import { settingsAt } from './settings/index.ts'
 import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
 import { chrome } from './shell/chrome.ts'
 import { followCloud } from './shell/cloud.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
-import { ME, meName, noteBehind, stepBack } from './shell/me.ts'
+import { isBeside, ME, meName, noteBehind, stepBack } from './shell/me.ts'
 import { morph, settle } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
@@ -60,6 +60,8 @@ type Left = {
 let left: Left | null = null
 /** Whether "Me" or the settings are on the screen. */
 let beside = false
+/** Whether the page a settings page was opened from lies right behind it in the history. */
+let stepped = false
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
 const EXPLORE = '#/explore'
@@ -215,12 +217,14 @@ function pageFor(
         ask: (what) => askOne(asking, what),
         back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
       })
-    case 'settings':
-      return settingsPage(kitchen, {
-        ask: () => askAgain(asking),
-        again: () => void route(),
-        back: stepBack(ME, meName()),
-      })
+    case 'settings': {
+      const ask = (what: Asked) => askOne(asking, what)
+      const at = settingsAt(here(), shownAt, kitchen, { ask, origin, again: () => void route() })
+      stepped = at?.behind ?? false
+      // Opened anew, the page starts at its top. Come back to, it is where it was left.
+      if (stepped) places.delete(here())
+      return at?.page ?? null
+    }
     default:
       return null
   }
@@ -270,7 +274,7 @@ async function route(portions?: string, arrival = 0) {
   const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
   const soon = waits ? await comingSoon() : []
   if (token !== revision) return
-  const aside = kind === 'profile' || kind === 'settings'
+  const aside = isBeside(kind)
   if (aside && !beside) leave()
   const page = pageFor(kind, id, version, soon)
   if (page) {
@@ -279,7 +283,7 @@ async function route(portions?: string, arrival = 0) {
     const dish = kind === 'dish' ? (id ?? null) : null
     const seen = active ? (current?.id ?? null) : lastDish
     show(page, chef && !seen ? `chef-${chef}` : (dish ?? seen))
-    if (aside) noteBehind(before !== '' && before === (kind === 'settings' ? ME : left?.address))
+    if (aside) noteBehind(kind === 'settings' ? stepped : before !== '' && before === left?.address)
     beside = aside
     lastChef = chef
     lastDish = dish

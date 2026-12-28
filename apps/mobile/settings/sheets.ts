@@ -1,0 +1,57 @@
+/** The two short sheets of the settings: the meat in pork dishes, and what the voice does. */
+import { offersMeat } from '../diet/choice.ts'
+import { valueName } from '../explore/labels.ts'
+import { chosenMeat, rememberMeat } from '../meats/choice.ts'
+import { MEATS } from '../meats/family.ts'
+import { meatPicker } from '../meats/swap.ts'
+import { el, sheet, t } from '../ui.ts'
+
+export const meatName = () =>
+  t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale')
+/** The meat a pork dish is cooked with now. Without pork it is the first one left, as on every page. */
+export function meatNow() {
+  const meat = chosenMeat() ?? MEATS.find((one) => offersMeat(one))
+  return meat ? valueName(meat) : ''
+}
+/** The picker the settings always had, now behind its row. A choice counts at once. */
+export function meatSheet(changed: () => void) {
+  const { body } = sheet(meatName(), 'set-sheet')
+  body.append(
+    meatPicker((meat) => {
+      rememberMeat(meat)
+      changed()
+    }),
+  )
+}
+export const voiceName = () => t('Voice while cooking', 'Boses habang nagluluto', 'Voce mentre cucini')
+/**
+ * What the voice does, as the code has it (voice/driver.ts, apps/native): reading uses a voice
+ * of the device, and only the phone apps listen, on the device, after "Talk" and until it is
+ * pressed again or the recipe is closed. A browser is never given the microphone.
+ */
+export function voiceSheet() {
+  const { body } = sheet(voiceName(), 'set-sheet')
+  const lines = [
+    t(
+      'While you cook, press Listen and Kucino reads the step aloud, with a voice of this device.',
+      'Habang nagluluto, pindutin ang Pakinggan at babasahin ng Kucino ang hakbang, gamit ang boses ng device na ito.',
+      'Mentre cucini, premi Ascolta e Kucino legge il passaggio ad alta voce, con una voce di questo dispositivo.',
+    ),
+    t(
+      'In the phone apps you can also press Talk. Only then does Kucino listen, and what it hears stays on your phone.',
+      'Sa mga app sa telepono, puwede mo ring pindutin ang Kausapin. Saka lang makikinig ang Kucino, at nananatili sa telepono mo ang naririnig nito.',
+      'Nelle app per telefono puoi anche premere Parla. Solo allora Kucino ascolta, e ciò che sente resta sul tuo telefono.',
+    ),
+    t(
+      'To stop it, press Talk again or close the steps. It never starts by itself.',
+      'Para ihinto, pindutin muli ang Kausapin o isara ang mga hakbang. Hindi ito kusang nagsisimula.',
+      'Per fermarlo, premi di nuovo Parla o chiudi i passaggi. Non parte mai da solo.',
+    ),
+    t(
+      'In a web browser Kucino cannot listen at all.',
+      'Sa web browser, hindi talaga makakapakinig ang Kucino.',
+      'In un browser Kucino non può ascoltare affatto.',
+    ),
+  ]
+  body.append(...lines.map((line) => el('p', '', line)))
+}

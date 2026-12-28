@@ -5,7 +5,7 @@ import { labelNote } from '../facts/allergy.ts'
 import { framed } from '../gallery/framed.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { allergyTiles } from '../plan/allergy-tiles.ts'
-import { button, el, pressed, t } from '../ui.ts'
+import { button, type Child, el, pressed, t } from '../ui.ts'
 import type { Land } from './countries.ts'
 import type { Answers } from './kept.ts'
 import { photoTile } from './tiles.ts'
@@ -45,6 +45,8 @@ export function eating(
   set: Set,
   next: () => void,
   answered: boolean,
+  /** What stands under the answers on a first visit: the way to the terms and the privacy policy. */
+  papers: Child = null,
 ): Question {
   const dishes = soon.filter(({ finished }) => finished)
   const tiles = DIETS.map((diet) => {
@@ -60,7 +62,7 @@ export function eating(
   })
   return {
     title: t('How do you eat?', 'Ano ang kinakain mo?', 'Come mangi?'),
-    body: el('div', 'ask-diets', ...tiles, el('p', 'quiet', kept())),
+    body: el('div', 'ask-diets', ...tiles, el('p', 'quiet', kept()), papers),
     go: null,
     pass: { label: t('Skip', 'Laktawan', 'Salta'), does: () => set({ eat: 'any' }) },
   }

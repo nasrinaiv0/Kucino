@@ -5,12 +5,11 @@
 import type { Kitchen } from '../data.ts'
 import type { Asked } from '../diet/ask.ts'
 import { answers, eats } from '../diet/choice.ts'
-import { Settings } from '../icons.ts'
 import { connection } from '../plan/note.ts'
 import { readWish } from '../plan/wish.ts'
 import { head } from '../shell/chrome.ts'
-import { entryTo } from '../shell/entry.ts'
-import { meName, SETTINGS, settingsName } from '../shell/me.ts'
+import { glass } from '../shell/material.ts'
+import { gearLink, meName } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
 import { el, t } from '../ui.ts'
 import { onWeek, theWeek } from '../week/store.ts'
@@ -82,11 +81,11 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
           ),
         ),
       ),
-      el('div', 'entries', ...said.rows, entryTo(SETTINGS, Settings, settingsName())),
+      el('div', 'entries', ...said.rows),
       parts,
       note.root,
     ),
-    head(name),
+    head(name, glass(gearLink())),
     actions.back,
   )
   refresh()

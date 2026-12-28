@@ -25,15 +25,8 @@
   :is(.profile, .settings) .page-scroll {
     --foot: max(14px, var(--bottom));
   }
-  .setting-parts h2 svg {
-    margin-inline-end: 0.5rem;
-    color: var(--sub);
-  }
   /* A mark, what it is, and what it is set to. */
   .entries,
-  .setting-parts,
-  .setting-parts > div,
-  .setting-parts section,
   .mine-parts {
     display: grid;
     /* A long word never makes the page wider than the screen. */
@@ -67,35 +60,6 @@
     font-weight: 680;
   }
 
-  .setting-parts,
-  .setting-parts > div {
-    align-content: start;
-    gap: 26px;
-  }
-  .setting-parts section {
-    gap: 10px;
-  }
-  .setting-parts [hidden] {
-    display: none;
-  }
-  :is(.setting-parts, .mine-parts) h2 {
-    font-size: 1.12rem;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.012em;
-  }
-  .setting-parts .looks {
-    margin-bottom: 0;
-  }
-  .setting-parts .swatches {
-    width: 100%;
-    margin-top: 0;
-  }
-  .keeps .secondary {
-    justify-self: start;
-    margin-top: 6px;
-  }
-
   .mine-parts {
     margin-top: 26px;
     gap: 26px;
@@ -125,14 +89,6 @@
   @media (min-width: 700px) {
     .entries {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .setting-parts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 32px;
-      max-width: 980px;
-    }
-    .setting-parts .entries {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
   /* On its side a phone has no height to spare. */

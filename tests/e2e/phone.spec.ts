@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { openSettings } from './ways.ts'
+import { eraseSheet } from './ways.ts'
 
 type Copies = Record<string, string>
 /** Stands in for the iPhone app and the person's iCloud, which this browser cannot reach. */
@@ -96,12 +96,12 @@ test('forgetting the profile also empties the copy, and it does not come back', 
   await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true', {
     timeout: 30_000,
   })
-  await openSettings(page)
-  await page.getByRole('button', { name: 'Erase my data' }).click()
-  // It starts itself again when all is gone. Going elsewhere before that would be cut short by it.
-  const again = page.waitForEvent('load')
-  await page.getByRole('button', { name: 'Yes, erase it' }).click()
+  const sheet = await eraseSheet(page)
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
   await expect.poll(() => JSON.parse(copies.saved ?? '{}').items).toEqual({})
+  // The app starts again at the last press. Going elsewhere before that would be cut short by it.
+  const again = page.waitForEvent('load')
+  await sheet.getByRole('button', { name: 'Start again' }).click()
   await again
   // The app starts again from Home, so the same recipe is opened once more.
   await expect(page).toHaveURL(/\/#\/$/)
@@ -161,7 +161,9 @@ test('very large text keeps every word whole and nothing runs off the screen', a
     ['/#/recipe/adobo', '.title-row h1'],
     ['/#/plan', '.plan-label, .drawn button'],
     ['/#/profile', '.profile :is(h1, h2, strong, small)'],
-    ['/#/settings', '.settings :is(h1, h2, strong, small, button)'],
+    ['/#/settings', '.settings :is(h1, h2, strong, small, button, a)'],
+    ['/#/settings/look', '.settings :is(h1, h2, strong, small, button)'],
+    ['/#/settings/data', '.settings :is(h1, h2, p, button, a)'],
   ] as const) {
     await page.goto(path)
     await expect(page.locator(words).first()).toBeVisible()
@@ -202,6 +204,8 @@ test('everything to tap on a small Android phone is at least 48 pixels', async (
     '/#/dish/ramen',
     '/#/profile',
     '/#/settings',
+    '/#/settings/look',
+    '/#/settings/data',
   ]) {
     await page.goto(address)
     await expect(page.locator('h1').first()).toBeVisible()

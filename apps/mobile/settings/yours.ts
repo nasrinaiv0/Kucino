@@ -1,0 +1,161 @@
+/** The first three groups of the settings: what this person eats, how the app looks, and cooking. */
+import type { Asked } from '../diet/ask.ts'
+import { offersMeat } from '../diet/choice.ts'
+import {
+  Bone,
+  ForkKnife,
+  Globe,
+  Languages,
+  Microphone,
+  Palette,
+  Play,
+  WarningCircle,
+  Wind,
+} from '../icons.ts'
+import { welcomeAgain } from '../intro/index.ts'
+import { allergiesNow, countriesNow, eatNow, eatSaid, NAMES } from '../profile/answers.ts'
+import { afterClose } from '../shell/after.ts'
+import { languageSheet } from '../shell/language.ts'
+import { TONGUES } from '../shell/tongues.ts'
+import { fill, setSteam, speak, steamWanted, t, tongue } from '../ui.ts'
+import { LOOK, lookName, lookNow } from './look.ts'
+import { group, rowFor, rowSwitch, rowTo } from './row.ts'
+import { meatName, meatNow, meatSheet, voiceName, voiceSheet } from './sheets.ts'
+
+export type Doing = {
+  /** Asks one of the first questions again. The page is told to read its rows again afterwards. */
+  ask: (what: Asked) => void
+  origin: (country: string) => string
+  /** Another language was chosen: the page is drawn again in it. */
+  spoken: () => void
+}
+function food({ ask, origin }: Doing) {
+  const eat = rowFor(
+    {
+      glyph: ForkKnife,
+      name: NAMES.eat(),
+      about: t(
+        'Anything, vegetarian or halal: which dishes Kucino shows you',
+        'Kahit ano, vegetarian o halal: aling mga putahe ang ipinapakita ng Kucino',
+        'Di tutto, vegetariano o halal: quali piatti ti mostra Kucino',
+      ),
+    },
+    () => ask('eat'),
+  )
+  const allergies = rowFor(
+    {
+      glyph: WarningCircle,
+      name: NAMES.allergies(),
+      about: t(
+        'The foods Kucino warns you about',
+        'Ang mga pagkaing binabalaan ka ng Kucino',
+        'I cibi su cui Kucino ti avvisa',
+      ),
+    },
+    () => ask('allergies'),
+  )
+  const countries = rowFor(
+    {
+      glyph: Globe,
+      name: NAMES.countries(),
+      about: t(
+        'The kitchens of the world you like best',
+        'Ang mga lutuin ng mundo na pinakagusto mo',
+        'Le cucine del mondo che preferisci',
+      ),
+    },
+    () => ask('countries'),
+  )
+  const meat = rowFor(
+    {
+      glyph: Bone,
+      name: meatName(),
+      about: t(
+        'Pork, beef, chicken or lamb in dishes that come with pork',
+        'Baboy, baka, manok o tupa sa mga putaheng may baboy',
+        'Maiale, manzo, pollo o agnello nei piatti con maiale',
+      ),
+    },
+    () => meatSheet(() => meat.refresh()),
+  )
+  eat.refresh = () => eat.set(eatNow(), eatSaid())
+  allergies.refresh = () => allergies.set(allergiesNow())
+  countries.refresh = () => countries.set(countriesNow(origin))
+  // Someone who eats no meat has none to choose, and for halal there is no pork.
+  meat.refresh = () => {
+    meat.item.hidden = !offersMeat('beef')
+    meat.set(meatNow())
+  }
+  return group(t('Food', 'Pagkain', 'Cibo'), [eat, allergies, countries, meat])
+}
+function look({ spoken }: Doing) {
+  const appearance = rowTo(LOOK, {
+    glyph: Palette,
+    name: lookName(),
+    about: t(
+      'Theme, light or dark, and colour',
+      'Tema, maliwanag o madilim, at kulay',
+      'Tema, chiaro o scuro, e colore',
+    ),
+  })
+  appearance.refresh = () => appearance.set(lookNow())
+  const name = t('Language', 'Wika', 'Lingua')
+  const language = rowFor(
+    {
+      glyph: Languages,
+      name,
+      about: t(
+        'The language Kucino speaks to you in',
+        'Ang wikang gamit ng Kucino sa iyo',
+        'La lingua in cui Kucino ti parla',
+      ),
+    },
+    () => {
+      const panel = languageSheet((tag) => afterClose(panel, () => void speak(tag).then(spoken)))
+    },
+  )
+  const own = TONGUES.find(({ tag }) => tag === tongue)?.own ?? 'English'
+  language.set(own, fill(t('Language: {name}', 'Wika: {name}', 'Lingua: {name}'), { name: own }))
+  return { part: group(t('Look', 'Itsura', 'Aspetto'), [appearance, language]), language }
+}
+function cooking() {
+  const steam = rowSwitch(
+    {
+      glyph: Wind,
+      name: t('Steam', 'Singaw', 'Vapore'),
+      about: t(
+        'Moving vapour over hot dishes',
+        'Gumagalaw na singaw sa ibabaw ng mainit na putahe',
+        'Vapore che si muove sui piatti caldi',
+      ),
+    },
+    steamWanted(),
+    setSteam,
+  )
+  const voice = rowFor(
+    {
+      glyph: Microphone,
+      name: voiceName(),
+      about: t(
+        'Reading aloud, the microphone, and how to stop listening',
+        'Pagbasa nang malakas, ang mikropono, at kung paano ihinto ang pakikinig',
+        'Lettura ad alta voce, il microfono e come fermare l’ascolto',
+      ),
+    },
+    voiceSheet,
+  )
+  const film = rowFor(
+    {
+      glyph: Play,
+      name: t('Watch the intro', 'Panoorin ang pambungad', 'Guarda l’introduzione'),
+      about: t('The short welcome film', 'Ang maikling pelikula ng pagbati', 'Il breve film di benvenuto'),
+    },
+    welcomeAgain,
+  )
+  return group(t('Cooking', 'Pagluluto', 'In cucina'), [steam, voice, film])
+}
+/** The groups, and the row of the language, which gets the focus back once the page is drawn anew. */
+export function yours(doing: Doing) {
+  const { part, language } = look(doing)
+  return { groups: [food(doing), part, cooking()], language }
+}
