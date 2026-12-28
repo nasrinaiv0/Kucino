@@ -814,3 +814,11 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Speed:** the first version cost twice the page work of a scroll, because the map of the shape was three times as fine as it had to be and went along with every frame. Now it costs what frosted glass costs.
 - **Not done:** Safari cannot bend this way and keeps frosted glass, with the drop. Measured with software drawing only, never on a phone.
 - **Tests:** the shape, the springs on a slow and a fast screen, the drop with a finger, a tap and the keyboard, less motion, more contrast, and a browser that cannot bend.
+
+## 29 December, the same glass in Safari, over its budget (Claude)
+
+- **For a person:** in Safari on an iPhone, an iPad and a Mac the bar and the round buttons bend the food behind them too, and the rim of the drop shows the page above and below the bar in fine colours. Where the app cannot know what is behind, the glass stays frosted.
+- **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, all fetched behind the first page, so the opening stays at 420 KiB. See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
+- **Cost, and it misses the budget:** six swipes on Explore take 1.16 to 1.19 s of page work against 0.51 to 0.56 s for frosted glass, 120 % more where 25 % was agreed. A stop takes 19 to 60 ms (60 agreed). On a processor four times slower its longest tasks are 51 to 66 ms (50 agreed). At rest nothing runs. On a phone that falls behind it gives itself up.
+- **Not done:** it has not run in a real Safari. All of it was measured and looked at in Chromium that called itself an iPhone, with software drawing. It should not go to people before someone has tried it on an iPhone and the owner has accepted the cost.
+- **Tests:** the arithmetic of strips, crops and gradients, and in the browser: the glass appears, lasts through a scroll and rests, the rim of the drop, a dish in 3D stays frosted, and none of it on a slow phone or with more contrast.
