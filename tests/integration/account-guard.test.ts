@@ -295,6 +295,24 @@ test('a project that does not take the key signs nobody out and tells no tales',
   assert.ok(page.jar.has('kucino-stay'))
   assert.equal(what(await page.ask('/v1/account', 'DELETE')), '503 accounts_unavailable')
   assert.ok(supabase.id(ANA))
+
+  // The rows are asked for with the same key. "Invalid API key" there is no "you are signed out"
+  // either: a page that opens again to compare would be told she is signed in, and go round.
+  supabase.refuse.clear()
+  supabase.refuse.set('/rest/v1/', 401)
+  for (const path of ['/v1/me/bookmarks', '/v1/me/week', '/v1/cooking-sessions', '/v1/me/cooking-history'])
+    assert.equal(what(await page.ask(path)), '503 accounts_unavailable', path)
+  const given = await page.ask('/v1/me/bookmarks/adobo', 'PUT', { version })
+  assert.equal(what(given), '503 accounts_unavailable')
+  assert.equal((await page.open()).account, id)
+  // A token the database itself no longer takes still means "begin again". (This server's clock
+  // is set back, so that it passes on a token whose second is over.)
+  supabase.refuse.clear()
+  supabase.life = 1
+  const late = copyOf(url, new Map([['kucino-in', supabase.token({ sub: id, email: ANA })]]), id)
+  await sleep(1100)
+  ahead = -120_000
+  assert.equal(what(await late.ask('/v1/me/bookmarks')), '401 changed_profile')
 })
 
 test('recipes never wait for the project, also for somebody whose hour is over', async (t) => {
@@ -324,6 +342,17 @@ test('recipes never wait for the project, also for somebody whose hour is over',
     if (method === 'GET') assert.equal(mine.text, theirs.text, path)
   }
   assert.equal((await page.ask('/v1/recipes')).status, 200)
+  // The guest cookie of a device lasts a week and a sign-in sixty days: without it, the same.
+  page.jar.delete('kucino')
+  for (const [path, method, body] of [
+    ['/v1/recipes', 'GET', undefined],
+    ['/v1/popular', 'GET', undefined],
+    ['/v1/plans/week', 'POST', {}],
+    ['/v1/plans/generate', 'POST', {}],
+  ] as const) {
+    const [mine, theirs] = [await page.ask(path, method, body), await guest.ask(path, method, body)]
+    assert.equal(what(mine), what(theirs), `${path} without a guest cookie`)
+  }
   assert.equal(calls(supabase, 'grant_type=refresh_token'), renewals)
 
   // What is the person's own waits, and the project is asked once in ten seconds, not every time.

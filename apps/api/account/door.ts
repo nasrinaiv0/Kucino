@@ -1,15 +1,15 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { setTimeout as sleep } from 'node:timers/promises'
 import { z } from 'zod'
 import type { Person } from '../../../packages/contracts/account.ts'
 import type { Catalog } from '../catalog.ts'
 import { body } from '../http.ts'
 import { StoreError } from '../storage/errors.ts'
+import { Asking, both, email } from './asking.ts'
 import { Auth, type Session } from './auth.ts'
 import { Brake } from './brake.ts'
 import { readCookies, writeCookies } from './cookies.ts'
 import { Kitchen } from './kitchen.ts'
-import { address, type Project } from './project.ts'
+import type { Project } from './project.ts'
 import { Renewals } from './renewal.ts'
 import { Rows } from './rows.ts'
 import { type Claims, Keys } from './token.ts'
@@ -28,16 +28,8 @@ const MINUTE = 60_000
 const HOUR = 60 * MINUTE
 /** How long a code is good for. The owner sets the same in the project (review request, section 48). */
 export const CODE_LIFE = 10 * MINUTE
-const email = z
-  .string()
-  .max(254)
-  .transform((text) => text.trim().toLowerCase())
-  .pipe(address)
-const asking = z.strictObject({ email })
 // Eight digits at least: a guesser gets five tries from each place, and there may be many places.
 const entering = z.strictObject({ email, code: z.string().regex(/^[0-9]{8,10}$/) })
-/** One caller's dealings with one address. Only that caller is ever told about them. */
-const both = (caller: string, address: string) => `${caller}\0${address}`
 
 /** Signing in and out, and who is signed in. Only made when accounts are switched on. */
 export class Accounts {
@@ -46,7 +38,7 @@ export class Accounts {
   #keys: Keys
   #brake: Brake
   #secure: boolean
-  #pace: number
+  #asking: Asking
   #now: () => number
   #renewals: Renewals
   /** Sign-ins that ended on this server, until their last token has run out. */
@@ -58,8 +50,8 @@ export class Accounts {
     this.#keys = new Keys(project, () => this.#auth.keys())
     this.#brake = new Brake(now)
     this.#renewals = new Renewals(this.#auth, this.#brake, now)
+    this.#asking = new Asking(this.#auth, this.#brake, pace, now)
     this.#secure = secure
-    this.#pace = pace
     this.#now = now
   }
 
@@ -105,7 +97,7 @@ export class Accounts {
     const { access, refresh } = readCookies(req, this.#secure)
     if (!access && !refresh) return null
     const now = this.#now()
-    const claims = access ? await this.#keys.check(access, now) : null
+    const claims = access ? await this.#keys.check(access, now, renew) : null
     const still = claims && access && !this.#over(claims) ? this.#signed(claims, access) : null
     if (!refresh || (claims && claims.expires - now > MINUTE)) return still
     if (!renew) {
@@ -128,42 +120,19 @@ export class Accounts {
     return this.#signed(fresh, session.access)
   }
 
-  /**
-   * Sends a code. The answer, and the time it takes, are the same for an address that has an
-   * account, for one that has none and for the owner's: nothing here looks at which it is.
-   *
-   * "Too soon" is said only for what this caller did itself. That others asked for the same
-   * address is never said: then nothing is sent, and the answer is the same as when it was.
-   */
-  async code(req: IncomingMessage, caller: string): Promise<void> {
-    const asked = await body(req, asking)
-    const until = performance.now() + this.#pace
-    const mine = both(caller, asked.email)
-    this.#brake.take('ask by caller', caller, 10, HOUR)
-    this.#brake.take('ask again', mine, 1, MINUTE)
-    this.#brake.take('ask', mine, 5, HOUR)
-    const quiet =
-      this.#brake.full('ask again at address', asked.email, 1, MINUTE) ||
-      this.#brake.full('ask at address', asked.email, 20, HOUR)
-    if (!quiet) {
-      this.#brake.take('ask again at address', asked.email, 1, MINUTE)
-      this.#brake.take('ask at address', asked.email, 20, HOUR)
-    }
-    const sent = quiet
-      ? null
-      : this.#auth.send(asked.email).then(
-          () => null,
-          (error: unknown) => error,
-        )
-    // Not answered by then: the code may still be on its way, and the page says so anyhow.
-    const failed = await Promise.race([sent, sleep(this.#pace).then(() => null)])
-    await sleep(Math.max(0, until - performance.now()))
-    if (failed) throw failed
+  /** Sends a code: asking.ts. */
+  code(req: IncomingMessage, caller: string): Promise<void> {
+    return this.#asking.code(req, caller)
   }
 
   /**
    * Signs in with the code. A wrong and an old code are told apart only by what this server
-   * remembers of this caller's own asking: what others did with the address changes no answer.
+   * remembers of this caller's own asking.
+   *
+   * What others did with the address changes one answer: after thirty wrong guesses at it in a
+   * quarter of an hour, from everybody together, the next one hears "too soon", its owner
+   * included. So whoever guesses from several places can see that others guess too. A code that
+   * was right is taken off that count, so it does not tell that the owner has just signed in.
    */
   async enter(req: IncomingMessage, res: ServerResponse, caller: string): Promise<Signed> {
     const { email, code } = await body(req, entering)
@@ -183,6 +152,8 @@ export class Accounts {
     // A session for somebody else than was asked for is not taken.
     if (!claims || claims.email !== email) throw away()
     this.#brake.forget('guess', mine)
+    this.#brake.back('guess at address', email)
+    this.#renewals.issued(session.refresh, claims.session)
     this.#keep(res, session, claims)
     return this.#signed(claims, session.access)
   }
@@ -191,14 +162,26 @@ export class Accounts {
    * Signs this device out. It always works here, whatever the project says or does not say, and
    * on this server the sign-in is over for every copy of its cookies. The answer says whether the
    * project ended it too. If not, a copied stay cookie still works on another server.
+   *
+   * The project is told only of a token that was checked here on this request, and of ten in a
+   * quarter of an hour from one caller. A cookie that merely looks like a token ends nothing
+   * there: three hundred made-up ones would be three hundred calls.
    */
-  async leave(req: IncomingMessage, res: ServerResponse, signed: Signed | null): Promise<boolean> {
+  async leave(
+    req: IncomingMessage,
+    res: ServerResponse,
+    signed: Signed | null,
+    caller: string,
+  ): Promise<boolean> {
     const { access, refresh } = readCookies(req, this.#secure)
     writeCookies(res, this.#secure, null)
     this.#end(req, signed)
-    const token = signed?.access ?? access
-    // Without a token there is nothing to end at the project, unless a stay cookie is left over.
-    return token ? this.#auth.leave(token) : !refresh
+    // Without any cookie there was nothing to end. With one that is not told to the project, the
+    // sign-in it may belong to goes on there.
+    if (!signed) return !access && !refresh
+    if (this.#brake.full('leave', caller, 10, 15 * MINUTE)) return false
+    this.#brake.take('leave', caller, 10, 15 * MINUTE)
+    return this.#auth.leave(signed.access)
   }
   /**
    * Before something that cannot be undone: is this sign-in still there? A copied token outlives

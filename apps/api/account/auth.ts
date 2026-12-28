@@ -59,10 +59,15 @@ export class Auth {
     return pairOf(body)
   }
 
-  /** A new pair for the one that is running out. Nothing when the old pair is no longer good. */
-  async renew(refresh: string): Promise<Session | null> {
+  /**
+   * A new pair for the one that is running out. Nothing when the old pair is no longer good, and
+   * "braked" when the project says that Kucino asks too often: that is about whoever made
+   * Kucino ask, and no sign that the project is away.
+   */
+  async renew(refresh: string): Promise<Session | null | 'braked'> {
     const { status, body } = await this.#post('token?grant_type=refresh_token', { refresh_token: refresh })
     if (status === 400) return null
+    if (status === 429) return 'braked'
     if (status !== 200) throw away()
     return pairOf(body)
   }

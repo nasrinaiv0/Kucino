@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
 import { GUEST } from '../../packages/contracts/account.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
+import { callerOf, hostedCaller } from './account/caller.ts'
 import { Accounts } from './account/door.ts'
 import { type Project, readProject } from './account/project.ts'
 import { door, forEverybody, keptWeek, said, whoIs } from './account/routes.ts'
@@ -108,10 +109,9 @@ export function app(options: Options) {
           return
         }
         const guest = profiles.actor(req)
-        const forwarded = String(req.headers['x-forwarded-for'] ?? '')
-          .split(',')[0]
-          ?.trim()
-        const caller = (options.hosts ? forwarded : req.socket.remoteAddress) || 'unknown'
+        const caller = options.hosts
+          ? hostedCaller(req.headers['x-forwarded-for'])
+          : callerOf(req.socket.remoteAddress)
         // Recipes and cooking never wait for the project that keeps accounts, awake or asleep.
         const open = forEverybody(method, path)
         const signed = await whoIs(accounts, req, res, caller, !open)
@@ -165,7 +165,7 @@ export function app(options: Options) {
             if (person) await accounts?.sure(person)
             await mine?.erase()
             if (mine && url.searchParams.get('stay') === '1') return reply(res, { closed: true })
-            if (person) await accounts?.leave(req, res, person)
+            if (person) await accounts?.leave(req, res, person, caller)
             if (guest) store.forget(guest)
             profiles.close(req, res)
             return reply(res, { closed: true })
@@ -195,7 +195,9 @@ export function app(options: Options) {
           const { portions, locale } = request.served.parse(Object.fromEntries(url.searchParams))
           return reply(res, drafts.serve(id, locale, portions))
         }
-        if (!actor) throw new StoreError(401, 'sign_in')
+        // What follows is the same for everybody, so whoever cannot be told just now, and has no
+        // guest cookie left either (it lasts a week, a sign-in sixty days), is answered all the same.
+        if (!actor && !(open && signed === 'away')) throw new StoreError(401, 'sign_in')
         // Worked out afresh each time. Nothing about the household is kept.
         if (path === '/v1/plans/generate' && method === 'POST')
           return reply(res, await planner.plan(await body(req, z.unknown())))
@@ -204,6 +206,7 @@ export function app(options: Options) {
         // A hosted copy knows only the people one short-lived server has met. That is not everyone.
         if (path === '/v1/popular' && method === 'GET')
           return reply(res, options.hosts ? [] : store.popular(catalog.kin()))
+        if (!actor) throw missing()
         if (path === '/v1/me/week') return reply(res, await keptWeek(mine, req))
         // A signed-in person's things are their own rows in the database, a guest's are here.
         const kept = mine ?? store

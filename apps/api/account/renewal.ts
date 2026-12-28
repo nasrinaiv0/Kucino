@@ -12,14 +12,26 @@ const REFUSED = 10 * MINUTE
 const LEFT = 24 * 60 * MINUTE
 /** How long nobody waits for a project that just failed to answer. */
 const AWAY = 10_000
-/** Renewals the project refuses, per caller. Whoever has a real stay cookie never meets this. */
+const QUARTER = 15 * MINUTE
+/**
+ * Renewals of stay cookies this server does not know that the project refuses or brakes: ten in a
+ * quarter of an hour from one caller, sixty in five minutes from everybody. People who share an
+ * address (a school, an office, a phone network) share the ten, so a neighbour with dead cookies
+ * can use them up; see `issued` for who does not depend on them.
+ */
 const FAILURES = 10
+const UNKNOWN = 60
+/** Renewals of one sign-in, and all renewals from one caller, in a quarter of an hour. An honest device renews once an hour. */
+const OF_ONE = 6
+const BY_CALLER = 60
 const MOST = 20_000
 
 /**
  * Renewing a sign-in that is running out. The project sees every renewal as coming from Kucino's
  * server, so its own limit on them is one for everybody: whoever could make this server ask without
- * end would keep real people from renewing. So it asks as seldom as it can.
+ * end would keep real people from renewing. So it asks as seldom as it can, and counts the
+ * renewals that go well too: somebody with an account of their own can have as many of those as
+ * they send requests.
  */
 export class Renewals {
   #auth: Auth
@@ -27,6 +39,8 @@ export class Renewals {
   #now: () => number
   #running = new Map<string, { at: number; pair: Promise<Session | null> }>()
   #refused = new Map<string, number>()
+  /** The stay cookies this server handed out itself, each with the sign-in it belongs to. */
+  #known = new Map<string, string>()
   #awayUntil = -Infinity
 
   constructor(auth: Auth, brake: Brake, now: () => number) {
@@ -50,9 +64,21 @@ export class Renewals {
   }
 
   /**
+   * A stay cookie handed out here, at a sign-in or a renewal. It has its own allowance, that of
+   * its sign-in, and does not depend on what else came from its caller's address. Another server
+   * does not know it, and there it is a stranger's until it was renewed once.
+   */
+  issued(refresh: string, signIn: string | null) {
+    const name = this.#name(refresh)
+    if (this.#known.size >= MOST)
+      for (const old of [...this.#known.keys()].slice(0, MOST / 4)) this.#known.delete(old)
+    this.#known.set(name, signIn ?? name)
+  }
+
+  /**
    * The new pair for a stay cookie, or nothing when it is no longer good. Throws "away" when that
-   * cannot be found out just now: the project does not answer, or this caller showed too many
-   * stay cookies that were good for nothing.
+   * cannot be found out just now: the project does not answer, or this sign-in or this caller has
+   * had its share of renewals.
    *
    * One renewal for all requests that come with the same old pair, also those a moment later:
    * each gets the same new pair, and none finds the old one used up.
@@ -64,21 +90,48 @@ export class Renewals {
     const running = this.#running.get(name)
     if (running) return running.pair
     if ((this.#refused.get(name) ?? 0) > now) return Promise.resolve(null)
-    if (now < this.#awayUntil || this.#brake.full('renewal refused', caller, FAILURES, 15 * MINUTE))
+    const signIn = this.#known.get(name)
+    // Counted before the answer is known, so that many at once cannot slip past.
+    const counts: [string, string, number, number][] = signIn
+      ? [['renewed', signIn, OF_ONE, QUARTER]]
+      : [
+          ['renewal refused', caller, FAILURES, QUARTER],
+          ['renewal of a stranger', '', UNKNOWN, 5 * MINUTE],
+        ]
+    counts.push(['renewed by caller', caller, BY_CALLER, QUARTER])
+    if (now < this.#awayUntil || counts.some((count) => this.#brake.full(...count)))
       return Promise.reject(away())
-    // Counted before the answer is known, so that many at once cannot slip past, and taken back
-    // unless the project said no.
-    this.#brake.take('renewal refused', caller, FAILURES, 15 * MINUTE)
+    for (const count of counts) this.#brake.take(...count)
+    const back = (...kinds: string[]) => {
+      for (const [kind, who] of counts) if (kinds.includes(kind)) this.#brake.back(kind, who)
+    }
+    const forget = () => {
+      if (this.#running.get(name)?.pair === pair) this.#running.delete(name)
+    }
     const pair = this.#auth.renew(refresh).then(
       (session) => {
-        if (session) this.#brake.back('renewal refused', caller)
-        else this.#refuse(name, this.#now() + REFUSED)
+        if (session === 'braked') {
+          // The project asks Kucino to slow down. It stays counted against whoever made it ask,
+          // and nobody else waits for it.
+          forget()
+          throw away()
+        }
+        if (!session) {
+          this.#refuse(name, this.#now() + REFUSED)
+          return null
+        }
+        // A stranger's cookie that was good after all: from another server, and known from now on.
+        back('renewal refused', 'renewal of a stranger')
+        if (!signIn) this.#brake.take('renewed', name, OF_ONE, QUARTER)
+        this.#known.delete(name)
+        this.issued(session.refresh, signIn ?? name)
         return session
       },
       (error: unknown) => {
-        this.#brake.back('renewal refused', caller)
+        // No answer at all: nobody's doing, and nobody waits for the project for a while.
+        back('renewed', 'renewal refused', 'renewal of a stranger', 'renewed by caller')
         this.#awayUntil = this.#now() + AWAY
-        if (this.#running.get(name)?.pair === pair) this.#running.delete(name)
+        forget()
         throw error
       },
     )
@@ -92,6 +145,7 @@ export class Renewals {
   end(refresh: string) {
     const name = this.#name(refresh)
     this.#running.delete(name)
+    this.#known.delete(name)
     this.#refuse(name, this.#now() + LEFT)
   }
 }

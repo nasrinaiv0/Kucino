@@ -2,7 +2,7 @@
  * A Postgres made for one test file and thrown away after it, with the tables of signed-in people
  * (supabase/migrations) on it. The real project is never touched: nothing here knows its address.
  */
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { chmodSync, chownSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -34,6 +34,15 @@ export function cluster() {
       ['-X', '-q', '-t', '-A', '-v', 'ON_ERROR_STOP=1', '-h', place, '-U', 'postgres', ...more],
       { input: sql, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] },
     )
+  /** The same without waiting, for two people at once. Answers with all that was said, errors too. */
+  const start = (sql: string) =>
+    new Promise<string>((resolve) => {
+      const child = spawn(tool('psql'), ['-X', '-q', '-t', '-A', '-h', place, '-U', 'postgres'])
+      let said = ''
+      for (const stream of [child.stdout, child.stderr]) stream.on('data', (chunk) => (said += chunk))
+      child.on('close', () => resolve(said))
+      child.stdin.end(sql)
+    })
   before(() => {
     if (!newest) return
     place = mkdtempSync(join(tmpdir(), 'kucino-pg-'))
@@ -57,5 +66,5 @@ export function cluster() {
   const options = newest
     ? {}
     : { skip: 'Postgres is not installed here, so the account tables were NOT tested' }
-  return { psql, options }
+  return { psql, start, options }
 }

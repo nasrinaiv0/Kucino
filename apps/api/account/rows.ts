@@ -13,12 +13,18 @@ import { ask, away } from './wire.ts'
  */
 const failure = z.object({ code: z.string().max(40), message: z.string().max(200).optional() })
 const CONFLICTS = ['revision_conflict', 'terminal_conflict']
+/**
+ * The token is no longer taken (the Data API's own two words for it), the database says the
+ * caller is nobody, or the person is gone. Nothing else means that: `401 Invalid API key`, after
+ * the owner changed the key, is a mistake in the configuration and signs nobody out.
+ */
+const NOBODY = ['PGRST301', 'PGRST303', 'PT401', '42501']
 
 /** What a refusal of the database means to the page. Its own words never travel on. */
-function refused(status: number, body: unknown): StoreError {
+function refused(body: unknown): StoreError {
   const { code = '', message = '' } = failure.safeParse(body).data ?? {}
-  // The token is no longer taken, or its person is gone: the page has to begin again.
-  if (status === 401 || code === '42501' || code === 'PT401') return new StoreError(401, 'changed_profile')
+  // The page has to begin again.
+  if (NOBODY.includes(code)) return new StoreError(401, 'changed_profile')
   if (code === 'PT409') return new StoreError(409, CONFLICTS.find((one) => one === message) ?? 'conflict')
   if (code === '23505') return new StoreError(409, 'conflict')
   if (code === 'PT429') return new StoreError(429, 'rate_limit')
@@ -67,7 +73,7 @@ export class Rows {
     prefer?: string,
   ): Promise<z.output<T>> {
     const answer = await ask(this.#project, `/rest/v1/${path}`, { method, body, prefer, token: this.#token })
-    if (answer.status >= 300) throw refused(answer.status, answer.body)
+    if (answer.status >= 300) throw refused(answer.body)
     const read = reads.safeParse(answer.body)
     if (!read.success) throw away()
     return read.data

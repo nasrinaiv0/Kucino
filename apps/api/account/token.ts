@@ -97,8 +97,14 @@ export class Keys {
     await this.#asking
   }
 
-  /** The claims of a good token, or nothing. Throws only when the keys cannot be had at all. */
-  async check(token: string, now: number): Promise<Claims | null> {
+  /**
+   * The claims of a good token, or nothing. Throws only when the keys cannot be had at all.
+   *
+   * With `wait` false nobody waits for the project: a token signed with a key that is not here yet
+   * cannot be told just now ("away"), and the keys are fetched for the next one meanwhile. That is
+   * for what everybody may have, on a server that has just started before a project that sleeps.
+   */
+  async check(token: string, now: number, wait = true): Promise<Claims | null> {
     const [first = '', second = '', third = '', ...rest] = token.split('.')
     if (rest.length || token.length > 4096 || ![first, second, third].every((one) => part.test(one)))
       return null
@@ -112,7 +118,11 @@ export class Keys {
     const header = head.safeParse(read(first))
     if (!header.success) return null
     const { alg, kid } = header.data
-    if (!this.#keys.has(kid)) await (this.#asking ?? this.#refresh(now))
+    if (!this.#keys.has(kid)) {
+      const fetched = this.#asking ?? this.#refresh(now)
+      if (!wait) throw away()
+      await fetched
+    }
     // Without any key nobody can be told from a forger: that is "away", not "wrong".
     if (!this.#keys.size) throw away()
     const key = this.#keys.get(kid)

@@ -74,7 +74,7 @@ export async function door(
   }
   if (asked === 'POST /v1/account/leave') {
     await body(req, nothing)
-    return { left: true, ended: await accounts.leave(req, res, signed) }
+    return { left: true, ended: await accounts.leave(req, res, signed, caller) }
   }
   if (asked === 'DELETE /v1/account') {
     if (!signed) throw new StoreError(401, 'sign_in')

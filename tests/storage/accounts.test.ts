@@ -181,6 +181,59 @@ test('hearts written and undone, over and over, are counted too', options, (t) =
   assert.equal(refused, 300, 'it is never refused')
   assert.ok(grown < 16, `the database grew by ${grown.toFixed(1)} MB`)
 })
+/**
+ * A finish that is refused must not have written its meal first: the history has no allowance of
+ * its own. (A) A cooking under way, finished with a meal that is logged already: refused for the
+ * meal, 88,612 times in a minute, each leaving its 290 bytes. (B) Somebody whose allowance is
+ * used up finishes a cooking: the meal was written, then the cooking was refused.
+ */
+const FINISHING = (meal: string, between: string, code: string) => `
+select set_config('request.jwt.claims', '{"sub":"${PERSON}","role":"authenticated"}', false);
+set role authenticated;
+insert into public.cooking_sessions (id, recipe_id, version, state, data) values (md5('first')::uuid, 'adobo', '1', 'paused', '{}');
+select count(*) from public.finish_cooking(md5('first')::uuid, md5('meal')::uuid, 'adobo', '2', '{}');
+insert into public.cooking_sessions (id, recipe_id, version, state, data) values (md5('open')::uuid, 'adobo', '1', 'paused', '{}');
+reset role;
+${between}
+select set_config('probe.before', pg_total_relation_size('public.cooking_history')::text, false);
+set role authenticated;
+do $$
+declare
+  refused int := 0;
+begin
+  for n in 1..5000 loop
+    begin
+      perform public.finish_cooking(md5('open')::uuid, md5('${meal}')::uuid, 'adobo', '2', '{}');
+      raise exception 'kept after all';
+    exception when sqlstate '${code}' then
+      refused := refused + 1;
+    end;
+    commit;
+  end loop;
+  perform set_config('probe.ended', refused::text, false);
+end $$;
+reset role;
+select concat_ws(' ', current_setting('probe.ended', true),
+  pg_total_relation_size('public.cooking_history') - current_setting('probe.before')::bigint,
+  (select count(*) from public.cooking_history), (select state from public.cooking_sessions where id = md5('open')::uuid));`
+const finishing = (meal: string, between: string, code: string) =>
+  psql(FINISHING(meal, between, code))
+    .trim()
+    .split('\n')
+    .at(-1)
+
+test('a finish refused for its meal has not written the meal first', options, (t) => {
+  psql(`insert into auth.users (id) values ('${PERSON}')`)
+  t.after(gone)
+  // Refused 5000 times, the history not one byte bigger, one meal in it, the cooking still open.
+  assert.equal(finishing('meal', '', '23505'), '5000 0 1 paused')
+})
+test('a finish refused for the allowance has not written the meal first', options, (t) => {
+  psql(`insert into auth.users (id) values ('${PERSON}')`)
+  t.after(gone)
+  const spent = `update private.written set spent = 16777216 where user_id = '${PERSON}';`
+  assert.equal(finishing('another', spent, 'PT429'), '5000 0 1 paused')
+})
 /** Somebody else, who did nothing, goes on writing while the first is refused. */
 test('one person who is refused does not stop another', options, (t) => {
   const other = '00000000-0000-4000-8000-0000000000ab'

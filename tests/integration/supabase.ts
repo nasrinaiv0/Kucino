@@ -38,6 +38,8 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     asked: [] as Asked[],
     /** Away: no request gets an answer. */
     down: false,
+    /** Asleep: every request is taken and none is answered, until the test closes the server. */
+    asleep: false,
     /** Seconds an access token lives. */
     life: 3600,
     /** Seconds an old refresh token may be shown again, as on Supabase. */
@@ -159,7 +161,7 @@ export async function standIn({ rows = memoryRows().ask, born }: Options = {}) {
     it.asked.push({ method: req.method ?? '', path, prefer: String(req.headers.prefer ?? ''), body: sent })
     if (it.down) return void res.destroy()
     // Never answers. Left open until the test closes the server.
-    if (path === '/auth/v1/asleep') return
+    if (it.asleep || path === '/auth/v1/asleep') return
     const bearer = String(req.headers.authorization ?? '').replace(/^Bearer /, '')
     const body = sent ? JSON.parse(sent) : {}
     let answer: Reply

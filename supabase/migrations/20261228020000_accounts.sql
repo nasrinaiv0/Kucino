@@ -159,8 +159,16 @@ create trigger cooking_sessions_open before update on public.cooking_sessions
 -- often it is sent. A meal that was taken away since is not logged again, as long as its cooking is
 -- kept. Somebody who removes the cooking too and begins one with the same id has begun a new
 -- cooking: it can be finished, and there is never more than one meal for an id. A thousand meals
--- are kept. The small meal is written before the big cooking, so a finish that is refused leaves
--- next to nothing behind.
+-- are kept.
+--
+-- The history has no allowance of its own, so a finish that is refused must not have written its
+-- meal first: a meal or a cooking that is logged already is looked for, not run into, the meal is
+-- counted as tried (below) before anything is written, and the cooking is written first, because
+-- its own trigger refuses before it writes. Then nothing is left that could refuse the meal.
+--
+-- The person's row is taken first, here and in every write (count_writing below): "delete my
+-- account" takes the person and then their rows, and a write that took a row and then asked for
+-- the person met it in a deadlock. That needs the right to update auth.users, see the end.
 create function private.finish_cooking(session uuid, meal uuid, dish text, portions text, data jsonb, cooked_at timestamptz)
 returns setof public.cooking_history
 language plpgsql security definer set search_path = '' as $$
@@ -174,6 +182,10 @@ begin
   if cooked_at is null or cooked_at > now() + interval '5 minutes' or cooked_at < now() - interval '1 year' then
     raise exception 'wrong_time' using errcode = 'PT422';
   end if;
+  perform from auth.users u where u.id = me for key share;
+  if not found then
+    raise exception 'no_such_cooking' using errcode = 'PT404';
+  end if;
   select * into s from public.cooking_sessions c where c.user_id = me and c.id = finish_cooking.session for update;
   if not found then
     raise exception 'no_such_cooking' using errcode = 'PT404';
@@ -183,10 +195,17 @@ begin
     if (select count(*) from public.cooking_history h where h.user_id = me) >= 1000 then
       raise exception 'too_many' using errcode = 'PT422';
     end if;
-    insert into public.cooking_history (user_id, id, session_id, recipe_id, version, dish, portions, completed_at)
-      values (me, meal, s.id, s.recipe_id, s.version, finish_cooking.dish, finish_cooking.portions, cooked_at);
+    if exists (select from public.cooking_history h
+        where h.user_id = me and (h.id = finish_cooking.meal or h.session_id = s.id)) then
+      raise exception 'logged_before' using errcode = '23505';
+    end if;
+    if private.count_trying(me, 2) > 65536 then
+      raise exception 'too_much_writing' using errcode = 'PT429';
+    end if;
     update public.cooking_sessions c set state = 'completed', revision = s.revision + 1, data = finish_cooking.data
       where c.user_id = me and c.id = s.id;
+    insert into public.cooking_history (user_id, id, session_id, recipe_id, version, dish, portions, completed_at)
+      values (me, meal, s.id, s.recipe_id, s.version, finish_cooking.dish, finish_cooking.portions, cooked_at);
   end if;
   return query select h.* from public.cooking_history h where h.user_id = me and h.session_id = s.id;
 end $$;
@@ -216,8 +235,18 @@ revoke all on private.written from public, anon, authenticated;
 -- sequence. One for each person would be 8 kB for each account, so there are 512 for everybody, and
 -- a person counts on two of them, picked by their id (which nobody chooses). The smaller of the two
 -- is theirs, and it can only say too much, never too little. It may reach 32 MiB in an hour: twice
--- the allowance, so that people who share a sequence do not meet it by cooking. Somebody refused
--- by it can stop another person only if that one shares BOTH sequences, one in 65,536.
+-- the allowance, so that people who share a sequence do not meet it by cooking.
+--
+-- What this costs, in plain numbers. ONE person who fills their two sequences stops another only
+-- if that one shares BOTH, one in 65,536. Several accounts add up, because one can fill a victim's
+-- first sequence and another the second: n accounts stop (1 - (255/256)^n)^2 of everybody. Worked
+-- out with this very hash on 200,000 random ids: 10 accounts stop 0.14 %, 30 stop 1.2 %, 100 stop
+-- 10 %, 256 stop 39 %, 600 stop 82 %, for as long as they keep it up (about 510 requests an hour
+-- each). Honest crowds meet it too: taking one long recipe as 1.4 MB, 3,000 people who all cook
+-- in one hour are not refused, of 4,000 one in 200 is, of 5,000 one in ten, of 6,000 four in ten.
+-- More sequences move these numbers (the accounts needed grow with the sequences on each side) at
+-- 8 kB each. What keeps many accounts from being made is not here: it is the project's limit on
+-- mail and on signing up, and a captcha if the owner turns one on.
 -- A sequence holds the hour (times 2^32) and what was tried in it, in halves of a kilobyte: the
 -- size of each row and 1 kB as above, rounded up.
 do $$
@@ -255,7 +284,9 @@ end $$;
 -- one cooking, or a guest's twenty hearts (given twice: forty). Rows beyond that are left out, not
 -- refused, and the answer of the Data API has fewer rows.
 --   1. A row that is not the caller's, or whose person is gone: refused in the words of row level
---      security, whoever else exists and however much they wrote.
+--      security, whoever else exists and however much they wrote. The person's row is held from
+--      before the statement touches its first row until it ends, so that "delete my account"
+--      waits for a write, or the write for it, and neither holds what the other wants.
 --   2. The allowance. Taking from it also makes one person's writes wait for each other, so the
 --      counts below cannot be raced.
 --   3. Room: 500 hearts (there are 340 dishes), ten cookings under way, one plan.
@@ -270,9 +301,12 @@ declare
 begin
   if tg_level = 'STATEMENT' then
     perform set_config(mark, '0', true);
+    -- Before any row: an update holds its row by the time the row's own trigger runs.
+    perform from auth.users u where u.id = me for key share;
     return null;
   end if;
-  if new.user_id is distinct from me or not exists (select from auth.users u where u.id = me) then
+  perform from auth.users u where u.id = me for key share;
+  if not found or new.user_id is distinct from me then
     raise exception 'new row violates row-level security policy for table "%"', tg_table_name
       using errcode = '42501';
   end if;
@@ -370,6 +404,17 @@ begin
     raise exception 'sign_in' using errcode = 'PT401';
   end if;
   delete from auth.users where id = me;
+end $$;
+
+-- Holding a person's row (for key share) asks for the right to update auth.users, and deleting an
+-- account for the right to delete from it. Whoever runs this owns the functions above: better to
+-- stop here than to have every write refused later.
+do $$
+begin
+  if not has_table_privilege(current_user, 'auth.users', 'update')
+      or not has_table_privilege(current_user, 'auth.users', 'delete') then
+    raise exception 'the owner of these functions may not update and delete auth.users';
+  end if;
 end $$;
 
 -- What the app calls. These run with the caller's own rights and only pass the call on.

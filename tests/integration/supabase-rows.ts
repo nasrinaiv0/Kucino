@@ -58,6 +58,9 @@ export function memoryRows() {
     const meals = tables.cooking_history ?? []
     if (cooking.state !== 'completed') {
       const { recipe_id, version } = cooking
+      // Looked for before anything is written, as the database does.
+      if (meals.some((row) => row.user_id === me && (row.id === body.meal || row.session_id === cooking.id)))
+        return refuse(409, '23505', 'logged_before')
       meals.push({
         ...{ user_id: me, id: body.meal, session_id: cooking.id, recipe_id, version },
         ...{ dish: body.dish, portions: body.portions, completed_at: body.cooked_at },
