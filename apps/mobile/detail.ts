@@ -209,6 +209,7 @@ export class Detail {
   #sections: HTMLElement[] = []
   #method = el('ol', 'instructions')
   #frame = 0
+  #marked = -1
   #data: Scaled
   #card: RecipeCard
   #kitchen: Kitchen
@@ -390,6 +391,8 @@ export class Detail {
     this.#mark(0)
   }
   #mark(index: number) {
+    if (index === this.#marked) return
+    this.#marked = index
     this.#nav.style.setProperty('--at', String(index))
     this.#nav.querySelectorAll('.tab').forEach((tab, i) => {
       if (i === index) tab.setAttribute('aria-current', 'true')
@@ -406,8 +409,10 @@ export class Detail {
       this.#sections.forEach((section, i) => {
         if (section.getBoundingClientRect().top <= top) current = i
       })
+      // All is read before anything is written, or the page would be laid out twice in every frame.
+      const stuck = this.#nav.getBoundingClientRect().top <= top - SECTION_GAP
       this.#mark(end ? this.#sections.length - 1 : current)
-      this.#nav.classList.toggle('stuck', this.#nav.getBoundingClientRect().top <= top - SECTION_GAP)
+      this.#nav.classList.toggle('stuck', stuck)
     })
   }
   #equipment() {
