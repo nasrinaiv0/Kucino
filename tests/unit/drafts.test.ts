@@ -30,6 +30,15 @@ test('every dish on The Vegetarian Table has a recipe, a country of its own and 
     assert(!eaten[id]?.contains.some((name) => name === 'fish' || name === 'shrimp'), id)
   }
 })
+test('the only dishes still to come are named here, with the reason', () => {
+  const whole = ['adobo', 'halo', 'kare', 'sinigang'] // These have a recipe in content/recipes.
+  const written = new Set([...whole, ...drafts.map(({ id }) => id)])
+  // Its stones are heated to 230 °C and closed in a pot. Nobody has shown us that this is safe at home.
+  assert.deepEqual(
+    Object.keys(known).filter((id) => !written.has(id)),
+    ['khorkhog'],
+  )
+})
 const foods = (draft: Draft) => draft.parts.flatMap(({ lines }) => lines.map(({ food }) => food.en))
 test('a dish vegetarians are shown names nothing that comes from an animal’s body', () => {
   // Said to warn about it ("no fish sauce", "without lard") is fine in a note, never as a food.

@@ -24,10 +24,11 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await page.getByRole('button', { name: 'Jamie Oliver' }).click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 
-  // A dish still to come has a page of its own, from which back leads to the chef too.
+  // A dish of the menu has a page of its own, from which back leads to the chef too.
   await plates(page).filter({ hasText: 'Pad Thai' }).click()
   await expect(title(page, 'Pad Thai')).toBeVisible()
-  await expect(page.getByText('Coming soon', { exact: true })).toBeVisible()
+  await expect(page.getByText('Rice noodles', { exact: false }).first()).toBeVisible()
+  await expect(page.getByText('Coming soon', { exact: true })).toHaveCount(0)
   await expect(page.locator('.also-cooked')).toContainText('Also cooked by Jamie Oliver')
   await page.locator('.back').click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
