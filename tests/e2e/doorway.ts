@@ -10,13 +10,19 @@ import { projectOf } from '../integration/visitor.ts'
 export const ADMIN = 'owner@kucino.test'
 export async function doorway() {
   const supabase = await standIn()
-  const server = app({ db: ':memory:', accounts: projectOf(supabase, ADMIN), pace: 60 })
+  let ahead = 0
+  const clock = () => Date.now() + ahead
+  const server = app({ db: ':memory:', accounts: projectOf(supabase, ADMIN), pace: 60, clock })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   const at = server.address()
   if (!at || typeof at !== 'object') throw new Error('No address')
   return {
     supabase,
+    /** The same address may ask for a code once a minute. A test does not sit that minute out. */
+    aMinuteLater() {
+      ahead += 61_000
+    },
     url: `http://127.0.0.1:${at.port}`,
     close() {
       server.closeAllConnections()

@@ -461,16 +461,20 @@ function disconnected() {
   screen?.refresh?.()
 }
 /** Answers change which dishes there are. "Me" and the settings follow in place, any other page is made again. */
+let redrawn = Promise.resolve()
 const asking: Ask = {
   kitchen,
   origin,
   done: () => {
     if (beside) screen?.refresh?.()
-    else if (kitchen.every.length) void route()
+    else if (kitchen.every.length) redrawn = route()
   },
+  // Only once the page behind is drawn: it notes its own address, and the arrow leads back to it.
   first: () => {
-    greeting = true
-    greet()
+    void redrawn.then(() => {
+      greeting = true
+      greet()
+    })
   },
 }
 /**

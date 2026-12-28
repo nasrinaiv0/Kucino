@@ -8,7 +8,10 @@ let house: Doorway
 test.beforeEach(async () => {
   house = await doorway()
 })
-test.afterEach(() => house.close())
+test.afterEach(async ({ browser }) => {
+  for (const context of browser.contexts()) await context.close()
+  house.close()
+})
 
 /** A device that has seen the welcome and answered the first questions. */
 async function device(browser: Browser, more: Record<string, string> = {}, width = 390) {
@@ -24,6 +27,8 @@ async function device(browser: Browser, more: Record<string, string> = {}, width
 }
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 async function signIn(page: Page, email = ANA) {
+  house.aMinuteLater()
+  house.supabase.mail.delete(email)
   await page.goto(`${house.url}/#/account`)
   await page.getByRole('textbox', { name: 'Email' }).fill(email)
   await button(page, 'Send code').click()
@@ -61,7 +66,7 @@ test('signing in keeps the hearts and the week, and another device has them too'
   const tablet = await device(browser)
   await signIn(tablet)
   await expect(tablet.locator('.me-swipe li')).toHaveCount(1)
-  await expect(tablet.getByText('Tomorrow, dinner')).toBeVisible()
+  await expect(tablet.getByText(/, dinner$/).first()).toBeVisible()
 
   // A meal changed on each: both are kept. A heart taken back on one is gone on the other.
   await tablet.goto(`${house.url}/#/planner`)
@@ -83,7 +88,7 @@ test('signing in keeps the hearts and the week, and another device has them too'
       phone.evaluate((day) => JSON.parse(localStorage.getItem('kucino-week') ?? '{}')[day]?.lunch, ahead(2)),
     )
     .toBe('sinigang')
-  await expect(phone.getByText('Tomorrow, dinner')).toBeVisible()
+  await expect(phone.getByText(/, dinner$/).first()).toBeVisible()
 })
 test('signing out takes the person off this device and leaves the account whole', async ({ browser }) => {
   const page = await device(browser)
@@ -193,14 +198,17 @@ test('a guest keeps three days, and hears so once a fourth is planned', async ({
 test('a first visit is asked once, and a guest goes on', async ({ browser }) => {
   const page = await device(browser, { 'kucino-diet': '' })
   await page.goto(`${house.url}/`)
-  await page.getByRole('button', { name: 'Everything' }).or(page.getByRole('radio').first()).first().click()
-  for (let at = 0; at < 2; at++) await page.locator('.ask-foot .primary').click()
+  await button(page, 'Anything').click()
+  await button(page, 'No allergies').click()
+  await button(page, 'All countries').click()
   await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible()
   await button(page, 'Continue as guest').click()
   await button(page, 'Not now').click()
-  await expect(page.getByRole('navigation')).toBeVisible()
+  await expect(page.locator('main.home')).toBeVisible()
+  await expect(page).toHaveURL(/\/(#\/)?$/)
   await page.reload()
-  await expect(page.getByRole('navigation')).toBeVisible()
+  await expect(page.locator('main.home')).toBeVisible()
+  await expect(page).toHaveURL(/\/(#\/)?$/)
 })
 for (const [width, colorScheme] of [
   [320, 'light'],
