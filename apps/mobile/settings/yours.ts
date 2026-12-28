@@ -13,7 +13,15 @@ import {
   Wind,
 } from '../icons.ts'
 import { welcomeAgain } from '../intro/index.ts'
-import { allergiesNow, countriesNow, eatNow, eatSaid, NAMES } from '../profile/answers.ts'
+import {
+  allergiesNow,
+  countriesBrief,
+  countriesSaid,
+  eatNow,
+  eatSaid,
+  hasAllergies,
+  NAMES,
+} from '../profile/answers.ts'
 import { afterClose } from '../shell/after.ts'
 import { languageSheet } from '../shell/language.ts'
 import { TONGUES } from '../shell/tongues.ts'
@@ -79,8 +87,13 @@ function food({ ask, origin }: Doing) {
     () => meatSheet(() => meat.refresh()),
   )
   eat.refresh = () => eat.set(eatNow(), eatSaid())
-  allergies.refresh = () => allergies.set(allergiesNow())
-  countries.refresh = () => countries.set(countriesNow(origin))
+  // Every allergy chosen is shown, under the name, however many there are: one left out of
+  // sight could be taken for one that was not saved.
+  allergies.refresh = () => {
+    allergies.root.classList.toggle('set-whole', hasAllergies())
+    allergies.set(allergiesNow())
+  }
+  countries.refresh = () => countries.set(countriesBrief(origin), countriesSaid(origin))
   // Someone who eats no meat has none to choose, and for halal there is no pork.
   meat.refresh = () => {
     meat.item.hidden = !offersMeat('beef')

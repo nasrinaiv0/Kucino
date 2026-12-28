@@ -31,6 +31,22 @@ export function countriesNow(origin: (country: string) => string) {
   const loved = answers()?.countries ?? []
   return loved.length ? listed(loved.map(origin)) : t('All countries', 'Lahat ng bansa', 'Tutti i paesi')
 }
+/** Whether any allergy was chosen. A row that lists them then gives the list all the room it needs. */
+export const hasAllergies = () => readWish().allergies.length > 0
+/**
+ * The countries where there is little room: the first two and how many more, as in
+ * "Philippines, Italy +2". A list that simply ran out would look as if the rest were not kept.
+ */
+export function countriesBrief(origin: (country: string) => string) {
+  const loved = answers()?.countries ?? []
+  if (loved.length <= 2) return countriesNow(origin)
+  return `${listed(loved.slice(0, 2).map(origin))} +${loved.length - 2}`
+}
+/** The row about countries in one phrase with every one of them, for a screen reader. */
+export const countriesSaid = (origin: (country: string) => string) =>
+  fill(t('Countries you love: {names}', 'Mga bansang gusto mo: {names}', 'Paesi che ami: {names}'), {
+    names: countriesNow(origin),
+  })
 export function answerRows(origin: (country: string) => string, ask: (what: Asked) => void) {
   const eat = entry(ForkKnife, NAMES.eat(), () => ask('eat'))
   const allergies = entry(WarningCircle, NAMES.allergies(), () => ask('allergies'))

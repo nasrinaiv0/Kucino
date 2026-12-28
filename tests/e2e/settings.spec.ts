@@ -35,7 +35,7 @@ test('the settings are one list of short rows in groups, behind the gear on Me, 
   // What each is set to stands on its far side.
   await expect(page.getByRole('button', { name: 'How you eat: Anything' })).toContainText('Anything')
   await expect(page.getByRole('button', { name: 'Allergies None chosen' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Countries you love All countries' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Countries you love: All countries' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Meat in pork dishes Pork' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Appearance Cozy · Auto' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Language: English' })).toContainText('English')

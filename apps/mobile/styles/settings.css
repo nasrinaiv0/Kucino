@@ -145,6 +145,30 @@
     flex: none;
     color: var(--muted);
   }
+  /* A value of which no word may be hidden: it goes under the name and takes the lines it needs. */
+  .set-whole {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .set-whole > .set-name {
+    flex-basis: 40%;
+  }
+  .set-whole > .set-go {
+    order: 1;
+  }
+  .set-whole > .set-now {
+    order: 2;
+    flex-basis: 100%;
+    display: block;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    padding-inline-start: 34px;
+    text-align: start;
+  }
   [dir="rtl"] .set-go {
     transform: scaleX(-1);
   }
@@ -255,8 +279,15 @@
     line-height: 1.35;
     letter-spacing: 0;
   }
+  /* With very large text or long names the third theme goes to a second row, and stays whole. */
   .look-part .looks {
+    display: flex;
+    flex-wrap: wrap;
     margin-bottom: 0;
+  }
+  .look-part .look {
+    flex: 1 1 0;
+    min-width: min-content;
   }
   .look-part .swatches {
     width: 100%;
@@ -315,6 +346,11 @@
   .data-part p {
     line-height: 1.5;
   }
+  /* A long name in very large text goes on to a second line, and is read to its end. */
+  .data-body > .more {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .data-acts {
     display: flex;
     flex-wrap: wrap;
@@ -372,6 +408,11 @@
   .set-sheet .sheet-body > p:not(.quiet) {
     font-size: 1rem;
     line-height: 1.5;
+  }
+  /* A long word in very large text: the title grows no further than the phone is wide, and may be hyphenated. */
+  .set-sheet .sheet-header h2 {
+    font-size: min(1.5rem, 7.5vw);
+    hyphens: auto;
   }
   .set-sheet .segments {
     width: 100%;
