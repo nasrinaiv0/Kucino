@@ -230,7 +230,12 @@ function pageFor(
     case 'legal':
     case 'help': {
       const reading = readingAt(kind, id)
-      return reading && readingPage(reading)
+      if (!reading) return null
+      return readingPage(reading, (address) => {
+        // Another tab of the same page: the address is replaced, so Back still leaves in one step.
+        history.replaceState(history.state, '', address)
+        shownAt = address
+      })
     }
     default:
       return null

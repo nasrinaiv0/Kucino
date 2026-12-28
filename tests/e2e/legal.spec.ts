@@ -33,17 +33,33 @@ for (const [address, name, first] of IN_APP)
     await expect(title(page)).toHaveText(name)
     await expect(title(page)).toHaveCount(1)
     await expect(page).toHaveTitle(`${name} · Kucino`)
-    await expect(text(page).getByRole('heading', { level: 2 }).first()).toHaveText(first)
+    // Its name for a screen reader has no number in it: the page makes the number, for the eye.
+    await expect(
+      text(page).getByRole('heading', { level: 2, name: first, exact: true }).first(),
+    ).toBeVisible()
     // The day is written the way the device writes days.
-    await expect(text(page).getByText(/^Updated (?:28 December|December 28,) 2026$/)).toBeVisible()
+    await expect(
+      page.locator('.reading-heading').getByText(/^Updated (?:28 December|December 28,) 2026$/),
+    ).toBeVisible()
     await expect(text(page).getByText('Version 2026-12-28.1')).toBeVisible()
-    // One round arrow, and no tabs: this is a page beside the others.
-    await expect(page.locator('main .circle')).toHaveCount(1)
+    // A plain line with the way back, no round button and no glass, and none of the app's own
+    // tabs: this is a page beside the others.
+    await expect(page.locator('main :is(.circle, .material)')).toHaveCount(0)
+    await expect(page.locator('.reading-top')).toHaveText(`Back${name}`)
+    await expect(page.locator('.reading-heading')).toContainText('Kucino by NasrinAI')
+    await expect(page.locator('.reading-brand svg')).toBeVisible()
+    // Only the three policies share a bar of tabs and have a list of their parts.
+    const policy = !/account|help/.test(address)
+    await expect(page.locator('.reading-tabs')).toHaveCount(policy ? 1 : 0)
+    await expect(page.locator('.reading-contents')).toHaveCount(policy ? 1 : 0)
     await expect(page.getByRole('link', { name: 'Back', exact: true })).toBeVisible()
     await expect(page.locator('nav.tabs')).toBeHidden()
     // The phone apps open no mail, so an address is words here and never a mail link.
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0)
-    await expect(text(page).locator('section').first()).toHaveAttribute('lang', 'en')
+    await expect(text(page).locator('.reading-card, .reading-answers details').first()).toBeVisible()
+    await expect(
+      text(page).locator('section.reading-card, .reading-answers details').first(),
+    ).toHaveAttribute('lang', 'en')
     // A text with nothing to press can still be scrolled from a keyboard.
     await page.locator('.reading .page-scroll').focus()
     await page.keyboard.press('PageDown')
@@ -79,8 +95,16 @@ test('help ends with the two addresses as words, each with a button that copies 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/help')
   await expect(page.getByRole('heading', { level: 2, name: 'How do I reach you?' })).toBeVisible()
-  expect(await text(page).locator('section[lang="en"]').count()).toBeGreaterThanOrEqual(8)
-  expect(await text(page).locator('section[lang="en"]').count()).toBeLessThanOrEqual(10)
+  // The questions are on one card, each folded shut, and each opens to its answer.
+  await expect(text(page).locator('.reading-answers')).toHaveCount(1)
+  const answers = text(page).locator('.reading-answers details[lang="en"]')
+  expect(await answers.count()).toBeGreaterThanOrEqual(8)
+  expect(await answers.count()).toBeLessThanOrEqual(10)
+  await expect(text(page).locator('details[open]')).toHaveCount(0)
+  await expect(answers.first().locator('p').first()).toBeHidden()
+  await answers.first().locator('summary').click()
+  await expect(answers.first().locator('p').first()).toBeVisible()
+  await reads(page)
   await expect(page.getByRole('heading', { level: 2, name: 'Write to us' })).toBeVisible()
   for (const address of ['support@nasrinai.com', 'dpo@nasrinai.com']) {
     const copy = page.getByRole('button', { name: `Copy ${address}` })
@@ -144,7 +168,10 @@ test('from Me and its gear, Settings leads to the policy, the terms, erasing, th
     await link.click()
     await expect(page).toHaveURL(new RegExp(`${address}$`))
     await expect(title(page)).toHaveText(name)
-    if (first) await expect(text(page).getByRole('heading', { level: 2 }).first()).toHaveText(first)
+    if (first)
+      await expect(
+        text(page).getByRole('heading', { level: 2, name: first, exact: true }).first(),
+      ).toBeVisible()
     else await expect(page.locator('.reading-licence').first()).toBeVisible()
     await page.getByRole('link', { name: 'Back', exact: true }).click()
     await expect(title(page)).toHaveText('Settings')
@@ -376,14 +403,34 @@ test('in a language written from the right the English text still reads from the
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
   const first = text(page).locator('section').first()
   await expect(first).toHaveAttribute('dir', 'ltr')
-  await expect(first.getByRole('heading', { level: 2 })).toHaveText('Who provides Kucino')
+  await expect(
+    first.getByRole('heading', { level: 2, name: 'Who provides Kucino', exact: true }),
+  ).toBeVisible()
   // A line in the person's own language says why.
-  await expect(page.locator('.page-head .quiet')).toBeVisible()
+  const arabic = z
+    .record(z.string(), z.string())
+    .parse(JSON.parse(await readFile('apps/mobile/locales/ar.json', 'utf8')))
+  await expect(
+    page.locator('.reading-heading').getByText(arabic['This text is in English.'] ?? '-'),
+  ).toBeVisible()
+  // The frame is mirrored: the way back at the right, the mark at the left, and the first tab at
+  // the right with the fill under it.
+  const at = async (what: string) => {
+    const box = await page.locator(what).first().boundingBox()
+    return box ? box.x + box.width / 2 : Number.NaN
+  }
+  expect(await at('.reading-back')).toBeGreaterThan(195)
+  expect(await at('.reading-brand')).toBeLessThan(195)
+  expect(await at('.reading-tabs a')).toBeGreaterThan(195)
+  expect(Math.abs((await at('.reading-fill')) - (await at('.reading-tabs a[aria-current]')))).toBeLessThan(
+    1.5,
+  )
+  await expect(page.locator('.reading-contents ul')).toHaveAttribute('dir', 'ltr')
   // The day and the version are each kept whole, whichever way the words around them run.
-  await expect(page.locator('.reading-dated bdi')).toHaveCount(2)
-  await expect(page.locator('.reading-dated bdi').last()).toHaveText('2026-12-28.1')
+  await expect(page.locator(':is(.reading-day, .reading-end) bdi')).toHaveCount(2)
+  await expect(page.locator(':is(.reading-day, .reading-end) bdi').last()).toHaveText('2026-12-28.1')
   const apart = await page
-    .locator('.reading-dated bdi')
+    .locator(':is(.reading-day, .reading-end) bdi')
     .evaluateAll((all) => all.map((node) => getComputedStyle(node).unicodeBidi))
   expect(apart).toEqual(['isolate', 'isolate'])
   expect(await misfits(page)).toEqual([])
@@ -400,7 +447,9 @@ test('the texts open with no connection, once the app has been used with one', a
       location.hash = hash
     }, address)
     await expect(title(page)).toHaveText(name)
-    await expect(text(page).getByRole('heading', { level: 2 }).first()).toHaveText(first)
+    await expect(
+      text(page).getByRole('heading', { level: 2, name: first, exact: true }).first(),
+    ).toBeVisible()
   }
   await page.evaluate(() => {
     location.hash = '#/legal/licences'
@@ -478,7 +527,9 @@ for (const [address, name] of PUBLIC)
     // No app shell, no script, and no style written into the page.
     await expect(page.locator('script, style, [style], #app, .tabs')).toHaveCount(0)
     await expect(page.locator('link[rel="stylesheet"]')).toHaveCount(1)
-    expect(await page.evaluate(() => getComputedStyle(document.body).maxWidth)).not.toBe('none')
+    expect(
+      await page.evaluate(() => getComputedStyle(document.querySelector('main') ?? document.body).maxWidth),
+    ).toBe('704px')
     await expect(page.getByRole('link', { name: 'dpo@nasrinai.com' }).first()).toHaveAttribute(
       'href',
       'mailto:dpo@nasrinai.com',
@@ -502,7 +553,9 @@ for (const theme of ['light', 'dark'] as const)
       await page.setViewportSize({ width: 320, height: 568 })
       const fit = await page.evaluate(() => {
         const wide = document.documentElement.scrollWidth - innerWidth
-        const small = [...document.querySelectorAll<HTMLElement>('header a, nav a, footer a')]
+        const small = [
+          ...document.querySelectorAll<HTMLElement>('header a, nav a, footer a, summary, .end a'),
+        ]
           .filter((one) => Math.min(one.offsetWidth, one.offsetHeight) < 44)
           .map((one) => `${one.textContent} ${one.offsetWidth}x${one.offsetHeight}`)
         return [...(wide > 0 ? [`${wide} too wide`] : []), ...small]
@@ -512,7 +565,8 @@ for (const theme of ['light', 'dark'] as const)
       await shot(page, `web${address.replace('/', '-')}-320-${theme}`)
     }
     const paper = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor)
-    expect(paper).toBe(theme === 'dark' ? 'rgb(35, 22, 16)' : 'rgb(251, 247, 242)')
+    // The darkest tone of the app, and in light the one its white cards stand out from.
+    expect(paper).toBe(theme === 'dark' ? 'rgb(23, 14, 10)' : 'rgb(243, 235, 225)')
   })
 
 test('a public page leads to the others and back to Kucino', async ({ page }) => {
@@ -520,9 +574,243 @@ test('a public page leads to the others and back to Kucino', async ({ page }) =>
   await page.getByRole('navigation').getByRole('link', { name: 'Terms' }).click()
   await expect(page).toHaveURL(/\/terms$/)
   await expect(title(page)).toHaveText('Terms of use')
+  // The two that are no tab lead back to the three that are.
+  await page.getByRole('navigation').getByRole('link', { name: 'Help' }).click()
+  await expect(title(page)).toHaveText('Help')
+  await page.getByRole('navigation').getByRole('link', { name: 'Erase data' }).click()
+  await expect(page).toHaveURL(/\/delete-data$/)
   await page.getByRole('link', { name: 'Kucino', exact: true }).click()
   await expect(page.locator('.deck')).toBeVisible()
 })
+
+/** How two colours stand out from each other, as WCAG counts it. */
+const contrast = (page: Page, selector: string, behind: string) =>
+  page.evaluate(
+    ([words, fill]) => {
+      const light = (color: string) => {
+        const [r = 0, g = 0, b = 0] = (color.match(/[\d.]+/g) ?? []).map((part) => {
+          const one = Number(part) / 255
+          return one <= 0.04045 ? one / 12.92 : ((one + 0.055) / 1.055) ** 2.4
+        })
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+      }
+      const style = (at: string) => getComputedStyle(document.querySelector(at) ?? document.body)
+      const [high = 0, low = 0] = [light(style(words).color), light(style(fill).backgroundColor)].sort(
+        (a, b) => b - a,
+      )
+      return (high + 0.05) / (low + 0.05)
+    },
+    [selector, behind] as const,
+  )
+
+test('the tabs change the text in place, the fill follows, and one step back leaves all three', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/settings')
+  await page.locator('.papers').getByRole('link', { name: 'Privacy policy' }).click()
+  await expect(title(page)).toHaveText('Privacy policy')
+  const bar = page.locator('.reading-tabs')
+  const tabs = bar.getByRole('link')
+  await expect(tabs).toHaveText(['Terms', 'Privacy', 'Erase data'])
+  const widths = await tabs.evaluateAll((all) => all.map((one) => one.getBoundingClientRect().width))
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+  /** The open tab is the only one said to be open, and lies on the fill. */
+  const open = async (name: string) => {
+    await expect(bar.locator('[aria-current="page"]')).toHaveText(name)
+    await expect
+      .poll(async () => {
+        const [tab, fill] = await Promise.all([
+          bar.locator('[aria-current]').boundingBox(),
+          page.locator('.reading-fill').boundingBox(),
+        ])
+        return tab && fill ? Math.max(Math.abs(tab.x - fill.x), Math.abs(tab.width - fill.width)) : 999
+      })
+      .toBeLessThan(1)
+  }
+  await open('Privacy')
+  await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 900))
+  await tabs.filter({ hasText: 'Erase data' }).dispatchEvent('click')
+  await expect(page).toHaveURL(/#\/legal\/delete$/)
+  await expect(title(page)).toHaveText('Erase your data')
+  await expect(page).toHaveTitle('Erase your data · Kucino')
+  await expect(page.locator('.reading-name')).toHaveText('Erase your data')
+  await expect(
+    text(page).getByRole('heading', { level: 2, name: 'Erase inside the app', exact: true }),
+  ).toBeVisible()
+  await open('Erase data')
+  expect(await scrolled(page)).toBe(0)
+  // From a keyboard, and the focus stays on the tab that was pressed.
+  await tabs.first().focus()
+  await page.keyboard.press('Enter')
+  await expect(title(page)).toHaveText('Terms of use')
+  await expect(tabs.first()).toBeFocused()
+  await open('Terms')
+  await reads(page)
+  // The address is a real one: loaded again, it is the same page.
+  await page.reload()
+  await expect(title(page)).toHaveText('Terms of use')
+  await open('Terms')
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(title(page)).toHaveText('Settings')
+})
+
+test('the fill glides between the tabs, moved by transform alone, and not at all where motion is unwanted', async ({
+  page,
+}) => {
+  for (const [motion, moves] of [
+    ['no-preference', 1],
+    ['reduce', 0],
+  ] as const) {
+    await page.emulateMedia({ reducedMotion: motion })
+    await page.goto('/#/legal/terms')
+    await page.reload()
+    await expect(text(page).locator('section').first()).toBeVisible()
+    const moved = await page.evaluate(async () => {
+      document.querySelector<HTMLElement>('.reading-tabs a:last-of-type')?.click()
+      await new Promise(requestAnimationFrame)
+      return (document.querySelector('.reading-fill')?.getAnimations() ?? []).flatMap((one) =>
+        one instanceof CSSTransition ? [one.transitionProperty] : [],
+      )
+    })
+    expect(moved).toEqual(moves ? ['transform'] : [])
+  }
+})
+
+test('the open tab reads well on its fill, in every theme and accent, light and dark', async ({ page }) => {
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.goto('/#/legal/privacy')
+    await expect(text(page).locator('section').first()).toBeVisible()
+    for (const palette of ['cozy', 'mono', 'olive'])
+      for (const accent of ['', 'berry', 'sage', 'sea', 'plum', 'graphite']) {
+        await page.evaluate(
+          ([palette, accent]) => {
+            document.documentElement.dataset.palette = palette
+            if (accent) document.documentElement.dataset.accent = accent
+            else delete document.documentElement.dataset.accent
+          },
+          [palette, accent] as const,
+        )
+        const said = `${theme} ${palette} ${accent}`
+        expect(await contrast(page, '.reading-tabs [aria-current]', '.reading-fill'), said).toBeGreaterThan(
+          4.5,
+        )
+        expect(await contrast(page, '.reading-tabs a', '.reading-tabs'), said).toBeGreaterThan(4.5)
+        expect(await contrast(page, 'section.reading-card p', 'section.reading-card'), said).toBeGreaterThan(
+          4.5,
+        )
+        expect(await contrast(page, '.reading-end p', '.reading'), said).toBeGreaterThan(4.5)
+      }
+    await page.goto('/privacy')
+    expect(await contrast(page, '.policies [aria-current]', '.policies [aria-current]')).toBeGreaterThan(4.5)
+  }
+})
+
+test('“On this page” is folded shut, leads to each part with the focus, and the foot leads back to it', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/legal/privacy')
+  const list = page.locator('.reading-contents')
+  const names = list.getByRole('button')
+  await expect(list).not.toHaveAttribute('open')
+  await expect(names.first()).toBeHidden()
+  await list.locator('summary').click()
+  await expect(names).toHaveCount(await text(page).locator('section.reading-card').count())
+  expect(await misfits(page)).toEqual([])
+  await reads(page)
+  await names.filter({ hasText: 'Complaints' }).click()
+  const heading = page.getByRole('heading', { level: 2, name: 'Complaints', exact: true })
+  await expect(heading).toBeFocused()
+  await expect(heading).toBeInViewport()
+  const [line, top] = await Promise.all([heading.boundingBox(), page.locator('.reading-top').boundingBox()])
+  if (!line || !top) throw new Error('Not on the screen')
+  // Right under the top line, and not behind it.
+  expect(line.y - (top.y + top.height)).toBeGreaterThanOrEqual(0)
+  expect(line.y - (top.y + top.height)).toBeLessThan(40)
+  await page.getByRole('button', { name: 'Back to contents' }).click()
+  await expect(list.locator('summary')).toBeFocused()
+  await expect(list.locator('summary')).toBeInViewport()
+  await page.getByRole('link', { name: 'Delete account', exact: true }).click()
+  await expect(title(page)).toHaveText('Delete your account')
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(title(page)).toHaveText('Privacy policy')
+})
+
+test('without any script the public pages fold, lead to their parts and to each other', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, ...(baseURL ? { baseURL } : {}) })
+  const page = await context.newPage()
+  await page.goto('/privacy')
+  const list = page.locator('.contents')
+  await expect(list.getByRole('link').first()).toBeHidden()
+  await list.locator('summary').click()
+  await list.getByRole('link', { name: 'Complaints' }).click()
+  await expect(page).toHaveURL(/#section-\d+$/)
+  const heading = page.getByRole('heading', { level: 2, name: 'Complaints', exact: true })
+  await expect(heading).toBeFocused()
+  await expect(heading).toBeInViewport()
+  await page.getByRole('link', { name: 'Back to top' }).click()
+  await expect(title(page)).toBeInViewport()
+  await page.getByRole('link', { name: 'Help', exact: true }).click()
+  const first = page.locator('.answers details').first()
+  await expect(first.locator('p').first()).toBeHidden()
+  await first.locator('summary').click()
+  await expect(first.locator('p').first()).toBeVisible()
+  await context.close()
+})
+
+for (const width of [320, 390, 834, 1440])
+  test(`nothing is wider than the screen at ${width}, with text at 100 and 200 percent, folded or open`, async ({
+    page,
+  }) => {
+    test.slow()
+    await page.setViewportSize({ width, height: width < 500 ? 720 : 1000 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    /** Wider than the screen, words that run out of their card or tab, or a tab too small to press. */
+    const wrong = () =>
+      page.evaluate(() => {
+        const wide = document.documentElement.scrollWidth - innerWidth
+        const inside = document.querySelector('.page-scroll')
+        const slid = inside ? inside.scrollWidth - inside.clientWidth : 0
+        const cards =
+          '.reading-card, .reading-tabs, .reading-tabs a, .card, .policies, .policies a, summary, .end'
+        const out = [...document.querySelectorAll<HTMLElement>(cards)]
+          .filter((one) => one.offsetWidth > 0 && one.scrollWidth > one.clientWidth + 1)
+          .map((one) => `${one.className || one.tagName}: ${one.textContent?.slice(0, 30)}`)
+        const small = [...document.querySelectorAll<HTMLElement>('nav a, summary, .reading-back, .home')]
+          .filter((one) => one.offsetWidth > 0 && Math.min(one.offsetWidth, one.offsetHeight) < 44)
+          .map((one) => `small: ${one.textContent}`)
+        return [
+          ...(wide > 0 ? [`${wide} too wide`] : []),
+          ...(slid > 0 ? [`slides ${slid}`] : []),
+          ...out,
+          ...small,
+        ]
+      })
+    for (const address of [
+      ...IN_APP.map(([one]) => `/${one}`),
+      '/#/legal/licences',
+      ...PUBLIC.map(([one]) => one),
+    ]) {
+      await page.goto(address)
+      await expect(page.locator('summary, section').first()).toBeVisible()
+      for (const size of ['100%', '200%']) {
+        await page.evaluate((size) => {
+          document.documentElement.style.fontSize = size
+        }, size)
+        expect(await wrong(), `${address} ${size}`).toEqual([])
+        await page.evaluate(() => {
+          for (const one of document.querySelectorAll('details')) one.open = true
+        })
+        expect(await wrong(), `${address} ${size}, open`).toEqual([])
+      }
+      await shot(page, `wide${address.replaceAll(/[/#]+/g, '-')}-${width}-200`)
+    }
+  })
 
 test('the video part of a dish says that YouTube gets the internet address, before play is pressed', async ({
   page,
