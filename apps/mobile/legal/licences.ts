@@ -26,7 +26,11 @@ function entry({ name, version, licence, use, text: words }: Licence) {
     el('strong', '', version ? `${name} ${version}` : name),
     el('small', '', licence),
   )
-  return el('details', 'reading-licence', title, el('p', 'quiet', use), el('pre', '', words))
+  const one = el('details', 'reading-licence', title, el('p', 'quiet', use), el('pre', '', words))
+  // Names and licences are English, whatever the app speaks.
+  one.lang = 'en'
+  one.dir = 'ltr'
+  return one
 }
 export async function licenceList(): Promise<HTMLElement[]> {
   const answer = await fetch('/licences.json')

@@ -95,7 +95,12 @@ test('every document gives both addresses to write to, and names who is behind K
   for (const doc of [documents.privacy, documents.terms, documents.delete])
     assert.ok(lines(doc).join('\n').includes('Kucino is a product of NasrinAI'), doc.id)
   // No other address to write to has slipped in.
-  const mails = all.flatMap((doc) => lines(doc).join(' ').match(/[\w.+-]+@[\w.-]+\w/g) ?? [])
+  const mails = all.flatMap(
+    (doc) =>
+      lines(doc)
+        .join(' ')
+        .match(/[\w.+-]+@[\w.-]+\w/g) ?? [],
+  )
   assert.deepEqual([...new Set(mails)].sort(), [PRIVACY_MAIL, SUPPORT_MAIL])
 })
 test('nothing is sold, so no word of selling or signing in appears', () => {
@@ -146,7 +151,12 @@ test('the privacy policy has every part the stores and the law ask about', () =>
   ])
     assert.ok(headings.includes(heading), heading)
   const text = lines(documents.privacy).join('\n')
-  for (const fact of ['7 days', 'Singapore', 'National Privacy Commission', 'YouTube gets your internet address'])
+  for (const fact of [
+    '7 days',
+    'Singapore',
+    'National Privacy Commission',
+    'YouTube gets your internet address',
+  ])
     assert.ok(text.includes(fact), fact)
 })
 test('a short address leads to its page, and to nothing else', () => {
@@ -162,13 +172,16 @@ test('a short address leads to its page, and to nothing else', () => {
   for (const page of LEGAL_PAGES) assert.match(page.file, /^[a-z-]+\.html$/)
 })
 test('an address inside a sentence is found, without the full stop after it', () => {
-  assert.deepEqual(addressesIn('Write to dpo@nasrinai.com. Or read https://kucino.nasrinai.com/delete-data.'), [
-    { text: 'Write to ', kind: 'words' },
-    { text: 'dpo@nasrinai.com', kind: 'mail' },
-    { text: '. Or read ', kind: 'words' },
-    { text: 'https://kucino.nasrinai.com/delete-data', kind: 'web' },
-    { text: '.', kind: 'words' },
-  ])
+  assert.deepEqual(
+    addressesIn('Write to dpo@nasrinai.com. Or read https://kucino.nasrinai.com/delete-data.'),
+    [
+      { text: 'Write to ', kind: 'words' },
+      { text: 'dpo@nasrinai.com', kind: 'mail' },
+      { text: '. Or read ', kind: 'words' },
+      { text: 'https://kucino.nasrinai.com/delete-data', kind: 'web' },
+      { text: '.', kind: 'words' },
+    ],
+  )
   assert.deepEqual(addressesIn('No address here.'), [{ text: 'No address here.', kind: 'words' }])
 })
 test('a public page is a plain document: its title, its date and version, and no script or style of its own', () => {
@@ -233,7 +246,8 @@ test('the licences are of what ships, each with its whole text', async () => {
   assert.match(text('MingCute Icon'), /Apache License\s+Version 2\.0/)
   assert.match(text('Nunito'), /SIL OPEN FONT LICENSE/i)
   // What runs only on the server, or only builds the app, is not in the app.
-  for (const name of ['zod', '@anthropic-ai/sdk', 'esbuild', 'typescript']) assert.ok(!names.includes(name), name)
+  for (const name of ['zod', '@anthropic-ai/sdk', 'esbuild', 'typescript'])
+    assert.ok(!names.includes(name), name)
   // A package nobody has described stops the build, so none ships unnamed.
   await assert.rejects(licences({ packages: ['left-pad'], inside: [] }), /left-pad is in the app/)
 })

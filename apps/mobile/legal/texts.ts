@@ -35,7 +35,7 @@ function line(text: string): Child[] {
 }
 const paragraphs = (all: readonly string[] = []) => all.map((text) => el('p', '', ...line(text)))
 function part({ heading, paragraphs: first, list, after }: Section) {
-  return el(
+  const section = el(
     'section',
     '',
     el('h2', '', heading),
@@ -43,6 +43,10 @@ function part({ heading, paragraphs: first, list, after }: Section) {
     list ? el('ul', '', ...list.map((item) => el('li', '', ...line(item)))) : null,
     ...paragraphs(after),
   )
+  // Written in English whatever the app speaks, so it is read aloud as English and from the left.
+  section.lang = 'en'
+  section.dir = 'ltr'
+  return section
 }
 function dated(version: string) {
   const day = updatedOn(version, writing)
