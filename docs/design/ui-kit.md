@@ -2,7 +2,18 @@
 
 Owner direction: use [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) as the default UI kit for the web and Android app.
 
-**Turned off since 28 December 2026.** The owner reported twice that Kucino lags, and asked for it to be as fast as possible on iPhone and Android. The kit copies the page and its pictures and draws them again in every frame that moves. Measured on Home, Explore and the European book with a finger scrolling (440 × 956 at 3×, software drawing): 1.3 to 1.9 s of page work against 0.4 to 0.7 s, 2.6 to 5.8 s of drawing against 0.3 to 1.1 s, and 300 to 500 MB more memory. Everybody now has the page's own frosted glass (`apps/mobile/styles/material.css`), which the graphics chip draws by itself. The iPhone app has Apple's own glass, as before. What is gone in browsers and on Android: the bend at the edge, the lens that slides along the tabs, and the light in a pressed button. To see the kit again: `localStorage.setItem('kucino-ui-glass', 'kit')`. What follows describes the kit when it is on.
+**Turned off since 28 December 2026.** The owner reported twice that Kucino lags, and asked for it to be as fast as possible on iPhone and Android. The kit copies the page and its pictures and draws them again in every frame that moves. Measured on Home, Explore and the European book with a finger scrolling (440 × 956 at 3×, software drawing): 1.3 to 1.9 s of page work against 0.4 to 0.7 s, 2.6 to 5.8 s of drawing against 0.3 to 1.1 s, and 300 to 500 MB more memory. Everybody now has the page's own frosted glass (`apps/mobile/styles/material.css`), which the graphics chip draws by itself. The iPhone app has Apple's own glass, as before. To see the kit again: `localStorage.setItem('kucino-ui-glass', 'kit')`. What follows describes the kit when it is on.
+
+## The glass that bends (since 29 December 2026)
+
+The owner chose the look of React Bits' [GlassSurface](https://reactbits.dev/components/glass-surface) (MIT with Commons Clause) and how iOS 27 behaves. Kucino follows its look, sizes and springs with code of its own, none is copied: that component draws the page again in script, which held the page up for 0.6 to 1.2 s at every stop of a scroll, against 0.01 to 0.05 s here.
+
+- **Glass** (`shell/bend.ts`, `curve.ts`): the browser's own frosted glass is given a map of the shape of the piece, and the graphics chip bends what lies behind while it draws the page anyway. The edge is a quarter circle, a quarter as deep as the piece is thin, at most 20 px. The map has one dot for each px: scrolling Explore then costs the same as plain frosted glass (0.41 against 0.39 s of page work, 1.37 against 1.41 s of drawing in 4 s). With three dots it cost more than twice as much.
+- **The drop over the tabs** (`shell/drop.ts`, `spring.ts`), after a picture the owner sent on 29 December: 40 px longer than a tab and a third higher than the bar, so the page shows in it above and below. It follows the finger with a spring of 0.2 s and settles in 0.4 s. It carries marks of its own, 1.16 times as large and in the accent. The bar's marks are cut away under it, and its glass lies over its own, so they bend and part in colours where its rim crosses them.
+- **A switch** has the wide knob of iOS, clear while it is pressed.
+- **Where:** Chromium only, so Android and Chrome or Edge on a computer. Other browsers keep frosted glass and get the drop and its larger marks without the bend. The iPhone app has Apple's own glass.
+- **Never** with reduced transparency, more contrast, forced colours, saved data, or on a phone that fell behind. With less motion the pill moves as before and nothing is lifted.
+- **Contrast** of the marks over 20 places each on Explore, the vegetarian menu and Home: at least 5.2 to 1 on the bar, 3.3 to 1 for the open tab in the accent, 3.2 to 1 on the round buttons.
 
 ## Install
 

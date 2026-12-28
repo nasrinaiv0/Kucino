@@ -5,7 +5,7 @@
  * are those of the lens in React Bits' glass surface. Nothing moves unless it is touched.
  *
  * The drop has marks of its own, larger and as sharp as the bar's, and the bar's are cut away
- * where it lies. So nothing has to be drawn twice, and the glass bends only the page behind.
+ * where it lies, so nothing is seen twice.
  */
 import { motion } from '../ui.ts'
 import { bend } from './bend.ts'
@@ -25,8 +25,9 @@ const FOLLOW: Feel = [0.2, 0.85]
 const SETTLE: Feel = [0.4, 0.85]
 const GIVE: Feel = [0.5, 0.9]
 const LARGER = 0.16
-/** How much wider and taller than a tab the drop is once it is up, in px. */
-const PROUD = 16
+/** How much longer than a tab and taller than its cell the drop is once it is up, in px. It stands
+    a third higher than the bar, so the page shows in it above and below, as on iOS. */
+const PROUD = { along: 40, across: 28 }
 /** A tap shows the drop as well: it stays up this long, in seconds, and until it is nearly there. */
 const HANG = 0.22
 const NEAR = 16
@@ -47,7 +48,8 @@ export function drop({ bar, parts, bead, chosen, choose }: Row) {
   gloss.className = 'tab-gloss'
   row.className = 'tab-row'
   bead.setAttribute('aria-hidden', 'true')
-  bead.append(gloss, row)
+  // The glass lies over the marks, so that they bend and part in colours where its rim crosses them.
+  bead.append(row, gloss)
   bend(gloss, 'lens')
 
   const place = still()
@@ -133,14 +135,16 @@ export function drop({ bar, parts, bead, chosen, choose }: Row) {
     const [width, height] = [part?.offsetWidth ?? 0, part?.offsetHeight ?? 0]
     const [along, beside] = upright() ? [tall, wide] : [wide, tall]
     // The box is as large as the drop once it is up, so its glass has its true shape there.
-    const x = ((width + PROUD * lift.at) / (width + PROUD)) * along.at
-    const y = ((height + PROUD * lift.at) / (height + PROUD)) * beside.at
+    const wider = upright() ? PROUD.across : PROUD.along
+    const taller = upright() ? PROUD.along : PROUD.across
+    const x = ((width + wider * lift.at) / (width + wider)) * along.at
+    const y = ((height + taller * lift.at) / (height + taller)) * beside.at
     const at = `${place.at.toFixed(2)}px`
     bead.style.setProperty('--at', at)
     bead.style.setProperty('--lift', within(lift.at, 0, 1).toFixed(3))
     bead.style.transform = `${upright() ? `translateY(${at})` : `translateX(${at})`} scale(${x.toFixed(4)}, ${y.toFixed(4)})`
     row.style.scale = `${((1 + LARGER * lift.at) / x).toFixed(4)} ${((1 + LARGER * lift.at) / y).toFixed(4)}`
-    cut((width + PROUD) * x, (height + PROUD) * y)
+    cut((width + wider) * x, (height + taller) * y)
     frame = requestAnimationFrame(draw)
   }
   const along = ({ x, y }: { x: number; y: number }) => {

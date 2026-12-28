@@ -2,7 +2,17 @@ import { expect, type Page, test } from '@playwright/test'
 
 test.use({ serviceWorkers: 'block' })
 const tab = async (page: Page, index: number) => {
-  const box = await page.locator('.tab-link').nth(index).boundingBox()
+  const link = page.locator('.tab-link').nth(index)
+  // The first screen lies over the tabs for a moment.
+  await expect
+    .poll(() =>
+      link.evaluate((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return !!document.elementFromPoint(x + width / 2, y + height / 2)?.closest('.tabs')
+      }),
+    )
+    .toBe(true)
+  const box = await link.boundingBox()
   if (!box) throw new Error('not on the page')
   return [box.x + box.width / 2, box.y + box.height / 2] as const
 }
@@ -39,8 +49,9 @@ test('a finger lifts a drop off the open tab, and the tab it is let go over open
   await expect(drop).toBeVisible()
   await expect(drop.locator('.tab-row > i')).toHaveCount(5)
   await expect(page.locator('.tab-link').nth(3).locator('svg')).toHaveAttribute('style', /clip-path/)
-  const [flat, tall] = await Promise.all([bar.boundingBox(), drop.boundingBox()])
-  expect(tall?.height ?? 0).toBeGreaterThan((flat?.height ?? 0) + 4)
+  await expect
+    .poll(async () => ((await drop.boundingBox())?.height ?? 0) - ((await bar.boundingBox())?.height ?? 0))
+    .toBeGreaterThan(4)
   await expect(page).toHaveURL(/\/(#\/)?$/)
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/planner$/)
