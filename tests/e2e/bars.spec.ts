@@ -84,7 +84,8 @@ test('right to left, no page can slide sideways', async ({ page }) => {
     await page.evaluate(() => {
       document.documentElement.dir = 'rtl'
     })
-    await expect(page.locator('.tabs')).toHaveAttribute('data-lg-entered', '')
+    await expect(page.locator('.tabs')).toBeVisible()
+    await page.waitForLoadState('networkidle')
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
   }
 })

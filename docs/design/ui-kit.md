@@ -2,6 +2,8 @@
 
 Owner direction: use [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) as the default UI kit for the web and Android app.
 
+**Turned off since 28 December 2026.** The owner reported twice that Kucino lags, and asked for it to be as fast as possible on iPhone and Android. The kit copies the page and its pictures and draws them again in every frame that moves. Measured on Home, Explore and the European book with a finger scrolling (440 × 956 at 3×, software drawing): 1.3 to 1.9 s of page work against 0.4 to 0.7 s, 2.6 to 5.8 s of drawing against 0.3 to 1.1 s, and 300 to 500 MB more memory. Everybody now has the page's own frosted glass (`apps/mobile/styles/material.css`), which the graphics chip draws by itself. The iPhone app has Apple's own glass, as before. What is gone in browsers and on Android: the bend at the edge, the lens that slides along the tabs, and the light in a pressed button. To see the kit again: `localStorage.setItem('kucino-ui-glass', 'kit')`. What follows describes the kit when it is on.
+
 ## Install
 
 ```sh

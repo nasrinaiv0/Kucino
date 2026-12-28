@@ -27,10 +27,12 @@ import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
 import { chrome } from './shell/chrome.ts'
 import { followCloud } from './shell/cloud.ts'
+import { curtainUp } from './shell/curtain.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
 import { ME, meName, noteBehind, stepBack } from './shell/me.ts'
 import { morph, settle } from './shell/morph.ts'
+import { judgePace } from './shell/pace.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
@@ -421,3 +423,5 @@ void speak(tongue, false)
   })
   .then(() => void comingSoon())
   .catch(failure)
+// Not behind the welcome: a film that plays is no page that is scrolled.
+void curtainUp().then(judgePace)

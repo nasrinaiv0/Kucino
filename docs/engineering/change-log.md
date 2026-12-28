@@ -628,6 +628,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **The menu says how many dishes it holds** by counting them.
 - **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.
 
+## 28 December, the lag (Claude)
+
+- Owner: "the site is lagging", "make sure kucino is super optimized for ios and android".
+- **The glass kit is off for everybody.** It copied the page and drew it again in every frame that moved: about three times the page's work and five to seven times the drawing while a finger scrolls, and 300 to 500 MB more memory. The page's own frosted glass is there instead and looks nearly the same. See [ui-kit.md](../design/ui-kit.md).
+- **Earlier speed checks were wrong about scrolling.** Their made-up scroll gesture never moved the page. The new ones send real touches and check that the page went somewhere.
+- **The browser tests now start as everybody does,** with the page's own glass. The tests of the kit turn it on themselves.
+- Not measured on a real phone.
+
 ## 28 December, the legal pages are joined (Claude)
 
 - **Texts and layout are one now.** The top line of the public pages is the owner's picture: the way back at the left and the name of the page in the middle. "Delete account" and "Help" went to the end.
@@ -688,7 +696,10 @@ The first six translators found texts still glued together in code. "Prep 20 min
   - The version, "Delete account" and "Back to contents" ("Back to top" on the public pages).
 - **"Delete your account" and Help** have no tabs and no list. Help is one card of questions that unfold. Licences has the same top line and heading card.
 - **Colours:** Kucino's own. In dark the ground is `--night`, the darkest tone, and the cards are `--paper`. In light the ground is `--soft` and the cards are white, because white on `--paper` can hardly be seen. The open tab is `--action` with white in light and `--gold` with dark words in dark, over 4.5:1 in every theme and accent.
-- **Sizes:** the picture is from a phone 440 px wide. Letters are close to the picture's size there, and never under 14 px in a text and 13 px in a label. Tabs stay 44 px high, so on a narrower phone they look a little taller than in the picture.
+- **Sizes:** the picture is from a phone 440 px wide. The letters are measured against it there: "Back" is 14 px and the page's name 16 px, because Kucino's letters are wider than those of the other app. A text is never under 14 px and a label never under 13 px. Tabs stay 44 px high, so on a narrower phone they look a little taller than in the picture.
+- **The same in the app and on the web:** the rest of the app grows a little with the screen (17 px on a 440 px phone). These pages do not. They start from the reader's own size, 16 px unless they changed it (`--letter` in `apps/mobile/style.css`), and still grow with it. On Apple devices that size comes from Dynamic Type; that part was not tried on an iPhone.
+- **On paper:** both sheets have print rules. There is all of the text, dark on white, without tabs, lists, links of the frame or buttons, and the answers of Help stand open. That last part needs a browser of 2025 or later; in an older one, open the answers first.
+- **Large text:** a name that does not fit in the top line is left out whole instead of cut, since the same words are in the card below. When the tabs go under each other the fill stays inside their bar.
 - **The public pages still have no script** and no style written into them. The line that they are in English moved from the top to the foot, so the heading card is the one in the picture. The three contacts stay.
 - **Code:** `apps/mobile/legal/frame.ts` (top line, card, tabs), `contents.ts` (list and foot), `apps/mobile/shell/mark.ts` (the mark as numbers, for the app and the build), `tools/legal.ts`, `content/legal/pages.css`.
 - **Languages:** five new texts in all 71 catalogues, written by machine. No native speaker has read them.

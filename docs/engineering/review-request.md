@@ -454,7 +454,7 @@ Also from 27 December, for security and privacy:
 ## 40. Speed (frontend, Claude's domain; for a reviewer who did not build it)
 
 - [ ] **`apps/mobile/shell/decode.ts` replaces `window.createImageBitmap`** for the glass kit, and only for pictures of this site. Can another library be surprised by it?
-- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Are its limits right on a real, older Android phone?
+- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Since 28 December it only decides on the light 3D model, and looks on from the first page. The glass kit is off for everybody. Are its limits right on a real, older Android phone?
 - [ ] **The 3D view shows its still picture until everything is ready** (`#ready` in `apps/mobile/viewer/stage.ts`). Is the wait acceptable on a slow phone?
 - [ ] **Field numbers.** LCP, INP and CLS were measured only in a slowed browser. Nothing collects them from real people, and doing so would need a privacy decision.
 
