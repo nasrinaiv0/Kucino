@@ -1,0 +1,306 @@
+{
+  "id": "som_tum",
+  "about": {
+    "en": "Pounded green papaya salad, hot, sour, salty and sweet, with dried shrimp and peanuts. Served with sticky rice and raw cabbage.",
+    "fil": "Ensaladang hilaw na papaya na dinikdik, maanghang, maasim, maalat at matamis, may hibi at mani. Kasama ang malagkit na kanin at hilaw na repolyo.",
+    "it": "Insalata di papaya verde pestata, piccante, aspra, salata e dolce, con gamberetti secchi e arachidi. Con riso glutinoso e cavolo crudo."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na tsaa ng tanglad",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 30,
+    "wait": 240
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Salad",
+        "fil": "Ensalada",
+        "it": "Insalata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Green papaya",
+            "fil": "Hilaw na papaya",
+            "it": "Papaya verde"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, seeded, in thin shreds",
+            "fil": "binalatan, tanggal ang buto, kinayod nang pahaba",
+            "it": "pelata, senza semi, a filetti sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Long beans",
+            "fil": "Sitaw",
+            "it": "Fagiolini lunghi"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 4 cm pieces; never ordinary green beans raw, boil those 10 minutes first",
+            "fil": "hiniwa nang 4 cm; kung Baguio beans ang gamit, pakuluan muna nang 10 minuto",
+            "it": "a pezzi di 4 cm; i fagiolini comuni non vanno mangiati crudi, lessali prima 10 minuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cherry tomatoes",
+            "fil": "Cherry tomato",
+            "it": "Pomodorini"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Small chillies",
+            "fil": "Siling labuyo",
+            "it": "Peperoncini piccoli"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "fewer if you like it mild",
+            "fil": "bawasan kung ayaw ng anghang",
+            "it": "meno se non ami il piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried shrimp",
+            "fil": "Hibi",
+            "it": "Gamberetti secchi"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Sinangag na mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Panutsa (palm sugar)",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime juice",
+            "fil": "Katas ng dayap",
+            "it": "Succo di lime"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Glutinous (sticky) rice",
+            "fil": "Malagkit na bigas",
+            "it": "Riso glutinoso"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking the rice",
+            "fil": "Tubig na pambabad sa bigas",
+            "it": "Acqua per l'ammollo del riso"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig para sa pag-steam",
+            "it": "Acqua per il vapore"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "head"
+          },
+          "how": {
+            "en": "in wedges, washed",
+            "fil": "hiniwang pa-wedge, hinugasan",
+            "it": "a spicchi, lavato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the sticky rice in its soaking water for 4 hours or overnight in the fridge.",
+        "fil": "Ibabad ang malagkit sa tubig na pambabad nang 4 na oras o magdamag sa ref.",
+        "it": "Ammolla il riso glutinoso nella sua acqua per 4 ore o tutta la notte in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Drain the rice. Steam it in a cloth over boiling water, turning once, until soft and clear.",
+        "fil": "Patuluin ang bigas. I-steam sa katsa sa kumukulong tubig, baligtarin minsan, hanggang malambot at malinaw.",
+        "it": "Scola il riso. Cuocilo al vapore in un telo, girandolo una volta, finché è tenero e lucido."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Pound the garlic and chillies roughly in a big mortar.",
+        "fil": "Dikdikin nang magaspang ang bawang at sili sa malaking almires.",
+        "it": "Pesta grossolanamente aglio e peperoncini in un grande mortaio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add dried shrimp, half of the peanuts and palm sugar. Pound until the sugar melts into a paste.",
+        "fil": "Ilagay ang hibi, kalahati ng mani at panutsa. Dikdikin hanggang matunaw ang asukal at maging paste.",
+        "it": "Unisci gamberetti, metà delle arachidi e zucchero. Pesta finché lo zucchero si scioglie in una pasta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the beans and tomatoes and bruise them lightly. Stir in the fish sauce and lime juice.",
+        "fil": "Ilagay ang sitaw at kamatis at bahagyang pitpitin. Ihalo ang patis at katas ng dayap.",
+        "it": "Aggiungi fagiolini e pomodorini e schiacciali appena. Unisci salsa di pesce e lime."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the papaya. Pound gently while turning with a spoon, then taste.",
+        "fil": "Ilagay ang papaya. Dikdikin nang dahan-dahan habang binabaligtad ng kutsara, saka tikman.",
+        "it": "Unisci la papaya. Pesta piano girando con un cucchiaio, poi assaggia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Top with the other peanuts. Serve at once with the sticky rice and cabbage.",
+        "fil": "Budburan ng natirang mani. Ihain agad kasama ang malagkit at repolyo.",
+        "it": "Cospargi le arachidi rimaste. Servi subito con riso glutinoso e cavolo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash the papaya, vegetables, board and mortar well, and eat the salad soon. Unripe papaya is often advised against in pregnancy. Put leftover rice in the fridge within 2 hours.",
+    "fil": "Hugasang mabuti ang papaya, gulay, sangkalan at almires, at kainin agad ang ensalada. Madalas ipayong iwasan ang hilaw na papaya kapag buntis. Ilagay sa ref ang tirang kanin sa loob ng 2 oras.",
+    "it": "Lava bene papaya, verdure, tagliere e mortaio e mangia subito l'insalata. In gravidanza si consiglia spesso di evitare la papaya acerba. Metti in frigo il riso avanzato entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/green-papaya-salad/",
+      "title": "Green Papaya Salad - RecipeTin Eats"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/green-papaya-salad-som-tum",
+      "title": "Green papaya salad (som tum) - SBS Food"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/papaya-salad-som-tum-thai-17195100.amp",
+      "title": "Papaya Salad (Som Tum Thai) - Food Network"
+    }
+  ],
+  "unsure": "The amber bottle in the ingredients picture is read as fish sauce. Sugar, lime and chilli amounts vary a lot between recipes: taste and adjust. Only search extracts were read. Nobody has cooked this yet."
+}

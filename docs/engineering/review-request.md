@@ -495,3 +495,17 @@ The owner asked for these directly on 28 December 2026, so a coding assistant wr
 - [ ] **Two checks wait for the merge with the settings pages:** five button names are excused in the unit test until `apps/mobile/settings/erase.ts` exists, and one browser test is skipped until `apps/mobile/settings/papers.ts` does. Both must pass on the merged app.
 - [ ] **Both mailboxes** are unconfirmed, and every text sends people to them.
 - [ ] **Languages:** the legal texts are English only. The app says so in the person's language, in three languages so far.
+
+## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
+
+(Sections 43 to 46 belong to work that is still on other branches.)
+
+- [ ] **Raw or soft:** nigiri (raw fish), bibimbap and sukiyaki (raw egg), khachapuri and egg hopper (soft yolk). Each names who should not eat it. Is that enough, or should the firm way be the only one?
+- [ ] **Raw eel** in unagi: its blood is harmful until heated through. 63 °C comes from secondary sources. Would ready-grilled eel be the better recipe?
+- [ ] **Sure or maybe:** chestnut, candlenut and pine nut count as nuts; mustard greens as mustard. Peanut, celery and mustard stand under "may" for ground spices. These are careful guesses, not read from labels.
+- [ ] **Buckwheat** (zaru soba) can cause severe reactions and has no name in the allergen list. Only the safety line warns of it.
+- [ ] **Drinks are not counted** in the allergen facts: lassi and ayran hold milk, barley tea holds gluten.
+- [ ] **Shrimp, crab and cockles share one name.** Somebody allergic to one of them cannot tell them apart.
+- [ ] **Mustard oil** (kosha mangsho, shorshe ilish, rogan josh) is not sold as food in some countries. The recipes say "sold for cooking".
+- [ ] **Halal** is marked only where no line holds pork or alcohol and the meat is named halal. Some schools do not eat crab or shellfish. A person who knows the rules has to confirm it.
+- [ ] **Khorkhog** is held back. Its recipe is not in this repository.

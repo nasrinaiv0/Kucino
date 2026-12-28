@@ -1,0 +1,417 @@
+{
+  "id": "tonkotsu_ramen",
+  "about": {
+    "en": "Creamy pork bone soup with noodles, sliced braised pork belly and a soft marinated egg. It takes a whole day and a night of rest.",
+    "fil": "Malapot at maputing sabaw ng buto ng baboy na may noodles, hiniwang liempo at malambot na itlog na binabad. Buong araw itong lutuin at isang gabing ipahinga.",
+    "it": "Brodo cremoso di ossa di maiale con noodles, fette di pancetta brasata e uovo marinato dal tuorlo morbido. Richiede un giorno intero e una notte di riposo."
+  },
+  "drink": {
+    "en": "Cold barley tea",
+    "fil": "Malamig na barley tea",
+    "it": "Tè d'orzo freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 50,
+    "cook": 530,
+    "wait": 720
+  },
+  "place": {
+    "en": "Fukuoka",
+    "fil": "Fukuoka",
+    "it": "Fukuoka"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pork bones, trotters and marrow bones",
+            "fil": "Buto ng baboy, pata at buto na may utak",
+            "it": "Ossa di maiale, zampetti e ossa con midollo"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cut by the butcher",
+            "fil": "ipaputol sa butcher",
+            "it": "fatte tagliare dal macellaio"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blanching",
+            "fil": "Tubig sa unang pakulo",
+            "it": "Acqua per sbollentare"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the soup",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "plus more hot water while it boils",
+            "fil": "dagdagan ng mainit na tubig habang kumukulo",
+            "it": "più altra acqua calda durante la cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "pinitpit",
+            "it": "schiacciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white parts whole, green parts sliced",
+            "fil": "buo ang puti, hiwain ang berde",
+            "it": "parte bianca intera, parte verde a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried kombu",
+            "fil": "Tuyong kombu",
+            "it": "Alga kombu secca"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Braised pork and eggs",
+        "fil": "Liempo at itlog",
+        "it": "Pancetta e uova"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork belly without rind",
+            "fil": "Liempo na walang balat",
+            "it": "Pancetta fresca senza cotenna"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rolled and tied with kitchen string",
+            "fil": "nakarolyo at tinalian ng pisi",
+            "it": "arrotolata e legata con spago"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Mirin",
+            "fil": "Mirin",
+            "it": "Mirin"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sake",
+            "fil": "Sake",
+            "it": "Sakè"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the pork",
+            "fil": "Tubig para sa baboy",
+            "it": "Acqua per la carne"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "from the fridge",
+            "fil": "galing sa ref",
+            "it": "di frigo"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "For the bowls",
+        "fil": "Para sa mangkok",
+        "it": "Per le ciotole"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh ramen noodles",
+            "fil": "Sariwang ramen noodles",
+            "it": "Noodles ramen freschi"
+          },
+          "amount": {
+            "min": "520",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles and mushrooms",
+            "fil": "Tubig para sa noodles at tengang daga",
+            "it": "Acqua per noodles e funghi"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried wood ear mushrooms",
+            "fil": "Tuyong tengang daga (wood ear)",
+            "it": "Funghi orecchie di Giuda secchi"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Binusang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pickled ginger",
+            "fil": "Pulang atsarang luya (beni shoga)",
+            "it": "Zenzero rosso sott'aceto"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled mustard greens",
+            "fil": "Atsarang mustasa",
+            "it": "Foglie di senape sott'aceto"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Nori sheets",
+            "fil": "Nori",
+            "it": "Fogli di alga nori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small",
+            "fil": "maliliit",
+            "it": "piccoli"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the bones in the blanching water. Drain, then scrub off all dark bits under the tap.",
+        "fil": "Pakuluan ang mga buto sa tubig sa unang pakulo. Itapon ang tubig at kuskusin ang maiitim na dumi sa gripo.",
+        "it": "Fai bollire le ossa nell'acqua per sbollentare. Scola e strofina via sotto il rubinetto tutte le parti scure."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Boil the bones hard in the soup water, lid half on. Keep them covered with hot water. Never leave the stove unattended.",
+        "fil": "Pakuluan nang malakas ang buto sa tubig ng sabaw, bahagyang may takip. Panatilihing lubog sa mainit na tubig. Huwag iwanan ang kalan.",
+        "it": "Fai bollire forte le ossa nell'acqua del brodo, coperchio a metà. Tienile coperte con acqua calda. Non lasciare mai il fornello incustodito."
+      },
+      "minutes": 420
+    },
+    {
+      "text": {
+        "en": "Add garlic, ginger, white spring onion and kombu. Boil until the soup is milky. Take the kombu out after 30 minutes.",
+        "fil": "Ilagay ang bawang, luya, puti ng sibuyas at kombu. Pakuluan hanggang maging parang gatas ang sabaw. Alisin ang kombu pagkaraan ng 30 minuto.",
+        "it": "Unisci aglio, zenzero, bianco dei cipollotti e kombu. Fai bollire finché il brodo è lattiginoso. Togli la kombu dopo 30 minuti."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Meanwhile simmer the pork, covered, with soy sauce, mirin, sake, sugar and pork water. Turn until tender, at least 63 °C inside.",
+        "fil": "Samantala, pakuluan nang mahina ang liempo, may takip, sa toyo, mirin, sake, asukal at tubig. Baligtarin hanggang lumambot, hindi bababa sa 63 °C ang loob.",
+        "it": "Intanto cuoci piano la pancetta, coperta, con soia, mirin, sakè, zucchero e la sua acqua. Girala finché è tenera, almeno 63 °C al centro."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Boil the eggs 7 minutes, cool and peel. Strain the soup. Cool everything fast, then chill overnight, pork and eggs in the sauce.",
+        "fil": "Ilaga ang itlog nang 7 minuto, palamigin at balatan. Salain ang sabaw. Palamigin agad ang lahat, saka ilagay sa ref magdamag, ang baboy at itlog nasa sauce.",
+        "it": "Cuoci le uova 7 minuti, raffreddale e sgusciale. Filtra il brodo. Raffredda tutto in fretta, poi tieni in frigo per una notte, carne e uova nella salsa."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Soak the wood ears 20 minutes in hot water, boil them well and cut in strips. Slice the pork and brown it in a pan.",
+        "fil": "Ibabad ang tengang daga nang 20 minuto sa mainit na tubig, pakuluan nang husto at hiwain nang pahaba. Hiwain ang liempo at i-brown sa kawali.",
+        "it": "Ammolla i funghi 20 minuti in acqua calda, falli bollire bene e tagliali a striscioline. Affetta la pancetta e rosolala in padella."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Boil the soup and the pork sauce again. In each bowl put 2 tbsp sauce and 1/2 tsp salt. Boil the noodles until just tender.",
+        "fil": "Pakuluan ulit ang sabaw at ang sauce ng baboy. Sa bawat mangkok maglagay ng 2 tbsp na sauce at 1/2 tsp na asin. Pakuluan ang noodles hanggang lumambot.",
+        "it": "Fai bollire di nuovo il brodo e la salsa della carne. In ogni ciotola metti 2 cucchiai di salsa e 1/2 cucchiaino di sale. Lessa i noodles finché sono teneri."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Ladle in soup, add noodles, pork, halved eggs, wood ears, green spring onion, sesame, ginger, greens and nori. Serve at once.",
+        "fil": "Lagyan ng sabaw, noodles, baboy, hating itlog, tengang daga, berdeng sibuyas, linga, atsarang luya, mustasa at nori. Ihain agad.",
+        "it": "Versa il brodo, aggiungi noodles, carne, uova a metà, funghi, verde dei cipollotti, sesamo, zenzero, foglie di senape e nori. Servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the pork to at least 63 °C and rest it 3 minutes. The egg yolk stays soft, so people who are pregnant, very young, old or ill should boil eggs until hard. Cool the soup and pork fast in small shallow containers; put them, the eggs and any leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang baboy hanggang hindi bababa sa 63 °C at ipahinga nang 3 minuto. Malambot ang pula ng itlog, kaya ilaga nang matigas para sa buntis, maliit na bata, matanda o may sakit. Palamigin agad ang sabaw at baboy sa maliliit at mababaw na lalagyan; ilagay ang mga ito, ang itlog at ang tira sa ref sa loob ng 2 oras.",
+    "it": "Cuoci il maiale ad almeno 63 °C e fallo riposare 3 minuti. Il tuorlo resta morbido: per donne in gravidanza, bambini piccoli, anziani o malati cuoci le uova sode. Raffredda in fretta brodo e carne in contenitori piccoli e bassi; mettili in frigo con le uova e gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.thekitchn.com/tonkotsu-ramen-recipe-23636995",
+      "title": "Tonkotsu Ramen"
+    },
+    {
+      "url": "https://norecipes.com/tonkotsu-ramen-recipe/",
+      "title": "tonkotsu ramen recipe"
+    },
+    {
+      "url": "https://www.joshuaweissman.com/recipes/best-tonkotsu-ramen-recipe",
+      "title": "How To Make Real Tonkotsu Ramen"
+    }
+  ],
+  "unsure": "Amounts of bones, seasonings and times are ordinary ones chosen here; the search extracts did not show a full ingredient list. Mirin and sake are kept, as the dish is pork anyway. The gyoza in one picture are left out. The pickled greens, ginger and nori are toppings seen in the pictures. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

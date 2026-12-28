@@ -1,0 +1,355 @@
+{
+  "id": "sukiyaki",
+  "about": {
+    "en": "Thin beef, tofu, mushrooms and greens simmered in a sweet soy sauce in one pan. Each bite is dipped in beaten egg, with rice.",
+    "fil": "Manipis na baka, tokwa, kabute at gulay na pinakuluan sa matamis na toyo sa iisang kawali. Isinasawsaw sa binating itlog, may kanin.",
+    "it": "Manzo sottile, tofu, funghi e verdure cotti in una salsa di soia dolce in un'unica padella. Si intinge nell'uovo sbattuto, con riso."
+  },
+  "drink": {
+    "en": "Green tea",
+    "fil": "Green tea",
+    "it": "Tè verde"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 40,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Beef ribeye or sirloin",
+            "fil": "Ribeye o sirloin ng baka",
+            "it": "Costata o controfiletto di manzo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, sliced paper thin",
+            "fil": "halal, hiniwang sobrang nipis",
+            "it": "halal, a fette sottilissime"
+          }
+        },
+        {
+          "food": {
+            "en": "Beef fat",
+            "fil": "Taba ng baka",
+            "it": "Grasso di manzo"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, one small piece",
+            "fil": "halal, isang maliit na piraso",
+            "it": "halal, un pezzetto"
+          }
+        },
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "patted dry, in blocks",
+            "fil": "pinunasan, hiniwang parisukat",
+            "it": "asciugato, a blocchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Shirataki noodles",
+            "fil": "Shirataki noodles",
+            "it": "Spaghetti shirataki"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per gli shirataki"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "boiling",
+            "fil": "kumukulo",
+            "it": "bollente"
+          }
+        },
+        {
+          "food": {
+            "en": "Shiitake mushrooms",
+            "fil": "Shiitake mushroom",
+            "it": "Funghi shiitake"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "no stems, a cross cut on top",
+            "fil": "walang tangkay, may hiwang krus sa ibabaw",
+            "it": "senza gambo, con una croce incisa"
+          }
+        },
+        {
+          "food": {
+            "en": "Enoki mushrooms",
+            "fil": "Enoki mushroom",
+            "it": "Funghi enoki"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "root end cut off, never eat raw",
+            "fil": "tanggalin ang dulong ugat, huwag kainin nang hilaw",
+            "it": "senza la base, da non mangiare crudi"
+          }
+        },
+        {
+          "food": {
+            "en": "Leeks",
+            "fil": "Leeks",
+            "it": "Porri"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "washed, in thick slanted slices",
+            "fil": "hinugasan, makapal na pahilis",
+            "it": "lavati, a tocchi obliqui"
+          }
+        },
+        {
+          "food": {
+            "en": "Chrysanthemum greens (shungiku)",
+            "fil": "Dahon ng shungiku (chrysanthemum)",
+            "it": "Foglie di crisantemo (shungiku)"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed, or use spinach",
+            "fil": "hinugasan, o spinach na lang",
+            "it": "lavate, oppure spinaci"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "very fresh, pasteurised if you can",
+            "fil": "sariwang-sariwa, pasteurized kung meron",
+            "it": "freschissime, pastorizzate se possibile"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "check that it has no alcohol",
+            "fil": "tingnan na walang alak",
+            "it": "controlla che non contenga alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Short grain rice",
+            "fil": "Bigas na short grain",
+            "it": "Riso a chicco corto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice in its water on low heat with the lid on, until soft.",
+        "fil": "Isaing ang bigas sa tubig nito sa mahinang apoy, may takip, hanggang lumambot.",
+        "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Stir the soy sauce, sugar and water for the sauce until the sugar melts.",
+        "fil": "Haluin ang toyo, asukal at tubig para sa sauce hanggang matunaw ang asukal.",
+        "it": "Mescola salsa di soia, zucchero e acqua per la salsa finché lo zucchero si scioglie."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dip the noodles in the boiling water, then drain them.",
+        "fil": "Ilubog ang noodles sa kumukulong tubig, tapos patuluin.",
+        "it": "Tuffa gli shirataki nell'acqua bollente, poi scolali."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Melt the beef fat in a wide heavy pan. Brown the tofu on two sides, then take it out.",
+        "fil": "Tunawin ang taba sa malapad at makapal na kawali. I-brown ang tokwa sa dalawang side, tapos hanguin.",
+        "it": "Sciogli il grasso in una padella larga e pesante. Rosola il tofu su due lati, poi toglilo."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Brown the leeks in the fat. Pour in the sauce and bring it to a bubble.",
+        "fil": "I-brown ang leeks sa taba. Ibuhos ang sauce at pakuluin.",
+        "it": "Rosola i porri nel grasso. Versa la salsa e porta a bollore."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add tofu, noodles and both mushrooms, each in its own place. Cover and simmer until the mushrooms are soft.",
+        "fil": "Ilagay ang tokwa, noodles at dalawang kabute, kanya-kanyang puwesto. Takpan at pakuluan nang mahina hanggang lumambot ang kabute.",
+        "it": "Aggiungi tofu, shirataki e i due funghi, ognuno al suo posto. Copri e cuoci piano finché i funghi sono morbidi."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Spread the beef in the bubbling sauce with the greens. Cook until no pink is left.",
+        "fil": "Ilatag ang baka at gulay sa kumukulong sauce. Lutuin hanggang wala nang pink.",
+        "it": "Stendi il manzo e le verdure nella salsa che bolle. Cuoci finché non resta più rosa."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Beat one egg in each bowl. Dip the hot food in it and eat with the rice.",
+        "fil": "Batihin ang isang itlog sa bawat mangkok. Isawsaw ang mainit na pagkain at kainin kasama ang kanin.",
+        "it": "Sbatti un uovo in ogni ciotola. Intingi il cibo caldo e mangialo con il riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Raw egg is not for pregnant women, small children, older or weak people: let them drop the egg into the bubbling pan until firm. Move raw beef with its own tongs. Put leftovers in the fridge within 2 hours.",
+    "fil": "Hindi para sa buntis, maliliit na bata, matatanda o mahina ang resistensya ang hilaw na itlog: ilagay ang itlog nila sa kumukulong kawali hanggang tumigas. Gumamit ng hiwalay na sipit sa hilaw na baka. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "L'uovo crudo non è adatto a donne incinte, bambini piccoli, anziani o persone deboli: per loro cuocilo nella padella che bolle finché è sodo. Usa pinze a parte per il manzo crudo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://japan.recipetineats.com/sukiyaki/",
+      "title": "Sukiyaki (RecipeTin Japan)"
+    },
+    {
+      "url": "https://www.justonecookbook.com/sukiyaki/",
+      "title": "Sukiyaki (Just One Cookbook)"
+    },
+    {
+      "url": "https://thewoksoflife.com/sukiyaki/",
+      "title": "Sukiyaki (The Woks of Life)"
+    }
+  ],
+  "unsure": "Sukiyaki sauce normally has mirin and sake; both are left out and water and sugar take their place, so the taste is less rich. The amber and clear bottles in the picture are probably those two. Amounts are ordinary ones from search extracts; the pages were not read. The pictures show beef still pink, but the recipe cooks it through. Nobody has cooked this yet."
+}

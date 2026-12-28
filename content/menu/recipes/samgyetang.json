@@ -1,0 +1,283 @@
+{
+  "id": "samgyetang",
+  "about": {
+    "en": "A whole small chicken filled with sticky rice, simmered in a mild, milky broth with ginseng and jujubes. Season at the table with salt and pepper.",
+    "fil": "Buong maliit na manok na may palamang malagkit, pinakuluan sa malinamnam na mapusyaw na sabaw na may ginseng at jujube. Timplahan sa mesa ng asin at paminta.",
+    "it": "Un piccolo pollo intero ripieno di riso glutinoso, cotto in un brodo chiaro e delicato con ginseng e giuggiole. Si condisce a tavola con sale e pepe."
+  },
+  "drink": {
+    "en": "Barley tea",
+    "fil": "Barley tea (tsaang sebada)",
+    "it": "Tè d'orzo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 75,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Small whole chickens",
+            "fil": "Maliliit na buong manok",
+            "it": "Polli piccoli interi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 500 g each, halal if you need it",
+            "fil": "mga 500 g bawat isa, halal kung kailangan",
+            "it": "circa 500 g l'uno, halal se ti serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Glutinous rice",
+            "fil": "Malagkit na bigas",
+            "it": "Riso glutinoso"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginseng roots",
+            "fil": "Sariwang ugat ng ginseng",
+            "it": "Radici di ginseng fresco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small, scrubbed",
+            "fil": "maliliit, kinuskos",
+            "it": "piccole, spazzolate"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried jujubes",
+            "fil": "Tuyong jujube",
+            "it": "Giuggiole secche"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Peeled chestnuts",
+            "fil": "Binalatang chestnut",
+            "it": "Castagne pelate"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginkgo nuts",
+            "fil": "Ginkgo nuts",
+            "it": "Noci di ginkgo"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "shelled and peeled; you may leave them out",
+            "fil": "tanggal ang balat; puwedeng wala",
+            "it": "sgusciate e pelate; puoi ometterle"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried astragalus root",
+            "fil": "Tuyong ugat ng astragalus",
+            "it": "Radice di astragalo secca"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "slices, if you have it",
+            "fil": "hiwa, kung meron",
+            "it": "a fette, se ce l'hai"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "16",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the soup",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per la zuppa"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "enough to cover the chickens; add more if needed",
+            "fil": "dapat lubog ang manok; dagdagan kung kulang",
+            "it": "deve coprire i polli; aggiungine se serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Spring onion",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the rice in its water for 1 hour, then drain.",
+        "fil": "Ibabad ang malagkit sa tubig nang 1 oras, tapos salain.",
+        "it": "Metti il riso a bagno nella sua acqua per 1 ora, poi scolalo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Trim extra fat from the chickens. Fill each loosely with rice and 2 garlic cloves. Leave room for the rice to swell.",
+        "fil": "Tanggalan ng sobrang taba ang manok. Palamanan nang maluwag ng malagkit at 2 butil ng bawang. Mag-iwan ng puwang para umalsa ang malagkit.",
+        "it": "Togli il grasso in eccesso dai polli. Riempi ognuno senza premere con riso e 2 spicchi d'aglio. Lascia spazio al riso per gonfiarsi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cross the legs and tie them, or slip one leg through a slit in the skin of the other thigh.",
+        "fil": "Pagkrusin ang mga binti at talian, o ipasok ang isang binti sa hiwa sa balat ng kabilang hita.",
+        "it": "Incrocia le zampe e legale, oppure infila una zampa in un taglietto nella pelle dell'altra coscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put chickens, soup water, ginseng, astragalus, jujubes, chestnuts and the rest of the garlic in a big pot. Boil and skim.",
+        "fil": "Ilagay sa malaking kaldero ang manok, tubig, ginseng, astragalus, jujube, chestnut at natirang bawang. Pakuluan at alisin ang bula.",
+        "it": "Metti in una pentola grande polli, acqua, ginseng, astragalo, giuggiole, castagne e il resto dell'aglio. Porta a bollore e schiuma."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and simmer gently for 1 hour, adding the ginkgo for the last 15 minutes. The middle of the stuffing must reach 74 °C.",
+        "fil": "Takpan at pakuluan nang mahina nang 1 oras, idagdag ang ginkgo sa huling 15 minuto. Dapat 74 °C ang gitna ng palaman.",
+        "it": "Copri e cuoci piano per 1 ora, aggiungendo il ginkgo negli ultimi 15 minuti. Il centro del ripieno deve arrivare a 74 °C."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Take out the astragalus. Lift one chicken into each bowl with broth. Add spring onion. Serve with salt and pepper. Jujubes have stones.",
+        "fil": "Alisin ang astragalus. Ilagay ang isang manok sa bawat mangkok na may sabaw. Budburan ng spring onion. Ihain kasama ang asin at paminta. May buto ang jujube.",
+        "it": "Togli l'astragalo. Metti un pollo in ogni ciotola con il brodo. Aggiungi il cipollotto. Servi con sale e pepe. Le giuggiole hanno il nocciolo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Chicken and the rice inside it must reach 74 °C in the middle. Ginkgo is eaten only cooked and only a few, never by small children; ask a doctor about ginseng or astragalus if you take medicine or are pregnant. Cool leftovers in shallow boxes and refrigerate within 2 hours.",
+    "fil": "Dapat 74 °C sa gitna ang manok at ang malagkit sa loob. Ang ginkgo ay luto at kaunti lang, huwag sa maliliit na bata; magtanong sa doktor tungkol sa ginseng o astragalus kung may iniinom na gamot o buntis. Palamigin ang tira sa mababaw na lalagyan at i-ref sa loob ng 2 oras.",
+    "it": "Il pollo e il riso al suo interno devono arrivare a 74 °C al centro. Il ginkgo si mangia solo cotto e in piccole quantità, mai ai bambini piccoli; chiedi al medico su ginseng o astragalo se prendi medicine o sei incinta. Raffredda gli avanzi in contenitori bassi e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.maangchi.com/recipe/samgyetang/comment-page-5",
+      "title": "Ginseng chicken soup"
+    },
+    {
+      "url": "https://www.koreanbapsang.com/samgyetang",
+      "title": "Samgyetang"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/ginseng-chicken-samgyetang",
+      "title": "Ginseng chicken soup (samgyetang)"
+    }
+  ],
+  "unsure": "Only search extracts were read and nobody has cooked it. The sliced dried root in picture 1 is taken as astragalus. Four small chickens of about 500 g are my choice; pictures show one bird per pot. The radish kimchi and pickles on the table are not made here."
+}

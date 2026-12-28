@@ -1,0 +1,291 @@
+{
+  "id": "xinjiang_lamb_skewers",
+  "about": {
+    "en": "Charred lamb skewers with cumin, chilli and Sichuan pepper. Served on flatbread with red onion salad, lemon and yogurt.",
+    "fil": "Inihaw na tupa sa tuhog na may cumin, sili at Sichuan pepper. Inihahain sa flatbread na may salad na pulang sibuyas, lemon at yogurt.",
+    "it": "Spiedini di agnello ben rosolati con cumino, peperoncino e pepe di Sichuan. Serviti su pane piatto con cipolla rossa, limone e yogurt."
+  },
+  "drink": {
+    "en": "Hot black tea",
+    "fil": "Mainit na black tea",
+    "it": "Tè nero caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 15,
+    "wait": 120
+  },
+  "place": {
+    "en": "Xinjiang",
+    "fil": "Xinjiang",
+    "it": "Xinjiang"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb leg or shoulder",
+            "fil": "Hita o balikat ng tupa",
+            "it": "Cosciotto o spalla di agnello"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in 2 cm cubes",
+            "fil": "halal, hiwang kubo na 2 cm",
+            "it": "halal, a cubetti di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Lamb fat",
+            "fil": "Taba ng tupa",
+            "it": "Grasso di agnello"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in 2 cm cubes",
+            "fil": "halal, hiwang kubo na 2 cm",
+            "it": "halal, a cubetti di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced in rings",
+            "fil": "hiniwang pabilog",
+            "it": "ad anelli"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli flakes",
+            "fil": "Chili flakes",
+            "it": "Peperoncino in fiocchi"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sichuan peppercorns",
+            "fil": "Sichuan peppercorns",
+            "it": "Pepe di Sichuan in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Flatbread with sesame",
+            "fil": "Flatbread na may linga",
+            "it": "Pane piatto al sesamo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, warmed",
+            "fil": "nabibili, ininit",
+            "it": "già pronto, scaldato"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin rings",
+            "fil": "hiniwang manipis na pabilog",
+            "it": "ad anelli sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa nang pa-wedge",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the lamb and fat with the onion, oil and half of the salt. Cover and put in the fridge.",
+        "fil": "Haluin ang tupa at taba sa sibuyas, mantika at kalahati ng asin. Takpan at ilagay sa ref.",
+        "it": "Mescola agnello e grasso con la cipolla, l'olio e metà del sale. Copri e metti in frigo."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Toast the cumin and Sichuan peppercorns in a dry pan until they smell good. Crush roughly, then add the chilli flakes.",
+        "fil": "I-toast ang cumin at Sichuan peppercorns sa tuyong kawali hanggang bumango. Durugin nang magaspang, saka ihalo ang chili flakes.",
+        "it": "Tosta cumino e pepe di Sichuan in padella senza olio finché profumano. Pestali grossolanamente e unisci il peperoncino."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Throw away the onion. Thread lamb and fat onto metal skewers, one fat cube after every two lamb cubes.",
+        "fil": "Itapon ang sibuyas. Tuhugin ang tupa at taba sa metal na tuhog, isang taba kada dalawang laman.",
+        "it": "Elimina la cipolla. Infila agnello e grasso su spiedi di metallo, un cubetto di grasso ogni due di carne."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a charcoal grill or grill pan until very hot. Grill the skewers, turning often, until browned all over.",
+        "fil": "Initin nang husto ang ihawan o grill pan. Ihawin ang mga tuhog, madalas baligtarin, hanggang mag-brown ang lahat ng gilid.",
+        "it": "Scalda molto bene la brace o una bistecchiera. Cuoci gli spiedini, girandoli spesso, finché sono rosolati da ogni lato."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Sprinkle with the spices and the rest of the salt. Grill until the thickest lamb cube is at least 63 °C inside.",
+        "fil": "Budburan ng pampalasa at natirang asin. Ihawin hanggang hindi bababa sa 63 °C ang loob ng pinakamakapal na laman.",
+        "it": "Cospargi con le spezie e il sale rimasto. Cuoci finché il cubetto più grosso ha almeno 63 °C al centro."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Rest the skewers on the warm flatbread.",
+        "fil": "Ipahinga ang mga tuhog sa mainit na flatbread.",
+        "it": "Fai riposare gli spiedini sul pane caldo."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Serve with the red onion, coriander, lemon and yogurt on the side.",
+        "fil": "Ihain kasama ang pulang sibuyas, wansoy, lemon at yogurt sa tabi.",
+        "it": "Servi con cipolla rossa, coriandolo, limone e yogurt a parte."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the lamb to at least 63 °C and rest it 3 minutes; keep cooked meat off the raw meat plate. Never burn charcoal indoors, as its gas can kill, and mind the hot metal skewers. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang tupa hanggang hindi bababa sa 63 °C at ipahinga nang 3 minuto; huwag idikit ang luto sa plato ng hilaw na karne. Huwag magsindi ng uling sa loob ng bahay dahil nakamamatay ang gas nito, at mag-ingat sa mainit na tuhog. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci l'agnello ad almeno 63 °C e fallo riposare 3 minuti; non rimettere la carne cotta nel piatto di quella cruda. Non accendere mai la carbonella in casa, il suo gas può uccidere, e attento agli spiedi roventi. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://omnivorescookbook.com/xinjiang-lamb-skewers/",
+      "title": "Xinjiang lamb skewers (Omnivore's Cookbook)"
+    },
+    {
+      "url": "https://notquitenigella.com/2022/02/25/cumin-lamb-skewers-xinjiang-chinese",
+      "title": "Cumin Lamb Skewers Xinjiang Recipe"
+    },
+    {
+      "url": "https://www.saveur.com/article/Recipes/Xinjiang-Lamb-Skewers",
+      "title": "Xinjiang Lamb Skewers (Saveur)"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones chosen here. No soy sauce or oyster sauce is used, as none shows in the ingredients picture. The flatbread is bought. The tomato salad and pomegranate on the big table are left out. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

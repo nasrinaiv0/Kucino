@@ -1,0 +1,468 @@
+{
+  "id": "nalli_nihari",
+  "about": {
+    "en": "Shank and marrow bones cooked for hours in a thick, warm spiced gravy. Served with naan, ginger, green chilli and lemon.",
+    "fil": "Kenchi at buto na may utak na pinakuluan nang ilang oras sa malapot na sarsang maraming pampalasa. May naan, luya, siling berde at lemon.",
+    "it": "Stinco e ossi con midollo cotti per ore in un sugo denso e speziato. Servito con naan, zenzero, peperoncino verde e limone."
+  },
+  "drink": {
+    "en": "Milk tea (chai)",
+    "fil": "Chai (tsaa na may gatas)",
+    "it": "Chai (tè al latte)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 270,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb or beef shank",
+            "fil": "Kenchi ng tupa o baka",
+            "it": "Stinco di agnello o manzo"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, thick slices, bone in",
+            "fil": "halal, makapal na hiwa, may buto",
+            "it": "halal, fette spesse con osso"
+          }
+        },
+        {
+          "food": {
+            "en": "Marrow bones",
+            "fil": "Buto na may utak",
+            "it": "Ossi con midollo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger paste",
+            "fil": "Dinikdik na luya",
+            "it": "Pasta di zenzero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Whole wheat flour",
+            "fil": "Harinang trigo (whole wheat)",
+            "it": "Farina di grano integrale"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the flour",
+            "fil": "Tubig para sa harina",
+            "it": "Acqua per la farina"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fennel seeds",
+            "fil": "Fennel seeds (anis)",
+            "it": "Semi di finocchio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Long pepper",
+            "fil": "Long pepper",
+            "it": "Pepe lungo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Itim na cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Berdeng cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Mace",
+            "fil": "Mace",
+            "it": "Macis"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small blades",
+            "fil": "maliliit na piraso",
+            "it": "piccoli pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Nutmeg",
+            "fil": "Nutmeg",
+            "it": "Noce moscata"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Dahon ng laurel",
+            "it": "Foglie di alloro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground ginger",
+            "fil": "Giniling na luya",
+            "it": "Zenzero in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Kashmiri chilli powder",
+            "fil": "Kashmiri chili powder",
+            "it": "Peperoncino del Kashmir in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang pahaba",
+            "it": "a fiammiferi"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves",
+            "fil": "dahon",
+            "it": "foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pahaba",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Naan",
+            "fil": "Naan",
+            "it": "Naan"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bought, warmed",
+            "fil": "nabibili, ininit",
+            "it": "già pronti, scaldati"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Toast all the whole spices and bay gently in a dry pan. Grind them with the ground ginger and chilli.",
+        "fil": "I-toast nang marahan ang buong pampalasa at laurel sa tuyong kawali. Gilingin kasama ang giniling na luya at chili.",
+        "it": "Tosta piano le spezie intere e l'alloro in padella asciutta. Macinali con zenzero in polvere e peperoncino."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Fry the onions in the ghee until deep golden. Take them all out and keep them.",
+        "fil": "Iprito ang sibuyas sa ghee hanggang matingkad na golden. Hanguin lahat at itabi.",
+        "it": "Friggi le cipolle nel ghee finché sono ben dorate. Toglile tutte e tienile da parte."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Brown the shank and bones. Add ginger paste, salt and the spice powder, and stir well.",
+        "fil": "I-brown ang kenchi at buto. Ilagay ang dinikdik na luya, asin at pampalasa, at haluing mabuti.",
+        "it": "Rosola stinco e ossi. Aggiungi pasta di zenzero, sale e spezie e mescola bene."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Pour in the water. Cover and simmer very low until the meat falls from the bone.",
+        "fil": "Ibuhos ang tubig. Takpan at pakuluan nang napakahina hanggang humiwalay ang karne sa buto.",
+        "it": "Versa l'acqua. Copri e cuoci a fuoco bassissimo finché la carne si stacca dall'osso."
+      },
+      "minutes": 210
+    },
+    {
+      "text": {
+        "en": "Lift out the meat carefully. Whisk the flour into its water and pour it into the gravy, stirring.",
+        "fil": "Maingat na hanguin ang karne. Batihin ang harina sa tubig nito at ibuhos sa sarsa habang hinahalo.",
+        "it": "Togli con cura la carne. Sciogli la farina nella sua acqua e versala nel sugo mescolando."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer and stir until the gravy is thick. Return the meat and the kept onions.",
+        "fil": "Pakuluan at haluin hanggang lumapot. Ibalik ang karne at ang itinabing sibuyas.",
+        "it": "Cuoci mescolando finché il sugo si addensa. Rimetti la carne e le cipolle tenute da parte."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Serve hot with fresh ginger, green chillies, coriander, lemon and warm naan.",
+        "fil": "Ihain nang mainit na may sariwang luya, siling berde, wansoy, lemon at mainit na naan.",
+        "it": "Servi caldo con zenzero fresco, peperoncini verdi, coriandolo, limone e naan caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until the meat falls from the bone, well above 63 °C. Watch for small bone splinters, above all for children. Cool leftovers in shallow containers and put them in the fridge within 2 hours, then reheat until boiling.",
+    "fil": "Lutuin hanggang humiwalay ang karne sa buto, lampas sa 63 °C. Mag-ingat sa maliliit na piraso ng basag na buto, lalo sa bata. Palamigin ang tira sa mababaw na lalagyan at ilagay sa ref sa loob ng 2 oras, tapos initin hanggang kumulo.",
+    "it": "Cuoci finché la carne si stacca dall'osso, ben oltre i 63 °C. Attenzione alle schegge d'osso, soprattutto per i bambini. Raffredda gli avanzi in contenitori bassi, mettili in frigo entro 2 ore e riscaldali fino a bollore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/braised-lamb-shanks-nihari/tt7rno1rg",
+      "title": "Braised lamb shanks nihari (SBS Food)"
+    },
+    {
+      "url": "https://www.indianhealthyrecipes.com/nihari/",
+      "title": "Nihari Recipe (Indian Healthy Recipes)"
+    },
+    {
+      "url": "https://www.thedeliciouscrescent.com/nihari-beef-stew/",
+      "title": "Nihari (The Delicious Crescent)"
+    },
+    {
+      "url": "https://sanjeevkapoor.com/Recipe/Nalli-Nihari-Sanjeev-Kapoor-Kitchen-FoodFood.html",
+      "title": "How to make Nalli Nihari (Sanjeev Kapoor)"
+    }
+  ],
+  "unsure": "The shank in the pictures may be lamb or beef, so either is named. The spice amounts are a guess from the picture and search extracts; the pages were not read. Water and salt are not in the picture. The naan is bought, with no recipe. Nobody has cooked this yet."
+}

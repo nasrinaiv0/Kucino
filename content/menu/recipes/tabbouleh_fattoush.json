@@ -1,0 +1,433 @@
+{
+ "id": "tabbouleh_fattoush",
+ "about": {
+  "en": "Two fresh salads: tabbouleh, mostly parsley with a little bulgur, and fattoush, crisp vegetables with sumac and fried pita.",
+  "fil": "Dalawang sariwang ensalada: tabbouleh na puro parsley at kaunting bulgur, at fattoush na malutong na gulay na may sumac at pritong pita.",
+  "it": "Due insalate fresche: il tabbouleh, quasi tutto prezzemolo con poco bulgur, e il fattoush, verdure croccanti con sumac e pita fritta."
+ },
+ "drink": {
+  "en": "Mint lemonade",
+  "fil": "Mint lemonade",
+  "it": "Limonata alla menta"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 40,
+  "cook": 5,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Tabbouleh",
+    "fil": "Tabbouleh",
+    "it": "Tabbouleh"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Fine bulgur",
+      "fil": "Pinong bulgur",
+      "it": "Bulgur fine"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon juice for the bulgur",
+      "fil": "Katas ng lemon para sa bulgur",
+      "it": "Succo di limone per il bulgur"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Flat parsley",
+      "fil": "Flat parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed and very dry",
+      "fil": "hinugasan at tuyong-tuyo",
+      "it": "lavato e ben asciutto"
+     }
+    },
+    {
+     "food": {
+      "en": "Mint for the tabbouleh",
+      "fil": "Mint para sa tabbouleh",
+      "it": "Menta per il tabbouleh"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomatoes for the tabbouleh",
+      "fil": "Kamatis para sa tabbouleh",
+      "it": "Pomodori per il tabbouleh"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in tiny cubes",
+      "fil": "hiniwang maliliit",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions for the tabbouleh",
+      "fil": "Dahon ng sibuyas para sa tabbouleh",
+      "it": "Cipollotti per il tabbouleh"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced fine",
+      "fil": "hiniwang pino",
+      "it": "a rondelle sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon juice for the tabbouleh",
+      "fil": "Katas ng lemon para sa tabbouleh",
+      "it": "Succo di limone per il tabbouleh"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil for the tabbouleh",
+      "fil": "Olive oil para sa tabbouleh",
+      "it": "Olio d'oliva per il tabbouleh"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the tabbouleh",
+      "fil": "Asin para sa tabbouleh",
+      "it": "Sale per il tabbouleh"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Fattoush",
+    "fil": "Fattoush",
+    "it": "Fattoush"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Pita bread",
+      "fil": "Pita bread",
+      "it": "Pane pita"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut in triangles",
+      "fil": "hiniwang patatsulok",
+      "it": "a triangoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil for the pita",
+      "fil": "Olive oil para sa pita",
+      "it": "Olio d'oliva per la pita"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Romaine lettuce",
+      "fil": "Romaine lettuce",
+      "it": "Lattuga romana"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "head"
+     },
+     "how": {
+      "en": "small, torn",
+      "fil": "maliit, pinunit",
+      "it": "piccole, a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Small cucumbers",
+      "fil": "Maliliit na pipino",
+      "it": "Cetrioli piccoli"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomatoes for the fattoush",
+      "fil": "Kamatis para sa fattoush",
+      "it": "Pomodori per il fattoush"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in chunks",
+      "fil": "hiniwang malalaki",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Radishes",
+      "fil": "Labanos na pula",
+      "it": "Ravanelli"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fettine"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions for the fattoush",
+      "fil": "Dahon ng sibuyas para sa fattoush",
+      "it": "Cipollotti per il fattoush"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Purslane",
+      "fil": "Purslane (ulasiman)",
+      "it": "Portulaca"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     },
+     "how": {
+      "en": "leaves",
+      "fil": "dahon",
+      "it": "foglie"
+     }
+    },
+    {
+     "food": {
+      "en": "Mint for the fattoush",
+      "fil": "Mint para sa fattoush",
+      "it": "Menta per il fattoush"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Fattoush dressing",
+    "fil": "Dressing ng fattoush",
+    "it": "Condimento del fattoush"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d'oliva"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon juice",
+      "fil": "Katas ng lemon",
+      "it": "Succo di limone"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Pomegranate molasses",
+      "fil": "Pomegranate molasses",
+      "it": "Melassa di melagrana"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sumac",
+      "fil": "Sumac",
+      "it": "Sumac"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix the bulgur with its lemon juice and the tabbouleh tomatoes. Leave it to soften.",
+    "fil": "Haluin ang bulgur sa katas ng lemon nito at sa kamatis ng tabbouleh. Iwan hanggang lumambot.",
+    "it": "Mescola il bulgur con il suo succo di limone e i pomodori del tabbouleh. Lascialo ammorbidire."
+   },
+   "minutes": 20
+  },
+  {
+   "text": {
+    "en": "Chop the dry parsley and the tabbouleh mint very fine with a sharp knife.",
+    "fil": "Tadtarin nang napakapino ang tuyong parsley at mint ng tabbouleh gamit ang matalas na kutsilyo.",
+    "it": "Trita finissimi il prezzemolo asciutto e la menta del tabbouleh con un coltello affilato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry the pita in its olive oil, turning, until golden and crisp. Drain on paper.",
+    "fil": "Iprito ang pita sa olive oil nito, binabaliktad, hanggang mag-golden at lumutong. Patuluin sa papel.",
+    "it": "Friggi la pita nel suo olio, girandola, finché è dorata e croccante. Asciugala su carta."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Whisk the fattoush olive oil, lemon juice, pomegranate molasses, sumac and salt.",
+    "fil": "Batihin ang olive oil, katas ng lemon, pomegranate molasses, sumac at asin ng fattoush.",
+    "it": "Sbatti olio, succo di limone, melassa di melagrana, sumac e sale per il fattoush."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Toss the bulgur, chopped herbs, tabbouleh spring onions, lemon juice, olive oil and salt.",
+    "fil": "Paghaluin ang bulgur, tinadtad na herbs, dahon ng sibuyas, katas ng lemon, olive oil at asin ng tabbouleh.",
+    "it": "Unisci bulgur, erbe tritate, cipollotti, succo, olio e sale del tabbouleh."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In another bowl, put the lettuce, cucumbers, tomatoes, radishes, spring onions, purslane and mint of the fattoush.",
+    "fil": "Sa isa pang mangkok, ilagay ang lettuce, pipino, kamatis, labanos, dahon ng sibuyas, purslane at mint ng fattoush.",
+    "it": "In un'altra ciotola metti lattuga, cetrioli, pomodori, ravanelli, cipollotti, portulaca e menta del fattoush."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Just before eating, dress the fattoush and add the pita. Serve both salads together.",
+    "fil": "Bago kainin, lagyan ng dressing ang fattoush at ilagay ang pita. Ihain nang sabay ang dalawang ensalada.",
+    "it": "Poco prima di mangiare, condisci il fattoush e aggiungi la pita. Servi le due insalate insieme."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Wash every leaf well, as these salads are eaten raw, and use a clean board. Keep them cold, and put leftovers in the fridge within 2 hours.",
+  "fil": "Hugasan nang mabuti ang bawat dahon dahil hilaw kinakain ang mga ensaladang ito, at gumamit ng malinis na sangkalan. Panatilihing malamig, at i-ref ang tira sa loob ng 2 oras.",
+  "it": "Lava bene ogni foglia, perché queste insalate si mangiano crude, e usa un tagliere pulito. Tienile fredde e metti gli avanzi in frigo entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.recipetineats.com/lebanese-fattoush-salad/",
+   "title": "Lebanese Fattoush Salad"
+  },
+  {
+   "url": "https://www.sbs.com.au/food/recipes/fattoush-1",
+   "title": "Fattoush"
+  },
+  {
+   "url": "https://thesaltandsweet.com/best-tabbouleh-salad/",
+   "title": "Lebanese Tabbouleh"
+  },
+  {
+   "url": "https://www.souschef.co.uk/blogs/the-bureau-of-taste/tabbouleh-recipe",
+   "title": "How To Make Tabbouleh Salad With Pomegranate Molasses Dressing"
+  }
+ ],
+ "unsure": "The dark bottle in the picture is taken as pomegranate molasses. The sprigs with small round leaves are taken as purslane. No picture shows the finished salads. Amounts are ordinary ones. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

@@ -1,0 +1,383 @@
+{
+  "id": "pav_bhaji",
+  "about": {
+    "en": "Mashed mixed vegetables cooked with butter and spices, served with soft buns toasted in butter, onion and lemon.",
+    "fil": "Dinurog na halo-halong gulay na niluto sa butter at pampalasa, may malambot na tinapay na tinusta sa butter, sibuyas at lemon.",
+    "it": "Verdure miste schiacciate, cotte con burro e spezie, servite con panini morbidi tostati nel burro, cipolla e limone."
+  },
+  "drink": {
+    "en": "Salted buttermilk",
+    "fil": "Maalat na buttermilk (chaas)",
+    "it": "Latticello salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 55,
+    "wait": 0
+  },
+  "place": {
+    "en": "Mumbai",
+    "fil": "Mumbai",
+    "it": "Mumbai"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Vegetables",
+        "fil": "Gulay",
+        "it": "Verdure"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in chunks",
+            "fil": "binalatan, hiniwa",
+            "it": "pelate, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cauliflower",
+            "fil": "Cauliflower",
+            "it": "Cavolfiore"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in small pieces",
+            "fil": "maliliit na piraso",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Karot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiniwa",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Green peas",
+            "fil": "Gisantes",
+            "it": "Piselli"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh or frozen",
+            "fil": "sariwa o frozen",
+            "it": "freschi o surgelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sarsa",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger and garlic paste",
+            "fil": "Dinikdik na luya at bawang",
+            "it": "Pasta di zenzero e aglio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Berdeng sili",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slit",
+            "fil": "hiniwa sa gitna",
+            "it": "incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Pav bhaji masala",
+            "fil": "Pav bhaji masala",
+            "it": "Pav bhaji masala"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "spice mix",
+            "fil": "halo ng pampalasa",
+            "it": "miscela di spezie"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli powder",
+            "fil": "Chilli powder",
+            "it": "Peperoncino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Luyang dilaw",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Soft bread rolls (pav)",
+            "fil": "Malambot na pandesal o dinner roll (pav)",
+            "it": "Panini morbidi (pav)"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "without lard; read the label",
+            "fil": "walang lard (mantikang baboy); basahin ang label",
+            "it": "senza strutto; leggi l'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter for the buns",
+            "fil": "Butter para sa tinapay",
+            "it": "Burro per i panini"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pahaba",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil potatoes, cauliflower, carrot and peas in the water, covered, until very soft. Mash them roughly, keeping the water.",
+        "fil": "Pakuluan ang patatas, cauliflower, karot at gisantes sa tubig, may takip, hanggang lambot na lambot. Durugin nang magaspang, itabi ang tubig.",
+        "it": "Lessa patate, cavolfiore, carota e piselli nell'acqua, coperti, finché molto teneri. Schiacciali grossolanamente, tenendo l'acqua."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "In a wide pan, melt half of the butter. Fry cumin, then two thirds of the onion, until soft.",
+        "fil": "Sa malapad na kawali, tunawin ang kalahati ng butter. Igisa ang cumin, tapos dalawang-katlo ng sibuyas, hanggang lumambot.",
+        "it": "In una padella larga sciogli metà del burro. Soffriggi il cumino, poi due terzi delle cipolle, finché morbide."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add ginger garlic paste, chillies and tomatoes. Cook until the tomatoes break down.",
+        "fil": "Idagdag ang luya at bawang, sili at kamatis. Lutuin hanggang madurog ang kamatis.",
+        "it": "Aggiungi zenzero e aglio, peperoncini e pomodori. Cuoci finché i pomodori si disfano."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add masala, chilli, turmeric, salt, vegetables and their water. Mash and simmer until thick. Stir in the other butter.",
+        "fil": "Idagdag ang masala, chilli, luyang dilaw, asin, gulay at tubig nito. Durugin at pakuluan hanggang lumapot. Ihalo ang natirang butter.",
+        "it": "Unisci masala, peperoncino, curcuma, sale, verdure e la loro acqua. Schiaccia e cuoci finché denso. Aggiungi l'altro burro."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Split the rolls. Toast the cut sides in the bun butter on a hot pan until golden.",
+        "fil": "Hatiin ang tinapay. Tustahin ang hiniwang side sa butter sa mainit na kawali hanggang ginintuan.",
+        "it": "Taglia i panini. Tosta il lato tagliato nel loro burro in padella calda finché dorato."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Top the bhaji with coriander. Serve with the rolls, lemon and the rest of the onion.",
+        "fil": "Budburan ang bhaji ng wansoy. Ihain kasama ang tinapay, lemon at natirang sibuyas.",
+        "it": "Cospargi il bhaji di coriandolo. Servi con i panini, il limone e la cipolla rimasta."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash the coriander, onion and lemons well, since they are eaten raw. Cool leftover bhaji quickly, refrigerate within 2 hours and reheat until bubbling.",
+    "fil": "Hugasan nang mabuti ang wansoy, sibuyas at lemon dahil kinakain nang hilaw. Palamigin agad ang tirang bhaji, i-ref sa loob ng 2 oras at initin hanggang kumulo.",
+    "it": "Lava bene coriandolo, cipolla e limoni, perché si mangiano crudi. Raffredda subito il bhaji avanzato, mettilo in frigo entro 2 ore e riscaldalo finché bolle."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/pav-bhaji-recipe/",
+      "title": "Pav Bhaji Recipe (Mumbai Style)"
+    },
+    {
+      "url": "https://www.indianhealthyrecipes.com/pav-bhaji-recipe/",
+      "title": "Pav Bhaji Recipe (Mumbai Street Style)"
+    }
+  ],
+  "unsure": "Capsicum is usual in many recipes but is not in the pictures, so it is left out. The red dip and pickled chilli on the plate are not made here. Only search extracts were read, amounts are usual ones and my estimate, and nobody has cooked it."
+}

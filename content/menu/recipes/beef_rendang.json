@@ -1,0 +1,430 @@
+{
+ "id": "beef_rendang",
+ "about": {
+  "en": "Beef simmered for hours in coconut milk and spices until dark and almost dry. Served with steamed rice.",
+  "fil": "Baka na matagal pinakuluan sa gata at mga pampalasa hanggang maitim at halos tuyo. Kasama ang mainit na kanin.",
+  "it": "Manzo cotto per ore nel latte di cocco e spezie, finché diventa scuro e quasi asciutto. Servito con riso al vapore."
+ },
+ "drink": {
+  "en": "Unsweetened tea",
+  "fil": "Tsaa na walang asukal",
+  "it": "Tè senza zucchero"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 30,
+  "cook": 210,
+  "wait": 0
+ },
+ "place": {
+  "en": "West Sumatra",
+  "fil": "Kanlurang Sumatra",
+  "it": "Sumatra Occidentale"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef chuck",
+      "fil": "Beef chuck (paypay ng baka)",
+      "it": "Spalla di manzo"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal, in 4 cm cubes",
+      "fil": "halal, hiwang kubo na 4 cm",
+      "it": "halal, a cubi di 4 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Coconut milk",
+      "fil": "Gata",
+      "it": "Latte di cocco"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "full fat",
+      "fil": "purong gata",
+      "it": "intero"
+     }
+    },
+    {
+     "food": {
+      "en": "Toasted coconut paste (kerisik)",
+      "fil": "Toasted coconut paste (kerisik)",
+      "it": "Pasta di cocco tostato (kerisik)"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemongrass",
+      "fil": "Tanglad",
+      "it": "Citronella"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "bruised with a knife, cut in half",
+      "fil": "pinitpit at hinati",
+      "it": "schiacciata e tagliata a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Makrut lime leaves",
+      "fil": "Dahon ng kaffir lime",
+      "it": "Foglie di lime kaffir"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Turmeric leaf",
+      "fil": "Dahon ng luyang dilaw",
+      "it": "Foglia di curcuma"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "tied in a knot; skip if you cannot find it",
+      "fil": "ibinuhol; puwedeng wala kung hindi makita",
+      "it": "annodata; puoi ometterla se non la trovi"
+     }
+    },
+    {
+     "food": {
+      "en": "Indonesian bay leaves (daun salam) or bay leaves",
+      "fil": "Indonesian bay leaf (daun salam) o laurel",
+      "it": "Foglie di alloro indonesiano (daun salam) o alloro"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Star anise",
+      "fil": "Star anise",
+      "it": "Anice stellato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cloves",
+      "fil": "Clove (pampalasa)",
+      "it": "Chiodi di garofano"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried sour fruit slices (asam keping)",
+      "fil": "Pinatuyong pampaasim (asam keping)",
+      "it": "Fettine di frutto aspro essiccato (asam keping)"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Palm sugar",
+      "fil": "Panutsa o palm sugar",
+      "it": "Zucchero di palma"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Spice paste",
+    "fil": "Spice paste",
+    "it": "Pasta di spezie"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Long red chillies",
+      "fil": "Mahabang siling pula",
+      "it": "Peperoncini rossi lunghi"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "remove seeds for less heat",
+      "fil": "alisin ang buto kung ayaw ng sobrang anghang",
+      "it": "togli i semi per meno piccante"
+     }
+    },
+    {
+     "food": {
+      "en": "Shallots",
+      "fil": "Sibuyas tagalog",
+      "it": "Scalogni"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "small ones",
+      "fil": "maliliit",
+      "it": "piccoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Galangal",
+      "fil": "Galangal (langkawas)",
+      "it": "Galanga"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced thin",
+      "fil": "hiniwa nang manipis",
+      "it": "a fettine sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh turmeric",
+      "fil": "Sariwang luyang dilaw",
+      "it": "Curcuma fresca"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Candlenuts",
+      "fil": "Candlenut (kemiri)",
+      "it": "Noci candela (kemiri)"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for blending",
+      "fil": "Tubig pang-blender",
+      "it": "Acqua per frullare"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "White rice",
+      "fil": "Bigas",
+      "it": "Riso bianco"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Blend all the spice paste ingredients, with the water, until smooth.",
+    "fil": "I-blender ang lahat ng sangkap ng spice paste, kasama ang tubig, hanggang makinis.",
+    "it": "Frulla tutti gli ingredienti della pasta di spezie, con l'acqua, fino a renderla liscia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry the paste in the oil with star anise and cloves until it darkens and smells good.",
+    "fil": "Igisa ang paste sa mantika kasama ang star anise at clove hanggang umitim nang kaunti at bumango.",
+    "it": "Soffriggi la pasta nell'olio con anice stellato e chiodi di garofano finché scurisce e profuma."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Add the beef, lemongrass, all the leaves and the sour slices. Stir until the beef is coated.",
+    "fil": "Ilagay ang baka, tanglad, lahat ng dahon at ang pampaasim. Haluin hanggang mabalot ang baka.",
+    "it": "Unisci manzo, citronella, tutte le foglie e le fettine aspre. Mescola finché la carne è ben coperta."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Add the coconut milk, sugar and salt. Bring to a boil, then simmer gently, uncovered. Stir sometimes.",
+    "fil": "Ilagay ang gata, asukal at asin. Pakuluin, tapos hinaan at pakuluan nang walang takip. Haluin paminsan-minsan.",
+    "it": "Versa latte di cocco, zucchero e sale. Porta a bollore, poi cuoci piano senza coperchio. Mescola ogni tanto."
+   },
+   "minutes": 120
+  },
+  {
+   "text": {
+    "en": "Stir in the coconut paste. Cook on low, stirring often, until dark and almost dry. Add water if it sticks.",
+    "fil": "Ihalo ang toasted coconut paste. Lutuin sa mahinang apoy, haluin nang madalas, hanggang maitim at halos tuyo. Magdagdag ng tubig kung dumidikit.",
+    "it": "Unisci la pasta di cocco. Cuoci a fuoco basso, mescolando spesso, finché è scuro e quasi asciutto. Aggiungi acqua se attacca."
+   },
+   "minutes": 60
+  },
+  {
+   "text": {
+    "en": "Meanwhile, simmer the rice in its water on low heat, with the lid on, until soft.",
+    "fil": "Samantala, isaing ang bigas sa tubig nito sa mahinang apoy, may takip, hanggang lumambot.",
+    "it": "Intanto cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Check a fork goes easily into the beef, at least 63 °C inside. Take out the hard spices. Rest, then serve with rice.",
+    "fil": "Tiyaking madaling tusukin ng tinidor ang baka at hindi bababa sa 63 °C ang loob. Alisin ang matitigas na pampalasa. Pagpahingahin, tapos ihain kasama ang kanin.",
+    "it": "Controlla che la forchetta entri facilmente nel manzo, almeno 63 °C dentro. Togli le spezie dure. Fallo riposare, poi servilo con il riso."
+   },
+   "minutes": 3
+  }
+ ],
+ "safety": {
+  "en": "Cook the beef until tender, at least 63 °C inside, and never eat candlenuts raw. Put leftover rendang and rice in the fridge within 2 hours.",
+  "fil": "Lutuin ang baka hanggang lumambot, hindi bababa sa 63 °C ang loob, at huwag kainin nang hilaw ang candlenut. Ilagay sa ref ang tirang rendang at kanin sa loob ng 2 oras.",
+  "it": "Cuoci il manzo finché è tenero, almeno 63 °C dentro, e non mangiare mai crude le noci candela. Metti in frigo rendang e riso avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.recipetineats.com/beef-rendang/",
+   "title": "Beef Rendang - RecipeTin Eats"
+  },
+  {
+   "url": "https://www.americastestkitchen.com/recipes/16133-beef-rendang",
+   "title": "Beef Rendang - America's Test Kitchen"
+  },
+  {
+   "url": "https://www.sbs.com.au/food/recipe/beef-rendang/8123spmat",
+   "title": "Beef rendang - SBS Food"
+  }
+ ],
+ "unsure": "The brown paste in the ingredients picture is taken to be toasted coconut paste, and the black dried slices a sour fruit. The pale dried leaves are taken to be Indonesian bay leaves. Palm sugar, salt and oil are not pictured. Crackers, cassava leaves, green sambal, lime, banana leaf and tea are left out as sides. Amounts and times are ordinary ones. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

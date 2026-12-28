@@ -1,0 +1,288 @@
+{
+ "id": "lamb_karahi",
+ "about": {
+  "en": "Lamb chops and pieces cooked fast in a wide pan with tomatoes, ginger, green chillies and black pepper. Served with naan.",
+  "fil": "Lamb chops at mga piraso ng tupa na niluto sa malapad na kawali kasama ang kamatis, luya, siling berde at paminta. Kasama ang naan.",
+  "it": "Costolette e pezzi di agnello cotti in una padella larga con pomodori, zenzero, peperoncini verdi e pepe nero. Serviti con naan."
+ },
+ "drink": {
+  "en": "Green tea with cardamom",
+  "fil": "Green tea na may cardamom",
+  "it": "Tè verde al cardamomo"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 20,
+  "cook": 85,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Lamb chops and pieces on the bone",
+      "fil": "Lamb chops at pirasong may buto",
+      "it": "Costolette e pezzi di agnello con l'osso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "halal",
+      "fil": "halal",
+      "it": "halal"
+     }
+    },
+    {
+     "food": {
+      "en": "Lamb fat",
+      "fil": "Taba ng tupa",
+      "it": "Grasso di agnello"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal, in small cubes",
+      "fil": "halal, hiniwang maliliit na kubo",
+      "it": "halal, a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "pestato"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in thin strips",
+      "fil": "hiniwang parang posporo",
+      "it": "a listarelle sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomatoes",
+      "fil": "Kamatis",
+      "it": "Pomodori"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hati sa dalawa",
+      "it": "a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chillies",
+      "fil": "Siling berde",
+      "it": "Peperoncini verdi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "slit",
+      "fil": "hiniwa sa gitna",
+      "it": "incisi per il lungo"
+     }
+    },
+    {
+     "food": {
+      "en": "Black peppercorns",
+      "fil": "Buong paminta",
+      "it": "Pepe nero in grani"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinurog",
+      "it": "pestati"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "pink or plain",
+      "fil": "pink o karaniwan",
+      "it": "rosa o comune"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Sesame naan",
+      "fil": "Naan na may linga",
+      "it": "Naan al sesamo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "halal, bought, warmed",
+      "fil": "halal, nabibili, ininit",
+      "it": "halal, già pronti, scaldati"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Warm the lamb fat in a wide heavy pan on medium heat until it melts and the pieces turn golden.",
+    "fil": "Initin ang taba ng tupa sa malapad at makapal na kawali sa katamtamang apoy hanggang matunaw at mag-golden.",
+    "it": "Scalda il grasso d'agnello in una padella larga e pesante a fuoco medio finché si scioglie e si dora."
+   },
+   "minutes": 8
+  },
+  {
+   "text": {
+    "en": "Add the lamb and salt. Turn the heat high and brown it on all sides.",
+    "fil": "Ilagay ang tupa at asin. Lakasan ang apoy at i-brown sa lahat ng panig.",
+    "it": "Aggiungi agnello e sale. Alza la fiamma e rosola da tutti i lati."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Stir in the garlic and half of the ginger until they smell good.",
+    "fil": "Ihalo ang bawang at kalahati ng luya hanggang bumango.",
+    "it": "Unisci l'aglio e metà dello zenzero e mescola finché profumano."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Lay the tomatoes cut side down, cover, and cook until soft. Pull off the skins and mash.",
+    "fil": "Ipatong ang kamatis na nakataob ang hiwa, takpan, at lutuin hanggang lumambot. Tanggalin ang balat at durugin.",
+    "it": "Appoggia i pomodori con il taglio in giù, copri e cuoci finché sono morbidi. Togli le bucce e schiacciali."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Add the water, cover, and simmer low until the lamb is tender. Stir now and then.",
+    "fil": "Ilagay ang tubig, takpan, at pakuluan nang mahina hanggang lumambot ang tupa. Haluin paminsan-minsan.",
+    "it": "Aggiungi l'acqua, copri e cuoci piano finché l'agnello è tenero. Mescola ogni tanto."
+   },
+   "minutes": 45
+  },
+  {
+   "text": {
+    "en": "Uncover, add pepper and chillies, and cook on high heat until the sauce is thick and the fat shows.",
+    "fil": "Alisin ang takip, ilagay ang paminta at sili, at lutuin sa malakas na apoy hanggang lumapot at lumutang ang mantika.",
+    "it": "Scopri, aggiungi pepe e peperoncini e cuoci a fuoco alto finché la salsa è densa e affiora il grasso."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Check a thick piece: 63 °C inside, tender, then rest 3 minutes. Top with coriander and remaining ginger. Serve with naan.",
+    "fil": "Suriin ang makapal na piraso: 63 °C sa loob, malambot, saka pahingahin 3 minuto. Lagyan ng wansoy at natirang luya. Ihain kasama ang naan.",
+    "it": "Controlla un pezzo grosso: 63 °C al centro, tenero, poi riposo di 3 minuti. Completa con coriandolo e zenzero rimasto. Servi con naan."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Lamb pieces need at least 63 °C in the middle and 3 minutes of rest, and should come off the bone easily here. The fat spits: keep your face away. Put leftovers in the fridge within 2 hours.",
+  "fil": "Kailangang umabot sa 63 °C ang gitna ng tupa at magpahinga ng 3 minuto, at dito ay dapat madaling humiwalay sa buto. Tumatalsik ang taba: ilayo ang mukha. I-ref ang tira sa loob ng 2 oras.",
+  "it": "L'agnello deve arrivare ad almeno 63 °C al centro e riposare 3 minuti, e qui deve staccarsi bene dall'osso. Il grasso schizza: tieni lontano il viso. Avanzi in frigo entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://fatimacooks.net/lamb-mutton-karahi-recipe/",
+   "title": "Lamb (Mutton) Karahi"
+  },
+  {
+   "url": "https://khinskitchen.com/lamb-karahi/",
+   "title": "Lamb Karahi"
+  },
+  {
+   "url": "https://thestoriedrecipe.com/shinwari-mutton-karahi/",
+   "title": "Shinwari Mutton Karahi"
+  },
+  {
+   "url": "https://www.whiskaffair.com/peshawari-kadhai-gosht/",
+   "title": "Peshawari Karahi Gosht Recipe"
+  }
+ ],
+ "unsure": "No oil or ground spices are used, as the picture shows only lamb fat, salt and pepper. The naan is bought. The green yogurt dip, the cucumber salad and the tea in the pictures are sides with no recipe. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

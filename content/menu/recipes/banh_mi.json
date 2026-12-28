@@ -1,0 +1,367 @@
+{
+  "id": "banh_mi",
+  "about": {
+    "en": "A crisp small baguette filled with roast pork, pork roll, pâté and mayonnaise. Fresh cucumber, pickles, coriander and chilli go on top.",
+    "fil": "Malutong na maliit na baguette na may inihaw na baboy, pork roll, pâté at mayonnaise. May pipino, atsara, wansoy at sili.",
+    "it": "Piccola baguette croccante con maiale arrosto, salume di maiale, pâté e maionese. Con cetriolo, sottaceti, coriandolo e peperoncino."
+  },
+  "drink": {
+    "en": "Iced jasmine tea",
+    "fil": "Iced jasmine tea",
+    "it": "Tè al gelsomino freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 50,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Roast pork",
+        "fil": "Inihaw na baboy",
+        "it": "Maiale arrosto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta di maiale fresca"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in one piece, skin off",
+            "fil": "buo, walang balat",
+            "it": "in un pezzo, senza cotenna"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Honey",
+            "fil": "Pulot (honey)",
+            "it": "Miele"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Five spice powder",
+            "fil": "Five spice powder",
+            "it": "Cinque spezie in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pickles",
+        "fil": "Atsara",
+        "it": "Sottaceti"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White radish",
+            "fil": "Labanos",
+            "it": "Ravanello bianco (daikon)"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a bastoncini"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Karot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a bastoncini"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar",
+            "fil": "Suka (rice vinegar)",
+            "it": "Aceto di riso"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sandwiches",
+        "fil": "Sandwich",
+        "it": "Panini"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Small baguettes",
+            "fil": "Maliliit na baguette",
+            "it": "Piccole baguette"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork liver pâté",
+            "fil": "Pork liver pâté (liver spread)",
+            "it": "Pâté di fegato di maiale"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Mayonnaise",
+            "fil": "Mayonnaise",
+            "it": "Maionese"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vietnamese pork roll",
+            "fil": "Vietnamese pork roll (chả lụa)",
+            "it": "Salume vietnamita di maiale (chả lụa)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ready cooked, sliced",
+            "fil": "luto na, hiniwa",
+            "it": "già cotto, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in long strips",
+            "fil": "hiniwang pahaba",
+            "it": "a strisce lunghe"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chilli",
+            "fil": "Siling pula",
+            "it": "Peperoncino rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Seasoning soy sauce",
+            "fil": "Liquid seasoning o toyo",
+            "it": "Salsa di soia da condimento"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix soy sauce, honey, five spice and garlic. Coat the pork and keep it in the fridge for 60 minutes.",
+        "fil": "Haluin ang toyo, honey, five spice at bawang. Ipahid sa baboy at ilagay sa ref ng 60 minuto.",
+        "it": "Mescola salsa di soia, miele, cinque spezie e aglio. Ricopri la carne e tienila in frigo 60 minuti."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Stir warm water, vinegar, sugar and salt. Add radish and carrot and leave them to pickle.",
+        "fil": "Haluin ang maligamgam na tubig, suka, asukal at asin. Ilagay ang labanos at karot at hayaang maburo.",
+        "it": "Sciogli zucchero e sale in acqua tiepida e aceto. Aggiungi ravanello e carota e lasciali marinare."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Throw away the leftover marinade. Roast the pork at 200 °C for about 35 minutes, turning once, until at least 63 °C in the middle.",
+        "fil": "Itapon ang natirang marinade. Ihurno ang baboy sa 200 °C nang mga 35 minuto, baligtarin minsan, hanggang hindi bababa sa 63 °C ang gitna.",
+        "it": "Butta la marinata avanzata. Arrostisci la carne a 200 °C per circa 35 minuti, girandola una volta, finché al centro ha almeno 63 °C."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Rest the pork for 10 minutes, then slice it thin.",
+        "fil": "Pahingahin ang baboy ng 10 minuto, saka hiwain nang manipis.",
+        "it": "Lascia riposare la carne 10 minuti, poi tagliala sottile."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Warm the baguettes until crisp. Split them and spread pâté on one side and mayonnaise on the other.",
+        "fil": "Initin ang baguette hanggang malutong. Hiwain at pahiran ng pâté ang isang panig at mayonnaise ang kabila.",
+        "it": "Scalda le baguette finché croccanti. Aprile e spalma il pâté da un lato e la maionese dall'altro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill with roast pork, pork roll, drained pickles, cucumber, coriander and chilli. Sprinkle with the seasoning soy sauce.",
+        "fil": "Lagyan ng inihaw na baboy, pork roll, pinigang atsara, pipino, wansoy at sili. Patakan ng liquid seasoning.",
+        "it": "Farcisci con maiale, salume, sottaceti scolati, cetriolo, coriandolo e peperoncino. Condisci con la salsa da condimento."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the pork to at least 63 °C in the middle and rest it 3 minutes or longer. Pregnant, elderly or ill people should leave out the pâté and the cold pork roll. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang baboy hanggang hindi bababa sa 63 °C sa gitna at pahingahin ng 3 minuto o higit pa. Kung buntis, matanda o may sakit, huwag lagyan ng pâté at malamig na pork roll. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il maiale fino ad almeno 63 °C al centro e lascialo riposare 3 minuti o più. Donne incinte, anziani e malati evitino il pâté e il salume freddo. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://hot-thai-kitchen.com/banh-mi-sandwich-lemongrass-pork",
+      "title": "Banh Mi Sandwich with Lemongrass Pork - Hot Thai Kitchen"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/14608-pork-banh-mi",
+      "title": "Pork Banh Mi - America's Test Kitchen"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/banh-mi-thit",
+      "title": "Banh mi thit - SBS Food"
+    }
+  ],
+  "unsure": "The marinade for the red pork is a simple guess: its red colour in the picture is not reproduced. The dark bottle is taken to be a seasoning soy sauce. The picture shows 3 rolls; this makes 4. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

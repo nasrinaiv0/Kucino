@@ -1,0 +1,383 @@
+{
+  "id": "kung_pao_chicken",
+  "about": {
+    "en": "Juicy chicken, peanuts and dried chillies in a glossy sweet, sour and tingling sauce. Served with steamed rice.",
+    "fil": "Malambot na manok, mani at tuyong sili sa makintab na sauce na matamis, maasim at may pamamanhid sa dila. Kasama ang mainit na kanin.",
+    "it": "Pollo succoso, arachidi e peperoncini secchi in una salsa lucida, agrodolce e pizzicante. Servito con riso al vapore."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "place": {
+    "en": "Sichuan",
+    "fil": "Sichuan",
+    "it": "Sichuan"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 30,
+    "wait": 15
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken thighs",
+            "fil": "Hita ng manok",
+            "it": "Sovracosce di pollo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, no bone or skin, in 2 cm cubes",
+            "fil": "halal, walang buto at balat, hiwang kubo na 2 cm",
+            "it": "halal, senza osso e pelle, a cubetti di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce for the chicken",
+            "fil": "Toyo para sa manok",
+            "it": "Salsa di soia per il pollo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "light, with no added alcohol",
+            "fil": "light, walang dagdag na alak",
+            "it": "chiara, senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch for the chicken",
+            "fil": "Cornstarch para sa manok",
+            "it": "Amido di mais per il pollo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "use fewer for less heat",
+            "fil": "bawasan kung ayaw ng sobrang anghang",
+            "it": "usane meno se lo vuoi meno piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Sichuan peppercorns",
+            "fil": "Sichuan peppercorns",
+            "it": "Pepe di Sichuan in grani"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "thin slices",
+            "fil": "manipis na hiwa",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Leek, white part",
+            "fil": "Leek (puting parte)",
+            "it": "Porro, parte bianca"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 2 cm pieces",
+            "fil": "hiwang 2 cm",
+            "it": "a tocchetti di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Inihaw na mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "no salt",
+            "fil": "walang asin",
+            "it": "senza sale"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chinese black vinegar",
+            "fil": "Chinese black vinegar",
+            "it": "Aceto nero cinese"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce for the sauce",
+            "fil": "Toyo para sa sauce",
+            "it": "Salsa di soia per la salsa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "light, with no added alcohol",
+            "fil": "light, walang dagdag na alak",
+            "it": "chiara, senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch for the sauce",
+            "fil": "Cornstarch para sa sauce",
+            "it": "Amido di mais per la salsa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the chicken with its soy sauce and cornstarch. Let it rest.",
+        "fil": "Haluin ang manok sa toyo at cornstarch nito. Ibabad muna.",
+        "it": "Mescola il pollo con la sua salsa di soia e il suo amido. Lascialo riposare."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Simmer the rice in its water on low heat, with the lid on, until soft. Keep it covered.",
+        "fil": "Isaing ang bigas sa tubig nito sa mahinang apoy, may takip, hanggang lumambot. Panatilihing may takip.",
+        "it": "Cuoci il riso nella sua acqua a fuoco basso, coperto, finché è tenero. Tienilo coperto."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir everything listed under Sauce in a cup until smooth.",
+        "fil": "Haluin sa isang tasa ang lahat ng nasa listahan ng Sauce hanggang makinis.",
+        "it": "Mescola in una tazza tutto quello che è elencato sotto Salsa, finché è liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil on high. Spread out the chicken and brown it, turning now and then.",
+        "fil": "Painitin nang husto ang mantika. Ilatag ang manok at papulahin, binabaligtad paminsan-minsan.",
+        "it": "Scalda bene l'olio. Allarga il pollo e rosolalo, girandolo ogni tanto."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Lower the heat. Add the chillies and Sichuan peppercorns. Stir until fragrant; do not let them turn black.",
+        "fil": "Hinaan ang apoy. Ilagay ang sili at Sichuan peppercorns. Haluin hanggang bumango; huwag hayaang umitim.",
+        "it": "Abbassa il fuoco. Unisci peperoncini e pepe di Sichuan. Mescola finché profumano; non farli annerire."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the garlic, ginger and leek. Stir until the leek is a little soft.",
+        "fil": "Ilagay ang bawang, luya at leek. Haluin hanggang bahagyang lumambot ang leek.",
+        "it": "Aggiungi aglio, zenzero e porro. Mescola finché il porro si ammorbidisce un po'."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Stir the cup and pour it in. Cook until thick. Cut the biggest chicken piece: no pink, or 74 °C; if not, cook longer.",
+        "fil": "Haluin ulit ang tasa at ibuhos. Lutuin hanggang lumapot. Hiwain ang pinakamalaking manok: walang pink, o 74 °C; kung hindi pa, lutuin pa.",
+        "it": "Rimescola la tazza e versala. Cuoci finché addensa. Taglia il pezzo di pollo più grosso: niente rosa, oppure 74 °C; se no, cuoci ancora."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Toss in the peanuts. Serve hot with the rice. The whole chillies give flavour; leave them on the plate.",
+        "fil": "Ihalo ang mani. Ihain nang mainit kasama ang kanin. Pampalasa lang ang buong sili; itabi ito sa plato.",
+        "it": "Unisci le arachidi. Servi caldo con il riso. I peperoncini interi danno sapore: lasciali nel piatto."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Chicken is done at 74 °C in the middle, with no pink. Wash hands, knife and board after raw chicken. Put leftover chicken and rice in the fridge within 2 hours.",
+    "fil": "Luto ang manok kapag 74 °C na ang gitna at walang pink. Hugasan ang kamay, kutsilyo at sangkalan pagkatapos ng hilaw na manok. Ilagay sa ref ang tirang manok at kanin sa loob ng 2 oras.",
+    "it": "Il pollo è cotto a 74 °C al centro, senza parti rosa. Lava mani, coltello e tagliere dopo il pollo crudo. Metti in frigo pollo e riso avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/kung-pao-chicken/",
+      "title": "Kung Pao Chicken (RecipeTin Eats)"
+    },
+    {
+      "url": "https://www.pbs.org/food/recipes/kung-pao-chicken",
+      "title": "Kung Pao Chicken (PBS Food)"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/gong-bao-ji-ding/jpq2gww0w",
+      "title": "Gong Bao Ji Ding (SBS Food)"
+    }
+  ],
+  "unsure": "The amber bottle in the ingredients picture may be rice wine or sesame oil: neither is used, and water stands in for wine. The two dark bottles are read as soy sauce and black vinegar. The rice is added; the pickles and greens in the pictures are left out. Only search extracts of the recipe pages were read. Nobody has cooked this yet."
+}

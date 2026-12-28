@@ -1,0 +1,384 @@
+{
+  "id": "prawn_ghee_roast",
+  "about": {
+    "en": "Prawns in a thick, tangy red chilli paste, roasted in plenty of ghee with curry leaves. Served with rice.",
+    "fil": "Hipon sa malapot, maasim-asim na pulang sili paste, niluto sa maraming ghee na may curry leaves. May kanin.",
+    "it": "Gamberi in una densa pasta rossa di peperoncino, un po' aspra, rosolati in tanto ghee con foglie di curry. Serviti con riso."
+  },
+  "drink": {
+    "en": "Salted buttermilk",
+    "fil": "Maalat na buttermilk",
+    "it": "Latticello salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 30,
+    "wait": 30
+  },
+  "place": {
+    "en": "Kundapur, coastal Karnataka",
+    "fil": "Kundapur, baybayin ng Karnataka",
+    "it": "Kundapur, costa del Karnataka"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Prawns",
+        "fil": "Hipon",
+        "it": "Gamberi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Large raw prawns",
+            "fil": "Malalaking hilaw na hipon",
+            "it": "Gamberi grandi crudi"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, tails on, cleaned",
+            "fil": "binalatan, may buntot, nilinis",
+            "it": "sgusciati, con coda, puliti"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Masala",
+        "fil": "Masala",
+        "it": "Masala"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried Byadgi or Kashmiri chillies",
+            "fil": "Tuyong Byadgi o Kashmiri na sili",
+            "it": "Peperoncini secchi Byadgi o Kashmiri"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "stems removed",
+            "fil": "tanggal ang tangkay",
+            "it": "senza picciolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fenugreek seeds",
+            "fil": "Buto ng fenugreek",
+            "it": "Semi di fieno greco"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind paste",
+            "fil": "Tamarind paste",
+            "it": "Pasta di tamarindo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Thick yogurt",
+            "fil": "Malapot na yogurt",
+            "it": "Yogurt denso"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To cook",
+        "fil": "Pagluto",
+        "it": "Cottura"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "washed and dried well, wet leaves spit in hot ghee",
+            "fil": "hinugasan at pinatuyong mabuti, tumatalsik ang basa sa mainit na ghee",
+            "it": "lavate e ben asciutte, bagnate schizzano nel ghee caldo"
+          }
+        },
+        {
+          "food": {
+            "en": "Jaggery",
+            "fil": "Panutsa o jaggery",
+            "it": "Jaggery"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in rings",
+            "fil": "pabilog",
+            "it": "ad anelli"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the prawns with the salt and juice of 1 lime. Keep in the fridge for 30 minutes.",
+        "fil": "Haluin ang hipon sa asin at katas ng 1 dayap. Itabi sa ref nang 30 minuto.",
+        "it": "Mescola i gamberi con il sale e il succo di 1 lime. Tienili in frigo 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Toast chillies, coriander, cumin, pepper, cloves and fenugreek in a dry pan, without burning.",
+        "fil": "I-toast ang sili, buto ng wansoy, cumin, paminta, clove at fenugreek sa tuyong kawali, huwag sunugin.",
+        "it": "Tosta peperoncini, coriandolo, cumino, pepe, chiodi di garofano e fieno greco in padella asciutta, senza bruciarli."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Soak them in the hot water for 10 minutes. Blend with garlic, tamarind and yogurt into a smooth thick paste.",
+        "fil": "Ibabad sa mainit na tubig nang 10 minuto. I-blend kasama ang bawang, sampalok at yogurt hanggang makinis at malapot.",
+        "it": "Mettili a bagno nell'acqua calda per 10 minuti. Frulla con aglio, tamarindo e yogurt fino a una pasta liscia e densa."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Start the rice in its water, covered. In a wide pan, fry the paste in most of the ghee until dark and glossy.",
+        "fil": "Isaing ang bigas sa tubig nito, may takip. Sa malapad na kawali, igisa ang paste sa halos lahat ng ghee hanggang tumingkad at kumintab.",
+        "it": "Metti a cuocere il riso nella sua acqua, coperto. In padella larga soffriggi la pasta in quasi tutto il ghee finché scura e lucida."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Add prawns, jaggery and half of the curry leaves. Toss until the prawns are pink and opaque all through.",
+        "fil": "Idagdag ang hipon, jaggery at kalahati ng curry leaves. Haluin hanggang kulay rosas at hindi na malinaw ang hipon hanggang loob.",
+        "it": "Aggiungi gamberi, jaggery e metà delle foglie di curry. Salta finché i gamberi sono rosa e opachi fino al centro."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fry the other curry leaves in the last ghee. Pour over the prawns.",
+        "fil": "Iprito ang natirang curry leaves sa huling ghee. Ibuhos sa hipon.",
+        "it": "Friggi le foglie di curry rimaste nell'ultimo ghee. Versa sui gamberi."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Serve with the rice, onion rings and wedges of the other lime.",
+        "fil": "Ihain kasama ang kanin, sibuyas at hiniwang natitirang dayap.",
+        "it": "Servi con il riso, gli anelli di cipolla e l'altro lime a spicchi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use prawns that smell fresh, keep them cold, and cook until pink and opaque all through. Not for anyone with a shellfish allergy. Refrigerate leftover prawns and rice within 2 hours.",
+    "fil": "Gumamit ng sariwang amoy na hipon, panatilihing malamig, at lutuin hanggang kulay rosas at hindi na malinaw hanggang loob. Hindi para sa may allergy sa lamang-dagat. I-ref ang tirang hipon at kanin sa loob ng 2 oras.",
+    "it": "Usa gamberi dal profumo fresco, tienili freddi e cuocili finché rosa e opachi fino al centro. Non adatto a chi è allergico ai crostacei. Metti in frigo gamberi e riso avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/prawn-ghee-roast/mcpxvnt13",
+      "title": "Prawn ghee roast"
+    },
+    {
+      "url": "https://archanaskitchen.com/prawn-ghee-roast-recipe",
+      "title": "Prawn Ghee Roast Recipe"
+    },
+    {
+      "url": "https://rachnacooks.com/ghee-roast-prawns-shrimp/",
+      "title": "Ghee roast prawns"
+    }
+  ],
+  "unsure": "The pictures show thin rice crepes (neer dosa); they need their own batter, so rice is served here instead. Jaggery and yogurt follow the ingredient picture. Only search extracts were read, amounts are my estimate and nobody has cooked it."
+}

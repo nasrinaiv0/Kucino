@@ -1,0 +1,488 @@
+{
+ "id": "hyderabadi_biryani",
+ "about": {
+  "en": "Spiced lamb and long rice cooked together in one sealed pot, with saffron, mint and fried onions. Served with sliced onion and lemon.",
+  "fil": "Tupang may pampalasa at mahabang bigas na niluluto sa iisang saradong kaldero, may saffron, mint at pritong sibuyas. May kasamang hiniwang sibuyas at lemon.",
+  "it": "Agnello speziato e riso a chicco lungo cotti insieme in una sola pentola sigillata, con zafferano, menta e cipolla fritta. Servito con cipolla a fette e limone."
+ },
+ "drink": {
+  "en": "Salted lassi",
+  "fil": "Salted lassi (maalat na yogurt drink)",
+  "it": "Lassi salato"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 30,
+  "cook": 95,
+  "wait": 480
+ },
+ "place": {
+  "en": "Hyderabad",
+  "fil": "Hyderabad",
+  "it": "Hyderabad"
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Lamb",
+    "fil": "Tupa",
+    "it": "Agnello"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Lamb on the bone",
+      "fil": "Tupa na may buto",
+      "it": "Agnello con l'osso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "halal, in chunks",
+      "fil": "halal, hiniwang malalaki",
+      "it": "halal, a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick yogurt",
+      "fil": "Malapot na yogurt",
+      "it": "Yogurt denso"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger garlic paste",
+      "fil": "Ginger garlic paste",
+      "it": "Pasta di zenzero e aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chillies",
+      "fil": "Siling berde",
+      "it": "Peperoncini verdi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "slit",
+      "fil": "hiniwa sa gitna",
+      "it": "incisi per il lungo"
+     }
+    },
+    {
+     "food": {
+      "en": "Red chilli powder",
+      "fil": "Chili powder",
+      "it": "Peperoncino in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "juice only",
+      "fil": "katas lang",
+      "it": "solo il succo"
+     }
+    },
+    {
+     "food": {
+      "en": "Fried onions",
+      "fil": "Pritong sibuyas",
+      "it": "Cipolla fritta"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "bought or home fried",
+      "fil": "nabibili o sariling prito",
+      "it": "pronta o fritta in casa"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh mint",
+      "fil": "Sariwang mint",
+      "it": "Menta fresca"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "leaves",
+      "fil": "dahon",
+      "it": "foglie"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Ghee",
+      "fil": "Ghee",
+      "it": "Ghee (burro chiarificato)"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Rice",
+    "fil": "Kanin",
+    "it": "Riso"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Basmati rice",
+      "fil": "Basmati rice",
+      "it": "Riso basmati"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for soaking",
+      "fil": "Tubig na pambabad",
+      "it": "Acqua per l'ammollo"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for boiling",
+      "fil": "Tubig na pampakulo",
+      "it": "Acqua per la cottura"
+     },
+     "amount": {
+      "min": "3000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the rice",
+      "fil": "Asin para sa kanin",
+      "it": "Sale per il riso"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm milk",
+      "fil": "Maligamgam na gatas",
+      "it": "Latte tiepido"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron",
+      "fil": "Saffron",
+      "it": "Zafferano in pistilli"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Whole spices",
+    "fil": "Buong pampalasa",
+    "it": "Spezie intere"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Cumin seeds",
+      "fil": "Cumin seeds",
+      "it": "Semi di cumino"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Green cardamom",
+      "fil": "Cardamom",
+      "it": "Cardamomo verde"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Black cardamom",
+      "fil": "Itim na cardamom",
+      "it": "Cardamomo nero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cloves",
+      "fil": "Clove (clavo)",
+      "it": "Chiodi di garofano"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon sticks",
+      "fil": "Cinnamon stick",
+      "it": "Stecche di cannella"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Mace",
+      "fil": "Mace",
+      "it": "Macis"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "blades",
+      "fil": "piraso",
+      "it": "filamenti"
+     }
+    },
+    {
+     "food": {
+      "en": "Star anise",
+      "fil": "Star anise (sanke)",
+      "it": "Anice stellato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Red onion",
+      "fil": "Pulang sibuyas",
+      "it": "Cipolla rossa"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced thin",
+      "fil": "hiniwang manipis",
+      "it": "a fette sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon to serve",
+      "fil": "Lemon na panghain",
+      "it": "Limone per servire"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hati sa dalawa",
+      "it": "a metà"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix lamb, yogurt, paste, chillies, chilli powder, salt, lemon juice, and half each of the spices, onions, herbs and ghee.",
+    "fil": "Haluin ang tupa, yogurt, paste, sili, chili powder, asin, katas ng lemon, at kalahati ng pampalasa, sibuyas, herbs at ghee.",
+    "it": "Mescola agnello, yogurt, pasta, peperoncini, polvere, sale, succo, e metà di spezie, cipolla fritta, erbe e ghee."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and leave the lamb in the fridge overnight. Before cooking, soak the rice in its water for 30 minutes.",
+    "fil": "Takpan at iwan ang tupa sa ref magdamag. Bago magluto, ibabad ang bigas sa tubig nito nang 30 minuto.",
+    "it": "Copri e lascia l'agnello in frigo per una notte. Prima di cuocere, metti il riso in ammollo per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Warm the milk with the saffron. In the boiling water, cook the drained rice with the other spices and rice salt, still firm inside. Drain.",
+    "fil": "Ibabad ang saffron sa maligamgam na gatas. Lutuin ang sinalang bigas sa kumukulong tubig kasama ang natirang pampalasa at asin, matigas pa ang gitna. Salain.",
+    "it": "Metti lo zafferano nel latte tiepido. Lessa il riso scolato nell'acqua bollente con le altre spezie e il sale, lasciandolo duro al centro. Scolalo."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Spread the lamb in a heavy pot. Cover with the rice. Add the saffron milk and the rest of the onions, herbs and ghee.",
+    "fil": "Ilatag ang tupa sa makapal na kaldero. Ipatong ang kanin. Ilagay ang saffron milk at natirang sibuyas, herbs at ghee.",
+    "it": "Stendi l'agnello in una pentola pesante. Copri con il riso. Aggiungi il latte allo zafferano e il resto di cipolla, erbe e ghee."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Seal the pot with foil under a tight lid. Cook on medium heat until steam builds.",
+    "fil": "Selyuhan ang kaldero ng foil at mahigpit na takip. Lutuin sa katamtamang apoy hanggang magkasingaw.",
+    "it": "Sigilla la pentola con alluminio e coperchio. Cuoci a fuoco medio finché si forma vapore."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Turn the heat to the lowest. Leave the pot closed.",
+    "fil": "Hinaan nang husto ang apoy. Huwag buksan ang kaldero.",
+    "it": "Abbassa al minimo. Non aprire la pentola."
+   },
+   "minutes": 60
+  },
+  {
+   "text": {
+    "en": "Rest off the heat. Check a thick piece: 63 °C inside and tender. If not, seal and cook longer with a splash of water.",
+    "fil": "Patayin ang apoy at pahingahin. Suriin ang makapal na piraso: 63 °C at malambot. Kung hindi, selyuhan, dagdagan ng kaunting tubig at lutuin pa.",
+    "it": "Lascia riposare fuori dal fuoco. Controlla un pezzo grosso: 63 °C e tenero. Altrimenti richiudi, aggiungi poca acqua e continua."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Lift from the bottom gently so lamb and rice mix. Serve with the red onion and lemon.",
+    "fil": "Hanguin mula sa ilalim nang dahan-dahan para maghalo ang tupa at kanin. Ihain kasama ang pulang sibuyas at lemon.",
+    "it": "Solleva dal fondo con delicatezza per unire agnello e riso. Servi con cipolla rossa e limone."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "The lamb starts raw, so check it: at least 63 °C in the middle for 3 minutes, and tender off the bone. Marinate only in the fridge. Cool leftovers fast and put them in the fridge within 2 hours, as rice can make you ill.",
+  "fil": "Hilaw ang tupa sa umpisa kaya suriin: di bababa sa 63 °C ang gitna sa loob ng 3 minuto, at malambot sa buto. Sa ref lang mag-marinate. Palamigin agad ang tira at i-ref sa loob ng 2 oras, dahil puwedeng makasakit ang napabayaang kanin.",
+  "it": "L'agnello parte crudo, quindi controlla: almeno 63 °C al centro per 3 minuti e tenero sull'osso. Marina solo in frigo. Raffredda presto gli avanzi e mettili in frigo entro 2 ore: il riso lasciato fuori può far male."
+ },
+ "checked": [
+  {
+   "url": "https://www.sailusfood.com/hyderabadi-chicken-dum-biryani",
+   "title": "hyderabadi chicken dum biryani"
+  },
+  {
+   "url": "https://www.indianhealthyrecipes.com/hyderabadi-biryani-recipe/",
+   "title": "Hyderabadi Chicken Biryani"
+  },
+  {
+   "url": "https://www.whiskaffair.com/hyderabadi-chicken-biryani-recipe/",
+   "title": "Chicken Biryani"
+  },
+  {
+   "url": "https://butfirstchai.com/kacchi-mutton-biryani/",
+   "title": "kacchi mutton biryani"
+  }
+ ],
+ "unsure": "The one picture shows lamb, but three of the pages are for chicken. The extracts for raw lamb or mutton give about an hour on low heat or in the oven, so the lamb must be checked before serving. The green paste is taken as ginger garlic paste; it could hold raw papaya, which softens meat. Chilli powder is added. No picture shows the finished dish. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

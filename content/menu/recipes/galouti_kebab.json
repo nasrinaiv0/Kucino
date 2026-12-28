@@ -1,0 +1,421 @@
+{
+  "id": "galouti_kebab",
+  "about": {
+    "en": "Very soft, small kebabs of finely minced lamb with warm spices, browned in ghee. Served with onion rings, lime and mint.",
+    "fil": "Napakalambot na maliliit na kebab ng pinong giniling na tupa na may mababangong pampalasa, pinirito sa ghee. May sibuyas, dayap at mint.",
+    "it": "Piccoli kebab morbidissimi di agnello macinato fine con spezie calde, rosolati nel ghee. Con anelli di cipolla, lime e menta."
+  },
+  "drink": {
+    "en": "Hot masala chai",
+    "fil": "Mainit na masala chai",
+    "it": "Masala chai caldo"
+  },
+  "place": {
+    "en": "Lucknow",
+    "fil": "Lucknow",
+    "it": "Lucknow"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 15,
+    "wait": 90
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb mince",
+            "fil": "Giniling na tupa",
+            "it": "Macinato di agnello"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, very finely minced twice",
+            "fil": "halal, dalawang beses giniling nang pino",
+            "it": "halal, macinato finissimo due volte"
+          }
+        },
+        {
+          "food": {
+            "en": "Raw green papaya",
+            "fil": "Hilaw na papaya",
+            "it": "Papaya verde"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "with skin, in chunks",
+            "fil": "may balat, hiniwa",
+            "it": "con la buccia, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Fried onions",
+            "fil": "Pritong sibuyas",
+            "it": "Cipolle fritte"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought or home fried, crushed",
+            "fil": "nabibili o sariling prito, dinurog",
+            "it": "pronte o fatte in casa, sbriciolate"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted gram flour",
+            "fil": "Tinostang harina ng garbanzos",
+            "it": "Farina di ceci tostata"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "threads",
+            "fil": "hibla",
+            "it": "in pistilli"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm milk",
+            "fil": "Maligamgam na gatas",
+            "it": "Latte tiepido"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rose water",
+            "fil": "Rose water",
+            "it": "Acqua di rose"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for food, with no alcohol",
+            "fil": "yung pangkain, walang alak",
+            "it": "per uso alimentare, senza alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Kewra water",
+            "fil": "Kewra water (pandan na tubig)",
+            "it": "Acqua di kewra"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "with no alcohol; leave out if you cannot find it",
+            "fil": "walang alak; puwedeng wala kung hindi mahanap",
+            "it": "senza alcol; se non la trovi, fai senza"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Mace",
+            "fil": "Mace",
+            "it": "Macis"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "one blade",
+            "fil": "isang piraso",
+            "it": "un pezzetto"
+          }
+        },
+        {
+          "food": {
+            "en": "Nutmeg",
+            "fil": "Nutmeg",
+            "it": "Noce moscata"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (clavo de comer)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Pamintang buo",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried rose petals",
+            "fil": "Tuyong talulot ng rosas",
+            "it": "Petali di rosa secchi"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "food grade",
+            "fil": "yung pwedeng kainin",
+            "it": "per uso alimentare"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin rings",
+            "fil": "hiniwang manipis na bilog",
+            "it": "ad anelli sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint leaves",
+            "fil": "Dahon ng mint",
+            "it": "Foglie di menta"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "leaf"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Toast all the spices and rose petals in a dry pan. Grind to a fine powder.",
+        "fil": "I-toast ang lahat ng pampalasa at talulot sa tuyong kawali. Gilingin nang pinong-pino.",
+        "it": "Tosta tutte le spezie e i petali in padella senza olio. Macinali in polvere fine."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Steep the saffron in the warm milk. Blend the papaya with its skin to a smooth paste.",
+        "fil": "Ibabad ang saffron sa maligamgam na gatas. I-blender ang papaya kasama ang balat hanggang makinis.",
+        "it": "Lascia lo zafferano nel latte tiepido. Frulla la papaya con la buccia fino a una crema."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix the lamb with papaya paste, fried onions and salt. Cover and chill.",
+        "fil": "Ihalo sa tupa ang papaya paste, pritong sibuyas at asin. Takpan at ilagay sa ref.",
+        "it": "Unisci l'agnello con la papaya, le cipolle fritte e il sale. Copri e metti in frigo."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Add gram flour, spice powder, saffron milk, rose water, kewra and 1 tbsp ghee. Knead until smooth.",
+        "fil": "Ilagay ang harina ng garbanzos, pampalasa, gatas na may saffron, rose water, kewra at 1 tbsp ghee. Lamasin hanggang makinis.",
+        "it": "Aggiungi farina di ceci, spezie, latte allo zafferano, acqua di rose, kewra e 1 cucchiaio di ghee. Impasta finché è liscio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cover the mix and chill it again, so it firms up.",
+        "fil": "Takpan ang giniling at ilagay ulit sa ref para tumigas nang kaunti.",
+        "it": "Copri l'impasto e rimettilo in frigo, così diventa più sodo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "With wet hands, shape about 16 small flat rounds. Handle them gently.",
+        "fil": "Gamit ang basang kamay, humulma ng mga 16 na maliliit na patag na bilog. Dahan-dahan lang.",
+        "it": "Con le mani bagnate, forma circa 16 piccoli dischi piatti. Maneggiali con delicatezza."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in batches in the rest of the ghee on medium-low heat, turning once, until dark brown and 71 °C inside.",
+        "fil": "Iprito nang paunti-unti sa natirang ghee sa mahina-katamtamang apoy, baligtarin nang minsan, hanggang matingkad na brown at 71 °C ang loob.",
+        "it": "Friggi pochi alla volta nel ghee rimasto a fuoco medio-basso, girando una volta, finché sono ben scuri e a 71 °C dentro."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Serve hot with onion rings, lime wedges and mint.",
+        "fil": "Ihain nang mainit kasama ang sibuyas, dayap at mint.",
+        "it": "Servi caldi con anelli di cipolla, spicchi di lime e menta."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The kebabs stay soft, so check for 71 °C and no raw middle. Raw papaya is best avoided in pregnancy or with latex allergy. Fridge leftovers within 2 hours.",
+    "fil": "Malambot talaga ang kebab, kaya siguraduhing 71 °C at walang hilaw sa gitna. Iwasan ang hilaw na papaya kung buntis o may allergy sa latex. I-ref ang tira sa loob ng 2 oras.",
+    "it": "I kebab restano morbidi: controlla che siano a 71 °C e non crudi al centro. La papaya acerba è da evitare in gravidanza o con allergia al lattice. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://ranveerbrar.com/recipes/galawati-kebab/",
+      "title": "Galawati Kebab"
+    },
+    {
+      "url": "https://gulfnews.com/food/cooking-cuisines/make-perfect-lucknowi-galouti-kababs-with-this-recipe-1.1636369120961",
+      "title": "Make perfect Lucknowi Galouti Kababs"
+    },
+    {
+      "url": "https://www.yummytummyaarthi.com/galouti-kebab-recipe/",
+      "title": "Galouti Kebab"
+    }
+  ],
+  "unsure": "The white flour in the ingredients picture is not identified and is left out; gram flour binds. The two clear liquids are taken to be rose and kewra water. Parathas, green chutney and tea in the pictures are sides. Smoking, ginger and garlic are left out. Only search extracts were read. Nobody has cooked this."
+}

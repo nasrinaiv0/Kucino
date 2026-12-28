@@ -1,0 +1,436 @@
+{
+  "id": "roujiamo",
+  "about": {
+    "en": "Flaky pan-baked buns filled with chopped braised pork, green pepper and coriander. Good with cold noodles.",
+    "fil": "Malutong na tinapay na niluto sa kawali, may palamang tinadtad na nilagang baboy, siling berde at wansoy. Masarap kasama ng malamig na noodles.",
+    "it": "Panini sfogliati cotti in padella, ripieni di maiale brasato tritato, peperone verde e coriandolo. Ottimi con spaghetti freddi."
+  },
+  "drink": {
+    "en": "Hot green tea",
+    "fil": "Mainit na green tea",
+    "it": "Tè verde caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 155,
+    "wait": 60
+  },
+  "place": {
+    "en": "Xi'an",
+    "fil": "Xi'an",
+    "it": "Xi'an"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Pork",
+        "fil": "Baboy",
+        "it": "Maiale"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta di maiale fresca"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "with skin, in big pieces",
+            "fil": "may balat, malalaking hiwa",
+            "it": "con cotenna, a pezzi grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork shoulder",
+            "fil": "Kasim",
+            "it": "Spalla di maiale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in big pieces",
+            "fil": "malalaking hiwa",
+            "it": "a pezzi grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the pork",
+            "fil": "Tubig para sa baboy",
+            "it": "Acqua per la carne"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Shaoxing rice wine",
+            "fil": "Shaoxing rice wine",
+            "it": "Vino di riso Shaoxing"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rock sugar",
+            "fil": "Asukal na bato (rock sugar)",
+            "it": "Zucchero candito"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in slices",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole",
+            "fil": "buo",
+            "it": "interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise (sangke)",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Itim na cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Laurel",
+            "it": "Alloro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Sichuan pepper",
+            "fil": "Sichuan pepper",
+            "it": "Pepe di Sichuan"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fennel seeds",
+            "fil": "Buto ng anis (fennel)",
+            "it": "Semi di finocchio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried tangerine peel",
+            "fil": "Tuyong balat ng dalandan",
+            "it": "Scorza di mandarino secca"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Buns",
+        "fil": "Tinapay",
+        "it": "Panini"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina (all-purpose)",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Instant yeast",
+            "fil": "Instant yeast",
+            "it": "Lievito di birra secco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "220",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling",
+        "fil": "Palaman",
+        "it": "Ripieno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Green chilli peppers",
+            "fil": "Siling pansigang o berdeng sili",
+            "it": "Peperoncini verdi dolci"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "long and mild, chopped",
+            "fil": "mahaba at hindi masyadong maanghang, tinadtad",
+            "it": "lunghi e delicati, tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put both porks, pork water, soy sauces, wine, rock sugar, ginger, onions and all the spices in a pot.",
+        "fil": "Ilagay sa kaldero ang liempo, kasim, tubig para sa baboy, dalawang toyo, rice wine, rock sugar, luya, sibuyas at lahat ng pampalasa.",
+        "it": "Metti in pentola i due tagli, acqua per la carne, le due salse di soia, vino, zucchero, zenzero, cipollotti e tutte le spezie."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil, skim, then cover and simmer gently for 120 minutes, until the pork pulls apart easily.",
+        "fil": "Pakuluan, alisin ang bula, takpan at pakuluan nang mahina sa loob ng 120 minuto, hanggang madaling himayin ang baboy.",
+        "it": "Porta a bollore, schiuma, copri e cuoci piano per 120 minuti, finché la carne si sfalda con facilità."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Meanwhile mix flour, yeast and warm water. Knead until smooth, cover, and let it rest for 60 minutes.",
+        "fil": "Habang niluluto ang baboy, haluin ang harina, yeast at maligamgam na tubig. Masahin hanggang makinis, takpan, at pahingahin ng 60 minuto.",
+        "it": "Intanto mescola farina, lievito e acqua tiepida. Impasta finché è liscio, copri e lascia riposare 60 minuti."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Cut into 8 pieces. Roll each long and thin, brush with oil, roll up, stand it on end, and flatten.",
+        "fil": "Hatiin sa 8. Padapain ang bawat isa nang mahaba at manipis, pahiran ng mantika, irolyo, itayo, at pisain.",
+        "it": "Dividi in 8. Stendi ogni pezzo lungo e sottile, spennella d'olio, arrotola, mettilo in piedi e schiaccialo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook the rounds in a dry covered pan on low heat, about 6 minutes a side, until golden and cooked through.",
+        "fil": "Lutuin sa tuyong kawali na may takip sa mahinang apoy, mga 6 minuto bawat panig, hanggang ginintuan at luto ang loob.",
+        "it": "Cuoci in padella asciutta col coperchio a fuoco basso, circa 6 minuti per lato, finché dorati e cotti dentro."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Lift out the pork and pick off the spices. Chop it with peppers, coriander and a little cooking juice. Taste and add salt.",
+        "fil": "Hanguin ang baboy at alisin ang mga buong pampalasa. Tadtarin kasama ng siling berde, wansoy at kaunting sabaw ng pinaglutuan. Tikman at asinan.",
+        "it": "Scola la carne e togli le spezie intere. Tritala con peperoncini, coriandolo e un po' del sugo di cottura. Assaggia e sala."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Split each warm bun almost through and pack it with pork. Serve at once.",
+        "fil": "Hiwain ang mainit na tinapay nang hindi tuluyang hinahati at punuin ng baboy. Ihain agad.",
+        "it": "Apri ogni panino caldo senza dividerlo del tutto e riempilo di carne. Servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The pork must be at least 63 °C in the middle and here it cooks until it pulls apart. Put leftover pork and its juice in the fridge within 2 hours and reheat until steaming.",
+    "fil": "Ang baboy ay dapat hindi bababa sa 63 °C sa gitna, at dito niluluto hanggang mahimay. Ilagay sa ref ang tirang baboy at sabaw sa loob ng 2 oras at initin hanggang umuusok.",
+    "it": "Il maiale deve avere almeno 63 °C al centro e qui cuoce finché si sfalda. Metti in frigo carne e sugo avanzati entro 2 ore e riscalda finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://devangrimsrud.substack.com/p/lazhi-roujiamo",
+      "title": "Lazhi Roujiamo"
+    },
+    {
+      "url": "https://redhousespice.com/chinese-pork-burger/",
+      "title": "Chinese pork burger - Red House Spice"
+    },
+    {
+      "url": "https://soul-spoon.pages.dev/r/cuisine/chinese/roujiamo",
+      "title": "Roujiamo - Soul Spoon"
+    }
+  ],
+  "unsure": "The dough amounts are our own ordinary ones: no full set showed in the search. The amber bottle in picture 1 is taken to be rice wine. The cold noodles with cucumber and the pickled garlic in the pictures are side dishes and are not in the recipe. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

@@ -1,0 +1,299 @@
+{
+  "id": "rasmalai",
+  "about": {
+    "en": "Soft, spongy fresh cheese discs soaked in cold sweet milk with saffron and cardamom. Finished with pistachios, almonds and rose petals.",
+    "fil": "Malambot at parang espongha na bilog ng sariwang keso, nakababad sa malamig at matamis na gatas na may saffron at cardamom. May pistachio, almendras at rosas.",
+    "it": "Dischi morbidi e spugnosi di formaggio fresco immersi in latte dolce e freddo con zafferano e cardamomo. Con pistacchi, mandorle e petali di rosa."
+  },
+  "drink": null,
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 75,
+    "wait": 150
+  },
+  "place": {
+    "en": "Bengal",
+    "fil": "Bengal",
+    "it": "Bengala"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Cheese discs and syrup",
+        "fil": "Bilog na keso at syrup",
+        "it": "Dischi e sciroppo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Full-fat cow milk",
+            "fil": "Gatas ng baka na full cream",
+            "it": "Latte vaccino intero"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the cheese",
+            "fil": "para sa keso",
+            "it": "per il formaggio"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "mixed with the lemon water",
+            "fil": "ihahalo sa tubig para sa lemon",
+            "it": "da mescolare con l'acqua per il limone"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the lemon",
+            "fil": "Tubig para sa lemon",
+            "it": "Acqua per il limone"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "to rinse",
+            "fil": "pambanlaw",
+            "it": "per sciacquare"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for the syrup",
+            "fil": "Asukal para sa syrup",
+            "it": "Zucchero per lo sciroppo"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the syrup",
+            "fil": "Tubig para sa syrup",
+            "it": "Acqua per lo sciroppo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Saffron milk",
+        "fil": "Gatas na may saffron",
+        "it": "Latte allo zafferano"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Full-fat milk for the sauce",
+            "fil": "Full cream milk para sa sauce",
+            "it": "Latte intero per la crema"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for the milk",
+            "fil": "Asukal para sa gatas",
+            "it": "Zucchero per il latte"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Green cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds only, crushed",
+            "fil": "buto lang, dinikdik",
+            "it": "solo i semi, pestati"
+          }
+        },
+        {
+          "food": {
+            "en": "Pistachios",
+            "fil": "Pistachio",
+            "it": "Pistacchi"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a filetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Almonds",
+            "fil": "Almendras",
+            "it": "Mandorle"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a lamelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried rose petals, food grade",
+            "fil": "Tuyong talulot ng rosas na pangkain",
+            "it": "Petali di rosa secchi per alimenti"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the sauce milk, stirring the bottom often, until reduced by about a third.",
+        "fil": "Pakuluan nang mahina ang gatas para sa sauce, haluin lagi ang ilalim, hanggang mabawasan ng mga sangkatlo.",
+        "it": "Fai sobbollire il latte per la crema, mescolando spesso sul fondo, finché si riduce di circa un terzo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Add its sugar, saffron, cardamom and half of both nuts. Cook a little more, then cool.",
+        "fil": "Ilagay ang asukal nito, saffron, cardamom at kalahati ng pistachio at almendras. Lutuin pa nang kaunti, saka palamigin.",
+        "it": "Aggiungi il suo zucchero, zafferano, cardamomo e metà di pistacchi e mandorle. Cuoci ancora un poco, poi fai raffreddare."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Boil the cheese milk. Turn off the heat. Stir in the lemon juice with its water until curds and clear whey separate.",
+        "fil": "Pakuluin ang gatas para sa keso. Patayin ang apoy. Ihalo ang lemon at tubig nito hanggang mamuo at luminaw ang sabaw.",
+        "it": "Porta a bollore il latte per il formaggio. Spegni. Unisci limone con la sua acqua finché si separano fiocchi e siero chiaro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour into a cloth in a sieve. Rinse with the cold water, squeeze gently, then hang to drain.",
+        "fil": "Ibuhos sa katsa na nasa salaan. Banlawan ng malamig na tubig, pigain nang dahan-dahan, saka isabit para tumulo.",
+        "it": "Versa in un telo dentro un colino. Sciacqua con l'acqua fredda, strizza piano e appendi a scolare."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Knead the cheese until smooth and soft, not greasy. Roll 12 small balls and press them flat, without cracks.",
+        "fil": "Masahin ang keso hanggang makinis at malambot, hindi mamantika. Bilugin sa 12 at pisain nang patag, walang bitak.",
+        "it": "Impasta il formaggio finché è liscio e morbido, non unto. Forma 12 palline e schiacciale, senza crepe."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Boil the syrup sugar and water in a wide pot. Slide in the discs, cover and boil until doubled in size.",
+        "fil": "Pakuluin ang asukal at tubig para sa syrup sa malapad na kaldero. Dahan-dahang ilagay ang mga bilog, takpan at pakuluan hanggang dumoble ang laki.",
+        "it": "Fai bollire zucchero e acqua per lo sciroppo in una pentola larga. Immergi i dischi, copri e fai bollire finché raddoppiano."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Cool the discs a little. Press each gently between 2 spoons to remove syrup, then put them in the milk.",
+        "fil": "Palamigin nang kaunti. Pigain nang marahan ang bawat isa sa pagitan ng 2 kutsara para maalis ang syrup, saka ilubog sa gatas.",
+        "it": "Fai intiepidire. Premi ogni disco piano tra 2 cucchiai per togliere lo sciroppo, poi mettilo nel latte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chill in the fridge. Top with the rest of the nuts and the rose petals.",
+        "fil": "Palamigin sa ref. Lagyan ng natirang pistachio at almendras, at talulot ng rosas.",
+        "it": "Metti in frigo. Completa con il resto di pistacchi e mandorle e i petali di rosa."
+      },
+      "minutes": 120
+    }
+  ],
+  "safety": {
+    "en": "Use clean cloth and hands. Keep the rasmalai cold, put it in the fridge within 2 hours and eat it within 2 days. The syrup is very hot.",
+    "fil": "Gumamit ng malinis na katsa at kamay. Panatiling malamig, ilagay sa ref sa loob ng 2 oras at ubusin sa loob ng 2 araw. Napakainit ng syrup.",
+    "it": "Usa un telo e mani puliti. Tieni la rasmalai al freddo, mettila in frigo entro 2 ore e mangiala entro 2 giorni. Lo sciroppo scotta molto."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/rasmalai-recipe-easy-rasmalai-in-10-mins-diwali-recipes/",
+      "title": "Rasmalai Recipe - Swasthi's Recipes"
+    },
+    {
+      "url": "https://www.vegrecipesofindia.com/rasmalai-recipe/",
+      "title": "Rasmalai Recipe - Veg Recipes of India"
+    },
+    {
+      "url": "https://sinfullyspicy.com/soft-spongy-classic-rasmalai-recipe-with-chenna/",
+      "title": "Soft Spongy Classic Rasmalai with Chenna - Sinfully Spicy"
+    }
+  ],
+  "unsure": "The fresh cheese in the ingredients picture is made here from milk, so more milk is used than the jug holds. Water is not in the picture. Amounts and times are ordinary ones from search extracts; the pages were not read whole. No drink is given. Making the discs soft takes practice, and nobody has cooked this yet."
+}

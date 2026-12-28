@@ -1,0 +1,417 @@
+{
+ "id": "kosha_mangsho",
+ "about": {
+  "en": "Goat or lamb on the bone, slowly fried with onions and spices into a dark, thick curry with potatoes. Served with rice or puffed luchi bread.",
+  "fil": "Kambing o tupa na may buto, dahan-dahang ginisa sa sibuyas at pampalasa hanggang maging maitim at malapot na curry na may patatas. Kasama ang kanin o luchi.",
+  "it": "Capra o agnello con l'osso, rosolato a lungo con cipolle e spezie fino a un curry scuro e denso con patate. Servito con riso o pane luchi gonfio."
+ },
+ "drink": {
+  "en": "Masala tea",
+  "fil": "Masala tea",
+  "it": "Tè speziato masala"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 30,
+  "cook": 165,
+  "wait": 120
+ },
+ "place": {
+  "en": "Kolkata, Bengal",
+  "fil": "Kolkata, Bengal",
+  "it": "Calcutta, Bengala"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Goat or lamb pieces",
+      "fil": "Karne ng kambing o tupa",
+      "it": "Capra o agnello a pezzi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "halal, on the bone",
+      "fil": "halal, may buto",
+      "it": "halal, con l'osso"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick yogurt",
+      "fil": "Malapot na yogurt",
+      "it": "Yogurt denso"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plain",
+      "fil": "plain",
+      "it": "bianco"
+     }
+    },
+    {
+     "food": {
+      "en": "Mustard oil",
+      "fil": "Mantika ng mustasa",
+      "it": "Olio di senape"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "sold for cooking",
+      "fil": "pang-luto ang nakasulat",
+      "it": "venduto per uso alimentare"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "peeled, halved if big",
+      "fil": "binalatan, hatiin kung malaki",
+      "it": "sbucciate, a metà se grandi"
+     }
+    },
+    {
+     "food": {
+      "en": "Red onions",
+      "fil": "Pulang sibuyas",
+      "it": "Cipolle rosse"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "a fettine sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chillies",
+      "fil": "Siling berde",
+      "it": "Peperoncini verdi"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "slit",
+      "fil": "biniyak",
+      "it": "incisi"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Spices",
+    "fil": "Mga pampalasa",
+    "it": "Spezie"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Turmeric",
+      "fil": "Turmeric (luyang dilaw)",
+      "it": "Curcuma"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "ground",
+      "fil": "giniling",
+      "it": "in polvere"
+     }
+    },
+    {
+     "food": {
+      "en": "Red chilli powder",
+      "fil": "Chili powder",
+      "it": "Peperoncino in polvere"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cumin",
+      "fil": "Cumin powder",
+      "it": "Cumino in polvere"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground coriander",
+      "fil": "Coriander powder",
+      "it": "Coriandolo in polvere"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon stick",
+      "fil": "Cinnamon stick",
+      "it": "Stecca di cannella"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Green cardamom",
+      "fil": "Cardamom",
+      "it": "Cardamomo verde"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cloves",
+      "fil": "Clavo",
+      "it": "Chiodi di garofano"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Black peppercorns",
+      "fil": "Buong paminta",
+      "it": "Pepe nero in grani"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Basmati rice",
+      "fil": "Basmati rice",
+      "it": "Riso basmati"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Blend ginger and garlic to a paste. Mix half with the meat, yogurt, turmeric and 2 tbsp oil. Leave in the fridge.",
+    "fil": "Dikdikin ang luya at bawang. Ihalo ang kalahati sa karne, yogurt, turmeric at 2 tbsp ng mantika. Ilagay sa ref.",
+    "it": "Frulla zenzero e aglio. Mescolane metà con carne, yogurt, curcuma e 2 tbsp d'olio. Lascia in frigo."
+   },
+   "minutes": 120
+  },
+  {
+   "text": {
+    "en": "Heat the rest of the oil until it just smokes. Stay beside it. Lower the heat and fry the potatoes golden. Take them out.",
+    "fil": "Initin ang natirang mantika hanggang bahagyang umusok. Huwag iwanan. Hinaan at iprito ang patatas hanggang golden. Hanguin.",
+    "it": "Scalda l'olio rimasto fino al primo fumo. Non allontanarti. Abbassa e rosola le patate finché sono dorate. Toglile."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Fry bay, cinnamon, cardamom, cloves, pepper and sugar briefly. Add the onions and cook until deep brown.",
+    "fil": "Igisa sandali ang laurel, cinnamon, cardamom, clavo, paminta at asukal. Ilagay ang sibuyas at igisa hanggang maitim na brown.",
+    "it": "Tosta un attimo alloro, cannella, cardamomo, chiodi, pepe e zucchero. Aggiungi le cipolle e cuocile finché sono ben brune."
+   },
+   "minutes": 20
+  },
+  {
+   "text": {
+    "en": "Add the rest of the paste, chilli powder, cumin and coriander. Stir, with a splash of hot water if it sticks.",
+    "fil": "Ilagay ang natirang paste, chili powder, cumin at coriander. Haluin, lagyan ng kaunting mainit na tubig kung dumidikit.",
+    "it": "Unisci il resto della pasta, peperoncino, cumino e coriandolo. Mescola, con un goccio d'acqua calda se si attacca."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Add the meat with its marinade and the salt. Fry on medium, stirring often, until dark and the oil separates.",
+    "fil": "Ilagay ang karne kasama ang marinade at asin. Igisa sa katamtamang apoy, haluin madalas, hanggang umitim at humiwalay ang mantika.",
+    "it": "Aggiungi la carne con la marinata e il sale. Rosola a fuoco medio, mescolando spesso, finché è scura e l'olio si separa."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Pour in the rest of the hot water. Cover and cook on low heat, stirring now and then so nothing burns.",
+    "fil": "Ibuhos ang natirang mainit na tubig. Takpan at lutuin sa mahinang apoy, haluin paminsan-minsan para hindi masunog.",
+    "it": "Versa il resto dell'acqua calda. Copri e cuoci a fuoco basso, mescolando ogni tanto perché non bruci."
+   },
+   "minutes": 60
+  },
+  {
+   "text": {
+    "en": "Add potatoes and chillies. Cook until the meat pulls from the bone. Meanwhile, simmer the rice in its water, covered.",
+    "fil": "Ilagay ang patatas at sili. Lutuin hanggang humihiwalay ang karne sa buto. Samantala, isaing ang bigas sa tubig nito, may takip.",
+    "it": "Unisci patate e peperoncini. Cuoci finché la carne si stacca dall'osso. Intanto cuoci il riso nella sua acqua, coperto."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Let the curry rest, then take out the bay and cinnamon. Serve with the rice.",
+    "fil": "Pahingahin ang curry, saka alisin ang laurel at cinnamon. Ihain kasama ang kanin.",
+    "it": "Lascia riposare il curry, poi togli alloro e cannella. Servi con il riso."
+   },
+   "minutes": 10
+  }
+ ],
+ "safety": {
+  "en": "Cook the meat until it pulls from the bone, well past 63 °C with 3 minutes of rest, and keep it in the fridge while it marinates. Mind small bone pieces. Put leftover curry and rice in the fridge within 2 hours.",
+  "fil": "Lutuin ang karne hanggang humiwalay sa buto, lampas sa 63 °C at 3 minutong pahinga, at sa ref ito i-marinate. Mag-ingat sa maliliit na buto. Ilagay sa ref ang tirang curry at kanin sa loob ng 2 oras.",
+  "it": "Cuoci la carne finché si stacca dall'osso, ben oltre 63 °C con 3 minuti di riposo, e marinala in frigo. Attento ai frammenti d'osso. Metti in frigo curry e riso avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.whiskaffair.com/bengali-kosha-mangsho-recipe/",
+   "title": "Kosha Mangsho Recipe (Bengali Mutton Kasha)"
+  },
+  {
+   "url": "https://www.archanaskitchen.com/recipe/kosha-mangsho-recipe-bengali-mutton-curry",
+   "title": "Bengali Style Kosha Mangsho Recipe"
+  },
+  {
+   "url": "https://www.sanjeevkapoor.com/Recipe/Bengali-Kosha-Mangsho.html",
+   "title": "Bengali Kosha Mangsho"
+  }
+ ],
+ "unsure": "The luchi, yellow sweet rice, chutney and salad in the pictures are sides and are not made here; plain basmati is given. Sugar is not in the ingredients picture but helps the dark colour. Goat or older mutton can need longer than written. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

@@ -1,0 +1,334 @@
+{
+  "id": "gulab_jamun",
+  "about": {
+    "en": "Soft fried milk balls soaked in saffron and rose syrup. A sweet with pistachios on top.",
+    "fil": "Malalambot na pritong bilog na gawa sa gatas, ibinabad sa syrup na may saffron at rosas. Panghimagas na may pistachio sa ibabaw.",
+    "it": "Morbide palline di latte fritte, immerse in uno sciroppo di zafferano e rosa. Un dolce con pistacchi sopra."
+  },
+  "drink": {
+    "en": "Masala milk tea",
+    "fil": "Masala milk tea (tsaang may gatas at pampalasa)",
+    "it": "Tè speziato al latte"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 40,
+    "wait": 55
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Balls",
+        "fil": "Mga bilog",
+        "it": "Palline"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Khoya (milk solids)",
+            "fil": "Khoya (buo-buong gatas na pinatuyo)",
+            "it": "Khoya (solidi del latte)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soft, at room temperature",
+            "fil": "malambot, hindi malamig",
+            "it": "morbido, a temperatura ambiente"
+          }
+        },
+        {
+          "food": {
+            "en": "Paneer or chhena",
+            "fil": "Paneer o chhena",
+            "it": "Paneer o chhena"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh and moist",
+            "fil": "sariwa at mamasa-masa",
+            "it": "fresco e umido"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina (all-purpose)",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine semolina",
+            "fil": "Pinong semolina",
+            "it": "Semolino fine"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee for the dough",
+            "fil": "Ghee para sa masa",
+            "it": "Ghee per l'impasto"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "only as much as needed",
+            "fil": "kung gaano lang ang kailangan",
+            "it": "solo quanto serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee for frying",
+            "fil": "Ghee na pamprito",
+            "it": "Ghee per friggere"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Syrup",
+        "fil": "Syrup",
+        "it": "Sciroppo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom pods",
+            "fil": "Cardamom",
+            "it": "Baccelli di cardamomo verde"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "bahagyang dinurog",
+            "it": "leggermente schiacciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron (hindi kasubha)",
+            "it": "Zafferano in pistilli"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rose water",
+            "fil": "Rose water",
+            "it": "Acqua di rose"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for food, without alcohol",
+            "fil": "pang-pagkain, walang alak",
+            "it": "per alimenti, senza alcol"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pistachios",
+            "fil": "Pistachio",
+            "it": "Pistacchi"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "slivered",
+            "fil": "hiniwa nang pahaba",
+            "it": "a filetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried rose petals",
+            "fil": "Tuyong talulot ng rosas",
+            "it": "Petali di rosa essiccati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "sold for eating",
+            "fil": "pang-pagkain",
+            "it": "per uso alimentare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer sugar, water, cardamom and saffron until slightly sticky. Turn off; add lemon juice and rose water.",
+        "fil": "Pakuluan ang asukal, tubig, cardamom at saffron hanggang bahagyang malagkit. Patayin; ilagay ang lemon at rose water.",
+        "it": "Fai sobbollire zucchero, acqua, cardamomo e zafferano finché leggermente appiccicoso. Spegni; unisci limone e acqua di rose."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Mash the khoya and paneer with your palm until smooth.",
+        "fil": "Ligisin ang khoya at paneer gamit ang palad hanggang makinis.",
+        "it": "Lavora khoya e paneer con il palmo della mano finché sono lisci."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add flour, semolina and dough ghee. Add milk little by little, gently, into a soft dough. Cover.",
+        "fil": "Ilagay ang harina, semolina at ghee ng masa. Dagdagan ng gatas nang paunti-unti hanggang lumambot na masa. Takpan.",
+        "it": "Aggiungi farina, semolino e ghee per l'impasto. Unisci il latte poco alla volta fino a un impasto morbido. Copri."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Roll into 18 small balls with no cracks. Keep them covered.",
+        "fil": "Bilugin nang 18 maliliit na bola na walang bitak. Takpan.",
+        "it": "Forma 18 palline senza crepe. Tienile coperte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the frying ghee gently. A crumb of dough should rise slowly, not brown at once.",
+        "fil": "Initin nang dahan-dahan ang ghee na pamprito. Ang kapirasong masa ay dapat umangat nang mabagal, hindi agad mag-brown.",
+        "it": "Scalda piano il ghee per friggere. Una briciola di impasto deve salire lentamente, senza scurire subito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry a few at a time on low heat, turning gently, until deep brown all over.",
+        "fil": "Iprito nang paunti-unti sa mahinang apoy, dahan-dahang iniikot, hanggang matingkad na brown ang buong paligid.",
+        "it": "Friggi poche palline alla volta a fuoco basso, girandole piano, finché sono brune in modo uniforme."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Drain, then put them in the syrup, warmed again if it is cold. Soak until swollen and soft.",
+        "fil": "Patuluin, tapos ilagay sa syrup, na iniinit ulit kung malamig na. Ibabad hanggang lumaki at lumambot.",
+        "it": "Scolale e mettile nello sciroppo, scaldato di nuovo se è freddo. Lasciale in ammollo finché sono gonfie e morbide."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "Serve warm with some syrup. Top with pistachios and rose petals.",
+        "fil": "Ihain nang maligamgam na may kaunting syrup. Lagyan ng pistachio at talulot ng rosas.",
+        "it": "Servile tiepide con un po' di sciroppo. Completa con pistacchi e petali di rosa."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never leave hot ghee alone, keep water away from it, and remember syrup burns badly. Put leftovers in the fridge within 2 hours.",
+    "fil": "Huwag iwan ang mainit na ghee, ilayo ito sa tubig, at tandaang matindi ang paso ng syrup. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non lasciare mai da solo il ghee bollente, tienilo lontano dall'acqua e ricorda che lo sciroppo scotta molto. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/gulab-jamun-recipe-with-khoya/",
+      "title": "Gulab Jamun Recipe (with khoya) - Dassana's Veg Recipes"
+    },
+    {
+      "url": "https://indianhealthyrecipes.com/khoya-gulab-jamun-recipe/",
+      "title": "Khoya gulab jamun - Swasthi's Recipes"
+    },
+    {
+      "url": "https://www.masterclass.com/articles/gulab-jamun-recipe",
+      "title": "Gulab Jamun Recipe - MasterClass"
+    }
+  ],
+  "unsure": "The crumbled white curd is taken to be paneer or chhena and the crumbly yellow one khoya. No baking soda is pictured, so none is used and the balls may be denser. Milk and lemon juice are not pictured. The thick milk dessert and tea beside the plate are left out, except the tea as a drink. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

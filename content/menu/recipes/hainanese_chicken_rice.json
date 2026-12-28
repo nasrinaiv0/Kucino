@@ -1,0 +1,512 @@
+{
+  "id": "hainanese_chicken_rice",
+  "about": {
+    "en": "Gently poached chicken, chopped and served with rice cooked in its broth. Comes with chili sauce, ginger sauce, dark soy and a cup of soup.",
+    "fil": "Manok na marahang pinakuluan, tinadtad at inihahain kasama ang kaning niluto sa sabaw nito. May chili sauce, ginger sauce, dark soy at sabaw.",
+    "it": "Pollo cotto piano nel brodo, tagliato e servito con riso cotto nello stesso brodo. Con salsa piccante, salsa allo zenzero, soia scura e una tazza di brodo."
+  },
+  "drink": {
+    "en": "Iced barley water",
+    "fil": "Malamig na tubig ng barley",
+    "it": "Acqua d'orzo fredda"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 90,
+    "wait": 10
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole chicken",
+            "fil": "Buong manok",
+            "it": "Pollo intero"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, fully thawed if frozen, giblets out",
+            "fil": "halal, tunaw na tunaw kung galing freezer, tanggal ang lamanloob",
+            "it": "halal, ben scongelato se surgelato, senza interiora"
+          }
+        },
+        {
+          "food": {
+            "en": "Chicken fat",
+            "fil": "Taba ng manok",
+            "it": "Grasso di pollo"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, from the chicken or the butcher",
+            "fil": "halal, galing sa manok o sa magkakarne",
+            "it": "halal, del pollo o del macellaio"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the chicken",
+            "fil": "Tubig para sa manok",
+            "it": "Acqua per il pollo"
+          },
+          "amount": {
+            "min": "2500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the broth",
+            "fil": "para sa sabaw",
+            "it": "per il brodo"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger, sliced",
+            "fil": "Hiniwang luya",
+            "it": "Zenzero a fette"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "four whole, two chopped",
+            "fil": "apat na buo, dalawang tinadtad",
+            "it": "quattro interi, due tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice water",
+            "fil": "Tubig na may yelo",
+            "it": "Acqua con ghiaccio"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Rice",
+        "fil": "Kanin",
+        "it": "Riso"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Jasmine rice",
+            "fil": "Jasmine rice",
+            "it": "Riso jasmine"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed and drained",
+            "fil": "hinugasan at pinatulo",
+            "it": "sciacquato e scolato"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic for the rice",
+            "fil": "Bawang para sa kanin",
+            "it": "Aglio per il riso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated ginger for the rice",
+            "fil": "Gadgad na luya para sa kanin",
+            "it": "Zenzero grattugiato per il riso"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan leaves",
+            "fil": "Dahon ng pandan",
+            "it": "Foglie di pandan"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "tied in knots",
+            "fil": "ibinuhol",
+            "it": "annodate"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bruised",
+            "fil": "dinikdik nang bahagya",
+            "it": "schiacciata"
+          }
+        },
+        {
+          "food": {
+            "en": "Chicken broth for the rice",
+            "fil": "Sabaw ng manok para sa kanin",
+            "it": "Brodo di pollo per il riso"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "from the pot",
+            "fil": "galing sa kaldero",
+            "it": "preso dalla pentola"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Chili sauce",
+        "fil": "Chili sauce",
+        "it": "Salsa piccante"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic for the chili sauce",
+            "fil": "Bawang para sa chili sauce",
+            "it": "Aglio per la salsa piccante"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger for the chili sauce",
+            "fil": "Luya para sa chili sauce",
+            "it": "Zenzero per la salsa piccante"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Calamansi",
+            "fil": "Calamansi",
+            "it": "Calamansi o lime"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the chili sauce",
+            "fil": "Asin para sa chili sauce",
+            "it": "Sale per la salsa piccante"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Chicken broth for the chili sauce",
+            "fil": "Sabaw para sa chili sauce",
+            "it": "Brodo per la salsa piccante"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Ginger sauce and serving",
+        "fil": "Ginger sauce at panghain",
+        "it": "Salsa allo zenzero e per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Grated ginger for the sauce",
+            "fil": "Gadgad na luya para sa sauce",
+            "it": "Zenzero grattugiato per la salsa"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the ginger sauce",
+            "fil": "Asin para sa ginger sauce",
+            "it": "Sale per la salsa allo zenzero"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Light soy sauce",
+            "fil": "Light soy sauce",
+            "it": "Salsa di soia chiara"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "halal, no alcohol",
+            "fil": "halal, walang alak",
+            "it": "halal, senza alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "halal, no alcohol",
+            "fil": "halal, walang alak",
+            "it": "halal, senza alcol"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the chicken, water, salt, sliced ginger and whole spring onions in a big pot. Boil, then simmer very gently, covered.",
+        "fil": "Ilagay ang manok, tubig, asin, hiniwang luya at buong dahon ng sibuyas sa malaking kaldero. Pakuluin, tapos takpan at hinaan nang husto ang apoy.",
+        "it": "Metti in una pentola grande pollo, acqua, sale, zenzero a fette e cipollotti interi. Porta a bollore, poi copri e cuoci a fuoco bassissimo."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "Check the thickest part of the thigh shows 74 °C, or simmer longer. Then lift the chicken into the ice water.",
+        "fil": "Tiyaking 74 °C ang pinakamakapal na bahagi ng hita, o pakuluan pa. Saka hanguin ang manok at ilubog sa tubig na may yelo.",
+        "it": "Controlla che la parte più spessa della coscia segni 74 °C, o continua la cottura. Poi passa il pollo nell'acqua con ghiaccio."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Melt the chicken fat in a pan on low heat. Fry the rice garlic, rice ginger and rice in it.",
+        "fil": "Tunawin ang taba ng manok sa mahinang apoy. Igisa rito ang bawang, luya at bigas para sa kanin.",
+        "it": "Sciogli il grasso di pollo a fuoco basso. Tostaci l'aglio, lo zenzero e il riso."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the rice broth, pandan and lemongrass. Cover and cook on low heat until the rice is soft.",
+        "fil": "Ilagay ang sabaw para sa kanin, pandan at tanglad. Takpan at lutuin sa mahinang apoy hanggang lumambot.",
+        "it": "Aggiungi il brodo per il riso, pandan e citronella. Copri e cuoci piano finché il riso è tenero."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Blend the chillies, their garlic, ginger, salt and broth with the calamansi juice and sugar.",
+        "fil": "I-blender ang sili, bawang, luya, asin at sabaw nito kasama ang calamansi juice at asukal.",
+        "it": "Frulla peperoncini, aglio, zenzero, sale e brodo della salsa con succo di calamansi e zucchero."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil until shimmering. Pour it carefully over the grated sauce ginger and its salt.",
+        "fil": "Initin ang mantika hanggang kumislap. Maingat na ibuhos sa gadgad na luya at asin para sa sauce.",
+        "it": "Scalda l'olio finché tremola. Versalo con cautela sullo zenzero grattugiato per la salsa e sul suo sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Chop the chicken. Lay it over cucumber, spoon on light soy and sesame oil, and top with coriander.",
+        "fil": "Tadtarin ang manok. Ipatong sa pipino, lagyan ng light soy at sesame oil, at budburan ng wansoy.",
+        "it": "Taglia il pollo. Disponilo sul cetriolo, irroralo con soia chiara e olio di sesamo e aggiungi il coriandolo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the broth again. Serve it in cups with chopped spring onion, beside the rice, sauces and dark soy.",
+        "fil": "Pakuluin ulit ang sabaw. Ihain sa tasa na may tinadtad na dahon ng sibuyas, kasama ang kanin, sauces at dark soy.",
+        "it": "Riporta a bollore il brodo. Servilo in tazze con i cipollotti tritati, con riso, salse e soia scura."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Do not wash raw chicken, and clean hands, board and knife after it. The thigh must reach 74 °C, with no pink juice by the bone. Put leftover chicken and rice in the fridge within 2 hours.",
+    "fil": "Huwag hugasan ang hilaw na manok, at linisin ang kamay, sangkalan at kutsilyo pagkatapos. Dapat umabot sa 74 °C ang hita, walang mapulang katas sa buto. Ilagay sa ref ang tirang manok at kanin sa loob ng 2 oras.",
+    "it": "Non lavare il pollo crudo e pulisci dopo mani, tagliere e coltello. La coscia deve arrivare a 74 °C, senza succhi rosati vicino all'osso. Metti in frigo pollo e riso avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/hainanese-chicken-rice",
+      "title": "Hainanese chicken rice (SBS Food)"
+    },
+    {
+      "url": "https://www.hungryhuy.com/hainanese-chicken-rice/",
+      "title": "Hainanese Chicken Rice (Hungry Huy)"
+    },
+    {
+      "url": "https://www.scmp.com/cooking/recipe/how-make-hainan-chicken-rice/article/3051460",
+      "title": "How to make Hainan chicken rice (SCMP)"
+    }
+  ],
+  "unsure": "Amounts and times are ordinary ones from search extracts; the pages were not read. The jelly under the skin in the close picture comes from the ice bath. How long the chicken takes depends on its size, so check the temperature. The sauce on the plate is guessed to be light soy and sesame oil. Nobody has cooked this yet."
+}

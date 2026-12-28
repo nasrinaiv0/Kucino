@@ -1,0 +1,338 @@
+{
+  "id": "tteokbokki",
+  "about": {
+    "en": "Chewy rice cakes and fish cakes in a sweet, hot red sauce made with anchovy and kelp stock. Topped with boiled eggs and spring onion.",
+    "fil": "Makunat na rice cake at fish cake sa matamis at maanghang na pulang sauce na gawa sa sabaw ng dilis at kelp. May nilagang itlog at dahon ng sibuyas sa ibabaw.",
+    "it": "Gnocchi di riso gommosi e sfoglie di pesce in una salsa rossa dolce e piccante, con brodo di alici e alga kombu. Sopra, uova sode e cipollotto."
+  },
+  "drink": {
+    "en": "Barley tea",
+    "fil": "Barley tea (tsaa ng sebada)",
+    "it": "Tè d'orzo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 35,
+    "wait": 10
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Rice cakes (tteok), cylinder shape",
+            "fil": "Rice cake (tteok), pahaba",
+            "it": "Gnocchi di riso coreani (tteok) a bastoncino"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh or thawed",
+            "fil": "sariwa o natunaw na",
+            "it": "freschi o scongelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice cakes",
+            "fil": "Tubig na pambabad sa rice cake",
+            "it": "Acqua per gli gnocchi di riso"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm, for soaking",
+            "fil": "maligamgam, pambabad",
+            "it": "tiepida, per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Korean fish cake sheets",
+            "fil": "Korean fish cake",
+            "it": "Sfoglie di pesce coreane (eomuk)"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cut in squares or triangles",
+            "fil": "hiniwang parisukat o tatsulok",
+            "it": "a quadrati o triangoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the eggs",
+            "fil": "Tubig para sa itlog",
+            "it": "Acqua per le uova"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced on a slant",
+            "fil": "hiniwa nang pahilis",
+            "it": "a rondelle oblique"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Tinostang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Stock",
+        "fil": "Sabaw",
+        "it": "Brodo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried anchovies, large",
+            "fil": "Malalaking tuyong dilis",
+            "it": "Alici secche grandi"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "heads and dark insides removed",
+            "fil": "tanggal ang ulo at itim na bituka",
+            "it": "senza testa e interiora scure"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried kelp (dasima)",
+            "fil": "Tuyong kelp (dasima)",
+            "it": "Alga kombu secca"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the stock",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Gochujang (Korean chili paste)",
+            "fil": "Gochujang (Korean chili paste)",
+            "it": "Gochujang (pasta di peperoncino coreana)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for alcohol",
+            "fil": "tingnan sa label kung may alak",
+            "it": "controlla che non contenga alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Gochugaru (Korean chili flakes)",
+            "fil": "Gochugaru (Korean chili flakes)",
+            "it": "Gochugaru (peperoncino coreano in fiocchi)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice syrup or honey",
+            "fil": "Rice syrup o pulot",
+            "it": "Sciroppo di riso o miele"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the rice cakes in their warm water while you cook the rest. Separate any that stick.",
+        "fil": "Ibabad ang rice cake sa maligamgam na tubig habang niluluto ang iba. Paghiwalayin ang magkakadikit.",
+        "it": "Ammolla gli gnocchi di riso nella loro acqua tiepida mentre prepari il resto. Stacca quelli uniti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Boil the eggs in their water until the yolks are firm. Cool in cold water and peel.",
+        "fil": "Ilaga ang itlog sa tubig nito hanggang buo na ang pula. Palamigin sa malamig na tubig at balatan.",
+        "it": "Lessa le uova nella loro acqua finché il tuorlo è sodo. Raffreddale e sgusciale."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Simmer the anchovies and kelp in the stock water. Lift them out and throw them away.",
+        "fil": "Pakuluan nang mahina ang dilis at kelp sa tubig para sa sabaw. Hanguin at itapon ang mga ito.",
+        "it": "Fai sobbollire alici e alga nell'acqua del brodo. Poi toglile e buttale."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir the gochujang, chili flakes, soy sauce, syrup, sugar and garlic into the stock. Bring to a boil.",
+        "fil": "Ihalo sa sabaw ang gochujang, chili flakes, toyo, syrup, asukal at bawang. Pakuluan.",
+        "it": "Sciogli nel brodo gochujang, peperoncino, salsa di soia, sciroppo, zucchero e aglio. Porta a bollore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Drain the rice cakes and add them with the fish cakes. Simmer, stirring so nothing sticks.",
+        "fil": "Patuluin ang rice cake at ilagay kasama ang fish cake. Pakuluan nang mahina at haluin para hindi dumikit.",
+        "it": "Scola gli gnocchi e uniscili alle sfoglie di pesce. Cuoci piano, mescolando perché non attacchino."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the eggs and spring onions. Cook until the sauce is thick and the rice cakes are soft.",
+        "fil": "Ilagay ang itlog at dahon ng sibuyas. Lutuin hanggang lumapot ang sauce at lumambot ang rice cake.",
+        "it": "Aggiungi uova e cipollotti. Cuoci finché la salsa è densa e gli gnocchi sono morbidi."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Cut the eggs in half, sprinkle with sesame seeds and serve hot.",
+        "fil": "Hatiin ang itlog, budburan ng linga at ihain nang mainit.",
+        "it": "Taglia le uova a metà, spargi il sesamo e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Rice cakes are very chewy and can choke: cut them small for young children and older people, and eat slowly. Put leftovers in the fridge within 2 hours.",
+    "fil": "Napakakunat ng rice cake at puwedeng makabara: hiwain nang maliliit para sa bata at matatanda, at dahan-dahang kumain. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Gli gnocchi di riso sono molto gommosi e possono soffocare: tagliali piccoli per bambini e anziani e mangia piano. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.maangchi.com/recipe/tteokbokki",
+      "title": "Tteokbokki - Maangchi"
+    },
+    {
+      "url": "https://mykoreankitchen.com/tteokbokki-spicy-rice-cakes/",
+      "title": "Tteokbokki (spicy rice cakes) - My Korean Kitchen"
+    },
+    {
+      "url": "https://www.beyondkimchee.com/spicy-korean-rice-cakes",
+      "title": "Tteokbokki (Korean street-style spicy rice cakes) - Beyond Kimchee"
+    }
+  ],
+  "unsure": "The golden syrup in the ingredients picture is read as rice syrup or honey. Sauce amounts are ordinary ones for 4, scaled from search extracts; the pages were not read. The side dishes in the pictures (seaweed rolls, dumplings, yellow radish, broth) are not part of this recipe. Nobody has cooked this yet."
+}
