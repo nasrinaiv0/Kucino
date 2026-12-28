@@ -38,6 +38,7 @@ export const Documents = z.strictObject({
   privacy: document('privacy'),
   terms: document('terms'),
   delete: document('delete'),
+  account: document('account'),
   support: document('support'),
 })
 export type Documents = z.infer<typeof Documents>

@@ -9,11 +9,12 @@ import { SETTINGS, stepBack } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
 import { action, el, t, tongue } from '../ui.ts'
 
-export type Reading = 'privacy' | 'terms' | 'delete' | 'licences' | 'help'
+export type Reading = 'privacy' | 'terms' | 'delete' | 'account' | 'licences' | 'help'
 const NAMES: Record<Reading, () => string> = {
   privacy: () => t('Privacy policy', 'Patakaran sa privacy', 'Informativa sulla privacy'),
   terms: () => t('Terms of use', 'Mga tuntunin ng paggamit', 'Termini di utilizzo'),
   delete: () => t('Erase your data', 'Burahin ang datos mo', 'Cancella i tuoi dati'),
+  account: () => t('Delete your account', 'Burahin ang account mo', 'Elimina il tuo account'),
   licences: () => t('Licences', 'Mga lisensya', 'Licenze'),
   help: () => t('Help', 'Tulong', 'Aiuto'),
 }
@@ -23,7 +24,9 @@ export const readingName = (what: Reading) => NAMES[what]()
 export function readingAt(kind: string | undefined, id: string | undefined): Reading | null {
   if (kind === 'help') return id ? null : 'help'
   if (kind !== 'legal') return null
-  return id === 'privacy' || id === 'terms' || id === 'delete' || id === 'licences' ? id : null
+  return id === 'privacy' || id === 'terms' || id === 'delete' || id === 'account' || id === 'licences'
+    ? id
+    : null
 }
 export function readingPage(what: Reading): Page {
   const name = readingName(what)

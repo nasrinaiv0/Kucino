@@ -6,7 +6,7 @@ export const SITE = 'https://kucino.nasrinai.com'
 export const PRIVACY_MAIL = 'dpo@nasrinai.com'
 export const SUPPORT_MAIL = 'support@nasrinai.com'
 
-export type LegalId = 'privacy' | 'terms' | 'delete' | 'support'
+export type LegalId = 'privacy' | 'terms' | 'delete' | 'account' | 'support'
 /** `address` is the short one given to the stores, `file` what the web build holds, `inApp` the page of the app. */
 export type LegalPage = { id: LegalId; address: string; file: string; inApp: string; short: string }
 export const LEGAL_PAGES: readonly LegalPage[] = [
@@ -18,6 +18,13 @@ export const LEGAL_PAGES: readonly LegalPage[] = [
     file: 'delete-data.html',
     inApp: '#/legal/delete',
     short: 'Erase data',
+  },
+  {
+    id: 'account',
+    address: '/delete-account',
+    file: 'delete-account.html',
+    inApp: '#/legal/account',
+    short: 'Delete account',
   },
   { id: 'support', address: '/support', file: 'support.html', inApp: '#/help', short: 'Help' },
 ]

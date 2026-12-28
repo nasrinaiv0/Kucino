@@ -18,6 +18,7 @@ const TEXTS: Record<Exclude<Reading, 'licences' | 'help'>, LegalDocument> = {
   privacy: documents.privacy,
   terms: documents.terms,
   delete: documents.delete,
+  account: documents.account,
 }
 /**
  * A line of a text. The phone apps open no mail and no outside address, so those stay words to

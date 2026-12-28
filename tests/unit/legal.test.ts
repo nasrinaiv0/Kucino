@@ -39,11 +39,12 @@ const PUBLISHED: Record<string, string> = {
   'privacy 2026-12-28.1': '298ace3239c0c7c51f6e917ccd0cc0ab385cedca404920054438181538ab1fed',
   'terms 2026-12-28.1': '74fd1310953e332cf4b64f58b689c762a6830718c48fac5698936f0a4965aefc',
   'delete 2026-12-28.1': '3e60bce339f274f23e76d3012af18bf0876d942cd53138904409ffb7c0349831',
+  'account 2026-12-28.1': '02e3dc505a8c4fa4156b55272db86855e381b2569b34a7e20dc56f36885c86b0',
   'support 2026-12-28.1': 'a6a25a945d91d77517ed6dbd5f6ecdfed77653cf81e66398827a90ea61d9cb61',
 }
 
-test('the four documents are whole, and each says which version it is', () => {
-  assert.deepEqual(Object.keys(documents), ['privacy', 'terms', 'delete', 'support'])
+test('the five documents are whole, and each says which version it is', () => {
+  assert.deepEqual(Object.keys(documents), ['privacy', 'terms', 'delete', 'account', 'support'])
   for (const doc of all) {
     assert.match(doc.version, /^\d{4}-\d{2}-\d{2}\.\d+$/, doc.id)
     assert.doesNotThrow(() => dayOf(doc.version), doc.id)
@@ -93,7 +94,7 @@ test('every document gives both addresses to write to, and names who is behind K
     assert.ok(text.includes(PRIVACY_MAIL), `${doc.id}: ${PRIVACY_MAIL}`)
     assert.ok(text.includes(SUPPORT_MAIL), `${doc.id}: ${SUPPORT_MAIL}`)
   }
-  for (const doc of [documents.privacy, documents.terms, documents.delete])
+  for (const doc of [documents.privacy, documents.terms, documents.delete, documents.account])
     assert.ok(lines(doc).join('\n').includes('Kucino is a product of NasrinAI'), doc.id)
   // No other address to write to has slipped in.
   const mails = all.flatMap(
@@ -127,8 +128,10 @@ test('no promise is made that the code does not keep', () => {
   // A time to answer is something we aim for, never a promise nobody has agreed to keep.
   for (const doc of all)
     for (const line of lines(doc)) if (line.includes('30 days')) assert.match(line, /\baim\b/, line)
-  // No account exists, so the word only ever stands behind "no".
-  for (const doc of all)
+  // No account exists, so the word only ever stands behind "no". The page the stores ask for about
+  // deleting an account is the one that may use it, and it says first that there is none today.
+  assert.match(lines(documents.account).join(' '), /Kucino has no accounts today\./)
+  for (const doc of all.filter(({ id }) => id !== 'account'))
     for (const line of lines(doc))
       assert.doesNotMatch(line, /(?<!\bno )\b(?:accounts?|passwords?)\b|card number/i, `${doc.id}: ${line}`)
 })
@@ -246,10 +249,11 @@ test('the privacy policy has every part the stores and the law ask about', () =>
 test('a short address leads to its page, and to nothing else', () => {
   assert.deepEqual(
     LEGAL_PAGES.map(({ address }) => address),
-    ['/privacy', '/terms', '/delete-data', '/support'],
+    ['/privacy', '/terms', '/delete-data', '/delete-account', '/support'],
   )
   assert.equal(publicFile('/privacy'), 'privacy.html')
   assert.equal(publicFile('/delete-data/'), 'delete-data.html')
+  assert.equal(publicFile('/delete-account'), 'delete-account.html')
   assert.equal(publicFile('/support'), 'support.html')
   for (const path of ['/', '/privacy.html', '/privacy/x', '/Privacy', '/legal', '//privacy'])
     assert.equal(publicFile(path), null, path)

@@ -22,6 +22,7 @@ const IN_APP = [
   ['#/legal/privacy', 'Privacy policy', 'In short'],
   ['#/legal/terms', 'Terms of use', 'Who provides Kucino'],
   ['#/legal/delete', 'Erase your data', 'Erase inside the app'],
+  ['#/legal/account', 'Delete your account', 'Two choices'],
   ['#/help', 'Help', 'What do the allergy marks mean?'],
 ] as const
 for (const [address, name, first] of IN_APP)
@@ -269,7 +270,14 @@ test('the words are not part of what the app loads first, and are kept for later
   for (const name of words) expect(worker).toContain(`/${name.split('/').at(-1)}`)
   expect(worker).toContain('/licences.json')
   const files = z.array(z.string()).parse(JSON.parse(await readFile('build/files.json', 'utf8')))
-  for (const file of ['privacy.html', 'terms.html', 'delete-data.html', 'support.html', 'licences.json'])
+  for (const file of [
+    'privacy.html',
+    'terms.html',
+    'delete-data.html',
+    'delete-account.html',
+    'support.html',
+    'licences.json',
+  ])
     expect(files).toContain(file)
   expect(files.filter((file) => /^legal-[0-9a-f]{16}\.css$/.test(file))).toHaveLength(1)
 })
@@ -278,6 +286,7 @@ const PUBLIC = [
   ['/privacy', 'Privacy policy'],
   ['/terms', 'Terms of use'],
   ['/delete-data', 'Erase your Kucino data'],
+  ['/delete-account', 'Delete your Kucino account'],
   ['/support', 'Help'],
 ] as const
 for (const [address, name] of PUBLIC)
@@ -304,7 +313,7 @@ for (const [address, name] of PUBLIC)
       'href',
       'mailto:dpo@nasrinai.com',
     )
-    await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(4)
+    await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(5)
     await reads(page)
     expect(refused).toEqual([])
     // With a slash at its end it is the same page.

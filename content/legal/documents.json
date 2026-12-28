@@ -30,7 +30,9 @@
       },
       {
         "heading": "What stays on your device",
-        "paragraphs": ["Kucino keeps these on the device you use:"],
+        "paragraphs": [
+          "Kucino keeps these on the device you use:"
+        ],
         "list": [
           "Your allergies, the foods you leave out and your favourite foods.",
           "How you eat, such as vegetarian or halal, and the countries whose food you like.",
@@ -51,7 +53,9 @@
       },
       {
         "heading": "What is sent for a plan, and not kept",
-        "paragraphs": ["When you ask for a plan, your device sends Kucino’s server what the plan needs:"],
+        "paragraphs": [
+          "When you ask for a plan, your device sends Kucino’s server what the plan needs:"
+        ],
         "list": [
           "Your allergies, the foods you leave out and your favourite foods.",
           "How you eat, and the meat you chose.",
@@ -134,7 +138,10 @@
           "Kucino asks for the version of the player that YouTube calls privacy-enhanced. Even so, once you press play, YouTube may keep its own information on your device and may load Google’s advertising services.",
           "Kucino does not see what YouTube collects and does not control it. YouTube’s terms and Google’s privacy policy apply to the video:"
         ],
-        "list": ["https://www.youtube.com/t/terms", "https://policies.google.com/privacy"]
+        "list": [
+          "https://www.youtube.com/t/terms",
+          "https://policies.google.com/privacy"
+        ]
       },
       {
         "heading": "Links to other sites",
@@ -173,14 +180,18 @@
       },
       {
         "heading": "Why we use this information",
-        "paragraphs": ["Where the law asks for a legal reason, these are ours."],
+        "paragraphs": [
+          "Where the law asks for a legal reason, these are ours."
+        ],
         "list": [
           "To give you what you asked for: recipes, plans, saved dishes, cooking, the cookie and the offline copy.",
           "Your permission, which you can take back: allergies and how you eat, the microphone, the iCloud copy and playing a YouTube video.",
           "Our interest in a safe, working service: limits against misuse and fixing faults.",
           "A legal duty: answering privacy requests."
         ],
-        "after": ["We get all of this from you and your device. We get nothing about you from anyone else."]
+        "after": [
+          "We get all of this from you and your device. We get nothing about you from anyone else."
+        ]
       },
       {
         "heading": "No ads, no sale, no tracking",
@@ -192,7 +203,9 @@
       },
       {
         "heading": "How long things stay",
-        "paragraphs": ["We would rather tell you what is true today than promise a period we have not set."],
+        "paragraphs": [
+          "We would rather tell you what is true today than promise a period we have not set."
+        ],
         "list": [
           "On your device: until you erase your data, clear the site’s storage in your browser or remove the app.",
           "The cookie: 7 days.",
@@ -345,7 +358,9 @@
       },
       {
         "heading": "Fair use",
-        "paragraphs": ["Use Kucino for yourself and the people you cook for. Please do not:"],
+        "paragraphs": [
+          "Use Kucino for yourself and the people you cook for. Please do not:"
+        ],
         "list": [
           "Break into Kucino, or try to.",
           "Flood it with automatic requests.",
@@ -353,7 +368,9 @@
           "Pass Kucino or its content off as your own.",
           "Use it to break the law."
         ],
-        "after": ["We may limit requests to keep Kucino working for everyone."]
+        "after": [
+          "We may limit requests to keep Kucino working for everyone."
+        ]
       },
       {
         "heading": "Kucino’s name, design and content",
@@ -480,6 +497,64 @@
         "paragraphs": [
           "Write to dpo@nasrinai.com or support@nasrinai.com. We will tell you honestly what we can and cannot do.",
           "You can also complain to the Philippine National Privacy Commission or to the data protection authority where you live."
+        ]
+      }
+    ]
+  },
+  "account": {
+    "id": "account",
+    "title": "Delete your Kucino account",
+    "version": "2026-12-28.1",
+    "sections": [
+      {
+        "heading": "Two choices",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI. This page is about removing everything for good. To clear your data and keep using Kucino, see https://kucino.nasrinai.com/delete-data"
+        ]
+      },
+      {
+        "heading": "Today there is no account",
+        "paragraphs": [
+          "Kucino has no accounts today. You use it without a name, an e-mail address or a password, so there is no account to delete.",
+          "If Kucino ever offers accounts, you will be able to delete yours inside the app, and this page will say how before that starts."
+        ]
+      },
+      {
+        "heading": "Remove everything for good",
+        "paragraphs": [
+          "Do it in this order:"
+        ],
+        "list": [
+          "Open Kucino. Press the small person button, then the gear.",
+          "Press “Your data”, then “Erase my data”, then “Erase it”.",
+          "Wait until Kucino says that the server erased too.",
+          "Remove the app from your phone. In a browser, clear the storage of kucino.nasrinai.com."
+        ],
+        "after": [
+          "There is no way back. We cannot restore what you erased."
+        ]
+      },
+      {
+        "heading": "What goes",
+        "paragraphs": [
+          "Your allergies and how you eat, your plans, your saved and cooked dishes and the offline copy go from your device.",
+          "What the server holds under your random number goes too: saved dishes, cooking in progress, cooked dishes and the records of your cooking.",
+          "Removing the app, or clearing the browser’s storage, takes the rest: your language and the look of the app."
+        ]
+      },
+      {
+        "heading": "What we may still hold",
+        "paragraphs": [
+          "The company that hosts Kucino may keep its own records of internet addresses. We have not yet confirmed what it records and for how long.",
+          "E-mails you sent us stay in our mailbox until you ask us to delete them."
+        ]
+      },
+      {
+        "heading": "If you cannot open the app",
+        "paragraphs": [
+          "Write to dpo@nasrinai.com with the words Delete my data in the subject. Kucino knows no name and no address, so send your random number if you have it. It is in a copy made with “Download a copy”. Without it we cannot tell which rows are yours, and we will say so.",
+          "We aim to answer within 30 days, or sooner where your law asks for it.",
+          "For other help, write to support@nasrinai.com."
         ]
       }
     ]
