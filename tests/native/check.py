@@ -240,8 +240,11 @@ class TestNative(unittest.TestCase):
                 text = re.sub(r"#selector\((\w+)\)", r'Selector("\1")', source.read_text())
                 copies.append(Path(directory) / source.name)
                 copies[-1].write_text(text.replace("@objc ", ""))
-            run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
-                "-module-name", "KucinoDemo", "-I", directory, *copies)
+            # Once as the simulator's demo and once as the app people install, whose module is named
+            # after the product and which is given the live address.
+            for module in (["-module-name", "KucinoDemo"], ["-module-name", STORE["name"], "-D", "KUCINO_STORE"]):
+                run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
+                    *module, "-I", directory, *copies)
 
     def test_swift_syntax(self):
         run("swiftc", "-frontend", "-parse", *sorted(IOS.glob("*.swift")))
@@ -327,6 +330,10 @@ class TestNative(unittest.TestCase):
         for density, size in (("mdpi", 108), ("hdpi", 162), ("xhdpi", 216), ("xxhdpi", 324), ("xxxhdpi", 432)):
             layer = ANDROID / f"res/mipmap-{density}/ic_launcher_foreground.png"
             self.assertEqual(header(layer), (size, size, 8, 6))
+        # Google Play's listing icon: 512 by 512, 32-bit PNG, at most 1,024 KB.
+        listing = ROOT / "store/google-play/icon.png"
+        self.assertEqual(header(listing), (512, 512, 8, 6))
+        self.assertLessEqual(listing.stat().st_size, 1024 * 1024)
 
     def test_launch_colours(self):
         """Both apps open on the first page's own background, so nothing flashes."""

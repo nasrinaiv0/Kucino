@@ -121,14 +121,14 @@ Change the answers before a build that does one of these:
 - **Can people ask for their data to be deleted?** Yes: *Erase my data* in Settings, and `https://kucino.nasrinai.com/delete-data`. That page must be live first.
 - **What is every type below used for?** App functionality.
 
-| Data type | Collected | Only processed for a moment | Required or optional | What it is |
-| --- | --- | --- | --- | --- |
-| Health info | Yes | Yes | Optional | Allergies, diet and foods left out, sent with each plan. Google's list does not name them. Health info is the careful choice |
-| Other user-generated content | Yes | Yes | Optional | Words typed to the plan page |
-| Other info (Personal info) | Yes | Yes | Optional | Budget, household, own prices, the hour and the country worked out from the time zone. No type fits well. **Codex decides** whether this row is needed |
-| App interactions (App activity) | Yes | No | Optional | Hearts, cooking in progress and cooked dishes, kept under the random number |
-| Device or other IDs | Yes | No | Required | The random number |
-| Diagnostics (App info and performance) | Yes, to be careful | No | Required | The web host's record of requests. Not checked at the host |
+| Data type | Collected | Only processed for a moment | Required or optional | What it is | Why this answer |
+| --- | --- | --- | --- | --- | --- |
+| Health info | Yes | Yes | Optional | Allergies, diet and foods left out | They leave the phone with each request for a plan, and Google counts that. The server uses them for the sums and neither stores nor logs them (`apps/api/server.ts`). Google's list does not name allergies or diet; Health info is the careful choice. Nobody has to answer the questions |
+| Other user-generated content | Yes | Yes | Optional | Words typed to the plan page | The same: sent with the request, read by fixed rules, not kept |
+| Other info (Personal info) | Yes | Yes | Optional | Budget, household, own prices, the hour and the country worked out from the time zone | The same. No type fits well. **Codex decides** whether this row is needed |
+| App interactions (App activity) | Yes | No | Optional | Hearts, cooking in progress and cooked dishes | Kept on the server so they can be shown again (`apps/api/store.ts`). The app works without a heart or a cooked dish |
+| Device or other IDs | Yes | No | Required | The random number | Kept beside the rows above, and sent with every request (`apps/api/http.ts`). No account, name or advertising number |
+| Diagnostics (App info and performance) | Yes, to be careful | No | Required | The web host's record of requests: internet address, time and path | Our code writes no log, but a web host keeps one. **Not checked** at the host |
 
 Answer **No** to location, contacts, photos and videos, files, calendar, messages, financial info, web browsing and installed apps. Answer **No** to audio: `RECORD_AUDIO` is asked for, but speech is turned into words on the phone (`Voice.java`, `createOnDeviceSpeechRecognizer`) and no sound is sent. **Not tried on a phone.**
 

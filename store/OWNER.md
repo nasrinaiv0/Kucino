@@ -13,7 +13,7 @@ Kucino's two apps are ready to be built for the stores, up to the signature. Sig
 
 ## 1. Codemagic or GitHub
 
-You need one of the two for each app. GitHub builds Android on a free Linux machine. A Mac costs money on both. On GitHub the workflow is *Actions, Native build, Run workflow*. On Codemagic the workflows are in `codemagic.yaml`.
+You need one of the two for each app. GitHub builds Android on a Linux machine, which costs nothing for a public repository. A Mac is billed by the minute on Codemagic, and on GitHub unless your plan covers it: look up the price before the first run. On GitHub the workflow is *Actions, Native build, Run workflow*. On Codemagic the workflows are in `codemagic.yaml`.
 
 | # | Step | Needed |
 | --- | --- | --- |
