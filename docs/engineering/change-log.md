@@ -901,3 +901,9 @@ The owner asked for a separate page for settings and for the person, on the patt
 
 - The owner sent a picture of a gear: six teeth and a round hole. It was drawn anew after that picture (`Settings` in `tools/icons.ts`) and takes the place of the softer wheel wherever the settings are named.
 - **Tests:** looked at beside the picture and in the app, light and dark. The browser tests of the settings and of "Me" ran again.
+
+## 29 December, three-cup chicken in 3D (Claude)
+
+- **A new dish in 3D,** built piece by piece from the owner's picture: iron pot with its handles, eight pieces of chicken with their bones, garlic, ginger, chilli, basil and the bubbling sauce. The C++ forge was the last step.
+- **Checked beside its photograph** by a separate reviewer: 8 of 10. **Inferred:** the outside and underside of the pot and the undersides of the pieces, because the picture shows them from above only. The bamboo mat, the rice and the tea are not part of the model.
+- **137,176 triangles in full,** 2.7 MB; 1.6 MB for lighter phones; one still of 0.2 MB.
