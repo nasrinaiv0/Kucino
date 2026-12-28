@@ -604,3 +604,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Weight:** a picture behind a dish may be 25 KB at most. Stills now come in three sizes: 288, 480 and 760 px.
 - **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
 - **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.
+
+## 28 December, 110 more recipes (Claude)
+
+- **Nearly every dish of the menu has a recipe now:** 327 written ones in `content/menu/recipes`, and four full ones. Only Khorkhog still says "coming soon": it needs stones at 230 °C in a closed pot, and nothing found shows that this is safe in a home kitchen.
+- **How they came to be:** each was written for Kucino after comparing at least two published recipes, in English, Filipino and Italian, to match the owner's pictures. A second helper who had not written them read all of them and made 321 corrections, 61 for safety and 81 for allergens.
+- **What nobody has done:** cooked them, or read more of the published recipes than a search shows. 46 of the dishes have only a picture of their ingredients, so the finished dish could not be compared.
+- **Diet facts** in `content/menu/diet.json` now follow the written recipes. Where halal turns on a bought sauce, the dish is not marked.
+- **Chilli crab:** the seller kills and cleans the crab, so that nobody has to do it at home.
+- **Tests:** `tests/unit/drafts.test.ts` names the one dish that is still to come; the other rules for written recipes hold for all of them.
+- **Explore:** the dishes that got a recipe have a shelf of their own. Only Khorkhog stands under "Coming soon".
+- **Fixed, an old fault:** a page is drawn a moment before the browser shows it. What the server said in between was lost, so about one visit in twelve to Home had no favourites, and could have missed saved dishes. The page now catches up when it appears. `tests/e2e/hearts.spec.ts` holds the page back on purpose to prove it.

@@ -101,6 +101,23 @@ test('Home shows the three dishes most people love, cook, and love after cooking
   await expect(page.locator('.catalog-item', { hasText: 'Kare' }).locator('.people')).toHaveCount(0)
 })
 
+test('numbers that come while a page is still fading in are not lost', async ({ page }) => {
+  await crowd(page)
+  // The old page goes on being shown for a second, as on a phone with much to draw.
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document)
+    document.startViewTransition = (update) =>
+      start(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        if (typeof update === 'function') await update()
+      })
+  })
+  const answered = page.waitForResponse('**/v1/popular')
+  await page.goto('/#/')
+  await answered
+  await expect(top(page).getByRole('heading', { name: 'Everyone’s favourites' })).toBeVisible()
+})
+
 test('a phone that froze the app half-way through asking still gets the numbers', async ({ page }) => {
   await page.clock.install()
   let answer = () => {}

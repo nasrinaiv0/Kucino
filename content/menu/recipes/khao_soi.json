@@ -1,453 +1,453 @@
 {
- "id": "khao_soi",
- "about": {
-  "en": "Egg noodles and chicken drumsticks in a coconut curry soup, with crisp fried noodles on top. Pickled greens, shallot and lime come with it.",
-  "fil": "Egg noodles at drumstick ng manok sa sabaw na curry na may gata, may malutong na pritong noodles sa ibabaw. May burong mustasa, sibuyas at lime.",
-  "it": "Noodles all'uovo e fusi di pollo in una zuppa al curry e cocco, con noodles fritti croccanti sopra. Si servono con foglie di senape in salamoia, scalogno e lime."
- },
- "drink": {
-  "en": "Iced lemongrass tea",
-  "fil": "Malamig na tsaa na tanglad",
-  "it": "Tè freddo alla citronella"
- },
- "serves": 4,
- "minutes": {
-  "prep": 30,
-  "cook": 55,
-  "wait": 15
- },
- "place": {
-  "en": "Chiang Mai, northern Thailand",
-  "fil": "Chiang Mai, hilagang Thailand",
-  "it": "Chiang Mai, Thailandia del Nord"
- },
- "parts": [
-  {
-   "name": null,
-   "lines": [
+  "id": "khao_soi",
+  "about": {
+    "en": "Egg noodles and chicken drumsticks in a coconut curry soup, with crisp fried noodles on top. Pickled greens, shallot and lime come with it.",
+    "fil": "Egg noodles at drumstick ng manok sa sabaw na curry na may gata, may malutong na pritong noodles sa ibabaw. May burong mustasa, sibuyas at lime.",
+    "it": "Noodles all'uovo e fusi di pollo in una zuppa al curry e cocco, con noodles fritti croccanti sopra. Si servono con foglie di senape in salamoia, scalogno e lime."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Malamig na tsaa na tanglad",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 55,
+    "wait": 15
+  },
+  "place": {
+    "en": "Chiang Mai",
+    "fil": "Chiang Mai",
+    "it": "Chiang Mai"
+  },
+  "parts": [
     {
-     "food": {
-      "en": "Chicken drumsticks",
-      "fil": "Drumstick ng manok",
-      "it": "Fusi di pollo"
-     },
-     "amount": {
-      "min": "8",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "halal",
-      "fil": "halal",
-      "it": "halal"
-     }
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken drumsticks",
+            "fil": "Drumstick ng manok",
+            "it": "Fusi di pollo"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Panutsa o palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh egg noodles",
+            "fil": "Sariwang egg noodles",
+            "it": "Noodles all'uovo freschi"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per i noodles"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg noodles for frying",
+            "fil": "Egg noodles na ipiprito",
+            "it": "Noodles all'uovo da friggere"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh, patted dry",
+            "fil": "sariwa, pinunasan hanggang tuyo",
+            "it": "freschi, ben asciugati"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Coconut milk",
-      "fil": "Gata",
-      "it": "Latte di cocco"
-     },
-     "amount": {
-      "min": "800",
-      "unit": "ml"
-     }
+      "name": {
+        "en": "Curry paste",
+        "fil": "Curry paste",
+        "it": "Pasta di curry"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the chillies",
+            "fil": "Mainit na tubig para sa sili",
+            "it": "Acqua calda per i peperoncini"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom pods",
+            "fil": "Black cardamom",
+            "it": "Baccelli di cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Galangal",
+            "fil": "Galangal (langkawas)",
+            "it": "Galanga"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh turmeric",
+            "fil": "Sariwang luyang dilaw",
+            "it": "Curcuma fresca"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white part, sliced thin",
+            "fil": "puting bahagi, hiniwa nang manipis",
+            "it": "parte bianca, a rondelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
     },
     {
-     "food": {
-      "en": "Water",
-      "fil": "Tubig",
-      "it": "Acqua"
-     },
-     "amount": {
-      "min": "400",
-      "unit": "ml"
-     }
-    },
-    {
-     "food": {
-      "en": "Soy sauce",
-      "fil": "Toyo",
-      "it": "Salsa di soia"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tbsp"
-     },
-     "how": {
-      "en": "with no added alcohol",
-      "fil": "walang dagdag na alak",
-      "it": "senza alcol aggiunto"
-     }
-    },
-    {
-     "food": {
-      "en": "Palm sugar",
-      "fil": "Panutsa o palm sugar",
-      "it": "Zucchero di palma"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tbsp"
-     }
-    },
-    {
-     "food": {
-      "en": "Fresh egg noodles",
-      "fil": "Sariwang egg noodles",
-      "it": "Noodles all'uovo freschi"
-     },
-     "amount": {
-      "min": "400",
-      "unit": "g"
-     }
-    },
-    {
-     "food": {
-      "en": "Water for the noodles",
-      "fil": "Tubig para sa noodles",
-      "it": "Acqua per i noodles"
-     },
-     "amount": {
-      "min": "2000",
-      "unit": "ml"
-     }
-    },
-    {
-     "food": {
-      "en": "Egg noodles for frying",
-      "fil": "Egg noodles na ipiprito",
-      "it": "Noodles all'uovo da friggere"
-     },
-     "amount": {
-      "min": "100",
-      "unit": "g"
-     },
-     "how": {
-      "en": "fresh, patted dry",
-      "fil": "sariwa, pinunasan hanggang tuyo",
-      "it": "freschi, ben asciugati"
-     }
-    },
-    {
-     "food": {
-      "en": "Oil for frying",
-      "fil": "Mantika pamprito",
-      "it": "Olio per friggere"
-     },
-     "amount": {
-      "min": "300",
-      "unit": "ml"
-     }
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pickled mustard greens",
+            "fil": "Burong mustasa",
+            "it": "Foglie di senape in salamoia"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained, chopped",
+            "fil": "pinatulo, hiniwa",
+            "it": "scolate, tagliate"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots to serve",
+            "fil": "Sibuyas tagalog na panghain",
+            "it": "Scalogni per servire"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Lime o dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa sa apat",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Chili oil with flakes",
+            "fil": "Chili oil na may siling durog",
+            "it": "Olio al peperoncino con i fiocchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "name": {
-    "en": "Curry paste",
-    "fil": "Curry paste",
-    "it": "Pasta di curry"
-   },
-   "lines": [
+  ],
+  "steps": [
     {
-     "food": {
-      "en": "Dried red chillies",
-      "fil": "Tuyong siling pula",
-      "it": "Peperoncini rossi secchi"
-     },
-     "amount": {
-      "min": "8",
-      "unit": "piece"
-     }
+      "text": {
+        "en": "Soak the chillies in the hot water. Drain. Toast the coriander and cardamom seeds in a dry pan; discard the pods.",
+        "fil": "Ibabad ang sili sa mainit na tubig. Patuluin. I-toast sa tuyong kawali ang buto ng wansoy at cardamom; itapon ang balat.",
+        "it": "Ammolla i peperoncini nell'acqua calda. Scolali. Tosta semi di coriandolo e cardamomo in padella; butta i baccelli."
+      },
+      "minutes": 15
     },
     {
-     "food": {
-      "en": "Hot water for the chillies",
-      "fil": "Mainit na tubig para sa sili",
-      "it": "Acqua calda per i peperoncini"
-     },
-     "amount": {
-      "min": "200",
-      "unit": "ml"
-     }
+      "text": {
+        "en": "Blend or pound the chillies, toasted seeds and all other paste ingredients until smooth. Loosen with a little of the coconut milk.",
+        "fil": "I-blender o dikdikin ang sili, mga buto at lahat ng iba pang sangkap ng paste hanggang makinis. Palabnawin sa kaunti ng gata.",
+        "it": "Frulla o pesta peperoncini, semi e tutti gli altri ingredienti della pasta fino a renderla liscia. Ammorbidiscila con un po' del latte di cocco."
+      },
+      "minutes": null
     },
     {
-     "food": {
-      "en": "Coriander seeds",
-      "fil": "Buto ng wansoy",
-      "it": "Semi di coriandolo"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tsp"
-     }
+      "text": {
+        "en": "Bubble 200 ml of the coconut milk until oily. Fry the paste in it until it smells good.",
+        "fil": "Pakuluin ang 200 ml ng gata hanggang magmantika. Igisa roon ang paste hanggang bumango.",
+        "it": "Fai bollire 200 ml di latte di cocco finché rilascia l'olio. Soffriggici la pasta finché profuma."
+      },
+      "minutes": 8
     },
     {
-     "food": {
-      "en": "Black cardamom pods",
-      "fil": "Black cardamom",
-      "it": "Baccelli di cardamomo nero"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     }
+      "text": {
+        "en": "Add chicken, remaining coconut milk, water, soy sauce and sugar. Simmer gently until 74 °C at the bone.",
+        "fil": "Ilagay ang manok, natirang gata, tubig, toyo at asukal. Pakuluan nang mahina hanggang 74 °C sa tabi ng buto.",
+        "it": "Aggiungi pollo, latte di cocco rimasto, acqua, soia e zucchero. Cuoci piano fino a 74 °C vicino all'osso."
+      },
+      "minutes": 40
     },
     {
-     "food": {
-      "en": "Shallots",
-      "fil": "Sibuyas tagalog",
-      "it": "Scalogni"
-     },
-     "amount": {
-      "min": "4",
-      "unit": "piece"
-     }
+      "text": {
+        "en": "Heat the oil in a deep pan until a piece of noodle sizzles. Fry the dry noodles in small batches until golden. Drain on paper.",
+        "fil": "Initin ang mantika sa malalim na kawali hanggang sumirit ang isang pirasong noodle. Iprito nang paunti-unti ang tuyong noodles hanggang ginintuan. Patuluin sa papel.",
+        "it": "Scalda l'olio in una pentola alta finché un pezzetto di noodle sfrigola. Friggi i noodles asciutti poco alla volta finché dorati. Scolali su carta."
+      },
+      "minutes": 3
     },
     {
-     "food": {
-      "en": "Garlic",
-      "fil": "Bawang",
-      "it": "Aglio"
-     },
-     "amount": {
-      "min": "5",
-      "unit": "clove"
-     }
+      "text": {
+        "en": "Boil the noodle water. Cook the other noodles until just soft, then drain.",
+        "fil": "Pakuluan ang tubig para sa noodles. Lutuin ang ibang noodles hanggang sakto ang lambot, tapos patuluin.",
+        "it": "Fai bollire l'acqua per i noodles. Cuoci gli altri noodles finché appena teneri, poi scolali."
+      },
+      "minutes": 4
     },
     {
-     "food": {
-      "en": "Ginger",
-      "fil": "Luya",
-      "it": "Zenzero"
-     },
-     "amount": {
-      "min": "20",
-      "unit": "g"
-     },
-     "how": {
-      "en": "sliced",
-      "fil": "hiniwa",
-      "it": "a fette"
-     }
+      "text": {
+        "en": "Share the noodles into bowls. Add chicken and hot soup. Put the crisp noodles on top.",
+        "fil": "Hatiin ang noodles sa mga mangkok. Lagyan ng manok at mainit na sabaw. Ipatong ang malutong na noodles.",
+        "it": "Dividi i noodles nelle ciotole. Aggiungi pollo e zuppa calda. Metti sopra i noodles croccanti."
+      },
+      "minutes": null
     },
     {
-     "food": {
-      "en": "Galangal",
-      "fil": "Galangal (langkawas)",
-      "it": "Galanga"
-     },
-     "amount": {
-      "min": "20",
-      "unit": "g"
-     },
-     "how": {
-      "en": "sliced thin",
-      "fil": "hiniwa nang manipis",
-      "it": "a fettine sottili"
-     }
-    },
-    {
-     "food": {
-      "en": "Fresh turmeric",
-      "fil": "Sariwang luyang dilaw",
-      "it": "Curcuma fresca"
-     },
-     "amount": {
-      "min": "20",
-      "unit": "g"
-     },
-     "how": {
-      "en": "sliced",
-      "fil": "hiniwa",
-      "it": "a fette"
-     }
-    },
-    {
-     "food": {
-      "en": "Lemongrass",
-      "fil": "Tanglad",
-      "it": "Citronella"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "white part, sliced thin",
-      "fil": "puting bahagi, hiniwa nang manipis",
-      "it": "parte bianca, a rondelle sottili"
-     }
-    },
-    {
-     "food": {
-      "en": "Salt",
-      "fil": "Asin",
-      "it": "Sale"
-     },
-     "amount": {
-      "min": "1",
-      "unit": "tsp"
-     }
+      "text": {
+        "en": "Serve with the mustard greens, sliced shallots, lime wedges and chili oil.",
+        "fil": "Ihain kasama ang burong mustasa, hiniwang sibuyas, lime at chili oil.",
+        "it": "Servi con foglie di senape in salamoia, scalogni a fette, spicchi di lime e olio al peperoncino."
+      },
+      "minutes": null
     }
-   ]
+  ],
+  "safety": {
+    "en": "Cook the chicken to 74 °C next to the bone. Never leave hot frying oil alone, and keep water away from it. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang manok hanggang 74 °C sa tabi ng buto. Huwag iwan ang mainit na mantika, at ilayo ito sa tubig. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il pollo fino a 74 °C vicino all'osso. Non lasciare mai da solo l'olio bollente e tienilo lontano dall'acqua. Metti in frigo gli avanzi entro 2 ore."
   },
-  {
-   "name": {
-    "en": "To serve",
-    "fil": "Panghain",
-    "it": "Per servire"
-   },
-   "lines": [
+  "checked": [
     {
-     "food": {
-      "en": "Pickled mustard greens",
-      "fil": "Burong mustasa",
-      "it": "Foglie di senape in salamoia"
-     },
-     "amount": {
-      "min": "150",
-      "unit": "g"
-     },
-     "how": {
-      "en": "drained, chopped",
-      "fil": "pinatulo, hiniwa",
-      "it": "scolate, tagliate"
-     }
+      "url": "https://www.sbs.com.au/food/recipes/khao-soi-chiang-mai-coconut-curry-noodle-soup",
+      "title": "Khao soi: Chiang Mai coconut curry noodle soup - SBS Food"
     },
     {
-     "food": {
-      "en": "Shallots to serve",
-      "fil": "Sibuyas tagalog na panghain",
-      "it": "Scalogni per servire"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "sliced",
-      "fil": "hiniwa",
-      "it": "a fette"
-     }
+      "url": "https://www.npr.org/2011/05/11/136177085/kao-soi-noodle-curry",
+      "title": "Recipe: Kao Soi (Noodle Curry) - NPR"
     },
     {
-     "food": {
-      "en": "Limes",
-      "fil": "Lime o dayap",
-      "it": "Lime"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "piece"
-     },
-     "how": {
-      "en": "in wedges",
-      "fil": "hiniwa sa apat",
-      "it": "a spicchi"
-     }
+      "url": "https://www.deliciousmagazine.co.uk/recipes/khao-soi-with-chicken/",
+      "title": "Khao soi with chicken - delicious. magazine"
     },
     {
-     "food": {
-      "en": "Chili oil with flakes",
-      "fil": "Chili oil na may siling durog",
-      "it": "Olio al peperoncino con i fiocchi"
-     },
-     "amount": {
-      "min": "2",
-      "unit": "tbsp"
-     }
+      "url": "https://www.foodsafety.gov/print/pdf/node/10",
+      "title": "Safe minimum internal temperatures - FoodSafety.gov"
     }
-   ]
-  }
- ],
- "steps": [
-  {
-   "text": {
-    "en": "Soak the chillies in the hot water. Drain. Toast the coriander and cardamom seeds in a dry pan; discard the pods.",
-    "fil": "Ibabad ang sili sa mainit na tubig. Patuluin. I-toast sa tuyong kawali ang buto ng wansoy at cardamom; itapon ang balat.",
-    "it": "Ammolla i peperoncini nell'acqua calda. Scolali. Tosta semi di coriandolo e cardamomo in padella; butta i baccelli."
-   },
-   "minutes": 15
-  },
-  {
-   "text": {
-    "en": "Blend or pound the chillies, toasted seeds and all other paste ingredients until smooth. Loosen with a little of the coconut milk.",
-    "fil": "I-blender o dikdikin ang sili, mga buto at lahat ng iba pang sangkap ng paste hanggang makinis. Palabnawin sa kaunti ng gata.",
-    "it": "Frulla o pesta peperoncini, semi e tutti gli altri ingredienti della pasta fino a renderla liscia. Ammorbidiscila con un po' del latte di cocco."
-   },
-   "minutes": null
-  },
-  {
-   "text": {
-    "en": "Bubble 200 ml of the coconut milk until oily. Fry the paste in it until it smells good.",
-    "fil": "Pakuluin ang 200 ml ng gata hanggang magmantika. Igisa roon ang paste hanggang bumango.",
-    "it": "Fai bollire 200 ml di latte di cocco finché rilascia l'olio. Soffriggici la pasta finché profuma."
-   },
-   "minutes": 8
-  },
-  {
-   "text": {
-    "en": "Add chicken, remaining coconut milk, water, soy sauce and sugar. Simmer gently until 74 °C at the bone.",
-    "fil": "Ilagay ang manok, natirang gata, tubig, toyo at asukal. Pakuluan nang mahina hanggang 74 °C sa tabi ng buto.",
-    "it": "Aggiungi pollo, latte di cocco rimasto, acqua, soia e zucchero. Cuoci piano fino a 74 °C vicino all'osso."
-   },
-   "minutes": 40
-  },
-  {
-   "text": {
-    "en": "Heat the oil in a deep pan until a piece of noodle sizzles. Fry the dry noodles in small batches until golden. Drain on paper.",
-    "fil": "Initin ang mantika sa malalim na kawali hanggang sumirit ang isang pirasong noodle. Iprito nang paunti-unti ang tuyong noodles hanggang ginintuan. Patuluin sa papel.",
-    "it": "Scalda l'olio in una pentola alta finché un pezzetto di noodle sfrigola. Friggi i noodles asciutti poco alla volta finché dorati. Scolali su carta."
-   },
-   "minutes": 3
-  },
-  {
-   "text": {
-    "en": "Boil the noodle water. Cook the other noodles until just soft, then drain.",
-    "fil": "Pakuluan ang tubig para sa noodles. Lutuin ang ibang noodles hanggang sakto ang lambot, tapos patuluin.",
-    "it": "Fai bollire l'acqua per i noodles. Cuoci gli altri noodles finché appena teneri, poi scolali."
-   },
-   "minutes": 4
-  },
-  {
-   "text": {
-    "en": "Share the noodles into bowls. Add chicken and hot soup. Put the crisp noodles on top.",
-    "fil": "Hatiin ang noodles sa mga mangkok. Lagyan ng manok at mainit na sabaw. Ipatong ang malutong na noodles.",
-    "it": "Dividi i noodles nelle ciotole. Aggiungi pollo e zuppa calda. Metti sopra i noodles croccanti."
-   },
-   "minutes": null
-  },
-  {
-   "text": {
-    "en": "Serve with the mustard greens, sliced shallots, lime wedges and chili oil.",
-    "fil": "Ihain kasama ang burong mustasa, hiniwang sibuyas, lime at chili oil.",
-    "it": "Servi con foglie di senape in salamoia, scalogni a fette, spicchi di lime e olio al peperoncino."
-   },
-   "minutes": null
-  }
- ],
- "safety": {
-  "en": "Cook the chicken to 74 °C next to the bone. Never leave hot frying oil alone, and keep water away from it. Put leftovers in the fridge within 2 hours.",
-  "fil": "Lutuin ang manok hanggang 74 °C sa tabi ng buto. Huwag iwan ang mainit na mantika, at ilayo ito sa tubig. Ilagay sa ref ang tira sa loob ng 2 oras.",
-  "it": "Cuoci il pollo fino a 74 °C vicino all'osso. Non lasciare mai da solo l'olio bollente e tienilo lontano dall'acqua. Metti in frigo gli avanzi entro 2 ore."
- },
- "checked": [
-  {
-   "url": "https://www.sbs.com.au/food/recipes/khao-soi-chiang-mai-coconut-curry-noodle-soup",
-   "title": "Khao soi: Chiang Mai coconut curry noodle soup - SBS Food"
-  },
-  {
-   "url": "https://www.npr.org/2011/05/11/136177085/kao-soi-noodle-curry",
-   "title": "Recipe: Kao Soi (Noodle Curry) - NPR"
-  },
-  {
-   "url": "https://www.deliciousmagazine.co.uk/recipes/khao-soi-with-chicken/",
-   "title": "Khao soi with chicken - delicious. magazine"
-  },
-  {
-   "url": "https://www.foodsafety.gov/print/pdf/node/10",
-   "title": "Safe minimum internal temperatures - FoodSafety.gov"
-  }
- ],
- "unsure": "Fish sauce and shrimp paste, common in published recipes, are not in the pictures: soy sauce and salt are used. Frying oil, water and salt are not pictured. Only the ingredients picture exists. The picture shows 4 drumsticks: 8 are used, two for each person. Pickled greens are bought, and their ingredients vary. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+  ],
+  "unsure": "Fish sauce and shrimp paste, common in published recipes, are not in the pictures: soy sauce and salt are used. Frying oil, water and salt are not pictured. Only the ingredients picture exists. The picture shows 4 drumsticks: 8 are used, two for each person. Pickled greens are bought, and their ingredients vary. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
 }

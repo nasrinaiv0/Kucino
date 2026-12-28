@@ -16,11 +16,6 @@
     "cook": 35,
     "wait": 30
   },
-  "place": {
-    "en": "Singapore",
-    "fil": "Singapore",
-    "it": "Singapore"
-  },
   "parts": [
     {
       "name": null,
