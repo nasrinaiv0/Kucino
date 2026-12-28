@@ -34,6 +34,8 @@ export class Orbit {
   yaw = 0
   pitch = 40
   zoom = 1
+  /** When the finger made the first move that no picture has answered yet, or 0. */
+  asked = 0
   #defaults: Scene['camera']
   #input: Input
   #surface: HTMLCanvasElement
@@ -183,6 +185,8 @@ export class Orbit {
   #drag = (event: PointerEvent) => {
     const point = this.#points.get(event.pointerId)
     if (!point) return
+    // A busy phone hands over several moves at once. The first of them has waited longest.
+    this.asked ||= (event.getCoalescedEvents?.()[0] ?? event).timeStamp
     const next = this.#point(event)
     const before = span(this.#points)
     const middle = this.#centre()

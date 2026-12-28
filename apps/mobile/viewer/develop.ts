@@ -164,6 +164,8 @@ export class Develop {
   /** Gives the memory back. The next beginning takes it again. */
   release() {
     for (const target of [this.#frame, this.#base, this.#sum]) target.dispose()
+    // Nothing is drawn after this, and without it the driver would not hear of it.
+    this.#renderer.getContext().flush()
   }
   dispose() {
     this.release()

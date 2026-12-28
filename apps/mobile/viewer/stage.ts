@@ -1,18 +1,19 @@
 import type { Object3D } from 'three'
 import type { FileRef, ModelRef, Scene } from '../../../packages/contracts/scene.ts'
+import { modelBytes } from './bytes.ts'
 import { contentsOf, Tide } from './contents.ts'
 import { type Fact, separate, survey } from './depart.ts'
 import { effort } from './effort.ts'
 import { Crossfade } from './fade.ts'
 import { clearModel, degrees, Figure, inspect, type Part } from './figure.ts'
-import { loadModel, modelBytes } from './load.ts'
+import { loadModel } from './load.ts'
 import { mix, Transition } from './motion.ts'
 import { Orbit } from './orbit.ts'
 import { Shown } from './shown.ts'
 import { type Grid, layout, type Rect } from './space.ts'
 import { Spill } from './spill.ts'
 import { type Item, type Shot, Spread, tilted } from './spread.ts'
-import { Studio } from './studio.ts'
+import { breath, furnish, Studio } from './studio.ts'
 import type { Motion } from './sway.ts'
 
 type Events = {
@@ -56,6 +57,11 @@ function saving() {
   const nav: Navigator & { connection?: { saveData: boolean } } = navigator
   return !!nav.connection?.saveData
 }
+/** How many dots the resting picture has to a CSS pixel. */
+function sharpness({ w, h }: Grid, quality: Staged['quality']) {
+  const { ratio, all } = PIXELS[quality]
+  return Math.min(devicePixelRatio || 1, ratio, Math.sqrt(all / (w * h)))
+}
 export class Stage {
   readonly timeline = new Transition()
   readonly orbit: Orbit
@@ -94,6 +100,7 @@ export class Stage {
   #disposed = false
   #frames = 0
   #movedAt = 0
+  #chased = false
   #settle = 0
   #failed = new Set<number>()
   #debug: boolean
@@ -124,17 +131,28 @@ export class Stage {
   static async open(
     canvas: HTMLCanvasElement,
     scene: Staged,
+    /** The finished dish, asked for before this code was here to read it. */
+    bytes: Promise<ArrayBuffer>,
     grid: Grid,
     events: Events,
     signal: AbortSignal,
   ) {
-    const data = await modelBytes(scene.finished, signal)
+    // The room is worked out while the model is still on its way.
+    const small = scene.quality === 'lite'
+    const [data] = await Promise.all([bytes, furnish(small)])
     const asset = await loadModel(data, true, signal)
     let studio: Studio | undefined
     let stage: Stage | undefined
     try {
-      studio = new Studio(canvas, scene.quality === 'lite')
-      stage = new Stage(canvas, scene, grid, events, new Figure(asset), studio)
+      // Each of these keeps the page busy for a while, so it may answer a finger in between.
+      await breath()
+      studio = new Studio(canvas, small, false, [grid.w, grid.h, sharpness(grid, scene.quality)])
+      await breath()
+      const figure = new Figure(asset)
+      await breath()
+      signal.throwIfAborted()
+      stage = new Stage(canvas, scene, grid, events, figure, studio)
+      await breath()
       // The still picture stays until nothing is left that would hold up the first frame.
       await Promise.all([studio.prepare(), studio.upload(asset, signal)])
       signal.throwIfAborted()
@@ -165,8 +183,6 @@ export class Stage {
     this.#events = events
     this.#scene = scene
     this.#grid = grid
-    // Now, while the graphics chip has nothing to do. Later the page would wait for all it is doing.
-    studio.resize(grid.w, grid.h, this.#sharpness(false))
     this.#debug = new URLSearchParams(location.search).has('probe')
     this.#dish = dish
     const { parts, sizes } = separate(
@@ -415,6 +431,7 @@ export class Stage {
     if (this.#paused === paused) return
     this.#paused = paused
     this.#last = 0
+    this.#chased = false
     if (paused) {
       cancelAnimationFrame(this.#raf)
       this.#raf = 0
@@ -457,7 +474,12 @@ export class Stage {
     const held = this.orbit.dragging || this.#place.held
     const moving = this.timeline.moving || inertia || held || swinging || this.#spread.arriving
     const tracking = this.#movedAt && at - this.#movedAt < 160
-    if (tracking && ms > 0) effort.seen(ms)
+    // Between two moves of a finger any time can pass, so there only what a move had to wait counts.
+    const { asked } = this.orbit
+    this.orbit.asked = 0
+    const late = this.#chased ? ms : asked ? Math.min(ms, performance.now() - asked) : 0
+    if (late > 0) effort.seen(late)
+    this.#chased = false
     if (moving) {
       this.#movedAt = at
       clearTimeout(this.#settle)
@@ -477,8 +499,10 @@ export class Stage {
       (!this.timeline.open || this.#awaited <= 0 || performance.now() >= this.#fadeBy)
     )
       this.#fade.release()
-    if (this.timeline.moving || inertia || swinging || this.#spread.arriving) this.redraw()
-    else if (!held) {
+    if (this.timeline.moving || inertia || swinging || this.#spread.arriving) {
+      this.#chased = true
+      this.redraw()
+    } else if (!held) {
       this.#last = 0
       if (!moving && !tracking) this.#beginDevelop()
     }
@@ -533,13 +557,6 @@ export class Stage {
     const { zoom } = this.orbit
     return zoom <= 1 ? base * zoom : mix(base, max, (zoom - 1) / (this.#scene.camera.maxZoom - 1))
   }
-  /** How many dots the picture has to a CSS pixel. */
-  #sharpness(active: boolean) {
-    const { w, h } = this.#grid
-    const most = PIXELS[this.#scene.quality]
-    const ratio = Math.min(devicePixelRatio || 1, most.ratio, Math.sqrt(most.all / (w * h)))
-    return active ? ratio * effort.share : ratio
-  }
   #draw(active: boolean) {
     const { w, h } = this.#grid
     const { yaw } = this.orbit
@@ -548,7 +565,7 @@ export class Stage {
     const spread = this.#spread
     const view = this.#view
     const pitch = tilted(this.orbit.pitch, p)
-    const ratio = this.#sharpness(active)
+    const ratio = sharpness(this.#grid, this.#scene.quality) * (active ? effort.share : 1)
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72
     const frame = this.#frameRect

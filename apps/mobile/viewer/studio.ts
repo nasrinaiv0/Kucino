@@ -32,6 +32,8 @@ import { texturesOf } from './textures.ts'
 /** Where the lamp stands around the table: to the left and just behind, as food is lit. */
 const KEY = new Vector3(-4, 4.7, -0.9)
 const LAMP = KEY.clone().normalize()
+/** Lets the page answer a finger before the work goes on. */
+export const breath = () => new Promise((resolve) => setTimeout(resolve))
 // The room the food reflects, laid out around the table: x to the right, y up, z to the
 // viewer. Every light in it is a glow that fades away on all sides. Anything with an edge
 // shows up in a glaze as a window or a lamp.
@@ -54,8 +56,12 @@ function room(x: number, y: number, z: number, into: [number, number, number]) {
   into[2] = base * 0.88 + lamp * 0.89 + behind * 0.93
 }
 const rooms = new Map<number, Uint16Array>()
-/** The room is the same for every dish, so it is worked out once and kept: a megabyte at most. */
-function roomPixels(width: number) {
+const roomWidth = (small: boolean) => (small ? 256 : 512)
+/**
+ * The room is the same for every dish, so it is worked out once and kept: a megabyte at most.
+ * It stops wherever the page may want to do something else in between.
+ */
+function* paintRoom(width: number) {
   const known = rooms.get(width)
   if (known) return known
   const height = width / 2
@@ -75,12 +81,30 @@ function roomPixels(width: number) {
       pixels[i + 2] = DataUtils.toHalfFloat(light[2])
       pixels[i + 3] = solid
     }
+    yield
   }
   rooms.set(width, pixels)
   return pixels
 }
+/** Works the room out ahead of the dish, a little at a time. */
+export async function furnish(small: boolean) {
+  const work = paintRoom(roomWidth(small))
+  let since = performance.now()
+  while (!work.next().done) {
+    if (performance.now() - since < SHARE) continue
+    await breath()
+    since = performance.now()
+  }
+}
+function roomPixels(width: number) {
+  const work = paintRoom(width)
+  for (;;) {
+    const { done, value } = work.next()
+    if (done) return value
+  }
+}
 function studioMap(renderer: WebGLRenderer, small: boolean) {
-  const width = small ? 256 : 512
+  const width = roomWidth(small)
   const hdr = new DataTexture(roomPixels(width), width, width / 2, RGBAFormat, HalfFloatType)
   hdr.mapping = EquirectangularReflectionMapping
   hdr.colorSpace = LinearSRGBColorSpace
@@ -187,7 +211,13 @@ export class Studio {
   #cast = false
   #stepped = 0
   #dispose = false
-  constructor(canvas: HTMLCanvasElement, small: boolean, capture = false) {
+  /** `size` is width, height and dots to a pixel, if they are known already. */
+  constructor(
+    canvas: HTMLCanvasElement,
+    small: boolean,
+    capture = false,
+    size: readonly [number, number, number] | null = null,
+  ) {
     const context = canvas.getContext('webgl2', {
       alpha: true,
       antialias: true,
@@ -213,6 +243,8 @@ export class Studio {
     renderer.shadowMap.enabled = true
     this.#small = small
     this.camera.position.z = 5000
+    // Now, while the graphics chip has nothing to do. Later the page would wait for all it is doing.
+    if (size) this.resize(...size)
     this.key.castShadow = true
     this.key.shadow.mapSize.set(1024, 1024)
     this.key.shadow.bias = -0.00018
@@ -331,7 +363,7 @@ export class Studio {
       signal.throwIfAborted()
       this.renderer.initTexture(texture)
       if (performance.now() - since < SHARE) continue
-      await new Promise((resolve) => setTimeout(resolve))
+      await breath()
       since = performance.now()
     }
   }

@@ -16,6 +16,7 @@ import {
   t,
 } from '../ui.ts'
 import { airOf } from './airs.ts'
+import { checkBindings, modelBytes } from './bytes.ts'
 import { arrive, leave } from './cue.ts'
 import { ramp, type Transition } from './motion.ts'
 import { type Grid, layout, plan, type Rect } from './space.ts'
@@ -393,18 +394,21 @@ export class Viewer {
     try {
       if (!window.WebGL2RenderingContext || !crypto.subtle) throw new Error('Unsupported browser')
       const sceneURL = `/v1/recipes/${recipe.id}/versions/${recipe.version}/scene?tier=${tier}`
-      const [res, { Stage }, { checkBindings }] = await Promise.all([
-        fetch(sceneURL, { signal, cache: 'no-store' }),
-        import('./stage.ts'),
-        import('./load.ts'),
-      ])
-      if (!res.ok) throw new Error('Unavailable scene')
-      const scene: Scene = await res.json()
-      checkBindings(scene, recipe)
+      const told = fetch(sceneURL, { signal, cache: 'no-store' }).then(async (res) => {
+        if (!res.ok) throw new Error('Unavailable scene')
+        const scene: Scene = await res.json()
+        checkBindings(scene, recipe)
+        const bytes = modelBytes(scene.finished, signal)
+        // Whoever waits for it hears of a failure. Until then nobody does, and that is no error.
+        bytes.catch(() => {})
+        return { scene, bytes }
+      })
+      const [{ scene, bytes }, { Stage }] = await Promise.all([told, import('./stage.ts')])
       if (signal.aborted || this.#unavailable) return
       const view = await Stage.open(
         this.#canvas,
         scene,
+        bytes,
         this.#grid,
         {
           select: (index) => this.select(index, true),
