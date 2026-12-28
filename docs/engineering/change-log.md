@@ -604,3 +604,15 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Weight:** a picture behind a dish may be 25 KB at most. Stills now come in three sizes: 288, 480 and 760 px.
 - **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
 - **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.
+
+## 28 December, legal pages (Claude)
+
+- **Kucino has a privacy policy, terms of use, a page on erasing and help.** The words are in one file, `content/legal/documents.json`, each text with a version (`2026-12-28.1`). They are short sentences, in English. **No lawyer has read them.**
+- **They say what the code does**, and what is not done: no account, what stays on the device, what a plan sends and that it is not kept, what the server keeps under a random number, the cookie of 7 days, allergies and diet as sensitive information, the offline copy, the iCloud copy, the microphone, YouTube, the web host, AI. No keeping period is promised, because none is set. [docs/legal/README.md](../legal/README.md) sets each sentence against file and line.
+- **Four public pages in the web build:** `/privacy`, `/terms`, `/delete-data` and `/support` (`tools/legal.ts`). Plain documents with one stylesheet, no script and no style of their own, light and dark, readable at 320 px. They do not load the app. **Not on the live site: nothing was deployed.**
+- **Five pages of the app:** `#/legal/privacy`, `#/legal/terms`, `#/legal/delete`, `#/legal/licences` and `#/help` (`apps/mobile/legal`). One round arrow, no tabs. The words are fetched only when such a page opens and are kept for use without a connection. The phone apps open no mail link, so an address is words with a "Copy" button.
+- **Licences:** `tools/licences.ts` lists what really ships, from the build's own record: the code packages in the browser's files, two fonts, the icon set, and notices for the Wikibooks recipes, the chef portraits, the food values and the kitchen sounds. A package nobody has described stops the build.
+- **Beside a video:** "YouTube gets your internet address." (`apps/mobile/videos/player.ts`).
+- **Words cannot change unseen:** a test holds the SHA-256 of each version's words. New words need a new version.
+- **Not done:** Settings does not lead to these pages yet (built with the new settings pages). The interface words are in three languages, not 74. Erasing still needs a connection. There is no export file. The store forms are untouched.
+- **Tests:** `tests/unit/legal.test.ts`, `tests/e2e/legal.spec.ts`.

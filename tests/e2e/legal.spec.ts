@@ -33,7 +33,8 @@ for (const [address, name, first] of IN_APP)
     await expect(title(page)).toHaveCount(1)
     await expect(page).toHaveTitle(`${name} · Kucino`)
     await expect(text(page).getByRole('heading', { level: 2 }).first()).toHaveText(first)
-    await expect(text(page).getByText('Updated 28 December 2026')).toBeVisible()
+    // The day is written the way the device writes days.
+    await expect(text(page).getByText(/^Updated (?:28 December|December 28,) 2026$/)).toBeVisible()
     await expect(text(page).getByText('Version 2026-12-28.1')).toBeVisible()
     // One round arrow, and no tabs: this is a page beside the others.
     await expect(page.locator('main .circle')).toHaveCount(1)
@@ -72,8 +73,9 @@ test('help ends with the two addresses as words, each with a button that copies 
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/help')
-  const questions = text(page).getByRole('heading', { level: 2 })
-  expect(await questions.count()).toBeGreaterThanOrEqual(9)
+  await expect(page.getByRole('heading', { level: 2, name: 'How do I reach you?' })).toBeVisible()
+  expect(await text(page).locator('section[lang="en"]').count()).toBeGreaterThanOrEqual(8)
+  expect(await text(page).locator('section[lang="en"]').count()).toBeLessThanOrEqual(10)
   await expect(page.getByRole('heading', { level: 2, name: 'Write to us' })).toBeVisible()
   for (const address of ['support@nasrinai.com', 'dpo@nasrinai.com']) {
     const copy = page.getByRole('button', { name: `Copy ${address}` })

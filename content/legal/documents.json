@@ -73,7 +73,7 @@
         ],
         "list": [
           "The dishes you saved, and when.",
-          "Cooking in progress: the recipe for the number of people you chose, your language, the step you are on, the steps you finished and your timers.",
+          "Cooking in progress: the recipe for the number of people you chose, your language, the step you are on, the steps you finished, your timers and how far the reading aloud has got.",
           "The dishes you cooked: when, and for how many people.",
           "A short record of each cooking action, so that nothing is counted twice."
         ],
@@ -291,7 +291,7 @@
           "Kucino is a recipe app. It shows dishes, plans meals around a budget and guides you while you cook."
         ],
         "list": [
-          "Kucino does not give medical or nutrition advice. Ask a doctor or a dietitian about your health.",
+          "Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition, and it does not give medical or nutrition advice. Ask a doctor or a dietitian about your health.",
           "Kucino cannot promise that food is safe. You cook, and you decide when food is done.",
           "A cooking time in a recipe, or a timer that ends, is not proof that food is cooked through or safe to eat.",
           "The allergen marks, and the vegetarian and halal marks, are Kucino’s own reading of the written ingredients. No food expert, laboratory or halal authority has confirmed them. The halal mark is not a certificate.",

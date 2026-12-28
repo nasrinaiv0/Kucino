@@ -469,3 +469,24 @@ Also from 27 December, for security and privacy:
 
 - Steam over a hot dish is decoration. Nothing in the app may read it as "hot enough". `apps/mobile/viewer/airs.ts` says so in one line.
 - `tests/unit/backdrops.test.ts` compares each picture's list with the recipe. The list was written by hand; please look at the eight pictures once with the allergens in mind.
+
+## 44. Legal pages (legal documents and store compliance, Codex's domain)
+
+The owner asked for these directly on 28 December 2026, so a coding assistant wrote them. Legal documents are Codex's by AGENTS.md. **No lawyer and no second reviewer has read them.** The map is [docs/legal/README.md](../legal/README.md).
+
+- [ ] **Read the four texts** in `content/legal/documents.json` against the table of claims in docs/legal/README.md. Is any sentence untrue of the code, or true only on one platform?
+- [ ] **Rows marked "code only":** phone backup, the iCloud copy, the microphone and speech on the device. None was tried on a phone, and the policy states them.
+- [ ] **"The server does not write it to a log."** True of `apps/api`. What the web host logs was not looked at. The policy says the host's records are "not yet confirmed". Is that enough?
+- [ ] **Allergies and diet:** the policy treats choosing an answer as permission, and names health and belief. Should the first questions ask a separate "yes" (`apps/mobile/diet/steps.ts`)?
+- [ ] **Erasing.** The texts say: it needs a connection, it reaches only the server that answers, and after the cookie's 7 days the old rows cannot be reached from the app. These are limits of the code, said honestly. They are not fixed. A real database needs a keeping period and a clean-up first.
+- [ ] **"A copy of your data"** points to "Me" and to an e-mail address. There is no export. Is that acceptable where a law gives a right to a copy?
+- [ ] **Store forms must agree with the policy.** It says the server keeps saved and cooked dishes under a random number tied to a cookie, and that allergies and diet are sent with each plan and not kept. `apps/native/ios/PrivacyInfo.xcprivacy` still declares nothing. Google's Data safety form and health declaration are not filled in.
+- [ ] **"No tracking" beside YouTube.** The policy says YouTube "may load Google's advertising services" after play. The phone apps let two advertising addresses through inside the video frame.
+- [ ] **The terms set no governing law, no place for disputes and no limit of liability,** and say so. Is the responsibility section safe to publish as it stands?
+- [ ] **The terms say Kucino "is not a medical device"** and gives no medical or nutrition advice, for Google's health rule. The store description needs the same sentence.
+- [ ] **`tools/host.ts`:** four new routes send `/privacy`, `/terms`, `/delete-data` and `/support` to their files. Read, not run on the host. Every page there still answers "noindex, nofollow". Do the stores accept a policy page that search engines are told to skip?
+- [ ] **`apps/api/server.ts`:** `staticFile` now maps the four short addresses to their files (`publicFile` in `packages/domain/legal.ts`) and serves `.json`, for `licences.json`. The guard in `apps/api/http.ts:56` still refuses a page other than `/` to a visit that comes from another site, on the local server only.
+- [ ] **`tools/build.ts`:** the legal texts are a part of the code that is not in the first load, and that part is added to the offline list after the size check. Does anything else now slip past the check the same way?
+- [ ] **Licences:** `tools/licences.ts` leaves out `zod` and the AI company's kit because they run on the server only. The Apache text for the icons comes from `content/legal/apache-2.0.txt`, since the package has no licence file. The two public-domain recipes from Wikisource have no notice. Right?
+- [ ] **The pin:** `tests/unit/legal.test.ts` holds one SHA-256 for each text. The texts were never published, so these first fingerprints may still be replaced until the owner says yes.
+- [ ] **Languages:** the legal texts are English only. The app says so in the person's language, in three languages so far.

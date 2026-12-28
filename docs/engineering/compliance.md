@@ -13,7 +13,7 @@ How Kucino holds up against Apple's and Google's design and store rules is in [p
 | 1 | **Have the new allergy facts checked.** Sesame, celery, mustard, lupin and sulphites were added on 27 December 2026, and "wheat" is now "gluten (wheat, rye, barley)". | The facts come from reading recipes and from estimates. | A food expert, with Codex | Now |
 | 2 | **Have a food expert read the allergen lists.** | They now follow the written ingredients, but no expert has read them. | Owner finds one | Now, the 200 book recipes are in the app |
 | 3 | **Check "vegetarian" on dishes with hard cheese.** | Parmesan is made with calf rennet (from a search extract, not read). [Nine dishes](#vegetarian-and-halal) marked vegetarian use it or a cheese like it. | Owner decides, code changes | Now |
-| 4 | **Publish a privacy policy and a contact address.** | There is neither, in the app or on the web. Apple requires the policy. So does Google (from a search extract, not read). | Owner and a lawyer write, code links | Now for the web copy, required for the stores |
+| 4 | **Have a lawyer read the privacy policy and the terms, then put them on the live site.** | The texts are written and built ([docs/legal](../legal/README.md)): a policy, terms, an erase page and help, with two contact addresses. No lawyer has read them, and they are not on the live site yet. Apple requires the policy. So does Google (from a search extract, not read). | Owner says yes, lawyer reads, Codex publishes | Now for the web copy, required for the stores |
 | 5 | **Decide on the halal mark.** | On a card it says only "HALAL", which can be read as a certificate. | Owner, with a halal authority | Now |
 | 6 | **Confirm your rights** to the logo, the four tab icons, the halal mark, the pictures, the recipe book and the voice. | We have no proof of any of them. The halal mark's maker is unknown. | Owner | Before a store, the book now |
 | 7 | **Ask a lawyer about the chefs' faces and names.** | A photo licence does not cover the person in it. | Lawyer | Before a store |
@@ -28,6 +28,8 @@ How Kucino holds up against Apple's and Google's design and store rules is in [p
 - The iPhone's own backup could have copied allergies and diet to iCloud. The app now marks that folder as not to be backed up (`apps/native/ios/App.swift`). **Not tried on a phone.**
 - Nine book recipes held an allergen our list left out. All nine lists were corrected (`content/menu/diet.json`).
 - The first questions, the plan page and Settings now say where the answers go. The welcome says its voice and pictures are AI.
+- **28 December:** there was no privacy policy, no terms, no page on erasing, no help with a contact address and no licences page. All five now exist as pages of the app (`#/legal/privacy`, `#/legal/terms`, `#/legal/delete`, `#/legal/licences`, `#/help`) and four of them as public pages in the web build (`/privacy`, `/terms`, `/delete-data`, `/support`). Each sentence of the policy is set against the code in [docs/legal/README.md](../legal/README.md). **No lawyer has read them, and nothing was put on the live site.**
+- **28 December:** the video part of a dish now says "YouTube gets your internet address." before play is pressed (`apps/mobile/videos/player.ts`).
 
 ## What Kucino keeps, and where
 
@@ -51,7 +53,7 @@ Read from the code, not measured on a phone or at the web host.
 
 - **To our server, with every plan:** allergies, foods left out, favourites, how you eat, meat, household, budget, prices, foods at home, the hour, the country and any typed words. The code neither stores nor logs them.
 - **To the web host:** the web copy's server is in Singapore (`tools/host.ts`). The store build of the phone apps opens the same address (`apps/native/store.json`); without `--store` they open only a test server on the same machine. The host sees internet addresses. What it logs and for how long was not checked.
-- **To YouTube:** nothing until someone presses play. Then Google gets the internet address, which the app does not say. The phone apps let the video frame reach youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com, ggpht.com, googleapis.com, google.com, gstatic.com and **two advertising addresses of Google's, static.doubleclick.net and googleads.g.doubleclick.net** (`apps/native/ios/Network.json`, `apps/native/android/Navigation.java`). `PrivacyInfo.xcprivacy` says "no tracking". Codex must check that this still holds, and what the store forms need.
+- **To YouTube:** nothing until someone presses play. Then Google gets the internet address. The app says so beside the video since 28 December, and the privacy policy says what YouTube may do after play. The phone apps let the video frame reach youtube.com, youtube-nocookie.com, googlevideo.com, ytimg.com, ggpht.com, googleapis.com, google.com, gstatic.com and **two advertising addresses of Google's, static.doubleclick.net and googleads.g.doubleclick.net** (`apps/native/ios/Network.json`, `apps/native/android/Navigation.java`). `PrivacyInfo.xcprivacy` says "no tracking". Codex must check that this still holds, and what the store forms need.
 - **To an outside AI company:** nothing today. The reader is off. If it is switched on, each person is asked first, the company is named, and only the typed line and a list of foods are sent (`apps/api/reader.ts`, `apps/mobile/plan/consent.ts`).
 - **Voice:** the phone itself listens, only after "Talk" is pressed, and no sound is sent (`apps/native/ios/Voice.swift`, `Voice.java`). Not tried on a real phone.
 - **Camera and location:** never used.
@@ -115,8 +117,8 @@ Being allergic is health information. "Halal" can show a religion. Many laws gua
 
 | Place | What seems to apply | Today | Missing |
 | --- | --- | --- | --- |
-| **Philippines**, Data Privacy Act (from a search extract, not read) | Health and religion are "sensitive". Consent for a stated purpose, before use. Registration may be due from 1,000 people. | We keep little, people choose to answer, and the purpose is stated first | A policy, a contact, a decision on registering |
-| **European Union**, GDPR (from a search extract, not read) | "Explicit consent" for health and belief. The EU court counts information that only hints at them. A firm outside the EU may need a representative inside it. | Purpose stated first, no separate "yes" asked | A policy and a contact, a decision on that "yes", agreements with the host and a legal basis for Singapore |
+| **Philippines**, Data Privacy Act (from a search extract, not read) | Health and religion are "sensitive". Consent for a stated purpose, before use. Registration may be due from 1,000 people. | We keep little, people choose to answer, and the purpose is stated first | A lawyer's reading of the policy written on 28 December, a decision on registering |
+| **European Union**, GDPR (from a search extract, not read) | "Explicit consent" for health and belief. The EU court counts information that only hints at them. A firm outside the EU may need a representative inside it. | Purpose stated first, no separate "yes" asked | A lawyer's reading of the policy, a decision on that "yes", agreements with the host and a legal basis for Singapore |
 | **European Union**, Accessibility Act (from a search extract, not read) | Online shops and some other services. Very small firms offering services are exempt. | Nothing is sold | Decide before selling anything |
 | **United States** (from a search extract, not read) | The federal rule on leaks of health data can reach health apps. Washington State has its own health data law, small firms included. | We send nothing to advertisers. The YouTube player can, see above | A lawyer's view on whether a recipe app with allergies counts |
 
@@ -163,8 +165,8 @@ Since 2 August 2026 the EU's AI Act asks for a visible or audible label on AI pi
 | Portraits of 11 chefs | Free licences, credited in the app, with "Not affiliated with Kucino" on the chef pages and beside "Also cooked by" (`content/chefs/manifest.json`). No consent from the chefs. platform-checklist.md still says seventeen. | Lawyer |
 | Older recipes | From Wikibooks, "share alike", credited on the page. That licence asks that our changed versions stay under it too (from memory, not read). Not in credits.md. | Lawyer |
 | YouTube videos | Played from YouTube, not copied. Its terms were not opened. Not in credits.md. | Codex |
-| Fonts, icons, glass kit | Free to use if the licence is shown. **There is no licences page in the app.** | Code |
-| Other building blocks: three, motion, zod, meshoptimizer, and the AI company's kit on the server | Free licences, not in credits.md | Code |
+| Fonts, icons, glass kit | Free to use if the licence is shown. Shown in full on the licences page of the app since 28 December (`#/legal/licences`, `tools/licences.ts`). | |
+| Other building blocks: three, motion, zod, meshoptimizer, and the AI company's kit on the server | Free licences. What ships in the app (three, motion and its parts, meshoptimizer's decoder, the glass kit) is on the licences page. zod and the AI company's kit run only on the server and are not shown. | |
 
 ## Words to change
 
@@ -183,12 +185,17 @@ No native speaker has read the Filipino or the Italian. Whether the law also wan
 
 "Only on this device" is true on an iPhone only if the backup fix works, so try that first.
 
+**Done on 28 December**, in English, Filipino and Italian. The other 71 languages are still to be added:
+
+| Where | English | Filipino | Italian |
+| --- | --- | --- | --- |
+| `apps/mobile/videos/player.ts`, under "From YouTube" | YouTube gets your internet address. | Nakukuha ng YouTube ang internet address mo. | YouTube riceve il tuo indirizzo internet. |
+
 **Open:**
 
 | Where | English | Filipino | Italian |
 | --- | --- | --- | --- |
-| `apps/mobile/videos/player.ts:96`, add. It says "From YouTube" already. | YouTube gets your internet address. | Nakukuha ng YouTube ang internet address mo. | YouTube riceve il tuo indirizzo internet. |
-| `apps/mobile/settings/privacy.ts`, new links once the texts exist | Privacy policy · Contact · Licences | Patakaran sa privacy · Makipag-ugnayan · Mga lisensya | Informativa sulla privacy · Contatti · Licenze |
+| Settings, rows that lead to the texts, which now exist (`apps/mobile/legal`). Built with the new settings pages, in another branch. | Privacy policy · Terms of use · Erase your data · Help · Licences | Patakaran sa privacy · Mga tuntunin ng paggamit · Burahin ang datos mo · Tulong · Mga lisensya | Informativa sulla privacy · Termini di utilizzo · Cancella i tuoi dati · Aiuto · Licenze |
 
 ## Sources, all seen on 26 December 2026
 

@@ -17,6 +17,8 @@ const NAMES: Record<Reading, () => string> = {
   licences: () => t('Licences', 'Mga lisensya', 'Licenze'),
   help: () => t('Help', 'Tulong', 'Aiuto'),
 }
+/** What such a page is called, for a row that leads to it. */
+export const readingName = (what: Reading) => NAMES[what]()
 /** Which of these pages an address such as `#/legal/terms` or `#/help` means, if any. */
 export function readingAt(kind: string | undefined, id: string | undefined): Reading | null {
   if (kind === 'help') return id ? null : 'help'
@@ -24,7 +26,7 @@ export function readingAt(kind: string | undefined, id: string | undefined): Rea
   return id === 'privacy' || id === 'terms' || id === 'delete' || id === 'licences' ? id : null
 }
 export function readingPage(what: Reading): Page {
-  const name = NAMES[what]()
+  const name = readingName(what)
   const text = el('div', 'reading-text')
   async function write() {
     text.setAttribute('aria-busy', 'true')

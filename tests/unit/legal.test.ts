@@ -35,8 +35,8 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': '58b4b231fd2a845ae72dbae627e95645eca0aa24368ac97198b8b31b892571ce',
-  'terms 2026-12-28.1': 'dfba9ad7b00e806dd8a7f717c32969e81d71fdd5595e5058ea110b89af17bdd0',
+  'privacy 2026-12-28.1': 'fe64522055a0f4836652ba5e364189b573f9eba078851e80e26daffda4dfbef3',
+  'terms 2026-12-28.1': '9647363102060cc3fac4a585e2e361b5ddc148a4c4559addd2e5fdea8c6610ce',
   'delete 2026-12-28.1': '0967b985edf15197dbc45e10f615c37a665dde055dccd1dca9cb9ce2fda086c6',
   'support 2026-12-28.1': '65f741ec8120fdec7d11bf568a441792d18625432f058377eb262f687133b07b',
 }

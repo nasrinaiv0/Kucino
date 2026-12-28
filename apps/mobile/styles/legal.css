@@ -34,6 +34,10 @@
   .reading-text :is(p, li) {
     overflow-wrap: anywhere;
   }
+  /* English in a page that reads from the right: a long text starts at its own left edge. */
+  .reading-text :is(section, details)[dir="ltr"] {
+    text-align: left;
+  }
   .reading-text ul {
     display: grid;
     gap: 8px;
@@ -50,8 +54,11 @@
     user-select: all;
     -webkit-user-select: all;
   }
-  .reading-text section > a,
-  .reading-text p > a {
+  /* A page of Kucino's own named in a text: a link, tall enough for a thumb. */
+  .reading-text :is(p, li) > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
     font-weight: 650;
   }
   .reading-mail {
