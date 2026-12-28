@@ -469,3 +469,19 @@ Also from 27 December, for security and privacy:
 
 - Steam over a hot dish is decoration. Nothing in the app may read it as "hot enough". `apps/mobile/viewer/airs.ts` says so in one line.
 - `tests/unit/backdrops.test.ts` compares each picture's list with the recipe. The list was written by hand; please look at the eight pictures once with the allergens in mind.
+
+## 45. Settings, "Your data" and erasing without a connection (privacy and release, Codex's domain)
+
+Built on the owner's direct request, 28 December 2026. No lawyer has read any text named here.
+
+- [ ] **The lines on "Your data"** (`apps/mobile/settings/data.ts`) say what is on the device and what is on the server. Please check each against `apps/api/store.ts`, `apps/api/server.ts`, `apps/mobile/data.ts` and `apps/mobile/kept.ts`, and against the privacy policy once it exists. They must say the same.
+- [ ] **Erasing offline** (`Kitchen.leave` and `tellOwed` in `apps/mobile/data.ts`, `apps/mobile/settings/owed.ts`). The device is cleared first. A note `kucino-erase` keeps the random number and a time until the server has answered. `#load` sends the erasing before the first `POST /v1/demo`. Is "before anything else is sent" true for every request the app can make at start? The browser test `tests/e2e/your-data.spec.ts` counts them on one path only.
+- [ ] **The note holds the profile number in `localStorage`** for up to seven days. It is the only thing about the person left on the device after erasing. Is that acceptable, and is seven days right?
+- [ ] **A key that has ended.** After seven days the cookie is gone and `DELETE /v1/demo` answers 401. The app then says it cannot erase what the server may still hold and gives dpo@nasrinai.com with the number. On the hosted copy the data is in memory and the number is a hash, so nobody may be able to act on such a letter. A real database needs a way to erase by number, or a keeping period. This is finding 4 of the reading of 28 December and is not solved here.
+- [ ] **On the hosted copy erasing reaches only the server that answers.** Unchanged.
+- [ ] **The copy of the data** (`apps/mobile/settings/copy.ts`) is made on the device. It holds what `GET /v1/me/bookmarks`, `/v1/me/cooking-history` and `/v1/cooking-sessions` return, not `cooking_events` or `outbox_events`, because no route returns them. The file says so. Is that enough for a right of access, or is a server route needed?
+- [ ] **Sharing the copy from the phone apps** uses `navigator.share` with a file. Whether the iPhone and Android web views allow it was not tried on a phone. Where they do not, the text is shown with a copy button.
+- [ ] **The voice sheet** (`apps/mobile/settings/sheets.ts`) says only the phone apps listen, on the phone, after "Talk". Please check it against `apps/native/ios/Voice.swift` and `apps/native/android/Voice.java`.
+- [ ] **The version row** takes the commit from `VERCEL_GIT_COMMIT_SHA` on the web host and from git elsewhere (`tools/release.ts`). Should the store builds show the store's build number instead of, or beside, the commit?
+- [ ] **`docs/engineering/compliance.md` lines 21, 123, 179 and 191** still describe the old Privacy part and `apps/mobile/settings/privacy.ts`, which no longer exists. They were left for whoever owns that file.
+- [ ] **Words in 71 languages** for every new text are missing. Until then those texts are in English there, the erase sheet included.

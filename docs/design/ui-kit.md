@@ -45,6 +45,19 @@ Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `c
 - **A question fills the screen** (`apps/mobile/diet`): one short line, answers to tap, at most one main button and one quiet way on. `photoTile` is a photograph melting into its own colour with a name in it. A chosen one gets a tick and keeps its light while the others step back.
 - **A warning on a dish** is `warning()` in `diet/sign.ts`: a yellow sign and its reason, such as "Has milk". It takes the place of the line under the name and never stands without words.
 
+## Settings rows
+
+For Settings and any list of the same kind (`apps/mobile/settings/row.ts`, `styles/settings.css`). The rows on "Me" are the older, taller kind (`shell/entry.ts`) and stay as they are.
+
+- **A row** is at least 48 px tall: a small bare mark (22 px, the quiet colour, nothing behind it), its name, what it is set to on the far side in the language's own words, and one chevron (`rowTo`, `rowFor`) or one switch (`rowSwitch`), never both. A row that does its one thing at once, as "Version" does, has neither.
+- **What a row does** is one hidden line. The search reads it and a screen reader says it after the name. Give every row its own line: two rows with the same line cannot be told apart.
+- **A group** is a quiet heading over one soft surface (`group`). No lines between rows and none around the group. Groups are told apart by space and by the tone of the surface.
+- **A long value gives way before the name does**, down to its longest word and two lines. With very large text it goes under the name.
+- **A switch** is the whole row. The small track only shows which way it stands. Use a switch only for something that is on or off at once. Something to be explained, as the voice is, is a row that opens a sheet.
+- **Short picks open a sheet, heavy ones a page.** Language and meat are sheets. The look and the data are pages under Settings (`#/settings/look`, `#/settings/data`).
+- **Columns:** one on a phone, two from 834 px, three from 1200 px. A group is never split over two.
+- **Red is for erasing only** (`--danger`, `.danger`): red words on the soft surface, never a red slab. The safe choice is the main button of its sheet and has the focus.
+
 ## No fill behind small marks
 
 Owner preference, 26 December 2026, for everything from here on.
