@@ -79,6 +79,4 @@ export type DishFacts = {
   health?: Health | null
   allergens: { contains: Allergen[]; may: Allergen[] }
   nutrition: Nutrition | null
-  /** How healthy it is, or nothing where that cannot be told. */
-  health?: Health | null
 }

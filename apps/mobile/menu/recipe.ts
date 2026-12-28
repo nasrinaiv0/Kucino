@@ -23,11 +23,12 @@ const times = ({ minutes: taken, rest }: ServedDraft) =>
         time(t('Wait {time}', 'Hintay {time}', 'Attesa {time}'), taken.wait),
       )
 /** What the book says one serving holds. It stays the same however many are cooked. */
-const facts = ({ nutrition, serves }: ServedDraft) =>
+const facts = ({ nutrition, serves, health }: ServedDraft) =>
   nutrition &&
   nutritionFacts({
     ...nutrition,
     ...{ servings: serves, estimated: false, atLeast: [], uncounted: [], similar: [], source: null },
+    scored: !!health,
   })
 const shopping = ({ parts }: ServedDraft) =>
   parts.flatMap(({ name, lines }) => [

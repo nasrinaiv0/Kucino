@@ -277,7 +277,8 @@ export class Detail {
       'column pantry',
       el('div', 'section-header', el('div', 'section-title', heading, this.#count), control),
       this.#list,
-      card.facts?.nutrition && nutritionFacts(card.facts.nutrition, data.lines),
+      card.facts?.nutrition &&
+        nutritionFacts({ ...card.facts.nutrition, scored: !!card.facts.health }, data.lines),
       this.#equipment(),
     )
     this.#heart = heart(kitchen, () => card)
