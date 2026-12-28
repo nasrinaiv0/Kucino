@@ -328,7 +328,7 @@ export class Viewer {
     this.#offset(-side * this.root.clientWidth)
     this.#stage?.carry(-side * this.root.clientWidth, false)
   }
-  #hide = () => this.#stage?.pause(true)
+  #hide = () => this.#stage?.pause(true, true)
   #visibility = () => {
     const paused = this.#away
     this.#breathe()

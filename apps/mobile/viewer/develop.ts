@@ -9,6 +9,7 @@ import {
   PlaneGeometry,
   Scene,
   ShaderMaterial,
+  SRGBColorSpace,
   type WebGLRenderer,
   WebGLRenderTarget,
 } from 'three'
@@ -39,13 +40,22 @@ export function halton(index: number, base: number) {
 }
 
 /**
+ * three.js picks the shader for a target by what it is, and only for a headset is that the one the
+ * screen has. Drawn with the screen's own shaders the dish needs no second set of them. What
+ * they write is still plain light (studio.ts).
+ */
+function likeScreen(target: WebGLRenderTarget) {
+  target.texture.colorSpace = SRGBColorSpace
+  return Object.assign(target, { isXRRenderTarget: true })
+}
+/**
  * Averages many differently lit frames of a still dish, the way a photograph
  * gathers light. It only runs at rest, and any movement discards it.
  */
 export class Develop {
   #renderer: WebGLRenderer
-  #frame = new WebGLRenderTarget(1, 1, { type: HalfFloatType })
-  #base = new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 })
+  #frame = likeScreen(new WebGLRenderTarget(1, 1, { type: HalfFloatType }))
+  #base = likeScreen(new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }))
   #sum = new WebGLRenderTarget(1, 1, { type: HalfFloatType, depthBuffer: false })
   #lens = new OrthographicCamera(-1, 1, 1, -1, 0, 1)
   #add = new ShaderMaterial({
@@ -109,9 +119,19 @@ export class Develop {
     this.#renderer.clear()
     draw()
   }
-  /** What the frames are gathered in. Drawing into it needs shaders of its own (studio.ts). */
-  get target() {
-    return this.#frame
+  /** Has the driver make the shaders of its two passes before they are needed. */
+  async prepare() {
+    const made: Promise<unknown>[] = []
+    for (const [material, target] of [
+      [this.#add, this.#sum],
+      [this.#show, null],
+    ] as const) {
+      this.#quad.material = material
+      this.#renderer.setRenderTarget(target)
+      made.push(this.#renderer.compileAsync(this.#stage, this.#lens))
+    }
+    this.#renderer.setRenderTarget(null)
+    await Promise.all(made)
   }
   /** Time spent waiting for the person says nothing about how fast this device is. */
   waited(ms: number) {
@@ -141,8 +161,12 @@ export class Develop {
     if (blend) blend.value = share * share * (3 - 2 * share)
     this.#pass(this.#show, null)
   }
-  dispose() {
+  /** Gives the memory back. The next beginning takes it again. */
+  release() {
     for (const target of [this.#frame, this.#base, this.#sum]) target.dispose()
+  }
+  dispose() {
+    this.release()
     this.#quad.geometry.dispose()
     this.#add.dispose()
     this.#show.dispose()

@@ -36,7 +36,7 @@ const LAMP = KEY.clone().normalize()
 // viewer. Every light in it is a glow that fades away on all sides. Anything with an edge
 // shows up in a glaze as a window or a lamp.
 const dim = (n: number) => Math.exp(-n * n)
-function room(x: number, y: number, z: number): [number, number, number] {
+function room(x: number, y: number, z: number, into: [number, number, number]) {
   // The ceiling is brighter than the walls.
   const up = (1 + y) / 2
   const fill = 0.13 + 0.38 * up * up
@@ -49,28 +49,39 @@ function room(x: number, y: number, z: number): [number, number, number] {
   // A faint one from the right keeps the dark side from going dead.
   const edge = 0.9 * dim(Math.hypot(x - 0.8, y - 0.42, z + 0.42) / 0.5)
   const base = fill * side + edge
-  return [
-    base * 1.07 + lamp + behind,
-    base + lamp * 0.965 + behind * 0.975,
-    base * 0.88 + lamp * 0.89 + behind * 0.93,
-  ]
+  into[0] = base * 1.07 + lamp + behind
+  into[1] = base + lamp * 0.965 + behind * 0.975
+  into[2] = base * 0.88 + lamp * 0.89 + behind * 0.93
 }
-function studioMap(renderer: WebGLRenderer, small: boolean) {
-  const width = small ? 256 : 512,
-    height = width / 2
+const rooms = new Map<number, Uint16Array>()
+/** The room is the same for every dish, so it is worked out once and kept: a megabyte at most. */
+function roomPixels(width: number) {
+  const known = rooms.get(width)
+  if (known) return known
+  const height = width / 2
   const pixels = new Uint16Array(width * height * 4)
+  const light: [number, number, number] = [0, 0, 0]
+  const solid = DataUtils.toHalfFloat(1)
   for (let row = 0; row < height; row++) {
     const tilt = ((row + 0.5) / height - 0.5) * Math.PI
+    const out = Math.cos(tilt)
+    const y = Math.sin(tilt)
     for (let column = 0; column < width; column++) {
       const turn = ((column + 0.5) / width - 0.5) * 2 * Math.PI
-      const out = Math.cos(tilt)
-      const light = room(Math.cos(turn) * out, Math.sin(tilt), Math.sin(turn) * out)
+      room(Math.cos(turn) * out, y, Math.sin(turn) * out, light)
       const i = (row * width + column) * 4
-      for (const [channel, value] of light.entries()) pixels[i + channel] = DataUtils.toHalfFloat(value)
-      pixels[i + 3] = DataUtils.toHalfFloat(1)
+      pixels[i] = DataUtils.toHalfFloat(light[0])
+      pixels[i + 1] = DataUtils.toHalfFloat(light[1])
+      pixels[i + 2] = DataUtils.toHalfFloat(light[2])
+      pixels[i + 3] = solid
     }
   }
-  const hdr = new DataTexture(pixels, width, height, RGBAFormat, HalfFloatType)
+  rooms.set(width, pixels)
+  return pixels
+}
+function studioMap(renderer: WebGLRenderer, small: boolean) {
+  const width = small ? 256 : 512
+  const hdr = new DataTexture(roomPixels(width), width, width / 2, RGBAFormat, HalfFloatType)
   hdr.mapping = EquirectangularReflectionMapping
   hdr.colorSpace = LinearSRGBColorSpace
   hdr.needsUpdate = true
@@ -107,14 +118,24 @@ const HEMISPHERE = 1.35
 // At rest, part of the flat fill is replaced by light sampled over a dome, which
 // the dish itself can block. That is what darkens the gaps between pieces.
 const REST = { key: 4.1, dome: 1.8, hemisphere: 0.38, softness: 1.9 } as const
+/** Told instead of an exposure, this has the food give its plain light and no film picture of it. */
+const PLAIN_LIGHT = -1
 /**
  * Film leaves the middle alone, sinks the darks a little and rolls the brights off slowly,
  * so white rice and pale plates keep their detail. The same curve is used while turning.
+ *
+ * Frames that are gathered need the light itself, not its picture on film. Both come from one
+ * shader: a second set of them for the resting dish kept a phone busy for seconds. As the screen's
+ * own curve is laid over whatever leaves here, plain light is given with that curve undone.
  */
 ShaderChunk.tonemapping_pars_fragment = swap(
   ShaderChunk.tonemapping_pars_fragment,
   'vec3 CustomToneMapping( vec3 color ) { return color; }',
   `vec3 CustomToneMapping( vec3 color ) {
+  if ( toneMappingExposure < 0. ) {
+    color = max( color, 0. );
+    return mix( pow( ( color + .055 ) / 1.055, vec3( 1. / .41666 ) ), color / 12.92, vec3( lessThanEqual( color, vec3( .04045 ) ) ) );
+  }
   color *= toneMappingExposure;
   // The faint white film every glossy thing has is taken off, so deep colours stay deep.
   float film = min( color.r, min( color.g, color.b ) );
@@ -127,10 +148,22 @@ ShaderChunk.tonemapping_pars_fragment = swap(
   return mix( color * held / peak, vec3( held ), 1. - 1. / ( .12 * ( peak - held ) + 1. ) );
 }`,
 )
+/**
+ * A dish that is turned casts no shadow on itself. That is a lamp whose shadow has no strength,
+ * not a lamp without one, because the latter needs a second set of shaders. Without strength the
+ * shadow is not looked up either.
+ */
+ShaderChunk.lights_fragment_begin = swap(
+  ShaderChunk.lights_fragment_begin,
+  'receiveShadow ) ? getShadow( directionalShadowMap[ i ]',
+  'receiveShadow && directionalLightShadow.shadowIntensity > 0. ) ? getShadow( directionalShadowMap[ i ]',
+)
 /** How far the lens blurs what lies nearer or further than the middle of the dish. */
 const APERTURE = 0.0035
 /** How long the page may be kept waiting at a time, in milliseconds. */
 const SHARE = 6
+/** Two samples fit in a frame while frames come at least this often, in milliseconds. */
+const QUICK = 22
 export class Studio {
   readonly renderer: WebGLRenderer
   readonly scene = new Scene()
@@ -151,6 +184,8 @@ export class Studio {
   #height = 0
   #ratio = 0
   #light = 0
+  #cast = false
+  #stepped = 0
   #dispose = false
   constructor(canvas: HTMLCanvasElement, small: boolean, capture = false) {
     const context = canvas.getContext('webgl2', {
@@ -182,6 +217,9 @@ export class Studio {
     this.key.shadow.mapSize.set(1024, 1024)
     this.key.shadow.bias = -0.00018
     this.key.shadow.radius = 2
+    // Drawn only when the picture asks for shadows (`draw`).
+    this.key.shadow.autoUpdate = false
+    this.key.shadow.intensity = 0
     this.scene.add(this.key, this.bounce)
     try {
       if (
@@ -226,7 +264,8 @@ export class Studio {
     // shadows on the near side, and unlike a brighter room it leaves no veil on a glaze.
     this.bounce.position.set(0, 1, 0.7).applyAxisAngle(axis, rad)
     this.scene.environmentRotation.x = rad
-    this.key.castShadow = cast
+    this.#cast = cast
+    this.key.shadow.intensity = cast ? 1 : 0
     if (this.#light !== scale && cast) {
       const side = scale * 1.57
       const view = this.key.shadow.camera
@@ -274,20 +313,16 @@ export class Studio {
   }
   /**
    * Has the graphics driver make the shaders on its own time. The first picture that needs one
-   * would otherwise hold up the whole page until it is ready. A resting dish casts shadows, a
-   * turning one does not, and a developing one is drawn aside: each of those has its own.
+   * would otherwise hold up the whole page until it is ready. The same ones draw a dish that
+   * turns, rests and is refined. Give a model that is still to join the scene to have only its own.
    */
-  async prepare(kind: 'turning' | 'resting' | 'developing') {
-    const { renderer, scene, camera, key } = this
-    const develop = this.#develop
-    if (kind === 'developing' && !develop) return
-    const cast = key.castShadow
-    key.castShadow = kind !== 'turning'
-    if (kind === 'developing' && develop) renderer.setRenderTarget(develop.target)
-    const ready = renderer.compileAsync(scene, camera)
-    renderer.setRenderTarget(null)
-    key.castShadow = cast
-    await ready
+  async prepare(model?: Object3D) {
+    const { renderer, scene, camera } = this
+    await (model ? renderer.compileAsync(model, camera, scene) : renderer.compileAsync(scene, camera))
+  }
+  /** The two small shaders that gather and show the refined picture. */
+  async prepareDevelop() {
+    await this.#develop?.prepare()
   }
   /** Hands the pictures on a model to the graphics chip, a few at a time, so nothing stalls. */
   async upload(model: Object3D, signal: AbortSignal) {
@@ -304,35 +339,56 @@ export class Studio {
     this.#develop?.waited(ms)
   }
   draw() {
+    this.key.shadow.needsUpdate = this.#cast
     this.renderer.render(this.scene, this.camera)
   }
+  /** Draws the light of the food into what the refined picture is gathered in. */
+  #gather = () => {
+    const { renderer } = this
+    const exposure = renderer.toneMappingExposure
+    renderer.toneMappingExposure = PLAIN_LIGHT
+    try {
+      this.draw()
+    } finally {
+      renderer.toneMappingExposure = exposure
+    }
+  }
   get canDevelop() {
-    return !!this.#develop && this.key.castShadow
+    return !!this.#develop && this.#cast
   }
   startDevelop() {
-    this.#develop?.begin(() => this.draw())
+    this.#stepped = 0
+    this.#develop?.begin(this.#gather)
   }
   /** Adds one differently lit frame. Returns true once the picture is finished. */
   developStep() {
     const develop = this.#develop
     if (!develop) return true
-    if (develop.tooSlow(performance.now())) {
+    const now = performance.now()
+    const quick = now - this.#stepped < QUICK
+    this.#stepped = now
+    if (develop.tooSlow(now)) {
       // This device showed it cannot keep up. Do not try again for this dish.
       develop.dispose()
       this.#develop = null
       this.draw()
       return true
     }
-    // A capable GPU takes two samples per frame. Smaller ones stay cool with one.
-    if (!this.#small) this.#sample(develop)
+    // A capable GPU takes two samples per frame. Smaller ones stay cool with one, and so does
+    // one that did not come back in time from the last.
+    if (!this.#small && quick) this.#sample(develop)
     this.#sample(develop)
     develop.present()
-    return develop.done
+    if (!develop.done) return false
+    // The picture stands on the screen now. What it was gathered in is far larger than all of
+    // the dish, and a phone that runs short of memory throws the whole page away.
+    develop.release()
+    return true
   }
   #sample(develop: Develop) {
     if (develop.done) return
     this.#pose(develop.count)
-    develop.add(() => this.draw())
+    develop.add(this.#gather)
     this.#unpose()
   }
   #pose(index: number) {

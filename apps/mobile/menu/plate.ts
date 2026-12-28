@@ -65,7 +65,7 @@ export class Plate {
     document.addEventListener('sheet-closed', cover(false), { signal })
     document.addEventListener('visibilitychange', this.#look, { signal })
     document.addEventListener('steam-changed', () => this.#vapour(), { signal })
-    window.addEventListener('pagehide', () => this.#stage?.pause(true), { signal })
+    window.addEventListener('pagehide', () => this.#stage?.pause(true, true), { signal })
     window.addEventListener('pageshow', this.#look, { signal })
     reduced.addEventListener('change', this.#look, { signal })
     root.addEventListener('pointermove', (e) => e.buttons && this.#steam?.blow(e.movementX), {
