@@ -1,7 +1,10 @@
+import type { Allergen } from '../../../packages/contracts/nutrition.ts'
 import type { FileRef } from '../../../packages/contracts/scene.ts'
+import type { Strict } from '../../../packages/domain/diet.ts'
 import type { MAINS, TYPES } from '../explore/facets.ts'
 import { AI_IMAGE, type Focus, type Photo, photosFor } from '../gallery/photos.ts'
 import type { Air } from '../viewer/steam.ts'
+import type { Places } from './books.ts'
 
 /** A dish in 3D, raised from its photograph (tools/plated). */
 export type Plated = {
@@ -16,19 +19,30 @@ export type Plated = {
   yaw: number
   air: Air | null
 }
-/** A dish on the menu whose recipe is still to come: its name, where it is from and its pictures. */
+/** A dish on the menu without a recipe in 3D: its name, where it is from and its pictures. */
 export type Soon = {
   id: string
   name: string
   country: string[]
   type: (typeof TYPES)[number] | null
   main: (typeof MAINS)[number][]
+  /** The strict ways of eating it suits. */
+  suits: Strict[]
+  /** What it usually holds, and what it may hold. Nobody has checked this against a recipe. */
+  contains: Allergen[]
+  may: Allergen[]
   photos: Photo[]
   /** The picture of its raw ingredients. */
   ingredients: Photo | null
   /** Whether any picture shows the finished dish. */
   finished: boolean
   plate?: Plated
+  /** Whether it can be cooked already: its recipe comes from the server (recipe.ts). */
+  recipe?: true
+  /** Preparing, cooking and waiting together. */
+  minutes?: number
+  /** Where it stands in the owner's menus. */
+  places?: Places
 }
 type Shot = [
   shot: number,
@@ -41,7 +55,7 @@ type Shot = [
   focus?: Focus | null,
 ]
 /** How tools/menu.ts writes a dish into the build. What every picture shares is added here. */
-export type Packed = Pick<Soon, 'id' | 'name' | 'country' | 'type' | 'main' | 'plate'> & { shots: Shot[] }
+export type Packed = Omit<Soon, 'photos' | 'ingredients' | 'finished'> & { shots: Shot[] }
 const INGREDIENTS = 1
 
 declare const __MENU__: Packed[]

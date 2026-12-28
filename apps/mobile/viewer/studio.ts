@@ -11,6 +11,7 @@ import {
   LinearSRGBColorSpace,
   Mesh,
   MeshBasicMaterial,
+  type Object3D,
   OrthographicCamera,
   PCFShadowMap,
   PlaneGeometry,
@@ -26,6 +27,7 @@ import { Develop, halton, SAMPLES } from './develop.ts'
 import { degrees, type Pose } from './figure.ts'
 import { swap } from './food.ts'
 import type { Rect } from './space.ts'
+import { texturesOf } from './textures.ts'
 
 /** Where the lamp stands around the table: to the left and just behind, as food is lit. */
 const KEY = new Vector3(-4, 4.7, -0.9)
@@ -127,6 +129,8 @@ ShaderChunk.tonemapping_pars_fragment = swap(
 )
 /** How far the lens blurs what lies nearer or further than the middle of the dish. */
 const APERTURE = 0.0035
+/** How long the page may be kept waiting at a time, in milliseconds. */
+const SHARE = 6
 export class Studio {
   readonly renderer: WebGLRenderer
   readonly scene = new Scene()
@@ -165,6 +169,8 @@ export class Studio {
       preserveDrawingBuffer: capture,
     })
     this.renderer = renderer
+    // Reading the reports makes the page wait for every shader, one by one.
+    renderer.debug.checkShaderErrors = capture
     renderer.toneMapping = CustomToneMapping
     renderer.toneMappingExposure = 0.91
     renderer.shadowMap.type = PCFShadowMap
@@ -265,6 +271,37 @@ export class Studio {
     const high = centre + depth / 2
     obj.scale.set(span, high - low, 1)
     obj.position.set(b.x + b.w * (cooked ? 0.538 : 0.51) - this.#width / 2, (low + high) / 2, -1500)
+  }
+  /**
+   * Has the graphics driver make the shaders on its own time. The first picture that needs one
+   * would otherwise hold up the whole page until it is ready. A resting dish casts shadows, a
+   * turning one does not, and a developing one is drawn aside: each of those has its own.
+   */
+  async prepare(kind: 'turning' | 'resting' | 'developing') {
+    const { renderer, scene, camera, key } = this
+    const develop = this.#develop
+    if (kind === 'developing' && !develop) return
+    const cast = key.castShadow
+    key.castShadow = kind !== 'turning'
+    if (kind === 'developing' && develop) renderer.setRenderTarget(develop.target)
+    const ready = renderer.compileAsync(scene, camera)
+    renderer.setRenderTarget(null)
+    key.castShadow = cast
+    await ready
+  }
+  /** Hands the pictures on a model to the graphics chip, a few at a time, so nothing stalls. */
+  async upload(model: Object3D, signal: AbortSignal) {
+    let since = performance.now()
+    for (const texture of texturesOf(model)) {
+      signal.throwIfAborted()
+      this.renderer.initTexture(texture)
+      if (performance.now() - since < SHARE) continue
+      await new Promise((resolve) => setTimeout(resolve))
+      since = performance.now()
+    }
+  }
+  waited(ms: number) {
+    this.#develop?.waited(ms)
   }
   draw() {
     this.renderer.render(this.scene, this.camera)

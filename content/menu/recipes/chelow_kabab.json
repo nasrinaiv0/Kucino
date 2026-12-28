@@ -1,0 +1,369 @@
+{
+  "id": "chelow_kabab",
+  "about": {
+    "en": "Two kebabs, one of sliced beef and one of minced meat, with saffron rice, butter and grilled tomatoes. Sumac, barberries and an egg yolk go with it.",
+    "fil": "Dalawang klaseng kebab, hiniwang baka at giniling, may kaning saffron, mantikilya at inihaw na kamatis. Kasama ang sumac, barberry at pula ng itlog.",
+    "it": "Due kebab, uno di manzo a fette e uno di carne macinata, con riso allo zafferano, burro e pomodori grigliati. Si accompagna con sommacco, crespino e tuorlo."
+  },
+  "drink": {
+    "en": "Doogh, a salted yogurt drink",
+    "fil": "Doogh (maalat na yogurt drink)",
+    "it": "Doogh, bevanda salata allo yogurt"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 55,
+    "wait": 120
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Kebabs",
+        "fil": "Mga kebab",
+        "it": "Kebab"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Beef sirloin",
+            "fil": "Sirloin ng baka",
+            "it": "Controfiletto di manzo"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in long flat strips, scored",
+            "fil": "halal, hiniwang mahaba at lapad, may guhit",
+            "it": "halal, a strisce lunghe e piatte, incise"
+          }
+        },
+        {
+          "food": {
+            "en": "Minced lamb or beef",
+            "fil": "Giniling na tupa o baka",
+            "it": "Macinato di agnello o manzo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, not lean",
+            "fil": "halal, may kaunting taba",
+            "it": "halal, non magro"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiate"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for each meat",
+            "fil": "kalahati sa bawat karne",
+            "it": "metà per ogni carne"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Rice",
+        "fil": "Kanin",
+        "it": "Riso"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per la cottura"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the rice",
+            "fil": "Asin para sa kanin",
+            "it": "Sale per il riso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half for soaking, half for boiling",
+            "fil": "kalahati sa pambabad, kalahati sa pampakulo",
+            "it": "metà per l'ammollo, metà per la cottura"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To finish",
+        "fil": "Pangtapos",
+        "it": "Per finire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "threads",
+            "fil": "hibla",
+            "it": "in pistilli"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the saffron",
+            "fil": "para sa saffron",
+            "it": "per lo zafferano"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried barberries",
+            "fil": "Tuyong barberry",
+            "it": "Crespino secco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg yolks",
+            "fil": "Pula ng itlog",
+            "it": "Tuorli"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "from pasteurised eggs; if you cannot find them, leave out",
+            "fil": "galing sa pasteurised na itlog; kung walang mahanap, huwag nang maglagay",
+            "it": "da uova pastorizzate; se non le trovi, fai senza"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the rice in its cold water with half of its salt. Steep the crushed saffron in the hot water.",
+        "fil": "Ibabad ang bigas sa malamig na tubig na may kalahati ng asin nito. Ibabad ang dinurog na saffron sa mainit na tubig.",
+        "it": "Ammolla il riso in acqua fredda con metà del suo sale. Lascia lo zafferano pestato nell'acqua calda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Squeeze the grated onions. Mix the juice with the beef strips, half of the salt and half of the saffron. Chill.",
+        "fil": "Pigain ang ginadgad na sibuyas. Ihalo ang katas sa hiniwang baka, kalahati ng asin at kalahati ng saffron. Ilagay sa ref.",
+        "it": "Strizza le cipolle grattugiate. Unisci il succo alle strisce di manzo, metà del sale e metà dello zafferano. Metti in frigo."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Knead the minced meat with the squeezed onion, the rest of the salt and pepper until sticky. Chill.",
+        "fil": "Lamasin ang giniling kasama ang pinigang sibuyas, natirang asin at paminta hanggang malagkit. Ilagay sa ref.",
+        "it": "Impasta il macinato con la cipolla strizzata, il resto del sale e il pepe finché è appiccicoso. Metti in frigo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Bring the boiling water and other salt to a boil. Add the drained rice. Drain when soft outside, firm inside.",
+        "fil": "Pakuluan ang tubig na may natirang asin. Ilagay ang pinatulong bigas. Salain kapag malambot ang labas, matigas ang gitna.",
+        "it": "Fai bollire l'acqua con l'altro sale. Versa il riso scolato. Scolalo quando è tenero fuori e sodo dentro."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Melt half of the butter in the pot. Add the rice. Cover with a cloth and lid. Steam on low heat.",
+        "fil": "Tunawin ang kalahati ng mantikilya sa kaldero. Ilagay ang kanin. Takpan ng tela at takip. Pasingawan sa mahinang apoy.",
+        "it": "Sciogli metà del burro nella pentola. Aggiungi il riso. Copri con un panno e il coperchio. Cuoci a vapore, fuoco basso."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Press the mince firmly onto flat skewers with wet hands. Thread the beef strips and tomatoes on others.",
+        "fil": "Idiin nang mahigpit ang giniling sa lapad na tuhog gamit ang basang kamay. Ituhog ang baka at kamatis sa iba.",
+        "it": "Premi bene il macinato su spiedi piatti con le mani bagnate. Infilza su altri le strisce di manzo e i pomodori."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grill on high, turning. Cook mince to 71 °C and beef strips to 63 °C. Rest the strips 3 minutes.",
+        "fil": "Ihawin sa malakas na apoy, baligtarin. Lutuin ang giniling hanggang 71 °C at ang hiniwang baka hanggang 63 °C. Ipahinga ang hiniwa nang 3 minuto.",
+        "it": "Griglia a fuoco forte, girando. Porta il macinato a 71 °C e le strisce a 63 °C. Fai riposare le strisce 3 minuti."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Warm the barberries in a little butter. Colour some rice with the other saffron. Serve with butter, sumac and yolks.",
+        "fil": "Initin ang barberry sa kaunting mantikilya. Kulayan ang ilang kanin ng natirang saffron. Ihain kasama ang mantikilya, sumac at pula ng itlog.",
+        "it": "Scalda il crespino in poco burro. Colora un po' di riso con l'altro zafferano. Servi con burro, sommacco e tuorli."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Minced meat must reach 71 °C with clear juices; beef strips 63 °C and 3 minutes of rest. Use only pasteurised yolks, and fridge leftover meat and rice within 2 hours. Throw away leftover marinade and never burn charcoal indoors.",
+    "fil": "Ang giniling ay dapat umabot sa 71 °C at malinaw ang katas; ang hiniwang baka 63 °C at 3 minutong pahinga. Pasteurised na pula lang ang gamitin, at i-ref ang tirang karne at kanin sa loob ng 2 oras. Itapon ang natirang marinade at huwag mag-uling sa loob ng bahay.",
+    "it": "Il macinato deve arrivare a 71 °C con succhi chiari; le strisce a 63 °C e 3 minuti di riposo. Usa solo tuorli pastorizzati e metti carne e riso avanzati in frigo entro 2 ore. Butta la marinata avanzata e non accendere mai la carbonella in casa."
+  },
+  "checked": [
+    {
+      "url": "https://www.thedeliciouscrescent.com/kabob-koobideh-minced-meat-kebab/",
+      "title": "Kabob Koobideh (minced meat kebab)"
+    },
+    {
+      "url": "https://www.unicornsinthekitchen.com/kabob-koobideh-recipe",
+      "title": "Kabab Koobideh Recipe"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Kabab_koobideh",
+      "title": "Kabab koobideh"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Kabab_barg",
+      "title": "Kabab barg"
+    }
+  ],
+  "unsure": "Only the ingredients picture was there, so the look of the finished plate is not checked. The sirloin kebab is read from the whole strips in the picture. Butter left after the barberries goes on the hot rice at the table. Only search extracts were read, and amounts are ordinary ones. Nobody has cooked this."
+}

@@ -1,0 +1,191 @@
+{
+ "id": "cullen_skink",
+ "place": {
+  "en": "Cullen, Moray, Scotland",
+  "fil": "Cullen, Moray, Scotland",
+  "it": "Cullen, Moray, Scozia"
+ },
+ "about": {
+  "en": "Cullen, a fishing town on Scotland’s Moray coast, gives this soup its name. Crushing some potatoes thickens the smoky milk while leaving plenty of tender pieces.",
+  "fil": "Ang Cullen, isang bayang pangisdaan sa baybayin ng Moray sa Scotland, ang pinagmulan ng pangalan ng sopas na ito. Ang pagdurog ng ilang patatas ay nagpapalapot sa mausok na gatas habang may natitirang maraming malambot na piraso.",
+  "it": "Cullen, un paese di pescatori sulla costa del Moray, in Scozia, dà il nome a questa zuppa. Schiacciare un po’ di patate addensa il latte affumicato lasciando tanti pezzi teneri."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl, one-quarter of the soup",
+  "fil": "1 mangkok, ikaapat na bahagi ng sopas",
+  "it": "1 ciotola, un quarto della zuppa"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 390,
+  "protein": 36,
+  "carbs": 34,
+  "fat": 12,
+  "saturated": 7,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Undyed smoked haddock fillets",
+      "fil": "Smoked haddock fillet na walang food colour",
+      "it": "Filetti di eglefino affumicato senza coloranti"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "pinong tinadtad",
+      "it": "tritata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Lay the haddock in a wide saucepan and pour in the milk. Bring just to a simmer. Poach gently for 5-8 minutes until the thickest part reaches 63°C and flakes easily.",
+    "fil": "Ilatag ang haddock sa malapad na saucepan at ibuhos ang gatas. Painitin hanggang magsimulang kumulo. I-poach nang mahina nang 5-8 minuto hanggang umabot sa 63°C ang pinakamakapal na bahagi at madaling mahimay.",
+    "it": "Disponete l’eglefino in una casseruola larga e versate il latte. Portate appena a leggero bollore. Cuocete dolcemente per 5-8 minuti, finché la parte più spessa raggiunge 63°C e si sfalda facilmente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out the fish. Strain the milk into a jug. Remove any skin and bones from the haddock and break the flesh into generous flakes.",
+    "fil": "Hanguin ang isda. Salain ang gatas sa pitsel. Alisin ang balat at tinik ng haddock at pira-pirasuhin ang laman sa malalaking tipak.",
+    "it": "Togliete il pesce. Filtrate il latte in una brocca. Eliminate pelle e lische dall’eglefino e spezzate la polpa a grosse scaglie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In the same pan, soften the onion in butter over low heat for 7 minutes without browning. Cut the potatoes into 2 cm cubes and add with the water. Cover and simmer for 15-18 minutes until tender.",
+    "fil": "Sa parehong kawali, palambutin ang sibuyas sa butter sa mahinang apoy nang 7 minuto nang hindi pinapa-brown. Hiwain ang patatas sa 2 cm na cube at idagdag kasama ng tubig. Takpan at pakuluan nang mahina nang 15-18 minuto hanggang lumambot.",
+    "it": "Nella stessa casseruola fate appassire la cipolla nel burro a fuoco basso per 7 minuti senza farla colorire. Tagliate le patate a cubetti di 2 cm e unitele con l’acqua. Coprite e fate sobbollire per 15-18 minuti finché sono tenere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Crush half the potatoes against the side of the pan. Stir in the reserved milk, bring just to a simmer, then gently fold in the haddock. Warm through for 2 minutes. Finish with black pepper and parsley.",
+    "fil": "Durugin ang kalahati ng patatas sa gilid ng kawali. Ihalo ang itinabing gatas, painitin hanggang magsimulang kumulo, tapos dahan-dahang itiklop ang haddock. Painitin nang 2 minuto. Tapusin sa itim na paminta at parsley.",
+    "it": "Schiacciate metà delle patate contro il lato della casseruola. Unite il latte tenuto da parte, portate appena a leggero bollore, poi incorporate delicatamente l’eglefino. Scaldate per 2 minuti. Completate con pepe nero e prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 79
+ },
+ "checked": [],
+ "unsure": ""
+}

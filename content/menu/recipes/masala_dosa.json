@@ -1,0 +1,562 @@
+{
+ "id": "masala_dosa",
+ "about": {
+  "en": "A thin, crisp pancake of fermented rice and lentils, rolled around yellow spiced potatoes. Served with sambar and coconut chutney.",
+  "fil": "Manipis at malutong na crepe ng binurong bigas at lentils, na may dilaw at pinampalasang patatas. Kasama ang sambar at coconut chutney.",
+  "it": "Una crespella sottile e croccante di riso e lenticchie fermentati, arrotolata attorno a patate gialle speziate. Servita con sambar e chutney di cocco."
+ },
+ "drink": {
+  "en": "South Indian filter coffee",
+  "fil": "South Indian filter coffee",
+  "it": "Caffè filtrato del sud dell'India"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 30,
+  "cook": 95,
+  "wait": 840
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Dosa batter",
+    "fil": "Batter ng dosa",
+    "it": "Pastella per dosa"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Rice",
+      "fil": "Bigas",
+      "it": "Riso"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Split urad dal",
+      "fil": "Urad dal (puting monggo na hati)",
+      "it": "Urad dal decorticato"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fenugreek seeds",
+      "fil": "Fenugreek seeds",
+      "it": "Semi di fieno greco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for soaking",
+      "fil": "Tubig na pambabad",
+      "it": "Acqua per l'ammollo"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for grinding",
+      "fil": "Tubig na panggiling",
+      "it": "Acqua per frullare"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the batter",
+      "fil": "Asin para sa batter",
+      "it": "Sale per la pastella"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ghee for cooking",
+      "fil": "Ghee na pangluto",
+      "it": "Ghee per la cottura"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Potato filling",
+    "fil": "Palaman na patatas",
+    "it": "Ripieno di patate"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "whole, washed",
+      "fil": "buo, hinugasan",
+      "it": "intere, lavate"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the potatoes",
+      "fil": "Tubig para sa patatas",
+      "it": "Acqua per le patate"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Ghee for the filling",
+      "fil": "Ghee para sa palaman",
+      "it": "Ghee per il ripieno"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mustard seeds for the filling",
+      "fil": "Buto ng mustasa para sa palaman",
+      "it": "Semi di senape per il ripieno"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Chana dal",
+      "fil": "Chana dal",
+      "it": "Chana dal"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Curry leaves for the filling",
+      "fil": "Dahon ng curry para sa palaman",
+      "it": "Foglie di curry per il ripieno"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Red onion",
+      "fil": "Pulang sibuyas",
+      "it": "Cipolla rossa"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chillies",
+      "fil": "Siling berde",
+      "it": "Peperoncini verdi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a rondelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped fine",
+      "fil": "tinadtad nang pino",
+      "it": "tritato fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Turmeric",
+      "fil": "Turmeric (luyang dilaw)",
+      "it": "Curcuma"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the filling",
+      "fil": "Asin para sa palaman",
+      "it": "Sale per il ripieno"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Sambar",
+    "fil": "Sambar",
+    "it": "Sambar"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Toor dal",
+      "fil": "Toor dal (dilaw na lentils)",
+      "it": "Toor dal"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the sambar",
+      "fil": "Tubig para sa sambar",
+      "it": "Acqua per il sambar"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Turmeric for the sambar",
+      "fil": "Turmeric para sa sambar",
+      "it": "Curcuma per il sambar"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Moringa pods (drumsticks)",
+      "fil": "Bunga ng malunggay (drumstick)",
+      "it": "Baccelli di moringa"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in finger lengths",
+      "fil": "hiniwang kasinghaba ng daliri",
+      "it": "a pezzi lunghi un dito"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onions",
+      "fil": "Sibuyas tagalog",
+      "it": "Cipolline"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Tamarind",
+      "fil": "Sampalok",
+      "it": "Tamarindo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water for the tamarind",
+      "fil": "Mainit na tubig para sa sampalok",
+      "it": "Acqua calda per il tamarindo"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sambar powder",
+      "fil": "Sambar powder",
+      "it": "Polvere per sambar"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the sambar",
+      "fil": "Asin para sa sambar",
+      "it": "Sale per il sambar"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Coconut chutney",
+    "fil": "Coconut chutney",
+    "it": "Chutney di cocco"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Fresh coconut",
+      "fil": "Sariwang niyog",
+      "it": "Cocco fresco"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinayod",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chilli for the chutney",
+      "fil": "Siling berde para sa chutney",
+      "it": "Peperoncino verde per il chutney"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the chutney",
+      "fil": "Tubig para sa chutney",
+      "it": "Acqua per il chutney"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the chutney",
+      "fil": "Asin para sa chutney",
+      "it": "Sale per il chutney"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ghee for the chutney",
+      "fil": "Ghee para sa chutney",
+      "it": "Ghee per il chutney"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mustard seeds for the chutney",
+      "fil": "Buto ng mustasa para sa chutney",
+      "it": "Semi di senape per il chutney"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Curry leaves for the chutney",
+      "fil": "Dahon ng curry para sa chutney",
+      "it": "Foglie di curry per il chutney"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "leaf"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the rice in most of the soaking water, and urad dal with fenugreek in the rest, for 6 hours.",
+    "fil": "Ibabad ang bigas sa karamihan ng tubig na pambabad, at urad dal at fenugreek sa natira, nang 6 na oras.",
+    "it": "Metti a bagno per 6 ore il riso in quasi tutta l'acqua, e urad dal con fieno greco nel resto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain, then blend smooth with the grinding water. Stir in the salt, cover, and leave warm for 8 hours until bubbly.",
+    "fil": "Salain, saka i-blender nang makinis kasama ang tubig na panggiling. Haluan ng asin, takpan, at iwan sa mainit-init nang 8 oras hanggang bumula.",
+    "it": "Scola e frulla liscio con l'acqua per frullare. Sala, copri e lascia al tiepido per 8 ore, finché è piena di bolle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the potatoes in their water until soft. In another pot, simmer toor dal, turmeric and sambar water until the dal crushes easily.",
+    "fil": "Pakuluan ang patatas sa tubig nito hanggang lumambot. Sa ibang kaldero, pakuluan nang mahina ang toor dal, turmeric at tubig ng sambar hanggang madaling madurog ang dal.",
+    "it": "Lessa le patate nella loro acqua finché sono tenere. In un'altra pentola cuoci piano toor dal, curcuma e acqua del sambar finché il dal si schiaccia facilmente."
+   },
+   "minutes": 45
+  },
+  {
+   "text": {
+    "en": "Squeeze tamarind in hot water and strain into the dal. Add moringa pods, small onions, sambar powder and salt. Simmer.",
+    "fil": "Pigain ang sampalok sa mainit na tubig at salain sa dal. Ilagay ang bunga ng malunggay, sibuyas tagalog, sambar powder at asin. Pakuluan nang mahina.",
+    "it": "Spremi il tamarindo nell'acqua calda e filtra nel dal. Aggiungi moringa, cipolline, polvere e sale. Cuoci piano."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "In ghee, pop mustard seeds with chana dal and curry leaves. Add onion, chillies, ginger, turmeric, salt, then crumbled peeled potatoes.",
+    "fil": "Sa ghee, papuputukin ang mustasa kasama ang chana dal at curry. Ilagay ang sibuyas, sili, luya, turmeric, asin, saka binalatang dinurog na patatas.",
+    "it": "Nel ghee fai scoppiettare senape, chana dal e curry. Unisci cipolla, peperoncini, zenzero, curcuma, sale e patate sbucciate a pezzi."
+   },
+   "minutes": 8
+  },
+  {
+   "text": {
+    "en": "Blend coconut, chilli, water and salt. Pop its mustard seeds and curry leaves in its ghee, then pour over.",
+    "fil": "I-blender ang niyog, sili, tubig at asin. Papuputukin ang mustasa at curry sa ghee nito, saka ibuhos sa ibabaw.",
+    "it": "Frulla cocco, peperoncino, acqua e sale. Fai scoppiettare senape e curry nel ghee e versali sopra."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "On a hot griddle, spread a ladle of batter in thin circles. Drizzle ghee and cook until the top is dry and the bottom golden.",
+    "fil": "Sa mainit na kawali, ikalat nang paikot at manipis ang isang sandok ng batter. Lagyan ng ghee at lutuin hanggang tuyo ang ibabaw at golden ang ilalim.",
+    "it": "Su una piastra calda, stendi un mestolo di pastella a cerchi sottili. Versa un filo di ghee e cuoci finché sopra è asciutta e sotto dorata."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Put potato filling in the middle, roll, and serve at once with the sambar and chutney. Repeat with the rest of the batter.",
+    "fil": "Lagyan ng palaman sa gitna, irolyo, at ihain agad kasama ang sambar at chutney. Ulitin sa natirang batter.",
+    "it": "Metti il ripieno al centro, arrotola e servi subito con sambar e chutney. Ripeti con il resto della pastella."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Throw the batter away if it shows pink or fuzzy spots or smells rotten. Put leftover batter, filling, sambar and chutney in the fridge within 2 hours, and eat the chutney within a day.",
+  "fil": "Itapon ang batter kung may kulay rosas o amag, o amoy bulok. I-ref ang tirang batter, palaman, sambar at chutney sa loob ng 2 oras, at ubusin ang chutney sa loob ng isang araw.",
+  "it": "Butta la pastella se ha macchie rosa o muffa, o odore di marcio. Metti in frigo pastella, ripieno, sambar e chutney avanzati entro 2 ore, e consuma il chutney entro un giorno."
+ },
+ "checked": [
+  {
+   "url": "https://www.vegrecipesofindia.com/masala-dosa-recipe-how-to-make-masala-dosa-recipe/",
+   "title": "Masala Dosa Recipe"
+  },
+  {
+   "url": "https://www.indianhealthyrecipes.com/masala-dosa-recipe/",
+   "title": "Masala Dosa Recipe"
+  },
+  {
+   "url": "https://www.pbs.org/food/recipes/masala-dosa-south-indian-crepes",
+   "title": "Masala Dosa (South Indian Crepes)"
+  }
+ ],
+ "unsure": "The red chutney and the small bowl of brown powder in the pictures are left out. Sambar powder is not in the ingredients picture but is added. The sambar is a short, simple one. Batter that will not rise in a cool kitchen needs a warmer spot and more time. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

@@ -33,6 +33,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Build
+        env:
+          ANDROID_BUILD: ${{ github.run_number }}
         run: |
           export PATH="$JAVA_HOME_21_X64/bin:$PATH"
           python3 -B apps/native/android/bundle.py --tools "$RUNNER_TEMP/tools" --fetch \
@@ -78,7 +80,6 @@ jobs:
         if: inputs.sign
         env:
           IOS_BUILD: ${{ github.run_number }}
-          IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
           IOS_ICLOUD: ${{ vars.IOS_ICLOUD }}
           IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
           IOS_CERTIFICATE_BASE64: ${{ secrets.IOS_CERTIFICATE_BASE64 }}

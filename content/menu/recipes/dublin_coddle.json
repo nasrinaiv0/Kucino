@@ -1,0 +1,184 @@
+{
+ "id": "dublin_coddle",
+ "place": {
+  "en": "Dublin",
+  "fil": "Dublin",
+  "it": "Dublino"
+ },
+ "about": {
+  "en": "Dublin coddle takes its name from gentle cooking. Here the sausages poach above layers of onion and potatoes, keeping the broth pale and savory.",
+  "fil": "Kinuha ng Dublin coddle ang pangalan nito sa dahan-dahang pagluluto. Dito, ang sausages ay naluluto sa ibabaw ng patong ng sibuyas at patatas, kaya nananatiling maputla at malinamnam ang sabaw.",
+  "it": "Il coddle di Dublino prende il nome dalla cottura dolce. Qui le salsicce cuociono sopra strati di cipolla e patate, e il brodo resta chiaro e saporito."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "2 sausages with bacon, potatoes and broth",
+  "fil": "2 sausage na may bacon, patatas at sabaw",
+  "it": "2 salsicce con pancetta, patate e brodo"
+ },
+ "minutes": {
+  "total": 110,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 650,
+  "protein": 32,
+  "carbs": 53,
+  "fat": 35,
+  "saturated": 12,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Irish pork sausages",
+      "fil": "Irish pork sausage",
+      "it": "Salsicce di maiale irlandesi"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "480",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick unsmoked bacon rashers",
+      "fil": "Makapal na unsmoked bacon",
+      "it": "Fette spesse di pancetta non affumicata"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy na patatas",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "850",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced into rings",
+      "fil": "hiniwang pasingsing",
+      "it": "ad anelli"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted chicken stock",
+      "fil": "Chicken stock na walang asin",
+      "it": "Brodo di pollo non salato"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the bacon into broad strips. Bring the stock to a gentle simmer in a large, heavy pot. Add the bacon and sausages and poach for 5 minutes. Transfer the meat to a plate and pour the stock into a jug.",
+    "fil": "Hiwain ang bacon sa malalapad na strips. Painitin ang stock hanggang mahinang kulo sa malaki at mabigat na kaldero. Idagdag ang bacon at sausages at i-poach nang 5 minuto. Ilipat ang karne sa plato at ibuhos ang stock sa pitsel.",
+    "it": "Tagliate la pancetta a strisce larghe. Portate il brodo a leggero bollore in una pentola grande e pesante. Unite pancetta e salsicce e cuocetele per 5 minuti. Trasferite la carne in un piatto e versate il brodo in una brocca."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the potatoes into 1 cm rounds. Lay half in the pot with half the onion, bacon and pepper. Repeat with the remaining vegetables, bacon and pepper.",
+    "fil": "Hiwain ang patatas sa 1 cm na bilog. Ilatag ang kalahati sa kaldero kasama ng kalahati ng sibuyas, bacon at paminta. Ulitin gamit ang natirang gulay, bacon at paminta.",
+    "it": "Tagliate le patate a rondelle di 1 cm. Disponetene metà nella pentola con metà della cipolla, della pancetta e del pepe. Ripetete con le verdure, la pancetta e il pepe rimasti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Arrange the sausages on top. Pour over the hot stock and bring back to a very gentle simmer. Cover tightly and cook on low for 70-85 minutes, adding a splash of hot water if needed.",
+    "fil": "Ayusin ang sausages sa ibabaw. Ibuhos ang mainit na stock at ibalik sa napakahinang kulo. Takpang mahigpit at lutuin sa low nang 70-85 minuto, magdagdag ng kaunting mainit na tubig kung kailangan.",
+    "it": "Sistemate sopra le salsicce. Versate il brodo caldo e riportate a un bollore leggerissimo. Coprite bene e cuocete a fuoco basso per 70-85 minuti, aggiungendo un goccio di acqua calda se serve."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Test a potato with a knife. It should yield easily, and the sausages should reach at least 71°C. Spoon the layers into deep bowls, add the broth and finish with parsley.",
+    "fil": "Subukan ang patatas gamit ang kutsilyo. Dapat madali itong tusukin, at dapat umabot ang sausages sa hindi bababa sa 71°C. Sandukin ang mga patong sa malalalim na mangkok, lagyan ng sabaw at tapusin sa parsley.",
+    "it": "Provate una patata con un coltello. Deve cedere facilmente, e le salsicce devono raggiungere almeno 71°C. Distribuite gli strati in ciotole fonde, aggiungete il brodo e completate con il prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 85
+ },
+ "checked": [],
+ "unsure": "Changed safe from whole to ground (sausages). The sausages are only part-cooked after 5 minutes of poaching and wait on a plate: do not leave them out long."
+}

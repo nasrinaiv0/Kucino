@@ -1,0 +1,248 @@
+{
+ "id": "pastitsio",
+ "place": {
+  "en": "Greek family cooking",
+  "fil": "Lutuing pampamilya ng Greece",
+  "it": "Cucina di famiglia greca"
+ },
+ "about": {
+  "en": "Long tubes of macaroni form the base of Greek pastitsio. Lay them in the same direction and slice across the tubes to reveal a pattern of little circles.",
+  "fil": "Mahahabang tubo ng macaroni ang pundasyon ng pastitsio ng Greece. Ihilera sa iisang direksiyon at hiwain nang pahalang sa mga tubo para lumabas ang disenyong maliliit na bilog.",
+  "it": "Lunghi tubi di pasta formano la base del pastitsio greco. Disponeteli tutti nello stesso verso e tagliate di traverso per scoprire un motivo di piccoli cerchi."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 rectangular slice",
+  "fil": "1 hiwang parihaba",
+  "it": "1 fetta rettangolare"
+ },
+ "minutes": {
+  "total": 120,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 624,
+  "protein": 33,
+  "carbs": 56,
+  "fat": 29,
+  "saturated": 14,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Long tubular pastitsio pasta",
+      "fil": "Mahabang pantubong pastitsio pasta",
+      "it": "Pasta lunga bucata per pastitsio"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne di manzo macinata"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% taba",
+      "it": "15% di grassi"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato passata",
+      "fil": "Tomato passata",
+      "it": "Passata di pomodoro"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon stick",
+      "fil": "Cinnamon stick",
+      "it": "Stecca di cannella"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "plus extra for pasta",
+      "fil": "at dagdag pa para sa pasta",
+      "it": "più altro per la pasta"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Kinudkod na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "tuorli e albumi separati"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated kefalotyri or Parmesan",
+      "fil": "Ginadgad na kefalotyri o Parmesan",
+      "it": "Kefalotyri o Parmigiano grattugiato"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Brown the meat in a deep skillet for 8 minutes, breaking up lumps. Stir in the onion and cook for 5 minutes. Add passata, cinnamon and salt. Simmer for 25 minutes until thick. Remove the stick.",
+    "fil": "I-brown ang karne sa malalim na kawali nang 8 minuto, dinudurog ang mga buo. Ihalo ang sibuyas at lutuin nang 5 minuto. Ilagay ang passata, cinnamon at asin. Pakuluin nang mahina nang 25 minuto hanggang lumapot. Alisin ang stick.",
+    "it": "Rosolate la carne in una padella alta per 8 minuti, sgranando i grumi. Unite la cipolla e cuocete 5 minuti. Aggiungete passata, cannella e sale. Fate sobbollire 25 minuti finché si addensa. Togliete la stecca."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Boil the pasta in salted water for 2 minutes less than the package time. Drain, cool slightly and toss with egg whites and 40 g cheese.",
+    "fil": "Painitin ang oven sa 190°C. Pakuluan ang pasta sa tubig na may asin nang 2 minutong mas maikli sa nakasulat sa pakete. Patuluin, palamigin nang kaunti at ihalo sa puti ng itlog at 40 g keso.",
+    "it": "Scaldate il forno a 190°C. Lessate la pasta in acqua salata 2 minuti in meno rispetto al tempo sulla confezione. Scolatela, lasciatela intiepidire e conditela con gli albumi e 40 g di formaggio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt butter in a saucepan. Whisk in flour for 1 minute. Slowly whisk in milk. Simmer for 5 minutes, stirring until thick. Off heat, add nutmeg and 40 g cheese. Cool for 5 minutes, then whisk in yolks.",
+    "fil": "Tunawin ang butter sa kaserola. I-whisk ang harina nang 1 minuto. Dahan-dahang i-whisk ang gatas. Pakuluin nang mahina nang 5 minuto, hinahalo hanggang lumapot. Alisin sa apoy, ilagay ang nutmeg at 40 g keso. Palamigin nang 5 minuto, saka i-whisk ang pula ng itlog.",
+    "it": "Sciogliete il burro in un pentolino. Mescolatevi la farina con la frusta per 1 minuto. Versate piano il latte. Fate sobbollire 5 minuti, mescolando finché si addensa. Fuori dal fuoco unite noce moscata e 40 g di formaggio. Fate intiepidire 5 minuti, poi incorporate i tuorli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Arrange pasta lengthwise in a deep 23 × 33 cm dish. Spread meat evenly over it, then the sauce. Sprinkle with remaining cheese.",
+    "fil": "Ayusin ang pasta nang pahaba sa malalim na lutuan na 23 × 33 cm. Ikalat nang pantay ang karne sa ibabaw, saka ang sauce. Budburan ng natirang keso.",
+    "it": "Disponete la pasta per il lungo in una pirofila profonda di 23 × 33 cm. Stendete sopra la carne in modo uniforme, poi la salsa. Cospargete con il formaggio rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake 35-40 minutes until golden and 74°C in the center. Rest 20 minutes before cutting.",
+    "fil": "I-bake nang 35-40 minuto hanggang ginintuan at 74°C sa gitna. Pahingahin nang 20 minuto bago hiwain.",
+    "it": "Cuocete per 35-40 minuti, finché è dorato e al centro raggiunge 74°C. Lasciate riposare 20 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 210
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat)."
+}

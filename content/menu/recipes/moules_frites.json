@@ -1,0 +1,228 @@
+{
+ "id": "moules_frites",
+ "place": {
+  "en": "Belgian North Sea coast",
+  "fil": "Baybayin ng North Sea sa Belgium",
+  "it": "Costa belga del Mare del Nord"
+ },
+ "about": {
+  "en": "Along the Belgian coast, mussels arrive in a lidded pot with a separate bowl of twice-fried potatoes. An empty pair of shells makes handy tongs for picking out the meat.",
+  "fil": "Sa baybayin ng Belgium, dumarating ang tahong sa kalderong may takip, may hiwalay na mangkok ng patatas na dalawang beses pinrito. Ang pares ng walang lamang shell ay madaling gawing sipit para kunin ang laman.",
+  "it": "Lungo la costa belga, le cozze arrivano in una pentola con il coperchio, con a parte una ciotola di patatine fritte due volte. Un guscio doppio vuoto diventa una comoda pinza per staccare la polpa."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "500 g shell-on mussels and fries",
+  "fil": "500 g na tahong na may shell at fries",
+  "it": "500 g di cozze con il guscio e patatine"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 626,
+  "protein": 20,
+  "carbs": 45,
+  "fat": 39,
+  "saturated": 8,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Live mussels",
+      "fil": "Buhay na tahong",
+      "it": "Cozze vive"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Neutral frying oil",
+      "fil": "Neutral na mantikang pamprito",
+      "it": "Olio neutro per friggere"
+     },
+     "amount": {
+      "min": "1500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettata"
+     }
+    },
+    {
+     "food": {
+      "en": "Celery stalks",
+      "fil": "Tangkay ng celery",
+      "it": "Gambi di sedano"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettati"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mayonnaise",
+      "fil": "Mayonnaise",
+      "it": "Maionese"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut potatoes into 1 cm sticks. Rinse and dry thoroughly. Heat oil to 150°C in a deep pot no more than one-third full. Fry in batches for 5-6 minutes until soft but pale. Drain on a rack.",
+    "fil": "Hiwain ang patatas sa 1 cm na sticks. Banlawan at patuyuing mabuti. Initin ang mantika sa 150°C sa malalim na kaldero na hindi hihigit sa one-third ang laman. Iprito nang paunti-unti 5-6 minuto hanggang malambot pero maputla pa. Patuluin sa rack.",
+    "it": "Tagliate le patate a bastoncini di 1 cm. Sciacquatele e asciugatele bene. Scaldate l’olio a 150°C in una pentola profonda riempita non oltre un terzo. Friggete poche alla volta per 5-6 minuti, finché sono morbide ma chiare. Scolate su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scrub and debeard mussels under cold running water. Discard cracked shells and any that stay open when tapped. Keep chilled.",
+    "fil": "Kuskusin at alisin ang balbas ng tahong sa malamig na umaagos na tubig. Itapon ang basag ang shell at ang mga nananatiling bukas kahit tapikin. Panatilihing malamig.",
+    "it": "Raschiate le cozze e togliete il bisso sotto l’acqua fredda corrente. Scartate quelle con il guscio rotto e quelle che restano aperte se picchiettate. Tenetele in frigo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil to 185°C. Refry potatoes in batches for 2-3 minutes until crisp. Salt and hold in a 100°C oven.",
+    "fil": "Initin ang mantika sa 185°C. Iprito ulit ang patatas nang paunti-unti 2-3 minuto hanggang malutong. Asinan at panatilihin sa 100°C na oven.",
+    "it": "Scaldate l’olio a 185°C. Friggete di nuovo le patate, poche alla volta, per 2-3 minuti finché sono croccanti. Salate e tenete in forno a 100°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onion and celery in butter in a wide, deep pot for 5 minutes. Pour in wine and bring to a rolling boil.",
+    "fil": "Palambutin ang sibuyas at celery sa butter sa malapad at malalim na kaldero 5 minuto. Ibuhos ang wine at pakuluin nang malakas.",
+    "it": "Fate appassire cipolla e sedano nel burro in una pentola larga e profonda per 5 minuti. Versate il vino e portate a forte bollore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add mussels, cover tightly and steam over high heat for 5-7 minutes, shaking the pot twice. The flesh should be firm, opaque and 63°C. Discard any that stay shut.",
+    "fil": "Ilagay ang tahong, takpang mahigpit at pasingawan sa malakas na apoy 5-7 minuto, inaalog ang kaldero nang dalawang beses. Dapat siksik ang laman, hindi na malinaw at 63°C. Itapon ang mga hindi bumuka.",
+    "it": "Aggiungete le cozze, coprite bene e cuocete al vapore a fuoco alto per 5-7 minuti, scuotendo la pentola due volte. La polpa deve essere soda, opaca e a 63°C. Scartate quelle rimaste chiuse."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Finish with parsley. Divide mussels and broth among bowls and serve with hot fries and mayonnaise.",
+    "fil": "Lagyan ng parsley sa dulo. Hatiin ang tahong at sabaw sa mga mangkok at ihain kasama ang mainit na fries at mayonnaise.",
+    "it": "Completate con il prezzemolo. Dividete cozze e brodo nelle ciotole e servite con patatine calde e maionese."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 135
+ },
+ "checked": [],
+ "unsure": "Shop-bought mayonnaise may contain mustard. Also holds: celery, sulphites."
+}

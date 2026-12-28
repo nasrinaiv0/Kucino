@@ -1,0 +1,181 @@
+{
+ "id": "kiluvoileib",
+ "place": {
+  "en": "Tallinn",
+  "fil": "Tallinn",
+  "it": "Tallinn"
+ },
+ "about": {
+  "en": "Estonia’s spiced Baltic sprats give this dark rye sandwich its salty bite. It often appears on Independence Day tables, with bright yolk, dill and onion against the black bread.",
+  "fil": "Ang maanghang sa pampalasa na Baltic sprats ng Estonia ang nagbibigay ng maalat na sipa sa dark rye sandwich na ito. Madalas itong nasa handaan tuwing Independence Day, na may matingkad na pula ng itlog, dill at sibuyas sa ibabaw ng itim na tinapay.",
+  "it": "Gli spratti del Baltico speziati dell’Estonia danno a questo panino di segale scura la sua spinta salata. Compare spesso sulle tavole del Giorno dell’Indipendenza, con tuorlo acceso, aneto e cipolla sul pane nero."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "2 open sandwiches",
+  "fil": "2 open sandwich",
+  "it": "2 tartine aperte"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 441,
+  "protein": 21,
+  "carbs": 41,
+  "fat": 22,
+  "saturated": 9,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of dark rye bread",
+      "fil": "Hiwa ng dark rye bread",
+      "it": "Fette di pane di segale scuro"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "320",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Soft butter",
+      "fil": "Malambot na butter",
+      "it": "Burro morbido"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ready-to-eat spiced sprat fillets",
+      "fil": "Ready-to-eat na spiced sprat fillets",
+      "it": "Filetti di spratto speziati pronti"
+     },
+     "amount": {
+      "min": "16",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small red onion",
+      "fil": "Maliit na pulang sibuyas",
+      "it": "Cipolla rossa piccola"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Scallions",
+      "fil": "Scallions",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Small dill sprigs",
+      "fil": "Maliliit na sanga ng dill",
+      "it": "Rametti piccoli di aneto"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cover the eggs with cold water in a small saucepan. Bring to a boil, lower the heat and simmer for 10 minutes, until both whites and yolks are firm.",
+    "fil": "Ilagay ang mga itlog sa maliit na kaserola at takpan ng malamig na tubig. Pakuluin, hinaan ang apoy at pakuluan nang marahan nang 10 minuto, hanggang matigas na ang puti at pula.",
+    "it": "Coprite le uova di acqua fredda in un pentolino. Portate a bollore, abbassate la fiamma e fate sobbollire per 10 minuti, finché albumi e tuorli sono ben sodi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer the eggs to very cold water for 5 minutes. Peel them and cut each lengthwise into four slices.",
+    "fil": "Ilipat ang mga itlog sa napakalamig na tubig nang 5 minuto. Balatan at hiwain ang bawat isa nang pahaba sa apat na hiwa.",
+    "it": "Trasferite le uova in acqua molto fredda per 5 minuti. Sgusciatele e tagliate ciascuna per il lungo in quattro fette."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice the red onion into very thin rings. Finely chop the scallions and pull the dill into small fronds. Drain the sprat fillets and gently blot away excess brine.",
+    "fil": "Hiwain ang pulang sibuyas nang napakanipis na singsing. Tadtarin nang pino ang scallions at himayin ang dill sa maliliit na dahon. Patuluin ang sprat fillets at dahan-dahang tapikin para maalis ang sobrang brine.",
+    "it": "Affettate la cipolla rossa ad anelli sottilissimi. Tritate finemente i cipollotti e dividete l’aneto in ciuffetti. Scolate i filetti di spratto e tamponateli delicatamente per togliere la salamoia in eccesso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread the soft butter all the way to the edges of the rye slices. Lay two sprat fillets diagonally across each, leaving room for the egg.",
+    "fil": "Pahiran ng malambot na butter ang mga hiwa ng rye hanggang sa mga gilid. Maglatag ng dalawang sprat fillet nang pahilis sa bawat isa, at mag-iwan ng puwesto para sa itlog.",
+    "it": "Spalmate il burro morbido sulle fette di segale fino ai bordi. Adagiate due filetti di spratto in diagonale su ognuna, lasciando spazio per l’uovo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add two slices of egg per sandwich. Finish with red onion, scallions and dill. Serve promptly while the bread is still firm.",
+    "fil": "Maglagay ng dalawang hiwa ng itlog sa bawat sandwich. Tapusin ng pulang sibuyas, scallions at dill. Ihain agad habang matigas pa ang tinapay.",
+    "it": "Aggiungete due fette di uovo a ogni tartina. Completate con cipolla rossa, cipollotti e aneto. Servite subito, finché il pane è ancora sodo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 152
+ },
+ "checked": [],
+ "unsure": " Also holds: rye."
+}

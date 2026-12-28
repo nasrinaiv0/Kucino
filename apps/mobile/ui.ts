@@ -116,12 +116,16 @@ export function applyTheme(theme?: Theme) {
   const active = theme ?? stored(themeKey)
   document.documentElement.dataset.theme = active === 'light' || active === 'dark' ? active : 'system'
   updateAppearance()
+  markSteam()
   if (theme) preference(themeKey, theme)
 }
 /** Moving vapour never stops by itself, so people need a way to stop it. */
 export const steamWanted = () => stored(steamKey) !== 'off'
+/** The vapour of the cards is moved by the style sheet, which reads this. */
+const markSteam = () => document.documentElement.toggleAttribute('data-calm', !steamWanted())
 export function setSteam(on: boolean) {
   preference(steamKey, on ? 'on' : 'off')
+  markSteam()
   document.dispatchEvent(new Event('steam-changed'))
 }
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')

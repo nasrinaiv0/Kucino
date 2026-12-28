@@ -151,6 +151,23 @@ test('every published dish gets facts that hold together', () => {
   }
 })
 
+test('a snack says what one serving holds, and by how many it was shared', () => {
+  const facts = new Facts()
+  const shared = (id: string) => {
+    const made = facts.of(recipe(id)).nutrition
+    return [made?.servings, made?.estimated]
+  }
+  // Two glasses a batch, by the note in the recipe. Six pears, by Kucino's own estimate.
+  assert.deepEqual(
+    [shared('halo'), shared('gelato'), shared('pears')],
+    [
+      [2, true],
+      [6, false],
+      [6, true],
+    ],
+  )
+})
+
 test('the food book names only foods and recipe lines that exist', () => {
   const foods = foodBook.parse(read('nutrition'))
   const used = new Set(recipes.flatMap((one) => one.ingredients.map(({ ingredientId }) => ingredientId)))
@@ -178,6 +195,7 @@ test('the notice leaves out nothing the recipe’s own list names', () => {
     [/\bmilk\b/i, 'milk'],
     [/\begg\b/i, 'egg'],
     [/peanut/i, 'peanut'],
+    [/\b(?:almond|walnut|cashew|pistachio|hazelnut|tree nut)/i, 'nut'],
     [/\bfish\b/i, 'fish'],
     [/shrimp/i, 'shrimp'],
   ]

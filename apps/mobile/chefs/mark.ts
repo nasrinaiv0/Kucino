@@ -32,6 +32,15 @@ export function alsoCookedBy(dish: string) {
     'p',
     'also-cooked',
     hat(),
-    el('span', '', ...pieces<string | Node>(line, { name: el('span', '', ...names) })),
+    el(
+      'span',
+      '',
+      ...pieces<string | Node>(line, { name: el('span', '', ...names) }),
+      el(
+        'small',
+        'quiet',
+        t('Not affiliated with Kucino.', 'Walang kaugnayan sa Kucino.', 'Nessun legame con Kucino.'),
+      ),
+    ),
   )
 }

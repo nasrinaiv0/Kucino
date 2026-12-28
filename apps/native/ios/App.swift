@@ -80,7 +80,8 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
 
         policy = Navigation(sources: Set(links.split(separator: "\n").map(String.init)))
         WKContentRuleListStore.default().compileContentRuleList(
-            forIdentifier: "KucinoLoopback", encodedContentRuleList: rules
+            forIdentifier: "KucinoNetwork",
+            encodedContentRuleList: rules.replacingOccurrences(of: Navigation.localRule, with: Navigation.siteRule)
         ) { [weak self] list, _ in
             guard let self else { return }
             guard let list else { return self.unavailable() }
@@ -88,8 +89,22 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         }
     }
 
+    /// Allergies and diet live in the web store. The app promises that they stay on this phone, so the
+    /// store stays out of the phone's iCloud backup. Saved recipes have their own iCloud copy.
+    private func keepAnswersOutOfBackup() {
+        let files = FileManager.default
+        guard var store = files.urls(for: .libraryDirectory, in: .userDomainMask).first?
+            .appendingPathComponent("WebKit", isDirectory: true)
+        else { return }
+        try? files.createDirectory(at: store, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? store.setResourceValues(values)
+    }
+
     private func loadRecipe(using rules: WKContentRuleList) {
         guard let home = URL(string: Navigation.home) else { return unavailable() }
+        keepAnswersOutOfBackup()
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
         config.limitsNavigationsToAppBoundDomains = true
@@ -252,7 +267,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         var error = UIContentUnavailableConfiguration.empty()
         error.image = UIImage(systemName: "book.closed")
         error.text = String(localized: "Recipes unavailable")
-        error.secondaryText = String(localized: "Check that the local demo server is running.")
+        error.secondaryText = String(localized: "Check your internet connection.")
         error.button = .filled()
         error.button.title = String(localized: "Try again")
         error.button.buttonSize = .large

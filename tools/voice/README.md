@@ -2,27 +2,23 @@
 
 These scripts make what is in `content/voice`: one voice file for each of the three recipe languages, one file of kitchen sounds, one of music, and where each phrase and sound begins. The app only plays the results. The scripts are needed again when a line of `apps/mobile/intro/script.ts` changes; a unit test (`tests/unit/intro-sound.test.ts`) fails until the new line has been recorded.
 
+## The voice
+
+The mother is "Kitchen Storyteller Mom", a voice the owner designed in their own ElevenLabs account. It is made by a computer and copies no person. Each language was read once as a whole script, two takes each, and one take was chosen by measuring it. **Nobody has listened to it yet.** The recordings themselves stay in the owner's account; the repository holds only what `cut.py` makes of them.
+
+To record a line again: change it in `lines.json` and in `script.ts`, read the whole script of that language in ElevenLabs with that voice, one blank line between the lines, and save the recording as `<language>.mp3` with its word times beside it as `<language>.json`, a list of `[word, start, end]`. This spends the owner's credits, so ask first. `cut.py` stops if a word that was heard is not the word in `lines.json`.
+
 ## What to install
 
-Python 3.12 or later with `numpy`, `scipy`, `onnxruntime` and `pyloudnorm`, and `ffmpeg` with MP3. Then, outside the repository:
-
-| What | From | Licence |
-| --- | --- | --- |
-| The speaking model, `model_quantized.onnx` of Kokoro-82M v1.0 (SHA-256 `fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478`) | npm `kokoro-q8-shards` 1.0.0, its six parts joined in order | Apache 2.0 |
-| The voices, `af_heart`, `bf_emma`, `ef_dora` and `if_sara` | npm `kokoro-js` 1.2.1, folder `voices` | Apache 2.0 |
-| The model's list of letters, `config.json` | PyPI `kokoro-onnx` 0.7.0 | MIT |
-| The kitchen recordings | npm `game-sound-effects` 0.2.6, folder `public/sounds` | CC0 1.0 |
+Python 3.12 or later with `numpy`, `scipy` and `pyloudnorm`, and `ffmpeg` with MP3. The kitchen recordings come from npm `game-sound-effects` 0.2.6, folder `public/sounds` (CC0 1.0), kept outside the repository.
 
 ## How to run them
 
 ```sh
-python tools/voice/say.py --model kokoro.onnx --voices voices --letters config.json      # all languages
-python tools/voice/say.py --model kokoro.onnx --voices voices --letters config.json fil  # one
+python tools/voice/cut.py --from recordings
 python tools/voice/kitchen.py --from game-sound-effects/public/sounds
 python tools/voice/music.py
 ```
-
-A new line is written twice in `lines.json`: as it is read (`text`) and as it sounds (`say`), in the phonetic letters of `config.json`. The Filipino lines were written by hand, with the stress marked on each word, because the model was never taught Filipino.
 
 ## Which recording is which sound
 

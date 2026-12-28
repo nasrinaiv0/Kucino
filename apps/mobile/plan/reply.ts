@@ -19,7 +19,7 @@ export type Said = {
   unchecked: string[]
 }
 type Title = (recipeId: string) => string
-/** Kucino has looked for eight allergens. Any other food is named, and nothing is promised. */
+/** Kucino has looked for the allergens on its list only. Any other food is named, and nothing is promised. */
 const cannotCheck = (words: string[]) =>
   fill(
     t(
@@ -31,7 +31,7 @@ const cannotCheck = (words: string[]) =>
   )
 
 /** What was left out and what could not be, with the cautions that go with each. */
-function leftOut(plan: Plan, { step, unchecked }: Said) {
+export function leftOut(plan: Plan, { step, unchecked }: Said) {
   const read = plan.understood
   const lines: string[] = []
   const named = read?.avoid?.map(({ word }) => word) ?? []

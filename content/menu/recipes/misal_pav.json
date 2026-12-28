@@ -1,0 +1,456 @@
+{
+  "id": "misal_pav",
+  "about": {
+    "en": "Sprouted moth beans in a fiery red gravy, topped with crunchy snack mix, onion and coriander. Served with soft buns.",
+    "fil": "Sumibol na moth beans sa maanghang na pulang sabaw, may malutong na snack mix, sibuyas at wansoy sa ibabaw. Kasama ang malambot na tinapay.",
+    "it": "Fagioli moth germogliati in un sugo rosso piccante, con mix croccante, cipolla e coriandolo. Serviti con panini morbidi."
+  },
+  "drink": {
+    "en": "Buttermilk",
+    "fil": "Buttermilk",
+    "it": "Latticello"
+  },
+  "place": {
+    "en": "Maharashtra",
+    "fil": "Maharashtra",
+    "it": "Maharashtra"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 50,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Beans",
+        "fil": "Beans",
+        "it": "Fagioli"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Sprouted moth beans",
+            "fil": "Sumibol na moth beans",
+            "it": "Fagioli moth germogliati"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed; mung beans with short sprouts also work",
+            "fil": "hinugasan; puwede ring munggo na maikli pa ang sibol",
+            "it": "sciacquati; vanno bene anche i mung con germogli corti"
+          }
+        },
+        {
+          "food": {
+            "en": "Potato",
+            "fil": "Patatas",
+            "it": "Patata"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in small cubes",
+            "fil": "hiwang maliliit na kubo",
+            "it": "a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the beans",
+            "fil": "Tubig para sa beans",
+            "it": "Acqua per i fagioli"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spice paste",
+        "fil": "Spice paste",
+        "it": "Crema di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coconut",
+            "fil": "Sariwang niyog",
+            "it": "Cocco fresco"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "kinayod",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped: 1 for paste, 1 for gravy, 1 for top",
+            "fil": "tinadtad: 1 sa paste, 1 sa sabaw, 1 pang-ibabaw",
+            "it": "tritate: 1 per la crema di spezie, 1 per il sugo, 1 per finire"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the paste",
+            "fil": "Tubig para sa paste",
+            "it": "Acqua per la crema di spezie"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Gravy",
+        "fil": "Sabaw",
+        "it": "Sugo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "1 for the paste, 4 for the gravy",
+            "fil": "1 sa paste, 4 sa sabaw",
+            "it": "1 per la crema di spezie, 4 per il sugo"
+          }
+        },
+        {
+          "food": {
+            "en": "Mustard seeds",
+            "fil": "Buto ng mustasa",
+            "it": "Semi di senape"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Goda masala",
+            "fil": "Goda masala (maitim na spice mix)",
+            "it": "Goda masala"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "or garam masala, but use 1 spoon",
+            "fil": "o garam masala, pero 1 kutsara lang",
+            "it": "o garam masala, ma solo 1 cucchiaio"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chilli powder",
+            "fil": "Chili powder",
+            "it": "Peperoncino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "mild and red, or less",
+            "fil": "yung mapula at di sobrang anghang, o bawasan",
+            "it": "dolce e rosso, o meno"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the gravy",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il sugo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Farsan (crunchy snack mix)",
+            "fil": "Farsan (malutong na snack mix)",
+            "it": "Farsan (mix croccante)"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Soft bread rolls (pav)",
+            "fil": "Malambot na tinapay (pav)",
+            "it": "Panini morbidi (pav)"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "made without lard",
+            "fil": "walang mantika ng baboy",
+            "it": "senza strutto"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pa-wedge",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the beans and potato with turmeric, salt and bean water until soft all the way through.",
+        "fil": "Pakuluan ang beans at patatas kasama ang turmeric, asin at tubig hanggang malambot hanggang gitna.",
+        "it": "Cuoci fagioli e patata con curcuma, sale e la loro acqua finché sono morbidi fino al centro."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Toast chillies, coriander, cumin, sesame and coconut until golden. Add 1 onion and 1 spoonful of oil; cook until brown.",
+        "fil": "I-toast ang sili, buto ng wansoy, cumin, linga at niyog hanggang mag-golden. Ilagay ang 1 sibuyas at 1 kutsarang mantika; lutuin hanggang mag-brown.",
+        "it": "Tosta peperoncini, coriandolo, cumino, sesamo e cocco finché dorati. Unisci 1 cipolla e 1 cucchiaio d'olio; cuoci finché è scura."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Cool a little, then blend with the paste water until smooth.",
+        "fil": "Palamigin nang kaunti, saka i-blender kasama ang tubig ng paste hanggang makinis.",
+        "it": "Fai intiepidire, poi frulla con la sua acqua fino a una crema liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the rest of the oil. Add mustard seeds until they pop, then curry leaves and 1 onion until soft.",
+        "fil": "Painitin ang natirang mantika. Ilagay ang buto ng mustasa hanggang pumutok, saka dahon ng curry at 1 sibuyas hanggang lumambot.",
+        "it": "Scalda l'olio rimasto. Aggiungi la senape finché scoppietta, poi le foglie di curry e 1 cipolla finché è morbida."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the paste, goda masala and chilli powder. Fry until red oil shows at the edges.",
+        "fil": "Ilagay ang paste, goda masala at chili powder. Igisa hanggang lumabas ang pulang mantika sa gilid.",
+        "it": "Unisci la crema di spezie, il goda masala e il peperoncino in polvere. Soffriggi finché ai bordi esce olio rosso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Pour in the gravy water and boil. Ladle some red gravy into a jug. Add the beans with their water and simmer.",
+        "fil": "Ibuhos ang tubig ng sabaw at pakuluin. Magsalok ng kaunting pulang sabaw sa pitsel. Ilagay ang beans kasama ang tubig nito at pakuluan nang mahina.",
+        "it": "Versa l'acqua del sugo e porta a bollore. Metti un po' di sugo rosso in una brocca. Unisci i fagioli con la loro acqua e sobbolli."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Warm the rolls in a pan or oven.",
+        "fil": "Initin ang tinapay sa kawali o oven.",
+        "it": "Scalda i panini in padella o in forno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill bowls, top with farsan, the last onion and coriander. Serve with the jug, rolls, lemon and yogurt.",
+        "fil": "Punuin ang mangkok, lagyan ng farsan, natirang sibuyas at wansoy. Ihain kasama ang pitsel, tinapay, lemon at yogurt.",
+        "it": "Riempi le ciotole, completa con farsan, l'ultima cipolla e coriandolo. Servi con la brocca, i panini, limone e yogurt."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook sprouts until soft and steaming: raw or half-cooked sprouts can cause food poisoning. Throw away slimy or bad-smelling ones. Refrigerate leftovers within 2 hours. Farsan can hide peanuts, so read the label.",
+    "fil": "Lutuin ang sumibol na beans hanggang malambot at umuusok: puwedeng magdulot ng food poisoning ang hilaw o kulang sa luto. Itapon ang madulas o mabaho. Ilagay sa ref ang tira sa loob ng 2 oras. Puwedeng may mani ang farsan, kaya basahin ang label.",
+    "it": "Cuoci i germogli finché sono morbidi e fumanti: crudi o poco cotti possono causare intossicazioni. Butta quelli viscidi o maleodoranti. Metti in frigo gli avanzi entro 2 ore. Il farsan può contenere arachidi: leggi l'etichetta."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/misal-pav-recipe-misal-pav/",
+      "title": "Misal Pav, Veg Recipes of India"
+    },
+    {
+      "url": "https://www.spiceupthecurry.com/misal-pav-recipe/",
+      "title": "Misal Pav (Spice Up The Curry)"
+    },
+    {
+      "url": "https://ministryofcurry.com/spicy-misal-pav/",
+      "title": "Misal Pav (Ministry of Curry)"
+    }
+  ],
+  "unsure": "The dark powder is read as goda masala. Turmeric and chilli powder are not in the ingredients picture; they are added for the colour. The yogurt comes from the table picture. The sprouts are bought ready; sprouting at home takes about two days more. Only search extracts were read. Nobody has cooked this yet."
+}

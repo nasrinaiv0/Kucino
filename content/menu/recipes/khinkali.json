@@ -1,0 +1,286 @@
+{
+  "id": "khinkali",
+  "about": {
+    "en": "Big Georgian dumplings with a top knot, filled with spiced beef and broth. Held by the knot and eaten with plenty of black pepper.",
+    "fil": "Malalaking dumpling ng Georgia na may buhol sa taas, may palamang pinampalasang baka at sabaw. Hawak sa buhol at kinakain na maraming paminta.",
+    "it": "Grandi ravioli georgiani con il nodo in cima, ripieni di manzo speziato e brodo. Si tengono per il nodo e si mangiano con tanto pepe nero."
+  },
+  "drink": {
+    "en": "Tarragon lemonade",
+    "fil": "Tarragon lemonade",
+    "it": "Limonata al dragoncello"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 75,
+    "cook": 45,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Dough",
+        "fil": "Masa",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose na harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "and a little more for dusting",
+            "fil": "at kaunti pa para sa mesa",
+            "it": "e un po' in più per il piano"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling",
+        "fil": "Palaman",
+        "it": "Ripieno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Minced beef",
+            "fil": "Giniling na baka",
+            "it": "Manzo macinato"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, not too lean",
+            "fil": "halal, may kaunting taba",
+            "it": "halal, non troppo magro"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped very small",
+            "fil": "tinadtad nang pino",
+            "it": "tritate finissime"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino macinato"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli flakes",
+            "fil": "Chilli flakes",
+            "it": "Peperoncino in fiocchi"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "freshly crushed",
+            "fil": "bagong durog",
+            "it": "pestato al momento"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the filling",
+            "fil": "Asin para sa palaman",
+            "it": "Sale per il ripieno"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice water",
+            "fil": "Malamig na tubig na may yelo",
+            "it": "Acqua ghiacciata"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To cook",
+        "fil": "Pagluto",
+        "it": "Cottura"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pakuluan",
+            "it": "Acqua per la cottura"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the water",
+            "fil": "Asin para sa tubig",
+            "it": "Sale per l'acqua"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead flour, salt and warm water into a firm, smooth dough. Cover and rest 30 minutes.",
+        "fil": "Masahin ang harina, asin at maligamgam na tubig hanggang matigas at makinis. Takpan at ipahinga nang 30 minuto.",
+        "it": "Impasta farina, sale e acqua tiepida fino a un panetto sodo e liscio. Copri e lascia riposare 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Mix beef, onions, coriander, cumin, chilli, filling salt and half of the pepper. Stir in the ice water little by little until absorbed. Chill.",
+        "fil": "Haluin ang baka, sibuyas, wansoy, cumin, sili, asin ng palaman at kalahati ng paminta. Ihalo nang paunti-unti ang malamig na tubig hanggang masipsip. I-ref.",
+        "it": "Mescola manzo, cipolle, coriandolo, cumino, peperoncino, il sale del ripieno e metà del pepe. Unisci poco alla volta l'acqua ghiacciata finché è assorbita. Tieni in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the dough in 24 pieces. On a floured table, roll each into a thin round, a little thicker in the middle.",
+        "fil": "Hatiin ang masa sa 24. Sa mesang may harina, pipiin ang bawat isa nang manipis na bilog, medyo makapal sa gitna.",
+        "it": "Taglia l'impasto in 24 pezzi. Sul piano infarinato stendi ognuno in un disco sottile, un po' più spesso al centro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put a spoonful of filling in the middle. Gather the edge in many folds, twist and pinch shut. Keep on a floured tray.",
+        "fil": "Lagyan ng isang kutsarang palaman ang gitna. Tipunin ang gilid sa maraming tupi, pilipitin at pisilin pasara. Ilagay sa tray na may harina.",
+        "it": "Metti un cucchiaio di ripieno al centro. Raccogli il bordo in tante pieghe, torci e chiudi bene. Appoggia su un vassoio infarinato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the water with its salt. Stir it and add 8 khinkali at a time. Once it boils again, cook 12 minutes.",
+        "fil": "Pakuluan ang tubig na may asin. Haluin at ilagay ang 8 khinkali sa bawat salang. Pag kumulo ulit, lutuin nang 12 minuto.",
+        "it": "Porta a bollore l'acqua con il suo sale. Mescolala e tuffa 8 khinkali alla volta. Quando bolle di nuovo, cuoci 12 minuti."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Open one from each batch: the middle must be 71 °C, or boil longer. Lift out, add the other pepper and serve hot.",
+        "fil": "Buksan ang isa sa bawat salang: dapat 71 °C ang gitna, kung hindi, pakuluan pa. Hanguin, lagyan ng natirang paminta at ihain nang mainit.",
+        "it": "Aprine uno per ogni cottura: il centro deve essere a 71 °C, altrimenti cuoci ancora. Scolali, aggiungi il resto del pepe e servi caldi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Minced beef must reach 71 °C in the middle; floating does not prove it, so open one from each batch. The broth inside is very hot. Refrigerate leftovers within 2 hours.",
+    "fil": "Dapat 71 °C sa gitna ang giniling na baka; hindi sapat na lumutang, kaya magbukas ng isa sa bawat salang. Sobrang init ng sabaw sa loob. I-ref ang tira sa loob ng 2 oras.",
+    "it": "Il manzo macinato deve arrivare a 71 °C al centro; il fatto che galleggino non lo prova, quindi aprine uno per ogni cottura. Il brodo dentro scotta. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://madloba.info/en/blog/georgian-cuisine/how-to-cook-khinkali/",
+      "title": "How long to boil khinkali and how to make them at home"
+    },
+    {
+      "url": "https://www.saveur.com/meat-filled-khinkali-dumplings-recipe",
+      "title": "Meat-Filled Khinkali Dumplings"
+    },
+    {
+      "url": "https://mission-food.com/khinkali-georgian-dumplings/",
+      "title": "Khinkali Georgian dumplings"
+    }
+  ],
+  "unsure": "Many cooks mix beef with pork; only beef is used here, which also reads the picture of red mince as beef. Only search extracts were read and nobody has cooked it. The dough amounts, the number of pieces and the ice water are usual choices and my estimate. There is only the ingredient picture."
+}

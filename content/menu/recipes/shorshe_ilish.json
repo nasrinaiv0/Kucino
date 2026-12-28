@@ -1,0 +1,354 @@
+{
+ "id": "shorshe_ilish",
+ "about": {
+  "en": "Hilsa steaks simmered gently in a sharp mustard paste with green chillies. Served with plain rice and fried aubergine.",
+  "fil": "Hiwa ng hilsa na dahan-dahang niluto sa maanghang na mustard paste na may berdeng sili. Kasama ang kanin at pritong talong.",
+  "it": "Tranci di hilsa cotti piano in una pasta di senape pungente con peperoncini verdi. Serviti con riso e melanzane fritte."
+ },
+ "drink": {
+  "en": "Water",
+  "fil": "Tubig",
+  "it": "Acqua"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 20,
+  "cook": 40,
+  "wait": 30
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Fish",
+    "fil": "Isda",
+    "it": "Pesce"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Hilsa steaks",
+      "fil": "Hiwa ng hilsa",
+      "it": "Tranci di hilsa"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "about 800 g, cleaned, roe if there",
+      "fil": "mga 800 g, nilinis, may itlog kung meron",
+      "it": "circa 800 g, puliti, con le uova se ci sono"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground turmeric for the fish",
+      "fil": "Turmeric para sa isda",
+      "it": "Curcuma per il pesce"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the fish",
+      "fil": "Asin para sa isda",
+      "it": "Sale per il pesce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Mustard sauce",
+    "fil": "Mustard sauce",
+    "it": "Salsa di senape"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Yellow mustard seeds",
+      "fil": "Dilaw na buto ng mustasa",
+      "it": "Semi di senape gialla"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black or brown mustard seeds",
+      "fil": "Itim o brown na buto ng mustasa",
+      "it": "Semi di senape nera o bruna"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water for soaking",
+      "fil": "Maligamgam na tubig pambabad",
+      "it": "Acqua tiepida per l'ammollo"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Green chillies",
+      "fil": "Berdeng sili",
+      "it": "Peperoncini verdi"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "slit; 2 go into the paste",
+      "fil": "hiniwa sa gitna; 2 sa paste",
+      "it": "incisi; 2 nella pasta"
+     }
+    },
+    {
+     "food": {
+      "en": "Mustard oil",
+      "fil": "Mantikang mustasa",
+      "it": "Olio di senape"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "one sold as food",
+      "fil": "yung ibinebenta bilang pagkain",
+      "it": "venduto per uso alimentare"
+     }
+    },
+    {
+     "food": {
+      "en": "Nigella seeds",
+      "fil": "Nigella seeds",
+      "it": "Semi di nigella"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground turmeric for the sauce",
+      "fil": "Turmeric para sa sauce",
+      "it": "Curcuma per la salsa"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the sauce",
+      "fil": "Asin para sa sauce",
+      "it": "Sale per la salsa"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the sauce",
+      "fil": "Tubig para sa sauce",
+      "it": "Acqua per la salsa"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Sariwang wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Rice",
+      "fil": "Bigas",
+      "it": "Riso"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Aubergine",
+      "fil": "Talong",
+      "it": "Melanzana"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "large, in thick rounds",
+      "fil": "malaki, makapal na pabilog",
+      "it": "grande, a rondelle spesse"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil for the aubergine",
+      "fil": "Mantika para sa talong",
+      "it": "Olio per la melanzana"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Limes",
+      "fil": "Dayap",
+      "it": "Lime"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in wedges",
+      "fil": "hiniwang pahaba",
+      "it": "a spicchi"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak both mustard seeds in the warm water. Rub the fish with its turmeric and salt and keep it cold.",
+    "fil": "Ibabad ang dalawang buto ng mustasa sa maligamgam na tubig. Pahiran ang isda ng turmeric at asin, itago sa ref.",
+    "it": "Ammolla i due tipi di senape nell'acqua tiepida. Strofina il pesce con curcuma e sale e tienilo in frigo."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Grind the seeds with their water, 2 green chillies and a pinch of the sauce salt to a smooth paste.",
+    "fil": "Gilingin ang buto kasama ang tubig nito, 2 berdeng sili at kurot ng asin hanggang pino.",
+    "it": "Macina i semi con la loro acqua, 2 peperoncini e un pizzico di sale fino a una pasta liscia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer the rice in its water with the lid on, until soft.",
+    "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+    "it": "Cuoci il riso nella sua acqua, coperto, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Fry the aubergine in the cooking oil until brown and soft.",
+    "fil": "Iprito ang talong sa mantika hanggang mag-brown at lumambot.",
+    "it": "Friggi la melanzana nell'olio finché è dorata e morbida."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Heat half the mustard oil in a wide pan. Add nigella seeds, then the paste, sauce turmeric, water and the rest of the salt. Stir.",
+    "fil": "Initin ang kalahati ng mantikang mustasa sa malapad na kawali. Ilagay ang nigella, saka paste, turmeric ng sauce, tubig at natirang asin. Haluin.",
+    "it": "Scalda metà dell'olio di senape in una padella larga. Unisci nigella, poi pasta, curcuma per la salsa, acqua e il resto del sale. Mescola."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Lay in the fish and the other chillies. Cover, simmer gently and turn once, until the flesh flakes and reads 63°C. Roe must be firm.",
+    "fil": "Ilagay ang isda at natirang sili. Takpan, pakuluan nang mahina, baligtarin nang minsan, hanggang maghimay at 63°C. Dapat matigas ang itlog ng isda.",
+    "it": "Adagia il pesce e gli altri peperoncini. Copri, sobbolli piano girando una volta, finché si sfalda e segna 63°C. Le uova devono essere sode."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Pour over the rest of the mustard oil and add coriander. Serve with the rice, aubergine and lime.",
+    "fil": "Buhusan ng natirang mantikang mustasa at lagyan ng wansoy. Ihain kasama ng kanin, talong at dayap.",
+    "it": "Irrora con il resto dell'olio di senape e aggiungi il coriandolo. Servi con riso, melanzana e lime."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Hilsa has many fine bones: eat slowly and check for children. Cook fish to 63°C. Use mustard oil only if sold as food. Put leftovers in the fridge within 2 hours.",
+  "fil": "Maraming pinong tinik ang hilsa: dahan-dahan at bantayan ang bata. Lutuin ang isda hanggang 63°C. Gumamit lang ng mantikang mustasa na pangkain. Ilagay sa ref ang tira sa loob ng 2 oras.",
+  "it": "La hilsa ha molte spine sottili: mangia piano e controlla per i bambini. Cuoci il pesce a 63°C. Usa olio di senape solo se venduto come alimento. Metti in frigo gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.thedailystar.net/life-living/food-recipes/news/mustard-ilish-taste-it-or-miss-it-3105856",
+   "title": "Mustard ilish - The Daily Star"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Shorshe_ilish",
+   "title": "Shorshe ilish - Wikipedia"
+  },
+  {
+   "url": "https://itzshoaib.github.io/dinner-spinner/recipes/shorshe-ilish",
+   "title": "Shorshe Ilish - dinner-spinner"
+  }
+ ],
+ "unsure": "Amounts of mustard and chilli vary a lot between recipes; these are middle ones. The black seeds in the pictures are taken to be nigella. Frying the fish first is left out. In some countries mustard oil is labelled for skin use only. Only search extracts were read. Nobody has cooked this yet."
+}

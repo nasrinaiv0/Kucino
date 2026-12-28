@@ -1,0 +1,200 @@
+{
+ "id": "kartoffelpuffer_mit_apfelmus",
+ "place": {
+  "en": "German market cooking",
+  "fil": "Lutuing pampalengke ng Germany",
+  "it": "Cucina dei mercati tedeschi"
+ },
+ "about": {
+  "en": "At German markets, Kartoffelpuffer come hot from the pan with cool apple sauce. Keeping the starch from the squeezed potato helps bind the lacy edges.",
+  "fil": "Sa mga palengke sa Germany, mainit mula sa kawali ang Kartoffelpuffer at may kasamang malamig na apple sauce. Ang pagtatabi ng starch mula sa pinigang patatas ay nakakatulong magdikit sa mga gilid na parang lace.",
+  "it": "Nei mercati tedeschi i Kartoffelpuffer arrivano caldi dalla padella con la salsa di mele fresca. Recuperare l’amido delle patate strizzate aiuta a legare i bordi a pizzo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 pancakes with apple sauce",
+  "fil": "3 pancake na may apple sauce",
+  "it": "3 frittelle con salsa di mele"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 430,
+  "protein": 7,
+  "carbs": 63,
+  "fat": 18,
+  "saturated": 2,
+  "fibre": 8
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury potatoes",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "90",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciata"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Rapeseed oil",
+      "fil": "Rapeseed oil",
+      "it": "Olio di colza"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Tart apples",
+      "fil": "Maaasim na mansanas",
+      "it": "Mele aspre"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and cored",
+      "fil": "binalatan at inalisan ng gitna",
+      "it": "sbucciate e senza torsolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Chop the apples and simmer with the water in a covered saucepan for 12-15 minutes until they collapse. Mash or blend to a smooth sauce and set aside to cool.",
+    "fil": "Tadtarin ang mansanas at pakuluan nang marahan kasama ang tubig sa kaserolang may takip nang 12-15 minuto hanggang madurog. Ligisin o i-blend hanggang maging pinong sarsa at itabi para lumamig.",
+    "it": "Tagliate le mele a pezzi e fatele sobbollire con l’acqua in una casseruola coperta per 12-15 minuti, finché si disfano. Schiacciatele o frullatele fino a ottenere una salsa liscia e lasciate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grate the potatoes and onion into a clean tea towel. Squeeze over a bowl and wait 3 minutes. Pour off the juice, leaving the white starch. Mix the grated vegetables with this starch, egg, flour and salt.",
+    "fil": "Gadgarin ang patatas at sibuyas sa malinis na tea towel. Pigain sa ibabaw ng mangkok at maghintay nang 3 minuto. Itapon ang katas at iwan ang puting starch. Ihalo sa starch na ito ang ginadgad na gulay, itlog, harina at asin.",
+    "it": "Grattugiate patate e cipolla in un canovaccio pulito. Strizzate sopra una ciotola e aspettate 3 minuti. Buttate il liquido, lasciando l’amido bianco. Mescolate con questo amido le verdure grattugiate, l’uovo, la farina e il sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a shallow layer of oil in a wide skillet to 175°C. Spoon in three portions of batter and flatten each to a thin 10 cm round, leaving the edges uneven.",
+    "fil": "Magpainit ng manipis na mantika sa malapad na kawali hanggang 175°C. Sumandok ng tatlong bahagi ng batter at patagin ang bawat isa nang manipis na bilog na 10 cm, hayaang hindi pantay ang gilid.",
+    "it": "Scaldate uno strato basso d’olio in una padella larga a 175°C. Versate tre porzioni di composto e appiattite ciascuna in un disco sottile di 10 cm, lasciando i bordi irregolari."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry for 3-4 minutes per side until deeply golden and cooked through. Drain on a rack. Repeat in batches, topping up the oil as needed, to make 12 pancakes. Serve immediately with the apple sauce.",
+    "fil": "Iprito nang 3-4 minuto bawat panig hanggang matingkad na golden at luto na. Patuluin sa rack. Ulitin nang paunti-unti, dinadagdagan ang mantika kung kailangan, hanggang makagawa ng 12 pancake. Ihain agad kasama ang apple sauce.",
+    "it": "Friggete per 3-4 minuti per lato, finché sono ben dorate e cotte. Scolate su una griglia. Ripetete, aggiungendo olio se serve, fino a ottenere 12 frittelle. Servite subito con la salsa di mele."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 115
+ },
+ "checked": [],
+ "unsure": ""
+}

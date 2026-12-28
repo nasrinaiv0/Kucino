@@ -1,0 +1,212 @@
+{
+ "id": "bundner_nusstorte",
+ "place": {
+  "en": "Graubünden",
+  "fil": "Graubünden",
+  "it": "Grigioni"
+ },
+ "about": {
+  "en": "In Graubünden, a shortcrust lid encloses a dense layer of walnuts and caramel. The tart slices most cleanly once the filling has had time to cool and firm up.",
+  "fil": "Sa Graubünden, tinatakpan ng shortcrust ang siksik na patong ng walnut at caramel. Pinakamalinis mahiwa ang tart kapag lumamig na at tumigas ang palaman.",
+  "it": "Nei Grigioni un coperchio di pasta frolla racchiude uno strato fitto di noci e caramello. La torta si taglia meglio quando il ripieno ha avuto il tempo di raffreddarsi e rassodarsi."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 wedge, one-twelfth of the tart",
+  "fil": "1 hiwa, isa sa labindalawang bahagi ng tart",
+  "it": "1 spicchio, un dodicesimo della torta"
+ },
+ "minutes": {
+  "total": 195,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 450,
+  "protein": 6,
+  "carbs": 47,
+  "fat": 28,
+  "saturated": 11,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold butter",
+      "fil": "Malamig na butter",
+      "it": "Burro freddo"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwa nang pakuwadrado",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "270",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "1",
+      "max": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Walnut halves",
+      "fil": "Walnut",
+      "it": "Gherigli di noce"
+     },
+     "amount": {
+      "min": "230",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritati"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "warmed",
+      "fil": "pinainit",
+      "it": "scaldata"
+     }
+    },
+    {
+     "food": {
+      "en": "Honey",
+      "fil": "Honey",
+      "it": "Miele"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rub flour and butter to crumbs. Mix in 100 g sugar, salt and all but 1 tbsp egg. Add enough cold water to bring together. Chill for 30 minutes.",
+    "fil": "Ligisin sa daliri ang harina at butter hanggang parang mumo. Ihalo ang 100 g asukal, asin at ang itlog maliban sa 1 kutsara. Magdagdag ng sapat na malamig na tubig para mabuo. Palamigin sa ref nang 30 minuto.",
+    "it": "Sfregate farina e burro fino a ottenere briciole. Unite 100 g di zucchero, il sale e tutto l’uovo tranne 1 cucchiaio. Aggiungete acqua fredda quanto basta per compattare. Lasciate in frigo per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a deep saucepan heat the remaining sugar over medium heat until amber, swirling gently. Remove from heat. Carefully add warm cream in small splashes, standing back from steam. Stir over low heat until smooth. Add honey and simmer until the caramel reaches 112°C. Stir in walnuts and cool to room temperature.",
+    "fil": "Sa malalim na kaserola, initin ang natirang asukal sa katamtamang apoy hanggang kulay amber, marahang iniikot ang kaserola. Alisin sa apoy. Maingat na idagdag ang maligamgam na cream nang paunti-unti, lumayo sa singaw. Haluin sa mahinang apoy hanggang makinis. Idagdag ang honey at pakuluan nang marahan hanggang umabot sa 112°C ang caramel. Ihalo ang walnut at palamigin hanggang temperatura ng kuwarto.",
+    "it": "In una casseruola alta scaldate lo zucchero rimasto a fuoco medio finché diventa ambrato, ruotandola delicatamente. Togliete dal fuoco. Aggiungete con cautela la panna calda a piccoli getti, stando lontani dal vapore. Mescolate a fuoco basso fino a rendere liscio. Unite il miele e fate sobbollire finché il caramello arriva a 112°C. Aggiungete le noci e fate raffreddare a temperatura ambiente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 180°C. Roll out two-thirds of the pastry and line a 24 cm tart tin. Spread in the filling. Roll remaining dough into a lid.",
+    "fil": "Painitin ang oven sa 180°C. Palaparin ang dalawang-katlo ng pastry at isapin sa 24 cm na tart tin. Ikalat ang palaman. Palaparin ang natirang masa bilang takip.",
+    "it": "Scaldate il forno a 180°C. Stendete due terzi della frolla e foderate una tortiera di 24 cm. Distribuite il ripieno. Stendete il resto a formare il coperchio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush the edges with reserved egg. Fit and seal the lid, trim and pierce with a fork. Brush with the last egg.",
+    "fil": "Pahiran ng itinabing itlog ang mga gilid. Ilapat at isara ang takip, putulin ang sobra at tusok-tusukin ng tinidor. Pahiran ng huling itlog.",
+    "it": "Spennellate i bordi con l’uovo tenuto da parte. Adagiate il coperchio, sigillatelo, rifilate e bucherellate con una forchetta. Spennellate con l’ultimo uovo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 35-45 minutes until golden. Cool completely for at least 90 minutes before slicing.",
+    "fil": "I-bake nang 35-45 minuto hanggang golden. Palamigin nang husto nang hindi bababa sa 90 minuto bago hiwain.",
+    "it": "Cuocete per 35-45 minuti, finché è dorata. Fate raffreddare del tutto per almeno 90 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 128
+ },
+ "checked": [],
+ "unsure": ""
+}

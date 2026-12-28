@@ -32,7 +32,7 @@
     .page .dock > .seat {
       grid-column: 1;
       align-self: center;
-      height: min(280px, 100%);
+      height: min(350px, 100%);
     }
     .page .dock > .ask {
       grid-column: 2;
@@ -41,7 +41,7 @@
       margin-bottom: calc(var(--lifted) - 8px);
     }
     .page .tabs {
-      grid-template: repeat(4, minmax(0, 1fr)) / minmax(0, 1fr);
+      grid-template: repeat(var(--count), minmax(0, 1fr)) / minmax(0, 1fr);
     }
     /* They lie over nothing, so they never need to fold. */
     .folded .tabs {
@@ -53,7 +53,7 @@
       display: none;
     }
     .tab-pill {
-      --tall: calc((100% - 8px) / 4);
+      --tall: calc((100% - 8px) / var(--count));
       inset: calc(4px + var(--at) * var(--tall)) 4px auto;
       width: auto;
       height: var(--tall);
@@ -217,7 +217,7 @@
     }
     .page:not(.folded) .composing > .seat {
       grid-column: 1 / -1;
-      width: min(332px, 100%);
+      width: min(372px, 100%);
     }
     .page:not(.folded) .composing > .ask {
       opacity: 0;

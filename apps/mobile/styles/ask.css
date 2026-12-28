@@ -1,0 +1,291 @@
+/*
+ * The first questions (diet/). A full screen in the app's own light or dark, over everything
+ * but the welcome. No borders: a chosen photograph keeps its light and gets a tick, and the
+ * others step back.
+ */
+@layer ask {
+  .ask-screen {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--paper);
+    color: var(--ink);
+    overflow: clip;
+    /* As the welcome does, it keeps its own picture while a page changes behind it. */
+    view-transition-name: ask;
+  }
+  .ask-screen:not([open]),
+  .ask-screen [hidden] {
+    display: none;
+  }
+  .ask-screen::backdrop {
+    background: none;
+  }
+  .ask-screen:focus-visible,
+  .ask-page h1:focus-visible {
+    box-shadow: none;
+    outline: none;
+  }
+  ::view-transition-group(ask) {
+    z-index: 1;
+  }
+  ::view-transition-old(ask) {
+    display: none;
+  }
+  ::view-transition-new(ask) {
+    animation: none;
+  }
+  html:has(.ask-screen)::view-transition {
+    pointer-events: none;
+  }
+  .ask-top,
+  .ask-page,
+  .ask-foot {
+    width: 100%;
+    max-width: calc(780px + var(--left) + var(--right));
+    margin-inline: auto;
+    padding-left: calc(var(--left) + clamp(14px, 5vw, 24px));
+    padding-right: calc(var(--right) + clamp(14px, 5vw, 24px));
+  }
+  .ask-top {
+    display: grid;
+    grid-template-columns: var(--tap) 1fr var(--tap);
+    align-items: center;
+    min-height: calc(var(--tap) + 12px);
+    padding-top: calc(var(--top) + 8px);
+  }
+  .ask-back {
+    width: var(--tap);
+    height: var(--tap);
+    margin-inline-start: -10px;
+    background: none;
+    box-shadow: none;
+    color: var(--ink);
+  }
+  [dir="rtl"] .ask-back svg {
+    transform: scaleX(-1);
+  }
+  .ask-steps {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+  }
+  .ask-steps i {
+    width: 24px;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--soft);
+    transition: background-color 0.3s var(--ease);
+  }
+  .ask-steps i.on {
+    background: var(--brand);
+  }
+  .ask-page {
+    padding-block: clamp(10px, 2.4vh, 22px) 24px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  .ask-page h1 {
+    margin-bottom: clamp(12px, 2.4vh, 20px);
+    font-size: clamp(1.6rem, 8vw, 2.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ask-foot {
+    display: grid;
+    gap: 2px;
+    padding-top: 10px;
+    padding-bottom: calc(var(--bottom) + 10px);
+  }
+  .ask-foot .primary {
+    width: 100%;
+    min-height: 56px;
+    font-size: 1.05rem;
+  }
+  .ask-pass {
+    justify-self: center;
+    min-height: var(--tap);
+    padding-inline: 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sub);
+  }
+  .ask-diets,
+  .ask-countries {
+    display: grid;
+    gap: 12px;
+  }
+  /* Three answers fill the screen between the question and the foot, whatever its height. */
+  .ask-diets {
+    grid-template-rows: repeat(3, clamp(120px, calc((100dvh - 310px) / 3), 270px));
+  }
+  .ask-countries {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.4rem), 1fr));
+    grid-auto-rows: clamp(128px, 38vw, 176px);
+  }
+  .ask-photo {
+    position: relative;
+    display: block;
+    padding: 0;
+    border-radius: 28px;
+    background: var(--tone, var(--roast));
+    color: #fff;
+    text-align: start;
+    overflow: hidden;
+    transition:
+      transform 0.2s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+  .ask-photo:active {
+    transform: scale(0.97);
+  }
+  .ask-art {
+    position: absolute;
+    inset: 0;
+    --rest: 44cqh;
+    -webkit-mask-image: linear-gradient(
+      to top,
+      #0000 2%,
+      #0000002e 16%,
+      #0000008f 32%,
+      #000000e0 48%,
+      #000 60%
+    );
+    mask-image: linear-gradient(to top, #0000 2%, #0000002e 16%, #0000008f 32%, #000000e0 48%, #000 60%);
+  }
+  .ask-art img:not(.framed) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ask-photo strong {
+    position: absolute;
+    inset-inline: 18px;
+    bottom: 14px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .ask-photo.wide strong {
+    bottom: 16px;
+    font-size: clamp(1.35rem, 6.6vw, 1.7rem);
+    letter-spacing: -0.025em;
+  }
+  .ask-tick {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    display: grid;
+    color: #fff;
+    filter: drop-shadow(0 1px 5px #000000b3);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      transform 0.24s var(--ease),
+      opacity 0.16s var(--ease);
+  }
+  .ask-photo[aria-pressed="true"] .ask-tick {
+    opacity: 1;
+    transform: none;
+  }
+  :is(.ask-diets, .ask-countries):has([aria-pressed="true"]) .ask-photo[aria-pressed="false"] {
+    opacity: 0.72;
+  }
+  .ask-more {
+    justify-self: start;
+    min-height: var(--tap);
+    margin-top: 6px;
+    font-weight: 700;
+    color: var(--sub);
+  }
+  .ask-allergies .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+  .ask-allergies .tile {
+    grid-template-rows: 1fr auto;
+    align-content: center;
+    min-height: clamp(96px, 14.6vh, 132px);
+    padding: 14px 6px;
+    border-radius: 26px;
+    background: var(--soft);
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .ask-allergies .tile[aria-pressed="true"] {
+    background: var(--chosen);
+    color: var(--brand);
+  }
+  .ask-allergies .quiet {
+    margin-top: 14px;
+    line-height: 1.45;
+  }
+  @media (min-width: 640px) {
+    .ask-diets {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: clamp(150px, calc(100dvh - 340px), 420px);
+    }
+    .ask-diets > p {
+      grid-column: 1 / -1;
+    }
+    .ask-allergies .tiles {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .ask-foot {
+      max-width: 420px;
+    }
+  }
+  /* A phone on its side: the way on stands beside the quiet one. */
+  @media (max-height: 480px) and (orientation: landscape) {
+    .ask-foot {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      max-width: calc(780px + var(--left) + var(--right));
+    }
+    .ask-foot .primary {
+      min-height: 48px;
+    }
+    .ask-pass {
+      grid-column: 2;
+    }
+  }
+  /* The warning on a dish that holds something this person told Kucino about (diet/sign.ts). */
+  .caution {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--sub);
+  }
+  .caution svg {
+    flex: none;
+  }
+  .photo-card .caution {
+    font-size: 0.86rem;
+    color: #ffe0a3;
+  }
+  .meal.photo-card > .caution {
+    position: relative;
+    margin-top: 3px;
+    padding-inline: 14px;
+  }
+  .dish-caution {
+    display: grid;
+    gap: 4px;
+    margin-block: 10px 2px;
+  }
+}

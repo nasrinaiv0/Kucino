@@ -1,0 +1,252 @@
+{
+  "id": "imam_bayildi",
+  "about": {
+    "en": "Whole eggplant, split and filled with sweet onions, tomatoes and garlic. Slow cooking in olive oil leaves the flesh soft enough to spoon.",
+    "fil": "Buong talong na hiniwa at pinalamnan ng matamis na sibuyas, kamatis at bawang. Dahan-dahang niluto sa olive oil, kaya sa lambot ay puwede nang kutsarahin.",
+    "it": "Melanzane intere, aperte e ripiene di cipolle dolci, pomodori e aglio. La cottura lenta nell'olio d'oliva le rende così morbide da mangiarle col cucchiaio."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Itim na tsaa",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 75,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "about 250 g each, stem left on",
+            "fil": "mga 250 g bawat isa, huwag alisin ang tangkay",
+            "it": "circa 250 g l'una, con il picciolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "used in two halves",
+            "fil": "hatiin sa dalawa",
+            "it": "da usare in due metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 3, thinly sliced",
+            "fil": "mga 3, hiwain nang manipis",
+            "it": "circa 3, a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiwain",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ripe, chopped",
+            "fil": "hinog, hiwain nang maliliit",
+            "it": "maturi, a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "raso"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1.5",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "level",
+            "fil": "pantay",
+            "it": "rasi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh parsley",
+            "fil": "Sariwang parsley",
+            "it": "Prezzemolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tadtarin",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut one long, deep slit in each eggplant. Do not cut through the ends or the back.",
+        "fil": "Hiwaan nang mahaba at malalim ang bawat talong. Huwag paabutin sa magkabilang dulo o sa likod.",
+        "it": "Fate un taglio lungo e profondo in ogni melanzana. Non tagliate le estremità né il fondo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the eggplants in half of the oil over medium heat. Turn them until the skin is wrinkled and they feel soft.",
+        "fil": "Iprito ang talong sa kalahati ng mantika sa katamtamang apoy. Baligtarin hanggang kumulubot ang balat at lumambot.",
+        "it": "Friggete le melanzane in metà dell'olio a fuoco medio. Giratele finché la buccia è rugosa e sono morbide."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Cook the onions in the rest of the oil over low heat, until soft, sweet and pale gold.",
+        "fil": "Igisa ang sibuyas sa natirang mantika sa mahinang apoy, hanggang lumambot, tumamis at maging mapusyaw na ginto.",
+        "it": "Cuocete le cipolle nell'olio rimasto a fuoco basso, finché sono morbide, dolci e appena dorate."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Add the garlic, tomatoes, sugar and salt. Cook until the filling is thick.",
+        "fil": "Idagdag ang bawang, kamatis, asukal at asin. Lutuin hanggang lumapot ang palaman.",
+        "it": "Aggiungete aglio, pomodori, zucchero e sale. Cuocete finché il ripieno è denso."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Lay the eggplants side by side in a wide pan, slit side up. Open them with a spoon and press in the filling.",
+        "fil": "Pagtabi-tabihin ang mga talong sa malapad na kawali, nakaharap sa itaas ang hiwa. Ibuka gamit ang kutsara at siksikan ng palaman.",
+        "it": "Mettete le melanzane vicine in una padella larga, con il taglio in alto. Apritele con un cucchiaio e riempitele bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour the water around them. Cover and simmer on low heat, until a spoon goes in easily.",
+        "fil": "Ibuhos ang tubig sa paligid. Takpan at lutuin sa mahinang apoy hanggang madali nang matusok ng kutsara.",
+        "it": "Versate l'acqua intorno. Coprite e cuocete a fuoco basso, finché il cucchiaio entra facilmente."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Let them cool a little in the pan. Scatter the parsley and spoon the oil over. Serve warm or cool.",
+        "fil": "Palamigin nang kaunti sa kawali. Budburan ng parsley at sandukan ng mantika sa ibabaw. Ihain nang maligamgam o malamig.",
+        "it": "Lasciatele intiepidire in padella. Cospargete di prezzemolo e bagnate con il loro olio. Servite tiepide o fredde."
+      },
+      "minutes": 30
+    }
+  ],
+  "safety": {
+    "en": "Do not leave this dish out for more than 2 hours, or 1 hour on a very hot day. Cover leftovers and put them in the fridge.",
+    "fil": "Huwag iwan sa mesa nang mahigit 2 oras, o 1 oras kung napakainit ng panahon. Takpan ang tira at ilagay sa ref.",
+    "it": "Non lasciate il piatto fuori dal frigo per più di 2 ore, o 1 ora se fa molto caldo. Coprite gli avanzi e metteteli in frigo."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/turkish-stuffed-eggplant-striped-imam-bayildi",
+      "title": "Turkish stuffed eggplant (striped imam bayildi) (SBS Food)"
+    },
+    {
+      "url": "https://splendidtable.org/recipes/turkish-braised-eggplant",
+      "title": "Turkish Braised Eggplant (The Splendid Table)"
+    },
+    {
+      "url": "https://themom100.com/recipe/turkish-stuffed-eggplants-imam-bayildi/",
+      "title": "Turkish Stuffed Eggplants (Imam Bayildi) (The Mom 100)"
+    },
+    {
+      "url": "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "title": "4 Steps to Food Safety (FoodSafety.gov), for the 2-hour rule"
+    }
+  ],
+  "unsure": "Sources were read as search extracts, not full pages. Sugar is not in the pictures; two of the published recipes use 1 tsp. Many cooks peel the eggplant in stripes; the pictures show the skin left on, so I did not. The bread and olives on the table are sides and are left out. In the Philippines the long thin eggplants are lighter: use about 1 kg in all. Not cooked in a test kitchen."
+}

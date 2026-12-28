@@ -1,0 +1,280 @@
+{
+ "id": "haggis_neeps_and_tatties",
+ "place": {
+  "en": "Scotland",
+  "fil": "Scotland",
+  "it": "Scozia"
+ },
+ "about": {
+  "en": "Scotland’s Burns suppers pair peppery haggis with mashed swede and potatoes. This home version steams the filling in a covered oven dish in place of a traditional casing.",
+  "fil": "Sa mga Burns supper ng Scotland, ipinapares ang mapamintang haggis sa mashed swede at patatas. Sa bersyong pambahay na ito, pinasisingawan ang palaman sa natatakpang oven dish sa halip na sa tradisyonal na balot.",
+  "it": "Nelle cene di Burns in Scozia il haggis pepato si accompagna a purè di rutabaga e di patate. In questa versione casalinga il ripieno cuoce al vapore in una pirofila coperta, invece che nel tradizionale involucro."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "Haggis with both mashes and gravy",
+  "fil": "Haggis kasama ng dalawang mash at gravy",
+  "it": "Haggis con i due purè e il sugo"
+ },
+ "minutes": {
+  "total": 180,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 665,
+  "protein": 26,
+  "carbs": 66,
+  "fat": 34,
+  "saturated": 18,
+  "fibre": 10
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Lamb heart",
+      "fil": "Puso ng tupa",
+      "it": "Cuore di agnello"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng sobrang taba",
+      "it": "rifilato"
+     }
+    },
+    {
+     "food": {
+      "en": "Lamb liver",
+      "fil": "Atay ng tupa",
+      "it": "Fegato di agnello"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pinhead oats",
+      "fil": "Pinhead oats",
+      "it": "Avena spezzata (pinhead)"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "pinong tinadtad",
+      "it": "tritata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Shredded beef suet",
+      "fil": "Ginadgad na beef suet",
+      "it": "Grasso di rognone di manzo sminuzzato"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground allspice",
+      "fil": "Giniling na allspice",
+      "it": "Pimento macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lamb stock",
+      "fil": "Lamb stock",
+      "it": "Brodo di agnello"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "hot",
+      "fil": "mainit",
+      "it": "caldo"
+     }
+    },
+    {
+     "food": {
+      "en": "Swede",
+      "fil": "Swede (rutabaga)",
+      "it": "Rutabaga"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled, cubed",
+      "fil": "binalatan, hiniwang cube",
+      "it": "pelata, a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled, cubed",
+      "fil": "binalatan, hiniwang cube",
+      "it": "pelate, a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Milk",
+      "fil": "Gatas",
+      "it": "Latte"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "warm",
+      "fil": "maligamgam",
+      "it": "tiepido"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared onion gravy",
+      "fil": "Handang onion gravy",
+      "it": "Sugo di cipolle pronto"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the heart into chunks and simmer in water to cover for 60 minutes. Add the sliced liver for the last 15 minutes. Cook both to at least 71°C. Drain and finely mince.",
+    "fil": "Hiwain ang puso sa malalaking piraso at pakuluan nang mahina sa tubig na lubog ito nang 60 minuto. Idagdag ang hiniwang atay sa huling 15 minuto. Lutuin ang dalawa nang hindi bababa sa 71°C. Salain at tadtarin nang pino.",
+    "it": "Tagliate il cuore a pezzi e fatelo sobbollire in acqua che lo copra per 60 minuti. Aggiungete il fegato a fette negli ultimi 15 minuti. Cuoceteli entrambi ad almeno 71°C. Scolateli e tritateli finemente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 170°C. Toast the oats in a dry skillet for 4 minutes, stirring until nutty. In a 2 liter casserole, mix the minced offal with the oats, onion, suet, pepper, allspice and 1 tsp salt.",
+    "fil": "Painitin ang oven sa 170°C. Itusta ang oats sa tuyong kawali nang 4 na minuto, hinahalo hanggang amoy-mani. Sa 2 liter na casserole, paghaluin ang tinadtad na lamang-loob, oats, sibuyas, suet, paminta, allspice at 1 tsp asin.",
+    "it": "Scaldate il forno a 170°C. Tostate l’avena in una padella asciutta per 4 minuti, mescolando finché profuma di nocciola. In una casseruola da 2 litri mescolate le frattaglie tritate con avena, cipolla, grasso di rognone, pepe, pimento e 1 cucchiaino di sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in the hot stock, cover tightly and bake for 65-80 minutes, stirring halfway, until the oats soften and the center reaches 74°C. Add hot water if dry.",
+    "fil": "Ihalo ang mainit na stock, takpang mahigpit at i-bake nang 65-80 minuto, haluin sa kalagitnaan, hanggang lumambot ang oats at umabot ang gitna sa 74°C. Dagdagan ng mainit na tubig kung tuyo.",
+    "it": "Unite il brodo caldo, coprite bene e cuocete in forno per 65-80 minuti, mescolando a metà, finché l’avena è morbida e il centro raggiunge 74°C. Aggiungete acqua calda se è asciutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile divide the remaining salt between two pots of boiling water. Boil the swede for 25-30 minutes and potatoes for 18-20 minutes. Drain separately. Mash each with 30 g butter, adding milk to the potatoes.",
+    "fil": "Habang ganoon, hatiin ang natirang asin sa dalawang kaldero ng kumukulong tubig. Pakuluan ang swede nang 25-30 minuto at ang patatas nang 18-20 minuto. Salain nang magkahiwalay. Durugin ang bawat isa kasama ng 30 g butter, at lagyan ng gatas ang patatas.",
+    "it": "Nel frattempo dividete il sale rimasto tra due pentole di acqua bollente. Lessate la rutabaga per 25-30 minuti e le patate per 18-20 minuti. Scolatele separatamente. Schiacciate ciascuna con 30 g di burro, aggiungendo il latte alle patate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the gravy until bubbling. Fluff the haggis with a fork, then serve in three distinct mounds with the two mashes and a little gravy.",
+    "fil": "Initin ang gravy hanggang bumula. Himulmulin ng tinidor ang haggis, tapos ihain sa tatlong magkakahiwalay na tumpok kasama ng dalawang mash at kaunting gravy.",
+    "it": "Scaldate il sugo finché bolle. Sgranate il haggis con una forchetta, poi servitelo in tre mucchietti distinti con i due purè e un po’ di sugo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours. Oats may hold gluten.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras. Maaaring may gluten ang oats.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore. L’avena può contenere glutine."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 78
+ },
+ "checked": [],
+ "unsure": "Prepared onion gravy (line 13) may be made with meat stock; check the pack. Shredded suet is usually dusted with wheat flour. The liver is said to be sliced but no step slices it. QA: the safety line is the one for ground meat (71°C), not whole cuts (63°C). Also holds: oats."
+}

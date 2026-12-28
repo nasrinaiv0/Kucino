@@ -1,0 +1,204 @@
+{
+ "id": "aebleskiver",
+ "place": {
+  "en": "Danish winter baking",
+  "fil": "Pagbe-bake tuwing taglamig sa Denmark",
+  "it": "Dolci d’inverno danesi"
+ },
+ "about": {
+  "en": "Danish winter markets serve these round pancakes hot from a pan with deep wells. Quarter turns while the centers are fluid build the rounded shape.",
+  "fil": "Sa mga winter market ng Denmark, inihahain nang mainit ang mga bilog na pancake na ito mula sa kawaling may malalalim na hulmahan. Ang pag-ikot nang one-quarter habang basa pa ang gitna ang bumubuo sa bilog na hugis.",
+  "it": "Nei mercatini d’inverno danesi queste frittelle rotonde si servono calde, appena tolte da una padella con incavi profondi. Girandole di un quarto mentre il centro è ancora liquido prendono la forma tonda."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "4 pancake balls with jam",
+  "fil": "4 pancake ball na may jam",
+  "it": "4 palline di pancake con confettura"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 310,
+  "protein": 8,
+  "carbs": 47,
+  "fat": 9,
+  "saturated": 5,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "225",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cardamom",
+      "fil": "Giniling na cardamom",
+      "it": "Cardamomo macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "tuorli e albumi separati"
+     }
+    },
+    {
+     "food": {
+      "en": "Buttermilk",
+      "fil": "Buttermilk",
+      "it": "Latticello"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted",
+      "fil": "tinunaw",
+      "it": "fuso"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Red berry jam",
+      "fil": "Red berry jam",
+      "it": "Confettura di frutti rossi"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Whisk the flour, caster sugar, baking soda, cardamom and salt in a bowl. In a jug beat the yolks with buttermilk and 30 g melted butter. Stir into the flour just until combined.",
+    "fil": "I-whisk sa bowl ang harina, caster sugar, baking soda, cardamom at asin. Sa pitsel, batihin ang pula ng itlog kasama ang buttermilk at 30 g tinunaw na butter. Ihalo sa harina hanggang magsama lang.",
+    "it": "Mescolate con la frusta in una ciotola la farina, lo zucchero semolato fine, il bicarbonato, il cardamomo e il sale. In una brocca sbattete i tuorli con il latticello e 30 g di burro fuso. Unite alla farina mescolando solo quanto basta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk the egg whites to soft peaks. Fold through the batter in two additions. Warm a cast-iron æbleskiver pan with 5 cm wells over medium-low heat.",
+    "fil": "Batihin ang puti ng itlog hanggang soft peaks. I-fold sa batter nang dalawang beses. Painitin ang cast-iron na æbleskiver pan na may 5 cm na hulmahan sa medium-low na apoy.",
+    "it": "Montate gli albumi a neve morbida. Incorporateli alla pastella in due riprese, dal basso verso l’alto. Scaldate a fuoco medio-basso una padella di ghisa per æbleskiver con incavi di 5 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush the wells with some of the remaining butter. Fill each about three-quarters full. When the edges set after 1-2 minutes, rotate each ball a quarter turn with a wooden skewer so wet batter runs into the well.",
+    "fil": "Pahiran ang mga hulmahan ng kaunting natitirang butter. Punuin ang bawat isa nang mga three-quarters. Kapag tumigas ang gilid pagkalipas ng 1-2 minuto, ikutin ang bawat bola nang one-quarter gamit ang kahoy na skewer para dumaloy ang basang batter sa hulmahan.",
+    "it": "Spennellate gli incavi con un po’ del burro rimasto. Riempiteli per circa tre quarti. Quando i bordi si rapprendono, dopo 1-2 minuti, girate ogni pallina di un quarto con uno spiedino di legno, così la pastella liquida cola nell’incavo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spoon a little more batter into the opening. Continue turning as each new surface sets. Cook for 5-7 minutes per batch until round, evenly browned and dry on a skewer. Butter the wells between batches to make about 24. Dust with powdered sugar and serve with jam.",
+    "fil": "Magsandok ng kaunti pang batter sa butas. Ituloy ang pag-ikot habang tumitigas ang bawat bagong side. Lutuin nang 5-7 minuto bawat batch hanggang bilog, pantay ang pagka-brown at tuyo ang skewer. Lagyan ng butter ang hulmahan sa pagitan ng batch para makagawa ng mga 24. Budburan ng powdered sugar at ihain na may jam.",
+    "it": "Aggiungete un altro po’ di pastella nell’apertura. Continuate a girare man mano che ogni nuova superficie si rapprende. Cuocete 5-7 minuti per ogni giro, finché sono tonde, ben dorate e lo spiedino esce asciutto. Imburrate gli incavi tra un giro e l’altro per farne circa 24. Spolverate con zucchero a velo e servite con la confettura."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 92
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,0 +1,160 @@
+{
+ "id": "bacalao_al_pil_pil",
+ "place": {
+  "en": "Basque Country",
+  "fil": "Basque Country",
+  "it": "Paesi Baschi"
+ },
+ "about": {
+  "en": "For this Basque specialty, gelatin released by the cod skin binds olive oil and fish juices into a pale sauce. Gentle movement keeps the emulsion together.",
+  "fil": "Sa espesyalidad na ito ng mga Basque, ang gelatin na lumalabas sa balat ng bakalaw ang nagbubuklod sa olive oil at katas ng isda para maging mapusyaw na sauce. Banayad na galaw ang nagpapanatili sa emulsion.",
+  "it": "In questa specialità basca, la gelatina rilasciata dalla pelle del baccalà lega l’olio d’oliva e i succhi del pesce in una salsa chiara. Un movimento delicato tiene insieme l’emulsione."
+ },
+ "drink": null,
+ "serves": 2,
+ "portion": {
+  "en": "1 cod loin with garlic and pil pil sauce",
+  "fil": "1 hiwa ng bakalaw na may bawang at pil pil sauce",
+  "it": "1 filetto di baccalà con aglio e salsa pil pil"
+ },
+ "minutes": {
+  "total": 35,
+  "wait": 0
+ },
+ "rest": {
+  "en": "With desalted cod",
+  "fil": "Kapag tinabangan na ang bakalaw",
+  "it": "Con baccalà già dissalato"
+ },
+ "nutrition": {
+  "energy": 735,
+  "protein": 36,
+  "carbs": 2,
+  "fat": 65,
+  "saturated": 9,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Skin-on salt cod loins",
+      "fil": "Inasnang bakalaw na may balat",
+      "it": "Filetti di baccalà con la pelle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "360",
+      "unit": "g"
+     },
+     "how": {
+      "en": "after desalting",
+      "fil": "pagkatanggal ng alat",
+      "it": "dopo la dissalatura"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettato sottile"
+     }
+    },
+    {
+     "food": {
+      "en": "Small dried cayenne chilies",
+      "fil": "Maliit na tuyong siling cayenne",
+      "it": "Peperoncini di Cayenna secchi piccoli"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettati"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Use fully desalted cod. If starting with dry salt cod, soak in plenty of water in the fridge for 24-48 hours, changing it every 8 hours. Pat thoroughly dry.",
+    "fil": "Gumamit ng bakalaw na tanggal na ang alat. Kung tuyong inasnang bakalaw ang gamit, ibabad sa maraming tubig sa ref nang 24-48 oras, pinapalitan ang tubig tuwing 8 oras. Tuyuing mabuti.",
+    "it": "Usate baccalà completamente dissalato. Se partite dal baccalà salato secco, tenetelo in ammollo in abbondante acqua in frigorifero per 24-48 ore, cambiando l’acqua ogni 8 ore. Asciugatelo bene."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Warm the oil in a snug skillet. Fry garlic and chili gently for 3-4 minutes until pale gold. Lift them out.",
+    "fil": "Initin ang mantika sa kawaling sakto ang laki. Marahang iprito ang bawang at sili nang 3-4 minuto hanggang mapusyaw na ginto. Hanguin.",
+    "it": "Scaldate l’olio in una padella di misura. Friggete dolcemente aglio e peperoncino per 3-4 minuti, finché sono dorati chiari. Toglieteli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Let the oil cool to about 80°C. Add cod skin side down and cook gently, rocking the pan. Turn after 6 minutes and cook another 4-8 minutes until the center reaches 63°C. Keep fish warm.",
+    "fil": "Palamigin ang mantika hanggang mga 80°C. Ilagay ang bakalaw, balat sa ilalim, at marahang lutuin habang inuuga ang kawali. Baligtarin pagkaraan ng 6 minuto at lutuin pa nang 4-8 minuto hanggang 63°C ang gitna. Panatilihing mainit ang isda.",
+    "it": "Lasciate intiepidire l’olio fino a circa 80°C. Aggiungete il baccalà con la pelle in basso e cuocete dolcemente, muovendo la padella. Girate dopo 6 minuti e cuocete altri 4-8 minuti, finché il centro arriva a 63°C. Tenete il pesce in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour the oil and milky juices into a heatproof jug. Let separate for 3 minutes. Spoon a little of the bottom liquid back into the warm skillet off heat.",
+    "fil": "Ibuhos ang mantika at malagatas na katas sa pitsel na hindi natutunaw sa init. Pabayaang maghiwalay nang 3 minuto. Magbalik ng kaunting likido mula sa ilalim sa mainit pang kawali na wala na sa apoy.",
+    "it": "Versate l’olio e i succhi lattiginosi in una caraffa resistente al calore. Lasciate separare per 3 minuti. Rimettete un po’ del liquido sul fondo nella padella calda, fuori dal fuoco."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk in the oil a trickle at a time, alternating with the remaining juices until creamy. Spoon over cod and scatter with crisp garlic and chili.",
+    "fil": "Ihalo ang mantika nang patak-patak habang binabati, salitan sa natirang katas, hanggang creamy. Isandok sa bakalaw at budburan ng malutong na bawang at sili.",
+    "it": "Incorporate l’olio a filo con la frusta, alternandolo ai succhi rimasti, fino a ottenere una crema. Versate sul baccalà e cospargete con aglio e peperoncino croccanti."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 56
+ },
+ "checked": [],
+ "unsure": ""
+}

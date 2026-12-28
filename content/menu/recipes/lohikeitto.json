@@ -1,0 +1,222 @@
+{
+ "id": "lohikeitto",
+ "place": {
+  "en": "Finnish lake district",
+  "fil": "Rehiyon ng mga lawa sa Finland",
+  "it": "Regione dei laghi finlandese"
+ },
+ "about": {
+  "en": "In Finnish lohikeitto, potatoes cook first in the fish stock. The salmon goes in near the end, followed by a generous handful of dill to preserve its fresh aroma.",
+  "fil": "Sa Finnish lohikeitto, patatas muna ang niluluto sa fish stock. Halos sa dulo na inilalagay ang salmon, kasunod ang isang malaking dakot ng dill para manatili ang sariwang bango.",
+  "it": "Nel lohikeitto finlandese le patate cuociono per prime nel brodo di pesce. Il salmone si aggiunge quasi alla fine, seguito da una generosa manciata di aneto per conservarne il profumo fresco."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl, one-quarter of the soup",
+  "fil": "1 bowl, one-quarter ng soup",
+  "it": "1 ciotola, un quarto della zuppa"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 565,
+  "protein": 32,
+  "carbs": 37,
+  "fat": 32,
+  "saturated": 13,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Skinless salmon fillet",
+      "fil": "Fillet ng salmon na walang balat",
+      "it": "Filetto di salmone senza pelle"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Leek",
+      "fil": "Leek",
+      "it": "Porro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavato"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fish stock",
+      "fil": "Fish stock",
+      "it": "Brodo di pesce"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole allspice berries",
+      "fil": "Buong allspice berries",
+      "it": "Bacche di pimento intere"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy na patatas",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "550",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "160",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Light cream",
+      "fil": "Light cream",
+      "it": "Panna leggera"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh dill",
+      "fil": "Sariwang dill",
+      "it": "Aneto fresco"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the leek into fine rings, the carrots into thin rounds and the potatoes into 2 cm cubes. Remove any salmon pin bones and cut the fillet into generous 3 cm chunks.",
+    "fil": "Hiwain ang leek sa pinong singsing, ang carrot sa manipis na bilog at ang patatas sa 2 cm na cubes. Alisin ang tinik ng salmon at hiwain ang fillet sa malalaking 3 cm na piraso.",
+    "it": "Tagliate il porro ad anelli sottili, le carote a rondelle fini e le patate a cubetti di 2 cm. Togliete le lische dal salmone e tagliate il filetto a bei pezzi di 3 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt the butter in a soup pot. Soften the leek for 5 minutes over medium-low heat without browning. Add the stock, allspice, potatoes and carrots.",
+    "fil": "Tunawin ang butter sa soup pot. Palambutin ang leek nang 5 minuto sa medium-low na apoy nang hindi pinapa-brown. Idagdag ang stock, allspice, patatas at carrot.",
+    "it": "Fate sciogliere il burro in una pentola. Fate appassire il porro per 5 minuti a fuoco medio-basso senza farlo dorare. Aggiungete il brodo, il pimento, le patate e le carote."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring to a gentle boil, then simmer for 12-16 minutes until the potatoes are barely tender. Fish out the allspice berries. Stir in the cream and bring back to a gentle simmer.",
+    "fil": "Pakuluin nang banayad, saka pakuluan nang mahina nang 12-16 minuto hanggang bahagya pa lang malambot ang patatas. Hanguin ang allspice berries. Ihalo ang cream at ibalik sa mahinang kulo.",
+    "it": "Portate a un leggero bollore, poi fate sobbollire per 12-16 minuti, finché le patate sono appena tenere. Togliete le bacche di pimento. Unite la panna e riportate a un leggero sobbollire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slide in the salmon. Cook over low heat for 4-6 minutes, until it reaches 63°C and just flakes. Stir in the salt and most of the dill, folding carefully to keep the fish intact. Finish each bowl with the remaining dill.",
+    "fil": "Ilubog ang salmon. Lutuin sa mahinang apoy nang 4-6 minuto, hanggang umabot sa 63°C at naghihimay na. Ihalo ang asin at halos lahat ng dill, dahan-dahang i-fold para manatiling buo ang isda. Lagyan ng natitirang dill ang bawat bowl.",
+    "it": "Immergete il salmone. Cuocete a fuoco basso per 4-6 minuti, finché raggiunge 63°C e inizia a sfaldarsi. Unite il sale e quasi tutto l’aneto, mescolando con delicatezza per tenere intero il pesce. Completate ogni ciotola con l’aneto rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 102
+ },
+ "checked": [],
+ "unsure": "Bought fish stock may hold celery, shellfish or wheat."
+}

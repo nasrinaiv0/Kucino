@@ -27,6 +27,7 @@ const base: PlanRequest = {
 const nothing = {
   meal: null,
   whole_day: false,
+  whole_week: false,
   origin: null,
   adults: null,
   kids: null,
@@ -224,6 +225,16 @@ test('a model may place an allergy, a favourite and a wish for balance, by the n
   assert.deepEqual(again.request.allergies, ['egg', 'coconut'])
   assert.deepEqual(sent[1]?.body.system, sent[0]?.body.system)
   assert.deepEqual(sent[1]?.body.messages, [{ role: 'user', content: 'coconut again' }])
+})
+test('a model may see that a whole week or a snack is meant', async () => {
+  const { sent, plan } = standIn(() => said({ ...nothing, whole_week: true, meal: 'snack' }))
+  const line = 'something sweet for every afternoon until Sunday comes round'
+  const found = await plan({ text: line, ...yes })
+  assert.deepEqual([found.understood, found.meal], [{ week: true, meal: 'snack' }, 'snack'])
+  assert.match(JSON.stringify(sent[0]?.body.output_config), /"required":\[[^\]]*"whole_week"/)
+  // A week the rules read stays, whatever the model says.
+  const { plan: missed } = standIn(() => said(nothing))
+  assert.equal((await missed({ text: 'plan my whole week', ...yes })).understood?.week, true)
 })
 test('what a model says is at home ranks the dishes, and a diet it names leaves pork out', async () => {
   const { plan } = standIn(() =>

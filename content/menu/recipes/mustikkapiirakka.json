@@ -1,0 +1,188 @@
+{
+ "id": "mustikkapiirakka",
+ "place": {
+  "en": "Finnish summer kitchens",
+  "fil": "Mga kusinang pang-tag-init sa Finland",
+  "it": "Cucine d’estate finlandesi"
+ },
+ "about": {
+  "en": "Finland’s forest bilberries stain the filling of this summer tart deep violet. A little rye flour gives the buttery base a nutty taste against the tang of sour cream.",
+  "fil": "Kinukulayan ng ligaw na bilberry ng kagubatan ng Finland ang palaman ng summer tart na ito ng matingkad na lila. Kaunting rye flour ang nagbibigay sa buttery na base ng lasang parang mani, katapat ng asim ng sour cream.",
+  "it": "I mirtilli selvatici dei boschi finlandesi tingono di viola intenso il ripieno di questa crostata estiva. Un po’ di farina di segale dà alla base burrosa un sapore di nocciola, che contrasta con l’acidulo della panna acida."
+ },
+ "drink": null,
+ "serves": 10,
+ "portion": {
+  "en": "1 wedge, one-tenth of the tart",
+  "fil": "1 wedge, one-tenth ng tart",
+  "it": "1 fetta, un decimo della crostata"
+ },
+ "minutes": {
+  "total": 95,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 270,
+  "protein": 4,
+  "carbs": 33,
+  "fat": 14,
+  "saturated": 8,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole rye flour",
+      "fil": "Whole rye flour",
+      "it": "Farina di segale integrale"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking powder",
+      "fil": "Baking powder",
+      "it": "Lievito per dolci"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh wild bilberries",
+      "fil": "Sariwang ligaw na bilberries",
+      "it": "Mirtilli selvatici freschi"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Full-fat sour cream",
+      "fil": "Full-fat na sour cream",
+      "it": "Panna acida intera"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla extract",
+      "fil": "Vanilla extract",
+      "it": "Estratto di vaniglia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Grease a shallow 26 cm pie dish with 5 g butter. Rinse the bilberries gently and dry on a towel, picking out any stems.",
+    "fil": "Painitin ang oven sa 190°C. Pahiran ang mababaw na 26 cm pie dish ng 5 g butter. Dahan-dahang hugasan ang bilberries at patuyuin sa tuwalya, inaalis ang mga tangkay.",
+    "it": "Scaldate il forno a 190°C. Imburrate con 5 g di burro una tortiera bassa di 26 cm. Sciacquate delicatamente i mirtilli e asciugateli su un canovaccio, togliendo i piccioli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat the remaining butter with 80 g sugar until fluffy. Beat in one egg. Combine both flours with baking powder and fold them into the butter mixture to make a soft dough.",
+    "fil": "Batihin ang natitirang butter at 80 g asukal hanggang mahimulmol. Ihalo ang isang itlog. Paghaluin ang dalawang harina at baking powder at i-fold sa butter mixture para maging malambot na dough.",
+    "it": "Lavorate il burro rimasto con 80 g di zucchero fino a renderlo spumoso. Incorporate un uovo. Mescolate le due farine con il lievito e unitele al burro fino a ottenere un impasto morbido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press the dough evenly across the base and 3 cm up the sides with lightly floured fingers. Scatter the berries over the base. Whisk the sour cream with the remaining egg and sugar and the vanilla. Pour evenly over the fruit.",
+    "fil": "Gamit ang daliring may konting harina, idiin ang dough nang pantay sa ilalim at 3 cm pataas sa gilid. Ikalat ang berries sa base. I-whisk ang sour cream kasama ang natitirang itlog at asukal at ang vanilla. Ibuhos nang pantay sa prutas.",
+    "it": "Con le dita leggermente infarinate stendete l’impasto in modo uniforme sul fondo e per 3 cm sui bordi. Distribuite i mirtilli sulla base. Sbattete la panna acida con l’uovo e lo zucchero rimasti e la vaniglia. Versate in modo uniforme sulla frutta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake on a lower rack for 30-40 minutes until the rim is golden and the center is set with a slight wobble. Cool for at least 35 minutes so the filling slices cleanly. Refrigerate leftovers.",
+    "fil": "I-bake sa ibabang rack nang 30-40 minuto hanggang golden ang gilid at buo na ang gitna na bahagya pang umaalog. Palamigin nang hindi bababa sa 35 minuto para malinis ang hiwa. Ilagay sa ref ang matitira.",
+    "it": "Cuocete sul ripiano basso per 30-40 minuti, finché il bordo è dorato e il centro è rappreso ma ancora leggermente tremolante. Fate raffreddare almeno 35 minuti, così le fette si tagliano bene. Conservate in frigo quello che avanza."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 104
+ },
+ "checked": [],
+ "unsure": "Vanilla extract (1 tsp) usually holds alcohol. Also holds: rye."
+}

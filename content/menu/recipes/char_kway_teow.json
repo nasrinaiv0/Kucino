@@ -1,0 +1,290 @@
+{
+  "id": "char_kway_teow",
+  "about": {
+    "en": "Smoky flat rice noodles fried fast with prawns, cockles, pork sausage and egg. Crunchy sprouts, chives and bits of crisp pork go in too.",
+    "fil": "Malasang malapad na rice noodles na mabilis iginisa kasama ang hipon, halaan, Chinese sausage at itlog. May toge, kuchay at chicharon.",
+    "it": "Tagliatelle di riso saltate in fretta, affumicate, con gamberi, cuori di mare, salsiccia di maiale e uovo. Con germogli, erba cipollina e ciccioli."
+  },
+  "drink": {
+    "en": "Iced barley drink",
+    "fil": "Malamig na inuming barley",
+    "it": "Bevanda d'orzo fredda"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "Penang",
+    "fil": "Penang",
+    "it": "Penang"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh flat rice noodles",
+            "fil": "Sariwang malapad na rice noodles",
+            "it": "Tagliatelle di riso fresche"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "loosened by hand",
+            "fil": "pinaghiwalay sa kamay",
+            "it": "separate con le mani"
+          }
+        },
+        {
+          "food": {
+            "en": "Lard",
+            "fil": "Mantika ng baboy",
+            "it": "Strutto"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Crispy pork fat cubes",
+            "fil": "Chicharon na taba ng baboy",
+            "it": "Ciccioli di maiale croccanti"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Chinese pork sausage",
+            "fil": "Chinese sausage na baboy",
+            "it": "Salsiccia cinese di maiale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Prawns",
+            "fil": "Hipon",
+            "it": "Gamberi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, tails on",
+            "fil": "binalatan, may buntot",
+            "it": "sgusciati, con la coda"
+          }
+        },
+        {
+          "food": {
+            "en": "Cockle meat",
+            "fil": "Laman ng halaan (cockles)",
+            "it": "Polpa di cuori di mare"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "very fresh, rinsed",
+            "fil": "sariwang-sariwa, hinugasan",
+            "it": "freschissima, sciacquata"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli paste",
+            "fil": "Chili paste",
+            "it": "Pasta di peperoncino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Light soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia chiara"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce (maitim na toyo)",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs, duck or chicken",
+            "fil": "Itlog ng pato o manok",
+            "it": "Uova di anatra o gallina"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di fagiolo mungo"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed, dried",
+            "fil": "hinugasan, pinatuyo",
+            "it": "lavati e asciugati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic chives",
+            "fil": "Kuchay",
+            "it": "Erba cipollina cinese"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in finger lengths",
+            "fil": "hiniwang sinlaki ng daliri",
+            "it": "a pezzi lunghi un dito"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix both soy sauces and the fish sauce in a cup. Set everything next to the stove; cooking goes fast.",
+        "fil": "Haluin ang dalawang toyo at patis sa tasa. Ilapit ang lahat sa kalan dahil mabilis ang luto.",
+        "it": "Mescola le due salse di soia e la salsa di pesce in una tazzina. Tieni tutto vicino al fornello: si cuoce in fretta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Make 2 batches. Heat half of the lard in a wok. Fry half of the sausage, prawns and cockles until pink, firm and cooked through.",
+        "fil": "Gawin sa 2 salang. Initin ang kalahati ng mantika ng baboy sa wok. Igisa ang kalahati ng sausage, hipon at halaan hanggang mamula, tumigas at maluto nang husto.",
+        "it": "Fai 2 volte. Scalda metà dello strutto nel wok. Salta metà di salsiccia, gamberi e cuori di mare finché sono rosa, sodi e ben cotti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add half of the garlic and chilli paste, then half of the noodles and sauce. Toss on high heat until lightly charred.",
+        "fil": "Ilagay ang kalahati ng bawang at chili paste, saka kalahati ng noodles at sauce. Halu-haluin sa malakas na apoy hanggang medyo masunog.",
+        "it": "Unisci metà di aglio e pasta di peperoncino, poi metà di tagliatelle e salsa. Salta a fuoco alto finché prendono un po' di bruciatura."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Push the noodles aside. Break 2 eggs into the space, scramble, and fold the noodles over until the egg is set.",
+        "fil": "Itabi ang noodles. Basagin ang 2 itlog sa gilid, batihin, at itaklob ang noodles hanggang mabuo ang itlog.",
+        "it": "Sposta le tagliatelle. Rompi 2 uova nello spazio, strapazzale e ricopri con le tagliatelle finché l'uovo è rappreso."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add half of the sprouts and chives. Toss until everything is steaming hot, then plate.",
+        "fil": "Ilagay ang kalahati ng toge at kuchay. Haluin hanggang umuusok sa init ang lahat, saka isalin sa plato.",
+        "it": "Unisci metà di germogli ed erba cipollina. Salta finché tutto è ben caldo e fumante, poi impiatta."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Repeat with the second half. Top with the crispy pork fat and serve at once.",
+        "fil": "Ulitin sa natirang kalahati. Budburan ng chicharon at ihain agad.",
+        "it": "Ripeti con la seconda metà. Cospargi con i ciccioli e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook cockles, prawns and egg right through; lightly cooked cockles can carry hepatitis and stomach germs. Fresh rice noodles spoil fast: keep them cold, and fridge leftovers within 2 hours.",
+    "fil": "Lutuin nang husto ang halaan, hipon at itlog; puwedeng may hepatitis at mikrobyo sa tiyan ang kulang sa luto na halaan. Madaling mapanis ang sariwang noodles: ilagay sa ref, at ang tira sa loob ng 2 oras.",
+    "it": "Cuoci bene cuori di mare, gamberi e uova: i molluschi poco cotti possono portare epatite e germi. Le tagliatelle fresche si guastano presto: tienile al freddo e gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://recipetineats.com/char-kway-teow",
+      "title": "Char Kway Teow - RecipeTin Eats"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/char-kway-teow-stir-fried-flat-noodles",
+      "title": "Char kway teow (stir-fried flat noodles) - SBS Food"
+    },
+    {
+      "url": "https://www.broadsheet.com.au/national/food-and-drink/article/recipe-diana-chans-quick-and-smoky-char-kuey-teow-one?lid=8vg23nofisee",
+      "title": "Diana Chan's Quick and Smoky Char Kway Teow For One - Broadsheet"
+    }
+  ],
+  "unsure": "There is one picture, of the ingredients only. The brown bottle is read as fish sauce and the golden glass as melted lard; the eggs look like duck eggs, and chicken eggs work. Salt is left out because the sauces are salty. Cockles can be hard to find and may be left out. Only search extracts were read, and nobody has cooked this yet."
+}

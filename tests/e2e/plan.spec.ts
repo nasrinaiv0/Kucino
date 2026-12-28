@@ -109,7 +109,7 @@ test('the field for talking to Kucino is on the planner page and on no other', a
     await page.goto(path)
     // Icons only, so each tab says its name to a screen reader.
     const tabs = page.getByRole('navigation', { name: 'Main' }).getByRole('link')
-    await expect(tabs).toHaveText(['Home', 'Explore', 'AI Plan', 'Chefs'])
+    await expect(tabs).toHaveText(['Home', 'Explore', 'AI Plan', 'Planner', 'Chefs'])
     await expect(tabs.and(page.locator('[aria-current]'))).toHaveText(name)
     await expect(field).toHaveCount(0)
     await expect(page.getByRole('button', { name: 'Set budget, people and meal' })).toHaveCount(0)
@@ -259,13 +259,13 @@ test('a choice under the reply asks for it, and nothing typed is sent with it', 
     await steps.filter({ hasText: name }).click()
     await expect(page.locator('.plan')).not.toHaveAttribute('data-stage', 'loading')
   }
-  await expect(steps).toHaveText(['Whole day', 'Without chicken', 'One more person'])
+  await expect(steps).toHaveText(['Whole day', 'Without chicken', 'One more person', 'Whole week'])
   await take('Whole day')
   await expect(page.locator('.you-said')).toHaveText('Whole day')
   await expect(page.getByRole('heading', { name: 'Shopping for the day' })).toBeVisible()
   await expect(talk).toContainText('in all.')
   // A step that would change nothing any more is not offered again.
-  await expect(steps).toHaveText(['Without chicken', 'One more person'])
+  await expect(steps).toHaveText(['Without chicken', 'One more person', 'Whole week'])
   const day = await sums(page)
   expect(day.lines).toBe(day.till)
   // One more at the table and the same day no longer fits. That is said, with the one way out.
@@ -273,7 +273,7 @@ test('a choice under the reply asks for it, and nothing typed is sent with it', 
   await expect(page.locator('.brief')).toContainText('₱900 for 3 adults. Dinner')
   await expect(page.locator('.plan-fit')).toHaveAttribute('data-fits', 'over')
   await expect(talk).toContainText(/₱[\d,.]+ over your ₱900\. Take one meal off\./)
-  await expect(steps).toHaveText([/^Raise to ₱[\d,]+$/])
+  await expect(steps).toHaveText([/^Raise to ₱[\d,]+$/, 'Whole week'])
   await take(/^Raise to/)
   await expect(page.locator('.plan-fit')).not.toHaveAttribute('data-fits', 'over')
   await expect(talk).toContainText('One shop saves')
@@ -420,7 +420,7 @@ test('what the answer offers is checked by hand, and an answer from an older ver
   await page.goto('/#/plan')
   await say(page, '900 for 2 adults, dinner')
   const steps = page.locator('.plan-steps').getByRole('button')
-  await expect(steps).toHaveText(['One more person'])
+  await expect(steps).toHaveText(['One more person', 'Whole week'])
   // A company this app cannot name is neither offered nor blamed.
   await expect(page.locator('.plan')).not.toContainText('read what I type')
   await expect(page.locator('.plan-talk')).not.toContainText('did not answer')
@@ -438,10 +438,11 @@ test('what the answer offers is checked by hand, and an answer from an older ver
   await say(page, '1500 for a family of 5, whole day, I have chicken and garlic')
   await expect(page.locator('.plan-talk')).toContainText('in all.')
   await expect(page.locator('.plan-talk')).toContainText('At home:')
-  // What an older answer does not say is not made up: no saving, no count, no steps.
+  // What an older answer does not say is not made up: no saving, no count, no steps
+  // but the week, which the app can always plan.
   await expect(page.locator('.plan-talk')).not.toContainText('saves')
   await expect(page.locator('.plan-talk')).not.toContainText(': you have')
-  await expect(steps).toHaveCount(0)
+  await expect(steps).toHaveText(['Whole week'])
   const day = await sums(page)
   expect(day.lines).toBe(day.till)
 })
@@ -462,7 +463,7 @@ test('too small a budget is said plainly, and an allergy nobody can place stops 
   await expect(raise).toHaveCount(0)
   await say(page, '200')
   // While nothing fits, a larger budget is the only thing offered.
-  await expect(page.locator('.plan-steps').getByRole('button')).toHaveText([/^Raise to ₱/])
+  await expect(page.locator('.plan-steps').getByRole('button')).toHaveText([/^Raise to ₱/, 'Whole week'])
   await say(page, 'my son has an allergy')
   await expect(page.locator('.kucino-says')).toContainText('Allergic to which food?')
   await expect(page.locator('.plan-dishes')).toBeHidden()
@@ -485,7 +486,7 @@ test('with the connection gone the last plan stays, marked as old, and comes bac
   const till = (await sums(page)).till
   await context.setOffline(true)
   await say(page, '700')
-  await expect(page.locator('.plan-note')).toContainText(/Offline\. Plan from|No connection\./)
+  await expect(page.locator('.plan-note:not(:empty)')).toContainText(/Offline\. Plan from|No connection\./)
   expect((await sums(page)).till).toBe(till)
   await context.setOffline(false)
 })

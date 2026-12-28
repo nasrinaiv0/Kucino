@@ -1,0 +1,162 @@
+{
+ "id": "tortilla_de_patatas",
+ "place": {
+  "en": "Spanish tortilla bars",
+  "fil": "Mga tortilla bar sa Spain",
+  "it": "Bar spagnoli specializzati in tortilla"
+ },
+ "about": {
+  "en": "A Spanish tortilla bar may offer the omelet with or without onion. Here the onion softens in olive oil with the potatoes before everything meets the eggs.",
+  "fil": "Sa tortilla bar sa Spain, puwedeng may sibuyas o wala ang omelet. Dito, pinalalambot ang sibuyas sa olive oil kasama ng patatas bago isama ang lahat sa itlog.",
+  "it": "Un bar spagnolo può proporre la tortilla con o senza cipolla. Qui la cipolla si ammorbidisce nell’olio d’oliva con le patate, prima che tutto incontri le uova."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 wedge, one sixth of the tortilla",
+  "fil": "1 hiwa, ika-anim na bahagi ng tortilla",
+  "it": "1 spicchio, un sesto della tortilla"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 288,
+  "protein": 9,
+  "carbs": 25,
+  "fat": 17,
+  "saturated": 3,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Yellow potatoes",
+      "fil": "Dilaw na patatas",
+      "it": "Patate a pasta gialla"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettata sottile"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for cooking",
+      "fil": "pangluto",
+      "it": "per la cottura"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong asin-dagat",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut potatoes into irregular slices about 3 mm thick. Warm the oil in a deep 24 cm skillet over medium heat. Add potatoes and onion carefully.",
+    "fil": "Hiwain ang patatas nang di-pantay na hiwa na mga 3 mm ang kapal. Painitin ang mantika sa malalim na 24 cm na kawali sa katamtamang apoy. Dahan-dahang ilagay ang patatas at sibuyas.",
+    "it": "Tagliate le patate a fette irregolari spesse circa 3 mm. Scaldate l’olio in una padella profonda di 24 cm a fuoco medio. Aggiungete con attenzione patate e cipolla."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower heat so the oil bubbles gently. Cook 20-25 minutes, folding occasionally, until potatoes break under a spoon without browning much.",
+    "fil": "Hinaan ang apoy para marahan lang ang bula ng mantika. Lutuin nang 20-25 minuto, binabaligtad paminsan-minsan, hanggang madurog ang patatas sa kutsara nang hindi gaanong namumula.",
+    "it": "Abbassate la fiamma in modo che l’olio frema dolcemente. Cuocete 20-25 minuti, rigirando ogni tanto, finché le patate si rompono sotto il cucchiaio senza dorarsi troppo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain through a metal sieve over a heatproof bowl. Beat eggs with salt in a large bowl. Fold in warm vegetables and leave for 5 minutes.",
+    "fil": "Salain sa metal na salaan sa ibabaw ng mangkok na hindi natutunaw sa init. Batihin ang itlog at asin sa malaking mangkok. Ihalo ang maligamgam na gulay at iwan nang 5 minuto.",
+    "it": "Scolate in un colino di metallo sopra una ciotola resistente al calore. Sbattete le uova con il sale in una ciotola grande. Unite le verdure tiepide e lasciate riposare 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat 1 tbsp reserved oil in a 22 cm nonstick skillet over medium-low heat. Add the mixture and round the edges with a spatula. Cook 5-7 minutes, until set underneath.",
+    "fil": "Painitin ang 1 tbsp ng itinabing mantika sa 22 cm na nonstick na kawali sa medium-low na apoy. Ilagay ang halo at bilugin ang gilid gamit ang spatula. Lutuin nang 5-7 minuto, hanggang buo na ang ilalim.",
+    "it": "Scaldate 1 cucchiaio dell’olio tenuto da parte in una padella antiaderente di 22 cm a fuoco medio-basso. Versate il composto e arrotondate i bordi con una spatola. Cuocete 5-7 minuti, finché il fondo è rappreso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover with a larger flat plate. Holding firmly with oven gloves, invert over the sink. Slide back in and cook 4-6 minutes until the center reaches 71°C. Rest briefly before slicing.",
+    "fil": "Takpan ng mas malaking patag na plato. Hawakan nang mahigpit gamit ang oven gloves at baligtarin sa ibabaw ng lababo. Ibalik sa kawali at lutuin nang 4-6 minuto hanggang 71°C ang gitna. Pagpahingahin sandali bago hiwain.",
+    "it": "Coprite con un piatto piano più grande. Tenendolo ben saldo con i guanti da forno, capovolgete sopra il lavello. Fate scivolare di nuovo in padella e cuocete 4-6 minuti, finché il centro arriva a 71°C. Lasciate riposare un momento prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 48
+ },
+ "checked": [],
+ "unsure": ""
+}

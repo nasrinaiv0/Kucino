@@ -1,0 +1,263 @@
+{
+  "id": "zaru_soba",
+  "about": {
+    "en": "Cold buckwheat noodles on a bamboo tray with strips of nori. You dip them in a cool, savoury soy and fish broth.",
+    "fil": "Malamig na buckwheat noodles sa banig na kawayan, may hiniwang nori. Isinasawsaw sa malamig at malinamnam na sabaw na toyo at isda.",
+    "it": "Spaghetti freddi di grano saraceno su un vassoio di bambù, con nori a striscioline. Si intingono in un brodo fresco di soia e pesce."
+  },
+  "drink": {
+    "en": "Cold green tea",
+    "fil": "Malamig na green tea",
+    "it": "Tè verde freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 20,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Dipping sauce",
+        "fil": "Sawsawan",
+        "it": "Salsa per intingere"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Kombu (dried kelp)",
+            "fil": "Kombu (tuyong damong-dagat)",
+            "it": "Alga kombu secca"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Bonito flakes",
+            "fil": "Bonito flakes (tuyong isda)",
+            "it": "Fiocchi di bonito"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "Japanese style",
+            "fil": "Japanese style",
+            "it": "giapponese"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Noodles and toppings",
+        "fil": "Noodles at toppings",
+        "it": "Soba e contorni"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried soba noodles",
+            "fil": "Tuyong soba noodles",
+            "it": "Spaghetti soba secchi"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "buckwheat noodles",
+            "fil": "noodles na gawa sa buckwheat",
+            "it": "di grano saraceno"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per cuocere"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice water",
+            "fil": "Tubig na may yelo",
+            "it": "Acqua e ghiaccio"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced very thin",
+            "fil": "hiniwa nang napakanipis",
+            "it": "a rondelle sottilissime"
+          }
+        },
+        {
+          "food": {
+            "en": "Wasabi",
+            "fil": "Wasabi",
+            "it": "Wasabi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "freshly grated or paste",
+            "fil": "sariwang ginadgad o paste",
+            "it": "fresco grattugiato o in pasta"
+          }
+        },
+        {
+          "food": {
+            "en": "Nori seaweed",
+            "fil": "Nori (damong-dagat)",
+            "it": "Alga nori"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sheets, cut in thin strips",
+            "fil": "pirasong sheet, hiniwa nang manipis",
+            "it": "fogli, tagliati a striscioline"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the kombu in the water and warm it slowly. Take the kombu out just before the water boils.",
+        "fil": "Ilagay ang kombu sa tubig at painitin nang dahan-dahan. Hanguin ang kombu bago kumulo ang tubig.",
+        "it": "Metti la kombu nell'acqua e scalda piano. Togli la kombu appena prima che bolla."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the bonito flakes, simmer briefly, then strain. Press the flakes lightly and throw them away.",
+        "fil": "Ilagay ang bonito flakes, pakuluan sandali, saka salain. Pigain nang kaunti ang flakes at itapon.",
+        "it": "Aggiungi il bonito, fai sobbollire poco e filtra. Premi appena i fiocchi e buttali."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Stir the soy sauce and sugar into the broth and boil once. Stand the pot in cold water, then chill the sauce in the fridge.",
+        "fil": "Ihalo ang toyo at asukal sa sabaw at pakuluin minsan. Ipatong ang kaldero sa malamig na tubig, saka palamigin ang sawsawan sa ref.",
+        "it": "Unisci salsa di soia e zucchero al brodo e fai bollire una volta. Raffredda la pentola in acqua fredda, poi metti la salsa in frigo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Boil the noodles in the boiling water. Stir so they do not stick. Follow the time on the packet.",
+        "fil": "Pakuluan ang noodles sa kumukulong tubig. Haluin para hindi dumikit. Sundin ang oras sa pakete.",
+        "it": "Cuoci i soba in acqua bollente. Mescola perché non si attacchino. Segui il tempo sulla confezione."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Drain. Rinse under cold water, rubbing gently to wash off the starch. Then chill them in the ice water.",
+        "fil": "Salain. Banlawan sa malamig na tubig at dahan-dahang kusutin para matanggal ang starch. Saka ibabad sa tubig na may yelo.",
+        "it": "Scola. Sciacqua in acqua fredda, strofinando piano per togliere l'amido. Poi raffredda in acqua e ghiaccio."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Drain very well. Pile the noodles on bamboo mats or plates and top with the nori.",
+        "fil": "Patuluin nang husto. Ilagay ang noodles sa banig na kawayan o plato at budburan ng nori.",
+        "it": "Scola benissimo. Disponi i soba su stuoie di bambù o piatti e coprili con la nori."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve the cold sauce in small cups with spring onion and wasabi. Dip each mouthful briefly, then eat.",
+        "fil": "Ihain ang malamig na sawsawan sa maliliit na tasa, may dahon ng sibuyas at wasabi. Isawsaw sandali bawat subo.",
+        "it": "Servi la salsa fredda in tazzine con cipollotto e wasabi. Intingi appena ogni boccone e mangia."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Buckwheat can cause a severe allergy, also from its cooking water. Keep the noodles and sauce cold, and put leftovers in the fridge within 2 hours.",
+    "fil": "Puwedeng magdulot ng matinding allergy ang buckwheat, pati ang tubig na pinagpakuluan nito. Panatiling malamig ang noodles at sawsawan; ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il grano saraceno può dare allergie gravi, anche con la sua acqua di cottura. Tieni soba e salsa al freddo e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://japan.recipetineats.com/zaru-soba-cold-soba-noodles/",
+      "title": "Zaru Soba (Cold Soba Noodles) - RecipeTin Japan"
+    },
+    {
+      "url": "https://www.justonecookbook.com/zaru-soba-cold-soba-noodles/",
+      "title": "Zaru Soba - Just One Cookbook"
+    },
+    {
+      "url": "https://www.kikkoman.com/en/cookbook/washoku/zarusoba.html",
+      "title": "Zarusoba - Kikkoman"
+    }
+  ],
+  "unsure": "The pictures show buckwheat flour, wheat flour and noodles cut by hand; this recipe uses bought dried soba, so the flours are not listed. The golden bottle looks like mirin, which holds alcohol; sugar is used instead. Halal depends on the soy sauce, as some hold alcohol. The tempura in the last picture is left out. Only search extracts were read, and nobody has cooked this yet."
+}

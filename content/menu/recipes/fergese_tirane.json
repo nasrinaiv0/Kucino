@@ -1,0 +1,197 @@
+{
+ "id": "fergese_tirane",
+ "place": {
+  "en": "Tirana",
+  "fil": "Tirana",
+  "it": "Tirana"
+ },
+ "about": {
+  "en": "In Tirana, sweet peppers and tomatoes cook down around little curds of gjizë. Well-drained ricotta stands in for the fresh Albanian cheese here.",
+  "fil": "Sa Tirana, niluluto ang matamis na bell pepper at kamatis kasama ang maliliit na buo-buong gjizë. Dito, pinigang ricotta ang pamalit sa sariwang keso ng Albania.",
+  "it": "A Tirana peperoni dolci e pomodori cuociono insieme a piccoli grumi di gjizë. Qui la ricotta ben scolata sostituisce il formaggio fresco albanese."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 small bowl as a starter",
+  "fil": "1 maliit na mangkok bilang pampagana",
+  "it": "1 ciotolina come antipasto"
+ },
+ "minutes": {
+  "total": 50,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 280,
+  "protein": 9,
+  "carbs": 22,
+  "fat": 19,
+  "saturated": 8,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Sweet red and green peppers",
+      "fil": "Matamis na pula at berdeng bell pepper",
+      "it": "Peperoni dolci rossi e verdi"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakuwadrado",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprica dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh gjizë or drained ricotta",
+      "fil": "Sariwang gjizë o pinigang ricotta",
+      "it": "Gjizë fresca o ricotta scolata"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 200°C. Cut the peppers into small squares, discarding stems and seeds. Halve the tomatoes and grate the cut sides into a bowl until only the skins remain.",
+    "fil": "Painitin ang oven sa 200°C. Hiwain ang pepper nang maliliit na parisukat at itapon ang tangkay at buto. Hatiin ang kamatis at kudkurin ang hiniwang side sa mangkok hanggang balat na lang ang matira.",
+    "it": "Scaldate il forno a 200°C. Tagliate i peperoni a quadretti, eliminando piccioli e semi. Dividete a metà i pomodori e grattugiatene il lato tagliato in una ciotola finché restano solo le bucce."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oil in a wide skillet over medium heat. Soften the onion for 5 minutes. Add peppers and cook for 10-12 minutes, until they fold easily against the spoon.",
+    "fil": "Painitin ang mantika sa malapad na kawali sa katamtamang apoy. Palambutin ang sibuyas nang 5 minuto. Ilagay ang pepper at lutuin nang 10-12 minuto, hanggang madaling matiklop sa kutsara.",
+    "it": "Scaldate l’olio in una padella larga a fuoco medio. Fate appassire la cipolla per 5 minuti. Unite i peperoni e cuocete per 10-12 minuti, finché si piegano facilmente contro il cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in garlic and paprika for 30 seconds. Add tomatoes and salt. Simmer uncovered for 10 minutes, stirring until the juices thicken.",
+    "fil": "Ihalo ang bawang at paprika nang 30 segundo. Ilagay ang kamatis at asin. Pakuluin nang mahina nang walang takip nang 10 minuto, hinahalo hanggang lumapot ang katas.",
+    "it": "Unite aglio e paprika e mescolate per 30 secondi. Aggiungete pomodori e sale. Fate sobbollire senza coperchio per 10 minuti, mescolando finché il sugo si addensa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Butter a shallow 20 cm baking dish. Fold the remaining butter and crumbled curds into the peppers. Transfer to the dish and bake for 12-15 minutes, until bubbling and browned at the edges. Serve warm.",
+    "fil": "Pahiran ng butter ang mababaw na baking dish na 20 cm. Ihalo sa pepper ang natirang butter at dinurog na keso. Ilipat sa dish at i-bake nang 12-15 minuto, hanggang kumukulo at nag-brown ang gilid. Ihain nang mainit-init.",
+    "it": "Imburrate una pirofila bassa di 20 cm. Incorporate ai peperoni il burro rimasto e il formaggio sbriciolato. Trasferite nella pirofila e infornate per 12-15 minuti, finché sobbolle e i bordi sono dorati. Servite caldo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 195
+ },
+ "checked": [],
+ "unsure": ""
+}

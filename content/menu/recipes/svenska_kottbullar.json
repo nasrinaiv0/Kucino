@@ -1,0 +1,290 @@
+{
+ "id": "svenska_kottbullar",
+ "place": {
+  "en": "Swedish home cooking",
+  "fil": "Lutong-bahay sa Sweden",
+  "it": "Cucina casalinga svedese"
+ },
+ "about": {
+  "en": "The small round shape of Swedish köttbullar gives each meatball a browned crust. Lingonberries and lightly pickled cucumber sharpen the rich cream gravy.",
+  "fil": "Dahil maliit at bilog ang Swedish köttbullar, may browned na crust ang bawat meatball. Ang lingonberry at bahagyang inatsarang pipino ang nagbibigay ng asim sa malinamnam na cream gravy.",
+  "it": "La forma piccola e rotonda delle köttbullar svedesi regala a ogni polpettina una crosticina dorata. I mirtilli rossi e il cetriolo leggermente marinato danno freschezza alla ricca salsa alla panna."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "6 meatballs, mash, gravy and pickles",
+  "fil": "6 meatball, mashed potato, gravy at atsara",
+  "it": "6 polpettine, purè, salsa e sottaceti"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 750,
+  "protein": 31,
+  "carbs": 64,
+  "fat": 42,
+  "saturated": 21,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne di manzo macinata"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne di maiale macinata"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine breadcrumbs",
+      "fil": "Pinong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Milk",
+      "fil": "Gatas",
+      "it": "Latte"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiata"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground allspice",
+      "fil": "Giniling na allspice",
+      "it": "Pimento macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled, cubed",
+      "fil": "binalatan at hiniwang cubes",
+      "it": "pelate e tagliate a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cucumber",
+      "fil": "Pipino",
+      "it": "Cetriolo"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "a fettine sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "White wine vinegar",
+      "fil": "White wine vinegar",
+      "it": "Aceto di vino bianco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lingonberry preserves",
+      "fil": "Lingonberry preserves",
+      "it": "Confettura di mirtilli rossi"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix the cucumber with vinegar, sugar, 2 tbsp water and ¼ tsp salt. Chill. Soak crumbs in 100 ml milk for 5 minutes. Mix with the meats, onion, egg, allspice and ½ tsp salt. Roll into 24 balls with damp hands.",
+    "fil": "Ihalo ang pipino sa suka, asukal, 2 tbsp tubig at ¼ tsp asin. Palamigin. Ibabad ang breadcrumbs sa 100 ml gatas nang 5 minuto. Ihalo sa mga karne, sibuyas, itlog, allspice at ½ tsp asin. Bilugin sa 24 na bola gamit ang basang kamay.",
+    "it": "Mescolate il cetriolo con l’aceto, lo zucchero, 2 cucchiai di acqua e ¼ di cucchiaino di sale. Mettete in frigo. Ammollate il pangrattato in 100 ml di latte per 5 minuti. Unitelo alle carni con la cipolla, l’uovo, il pimento e ½ cucchiaino di sale. Con le mani inumidite formate 24 palline."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the potatoes with the remaining salt for 15-20 minutes until tender. Drain and mash with 20 g butter and the remaining milk, warmed.",
+    "fil": "Pakuluan ang patatas na may natitirang asin nang 15-20 minuto hanggang lumambot. Patuluin at durugin kasama ang 20 g butter at ang natitirang gatas na pinainit.",
+    "it": "Lessate le patate con il sale rimasto per 15-20 minuti, finché sono tenere. Scolatele e schiacciatele con 20 g di burro e il latte rimasto, scaldato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile fry the meatballs in 20 g butter over medium heat in two batches. Shake the pan often for 8-10 minutes until evenly browned and 71°C inside. Transfer to a plate.",
+    "fil": "Samantala, prituhin ang meatballs sa 20 g butter sa katamtamang apoy nang dalawang batch. Madalas alugin ang kawali nang 8-10 minuto hanggang pantay ang pagka-brown at 71°C ang loob. Ilipat sa plato.",
+    "it": "Intanto rosolate le polpettine in 20 g di burro a fuoco medio, in due riprese. Scuotete spesso la padella per 8-10 minuti, finché sono dorate in modo uniforme e a 71°C all’interno. Trasferitele su un piatto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt the last 10 g butter in the pan. Stir in flour for 1 minute. Whisk in stock and cream. Simmer, stirring, for 4 minutes until smooth. Return the meatballs and warm through. Serve with mash, drained cucumber and lingonberries.",
+    "fil": "Tunawin ang huling 10 g butter sa kawali. Ihalo ang harina nang 1 minuto. I-whisk ang stock at cream. Pakuluan nang mahina, hinahalo, nang 4 minuto hanggang makinis. Ibalik ang meatballs at painitin. Ihain kasama ang mash, pinatulong pipino at lingonberry.",
+    "it": "Fate sciogliere nella padella gli ultimi 10 g di burro. Mescolate la farina per 1 minuto. Versate con la frusta il brodo e la panna. Fate sobbollire, mescolando, per 4 minuti, finché la salsa è liscia. Rimettete le polpettine e scaldatele bene. Servite con il purè, il cetriolo scolato e i mirtilli rossi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 93
+ },
+ "checked": [],
+ "unsure": "Bought beef stock may hold celery. Also holds: sulphites."
+}

@@ -1,0 +1,205 @@
+{
+ "id": "stamppot_boerenkool",
+ "place": {
+  "en": "Dutch winter cooking",
+  "fil": "Lutong taglamig ng Olandes",
+  "it": "Cucina invernale olandese"
+ },
+ "about": {
+  "en": "In Dutch winter kitchens, potatoes and curly kale steam together in one pot. Make a little well in the mash to catch the gravy, a favorite way of serving stamppot.",
+  "fil": "Sa mga kusina ng Olandes kapag taglamig, sabay na pinasisingawan sa iisang kaldero ang patatas at curly kale. Gumawa ng maliit na hukay sa mash para saluhin ang gravy, isang paboritong paraan ng paghain ng stamppot.",
+  "it": "Nelle cucine olandesi d’inverno, patate e cavolo riccio cuociono al vapore insieme in un’unica pentola. Fate una piccola fontana nel purè per raccogliere il sugo, un modo molto amato di servire lo stamppot."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 mound of mash and 1 small sausage",
+  "fil": "1 tumpok ng mash at 1 maliit na sausage",
+  "it": "1 montagnetta di purè e 1 piccola salsiccia"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 619,
+  "protein": 23,
+  "carbs": 53,
+  "fat": 37,
+  "saturated": 15,
+  "fibre": 10
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    },
+    {
+     "food": {
+      "en": "Curly kale",
+      "fil": "Curly kale",
+      "it": "Cavolo riccio"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "stems removed",
+      "fil": "tinanggalan ng tangkay",
+      "it": "senza gambi"
+     }
+    },
+    {
+     "food": {
+      "en": "Small cooked rookworst",
+      "fil": "Maliliit na lutong rookworst",
+      "it": "Piccole rookworst cotte"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared onion gravy",
+      "fil": "Nakahandang onion gravy",
+      "it": "Sugo di cipolle pronto"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mustard",
+      "fil": "Mustard",
+      "it": "Senape"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut the potatoes into even 3 cm chunks. Rinse the kale, strip out any tough ribs and slice the leaves into narrow ribbons.",
+    "fil": "Hiwain ang patatas sa pare-parehong 3 cm na piraso. Banlawan ang kale, tanggalin ang matitigas na tadyang at hiwain ang dahon nang pahaba at makitid.",
+    "it": "Tagliate le patate a pezzi uniformi di 3 cm. Sciacquate il cavolo, togliete le coste dure e affettate le foglie a striscioline."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Put the potatoes in a large pot with the salt and just enough water to cover them. Pile the kale on top. Cover and simmer for 20-25 minutes, until a knife slides easily through a potato.",
+    "fil": "Ilagay ang patatas sa malaking kaldero kasama ang asin at tubig na sapat lang para lumubog. Ipatong ang kale sa ibabaw. Takpan at pakuluan nang mahina 20-25 minuto, hanggang madaling tumagos ang kutsilyo sa patatas.",
+    "it": "Mettete le patate in una pentola grande con il sale e acqua appena sufficiente a coprirle. Ammucchiate sopra il cavolo. Coprite e fate sobbollire per 20-25 minuti, finché un coltello entra facilmente in una patata."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, warm the sausages as directed on the packet. Heat the gravy separately. Warm the milk and butter together until the butter melts.",
+    "fil": "Samantala, initin ang mga sausage ayon sa nakasulat sa pakete. Hiwalay na initin ang gravy. Initin nang sabay ang gatas at butter hanggang matunaw ang butter.",
+    "it": "Intanto scaldate le salsicce come indicato sulla confezione. Scaldate il sugo a parte. Scaldate insieme latte e burro finché il burro si scioglie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain the vegetables, reserving a cup of liquid. Mash coarsely with the buttery milk and pepper. Loosen with a little cooking water if needed.",
+    "fil": "Salain ang gulay at magtabi ng isang tasa ng pinagpakuluan. Durugin nang magaspang kasama ang gatas na may butter at paminta. Palambutin ng kaunting pinagpakuluan kung kailangan.",
+    "it": "Scolate le verdure tenendo da parte una tazza di acqua di cottura. Schiacciate grossolanamente con il latte al burro e il pepe. Se serve, ammorbidite con un po’ di acqua di cottura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide among four plates. Press a spoon into each mound, add gravy and serve with the sausage and mustard.",
+    "fil": "Hatiin sa apat na plato. Diinan ng kutsara ang bawat tumpok, lagyan ng gravy at ihain kasama ang sausage at mustard.",
+    "it": "Dividete in quattro piatti. Premete un cucchiaio in ogni montagnetta, versate il sugo e servite con la salsiccia e la senape."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 131
+ },
+ "checked": [],
+ "unsure": "The prepared onion gravy may be made with meat stock and contain gluten; check the packet. The rookworst may also contain beef. Also holds: mustard."
+}

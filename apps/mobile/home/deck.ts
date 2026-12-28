@@ -1,9 +1,11 @@
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { photoCard } from '../shell/card.ts'
 import { marksOf } from '../shell/marks.ts'
-import { button, el, local, motion } from '../ui.ts'
+import { button, type Child, el, local, motion } from '../ui.ts'
 import { dishFace } from './face.ts'
 
+/** With less of the counter than this on the screen, nothing on it moves. */
+const IN_VIEW = 0.2
 /** Dishes on a turning counter. The one facing you is `chosen`. */
 export function deck(
   cards: RecipeCard[],
@@ -11,7 +13,7 @@ export function deck(
   label: string,
   chosen: (index: number) => void,
   open: (card: RecipeCard) => void,
-  note: (card: RecipeCard) => string,
+  note: (card: RecipeCard) => Child,
 ) {
   const root = el('ul', 'deck')
   root.setAttribute('aria-label', label)
@@ -25,13 +27,24 @@ export function deck(
       left: item.offsetLeft - (root.clientWidth - item.offsetWidth) / 2,
       behavior: smooth && motion() ? 'smooth' : 'instant',
     })
+  /** Vapour moves on the dish in front only, and only while it can be seen. */
+  const enliven = (index: number, seen = root.dataset.seen === 'true') => {
+    root.dataset.seen = String(seen)
+    for (const [at, item] of items.entries()) {
+      item.toggleAttribute('data-alive', seen && at === index)
+      if (seen && at === index) item.toggleAttribute('data-aired', true)
+    }
+  }
   const items = cards.map((card, index) => {
     const look = dishFace(card, 'large')
-    if (look && Math.abs(index - start) > 1) look.image.loading = 'lazy'
+    if (Math.abs(index - start) > 1)
+      for (const image of [look?.behind, look?.image]) if (image) image.loading = 'lazy'
     const face = button('face', null, () => (index === current ? open(card) : centre(item, true)))
     photoCard(face, {
       subject: card.id,
       image: look?.image,
+      behind: look?.behind,
+      air: look?.air,
       tone: look?.tone,
       title: local(card.title),
       note: note(card),
@@ -41,6 +54,10 @@ export function deck(
       if (face.matches(':focus-visible')) centre(item, true)
     })
     const item = el('li', '', face)
+    // Its vapour has run its rounds, and may do so again when the dish next comes to the front.
+    item.addEventListener('animationend', ({ animationName }) => {
+      if (animationName.startsWith('vapour')) item.removeAttribute('data-aired')
+    })
     return item
   })
   root.append(...items)
@@ -60,6 +77,7 @@ export function deck(
         )
         if (next === current) return
         current = next
+        enliven(next)
         chosen(next)
       })
     },
@@ -72,6 +90,11 @@ export function deck(
     centre(item, false)
   })
   resized.observe(root)
+  const watch = new IntersectionObserver(
+    (seen) => enliven(current, (seen.at(-1)?.intersectionRatio ?? 0) > IN_VIEW - 0.01),
+    { threshold: [0, IN_VIEW] },
+  )
+  watch.observe(root)
   return {
     root,
     /** Call once attached: only then does the deck have a width to centre in. */
@@ -88,6 +111,7 @@ export function deck(
     dispose() {
       cancelAnimationFrame(frame)
       resized.disconnect()
+      watch.disconnect()
     },
   }
 }

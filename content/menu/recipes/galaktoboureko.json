@@ -1,0 +1,233 @@
+{
+ "id": "galaktoboureko",
+ "place": {
+  "en": "Greek pastry shops",
+  "fil": "Mga pastry shop sa Greece",
+  "it": "Pasticcerie greche"
+ },
+ "about": {
+  "en": "Greek galaktoboureko encloses a soft semolina custard in buttered phyllo. The contrast between the hot pie and cool syrup helps keep the top sheets crisp.",
+  "fil": "Binabalot ng galaktoboureko ng Greece ang malambot na semolina custard sa phyllo na may butter. Ang salubungan ng mainit na pie at malamig na syrup ang tumutulong manatiling malutong ang ibabaw.",
+  "it": "Il galaktoboureko greco racchiude una morbida crema di semolino nella pasta fillo imburrata. Il contrasto tra la torta calda e lo sciroppo freddo aiuta a mantenere croccanti i fogli in superficie."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 piece with lemon syrup",
+  "fil": "1 piraso na may lemon syrup",
+  "it": "1 pezzo con sciroppo al limone"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 414,
+  "protein": 8,
+  "carbs": 60,
+  "fat": 16,
+  "saturated": 9,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso in due parti"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Wide strips of lemon peel",
+      "fil": "Malapad na balat ng lemon",
+      "it": "Strisce larghe di scorza di limone"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon stick",
+      "fil": "Cinnamon stick",
+      "it": "Stecca di cannella"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon juice",
+      "fil": "Katas ng lemon",
+      "it": "Succo di limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla bean",
+      "fil": "Vanilla bean",
+      "it": "Baccello di vaniglia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "split",
+      "fil": "hiniwa sa gitna",
+      "it": "inciso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine semolina",
+      "fil": "Pinong semolina",
+      "it": "Semolino fine"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted",
+      "fil": "tinunaw",
+      "it": "fuso"
+     }
+    },
+    {
+     "food": {
+      "en": "Phyllo",
+      "fil": "Phyllo",
+      "it": "Pasta fillo"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "14 sheets to fit the pan",
+      "fil": "14 sheets na kasya sa pan",
+      "it": "14 fogli a misura di teglia"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer 280 g sugar, water, peel and cinnamon for 6 minutes. Add lemon juice, strain and cool. Heat the oven to 180°C.",
+    "fil": "Pakuluin nang mahina ang 280 g asukal, tubig, balat ng lemon at cinnamon nang 6 na minuto. Ilagay ang katas ng lemon, salain at palamigin. Painitin ang oven sa 180°C.",
+    "it": "Fate sobbollire 280 g di zucchero, acqua, scorza e cannella per 6 minuti. Aggiungete il succo di limone, filtrate e lasciate raffreddare. Scaldate il forno a 180°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat milk with scraped vanilla seeds and pod until steaming. Remove pod. Whisk in semolina and stir on low for 4-5 minutes until thick.",
+    "fil": "Initin ang gatas kasama ang kinayod na buto ng vanilla at ang balat nito hanggang umusok. Alisin ang balat. I-whisk ang semolina at haluin sa mahinang apoy nang 4-5 minuto hanggang lumapot.",
+    "it": "Scaldate il latte con i semi raschiati e il baccello di vaniglia finché fuma. Togliete il baccello. Versate il semolino mescolando con la frusta e cuocete a fuoco basso per 4-5 minuti finché si addensa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat eggs with remaining sugar. Whisk in two ladles of hot custard gradually. Return to the saucepan and stir on low to 71°C. Stir in 30 g butter. Cool for 10 minutes.",
+    "fil": "Batihin ang itlog kasama ang natirang asukal. Unti-unting i-whisk ang dalawang sandok ng mainit na custard. Ibalik sa kaserola at haluin sa mahinang apoy hanggang 71°C. Ihalo ang 30 g butter. Palamigin nang 10 minuto.",
+    "it": "Sbattete le uova con lo zucchero rimasto. Incorporate poco a poco due mestoli di crema calda. Rimettete nel pentolino e mescolate a fuoco basso fino a 71°C. Unite 30 g di burro. Lasciate intiepidire 10 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Butter a 23 × 33 cm pan. Layer seven sheets of phyllo, brushing each with butter. Spread custard evenly. Top with remaining sheets, buttering each and tucking edges in.",
+    "fil": "Pahiran ng butter ang pan na 23 × 33 cm. Pagpatungin ang pitong sheet ng phyllo, pinapahiran ng butter ang bawat isa. Ikalat nang pantay ang custard. Ipatong ang natirang sheet, pinapahiran ng butter ang bawat isa at isinusuksok ang mga gilid.",
+    "it": "Imburrate una teglia di 23 × 33 cm. Sovrapponete sette fogli di fillo, spennellando ognuno di burro. Stendete la crema in modo uniforme. Coprite con i fogli rimasti, imburrando ognuno e rimboccando i bordi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Score just the top into 12 portions. Bake 45-55 minutes until deep gold. Ladle cool syrup slowly over the hot pie. Rest 45 minutes before cutting. Refrigerate leftovers promptly.",
+    "fil": "Guhitan lang ang ibabaw sa 12 piraso. I-bake nang 45-55 minuto hanggang matingkad na ginintuan. Dahan-dahang isandok ang malamig na syrup sa mainit na pie. Pahingahin nang 45 minuto bago hiwain. Ilagay agad sa ref ang tira.",
+    "it": "Incidete solo la superficie in 12 porzioni. Cuocete per 45-55 minuti fino a una doratura intensa. Versate piano lo sciroppo freddo sulla torta calda. Lasciate riposare 45 minuti prima di tagliare. Mettete subito gli avanzi in frigo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 213
+ },
+ "checked": [],
+ "unsure": ""
+}

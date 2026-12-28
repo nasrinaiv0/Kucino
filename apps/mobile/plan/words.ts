@@ -16,10 +16,14 @@ export function mealName(meal: Meal) {
       return t('Breakfast', 'Almusal', 'Colazione')
     case 'lunch':
       return t('Lunch', 'Tanghalian', 'Pranzo')
+    case 'snack':
+      return t('Snack', 'Meryenda', 'Spuntino')
     default:
       return t('Dinner', 'Hapunan', 'Cena')
   }
 }
+/** Some languages put the meal or the day first, and a sentence starts with a capital. */
+export const begun = (text: string) => text.replace(/^\p{L}/u, (letter) => letter.toLocaleUpperCase(writing))
 /** A meal named in the middle of a sentence. */
 export const mealIn = (meal: Meal) => inSentence(mealName(meal))
 const grown = (count: number) =>

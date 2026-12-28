@@ -1,0 +1,251 @@
+{
+ "id": "holubtsi",
+ "place": {
+  "en": "Ukrainian home cooking",
+  "fil": "Lutong bahay sa Ukraine",
+  "it": "Cucina di casa ucraina"
+ },
+ "about": {
+  "en": "Ukrainian holubtsi have many regional fillings, from grains to mushrooms. For this pork and rice version, trim each thick leaf rib so the cabbage wraps around the filling easily.",
+  "fil": "Maraming palaman ang Ukrainian holubtsi depende sa rehiyon, mula butil hanggang kabute. Para sa bersyong may baboy at kanin, tabasin ang makapal na tadyang ng bawat dahon para madaling maibalot ng repolyo ang palaman.",
+  "it": "Gli holubtsi ucraini hanno tanti ripieni regionali, dai cereali ai funghi. Per questa versione con maiale e riso, assottigliate la costa spessa di ogni foglia, così il cavolo avvolge facilmente il ripieno."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "3 cabbage rolls with sauce",
+  "fil": "3 cabbage roll na may sarsa",
+  "it": "3 involtini di cavolo con sugo"
+ },
+ "minutes": {
+  "total": 140,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 454,
+  "protein": 20,
+  "carbs": 38,
+  "fat": 25,
+  "saturated": 9,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large white cabbage leaves",
+      "fil": "Malalaking dahon ng puting repolyo",
+      "it": "Foglie grandi di cavolo cappuccio bianco"
+     },
+     "amount": {
+      "min": "18",
+      "unit": "leaf"
+     },
+     "also": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry short-grain rice",
+      "fil": "Hilaw na short-grain na bigas",
+      "it": "Riso a chicco corto crudo"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "naka-dice",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "130",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinayod",
+      "it": "grattugiata"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne di maiale macinata"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Strained tomatoes",
+      "fil": "Sinalang kamatis (strained tomatoes)",
+      "it": "Passata di pomodoro"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Chicken stock",
+      "fil": "Sabaw ng manok",
+      "it": "Brodo di pollo"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dill",
+      "fil": "Dill",
+      "it": "Aneto"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Blanch the cabbage leaves in batches in boiling water for 3-5 minutes until flexible. Drain, cool and shave the raised rib on each leaf flat.",
+    "fil": "Banlian ang dahon ng repolyo nang paunti-unti sa kumukulong tubig nang 3-5 minuto hanggang malambot at natitiklop. Patuluin, palamigin at tabasin hanggang pantay ang nakaumbok na tadyang ng bawat dahon.",
+    "it": "Sbollentate le foglie di cavolo poche alla volta in acqua bollente per 3-5 minuti, finché sono flessibili. Scolatele, fatele raffreddare e pareggiate la costa in rilievo di ogni foglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil rice in plenty of water for 8 minutes. Drain and spread on a tray to cool. Soften onion and carrot in oil for 7 minutes, then cool briefly.",
+    "fil": "Pakuluan ang bigas sa maraming tubig nang 8 minuto. Patuluin at ikalat sa tray para lumamig. Palambutin ang sibuyas at carrot sa mantika nang 7 minuto, saka palamigin sandali.",
+    "it": "Lessate il riso in abbondante acqua per 8 minuti. Scolatelo e allargatelo su un vassoio a raffreddare. Fate appassire cipolla e carota nell’olio per 7 minuti, poi lasciate intiepidire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 175°C. Combine rice and vegetables with pork, salt and pepper. Divide among the leaves, placing filling near the stem end.",
+    "fil": "Painitin ang oven sa 175°C. Pagsamahin ang kanin at gulay sa baboy, asin at paminta. Hatiin sa mga dahon, at ilagay ang palaman malapit sa dulong may tangkay.",
+    "it": "Scaldate il forno a 175°C. Unite riso e verdure al maiale, al sale e al pepe. Distribuite tra le foglie, mettendo il ripieno vicino all’estremità del gambo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold each stem end over the filling, bring both sides inward and roll snugly. Arrange seam down in a deep 23 × 33 cm baking dish.",
+    "fil": "Itupi ang bawat dulong may tangkay sa palaman, ipasok ang magkabilang gilid at irolyo nang masikip. Ihanay nang nasa ilalim ang dugtungan sa malalim na 23 × 33 cm na baking dish.",
+    "it": "Ripiegate l’estremità del gambo sul ripieno, portate i due lati verso l’interno e arrotolate stretto. Disponete con la chiusura in basso in una pirofila profonda di 23 × 33 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix tomatoes and stock. Pour over the rolls, cover tightly and bake for 75-90 minutes, until cabbage and rice are tender and centers reach 74°C. Spoon sauce over the rolls and serve with sour cream and dill.",
+    "fil": "Haluin ang kamatis at sabaw. Ibuhos sa mga rolyo, takpang mahigpit at i-bake nang 75-90 minuto, hanggang malambot ang repolyo at kanin at umabot sa 74°C ang gitna. Sandukan ng sarsa ang mga rolyo at ihain na may sour cream at dill.",
+    "it": "Mescolate pomodoro e brodo. Versate sugli involtini, coprite bene e cuocete per 75-90 minuti, finché cavolo e riso sono teneri e il centro raggiunge 74°C. Irrorate gli involtini con il sugo e servite con panna acida e aneto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 162
+ },
+ "checked": [],
+ "unsure": ""
+}

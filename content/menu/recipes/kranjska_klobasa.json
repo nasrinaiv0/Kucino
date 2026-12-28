@@ -1,0 +1,160 @@
+{
+ "id": "kranjska_klobasa",
+ "place": {
+  "en": "Carniola",
+  "fil": "Carniola",
+  "it": "Carniola"
+ },
+ "about": {
+  "en": "Carniola’s lightly smoked pork sausage has a coarse cut and a distinctive wooden peg. Buy the sausage ready-smoked for the traditional garlic and beechwood aroma.",
+  "fil": "Ang bahagyang pinausukang sausage na baboy ng Carniola ay magaspang ang hiwa at may kakaibang tusok na kahoy. Bumili ng smoked na para sa tradisyonal na aroma ng bawang at kahoy na beech.",
+  "it": "La salsiccia di maiale della Carniola, leggermente affumicata, ha la grana grossa e un caratteristico stecco di legno. Compratela già affumicata per il tradizionale aroma di aglio e legno di faggio."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 linked pair with bread and condiments",
+  "fil": "1 magkadugtong na pares na may tinapay at sawsawan",
+  "it": "1 coppia di salsicce con pane e salse"
+ },
+ "minutes": {
+  "total": 25,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 798,
+  "protein": 33,
+  "carbs": 40,
+  "fat": 57,
+  "saturated": 20,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Cooked Kranjska klobasa pairs",
+      "fil": "Lutong pares ng Kranjska klobasa",
+      "it": "Coppie di Kranjska klobasa cotte"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "800",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus more as needed",
+      "fil": "at dagdag pa kung kailangan",
+      "it": "più altra se serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh horseradish root",
+      "fil": "Sariwang ugat ng horseradish",
+      "it": "Radice di rafano fresco"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse mustard",
+      "fil": "Magaspang na mustard",
+      "it": "Senape rustica"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of rye bread",
+      "fil": "Hiwa ng rye bread",
+      "it": "Fette di pane di segale"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "280",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Choose fully cooked smoked sausages in linked pairs. Leave the casings intact and the wooden pegs in place during warming so the juices stay inside.",
+    "fil": "Pumili ng lutong smoked sausage na magkakadugtong na pares. Huwag sirain ang balat at iwan ang tusok na kahoy habang pinapainit para manatili ang katas sa loob.",
+    "it": "Scegliete salsicce affumicate già cotte, in coppie unite. Lasciate intatto il budello e gli stecchi di legno al loro posto mentre scaldate, così i succhi restano dentro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring water to a boil in a wide pot. Lower in the sausage pairs with tongs, adding water if needed to cover them. Return just to a simmer and reduce the heat.",
+    "fil": "Pakuluin ang tubig sa malapad na kaldero. Ibaba ang mga pares ng sausage gamit ang sipit, magdagdag ng tubig kung kailangan para lumubog. Ibalik sa bahagyang kulo at hinaan ang apoy.",
+    "it": "Portate l’acqua a bollore in una pentola larga. Calate le coppie di salsicce con le pinze, aggiungendo acqua se serve per coprirle. Riportate appena a fremere e abbassate il fuoco."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Keep the water below a rolling boil. Warm gently for about 10-15 minutes, following the packet directions, until steaming hot through the middle.",
+    "fil": "Huwag hayaang kumulo nang malakas ang tubig. Initin nang marahan nang mga 10-15 minuto, ayon sa nakasulat sa pakete, hanggang umuusok sa init hanggang gitna.",
+    "it": "Tenete l’acqua sotto il bollore vivace. Scaldate dolcemente per circa 10-15 minuti, seguendo le indicazioni della confezione, finché sono fumanti fino al centro."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, peel the horseradish and grate finely just before serving to keep its pungency. Divide the mustard among small dishes.",
+    "fil": "Samantala, balatan ang horseradish at kayurin nang pino bago ihain para hindi mawala ang anghang. Hatiin ang mustard sa maliliit na pinggan.",
+    "it": "Nel frattempo pelate il rafano e grattugiatelo fine poco prima di servire, così resta pungente. Dividete la senape in piccole ciotole."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift the sausages out, drain and remove every wooden peg. Cut a few thick slices from each pair. Serve immediately with the rye bread, mustard and fresh horseradish.",
+    "fil": "Hanguin ang sausage, patuluin at tanggalin ang bawat tusok na kahoy. Maghiwa ng ilang makapal na piraso sa bawat pares. Ihain agad kasama ang rye bread, mustard at sariwang horseradish.",
+    "it": "Tirate fuori le salsicce, scolatele e togliete tutti gli stecchi di legno. Tagliate alcune fette spesse da ogni coppia. Servite subito con pane di segale, senape e rafano fresco."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 182
+ },
+ "checked": [],
+ "unsure": " Also holds: mustard, rye."
+}

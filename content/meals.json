@@ -14,6 +14,18 @@
     ],
     "feeds": null
   },
+  "gelato": {
+    "meals": [
+      "snack"
+    ],
+    "feeds": null
+  },
+  "halo": {
+    "meals": [
+      "snack"
+    ],
+    "feeds": 2
+  },
   "kare": {
     "meals": [
       "lunch",
@@ -28,6 +40,12 @@
       "dinner"
     ],
     "feeds": 8
+  },
+  "pears": {
+    "meals": [
+      "snack"
+    ],
+    "feeds": 6
   },
   "sinigang": {
     "meals": [

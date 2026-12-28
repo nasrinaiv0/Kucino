@@ -1,0 +1,392 @@
+{
+  "id": "chilli_crab",
+  "about": {
+    "en": "Mud crab in a thick, sweet and spicy tomato sauce with ribbons of egg. Served with soft steamed buns to dip.",
+    "fil": "Alimango sa malapot, matamis at maanghang na tomato sauce na may hibla ng itlog. Kasama ang malambot na mantou na pansawsaw.",
+    "it": "Granchio di mangrovie in una salsa di pomodoro densa, dolce e piccante, con fili di uovo. Servito con panini al vapore per fare la scarpetta."
+  },
+  "drink": {
+    "en": "Iced lime juice",
+    "fil": "Malamig na katas ng dayap",
+    "it": "Succo di lime con ghiaccio"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 35,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Mud crabs",
+            "fil": "Alimango",
+            "it": "Granchi di fango"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "killed and cleaned by the seller today",
+            "fil": "pinatay at nilinis ng tindero ngayong araw",
+            "it": "uccisi e puliti oggi dal pescivendolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Large red chillies",
+            "fil": "Malalaking siling pula",
+            "it": "Peperoncini rossi grandi"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out",
+            "fil": "tanggal ang buto",
+            "it": "senza semi"
+          }
+        },
+        {
+          "food": {
+            "en": "Small red chillies",
+            "fil": "Siling labuyo",
+            "it": "Peperoncini rossi piccoli"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Candlenuts",
+            "fil": "Candlenut",
+            "it": "Noci di candela"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp paste block",
+            "fil": "Belacan (shrimp paste)",
+            "it": "Pasta di gamberi in panetto"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "choose halal",
+            "fil": "piliin ang halal",
+            "it": "scegli halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fermented soybean paste",
+            "fil": "Yellow bean paste (tauco)",
+            "it": "Pasta di soia fermentata"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "no alcohol",
+            "fil": "walang alak",
+            "it": "senza alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato sauce or ketchup",
+            "fil": "Tomato sauce o tomato ketchup",
+            "it": "Salsa di pomodoro o ketchup"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "q.b."
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the cornstarch",
+            "fil": "para sa cornstarch",
+            "it": "per l'amido"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "beaten",
+            "fil": "binati",
+            "it": "sbattute"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Mantou buns",
+            "fil": "Mantou (siopao na walang laman)",
+            "it": "Panini mantou"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal, bought",
+            "fil": "halal, nabibili",
+            "it": "halal, già pronti"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the crabs. Check that no grey gills are left. Cut each body into pieces and crack the claws.",
+        "fil": "Hugasan ang alimango. Tingnan kung wala nang natirang abong hasang. Hiwain ang bawat katawan at basagin ang mga sipit.",
+        "it": "Sciacqua i granchi. Controlla che non restino branchie grigie. Taglia a pezzi ogni corpo e rompi le chele."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Blend the chillies, shallots, garlic, ginger, candlenuts and shrimp paste to a paste.",
+        "fil": "I-blender ang mga sili, shallots, bawang, luya, candlenut at belacan hanggang maging paste.",
+        "it": "Frulla peperoncini, scalogni, aglio, zenzero, noci di candela e pasta di gamberi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the paste in the oil on medium heat until dark and fragrant. Stir in the soybean paste.",
+        "fil": "Igisa ang paste sa mantika sa katamtamang apoy hanggang umitim nang kaunti at bumango. Ihalo ang yellow bean paste.",
+        "it": "Soffriggi il composto nell'olio a fuoco medio finché scurisce e profuma. Unisci la pasta di soia."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the tomato sauce, sugar and sauce water. Bring to a boil.",
+        "fil": "Ilagay ang tomato sauce, asukal at tubig para sa sauce. Pakuluin.",
+        "it": "Aggiungi salsa di pomodoro, zucchero e acqua per la salsa. Porta a bollore."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Add the crab, cover and cook, turning once, until the shell is orange red and the meat is white throughout.",
+        "fil": "Ilagay ang alimango, takpan at lutuin, baliktarin nang isang beses, hanggang mapula ang balat at puti ang laman hanggang loob.",
+        "it": "Aggiungi il granchio, copri e cuoci, girando una volta, finché il guscio è rosso arancio e la polpa tutta bianca."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "While the crab cooks, steam the buns until soft and hot through.",
+        "fil": "Habang niluluto ang alimango, pasingawan ang mantou hanggang lumambot at uminit hanggang loob.",
+        "it": "Mentre il granchio cuoce, scalda i panini al vapore finché sono morbidi e caldi."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Mix cornstarch and cold water, then stir in. Pour in the eggs slowly and stir until set. Add salt if needed.",
+        "fil": "Tunawin ang cornstarch sa malamig na tubig at ihalo. Dahan-dahang ibuhos ang itlog at haluin hanggang mabuo. Asinan kung kailangan.",
+        "it": "Sciogli l'amido nell'acqua fredda e uniscilo. Versa piano le uova e mescola finché si rapprendono. Sala se serve."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Scatter the spring onions and coriander over the crab. Serve with the buns.",
+        "fil": "Budburan ang alimango ng dahon ng sibuyas at wansoy. Ihain kasama ang mantou.",
+        "it": "Cospargi il granchio con cipollotti e coriandolo. Servi con i panini."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Ask the seller to kill and clean live crabs for you. Keep them cold and cook them the same day, until the meat is white and firm right through and the egg is set. Cook the candlenuts well, as raw ones are harmful. Refrigerate leftovers within 2 hours.",
+    "fil": "Ipapatay at ipalinis sa tindero ang buhay na alimango. Panatilihing malamig at lutuin sa araw ding iyon, hanggang puti at siksik ang laman sa loob at luto na ang itlog. Lutuing mabuti ang candlenut, dahil nakakasama ang hilaw. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Chiedi al pescivendolo di uccidere e pulire i granchi vivi. Tienili al freddo e cuocili lo stesso giorno, finché la polpa è bianca e soda fino in fondo e l’uovo è rappreso. Cuoci bene le noci candela, perché crude fanno male. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Chilli_crab",
+      "title": "Chilli crab"
+    },
+    {
+      "url": "https://www.fairprice.com.sg/recipes/chilli-crab/",
+      "title": "chilli crab"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/singapore-chilli-crab/yr891ksxt",
+      "title": "Singapore chilli crab"
+    },
+    {
+      "url": "https://tasty.co/recipe/singapore-chilli-crab",
+      "title": "Singapore Chilli Crab"
+    }
+  ],
+  "unsure": "The white round nuts are taken as candlenuts, the brown block as shrimp paste, the beans as fermented soybean paste. The picture shows one large crab; two ordinary ones are written for 4. Sugar, salt and water are added. No picture shows the cooked dish. Halal depends on the bought paste, sauces and buns. Only search extracts were read, not the whole pages. Nobody has cooked this yet. The seller kills and cleans the crabs, so that nobody has to do it at home."
+}

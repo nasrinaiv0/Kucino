@@ -1,0 +1,236 @@
+{
+ "id": "pljeskavica",
+ "place": {
+  "en": "Leskovac",
+  "fil": "Leskovac",
+  "it": "Leskovac"
+ },
+ "about": {
+  "en": "Leskovac is renowned for its grills. Its pljeskavica spreads nearly to the edge of a round lepinja, with a thin patty that browns quickly over a hot grate.",
+  "fil": "Kilala ang Leskovac sa mga inihaw nito. Ang pljeskavica rito ay umaabot halos sa gilid ng bilog na lepinja, na may manipis na patty na mabilis mag-brown sa mainit na parilya.",
+  "it": "Leskovac è famosa per le sue grigliate. La sua pljeskavica arriva quasi al bordo di una lepinja rotonda, con una polpetta sottile che si colora in fretta sulla griglia rovente."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 patty with flatbread and condiments",
+  "fil": "1 patty na may flatbread at sawsawan",
+  "it": "1 polpetta con focaccia e salse"
+ },
+ "minutes": {
+  "total": 40,
+  "wait": 120
+ },
+ "rest": {
+  "en": "2 h in the fridge",
+  "fil": "2 oras sa ref",
+  "it": "2 h in frigo"
+ },
+ "nutrition": {
+  "energy": 860,
+  "protein": 43,
+  "carbs": 66,
+  "fat": 46,
+  "saturated": 19,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne macinata di manzo"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% na taba",
+      "it": "15% di grasso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Carne macinata di maiale"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "160",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprika dolce"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Mantika ng sunflower",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Small lepinja flatbreads",
+      "fil": "Maliliit na lepinja flatbread",
+      "it": "Focacce lepinja piccole"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ajvar pepper relish",
+      "fil": "Ajvar na pepper relish",
+      "it": "Salsa di peperoni ajvar"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Kajmak",
+      "fil": "Kajmak",
+      "it": "Kajmak"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Long green peppers",
+      "fil": "Mahahabang green pepper",
+      "it": "Peperoni verdi lunghi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix beef and pork with salt, paprika and black pepper. Knead firmly for 4-5 minutes until tacky. Cover and refrigerate for at least 2 hours.",
+    "fil": "Paghaluin ang baka at baboy sa asin, paprika at paminta. Masahin nang madiin nang 4-5 minuto hanggang malagkit. Takpan at ilagay sa ref nang hindi bababa sa 2 oras.",
+    "it": "Mescolate manzo e maiale con sale, paprika e pepe. Impastate con forza per 4-5 minuti finché la carne è collosa. Coprite e tenete in frigo per almeno 2 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a grill to medium-high. Mix half the minced onion into the cold meat and divide into 4 balls. Lightly oil your hands.",
+    "fil": "Painitin ang ihawan sa medium-high. Ihalo ang kalahati ng tinadtad na sibuyas sa malamig na karne at hatiin sa 4 na bola. Pahiran ng kaunting mantika ang mga kamay.",
+    "it": "Scaldate la griglia a calore medio-alto. Unite metà della cipolla tritata alla carne fredda e dividete in 4 palline. Ungetevi leggermente le mani."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pat each ball between pieces of baking paper into a thin disc about 17 cm across. Press the center a little thinner to limit doming.",
+    "fil": "Pitpitin ang bawat bola sa pagitan ng baking paper hanggang maging manipis na disc na mga 17 cm ang lapad. Diinan nang mas manipis ang gitna para hindi gaanong umumbok.",
+    "it": "Appiattite ogni pallina tra fogli di carta da forno in un disco sottile di circa 17 cm. Premete il centro un po’ più sottile per limitare il rigonfiamento."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grill the peppers for 8-10 minutes, turning until blistered and tender. Peel paper off the patties. Grill for 3-5 minutes per side until browned and 71°C through the center.",
+    "fil": "Ihawin ang pepper nang 8-10 minuto, binabaligtad hanggang may paltos at malambot. Tanggalin ang papel sa mga patty. Ihawin nang 3-5 minuto bawat side hanggang mag-brown at 71°C ang gitna.",
+    "it": "Grigliate i peperoni per 8-10 minuti, girandoli finché sono abbrustoliti e teneri. Staccate la carta dalle polpette. Grigliate per 3-5 minuti per lato finché sono ben rosolate e al centro raggiungono 71°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Split and toast the breads briefly on the grill. Set a patty on each open bread. Add remaining onion and serve with peppers, ajvar and kajmak.",
+    "fil": "Biyakin at i-toast sandali ang tinapay sa ihawan. Maglagay ng patty sa bawat bukás na tinapay. Idagdag ang natitirang sibuyas at ihain na may pepper, ajvar at kajmak.",
+    "it": "Aprite le focacce e tostatele brevemente sulla griglia. Mettete una polpetta su ogni focaccia aperta. Aggiungete la cipolla rimasta e servite con peperoni, ajvar e kajmak."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 189
+ },
+ "checked": [],
+ "unsure": ""
+}

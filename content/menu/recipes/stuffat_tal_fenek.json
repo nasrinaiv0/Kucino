@@ -1,0 +1,259 @@
+{
+ "id": "stuffat_tal_fenek",
+ "place": {
+  "en": "Maltese islands",
+  "fil": "Mga isla ng Malta",
+  "it": "Arcipelago maltese"
+ },
+ "about": {
+  "en": "Rabbit stew is central to the Maltese communal meal known as a fenkata. Tomato paste and red wine cook down around the meat to make a thick gravy.",
+  "fil": "Ang nilagang kuneho ang sentro ng salusalong Maltese na tinatawag na fenkata. Niluluto ang tomato paste at red wine kasama ng karne hanggang maging malapot na sarsa.",
+  "it": "Il coniglio in umido è il cuore del pasto conviviale maltese chiamato fenkata. Concentrato di pomodoro e vino rosso si restringono attorno alla carne in un sugo denso."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 rabbit leg with potatoes and gravy",
+  "fil": "1 hita ng kuneho na may patatas at sarsa",
+  "it": "1 coscia di coniglio con patate e sugo"
+ },
+ "minutes": {
+  "total": 135,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 530,
+  "protein": 47,
+  "carbs": 38,
+  "fat": 19,
+  "saturated": 4,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Rabbit hind legs",
+      "fil": "Hulihang hita ng kuneho",
+      "it": "Cosce posteriori di coniglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato paste",
+      "fil": "Tomato paste",
+      "it": "Concentrato di pomodoro"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry red wine",
+      "fil": "Dry red wine",
+      "it": "Vino rosso secco"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and cubed",
+      "fil": "binalatan at hiniwa nang pakubo",
+      "it": "sbucciate e a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Peas",
+      "fil": "Gisantes",
+      "it": "Piselli"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dry the rabbit and season with salt and pepper. Heat oil in a heavy pot over medium-high heat. Brown the legs in two batches for about 4 minutes per side. Set aside.",
+    "fil": "Tuyuin ang kuneho at timplahan ng asin at paminta. Painitin ang mantika sa makapal na kaldero sa medyo malakas na apoy. Papulahin ang mga hita sa dalawang salang, mga 4 minuto bawat panig. Itabi.",
+    "it": "Asciugate il coniglio e conditelo con sale e pepe. Scaldate l’olio in una pentola dal fondo spesso a fuoco medio-alto. Rosolate le cosce in due riprese, circa 4 minuti per lato. Tenete da parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower heat. Soften onion and carrot for 7 minutes. Stir in garlic and tomato paste for 2 minutes, until the paste darkens.",
+    "fil": "Hinaan ang apoy. Palambutin ang sibuyas at carrot nang 7 minuto. Ihalo ang bawang at tomato paste nang 2 minuto, hanggang umitim nang kaunti ang paste.",
+    "it": "Abbassate la fiamma. Fate appassire cipolla e carota per 7 minuti. Unite aglio e concentrato di pomodoro e cuocete 2 minuti, finché il concentrato si scurisce."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour in wine, scrape the bottom and boil for 3 minutes. Return rabbit and add water and bay. Cover and simmer gently for 50 minutes, turning once.",
+    "fil": "Ibuhos ang wine, kayurin ang ilalim at pakuluin nang 3 minuto. Ibalik ang kuneho at idagdag ang tubig at laurel. Takpan at pakuluin nang marahan nang 50 minuto, baligtarin nang isang beses.",
+    "it": "Versate il vino, raschiate il fondo e fate bollire 3 minuti. Rimettete il coniglio e aggiungete acqua e alloro. Coprite e fate sobbollire piano per 50 minuti, girando una volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Nestle 3 cm potato cubes in the liquid. Simmer partly covered for 25-35 minutes until potatoes are tender and the rabbit comes away easily from the bone, at least 71°C inside.",
+    "fil": "Isiksik ang 3 cm na kubo ng patatas sa sabaw. Pakuluin nang marahan, bahagyang may takip, nang 25-35 minuto hanggang malambot ang patatas at madaling humiwalay sa buto ang kuneho, hindi bababa sa 71°C sa loob.",
+    "it": "Sistemate nel liquido le patate a cubi di 3 cm. Fate sobbollire, parzialmente coperto, per 25-35 minuti, finché le patate sono tenere e il coniglio si stacca facilmente dall’osso, con almeno 71°C all’interno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add peas for the final 5 minutes. Remove bay leaves. If the gravy is thin, lift out the legs and boil it down briefly.",
+    "fil": "Idagdag ang gisantes sa huling 5 minuto. Alisin ang laurel. Kung malabnaw ang sarsa, hanguin ang mga hita at pakuluin ito sandali.",
+    "it": "Aggiungete i piselli negli ultimi 5 minuti. Togliete l’alloro. Se il sugo è liquido, levate le cosce e fatelo restringere brevemente."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook rabbit to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang kuneho hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il coniglio fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 23
+ },
+ "checked": [],
+ "unsure": "Rabbit fits none of the safe kinds, so the guessed 'whole' was removed; the reviewer may want a rabbit/poultry handling tip. The source says 'about 1.2 kg'. Also holds: sulphites."
+}

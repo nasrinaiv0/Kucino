@@ -1,0 +1,220 @@
+{
+ "id": "mantia",
+ "place": {
+  "en": "Prizren",
+  "fil": "Prizren",
+  "it": "Prizren"
+ },
+ "about": {
+  "en": "In Prizren, cooks tuck small portions of seasoned beef into fine pastry. A round pan keeps the mantia snug as they bake, leaving their folded corners crisp.",
+  "fil": "Sa Prizren, ibinabalot ng mga kusinero ang tig-kaunting timpladong baka sa manipis na masa. Siksikan ang mantia sa bilog na pan habang niluluto, kaya malutong ang nakatuping mga kanto.",
+  "it": "A Prizren si racchiudono piccole porzioni di manzo condito in una pasta sottile. La teglia tonda tiene ben stretti i mantia in cottura, lasciando croccanti gli angoli ripiegati."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "8 parcels with garlic yogurt",
+  "fil": "8 balot na may yogurt na may bawang",
+  "it": "8 fagottini con yogurt all’aglio"
+ },
+ "minutes": {
+  "total": 100,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 481,
+  "protein": 18,
+  "carbs": 55,
+  "fat": 20,
+  "saturated": 11,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus a little to dust",
+      "fil": "at kaunti pang pambudbod",
+      "it": "più un po’ per il piano"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "235",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted",
+      "fil": "tinunaw",
+      "it": "fuso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Carne di manzo macinata"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "15% fat",
+      "fil": "15% taba",
+      "it": "15% di grassi"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely minced",
+      "fil": "tinadtad nang napakapino",
+      "it": "tritata finissima"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain yogurt",
+      "fil": "Plain yogurt",
+      "it": "Yogurt bianco"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix flour, 1 tsp salt and water. Knead for 8 minutes until supple. Divide into eight balls. Cover and rest for 25 minutes.",
+    "fil": "Paghaluin ang harina, 1 kutsaritang asin at tubig. Masahin nang 8 minuto hanggang malambot at makinis. Hatiin sa walong bola. Takpan at pahingahin nang 25 minuto.",
+    "it": "Mescolate farina, 1 cucchiaino di sale e acqua. Impastate per 8 minuti finché è morbido ed elastico. Dividete in otto palline. Coprite e lasciate riposare 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "On a floured surface, roll each ball to a hand-sized disk. Stack in two piles of four, brushing butter between layers. Heat the oven to 210°C.",
+    "fil": "Sa ibabaw na may harina, palaparin ang bawat bola hanggang maging bilog na kasinlaki ng kamay. Pagpatungin sa dalawang salansan na tig-apat, pinapahiran ng butter ang pagitan. Painitin ang oven sa 210°C.",
+    "it": "Sul piano infarinato stendete ogni pallina in un disco grande come una mano. Fate due pile da quattro, spennellando burro tra uno strato e l’altro. Scaldate il forno a 210°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix beef with onion, pepper and remaining salt. Roll each stack into a 30 × 45 cm rectangle. Cut each into 24 equal squares.",
+    "fil": "Ihalo sa baka ang sibuyas, paminta at natirang asin. Palaparin ang bawat salansan hanggang maging parihabang 30 × 45 cm. Hiwain ang bawat isa sa 24 na magkakasinlaking parisukat.",
+    "it": "Mescolate il manzo con cipolla, pepe e il sale rimasto. Stendete ogni pila in un rettangolo di 30 × 45 cm. Tagliate ognuno in 24 quadrati uguali."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide filling among the squares. Bring the four corners together and pinch shut. Arrange seam down in a buttered 30 cm round pan. Brush with remaining butter.",
+    "fil": "Hatiin ang palaman sa mga parisukat. Pagdikitin ang apat na kanto at ipitin para sumara. Ayusin nang nasa ilalim ang tahi sa pinahiran ng butter na bilog na pan na 30 cm. Pahiran ng natirang butter.",
+    "it": "Distribuite il ripieno sui quadrati. Riunite i quattro angoli e pizzicate per chiudere. Disponete con la chiusura sotto in una teglia tonda imburrata di 30 cm. Spennellate con il burro rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 25-30 minutes until deep gold and the beef reaches 71°C. Crush garlic into the yogurt and spoon it over the hot parcels just before eating.",
+    "fil": "I-bake nang 25-30 minuto hanggang matingkad na ginintuan at umabot sa 71°C ang baka. Dikdikin ang bawang sa yogurt at ilagay sa mainit na mga balot bago kainin.",
+    "it": "Infornate per 25-30 minuti, finché sono ben dorati e il manzo raggiunge 71°C. Schiacciate l’aglio nello yogurt e versatelo sui fagottini caldi appena prima di mangiare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 198
+ },
+ "checked": [],
+ "unsure": ""
+}

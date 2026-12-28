@@ -1,0 +1,333 @@
+{
+ "id": "takoyaki",
+ "about": {
+  "en": "Small round batter balls with a piece of octopus inside, crisp outside and soft within. Topped with sauce, mayonnaise, green seaweed and bonito flakes.",
+  "fil": "Maliliit na bilog na may pugita sa loob, malutong sa labas at malambot sa loob. May sauce, mayonnaise, aonori at bonito flakes sa ibabaw.",
+  "it": "Palline di pastella con un pezzo di polpo dentro, croccanti fuori e morbide all'interno. Coperte di salsa, maionese, alga verde e fiocchi di bonito."
+ },
+ "drink": {
+  "en": "Cold barley tea",
+  "fil": "Malamig na barley tea",
+  "it": "Tè d'orzo freddo"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 20,
+  "cook": 35,
+  "wait": 0
+ },
+ "place": {
+  "en": "Osaka",
+  "fil": "Osaka",
+  "it": "Osaka"
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Batter",
+    "fil": "Batter",
+    "it": "Pastella"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Dashi stock",
+      "fil": "Sabaw na dashi",
+      "it": "Brodo dashi"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "cold, with no added alcohol",
+      "fil": "malamig, walang dagdag na alak",
+      "it": "freddo, senza alcol aggiunto"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking powder",
+      "fil": "Baking powder",
+      "it": "Lievito in polvere non vanigliato"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Soy sauce",
+      "fil": "Toyo",
+      "it": "Salsa di soia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "with no added alcohol",
+      "fil": "walang dagdag na alak",
+      "it": "senza alcol aggiunto"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Filling",
+    "fil": "Palaman",
+    "it": "Ripieno"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Boiled octopus",
+      "fil": "Pinakuluang pugita",
+      "it": "Polpo lessato"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 2 cm pieces",
+      "fil": "hiwang 2 cm",
+      "it": "a pezzi di 2 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Tempura crumbs (tenkasu)",
+      "fil": "Tempura crumbs (tenkasu)",
+      "it": "Briciole di tempura (tenkasu)"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "check the label for shrimp",
+      "fil": "tingnan sa label kung may hipon",
+      "it": "controlla se contengono gamberi"
+     }
+    },
+    {
+     "food": {
+      "en": "Red pickled ginger (beni shoga)",
+      "fil": "Pulang atsarang luya (beni shoga)",
+      "it": "Zenzero rosso marinato (beni shoga)"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped small",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Dahon ng sibuyas",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "a rondelle sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for the pan",
+      "fil": "para sa kawali",
+      "it": "per la piastra"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Topping",
+    "fil": "Pang-ibabaw",
+    "it": "Guarnizione"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Takoyaki sauce",
+      "fil": "Takoyaki sauce",
+      "it": "Salsa per takoyaki"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "check the label for alcohol, pork or shellfish",
+      "fil": "tingnan sa label kung may alak, baboy o lamang-dagat",
+      "it": "controlla che non ci siano alcol, maiale o molluschi"
+     }
+    },
+    {
+     "food": {
+      "en": "Mayonnaise",
+      "fil": "Mayonnaise",
+      "it": "Maionese"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "bought ready, from a jar or tube",
+      "fil": "binili nang yari, nasa garapon o tube",
+      "it": "comprata pronta, in vasetto o tubo"
+     }
+    },
+    {
+     "food": {
+      "en": "Green seaweed flakes (aonori)",
+      "fil": "Aonori (berdeng seaweed)",
+      "it": "Alga verde in fiocchi (aonori)"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Bonito flakes",
+      "fil": "Bonito flakes",
+      "it": "Fiocchi di bonito"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Whisk the cold dashi with the eggs and soy sauce. Add flour, baking powder and salt. Whisk until smooth.",
+    "fil": "Batihin ang malamig na dashi, itlog at toyo. Idagdag ang harina, baking powder at asin. Batihin hanggang makinis.",
+    "it": "Sbatti il dashi freddo con uova e salsa di soia. Unisci farina, lievito e sale. Mescola finché è liscio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a takoyaki pan on medium. Brush every hole and the flat top well with oil.",
+    "fil": "Initin ang takoyaki pan sa katamtamang apoy. Pahiran ng mantika ang bawat butas at ang patag na parte.",
+    "it": "Scalda la piastra per takoyaki a fuoco medio. Ungi bene ogni incavo e la superficie."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fill the holes to the brim. Drop octopus into each, then scatter crumbs, pickled ginger and spring onion over everything.",
+    "fil": "Punuin ang mga butas hanggang labi. Lagyan ng pugita ang bawat isa, saka budburan ng crumbs, atsarang luya at dahon ng sibuyas.",
+    "it": "Riempi gli incavi fino all'orlo. Metti il polpo in ognuno, poi spargi briciole, zenzero e cipollotto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "When the bottoms are set, cut the batter between holes with a skewer. Turn each ball a quarter and tuck edges in.",
+    "fil": "Kapag buo na ang ilalim, hiwain ang batter sa pagitan gamit ang skewer. Ikutin ang bawat bola nang sangkapat at isiksik ang gilid.",
+    "it": "Quando il fondo è rappreso, separa la pastella con uno stecco. Ruota ogni pallina di un quarto e rimbocca i bordi."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Keep turning until golden and crisp. Open one from each batch: the middle must be creamy, not liquid, and read 71°C. Repeat.",
+    "fil": "Ituloy ang pag-ikot hanggang ginintuan at malutong. Magbukas ng isa sa bawat salang: dapat malapot ang gitna, hindi likido, at 71°C. Ulitin sa natira.",
+    "it": "Continua a girare finché sono dorate e croccanti. Aprine una per ogni giro: il centro deve essere cremoso, non liquido, e segnare 71°C. Ripeti."
+   },
+   "minutes": 7
+  },
+  {
+   "text": {
+    "en": "Set the balls on a plate. Add sauce, mayonnaise, seaweed and bonito flakes. Eat warm, taking care: the middle is very hot.",
+    "fil": "Ilagay sa plato. Lagyan ng sauce, mayonnaise, aonori at bonito flakes. Kainin habang mainit, ingat: napakainit ng gitna.",
+    "it": "Metti le palline nel piatto. Aggiungi salsa, maionese, alga e bonito. Mangiale calde, con attenzione: il centro scotta."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Use octopus that is already cooked. The batter holds raw egg and flour, so cook the middle to 71°C; it stays very hot, so blow first, above all for children. Put leftovers in the fridge within 2 hours.",
+  "fil": "Gumamit ng lutong pugita. May hilaw na itlog at harina ang batter, kaya lutuin ang gitna hanggang 71°C; napakainit nito, kaya hipan muna, lalo na para sa bata. Ilagay sa ref ang tira sa loob ng 2 oras.",
+  "it": "Usa polpo già cotto. La pastella contiene uovo e farina crudi: cuoci il centro fino a 71°C; resta rovente, quindi soffia prima, soprattutto per i bambini. Metti in frigo gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.justonecookbook.com/takoyaki-recipe/",
+   "title": "Takoyaki - Just One Cookbook"
+  },
+  {
+   "url": "https://japan.recipetineats.com/takoyaki-recipe-octopus-balls/",
+   "title": "Takoyaki - RecipeTin Japan"
+  },
+  {
+   "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/takoyaki-12358756",
+   "title": "Takoyaki - Food Network"
+  }
+ ],
+ "unsure": "Baking powder, salt and soy sauce are not in the ingredients picture. The soft middle is how it is meant to be, but it must be hot and set, not raw. Halal depends on the bought sauce, mayonnaise, crumbs and dashi. A takoyaki pan is needed; the number of balls depends on it. Only search extracts were read. Nobody has cooked this yet."
+}

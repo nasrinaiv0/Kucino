@@ -1,0 +1,209 @@
+{
+ "id": "sticky_toffee_pudding",
+ "place": {
+  "en": "British pudding tradition",
+  "fil": "Tradisyon ng British pudding",
+  "it": "La tradizione britannica dei pudding"
+ },
+ "about": {
+  "en": "Softened dates give these British puddings their dark, tender crumb. A first spoonful of hot toffee soaks into the sponge, and a second makes a glossy sauce.",
+  "fil": "Ang pinalambot na dates ang nagbibigay sa British puddings na ito ng maitim at malambot na laman. Sumisipsip sa sponge ang unang kutsara ng mainit na toffee, at ang pangalawa ay nagiging makintab na sauce.",
+  "it": "I datteri ammorbiditi danno a questi pudding britannici una mollica scura e tenera. Un primo cucchiaio di toffee caldo impregna il dolce, un secondo diventa una salsa lucida."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 pudding with sauce and ice cream",
+  "fil": "1 pudding na may sauce at ice cream",
+  "it": "1 pudding con salsa e gelato"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 525,
+  "protein": 6,
+  "carbs": 64,
+  "fat": 28,
+  "saturated": 17,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Pitted dates",
+      "fil": "Dates na walang buto",
+      "it": "Datteri denocciolati"
+     },
+     "amount": {
+      "min": "170",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritati"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "boiling",
+      "fil": "kumukulo",
+      "it": "bollente"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark brown sugar",
+      "fil": "Dark brown sugar",
+      "it": "Zucchero di canna scuro"
+     },
+     "amount": {
+      "min": "170",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Black treacle",
+      "fil": "Black treacle",
+      "it": "Melassa scura"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Self-rising flour",
+      "fil": "Self-rising flour",
+      "it": "Farina autolievitante"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Double cream",
+      "fil": "Double cream",
+      "it": "Panna da montare intera (double cream)"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla ice cream",
+      "fil": "Vanilla ice cream",
+      "it": "Gelato alla vaniglia"
+     },
+     "amount": {
+      "min": "320",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 180°C. Grease eight 180 ml pudding molds with 5 g butter. Cover the dates with boiling water, stir in the baking soda and let stand for 10 minutes. Mash to a textured paste.",
+    "fil": "Painitin ang oven sa 180°C. Pahiran ng 5 g butter ang walong 180 ml na pudding mold. Buhusan ng kumukulong tubig ang dates, ihalo ang baking soda at hayaan nang 10 minuto. Durugin hanggang maging magaspang na paste.",
+    "it": "Scaldate il forno a 180°C. Imburrate otto stampini da pudding da 180 ml con 5 g di burro. Coprite i datteri con l’acqua bollente, unite il bicarbonato e lasciate riposare per 10 minuti. Schiacciate fino a una pasta rustica."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat 65 g butter with 75 g sugar until fluffy. Beat in the eggs one by one, then the treacle. Fold in the flour and all the date mixture.",
+    "fil": "Batihin ang 65 g butter at 75 g asukal hanggang fluffy. Idagdag ang itlog nang isa-isa habang binabati, tapos ang treacle. Itiklop ang harina at lahat ng date mixture.",
+    "it": "Sbattete 65 g di burro con 75 g di zucchero fino a ottenere una crema soffice. Incorporate le uova una alla volta, poi la melassa. Unite delicatamente la farina e tutto il composto di datteri."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide among the molds, leaving room to rise. Bake on a tray for 20-25 minutes until a skewer comes out clean. Let stand for 5 minutes.",
+    "fil": "Hatiin sa mga mold, mag-iwan ng puwang para umalsa. I-bake sa tray nang 20-25 minuto hanggang malinis ang skewer paglabas. Hayaan nang 5 minuto.",
+    "it": "Dividete negli stampini, lasciando spazio per la crescita. Cuocete su una teglia per 20-25 minuti, finché uno stecchino esce pulito. Lasciate riposare per 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer the remaining butter and sugar with the cream in a deep saucepan for 4-5 minutes, stirring until shiny and slightly thick. Turn out the puddings, prick with a skewer and spoon a little hot sauce over each. Serve with the remaining sauce and ice cream.",
+    "fil": "Pakuluan nang mahina ang natirang butter at asukal kasama ng cream sa malalim na saucepan nang 4-5 minuto, haluin hanggang makintab at medyo malapot. Itaob ang puddings, tusukin ng skewer at sandukan ang bawat isa ng kaunting mainit na sauce. Ihain kasama ng natirang sauce at ice cream.",
+    "it": "Fate sobbollire il burro e lo zucchero rimasti con la panna in un pentolino profondo per 4-5 minuti, mescolando finché la salsa è lucida e un po’ densa. Sformate i pudding, bucherellateli con uno stecchino e versate su ognuno un po’ di salsa calda. Servite con la salsa rimasta e il gelato."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 74
+ },
+ "checked": [],
+ "unsure": "Ice cream is bought and may hide nut, soy or vanilla extract. Also holds: sulphites."
+}

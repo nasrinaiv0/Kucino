@@ -1,0 +1,229 @@
+{
+ "id": "schwarzwalder_kirschtorte",
+ "place": {
+  "en": "Black Forest",
+  "fil": "Black Forest",
+  "it": "Foresta Nera"
+ },
+ "about": {
+  "en": "Named for Germany’s Black Forest, this layered cake pairs sour cherries with kirsch, the clear cherry spirit that perfumes the chocolate sponge.",
+  "fil": "Ipinangalan sa Black Forest ng Germany, pinagtatambal ng layered cake na ito ang maasim na cherry at kirsch, ang malinaw na alak na cherry na nagpapabango sa chocolate sponge.",
+  "it": "Prende il nome dalla Foresta Nera in Germania: questa torta a strati unisce le amarene al kirsch, il distillato trasparente di ciliegie che profuma il pan di Spagna al cioccolato."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 wedge, one-twelfth of the cake",
+  "fil": "1 hiwa, isa sa labindalawang bahagi ng cake",
+  "it": "1 fetta, un dodicesimo della torta"
+ },
+ "minutes": {
+  "total": 240,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 435,
+  "protein": 8,
+  "carbs": 44,
+  "fat": 26,
+  "saturated": 16,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "190",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsweetened cocoa powder",
+      "fil": "Unsweetened cocoa powder",
+      "it": "Cacao amaro in polvere"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking powder",
+      "fil": "Baking powder",
+      "it": "Lievito per dolci"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained pitted sour cherries in juice",
+      "fil": "Pitted sour cherries sa juice, pinatuluan",
+      "it": "Amarene snocciolate al succo, sgocciolate"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Reserved cherry juice",
+      "fil": "Itinabing cherry juice",
+      "it": "Succo di amarene tenuto da parte"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cornstarch",
+      "fil": "Cornstarch",
+      "it": "Amido di mais"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Kirsch",
+      "fil": "Kirsch",
+      "it": "Kirsch"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold whipping cream",
+      "fil": "Malamig na whipping cream",
+      "it": "Panna da montare fredda"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark chocolate",
+      "fil": "Dark chocolate",
+      "it": "Cioccolato fondente"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "shaved",
+      "fil": "kinayod",
+      "it": "a scaglie"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 175°C. Line the base of a 23 cm springform tin. Beat eggs and 160 g sugar for 8-10 minutes until very thick. Fold in sifted flour, cocoa and baking powder. Pour into the tin and bake for 30-35 minutes until springy. Cool fully.",
+    "fil": "Painitin ang oven sa 175°C. Sapinan ang ilalim ng 23 cm na springform tin. Batihin ang itlog at 160 g asukal nang 8-10 minuto hanggang sobrang lapot. I-fold ang sinalang harina, cocoa at baking powder. Ibuhos sa tin at i-bake nang 30-35 minuto hanggang umaalsa pabalik kapag diniinan. Palamigin nang husto.",
+    "it": "Scaldate il forno a 175°C. Foderate il fondo di uno stampo a cerniera di 23 cm. Montate le uova con 160 g di zucchero per 8-10 minuti, finché sono molto dense. Incorporate farina, cacao e lievito setacciati. Versate nello stampo e cuocete per 30-35 minuti, finché è elastico. Fate raffreddare del tutto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Reserve 12 cherries. Whisk cornstarch with 200 ml juice and remaining caster sugar. Boil for 1 minute, stirring. Fold in remaining cherries and cool. Mix kirsch with remaining juice.",
+    "fil": "Magtabi ng 12 cherry. Batihin ang cornstarch kasama ang 200 ml juice at natirang caster sugar. Pakuluin nang 1 minuto habang hinahalo. I-fold ang natirang cherry at palamigin. Ihalo ang kirsch sa natirang juice.",
+    "it": "Tenete da parte 12 amarene. Stemperate l’amido di mais con 200 ml di succo e lo zucchero rimasto. Fate bollire per 1 minuto, mescolando. Incorporate le amarene rimaste e fate raffreddare. Mescolate il kirsch con il succo rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whip cream and powdered sugar to firm peaks. Split sponge into three layers. Brush each with kirsch mixture. Spread half the cherry filling and a layer of cream over the bottom sponge.",
+    "fil": "Batihin ang cream at powdered sugar hanggang matigas ang tuktok. Hatiin ang sponge sa tatlong layer. Pahiran ang bawat isa ng kirsch mixture. Ikalat sa pinakailalim na sponge ang kalahati ng cherry filling at isang layer ng cream.",
+    "it": "Montate la panna con lo zucchero a velo a picchi sodi. Dividete il pan di Spagna in tre dischi. Spennellate ciascuno con la bagna al kirsch. Distribuite sul disco di base metà del ripieno di amarene e uno strato di panna."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Repeat with the middle sponge. Add the top, then coat the cake with cream, reserving enough for 12 rosettes.",
+    "fil": "Ulitin sa gitnang sponge. Ipatong ang pang-itaas, saka balutin ng cream ang cake, at magtira para sa 12 rosette.",
+    "it": "Ripetete con il disco centrale. Appoggiate quello superiore, poi ricoprite la torta di panna, tenendone abbastanza per 12 ciuffi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press chocolate shavings onto the sides and top. Pipe cream rosettes around the rim, crown each with a cherry and refrigerate for at least 2 hours before slicing.",
+    "fil": "Idikit ang kinayod na chocolate sa gilid at ibabaw. Mag-pipe ng rosette ng cream sa paligid, lagyan ng cherry ang bawat isa at palamigin sa ref nang hindi bababa sa 2 oras bago hiwain.",
+    "it": "Fate aderire le scaglie di cioccolato ai lati e sopra. Formate i ciuffi di panna lungo il bordo, mettete un’amarena su ciascuno e lasciate in frigo almeno 2 ore prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 116
+ },
+ "checked": [],
+ "unsure": ""
+}

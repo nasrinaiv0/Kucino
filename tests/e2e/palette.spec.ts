@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { leaveMe, leaveSettings, openMe, openSettings } from './ways.ts'
 
 const value = (page: Page, name: string) =>
   page.evaluate((token) => getComputedStyle(document.documentElement).getPropertyValue(token).trim(), name)
@@ -9,7 +10,7 @@ test('a theme changes the whole look at once, is kept, and an accent still goes 
   await page.goto('/#/')
   await expect(root(page)).toHaveAttribute('data-palette', 'cozy')
   const cozy = await value(page, '--paper')
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   const themes = page.getByRole('group', { name: 'Theme', exact: true })
   await expect(themes.getByRole('button')).toHaveText(['Cozy', 'Mono', 'Olive'])
   await expect(themes.getByRole('button', { name: 'Cozy' })).toHaveAttribute('aria-pressed', 'true')
@@ -32,8 +33,7 @@ test('a theme changes the whole look at once, is kept, and an accent still goes 
   // The browser's own bars take the new paper too.
   await expect(page.locator('meta[name=theme-color]')).toHaveAttribute('content', olive)
   await accents.getByRole('button', { name: 'Plum' }).click()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('dialog')).toHaveCount(0)
+  await leaveSettings(page)
   await page.reload()
   await expect(root(page)).toHaveAttribute('data-palette', 'olive')
   await expect(root(page)).toHaveAttribute('data-accent', 'plum')
@@ -75,11 +75,12 @@ for (const palette of ['mono', 'olive'] as const)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
         await scan(path)
       }
-      await page.getByRole('button', { name: 'Settings' }).click()
-      await expect(page.getByRole('dialog')).toBeVisible()
+      await openMe(page)
+      await scan('me')
+      await leaveMe(page)
+      await openSettings(page)
       await scan('settings')
-      await page.keyboard.press('Escape')
-      await expect(page.locator('dialog')).toHaveCount(0)
+      await leaveSettings(page)
       await page.getByRole('button', { name: 'Start cooking' }).click()
       await expect(page.getByRole('dialog').getByRole('button', { name: 'Start', exact: true })).toBeVisible()
       await scan('cooking')
@@ -98,7 +99,7 @@ test('the pill sets out from the tab that was open, and stays put when motion is
   await expect.poll(() => inside('Home')).toBeLessThan(1)
   await page.locator('.tabs').getByRole('link', { name: 'Chefs' }).click()
   await expect(page.locator('.tab-link[aria-current]')).toHaveText('Chefs')
-  expect(await pill.evaluate((node) => node.style.getPropertyValue('--from'))).toBe('-3')
+  expect(await pill.evaluate((node) => node.style.getPropertyValue('--from'))).toBe('-4')
   await expect.poll(() => inside('Chefs')).toBeLessThan(1)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.locator('.tabs').getByRole('link', { name: 'Explore' }).click()

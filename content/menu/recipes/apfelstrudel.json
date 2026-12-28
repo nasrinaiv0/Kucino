@@ -1,0 +1,234 @@
+{
+ "id": "apfelstrudel",
+ "place": {
+  "en": "Vienna",
+  "fil": "Vienna",
+  "it": "Vienna"
+ },
+ "about": {
+  "en": "Viennese strudel dough is stretched over a cloth until the weave shows through. Toasted breadcrumbs soak up the apple juices and protect the crisp pastry.",
+  "fil": "Ang masa ng Viennese strudel ay binabanat sa ibabaw ng tela hanggang maaninag ang habi nito. Sinisipsip ng tinustang breadcrumbs ang katas ng mansanas at pinananatiling malutong ang pastry.",
+  "it": "La pasta dello strudel viennese si tira su un telo finché si vede la trama. Il pangrattato tostato assorbe il succo delle mele e protegge la sfoglia croccante."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 slice, one-eighth of the strudel",
+  "fil": "1 hiwa, isa sa walong bahagi ng strudel",
+  "it": "1 fetta, un ottavo dello strudel"
+ },
+ "minutes": {
+  "total": 130,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 345,
+  "protein": 4,
+  "carbs": 56,
+  "fat": 13,
+  "saturated": 6,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus dusting",
+      "fil": "at dagdag na pambudbod",
+      "it": "più altra per spolverare"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di semi di girasole"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine breadcrumbs",
+      "fil": "Pinong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Tart apples",
+      "fil": "Maaasim na mansanas",
+      "it": "Mele aspre"
+     },
+     "amount": {
+      "min": "850",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and cored",
+      "fil": "binalatan at inalisan ng gitna",
+      "it": "sbucciate e senza torsolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon juice",
+      "fil": "Lemon juice",
+      "it": "Succo di limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cinnamon",
+      "fil": "Cinnamon",
+      "it": "Cannella"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Raisins",
+      "fil": "Pasas",
+      "it": "Uvetta"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Powdered sugar",
+      "fil": "Powdered sugar",
+      "it": "Zucchero a velo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Knead flour, salt, water and 1 tbsp oil for 10 minutes until elastic. Coat with remaining oil, cover and rest for 35 minutes. Meanwhile toast breadcrumbs in 35 g butter until golden. Cool.",
+    "fil": "Masahin ang harina, asin, tubig at 1 kutsarang mantika nang 10 minuto hanggang elastiko. Pahiran ng natirang mantika, takpan at ipahinga nang 35 minuto. Samantala, tustahin ang breadcrumbs sa 35 g butter hanggang golden. Palamigin.",
+    "it": "Impastate farina, sale, acqua e 1 cucchiaio d’olio per 10 minuti, fino a un impasto elastico. Ungetelo con l’olio rimasto, coprite e lasciate riposare per 35 minuti. Intanto tostate il pangrattato in 35 g di burro finché è dorato. Fate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Slice apples thinly and toss with lemon juice, sugar, cinnamon and raisins. Melt the remaining butter.",
+    "fil": "Painitin ang oven sa 190°C. Hiwain nang manipis ang mansanas at haluan ng lemon juice, asukal, cinnamon at pasas. Tunawin ang natirang butter.",
+    "it": "Scaldate il forno a 190°C. Affettate sottili le mele e mescolatele con succo di limone, zucchero, cannella e uvetta. Sciogliete il burro rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll the dough on a large floured cloth. Slip your knuckles underneath and stretch gently from the center to a translucent 55 × 70 cm rectangle. Trim thick edges and brush with melted butter.",
+    "fil": "Palaparin ang masa sa malaking telang may harina. Isuksok ang mga buko ng daliri sa ilalim at marahang banatin mula gitna hanggang maging manipis at naaaninag na parihaba na 55 × 70 cm. Putulin ang makakapal na gilid at pahiran ng tinunaw na butter.",
+    "it": "Stendete l’impasto su un grande telo infarinato. Infilate sotto le nocche e tiratelo delicatamente dal centro fino a un rettangolo trasparente di 55 × 70 cm. Rifilate i bordi spessi e spennellate con burro fuso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread crumbs over the lower third along a short edge. Add apples, leaving a 5 cm border. Fold sides in and lift the cloth to roll the pastry around the fruit.",
+    "fil": "Ikalat ang breadcrumbs sa ibabang sangkatlo sa may maikling gilid. Ilagay ang mansanas, mag-iwan ng 5 cm na gilid. Itupi papasok ang mga gilid at iangat ang tela para irolyo ang pastry paikot sa prutas.",
+    "it": "Spargete il pangrattato sul terzo inferiore, lungo un lato corto. Aggiungete le mele, lasciando un bordo di 5 cm. Ripiegate i lati e sollevate il telo per arrotolare la pasta attorno alla frutta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer seam-side down to a lined tray, curving to fit. Brush with remaining butter. Bake for 35-45 minutes until crisp and golden. Rest 15 minutes and dust with powdered sugar.",
+    "fil": "Ilipat sa tray na may sapin, nasa ilalim ang dugtungan, at ikurba para magkasya. Pahiran ng natirang butter. I-bake nang 35-45 minuto hanggang malutong at golden. Ipahinga nang 15 minuto at budburan ng powdered sugar.",
+    "it": "Trasferite su una teglia foderata con la chiusura in basso, curvandolo per farlo stare. Spennellate con il burro rimasto. Cuocete per 35-45 minuti, finché è croccante e dorato. Lasciate riposare 15 minuti e spolverate di zucchero a velo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 122
+ },
+ "checked": [],
+ "unsure": " Also holds: sulphites."
+}

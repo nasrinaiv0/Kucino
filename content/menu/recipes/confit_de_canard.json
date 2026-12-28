@@ -1,0 +1,205 @@
+{
+ "id": "confit_de_canard",
+ "place": {
+  "en": "Gascony",
+  "fil": "Gascony",
+  "it": "Guascogna"
+ },
+ "about": {
+  "en": "In Gascony, duck legs cook slowly beneath a layer of rendered fat. A short finish in a skillet crisps the skin and leaves enough rich fat to brown the potatoes.",
+  "fil": "Sa Gascony, dahan-dahang niluluto ang hita ng duck sa ilalim ng tunaw na mantika. Saglit na prito sa dulo ang nagpapalutong ng balat at may matitirang mantika para i-brown ang patatas.",
+  "it": "In Guascogna le cosce d’anatra cuociono lentamente sotto uno strato di grasso fuso. Un breve passaggio in padella rende croccante la pelle e lascia grasso ricco a sufficienza per rosolare le patate."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 duck leg and a quarter of the potatoes",
+  "fil": "1 hita ng duck at sangkapat ng patatas",
+  "it": "1 coscia d’anatra e un quarto delle patate"
+ },
+ "minutes": {
+  "total": 225,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight cure",
+  "fil": "Magdamag na pag-aasin",
+  "it": "Una notte sotto sale"
+ },
+ "nutrition": {
+  "energy": 755,
+  "protein": 46,
+  "carbs": 36,
+  "fat": 48,
+  "saturated": 16,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Skin-on duck legs",
+      "fil": "Hita ng duck na may balat",
+      "it": "Cosce d’anatra con pelle"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "300 g each",
+      "fil": "300 g bawat isa",
+      "it": "300 g ciascuna"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse salt",
+      "fil": "Magaspang na asin",
+      "it": "Sale grosso"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "crumbled",
+      "fil": "dinurog",
+      "it": "sbriciolate"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Rendered duck fat",
+      "fil": "Tunaw na mantika ng duck",
+      "it": "Grasso d’anatra fuso"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy na patatas",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Flat-leaf parsley",
+      "fil": "Flat-leaf parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rub duck with salt, thyme, bay and four crushed garlic cloves. Cover and refrigerate 12 hours. Wipe off salt and herbs thoroughly. Pat dry.",
+    "fil": "Kuskusin ang duck ng asin, thyme, laurel at apat na dinikdik na bawang. Takpan at ilagay sa ref nang 12 oras. Punasang mabuti ang asin at herbs. Tapikin para matuyo.",
+    "it": "Massaggiate l’anatra con sale, timo, alloro e quattro spicchi d’aglio schiacciati. Coprite e mettete in frigo per 12 ore. Togliete con cura sale ed erbe. Asciugate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 120°C. Fit duck snugly in one layer in a heavy pot. Melt duck fat and pour over to submerge. Cover and cook 2½-3 hours until fork-tender and at least 74°C inside.",
+    "fil": "Painitin ang oven sa 120°C. Ilatag nang siksik ang duck sa isang patong sa mabigat na kaldero. Tunawin ang mantika ng duck at ibuhos hanggang lubog. Takpan at lutuin nang 2½-3 oras hanggang malambot sa tinidor at hindi bababa sa 74°C ang loob.",
+    "it": "Scaldate il forno a 120°C. Sistemate le cosce ben vicine in un solo strato in una pentola pesante. Sciogliete il grasso d’anatra e versatelo fino a coprirle. Coprite e cuocete 2½-3 ore, finché sono tenere alla forchetta e almeno a 74°C all’interno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile slice potatoes 6 mm thick. Parboil 5 minutes, drain and let steam dry. Lift duck onto a rack and drain well.",
+    "fil": "Habang hinihintay, hiwain ang patatas nang 6 mm ang kapal. Pakuluan nang 5 minuto, patuluin at hayaang matuyo sa singaw. Iangat ang duck sa rack at patuluing mabuti.",
+    "it": "Intanto tagliate le patate a fette di 6 mm. Sbollentatele 5 minuti, scolatele e lasciate che il vapore le asciughi. Trasferite l’anatra su una griglia e fatela sgocciolare bene."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brown potatoes in 3 tbsp hot duck fat in a wide skillet over medium heat for 15-20 minutes, turning occasionally. Add remaining minced garlic and parsley for the last minute.",
+    "fil": "I-brown ang patatas sa 3 tbsp na mainit na mantika ng duck sa malapad na kawali sa medium na apoy nang 15-20 minuto, binabaliktad paminsan-minsan. Idagdag ang natitirang tinadtad na bawang at parsley sa huling minuto.",
+    "it": "Rosolate le patate in 3 cucchiai di grasso d’anatra caldo in una padella larga a fuoco medio per 15-20 minuti, girandole ogni tanto. Nell’ultimo minuto unite l’aglio rimasto tritato e il prezzemolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Crisp duck skin side down in a second skillet over medium heat for 5-8 minutes. Serve immediately with the potatoes.",
+    "fil": "Palutungin ang duck, balat sa ilalim, sa ikalawang kawali sa medium na apoy nang 5-8 minuto. Ihain agad kasama ang patatas.",
+    "it": "Rendete croccante l’anatra, con la pelle in giù, in una seconda padella a fuoco medio per 5-8 minuti. Servite subito con le patate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 35
+ },
+ "checked": [],
+ "unsure": "Step 4 uses the 'remaining minced garlic' (the 2 cloves left); it is never said to mince them."
+}

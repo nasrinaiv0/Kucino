@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
 import { Catalog } from './catalog.ts'
+import { Drafts } from './drafts.ts'
 import { body, error, guard, HostedProfiles, Profiles, reply } from './http.ts'
 import { digest } from './media.ts'
 import { Planner } from './plans.ts'
@@ -18,6 +19,7 @@ const types: Record<string, string> = {
   woff2: 'font/woff2',
   svg: 'image/svg+xml',
   webp: 'image/webp',
+  avif: 'image/avif',
   glb: 'model/gltf-binary',
   png: 'image/png',
   mp3: 'audio/mpeg',
@@ -53,6 +55,7 @@ export function app(options: Options) {
     : new Profiles(options.db === ':memory:' ? null : `${options.db}.profiles`)
   const store = new Store(options.db, (_, id, version) => catalog.allowed(id, version))
   const planner = new Planner(() => catalog.recipes())
+  const drafts = new Drafts()
   let windowStart = 0,
     requests = 0
   const server = createServer(
@@ -140,10 +143,16 @@ export function app(options: Options) {
           if (!validPortions(recipe, portions)) throw new StoreError(422, 'invalid_portions')
           return reply(res, scaleRecipe(recipe, portions, locale))
         }
+        if (method === 'GET' && group === 'menu' && id && parts(path, 3)) {
+          const { portions, locale } = request.served.parse(Object.fromEntries(url.searchParams))
+          return reply(res, drafts.serve(id, locale, portions))
+        }
         if (!actor) throw new StoreError(401, 'sign_in')
         // Worked out afresh each time. Nothing about the household is kept.
         if (path === '/v1/plans/generate' && method === 'POST')
           return reply(res, await planner.plan(await body(req, z.unknown())))
+        if (path === '/v1/plans/week' && method === 'POST')
+          return reply(res, planner.week(await body(req, z.unknown())))
         // A hosted copy knows only the people one short-lived server has met. That is not everyone.
         if (path === '/v1/popular' && method === 'GET')
           return reply(res, options.hosts ? [] : store.popular(catalog.kin()))

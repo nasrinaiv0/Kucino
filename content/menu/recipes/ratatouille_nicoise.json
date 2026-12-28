@@ -1,0 +1,225 @@
+{
+ "id": "ratatouille_nicoise",
+ "place": {
+  "en": "Nice, Provence",
+  "fil": "Nice, Provence",
+  "it": "Nizza, Provenza"
+ },
+ "about": {
+  "en": "In Nice, cooks often brown the summer vegetables separately before bringing them together in tomato sauce. This gives each piece time to soften without falling apart.",
+  "fil": "Sa Nice, madalas na hiwa-hiwalay na pina-brown ang mga gulay ng tag-init bago pagsamahin sa sauce na kamatis. Kaya may oras ang bawat piraso na lumambot nang hindi nadudurog.",
+  "it": "A Nizza spesso si rosolano separatamente le verdure estive prima di unirle nella salsa di pomodoro. Così ogni pezzo ha il tempo di ammorbidirsi senza sfaldarsi."
+ },
+ "drink": {
+  "en": "White grape spritzer, no alcohol",
+  "fil": "White grape juice na may sparkling water",
+  "it": "Succo d'uva bianca con acqua frizzante"
+ },
+ "serves": 6,
+ "portion": {
+  "en": "1 side portion, about 220 g",
+  "fil": "1 side dish, mga 220 g",
+  "it": "1 porzione di contorno, circa 220 g"
+ },
+ "minutes": {
+  "total": 65,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 170,
+  "protein": 3,
+  "carbs": 15,
+  "fat": 12,
+  "saturated": 2,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Eggplant",
+      "fil": "Talong",
+      "it": "Melanzana"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Zucchini",
+      "fil": "Zucchini",
+      "it": "Zucchine"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Red and yellow peppers",
+      "fil": "Pula at dilaw na pepper",
+      "it": "Peperoni rossi e gialli"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "320",
+      "unit": "g"
+     },
+     "how": {
+      "en": "half red, half yellow",
+      "fil": "kalahati pula, kalahati dilaw",
+      "it": "metà rossi e metà gialli"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "75",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine sea salt",
+      "fil": "Pinong sea salt",
+      "it": "Sale marino fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Basil leaves",
+      "fil": "Dahon ng basil",
+      "it": "Foglie di basilico"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "leaf"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut eggplant and zucchini into 2 cm pieces. Core the peppers and cut into short strips. Halve tomatoes and coarsely grate the flesh into a bowl. Discard the skins.",
+    "fil": "Hiwain ang talong at zucchini nang 2 cm. Tanggalan ng buto ang mga pepper at hiwain nang maiikling strip. Hatiin ang kamatis at gadgarin nang magaspang ang laman sa mangkok. Itapon ang balat.",
+    "it": "Tagliate melanzana e zucchine a pezzi di 2 cm. Pulite i peperoni e tagliateli a strisce corte. Dividete i pomodori a metà e grattugiate grossolanamente la polpa in una ciotola. Eliminate le bucce."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a wide casserole, soften onion in 1 tbsp oil over medium heat for 8 minutes. Add garlic, tomatoes, thyme and half the salt. Simmer uncovered for 20 minutes.",
+    "fil": "Sa malapad na kaserola, palambutin ang sibuyas sa 1 tbsp oil sa medium na apoy nang 8 minuto. Idagdag ang bawang, kamatis, thyme at kalahati ng asin. Pakuluin nang marahan, walang takip, nang 20 minuto.",
+    "it": "In un tegame largo, fate appassire la cipolla in 1 cucchiaio d’olio a fuoco medio per 8 minuti. Unite aglio, pomodori, timo e metà del sale. Fate sobbollire scoperto per 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile brown eggplant in 2 tbsp oil in a large skillet over medium-high heat for 8 minutes. Transfer to a bowl.",
+    "fil": "Habang hinihintay, i-brown ang talong sa 2 tbsp oil sa malaking kawali sa medium-high na apoy nang 8 minuto. Ilipat sa mangkok.",
+    "it": "Intanto rosolate la melanzana in 2 cucchiai d’olio in una padella grande a fuoco medio-alto per 8 minuti. Trasferitela in una ciotola."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In the same skillet, sauté the zucchini for 5 minutes and the peppers for 7 minutes separately, using 1 tbsp oil each.",
+    "fil": "Sa parehong kawali, igisa nang hiwalay ang zucchini nang 5 minuto at ang pepper nang 7 minuto, tig-1 tbsp na oil.",
+    "it": "Nella stessa padella, saltate separatamente le zucchine per 5 minuti e i peperoni per 7 minuti, con 1 cucchiaio d’olio per ciascuno."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fold vegetables and remaining salt into the sauce. Simmer gently for 12-15 minutes until tender. Remove thyme and tear basil over the top. Serve warm or at room temperature.",
+    "fil": "Ihalo nang marahan ang mga gulay at natitirang asin sa sauce. Pakuluin nang marahan nang 12-15 minuto hanggang lumambot. Alisin ang thyme at punitin ang basil sa ibabaw. Ihain nang mainit-init o room temperature.",
+    "it": "Incorporate le verdure e il sale rimasto nella salsa. Fate sobbollire piano per 12-15 minuti finché sono tenere. Togliete il timo e spezzettatevi sopra il basilico. Servite tiepida o a temperatura ambiente."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 30
+ },
+ "checked": [],
+ "unsure": ""
+}

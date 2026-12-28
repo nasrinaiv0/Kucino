@@ -1,0 +1,238 @@
+{
+ "id": "carbonnade_flamande",
+ "place": {
+  "en": "Flanders",
+  "fil": "Flanders",
+  "it": "Fiandre"
+ },
+ "about": {
+  "en": "Flemish cooks lay mustard-coated bread over this beer braise. As the bread dissolves it thickens the juices, and a little vinegar balances the malt and caramelized onions.",
+  "fil": "Naglalatag ang mga kusinerong Flemish ng tinapay na pinahiran ng mustard sa ibabaw ng nilagang ito sa beer. Habang natutunaw ang tinapay, lumalapot ang sarsa, at ang kaunting suka ang bumabalanse sa malt at caramelized na sibuyas.",
+  "it": "I cuochi fiamminghi adagiano sul brasato alla birra delle fette di pane spalmate di senape. Sciogliendosi, il pane addensa il sugo, e un poco di aceto bilancia il malto e le cipolle caramellate."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with a sixth of the beef",
+  "fil": "1 mangkok na may one-sixth ng baka",
+  "it": "1 ciotola con un sesto del manzo"
+ },
+ "minutes": {
+  "total": 195,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 475,
+  "protein": 36,
+  "carbs": 22,
+  "fat": 25,
+  "saturated": 11,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef chuck",
+      "fil": "Beef chuck",
+      "it": "Spalla di manzo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "cut into 4 cm cubes",
+      "fil": "hiniwa sa 4 cm na cubes",
+      "it": "a cubi di 4 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettate sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark Belgian ale",
+      "fil": "Dark Belgian ale",
+      "it": "Birra belga scura"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh thyme sprigs",
+      "fil": "Tangkay ng sariwang thyme",
+      "it": "Rametti di timo fresco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark brown sugar",
+      "fil": "Dark brown sugar",
+      "it": "Zucchero di canna scuro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cider vinegar",
+      "fil": "Cider vinegar",
+      "it": "Aceto di sidro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Slices of country bread",
+      "fil": "Hiwa ng country bread",
+      "it": "Fette di pane casereccio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "90",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Sharp mustard",
+      "fil": "Matapang na mustard",
+      "it": "Senape forte"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pat the beef dry and season with salt and pepper. Melt half the butter in a heavy casserole. Brown the beef well in three batches over medium-high heat, then transfer to a plate.",
+    "fil": "Tapik-tapikin ang baka hanggang matuyo at timplahan ng asin at paminta. Tunawin ang kalahati ng butter sa makapal na kaserola. Papulahing mabuti ang baka sa tatlong salang sa katamtaman-malakas na apoy, saka ilipat sa plato.",
+    "it": "Asciugate il manzo e conditelo con sale e pepe. Sciogliete metà del burro in una casseruola pesante. Rosolate bene il manzo in tre volte a fuoco medio-alto, poi trasferitelo in un piatto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower the heat. Add the remaining butter and onions. Cook for 15-20 minutes until golden, stirring up the browned juices.",
+    "fil": "Hinaan ang apoy. Idagdag ang natirang butter at sibuyas. Lutuin 15-20 minuto hanggang ginintuan, habang kinakayod ang namuong katas sa ilalim.",
+    "it": "Abbassate il fuoco. Aggiungete il burro rimasto e le cipolle. Cuocete 15-20 minuti fino a doratura, staccando il fondo di cottura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour in the ale. Add beef and any juices, thyme, bay, sugar and vinegar. Bring just to a simmer.",
+    "fil": "Ibuhos ang ale. Idagdag ang baka at katas nito, thyme, laurel, asukal at suka. Painitin hanggang magsimulang kumulo nang mahina.",
+    "it": "Versate la birra. Unite il manzo con i suoi succhi, il timo, l’alloro, lo zucchero e l’aceto. Portate appena a sobbollire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread mustard on the bread and lay the slices mustard-side down over the meat. Cover and cook over low heat for 2-2½ hours, stirring occasionally after the first hour.",
+    "fil": "Pahiran ng mustard ang tinapay at ilatag sa ibabaw ng karne nang nakababa ang may mustard. Takpan at lutuin sa mahinang apoy 2-2½ oras, haluin paminsan-minsan pagkatapos ng unang oras.",
+    "it": "Spalmate la senape sul pane e adagiate le fette sulla carne con la senape verso il basso. Coprite e cuocete a fuoco basso per 2-2½ ore, mescolando ogni tanto dopo la prima ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "When the meat gives way easily to a fork, discard the herbs. Stir the softened bread into the gravy and simmer uncovered until it coats a spoon.",
+    "fil": "Kapag madali nang tusukin ng tinidor ang karne, alisin ang mga dahon at tangkay. Ihalo sa sarsa ang lumambot na tinapay at pakuluan nang mahina at walang takip hanggang kumapit sa kutsara.",
+    "it": "Quando la carne cede facilmente alla forchetta, togliete le erbe. Mescolate il pane ammorbidito nel sugo e fate sobbollire senza coperchio finché vela il cucchiaio."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 136
+ },
+ "checked": [],
+ "unsure": " Also holds: mustard, sulphites, barley."
+}

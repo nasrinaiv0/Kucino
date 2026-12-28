@@ -1,0 +1,378 @@
+{
+  "id": "koshari",
+  "about": {
+    "en": "Lentils, rice, pasta and chickpeas layered with garlicky tomato sauce. A generous handful of fried onions gives each bite a little crunch.",
+    "fil": "Patong-patong na lentils, kanin, pasta at garbanzos na may tomato sauce na mabawang. Maraming pritong sibuyas sa ibabaw, kaya may lutong ang bawat subo.",
+    "it": "Strati di lenticchie, riso, pasta e ceci con una salsa di pomodoro all'aglio. Una bella manciata di cipolle fritte rende croccante ogni boccone."
+  },
+  "drink": {
+    "en": "Hibiscus tea",
+    "fil": "Hibiscus tea",
+    "it": "Tè all'ibisco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 80,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Brown lentils",
+            "fil": "Brown lentils",
+            "it": "Lenticchie marroni"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried, rinsed",
+            "fil": "tuyo, hugasan",
+            "it": "secche, sciacquate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the lentils",
+            "fil": "para sa lentils",
+            "it": "per le lenticchie"
+          }
+        },
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Puting bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "uncooked, rinsed",
+            "fil": "hilaw, hugasan",
+            "it": "crudo, sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the rice",
+            "fil": "para sa kanin",
+            "it": "per il riso"
+          }
+        },
+        {
+          "food": {
+            "en": "Macaroni",
+            "fil": "Macaroni",
+            "it": "Pasta corta"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "small elbows, no egg",
+            "fil": "maliit na elbow, walang itlog",
+            "it": "piccola, tipo gomiti, senza uova"
+          }
+        },
+        {
+          "food": {
+            "en": "Spaghetti",
+            "fil": "Spaghetti",
+            "it": "Spaghetti"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "broken in short pieces",
+            "fil": "putulin nang maiikli",
+            "it": "spezzati corti"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the pasta",
+            "fil": "para sa pasta",
+            "it": "per la pasta"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooked chickpeas",
+            "fil": "Lutong garbanzos",
+            "it": "Ceci cotti"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "1 can, drained and rinsed",
+            "fil": "1 lata, patuluin at hugasan",
+            "it": "1 lattina, scolati e sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "1 for the sauce, 1 for the rice, 1 for the pasta",
+            "fil": "1 sa sauce, 1 sa kanin, 1 sa pasta",
+            "it": "1 per la salsa, 1 per il riso, 1 per la pasta"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the sauce, half for the rice",
+            "fil": "kalahati sa sauce, kalahati sa kanin",
+            "it": "metà per la salsa, metà per il riso"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Fried onions",
+        "fil": "Pritong sibuyas",
+        "it": "Cipolle fritte"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 3, sliced thin and even",
+            "fil": "mga 3, hiwain nang manipis at pantay",
+            "it": "circa 3, a fette sottili e uguali"
+          }
+        },
+        {
+          "food": {
+            "en": "Frying oil",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "such as sunflower or canola",
+            "fil": "gaya ng sunflower o canola oil",
+            "it": "per esempio di girasole"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tomato sauce",
+        "fil": "Tomato sauce",
+        "it": "Salsa di pomodoro"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tadtarin nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ripe, chopped small",
+            "fil": "hinog, hiwain nang maliliit",
+            "it": "maturi, a pezzetti piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "White vinegar",
+            "fil": "Puting suka",
+            "it": "Aceto bianco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "mild",
+            "fil": "hindi masyadong maasim",
+            "it": "delicato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Fry the onions in the oil over medium heat, stirring often, until deep gold. Drain on paper. Save the oil.",
+        "fil": "Iprito ang sibuyas sa mantika sa katamtamang apoy, haluin palagi, hanggang matingkad na ginto. Patuluin sa paper towel. Itabi ang mantika.",
+        "it": "Friggete le cipolle nell'olio a fuoco medio, mescolando spesso, finché sono ben dorate. Scolatele su carta. Tenete l'olio."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Warm 2 tablespoons of that oil in a pot. Cook the garlic and half of the cumin until they smell good.",
+        "fil": "Initin ang 2 kutsara ng mantikang iyon sa kaldero. Igisa ang bawang at kalahati ng cumin hanggang bumango.",
+        "it": "Scaldate 2 cucchiai di quell'olio in una pentola. Cuocete l'aglio e metà del cumino finché profumano."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes, vinegar and 1 teaspoon of salt. Simmer until the sauce is thick.",
+        "fil": "Idagdag ang kamatis, suka at 1 kutsaritang asin. Pakuluan sa mahinang apoy hanggang lumapot ang sauce.",
+        "it": "Aggiungete pomodori, aceto e 1 cucchiaino di sale. Cuocete a fuoco basso finché la salsa è densa."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Simmer the lentils in 1 litre of water, until almost soft but still whole. Drain them.",
+        "fil": "Pakuluan ang lentils sa 1 litrong tubig hanggang halos malambot pero buo pa. Patuluin.",
+        "it": "Cuocete le lenticchie in 1 litro d'acqua, finché sono quasi tenere ma ancora intere. Scolatele."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Put the lentils, rice, 450 ml water, the other cumin and 1 teaspoon of salt in a pot. Cover and simmer until soft.",
+        "fil": "Ilagay sa kaldero ang lentils, bigas, 450 ml tubig, natirang cumin at 1 kutsaritang asin. Takpan at isaing sa mahinang apoy hanggang maluto.",
+        "it": "Mettete in pentola lenticchie, riso, 450 ml d'acqua, il resto del cumino e 1 cucchiaino di sale. Coprite e cuocete finché è tenero."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Boil the macaroni and spaghetti in 2 litres of water with the last teaspoon of salt, until just soft. Drain.",
+        "fil": "Pakuluan ang macaroni at spaghetti sa 2 litrong tubig na may huling kutsaritang asin, hanggang lumambot. Patuluin.",
+        "it": "Lessate pasta corta e spaghetti in 2 litri d'acqua con l'ultimo cucchiaino di sale, finché sono cotti. Scolateli."
+      },
+      "minutes": 9
+    },
+    {
+      "text": {
+        "en": "Fold the pasta and chickpeas into the hot rice. Cover and keep on very low heat until all is hot.",
+        "fil": "Ihalo ang pasta at garbanzos sa mainit na kanin. Takpan at iwan sa napakahinang apoy hanggang uminit lahat.",
+        "it": "Unite pasta e ceci al riso caldo. Coprite e tenete a fuoco bassissimo finché tutto è caldo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fill four bowls. Spoon the tomato sauce on top and finish with the fried onions.",
+        "fil": "Hatiin sa apat na mangkok. Lagyan ng tomato sauce sa ibabaw at tapusin sa pritong sibuyas.",
+        "it": "Riempite quattro ciotole. Versate sopra la salsa di pomodoro e finite con le cipolle fritte."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cool leftover rice fast, in the fridge within 1 hour. Eat it within 24 hours and heat it once only, until steaming hot.",
+    "fil": "Palamigin agad ang tirang kanin at ilagay sa ref sa loob ng 1 oras. Kainin sa loob ng 24 oras at initin nang isang beses lang, hanggang umuusok.",
+    "it": "Raffreddate subito il riso avanzato, in frigo entro 1 ora. Mangiatelo entro 24 ore e scaldatelo una volta sola, finché fuma."
+  },
+  "checked": [
+    {
+      "url": "https://www.americastestkitchen.com/recipes/13762-koshari",
+      "title": "Koshari (America's Test Kitchen)"
+    },
+    {
+      "url": "https://www.themediterraneandish.com/egyptian-koshari-recipe/",
+      "title": "Egyptian Koshari Recipe (The Mediterranean Dish)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/koshari-18819208",
+      "title": "Koshari Recipe (Food Network Kitchen)"
+    },
+    {
+      "url": "https://www.food.gov.uk/safety-hygiene/home-food-fact-checker",
+      "title": "Home food fact checker (Food Standards Agency), for rice"
+    },
+    {
+      "url": "https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice",
+      "title": "Rice (Food Standards Scotland), for cooling within 1 hour"
+    }
+  ],
+  "unsure": "Sources were read as search extracts, not full pages. The ingredients picture shows only macaroni; the finished dish also shows thin spaghetti, so I put in a little. Vinegar is not in the ingredients picture but published recipes use it in the sauce. The chilli sauce and the garlic-vinegar bottle on the table are sides and are left out. Type is rice, with pasta as main: change it if you want it under one only. Not cooked in a test kitchen."
+}

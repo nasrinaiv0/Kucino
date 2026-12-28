@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
-import { build } from 'esbuild'
+import { build, type Plugin } from 'esbuild'
 import { z } from 'zod'
 import { prepareAssets } from './assets.ts'
+import { backdropLibrary, cardStills } from './backdrops.ts'
 import { chefLibrary } from './chefs.ts'
 import { introLibrary } from './intro.ts'
 import { menuLibrary, records } from './menu.ts'
@@ -46,7 +47,7 @@ const chefs = await chefLibrary('content/chefs/chefs.json', await photoLibrary('
   ...Object.keys(known),
 ])
 // The owner's own pictures of a dish come before photos from elsewhere.
-const { cooked, soon, all } = await menuLibrary(
+const { cooked, soon, all, books } = await menuLibrary(
   'content/menu',
   recipeIds,
   emit,
@@ -57,11 +58,16 @@ const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', re
 const shapes = z
   .record(z.string(), z.number().min(0.3).max(3))
   .parse(JSON.parse(await readFile('content/stills.json', 'utf8')))
+const behind = await backdropLibrary('content/backdrops', emit, stamp)
 const stills = Object.fromEntries(
   await Promise.all(
     Object.entries(shapes).map(async ([dish, shape]) => {
-      const tone = await toneOfModel(await readFile(`content/previews/${dish}.webp`))
-      return [dish, [shape, tone]] as const
+      const still = await readFile(`content/previews/${dish}.webp`)
+      const [tone, ...scenes] = behind(dish) ?? [await toneOfModel(still)]
+      return [
+        dish,
+        { shape, tone, still: await cardStills(dish, still, emit, stamp), behind: scenes },
+      ] as const
     }),
   ),
 )
@@ -72,7 +78,24 @@ const sounds = await soundLibrary('content/voice', emit)
 const catalogues = (await readdir('apps/mobile/locales'))
   .filter((file) => file.endsWith('.json'))
   .map((file) => file.slice(0, -5))
+/** The most code a phone may have to read before the first page shows, in bytes. */
+const OPENING = 420 * 1024
+/** esbuild keeps everything in `define` in one file that the app waits for before it opens. The list
+ * of the menu is far larger than the app itself, so it is written into the one module that is
+ * fetched later. */
+const MENU = 'declare const __MENU__: Packed[]'
+const menuApart: Plugin = {
+  name: 'menu-apart',
+  setup: ({ onLoad }) =>
+    onLoad({ filter: /mobile\/menu\/dishes\.ts$/ }, async ({ path }) => {
+      const source = await readFile(path, 'utf8')
+      if (!source.includes(MENU)) throw new Error('No place for the menu')
+      const list = () => `const __MENU__: Packed[] = ${JSON.stringify(soon)}`
+      return { contents: source.replace(MENU, list), loader: 'ts' }
+    }),
+}
 const js = await build({
+  plugins: [menuApart],
   entryPoints: ['apps/mobile/main.ts'],
   bundle: true,
   outdir: dest,
@@ -88,7 +111,7 @@ const js = await build({
   metafile: true,
   define: {
     __PHOTOS__: JSON.stringify(photos),
-    __MENU__: JSON.stringify(soon),
+    __BOOKS__: JSON.stringify(books),
     __VIDEOS__: JSON.stringify(videos),
     __CHEFS__: JSON.stringify(chefs),
     __SHELVES__: JSON.stringify(shelves),
@@ -124,8 +147,12 @@ const sheets = [
   'styles/intro',
   'styles/frames',
   'styles/facts',
+  'styles/week',
   'styles/hearts',
+  'styles/me',
   'styles/shapes',
+  'styles/air',
+  'styles/ask',
 ]
 let style = (await Promise.all(sheets.map((name) => readFile(`apps/mobile/${name}.css`, 'utf8')))).join('\n')
 // Fetched when first needed and kept from then on: the sound of the introduction, the letters
@@ -157,6 +184,13 @@ for (const shape of ['wide', 'phone', 'mid', 'wide-light', 'phone-light', 'mid-l
   const path = await resource(`content/studio/${shape}.webp`)
   style = style.replaceAll(`@${shape}@`, path)
 }
+// The vapour over the 3D dishes on their cards (tools/air).
+for (const name of ['steam', 'mist']) {
+  const data = await readFile(`content/air/${name}.avif`)
+  const url = await emit(`${name}-${stamp(data)}.avif`, data)
+  onUse.push(url)
+  style = style.replaceAll(`@${name}@`, url)
+}
 const css = await build({
   stdin: { contents: style, loader: 'css' },
   write: false,
@@ -178,6 +212,9 @@ function include(name: string) {
   for (const link of entry.imports) if (link.kind !== 'dynamic-import') include(link.path)
 }
 include(dest + main)
+const waited = [...needed].reduce((sum, name) => sum + (js.metafile.outputs[name]?.bytes ?? 0), 0)
+console.log(`${Math.ceil(waited / 1024)} KiB of code before the app opens`)
+if (waited > OPENING) throw new Error('Too much code before the app opens. What pulled it in?')
 for (const name of needed) cache.push(`/${basename(name)}`)
 // A language's words are fetched when it is chosen and kept from then on, so that the app
 // still opens in that language with no connection. The other languages are never fetched.

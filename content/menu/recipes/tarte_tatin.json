@@ -1,0 +1,157 @@
+{
+ "id": "tarte_tatin",
+ "place": {
+  "en": "Sologne, Centre-Val de Loire",
+  "fil": "Sologne, Centre-Val de Loire",
+  "it": "Sologne, Centro-Valle della Loira"
+ },
+ "about": {
+  "en": "The upside-down apple tart associated with the Tatin sisters of Lamotte-Beuvron bakes beneath a pastry lid. Firm apples keep their rounded shape through the final turn.",
+  "fil": "Ang baligtad na apple tart na iniuugnay sa magkapatid na Tatin ng Lamotte-Beuvron ay bine-bake sa ilalim ng takip na pastry. Ang matigas na mansanas ay nananatiling bilugan kahit baliktarin.",
+  "it": "La torta di mele rovesciata legata alle sorelle Tatin di Lamotte-Beuvron cuoce sotto un coperchio di pasta. Le mele sode conservano la forma tondeggiante anche dopo il capovolgimento."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 wedge, one eighth of the tart",
+  "fil": "1 hiwa, sangkawalo ng tart",
+  "it": "1 fetta, un ottavo della torta"
+ },
+ "minutes": {
+  "total": 85,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 329,
+  "protein": 2,
+  "carbs": 47,
+  "fat": 15,
+  "saturated": 9,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Firm Golden Delicious apples",
+      "fil": "Matigas na Golden Delicious na mansanas",
+      "it": "Mele Golden Delicious sode"
+     },
+     "amount": {
+      "min": "1.3",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Unsalted butter",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwa nang pakubo",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "All-butter puff pastry",
+      "fil": "All-butter puff pastry",
+      "it": "Pasta sfoglia al burro"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chilled",
+      "fil": "malamig",
+      "it": "fredda"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 200°C. Peel, halve and core apples. Roll pastry into a 27 cm circle, prick lightly and chill.",
+    "fil": "Painitin ang oven sa 200°C. Balatan, hatiin at alisan ng ubod ang mansanas. Padapain ang pastry nang 27 cm na bilog, tusok-tusukin nang bahagya at palamigin.",
+    "it": "Scaldate il forno a 200°C. Sbucciate le mele, dividetele a metà e togliete il torsolo. Stendete la pasta in un disco di 27 cm, bucherellatela leggermente e mettetela in frigo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a 24 cm ovenproof skillet, dissolve sugar in water over medium heat. Boil without stirring until amber, about 6-9 minutes. Take off heat. Carefully swirl in butter, watching for hot splashes.",
+    "fil": "Sa 24 cm na kawaling pang-oven, tunawin ang asukal sa tubig sa medium na apoy. Pakuluan nang hindi hinahalo hanggang amber, mga 6-9 minuto. Alisin sa apoy. Maingat na iikot ang butter, ingat sa mainit na talsik.",
+    "it": "In una padella da forno di 24 cm sciogliete lo zucchero nell’acqua a fuoco medio. Fate bollire senza mescolare fino a color ambra, circa 6-9 minuti. Togliete dal fuoco. Incorporate con cautela il burro ruotando la padella, attenti agli schizzi bollenti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pack apples rounded side down in the caramel. Fill gaps with smaller pieces. Cook over medium-low heat for 15-20 minutes until juices thicken and apples just soften.",
+    "fil": "Isiksik ang mansanas sa caramel, bilog na side sa ilalim. Punan ang mga puwang ng maliliit na piraso. Lutuin sa medium-low na apoy nang 15-20 minuto hanggang lumapot ang katas at bahagyang lumambot ang mansanas.",
+    "it": "Sistemate le mele ben strette nel caramello, con la parte tonda in basso. Riempite i vuoti con pezzi più piccoli. Cuocete a fuoco medio-basso per 15-20 minuti, finché il succo si addensa e le mele si ammorbidiscono appena."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cool for 10 minutes. Lay pastry over the fruit and tuck edges inside the pan with a spoon. Bake 25-30 minutes until deeply golden.",
+    "fil": "Palamigin nang 10 minuto. Ipatong ang pastry sa prutas at isiksik ang gilid sa loob ng kawali gamit ang kutsara. I-bake nang 25-30 minuto hanggang golden na golden.",
+    "it": "Lasciate intiepidire 10 minuti. Adagiate la pasta sulla frutta e rimboccate i bordi nella padella con un cucchiaio. Cuocete 25-30 minuti, fino a doratura intensa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Rest 8 minutes. Wearing oven gloves, hold a larger rimmed platter firmly against the skillet. Invert both together away from you. Lift the pan carefully and serve warm.",
+    "fil": "Pahingahin nang 8 minuto. Naka-oven gloves, idiin nang mahigpit ang mas malaking bandehadong may gilid sa kawali. Sabay na baliktarin palayo sa iyo. Iangat nang maingat ang kawali at ihain nang mainit-init.",
+    "it": "Fate riposare 8 minuti. Con i guanti da forno, tenete ben premuto sulla padella un piatto più grande e con il bordo. Capovolgeteli insieme, lontano da voi. Sollevate con cura la padella e servite tiepida."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 40
+ },
+ "checked": [],
+ "unsure": ""
+}

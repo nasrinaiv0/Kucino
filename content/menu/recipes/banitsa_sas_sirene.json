@@ -1,0 +1,165 @@
+{
+ "id": "banitsa_sas_sirene",
+ "place": {
+  "en": "Bulgarian home baking",
+  "fil": "Lutong-bahay ng Bulgaria",
+  "it": "Cucina casalinga bulgara"
+ },
+ "about": {
+  "en": "For this coiled Bulgarian banitsa, loose rolls of filled phyllo spiral out from the center of the pan. A little room between the rolls lets the pastry puff.",
+  "fil": "Sa nakapulupot na banitsa ng Bulgaria na ito, maluwag na rolyo ng phyllo na may palaman ang paikot mula sa gitna ng pan. Ang kaunting puwang sa pagitan ng mga rolyo ang nagpapaalsa sa pastry.",
+  "it": "In questa banitsa bulgara a spirale, rotoli morbidi di pasta fillo ripiena si avvolgono dal centro della teglia. Un po’ di spazio tra i rotoli permette alla sfoglia di gonfiarsi."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 wedge",
+  "fil": "1 hiwang tatsulok",
+  "it": "1 spicchio"
+ },
+ "minutes": {
+  "total": 65,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 334,
+  "protein": 12,
+  "carbs": 23,
+  "fat": 22,
+  "saturated": 12,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Phyllo",
+      "fil": "Phyllo",
+      "it": "Pasta fillo"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "12 sheets about 30 × 40 cm",
+      "fil": "12 sheets na mga 30 × 40 cm",
+      "it": "12 fogli di circa 30 × 40 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Bulgarian sirene or feta",
+      "fil": "Bulgarian sirene o feta",
+      "it": "Sirene bulgaro o feta"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "crumbled",
+      "fil": "dinurog",
+      "it": "sbriciolato"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain whole-milk yogurt",
+      "fil": "Plain na whole-milk yogurt",
+      "it": "Yogurt bianco intero"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking soda",
+      "fil": "Baking soda",
+      "it": "Bicarbonato di sodio"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Unsalted butter",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted",
+      "fil": "tinunaw",
+      "it": "fuso"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Butter a 30 cm round metal pan. Beat the eggs lightly. Stir baking soda into the yogurt and, once foamy, fold it into the eggs with the cheese.",
+    "fil": "Painitin ang oven sa 190°C. Pahiran ng butter ang bilog na metal pan na 30 cm. Batihin nang bahagya ang itlog. Ihalo ang baking soda sa yogurt at, kapag bumula na, isama sa itlog kasama ang keso.",
+    "it": "Scaldate il forno a 190°C. Imburrate una teglia tonda di metallo di 30 cm. Sbattete leggermente le uova. Mescolate il bicarbonato allo yogurt e, quando schiuma, incorporatelo alle uova con il formaggio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Keep unused phyllo under a barely damp cloth. Lay one sheet on a board, brush with butter and cover with a second. Brush again. Dot one-sixth of the filling over the pastry.",
+    "fil": "Takpan ng bahagyang basang tela ang phyllo na hindi pa gamit. Ilatag ang isang sheet sa tabla, pahiran ng butter at patungan ng isa pa. Pahiran ulit. Ikalat nang patak-patak ang one-sixth ng palaman sa pastry.",
+    "it": "Tenete la pasta fillo non ancora usata sotto un telo appena umido. Stendete un foglio su un tagliere, spennellatelo di burro e copritelo con un secondo. Spennellate ancora. Distribuite a fiocchetti un sesto del ripieno sulla pasta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Starting at a long side, roll loosely into a tube. Coil it in the middle of the pan. Repeat with five more pairs of sheets, extending the spiral and tucking in the loose end.",
+    "fil": "Simula sa mahabang gilid, irolyo nang maluwag na parang tubo. Ipulupot sa gitna ng pan. Ulitin sa lima pang pares ng sheet, pinahahaba ang ikot at isinusuksok ang maluwag na dulo.",
+    "it": "Partendo da un lato lungo, arrotolate senza stringere formando un cilindro. Avvolgetelo al centro della teglia. Ripetete con altre cinque coppie di fogli, allungando la spirale e rimboccando l’estremità libera."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush with the last of the butter. Bake for 35-40 minutes until deeply golden underneath and the filling reaches 71°C. Rest for 10 minutes before cutting.",
+    "fil": "Pahiran ng huling butter. I-bake nang 35-40 minuto hanggang matingkad na ginintuan ang ilalim at umabot sa 71°C ang palaman. Pahingahin nang 10 minuto bago hiwain.",
+    "it": "Spennellate con il burro rimasto. Infornate per 35-40 minuti, finché il fondo è ben dorato e il ripieno raggiunge 71°C. Lasciate riposare 10 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 202
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat)."
+}

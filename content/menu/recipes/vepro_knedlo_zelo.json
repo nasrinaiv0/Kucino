@@ -1,0 +1,275 @@
+{
+ "id": "vepro_knedlo_zelo",
+ "place": {
+  "en": "Czech tavern tradition",
+  "fil": "Tradisyon ng Czech tavern",
+  "it": "Tradizione delle taverne ceche"
+ },
+ "about": {
+  "en": "The three words on a Czech tavern menu stand for roast pork, dumplings and cabbage. Cubes of day-old bread give the steamed dumplings little pockets to soak up the juices.",
+  "fil": "Ang tatlong salita sa menu ng Czech tavern ay inihaw na baboy, dumplings at repolyo. Ang mga cube ng tinapay na kahapon pa ang nagbibigay sa pinasingawang dumplings ng maliliit na butas na sumisipsip ng katas.",
+  "it": "Le tre parole sul menu di una taverna ceca indicano maiale arrosto, gnocchi e cavolo. I cubetti di pane raffermo creano negli gnocchi al vapore piccole tasche che assorbono i sughi."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "Roast pork, cabbage and 3 dumpling slices",
+  "fil": "Inihaw na baboy, repolyo at 3 hiwa ng dumpling",
+  "it": "Maiale arrosto, cavolo e 3 fette di gnocco"
+ },
+ "minutes": {
+  "total": 200,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 731,
+  "protein": 46,
+  "carbs": 66,
+  "fat": 30,
+  "saturated": 11,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless pork shoulder",
+      "fil": "Pork shoulder na walang buto",
+      "it": "Spalla di maiale disossata"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Caraway seeds",
+      "fil": "Buto ng caraway",
+      "it": "Semi di cumino dei prati"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettate"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus more if needed",
+      "fil": "dagdagan pa kung kailangan",
+      "it": "più altra se serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Coarse wheat flour",
+      "fil": "Magaspang na harinang trigo",
+      "it": "Farina di grano a grana grossa"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Instant yeast",
+      "fil": "Instant yeast",
+      "it": "Lievito di birra istantaneo"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm milk",
+      "fil": "Maligamgam na gatas",
+      "it": "Latte tiepido"
+     },
+     "amount": {
+      "min": "170",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Stale white rolls",
+      "fil": "Puting tinapay na kahapon pa (rolls)",
+      "it": "Panini bianchi raffermi"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cubes",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained sauerkraut",
+      "fil": "Sinalang sauerkraut",
+      "it": "Crauti scolati"
+     },
+     "amount": {
+      "min": "750",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Mantika ng baboy (lard)",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 170°C. Rub pork with garlic, caraway and half the salt. Put on half the onions in a roasting pan with 250 ml water. Cover and roast 2 hours, adding water if dry.",
+    "fil": "Initin ang oven sa 170°C. Ikuskos sa baboy ang bawang, caraway at kalahati ng asin. Ipatong sa kalahati ng sibuyas sa roasting pan na may 250 ml na tubig. Takpan at i-roast 2 oras, magdagdag ng tubig kung natutuyo.",
+    "it": "Scaldate il forno a 170°C. Massaggiate il maiale con aglio, cumino dei prati e metà del sale. Adagiatelo su metà delle cipolle in una teglia con 250 ml di acqua. Coprite e arrostite 2 ore, aggiungendo acqua se si asciuga."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, knead flour, yeast, milk, egg and remaining salt for 8 minutes. Fold in bread cubes. Cover and let double, about 1 hour. Shape into two 18 cm logs. Rest covered for 15 minutes.",
+    "fil": "Samantala, masahin ang harina, yeast, gatas, itlog at natirang asin 8 minuto. Isama ang cube ng tinapay. Takpan at paalsahin hanggang dumoble, mga 1 oras. Hugisin na dalawang 18 cm na troso. Ipahinga nang may takip 15 minuto.",
+    "it": "Intanto impastate farina, lievito, latte, uovo e sale rimasto per 8 minuti. Incorporate i cubetti di pane. Coprite e fate raddoppiare, circa 1 ora. Formate due filoni di 18 cm. Lasciate riposare coperti 15 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften remaining onions in lard for 8 minutes. Add sauerkraut, sugar and 100 ml water. Cover and simmer 30 minutes until tender.",
+    "fil": "Palambutin ang natirang sibuyas sa mantika ng baboy (lard) 8 minuto. Idagdag ang sauerkraut, asukal at 100 ml na tubig. Takpan at pakuluan nang mahina 30 minuto hanggang malambot.",
+    "it": "Fate appassire le cipolle rimaste nello strutto per 8 minuti. Unite crauti, zucchero e 100 ml di acqua. Coprite e fate sobbollire 30 minuti, finché sono teneri."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Uncover pork and roast at 210°C for 20-30 minutes until brown and fork-tender. Rest for 15 minutes. Loosen pan juices with hot water.",
+    "fil": "Alisan ng takip ang baboy at i-roast sa 210°C 20-30 minuto hanggang brown at malambot sa tinidor. Ipahinga 15 minuto. Palabnawin ng mainit na tubig ang katas sa pan.",
+    "it": "Scoprite il maiale e arrostite a 210°C per 20-30 minuti, finché è bruno e tenero alla forchetta. Lasciate riposare 15 minuti. Allungate il fondo di cottura con acqua calda."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Steam dumplings over boiling water, covered, for 22-25 minutes, until cooked through. Prick to release steam and cut each into 9 slices. Serve with sliced pork, cabbage and pan juices.",
+    "fil": "Pasingawan ang dumplings sa kumukulong tubig, may takip, 22-25 minuto, hanggang luto. Tusukin para lumabas ang singaw at hiwain ang bawat isa sa 9 na hiwa. Ihain kasama ang hiniwang baboy, repolyo at katas.",
+    "it": "Cuocete gli gnocchi al vapore sopra acqua bollente, coperti, per 22-25 minuti, finché sono cotti. Bucherellateli per far uscire il vapore e tagliate ognuno in 9 fette. Servite con il maiale a fette, il cavolo e il fondo di cottura."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 146
+ },
+ "checked": [],
+ "unsure": ""
+}

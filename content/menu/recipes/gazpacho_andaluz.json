@@ -1,0 +1,194 @@
+{
+ "id": "gazpacho_andaluz",
+ "place": {
+  "en": "Andalusia",
+  "fil": "Andalusia",
+  "it": "Andalusia"
+ },
+ "about": {
+  "en": "Andalusian gazpacho makes use of intensely ripe summer tomatoes. Blending in olive oil at the end gives the cold soup its silky texture and orange-red color.",
+  "fil": "Gumagamit ang Andalusian gazpacho ng hinog na hinog na kamatis ng tag-init. Ang pag-blend ng olive oil sa huli ang nagbibigay sa malamig na sopas ng malasutlang texture at kulay na orange-red.",
+  "it": "Il gazpacho andaluso usa pomodori estivi maturissimi. Frullare l’olio d’oliva alla fine dona alla zuppa fredda la sua consistenza setosa e il colore rosso aranciato."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 chilled bowl, about 300 ml",
+  "fil": "1 malamig na mangkok, mga 300 ml",
+  "it": "1 ciotola ben fredda, circa 300 ml"
+ },
+ "minutes": {
+  "total": 15,
+  "wait": 120
+ },
+ "rest": {
+  "en": "2 h in the fridge",
+  "fil": "2 oras sa ref",
+  "it": "2 h in frigo"
+ },
+ "nutrition": {
+  "energy": 180,
+  "protein": 3,
+  "carbs": 12,
+  "fat": 14,
+  "saturated": 2,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Very ripe red tomatoes",
+      "fil": "Hinog na hinog na pulang kamatis",
+      "it": "Pomodori rossi molto maturi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Cucumber",
+      "fil": "Pipino",
+      "it": "Cetriolo"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Green bell pepper",
+      "fil": "Berdeng bell pepper",
+      "it": "Peperone verde"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "seeded",
+      "fil": "tinanggalan ng buto",
+      "it": "senza semi"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "small, peeled",
+      "fil": "maliit, binalatan",
+      "it": "piccolo, sbucciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sherry vinegar",
+      "fil": "Sherry vinegar",
+      "it": "Aceto di Sherry"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Sea salt",
+      "fil": "Asin-dagat",
+      "it": "Sale marino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Wash the vegetables. Core the tomatoes. Finely dice a small piece each of tomato, cucumber and pepper, about 2 tbsp of each. Cover and refrigerate for the garnish.",
+    "fil": "Hugasan ang mga gulay. Alisin ang ubod ng kamatis. Tadtarin nang pino ang kaunting kamatis, pipino at bell pepper, mga 2 tbsp bawat isa. Takpan at ilagay sa ref para sa garnish.",
+    "it": "Lavate le verdure. Eliminate il torsolo dei pomodori. Tagliate a dadini piccoli un po’ di pomodoro, cetriolo e peperone, circa 2 cucchiai di ciascuno. Coprite e tenete in frigorifero per guarnire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roughly chop the rest of the vegetables and place in a blender with garlic, vinegar and salt. Let stand for 5 minutes to draw out the juices.",
+    "fil": "Hiwain nang magaspang ang natirang gulay at ilagay sa blender kasama ang bawang, suka at asin. Pabayaan nang 5 minuto para lumabas ang katas.",
+    "it": "Tagliate grossolanamente il resto delle verdure e mettetelo nel frullatore con aglio, aceto e sale. Lasciate riposare 5 minuti per far uscire i succhi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Blend on high for 1-2 minutes until smooth, working in batches if needed. With the blades running, slowly pour in 3 tbsp oil to emulsify.",
+    "fil": "I-blend sa high nang 1-2 minuto hanggang makinis, pa-batch kung kailangan. Habang umaandar, dahan-dahang ibuhos ang 3 tbsp na mantika para mag-emulsify.",
+    "it": "Frullate alla massima velocità per 1-2 minuti fino a ottenere una crema liscia, in più riprese se serve. Con le lame in funzione, versate lentamente 3 cucchiai di olio per emulsionare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press through a fine sieve into a jug. Cover and refrigerate at least 2 hours until very cold.",
+    "fil": "Salain sa pinong salaan papunta sa pitsel. Takpan at ilagay sa ref nang hindi bababa sa 2 oras hanggang lumamig nang husto.",
+    "it": "Passate attraverso un colino fine in una caraffa. Coprite e mettete in frigorifero per almeno 2 ore, finché è freddissimo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir well and divide among chilled bowls. Spoon the reserved diced vegetables into the centers and finish with the remaining olive oil.",
+    "fil": "Haluing mabuti at hatiin sa malalamig na mangkok. Ilagay sa gitna ang itinabing tinadtad na gulay at tapusin ng natitirang olive oil.",
+    "it": "Mescolate bene e dividete in ciotole fredde. Mettete al centro le verdure a dadini tenute da parte e completate con l’olio d’oliva rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 50
+ },
+ "checked": [],
+ "unsure": " Also holds: sulphites."
+}

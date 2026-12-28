@@ -1,5 +1,5 @@
 import { ranked, type Taste } from '../../packages/calculation/plan.ts'
-import type { Basket, Dish, PlanRequest, Sort, Suggestion } from '../../packages/contracts/plan.ts'
+import type { Basket, Dish, Money, PlanRequest, Sort, Suggestion } from '../../packages/contracts/plan.ts'
 
 /** The plan as it stands, which the next steps are worked out from. */
 export type Standing = {
@@ -22,6 +22,11 @@ const OFFERED = 4
 /** Budgets are raised to a whole ten pesos, which is how people name one. */
 const ROUND = 1000
 
+/** The smallest budget people would name that covers this, or nothing where it passes the most allowed. */
+export function covering(total_minor: number, most: number): Money | null {
+  const amount_minor = Math.ceil(total_minor / ROUND) * ROUND
+  return amount_minor <= most ? { amount_minor, currency: 'PHP' } : null
+}
 /** The best dish's own day: each meal the budget still covers, with the dish that adds least. */
 export const dayOf = (best: Dish): PlanRequest['menu'] =>
   Object.fromEntries(best.day.flatMap((c) => (c.recipeId && c.fits !== 'over' ? [[c.meal, c.recipeId]] : [])))
@@ -48,10 +53,8 @@ export function nextSteps(now: Standing): Suggestion[] {
   const short = now.menu?.fits === 'over' || best.fits === 'over'
   if (short) {
     const least = now.menu?.total_minor ?? Math.min(...now.all.map(({ total_minor }) => total_minor))
-    const amount_minor = Math.ceil(least / ROUND) * ROUND
-    return amount_minor > now.budget && amount_minor <= now.most.budget
-      ? [{ kind: 'budget', change: { budget: { amount_minor, currency: 'PHP' } } }]
-      : []
+    const budget = covering(least, now.most.budget)
+    return budget && budget.amount_minor > now.budget ? [{ kind: 'budget', change: { budget } }] : []
   }
   const steps: Suggestion[] = []
   const day = dayOf(best)

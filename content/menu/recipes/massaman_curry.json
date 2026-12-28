@@ -1,0 +1,486 @@
+{
+  "id": "massaman_curry",
+  "about": {
+    "en": "A mild, rich Thai beef curry with coconut milk, potatoes, peanuts and warm spices. Served with rice.",
+    "fil": "Malinamnam at hindi masyadong maanghang na Thai beef curry na may gata, patatas, mani at mababangong pampalasa. May kanin.",
+    "it": "Un curry thailandese di manzo, ricco e delicato, con latte di cocco, patate, arachidi e spezie calde. Servito con riso."
+  },
+  "drink": {
+    "en": "Lemongrass tea",
+    "fil": "Tsaang tanglad",
+    "it": "Tisana alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 155,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Curry paste",
+        "fil": "Curry paste",
+        "it": "Pasta di curry"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong pulang sili",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "long and mild, seeds removed",
+            "fil": "mahaba at hindi maanghang, tanggal ang buto",
+            "it": "lunghi e dolci, senza semi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the chillies",
+            "fil": "Tubig para sa sili",
+            "it": "Acqua per i peperoncini"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Mace",
+            "fil": "Mace",
+            "it": "Macis"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "blades",
+            "fil": "piraso",
+            "it": "pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Nutmeg",
+            "fil": "Nutmeg",
+            "it": "Noce moscata"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Small red onions",
+            "fil": "Maliliit na pulang sibuyas",
+            "it": "Scalogni rossi piccoli"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "for the paste, chopped",
+            "fil": "para sa paste, hiniwa",
+            "it": "per la pasta, tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass stalks",
+            "fil": "Tanglad",
+            "it": "Gambi di citronella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "soft part, sliced",
+            "fil": "malambot na bahagi, hiniwa",
+            "it": "parte tenera, a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Galangal",
+            "fil": "Galangal (parang luya)",
+            "it": "Galanga"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp paste",
+            "fil": "Bagoong na hipon (shrimp paste)",
+            "it": "Pasta di gamberetti"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "halal label if you need it",
+            "fil": "may halal label kung kailangan",
+            "it": "con marchio halal se ti serve"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Curry",
+        "fil": "Curry",
+        "it": "Curry"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Beef chuck",
+            "fil": "Baka (chuck)",
+            "it": "Spalla di manzo"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in big cubes",
+            "fil": "halal, malalaking kubo",
+            "it": "halal, a cubi grandi"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Cinnamon stick",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom pods",
+            "fil": "Green cardamom",
+            "it": "Baccelli di cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Small potatoes",
+            "fil": "Maliliit na patatas",
+            "it": "Patate piccole"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "pelate"
+          }
+        },
+        {
+          "food": {
+            "en": "Small whole red onions",
+            "fil": "Buong maliliit na pulang sibuyas",
+            "it": "Cipolline rosse intere"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciate"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Binusang mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind paste",
+            "fil": "Tamarind paste",
+            "it": "Pasta di tamarindo"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "runny kind; much less if very thick",
+            "fil": "malabnaw; bawasan nang marami kung sobrang lapot",
+            "it": "del tipo fluido; molto meno se è densa"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the chillies in their hot water until soft.",
+        "fil": "Ibabad ang sili sa mainit na tubig hanggang lumambot.",
+        "it": "Metti i peperoncini a bagno nella loro acqua calda finché sono morbidi."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Toast cumin, coriander, cloves and mace in a dry pan. Grind with the nutmeg.",
+        "fil": "I-toast ang cumin, buto ng wansoy, clove at mace sa tuyong kawali. Gilingin kasama ang nutmeg.",
+        "it": "Tosta cumino, coriandolo, chiodi di garofano e macis in padella asciutta. Macina con la noce moscata."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Blend the chillies and water, chopped onions, garlic, lemongrass, galangal, shrimp paste and ground spices into a paste.",
+        "fil": "I-blend ang sili at tubig nito, hiniwang sibuyas, bawang, tanglad, galangal, shrimp paste at giniling na pampalasa hanggang maging paste.",
+        "it": "Frulla peperoncini con la loro acqua, scalogni tritati, aglio, citronella, galanga, pasta di gamberetti e spezie fino a una crema."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil 200 ml of the coconut milk in a big pot until oily. Fry the paste in it, stirring.",
+        "fil": "Pakuluan ang 200 ml ng gata sa malaking kaldero hanggang magmantika. Igisa roon ang paste, haluin.",
+        "it": "Fai bollire 200 ml del latte di cocco in una pentola grande finché lucido d'olio. Soffriggi la pasta mescolando."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir in the beef. Add the remaining coconut milk, water, cinnamon, star anise and cardamom. Cover and simmer gently.",
+        "fil": "Ihalo ang baka. Idagdag ang natirang gata, tubig, cinnamon, star anise at cardamom. Takpan at pakuluan nang mahina.",
+        "it": "Unisci il manzo. Aggiungi il resto del latte di cocco, l'acqua, cannella, anice e cardamomo. Copri e cuoci piano."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Add potatoes, whole onions and peanuts. Simmer until a fork goes easily into the beef and potatoes.",
+        "fil": "Idagdag ang patatas, buong sibuyas at mani. Pakuluan hanggang madaling tusukin ng tinidor ang baka at patatas.",
+        "it": "Aggiungi patate, cipolline e arachidi. Cuoci finché la forchetta entra facilmente in carne e patate."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Season with fish sauce, sugar and tamarind, tasting. Meanwhile simmer the rice in its water, covered.",
+        "fil": "Timplahan ng patis, asukal at sampalok, tikman. Samantala, isaing ang bigas sa tubig nito, may takip.",
+        "it": "Condisci con salsa di pesce, zucchero e tamarindo, assaggiando. Intanto cuoci il riso nella sua acqua, coperto."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Serve the curry over or beside the rice. Do not eat the whole spices.",
+        "fil": "Ihain ang curry sa ibabaw o tabi ng kanin. Huwag kainin ang buong pampalasa.",
+        "it": "Servi il curry sul riso o accanto. Non mangiare le spezie intere."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Simmer the beef until tender, well past 63 °C. Peanuts are in this dish. Cool leftover curry and rice quickly and refrigerate within 2 hours.",
+    "fil": "Pakuluan ang baka hanggang lumambot, lampas na sa 63 °C. May mani ang lutuing ito. Palamigin agad ang tirang curry at kanin at i-ref sa loob ng 2 oras.",
+    "it": "Cuoci il manzo finché è tenero, ben oltre 63 °C. Questo piatto contiene arachidi. Raffredda subito curry e riso avanzati e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/massaman-beef-curry-gaeng-matsaman",
+      "title": "Massaman beef curry (gaeng matsaman)"
+    },
+    {
+      "url": "https://diasporaco.com/blogs/recipes/massaman-curry",
+      "title": "Massaman curry"
+    }
+  ],
+  "unsure": "Garlic and shrimp paste are usual in the paste but are not clearly seen in the picture. The brown bottle is taken as fish sauce. Rice is added by me. There is only the ingredient picture. Only search extracts were read, amounts are my estimate and nobody has cooked it."
+}

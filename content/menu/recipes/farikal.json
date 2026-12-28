@@ -1,0 +1,155 @@
+{
+ "id": "farikal",
+ "place": {
+  "en": "Norwegian autumn kitchens",
+  "fil": "Mga kusinang pang-taglagas sa Norway",
+  "it": "Cucine d’autunno norvegesi"
+ },
+ "about": {
+  "en": "Fårikål marks the arrival of autumn lamb in Norway. Little water is needed because the cabbage releases its own sweet juices as it softens under the lid.",
+  "fil": "Ang fårikål ang hudyat ng pagdating ng autumn lamb sa Norway. Kaunting tubig lang ang kailangan dahil naglalabas ng sariling matamis na katas ang repolyo habang lumalambot sa ilalim ng takip.",
+  "it": "Il fårikål segna l’arrivo dell’agnello d’autunno in Norvegia. Serve poca acqua, perché il cavolo rilascia i suoi succhi dolci mentre si ammorbidisce sotto il coperchio."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "Lamb, cabbage, broth and potatoes",
+  "fil": "Lamb, repolyo, sabaw at patatas",
+  "it": "Agnello, cavolo, brodo e patate"
+ },
+ "minutes": {
+  "total": 165,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 465,
+  "protein": 35,
+  "carbs": 40,
+  "fat": 19,
+  "saturated": 8,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Bone-in lamb shoulder pieces",
+      "fil": "Mga piraso ng lamb shoulder na may buto",
+      "it": "Spalla d’agnello a pezzi con l’osso"
+     },
+     "amount": {
+      "min": "1.5",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Firm green cabbage",
+      "fil": "Matigas na berdeng repolyo",
+      "it": "Cavolo cappuccio verde ben sodo"
+     },
+     "amount": {
+      "min": "1.5",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole black peppercorns",
+      "fil": "Buong black peppercorn",
+      "it": "Pepe nero in grani"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Small potatoes",
+      "fil": "Maliliit na patatas",
+      "it": "Patate piccole"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "scrubbed",
+      "fil": "kinuskos at hinugasan",
+      "it": "ben spazzolate"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Remove any damaged cabbage leaves. Cut the head into thick wedges, leaving a little core attached so the leaves stay together. Choose a pot with a tight lid and room for the layers.",
+    "fil": "Alisin ang mga sirang dahon ng repolyo. Hiwain ang ulo sa makakapal na wedge, may kaunting core para hindi maghiwalay ang dahon. Pumili ng kaldero na masikip ang takip at kasya ang mga patong.",
+    "it": "Eliminate le foglie di cavolo rovinate. Tagliate il cavolo a spicchi spessi, lasciando un po’ di torsolo perché le foglie restino unite. Scegliete una pentola con coperchio ben aderente e spazio per gli strati."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Place the fattiest pieces of lamb fat-side down in the cold pot. Cover with cabbage wedges and scatter with peppercorns and a little salt. Alternate lamb and cabbage, using 1½ tsp salt in all and ending with cabbage.",
+    "fil": "Ilagay ang pinakamatabang piraso ng lamb na nakababa ang taba sa malamig na kaldero. Takpan ng repolyo at budburan ng paminta at kaunting asin. Salitan ang lamb at repolyo, gamit ang 1½ tsp asin sa kabuuan at repolyo ang huli.",
+    "it": "Mettete nella pentola fredda i pezzi di agnello più grassi, con il grasso verso il basso. Coprite con spicchi di cavolo e cospargete con il pepe in grani e un po’ di sale. Alternate agnello e cavolo, usando in tutto 1½ cucchiaini di sale e terminando con il cavolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour in the water, bring to a boil, then cover and turn down to a gentle simmer. Cook for 2-2½ hours, checking the liquid occasionally, until the lamb slips from the bone and the cabbage is silky.",
+    "fil": "Ibuhos ang tubig, pakuluin, saka takpan at hinaan para mahinang kulo. Lutuin nang 2-2½ oras, sinisilip paminsan-minsan ang sabaw, hanggang humiwalay ang lamb sa buto at parang seda ang repolyo.",
+    "it": "Versate l’acqua, portate a bollore, poi coprite e abbassate a un leggero sobbollire. Cuocete per 2-2½ ore, controllando ogni tanto il liquido, finché l’agnello si stacca dall’osso e il cavolo è setoso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "For the last 20 minutes, boil the potatoes separately in water with the remaining salt. Drain. Spoon the lamb and cabbage into bowls, ladle over the clear juices and serve with potatoes. Watch for whole peppercorns.",
+    "fil": "Sa huling 20 minuto, pakuluan nang hiwalay ang patatas sa tubig na may natitirang asin. Patuluin. Isandok ang lamb at repolyo sa mga bowl, buhusan ng malinaw na sabaw at ihain kasama ang patatas. Mag-ingat sa mga buong paminta.",
+    "it": "Negli ultimi 20 minuti lessate le patate a parte in acqua con il sale rimasto. Scolatele. Distribuite agnello e cavolo nelle ciotole, versate il brodo limpido e servite con le patate. Fate attenzione ai grani di pepe interi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 98
+ },
+ "checked": [],
+ "unsure": ""
+}

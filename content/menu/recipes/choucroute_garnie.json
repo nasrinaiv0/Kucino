@@ -1,0 +1,245 @@
+{
+ "id": "choucroute_garnie",
+ "place": {
+  "en": "Alsace",
+  "fil": "Alsace",
+  "it": "Alsazia"
+ },
+ "about": {
+  "en": "In Alsace, wine and juniper soften the sharp edge of fermented cabbage. Several kinds of smoked pork share the cooking pot and lend their juices to the choucroute.",
+  "fil": "Sa Alsace, pinalalambot ng wine at juniper ang matalas na asim ng binurong repolyo. Iba-ibang smoked na baboy ang kasama sa kaldero at nagbibigay ng katas sa choucroute.",
+  "it": "In Alsazia vino e ginepro addolciscono la punta aspra del cavolo fermentato. Diversi tagli di maiale affumicato condividono la pentola e cedono i loro succhi alla choucroute."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 frankfurter plus pork, cabbage and potato",
+  "fil": "1 frankfurter at baboy, repolyo at patatas",
+  "it": "1 würstel più maiale, cavolo e patata"
+ },
+ "minutes": {
+  "total": 110,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 725,
+  "protein": 41,
+  "carbs": 39,
+  "fat": 44,
+  "saturated": 15,
+  "fibre": 9
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Drained sauerkraut",
+      "fil": "Pinatulong sauerkraut",
+      "it": "Crauti sgocciolati"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked slab bacon",
+      "fil": "Buong smoked bacon",
+      "it": "Pancetta affumicata in un pezzo"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 6 pieces",
+      "fil": "hiniwa sa 6 na piraso",
+      "it": "in 6 pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettata"
+     }
+    },
+    {
+     "food": {
+      "en": "Juniper berries",
+      "fil": "Juniper berry",
+      "it": "Bacche di ginepro"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "lightly crushed",
+      "fil": "bahagyang dinikdik",
+      "it": "leggermente schiacciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaves",
+      "fil": "Dahon ng laurel",
+      "it": "Foglie di alloro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry Riesling",
+      "fil": "Dry Riesling",
+      "it": "Riesling secco"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked smoked pork loin",
+      "fil": "Lutong smoked pork loin",
+      "it": "Lonza di maiale affumicata cotta"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked smoked pork sausage",
+      "fil": "Lutong smoked pork sausage",
+      "it": "Salsiccia di maiale affumicata cotta"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked Strasbourg frankfurters",
+      "fil": "Lutong Strasbourg frankfurter",
+      "it": "Würstel di Strasburgo cotti"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small waxy potatoes",
+      "fil": "Maliliit na waxy na patatas",
+      "it": "Patate piccole a pasta soda"
+     },
+     "amount": {
+      "min": "900",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "pelate"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Taste sauerkraut. If very salty, rinse briefly and squeeze dry. In a heavy casserole, brown bacon over medium heat for 5 minutes. Lift out and soften onion in the fat for 6 minutes.",
+    "fil": "Tikman ang sauerkraut. Kung sobrang alat, banlawan saglit at pigain. Sa mabigat na kaserola, i-brown ang bacon sa medium na apoy nang 5 minuto. Hanguin at palambutin ang sibuyas sa mantika nang 6 minuto.",
+    "it": "Assaggiate i crauti. Se sono molto salati, sciacquateli brevemente e strizzateli. In una casseruola pesante, rosolate la pancetta a fuoco medio per 5 minuti. Toglietela e fate appassire la cipolla nel grasso per 6 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add cabbage, juniper and bay. Bury the bacon in the cabbage. Pour in wine and water. Cover and simmer gently for 50 minutes, adding water if needed.",
+    "fil": "Idagdag ang repolyo, juniper at laurel. Ibaon ang bacon sa repolyo. Ibuhos ang wine at tubig. Takpan at pakuluin nang marahan nang 50 minuto, dagdagan ng tubig kung kailangan.",
+    "it": "Aggiungete cavolo, ginepro e alloro. Affondate la pancetta nel cavolo. Versate vino e acqua. Coprite e fate sobbollire piano 50 minuti, unendo acqua se serve."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice the loin thickly. Brown the smoked sausage in a skillet, then cut into six pieces. Nestle both in the cabbage and simmer, covered, for 20 minutes.",
+    "fil": "Hiwain nang makapal ang pork loin. I-brown ang smoked sausage sa kawali, saka hiwain sa anim. Isiksik ang dalawa sa repolyo at pakuluin nang marahan, may takip, nang 20 minuto.",
+    "it": "Tagliate la lonza a fette spesse. Rosolate la salsiccia affumicata in padella, poi tagliatela in sei pezzi. Affondate entrambe nel cavolo e fate sobbollire, coperto, per 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile cover potatoes with cold water. Bring to a simmer and cook until easily pierced, 15-20 minutes. Drain.",
+    "fil": "Habang hinihintay, takpan ang patatas ng malamig na tubig. Pakuluin nang marahan at lutuin hanggang madaling tusukin, 15-20 minuto. Patuluin.",
+    "it": "Intanto coprite le patate con acqua fredda. Portate a leggero bollore e cuocete finché si infilzano facilmente, 15-20 minuti. Scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lay frankfurters on the cabbage for the last 8 minutes. Check all meats are steaming hot, 74°C throughout. Remove bay and arrange cabbage, meat and potatoes on a platter.",
+    "fil": "Ipatong ang frankfurter sa repolyo sa huling 8 minuto. Tiyaking umuusok sa init ang lahat ng karne, 74°C hanggang loob. Alisin ang laurel at ayusin ang repolyo, karne at patatas sa bandehado.",
+    "it": "Adagiate i würstel sul cavolo per gli ultimi 8 minuti. Controllate che tutte le carni siano fumanti, a 74°C fino al cuore. Togliete l’alloro e disponete cavolo, carni e patate su un piatto da portata."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 37
+ },
+ "checked": [],
+ "unsure": "Frankfurters and sausages may contain mustard or celery. The smoked loin is already cooked, so 'whole' was removed. Also holds: sulphites."
+}

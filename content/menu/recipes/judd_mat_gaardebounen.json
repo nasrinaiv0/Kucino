@@ -1,0 +1,249 @@
+{
+ "id": "judd_mat_gaardebounen",
+ "about": {
+  "en": "In Luxembourg, smoked pork collar shares the plate with broad beans scented with summer savory. A little of the poaching liquor ties the creamy sauce to the meat.",
+  "fil": "Sa Luxembourg, ang smoked na pork collar ay kasama sa plato ng broad beans na pinabango ng summer savory. Ang kaunting pinaglagaan ang nagdudugtong sa creamy na sarsa at sa karne.",
+  "it": "In Lussemburgo, la coppa di maiale affumicata divide il piatto con fave profumate alla santoreggia. Un po’ del brodo di cottura lega la salsa cremosa alla carne."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "2 slices of pork, beans and potatoes",
+  "fil": "2 hiwa ng baboy, beans at patatas",
+  "it": "2 fette di maiale, fave e patate"
+ },
+ "minutes": {
+  "total": 150,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 679,
+  "protein": 41,
+  "carbs": 39,
+  "fat": 41,
+  "saturated": 17,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Smoked pork collar",
+      "fil": "Smoked na pork collar",
+      "it": "Coppa di maiale affumicata"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "ready for boiling",
+      "fil": "handa nang pakuluan",
+      "it": "pronta da lessare"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati sa dalawa",
+      "it": "a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut into chunks",
+      "fil": "hiniwa sa malalaking piraso",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Leek",
+      "fil": "Leek",
+      "it": "Porro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "washed and sliced",
+      "fil": "hinugasan at hiniwa",
+      "it": "lavato e affettato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus more if needed",
+      "fil": "dagdagan pa kung kailangan",
+      "it": "più altra se serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled potatoes",
+      "fil": "Binalatang patatas",
+      "it": "Patate pelate"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hinati sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Shelled young broad beans",
+      "fil": "Batang broad beans na tinanggal sa pod",
+      "it": "Fave novelle sgranate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped summer savory",
+      "fil": "Tinadtad na summer savory",
+      "it": "Santoreggia tritata"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the pork. Put it in a deep pot with the onion, carrot and leek. Cover with cold water, bring slowly to a simmer and skim off any foam.",
+    "fil": "Banlawan ang baboy. Ilagay sa malalim na kaldero kasama ang sibuyas, carrot at leek. Takpan ng malamig na tubig, dahan-dahang pakuluin at alisin ang bula.",
+    "it": "Sciacquate il maiale. Mettetelo in una pentola profonda con cipolla, carota e porro. Coprite con acqua fredda, portate lentamente a leggero bollore e schiumate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and simmer gently for 1½-2 hours, until fork-tender and at least 71°C inside. Rest the pork for 10 minutes. Strain 400 ml broth, diluting with water if salty.",
+    "fil": "Takpan at pakuluan nang mahina 1½-2 oras, hanggang malambot sa tinidor at hindi bababa sa 71°C ang loob. Ipahinga ang baboy 10 minuto. Magsala ng 400 ml na sabaw, haluan ng tubig kung maalat.",
+    "it": "Coprite e fate sobbollire dolcemente per 1½-2 ore, finché è tenero alla forchetta e ad almeno 71°C all’interno. Lasciate riposare il maiale 10 minuti. Filtrate 400 ml di brodo, diluendolo con acqua se è salato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, boil potatoes in a separate pan until tender, about 20 minutes. Drain. Blanch the beans for 3 minutes, cool and slip off the tough outer skins.",
+    "fil": "Samantala, pakuluan ang patatas sa hiwalay na kaserola hanggang malambot, mga 20 minuto. Salain. I-blanch ang beans 3 minuto, palamigin at talupan ng matigas na balat sa labas.",
+    "it": "Intanto lessate le patate in un’altra pentola finché sono tenere, circa 20 minuti. Scolatele. Sbollentate le fave per 3 minuti, raffreddatele e togliete la buccia esterna dura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt butter in a saucepan. Stir in flour for 2 minutes. Gradually whisk in the reserved broth and simmer for 5 minutes.",
+    "fil": "Tunawin ang butter sa kaserola. Ihalo ang harina 2 minuto. Unti-unting ibuhos ang itinabing sabaw habang binabati at pakuluan nang mahina 5 minuto.",
+    "it": "Sciogliete il burro in un pentolino. Mescolatevi la farina per 2 minuti. Versate gradualmente il brodo tenuto da parte mescolando con la frusta e fate sobbollire 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add cream, beans, savory and pepper. Simmer until beans are tender, about 5 minutes. Slice pork across the grain into 12 slices. Serve with beans and potatoes.",
+    "fil": "Idagdag ang cream, beans, savory at paminta. Pakuluan nang mahina hanggang malambot ang beans, mga 5 minuto. Hiwain ang baboy nang pasalungat sa himaymay sa 12 hiwa. Ihain kasama ang beans at patatas.",
+    "it": "Unite panna, fave, santoreggia e pepe. Fate sobbollire finché le fave sono tenere, circa 5 minuti. Tagliate il maiale contro fibra in 12 fette. Servite con fave e patate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 139
+ },
+ "checked": [],
+ "unsure": "Broad beans can be dangerous for people with favism (G6PD deficiency)."
+}

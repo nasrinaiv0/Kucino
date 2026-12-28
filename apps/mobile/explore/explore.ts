@@ -4,9 +4,12 @@ import { tally } from '../hearts/tally.ts'
 import { Search } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
+import { type Book, inBook } from '../menu/books.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { soonValues } from '../menu/find.ts'
 import { soonShelf } from '../menu/shelf.ts'
+import { bookCard, bookLink, bookName } from '../menu/table.ts'
+import { readWish } from '../plan/wish.ts'
 import { glass } from '../shell/material.ts'
 import { recipeNotice } from '../shell/notice.ts'
 import type { Page } from '../shell/page.ts'
@@ -24,6 +27,8 @@ type Actions = {
   amount: (servings: number | null, portions: string) => string
   excluded: Set<string>
 }
+/** Full rows for two, three, four or six in a row. The rest are on the menu's own page. */
+const TABLE_SHOWN = 12
 const NOBODY: ReadonlySet<string> = new Set()
 
 export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly Soon[] = []): Page {
@@ -82,8 +87,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       }))
   }
   /**
-   * Coming dishes that fit. They have no recipe to save or to have cooked, only to look forward
-   * to. What is in them is not known yet, so none is shown to someone who hides an ingredient.
+   * Dishes of the menu that fit. They are not kept among the saved or the cooked ones, and the
+   * cards do not know every ingredient, so none is shown to someone who hides one.
    */
   const later = (wanted: Choice) =>
     shelf === 'all' && !excluded.size
@@ -113,9 +118,25 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
         reset,
       })
     const none = !found.length && !coming.length
-    results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open))))
+    const food = readWish()
+    results.replaceChildren(...(none ? [empty()] : found.map((entry) => tile(entry, open, food))))
     results.hidden = !found.length && !none
-    waiting.show(coming, typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0))
+    const looking = typed() !== '' || Object.values(choice).some((chosen) => chosen.size > 0)
+    // A dish on two menus is shown once. The large one is a card until someone looks for something.
+    const table = inBook(coming, 'vegetarian')
+    const europe = inBook(coming, 'europe').filter((dish) => !table.includes(dish))
+    book.hidden = looking || !europe.length
+    served.show(table, looking)
+    inEurope.show(looking ? europe : [], looking)
+    const rest = coming.filter((dish) => !table.includes(dish) && !europe.includes(dish))
+    others.show(
+      rest.filter(({ recipe }) => recipe),
+      looking,
+    )
+    waiting.show(
+      rest.filter(({ recipe }) => !recipe),
+      looking,
+    )
     filter.update(found.length + coming.length)
     kinds.update()
     note.hidden = shelf !== 'all' || !choice.type.has('special')
@@ -125,7 +146,15 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     history.replaceState(history.state, '', address('#/explore', choice))
     kinds.reveal()
   }
+  /** On neither of the two menus, and ready to cook. */
+  const others = soonShelf(origin, { title: t('Dishes', 'Mga putahe', 'Piatti') })
+  /** Only dishes whose recipe is still to come may promise one. */
   const waiting = soonShelf(origin)
+  const onMenu = (menu: Book) =>
+    soonShelf(origin, { title: bookName(menu), link: bookLink(menu), first: TABLE_SHOWN })
+  const served = onMenu('vegetarian')
+  const inEurope = onMenu('europe')
+  const book = el('section', 'on-table', bookCard('europe', soon))
   const filter = dishFilter({
     cards: kitchen.cards,
     choice,
@@ -189,6 +218,10 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       note,
       offline,
       results,
+      book,
+      inEurope.root,
+      served.root,
+      others.root,
       waiting.root,
     ),
     actions.bar('explore'),

@@ -1,0 +1,429 @@
+{
+ "id": "green_curry",
+ "about": {
+  "en": "Chicken and Thai aubergines in a green chilli and coconut milk curry with sweet basil. Served with jasmine rice.",
+  "fil": "Manok at talong na Thai sa gata na may berdeng sili at Thai basil. Kasama ang jasmine rice.",
+  "it": "Pollo e melanzane thai in un curry di peperoncino verde e latte di cocco, con basilico thai. Servito con riso jasmine."
+ },
+ "drink": {
+  "en": "Iced water with lime",
+  "fil": "Malamig na tubig na may dayap",
+  "it": "Acqua fredda con lime"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 35,
+  "cook": 30,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Curry paste",
+    "fil": "Curry paste",
+    "it": "Pasta di curry"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Green chillies",
+      "fil": "Berdeng sili",
+      "it": "Peperoncini verdi"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "seeded for less heat",
+      "fil": "tanggalan ng buto kung ayaw ng sobrang anghang",
+      "it": "senza semi per meno piccante"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemongrass",
+      "fil": "Tanglad",
+      "it": "Citronella"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "soft part, sliced",
+      "fil": "malambot na parte, hiniwa",
+      "it": "parte tenera, a fettine"
+     }
+    },
+    {
+     "food": {
+      "en": "Galangal",
+      "fil": "Galangal",
+      "it": "Galanga"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Coriander roots",
+      "fil": "Ugat ng wansoy",
+      "it": "Radici di coriandolo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Kaffir lime peel",
+      "fil": "Balat ng kaffir lime",
+      "it": "Scorza di lime kaffir"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiata"
+     }
+    },
+    {
+     "food": {
+      "en": "Shallots",
+      "fil": "Sibuyas na tagalog",
+      "it": "Scalogni"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground coriander",
+      "fil": "Giniling na buto ng wansoy",
+      "it": "Coriandolo in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cumin",
+      "fil": "Cumin powder",
+      "it": "Cumino in polvere"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "White pepper",
+      "fil": "Puting paminta",
+      "it": "Pepe bianco"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Shrimp paste",
+      "fil": "Bagoong alamang (shrimp paste)",
+      "it": "Pasta di gamberetti"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Curry",
+    "fil": "Curry",
+    "it": "Curry"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless chicken thighs",
+      "fil": "Hita ng manok na walang buto",
+      "it": "Cosce di pollo disossate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal, in bite-size pieces",
+      "fil": "halal, hiwang pang-isang subo",
+      "it": "halal, a bocconi"
+     }
+    },
+    {
+     "food": {
+      "en": "Coconut milk",
+      "fil": "Gata",
+      "it": "Latte di cocco"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "not shaken",
+      "fil": "huwag alugin",
+      "it": "non agitato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thai aubergines",
+      "fil": "Talong na Thai",
+      "it": "Melanzane thai"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hinati sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Pea aubergines",
+      "fil": "Maliliit na talong (pea aubergine)",
+      "it": "Melanzane pisello"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Kaffir lime leaves",
+      "fil": "Dahon ng kaffir lime",
+      "it": "Foglie di lime kaffir"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "torn",
+      "fil": "pinunit",
+      "it": "spezzate"
+     }
+    },
+    {
+     "food": {
+      "en": "Fish sauce",
+      "fil": "Patis",
+      "it": "Salsa di pesce"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Palm sugar",
+      "fil": "Palm sugar (panutsa)",
+      "it": "Zucchero di palma"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Thai sweet basil",
+      "fil": "Thai basil",
+      "it": "Basilico thai"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Red chilli",
+      "fil": "Siling pula",
+      "it": "Peperoncino rosso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fettine"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Jasmine rice",
+      "fil": "Bigas na jasmine",
+      "it": "Riso jasmine"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer the rice in its water with the lid on, until soft.",
+    "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+    "it": "Cuoci il riso nella sua acqua, coperto, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Pound or blend the green chillies with all the other paste ingredients until smooth. If blending, add a spoonful of the water.",
+    "fil": "Dikdikin o i-blend ang berdeng sili kasama ang lahat ng sangkap ng paste hanggang pino. Kung blender, dagdagan ng isang kutsara mula sa tubig.",
+    "it": "Pesta o frulla i peperoncini verdi con tutti gli altri ingredienti della pasta fino a renderla liscia. Se frulli, aggiungi un cucchiaio dell'acqua."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Scoop the thick coconut cream into a pot. Heat until oily, then fry the paste in it until fragrant.",
+    "fil": "Ilagay ang makapal na gata sa kaldero. Initin hanggang magmantika, saka igisa ang paste hanggang bumango.",
+    "it": "Metti la parte densa del cocco in pentola. Scalda finché lascia l'olio, poi soffriggi la pasta finché profuma."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Add the chicken and stir until coated.",
+    "fil": "Ilagay ang manok at haluin hanggang mabalutan.",
+    "it": "Aggiungi il pollo e mescola finché è ben rivestito."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Pour in the rest of the coconut milk and water. Add both aubergines and lime leaves. Simmer gently.",
+    "fil": "Ibuhos ang natirang gata at tubig. Ilagay ang dalawang uri ng talong at dahon ng lime. Pakuluan nang mahina.",
+    "it": "Versa il resto del cocco e l'acqua. Unisci le due melanzane e le foglie di lime. Sobbolli piano."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Check the thickest chicken piece reads 74°C and has no pink, and the aubergines are tender. If not, simmer longer.",
+    "fil": "Siguraduhing 74°C ang pinakamakapal na manok at walang pink, at malambot na ang talong. Kung hindi pa, pakuluan pa.",
+    "it": "Controlla che il pezzo di pollo più grosso segni 74°C senza parti rosa e che le melanzane siano tenere. Se no, cuoci ancora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Season with fish sauce and palm sugar. Stir in basil and red chilli, turn off the heat and serve with rice.",
+    "fil": "Timplahan ng patis at palm sugar. Ihalo ang basil at siling pula, patayin ang apoy at ihain kasama ng kanin.",
+    "it": "Condisci con salsa di pesce e zucchero di palma. Unisci basilico e peperoncino rosso, spegni e servi con il riso."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the chicken to 74°C in the middle. Wash hands, board and knife after raw chicken. Put leftover curry and rice in the fridge within 2 hours.",
+  "fil": "Lutuin ang manok hanggang 74°C sa gitna. Hugasan ang kamay, sangkalan at kutsilyo pagkatapos ng hilaw na manok. Ilagay sa ref ang tirang curry at kanin sa loob ng 2 oras.",
+  "it": "Cuoci il pollo fino a 74°C al centro. Lava mani, tagliere e coltello dopo il pollo crudo. Metti in frigo curry e riso avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.recipetineats.com/thai-green-curry/comment-page-2/",
+   "title": "Thai Green Curry - RecipeTin Eats"
+  },
+  {
+   "url": "https://www.deliciousmagazine.co.uk/recipes/green-chicken-curry/",
+   "title": "Green chicken curry - delicious magazine"
+  },
+  {
+   "url": "https://norecipes.com/green-curry-chicken-recipe/",
+   "title": "Green curry chicken - No Recipes"
+  }
+ ],
+ "unsure": "Shrimp paste, cumin, pepper, garlic and shallots are not visible in the ingredients picture but belong in the usual paste. Rice is added as the usual side. Halal depends also on the bought shrimp paste and fish sauce being plain. Only search extracts were read. Nobody has cooked this yet."
+}

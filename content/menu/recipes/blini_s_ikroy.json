@@ -1,0 +1,217 @@
+{
+ "id": "blini_s_ikroy",
+ "place": {
+  "en": "European Russian blini tradition",
+  "fil": "Tradisyon ng blini sa European Russia",
+  "it": "Tradizione dei blini della Russia europea"
+ },
+ "about": {
+  "en": "During Maslenitsa, families in Russia gather around stacks of pancakes. A little buckwheat adds a nutty note to these thin yeast blini, served with chilled salmon roe.",
+  "fil": "Tuwing Maslenitsa, nagtitipon ang mga pamilya sa Russia sa paligid ng patong-patong na pancake. Kaunting buckwheat ang nagbibigay ng lasang parang nuts sa manipis na yeast blini na ito, na inihahain kasama ng pinalamig na salmon roe.",
+  "it": "Durante la Maslenitsa, in Russia le famiglie si riuniscono intorno a pile di frittelle. Un po’ di grano saraceno dà una nota di nocciola a questi blini sottili lievitati, serviti con uova di salmone fredde."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "2 blini with sour cream and salmon roe",
+  "fil": "2 blini na may sour cream at salmon roe",
+  "it": "2 blini con panna acida e uova di salmone"
+ },
+ "minutes": {
+  "total": 110,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 324,
+  "protein": 12,
+  "carbs": 30,
+  "fat": 17,
+  "saturated": 9,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Buckwheat flour",
+      "fil": "Buckwheat flour",
+      "it": "Farina di grano saraceno"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "12",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "lukewarm",
+      "fil": "maligamgam",
+      "it": "tiepido"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted, divided",
+      "fil": "tinunaw, hinati",
+      "it": "fuso, diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Sour cream",
+      "fil": "Sour cream",
+      "it": "Panna acida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pasteurized salmon roe",
+      "fil": "Pasteurized salmon roe",
+      "it": "Uova di salmone pastorizzate"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chilled",
+      "fil": "pinalamig",
+      "it": "fredde"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve the yeast and sugar in 150 ml milk. Whisk in 50 g plain flour, cover and let stand for 15 minutes until bubbly.",
+    "fil": "Tunawin ang yeast at asukal sa 150 ml na gatas. Batihin papasok ang 50 g na harina (plain flour), takpan at hayaan nang 15 minuto hanggang bumula.",
+    "it": "Sciogliete il lievito e lo zucchero in 150 ml di latte. Incorporate con la frusta 50 g di farina 00, coprite e lasciate riposare 15 minuti, finché si formano le bolle."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix in the remaining milk and plain flour, buckwheat flour, eggs, salt and half the butter. Cover and leave in a warm spot for 45-60 minutes, until foamy.",
+    "fil": "Ihalo ang natirang gatas at plain flour, buckwheat flour, itlog, asin at kalahati ng butter. Takpan at iwan sa mainit-init na lugar nang 45-60 minuto, hanggang bumula nang husto.",
+    "it": "Unite il latte e la farina 00 rimasti, la farina di grano saraceno, le uova, il sale e metà del burro. Coprite e lasciate in un luogo tiepido per 45-60 minuti, finché la pastella è spumosa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a 20 cm skillet over medium heat. Brush lightly with butter. Swirl in about 60 ml batter to coat the bottom thinly.",
+    "fil": "Painitin ang 20 cm na kawali sa katamtamang apoy. Pahiran ng kaunting butter. Ibuhos at paikutin ang mga 60 ml na batter para manipis na matakpan ang ilalim.",
+    "it": "Scaldate una padella di 20 cm a fuoco medio. Spennellatela leggermente di burro. Versate circa 60 ml di pastella e ruotate per coprire il fondo con uno strato sottile."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook for 1-2 minutes, until tiny holes open and the surface sets. Flip and cook the second side for 30-45 seconds until golden. Repeat for 12 blini, buttering as needed.",
+    "fil": "Lutuin nang 1-2 minuto, hanggang may lumitaw na maliliit na butas at tumigas ang ibabaw. Baligtarin at lutuin ang kabila nang 30-45 segundo hanggang golden. Ulitin para sa 12 blini, at magpahid ng butter kung kailangan.",
+    "it": "Cuocete per 1-2 minuti, finché si aprono piccoli fori e la superficie si rapprende. Girate e cuocete il secondo lato per 30-45 secondi, finché è dorato. Ripetete per 12 blini, imburrando quando serve."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stack under a clean towel. Fold the warm blini in quarters. Add cold sour cream and a small spoonful of salmon roe just before eating.",
+    "fil": "Pagpatung-patungin sa ilalim ng malinis na tuwalya. Itupi ang mainit-init na blini sa apat. Lagyan ng malamig na sour cream at isang maliit na kutsara ng salmon roe bago kainin.",
+    "it": "Impilate sotto un canovaccio pulito. Piegate i blini tiepidi in quattro. Aggiungete panna acida fredda e un cucchiaino di uova di salmone appena prima di mangiare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 167
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -1,9 +1,10 @@
 import { animate } from 'motion/mini'
 import type { Local, Recipe, Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
-import { portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
+import { minutes, portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
 import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
+import { warned } from './diet/sign.ts'
 import { allergyNotice } from './facts/allergy.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
 import { photosFor } from './gallery/photos.ts'
@@ -15,7 +16,6 @@ import {
   ArrowLeft,
   BookOpen,
   CookingPot,
-  Ellipsis,
   ForkKnife,
   Minus,
   Play,
@@ -29,6 +29,7 @@ import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
+import { meLink } from './shell/me.ts'
 import { keepPlace } from './shell/place.ts'
 import { segmented } from './shell/segments.ts'
 import {
@@ -58,7 +59,6 @@ type Actions = {
   browse: () => void
   /** The page that led here, when the way back is there and not to the collection. */
   back: { name: string; go: () => void } | null
-  settings: () => void
   cook: (data: Scaled, resume?: Session) => void
   step: (delta: number) => void
   /** Cooks the same dish with another meat, for the amount already chosen. */
@@ -91,9 +91,6 @@ export function optional(may: boolean | undefined, note: string) {
   return note
     ? fill(t('Optional. {note}', 'Opsiyonal. {note}', 'Facoltativo. {note}'), { note })
     : t('Optional', 'Opsiyonal', 'Facoltativo')
-}
-export function minutes(value: number) {
-  return fill(t('{n} min', '{n} min', '{n} min'), { n: new Intl.NumberFormat(writing).format(value) })
 }
 function skill(recipe: Recipe) {
   switch (recipe.difficulty) {
@@ -296,7 +293,7 @@ export class Detail {
       this.#status,
       this.#tip,
       this.#heading(),
-      card.facts && allergyNotice(card.facts.allergens),
+      card.facts && allergyNotice(card.facts.allergens, warned(card, null)),
       photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
       this.#nav,
       el('div', 'columns', pantry, method),
@@ -330,8 +327,6 @@ export class Detail {
     const title = el('h1', '', local(recipe.title))
     title.id = 'title'
     const level = skill(recipe)
-    const label = t('Settings', 'Mga setting', 'Impostazioni')
-    const options = button('circle options', label, this.#actions.settings, icon(Ellipsis))
     const facts = el(
       'div',
       'metadata',
@@ -358,7 +353,7 @@ export class Detail {
     return el(
       'header',
       'intro',
-      el('div', 'title-row', title, this.#heart.root, options),
+      el('div', 'title-row', title, this.#heart.root, meLink()),
       facts,
       alsoCookedBy(this.#card.id),
     )
@@ -661,6 +656,14 @@ export class Detail {
       : t('Start cooking', 'Simulan ang pagluto', 'Inizia a cucinare')
     const start = action(label, active ? Play : CookingPot, () => this.#actions.cook(this.#data, active))
     this.#guide.replaceChildren(start)
+  }
+  /** What is lost when the page is made again: for how many it is shown, and how far it was read. */
+  get place() {
+    const usual = this.#requested === String(this.#data.recipe.servings ?? 1)
+    return { portions: usual ? undefined : this.#requested, top: this.#scroll.scrollTop }
+  }
+  returnTo(top: number) {
+    this.#scroll.scrollTo({ top, behavior: 'instant' })
   }
   focusSwap() {
     this.#swap?.focus({ preventScroll: true })

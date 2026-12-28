@@ -11,6 +11,8 @@ import {
 import type { Recipe } from '../../packages/contracts/recipe.ts'
 import { allergensOf, mayHold } from '../../packages/domain/allergens.ts'
 import { slug } from '../../packages/domain/catalog.ts'
+import { type Diet, suitedTo, suits } from '../../packages/domain/diet.ts'
+import { HALAL } from '../../packages/domain/halal.ts'
 
 const value = z.number().nonnegative()
 const maybe = value.nullable()
@@ -67,6 +69,7 @@ const load = (name: string): unknown => JSON.parse(readFileSync(`content/${name}
 export class Facts {
   #foods = foodBook.parse(load('nutrition'))
   #allergens = allergenBook.parse(load('allergens'))
+  #halal = z.record(slug, z.enum(HALAL)).parse(load('halal'))
   #sizes = sizes.parse(load('prices')).items
   #meals = meals.parse(load('meals'))
   /** What "balanced" means, and who says so. */
@@ -76,6 +79,10 @@ export class Facts {
   /** Whether these ingredients have, or may have, something a person is allergic to. */
   risks(ingredients: readonly string[], allergies: readonly Allergen[]) {
     return mayHold(ingredients, allergies, this.#allergens)
+  }
+  /** Whether everything in it is known to suit this way of eating (packages/domain/diet.ts). */
+  suits(ingredients: readonly string[], diet: Diet) {
+    return suits(suitedTo(ingredients, { halal: this.#halal, allergens: this.#allergens }), diet)
   }
   of(recipe: Recipe): DishFacts {
     return {

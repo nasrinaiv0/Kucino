@@ -1,8 +1,10 @@
 /** Checks how each recipe is shelved in Explore, and adds what its recipe and the planner say. */
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
+import { allergenBook } from '../apps/api/facts.ts'
 import { MAINS, SERVED, type Shelving, TYPES } from '../apps/mobile/explore/facets.ts'
 import { MEALS } from '../packages/contracts/plan.ts'
+import { suitedTo } from '../packages/domain/diet.ts'
 import { HALAL, halalOf } from '../packages/domain/halal.ts'
 
 const shelves = z.record(
@@ -35,10 +37,12 @@ export async function shelfLibrary(
   ids: string[],
   meals = 'content/meals.json',
   halal = 'content/halal.json',
+  allergens = 'content/allergens.json',
 ): Promise<Record<string, Shelving>> {
   const all = shelves.parse(await read(file))
   const suits = suited.parse(await read(meals))
   const allowed = statuses.parse(await read(halal))
+  const risky = allergenBook.parse(await read(allergens))
   const unknown = Object.keys(all).filter((id) => !ids.includes(id))
   if (unknown.length) throw new Error(`Shelved but not published: ${unknown.join(', ')}`)
   const strays = Object.entries(all).filter(([, { of }]) => of && (!all[of] || all[of].of))
@@ -63,6 +67,7 @@ export async function shelfLibrary(
         meals: suits[id]?.meals ?? [],
         minutes: time,
         halal: halalOf(contents, allowed),
+        suits: suitedTo(contents, { halal: allowed, allergens: risky }),
       },
     ] as const
   })

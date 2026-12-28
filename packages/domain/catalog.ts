@@ -10,7 +10,7 @@ const text = z
   .min(1)
   .max(1200)
   .refine((s) => !/[\p{Cc}\p{Cf}<>]/u.test(s))
-const local = z.strictObject({ en: text, fil: text, it: text.optional() })
+export const local = z.strictObject({ en: text, fil: text, it: text.optional() })
 const qty = z.string().refine((s) => {
   try {
     const [n, d] = rational(s)
@@ -19,7 +19,7 @@ const qty = z.string().refine((s) => {
     return false
   }
 })
-const amount = z
+export const amount = z
   .strictObject({
     min: qty,
     max: qty.optional(),

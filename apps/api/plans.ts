@@ -5,6 +5,7 @@ import { type Candidate, costed, halves, menuOf, ranked } from '../../packages/c
 import type { Recipe } from '../../packages/contracts/cooking.ts'
 import { ALLERGENS } from '../../packages/contracts/nutrition.ts'
 import {
+  type Basket,
   type Dish,
   MEALS,
   type Meal,
@@ -14,6 +15,7 @@ import {
   SORTS,
   type Sort,
   type Understood,
+  type Week,
 } from '../../packages/contracts/plan.ts'
 import { slug } from '../../packages/domain/catalog.ts'
 import { FOODS, foodOf, likedIn } from '../../packages/domain/foods.ts'
@@ -22,45 +24,26 @@ import { Facts } from './facts.ts'
 import { dayOf, nextSteps } from './follow.ts'
 import { pantryOf } from './pantry.ts'
 import { type Reader, readerFor, reading } from './reader.ts'
+import { anybody, BUDGET, country, household, LISTED, menu, PEOPLE, week } from './requests.ts'
 import { StoreError } from './store.ts'
+import { type Collection, weekFor } from './week.ts'
 
-/** ₱20 to ₱100,000. */
-export const BUDGET = { min: 2000, max: 10_000_000 }
-export const PEOPLE = 12
-const LISTED = 200
-const people = z.int().min(0).max(PEOPLE)
-const country = z.string().regex(/^[A-Z]{2}$/)
 const request = z
   .strictObject({
-    budget: z
-      .strictObject({
-        amount_minor: z.int().min(BUDGET.min).max(BUDGET.max),
-        currency: z.literal('PHP'),
-      })
-      .nullable(),
-    adults: people,
-    kids: people,
+    ...household,
+    // Left out by an app from before these were asked for.
+    allergies: household.allergies.default([]),
+    like: household.like.default([]),
+    balance: household.balance.default(false),
     meal: z.enum(['auto', ...MEALS]),
-    origin: z.union([z.enum(['auto', 'any']), country]),
     place: country.nullable(),
     hour: z.int().min(0).max(23),
-    locale: z.enum(['en', 'fil', 'it']),
-    avoid: z.array(slug).max(LISTED),
-    // Left out by an app from before these were asked for. One it cannot read is refused:
-    // an allergy that was sent must never be dropped in silence.
-    allergies: z.array(z.enum(ALLERGENS)).max(ALLERGENS.length).default([]),
-    like: z.array(slug).max(LISTED).default([]),
-    balance: z.boolean().default(false),
-    home: z.array(slug).max(LISTED).optional(),
-    prices: z.record(slug, z.int().min(0).max(BUDGET.max)),
-    meat: slug.nullable(),
-    menu: z.partialRecord(z.enum(MEALS), slug),
+    menu,
     sort: z.enum(SORTS),
     text: z.string().trim().max(300).optional(),
     allow: z.enum(PROVIDERS).optional(),
   })
-  .refine(({ adults, kids }) => adults + kids > 0)
-  .refine(({ prices }) => Object.keys(prices).length <= LISTED)
+  .refine(anybody)
 
 const amount = z.string().regex(/^\d+(?:\.\d+)?$/)
 const local = z.strictObject({ en: z.string(), fil: z.string(), it: z.string() })
@@ -114,6 +97,9 @@ function sorted({ cheaper, balance, like }: Understood, fromHome: boolean, old: 
   return (balance || like?.length) && old === 'cheapest' ? 'value' : old
 }
 const made = ({ ingredients }: Recipe) => ingredients.map(({ ingredientId }) => ingredientId)
+/** Whether a dish is left out, by its own name or by a food in it. */
+const refused = (recipe: Recipe, avoid: string[]) =>
+  avoid.includes(`dish_${recipe.id}`) || made(recipe).some((food) => avoid.includes(food))
 
 export class Planner {
   readonly prices = book.parse(load('content/prices.json'))
@@ -130,6 +116,10 @@ export class Planner {
     for (const [id, { source, price_minor }] of Object.entries(this.prices.items))
       if (price_minor === null ? source : !source || !this.prices.sources[source])
         throw new Error(`The price of ${id} needs a source, and only a price may have one`)
+  }
+  /** The dishes these people may be shown. Any other is, for them, not in the collection. */
+  #shown(diet: PlanRequest['diet'] = 'any') {
+    return this.#recipes().filter((recipe) => this.#facts.suits(made(recipe), diet))
   }
   /** The dish this is a version of. */
   #family(id: string) {
@@ -165,12 +155,13 @@ export class Planner {
    * The favourites that can still come: foods by their own id, and a dish by the name its
    * versions share. One that is left out altogether would only promise what cannot come.
    */
-  #wanted(like: string[], { avoid, allergies }: Pick<PlanRequest, 'avoid' | 'allergies'>) {
+  #wanted(like: string[], { avoid, allergies, diet }: Pick<PlanRequest, 'avoid' | 'allergies' | 'diet'>) {
     const out = (food: string[]) =>
       food.some((id) => avoid.includes(id)) || this.#facts.risks(food, allergies)
-    const foods = FOODS.filter(({ id, ids }) => like.includes(id) && !ids.every((one) => out([one])))
+    const never = (id: string) => out([id]) || !this.#facts.suits([id], diet ?? 'any')
+    const foods = FOODS.filter(({ id, ids }) => like.includes(id) && !ids.every(never))
     const asked = new Set(like.filter((id) => id.startsWith('dish_')).map((id) => this.#family(id.slice(5))))
-    const dishes = [...this.#families(this.#recipes())].filter(
+    const dishes = [...this.#families(this.#shown(diet))].filter(
       ([family, versions]) =>
         asked.has(family) && !versions.every((one) => avoid.includes(`dish_${one.id}`) || out(made(one))),
     )
@@ -179,6 +170,17 @@ export class Planner {
   #liked(recipe: Recipe, like: string[]) {
     const family = `dish_${this.#family(recipe.id)}`
     return [...likedIn(made(recipe), like), ...like.filter((id) => id === family)]
+  }
+  /** A dish as the sums need it, or nothing where nobody has said which meals it suits. */
+  #candidate(recipe: Recipe, like: string[]): Candidate | null {
+    const serving = this.#servings[recipe.id]
+    if (!serving) return null
+    return { recipe, serving, liked: this.#liked(recipe, like), nutrition: this.#facts.of(recipe).nutrition }
+  }
+  /** Who published the prices on these lists. */
+  #sources(shops: Pick<Basket, 'groceries'>[]) {
+    const used = new Set(shops.flatMap(({ groceries }) => groceries.map(({ source }) => source)))
+    return Object.fromEntries(Object.entries(this.prices.sources).filter(([key]) => used.has(key)))
   }
   #merge(asked: Omit<PlanRequest, 'text'>, read: Understood | null, pantry: Nameable[]) {
     const home = asked.home ?? this.prices.home
@@ -210,7 +212,7 @@ export class Planner {
       origin: read.origin ?? asked.origin,
       avoid,
       allergies,
-      like: this.#wanted(merged(asked.like, read.like), { avoid, allergies }),
+      like: this.#wanted(merged(asked.like, read.like), { avoid, allergies, diet: asked.diet }),
       balance: read.balance ?? asked.balance,
       home: stocked,
       sort: sorted(read, Boolean(fromHome), asked.sort),
@@ -244,31 +246,19 @@ export class Planner {
     const read = said?.read ?? null
     const asked = this.#merge(rest, read, pantry)
     const meal = asked.meal === 'auto' ? mealAt(asked.hour) : asked.meal
-    const mains = recipes.filter(({ id }) => this.#servings[id])
-    // A country with no main dish yet leaves the choice open.
-    const near = mains.some(({ country: from }) => from === asked.place) ? asked.place : null
+    const mains = this.#shown(asked.diet).filter(({ id }) => this.#servings[id])
+    // A country with no dish yet for this meal leaves the choice open.
+    const near = mains.some(
+      ({ id, country: from }) => from === asked.place && this.#servings[id]?.meals.includes(meal),
+    )
+      ? asked.place
+      : null
     const origin = asked.origin === 'auto' ? (near ?? 'any') : asked.origin
     // An allergy comes before every other choice, so nothing further on can bring a dish back.
     const eatable = mains.filter((recipe) => !this.#facts.risks(made(recipe), asked.allergies))
-    const without = (avoid: string[], from = eatable) =>
-      from.filter(
-        (recipe) =>
-          !avoid.includes(`dish_${recipe.id}`) && !made(recipe).some((food) => avoid.includes(food)),
-      )
+    const without = (avoid: string[], from = eatable) => from.filter((recipe) => !refused(recipe, avoid))
     const allowed = without(asked.avoid)
-    const candidate = (recipe: Recipe): Candidate[] => {
-      const serving = this.#servings[recipe.id]
-      return serving
-        ? [
-            {
-              recipe,
-              serving,
-              liked: this.#liked(recipe, asked.like),
-              nutrition: this.#facts.of(recipe).nutrition,
-            },
-          ]
-        : []
-    }
+    const candidate = (recipe: Recipe) => this.#candidate(recipe, asked.like) ?? []
     const { range } = this.#facts.balance
     // Without a budget there is nothing to fit dishes to, so the reply asks for one.
     const wish = asked.budget ? { ...asked, budget: asked.budget, meal, range } : null
@@ -293,12 +283,10 @@ export class Planner {
     // The day's menu may mix countries, and keeps only what may still be cooked.
     const picks = MEALS.flatMap((one) => {
       const recipe = allowed.find(({ id }) => id === chosen[one])
-      return recipe ? candidate(recipe).map((found) => ({ meal: one, candidate: found })) : []
+      const found = recipe && this.#candidate(recipe, asked.like)
+      return found ? [{ meal: one, candidate: found }] : []
     })
     const menu = unclear || !wish ? null : menuOf(picks, wish, this.prices)
-    const used = new Set(
-      [...dishes, ...(menu ? [menu] : [])].flatMap(({ groceries }) => groceries.map(({ source }) => source)),
-    )
     const { budget, adults, kids, locale, avoid, allergies, like, balance, home, prices, meat, sort } = asked
     const suggestions =
       wish && best
@@ -331,6 +319,7 @@ export class Planner {
         locale,
         avoid,
         allergies,
+        diet: asked.diet,
         like,
         balance,
         home,
@@ -351,7 +340,37 @@ export class Planner {
       suggestions,
       reader: said?.reader ?? 'rules',
       ...(provider ? { model: { provider, failed: said?.failed ?? false } } : {}),
-      sources: Object.fromEntries(Object.entries(this.prices.sources).filter(([key]) => used.has(key))),
+      sources: this.#sources([...dishes, ...(menu ? [menu] : [])]),
+      area: this.prices.area,
+    }
+  }
+  /** A dish for every open meal of up to seven days, and one shop for all of them. */
+  week(body: unknown): Week {
+    const parsed = week.safeParse(body)
+    if (!parsed.success) throw new StoreError(400, 'invalid_request')
+    const asked = { ...parsed.data, home: parsed.data.home ?? this.prices.home }
+    const { origin, avoid, allergies } = asked
+    const like = this.#wanted(asked.like, asked)
+    const collection: Collection = {
+      book: this.prices,
+      range: this.#facts.balance.range,
+      // An allergy comes before every other reason.
+      barred: (recipe) =>
+        this.#facts.risks(made(recipe), allergies) ? 'allergy' : refused(recipe, avoid) ? 'avoid' : null,
+      choice: (recipe) => {
+        const found = this.#candidate(recipe, like)
+        return found && { ...found, family: this.#family(recipe.id) }
+      },
+      pick: (recipes) => this.#pick(recipes, { ...asked, like }),
+      recipes: this.#shown(asked.diet),
+    }
+    const { budget, adults, kids, diet, home, prices, days } = asked
+    const found = weekFor(asked, collection)
+    return {
+      request: { budget, adults, kids, origin, avoid, allergies, diet, home, prices, days },
+      ...found,
+      eaters: halves(asked) / 2,
+      sources: this.#sources(found.shop ? [found.shop] : []),
       area: this.prices.area,
     }
   }

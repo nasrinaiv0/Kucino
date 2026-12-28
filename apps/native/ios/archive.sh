@@ -2,7 +2,7 @@
 # Archives the app for a real iPhone. Unsigned by default, which only proves that it builds:
 # iOS installs nothing unsigned. With `signed` it also exports an IPA. Nothing is uploaded.
 # Settings (docs/engineering/native-recipes.md#build-workflow):
-#   IOS_BUNDLE_ID, IOS_VERSION, IOS_BUILD, IOS_ICLOUD=true
+#   IOS_BUILD, IOS_ICLOUD=true. Name, id, address and version: ../store.json
 #   signed only: IOS_TEAM_ID, IOS_CERTIFICATE_BASE64, IOS_CERTIFICATE_PASSWORD, IOS_PROFILE_BASE64
 set -eu
 umask 077
@@ -12,17 +12,24 @@ if [ "$(uname -s)" != Darwin ]; then
     exit 1
 fi
 mode=${1:-unsigned}
+store() { plutil -extract "$1" raw ../store.json; }
+bundle=$(store id)
+site=$(store site)
+# The address the Swift code was given for this build has to be the same one.
+if ! grep -qF "\"$site/\"" Navigation.swift; then
+    echo "store.json and Navigation.swift name different addresses." >&2
+    exit 1
+fi
 case $mode in
-    unsigned) bundle=${IOS_BUNDLE_ID:-dev.kucino.recipes.unsigned} ;;
+    unsigned) ;;
     signed)
-        for name in IOS_BUNDLE_ID IOS_TEAM_ID IOS_CERTIFICATE_BASE64 IOS_CERTIFICATE_PASSWORD IOS_PROFILE_BASE64; do
+        for name in IOS_TEAM_ID IOS_CERTIFICATE_BASE64 IOS_CERTIFICATE_PASSWORD IOS_PROFILE_BASE64; do
             eval "value=\${$name:-}"
             if [ -z "$value" ]; then
                 echo "$name is not set, so the app cannot be signed." >&2
                 exit 1
             fi
-        done
-        bundle=$IOS_BUNDLE_ID ;;
+        done ;;
     *) echo "Use unsigned or signed." >&2; exit 1 ;;
 esac
 
@@ -33,12 +40,18 @@ plist=build/Info.plist
 cp Info.plist "$plist"
 for key in CFBundleSupportedPlatforms MinimumOSVersion UIDeviceFamily; do plutil -remove "$key" "$plist"; done
 plutil -replace CFBundleIdentifier -string '$(PRODUCT_BUNDLE_IDENTIFIER)' "$plist"
-plutil -replace CFBundleShortVersionString -string "${IOS_VERSION:-0.1.0}" "$plist"
+plutil -replace CFBundleShortVersionString -string "$(store version)" "$plist"
 plutil -replace CFBundleVersion -string "${IOS_BUILD:-1}" "$plist"
+plutil -replace CFBundleDisplayName -string "$(store name)" "$plist"
+plutil -replace CFBundleName -string "$(store name)" "$plist"
+# The live address is HTTPS, so the opening for the local server goes.
+plutil -remove NSAppTransportSecurity "$plist"
+plutil -replace WKAppBoundDomains -json "[\"${site#https://}\"]" "$plist"
 
 archive=build/archive/Kucino.xcarchive
 set -- -project Kucino.xcodeproj -scheme KucinoDemo -configuration Release \
-    -destination generic/platform=iOS -derivedDataPath build/derived "PRODUCT_BUNDLE_IDENTIFIER=$bundle"
+    -destination generic/platform=iOS -derivedDataPath build/derived "PRODUCT_BUNDLE_IDENTIFIER=$bundle" \
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE
 
 if [ "$mode" = unsigned ]; then
     xcodebuild archive "$@" -archivePath "$archive" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO

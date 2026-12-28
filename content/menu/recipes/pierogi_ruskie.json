@@ -1,0 +1,219 @@
+{
+ "id": "pierogi_ruskie",
+ "place": {
+  "en": "Polish and Ruthenian tradition",
+  "fil": "Tradisyong Polish at Ruthenian",
+  "it": "Tradizione polacca e rutena"
+ },
+ "about": {
+  "en": "The name ruskie points to historical Ruthenia. In Polish kitchens, tangy twaróg cheese and soft potatoes fill pliable dough, with fried onion both inside and over the dumplings.",
+  "fil": "Ang pangalang ruskie ay tumutukoy sa makasaysayang Ruthenia. Sa mga kusinang Polish, maasim-asim na kesong twaróg at malambot na patatas ang palaman ng malambot na masa, may pritong sibuyas sa loob at sa ibabaw ng dumplings.",
+  "it": "Il nome ruskie rimanda alla storica Rutenia. Nelle cucine polacche, il formaggio twaróg acidulo e le patate morbide farciscono un impasto elastico, con cipolla fritta sia dentro sia sopra i ravioli."
+ },
+ "drink": {
+  "en": "Cherry kompot",
+  "fil": "Cherry kompot (inuming pinakuluang cherry)",
+  "it": "Kompot di ciliegie (bevanda di ciliegie cotte)"
+ },
+ "serves": 6,
+ "portion": {
+  "en": "6 dumplings with onion butter",
+  "fil": "6 na dumplings na may onion butter",
+  "it": "6 ravioli con burro alla cipolla"
+ },
+ "minutes": {
+  "total": 95,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 431,
+  "protein": 17,
+  "carbs": 64,
+  "fat": 12,
+  "saturated": 7,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "plus some for rolling",
+      "fil": "at dagdag pa pang-rolyo",
+      "it": "più altra per stendere"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled floury potatoes",
+      "fil": "Binalatang floury na patatas",
+      "it": "Patate farinose pelate"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwang cubes",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Twaróg or dry farmer cheese",
+      "fil": "Twaróg o tuyong farmer cheese",
+      "it": "Twaróg o formaggio fresco asciutto"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "240",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely diced",
+      "fil": "tinadtad nang pino",
+      "it": "a dadini piccoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati sa dalawang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Boil potatoes in water until soft, about 15 minutes. Drain, let the steam escape and mash while hot. Cool.",
+    "fil": "Pakuluan ang patatas hanggang malambot, mga 15 minuto. Salain, pasingawin at durugin habang mainit. Palamigin.",
+    "it": "Lessate le patate finché sono morbide, circa 15 minuti. Scolatele, lasciate uscire il vapore e schiacciatele calde. Fate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix flour, egg, half the salt and enough warm water for a soft dough. Knead for 7 minutes. Cover and let rest for 25 minutes.",
+    "fil": "Paghaluin ang harina, itlog, kalahati ng asin at sapat na maligamgam na tubig para sa malambot na masa. Masahin 7 minuto. Takpan at ipahinga 25 minuto.",
+    "it": "Mescolate farina, uovo, metà del sale e acqua tiepida quanto basta per un impasto morbido. Impastate 7 minuti. Coprite e lasciate riposare 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry onions gently in butter for 12-15 minutes until golden. Mix half into the potato with crumbled cheese, pepper and remaining salt. Keep the rest for serving.",
+    "fil": "Dahan-dahang iprito ang sibuyas sa butter 12-15 minuto hanggang ginintuan. Ihalo ang kalahati sa patatas kasama ang dinurog na keso, paminta at natirang asin. Itabi ang iba para sa paghain.",
+    "it": "Friggete dolcemente le cipolle nel burro per 12-15 minuti, finché sono dorate. Unitene metà alle patate con il formaggio sbriciolato, il pepe e il sale rimasto. Tenete il resto per servire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll dough 2 mm thick on a floured surface. Cut 36 circles with a 9 cm cutter, rerolling scraps. Set a heaped tablespoon of filling in each, fold in half and pinch firmly to seal.",
+    "fil": "Irolyo ang masa nang 2 mm ang kapal sa harinadong ibabaw. Gumupit ng 36 na bilog gamit ang 9 cm na cutter, irolyo ulit ang mga retaso. Lagyan ang bawat isa ng punong kutsarang palaman, tiklupin sa gitna at kurutin nang mahigpit para sumara.",
+    "it": "Stendete l’impasto a 2 mm di spessore su un piano infarinato. Ricavate 36 cerchi con un tagliapasta di 9 cm, reimpastando i ritagli. Mettete su ognuno un cucchiaio colmo di ripieno, piegate a metà e sigillate bene premendo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lower into gently boiling water in small batches. Stir carefully and cook 2-3 minutes after they float. Lift out with a slotted spoon. Warm the reserved onion butter and spoon over the pierogi.",
+    "fil": "Ilubog nang paunti-unti sa mahinang kumukulong tubig. Dahan-dahang haluin at lutuin 2-3 minuto pagkalutang. Hanguin gamit ang butas na sandok. Initin ang itinabing onion butter at ikutsara sa pierogi.",
+    "it": "Calateli pochi alla volta in acqua che bolle dolcemente. Mescolate con delicatezza e cuocete 2-3 minuti da quando vengono a galla. Scolateli con una schiumarola. Scaldate il burro alla cipolla tenuto da parte e versatelo sui pierogi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 141
+ },
+ "checked": [],
+ "unsure": ""
+}

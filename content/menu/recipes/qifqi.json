@@ -1,0 +1,182 @@
+{
+ "id": "qifqi",
+ "place": {
+  "en": "Gjirokastër",
+  "fil": "Gjirokastër",
+  "it": "Argirocastro (Gjirokastër)"
+ },
+ "about": {
+  "en": "Gjirokastër cooks turn mint-scented rice into golden balls in a special pan with rounded wells. A cast-iron æbleskiver pan makes a good substitute.",
+  "fil": "Ginagawang ginintuang bola ng mga kusinero sa Gjirokastër ang kaning may mint, gamit ang espesyal na kawaling may bilog na hulmahan. Mahusay na pamalit ang cast-iron na æbleskiver pan.",
+  "it": "I cuochi di Argirocastro trasformano il riso profumato alla menta in palline dorate, con una speciale padella a incavi tondi. Una padella in ghisa per æbleskiver è un buon sostituto."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "5 rice balls",
+  "fil": "5 bola ng kanin",
+  "it": "5 palline di riso"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 301,
+  "protein": 8,
+  "carbs": 40,
+  "fat": 11,
+  "saturated": 2,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Medium-grain white rice",
+      "fil": "Medium-grain na puting bigas",
+      "it": "Riso bianco a chicco medio"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "375",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Mint",
+      "fil": "Mint",
+      "it": "Menta"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritata finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried mint",
+      "fil": "Tuyong mint",
+      "it": "Menta secca"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for the pan",
+      "fil": "para sa kawali",
+      "it": "per la padella"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the rice, drain and combine with the water and ½ tsp salt. Bring to a boil, cover and simmer on low for 14-16 minutes. Rest off the heat for 5 minutes.",
+    "fil": "Hugasan ang bigas, patuluin at isama ang tubig at ½ kutsaritang asin. Pakuluan, takpan at lutuin sa mahinang apoy nang 14-16 minuto. Pahingahin nang 5 minuto nang wala sa apoy.",
+    "it": "Sciacquate il riso, scolatelo e unitelo all’acqua con ½ cucchiaino di sale. Portate a bollore, coprite e cuocete a fuoco basso per 14-16 minuti. Lasciate riposare fuori dal fuoco per 5 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread the rice thinly on a tray to release steam. Once lukewarm, beat the eggs with both mints, pepper and the remaining salt. Fold into the rice.",
+    "fil": "Ikalat nang manipis ang kanin sa tray para sumingaw. Kapag maligamgam na, batihin ang itlog kasama ang dalawang mint, paminta at natirang asin. Ihalo sa kanin.",
+    "it": "Stendete il riso sottile su un vassoio per far uscire il vapore. Quando è tiepido, sbattete le uova con le due mente, il pepe e il sale rimasto. Incorporate al riso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the pan over medium-low heat. Brush each well with oil. Divide the mixture into 20 portions. Lightly press one portion into each well, mounding the rice just above the rim.",
+    "fil": "Painitin ang kawali sa medium-low na apoy. Pahiran ng mantika ang bawat hulmahan. Hatiin ang timpla sa 20 bahagi. Dahan-dahang idiin ang isang bahagi sa bawat hulmahan, na bahagyang nakaumbok sa ibabaw ng gilid.",
+    "it": "Scaldate la padella a fuoco medio-basso. Ungete ogni incavo con l’olio. Dividete il composto in 20 porzioni. Premete leggermente una porzione in ogni incavo, lasciando il riso un po’ a cupola sopra il bordo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and cook for 3-4 minutes, until the undersides are golden. Turn gently with two skewers. Cook 3-4 minutes more until set to 71°C inside. Oil the wells between batches and serve hot.",
+    "fil": "Takpan at lutuin nang 3-4 minuto, hanggang ginintuan ang ilalim. Dahan-dahang baligtarin gamit ang dalawang tuhog. Lutuin pa nang 3-4 minuto hanggang 71°C ang loob. Pahiran ng mantika ang hulmahan bawat salang at ihain nang mainit.",
+    "it": "Coprite e cuocete per 3-4 minuti, finché la base è dorata. Girate delicatamente con due spiedini. Cuocete altri 3-4 minuti, fino a 71°C all’interno. Ungete gli incavi tra una tornata e l’altra e servite caldo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 196
+ },
+ "checked": [],
+ "unsure": ""
+}

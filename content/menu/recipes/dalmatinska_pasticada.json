@@ -1,0 +1,336 @@
+{
+ "id": "dalmatinska_pasticada",
+ "place": {
+  "en": "Dalmatia",
+  "fil": "Dalmatia",
+  "it": "Dalmazia"
+ },
+ "about": {
+  "en": "In Dalmatia, pašticada is a celebration braise. Bacon and garlic go into slits in the beef, while prunes soften into the wine sauce and balance the vinegar marinade.",
+  "fil": "Sa Dalmatia, pang-selebrasyong nilaga ang pašticada. Isinisingit ang bacon at bawang sa mga hiwa sa baka, habang lumalambot ang prunes sa sarsang may alak at binabalanse ang marinade na suka.",
+  "it": "In Dalmazia la pašticada è il brasato delle feste. Pancetta e aglio entrano in piccoli tagli nel manzo, mentre le prugne si ammorbidiscono nella salsa al vino e bilanciano la marinata all’aceto."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "Sliced beef with sauce and gnocchi",
+  "fil": "Hiniwang baka na may sarsa at gnocchi",
+  "it": "Manzo a fette con salsa e gnocchi"
+ },
+ "minutes": {
+  "total": 255,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight marinade",
+  "fil": "Magdamag na pagbababad",
+  "it": "Una notte in marinata"
+ },
+ "nutrition": {
+  "energy": 655,
+  "protein": 48,
+  "carbs": 59,
+  "fat": 23,
+  "saturated": 8,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Beef round roast",
+      "fil": "Round na baka pang-roast",
+      "it": "Girello di manzo da arrosto"
+     },
+     "amount": {
+      "min": "1.4",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Bacon",
+      "fil": "Bacon",
+      "it": "Pancetta"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cut in strips",
+      "fil": "hiniwang pahaba",
+      "it": "a listarelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "slivered",
+      "fil": "hiniwa nang pahaba",
+      "it": "a filetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Red wine vinegar",
+      "fil": "Suka ng pulang alak",
+      "it": "Aceto di vino rosso"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Celeriac",
+      "fil": "Celeriac",
+      "it": "Sedano rapa"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Red wine",
+      "fil": "Pulang alak",
+      "it": "Vino rosso"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Sabaw ng baka",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted prunes",
+      "fil": "Prunes na walang buto",
+      "it": "Prugne secche denocciolate"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole cloves",
+      "fil": "Buong cloves",
+      "it": "Chiodi di garofano interi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Mealy na patatas",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Insert bacon and garlic into narrow slits in beef. Cover with vinegar and water in a snug dish. Refrigerate overnight, turning once.",
+    "fil": "Isingit ang bacon at bawang sa makikitid na hiwa sa baka. Takpan ng suka at tubig sa masikip na lalagyan. Ilagay sa ref magdamag, baligtarin nang minsan.",
+    "it": "Inserite pancetta e aglio in piccoli tagli nel manzo. Copritelo con aceto e acqua in un recipiente stretto. Tenete in frigo per una notte, girandolo una volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Discard marinade. Pat beef dry and season with pepper and half the salt. Brown all over in oil in a casserole, then remove.",
+    "fil": "Itapon ang marinade. Tuyuin ang baka at timplahan ng paminta at kalahati ng asin. Papulahin ang lahat ng side sa mantika sa kaserola, saka hanguin.",
+    "it": "Eliminate la marinata. Asciugate il manzo e conditelo con pepe e metà del sale. Rosolatelo da tutti i lati nell’olio in una casseruola, poi toglietelo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften onions, carrots and celeriac for 10 minutes. Add wine, stock, prunes, cloves and beef. Cover and simmer gently for 3-3½ hours, turning occasionally, until fork-tender.",
+    "fil": "Palambutin ang sibuyas, carrot at celeriac nang 10 minuto. Idagdag ang alak, sabaw, prunes, cloves at baka. Takpan at pakuluin nang marahan nang 3-3½ oras, baligtarin paminsan-minsan, hanggang madaling matusok ng tinidor.",
+    "it": "Fate appassire cipolle, carote e sedano rapa per 10 minuti. Aggiungete vino, brodo, prugne, chiodi di garofano e manzo. Coprite e fate sobbollire dolcemente per 3-3½ ore, girando ogni tanto, finché è tenero alla forchetta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, boil whole potatoes until tender. Peel, mash finely and cool until lukewarm. Mix briefly with flour, egg and remaining salt.",
+    "fil": "Samantala, pakuluan nang buo ang patatas hanggang lumambot. Balatan, durugin nang pino at palamigin hanggang maligamgam. Ihalo sandali sa harina, itlog at natitirang asin.",
+    "it": "Nel frattempo lessate le patate intere finché sono tenere. Sbucciatele, schiacciatele finemente e fatele intiepidire. Impastatele brevemente con farina, uovo e il sale rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll into 2 cm ropes. Cut into short pillows and roll over a fork. Boil in batches until tender, about 1 minute after floating. Drain.",
+    "fil": "Igulong sa mga lubid na 2 cm. Hiwain sa maliliit na unan at igulong sa tinidor. Pakuluan pa-batch hanggang lumambot, mga 1 minuto pagkalutang. Salain.",
+    "it": "Formate dei filoncini di 2 cm. Tagliateli a cuscinetti e passateli sulla forchetta. Lessate pochi alla volta finché sono teneri, circa 1 minuto da quando vengono a galla. Scolate."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift out beef, discard cloves and blend the sauce. Slice the rested meat across the grain. Warm slices in sauce and serve with gnocchi.",
+    "fil": "Hanguin ang baka, itapon ang cloves at i-blend ang sarsa. Hiwain ang napahingang karne nang pahalang sa hibla. Initin ang mga hiwa sa sarsa at ihain kasama ang gnocchi.",
+    "it": "Tirate fuori il manzo, eliminate i chiodi di garofano e frullate la salsa. Affettate la carne riposata controfibra. Scaldate le fette nella salsa e servite con gli gnocchi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 185
+ },
+ "checked": [],
+ "unsure": " Also holds: celery, sulphites."
+}

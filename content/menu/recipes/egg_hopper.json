@@ -1,0 +1,371 @@
+{
+  "id": "egg_hopper",
+  "about": {
+    "en": "A thin, bowl-shaped rice and coconut pancake with lacy crisp edges and an egg in the middle. Eaten with sweet onion relish and hot chilli relish.",
+    "fil": "Manipis na hugis-mangkok na pancake na gawa sa bigas at gata, malutong ang butas-butas na gilid, may itlog sa gitna. May matamis na sibuyas at maanghang na sawsawan.",
+    "it": "Una frittella sottile a coppa di riso e cocco, con bordi di pizzo croccanti e un uovo al centro. Con salsa dolce di cipolle e salsa piccante."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Black tea (tsaang itim)",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 75,
+    "wait": 120
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Hoppers",
+        "fil": "Hopper",
+        "it": "Hopper"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Rice flour",
+            "fil": "Harinang bigas (rice flour)",
+            "it": "Farina di riso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Kinayod na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh",
+            "fil": "sariwa",
+            "it": "fresco"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Dry yeast",
+            "fil": "Dry yeast",
+            "it": "Lievito di birra secco"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "1/2 tsp for each: batter, onion relish, chilli relish",
+            "fil": "tig-1/2 tsp sa batter, sibuyas at sili",
+            "it": "1/2 tsp per pastella, salsa di cipolle e salsa piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "1 tbsp for the pan, the rest for the onion relish",
+            "fil": "1 tbsp sa kawali, ang natira sa sibuyas",
+            "it": "1 tbsp per la padella, il resto per le cipolle"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "crushed, to taste",
+            "fil": "dinikdik, ayon sa panlasa",
+            "it": "pestato, a piacere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Two relishes",
+        "fil": "Dalawang sawsawan",
+        "it": "Due salse"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "200 g sliced, 100 g chopped for the chilli relish",
+            "fil": "200 g hiniwa, 100 g tinadtad para sa sili",
+            "it": "200 g a fette, 100 g tritati per la salsa piccante"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan leaf",
+            "fil": "Dahon ng pandan",
+            "it": "Foglia di pandan"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli flakes",
+            "fil": "Dinurog na siling pula",
+            "it": "Peperoncino in fiocchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "half for each relish",
+            "fil": "kalahati sa bawat sawsawan",
+            "it": "metà per ogni salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind pulp",
+            "fil": "Laman ng sampalok",
+            "it": "Polpa di tamarindo"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soaked and strained",
+            "fil": "ibinabad at sinala",
+            "it": "ammollata e filtrata"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the tamarind",
+            "fil": "Mainit na tubig para sa sampalok",
+            "it": "Acqua calda per il tamarindo"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Pulang asukal",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juice only",
+            "fil": "katas lang",
+            "it": "solo il succo"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Stir the yeast and sugar into the water. Blend with rice flour and coconut until smooth. Cover and let rise until bubbly.",
+        "fil": "Haluin ang yeast at asukal sa tubig. I-blender kasama ang harinang bigas at niyog hanggang makinis. Takpan at paalsahin hanggang bumula.",
+        "it": "Sciogli lievito e zucchero nell'acqua. Frulla con farina di riso e cocco finché è liscio. Copri e fai lievitare finché fa le bolle."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Soak the tamarind in its hot water. Fry the sliced shallots, curry leaves, pandan and cinnamon in 3 tbsp oil until soft and golden.",
+        "fil": "Ibabad ang sampalok sa mainit na tubig nito. Igisa ang hiniwang sibuyas, dahon ng curry, pandan at cinnamon sa 3 tbsp mantika hanggang lumambot at mamula.",
+        "it": "Ammolla il tamarindo nella sua acqua calda. Cuoci scalogni a fette, foglie di curry, pandan e cannella in 3 tbsp d'olio finché sono morbidi e dorati."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Strain the tamarind water over the onions. Add half the chilli, brown sugar and 1/2 tsp salt. Cook until thick, then remove pandan and cinnamon.",
+        "fil": "Salain ang tubig ng sampalok sa sibuyas. Ihalo ang kalahati ng sili, pulang asukal at 1/2 tsp asin. Lutuin hanggang lumapot, saka alisin ang pandan at cinnamon.",
+        "it": "Filtra l'acqua del tamarindo sulle cipolle. Unisci metà peperoncino, zucchero di canna e 1/2 tsp di sale. Addensa, poi togli pandan e cannella."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Pound the chopped shallots with the rest of the chilli, 1/2 tsp salt and the lime juice.",
+        "fil": "Dikdikin ang tinadtad na sibuyas kasama ang natirang sili, 1/2 tsp asin at katas ng dayap.",
+        "it": "Pesta gli scalogni tritati con il resto del peperoncino, 1/2 tsp di sale e il succo di lime."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir coconut milk and 1/2 tsp salt into the risen batter. It should pour like thin cream.",
+        "fil": "Ihalo ang gata at 1/2 tsp asin sa umalsang batter. Dapat kasing labnaw ng malapot na gatas.",
+        "it": "Unisci latte di cocco e 1/2 tsp di sale alla pastella lievitata. Deve colare come panna liquida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Oil a small non-stick wok, medium heat. Pour in a ladle of batter and swirl, so a thin lace climbs the sides.",
+        "fil": "Pahiran ng mantika ang maliit na non-stick na wok, katamtamang apoy. Magbuhos ng isang sandok na batter at ipaikot para may manipis na gilid.",
+        "it": "Ungi un piccolo wok antiaderente, a fuoco medio. Versa un mestolo di pastella e ruota: un velo sottile sale sui bordi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Crack an egg in the middle. Cover until the edge is crisp and the white is set. Add pepper.",
+        "fil": "Basagin ang itlog sa gitna. Takpan hanggang malutong ang gilid at buo na ang puti. Budburan ng paminta.",
+        "it": "Rompi un uovo al centro. Copri finché il bordo è croccante e l'albume è rappreso. Aggiungi il pepe."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Lift it out gently. Repeat to make 8 hoppers. Serve hot with both relishes.",
+        "fil": "Dahan-dahang hanguin. Ulitin hanggang makagawa ng 8 hopper. Ihain nang mainit kasama ang dalawang sawsawan.",
+        "it": "Sfilalo delicatamente. Ripeti fino a 8 hopper. Servi caldo con le due salse."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "A runny yolk is not safe for small children, pregnant or older people, or weak immune systems: cook it firm. Keep the hoppers and relishes no more than 2 hours out of the fridge.",
+    "fil": "Hindi ligtas ang malasadong pula sa bata, buntis, matanda o mahina ang immune system: lutuin hanggang buo. Huwag lalampas sa 2 oras sa labas ng ref ang hopper at sawsawan.",
+    "it": "Il tuorlo liquido non è sicuro per bambini piccoli, donne incinte, anziani o chi ha difese deboli: cuocilo sodo. Hopper e salse non oltre 2 ore fuori dal frigo."
+  },
+  "checked": [
+    {
+      "url": "https://wholefoodsmarket.com/recipes/sri-lankan-egg-hoppers",
+      "title": "Sri Lankan Egg Hoppers - Whole Foods Market"
+    },
+    {
+      "url": "https://olivemagazine.com/recipes/vegetarian/egg-hoppers",
+      "title": "Egg hoppers - olive magazine"
+    },
+    {
+      "url": "https://www.saveur.com/article/Recipes/Hoppers",
+      "title": "Hoppers (Sri Lankan Crepes With Onion Sambol and Egg) - Saveur"
+    }
+  ],
+  "unsure": "The two relishes are inferred from the shallots, tamarind, chilli, lime and leaves in the ingredients picture and the bowls in the others. They are often made with dried Maldive fish, which is not shown and is left out. The yellow coconut gravy is left out. The clear liquid is read as water. Only search extracts were read, and nobody has cooked this yet."
+}

@@ -8,14 +8,22 @@ import type {
   Scaled,
   Session,
 } from '../../packages/contracts/cooking.ts'
-import type { Plan, PlanRequest } from '../../packages/contracts/plan.ts'
+import type { ServedDraft } from '../../packages/contracts/draft.ts'
+import type { Plan, PlanRequest, Week, WeekRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
+import { shownTo } from './diet/choice.ts'
+import { clearFirst } from './diet/kept.ts'
+import { cautionOf } from './facts/caution.ts'
+import { joinMeals, marked, match, readMeals, readSaves, writeSaves } from './kept.ts'
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
-import { language } from './ui.ts'
+import { readWish } from './plan/wish.ts'
+import { forget, language, preference, stored } from './ui.ts'
+import { sameWeek } from './week/ask.ts'
 
 /** A plan, when it was worked out, and whether it is an old copy shown while offline. */
 export type Answer = { plan: Plan; at: number; old: boolean }
+export type WeekAnswer = { week: Week; at: number; old: boolean }
 export class ApiError extends Error {
   status: number
   code: string
@@ -75,6 +83,10 @@ export async function request<T>(
     settled()
   }
 }
+const LOVED = 'kucino-loved'
+const COOKED = 'kucino-cooked'
+/** Read each time: another tab may have changed it. */
+const lovedHere = () => readSaves(stored(LOVED), Date.now())
 type Edition = Pick<RecipeCard, 'id' | 'version'>
 const retired = (error: unknown) => error instanceof ApiError && [404, 410].includes(error.status)
 const sessions = 'cooking-sessions'
@@ -86,12 +98,15 @@ function byRevision(sessions: Session[], entry: Session) {
 }
 
 export class Kitchen {
-  cards: RecipeCard[] = []
+  /** The whole collection. Only for what must not depend on taste: a dish on the stove, and iCloud. */
+  every: RecipeCard[] = []
   saved: Bookmark[] = []
   history: History[] = []
   active: Session[] = []
   /** How many people love and cook each dish. Only what the server says, and only while online. */
   popular: Popular[] = []
+  /** Whether the server has said what this person loves and cooked. Until then an empty list means nothing. */
+  told = false
   recovery: Offline | null = null
   disconnected = false
   denied = false
@@ -143,6 +158,13 @@ export class Kitchen {
   #notify() {
     for (const cb of this.#listeners) cb()
   }
+  /**
+   * The dishes this person is shown. Every page reads this, so none can forget how they eat.
+   * The answer may change at any time, and so may the collection.
+   */
+  get cards(): RecipeCard[] {
+    return clearFirst(shownTo(this.every), (card) => cautionOf(card, readWish()))
+  }
   listen(cb: () => void) {
     this.#listeners.add(cb)
     return () => this.#listeners.delete(cb)
@@ -162,12 +184,12 @@ export class Kitchen {
     return this.recovery?.get<T>(key)
   }
   has(edition: Edition) {
-    return this.cards.some((card) => card.id === edition.id && card.version === edition.version)
+    return this.every.some((card) => card.id === edition.id && card.version === edition.version)
   }
   async #withdraw({ id, version }: Edition) {
     const keep = (item: { recipeId: string; version: string }) =>
       item.recipeId !== id || item.version !== version
-    this.cards = this.cards.filter((card) => card.id !== id || card.version !== version)
+    this.every = this.every.filter((card) => card.id !== id || card.version !== version)
     this.saved = this.saved.filter(keep)
     this.history = this.history.filter(keep)
     this.active = this.active.filter(
@@ -195,7 +217,7 @@ export class Kitchen {
         throw new ApiError(401, 'changed_profile')
       }
       this.#account = profile.account
-      this.cards = profile.cards
+      this.every = profile.cards
       this.disconnected = false
     } catch (e) {
       if (e instanceof ApiError) throw e
@@ -217,10 +239,10 @@ export class Kitchen {
       await this.#cache('cards', profile.cards)
       await this.#cache('expiry', profile.until)
     } else {
-      this.cards = (await this.#read<RecipeCard[]>('cards')) ?? []
+      this.every = (await this.#read<RecipeCard[]>('cards')) ?? []
       this.#account = this.recovery?.account ?? ''
       this.saved = (await this.#read<Bookmark[]>('saved')) ?? []
-      if (!this.cards.length) throw new ApiError(503, 'offline')
+      if (!this.every.length) throw new ApiError(503, 'offline')
     }
     const until = profile?.until ?? (await this.#read<number>('expiry'))
     if (until) {
@@ -257,7 +279,7 @@ export class Kitchen {
       })
       const known = await this.#read<RecipeCard[]>('cards')
       if (known) {
-        this.cards = this.cards.filter((card) =>
+        this.every = this.every.filter((card) =>
           known.some((c) => c.id === card.id && c.version === card.version),
         )
         this.#notify()
@@ -268,8 +290,11 @@ export class Kitchen {
         this.#request<Session[]>(sessions),
       ])
       const visible = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
-      this.saved = saved.filter(visible)
-      this.history = history.filter(visible)
+      this.saved = (await this.#remind(saved)).filter(visible)
+      const meals = joinMeals(readMeals(stored(COOKED)), history)
+      if (meals.length) preference(COOKED, JSON.stringify(meals))
+      this.history = meals.filter(visible)
+      this.told = true
       await this.#cache('saved', this.saved)
       let live = active
       if (this.recovery) {
@@ -296,6 +321,21 @@ export class Kitchen {
     }
     this.#notify()
   }
+  /** Asks again for the hearts the server has forgotten. The list on this device is what counts. */
+  async #remind(served: Bookmark[]) {
+    const { loved, again, saves } = match(lovedHere(), served)
+    if (loved.length) preference(LOVED, writeSaves(saves))
+    for (const { recipeId, version } of again) {
+      if (!this.has({ id: recipeId, version })) continue
+      try {
+        await this.#request(`me/bookmarks/${recipeId}`, 'PUT', { version })
+      } catch (error) {
+        // The next look asks again. Only a profile that is no longer ours has to stop this one.
+        if (!(error instanceof ApiError) || [401, 403].includes(error.status)) throw error
+      }
+    }
+    return loved
+  }
   /** Nice to know, so nothing waits for it, and the last numbers stay where new ones cannot be had. */
   async #count() {
     const mine = ++this.#counting
@@ -317,7 +357,7 @@ export class Kitchen {
     this.#channel?.close()
     this.#channel = null
     this.#submit.clear()
-    this.cards = []
+    this.every = []
     this.active = []
     this.saved = []
     this.history = []
@@ -328,6 +368,8 @@ export class Kitchen {
   async leave() {
     if (!navigator.onLine || this.disconnected) throw new ApiError(503, 'offline')
     await this.#request('demo', 'DELETE')
+    forget(LOVED)
+    forget(COOKED)
     await this.purge()
   }
   async detail(card: RecipeCard, portions?: string, locale: Locale = language) {
@@ -355,6 +397,23 @@ export class Kitchen {
       throw e
     }
   }
+  /** The recipe of a dish on a menu. The last answer for the same number of people serves offline. */
+  async draft(id: string, people?: number): Promise<ServedDraft> {
+    const key = ['menu', id, language, people ?? 'base'].join('.')
+    try {
+      if (this.disconnected || !navigator.onLine) throw new TypeError('offline')
+      const data = await this.#request<ServedDraft>(
+        `menu/${id}?locale=${language}${people ? `&portions=${people}` : ''}`,
+      )
+      await this.#cache(key, data)
+      return data
+    } catch (error) {
+      if (error instanceof ApiError) throw error
+      const cached = await this.#read<ServedDraft>(key)
+      if (cached?.id === id) return cached
+      throw error
+    }
+  }
   /**
    * Dishes for a budget. The server works the money out each time and keeps nothing. Offline, the
    * last answer comes back marked `old`, because it cannot be worked out again here. It does not
@@ -377,12 +436,29 @@ export class Kitchen {
       throw e
     }
   }
+  /** The same for a week: dishes for its open meals, and one shopping list for all of it. */
+  async week(wanted: WeekRequest, signal: AbortSignal): Promise<WeekAnswer> {
+    try {
+      if (this.disconnected || !navigator.onLine) throw new TypeError('offline')
+      const week = await this.#request<Week>('plans/week', 'POST', wanted, undefined, signal)
+      const answer = { week, at: this.now() }
+      await this.#cache('week', answer)
+      return { ...answer, old: false }
+    } catch (e) {
+      if (e instanceof ApiError || signal.aborted) throw e
+      this.disconnected = true
+      this.#notify()
+      const kept = await this.#read<{ week: Week; at: number }>('week')
+      if (kept && sameWeek(kept.week, wanted)) return { ...kept, old: true }
+      throw e
+    }
+  }
   bookmarked(id: string, version: string) {
     return this.saved.some((b) => b.recipeId === id && b.version === version)
   }
   async save(card: RecipeCard) {
     const remove = this.bookmarked(card.id, card.version)
-    this.saved = await this.#checkEdition(
+    const served = await this.#checkEdition(
       card,
       this.#request<Bookmark[]>(
         `me/bookmarks/${card.id}`,
@@ -390,6 +466,9 @@ export class Kitchen {
         remove ? undefined : { version: card.version },
       ),
     )
+    const saves = marked(lovedHere(), card.id, card.version, !remove, Date.now())
+    preference(LOVED, writeSaves(saves))
+    this.saved = match(saves, served).loved.filter(({ recipeId: id, version }) => this.has({ id, version }))
     await this.#cache('saved', this.saved)
     this.#notify()
     void this.#count()

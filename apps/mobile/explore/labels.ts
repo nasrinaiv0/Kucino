@@ -25,6 +25,7 @@ export function facetName(facet: Facet) {
 export function valueName(value: string): string {
   const names: Record<string, string> = {
     special: t('Chef’s specials', 'Espesyal ng chef', 'Specialità dello chef'),
+    vegetarian: t('Vegetarian', 'Vegetarian', 'Vegetariano'),
     soup: t('Soups', 'Sabaw', 'Zuppe'),
     rice: t('With rice', 'May kanin', 'Con riso'),
     noodles: t('Noodles and pasta', 'Pansit at pasta', 'Pasta e noodles'),

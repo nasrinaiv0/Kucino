@@ -1,0 +1,257 @@
+{
+ "id": "maultaschen_in_der_bruhe",
+ "place": {
+  "en": "Swabia",
+  "fil": "Swabia",
+  "it": "Svevia"
+ },
+ "about": {
+  "en": "Swabia’s broad pasta pockets combine minced meat, greens and soaked bread. Gentle poaching keeps the seams closed and leaves the serving broth clear.",
+  "fil": "Pinagsasama ng malalapad na pasta pocket ng Swabia ang giniling, gulay na dahon at binabad na tinapay. Ang marahang pagpapakulo ay pumipigil sa pagbuka ng tupi at pinananatiling malinaw ang sabaw.",
+  "it": "I grandi fagottini di pasta della Svevia uniscono carne macinata, verdure a foglia e pane ammollato. Una cottura delicata tiene chiusi i bordi e lascia limpido il brodo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "3 large pockets in broth",
+  "fil": "3 malalaking pasta pocket sa sabaw",
+  "it": "3 grandi fagottini in brodo"
+ },
+ "minutes": {
+  "total": 65,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 510,
+  "protein": 30,
+  "carbs": 51,
+  "fat": 21,
+  "saturated": 8,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Thin fresh egg pasta sheets",
+      "fil": "Manipis na sariwang egg pasta sheets",
+      "it": "Sfoglie sottili di pasta fresca all’uovo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground beef",
+      "fil": "Giniling na baka",
+      "it": "Manzo macinato"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground pork",
+      "fil": "Giniling na baboy",
+      "it": "Maiale macinato"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh spinach",
+      "fil": "Sariwang spinach",
+      "it": "Spinaci freschi"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small onion",
+      "fil": "Maliit na sibuyas",
+      "it": "Cipolla piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Stale white roll",
+      "fil": "Lumang puting tinapay (roll)",
+      "it": "Panino bianco raffermo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large egg",
+      "fil": "Malaking itlog",
+      "it": "Uovo grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattuto"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Pamintang itim",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Clear beef stock",
+      "fil": "Malinaw na beef stock",
+      "it": "Brodo di manzo limpido"
+     },
+     "amount": {
+      "min": "1400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped chives",
+      "fil": "Tinadtad na chives",
+      "it": "Erba cipollina tritata"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the roll in water for 5 minutes, then squeeze dry. Wilt the spinach in a covered pan, squeeze thoroughly and mince. Soften the onion in butter for 5 minutes. Cool.",
+    "fil": "Ibabad ang tinapay sa tubig nang 5 minuto, saka pigain hanggang matuyo. Palantahin ang spinach sa kawaling may takip, pigaing mabuti at tadtarin. Palambutin ang sibuyas sa butter nang 5 minuto. Palamigin.",
+    "it": "Ammollate il panino in acqua per 5 minuti, poi strizzatelo bene. Fate appassire gli spinaci in una padella coperta, strizzateli bene e tritateli. Ammorbidite la cipolla nel burro per 5 minuti. Fate raffreddare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the meats with the bread, spinach, onion, parsley, salt, pepper and most of the egg. Reserve 1 tbsp egg for sealing.",
+    "fil": "Paghaluin ang mga giniling kasama ang tinapay, spinach, sibuyas, parsley, asin, paminta at karamihan ng itlog. Magtabi ng 1 kutsarang itlog na pandikit.",
+    "it": "Mescolate le carni con il pane, gli spinaci, la cipolla, il prezzemolo, il sale, il pepe e quasi tutto l’uovo. Tenete da parte 1 cucchiaio di uovo per sigillare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll each sheet to 16 × 36 cm. Cut each into three 16 × 12 cm rectangles. Divide the filling among the lower halves, flattening to leave a 1 cm border. Brush edges with egg. Fold over, press out air and pinch firmly shut.",
+    "fil": "Palaparin ang bawat sheet hanggang 16 × 36 cm. Hatiin ang bawat isa sa tatlong parihaba na 16 × 12 cm. Ipamahagi ang palaman sa ibabang kalahati, patagin at mag-iwan ng 1 cm na gilid. Pahiran ng itlog ang mga gilid. Itupi, palabasin ang hangin at pisiling mabuti para sumara.",
+    "it": "Stendete ogni sfoglia a 16 × 36 cm. Tagliate ciascuna in tre rettangoli di 16 × 12 cm. Distribuite il ripieno sulle metà inferiori, appiattendolo e lasciando un bordo di 1 cm. Spennellate i bordi con l’uovo. Ripiegate, fate uscire l’aria e premete bene per chiudere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Poach in barely simmering water in batches for 10-14 minutes, until tender and 71°C at the center. Lift out with a slotted spoon.",
+    "fil": "Pakuluan nang paunti-unti sa tubig na bahagya lang kumukulo nang 10-14 minuto, hanggang lumambot at 71°C ang gitna. Hanguin gamit ang slotted spoon.",
+    "it": "Cuocete poco alla volta in acqua che freme appena per 10-14 minuti, finché sono teneri e a 71°C al centro. Scolate con la schiumarola."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bring the stock to a boil separately. Divide the pockets among bowls, ladle in the hot stock and scatter with chives.",
+    "fil": "Pakuluin nang hiwalay ang stock. Ipamahagi ang mga pasta pocket sa mga mangkok, sandukan ng mainit na stock at budburan ng chives.",
+    "it": "Portate a bollore il brodo a parte. Dividete i fagottini nelle ciotole, versate il brodo caldo e cospargete con l’erba cipollina."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 113
+ },
+ "checked": [],
+ "unsure": ""
+}

@@ -2,6 +2,8 @@
 
 ## Scope and acceptance plan
 
+The first two paragraphs are the plan as it was written. Since then Claude has worked on the shells at the owner's request ([change journal](change-log.md)).
+
 This is the native part of the [recipe evaluation](immersive-recipes.md) for FND-03,
 CHF-01 and CK-01–07. Codex (GPT-6, native session in this Cloud task) owns the
 shells, build engineering and tests. The owner assigned the feature to Codex.
@@ -81,7 +83,7 @@ The page works fully without an app. In an app it asks for a few things that a w
 - iPhone: `ShellOrder.swift` and `Shell.swift`, handler `shell`. Android: `ShellOrder.java` and `Shell.java`. Page: `phone.ts` and `haptics.ts` in `apps/mobile/shell`.
 - Android passes the page a private message channel after each load. `addJavascriptInterface` would open the app to every frame, the video player's included.
 - The bottom bar stays in the page. A second, native one would show the same tabs twice.
-- Not built: a share sheet, because the page has nothing to share but a loopback address.
+- Not built: a share sheet, because the page has nothing to share but its own address.
 
 ## Voice
 
@@ -127,9 +129,10 @@ A second place for a few small choices, so a new or reset iPhone has them again.
 Apple keeps this store unencrypted on the device and says not to put personal or sensitive information in it. App Review forbids health information in iCloud. So these never go in: anything of the planner (budget, household, foods to avoid), the meat a person chose, prices, pantry, cooking sessions, history, profile ids and tokens. The iPhone app refuses any key outside its short list, so the page cannot put them there by mistake.
 
 - For each recipe and each choice the latest change wins. A removal is kept as a removal, so another device does not bring the recipe back.
-- "Forget this profile" also empties the copy, and other devices cannot fill it again with older saves.
+- "Erase my data" also empties the copy of saved recipes, and other devices cannot fill it again with older saves.
 - When another Apple account signs in, nothing from before that moment is given to it.
 - When iCloud is full, the app stops writing until the next start. The page does not depend on it.
+- The iPhone's own backup is a separate thing. The app marks the web store, which holds allergies and diet, as not to be backed up (`App.swift`). Android backup is off. Neither was tried on a phone.
 - Files: `Cloud.swift`, `CloudOrder.swift`, `Cloud.entitlements`, and `cloud.ts` and `copy.ts` in `apps/mobile/shell`.
 
 Android has no iCloud. A Google equivalent would need its own decision.
@@ -144,6 +147,8 @@ Android has no iCloud. A Google equivalent would need its own decision.
 | Signed | `Kucino-signed.aab` | `Kucino-signed.ipa` |
 
 **An unsigned IPA cannot be installed on an iPhone**, so none is made. The unsigned archive only shows that the app compiles for a device. A signed run stops with the name of the missing secret if one is not there.
+
+**The store builds are not the demo.** `apps/native/store.json` holds the name, the app id, the live address and the version. The bundle and the iOS archive use it, open `https://kucino.nasrinai.com`, and allow no unencrypted traffic. Only the plain Android build and the simulator build open the local server, for tests. Google Play and Apple never let an app id change after the first upload, so confirm `com.nasrinai.kucino` before then. The run number of the workflow is the build number.
 
 The same builds run by hand:
 
@@ -167,7 +172,6 @@ Secrets, under Settings, Secrets and variables, Actions. Files go in as Base64 t
 
 | Variable | What |
 | --- | --- |
-| `IOS_BUNDLE_ID` | The registered bundle identifier. Without it, only the unsigned build works |
 | `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability |
 
 A step gets its secrets by name and deletes the files it makes from them. Both actions are pinned to a commit. GitHub bills Mac minutes at many times the price of Linux ones, so iOS is never the default. Look up the current price before the first run.
@@ -176,9 +180,11 @@ A step gets its secrets by name and deletes the files it makes from them. Both a
 
 **Still in the way of a store.** Codex and the owner decide these.
 
-- Both apps open `http://127.0.0.1:4173`. On anyone's phone they would say that recipes are unavailable. They need a hosted, secure address first.
-- The owner's icon is in both apps, not yet seen on a device. The name still says "Demo". The Android version code is always 1.
-- Google Play asks for Android 16 (API 36) as the target of new apps since 31 August 2026. The app targets 35.
+- The owner has to open the two store accounts, register `com.nasrinai.kucino`, and put the signing files above into GitHub.
+- The iOS app has never been compiled by Apple's tools, and neither app has run on a phone.
+- The Android app aims at Android 16 (API 36), as Google Play asks since 31 August 2026. It is still compiled against API 35, and was not tried on Android 16.
+- The hosted copy forgets saved dishes and cooking history when its server restarts. It needs a real database first.
+- A privacy policy, a contact address and store texts in each language. See [compliance](compliance.md).
 - App Review may refuse an app that is only a website in a frame (guideline 4.2).
 
 ## Platform runtime gate

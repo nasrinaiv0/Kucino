@@ -1,66 +1,42 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { quantityLabel } from './amounts.ts'
-import { type Chef, chefById, chefPath } from './chefs/chefs.ts'
+import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin } from './detail.ts'
+import { type Ask, askAgain, askFirst, askOne } from './diet/ask.ts'
+import { eats } from './diet/choice.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
-import {
-  Bone,
-  BookOpen,
-  ChevronRight,
-  Languages,
-  Palette,
-  Refresh,
-  ShieldCheck,
-  Trash,
-  Wind,
-} from './icons.ts'
-import { welcome, welcomeRow } from './intro/index.ts'
-import { chosenMeat, forgetMeat, rememberMeat } from './meats/choice.ts'
-import { familyOf, gather, type Meat, versionsOf } from './meats/family.ts'
-import { meatPicker } from './meats/swap.ts'
+import { BookOpen, Refresh } from './icons.ts'
+import { welcome } from './intro/index.ts'
+import { chosenMeat, rememberMeat } from './meats/choice.ts'
+import { familyOf, gather, type Meat, standIn, versionsOf } from './meats/family.ts'
+import { bookAt, bookPath } from './menu/books.ts'
 import type { Soon } from './menu/dishes.ts'
-import { comingSoon } from './menu/load.ts'
+import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
+import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
-import { forgetWish } from './plan/wish.ts'
-import { accentPicker, applyAccent } from './shell/accent.ts'
+import { profilePage } from './profile/page.ts'
+import { settingsPage } from './settings/page.ts'
+import { applyAccent } from './shell/accent.ts'
+import type { Way } from './shell/back.ts'
 import { chrome } from './shell/chrome.ts'
-import { followCloud, forgetCloud } from './shell/cloud.ts'
+import { followCloud } from './shell/cloud.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
-import { languageSheet } from './shell/language.ts'
+import { ME, meName, noteBehind, stepBack } from './shell/me.ts'
 import { morph, settle } from './shell/morph.ts'
 import type { Page } from './shell/page.ts'
-import { applyPalette, palettePicker } from './shell/palette.ts'
+import { applyPalette } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
-import { segmented } from './shell/segments.ts'
-import type { Tab } from './shell/tabs.ts'
-import { TONGUES } from './shell/tongues.ts'
-import {
-  action,
-  announce,
-  applyTheme,
-  button,
-  dismissSheet,
-  el,
-  fill,
-  icon,
-  local,
-  modalOpen,
-  pressed,
-  type Sheet,
-  setSteam,
-  sheet,
-  speak,
-  steamWanted,
-  t,
-  tongue,
-} from './ui.ts'
+import { plannerName, type Tab } from './shell/tabs.ts'
+import { action, dismissSheet, el, local, modalOpen, speak, t, tongue } from './ui.ts'
+import { weekPage } from './week/page.ts'
+import { shoppingPage } from './week/shop.ts'
 
 const app = document.querySelector('#app') as HTMLElement
 const kitchen = new Kitchen()
@@ -70,15 +46,27 @@ let current: RecipeCard | null = null
 let screen: Page | null = null
 let lastChef: string | null = null
 let lastDish: string | null = null
-/** The chef whose page led to the dish on screen, so that the way back leads there again. */
-let through: Chef | null = null
+/** The chef or the planner that led to the dish on screen, so that the way back leads there again. */
+let through: Way | null = null
 let shownAt = ''
+/** The page "Me" was opened from, as it was left. A recipe is made again, so it says what it showed. */
+type Left = {
+  address: string
+  through: Way | null
+  meat: Meat | null
+  portions?: string | undefined
+  top?: number
+}
+let left: Left | null = null
+/** Whether "Me" or the settings are on the screen. */
+let beside = false
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
 const EXPLORE = '#/explore'
 const excluded = new Set<string>()
 const recipes = () => t('Recipes', 'Mga resipe', 'Ricette')
-const options = () => t('Settings', 'Mga setting', 'Impostazioni')
+/** Home has two addresses, and is one place. */
+const here = () => location.hash || '#/'
 const recipeUrl = (card: RecipeCard) => `#/recipe/${card.id}/${card.version}`
 const spoken = el('p', 'sr')
 spoken.setAttribute('role', 'status')
@@ -132,15 +120,6 @@ function swap(meat: Meat, portions?: string) {
     active?.focusSwap()
   })
 }
-function afterClose(panel: Sheet, fn: () => void) {
-  if (history.state?.sheet) {
-    window.addEventListener('popstate', fn, { once: true })
-    panel.close()
-  } else {
-    panel.close()
-    fn()
-  }
-}
 function failure() {
   active?.dispose()
   active = null
@@ -164,11 +143,14 @@ function failure() {
 function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
+/** Counts what the kitchen has had to say. */
+let news = 0
 function show(page: Page, subject: string | null) {
   settle()
+  const heard = news
   const old = app.querySelector('.page-scroll')
   if (old) places.set(shownAt, old.scrollTop)
-  shownAt = location.hash
+  shownAt = here()
   morph(subject, () => {
     active?.dispose()
     active = null
@@ -176,33 +158,83 @@ function show(page: Page, subject: string | null) {
     screen = page
     app.replaceChildren(page.root, spoken)
     chrome(page.root)
+    // The browser shows a page a little after it was made. What was said in between, it has missed.
+    if (heard !== news) page.refresh?.()
     page.attached?.()
     document.title = page.title
-    page.root.querySelector('.page-scroll')?.scrollTo(0, places.get(shownAt) ?? 0)
+    returnTo(page, places.get(shownAt) ?? 0)
+  })
+}
+/** Back to where a page was left. Home fills in its tables a moment later, and is too short until then. */
+function returnTo(page: Page, top: number) {
+  const scroll = page.root.querySelector('.page-scroll')
+  if (!scroll) return
+  scroll.scrollTo(0, top)
+  const reached = scroll.scrollTop
+  if (reached >= top - 1) return
+  void comingSoon().then(() => {
+    if (scroll.scrollTop === reached) scroll.scrollTo(0, top)
   })
 }
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
-function pageFor(kind: string | undefined, id: string | undefined, soon: readonly Soon[]): Page | null {
+function pageFor(
+  kind: string | undefined,
+  id: string | undefined,
+  part: string | undefined,
+  soon: readonly Soon[],
+): Page | null {
   switch (kind) {
     case undefined:
     case '':
-      return kitchen.cards.length ? homePage(kitchen, { open, settings, origin, bar, last: current }) : null
+      return kitchen.cards.length ? homePage(kitchen, { open, origin, bar, last: current }) : null
     case 'explore':
       return explorePage(kitchen, { open, origin, bar, amount: quantityLabel, excluded }, soon)
     case 'dish': {
       const dish = soon.find((one) => one.id === id)
-      return dish ? soonPage(dish, origin, through) : null
+      return dish ? soonPage(dish, origin, through, (people) => kitchen.draft(dish.id, people)) : null
     }
+    case 'menu':
+      return bookPage(bookAt(id), part, soon, {
+        origin,
+        moved(address) {
+          // Turning to another region replaces the address, so Back still leaves in one step.
+          history.replaceState(history.state, '', address)
+          shownAt = address
+          through = wayBack(...parts(address))
+        },
+        again: () => void route(),
+      })
     case 'plan':
-      return planPage(kitchen, { open, settings, origin })
+      return planPage(kitchen, { open, origin }, id === 'week')
+    case 'planner':
+      return id === 'shopping' ? shoppingPage(kitchen) : weekPage(kitchen, { open, bar })
     case 'chefs': {
       const chef = chefById(id)
       if (!chef) return chefsPage(origin, bar)
       return chefPage(chef, { cards: gather(kitchen.cards, chosenMeat()), soon, open, origin })
     }
+    case 'profile':
+      return profilePage(kitchen, {
+        open,
+        origin,
+        ask: (what) => askOne(asking, what),
+        back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
+      })
+    case 'settings':
+      return settingsPage(kitchen, {
+        ask: () => askAgain(asking),
+        again: () => void route(),
+        back: stepBack(ME, meName()),
+      })
     default:
       return null
   }
+}
+/** Remembers the page that "Me" is opened from. */
+function leave() {
+  // A dish opened from "Me" is no way out of it: the page before stays the one to go back to.
+  if (!shownAt || through?.href === ME) return
+  left = { address: shownAt, through, meat: chosenMeat(), ...active?.place }
 }
 function open(card: RecipeCard, portions?: string) {
   if (!portions) {
@@ -214,40 +246,76 @@ function open(card: RecipeCard, portions?: string) {
   history.pushState(null, '', recipeUrl(card))
   void route(portions)
 }
+/** The recipe at an address. One that is being cooked opens, however someone has chosen to eat since. */
+function dishAt(id: string | undefined, version: string | undefined) {
+  const is = (c: RecipeCard) => c.id === id && (!version || c.version === version)
+  const cooking = (c: RecipeCard) => kitchen.active.some(({ snapshot }) => snapshot.recipe.id === c.id)
+  return kitchen.cards.find(is) ?? kitchen.every.find((c) => is(c) && cooking(c))
+}
+/** Whether a dish is on the menu, and only kept from this person by how they eat. */
+async function hides(kind: string, id: string | undefined) {
+  if (kitchen.every.some((c) => c.id === id)) return !kitchen.cards.some((c) => c.id === id)
+  return kind === 'dish' && eats() !== 'any' && (await everyDish()).some((dish) => dish.id === id)
+}
+/** An address such as `#/menu/europe/italy`, in its parts. */
+function parts(address: string): [kind?: string, id?: string, part?: string] {
+  const [path = ''] = address.split('?')
+  const [, kind, id, part] = path.split('/')
+  return [kind, id, part]
+}
+/** A recipe come back to is cooked with the meat that was chosen in the settings meanwhile. */
+function withMeat(card: RecipeCard | undefined, back: Left | null) {
+  const meat = chosenMeat()
+  if (!card || !back || meat === back.meat) return card
+  return versionsOf(kitchen.cards, card.id).find((one) => one.meat === meat)?.card ?? card
+}
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
-  const [path = ''] = location.hash.split('?')
-  const [, kind, id, version] = path.split('/')
-  const waits = kind === 'explore' || kind === 'dish' || (kind === 'chefs' && id)
+  const [kind, id, version] = parts(location.hash)
+  const waits = kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && id)
   const soon = waits ? await comingSoon() : []
   if (token !== revision) return
-  const page = pageFor(kind, id, soon)
+  const aside = kind === 'profile' || kind === 'settings'
+  if (aside && !beside) leave()
+  const page = pageFor(kind, id, version, soon)
   if (page) {
+    const before = shownAt
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
     const dish = kind === 'dish' ? (id ?? null) : null
-    const left = active ? (current?.id ?? null) : lastDish
-    show(page, chef && !left ? `chef-${chef}` : (dish ?? left))
+    const seen = active ? (current?.id ?? null) : lastDish
+    show(page, chef && !seen ? `chef-${chef}` : (dish ?? seen))
+    if (aside) noteBehind(before !== '' && before === (kind === 'settings' ? ME : left?.address))
+    beside = aside
     lastChef = chef
     lastDish = dish
-    if (!dish) through = kind === 'chefs' ? (chefById(id) ?? null) : null
-    if (kind === 'explore' || kind === 'plan')
+    if (!dish) through = wayBack(kind, id, version)
+    if (kind === 'explore' || kind === 'plan' || kind === 'planner')
       void kitchen.refresh().then(() => screen === page && page.refresh?.())
     return
   }
-  const card = kitchen.cards.find((c) => c.id === id && (!version || c.version === version))
+  const back = beside && left?.address === here() ? left : null
+  const card = withMeat(dishAt(id, version), back)
+  // A dish this person is not shown gives way to its version with another meat, or to the rest.
+  if (!card && (kind === 'recipe' || kind === 'dish') && (await hides(kind, id))) {
+    if (token !== revision) return
+    const instead = standIn(kitchen.cards, id)
+    history.replaceState(null, '', instead ? recipeUrl(instead) : EXPLORE)
+    return route(portions, arrival)
+  }
   // An address kept from when the dish was still to come opens its recipe now that there is one.
   if ((kind !== 'recipe' && kind !== 'dish') || !card) {
     failure()
     return
   }
   try {
-    const data = await kitchen.detail(card, portions)
+    const data = await kitchen.detail(card, portions ?? back?.portions)
     if (token !== revision) return
+    beside = false
+    if (back) through = back.through
     const next = new Detail(kitchen, data, card, surroundings(card, arrival), {
       cook,
       browse,
       back: through && { name: through.name, go: visit(through) },
-      settings,
       step,
       swap,
     })
@@ -257,6 +325,7 @@ async function route(portions?: string, arrival = 0) {
       screen?.dispose?.()
       screen = null
       app.replaceChildren(next.root, spoken)
+      if (back?.top) next.returnTo(back.top)
     }
     settle()
     const old = app.querySelector('.page-scroll')
@@ -264,9 +333,9 @@ async function route(portions?: string, arrival = 0) {
     current = card
     if (screen) morph(card.id, place)
     else place()
-    shownAt = location.hash
     document.title = `${local(card.title)} · Kucino`
     if (location.hash !== recipeUrl(card)) history.replaceState(null, '', recipeUrl(card))
+    shownAt = location.hash
   } catch {
     if (token === revision) failure()
   }
@@ -274,170 +343,32 @@ async function route(portions?: string, arrival = 0) {
 function browse() {
   location.hash = EXPLORE
 }
-const visit = (chef: Chef) => () => {
-  location.hash = chefPath(chef.id)
+const visit = (way: Way) => () => {
+  location.hash = way.href
+}
+/** Which page a dish opened from this one goes back to. Nothing means the collection. */
+function wayBack(kind?: string, id?: string, part?: string): Way | null {
+  if (kind === 'menu') return { name: bookName(bookAt(id)), href: bookPath(bookAt(id), part) }
+  if (kind === 'planner' && !id) return { name: plannerName(), href: '#/planner' }
+  if (kind === 'profile') return { name: meName(), href: ME }
+  const chef = kind === 'chefs' ? chefById(id) : undefined
+  return chef ? { name: chef.name, href: chefPath(chef.id) } : null
 }
 /** The foot of a tab page that is not the planner: its field and its plus lead there. */
 const bar = (tab: Tab) => dock(tab).root
-function settings() {
-  const dialog = sheet(options())
-  const body = dialog.body
-  const now = TONGUES.find(({ tag }) => tag === tongue)
-  const mine = el('span', 'own', now?.own ?? 'English')
-  mine.lang = tongue
-  // One row for all the languages: the list is long, so it opens as a sheet of its own.
-  const picker = button(
-    'choice',
-    null,
-    () =>
-      afterClose(dialog, () => {
-        const panel = languageSheet((tag) =>
-          afterClose(panel, () => {
-            void speak(tag).then(() => route())
-          }),
-        )
-      }),
-    mine,
-    icon(ChevronRight, 18),
-  )
-  picker.setAttribute(
-    'aria-label',
-    fill(t('Language: {name}', 'Wika: {name}', 'Lingua: {name}'), { name: mine.textContent }),
-  )
-  const themes = el('div', 'segments')
-  themes.setAttribute('role', 'group')
-  themes.setAttribute('aria-label', t('Light or dark', 'Maliwanag o madilim', 'Chiaro o scuro'))
-  const accents = accentPicker()
-  for (const style of ['system', 'light', 'dark'] as const) {
-    const label = {
-      system: t('Auto', 'Awto', 'Auto'),
-      light: t('Light', 'Maliwanag', 'Chiaro'),
-      dark: t('Dark', 'Madilim', 'Scuro'),
-    }[style]
-    const b = button(
-      '',
-      label,
-      () => {
-        applyTheme(style)
-        for (const option of themes.querySelectorAll('button')) pressed(option, option === b)
-      },
-      label,
-    )
-    pressed(b, document.documentElement.dataset.theme === style)
-    themes.append(b)
-  }
-  segmented(themes)
-  const steam = el('div', 'segments')
-  for (const on of [true, false]) {
-    const label = on ? t('On', 'Bukas', 'Attivo') : t('Off', 'Sarado', 'Disattivo')
-    const b = button(
-      '',
-      label,
-      () => {
-        setSteam(on)
-        for (const option of steam.querySelectorAll('button')) pressed(option, option === b)
-      },
-      label,
-    )
-    pressed(b, steamWanted() === on)
-    steam.append(b)
-  }
-  segmented(steam)
-  const clear = action(
-    t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati'),
-    Trash,
-    () => {
-      const warn = el(
-        'p',
-        '',
-        t(
-          'You will lose your saved recipes and history.',
-          'Mawawala ang mga naka-save mong resipe at kasaysayan.',
-          'Perderai le ricette salvate e la cronologia.',
-        ),
-      )
-      const confirm = action(t('Yes, erase it', 'Oo, burahin', 'Sì, cancella'), Trash, async () => {
-        confirm.disabled = true
-        try {
-          await kitchen.leave()
-          forgetWish()
-          forgetMeat()
-          await forgetCloud()
-          location.reload()
-        } catch {
-          confirm.disabled = false
-          announce(
-            t(
-              'No connection. Try again.',
-              'Walang koneksyon. Subukan muli.',
-              'Nessuna connessione. Riprova.',
-            ),
-          )
-        }
-      })
-      clear.replaceWith(warn, confirm)
-    },
-    'secondary',
-  )
-  body.append(
-    el('h3', '', icon(Languages), t('Language', 'Wika', 'Lingua')),
-    picker,
-    el(
-      'h3',
-      '',
-      icon(Bone),
-      t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
-    ),
-    meatPicker((meat) => afterClose(dialog, () => swap(meat))),
-    // The three belong together, so one name and one look over all of them is enough.
-    el('h3', '', icon(Palette), t('Theme', 'Tema', 'Tema')),
-    palettePicker(accents.mark),
-    themes,
-    accents.row,
-    el('h3', '', icon(Wind), t('Steam', 'Singaw', 'Vapore')),
-    steam,
-    welcomeRow((then) => afterClose(dialog, then)),
-    el('h3', '', icon(ShieldCheck), t('Privacy', 'Privacy', 'Privacy')),
-    el(
-      'p',
-      'quiet',
-      t(
-        'No account. No location. Your data here is temporary.',
-        'Walang account. Walang lokasyon. Pansamantala ang datos mo rito.',
-        'Nessun account. Nessuna posizione. I tuoi dati qui sono temporanei.',
-      ),
-    ),
-    el(
-      'p',
-      'quiet',
-      t(
-        'Hearts and cooked dishes are counted, without names.',
-        'Binibilang ang mga puso at nalutong putahe, walang pangalan.',
-        'Cuori e piatti cucinati si contano, senza nomi.',
-      ),
-    ),
-    el(
-      'p',
-      'quiet',
-      kitchen.recovery?.persistent
-        ? t(
-            'Works offline for up to 24 hours.',
-            'Gumagana nang offline hanggang 24 na oras.',
-            'Funziona offline fino a 24 ore.',
-          )
-        : t(
-            'This device cannot keep things for offline use.',
-            'Hindi makapag-imbak ang device para sa offline.',
-            'Questo dispositivo non conserva nulla per l’uso offline.',
-          ),
-    ),
-    clear,
-  )
-}
 function disconnected() {
   kitchen.disconnected = true
   active?.refresh()
   screen?.refresh?.()
+}
+/** Answers change which dishes there are. "Me" and the settings follow in place, any other page is made again. */
+const asking: Ask = {
+  kitchen,
+  origin,
+  done: () => {
+    if (beside) screen?.refresh?.()
+    else if (kitchen.every.length) void route()
+  },
 }
 applyPalette()
 applyAccent()
@@ -448,6 +379,7 @@ window.addEventListener('hashchange', () => void route())
 window.addEventListener('offline', disconnected)
 window.addEventListener('online', () => void kitchen.reconnect().catch(disconnected))
 kitchen.listen(() => {
+  news++
   if (kitchen.denied || (current && !kitchen.has(current))) {
     ++revision
     current = null
@@ -463,7 +395,9 @@ if ('serviceWorker' in navigator)
 // and then again. For the three written languages nothing is fetched.
 void speak(tongue, false)
   .then(() => {
-    // A first visit is welcomed at once. The dishes go on loading behind the welcome.
+    // A first visit is welcomed at once. The dishes go on loading behind the welcome, and under
+    // it wait the first questions, so no dish is seen before they are answered.
+    askFirst(asking)
     welcome()
     return kitchen.init()
   })

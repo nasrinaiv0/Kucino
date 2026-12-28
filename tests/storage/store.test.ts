@@ -545,3 +545,39 @@ test('ignored duplicate movements never cause a second debit', (t) => {
   db.exec('INSERT OR IGNORE INTO inventory_movements SELECT * FROM inventory_movements')
   assert.deepEqual(balances(db), [2, 2, 5, 12])
 })
+
+const HELD = ['bookmarks', 'cooking_sessions', 'cooking_history', 'cooking_events', 'outbox_events']
+
+test('erasing leaves nothing of that person behind and touches nobody else', (t) => {
+  const { store, db } = setup(t)
+  const rows = (owner: string) =>
+    HELD.map((table) => db.prepare(`SELECT count(*) AS n FROM ${table} WHERE owner=?`).get(owner)?.n)
+  store.bookmark('a', 'dish', 'v1')
+  store.bookmark('b', 'dish', 'v1')
+  store.complete('a', ready(store), randomUUID(), 2, { ...finish, notes: 'Less salt' })
+  ready(store)
+  const other = store.start('b', randomUUID(), snapshot())
+  const before = rows('b')
+  assert.ok(rows('a').every((count) => Number(count) > 0))
+  store.forget('a')
+  assert.deepEqual(rows('a'), [0, 0, 0, 0, 0])
+  assert.deepEqual(rows('b'), before)
+  assert.equal(store.get('b', other.id).id, other.id)
+  store.forget('a')
+})
+
+test('erasing keeps only the pantry ledger that may not be deleted, without the notes', (t) => {
+  const { store, db } = setup(t)
+  seed(db)
+  store.complete('a', ready(store), randomUUID(), 2, { ...consume, notes: 'Less salt' })
+  store.complete('a', ready(store), randomUUID(), 2, finish)
+  store.forget('a')
+  assert.deepEqual(
+    db
+      .prepare("SELECT notes,consume_pantry FROM cooking_history WHERE owner='a'")
+      .all()
+      .map((row) => ({ ...row })),
+    [{ notes: null, consume_pantry: 1 }],
+  )
+  assert.equal(db.prepare("SELECT count(*) AS n FROM inventory_movements WHERE owner='a'").get()?.n, 2)
+})

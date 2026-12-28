@@ -1,8 +1,15 @@
+import type { Diet } from '../domain/diet.ts'
 import type { Local, Locale } from './cooking.ts'
 import type { Allergen, Balance, Macros } from './nutrition.ts'
 
-export const MEALS = ['breakfast', 'lunch', 'dinner'] as const
+/** The meals of a day. A snack comes beside them, only for whoever asks for one. */
+export const DAILY = ['breakfast', 'lunch', 'dinner'] as const
+export const MEALS = [...DAILY, 'snack'] as const
 export type Meal = (typeof MEALS)[number]
+/** The most days one request may plan. */
+export const WEEK = 7
+/** The dishes chosen for one day. */
+export type DayMenu = Partial<Record<Meal, string>>
 /** Whole centavos, so sums stay exact. */
 export type Money = { amount_minor: number; currency: 'PHP' }
 /** `unsure`: the budget covers every price known, and some are not known. */
@@ -30,6 +37,8 @@ export type PlanRequest = {
   avoid: string[]
   /** What someone at the table is allergic to. A dish that has it, or may have it, is left out. */
   allergies: Allergen[]
+  /** How everyone at the table eats. A dish that does not suit is never named. Left out: anything. */
+  diet?: Diet | undefined
   /** Favourite foods, by their id in the list of foods. Dishes with one come first. */
   like: string[]
   /** Put dishes, and days, whose macros lie in the advised ranges first. */
@@ -41,7 +50,7 @@ export type PlanRequest = {
   /** The version wanted of a dish that comes with several meats. */
   meat: string | null
   /** Dishes already chosen for the day, for one shared shopping list. */
-  menu: Partial<Record<Meal, string>>
+  menu: DayMenu
   sort: Sort
   /** What the person typed, if anything. */
   text?: string | undefined
@@ -58,6 +67,8 @@ export type Understood = {
   meal?: Meal | 'auto'
   /** They asked for the whole day rather than one meal. */
   day?: boolean
+  /** They asked for a whole week. */
+  week?: boolean
   origin?: string
   avoid?: Named[]
   /** Allergens named as an allergy. */
@@ -111,7 +122,7 @@ export type Basket = {
   /** Of the things this cooking takes from a shop, how many are already at home. */
   stocked: { have: number; of: number }
 }
-/** One meal of the day, and what it would add to the shopping. */
+/** One of the three meals of the day, and what it would add to the shopping. */
 export type Course = {
   meal: Meal
   recipeId: string | null
@@ -184,6 +195,61 @@ export type Plan = {
    * usable answer, so the fixed rules read it. The line had been sent all the same.
    */
   model?: { provider: Provider; failed: boolean }
+  sources: Record<string, Source>
+  area: Local
+}
+
+/** Up to seven days, by their order. No date is sent: a week is only what is eaten on which day of it. */
+export type WeekRequest = Pick<
+  PlanRequest,
+  | 'budget'
+  | 'adults'
+  | 'kids'
+  | 'origin'
+  | 'locale'
+  | 'avoid'
+  | 'allergies'
+  | 'diet'
+  | 'like'
+  | 'balance'
+  | 'home'
+  | 'prices'
+  | 'meat'
+> & {
+  /** What is chosen already, day by day from the first. Never changed. */
+  days: DayMenu[]
+  /** Meals to choose a dish for on every day that has none. Empty: only price what is chosen. */
+  fill: Meal[]
+}
+/** One shop for the whole week, set beside a budget only where one was named. */
+export type Shop = Omit<Basket, 'left_minor' | 'fits'> & { left_minor: number | null; fits: Fit | null }
+/** `gone`: no longer in the collection. `people`: it cannot be cooked for that many. */
+export type Unsuited = {
+  day: number
+  meal: Meal
+  recipeId: string
+  why: 'allergy' | 'avoid' | 'gone' | 'people'
+}
+/** A week by the order of its days. The server is never told a date, and never answers with one. */
+export type Week = {
+  /** What the shop was worked out for, so an answer kept on the device can be told from another week's. */
+  request: Pick<
+    WeekRequest,
+    'budget' | 'adults' | 'kids' | 'origin' | 'avoid' | 'allergies' | 'diet' | 'prices' | 'days'
+  > & { home: string[] }
+  days: Partial<Record<Meal, Serving>>[]
+  /** Chosen dishes that are not cooked, and why. They are in no total. */
+  unsuited: Unsuited[]
+  /** Meals asked for that no dish was found for. */
+  open: number
+  shop: Shop | null
+  /**
+   * The smallest budget in whole tens of pesos that covers the week, where the one named does not.
+   * Nothing without a budget, without a dish, or where it would be more than the planner takes.
+   */
+  raise: Money | null
+  /** Adult portions needed at each meal. A child counts as half. */
+  eaters: number
   sources: Record<string, Source>
   area: Local
 }

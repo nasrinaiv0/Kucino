@@ -214,16 +214,22 @@
     gap: 6px;
     margin-top: 8px;
   }
-  /* Eight allergies and eight favourites: whole rows of them, two or one. */
+  /* Whole rows of them: eight allergies and "More" three by three, eight favourites four by four. */
   @container foods (min-width: 310px) {
     .tiles {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .tiles.allergies {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   @container foods (min-width: 640px) {
     .tiles {
       grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 2px;
+    }
+    .tiles.allergies {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
     }
     .tile {
       padding-inline: 2px;
@@ -269,6 +275,16 @@
     max-width: 100%;
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+  /* What a tile stands for or brings, in small under its name. */
+  .tile-small {
+    max-width: 100%;
+    font-size: 0.78em;
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    color: var(--sub);
   }
   .tile-tick {
     position: absolute;
@@ -418,10 +434,16 @@
   }
   .plan-next {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 12px;
     margin-top: -6px;
+  }
+  .plan-turn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
   }
   .plan-count {
     font-size: 0.86rem;
@@ -626,12 +648,16 @@
   .plan-fields .drawn {
     flex-wrap: wrap;
   }
-  /* Two pairs share a row, or stand one under the other as soon as a word would not fit whole. */
-  .plan-fields .pair {
+  /* Three and two share a row, or stand one under the other as soon as a word would not fit whole. */
+  .plan-fields :is(.trio, .pair) {
     display: grid;
     grid-template-columns: repeat(2, minmax(min-content, 1fr));
-    flex: 1 1 45%;
+    flex: 2 1 38%;
     min-width: min-content;
+  }
+  .plan-fields .trio {
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
+    flex: 3 1 57%;
   }
   .plan-fields .drawn button {
     flex-direction: column;

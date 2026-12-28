@@ -1,0 +1,171 @@
+{
+ "id": "buzara_od_musulja",
+ "place": {
+  "en": "Bay of Kotor",
+  "fil": "Look ng Kotor",
+  "it": "Bocche di Cattaro"
+ },
+ "about": {
+  "en": "In the Bay of Kotor, mussels release a briny liquor as they steam. In this white version of buzara, breadcrumbs catch the juices and give the broth body.",
+  "fil": "Sa Look ng Kotor, naglalabas ang tahong ng maalat na katas habang pinasisingawan. Sa puting bersyon ng buzara na ito, sinasalo ng breadcrumbs ang katas at pinalalapot ang sabaw.",
+  "it": "Alle Bocche di Cattaro le cozze rilasciano un liquido salmastro mentre si aprono al vapore. In questa versione in bianco della buzara, il pangrattato raccoglie i succhi e dà corpo al brodo."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 bowl from 500 g shell-on mussels",
+  "fil": "1 mangkok mula sa 500 g tahong na may kabibi",
+  "it": "1 ciotola da 500 g di cozze con il guscio"
+ },
+ "minutes": {
+  "total": 35,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 264,
+  "protein": 16,
+  "carbs": 13,
+  "fat": 13,
+  "saturated": 2,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Live mussels in the shell",
+      "fil": "Buhay na tahong na may kabibi",
+      "it": "Cozze vive con il guscio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "finely chopped",
+      "fil": "tinadtad nang pino",
+      "it": "tritato finemente"
+     }
+    },
+    {
+     "food": {
+      "en": "Flat-leaf parsley",
+      "fil": "Flat-leaf parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Dry white wine",
+      "fil": "Dry white wine",
+      "it": "Vino bianco secco"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine dry breadcrumbs",
+      "fil": "Pinong tuyong breadcrumbs",
+      "it": "Pangrattato fine"
+     },
+     "amount": {
+      "min": "35",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Scrub the mussels under cold running water. Pull off the beards. Discard cracked shells and any open ones that stay open when tapped.",
+    "fil": "Kuskusin ang tahong sa malamig na tubig na umaagos. Hilahin ang balbas. Itapon ang may basag na kabibi at ang nakabukang hindi sumasara kapag tinapik.",
+    "it": "Raschiate le cozze sotto l’acqua fredda corrente. Togliete le barbe. Scartate quelle con il guscio rotto e quelle aperte che non si chiudono quando le battete."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Warm the oil in a wide 6-liter pot over medium heat. Add garlic and half the parsley. Stir for 30 seconds, just until fragrant.",
+    "fil": "Painitin ang mantika sa malapad na 6-liter na kaldero sa katamtamang apoy. Ilagay ang bawang at kalahati ng parsley. Haluin nang 30 segundo, hanggang bumango lang.",
+    "it": "Scaldate l’olio in una pentola larga da 6 litri a fuoco medio. Unite l’aglio e metà del prezzemolo. Mescolate per 30 secondi, giusto finché profuma."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add wine and bring to a brisk boil. Tip in the mussels, cover tightly and steam for 5-7 minutes, shaking the pot occasionally. The flesh should be firm, opaque and 63°C inside. Discard any unopened shells.",
+    "fil": "Ibuhos ang wine at pakuluing mabuti. Ilagay ang tahong, takpang mahigpit at pasingawan nang 5-7 minuto, inaalog ang kaldero paminsan-minsan. Dapat siksik ang laman, hindi na malinaw at 63°C sa loob. Itapon ang hindi bumuka.",
+    "it": "Versate il vino e portate a forte bollore. Aggiungete le cozze, coprite bene e cuocete al vapore per 5-7 minuti, scuotendo ogni tanto la pentola. La polpa deve essere soda, opaca e a 63°C all’interno. Scartate le cozze rimaste chiuse."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Lift the mussels into four warm bowls. Pour the cooking liquid slowly into a clean pan, leaving grit behind. Stir in the crumbs and pepper. Boil for 1-2 minutes until lightly thickened. Add the remaining parsley and spoon over the shells.",
+    "fil": "Ilipat ang tahong sa apat na mainit na mangkok. Dahan-dahang ibuhos ang sabaw sa malinis na kawali, iniiwan ang buhangin. Ihalo ang breadcrumbs at paminta. Pakuluan nang 1-2 minuto hanggang bahagyang lumapot. Ilagay ang natirang parsley at isandok sa mga kabibi.",
+    "it": "Distribuite le cozze in quattro ciotole calde. Versate piano il liquido di cottura in un tegame pulito, lasciando indietro la sabbia. Unite pangrattato e pepe. Fate bollire 1-2 minuti, finché si addensa leggermente. Aggiungete il prezzemolo rimasto e versate sulle cozze."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 200
+ },
+ "checked": [],
+ "unsure": " Also holds: sulphites."
+}

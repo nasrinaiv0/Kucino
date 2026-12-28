@@ -1,10 +1,8 @@
 import type { Plan } from '../../../packages/contracts/plan.ts'
 import { allergenName } from '../facts/allergy.ts'
 import { fill, inSentence, t, tn, writing } from '../ui.ts'
-import { mealIn, peso } from './words.ts'
+import { begun, mealIn, peso } from './words.ts'
 
-/** Some languages put the meal first, and a sentence starts with a capital. */
-const begun = (text: string) => text.replace(/^\p{L}/u, (letter) => letter.toLocaleUpperCase(writing))
 /**
  * How many dishes answer, or why none does. The budget, the people and the meal are not said
  * again: the sentence under this one already shows them (plan/brief.ts).

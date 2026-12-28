@@ -1,0 +1,267 @@
+{
+ "id": "wiener_schnitzel",
+ "place": {
+  "en": "Vienna",
+  "fil": "Vienna",
+  "it": "Vienna"
+ },
+ "about": {
+  "en": "A Viennese schnitzel starts with veal pounded very thin. Leaving the crumbs loose lets steam lift the crust away from the meat in delicate ripples.",
+  "fil": "Nagsisimula ang Viennese schnitzel sa veal na pinitpit nang napakanipis. Kapag maluwag ang pagkakadikit ng breadcrumbs, inaangat ng singaw ang balot mula sa karne nang pakulot-kulot.",
+  "it": "La cotoletta viennese parte da vitello battuto sottilissimo. Lasciando il pangrattato soffice, il vapore solleva la panatura dalla carne in onde delicate."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 schnitzel with potato salad",
+  "fil": "1 schnitzel na may potato salad",
+  "it": "1 cotoletta con insalata di patate"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 695,
+  "protein": 42,
+  "carbs": 55,
+  "fat": 33,
+  "saturated": 14,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Veal cutlets",
+      "fil": "Hiniwang veal (cutlet)",
+      "it": "Fettine di vitello"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "150 g each",
+      "fil": "150 g bawat isa",
+      "it": "150 g ciascuna"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine dry breadcrumbs",
+      "fil": "Pinong tuyong breadcrumbs",
+      "it": "Pangrattato fine secco"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Clarified butter",
+      "fil": "Clarified butter",
+      "it": "Burro chiarificato"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemon",
+      "fil": "Lemon",
+      "it": "Limone"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hiniwa sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley sprigs",
+      "fil": "Tangkay ng parsley",
+      "it": "Rametti di prezzemolo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Waxy potatoes",
+      "fil": "Waxy potatoes",
+      "it": "Patate a pasta soda"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small red onion",
+      "fil": "Maliit na pulang sibuyas",
+      "it": "Cipolla rossa piccola"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot beef stock",
+      "fil": "Mainit na beef stock",
+      "it": "Brodo di manzo caldo"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "White wine vinegar",
+      "fil": "White wine vinegar",
+      "it": "Aceto di vino bianco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di semi di girasole"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Mild mustard",
+      "fil": "Mild na mustasa",
+      "it": "Senape delicata"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Boil the potatoes in their skins until tender, about 20 minutes. Peel while warm, slice and toss gently with the onion, hot stock, vinegar, oil, mustard and ¼ tsp salt. Let stand.",
+    "fil": "Pakuluan ang patatas nang may balat hanggang lumambot, mga 20 minuto. Balatan habang mainit pa, hiwain at marahang haluin kasama ang sibuyas, mainit na stock, suka, mantika, mustasa at ¼ kutsaritang asin. Hayaang nakababad.",
+    "it": "Lessate le patate con la buccia finché sono tenere, circa 20 minuti. Sbucciatele ancora calde, affettatele e conditele delicatamente con cipolla, brodo caldo, aceto, olio, senape e ¼ cucchiaino di sale. Lasciate riposare."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pound the cutlets between sheets of baking paper to 4 mm thick. Season with the remaining salt. Put flour, beaten eggs and crumbs in three shallow dishes.",
+    "fil": "Pitpitin ang veal sa pagitan ng baking paper hanggang 4 mm ang kapal. Timplahan ng natirang asin. Ilagay ang harina, binating itlog at breadcrumbs sa tatlong mababaw na lalagyan.",
+    "it": "Battete le fettine tra due fogli di carta forno fino a 4 mm di spessore. Condite con il sale rimasto. Mettete farina, uova sbattute e pangrattato in tre piatti fondi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a 1 cm layer of clarified butter in a 26 cm skillet to 170°C. Dip one cutlet in flour, shake off excess, then dip in egg and lay in crumbs. Turn lightly without pressing.",
+    "fil": "Magpainit ng 1 cm na clarified butter sa 26 cm na kawali hanggang 170°C. Isawsaw ang isang hiwa ng veal sa harina, ipagpag ang sobra, idaan sa itlog at ilapag sa breadcrumbs. Baligtarin nang marahan nang hindi dinidiinan.",
+    "it": "Scaldate 1 cm di burro chiarificato in una padella di 26 cm a 170°C. Passate una fettina nella farina, scuotete l’eccesso, poi nell’uovo e adagiatela nel pangrattato. Giratela con delicatezza, senza premere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry one at a time, carefully spooning hot butter over the top, for 1-2 minutes per side until golden and at least 63°C inside. Drain on a rack and rest for 3 minutes. Repeat with the other cutlets, replenishing butter as needed. Serve with lemon, parsley and potato salad.",
+    "fil": "Iprito nang paisa-isa, maingat na sinasandukan ng mainit na butter ang ibabaw, nang 1-2 minuto bawat panig hanggang golden at hindi bababa sa 63°C ang loob. Patuluin sa rack at ipahinga nang 3 minuto. Ulitin sa natitirang veal, dinadagdagan ang butter kung kailangan. Ihain kasama ang lemon, parsley at potato salad.",
+    "it": "Friggete una cotoletta alla volta, versandoci sopra con attenzione il burro caldo, per 1-2 minuti per lato, finché è dorata e almeno a 63°C all’interno. Scolate su una griglia e lasciate riposare per 3 minuti. Ripetete con le altre, aggiungendo burro se serve. Servite con limone, prezzemolo e insalata di patate."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 118
+ },
+ "checked": [],
+ "unsure": "350 g clarified butter gives less than the 1 cm layer the step asks for in a 26 cm skillet. Also holds: mustard, sulphites."
+}

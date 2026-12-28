@@ -293,7 +293,7 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 
 - [ ] `packages/domain/said.ts` and `allergens.ts`: how a typed allergy is read, in English, Filipino and Italian. The rule is to leave out too much rather than too little. The tests hold about 90 ways of saying it (`tests/unit/my-food.test.ts`). Please add your own.
 - [ ] A dish is left out when an ingredient has the allergen, may have it, or is not in `content/allergens.json` at all. This runs on the server, on every plan, also for a dish picked before.
-- [ ] Only eight allergens can be checked. Any other food someone is allergic to stops all dishes. They come back when the person says so, and "I cannot check … Read every label." comes with them.
+- [ ] Only nine allergens can be checked (section 35 added nuts). Any other food someone is allergic to stops all dishes. They come back when the person says so, and "I cannot check … Read every label." comes with them.
 - [ ] Kucino never calls a dish safe or free of anything. The wording needs a qualified reader in every language.
 - [ ] `packages/calculation/macros.ts`: "balanced" is protein 10–35%, carbs 45–65% and fat 20–35% of the energy, the ranges for adults of the US National Academies. They describe a whole diet, not one dish, and they do not fit children, pregnancy or an illness. A day menu adds one adult serving of each dish. It says "estimated" and "Not medical advice."
 - [ ] Privacy: allergies are health data. They are kept on the device under `kucino-food`, apart from the plan, and never go to iCloud. They travel to Kucino's own server with each request and are not stored or logged there. "Erase my data" and taking them off in the sheet remove them.
@@ -308,7 +308,7 @@ The owner asked Claude for this directly. Nobody qualified has checked it. **An 
 - [ ] `apps/api/server.ts` now serves `mp3`, and `tools/build.ts` adds the sounds to the files kept for offline use.
 - [ ] Licences in [credits.md](credits.md). That each kitchen recording is CC0 is the statement of the package it came from. It was not checked file by file at its source.
 - [ ] Does a store or a region ask the app to say that the voice is synthetic? It does not say so on screen.
-- [ ] A native Filipino speaker should listen. The model was never taught Filipino, and its sounds were written by hand.
+- [ ] A native Filipino speaker should listen to the new voice (section 31).
 
 One more for whoever owns the app's calls to the server: `request` in `apps/mobile/data.ts` counts ten seconds in which the app was awake, not ten seconds on the clock. Saving, planning and cooking all go through it.
 
@@ -337,6 +337,7 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 
 ## 31. The new welcome and its music (rights, and a listen)
 
+- [ ] **The voice.** It is "Kitchen Storyteller Mom", designed by the owner in ElevenLabs. Confirm that the owner's plan allows commercial use, and whether a store or region wants the app to say that the voice is synthetic. The Italian recording ends right on its last sound and was let go softly by `tools/voice/cut.py`; listen to "Cuciniamo".
 - [ ] **Nobody has listened.** The music was checked by measuring: pitch, loudness, no click where it begins again. A person should hear it under each of the three voices, on a phone's own speaker.
 - [ ] The welcome is built on twelve of the owner's pictures, and twelve more on its wall of dishes. They look made by AI and say so on screen. How they were made, and the right to use them in an app's opening, must be confirmed by the owner. People are shown in six of them.
 - [ ] No dish in the welcome has pork as a main ingredient in `content/menu/dishes.json`; a unit test holds it to that. The welcome makes no halal claim.
@@ -354,3 +355,131 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 - [ ] The tools that measure a photo, Depth Anything V2 Small and MobileSAM (both Apache 2.0) and OpenCV (Apache 2.0), run only when a dish is made. Nothing of them is in the app.
 - [ ] Speed and heat on real phones were not measured. Here everything was drawn without a graphics chip.
 
+## 33. The planner for a week (calculation, privacy and allergies, Codex's domain)
+
+- [ ] **`POST /v1/plans/week`** (`apps/api/week.ts`, `packages/calculation/{week,swap,shop}.ts`) chooses up to 28 meals and prices one basket for them. Please check the choice, the pack rounding across days, and `raise`, the smallest budget that would do.
+- [ ] **Estimates behind it.** Pears now feed 6 and halo-halo counts per serving. Seven pack sizes have no source, and an ingredient without a price counts as nothing when two weeks are compared. The app shows a "+" behind such totals.
+- [ ] **Allergies.** A ruled-out dish is never chosen, and one already planned is flagged. With a fish or wheat allergy one meal a day can stay open, because so few dishes have recipes.
+- [ ] **Time.** 28 meals take about 30 ms with nine dishes and about 220 ms with 48, so the search needs another look before the menu grows. The address has no rate limit of its own.
+- [ ] **Privacy.** The plan is in `localStorage` (`kucino-week`) as dates and dish names. The server gets the order of days, never dates. Is that right for shared phones?
+
+## 34. The first questions: vegetarian, halal, allergies, country (food safety, privacy, Codex's domain)
+
+The owner asked for this. Before any dish is shown the app asks how someone eats, what they are allergic to and which food they love.
+
+- [ ] **`packages/domain/diet.ts`** decides what suits a vegetarian and what suits halal, from `content/allergens.json` and `content/halal.json`. What nobody has looked at suits neither. Vegetarian here means no meat, fish, shrimp or stock. It does not look at rennet in cheese, gelatine in a bought ingredient or a shared pan. Is that enough, and should the app say so?
+- [ ] **`content/menu/diet.json`** says the same of the 112 dishes without a recipe. These are Claude's own estimates of what such a dish usually holds. A person who knows food must check each one, above all the allergens.
+- [ ] **Halal** on this screen is a filter, not a certificate. Dishes with pork or alcohol are left out, and a pork dish is shown in its beef, chicken or lamb version. A qualified authority should confirm the rule and the word.
+- [ ] **A dish with their allergen stays on the menu** with a yellow sign, after the dishes without one. The plans leave it out, as before. Is a sign enough, or should such a dish be hidden as well?
+- [ ] `POST /v1/plans` and `/v1/plans/week` take `diet` (`any`, `vegetarian`, `halal`; `any` when left out) and never choose or keep a dish that does not suit it (`apps/api/plans.ts`).
+- [ ] **Privacy.** How someone eats can say what they believe. It is kept in `localStorage` (`kucino-diet`) on this device, is not in the iCloud copy, goes with "Erase my data", and is sent to the server only with a plan. Check this against the health and belief rules of each region and the store forms.
+- [ ] A dish hidden by the answer stays in saved dishes and in the planner, unseen, and comes back when the answer changes. A meal that is being cooked can always be finished.
+- [ ] The nine new texts in 71 languages were machine-translated. Least sure: Amharic, Basque, Belarusian, Lao, Khmer, Burmese, Odia, Romansh, Sinhala, Zulu.
+
+## 35. 180 dishes from Europe, and a ninth allergy (food safety, rights, download size, Codex's domain)
+
+The owner put nine archives with 900 pictures in their Drive: 180 dishes of 39 countries, five pictures each. None has a recipe yet, so all are "coming soon".
+
+- [ ] **Facts per dish are estimates** (`content/menu/diet.json`, `dishes.json`). Helpers looked at every picture and read them beside how the dish is usually made. Nobody qualified has checked them. Where one was unsure, the dish is left out for vegetarians or people who eat halal.
+- [ ] **Vegetarian does not look at rennet or gelatine that is not pictured.** Pizza, fondue and other dishes with hard cheese count as vegetarian. Dishes that are often made with lard, stock or gelatine do not.
+- [ ] **Halal here means "can be": no pork and no alcohol pictured or usual.** Wine, beer or spirits in the food make it no. Reindeer, gulyásleves, Cornish pasty, bitterballen and ćevapi are left open and so are not shown.
+- [ ] **"Nuts" is a new allergen** in the shared contract (`packages/contracts/nutrition.ts`), and "Shrimp" is now called "Shellfish" on the screen: it always stood for crab too, and now also for mussels, squid and octopus. Its id is still `shrimp`, so saved answers keep working. "Allergic to nuts" now means peanuts and tree nuts both. The older dishes and `content/allergens.json` were gone through again for nuts, by estimate. Mustard, celery, sesame, lupin and sulphites, which European law also names, are not covered: typed as an allergy they stop every dish, as before.
+- [ ] **Rights.** The pictures look made by AI, like those before. The same question to the owner stands.
+- [ ] **Size.** The 900 pictures add 108 MB to the repository, 196 MB in all, and their small versions about 40 MB to the build. On the web a picture loads only when it comes into view. If the phone apps are to carry the pictures (section 26), this is too much for one download.
+- [ ] **AVIF.** The new pictures stay in the format they came in, byte for byte, after a check that they carry no hidden information. `apps/api/server.ts` serves the new type. It needs iOS 16.4 or an Android web view of Chrome 85 or newer; the iOS app already asks for iOS 17.
+
+
+## 36. The Vegetarian Table: twenty recipes nobody has cooked (food safety, calculation, rights, Codex's domain)
+
+The owner asked for the menu to be made now although it "is not yet finish". Their folder holds the names, two sentences and a drink for each dish, and small pictures. Everything else in `content/menu/recipes` was written by helpers.
+
+- [ ] **Someone has to cook these.** Amounts and method were compared with published recipes, but only as a web search showed them: the recipe sites cannot be reached from the build machine. `checked` names the pages, `unsure` says what the writer doubted. Neither is sent to the app, which says "New recipe. Nobody at Kucino has cooked it yet."
+- [ ] **Safety lines** (`safety`) lean on foodsafety.gov, fda.gov and Health Canada where a search showed them: beans boiled hard, egg cooked through, rice cooled fast, sprouts, hot oil, fresh cheese in pregnancy. Baking and boiling times are ordinary kitchen times, never proof that food is safe. Check above all red red (dried peas), pavlova (soft middle), falafel and tempura (deep oil), spanakopita (egg).
+- [ ] **Allergens** come from the recipes as written, with bought foods under "may". Sesame, celery and mustard are not on Kucino's list and are named in the safety line only.
+- [ ] **Vegetarian** counts on the label of paneer, feta, mozzarella, twaróg and similar cheese (rennet) and of sour cream (gelatine). The recipes say so. Halal is true where soy sauce, bean paste and kecap manis have no added alcohol, which the recipes ask for. These dishes carry no halal mark and are not found under "Halal".
+- [ ] **A second kind of recipe.** `packages/contracts/draft.ts` has no 3D ingredients, bindings, cooking session, price or nutrition. Decide whether these become full recipes, and whether `GET /v1/menu/{id}` (public, no account needed, checked by zod) may stay.
+- [ ] **Rights.** The menu and its pictures are the owner's; how the pictures were made is still to be confirmed. The words of the recipes are Kucino's own.
+- [ ] **Languages.** The recipes are in English, Filipino and Italian. Other languages show them in English. No native speaker has read them.
+
+## 37. "The European Table": 200 recipes from the owner's book (food safety, calculation, rights, Codex's domain)
+
+The owner put their own book in the Drive: 200 dishes, each with a portion, a time, ingredients, steps and nutrition. It says of itself that the recipes are not kitchen-tested and that the pictures are AI-generated serving ideas.
+
+- [ ] **Someone has to cook these.** The English is the book's own, word for word, and was compared with the PDF by a script: no difference. The app says "New recipe. Nobody at Kucino has cooked it yet." and names the book.
+- [ ] **Safety lines** (`safety`) are made from the book's own kitchen notes (page 3) and a list of keys per recipe. Which keys a recipe has was chosen by a helper and checked by a second one. Neither is a food authority. Look first at rabbit, blood sausage, tripe, soft egg yolk and custards.
+- [ ] **Allergens, vegetarian and halal** in `content/menu/diet.json` now follow the written ingredients and no longer the picture alone. What bought food may hold (stock, bread, pastry, sausage) is under "may". Cheese made with animal rennet still counts as vegetarian.
+- [ ] **Nutrition is the book's estimate** per portion, not Kucino's calculation from USDA data. It adds up (4, 4 and 9 kcal per gram) within 45 kcal or 16 %. It is shown with the same "estimate" words. Should two sources stand beside each other in one app?
+- [ ] **Amounts for another number of people** are multiplied exactly and then rounded to what a scale or a spoon can show (`packages/calculation/kitchen.ts`): an eighth of a teaspoon, 5 or 10 g. The steps keep the amounts and times of the book. Is that clear enough when someone cooks for 12?
+- [ ] **Rights.** The owner supplied the book and its pictures. Please have them confirm that they wrote it or hold the rights: its text is in this public repository.
+- [ ] **Languages.** Filipino and Italian were translated by helpers and compared with the English by other helpers. No native speaker has read them. Other languages show the English.
+
+## 38. A wider allergy list (food safety, Codex's domain)
+
+This replaces what sections 35 and 36 say about allergies Kucino does not cover. Kucino now knows fourteen allergies. New: sesame, celery, mustard, lupin, sulphites. "Wheat" is called "Gluten (wheat, rye, barley)" on the screen; its id is still `wheat`, so saved answers keep working. **Nobody who knows food has checked any of this. All of it was made by reading recipes and from general knowledge.**
+
+Check first:
+
+- [ ] **`tools/allergy-facts.ts`, the list `RULES`.** It reads the ingredient lines of the written recipes (English only) and adds what each food holds. Is any line wrong, or any food missing? It never takes a fact away. Tests keep `content/menu/diet.json` in step with it.
+- [ ] **The dishes without a recipe** in `content/menu/diet.json`. Their new facts are estimates of how the dish is usually made. No source was opened for them. Twelve got nothing new: khorkhog, chelow kabab, khachapuri, khinkali, laap gai, chapli kebab, mas huni, ema datshi, gulab jamun, künefe, bastani, rasmalai.
+- [ ] **Three old mistakes were put right, so there may be more.** Chilli crab and Jaffna crab curry only "might" hold shellfish, and takoyaki (octopus) too. They now hold it. Kranjska klobasa and dakos "might" hold wheat: they hold rye bread and barley rusks.
+- [ ] **Gluten.** Barley, rye, malt, beer and Worcestershire sauce count as gluten. Oats and buckwheat are under "may". Is that right for someone with coeliac disease? The words say wheat, rye, barley and not oats, so a dish with only oats says "May contain gluten". Typing "allergic to oats" still stops the plan, because Kucino has no fact about oats alone.
+- [ ] **Soy sauce now contains wheat** (it was "may"), also in adobo and pancit. A soy sauce without wheat exists.
+- [ ] **Sulphites: contains or may?** Contains: wine, wine and cider vinegar, raisins, prunes, dates, candied peel. May: white and rice vinegar, shrimp, tinned coconut milk, tamarind, pickles, jam, sausages, beer. No amounts are known, and law often counts only above 10 mg a kilo.
+- [ ] **"May" for bought food.** Stock, ham, bacon and sausages: celery. Sausages, mayonnaise and spice mixes: mustard. Bread: sesame and lupin. Pasta and pastry: lupin. Is it so wide that people stop reading it?
+- [ ] **What the rules do not look at:** traces from a factory, oil, chocolate, plain ham such as prosciutto, dried chillies, olives, tinned beans, and what a step says that no ingredient line does (all steps were searched once for these words and none added anything).
+- [ ] **`content/allergens.json`** for the dishes in 3D: vinegar, shrimp, bagoong, tamarind, nata de coco and kaong may hold sulphites, stock may hold celery, spaghetti may hold lupin.
+- [ ] **Typed allergies** in `packages/domain/allergens.ts`: new words in English, Filipino and Italian. "Barley" and "rye" now mean gluten. Please try your own.
+- [ ] **A recipe kept offline from before the update** says nothing about the five new ones until the phone is online again, at most 24 hours. Is that acceptable?
+- [ ] **The plan leaves out more.** Someone who chooses sulphites, celery or lupin loses many dishes in the planner. A message says so.
+- [ ] **Safety lines.** Sentences such as "Contains mustard" and "Rye holds gluten" were taken out of the recipes, because the notice on the same page says it. Six hand-written ones that tell which packet to read were kept, and so was "Oats may hold gluten".
+- [ ] **71 machine translations** of the allergy words. Least sure: Lao, Khmer, Burmese, Zulu, Amharic, Romansh, Odia, Sinhala, Mongolian, Georgian, Swahili, Kyrgyz, Kazakh. In sixteen Asian languages "rye" is left in Latin letters, because the usual word there also means mustard or is not known. In Chinese the word for mustard can also mean wasabi.
+
+Also from 27 December, for security and privacy:
+
+- [ ] **"Erase my data"** now removes the cooking history too, except cooking tied to the append-only pantry ledger, which stays without its notes (`apps/api/store.ts`, `forget`). It reaches only the server that answers, and the public site may run more than one.
+- [ ] **iPhone backup.** The app marks the web store, which holds allergies and diet, as not to be backed up (`keepAnswersOutOfBackup` in `apps/native/ios/App.swift`). It has not been compiled for iOS or tried on a phone.
+
+## 39. Store builds and hearts kept on the device (native, privacy, release, Codex's domain)
+
+- [ ] **`apps/native/store.json`.** Is `com.nasrinai.kucino` the id the owner wants? It cannot change after the first upload.
+- [ ] **Store switch.** `KUCINO_STORE` in `apps/native/ios/Navigation.swift` and `for_store` in `apps/native/android/build.py` replace the local test address with the live one. Can any path still reach a local address, plain HTTP or another host?
+- [ ] **Target 36 on Android.** Edge to edge, back gesture and large screens were not tried on Android 16.
+- [ ] **`ITSAppUsesNonExemptEncryption` is false**, because only standard encryption is used (HTTPS and the browser's own for the offline copy). Is that the right answer?
+- [ ] **`PrivacyInfo.xcprivacy` says nothing is collected**, yet hearts and cooked dishes reach the live server under a random number. The file and the store form must agree. A test pins the empty list, so change both.
+- [ ] **YouTube's frame** may reach two of Google's advertising addresses (`apps/native/ios/Network.json`). Does "no tracking" hold?
+- [ ] **Two new keys on the device,** `kucino-loved` and `kucino-cooked`. Neither goes into iCloud. A list of cooked dishes can hint at how someone eats.
+- [ ] **Reminding the server** (`#remind` in `apps/mobile/data.ts`): one request for each heart it has lost, one after another, at the start. A profile that is no longer this person's stops it.
+- [ ] **The workflow** `.github/workflows/native-build.yml` has never run.
+
+## 40. Speed (frontend, Claude's domain; for a reviewer who did not build it)
+
+- [ ] **`apps/mobile/shell/decode.ts` replaces `window.createImageBitmap`** for the glass kit, and only for pictures of this site. Can another library be surprised by it?
+- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Are its limits right on a real, older Android phone?
+- [ ] **The 3D view shows its still picture until everything is ready** (`#ready` in `apps/mobile/viewer/stage.ts`). Is the wait acceptable on a slow phone?
+- [ ] **Field numbers.** LCP, INP and CLS were measured only in a slowed browser. Nothing collects them from real people, and doing so would need a privacy decision.
+
+## 41. Settings and "Me" as pages (privacy and identity, Codex's domain)
+
+- `apps/mobile/profile` shows allergies, diet, countries, planned meals, loved and cooked dishes. There is no account: anyone holding the unlocked phone can read it. Is that acceptable, or should allergies and diet be hidden behind a press?
+- The line under the page says what stays on the device and what is on the server under a random number. Please check it against `apps/api/store.ts` and `apps/mobile/kept.ts`.
+- Allergy and diet answers must not reach iCloud. `apps/mobile/kept.ts` keeps loved and cooked dishes on the device only.
+- A paid Kucino is not built. Billing, entitlement and sign-in are Codex's, and the owner has not said what people pay for.
+
+## 42. Pictures behind the dishes, and steam (food safety wording, Codex's domain)
+
+- Steam over a hot dish is decoration. Nothing in the app may read it as "hot enough". `apps/mobile/viewer/airs.ts` says so in one line.
+- `tests/unit/backdrops.test.ts` compares each picture's list with the recipe. The list was written by hand; please look at the eight pictures once with the allergens in mind.
+
+## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
+
+(Sections 43 to 46 belong to work that is still on other branches.)
+
+- [ ] **Raw or soft:** nigiri (raw fish), bibimbap and sukiyaki (raw egg), khachapuri and egg hopper (soft yolk). Each names who should not eat it. Is that enough, or should the firm way be the only one?
+- [ ] **Raw eel** in unagi: its blood is harmful until heated through. 63 °C comes from secondary sources. Would ready-grilled eel be the better recipe?
+- [ ] **Sure or maybe:** chestnut, candlenut and pine nut count as nuts; mustard greens as mustard. Peanut, celery and mustard stand under "may" for ground spices. These are careful guesses, not read from labels.
+- [ ] **Buckwheat** (zaru soba) can cause severe reactions and has no name in the allergen list. Only the safety line warns of it.
+- [ ] **Drinks are not counted** in the allergen facts: lassi and ayran hold milk, barley tea holds gluten.
+- [ ] **Shrimp, crab and cockles share one name.** Somebody allergic to one of them cannot tell them apart.
+- [ ] **Mustard oil** (kosha mangsho, shorshe ilish, rogan josh) is not sold as food in some countries. The recipes say "sold for cooking".
+- [ ] **Halal** is marked only where no line holds pork or alcohol and the meat is named halal. Some schools do not eat crab or shellfish. A person who knows the rules has to confirm it.
+- [ ] **Khorkhog** is held back. Its recipe is not in this repository.

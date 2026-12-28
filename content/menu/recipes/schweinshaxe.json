@@ -1,0 +1,230 @@
+{
+ "id": "schweinshaxe",
+ "place": {
+  "en": "Bavaria",
+  "fil": "Bavaria",
+  "it": "Baviera"
+ },
+ "about": {
+  "en": "In Bavaria, Schweinshaxe is roasted until the skin blisters into crackling. Keep the rind above the beer and stock so that only the meat steams from below.",
+  "fil": "Sa Bavaria, inihahurno ang Schweinshaxe hanggang pumutok-putok ang balat at maging parang chicharon. Panatilihing nasa ibabaw ng beer at stock ang balat para ang karne lang ang mapasingawan mula sa ilalim.",
+  "it": "In Baviera lo Schweinshaxe si arrostisce finché la pelle si riempie di bolle e diventa croccante. Tenete la cotenna sopra la birra e il brodo, così solo la carne prende il vapore da sotto."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "¼ knuckle, 1 dumpling and sauerkraut",
+  "fil": "¼ pata, 1 dumpling at sauerkraut",
+  "it": "¼ di stinco, 1 canederlo e crauti"
+ },
+ "minutes": {
+  "total": 225,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 715,
+  "protein": 52,
+  "carbs": 43,
+  "fat": 36,
+  "saturated": 13,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fresh skin-on pork knuckle",
+      "fil": "Sariwang pata ng baboy na may balat",
+      "it": "Stinco di maiale fresco con la cotenna"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1.6",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Caraway seeds",
+      "fil": "Caraway seeds",
+      "it": "Semi di cumino dei prati"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "pestati"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "quartered",
+      "fil": "hiniwa sa apat",
+      "it": "in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Amber lager",
+      "fil": "Amber lager",
+      "it": "Birra lager ambrata"
+     },
+     "amount": {
+      "min": "330",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Pork stock",
+      "fil": "Pork stock",
+      "it": "Brodo di maiale"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Prepared potato dumplings",
+      "fil": "Ready-made na potato dumplings",
+      "it": "Canederli di patate pronti"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Drained sauerkraut",
+      "fil": "Sauerkraut na pinatuluan",
+      "it": "Crauti sgocciolati"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 165°C. Pat the knuckle dry and score the rind shallowly in a diamond pattern. Rub salt into the cuts. Press the caraway and garlic onto exposed meat.",
+    "fil": "Painitin ang oven sa 165°C. Patuyuin ang pata at hiwaan nang mababaw ang balat nang pa-diamond. Kuskusan ng asin ang mga hiwa. Idiin ang caraway at bawang sa nakalantad na laman.",
+    "it": "Scaldate il forno a 165°C. Asciugate lo stinco e incidete leggermente la cotenna a rombi. Strofinate il sale nei tagli. Premete il cumino dei prati e l’aglio sulla carne scoperta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Put onions and carrot in a roasting tin with lager and stock. Stand the knuckle on a rack above them. Roast for 2½-3 hours, topping up with hot water if needed, until fork-tender and about 90°C near the bone.",
+    "fil": "Ilagay ang sibuyas at carrot sa roasting tin kasama ang lager at stock. Ipatong ang pata sa rack sa ibabaw nito. Ihurno nang 2½-3 oras, at dagdagan ng mainit na tubig kung kailangan, hanggang madaling tusukin ng tinidor at mga 90°C malapit sa buto.",
+    "it": "Mettete cipolle e carota in una teglia con la birra e il brodo. Sistemate lo stinco su una griglia sopra. Arrostite per 2½-3 ore, aggiungendo acqua calda se serve, finché è tenero alla forchetta e a circa 90°C vicino all’osso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer the knuckle to a clean tin. Raise the oven to 230°C and roast for 12-20 minutes until the skin blisters. Watch closely. Rest uncovered for 10 minutes.",
+    "fil": "Ilipat ang pata sa malinis na tin. Itaas ang oven sa 230°C at ihurno nang 12-20 minuto hanggang pumutok-putok ang balat. Bantayang mabuti. Ipahinga nang walang takip nang 10 minuto.",
+    "it": "Trasferite lo stinco in una teglia pulita. Alzate il forno a 230°C e arrostite per 12-20 minuti, finché la pelle fa le bolle. Controllate con attenzione. Lasciate riposare scoperto per 10 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Strain and skim the juices, then boil to reduce to about 300 ml. Meanwhile heat the dumplings as directed and warm the sauerkraut in a covered pan. Carve the meat and divide the crackling among plates. Serve the juices around the meat to keep the skin crisp.",
+    "fil": "Salain ang katas at alisan ng mantika, saka pakuluan hanggang mabawasan sa mga 300 ml. Samantala, initin ang mga dumpling ayon sa instruksyon at painitin ang sauerkraut sa kawaling may takip. Hiwain ang karne at hatiin ang balat sa mga plato. Ibuhos ang sarsa sa paligid ng karne para manatiling malutong ang balat.",
+    "it": "Filtrate e sgrassate il fondo, poi fatelo bollire fino a ridurlo a circa 300 ml. Intanto scaldate i canederli come indicato e i crauti in una padella coperta. Affettate la carne e dividete la cotenna nei piatti. Versate il fondo intorno alla carne, così la pelle resta croccante."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 110
+ },
+ "checked": [],
+ "unsure": " Also holds: barley."
+}

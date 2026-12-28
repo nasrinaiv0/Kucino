@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { openSettings } from './ways.ts'
 
 type Copies = Record<string, string>
 /** Stands in for the iPhone app and the person's iCloud, which this browser cannot reach. */
@@ -95,10 +96,16 @@ test('forgetting the profile also empties the copy, and it does not come back', 
   await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true', {
     timeout: 30_000,
   })
-  await page.getByRole('button', { name: 'Settings' }).click()
+  await openSettings(page)
   await page.getByRole('button', { name: 'Erase my data' }).click()
+  // It starts itself again when all is gone. Going elsewhere before that would be cut short by it.
+  const again = page.waitForEvent('load')
   await page.getByRole('button', { name: 'Yes, erase it' }).click()
   await expect.poll(() => JSON.parse(copies.saved ?? '{}').items).toEqual({})
+  await again
+  // The app starts again from Home, so the same recipe is opened once more.
+  await expect(page).toHaveURL(/\/#\/$/)
+  await page.goto(`/#/recipe/${first.id}`)
   await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'false')
   await page.waitForTimeout(2000)
   await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'false')
@@ -153,6 +160,8 @@ test('very large text keeps every word whole and nothing runs off the screen', a
   for (const [path, words] of [
     ['/#/recipe/adobo', '.title-row h1'],
     ['/#/plan', '.plan-label, .drawn button'],
+    ['/#/profile', '.profile :is(h1, h2, strong, small)'],
+    ['/#/settings', '.settings :is(h1, h2, strong, small, button)'],
   ] as const) {
     await page.goto(path)
     await expect(page.locator(words).first()).toBeVisible()
@@ -184,7 +193,16 @@ test('very large text keeps every word whole and nothing runs off the screen', a
 
 test('everything to tap on a small Android phone is at least 48 pixels', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const address of ['/#/', '/#/explore', '/#/recipe/adobo', '/#/plan', '/#/chefs', '/#/dish/ramen']) {
+  for (const address of [
+    '/#/',
+    '/#/explore',
+    '/#/recipe/adobo',
+    '/#/plan',
+    '/#/chefs',
+    '/#/dish/ramen',
+    '/#/profile',
+    '/#/settings',
+  ]) {
     await page.goto(address)
     await expect(page.locator('h1').first()).toBeVisible()
     // The Android app sets this when it opens its channel (apps/mobile/shell/phone.ts).

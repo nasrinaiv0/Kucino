@@ -1,0 +1,179 @@
+{
+ "id": "piadina_romagnola",
+ "place": {
+  "en": "Romagna",
+  "fil": "Romagna",
+  "it": "Romagna"
+ },
+ "about": {
+  "en": "Piadina is a griddle bread from Romagna. The warm round softens squacquerone, a local fresh cheese often paired with prosciutto and rocket.",
+  "fil": "Ang piadina ay tinapay na niluluto sa griddle mula sa Romagna. Pinalalambot ng mainit na bilog ang squacquerone, sariwang keso ng lugar na madalas ipareha sa prosciutto at rocket.",
+  "it": "La piadina è un pane cotto sulla piastra, tipico della Romagna. Il disco caldo ammorbidisce lo squacquerone, un formaggio fresco locale spesso abbinato a prosciutto e rucola."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 folded flatbread",
+  "fil": "1 nakatiklop na flatbread",
+  "it": "1 piadina piegata"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 600,
+  "protein": 23,
+  "carbs": 58,
+  "fat": 29,
+  "saturated": 14,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Lard",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "45",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "145",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Thinly sliced prosciutto",
+      "fil": "Maninipis na hiwa ng prosciutto",
+      "it": "Prosciutto affettato sottile"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Squacquerone cheese",
+      "fil": "Kesong squacquerone",
+      "it": "Squacquerone"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Rocket leaves",
+      "fil": "Dahon ng rocket",
+      "it": "Foglie di rucola"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed and dried",
+      "fil": "hinugasan at pinatuyo",
+      "it": "lavate e asciugate"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rub the lard into the flour with your fingertips. Dissolve salt in warm water and stir it in gradually until the dough comes together.",
+    "fil": "Lamasin ang lard sa harina gamit ang dulo ng daliri. Tunawin ang asin sa maligamgam na tubig at unti-unting ihalo hanggang mabuo ang masa.",
+    "it": "Lavorate lo strutto nella farina con la punta delle dita. Sciogliete il sale nell’acqua tiepida e incorporatela poco alla volta finché l’impasto si compatta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Knead on the counter for 6-8 minutes until smooth and flexible. Divide into four balls, cover with a damp cloth and let rest for 25 minutes.",
+    "fil": "Masahin sa mesa nang 6-8 minuto hanggang makinis at nababanat. Hatiin sa apat na bola, takpan ng basang tela at ipahinga nang 25 minuto.",
+    "it": "Impastate sul piano per 6-8 minuti, finché è liscio ed elastico. Dividete in quattro palline, coprite con un panno umido e lasciate riposare 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat a dry cast-iron griddle over medium-high heat. Roll one ball out into a thin 24 cm circle and prick it in several places with a fork.",
+    "fil": "Painitin ang tuyong cast-iron na griddle sa medyo malakas na apoy. Padapain ang isang bola hanggang maging manipis na 24 cm na bilog at tusok-tusukin ng tinidor.",
+    "it": "Scaldate una piastra di ghisa senza grassi a fuoco medio-alto. Stendete una pallina in un disco sottile di 24 cm e bucherellatelo in più punti con una forchetta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook 1-2 minutes per side until dotted with brown spots. Press down any large bubbles. Keep warm under a clean towel and cook the remaining rounds.",
+    "fil": "Lutuin nang 1-2 minuto bawat panig hanggang may mga batik na kayumanggi. Idiin ang malalaking umbok. Panatilihing mainit sa ilalim ng malinis na tuwalya at lutuin ang iba pa.",
+    "it": "Cuocete 1-2 minuti per lato, finché compaiono macchie brune. Schiacciate le bolle grandi. Tenete al caldo sotto un canovaccio pulito e cuocete gli altri dischi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread cheese on one half of each warm round. Layer prosciutto and rocket on top. Fold in half and serve immediately.",
+    "fil": "Ipahid ang keso sa kalahati ng bawat mainit na bilog. Ipatong ang prosciutto at rocket. Itiklop at ihain agad.",
+    "it": "Spalmate il formaggio su metà di ogni disco caldo. Adagiatevi prosciutto e rucola. Piegate a metà e servite subito."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 20
+ },
+ "checked": [],
+ "unsure": "Squacquerone may be made with animal rennet."
+}

@@ -1,0 +1,144 @@
+{
+ "id": "scottish_shortbread",
+ "place": {
+  "en": "Scotland",
+  "fil": "Scotland",
+  "it": "Scozia"
+ },
+ "about": {
+  "en": "Scottish shortbread gets its tender snap from a high proportion of butter. A little rice flour makes this version especially sandy and delicate.",
+  "fil": "Ang malambot na lutong ng Scottish shortbread ay galing sa dami ng butter. Kaunting rice flour ang nagpapabuhangin at nagpapapino sa bersyong ito.",
+  "it": "Lo shortbread scozzese deve la sua tenera friabilità all’alta percentuale di burro. Un po’ di farina di riso rende questa versione particolarmente sabbiosa e delicata."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "2 shortbread fingers",
+  "fil": "2 piraso ng shortbread",
+  "it": "2 bastoncini di shortbread"
+ },
+ "minutes": {
+  "total": 105,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 370,
+  "protein": 4,
+  "carbs": 43,
+  "fat": 21,
+  "saturated": 13,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Unsalted butter",
+      "fil": "Unsalted butter",
+      "it": "Burro non salato"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero fino"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine rice flour",
+      "fil": "Pinong rice flour",
+      "it": "Farina di riso fine"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Line a 20 cm square tin with baking paper, leaving two long edges for lifting. Beat the butter with 100 g sugar just until smooth, keeping the mixture dense.",
+    "fil": "Sapinan ng baking paper ang 20 cm na square tin, mag-iwan ng dalawang mahabang gilid na pang-angat. Batihin ang butter at 100 g asukal hanggang makinis lang, para siksik pa ang mixture.",
+    "it": "Foderate uno stampo quadrato da 20 cm con carta forno, lasciando due lembi lunghi per sollevare. Lavorate il burro con 100 g di zucchero solo finché è liscio, mantenendo il composto compatto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Sift both flours and the salt into the bowl. Work them in with a wooden spoon until you have damp crumbs. Use your fingertips to press the dough evenly into the tin.",
+    "fil": "Salain ang dalawang harina at asin sa bowl. Ihalo gamit ang kahoy na sandok hanggang maging mamasa-masang mumo. Gamit ang dulo ng daliri, idiin nang pantay ang dough sa tin.",
+    "it": "Setacciate le due farine e il sale nella ciotola. Incorporateli con un cucchiaio di legno fino a ottenere briciole umide. Con la punta delle dita premete l’impasto in modo uniforme nello stampo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Smooth the top with the back of a spoon. Score into two rows of eight fingers. Prick each several times with a fork. Chill for 20 minutes and heat the oven to 160°C.",
+    "fil": "Pakinisin ang ibabaw gamit ang likod ng kutsara. Markahan sa dalawang hanay ng walong piraso. Tusukin ang bawat isa nang ilang beses ng tinidor. Palamigin nang 20 minuto at painitin ang oven sa 160°C.",
+    "it": "Lisciate la superficie con il dorso di un cucchiaio. Incidete due file da otto bastoncini. Bucherellate ognuno più volte con una forchetta. Mettete in frigo per 20 minuti e scaldate il forno a 160°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake for 35-45 minutes until pale gold at the edges and set in the center. Sprinkle with the remaining sugar and cut along the marks while warm. Leave to cool fully in the tin before lifting out.",
+    "fil": "I-bake nang 35-45 minuto hanggang maputlang golden ang gilid at buo na ang gitna. Budburan ng natirang asukal at hiwain sa mga marka habang mainit pa. Palamiging lubos sa tin bago iangat.",
+    "it": "Cuocete per 35-45 minuti, finché i bordi sono dorato chiaro e il centro è sodo. Cospargete con lo zucchero rimasto e tagliate lungo le incisioni ancora caldo. Fate raffreddare del tutto nello stampo prima di sformare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 81
+ },
+ "checked": [],
+ "unsure": "Removed rice from safe: only rice flour."
+}

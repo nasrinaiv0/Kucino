@@ -1,0 +1,354 @@
+{
+  "id": "peking_duck",
+  "about": {
+    "en": "Roast duck with shiny, crisp skin, sliced thin. Served with soft thin pancakes, hoisin sauce, cucumber and spring onion.",
+    "fil": "Inihaw na pato na makintab at malutong ang balat, hiniwang manipis. May malambot na manipis na pancake, hoisin sauce, pipino at spring onion.",
+    "it": "Anatra arrosto con pelle lucida e croccante, a fette sottili. Servita con crespelle morbide, salsa hoisin, cetriolo e cipollotto."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 60,
+    "cook": 110,
+    "wait": 1440
+  },
+  "place": {
+    "en": "Beijing",
+    "fil": "Beijing",
+    "it": "Pechino"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Duck",
+        "fil": "Pato",
+        "it": "Anatra"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Whole duck",
+            "fil": "Buong pato",
+            "it": "Anatra intera"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "thawed, neck and insides removed",
+            "fil": "tunaw na, tanggal ang leeg at laman-loob",
+            "it": "scongelata, senza collo e interiora"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water for the skin",
+            "fil": "Kumukulong tubig para sa balat",
+            "it": "Acqua bollente per la pelle"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Glaze",
+        "fil": "Pahid",
+        "it": "Glassa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Maltose",
+            "fil": "Maltose",
+            "it": "Maltosio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "or honey",
+            "fil": "o honey",
+            "it": "o miele"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar",
+            "fil": "Rice vinegar",
+            "it": "Aceto di riso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the glaze",
+            "fil": "Mainit na tubig para sa pahid",
+            "it": "Acqua calda per la glassa"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pancakes",
+        "fil": "Pancake",
+        "it": "Crespelle"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose na harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water for the dough",
+            "fil": "Kumukulong tubig para sa masa",
+            "it": "Acqua bollente per l'impasto"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Hoisin sauce",
+            "fil": "Hoisin sauce",
+            "it": "Salsa hoisin"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiwang pahaba na manipis",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Spring onion",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "white part, in thin strips",
+            "fil": "puting parte, hiwang manipis",
+            "it": "la parte bianca, a filetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for dipping the skin",
+            "fil": "sawsawan ng balat",
+            "it": "per intingere la pelle"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pat the duck dry. Rub salt inside. Put the ginger and star anise inside and close the opening with a skewer.",
+        "fil": "Punasan nang tuyo ang pato. Kuskusan ng asin ang loob. Ipasok ang luya at star anise, tapos isara ang butas gamit ang tuhog.",
+        "it": "Asciuga l'anatra. Strofina il sale all'interno. Metti dentro zenzero e anice stellato e chiudi l'apertura con uno stecco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Set the duck on a rack in the sink. Slowly pour the boiling water all over until the skin tightens. Scrub the sink afterwards.",
+        "fil": "Ipatong ang pato sa rack sa lababo. Dahan-dahang buhusan ng kumukulong tubig ang lahat ng balat hanggang humigpit. Kuskusin ang lababo pagkatapos.",
+        "it": "Metti l'anatra su una griglia nel lavello. Versa piano l'acqua bollente su tutta la pelle finché si tende. Poi lava bene il lavello."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pat the skin dry. Stir the maltose, vinegar, soy sauce and hot water together. Brush the skin twice.",
+        "fil": "Punasan nang tuyo ang balat. Haluin ang maltose, suka, toyo at mainit na tubig. Pahiran ang balat nang dalawang beses.",
+        "it": "Asciuga la pelle. Mescola maltosio, aceto, salsa di soia e acqua calda. Spennella la pelle due volte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Leave it uncovered on the rack over a tray, low in the fridge, for 24 hours, until the skin feels dry.",
+        "fil": "Iwan nang walang takip sa rack na may tray, sa ibaba ng ref, nang 24 oras, hanggang tuyo ang balat.",
+        "it": "Lasciala scoperta sulla griglia con sotto una teglia, in basso nel frigo, per 24 ore, finché la pelle è asciutta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roast on the rack and tray, breast up: 40 minutes at 200 °C, then about 50 at 180 °C, until the thigh reads 74 °C.",
+        "fil": "I-roast sa rack na may tray, dibdib pataas, sa 200 °C nang 40 minuto, tapos 180 °C nang mga 50, hanggang 74 °C ang pinakamakapal na bahagi ng hita.",
+        "it": "Arrostisci sulla griglia con sotto la teglia, petto in su, a 200 °C per 40 minuti, poi a 180 °C per circa 50, finché la coscia segna 74 °C."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Meanwhile, mix the flour and boiling water with a spoon. Knead until smooth, cover and rest 20 minutes.",
+        "fil": "Habang nagro-roast, haluin ang harina at kumukulong tubig gamit ang kutsara. Masahin hanggang makinis, takpan at ipahinga nang 20 minuto.",
+        "it": "Intanto mescola farina e acqua bollente con un cucchiaio. Impasta finché liscio, copri e lascia riposare 20 minuti."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Cut the dough in 16. Brush one with sesame oil, top with another, roll thin. Cook in a dry pan 1 minute a side. Separate.",
+        "fil": "Hatiin ang masa sa 16. Pahiran ng sesame oil ang isa, patungan ng isa pa, pipiin nang manipis. Lutuin sa tuyong kawali nang 1 minuto bawat side, tapos paghiwalayin.",
+        "it": "Taglia la pasta in 16 pezzi. Ungine uno con olio di sesamo, coprilo con un altro, stendi sottile. Cuoci in padella asciutta 1 minuto per lato, poi separa."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Rest the duck 15 minutes. Throw out the ginger and star anise. Slice thin. Serve with pancakes, hoisin, cucumber, spring onion and sugar.",
+        "fil": "Ipahinga ang pato nang 15 minuto. Itapon ang luya at star anise sa loob. Hiwain nang manipis. Ihain kasama ang pancake, hoisin, pipino, spring onion at asukal.",
+        "it": "Lascia riposare l'anatra 15 minuti. Butta zenzero e anice stellato. Affetta sottile. Servi con crespelle, hoisin, cetriolo, cipollotto e zucchero."
+      },
+      "minutes": 15
+    }
+  ],
+  "safety": {
+    "en": "Cook the duck until the thickest part of the thigh is 74 °C, and do not wash it raw. Keep it low in the fridge so nothing drips on other food; take care with boiling water and hot fat. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang pato hanggang 74 °C ang pinakamakapal na bahagi ng hita, at huwag hugasan habang hilaw. Sa ibaba ng ref ito ilagay para walang tumulo sa ibang pagkain; ingat sa kumukulong tubig at mainit na taba. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci l'anatra finché il punto più spesso della coscia è a 74 °C e non lavarla da cruda. Tienila in basso nel frigo perché non goccioli su altri cibi; attento ad acqua bollente e grasso caldo. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://redhousespice.com/peking-duck/",
+      "title": "peking duck"
+    },
+    {
+      "url": "https://thehappyfoodie.co.uk/recipes/peking-duck/",
+      "title": "peking duck"
+    },
+    {
+      "url": "https://alchenny.substack.com/p/how-to-make-peking-duck-at-home",
+      "title": "How to make Peking Duck at home"
+    }
+  ],
+  "unsure": "A home oven version; the pictures show a wood fire oven and a hanging duck. Only search extracts were read and nobody has cooked it. Amounts, pancake method and times are usual ones and my own estimate. The second amber liquid in picture 1 is taken as vinegar. The white dish in picture 2 is taken as sugar. The soup on the table in picture 5 is left out."
+}

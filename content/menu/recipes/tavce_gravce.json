@@ -1,0 +1,212 @@
+{
+ "id": "tavce_gravce",
+ "place": {
+  "en": "Macedonian bean kitchens",
+  "fil": "Mga kusina ng beans sa Macedonia",
+  "it": "Cucine macedoni dei fagioli"
+ },
+ "about": {
+  "en": "Tavče gravče takes its name from the small pan in which the beans bake. A shallow earthenware dish gives the paprika-rich cooking liquid room to reduce.",
+  "fil": "Galing ang pangalan ng tavče gravče sa maliit na lutuan kung saan bine-bake ang beans. Sa mababaw na palayok, may puwang lumapot ang sabaw na sagana sa paprika.",
+  "it": "Il tavče gravče prende il nome dal piccolo tegame in cui cuociono i fagioli. Un recipiente basso di terracotta lascia restringere il liquido ricco di paprica."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 shallow bowl",
+  "fil": "1 mababaw na mangkok",
+  "it": "1 ciotola bassa"
+ },
+ "minutes": {
+  "total": 165,
+  "wait": 480
+ },
+ "rest": {
+  "en": "Overnight soak",
+  "fil": "Ibabad magdamag",
+  "it": "Ammollo per una notte"
+ },
+ "nutrition": {
+  "energy": 455,
+  "protein": 22,
+  "carbs": 63,
+  "fat": 15,
+  "saturated": 2,
+  "fibre": 16
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried white beans",
+      "fil": "Tuyong puting beans",
+      "it": "Fagioli bianchi secchi"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried mild red peppers",
+      "fil": "Tuyong pulang pepper na di-maanghang",
+      "it": "Peperoni rossi dolci secchi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettate"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Sunflower oil",
+      "fil": "Sunflower oil",
+      "it": "Olio di girasole"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprica dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh mint",
+      "fil": "Sariwang mint",
+      "it": "Menta fresca"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak beans overnight in plenty of water in the fridge. Drain, cover with fresh water by 5 cm and boil briskly for 30 minutes. Skim the foam as it rises.",
+    "fil": "Ibabad magdamag ang beans sa maraming tubig sa ref. Patuluin, lagyan ng bagong tubig na lampas nang 5 cm at pakuluang mabuti nang 30 minuto. Alisin ang bula habang lumalabas.",
+    "it": "Mettete i fagioli in ammollo una notte in abbondante acqua in frigo. Scolateli, copriteli con acqua fresca di 5 cm e fate bollire vivacemente per 30 minuti. Schiumate man mano."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the dried peppers. Lower heat and simmer for 45-75 minutes, until the beans crush easily. Keep covered with water. Drain, saving the peppers and 450 ml liquid.",
+    "fil": "Ilagay ang tuyong pepper. Hinaan ang apoy at pakuluin nang mahina nang 45-75 minuto, hanggang madaling madurog ang beans. Panatilihing lubog sa tubig. Patuluin, itabi ang pepper at 450 ml sabaw.",
+    "it": "Aggiungete i peperoni secchi. Abbassate il fuoco e fate sobbollire per 45-75 minuti, finché i fagioli si schiacciano facilmente. Teneteli coperti d’acqua. Scolate, conservando i peperoni e 450 ml di liquido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oven to 200°C. Soften the onion in oil for 12 minutes. Add garlic and stir for 1 minute. Take off the heat before stirring in paprika.",
+    "fil": "Painitin ang oven sa 200°C. Palambutin ang sibuyas sa mantika nang 12 minuto. Ilagay ang bawang at haluin nang 1 minuto. Alisin sa apoy bago ihalo ang paprika.",
+    "it": "Scaldate il forno a 200°C. Fate appassire le cipolle nell’olio per 12 minuti. Unite l’aglio e mescolate per 1 minuto. Togliete dal fuoco prima di incorporare la paprica."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix with beans, salt, mint and 350 ml cooking liquid in a shallow ovenproof dish. Lay peppers on top. Bake uncovered for 30-35 minutes until browned in patches, adding more liquid if dry. Finish with parsley.",
+    "fil": "Ihalo sa beans, asin, mint at 350 ml sabaw sa mababaw na pang-oven na lutuan. Ipatong ang pepper. I-bake nang walang takip nang 30-35 minuto hanggang may mga brown na bahagi, dagdagan ng sabaw kung tuyo. Tapusin ng parsley.",
+    "it": "Mescolate con fagioli, sale, menta e 350 ml di liquido di cottura in una pirofila bassa. Adagiate sopra i peperoni. Cuocete in forno senza coperchio per 30-35 minuti, finché è dorato a chiazze, aggiungendo liquido se asciuga. Completate con il prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 204
+ },
+ "checked": [],
+ "unsure": ""
+}

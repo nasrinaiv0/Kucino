@@ -1,4 +1,5 @@
 import {
+  type DayMenu,
   MEALS,
   type Meal,
   type Plan,
@@ -7,6 +8,7 @@ import {
   SORTS,
   type Sort,
 } from '../../../packages/contracts/plan.ts'
+import { eats } from '../diet/choice.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { forget, language, preference, stored } from '../ui.ts'
 import { isRecord, slug, slugs, whole } from './checks.ts'
@@ -25,7 +27,7 @@ export type Wish = Food & {
   home: string[] | null
   /** What this person pays, in centavos, where they said so. */
   prices: Record<string, number>
-  menu: Partial<Record<Meal, string>>
+  menu: DayMenu
   sort: Sort
 }
 /** What the fields allow. The server has the last word on all of it. */
@@ -150,6 +152,7 @@ export function asRequest(wish: Wish, text?: string, allow?: Provider): PlanRequ
     hour: new Date().getHours(),
     locale: language,
     meat: chosenMeat(),
+    diet: eats(),
     ...(text ? { text } : {}),
     ...(text && allow ? { allow } : {}),
   }

@@ -1,0 +1,206 @@
+{
+ "id": "pizza_margherita",
+ "place": {
+  "en": "Naples, Campania",
+  "fil": "Naples, Campania",
+  "it": "Napoli, Campania"
+ },
+ "about": {
+  "en": "A Neapolitan pizzaiolo leaves the outer rim, or cornicione, full of air. A preheated steel gives the base a quick start in a home oven.",
+  "fil": "Iniiwan ng pizzaiolo sa Naples na puno ng hangin ang gilid ng pizza, na tinatawag na cornicione. Ang pinainit na pizza steel ang nagbibigay ng mabilis na umpisa sa ilalim kahit sa oven sa bahay.",
+  "it": "Il pizzaiolo napoletano lascia il bordo, il cornicione, pieno d’aria. Una piastra d’acciaio preriscaldata dà alla base una partenza rapida anche nel forno di casa."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Half a 28 cm pizza",
+  "fil": "Kalahati ng 28 cm na pizza",
+  "it": "Mezza pizza da 28 cm"
+ },
+ "minutes": {
+  "total": 330,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 441,
+  "protein": 19,
+  "carbs": 63,
+  "fat": 12,
+  "saturated": 6,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Puting bread flour",
+      "it": "Farina di grano tenero forte"
+     },
+     "amount": {
+      "min": "325",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Instant yeast",
+      "fil": "Instant yeast",
+      "it": "Lievito di birra secco istantaneo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cool water",
+      "fil": "Malamig-lamig na tubig",
+      "it": "Acqua fresca"
+     },
+     "amount": {
+      "min": "210",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "9",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine semolina",
+      "fil": "Pinong semolina",
+      "it": "Semola fine"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for dusting",
+      "fil": "pambudbod",
+      "it": "per spolverare"
+     }
+    },
+    {
+     "food": {
+      "en": "Canned San Marzano tomatoes",
+      "fil": "De-latang kamatis na San Marzano",
+      "it": "Pomodori San Marzano in scatola"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "drained",
+      "fil": "sinala",
+      "it": "sgocciolati"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh cow’s milk mozzarella",
+      "fil": "Sariwang mozzarella mula sa gatas ng baka",
+      "it": "Mozzarella fresca di latte vaccino"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Extra virgin olive oil",
+      "fil": "Extra virgin olive oil",
+      "it": "Olio extravergine d’oliva"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Basil leaves",
+      "fil": "Dahon ng basil",
+      "it": "Foglie di basilico"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "leaf"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Combine flour, yeast, water and 8 g salt. Knead 10 minutes until springy. Cover and leave at about 22°C until doubled, roughly 3 hours.",
+    "fil": "Paghaluin ang harina, yeast, tubig at 8 g asin. Masahin nang 10 minuto hanggang umigkas. Takpan at iwan sa mga 22°C hanggang dumoble, mga 3 oras.",
+    "it": "Unite farina, lievito, acqua e 8 g di sale. Impastate per 10 minuti finché l’impasto è elastico. Coprite e lasciate a circa 22°C fino al raddoppio, circa 3 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide into two balls, cover and relax for 90 minutes. During the last hour, heat a pizza steel in the upper third of the oven at 260°C, or the highest setting up to 260°C.",
+    "fil": "Hatiin sa dalawang bola, takpan at ipahinga nang 90 minuto. Sa huling isang oras, painitin ang pizza steel sa itaas na ikatlo ng oven sa 260°C, o sa pinakamataas na setting hanggang 260°C.",
+    "it": "Dividete in due palline, coprite e lasciate riposare per 90 minuti. Durante l’ultima ora, scaldate una piastra d’acciaio nel terzo superiore del forno a 260°C, o alla temperatura massima fino a 260°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Crush tomatoes with remaining salt. Tear cheese into strips and drain on a clean towel. Dust a pizza peel with semolina.",
+    "fil": "Durugin ang kamatis kasama ang natirang asin. Pilasin ang keso nang pahaba at patuluin sa malinis na tuwalya. Budburan ng semolina ang pizza peel.",
+    "it": "Schiacciate i pomodori con il sale rimasto. Sfilacciate la mozzarella e fatela scolare su un canovaccio pulito. Spolverate di semola una pala per pizza."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Press one ball from the center out to 28 cm, leaving a 2 cm rim. Transfer to the peel, check it slides and top with half the tomatoes, cheese and oil.",
+    "fil": "Pisain ang isang bola mula gitna palabas hanggang 28 cm, mag-iwan ng 2 cm na gilid. Ilipat sa peel, tiyaking dumudulas, at lagyan ng kalahati ng kamatis, keso at mantika.",
+    "it": "Stendete una pallina premendo dal centro verso l’esterno fino a 28 cm, lasciando un bordo di 2 cm. Trasferite sulla pala, controllate che scivoli e condite con metà di pomodori, mozzarella e olio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slide onto the steel. Bake 5-9 minutes until the base is spotted and the rim browned. Scatter on half the basil. Repeat with the second pizza.",
+    "fil": "Idausdos sa steel. I-bake nang 5-9 minuto hanggang may mga batik ang ilalim at mamula ang gilid. Ikalat ang kalahati ng basil. Ulitin sa pangalawang pizza.",
+    "it": "Fate scivolare sulla piastra. Cuocete 5-9 minuti, finché la base è maculata e il bordo dorato. Cospargete con metà del basilico. Ripetete con la seconda pizza."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 6
+ },
+ "checked": [],
+ "unsure": "Mozzarella may be set with animal rennet."
+}

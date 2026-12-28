@@ -1,0 +1,220 @@
+{
+ "id": "roast_beef_and_yorkshire_pudding",
+ "place": {
+  "en": "Yorkshire, England",
+  "fil": "Yorkshire, Inglatera",
+  "it": "Yorkshire, Inghilterra"
+ },
+ "about": {
+  "en": "A Yorkshire pudding puffs when wet batter hits very hot dripping. The wide, crisp rim and soft hollow middle make a natural bowl for beef gravy.",
+  "fil": "Umaalsa ang Yorkshire pudding kapag tumama ang basang batter sa napakainit na dripping. Ang malapad at malutong na gilid at malambot na gitna ay parang natural na mangkok para sa beef gravy.",
+  "it": "Lo Yorkshire pudding si gonfia quando la pastella liquida incontra il grasso di cottura rovente. Il bordo largo e croccante e il centro morbido e cavo formano una ciotola naturale per il sugo di manzo."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "Beef, 1 pudding, vegetables and gravy",
+  "fil": "Beef, 1 pudding, gulay at gravy",
+  "it": "Manzo, 1 pudding, verdure e sugo"
+ },
+ "minutes": {
+  "total": 120,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 715,
+  "protein": 52,
+  "carbs": 53,
+  "fat": 32,
+  "saturated": 14,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless beef sirloin joint",
+      "fil": "Beef sirloin na walang buto, buo",
+      "it": "Controfiletto di manzo disossato, in un pezzo"
+     },
+     "amount": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (plain flour)",
+      "it": "Farina"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "peeled and quartered",
+      "fil": "binalatan at hinati sa apat",
+      "it": "pelate e tagliate in quarti"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef dripping",
+      "fil": "Beef dripping (taba ng baka)",
+      "it": "Grasso di manzo (dripping)"
+     },
+     "amount": {
+      "min": "65",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrots",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Green beans",
+      "fil": "Green beans",
+      "it": "Fagiolini"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng dulo",
+      "it": "spuntati"
+     }
+    },
+    {
+     "food": {
+      "en": "Beef stock",
+      "fil": "Beef stock",
+      "it": "Brodo di manzo"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 200°C. Season the beef with 1 tsp salt and the pepper. Set fat-side up on a rack over a roasting tin. Roast for 60-85 minutes, to 63°C at the center. Rest loosely covered for 25 minutes.",
+    "fil": "Painitin ang oven sa 200°C. Timplahan ang beef ng 1 tsp asin at ang paminta. Ilagay sa rack sa ibabaw ng roasting tin, taba sa taas. I-roast nang 60-85 minuto, hanggang 63°C sa gitna. Takpan nang maluwag at ipahinga nang 25 minuto.",
+    "it": "Scaldate il forno a 200°C. Condite il manzo con 1 cucchiaino di sale e il pepe. Mettetelo con il grasso in alto su una griglia sopra una teglia. Arrostite per 60-85 minuti, fino a 63°C al centro. Fate riposare coperto senza stringere per 25 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile whisk the eggs with 90 g flour, milk and remaining salt. Let stand for 30 minutes. Boil the potatoes for 8 minutes, drain and roughen the edges. Toss with 35 g hot dripping in another tin. Roast alongside the beef for 45-55 minutes, turning once. Keep warm.",
+    "fil": "Habang ganoon, batihin ang itlog kasama ng 90 g harina, gatas at natirang asin. Hayaan nang 30 minuto. Pakuluan ang patatas nang 8 minuto, salain at pagaspangin ang gilid. Ihalo sa 35 g mainit na dripping sa ibang tin. I-roast katabi ng beef nang 45-55 minuto, baligtarin nang isang beses. Panatilihing mainit.",
+    "it": "Nel frattempo sbattete le uova con 90 g di farina, il latte e il sale rimasto. Lasciate riposare per 30 minuti. Lessate le patate per 8 minuti, scolatele e irruvidite i bordi. Conditele con 35 g di grasso bollente in un’altra teglia. Arrostite accanto al manzo per 45-55 minuti, girandole una volta. Tenete in caldo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Raise the heat to 230°C. Divide 15 g dripping among 6 deep muffin wells and heat for 5 minutes. Pour in the batter and bake for 18-22 minutes without opening the door.",
+    "fil": "Itaas ang init sa 230°C. Hatiin ang 15 g dripping sa 6 na malalalim na muffin cup at initin nang 5 minuto. Ibuhos ang batter at i-bake nang 18-22 minuto nang hindi binubuksan ang pinto ng oven.",
+    "it": "Alzate il forno a 230°C. Dividete 15 g di grasso tra 6 stampi da muffin profondi e scaldate per 5 minuti. Versate la pastella e cuocete per 18-22 minuti senza aprire lo sportello."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the carrots for 8 minutes, adding beans halfway through. Drain. Cook 20 g flour in the last 15 g dripping for 2 minutes. Whisk in stock and defatted pan juices. Simmer for 5 minutes. Slice the beef across the grain and serve with all the trimmings.",
+    "fil": "Pakuluan ang carrots nang 8 minuto, idagdag ang beans sa kalagitnaan. Salain. Lutuin ang 20 g harina sa huling 15 g dripping nang 2 minuto. Ihalo habang binabati ang stock at ang katas ng karne na tinanggalan ng taba. Pakuluan nang mahina nang 5 minuto. Hiwain ang beef nang pakontra sa hibla at ihain kasama ng lahat ng kasama nito.",
+    "it": "Lessate le carote per 8 minuti, aggiungendo i fagiolini a metà cottura. Scolate. Cuocete 20 g di farina negli ultimi 15 g di grasso per 2 minuti. Versate mescolando con la frusta il brodo e il fondo di cottura sgrassato. Fate sobbollire per 5 minuti. Affettate il manzo controfibra e servitelo con tutti i contorni."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 69
+ },
+ "checked": [],
+ "unsure": "Potatoes get no salt: all 1½ tsp goes on the beef and into the batter. Water for boiling is not listed."
+}

@@ -1,0 +1,179 @@
+{
+ "id": "banosh",
+ "place": {
+  "en": "Hutsul Carpathians",
+  "fil": "Mga Hutsul sa kabundukang Carpathian",
+  "it": "Carpazi degli Hutsuli"
+ },
+ "about": {
+  "en": "In Hutsul cooking in the Ukrainian Carpathians, cornmeal simmers in cultured cream. Sheep’s milk cheese and crisp pork cracklings provide salty contrast to the soft banosh.",
+  "fil": "Sa lutuin ng mga Hutsul sa Ukrainian Carpathians, pinakukuluan nang marahan ang cornmeal sa cultured cream. Maalat na pambalanse sa malambot na banosh ang keso mula sa gatas ng tupa at malutong na chicharon ng baboy.",
+  "it": "Nella cucina degli Hutsuli dei Carpazi ucraini, la farina di mais cuoce dolcemente nella panna acida. Formaggio di pecora e ciccioli croccanti di maiale fanno un contrasto salato con il morbido banosh."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 small bowl with cheese and cracklings",
+  "fil": "1 maliit na mangkok na may keso at chicharon",
+  "it": "1 ciotolina con formaggio e ciccioli"
+ },
+ "minutes": {
+  "total": 35,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 512,
+  "protein": 12,
+  "carbs": 28,
+  "fat": 40,
+  "saturated": 21,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fine yellow cornmeal",
+      "fil": "Pinong dilaw na cornmeal",
+      "it": "Farina di mais gialla fine"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Full-fat sour cream",
+      "fil": "Full-fat sour cream",
+      "it": "Panna acida intera"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus more if needed",
+      "fil": "dagdagan pa kung kailangan",
+      "it": "altra se necessario"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh pork belly",
+      "fil": "Sariwang pork belly",
+      "it": "Pancetta fresca"
+     },
+     "amount": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "small dice",
+      "fil": "maliliit na dice",
+      "it": "a dadini piccoli"
+     }
+    },
+    {
+     "food": {
+      "en": "Sheep’s milk bryndza",
+      "fil": "Bryndza mula sa gatas ng tupa",
+      "it": "Bryndza di pecora"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Place pork belly in a cold skillet. Set over medium-low heat and cook for 12-15 minutes, stirring often, until the fat renders and the pieces become crisp and browned. Lift onto a rack.",
+    "fil": "Ilagay ang pork belly sa malamig na kawali. Isalang sa mahina hanggang katamtamang apoy at lutuin nang 12-15 minuto, hinahalo nang madalas, hanggang lumabas ang mantika at maging malutong at brown ang mga piraso. Hanguin sa rack.",
+    "it": "Mettete la pancetta in una padella fredda. Ponetela su fuoco medio-basso e cuocete per 12-15 minuti, mescolando spesso, finché il grasso si scioglie e i pezzetti sono croccanti e bruniti. Trasferiteli su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk sour cream, heavy cream, water and salt together in a heavy saucepan. Warm gently until small bubbles appear around the edge.",
+    "fil": "Batihin nang magkasama ang sour cream, heavy cream, tubig at asin sa makapal na kaserola. Painitin nang dahan-dahan hanggang may maliliit na bula sa gilid.",
+    "it": "Sbattete insieme panna acida, panna fresca, acqua e sale in una casseruola pesante. Scaldate dolcemente finché compaiono piccole bollicine sul bordo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Sprinkle the cornmeal into the hot cream in a thin stream, whisking continuously so no lumps form. Turn the heat down low.",
+    "fil": "Ibudbod ang cornmeal sa mainit na cream nang manipis na tuloy-tuloy, habang walang tigil na binabati para walang mabuong buo-buo. Hinaan ang apoy.",
+    "it": "Versate a pioggia la farina di mais nella panna calda, mescolando di continuo con la frusta per non formare grumi. Abbassate la fiamma."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir firmly with a wooden spoon for 15-20 minutes, scraping the base and sides. Add hot water if it stiffens before the grains soften. The finished porridge should be smooth, glossy and spoonable.",
+    "fil": "Haluin nang madiin gamit ang kahoy na sandok nang 15-20 minuto, kinakayod ang ilalim at gilid. Magdagdag ng mainit na tubig kung lumapot bago lumambot ang butil. Ang tapos na lugaw ay dapat makinis, makintab at kayang isandok.",
+    "it": "Mescolate con energia con un cucchiaio di legno per 15-20 minuti, raschiando il fondo e i lati. Aggiungete acqua calda se si indurisce prima che i granelli si ammorbidiscano. Alla fine il banosh deve essere liscio, lucido e cremoso al cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide among warm bowls. Crumble bryndza over the surface and scatter with hot pork cracklings. Serve immediately.",
+    "fil": "Hatiin sa maiinit na mangkok. Durugin ang bryndza sa ibabaw at budburan ng mainit na chicharon ng baboy. Ihain agad.",
+    "it": "Dividete in ciotole calde. Sbriciolate la bryndza sulla superficie e cospargete con i ciccioli caldi. Servite subito."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 163
+ },
+ "checked": [],
+ "unsure": "Bryndza is usually set with animal rennet, so strict vegetarians may avoid it."
+}

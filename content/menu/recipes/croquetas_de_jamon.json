@@ -1,0 +1,202 @@
+{
+ "id": "croquetas_de_jamon",
+ "place": {
+  "en": "Spanish tapas kitchens",
+  "fil": "Mga kusinang pang-tapas sa Spain",
+  "it": "Cucine di tapas spagnole"
+ },
+ "about": {
+  "en": "Serrano ham lends its salt to a thick béchamel in this Spanish tapa. Chilling the mixture thoroughly makes it easy to shape while keeping the fried center creamy.",
+  "fil": "Ang Serrano ham ang nagbibigay-alat sa malapot na béchamel ng Spanish tapa na ito. Kapag pinalamig nang husto ang halo, madali itong hubugin at nananatiling creamy ang gitna kahit prinito.",
+  "it": "Il prosciutto serrano regala la sua sapidità alla besciamella densa di questa tapa spagnola. Raffreddare bene l’impasto lo rende facile da modellare e mantiene cremoso il cuore fritto."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "3 croquettes",
+  "fil": "3 croquette",
+  "it": "3 crocchette"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 240
+ },
+ "rest": {
+  "en": "4 h in the fridge",
+  "fil": "4 oras sa ref",
+  "it": "4 h in frigo"
+ },
+ "nutrition": {
+  "energy": 354,
+  "protein": 11,
+  "carbs": 24,
+  "fat": 24,
+  "saturated": 9,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Finely diced jamón serrano",
+      "fil": "Jamón serrano na hiniwa nang pino",
+      "it": "Jamón serrano a dadini piccoli"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "125",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "divisa"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm whole milk",
+      "fil": "Maligamgam na whole milk",
+      "it": "Latte intero tiepido"
+     },
+     "amount": {
+      "min": "650",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Ginadgad na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine dry breadcrumbs",
+      "fil": "Pinong tuyong breadcrumbs",
+      "it": "Pangrattato fine secco"
+     },
+     "amount": {
+      "min": "140",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Mild olive oil",
+      "fil": "Mild na olive oil",
+      "it": "Olio d’oliva delicato"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Melt butter in a saucepan over medium heat. Add ham for 1 minute. Stir in 80 g flour and cook 2 minutes without coloring.",
+    "fil": "Tunawin ang butter sa kaserola sa katamtamang apoy. Ilagay ang ham nang 1 minuto. Ihalo ang 80 g na harina at lutuin nang 2 minuto nang hindi nagkukulay.",
+    "it": "Fondete il burro in un pentolino a fuoco medio. Aggiungete il prosciutto per 1 minuto. Unite 80 g di farina e cuocete 2 minuti senza farla colorire."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whisk in milk gradually, smoothing out each addition. Add nutmeg. Cook over low heat, stirring for 10-12 minutes until the paste pulls cleanly from the sides.",
+    "fil": "Unti-unting ibuhos ang gatas habang binabati, pinakikinis ang bawat dagdag. Ilagay ang nutmeg. Lutuin sa mahinang apoy, hinahalo nang 10-12 minuto hanggang humiwalay nang malinis ang paste sa gilid.",
+    "it": "Incorporate il latte poco alla volta con la frusta, rendendo liscia ogni aggiunta. Unite la noce moscata. Cuocete a fuoco basso, mescolando per 10-12 minuti, finché l’impasto si stacca bene dalle pareti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread 2 cm deep in a shallow tray. Cover the surface and refrigerate promptly for at least 4 hours until firm.",
+    "fil": "Ikalat sa mababaw na tray nang 2 cm ang kapal. Takpan ang ibabaw at agad ilagay sa ref nang hindi bababa sa 4 na oras hanggang tumigas.",
+    "it": "Stendete in una teglia bassa a uno spessore di 2 cm. Coprite la superficie e mettete subito in frigorifero per almeno 4 ore, finché è sodo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide into 24 portions. With lightly floured hands, roll each into a short cylinder. Coat in the remaining flour, beaten egg and breadcrumbs, shaking off excess.",
+    "fil": "Hatiin sa 24 na bahagi. Gamit ang kamay na may kaunting harina, irolyo ang bawat isa sa maikling silindro. Balutin sa natirang harina, binating itlog at breadcrumbs, at pagpagin ang sobra.",
+    "it": "Dividete in 24 porzioni. Con le mani leggermente infarinate, date a ciascuna la forma di un piccolo cilindro. Passate nella farina rimasta, nell’uovo sbattuto e nel pangrattato, scuotendo l’eccesso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oil in a deep pot no more than one-third full to 175°C. Fry in batches of four until golden and hot throughout, about 3-4 minutes. Check a center reaches 74°C. Drain and rest briefly before biting.",
+    "fil": "Painitin ang mantika sa malalim na kaldero, hanggang one-third lang ang laman, sa 175°C. Magprito nang apat-apat hanggang ginintuan at mainit hanggang loob, mga 3-4 minuto. Siguraduhing 74°C ang gitna. Patuluin at pagpahingahin sandali bago kagatin.",
+    "it": "Scaldate l’olio a 175°C in una pentola profonda, riempita per non più di un terzo. Friggete quattro pezzi alla volta finché sono dorati e caldi fino al centro, circa 3-4 minuti. Controllate che il cuore arrivi a 74°C. Scolate e fate riposare un momento prima di mordere."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 49
+ },
+ "checked": [],
+ "unsure": ""
+}

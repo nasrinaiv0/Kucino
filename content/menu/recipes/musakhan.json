@@ -1,0 +1,328 @@
+{
+  "id": "musakhan",
+  "about": {
+    "en": "Sumac chicken roasted until golden, on flatbread soaked with olive oil and soft red onions. Toasted almonds and pine nuts go on top.",
+    "fil": "Manok na may sumac, inihurno hanggang mag-golden, sa flatbread na may olive oil at malambot na pulang sibuyas. May tinostang almond at pine nut sa ibabaw.",
+    "it": "Pollo al sommacco arrostito e dorato, su pane piatto intriso d'olio d'oliva e cipolle rosse morbide. Sopra, mandorle e pinoli tostati."
+  },
+  "drink": {
+    "en": "Mint lemonade",
+    "fil": "Lemonade na may mint",
+    "it": "Limonata alla menta"
+  },
+  "place": {
+    "en": "Palestine",
+    "fil": "Palestine",
+    "it": "Palestina"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 75,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chicken",
+        "fil": "Manok",
+        "it": "Pollo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken leg quarters",
+            "fil": "Chicken leg quarters",
+            "it": "Cosce di pollo intere"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Allspice berries",
+            "fil": "Allspice na buo",
+            "it": "Pimento in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cardamom pods",
+            "fil": "Cardamom",
+            "it": "Baccelli di cardamomo"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cracked",
+            "fil": "binasag nang bahagya",
+            "it": "schiacciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Cinnamon stick",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the pot",
+            "fil": "kalahati sa kaldero",
+            "it": "metà per la pentola"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Onions and bread",
+        "fil": "Sibuyas at tinapay",
+        "it": "Cipolle e pane"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "hiniwa",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "one juiced, one in wedges",
+            "fil": "isa pigain, isa hiwain",
+            "it": "uno spremuto, uno a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Flatbreads",
+            "fil": "Flatbread",
+            "it": "Pane piatto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "taboon or thick pita",
+            "fil": "taboon o makapal na pita",
+            "it": "taboon o pita spessa"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Topping",
+        "fil": "Pang-ibabaw",
+        "it": "Per guarnire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pine nuts",
+            "fil": "Pine nuts",
+            "it": "Pinoli"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sliced almonds",
+            "fil": "Hiniwang almond",
+            "it": "Mandorle a lamelle"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the chicken in the water with allspice, cardamom, cinnamon and half of the salt.",
+        "fil": "Pakuluan nang mahina ang manok sa tubig na may allspice, cardamom, cinnamon at kalahati ng asin.",
+        "it": "Sobbolli il pollo nell'acqua con pimento, cardamomo, cannella e metà del sale."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Meanwhile, cook the onions in most of the oil with the rest of the salt until very soft.",
+        "fil": "Habang kumukulo ang manok, lutuin ang sibuyas sa halos lahat ng olive oil na may natirang asin hanggang napakalambot.",
+        "it": "Nel frattempo cuoci le cipolle in quasi tutto l'olio con il resto del sale finché sono morbidissime."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Stir most of the sumac and the juice of one lemon into the onions.",
+        "fil": "Ihalo sa sibuyas ang halos lahat ng sumac at katas ng isang lemon.",
+        "it": "Unisci alle cipolle quasi tutto il sommacco e il succo di un limone."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 220 °C. Dry the chicken. Rub with the rest of the oil and sumac.",
+        "fil": "Painitin ang oven sa 220 °C. Patuyuin ang manok. Pahiran ng natirang olive oil at sumac.",
+        "it": "Scalda il forno a 220 °C. Asciuga il pollo. Ungilo con il resto dell'olio e del sommacco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roast the chicken until golden, with 74 °C next to the bone and clear juices.",
+        "fil": "Ihurno ang manok hanggang mag-golden, 74 °C sa tabi ng buto at malinaw ang katas.",
+        "it": "Arrostisci il pollo finché è dorato, con 74 °C vicino all'osso e succhi chiari."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Toast the pine nuts and almonds in a dry pan until light gold.",
+        "fil": "I-toast ang pine nuts at almond sa tuyong kawali hanggang bahagyang mag-golden.",
+        "it": "Tosta pinoli e mandorle in padella senza olio finché sono appena dorati."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Spread onions over the breads. Warm them in the oven until the edges are crisp.",
+        "fil": "Ikalat ang sibuyas sa mga tinapay. Initin sa oven hanggang malutong ang gilid.",
+        "it": "Distribuisci le cipolle sul pane. Scaldalo in forno finché i bordi sono croccanti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Put the chicken on the bread. Scatter pine nuts, almonds and parsley. Serve with lemon wedges.",
+        "fil": "Ipatong ang manok sa tinapay. Budburan ng pine nuts, almond at parsley. Ihain kasama ang hiwa ng lemon.",
+        "it": "Metti il pollo sul pane. Cospargi con mandorle, pinoli e prezzemolo. Servi con gli spicchi di limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the chicken to 74 °C next to the bone, and wash hands and boards after raw chicken. Throw away the cooking water or boil it again; fridge leftovers within 2 hours.",
+    "fil": "Lutuin ang manok hanggang 74 °C sa tabi ng buto, at hugasan ang kamay at sangkalan pagkatapos ng hilaw na manok. Itapon ang pinagpakuluan o pakuluan ulit; i-ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il pollo a 74 °C vicino all'osso e lava mani e taglieri dopo il pollo crudo. Butta l'acqua di cottura o falla ribollire; metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/palestinian-sumac-chicken-sauteed-onions-msakhan",
+      "title": "Palestinian sumac chicken with sauteed onions (msakhan)"
+    },
+    {
+      "url": "https://www.saveur.com/palestinian-roast-chicken-with-sumac-and-red-onions-recipe/",
+      "title": "Palestinian Roast Chicken With Sumac and Red Onions (Mussakhan)"
+    },
+    {
+      "url": "https://www.themediterraneandish.com/musakhan-sumac-chicken/",
+      "title": "Musakhan Sumac Chicken"
+    }
+  ],
+  "unsure": "Only the ingredients picture was there, so the look of the finished dish is not checked. Simmering first is a choice made from the whole spices in the picture; many cooks only roast. Amounts are ordinary ones. Only search extracts were read. Nobody has cooked this."
+}

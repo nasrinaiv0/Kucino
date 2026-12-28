@@ -1,0 +1,240 @@
+{
+ "id": "waterzooi_de_poulet",
+ "place": {
+  "en": "Ghent",
+  "fil": "Ghent",
+  "it": "Gand"
+ },
+ "about": {
+  "en": "Ghent’s waterzooi comes in both fish and chicken versions. Egg yolks and cream give the broth its satin texture, so the final warming takes place over gentle heat.",
+  "fil": "May bersiyong isda at bersiyong manok ang waterzooi ng Ghent. Ang pula ng itlog at cream ang nagbibigay sa sabaw ng makinis na lapot, kaya sa mahinang apoy ang huling pag-init.",
+  "it": "Il waterzooi di Gand esiste sia di pesce sia di pollo. Tuorli e panna rendono il brodo vellutato, perciò l’ultimo riscaldamento si fa a fuoco dolce."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 chicken leg with vegetables and broth",
+  "fil": "1 hita ng manok na may gulay at sabaw",
+  "it": "1 coscia di pollo con verdure e brodo"
+ },
+ "minutes": {
+  "total": 80,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 637,
+  "protein": 48,
+  "carbs": 44,
+  "fat": 30,
+  "saturated": 15,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Skinless chicken leg quarters",
+      "fil": "Hita ng manok (leg quarters) na walang balat",
+      "it": "Cosce di pollo intere senza pelle"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1.2",
+      "unit": "kg"
+     }
+    },
+    {
+     "food": {
+      "en": "Chicken stock",
+      "fil": "Chicken stock",
+      "it": "Brodo di pollo"
+     },
+     "amount": {
+      "min": "1200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "25",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Leeks",
+      "fil": "Leek",
+      "it": "Porri"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Celery stalks",
+      "fil": "Tangkay ng celery",
+      "it": "Gambi di sedano"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Small peeled potatoes",
+      "fil": "Maliliit na binalatang patatas",
+      "it": "Patate piccole pelate"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg yolks",
+      "fil": "Pula ng itlog",
+      "it": "Tuorli"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "White pepper",
+      "fil": "Puting paminta",
+      "it": "Pepe bianco"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped parsley",
+      "fil": "Tinadtad na parsley",
+      "it": "Prezzemolo tritato"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Wash leeks thoroughly. Cut leeks, carrots and celery into slim 5 cm sticks. Soften in butter in a wide covered pot over low heat for 8 minutes. Transfer to a bowl.",
+    "fil": "Hugasang mabuti ang leek. Hiwain ang leek, carrot at celery sa manipis na 5 cm na sticks. Palambutin sa butter sa malapad na kalderong may takip sa mahinang apoy 8 minuto. Ilipat sa mangkok.",
+    "it": "Lavate bene i porri. Tagliate porri, carote e sedano a bastoncini sottili di 5 cm. Fateli appassire nel burro in una pentola larga coperta, a fuoco basso, per 8 minuti. Trasferiteli in una ciotola."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set the chicken in the pot. Add stock, salt and pepper. Bring to a gentle simmer, cover and cook for 20 minutes.",
+    "fil": "Ilagay ang manok sa kaldero. Idagdag ang stock, asin at paminta. Pakuluin nang mahina, takpan at lutuin 20 minuto.",
+    "it": "Mettete il pollo nella pentola. Aggiungete brodo, sale e pepe. Portate a leggero bollore, coprite e cuocete 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add potatoes, halving any large ones. Cook for 15 minutes, then return vegetables. Simmer 5-10 minutes more until potatoes are tender and chicken reaches 74°C away from the bone.",
+    "fil": "Idagdag ang patatas, hatiin ang malalaki. Lutuin 15 minuto, saka ibalik ang mga gulay. Pakuluan pa nang mahina 5-10 minuto hanggang malambot ang patatas at umabot sa 74°C ang manok sa parteng malayo sa buto.",
+    "it": "Aggiungete le patate, dividendo a metà quelle grandi. Cuocete 15 minuti, poi rimettete le verdure. Fate sobbollire altri 5-10 minuti, finché le patate sono tenere e il pollo raggiunge 74°C lontano dall’osso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide chicken and vegetables among warm bowls. Beat cream and yolks in a jug. Slowly whisk in 200 ml hot broth.",
+    "fil": "Hatiin ang manok at gulay sa maiinit na mangkok. Batihin ang cream at pula ng itlog sa pitsel. Dahan-dahang ibuhos habang binabati ang 200 ml na mainit na sabaw.",
+    "it": "Dividete pollo e verdure in ciotole calde. Sbattete panna e tuorli in una caraffa. Versate lentamente 200 ml di brodo caldo mescolando con la frusta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the mixture into the remaining broth over low heat until slightly thickened and at least 71°C. Avoid boiling. Ladle over the chicken and finish with parsley.",
+    "fil": "Ihalo ito sa natitirang sabaw sa mahinang apoy hanggang bahagyang lumapot at hindi bababa sa 71°C. Huwag pakuluin. Ibuhos sa manok at lagyan ng parsley.",
+    "it": "Unite il composto al brodo rimasto a fuoco basso, mescolando, finché si addensa leggermente e raggiunge almeno 71°C. Non fate bollire. Versate sul pollo e completate con il prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 137
+ },
+ "checked": [],
+ "unsure": " Also holds: celery."
+}

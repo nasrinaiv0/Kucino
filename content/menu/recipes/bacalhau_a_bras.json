@@ -1,0 +1,226 @@
+{
+ "id": "bacalhau_a_bras",
+ "place": {
+  "en": "Lisbon",
+  "fil": "Lisbon",
+  "it": "Lisbona"
+ },
+ "about": {
+  "en": "This Lisbon favorite brings together fine potato straws, onions and flakes of salt cod. Adding the beaten eggs at the very end keeps the strands loosely bound.",
+  "fil": "Pinagsasama ng paboritong ito ng Lisbon ang manipis na hibla ng patatas, sibuyas at himay ng inasnang bakalaw. Sa pinakahuli inilalagay ang binating itlog para maluwag lang na magkakadikit ang mga hibla.",
+  "it": "Questo classico di Lisbona unisce patate a fiammifero, cipolle e scaglie di baccalà. Aggiungere le uova sbattute proprio alla fine tiene i fili legati ma morbidi."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 plate, 100 g desalted cod per person",
+  "fil": "1 plato, 100 g bakalaw na tanggal ang alat bawat tao",
+  "it": "1 piatto, 100 g di baccalà dissalato a persona"
+ },
+ "minutes": {
+  "total": 70,
+  "wait": 0
+ },
+ "rest": {
+  "en": "With desalted cod",
+  "fil": "Kapag tinabangan na ang bakalaw",
+  "it": "Con baccalà già dissalato"
+ },
+ "nutrition": {
+  "energy": 488,
+  "protein": 33,
+  "carbs": 28,
+  "fat": 27,
+  "saturated": 5,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fully desalted cod",
+      "fil": "Bakalaw na tanggal na ang alat",
+      "it": "Baccalà ben dissalato"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "skinned and boned",
+      "fil": "inalisan ng balat at tinik",
+      "it": "senza pelle e spine"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettate sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "dinikdik",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Pitted black olives",
+      "fil": "Itim na olives na walang buto",
+      "it": "Olive nere denocciolate"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley",
+      "fil": "Parsley",
+      "it": "Prezzemolo"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Lower the desalted cod into barely simmering water. Poach for 6-10 minutes until it flakes and reaches 63°C. Drain, check for bones and pull into fine flakes.",
+    "fil": "Ilubog ang bakalaw na tanggal ang alat sa tubig na halos hindi kumukulo. I-poach nang 6-10 minuto hanggang maghimay at umabot sa 63°C. Patuluin, tingnan kung may tinik at himayin nang pino.",
+    "it": "Immergete il baccalà dissalato in acqua appena fremente. Lessatelo 6-10 minuti, finché si sfalda e arriva a 63°C. Scolate, controllate le spine e sfaldatelo finemente."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut potatoes into 2 mm matchsticks. Rinse and pat completely dry. Heat oil to 175°C in a deep pan no more than one-third full.",
+    "fil": "Hiwain ang patatas sa 2 mm na parang palito. Banlawan at tuyuing mabuti. Painitin ang mantika sa 175°C sa malalim na kawali na hanggang one-third lang ang laman.",
+    "it": "Tagliate le patate a fiammiferi di 2 mm. Sciacquate e asciugate perfettamente. Scaldate l’olio a 175°C in un tegame profondo, riempito per non più di un terzo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fry potatoes in small batches for 3-5 minutes until pale gold and crisp. Drain on paper towels.",
+    "fil": "Iprito ang patatas nang paunti-unti nang 3-5 minuto hanggang mapusyaw na ginto at malutong. Patuluin sa paper towel.",
+    "it": "Friggete le patate poche alla volta per 3-5 minuti, finché sono dorate chiare e croccanti. Scolatele su carta da cucina."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Warm 2 tbsp frying oil in a wide skillet. Soften onions over medium-low heat for 12 minutes without browning. Stir in garlic and cod for 2 minutes.",
+    "fil": "Initin ang 2 tbsp ng pinagprituhan sa malapad na kawali. Palambutin ang sibuyas sa medium-low nang 12 minuto nang hindi pinapapula. Ihalo ang bawang at bakalaw nang 2 minuto.",
+    "it": "Scaldate 2 cucchiai dell’olio di frittura in una padella larga. Fate appassire le cipolle a fuoco medio-basso per 12 minuti senza dorarle. Unite aglio e baccalà per 2 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Beat eggs with pepper. Add potato straws to the cod and lower heat. Pour in eggs, folding gently until just set and 71°C throughout. Transfer immediately to plates. Top with olives and parsley.",
+    "fil": "Batihin ang itlog na may paminta. Idagdag ang hibla ng patatas sa bakalaw at hinaan ang apoy. Ibuhos ang itlog, marahang itinitiklop hanggang kaluluto lang at 71°C ang buong halo. Ilipat agad sa mga plato. Ipatong ang olives at parsley.",
+    "it": "Sbattete le uova con il pepe. Unite le patate al baccalà e abbassate la fiamma. Versate le uova, mescolando delicatamente finché sono appena rapprese e a 71°C in ogni punto. Trasferite subito nei piatti. Completate con olive e prezzemolo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook fish and shellfish to 63°C. Cook egg dishes to 71°C. Fill the pot no more than one-third with oil and keep water away. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang isda at lamang-dagat hanggang 63°C. Lutuin ang putaheng may itlog hanggang 71°C. Hanggang sangkatlo lang ng kaldero ang mantika, at ilayo ang tubig. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete pesce e frutti di mare fino a 63°C. Cuocete i piatti con uova fino a 71°C. Riempite la pentola d’olio per non più di un terzo e tenete lontana l’acqua. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 60
+ },
+ "checked": [],
+ "unsure": ""
+}

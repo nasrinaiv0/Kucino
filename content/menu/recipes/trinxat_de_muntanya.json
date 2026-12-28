@@ -1,0 +1,182 @@
+{
+ "id": "trinxat_de_muntanya",
+ "place": {
+  "en": "Andorran Pyrenees",
+  "fil": "Pyrenees ng Andorra",
+  "it": "Pirenei andorrani"
+ },
+ "about": {
+  "en": "In the Andorran Pyrenees, trinxat turns winter cabbage and potatoes into a rough mash. Browning it in rendered pork fat produces a crisp shell around the tender middle.",
+  "fil": "Sa Pyrenees ng Andorra, ginagawang magaspang na mash ng trinxat ang repolyo at patatas ng taglamig. Kapag pinapula sa natunaw na taba ng baboy, nagkakaroon ng malutong na balat sa paligid ng malambot na gitna.",
+  "it": "Sui Pirenei andorrani, il trinxat trasforma cavolo e patate d’inverno in un purè rustico. Rosolandolo nel grasso di maiale si forma una crosta croccante intorno al cuore morbido."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 quarter of the cake and 1 pork strip",
+  "fil": "ika-apat na bahagi ng cake at 1 piraso ng liempo",
+  "it": "un quarto della torta e 1 striscia di pancetta"
+ },
+ "minutes": {
+  "total": 55,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 386,
+  "protein": 10,
+  "carbs": 40,
+  "fat": 22,
+  "saturated": 7,
+  "fibre": 7
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Floury potatoes",
+      "fil": "Floury na patatas na pang-mash",
+      "it": "Patate farinose"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Savoy cabbage",
+      "fil": "Savoy cabbage",
+      "it": "Verza"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "nalinis",
+      "it": "mondata"
+     }
+    },
+    {
+     "food": {
+      "en": "Thin pork belly strips",
+      "fil": "Manipis na piraso ng liempo",
+      "it": "Strisce sottili di pancetta fresca"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "thinly sliced",
+      "fil": "hiniwa nang manipis",
+      "it": "affettato sottile"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Cut potatoes into 3 cm chunks and shred cabbage, removing tough ribs. Cover potatoes with water, add half the salt and bring to a boil. Add cabbage and simmer 18-22 minutes until soft.",
+    "fil": "Hiwain ang patatas sa 3 cm na piraso at gayatin ang repolyo, inaalis ang matitigas na tangkay. Lubugan ng tubig ang patatas, ilagay ang kalahati ng asin at pakuluin. Idagdag ang repolyo at pakuluin nang mahina nang 18-22 minuto hanggang malambot.",
+    "it": "Tagliate le patate a pezzi di 3 cm e il cavolo a striscioline, eliminando le coste dure. Coprite le patate d’acqua, aggiungete metà del sale e portate a bollore. Unite il cavolo e fate sobbollire 18-22 minuti, finché è tutto morbido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Drain thoroughly. Let steam escape for 3 minutes, then chop and crush together roughly with a wooden spoon. Season with remaining salt.",
+    "fil": "Patuluing mabuti. Pasingawin nang 3 minuto, saka tadtarin at durugin nang magkasama, magaspang lang, gamit ang kahoy na sandok. Timplahan ng natirang asin.",
+    "it": "Scolate molto bene. Lasciate uscire il vapore per 3 minuti, poi spezzettate e schiacciate insieme grossolanamente con un cucchiaio di legno. Condite con il sale rimasto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile fry pork belly in a 24 cm skillet over medium heat until crisp on both sides and at least 63°C inside. Set aside to rest for at least 3 minutes.",
+    "fil": "Samantala, iprito ang liempo sa 24 cm na kawali sa katamtamang apoy hanggang malutong ang magkabilang gilid at hindi bababa sa 63°C ang loob. Itabi at pagpahingahin nang hindi bababa sa 3 minuto.",
+    "it": "Intanto rosolate la pancetta in una padella di 24 cm a fuoco medio finché è croccante sui due lati e arriva ad almeno 63°C all’interno. Mettetela da parte a riposare per almeno 3 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Keep 1 tbsp rendered fat in the pan. Add olive oil and garlic. Once lightly golden, stir in the mash and press flat. Cook over medium heat for 6-8 minutes.",
+    "fil": "Magtira ng 1 tbsp ng natunaw na taba sa kawali. Idagdag ang olive oil at bawang. Kapag bahagyang ginintuan na, ihalo ang mash at pipiin. Lutuin sa katamtamang apoy nang 6-8 minuto.",
+    "it": "Lasciate in padella 1 cucchiaio del grasso sciolto. Aggiungete olio d’oliva e aglio. Quando è appena dorato, unite il purè e schiacciatelo. Cuocete a fuoco medio per 6-8 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Invert onto a plate and slide back into the pan. Brown the other side for 5-6 minutes. Cut into four and top with pork strips.",
+    "fil": "Baligtarin sa plato at padulasin pabalik sa kawali. Papulahin ang kabilang gilid nang 5-6 minuto. Hatiin sa apat at ipatong ang mga piraso ng liempo.",
+    "it": "Capovolgete su un piatto e fate scivolare di nuovo in padella. Dorate l’altro lato per 5-6 minuti. Tagliate in quattro e completate con la pancetta."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 59
+ },
+ "checked": [],
+ "unsure": ""
+}

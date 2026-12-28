@@ -16,11 +16,21 @@ export default defineConfig({
   use: {
     baseURL,
     viewport: { width: 390, height: 844 },
-    // Every test starts as a device that has seen the welcome, so none has to get past it.
-    // tests/e2e/intro.spec.ts clears this to meet it.
+    // Every test starts as a device that has seen the welcome and answered the first questions,
+    // so none has to get past them. tests/e2e/intro.spec.ts and ask.spec.ts clear this to meet them.
     storageState: {
       cookies: [],
-      origins: [{ origin: baseURL, localStorage: [{ name: 'kucino-intro-seen', value: '1' }] }],
+      origins: [
+        {
+          origin: baseURL,
+          localStorage: [
+            { name: 'kucino-intro-seen', value: '1' },
+            { name: 'kucino-diet', value: '{"eat":"any","countries":[]}' },
+            // Without a graphics chip every phone here would be found too slow for the glass (shell/pace.ts).
+            { name: 'kucino-ui-glass', value: 'kit' },
+          ],
+        },
+      ],
     },
     deviceScaleFactor: 1,
     hasTouch: true,

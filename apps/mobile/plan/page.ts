@@ -1,12 +1,14 @@
 import type { Dish, Meal, Plan, Provider } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { type Answer, ApiError, type Kitchen } from '../data.ts'
-import { Ellipsis, Refresh } from '../icons.ts'
+import { eats } from '../diet/choice.ts'
+import { Refresh } from '../icons.ts'
 import { head } from '../shell/chrome.ts'
 import { dock } from '../shell/dock.ts'
 import { glass } from '../shell/material.ts'
+import { meLink } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
-import { action, announce, button, el, fill, icon, local, t } from '../ui.ts'
+import { action, announce, el, fill, local, t } from '../ui.ts'
 import { brief } from './brief.ts'
 import { allowed, askConsent, choice, decide, letRead, NAMES, offerOf } from './consent.ts'
 import { day } from './day.ts'
@@ -14,17 +16,18 @@ import { dishes } from './dishes.ts'
 import { covers, type Food, foodIn } from './food.ts'
 import { foodLine } from './food-line.ts'
 import { placesOf, planForm, planStart, showDishes } from './form.ts'
-import { type Change, groceries } from './groceries.ts'
+import { type Change, edited, groceries } from './groceries.ts'
+import { keepIn } from './keep.ts'
 import { connection } from './note.ts'
 import { privacy } from './privacy.ts'
-import { reply, type Said } from './reply.ts'
+import { leftOut, reply, type Said } from './reply.ts'
 import { type Step, stepsOf } from './steps.ts'
 import { type Choice, thread } from './thread.ts'
+import { weekTalk } from './week.ts'
 import { adopt, asRequest, fresh, keepWish, readWish, type Wish } from './wish.ts'
 
 type Actions = {
   open: (card: RecipeCard, portions?: string) => void
-  settings: () => void
   origin: (country: string) => string
 }
 /** Where the screen stands. Each state says what may be drawn, so none can be half of two. */
@@ -45,7 +48,7 @@ type How = {
   unchecked?: string[]
 }
 
-export function planPage(kitchen: Kitchen, actions: Actions): Page {
+export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): Page {
   const title = t('What shall we cook?', 'Ano ang lulutuin natin?', 'Cosa cuciniamo?')
   let wish = readWish()
   let stage: Stage = { status: 'asking' }
@@ -64,17 +67,38 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
   const talk = thread()
   const places = placesOf(kitchen, actions.origin)
   const sentence = brief({ places, change: (next) => ask(next) })
-  const row = dishes({ open: actions.open, turned })
+  const row = dishes({ open: actions.open, turned, keep: keepMeal })
   const meals = day({ title: named, pin })
   const shop = groceries({ cards: () => kitchen.cards, change: edit })
   // What this person eats is one line: in the form before the first answer, under the sentence after.
   const eating = { cards: () => kitchen.cards, food: () => wish, change: eat }
   const before = foodLine(eating)
   const after = foodLine(eating)
-  const start = planStart(places, before.root, (next) => ask({ ...next, ...foodIn(wish) }))
+  const start = planStart(
+    places,
+    before.root,
+    (next) => ask({ ...next, ...foodIn(wish) }),
+    // The budget of that form is for one meal, so it is not taken for the week.
+    ({ adults, kids }) => {
+      keepOnly({ ...wish, adults, kids })
+      week.start()
+    },
+  )
+  const week = weekTalk({
+    kitchen,
+    wish: () => wish,
+    keep: keepOnly,
+    say: talk.say,
+    changed: paint,
+    leave() {
+      talk.say(null, [])
+      paint()
+      tell()
+    },
+  })
   const box = dock('plan', {
-    ask: (typed) => ask(stage.status === 'asking' ? start.draft(wish) : wish, { typed }),
-    more: () => planForm(wish, places, (next) => ask(next)),
+    ask: (typed) => ask(stage.status === 'asking' && !week.active() ? start.draft(wish) : wish, { typed }),
+    more: () => (week.active() ? week.form() : planForm(wish, places, (next) => ask(next))),
   })
   const note = connection(() => ask(wish, asked))
   const waiting = el(
@@ -121,28 +145,35 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
       sentence.root,
       after.root,
       note.root,
+      week.root,
       el('div', 'plan-grid', body, side),
     ),
-    head(
-      title,
-      glass(button('circle', t('Settings', 'Mga setting', 'Impostazioni'), actions.settings, icon(Ellipsis))),
-    ),
+    head(title, glass(meLink())),
     box.root,
   )
   const answerOf = (): Answer | null =>
     stage.status === 'ready' ? stage.answer : stage.status === 'asking' ? null : stage.before
+  const list = (plan: Plan, front: Dish | null) =>
+    shop.update(plan.menu ?? front, {
+      ...plan,
+      title: plan.menu
+        ? t('Shopping for the day', 'Bibilhin sa buong araw', 'Spesa della giornata')
+        : t('Shopping list', 'Listahan ng bibilhin', 'Lista della spesa'),
+    })
   /** What the list shows: the day's menu once there is one, otherwise the dish in front. */
   function paint() {
     const answer = answerOf()
     const plan = answer?.plan ?? null
     const busy = stage.status === 'loading'
     root.dataset.stage = stage.status
+    root.dataset.mode = week.active() ? 'week' : 'meal'
+    week.paint()
     root.setAttribute('aria-busy', String(busy))
     start.root.hidden = first.root.hidden = stage.status !== 'asking'
     if (stage.status === 'asking') start.update(wish)
     before.update()
     after.update()
-    after.root.hidden = wish.budget === null
+    after.root.hidden = wish.budget === null && !week.active()
     first.update(told?.answer.plan ?? null)
     foot.update(plan)
     waiting.hidden = !(busy && !plan)
@@ -152,7 +183,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     const front = plan ? row.front() : null
     if (plan) meals.update(plan, front)
     else meals.root.hidden = true
-    if (plan) shop.update(plan.menu ?? front, plan, Boolean(plan.menu))
+    if (plan) list(plan, front)
     else shop.root.hidden = true
     side.hidden = !plan || wish.budget === null
     const failed = stage.status === 'failed'
@@ -161,6 +192,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
   /** Kucino's reply to the last answer, and under it what it offers to do next. */
   function tell() {
     if (!told) return
+    if (week.active()) return
     const { answer, said } = told
     const { plan } = answer
     // A step asks the server, so an old copy shown while offline offers none.
@@ -173,6 +205,8 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     // Asked once, after a typed message, and never again once it has been answered either way.
     if (offer && said.typed && choice() === null)
       steps.push({ label: letRead(offer.provider), take: () => consent(offer.provider) })
+    if (!answer.old && !plan.unclear)
+      steps.push({ label: t('Whole week', 'Buong linggo', 'Tutta la settimana'), take: () => week.start() })
     talk.say(said.typed ?? said.step?.label ?? null, reply(plan, said, named), steps)
   }
   /** An allergy nobody could place: choose one that Kucino knows, or say to go on without. */
@@ -184,6 +218,15 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
         ? [{ label: showDishes(), take: () => ask(wish, { unchecked }) }]
         : []),
     ]
+  }
+  /** A typed line is about the week if it says so, or names no meal or day while one is shown. */
+  function aboutWeek({ understood: read }: Plan) {
+    if (read?.week) return true
+    return week.active() && !read?.day && !read?.next && (!read?.meal || read.meal === 'snack')
+  }
+  function keepOnly(next: Wish) {
+    wish = next
+    keepWish(wish)
   }
   function decided() {
     paint()
@@ -219,14 +262,28 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     // A change made by hand to the menu is seen as it is made. One that follows a line or a step is said.
     const courses = typed || step ? (answerOf()?.plan.menu?.courses.length ?? 0) : 0
     const shown = answerOf()
+    const resting: Stage = shown ? { status: 'ready', answer: shown } : { status: 'asking' }
     // Dishes that may hold what must now be left out are taken off the screen first.
-    stage = { status: 'loading', before: shown && covers(shown.plan, next) ? shown : null }
+    stage = {
+      status: 'loading',
+      before: shown && covers(shown.plan, { ...next, diet: eats() }) ? shown : null,
+    }
     const words = typed ?? step?.label
     if (words) talk.say(words, [])
     paint()
     try {
       const answer = await kitchen.plan(asRequest(next, typed, allowed()), mine.signal)
-      if (!mine.signal.aborted) show(answer, { typed: typed ?? null, step: step ?? null, courses, unchecked })
+      if (mine.signal.aborted) return
+      const said = { typed: typed ?? null, step: step ?? null, courses, unchecked }
+      const { plan } = answer
+      if (typed && !plan.unclear && aboutWeek(plan)) {
+        stage = resting
+        week.heard(plan, { you: typed, lines: leftOut(plan, said) })
+      } else {
+        // One meal was named, or an allergy that must be settled first.
+        if (week.active()) week.close()
+        show(answer, said)
+      }
       keep = true
     } catch (error) {
       if (mine.signal.aborted) return
@@ -243,7 +300,7 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     if (!plan) return
     if (!plan.menu) {
       meals.update(plan, dish)
-      shop.update(dish, plan, false)
+      list(plan, dish)
       return
     }
     clearTimeout(timer)
@@ -260,20 +317,28 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     // A menu of one meal is just that dish again.
     ask({ ...wish, menu: Object.keys(menu).length > 1 ? menu : {} }, { same: true })
   }
-  function edit({ ingredientId, home, price }: Change) {
-    const kept = wish.home ?? answerOf()?.plan.request.home ?? []
-    const prices = { ...wish.prices }
-    if (price === null) delete prices[ingredientId]
-    else if (price !== undefined) prices[ingredientId] = price
-    const next =
-      home === undefined
-        ? kept
-        : home
-          ? [...new Set([...kept, ingredientId])]
-          : kept.filter((id) => id !== ingredientId)
-    ask({ ...wish, home: next, prices }, { same: true })
+  function keepMeal() {
+    const plan = answerOf()?.plan
+    const front = row.front()
+    if (!plan || !front) return
+    const chosen = plan.menu?.courses ?? []
+    keepIn(
+      {
+        ...Object.fromEntries(chosen.map(({ meal, recipeId }) => [meal, recipeId])),
+        [plan.meal]: front.recipeId,
+      },
+      named,
+    )
+  }
+  function edit(change: Change) {
+    ask({ ...wish, ...edited(wish, answerOf()?.plan.request.home ?? [], change) }, { same: true })
   }
   function eat(next: Food) {
+    if (week.active()) {
+      keepOnly({ ...wish, ...next })
+      after.update()
+      return week.again()
+    }
     // Cheapest first pays no heed to favourites or macros, so asking for either ends it.
     const wanted = next.balance !== wish.balance || next.like.length > wish.like.length
     const sort = wanted && wish.sort === 'cheapest' ? 'value' : wish.sort
@@ -300,15 +365,19 @@ export function planPage(kitchen: Kitchen, actions: Actions): Page {
     root,
     title: `${t('AI Plan', 'AI Plan', 'Piano AI')} · Kucino`,
     attached() {
+      if (week.active()) return week.resume()
+      if (forWeek) return week.start()
       if (wish.budget !== null) void ask(wish)
     },
     refresh() {
+      if (week.active()) return week.refresh()
       const stale = stage.status === 'failed' || (stage.status === 'ready' && stage.answer.old)
       if (stale && !kitchen.disconnected) void ask(wish, asked)
     },
     dispose() {
       clearTimeout(timer)
       pending?.abort()
+      week.dispose()
       row.dispose()
       box.dispose()
     },

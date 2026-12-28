@@ -16,7 +16,7 @@ Help people discover where to eat, plan what to cook with the money available, l
 - Support/moderator/admin: restricted support tools, content/merchant verification, fraud review, audited actions; no unrestricted impersonation or silent ledger edits.
 - Partner integrations: narrowly scoped service credentials, verified event signing and revocation.
 
-Consumer navigation: Home, Explore, AI Plan, Chefs, Rewards. Home/profile includes My Kitchen (Saved, Cooking history, Continue cooking, Pantry, Shopping lists and Plans). Global search covers places, public recipes, chefs and offers. Use deep links for place/recipe/offer/session; authenticate and re-check entitlement on sensitive routes. Portal navigation separate from consumer navigation.
+Consumer navigation: Home, Explore, AI Plan, Planner, Chefs, Rewards. The owner added Planner on 26 December 2026; Rewards is not built. Home/profile includes My Kitchen (Saved, Cooking history, Continue cooking, Pantry, Shopping lists and Plans). Global search covers places, public recipes, chefs and offers. Use deep links for place/recipe/offer/session; authenticate and re-check entitlement on sensitive routes. Portal navigation separate from consumer navigation.
 
 ## 3. Product requirements and acceptance criteria
 

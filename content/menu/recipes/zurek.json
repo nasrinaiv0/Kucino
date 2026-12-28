@@ -1,0 +1,242 @@
+{
+ "id": "zurek",
+ "place": {
+  "en": "Polish sour rye kitchens",
+  "fil": "Mga kusinang Polish ng maasim na rye",
+  "it": "Cucine polacche della segale acida"
+ },
+ "about": {
+  "en": "Polish żurek gets its distinctive tang from fermented rye. Stir the bottle of zakwas thoroughly so the settled rye flour goes into the pot and thickens the soup.",
+  "fil": "Sa fermented na rye nakukuha ng Polish żurek ang kakaiba nitong asim. Haluing mabuti ang bote ng zakwas para sumama sa kaldero ang namuong harina ng rye at palaputin ang sopas.",
+  "it": "Il żurek polacco deve il suo sapore acidulo alla segale fermentata. Agitate bene la bottiglia di zakwas, così la farina di segale depositata finisce in pentola e addensa la zuppa."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with 2 egg halves",
+  "fil": "1 mangkok na may 2 hating itlog",
+  "it": "1 ciotola con 2 mezze uova"
+ },
+ "minutes": {
+  "total": 60,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 530,
+  "protein": 27,
+  "carbs": 27,
+  "fat": 35,
+  "saturated": 14,
+  "fibre": 3
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Smoked bacon",
+      "fil": "Smoked bacon",
+      "it": "Pancetta affumicata"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang cubes",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "140",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad nang pino",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Unsalted chicken stock",
+      "fil": "Chicken stock na walang asin",
+      "it": "Brodo di pollo senza sale"
+     },
+     "amount": {
+      "min": "1400",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Raw Polish white pork sausage",
+      "fil": "Hilaw na Polish white pork sausage",
+      "it": "Salsiccia bianca polacca di maiale, cruda"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and diced",
+      "fil": "binalatan at hiniwang cubes",
+      "it": "pelate e a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Bottled rye zakwas",
+      "fil": "Nakaboteng rye zakwas",
+      "it": "Zakwas di segale in bottiglia"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for żurek",
+      "fil": "para sa żurek",
+      "it": "per żurek"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried marjoram",
+      "fil": "Tuyong marjoram",
+      "it": "Maggiorana secca"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna da montare"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Render bacon in a soup pot over medium heat for 6 minutes. Add onion and fry for 5 minutes. Stir in garlic for 30 seconds.",
+    "fil": "Palabasin ang mantika ng bacon sa kalderong pang-sopas sa katamtamang apoy 6 minuto. Idagdag ang sibuyas at iprito 5 minuto. Ihalo ang bawang 30 segundo.",
+    "it": "Fate sciogliere il grasso della pancetta in una pentola da zuppa a fuoco medio per 6 minuti. Aggiungete la cipolla e friggete 5 minuti. Unite l’aglio per 30 secondi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add stock and whole sausages. Simmer gently for 20-25 minutes until the centers reach 71°C. Lift out the sausages. Add potatoes to the broth and cook until tender, about 12 minutes.",
+    "fil": "Idagdag ang stock at buong sausage. Pakuluan nang mahina 20-25 minuto hanggang umabot sa 71°C ang gitna. Hanguin ang sausage. Ilagay ang patatas sa sabaw at lutuin hanggang malambot, mga 12 minuto.",
+    "it": "Aggiungete il brodo e le salsicce intere. Fate sobbollire dolcemente per 20-25 minuti, finché il centro raggiunge 71°C. Togliete le salsicce. Mettete le patate nel brodo e cuocete finché sono tenere, circa 12 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, cover eggs with cold water, bring to a boil and simmer for 10 minutes until firm. Cool under running water, peel and halve.",
+    "fil": "Samantala, takpan ng malamig na tubig ang itlog, pakuluin at lutuin nang mahina 10 minuto hanggang tumigas. Palamigin sa umaagos na tubig, balatan at hatiin.",
+    "it": "Intanto coprite le uova con acqua fredda, portate a bollore e fate sobbollire 10 minuti, finché sono sode. Raffreddatele sotto l’acqua corrente, sgusciatele e tagliatele a metà."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Shake the rye starter well. Stir it gradually into the pot with the marjoram. Slice the sausages into thick coins and return them to the soup.",
+    "fil": "Alugin nang husto ang rye starter. Unti-unting ihalo sa kaldero kasama ang marjoram. Hiwain ang sausage sa makakapal na bilog at ibalik sa sopas.",
+    "it": "Agitate bene il fermento di segale. Versatelo poco alla volta in pentola con la maggiorana, mescolando. Tagliate le salsicce a rondelle spesse e rimettetele nella zuppa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer for 8 minutes, stirring often. Whisk a ladleful of broth into the cream, then stir it back into the pot. Warm gently, season with pepper and top each bowl with an egg.",
+    "fil": "Pakuluan nang mahina 8 minuto, madalas haluin. Magbati ng isang sandok na sabaw sa cream, saka ibalik ito sa kaldero. Initin nang marahan, timplahan ng paminta at lagyan ng itlog ang bawat mangkok.",
+    "it": "Fate sobbollire 8 minuti, mescolando spesso. Stemperate un mestolo di brodo nella panna, poi versate tutto in pentola. Scaldate dolcemente, pepate e completate ogni ciotola con un uovo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook ground meat to 71°C inside. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang giniling na karne hanggang 71°C sa loob. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete la carne macinata fino a 71°C all’interno. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 143
+ },
+ "checked": [],
+ "unsure": "Dropped “whole” from safe (only bacon and stock); raw white sausage is under “ground”. Also holds: rye."
+}

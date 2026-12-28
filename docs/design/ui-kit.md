@@ -40,6 +40,11 @@ Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `c
 - A new row of choices gets its lens with `segmented(row)`, a new surface its glass with `glass(surface)`.
 - Accessibility, state and contrast requirements in [`frontend-quality.md`](frontend-quality.md) still apply.
 
+## Questions, tiles and signs
+
+- **A question fills the screen** (`apps/mobile/diet`): one short line, answers to tap, at most one main button and one quiet way on. `photoTile` is a photograph melting into its own colour with a name in it. A chosen one gets a tick and keeps its light while the others step back.
+- **A warning on a dish** is `warning()` in `diet/sign.ts`: a yellow sign and its reason, such as "Has milk". It takes the place of the line under the name and never stands without words.
+
 ## No fill behind small marks
 
 Owner preference, 26 December 2026, for everything from here on.

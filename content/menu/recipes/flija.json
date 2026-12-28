@@ -1,0 +1,168 @@
+{
+ "id": "flija",
+ "place": {
+  "en": "Kosovar family cooking",
+  "fil": "Lutong-bahay ng mga pamilyang Kosovar",
+  "it": "Cucina di famiglia kosovara"
+ },
+ "about": {
+  "en": "Families in Kosovo traditionally bake flija beneath a metal lid covered with embers. An overhead grill gives this home version its distinctive alternating layers.",
+  "fil": "Nakagawian ng mga pamilya sa Kosovo na i-bake ang flija sa ilalim ng takip na bakal na may baga sa ibabaw. Sa bersyong pambahay na ito, ang grill sa itaas ang gumagawa ng kakaibang salit-salit na patong.",
+  "it": "In Kosovo le famiglie cuociono per tradizione la flija sotto un coperchio di metallo ricoperto di braci. In questa versione casalinga il grill del forno crea i caratteristici strati alternati."
+ },
+ "drink": null,
+ "serves": 8,
+ "portion": {
+  "en": "1 wedge",
+  "fil": "1 hiwang tatsulok",
+  "it": "1 spicchio"
+ },
+ "minutes": {
+  "total": 105,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 355,
+  "protein": 7,
+  "carbs": 45,
+  "fat": 16,
+  "saturated": 9,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "plus extra as needed",
+      "fil": "at dagdag pa kung kailangan",
+      "it": "più altra se serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick sour cream",
+      "fil": "Malapot na sour cream",
+      "it": "Panna acida densa"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole-milk yogurt",
+      "fil": "Whole-milk yogurt",
+      "it": "Yogurt intero"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "melted",
+      "fil": "tinunaw",
+      "it": "fuso"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Whisk flour and salt with the water to make a smooth, pourable batter. Rest 15 minutes. Mix the cream, yogurt and all but 1 tbsp butter.",
+    "fil": "I-whisk ang harina at asin sa tubig hanggang maging makinis at naibubuhos na batter. Pahingahin nang 15 minuto. Paghaluin ang cream, yogurt at butter, maliban sa 1 kutsara.",
+    "it": "Con la frusta mescolate farina e sale con l’acqua fino a ottenere una pastella liscia e fluida. Lasciate riposare 15 minuti. Mescolate panna acida, yogurt e tutto il burro tranne 1 cucchiaio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set an oven rack 15 cm below the overhead grill. Heat the grill to high. Brush a 32 cm round metal pan with the reserved butter.",
+    "fil": "Ilagay ang rack ng oven 15 cm sa ibaba ng grill sa itaas. Painitin ang grill sa high. Pahiran ng itinabing butter ang bilog na metal pan na 32 cm.",
+    "it": "Posizionate la griglia 15 cm sotto il grill del forno. Scaldate il grill al massimo. Spennellate una teglia tonda di metallo di 32 cm con il burro tenuto da parte."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spoon batter in thin triangles radiating from the center, wide ends at the rim. Leave equal gaps between them. Use about 70 ml batter per pass. Grill for 2-4 minutes, watching closely, until set and lightly golden.",
+    "fil": "Maglagay ng batter sa maninipis na tatsulok mula sa gitna, nasa gilid ng pan ang malapad na dulo. Mag-iwan ng pantay na puwang. Gumamit ng mga 70 ml batter bawat ikot. I-grill nang 2-4 minuto, bantayang mabuti, hanggang mabuo at bahagyang magginto.",
+    "it": "Versate la pastella a cucchiaiate in triangoli sottili che partono dal centro, con la parte larga sul bordo. Lasciate spazi uguali tra uno e l’altro. Usate circa 70 ml di pastella a giro. Passate sotto il grill per 2-4 minuti, controllando bene, finché è rappresa e leggermente dorata."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brush the cooked strips thinly with the cream mixture. Fill the gaps with fresh batter and grill again. Rotate the pan occasionally for even browning.",
+    "fil": "Pahiran nang manipis ng timplang cream ang mga naluto nang guhit. Punan ang mga puwang ng bagong batter at i-grill ulit. Ikut-ikutin paminsan-minsan ang pan para pantay ang pag-brown.",
+    "it": "Spennellate un velo del composto alla panna sulle strisce cotte. Riempite gli spazi con altra pastella e rimettete sotto il grill. Ruotate ogni tanto la teglia per una doratura uniforme."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Alternate positions for each new layer, brushing as you go, until the batter is used. Spread the last cream over the top. Bake at 190°C for 12-15 minutes until cooked through. Rest 10 minutes before slicing.",
+    "fil": "Pagsalit-salitin ang puwesto sa bawat bagong patong, nagpapahid habang gumagawa, hanggang maubos ang batter. Ikalat ang huling cream sa ibabaw. I-bake sa 190°C nang 12-15 minuto hanggang maluto ang loob. Pahingahin nang 10 minuto bago hiwain.",
+    "it": "Alternate le posizioni a ogni nuovo strato, spennellando man mano, finché la pastella è finita. Spalmate sopra l’ultimo composto. Cuocete in forno a 190°C per 12-15 minuti, finché è cotta anche dentro. Lasciate riposare 10 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 197
+ },
+ "checked": [],
+ "unsure": "Step 5 says to bake at 190°C but never says to switch the oven from grill and preheat."
+}

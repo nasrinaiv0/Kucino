@@ -1,0 +1,359 @@
+{
+  "id": "char_siu",
+  "about": {
+    "en": "Cantonese roast pork with a sticky, sweet red glaze. Served sliced with rice, greens and a little mustard.",
+    "fil": "Inihaw na baboy ng Cantonese na may malagkit, matamis at mapulang glaze. Hiniwa at inihahain kasama ang kanin, gulay at kaunting mustard.",
+    "it": "Maiale arrosto cantonese con una glassa rossa, dolce e appiccicosa. Si serve a fette con riso, verdure e un po' di senape."
+  },
+  "drink": {
+    "en": "Hot jasmine tea",
+    "fil": "Mainit na jasmine tea",
+    "it": "Tè al gelsomino caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 65,
+    "wait": 480
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Pork and marinade",
+        "fil": "Baboy at marinade",
+        "it": "Maiale e marinata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork collar",
+            "fil": "Baboy, kasim o batok",
+            "it": "Coppa di maiale fresca"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 3 or 4 long strips, about 4 cm thick",
+            "fil": "hiwang 3 o 4 na mahabang piraso, mga 4 cm ang kapal",
+            "it": "in 3 o 4 strisce lunghe, spesse circa 4 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Red fermented bean curd",
+            "fil": "Pulang fermented tofu (tahure)",
+            "it": "Tofu fermentato rosso"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "mashed, with a spoon of its red juice",
+            "fil": "dinurog, may isang kutsara ng pulang sabaw nito",
+            "it": "schiacciato, con un cucchiaio del suo liquido rosso"
+          }
+        },
+        {
+          "food": {
+            "en": "Hoisin sauce",
+            "fil": "Hoisin sauce",
+            "it": "Salsa hoisin"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Light soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia chiara"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Shaoxing rice wine",
+            "fil": "Shaoxing rice wine",
+            "it": "Vino di riso Shaoxing"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Five spice powder",
+            "fil": "Five spice powder",
+            "it": "Polvere cinque spezie"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Glaze",
+        "fil": "Pampakintab",
+        "it": "Glassa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Honey",
+            "fil": "Honey (pulot)",
+            "it": "Miele"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }, "how": {"en": "not for babies under 1 year", "fil": "bawal sa sanggol na wala pang 1 taon", "it": "non per bambini sotto 1 anno"}
+        },
+        {
+          "food": {
+            "en": "Maltose or golden syrup",
+            "fil": "Maltose o golden syrup",
+            "it": "Maltosio o golden syrup"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the tray",
+            "fil": "Tubig para sa tray",
+            "it": "Acqua per la teglia"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Jasmine rice",
+            "fil": "Jasmine rice",
+            "it": "Riso jasmine"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Chinese broccoli",
+            "fil": "Kailan (Chinese broccoli)",
+            "it": "Broccoli cinesi"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the greens",
+            "fil": "Tubig para sa gulay",
+            "it": "Acqua per la verdura"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Yellow mustard",
+            "fil": "Yellow mustard",
+            "it": "Senape gialla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for dipping",
+            "fil": "sawsawan",
+            "it": "per intingere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the bean curd, hoisin, both soy sauces, wine, garlic, five spice, sugar and salt. Coat the pork well.",
+        "fil": "Paghaluin ang fermented tofu, hoisin, dalawang toyo, rice wine, bawang, five spice, asukal at asin. Pahiran nang husto ang baboy.",
+        "it": "Mescola tofu fermentato, hoisin, le due salse di soia, vino, aglio, cinque spezie, zucchero e sale. Ricopri bene il maiale."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Cover and keep in the fridge for 8 hours or overnight.",
+        "fil": "Takpan at ilagay sa ref nang 8 oras o magdamag.",
+        "it": "Copri e tieni in frigo per 8 ore o tutta la notte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 200 °C. Put the pork on a rack over the tray with its water. Keep the marinade. Roast.",
+        "fil": "Painitin ang oven sa 200 °C. Ipatong ang baboy sa rack sa ibabaw ng tray na may tubig. Itabi ang marinade. I-roast.",
+        "it": "Scalda il forno a 200 °C. Metti il maiale su una griglia sopra la teglia con la sua acqua. Tieni la marinata. Arrostisci."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Boil the kept marinade with the honey and maltose in a small pan, stirring, until thick like syrup.",
+        "fil": "Pakuluin ang itinabing marinade kasama ang honey at maltose sa maliit na kawali, haluin hanggang lumapot na parang syrup.",
+        "it": "In un pentolino fai bollire la marinata tenuta con miele e maltosio, mescolando, finché è densa come uno sciroppo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Brush the pork, turn it, brush again. Roast until the edges char and the thickest middle reaches at least 63 °C.",
+        "fil": "Pahiran ang baboy, baligtarin, pahiran ulit. I-roast hanggang medyo sunog ang gilid at 63 °C man lang ang pinakagitna.",
+        "it": "Spennella il maiale, giralo, spennella ancora. Arrostisci finché i bordi si bruciacchiano e il centro raggiunge almeno 63 °C."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Let the pork rest at least 3 minutes. Meanwhile simmer the rice in its water, covered, until soft.",
+        "fil": "Pagpahingahin ang baboy nang 3 minuto man lang. Habang ganoon, isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+        "it": "Lascia riposare il maiale almeno 3 minuti. Intanto cuoci il riso nella sua acqua, coperto, finché è tenero."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Boil the water for the greens. Cook the broccoli until bright green, then drain. Slice the pork and serve with rice and mustard.",
+        "fil": "Pakuluin ang tubig para sa gulay. Lutuin ang kailan hanggang matingkad ang berde, tapos patuluin. Hiwain ang baboy at ihain kasama ang kanin at mustard.",
+        "it": "Fai bollire l'acqua per la verdura. Cuoci i broccoli finché sono verde vivo, poi scolali. Affetta il maiale e servilo con riso e senape."
+      },
+      "minutes": 3
+    }
+  ],
+  "safety": {
+    "en": "Check the thickest piece: at least 63 °C, then 3 minutes of rest; pink at the edge is the glaze, not proof. Boil the used marinade before brushing or serving. Fridge leftovers within 2 hours.",
+    "fil": "Sukatin ang pinakamakapal: 63 °C man lang, tapos 3 minutong pahinga; hindi patunay ang kulay. Pakuluin ang ginamit na marinade bago ipahid o ihain. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Misura il pezzo più spesso: almeno 63 °C, poi 3 minuti di riposo; il colore non è una prova. Fai bollire la marinata usata prima di spennellare o servire. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/chinese-barbecue-pork-char-siu/",
+      "title": "Chinese Barbecue Pork (Char Siu), RecipeTin Eats"
+    },
+    {
+      "url": "https://www.madewithlau.com/recipes/char-siu-chinese-bbq-pork",
+      "title": "Char Siu Pork, Made With Lau"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/char-siu-9876125",
+      "title": "Char Siu, Food Network"
+    }
+  ],
+  "unsure": "The bottles in the ingredients picture are read as dark soy and rice wine, and the clear syrup as maltose. The hanging oven in one picture is replaced by a home oven. The dark dipping sauce and the soup in the pictures are left out. Only search extracts were read. Nobody has cooked this yet.",
+  "place": {
+    "en": "Guangdong and Hong Kong",
+    "fil": "Guangdong at Hong Kong",
+    "it": "Guangdong e Hong Kong"
+  }
+}

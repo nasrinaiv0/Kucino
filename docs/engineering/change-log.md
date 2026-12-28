@@ -497,3 +497,121 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Found by the full browser run.** The app gives the server ten seconds. That was one long timer, so when a phone froze the app and woke it later, the timer was already overdue and cut off an answer that had arrived. Home then stayed without its lists, and a refresh could end as "no connection".
 - `apps/mobile/data.ts` now counts only the seconds the app was awake.
 - **Tests:** `tests/e2e/hearts.spec.ts` jumps half a minute ahead in the middle of a request. It failed before the change. The "slow data" test in `intro.spec.ts` no longer waits for the browser to call the page loaded, which it cannot be while the test holds the pictures back.
+
+## 26 December, a planner for the week (Claude)
+
+- **A fifth place in the bottom bar.** The planner shows seven days from today. Each has four meals: breakfast, lunch, dinner and a snack. An empty meal is one tap from the dishes that suit it.
+- **The chat can plan the whole week.** "Plan my whole week", typed or tapped, fills a small calendar of dish pictures. Any one can be changed. What is already in the planner stays as it is. Nothing is kept until "Save to planner".
+- **One dish or one day from the chat** can be saved too. The app asks which day, and names what it would replace.
+- **One shopping list for the week,** worked out by the server over all the meals together, so an opened pack is used up before another is bought.
+- **More money gives more variety.** A week that is too dear as wished has one dish at a time swapped for the one that saves most (`packages/calculation/swap.ts`). A larger budget never gives fewer different dishes.
+- **Allergies and wishes count.** A dish that no longer suits stays in its place with a warning and is not offered again. Its groceries are left off the list, and the list says so.
+- **It stays on this device.** The planner is not in the iCloud copy, "Erase my data" empties it, and yesterday drops off at midnight.
+- Offline, the last list stays and says how old it is. A changed plan gets no made-up list.
+- New texts are in all 71 languages. They were translated by machine and no native speaker has read them.
+- **Tests:** `tests/unit/week-plan.test.ts`, `tests/unit/week.test.ts`, `tests/e2e/planner.spec.ts`.
+
+## 26 December, the mother's voice the owner chose (Claude)
+
+- **The welcome is now read by "Kitchen Storyteller Mom",** a voice the owner designed in their own ElevenLabs account, in English, Filipino and Italian. It replaces the free computer voice.
+- Each language was recorded once as a whole script, two takes each, for 1,890 of the 3,000 credits the owner had allowed. The take was chosen by measuring. Nobody has listened yet.
+- `tools/voice/cut.py` cuts each recording into its ten phrases in the quiet between two words, checks that every word heard is the word of the script, and gives all three the same small room and loudness. It replaces `say.py`.
+- What one person downloads for the welcome's sound stays under 800 KB.
+- **Tests:** `tests/unit/intro-sound.test.ts`.
+
+## 26 December, three questions before the first dish (Claude)
+
+- **How do you eat? Any allergies? Which food do you love?** One tap each, with pictures, on the first visit and under the welcome. Each can be skipped. Nothing is kept until the last one.
+- **A vegetarian is never shown meat or fish,** on any page, in any plan or by an old address. For halal, pork is never shown, and a dish that can be cooked with another meat is shown that way.
+- **An allergy puts a yellow sign on a dish,** such as "Has milk", and dishes without a sign come first.
+- **The countries they love come first** on Home and in Explore.
+- "How you eat" in the settings asks again, with the answers given before. "Erase my data" forgets them.
+- The answers stay on this device. A saved or planned dish that is hidden by them is kept, and comes back when the answer changes.
+- The rules are in `packages/domain/diet.ts`, the facts of dishes without a recipe in `content/menu/diet.json`. They are estimates.
+- **Tests:** `tests/unit/diet.test.ts`, `tests/unit/week-plan.test.ts`, `tests/e2e/ask.spec.ts`.
+
+## 26 December, 180 dishes from Europe (Claude)
+
+- **900 new pictures from the owner's Drive,** five for each of 180 dishes from 39 countries. They are "coming soon": they can be seen, searched and filtered, and have no recipe yet. The menu now lists 296 dishes.
+- **Each picture is framed by eye** round its best part. They are kept in the format they came in (AVIF), which is sharper and half the size of packing them again.
+- **Nuts are a new allergy** beside the eight others. "Shrimp" is now "Shellfish", because it always stood for crab, mussels and squid as well. "Allergic to nuts" leaves out peanuts and tree nuts.
+- What each dish holds, for vegetarians, halal and allergies, is an estimate (`review-request.md` section 35).
+- **Tests:** `tests/unit/menu.test.ts`, `tests/unit/diet.test.ts`, `tests/unit/my-food.test.ts`, `tests/e2e/menu.spec.ts`.
+
+## 26 December, The Vegetarian Table (Claude)
+
+- **The owner's vegetarian menu is in the app:** twenty dishes from twenty countries, one card on Home, one shelf in Explore, and a page of its own in the owner's order.
+- **Each dish has a full recipe:** amounts for any number of people from 1 to 24, short steps, what to watch for, an allergy notice and the owner's drink. The menu held only names, two sentences and pictures. The amounts and steps were written for Kucino by five helpers after comparing published recipes, and nobody has cooked them yet. The page says so.
+- **The server works out the amounts** with the same exact arithmetic as every recipe (`serveDraft` in `packages/calculation/scale.ts`, `GET /v1/menu/{id}`). Steps keep the numbers they were written with, so the page says who those are for as soon as someone changes the number of people.
+- **"Vegetarian" is a filter** in Explore now, for dishes whose ingredients are known.
+- **The pictures are small,** cut out of the pages of the menu, because the folder for the sharp ones is still empty. Palak Paneer, Ratatouille and Pierogi use the sharper pictures that were here already.
+- **Fixed on every dish page:** the planner's styles for its row of days had also caught the row of photos and shrunk it. The two now have different names.
+- **One picture taken out:** Colcannon's fifth shows ham beside the dish, and vegetarians are shown that dish. 40 crops of the European pictures follow their helpers' last look.
+- **Building is faster:** a small picture that was cut before is used again.
+- **Tests:** `tests/unit/drafts.test.ts`, `tests/e2e/table.spec.ts`, `tests/e2e/menu.spec.ts`.
+
+## 27 December, The European Table (Claude)
+
+- **200 recipes from the owner's own book.** The PDF was read by a script and compared with itself word for word. Each dish shows what one serving holds, one time ("2 h 15 min"), the ingredients for the number of people asked for, the steps, the book's nutrition and the book's name.
+- **Twenty more dishes** from the Adriatic, the Balkans and Greece, so the menu has 332. Spanakopita has sharp pictures now. The larger pictures of the other 180 are the same photographs enlarged, so the lighter ones stay.
+- **Read twice.** Ten helpers prepared the recipes in Filipino and Italian, two others checked all 200 and corrected 252 entries. 21 of those could have hurt someone: soy missing in six dishes, rabbit and reindeer with the wrong temperature, "keep chilled" read as "in a cool place".
+- **What a dish holds now follows its recipe.** Milk in the bœuf bourguignon, wheat in the mici, lard in the gulyás. Celery, mustard, sulphites and gluten from rye or barley are named under the steps until people can choose them.
+- **Three pictures left out**, because pork lies beside a dish without pork: colcannon, rømmegrøt and borshch.
+- **Amounts for other numbers of people** are rounded to what a scale or a spoon can show (`packages/calculation/kitchen.ts`).
+- **Compliance page** ([compliance.md](compliance.md)). The app now says where the answers about allergies and diet go while it asks for them, that voice and pictures of the welcome are made with AI, and that no chef made the recipes. 71 languages by machine.
+- **Raw ingredients in 3D from one photograph:** tried on three dishes, not good enough. Chillies, jugs, glass and boards break. The trial is kept outside the app.
+
+- **Checked by another helper:** "Erase my data" left the cooking history on the server. It now removes everything held for that person (`apps/api/store.ts`); only the append-only pantry ledger would stay, and no screen writes to it. On iPhone the web store, with allergies and diet, is kept out of the phone's iCloud backup. That part has not been tried on a phone.
+- Tests: storage and integration 38, two of them new; native checks 19.
+
+## 27 December, ready for the stores, hearts that stay (Claude)
+
+- **Loved and cooked dishes stay on the device too** (`apps/mobile/kept.ts`). The web copy's server forgets when it restarts, which used to empty both lists. The app now reminds the server of a heart it has lost. "Erase my data" takes both lists away.
+- **Store builds of the phone apps** open the live address over HTTPS and nothing else, with one name, id and version for both (`apps/native/store.json`). `python3 apps/native/android/build.py --store` made an unsigned Android package here. The iPhone one needs a Mac and has not been built.
+- **Android aims at version 16**, as Google asks of new apps. Not tried on a phone.
+- **A class name used twice** made an opened dish cover the recipe on the 3D page. Seen by the browser tests, renamed.
+- **Store pack** ([store-listing.md](store-listing.md)): words for both stores, a draft privacy policy, the forms, and what only the owner can do.
+- **Building:** two dishes with the same picture, cut at the same moment, could stop a build. Each now has a name of its own until it is in place.
+- **Tests:** `tests/unit/kept.test.ts`, `TestStore` in `tests/native/check.py` (24 native checks pass).
+
+## 27 December, faster and smoother (Claude)
+
+- **The app opens with less code.** esbuild keeps every list in `define` in one file, so the list of 332 dishes came before the first page. It is now fetched after it, and the build stops if more than 420 KB of code would come first (`OPENING` in `tools/build.ts`).
+- **Small places get small pictures.** Rows, circles and region covers show a cut of 288 px instead of the one of 720 px (`tools/crop.ts`, `apps/mobile/gallery/mini.ts`). Pictures further down wait until they are near.
+- **Pictures are unpacked beside the page, not in it** (`apps/mobile/shell/decode.ts`). The glass used to unpack them in one go, which stopped the page for seconds.
+- **A phone that cannot keep up gets the page's own simple glass** (`apps/mobile/shell/pace.ts`). It is judged while someone scrolls, and again after 14 days.
+- **3D:** shaders and textures are ready before the first picture is drawn. Textures go up in slices of 6 ms. The soft resting light waits while the page scrolls.
+- **Home does not jump:** the place of the menu cards is kept free until they come.
+- **Measured here**, in Chromium with the processor slowed four times and no graphics chip, before and after. Pictures: Home 1,487 to 648 KB, Explore 2,016 to 568 KB. Longest stop: Home 3.9 to 0.8 s, Explore 7.7 to 0.9 s. Jump of Home: 0.119 to 0.061. The recipe page in 3D is not proven faster: without a graphics chip nearly all of its time is drawing. **No real phone was measured.**
+- **Tests:** `tests/unit/pace.test.ts`, one more in `tests/unit/menu.test.ts`, `tests/e2e/speed.spec.ts`.
+
+## 27 December, settings and "Me" as pages of their own (Claude)
+
+- **Settings are a page** (`#/settings`, `apps/mobile/settings`) and no longer a pop-up. Everything is still there. Language, how you eat and the welcome are rows; meat, theme, steam and privacy stay open. A choice shows at once and the page stays where it is.
+- **"Me" is new** (`#/profile`, `apps/mobile/profile`): how someone eats, their allergies and countries, the next three planned meals, and the dishes they love and cooked, with "Cook again" for as many people as last time. Each answer opens its own question. There is no account, so there is no name, picture, points or level.
+- **It says where things are kept.** The answers and the planner are on this device. Hearts and cooked dishes are on Kucino's server too, under a random number.
+- **The way in:** the round button with three dots is now a person and leads to "Me", with the settings one tap further. The five tabs did not change.
+- **The way back** goes to the page and place someone came from. A recipe comes back for the same number of people, with the meat just chosen. Words typed to Kucino on the plan page are not kept, as with any change of tab; the plan itself is.
+- "Erase my data" asks in a sheet that can be closed, and the app then starts again from Home.
+- Eight new texts in all 74 languages. The 71 beside English, Filipino and Italian were translated by a helper; no native speaker has read them.
+- **Tests:** `tests/e2e/settings.spec.ts`, `tests/e2e/profile-page.spec.ts`.
+
+## 27 December, dishes stand among what they are made of (Claude)
+
+- **Cards of the dishes in 3D** no longer stand on one flat colour. Behind each lies a picture of its own ingredients, out of focus, that melts into the colour of its table (`content/backdrops`, `tools/backdrop/make.py`). They are made from Kucino's own 3D ingredients, no photograph is used. A test keeps out anything the recipe does not ask for, and every meat version shares one picture without meat.
+- **Steam or mist** moves slowly over the front card (`tools/air/steam.cpp`, `apps/mobile/viewer/airs.ts`). It rests when the page is not in view, with reduced motion, and when steam is turned off in the settings. It is a picture, not a sign that food is safe.
+- **White words stay readable:** a table's colour is refused by the build below a contrast of 7 to 1.
+- **Weight:** a picture behind a dish may be 25 KB at most. Stills now come in three sizes: 288, 480 and 760 px.
+- **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
+- **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.
+
+## 28 December, 110 more recipes (Claude)
+
+- **Nearly every dish of the menu has a recipe now:** 327 written ones in `content/menu/recipes`, and four full ones. Only Khorkhog still says "coming soon": it needs stones at 230 °C in a closed pot, and nothing found shows that this is safe in a home kitchen.
+- **How they came to be:** each was written for Kucino after comparing at least two published recipes, in English, Filipino and Italian, to match the owner's pictures. A second helper who had not written them read all of them and made 321 corrections, 61 for safety and 81 for allergens.
+- **What nobody has done:** cooked them, or read more of the published recipes than a search shows. 46 of the dishes have only a picture of their ingredients, so the finished dish could not be compared.
+- **Diet facts** in `content/menu/diet.json` now follow the written recipes. Where halal turns on a bought sauce, the dish is not marked.
+- **Chilli crab:** the seller kills and cleans the crab, so that nobody has to do it at home.
+- **Tests:** `tests/unit/drafts.test.ts` names the one dish that is still to come; the other rules for written recipes hold for all of them.
+- **Explore:** the dishes that got a recipe have a shelf of their own. Only Khorkhog stands under "Coming soon".
+- **Fixed, an old fault:** a page is drawn a moment before the browser shows it. What the server said in between was lost, so about one visit in twelve to Home had no favourites, and could have missed saved dishes. The page now catches up when it appears. `tests/e2e/hearts.spec.ts` holds the page back on purpose to prove it.

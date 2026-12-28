@@ -1,0 +1,234 @@
+{
+ "id": "arroz_de_pato",
+ "place": {
+  "en": "Portuguese family kitchens",
+  "fil": "Mga kusina ng pamilyang Portuguese",
+  "it": "Cucine di famiglia portoghesi"
+ },
+ "about": {
+  "en": "Portuguese families use the broth from the duck to cook the rice. Baking it in a shallow dish toasts the top grains and crisps the slices of chouriço.",
+  "fil": "Ginagamit ng mga pamilyang Portuguese ang pinagpakuluan ng pato para lutuin ang kanin. Ang pag-bake sa mababaw na lalagyan ang tumutusta sa mga butil sa ibabaw at nagpapalutong sa hiwa ng chouriço.",
+  "it": "Le famiglie portoghesi cuociono il riso nel brodo dell’anatra. Passandolo in forno in una pirofila bassa, i chicchi in superficie si tostano e le fette di chouriço diventano croccanti."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 serving of layered duck rice",
+  "fil": "1 serving ng patong-patong na duck rice",
+  "it": "1 porzione di riso all’anatra a strati"
+ },
+ "minutes": {
+  "total": 155,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 584,
+  "protein": 34,
+  "carbs": 52,
+  "fat": 26,
+  "saturated": 9,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Duck legs",
+      "fil": "Hita ng pato",
+      "it": "Cosce d’anatra"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1200",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Long-grain rice",
+      "fil": "Long-grain na bigas",
+      "it": "Riso a chicco lungo"
+     },
+     "amount": {
+      "min": "360",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Portuguese chouriço",
+      "fil": "Portuguese chouriço",
+      "it": "Chouriço portoghese"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Smoked bacon",
+      "fil": "Smoked bacon",
+      "it": "Bacon affumicato"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Large onion",
+      "fil": "Malaking sibuyas",
+      "it": "Cipolla grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halved",
+      "fil": "hinati sa dalawa",
+      "it": "tagliata a metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "pinitpit",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Bay leaf",
+      "fil": "Dahon ng laurel",
+      "it": "Foglia di alloro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Low-salt chicken stock",
+      "fil": "Chicken stock na mababa sa asin",
+      "it": "Brodo di pollo povero di sale"
+     },
+     "amount": {
+      "min": "1600",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Itim na paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "In a snug pot combine duck, chouriço, bacon, half the onion, carrot, garlic, bay and stock. Simmer partly covered for 75-90 minutes until duck pulls apart easily and reaches 74°C.",
+    "fil": "Sa kalderong sakto ang laki, pagsamahin ang pato, chouriço, bacon, kalahati ng sibuyas, carrot, bawang, laurel at stock. Pakuluin nang mahina, bahagyang nakatakip, nang 75-90 minuto hanggang madaling mahimay ang pato at umabot sa 74°C.",
+    "it": "In una pentola di misura riunite anatra, chouriço, bacon, metà della cipolla, carota, aglio, alloro e brodo. Fate sobbollire a pentola semicoperta per 75-90 minuti, finché l’anatra si sfalda facilmente e arriva a 74°C."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Remove meats. Strain broth and reserve 2 tbsp fat from the surface. Discard duck skin and bones. Shred meat, slice chouriço and cut bacon into strips.",
+    "fil": "Hanguin ang mga karne. Salain ang sabaw at magtabi ng 2 tbsp na taba mula sa ibabaw. Itapon ang balat at buto ng pato. Himayin ang karne, hiwain ang chouriço at gupitin ang bacon nang pahaba.",
+    "it": "Togliete le carni. Filtrate il brodo e tenete da parte 2 cucchiai del grasso in superficie. Eliminate pelle e ossa dell’anatra. Sfilacciate la carne, affettate il chouriço e tagliate il bacon a striscioline."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 200°C. Dice remaining onion. Soften in reserved fat for 6 minutes. Stir in rice for 2 minutes and add 750 ml hot broth and pepper.",
+    "fil": "Painitin ang oven sa 200°C. Tadtarin ang natirang sibuyas. Palambutin sa itinabing taba nang 6 minuto. Ihalo ang bigas nang 2 minuto at idagdag ang 750 ml na mainit na sabaw at paminta.",
+    "it": "Scaldate il forno a 200°C. Tagliate a dadini la cipolla rimasta. Fatela appassire nel grasso tenuto da parte per 6 minuti. Unite il riso per 2 minuti e aggiungete 750 ml di brodo caldo e il pepe."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cover and simmer gently for 12 minutes, leaving rice slightly firm. Spread half in a 23 × 33 cm baking dish. Add shredded duck, then remaining rice.",
+    "fil": "Takpan at pakuluin nang mahina nang 12 minuto, iniiwang medyo matigas pa ang kanin. Ikalat ang kalahati sa 23 × 33 cm na baking dish. Ilagay ang hinimay na pato, saka ang natirang kanin.",
+    "it": "Coprite e fate sobbollire dolcemente per 12 minuti, lasciando il riso un po’ al dente. Stendetene metà in una pirofila di 23 × 33 cm. Aggiungete l’anatra sfilacciata, poi il resto del riso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Moisten with 100 ml broth. Arrange sausage and bacon on top. Bake 18-22 minutes until golden, tender and 74°C in the middle.",
+    "fil": "Basain ng 100 ml na sabaw. Iayos ang sausage at bacon sa ibabaw. I-bake nang 18-22 minuto hanggang ginintuan, malambot at 74°C sa gitna.",
+    "it": "Bagnate con 100 ml di brodo. Disponete sopra salsiccia e bacon. Cuocete in forno 18-22 minuti, finché è dorato, tenero e a 74°C al centro."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook ground meat to 71°C inside. Cool leftover rice quickly in shallow trays. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang giniling na karne hanggang 71°C sa loob. Palamigin agad ang tirang kanin sa mababaw na tray. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete la carne macinata fino a 71°C all’interno. Raffreddate subito il riso avanzato in teglie basse. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 63
+ },
+ "checked": [],
+ "unsure": "Bought stock and chouriço may hold celery or other allergens; check labels."
+}

@@ -1,0 +1,194 @@
+{
+ "id": "souffle_au_fromage",
+ "place": {
+  "en": "French classical cuisine",
+  "fil": "Klasikong lutuing French",
+  "it": "Cucina classica francese"
+ },
+ "about": {
+  "en": "A French cheese soufflé rises as the air in beaten whites expands in the oven. A thick, smooth base carries the Gruyère without weighing down the foam.",
+  "fil": "Umaalsa ang French cheese soufflé dahil lumalaki sa oven ang hangin sa binating puti ng itlog. Ang makapal at makinis na base ang bumubuhat sa Gruyère nang hindi pinabibigat ang bula.",
+  "it": "Il soufflé francese al formaggio cresce perché in forno si espande l’aria degli albumi montati. Una base densa e liscia sostiene il Gruyère senza appesantire la spuma."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 individual soufflé",
+  "fil": "1 pang-isahang soufflé",
+  "it": "1 soufflé individuale"
+ },
+ "minutes": {
+  "total": 45,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 317,
+  "protein": 17,
+  "carbs": 9,
+  "fat": 24,
+  "saturated": 13,
+  "fibre": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "separated",
+      "fil": "pinaghiwalay ang puti at pula",
+      "it": "tuorli e albumi separati"
+     }
+    },
+    {
+     "food": {
+      "en": "Finely grated Gruyère",
+      "fil": "Pinong gadgad na Gruyère",
+      "it": "Gruyère grattugiato fine"
+     },
+     "amount": {
+      "min": "110",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hahatiin ang gamit",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Grated nutmeg",
+      "fil": "Ginadgad na nutmeg",
+      "it": "Noce moscata grattugiata"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": null,
+     "how": {
+      "en": "a pinch",
+      "fil": "isang kurot",
+      "it": "un pizzico"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat oven to 190°C with a baking sheet on the lower middle rack. Brush four 250 ml straight-sided ramekins with 10 g butter in upward strokes.",
+    "fil": "Painitin ang oven sa 190°C na may baking sheet sa gitnang bahagyang mababa na rack. Pahiran ang apat na 250 ml na ramekin na tuwid ang gilid ng 10 g butter, pahagod pataas.",
+    "it": "Scaldate il forno a 190°C con una teglia sul ripiano medio-basso. Imburrate con 10 g di burro, con pennellate verso l’alto, quattro stampini da 250 ml a bordi dritti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Melt remaining butter in a saucepan. Whisk in flour for 1 minute. Gradually add milk, whisking until smooth. Simmer for 3 minutes until thick.",
+    "fil": "Tunawin ang natitirang butter sa kaserola. Ihalo ang harina nang 1 minuto. Unti-unting idagdag ang gatas habang hinahalo hanggang makinis. Pakuluin nang marahan nang 3 minuto hanggang lumapot.",
+    "it": "Sciogliete il burro rimasto in un pentolino. Unite la farina mescolando con la frusta per 1 minuto. Aggiungete il latte poco a poco, fino a ottenere un composto liscio. Fate sobbollire 3 minuti, finché si addensa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Off heat, stir in Gruyère, nutmeg, salt and pepper. Cool 5 minutes, then whisk in yolks one at a time.",
+    "fil": "Alisin sa apoy at ihalo ang Gruyère, nutmeg, asin at paminta. Palamigin nang 5 minuto, saka ihalo ang mga pula nang isa-isa.",
+    "it": "Fuori dal fuoco, unite Gruyère, noce moscata, sale e pepe. Fate raffreddare 5 minuti, poi incorporate i tuorli uno alla volta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "In a clean bowl beat whites to firm, glossy peaks. Stir a quarter into the cheese base. Gently fold in the rest in two batches, lifting from the bottom.",
+    "fil": "Sa malinis na mangkok, batihin ang puti hanggang matatag at makintab. Ihalo ang sangkapat sa cheese base. Dahan-dahang itiklop ang natitira sa dalawang batch, iniaangat mula sa ilalim.",
+    "it": "In una ciotola pulita montate gli albumi a neve ferma e lucida. Mescolatene un quarto alla base di formaggio. Incorporate delicatamente il resto in due volte, dal basso verso l’alto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Fill ramekins to just below the rim. Wipe edges clean. Bake on the hot sheet for 18-23 minutes until tall, browned and 71°C at the center. Carry straight to the table.",
+    "fil": "Punuin ang ramekin hanggang halos labi. Punasan ang gilid. I-bake sa mainit na sheet nang 18-23 minuto hanggang mataas, brown at 71°C ang gitna. Ihain agad sa mesa.",
+    "it": "Riempite gli stampini fin quasi al bordo. Pulite i bordi. Cuocete sulla teglia calda per 18-23 minuti, finché sono alti, dorati e a 71°C al centro. Portate subito in tavola."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 38
+ },
+ "checked": [],
+ "unsure": "Gruyère is made with rennet."
+}

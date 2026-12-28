@@ -1,0 +1,322 @@
+{
+ "id": "gulyasleves",
+ "place": {
+  "en": "Hungarian Great Plain",
+  "fil": "Great Hungarian Plain",
+  "it": "Grande Pianura Ungherese"
+ },
+ "about": {
+  "en": "On the Hungarian Great Plain, cattle herders cooked gulyás over an open fire. This brothy version includes csipetke, tiny pieces of egg dough pinched off by hand.",
+  "fil": "Sa Great Hungarian Plain, niluluto ng mga pastol ng baka ang gulyás sa ibabaw ng bukás na apoy. Ang masabaw na bersyong ito ay may csipetke, maliliit na piraso ng masang may itlog na kinukurot gamit ang kamay.",
+  "it": "Nella Grande Pianura Ungherese i mandriani cuocevano il gulyás sul fuoco all’aperto. Questa versione brodosa ha i csipetke, pezzettini di pasta all’uovo staccati a mano."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 bowl with beef and pinched noodles",
+  "fil": "1 mangkok na may baka at kinurot na noodles",
+  "it": "1 scodella con manzo e pasta pizzicata"
+ },
+ "minutes": {
+  "total": 160,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 450,
+  "protein": 30,
+  "carbs": 40,
+  "fat": 19,
+  "saturated": 7,
+  "fibre": 6
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Boneless beef shin",
+      "fil": "Walang-butong kenchi ng baka",
+      "it": "Stinco di manzo disossato"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "g"
+     },
+     "how": {
+      "en": "cubed",
+      "fil": "hiniwang pakubo",
+      "it": "a cubetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Mantika ng baboy",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onions",
+      "fil": "Sibuyas",
+      "it": "Cipolle"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet Hungarian paprika",
+      "fil": "Matamis na Hungarian paprika",
+      "it": "Paprika dolce ungherese"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "crushed",
+      "fil": "dinikdik",
+      "it": "schiacciato"
+     }
+    },
+    {
+     "food": {
+      "en": "Crushed caraway seeds",
+      "fil": "Dinikdik na buto ng caraway",
+      "it": "Semi di cumino dei prati pestati"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Green pepper",
+      "fil": "Green pepper",
+      "it": "Peperone verde"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "diced",
+      "fil": "hiniwang pakubo",
+      "it": "a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato",
+      "fil": "Kamatis",
+      "it": "Pomodoro"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "150",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "1800",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Parsley root",
+      "fil": "Parsley root",
+      "it": "Radice di prezzemolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled and diced",
+      "fil": "binalatan at hiniwang pakubo",
+      "it": "sbucciate e a dadini"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "All-purpose na harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soften onions in lard in a deep pot over medium heat for 10 minutes. Remove from the heat and stir in paprika. Immediately add beef and a splash of water to protect the spice.",
+    "fil": "Palambutin ang sibuyas sa mantika ng baboy sa malalim na kaldero sa katamtamang apoy nang 10 minuto. Alisin sa apoy at ihalo ang paprika. Agad na idagdag ang baka at kaunting tubig para hindi masunog ang pampalasa.",
+    "it": "Fate appassire le cipolle nello strutto in una pentola profonda a fuoco medio per 10 minuti. Togliete dal fuoco e unite la paprika. Aggiungete subito il manzo e uno spruzzo d’acqua per proteggere la spezia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return to the stove. Add garlic, caraway, pepper, tomato and most of the salt. Cook for 8 minutes, turning the beef until coated.",
+    "fil": "Ibalik sa kalan. Idagdag ang bawang, caraway, green pepper, kamatis at halos lahat ng asin. Lutuin nang 8 minuto, binabaligtad ang baka hanggang mabalot.",
+    "it": "Rimettete sul fuoco. Aggiungete aglio, cumino dei prati, peperone, pomodoro e quasi tutto il sale. Cuocete per 8 minuti, girando il manzo finché è ben ricoperto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Pour in 800 ml water. Cover and simmer gently for 1½ hours, or until the beef is nearly tender. Add water as needed.",
+    "fil": "Ibuhos ang 800 ml na tubig. Takpan at pakuluin nang marahan sa loob ng 1½ oras, o hanggang halos malambot na ang baka. Magdagdag ng tubig kung kailangan.",
+    "it": "Versate 800 ml d’acqua. Coprite e fate sobbollire dolcemente per 1½ ore, o finché il manzo è quasi tenero. Aggiungete acqua quando serve."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, knead flour, egg and remaining salt into a firm dough. Pinch off pea-size pieces and spread them on a floured plate.",
+    "fil": "Habang naghihintay, masahin ang harina, itlog at natitirang asin hanggang maging matigas na masa. Kumurot ng mga pirasong kasinlaki ng gisantes at ikalat sa platong may harina.",
+    "it": "Nel frattempo impastate farina, uovo e il sale rimasto fino a ottenere un impasto sodo. Staccate pezzetti grandi come piselli e allargateli su un piatto infarinato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the remaining water, carrots, parsley root and potatoes to the pot. Simmer for 20 minutes until tender. Stir in the pinched noodles and cook for 5-7 minutes until cooked through.",
+    "fil": "Idagdag sa kaldero ang natitirang tubig, carrot, parsley root at patatas. Pakuluin nang marahan nang 20 minuto hanggang lumambot. Ihalo ang kinurot na noodles at lutuin nang 5-7 minuto hanggang maluto.",
+    "it": "Aggiungete alla pentola l’acqua rimasta, le carote, la radice di prezzemolo e le patate. Fate sobbollire per 20 minuti finché sono tenere. Unite la pasta pizzicata e cuocete per 5-7 minuti finché è cotta."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 173
+ },
+ "checked": [],
+ "unsure": "The splash and the water added while simmering are not counted, so less than 1 liter may remain for step 5 from the 1.8 liters."
+}

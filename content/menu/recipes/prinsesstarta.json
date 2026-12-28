@@ -1,0 +1,229 @@
+{
+ "id": "prinsesstarta",
+ "place": {
+  "en": "Swedish pastry kitchens",
+  "fil": "Mga pastry kitchen sa Sweden",
+  "it": "Pasticcerie svedesi"
+ },
+ "about": {
+  "en": "A smooth green marzipan dome is the signature of Swedish princess cake. This version layers raspberry jam, vanilla custard and whipped cream between airy sponge rounds.",
+  "fil": "Ang makinis na berdeng simboryo ng marzipan ang tatak ng Swedish princess cake. May patong ang bersyong ito ng raspberry jam, vanilla custard at whipped cream sa pagitan ng malalambot na bilog na sponge.",
+  "it": "La cupola liscia di marzapane verde è il segno distintivo della torta della principessa svedese. Questa versione alterna confettura di lamponi, crema alla vaniglia e panna montata tra soffici dischi di pan di Spagna."
+ },
+ "drink": null,
+ "serves": 12,
+ "portion": {
+  "en": "1 wedge, one-twelfth of the cake",
+  "fil": "1 wedge, one-twelfth ng cake",
+  "it": "1 fetta, un dodicesimo della torta"
+ },
+ "minutes": {
+  "total": 210,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 415,
+  "protein": 7,
+  "carbs": 46,
+  "fat": 23,
+  "saturated": 10,
+  "fibre": 2
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg yolks",
+      "fil": "Pula ng itlog",
+      "it": "Tuorli"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Caster sugar",
+      "fil": "Caster sugar",
+      "it": "Zucchero semolato fine"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "70",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Potato starch",
+      "fil": "Potato starch",
+      "it": "Fecola di patate"
+     },
+     "amount": {
+      "min": "65",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Baking powder",
+      "fil": "Baking powder",
+      "it": "Lievito per dolci"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Whole milk",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Vanilla pod",
+      "fil": "Vanilla pod",
+      "it": "Baccello di vaniglia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "split",
+      "fil": "hiniwa nang pahaba",
+      "it": "inciso per il lungo"
+     }
+    },
+    {
+     "food": {
+      "en": "Raspberry jam",
+      "fil": "Raspberry jam",
+      "it": "Confettura di lamponi"
+     },
+     "amount": {
+      "min": "90",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Chilled whipping cream",
+      "fil": "Pinalamig na whipping cream",
+      "it": "Panna da montare ben fredda"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Green marzipan",
+      "fil": "Berdeng marzipan",
+      "it": "Marzapane verde"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Pink marzipan",
+      "fil": "Pink na marzipan",
+      "it": "Marzapane rosa"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 175°C. Line the base of a 20 cm cake tin. Whisk eggs and 120 g sugar until thick ribbons form. Fold in sifted flour, 45 g starch and baking powder. Pour into the tin. Bake for 25-30 minutes until springy. Cool on a rack.",
+    "fil": "Painitin ang oven sa 175°C. Sapinan ang ilalim ng 20 cm cake tin. Batihin ang itlog at 120 g asukal hanggang malapot at tumutulo na parang ribbon. I-fold ang sinalang harina, 45 g starch at baking powder. Ibuhos sa molde. I-bake nang 25-30 minuto hanggang umalsa pabalik kapag diniin. Palamigin sa rack.",
+    "it": "Scaldate il forno a 175°C. Foderate il fondo di uno stampo da 20 cm. Montate le uova con 120 g di zucchero finché il composto è denso e scrive. Incorporate la farina setacciata, 45 g di fecola e il lievito. Versate nello stampo. Cuocete per 25-30 minuti, finché la torta è elastica al tatto. Fate raffreddare su una griglia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat milk with the vanilla seeds. Whisk yolks, remaining sugar and starch together. Whisk in hot milk and return to low heat. Stir to 82°C until thick. Transfer to a shallow dish, cover and chill.",
+    "fil": "Painitin ang gatas kasama ang mga buto ng vanilla. I-whisk ang pula ng itlog, natitirang asukal at starch. I-whisk ang mainit na gatas at ibalik sa mahinang apoy. Haluin hanggang 82°C at malapot. Ilipat sa mababaw na lalagyan, takpan at palamigin.",
+    "it": "Scaldate il latte con i semi di vaniglia. Sbattete i tuorli con lo zucchero e la fecola rimasti. Versate il latte caldo mescolando con la frusta e rimettete su fuoco basso. Mescolate fino a 82°C, finché la crema è densa. Trasferitela in un piatto fondo, copritela e fatela raffreddare in frigo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Slice sponge into three layers. Spread jam and half the custard over the first. Add the second sponge and remaining custard.",
+    "fil": "Hiwain ang sponge sa tatlong patong. Ipahid ang jam at kalahati ng custard sa una. Ipatong ang pangalawang sponge at ang natitirang custard.",
+    "it": "Tagliate il pan di Spagna in tre dischi. Spalmate sul primo la confettura e metà della crema. Sovrapponete il secondo disco e la crema rimasta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Whip cream to firm peaks. Mound most over the custard. Drape the last sponge over the dome and coat with remaining cream. Chill for 30 minutes.",
+    "fil": "Batihin ang cream hanggang firm peaks. Iumbok ang karamihan sa ibabaw ng custard. Isampay ang huling sponge sa simboryo at pahiran ng natitirang cream. Palamigin nang 30 minuto.",
+    "it": "Montate la panna a neve ferma. Distribuitene la maggior parte a cupola sopra la crema. Adagiate l’ultimo disco sulla cupola e ricopritelo con la panna rimasta. Mettete in frigo per 30 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll green marzipan between baking paper sheets into a 42 cm circle. Smooth over the cake and trim. Curl thin pink marzipan petals into a rose for the top. Chill for 30 minutes before cutting.",
+    "fil": "I-roll ang berdeng marzipan sa pagitan ng dalawang baking paper sa 42 cm na bilog. Ilatag nang makinis sa cake at gupitin ang sobra. Ikulot ang maninipis na petal ng pink marzipan para maging rosas sa ibabaw. Palamigin nang 30 minuto bago hiwain.",
+    "it": "Stendete il marzapane verde tra due fogli di carta forno in un cerchio di 42 cm. Lisciatelo sulla torta e rifilatelo. Arrotolate sottili petali di marzapane rosa a formare una rosa da mettere in cima. Fate riposare in frigo 30 minuti prima di tagliare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 97
+ },
+ "checked": [],
+ "unsure": ""
+}

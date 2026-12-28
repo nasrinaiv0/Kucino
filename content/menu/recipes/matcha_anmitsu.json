@@ -1,0 +1,353 @@
+{
+  "id": "matcha_anmitsu",
+  "about": {
+    "en": "A cold Japanese dessert of clear agar jelly, rice dumplings, sweet red beans, chestnut and matcha ice cream, with dark sugar syrup.",
+    "fil": "Malamig na panghimagas ng Japan: malinaw na agar jelly, bilo-bilo, matamis na pulang beans, kastanyas at matcha ice cream na may itim na syrup.",
+    "it": "Dolce freddo giapponese con gelatina trasparente di agar, palline di riso, fagioli rossi dolci, castagne e gelato al matcha con sciroppo scuro."
+  },
+  "drink": {
+    "en": "Hojicha (roasted green tea)",
+    "fil": "Hojicha (inihaw na green tea)",
+    "it": "Hojicha (tè verde tostato)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 90,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Sweet red beans",
+        "fil": "Matamis na pulang beans",
+        "it": "Fagioli rossi dolci"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried azuki beans",
+            "fil": "Tuyong azuki beans",
+            "it": "Fagioli azuki secchi"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the beans",
+            "fil": "Tubig para sa beans",
+            "it": "Acqua per i fagioli"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Jelly",
+        "fil": "Jelly",
+        "it": "Gelatina"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Kanten (agar) powder",
+            "fil": "Kanten (agar) powder",
+            "it": "Agar agar in polvere (kanten)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the jelly",
+            "fil": "Tubig para sa jelly",
+            "it": "Acqua per la gelatina"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for the jelly",
+            "fil": "Asukal para sa jelly",
+            "it": "Zucchero per la gelatina"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dark syrup",
+        "fil": "Itim na syrup",
+        "it": "Sciroppo scuro"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Japanese black sugar or muscovado",
+            "fil": "Kurozato o muscovado",
+            "it": "Zucchero nero giapponese o muscovado"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the syrup",
+            "fil": "Tubig para sa syrup",
+            "it": "Acqua per lo sciroppo"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Rice dumplings",
+        "fil": "Bilo-bilo",
+        "it": "Palline di riso"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Glutinous rice flour (shiratamako)",
+            "fil": "Harinang malagkit (shiratamako), tuyo",
+            "it": "Farina di riso glutinoso (shiratamako)"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Matcha powder",
+            "fil": "Matcha powder",
+            "it": "Matcha in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the dough",
+            "fil": "Tubig para sa masa",
+            "it": "Acqua per l'impasto"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add a little at a time",
+            "fil": "paunti-unting idagdag",
+            "it": "aggiungila poco alla volta"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pakukuluan",
+            "it": "Acqua per lessare"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Boiled red peas",
+            "fil": "Nilagang pulang gisantes",
+            "it": "Piselli rossi lessati"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ready cooked",
+            "fil": "luto na",
+            "it": "già cotti"
+          }
+        },
+        {
+          "food": {
+            "en": "Chestnuts in syrup",
+            "fil": "Kastanyas sa syrup",
+            "it": "Castagne sciroppate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "drained, check the label for alcohol",
+            "fil": "pinatulo, tingnan sa label kung may alak",
+            "it": "scolate, controlla che non contengano alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Matcha ice cream",
+            "fil": "Matcha ice cream",
+            "it": "Gelato al matcha"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "one scoop each, without gelatine or alcohol",
+            "fil": "tig-isang scoop, walang gelatin at alak",
+            "it": "una pallina a testa, senza gelatina e senza alcol"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the azuki beans hard in their water for 10 minutes. Simmer until they crush easily, always covered with water.",
+        "fil": "Pakuluan nang malakas ang azuki sa tubig nito nang 10 minuto. Pahinain hanggang madaling madurog, laging lubog sa tubig.",
+        "it": "Fai bollire forte gli azuki nella loro acqua per 10 minuti. Poi sobbolli finché si schiacciano facilmente, sempre coperti d'acqua."
+      },
+      "minutes": 70
+    },
+    {
+      "text": {
+        "en": "Drain most of the water. Stir in the sugar and salt until thick and glossy. Cool.",
+        "fil": "Patuluin ang karamihan ng tubig. Ihalo ang asukal at asin hanggang malapot at makintab. Palamigin.",
+        "it": "Scola quasi tutta l'acqua. Unisci zucchero e sale finché è denso e lucido. Fai raffreddare."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Whisk the kanten into its water, boil it, add its sugar, pour into a dish, and chill until firm.",
+        "fil": "Batihin ang kanten sa tubig nito, pakuluan, ilagay ang asukal, ibuhos sa lalagyan at palamigin sa ref hanggang tumigas.",
+        "it": "Sciogli il kanten nella sua acqua, fallo bollire, unisci lo zucchero, versa in una teglia e metti in frigo finché è soda."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Simmer the black sugar with its water until slightly thick, then cool.",
+        "fil": "Pakuluan nang mahina ang itim na asukal sa tubig nito hanggang bahagyang lumapot, saka palamigin.",
+        "it": "Sobbolli lo zucchero nero con la sua acqua finché addensa un po', poi raffredda."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Split the flour. Add matcha to one half. Knead each with water until soft; roll small balls.",
+        "fil": "Hatiin ang harina. Lagyan ng matcha ang kalahati. Masahin ang bawat isa sa tubig hanggang malambot; bilugin nang maliliit.",
+        "it": "Dividi la farina. Aggiungi il matcha a metà. Impasta ogni parte con acqua finché è morbida; forma palline piccole."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the balls until they float, then 1 minute more. Cool them in cold tap water.",
+        "fil": "Pakuluan ang bilo-bilo hanggang lumutang, saka 1 minuto pa. Palamigin sa malamig na tubig.",
+        "it": "Lessa le palline finché galleggiano, poi ancora 1 minuto. Raffreddale in acqua fredda."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Cut the set jelly into cubes and share between four bowls.",
+        "fil": "Hiwain nang pakubo ang tumigas na jelly at hatiin sa apat na mangkok.",
+        "it": "Taglia la gelatina rassodata a cubetti e dividila in quattro ciotole."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add beans, dumplings, peas, chestnut and ice cream. Pour the syrup over and serve.",
+        "fil": "Idagdag ang beans, bilo-bilo, gisantes, kastanyas at ice cream. Buhusan ng syrup at ihain.",
+        "it": "Aggiungi fagioli, palline, piselli, castagna e gelato. Versa lo sciroppo e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The rice balls are chewy and can choke: make them small for young children and older people. Keep the beans, jelly and dumplings in the fridge and eat them within a day.",
+    "fil": "Makunat ang bilo-bilo at puwedeng makabara: liitan para sa bata at matatanda. Itago sa ref ang beans, jelly at bilo-bilo at kainin sa loob ng isang araw.",
+    "it": "Le palline di riso sono gommose e possono soffocare: falle piccole per bambini e anziani. Tieni in frigo fagioli, gelatina e palline e mangiali entro un giorno."
+  },
+  "checked": [
+    {
+      "url": "https://www.justonecookbook.com/anmitsu/",
+      "title": "Anmitsu - Just One Cookbook"
+    },
+    {
+      "url": "https://sudachirecipes.com/anmitsu-recipe/",
+      "title": "Anmitsu Recipe - Sudachi"
+    },
+    {
+      "url": "https://cookingwithdog.com/recipe/fruit-cream-anmitsu/",
+      "title": "Fruit Cream Anmitsu - Cooking with Dog"
+    }
+  ],
+  "unsure": "The clear strips in the ingredients picture are read as dried kanten; powder is used because it is easier. The brown balls are read as red peas. Ready made ice cream, peas and chestnuts are assumed. Amounts come from search extracts; the pages were not read. Nobody has cooked this yet."
+}

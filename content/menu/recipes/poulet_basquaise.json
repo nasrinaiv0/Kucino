@@ -1,0 +1,224 @@
+{
+ "id": "poulet_basquaise",
+ "place": {
+  "en": "French Basque Country",
+  "fil": "French Basque Country",
+  "it": "Paesi Baschi francesi"
+ },
+ "about": {
+  "en": "Sweet peppers, onion and tomato form a piperade in the French Basque Country. A pinch of dried Espelette pepper gives the chicken its gentle heat.",
+  "fil": "Ang matamis na pepper, sibuyas at kamatis ang bumubuo sa piperade ng French Basque Country. Kaunting tuyong Espelette pepper ang nagbibigay ng banayad na anghang sa manok.",
+  "it": "Peperoni dolci, cipolla e pomodoro formano la piperade dei Paesi Baschi francesi. Un pizzico di peperoncino di Espelette essiccato dà al pollo il suo calore delicato."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "1 thigh and 1 drumstick with peppers",
+  "fil": "1 hita at 1 drumstick na may pepper",
+  "it": "1 sovracoscia e 1 fuso con peperoni"
+ },
+ "minutes": {
+  "total": 85,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 495,
+  "protein": 39,
+  "carbs": 17,
+  "fat": 29,
+  "saturated": 8,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Chicken thighs and drumsticks",
+      "fil": "Hita at drumstick ng manok",
+      "it": "Sovracosce e fusi di pollo"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "1.2",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "half of each",
+      "fil": "tig-kalahati",
+      "it": "metà e metà"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Red and green sweet peppers",
+      "fil": "Pula at berdeng sweet pepper",
+      "it": "Peperoni rossi e verdi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "half red, half green",
+      "fil": "kalahati pula, kalahati berde",
+      "it": "metà rossi e metà verdi"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettata"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "minced",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "a pezzetti"
+     }
+    },
+    {
+     "food": {
+      "en": "Thyme sprigs",
+      "fil": "Sanga ng thyme",
+      "it": "Rametti di timo"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground Espelette pepper",
+      "fil": "Giniling na Espelette pepper",
+      "it": "Peperoncino di Espelette in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Seed the peppers and cut lengthwise into 1 cm strips. Pat chicken dry and season with salt. Heat oil in a wide casserole over medium-high heat.",
+    "fil": "Alisan ng buto ang mga pepper at hiwain nang pahaba na 1 cm ang lapad. Tapikin para matuyo ang manok at asnan. Painitin ang oil sa malapad na kaserola sa medium-high na apoy.",
+    "it": "Togliete i semi ai peperoni e tagliateli per il lungo a strisce di 1 cm. Asciugate il pollo e salatelo. Scaldate l’olio in un tegame largo a fuoco medio-alto."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Brown the chicken in batches, skin side down first, about 5 minutes on the skin and 3 on the other side. Remove and leave about 2 tbsp fat in the pan.",
+    "fil": "I-brown ang manok nang paunti-unti, balat muna sa ilalim, mga 5 minuto sa balat at 3 sa kabila. Hanguin at magtira ng mga 2 tbsp na mantika sa kawali.",
+    "it": "Rosolate il pollo un po’ alla volta, prima dalla parte della pelle, circa 5 minuti sulla pelle e 3 sull’altro lato. Toglietelo e lasciate circa 2 cucchiai di grasso nel tegame."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add onion and peppers. Cook over medium heat for 10 minutes, scraping up browned bits. Stir in garlic, tomatoes, thyme and half the ground pepper. Simmer for 8 minutes.",
+    "fil": "Idagdag ang sibuyas at pepper. Lutuin sa medium na apoy nang 10 minuto habang kinakayod ang mga brown na dikit. Ihalo ang bawang, kamatis, thyme at kalahati ng giniling na Espelette pepper. Pakuluin nang marahan nang 8 minuto.",
+    "it": "Aggiungete cipolla e peperoni. Cuocete a fuoco medio per 10 minuti, raschiando i residui rosolati. Unite aglio, pomodori, timo e metà del peperoncino. Fate sobbollire 8 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Nestle chicken skin side up in the sauce. Partly cover and simmer gently for 30-35 minutes, until every piece reaches 74°C away from the bone.",
+    "fil": "Isiksik ang manok sa sauce, balat sa ibabaw. Takpan nang bahagya at pakuluin nang marahan nang 30-35 minuto, hanggang umabot sa 74°C ang bawat piraso sa bahaging malayo sa buto.",
+    "it": "Adagiate il pollo nella salsa con la pelle in su. Coprite parzialmente e fate sobbollire piano per 30-35 minuti, finché ogni pezzo raggiunge 74°C lontano dall’osso."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Discard thyme. Reduce any watery juices briefly over high heat and sprinkle with remaining Espelette pepper.",
+    "fil": "Itapon ang thyme. Kung matubig, pakuluan saglit sa malakas na apoy at budburan ng natitirang Espelette pepper.",
+    "it": "Eliminate il timo. Fate ridurre brevemente a fiamma alta il liquido troppo acquoso e spolverate con il peperoncino di Espelette rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 27
+ },
+ "checked": [],
+ "unsure": ""
+}

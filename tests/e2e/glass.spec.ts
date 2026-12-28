@@ -80,8 +80,9 @@ test('a browser gets the glass kit, inside the security policy', async ({ page }
   await expect(field).toBeVisible()
   await expect(page.locator('.pane')).toHaveCount(0)
   // Until the kit has drawn, the page's own glass is there. After, it steps aside.
+  // The kit says it is there when it has asked for its picture, which a slow machine draws later.
   await expect(field).toHaveAttribute('data-lg-entered', '', { timeout: 20_000 })
-  expect(await frost(page, '.ask')).toBe('none')
+  await expect.poll(() => frost(page, '.ask')).toBe('none')
   await expect(field.locator('canvas[data-lg-canvas]')).toHaveCount(1)
   // A sheet is glass too, and letting go of it leaves nothing behind.
   await page.goto('/#/explore')
@@ -324,7 +325,7 @@ test('a finger lifts the lens off the open tab, slides it, and opens the tab it 
   await page.mouse.move(...(await middle(page.locator('.tab-link').nth(0))))
   await page.mouse.down()
   await expect(tabs).toHaveClass(/lifted/)
-  await page.mouse.move(...(await middle(page.locator('.tab-link').nth(3))), { steps: 6 })
+  await page.mouse.move(...(await middle(page.locator('.tab-link').last())), { steps: 6 })
   expect(page.url()).not.toContain('chefs')
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/chefs$/)
@@ -346,6 +347,15 @@ test('a row of choices has the same lens, and is chosen by a slide, a tap or a k
   const picked = row.locator('[aria-pressed=true]')
   await expect(row.locator('.lens-pane')).toHaveAttribute('data-lg-surface', '', { timeout: 20_000 })
   await row.scrollIntoViewIfNeeded()
+  // While one page still melts into the next, the browser itself takes every press.
+  await expect
+    .poll(() =>
+      pick.nth(0).evaluate((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect()
+        return node.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+      }),
+    )
+    .toBe(true)
   await page.mouse.move(...(await middle(pick.nth(0))))
   await page.mouse.down()
   await expect(row).toHaveClass(/lifted/)

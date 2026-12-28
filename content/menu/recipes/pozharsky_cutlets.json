@@ -1,0 +1,168 @@
+{
+ "id": "pozharsky_cutlets",
+ "place": {
+  "en": "Torzhok",
+  "fil": "Torzhok",
+  "it": "Torzhok"
+ },
+ "about": {
+  "en": "The innkeepers of Torzhok helped make these buttery chicken cutlets famous. Tiny cubes of white bread form a particularly crisp shell around the finely minced chicken.",
+  "fil": "Ang mga tagapamahala ng bahay-tuluyan sa Torzhok ang tumulong na pasikatin ang mabutter na chicken cutlet na ito. Ang maliliit na cube ng puting tinapay ay bumubuo ng napakalutong na balat sa pinong giniling na manok.",
+  "it": "Gli osti di Torzhok contribuirono a rendere famose queste burrose cotolette di pollo. Cubetti minuscoli di pane bianco formano una crosta particolarmente croccante intorno al pollo tritato fine."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "2 chicken cutlets",
+  "fil": "2 chicken cutlet",
+  "it": "2 cotolette di pollo"
+ },
+ "minutes": {
+  "total": 75,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 589,
+  "protein": 32,
+  "carbs": 28,
+  "fat": 39,
+  "saturated": 20,
+  "fibre": 1
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Ground chicken",
+      "fil": "Giniling na manok",
+      "it": "Carne di pollo macinata"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Crustless white bread",
+      "fil": "Puting tinapay na walang crust",
+      "it": "Pane bianco senza crosta"
+     },
+     "amount": {
+      "min": "220",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Heavy cream",
+      "fil": "Heavy cream",
+      "it": "Panna fresca"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "divided",
+      "fil": "hinati",
+      "it": "diviso"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/4",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground white pepper",
+      "fil": "Giniling na puting paminta",
+      "it": "Pepe bianco macinato"
+     },
+     "amount": {
+      "min": "1/4",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Freeze 50 g butter for 15 minutes. Tear 70 g bread into a bowl and pour in the cream. After 5 minutes, mash to a paste.",
+    "fil": "Ilagay sa freezer ang 50 g na butter nang 15 minuto. Punitin ang 70 g na tinapay sa mangkok at buhusan ng cream. Pagkaraan ng 5 minuto, i-mash hanggang maging paste.",
+    "it": "Mettete 50 g di burro in congelatore per 15 minuti. Spezzettate 70 g di pane in una ciotola e versatevi la panna. Dopo 5 minuti, schiacciate fino a ottenere una pappa."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix chicken with the soaked bread, salt and pepper. Grate the cold butter into the mixture and fold gently to distribute it without melting it.",
+    "fil": "Haluin ang manok sa binabad na tinapay, asin at paminta. Kayurin ang malamig na butter sa mixture at dahan-dahang ihalo para kumalat nang hindi natutunaw.",
+    "it": "Mescolate il pollo con il pane ammollato, sale e pepe. Grattugiate il burro freddo nel composto e incorporatelo delicatamente per distribuirlo senza farlo sciogliere."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the remaining bread into 4 mm cubes. With damp hands, shape the mixture into 8 plump oval patties. Press firmly into bread cubes on both sides. Chill for 20 minutes.",
+    "fil": "Hiwain ang natirang tinapay sa 4 mm na cube. Gamit ang basang kamay, hugisin ang mixture sa 8 mabibilog na oval na patty. Idiin nang mabuti sa mga cube ng tinapay ang magkabilang panig. Palamigin nang 20 minuto.",
+    "it": "Tagliate il pane rimasto a cubetti di 4 mm. Con le mani umide, formate con il composto 8 polpette ovali e panciute. Premetele bene nei cubetti di pane su entrambi i lati. Fate raffreddare per 20 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat oven to 180°C. Melt half the remaining butter in a skillet over medium heat. Brown 4 cutlets for about 2 minutes per side. Repeat with the rest of the butter and cutlets.",
+    "fil": "Painitin ang oven sa 180°C. Tunawin ang kalahati ng natirang butter sa kawali sa katamtamang apoy. I-brown ang 4 na cutlet nang mga 2 minuto bawat panig. Ulitin sa natirang butter at cutlet.",
+    "it": "Scaldate il forno a 180°C. Fate sciogliere metà del burro rimasto in una padella a fuoco medio. Rosolate 4 cotolette per circa 2 minuti per lato. Ripetete con il resto del burro e delle cotolette."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Transfer to a lined tray. Bake for 12-18 minutes until the centers reach 74°C. Rest for 3 minutes and serve while the crust is crisp.",
+    "fil": "Ilipat sa tray na may sapin. I-bake nang 12-18 minuto hanggang umabot sa 74°C ang gitna. Palipasin nang 3 minuto at ihain habang malutong pa ang balat.",
+    "it": "Trasferitele su una teglia rivestita. Cuocete per 12-18 minuti, finché il centro raggiunge 74°C. Lasciate riposare 3 minuti e servite finché la crosta è croccante."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook poultry to 74°C in its thickest part. Cook ground meat to 71°C inside. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang manok, pato o pabo hanggang 74°C sa pinakamakapal na parte. Lutuin ang giniling na karne hanggang 71°C sa loob. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete il pollame fino a 74°C nel punto più spesso. Cuocete la carne macinata fino a 71°C all’interno. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 169
+ },
+ "checked": [],
+ "unsure": ""
+}

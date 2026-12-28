@@ -1,0 +1,218 @@
+{
+ "id": "spanakopita",
+ "place": {
+  "en": "Greek pie kitchens",
+  "fil": "Mga kusina ng pie sa Greece",
+  "it": "Cucine greche delle torte salate"
+ },
+ "about": {
+  "en": "For a crisp base on a Greek spinach pie, squeeze the wilted greens thoroughly. Fresh dill and green onions perfume the filling between the layers of phyllo.",
+  "fil": "Para malutong ang ilalim ng Greek spinach pie, pigain nang husto ang nilantang dahon. Pinababango ng sariwang dill at green onion ang palaman sa pagitan ng mga patong ng phyllo.",
+  "it": "Per una base croccante nella torta greca di spinaci, strizzate bene le foglie appassite. Aneto fresco e cipollotti profumano il ripieno tra gli strati di pasta fillo."
+ },
+ "drink": {
+  "en": "Mountain tea",
+  "fil": "Greek mountain tea",
+  "it": "Tè di montagna greco"
+ },
+ "serves": 8,
+ "portion": {
+  "en": "1 slice of spinach pie",
+  "fil": "1 hiwa ng spinach pie",
+  "it": "1 fetta di torta di spinaci"
+ },
+ "minutes": {
+  "total": 90,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 393,
+  "protein": 15,
+  "carbs": 31,
+  "fat": 24,
+  "saturated": 8,
+  "fibre": 4
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fresh spinach",
+      "fil": "Sariwang spinach",
+      "it": "Spinaci freschi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "kg"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavati"
+     }
+    },
+    {
+     "food": {
+      "en": "Green onions",
+      "fil": "Green onion",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "affettati"
+     }
+    },
+    {
+     "food": {
+      "en": "Olive oil",
+      "fil": "Olive oil",
+      "it": "Olio d’oliva"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh dill",
+      "fil": "Sariwang dill",
+      "it": "Aneto fresco"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Feta",
+      "fil": "Feta",
+      "it": "Feta"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "crumbled",
+      "fil": "dinurog",
+      "it": "sbriciolata"
+     }
+    },
+    {
+     "food": {
+      "en": "Large eggs",
+      "fil": "Malalaking itlog",
+      "it": "Uova grandi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "beaten",
+      "fil": "binati",
+      "it": "sbattute"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na itim na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Phyllo",
+      "fil": "Phyllo",
+      "it": "Pasta fillo"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     },
+     "how": {
+      "en": "14 sheets to fit the pan",
+      "fil": "14 sheets na kasya sa pan",
+      "it": "14 fogli a misura di teglia"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the oven to 190°C. Wilt spinach in batches in a covered pot over medium heat, 2-3 minutes each. Cool in a colander, squeeze firmly and chop.",
+    "fil": "Painitin ang oven sa 190°C. Lantahin ang spinach nang paunti-unti sa may takip na kaldero sa katamtamang apoy, 2-3 minuto bawat salang. Palamigin sa colander, pigaing mabuti at tadtarin.",
+    "it": "Scaldate il forno a 190°C. Fate appassire gli spinaci a più riprese in una pentola coperta a fuoco medio, 2-3 minuti alla volta. Lasciateli raffreddare in uno scolapasta, strizzateli forte e tritateli."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Soften the green onions in 1 tbsp oil for 3 minutes. Allow to cool. Combine with spinach, dill, feta, eggs and black pepper.",
+    "fil": "Palambutin ang green onion sa 1 kutsarang mantika nang 3 minuto. Palamigin. Ihalo sa spinach, dill, feta, itlog at itim na paminta.",
+    "it": "Fate appassire i cipollotti in 1 cucchiaio di olio per 3 minuti. Lasciate raffreddare. Unite spinaci, aneto, feta, uova e pepe nero."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Oil a 23 × 33 cm metal baking pan. Line with seven sheets of phyllo, brushing each lightly with oil. Keep unused sheets under a barely damp towel.",
+    "fil": "Pahiran ng mantika ang metal baking pan na 23 × 33 cm. Latagan ng pitong sheet ng phyllo, bahagyang pinapahiran ng mantika ang bawat isa. Takpan ng bahagyang basang tuwalya ang hindi pa gamit.",
+    "it": "Ungete una teglia di metallo di 23 × 33 cm. Foderatela con sette fogli di fillo, spennellando leggermente ognuno con olio. Tenete i fogli rimasti sotto un canovaccio appena umido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Spread the filling evenly. Add the remaining sheets, oiling each one. Tuck in any overhang. Score the top pastry into eight rectangles without cutting through the base.",
+    "fil": "Ikalat nang pantay ang palaman. Ipatong ang natirang sheet, pinapahiran ng mantika ang bawat isa. Isuksok ang nakalawit. Guhitan ang ibabaw na pastry sa walong parihaba nang hindi tumatagos sa ilalim.",
+    "it": "Distribuite il ripieno in modo uniforme. Aggiungete i fogli rimasti, ungendo ognuno. Rimboccate le parti che sporgono. Incidete la pasta in superficie in otto rettangoli senza tagliare la base."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake on a low rack for 40-45 minutes until crisp and the filling reaches 71°C. Rest uncovered for 10 minutes before slicing along the marks.",
+    "fil": "I-bake sa mababang rack nang 40-45 minuto hanggang malutong at umabot sa 71°C ang palaman. Pahingahin nang walang takip nang 10 minuto bago hiwain sa mga guhit.",
+    "it": "Cuocete sul ripiano basso per 40-45 minuti, finché è croccante e il ripieno raggiunge 71°C. Lasciate riposare scoperta 10 minuti prima di tagliare lungo le incisioni."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook egg dishes to 71°C. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang putaheng may itlog hanggang 71°C. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i piatti con uova fino a 71°C. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 208
+ },
+ "checked": [],
+ "unsure": "The cheese may be set with animal rennet (not marked as meat)."
+}

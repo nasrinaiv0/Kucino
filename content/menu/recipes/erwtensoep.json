@@ -1,0 +1,214 @@
+{
+ "id": "erwtensoep",
+ "place": {
+  "en": "Dutch winter kitchens",
+  "fil": "Mga kusina ng Olandes kapag taglamig",
+  "it": "Cucine olandesi d’inverno"
+ },
+ "about": {
+  "en": "A thick Dutch split pea soup also goes by the name snert. A split pea base gives it body while celeriac, leeks and fresh celery leaves bring out the sweetness of the pork.",
+  "fil": "Ang malapot na sopas ng Olandes na gawa sa split peas ay tinatawag ding snert. Ang split peas ang nagpapalapot, habang ang celeriac, leek at sariwang dahon ng celery ang naglalabas ng tamis ng baboy.",
+  "it": "Questa densa zuppa olandese di piselli spezzati si chiama anche snert. I piselli spezzati le danno corpo, mentre sedano rapa, porri e foglie di sedano fresche esaltano la dolcezza del maiale."
+ },
+ "drink": null,
+ "serves": 6,
+ "portion": {
+  "en": "1 deep bowl",
+  "fil": "1 malalim na mangkok",
+  "it": "1 ciotola fonda"
+ },
+ "minutes": {
+  "total": 135,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 529,
+  "protein": 31,
+  "carbs": 55,
+  "fat": 22,
+  "saturated": 7,
+  "fibre": 17
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Dried green split peas",
+      "fil": "Tuyong green split peas",
+      "it": "Piselli verdi spezzati secchi"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Meaty pork ribs",
+      "fil": "Malalaman na pork ribs",
+      "it": "Costine di maiale carnose"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Peeled celeriac",
+      "fil": "Binalatang celeriac",
+      "it": "Sedano rapa pelato"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrots",
+      "fil": "Carrot",
+      "it": "Carote"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Large leek",
+      "fil": "Malaking leek",
+      "it": "Porro grande"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "180",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "also": {
+      "min": "130",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked rookworst",
+      "fil": "Lutong rookworst",
+      "it": "Rookworst cotta"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Chopped celery leaves",
+      "fil": "Tinadtad na dahon ng celery",
+      "it": "Foglie di sedano tritate"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground black pepper",
+      "fil": "Giniling na paminta",
+      "it": "Pepe nero macinato"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the peas in a sieve. Put them in a heavy pot with the ribs and water. Bring to a boil, skim the foam and simmer gently, partly covered, for 45 minutes.",
+    "fil": "Banlawan ang peas sa salaan. Ilagay sa makapal na kaldero kasama ang ribs at tubig. Pakuluin, alisin ang bula at hayaang kumulo nang mahina, bahagyang may takip, 45 minuto.",
+    "it": "Sciacquate i piselli in un colino. Metteteli in una pentola dal fondo spesso con le costine e l’acqua. Portate a bollore, schiumate e fate sobbollire dolcemente, con la pentola semicoperta, per 45 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cut the celeriac and carrots into 1 cm cubes. Split and thoroughly rinse the leek, then slice it. Dice the onion.",
+    "fil": "Hiwain ang celeriac at carrot sa 1 cm na cubes. Hatiin at hugasang mabuti ang leek, saka hiwain. Tadtarin nang pakuwadrado ang sibuyas.",
+    "it": "Tagliate sedano rapa e carote a cubetti di 1 cm. Aprite il porro, lavatelo bene e affettatelo. Tagliate la cipolla a dadini."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the vegetables into the peas. Simmer for another 50-65 minutes, stirring along the bottom frequently. Add hot water if the soup starts to stick.",
+    "fil": "Ihalo ang mga gulay sa peas. Pakuluan pa nang mahina 50-65 minuto, madalas haluin ang ilalim. Dagdagan ng mainit na tubig kung nagsisimulang dumikit.",
+    "it": "Unite le verdure ai piselli. Fate sobbollire per altri 50-65 minuti, mescolando spesso sul fondo. Aggiungete acqua calda se la zuppa comincia ad attaccarsi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Once the peas collapse and the pork pulls easily from the bones, lift out the ribs. Discard the bones and gristle. Shred the meat.",
+    "fil": "Kapag durog na ang peas at madali nang humiwalay ang baboy sa buto, hanguin ang ribs. Itapon ang buto at litid. Himayin ang karne.",
+    "it": "Quando i piselli si sono disfatti e la carne si stacca facilmente dall’osso, togliete le costine. Scartate ossa e cartilagini. Sfilacciate la carne."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Return the pork with thick slices of sausage. Simmer for 10 minutes, until steaming hot throughout. Stir in pepper and scatter with celery leaves.",
+    "fil": "Ibalik ang baboy kasama ang makakapal na hiwa ng sausage. Pakuluan nang mahina 10 minuto, hanggang umuusok sa init ang lahat. Ihalo ang paminta at budburan ng dahon ng celery.",
+    "it": "Rimettete il maiale con fette spesse di salsiccia. Fate sobbollire per 10 minuti, finché è tutto bollente. Unite il pepe e cospargete con le foglie di sedano."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 132
+ },
+ "checked": [],
+ "unsure": "No salt is listed (only what the ribs and sausage bring). The rookworst may contain beef. Also holds: celery."
+}

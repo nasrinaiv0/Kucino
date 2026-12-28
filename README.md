@@ -1,62 +1,49 @@
 # Kucino
 
-**Discover. Save. Plan. Cook.**
+A food recipe app for people who are not technical and do not like to read: pictures, short steps, a planner and dishes in 3D. It runs in a browser, with iPhone and Android shells around the same pages. A web copy is at [kucino.nasrinai.com](https://kucino.nasrinai.com). It is an evaluation, not a released product.
 
-Kucino is a proposed food and lifestyle platform combining location-based discovery, verified offers and loyalty benefits, budget-first AI meal planning, chef-curated recipes, personal recipe libraries and guided cooking.
+## Start it
 
-## Project status
-
-The recipe experience is now a runnable, isolated engineering evaluation. It includes nine attributed recipes, interactive 3D models, English, Filipino and Italian text, bookmarks, a cooking guide, timers and local recovery. The wider platform remains a proposal. No production service, payments, personal accounts, store release or live pricing.
-
-## Run the recipe experience
-
-Use Node 24.22 or later within major 24, npm and a browser with WebGL 2. Without WebGL the recipe and its instructions remain available.
+Node 24.22 or later within major 24, and a browser with WebGL 2 (without it the recipes still work, without 3D).
 
 ```sh
 npm ci --ignore-scripts
 npm run dev
 ```
 
-Open [Chicken Adobo](http://127.0.0.1:4173/#/recipe/adobo) on the same machine. The first build validates and compresses the GLBs. Drag or use arrow keys to rotate, pinch or use + and − to zoom, tap or press Enter to see the ingredients and use Home to reset. Use the arrow buttons for more groups. Select a row to focus it in the viewer. When a source gives no yield, adjust batches instead of inferred servings. Keep this local demo on loopback and use synthetic data only.
+Open <http://127.0.0.1:4173> on the same machine. The first build takes longer because it checks and packs the 3D models. Keep it on loopback and use made-up data only.
 
-Dish pictures come from the owner's picture library ([how to add more](content/menu/README.md)). A dish without one shows its 3D model. A dish without a recipe is listed as coming soon.
+`npm run console` opens a local page to add or change single photos. `npm run host` lays the build out for Vercel, which runs it on every push; a merge to `main` publishes it.
 
-To add or change single photos, run `npm run console` and open the link it prints. It runs on your computer only. Press **Update app** when you are done, then commit `content/photos`.
+## Test it
 
-`npm run host` prepares the web copy for Vercel, which runs it on every push. A merge to `main` publishes it.
+```sh
+npm run check                                        # types, lint, unit and server tests
+npm run test:e2e -- --project=chromium --trace off   # browser tests, needs Chromium
+python3 -B tests/asset-raw/test_raw.py               # 3D source files
+python3 -B tests/asset-cooked/test_cooked.py
+python3 -B tests/native/check.py                     # phone shells, without a phone
+```
 
-Chef profiles are in `content/chefs/chefs.json`. Their portraits are listed in `tools/photos/chefs.json` and downloaded with `python3 -I tools/photos/fetch.py`. A chef without a portrait is not shown.
+`npm run review` runs these together where the tools are there, and says which are missing. It approves nothing.
 
-See [the handoff for coding agents](docs/engineering/CONTINUE.md), [change record](docs/engineering/change-log.md), [browser evidence](docs/evidence/b9d5afe/README.md), [recipe credits](content/recipes/README.md) and [market gates](docs/engineering/worldwide.md). `npm run handoff` writes a local inventory. `npm run review` collects fresh engineering checks, including browser and native host tests when dependencies are available. It flags missing tools and cannot approve a release.
+## Where things live
 
-## Engineering specifications
-
-| Document | Purpose |
+| Folder | What |
 | --- | --- |
-| [Product requirements](docs/product-requirements.md) | User journeys, screens, business rules and acceptance criteria |
-| [System architecture](docs/architecture.md) | Components, boundaries, AI and calculation engines, offline behavior and infrastructure |
-| [Data model and API contracts](docs/data-api.md) | Domain entities, invariants, API surface, state machines and events |
-| [Security, reliability and testing](docs/security-quality.md) | Privacy, food safety, abuse prevention, operational targets and verification |
-| [Delivery roadmap](docs/delivery-roadmap.md) | Prioritized implementation backlog, dependencies and release gates |
+| `apps/mobile`, `apps/api`, `apps/native`, `apps/console` | The pages, the server, the phone shells, the photo console |
+| `packages` | Shared types, amounts and rules |
+| `content` | Recipes, the [owner's menus and pictures](content/menu/README.md), chefs, 3D models |
+| `tools` | Build and authoring: [3D from a photo](tools/plated/README.md), [cooked](tools/cooked/README.md), [raw](tools/raw/README.md), [finishing](tools/forge/README.md), [sound](tools/voice/README.md) |
+| `db`, `tests`, `docs` | Database scripts, tests, [documents](docs/README.md) |
 
-These documents propose a Philippines-first pilot with localization and international expansion built into the design. All numeric targets, technology candidates, commercial terms and provider choices are proposals subject to validation. The name Kucino is the working product name; legal clearance remains open.
+## Who owns what
 
-## Core principles
+[AGENTS.md](AGENTS.md) is binding for every coding agent: Codex owns the server, security, calculations, data, native builds and compliance; Claude owns what people see and use. Claude also reads [CLAUDE.md](CLAUDE.md). To pick up the work, start at [CONTINUE.md](docs/engineering/CONTINUE.md).
 
-- AI proposes; deterministic software calculates; authoritative sources verify.
-- A recipe view or bookmark is not a completed cooking event.
-- Keep original chef recipes distinct from personal adaptations.
-- Protect personal location, dietary information and reward ledgers by design.
-- Show provenance, uncertainty and freshness for prices, nutrition, offers and content.
-- Build a modular monolith first; split services only when measured needs warrant it.
-- No production integration until its contractual, regulatory and security gates are met.
+## What is not done
 
-## Design references and coding-agent responsibilities
-
-- [Design illustration gallery](docs/design/README.md): 30 SVG reconstructions of the conversation's concept illustrations, including current and historical architecture and UI concepts.
-- [Design manifest](docs/design/manifest.json) and [local interactive reference demo](docs/design/interactive-demo.html).
-- [AGENTS.md](AGENTS.md): mandatory shared responsibility charter following Vayad; Codex owns authoritative engineering and builds, Claude owns frontend/user-facing implementation and residual scope.
-- [CLAUDE.md](CLAUDE.md): Claude frontend execution mandate; read AGENTS.md first.
-- [Frontend visual contract](docs/design/frontend-quality.md) and [agent handoff template](docs/engineering/agent-handoff.md).
-
-The original illustrations are reconstructed concepts. [Runtime captures](docs/evidence/b9d5afe/README.md) and the [active handoff](docs/engineering/CONTINUE.md) track the implemented experience. The owner assigned this entire feature to Codex under the charter’s reassignment rule. Production deployment, signing and merge require separate authorization.
+- No accounts, payments, live prices, maps, offers, rewards, merchant or chef tools. Those are [proposals](docs/product-requirements.md).
+- The phone apps have not been run on a real phone, and nothing is signed or in a store. Store builds open the live site; debug builds open the local server ([builds](docs/engineering/native-recipes.md#build-workflow)).
+- No food expert, lawyer or native speaker has approved anything, and nobody has cooked the menu recipes. See [compliance.md](docs/engineering/compliance.md).
+- No independent review of the current work.

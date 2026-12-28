@@ -1,10 +1,10 @@
 /**
  * The welcome: a short film a mother narrates, shown once on a first visit and again when
- * asked for in the options. It lies over the app, which loads behind it as usual, and it can
+ * asked for in the settings. It lies over the app, which loads behind it as usual, and it can
  * be left at any moment. Nothing is said before the press on "Come in".
  */
-import { ChevronRight } from '../icons.ts'
-import { applyTheme, button, el, icon, language, local, t } from '../ui.ts'
+import { curtain } from '../shell/curtain.ts'
+import { applyTheme, el, language, local, t } from '../ui.ts'
 import { voiceFor } from '../voice/driver.ts'
 import { director } from './director.ts'
 import { door } from './door.ts'
@@ -19,6 +19,7 @@ import type { Step, Why } from './steps.ts'
 const NIGHT = '#3b261d'
 const ECHO = 2600
 let showing = false
+let raiseCurtain = () => {}
 
 function open(again: boolean) {
   if (showing) return
@@ -92,6 +93,7 @@ function open(again: boolean) {
     window.removeEventListener('pagehide', hidden)
     if (root.open) root.close()
     root.remove()
+    raiseCurtain()
     showing = false
   }
   // Escape, and the back button where the browser passes it on, mean skip.
@@ -111,6 +113,7 @@ function open(again: boolean) {
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', NIGHT)
   document.body.append(root)
   root.showModal()
+  raiseCurtain = curtain()
   screen.yieldTo(entrance.hint)
   // Focus starts on the welcome as a whole, not on a button: a screen reader then reads its
   // name and what it is, and a phone does not show a keyboard's glow on a button never tabbed to.
@@ -134,6 +137,7 @@ function attempt(again: boolean) {
   } catch {
     document.querySelector('dialog.intro-screen')?.remove()
     applyTheme()
+    raiseCurtain()
     showing = false
   }
 }
@@ -141,13 +145,5 @@ function attempt(again: boolean) {
 export function welcome() {
   if (unseen() && !diagnostic(location.search)) attempt(false)
 }
-/** The row in the options that shows the welcome again. `shut` closes the options first. */
-export function welcomeRow(shut: (then: () => void) => void) {
-  return button(
-    'choice intro-again',
-    null,
-    () => shut(() => attempt(true)),
-    t('Watch the intro', 'Panoorin ang pambungad', 'Guarda l’introduzione'),
-    icon(ChevronRight, 18),
-  )
-}
+/** Shows it again, for someone who asks for it in the settings. */
+export const welcomeAgain = () => attempt(true)

@@ -1,9 +1,22 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
+import { leaveSettings, openSettings } from './ways.ts'
 
 // Every other test starts as a device that has seen the welcome (playwright.config.ts).
 // These start as one that has not.
-test.use({ storageState: { cookies: [], origins: [] } })
+// The first questions lie under the welcome on a new device. They have tests of their own.
+test.use({
+  storageState: async ({ baseURL }, use) =>
+    use({
+      cookies: [],
+      origins: [
+        {
+          origin: baseURL ?? '',
+          localStorage: [{ name: 'kucino-diet', value: '{"eat":"any","countries":[]}' }],
+        },
+      ],
+    }),
+})
 
 const SEEN = 'kucino-intro-seen'
 const LINES = [
@@ -125,7 +138,7 @@ test('Come in plays five captioned lines in about half a minute, then the app, a
     await expect.poll(() => said(page), { timeout: 10000 }).toBe(line)
     // Each line has its own pictures, all from the owner's library.
     await expect(film.locator('.intro-shots img').first()).toBeAttached()
-    await expect(film.locator('.intro-credit')).toHaveText('AI image made for Kucino')
+    await expect(film.locator('.intro-credit')).toHaveText('Voice and pictures made with AI')
     // A dish and what is inside it, and then a wall of dishes.
     if (at === 2) await expect(film.locator('.intro-shot').last().locator('.intro-layer')).toHaveCount(2)
     if (at === 3) await expect(film.locator('.intro-tile')).toHaveCount(12)
@@ -192,7 +205,8 @@ test('Pause holds the words and the pictures, and Continue goes on from there', 
   // Left alone, the next words would have come within two seconds.
   await page.waitForTimeout(3500)
   expect(await said(page)).toBe('Come in.')
-  expect((await travelling(page)).running).toBe(0)
+  // Words already on their way in finish. A busy machine draws few frames, so they get time to.
+  await expect.poll(async () => (await travelling(page)).running).toBe(0)
   await expect(film).toBeVisible()
   await go.click()
   await expect.poll(() => said(page), { timeout: 5000 }).toBe(LINES[0])
@@ -366,21 +380,23 @@ test('the keyboard reaches everything, and the film passes an accessibility scan
   await expect(page.locator('dialog')).toHaveCount(0, { timeout: 2000 })
 })
 
-test('the options show the welcome again, from its door', async ({ page }) => {
+test('the settings show the welcome again, from its door', async ({ page }) => {
   await page.goto('/?quality=lite#/recipe/adobo')
   await welcome(page).getByRole('button', { name: 'Skip' }).click()
   await expect(page.locator('dialog')).toHaveCount(0)
-  const options = page.getByRole('button', { name: 'Settings' })
-  await options.click()
-  await page.getByRole('button', { name: 'Watch the intro' }).click()
-  // One surface at a time: the options close, and the welcome starts from its still door.
+  await openSettings(page)
+  const again = page.getByRole('button', { name: 'Watch the intro' })
+  await again.click()
+  // It lies over the settings, and starts from its still door.
   await expect(welcome(page).getByRole('button', { name: 'Come in' })).toBeVisible()
   await expect(page.locator('dialog')).toHaveCount(1)
   await expect(page.locator('.intro-film')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(page.locator('dialog')).toHaveCount(0)
-  await expect(options).toBeFocused()
-  // The page is where it was, one step of history deep.
+  await expect(again).toBeFocused()
+  // The page is where it was, and so is the way back to the recipe.
+  await expect(page).toHaveURL(/#\/settings$/)
+  await leaveSettings(page)
   expect(page.url()).toContain('#/recipe/adobo')
   await expect(page.locator('.viewer')).toBeVisible()
 })
@@ -449,7 +465,7 @@ test('on slow data neither the door nor the words wait for the dishes or the pic
   const held = new Promise<void>((resolve) => {
     release = resolve
   })
-  for (const slow of ['**/v1/**', '**/*.webp'])
+  for (const slow of ['**/v1/**', '**/*.webp', '**/*.avif'])
     await page.route(slow, async (route) => {
       await held
       await route.continue()
@@ -481,4 +497,16 @@ test('a device that has seen it, and a measuring run, are not shown the welcome'
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Halo-Halo')
   await expect(page.locator('dialog')).toHaveCount(0)
+})
+
+test('the glass is not started behind the film, and is there after it', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kucino-ui-glass', 'kit'))
+  await page.goto('/')
+  const film = welcome(page)
+  await film.getByRole('button', { name: 'Come in' }).click()
+  await expect.poll(() => said(page)).toBe(LINES[0])
+  await expect(page.locator('[data-lg-canvas]')).toHaveCount(0)
+  await film.getByRole('button', { name: 'Skip' }).click()
+  await expect(film).toHaveCount(0)
+  await expect(page.locator('[data-lg-canvas]').first()).toBeAttached({ timeout: 20_000 })
 })

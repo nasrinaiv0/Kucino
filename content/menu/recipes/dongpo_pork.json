@@ -1,0 +1,313 @@
+{
+ "id": "dongpo_pork",
+ "about": {
+  "en": "Squares of pork belly, tied with string and braised slowly in soy, rice wine and rock sugar until soft and glossy. Served with rice and bok choy.",
+  "fil": "Mga kuwadradong liempo na tinalian at pinakuluan nang matagal sa toyo, rice wine at rock sugar hanggang lumambot at kumintab. Kasama ang kanin at bok choy.",
+  "it": "Cubi di pancetta di maiale legati con lo spago e brasati a lungo con soia, vino di riso e zucchero in cristalli, fino a diventare teneri e lucidi. Serviti con riso e bok choy."
+ },
+ "drink": {
+  "en": "Longjing green tea",
+  "fil": "Longjing green tea",
+  "it": "Tè verde Longjing"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 25,
+  "cook": 160,
+  "wait": 0
+ },
+ "place": {
+  "en": "Hangzhou",
+  "fil": "Hangzhou",
+  "it": "Hangzhou"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Pork belly with skin",
+      "fil": "Liempo na may balat",
+      "it": "Pancetta fresca di maiale con la cotenna"
+     },
+     "amount": {
+      "min": "800",
+      "unit": "g"
+     },
+     "how": {
+      "en": "one thick piece, cut in 4 squares",
+      "fil": "isang makapal na piraso, hatiin sa 4 na kuwadrado",
+      "it": "un pezzo spesso, tagliato in 4 quadrati"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for boiling the pork",
+      "fil": "Tubig na pampakulo ng baboy",
+      "it": "Acqua per sbollentare la carne"
+     },
+     "amount": {
+      "min": "2000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Dahon ng sibuyas",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "whole",
+      "fil": "buo",
+      "it": "interi"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in thick slices",
+      "fil": "hiniwang makapal",
+      "it": "a fette spesse"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Braising liquid",
+    "fil": "Sabaw na pampalambot",
+    "it": "Liquido di cottura"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Shaoxing rice wine",
+      "fil": "Shaoxing rice wine",
+      "it": "Vino di riso Shaoxing"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "contains alcohol",
+      "fil": "may alkohol",
+      "it": "contiene alcol"
+     }
+    },
+    {
+     "food": {
+      "en": "Light soy sauce",
+      "fil": "Light soy sauce (toyo)",
+      "it": "Salsa di soia chiara"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark soy sauce",
+      "fil": "Dark soy sauce",
+      "it": "Salsa di soia scura"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Rock sugar",
+      "fil": "Rock sugar (batong asukal)",
+      "it": "Zucchero in cristalli"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the pot",
+      "fil": "Tubig para sa kaldero",
+      "it": "Acqua per la pentola"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Bok choy",
+      "fil": "Bok choy (pechay)",
+      "it": "Bok choy"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed",
+      "fil": "hinugasan",
+      "it": "lavato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the bok choy",
+      "fil": "Tubig para sa bok choy",
+      "it": "Acqua per il bok choy"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "boiling",
+      "fil": "kumukulo",
+      "it": "bollente"
+     }
+    },
+    {
+     "food": {
+      "en": "White rice",
+      "fil": "Bigas",
+      "it": "Riso bianco"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Boil the pork squares in their water. Rinse them, then tie each one crosswise with clean kitchen string.",
+    "fil": "Pakuluan ang mga kuwadrado ng baboy sa tubig nito. Banlawan, tapos talian nang pa-krus ang bawat isa ng malinis na tali.",
+    "it": "Sbollenta i quadrati di carne nella loro acqua. Sciacquali, poi lega ognuno a croce con spago da cucina pulito."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Cover the bottom of a clay pot with the spring onions and ginger. Set the pork on them, skin side down.",
+    "fil": "Ilatag ang dahon ng sibuyas at luya sa ilalim ng palayok. Ipatong ang baboy, nakataob ang balat.",
+    "it": "Copri il fondo di una pentola di coccio con cipollotti e zenzero. Appoggia sopra la carne, con la cotenna in giù."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Add the wine, both soy sauces, rock sugar and pot water. Bring slowly to a boil, cover, and simmer on the lowest heat.",
+    "fil": "Ilagay ang rice wine, dalawang toyo, rock sugar at tubig. Dahan-dahang pakuluin, takpan, at pakuluan nang napakahina.",
+    "it": "Aggiungi vino, le due salse di soia, zucchero e acqua per la pentola. Porta piano a bollore, copri e cuoci al minimo."
+   },
+   "minutes": 90
+  },
+  {
+   "text": {
+    "en": "Turn the pork skin side up. Cover and simmer until a chopstick slides in easily. Add a splash of water if dry.",
+    "fil": "Baliktarin, nasa ibabaw ang balat. Takpan at pakuluan hanggang madaling tumusok ang chopstick. Dagdagan ng kaunting tubig kung natutuyo.",
+    "it": "Gira la carne con la cotenna in su. Copri e cuoci finché una bacchetta entra facilmente. Se si asciuga, aggiungi poca acqua."
+   },
+   "minutes": 45
+  },
+  {
+   "text": {
+    "en": "Meanwhile, simmer the rice in its water with the lid on, until soft.",
+    "fil": "Habang naghihintay, isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+    "it": "Intanto cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Lift the pork out gently. Boil the sauce without a lid until syrupy, then spoon off extra fat.",
+    "fil": "Hanguin nang dahan-dahan ang baboy. Pakuluan ang sauce nang walang takip hanggang malapot, tapos salukin ang sobrang mantika.",
+    "it": "Togli la carne con delicatezza. Fai restringere la salsa senza coperchio finché è sciropposa, poi elimina il grasso in eccesso."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Dip the bok choy in its boiling water until bright green. Drain well.",
+    "fil": "Ilubog ang bok choy sa kumukulong tubig nito hanggang tumingkad ang berde. Patuluin nang mabuti.",
+    "it": "Tuffa il bok choy nella sua acqua bollente finché è verde vivo. Scolalo bene."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Spoon the sauce over the pork. Cut the string before eating. Serve with bok choy and rice.",
+    "fil": "Ibuhos ang sauce sa baboy. Gupitin ang tali bago kumain. Ihain kasama ang bok choy at kanin.",
+    "it": "Nappa la carne con la salsa. Taglia lo spago prima di mangiare. Servi con bok choy e riso."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "The pork must be hot all through, at least 63 °C in the middle for 3 minutes, and soft enough to pierce easily. The wine does not all cook away. Put leftover pork and rice in the fridge within 2 hours.",
+  "fil": "Dapat mainit hanggang gitna ang baboy, di bababa sa 63 °C sa loob ng 3 minuto, at sapat ang lambot para madaling matusok. Hindi nawawala lahat ng alkohol sa pagluluto. Ilagay sa ref ang tirang baboy at kanin sa loob ng 2 oras.",
+  "it": "La carne deve essere calda fino al centro, almeno 63 °C per 3 minuti, e così tenera da bucarsi facilmente. L'alcol del vino non evapora del tutto. Metti in frigo carne e riso avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://thewoksoflife.com/braised-pork-belly-dong-po-rou/",
+   "title": "braised pork belly dong po rou"
+  },
+  {
+   "url": "https://rasamalaysia.com/braised-pork-belly-dong-po-rou/",
+   "title": "Braised Pork Belly (Dongpo Rou)"
+  },
+  {
+   "url": "https://www.diversivore.com/dongpo-rou-chinese-red-cooked-pork-belly/",
+   "title": "Dongpo Rou - Chinese Braised Pork Belly"
+  }
+ ],
+ "unsure": "The liquid in the jar and the amber bottle is taken as Shaoxing wine, the two dark bottles as light and dark soy sauce. The amounts differ a lot between recipes; these are middle ones. The pictures show small lidded jars: a last steaming in them is left out. The lotus root in one picture is a side and has no recipe. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

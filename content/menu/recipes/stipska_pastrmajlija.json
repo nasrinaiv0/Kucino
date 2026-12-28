@@ -1,0 +1,182 @@
+{
+ "id": "stipska_pastrmajlija",
+ "place": {
+  "en": "Štip",
+  "fil": "Štip",
+  "it": "Štip"
+ },
+ "about": {
+  "en": "In Štip, the pastry rim contains the pork juices as the bread bakes. This local style of pastrmajlija pairs the hot, savory filling with pickled peppers.",
+  "fil": "Sa Štip, sinasalo ng gilid ng masa ang katas ng baboy habang nabe-bake ang tinapay. Ang lokal na estilong ito ng pastrmajlija ay inihahain ang mainit at malinamnam na palaman kasama ng atsarang sili.",
+  "it": "A Štip il bordo della pasta trattiene i succhi del maiale mentre il pane cuoce. Questa versione locale della pastrmajlija abbina il ripieno caldo e saporito ai peperoni sott’aceto."
+ },
+ "drink": null,
+ "serves": 4,
+ "portion": {
+  "en": "Half a flatbread and 1 pepper",
+  "fil": "Kalahating flatbread at 1 pepper",
+  "it": "Mezza focaccia e 1 peperone"
+ },
+ "minutes": {
+  "total": 130,
+  "wait": 0
+ },
+ "nutrition": {
+  "energy": 742,
+  "protein": 36,
+  "carbs": 84,
+  "fat": 28,
+  "saturated": 10,
+  "fibre": 5
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Strong white flour",
+      "fil": "Bread flour",
+      "it": "Farina forte"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh yeast",
+      "fil": "Sariwang yeast",
+      "it": "Lievito di birra fresco"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Lukewarm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "275",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Boneless pork shoulder",
+      "fil": "Balikat ng baboy na walang buto",
+      "it": "Spalla di maiale disossata"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "trimmed",
+      "fil": "tinanggalan ng taba",
+      "it": "rifilata"
+     }
+    },
+    {
+     "food": {
+      "en": "Sweet paprika",
+      "fil": "Matamis na paprika",
+      "it": "Paprica dolce"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lard",
+      "fil": "Lard",
+      "it": "Strutto"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     },
+     "how": {
+      "en": "softened",
+      "fil": "pinalambot",
+      "it": "ammorbidito"
+     }
+    },
+    {
+     "food": {
+      "en": "Pickled long peppers",
+      "fil": "Atsarang mahabang sili",
+      "it": "Peperoni lunghi sott’aceto"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Dissolve the yeast in the water. Add flour and 1 tsp salt. Knead for 8-10 minutes, until elastic. Cover and leave somewhere warm until doubled, 60-75 minutes.",
+    "fil": "Tunawin ang yeast sa tubig. Ilagay ang harina at 1 kutsaritang asin. Masahin nang 8-10 minuto, hanggang elastiko. Takpan at iwan sa mainit-init na lugar hanggang dumoble, 60-75 minuto.",
+    "it": "Sciogliete il lievito nell’acqua. Unite la farina e 1 cucchiaino di sale. Impastate per 8-10 minuti, finché è elastico. Coprite e lasciate al tiepido fino al raddoppio, 60-75 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Meanwhile, cut the pork into 1 cm cubes. Toss with paprika, remaining salt and 20 g of the lard. Cover and refrigerate. Heat the oven to 240°C with a heavy baking sheet inside.",
+    "fil": "Habang naghihintay, hiwain ang baboy nang 1 cm na cube. Ihalo sa paprika, natirang asin at 20 g ng lard. Takpan at ilagay sa ref. Painitin ang oven sa 240°C na may mabigat na baking sheet sa loob.",
+    "it": "Intanto tagliate il maiale a cubetti di 1 cm. Conditelo con paprica, il sale rimasto e 20 g di strutto. Coprite e mettete in frigo. Scaldate il forno a 240°C con dentro una teglia pesante."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Divide the dough in two. On a lightly greased baking sheet, stretch each piece into a thin 32 × 13 cm oval. Pinch up a substantial rim, then spread the pork in a single layer inside.",
+    "fil": "Hatiin sa dalawa ang masa. Sa baking sheet na bahagyang pinahiran ng mantika, banatin ang bawat piraso sa manipis na biluhabang 32 × 13 cm. Itaas at ipitin ang gilid para maging makapal, saka ikalat sa loob ang baboy nang isang patong.",
+    "it": "Dividete l’impasto in due. Su una teglia leggermente unta, allargate ogni pezzo in un ovale sottile di 32 × 13 cm. Pizzicate un bordo ben alto, poi distribuite il maiale all’interno in un solo strato."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dot with the remaining lard. Set the sheet on the preheated one. Bake 15-20 minutes until the underside browns and the pork reaches 63°C. Rest at least 3 minutes. Halve and serve with peppers.",
+    "fil": "Lagyan ng patak-patak na natirang lard. Ipatong ang sheet sa pinainit na baking sheet. I-bake nang 15-20 minuto hanggang mag-brown ang ilalim at umabot sa 63°C ang baboy. Pahingahin nang hindi bababa sa 3 minuto. Hatiin at ihain kasama ng pepper.",
+    "it": "Aggiungete a fiocchetti lo strutto rimasto. Appoggiate la teglia su quella già calda. Cuocete per 15-20 minuti, finché il fondo è dorato e il maiale raggiunge 63°C. Lasciate riposare almeno 3 minuti. Tagliate a metà e servite con i peperoni."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook whole cuts to 63°C inside, then rest them for at least 3 minutes. Put leftovers in the fridge at 4°C or colder within 2 hours.",
+  "fil": "Lutuin ang buong hiwa ng karne hanggang 63°C sa loob, saka pagpahingahin nang hindi bababa sa 3 minuto. Ilagay sa ref na 4°C o mas malamig ang tira sa loob ng 2 oras.",
+  "it": "Cuocete i tagli interi fino a 63°C all’interno, poi fateli riposare per almeno 3 minuti. Mettete gli avanzi in frigo, a 4°C o meno, entro 2 ore."
+ },
+ "book": {
+  "title": "The European Table",
+  "page": 205
+ },
+ "checked": [],
+ "unsure": "Step 3 uses a lightly greased baking sheet; no oil or fat for greasing is listed."
+}

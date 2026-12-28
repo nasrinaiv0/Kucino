@@ -1,0 +1,399 @@
+{
+  "id": "goi_cuon",
+  "about": {
+    "en": "Cool rice paper rolls with prawns, pork, rice noodles and fresh herbs. Dipped in a peanut and hoisin sauce.",
+    "fil": "Malamig na rolyo sa rice paper na may hipon, baboy, bihon at sariwang dahon. Isinasawsaw sa sauce na mani at hoisin.",
+    "it": "Involtini freschi in carta di riso con gamberi, maiale, spaghetti di riso ed erbe. Da intingere in salsa di arachidi e hoisin."
+  },
+  "drink": {
+    "en": "Iced lemongrass tea",
+    "fil": "Iced tea na tanglad",
+    "it": "Tè freddo alla citronella"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 45,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Rolls",
+        "fil": "Rolyo",
+        "it": "Involtini"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Raw prawns",
+            "fil": "Hilaw na hipon",
+            "it": "Gamberi crudi"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "big, in shell",
+            "fil": "malalaki, may balat",
+            "it": "grandi, col guscio"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta di maiale fresca"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in one piece",
+            "fil": "buo",
+            "it": "in un pezzo"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for boiling",
+            "fil": "pampakulo",
+            "it": "per lessare"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vermicelli",
+            "fil": "Bihon",
+            "it": "Spaghettini di riso"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Noodle water",
+            "fil": "Tubig para sa bihon",
+            "it": "Acqua per gli spaghettini"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice paper rounds",
+            "fil": "Rice paper",
+            "it": "Fogli di carta di riso"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for dipping the paper",
+            "fil": "pambasa ng rice paper",
+            "it": "per bagnare i fogli"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce",
+            "fil": "Letsugas",
+            "it": "Lattuga"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh mint",
+            "fil": "Sariwang mint",
+            "it": "Menta fresca"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Perilla or shiso leaves",
+            "fil": "Perilla o shiso",
+            "it": "Foglie di perilla o shiso"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Thai basil",
+            "fil": "Thai basil",
+            "it": "Basilico thai"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cucumber",
+            "fil": "Pipino",
+            "it": "Cetriolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a bastoncini"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic chives",
+            "fil": "Kuchay",
+            "it": "Erba cipollina cinese"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Hoisin sauce",
+            "fil": "Hoisin sauce",
+            "it": "Salsa hoisin"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Peanut butter",
+            "fil": "Peanut butter",
+            "it": "Burro di arachidi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sauce water",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed peanuts",
+            "fil": "Dinurog na mani",
+            "it": "Arachidi tritate"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chilli",
+            "fil": "Siling pula",
+            "it": "Peperoncino rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the water with shallots and salt. Simmer the pork about 30 minutes, until 63 °C in the middle.",
+        "fil": "Pakuluan ang tubig na may sibuyas at asin. Lutuin ang baboy nang mga 30 minuto, hanggang 63 °C ang gitna.",
+        "it": "Fai bollire l'acqua con scalogni e sale. Cuoci il maiale circa 30 minuti, finché al centro ha 63 °C."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Lift out the pork. Boil the prawns in the same pot until pink and solid all through, about 3 minutes.",
+        "fil": "Hanguin ang baboy. Pakuluan ang hipon sa parehong tubig hanggang pink at buo ang laman, mga 3 minuto.",
+        "it": "Togli la carne. Lessa i gamberi nella stessa acqua finché rosa e sodi fino al centro, circa 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Slice the pork thin. Peel the prawns and cut each in half along the back.",
+        "fil": "Hiwain nang manipis ang baboy. Balatan ang hipon at hatiin nang pahaba.",
+        "it": "Affetta sottile il maiale. Sguscia i gamberi e tagliali a metà per il lungo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the noodle water. Cook the vermicelli as the pack says, rinse in cold water and drain well.",
+        "fil": "Pakuluan ang tubig para sa bihon. Lutuin ang bihon ayon sa pakete, banlawan sa malamig na tubig at salaing mabuti.",
+        "it": "Fai bollire l'acqua per gli spaghettini. Cuocili come dice la confezione, sciacquali in acqua fredda e scolali bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dip one rice paper in warm water and lay it flat. On the side near you put lettuce, herbs, cucumber, noodles and pork.",
+        "fil": "Isawsaw ang isang rice paper sa maligamgam na tubig at ilatag. Sa gilid na malapit sa iyo, ilagay ang letsugas, dahon, pipino, bihon at baboy.",
+        "it": "Bagna un foglio di riso in acqua tiepida e stendilo. Sul lato vicino a te metti lattuga, erbe, cetriolo, spaghettini e maiale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold once, lay prawns and a chive above, fold the sides in, and roll tightly. Make the rest.",
+        "fil": "Itupi nang isang beses, ilagay ang hipon at kuchay sa itaas, itupi ang gilid, at irolyo nang mahigpit. Ulitin sa iba.",
+        "it": "Piega una volta, metti sopra i gamberi e un filo di erba cipollina, chiudi i lati e arrotola stretto. Ripeti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the garlic in oil. Add hoisin, peanut butter and sauce water and stir until smooth. Top with peanuts and chilli.",
+        "fil": "Igisa ang bawang sa mantika. Ilagay ang hoisin, peanut butter at tubig para sa sauce at haluin hanggang makinis. Budburan ng mani at sili.",
+        "it": "Soffriggi l'aglio nell'olio. Unisci hoisin, burro di arachidi e acqua per la salsa e mescola finché è liscia. Completa con arachidi e peperoncino."
+      },
+      "minutes": 3
+    }
+  ],
+  "safety": {
+    "en": "Cook the prawns until pink all through and the pork to at least 63 °C with 3 minutes of rest. Wash the herbs well. Eat within 2 hours, or keep the rolls in the fridge and eat them the same day.",
+    "fil": "Lutuin ang hipon hanggang pink ang buong laman at ang baboy sa hindi bababa sa 63 °C na may 3 minutong pahinga. Hugasang mabuti ang mga dahon. Kainin sa loob ng 2 oras, o i-ref ang rolyo at ubusin sa araw ding iyon.",
+    "it": "Cuoci i gamberi finché rosa fino al centro e il maiale ad almeno 63 °C con 3 minuti di riposo. Lava bene le erbe. Mangia entro 2 ore, o tieni gli involtini in frigo e consumali in giornata."
+  },
+  "checked": [
+    {
+      "url": "https://www.americastestkitchen.com/recipes/11899-vietnamese-summer-rolls-goi-cuon",
+      "title": "Vietnamese Summer Rolls (Goi Cuon) - America's Test Kitchen"
+    },
+    {
+      "url": "https://www.hungryhuy.com/how-to-make-goi-cuon-vietnamese-spring-rolls/",
+      "title": "Vietnamese Spring Rolls (Goi Cuon) with Peanut Sauce - Hungry Huy"
+    },
+    {
+      "url": "https://rasamalaysia.com/goi-cuon/",
+      "title": "Goi Cuon (Vietnamese Fresh Spring Rolls) - Rasa Malaysia"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones chosen by us. The herb basket is read as perilla or shiso and Thai basil. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

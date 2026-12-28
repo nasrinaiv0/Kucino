@@ -46,8 +46,8 @@ test('filters survive a round trip through the address', () => {
 test('a shelf carries the meals a dish suits and the time its recipe publishes', async () => {
   const all = await load(await published())
   assert.deepEqual(all.adobo?.meals, ['breakfast', 'lunch', 'dinner'])
-  // Nobody has said which meal a dessert suits, so it claims none.
-  assert.deepEqual(all.gelato?.meals, [])
+  // A dessert is a snack, and claims no other meal.
+  for (const id of ['halo', 'gelato', 'pears']) assert.deepEqual(all[id]?.meals, ['snack'], id)
   assert.equal(all.aglio?.minutes, 12)
   // A recipe that gives no times is unknown, never quick.
   assert.equal(all.adobo?.minutes, null)
@@ -76,11 +76,13 @@ test('kinds of dish with no recipe are named apart, never offered', async () => 
   const all = await load(await published())
   const found = Object.keys(all).map((id) => valuesOf({ id, country: 'PH' }, all))
   const missing = missingKinds(found)
-  assert.deepEqual(missing, ['salad', 'snack', 'bread', 'pastry', 'drink'])
-  // Every kind is either on a shelf or in the list of what is still to come.
+  assert.deepEqual(missing, ['salad', 'bread', 'pastry', 'drink'])
+  // Halo-halo is a dessert, yet Meal finds it under Snacks, so nothing says that there are none.
+  assert.ok(found.some(({ type, meal }) => meal.includes('snack') && !type.includes('snack')))
+  // Every kind is either on a shelf, or offered as a meal, or in the list of what is still to come.
   for (const kind of TYPES)
     assert.notEqual(
       missing.includes(kind),
-      found.some((value) => value.type.includes(kind)),
+      found.some(({ type, meal }) => type.includes(kind) || meal.includes(kind)),
     )
 })
