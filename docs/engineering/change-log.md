@@ -847,3 +847,9 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Legal texts:** the privacy policy says it in two short lists after "In short", and help points there. Version 2026-12-28.3 of both. How Kucino works did not change. The lists for signed-in people are named in the version that opens signing in.
 - **Less code before the app opens:** the part that splits a large menu by region is fetched when such a menu is opened (418 KiB, limit 420). Without it the menu is one long list.
 - **Tests:** the fingerprints of both texts, all 200 vegetarian dishes counted over eight parts, and the menu without the code that splits it.
+
+## 29 December, one warning triangle (Claude)
+
+- **Owner:** "make this the triangle warning icon", with a picture of the round mark in the allergy notice.
+- **Every allergy mark** is now the soft triangle that already stood on the cards with a warning: the notice on a dish, the list under Safety, Me, Settings and the line in the plan chat. The round one left the icon file.
+- **Tests:** see the pull request.

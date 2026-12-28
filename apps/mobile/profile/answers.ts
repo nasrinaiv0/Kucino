@@ -3,7 +3,7 @@ import type { Asked } from '../diet/ask.ts'
 import { answers, eats } from '../diet/choice.ts'
 import { dietName } from '../diet/steps.ts'
 import { allergenWord } from '../facts/allergy.ts'
-import { ForkKnife, Globe, WarningCircle } from '../icons.ts'
+import { ForkKnife, Globe, Warning } from '../icons.ts'
 import { readWish } from '../plan/wish.ts'
 import { entry } from '../shell/entry.ts'
 import { fill, t, writing } from '../ui.ts'
@@ -55,7 +55,7 @@ export const countriesSaid = (origin: (country: string) => string) =>
   })
 export function answerRows(origin: (country: string) => string, ask: (what: Asked) => void) {
   const eat = entry(ForkKnife, NAMES.eat(), () => ask('eat'))
-  const allergies = entry(WarningCircle, NAMES.allergies(), () => ask('allergies'))
+  const allergies = entry(Warning, NAMES.allergies(), () => ask('allergies'))
   const countries = entry(Globe, NAMES.countries(), () => ask('countries'))
   const refresh = () => {
     eat.set(eatNow(), eatSaid())
