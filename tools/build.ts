@@ -160,6 +160,7 @@ const sheets = [
   'styles/settings',
   'styles/health',
   'styles/account',
+  'styles/plans',
   'styles/shapes',
   'styles/air',
   'styles/ask',
