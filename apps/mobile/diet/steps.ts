@@ -5,8 +5,7 @@ import { labelNote } from '../facts/allergy.ts'
 import { framed } from '../gallery/framed.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { allergyTiles } from '../plan/allergy-tiles.ts'
-import { button, el, pressed, t } from '../ui.ts'
-import type { Land } from './countries.ts'
+import { type Child, el, pressed, t } from '../ui.ts'
 import type { Answers } from './kept.ts'
 import { photoTile } from './tiles.ts'
 
@@ -16,10 +15,10 @@ export type Question = {
   body: HTMLElement
   /** The one button, where a tap on an answer does not go on by itself. */
   go: string | null
-  /** The quiet way on: what it says and what it answers. */
-  pass: { label: string; does: () => void }
+  /** The quiet way on: what it says and what it answers. None where leaving is the way out. */
+  pass: { label: string; does: () => void } | null
 }
-type Set = (change: Partial<Draft>) => void
+export type Setter = (change: Partial<Draft>) => void
 
 /** A dish for each way of eating. Any other that suits stands in while one is not on the menu. */
 const FACES: Record<Diet, string> = {
@@ -42,9 +41,16 @@ export function dietName(diet: Diet) {
 export function eating(
   draft: Draft,
   soon: readonly Soon[],
-  set: Set,
+  set: Setter,
   next: () => void,
   answered: boolean,
+  /** What stands under the answers on a first visit: the way to the terms and the privacy policy. */
+  papers: Child = null,
+  /**
+   * Only a first visit can skip, and that means "Anything". Asked again, a skip would throw
+   * away "Halal" or "Vegetarian" for someone who only wanted to leave: the arrow does that.
+   */
+  first = true,
 ): Question {
   const dishes = soon.filter(({ finished }) => finished)
   const tiles = DIETS.map((diet) => {
@@ -60,9 +66,9 @@ export function eating(
   })
   return {
     title: t('How do you eat?', 'Ano ang kinakain mo?', 'Come mangi?'),
-    body: el('div', 'ask-diets', ...tiles, el('p', 'quiet', kept())),
+    body: el('div', 'ask-diets', ...tiles, el('p', 'quiet', kept()), papers),
     go: null,
-    pass: { label: t('Skip', 'Laktawan', 'Salta'), does: () => set({ eat: 'any' }) },
+    pass: first ? { label: t('Skip', 'Laktawan', 'Salta'), does: () => set({ eat: 'any' }) } : null,
   }
 }
 /** Where these answers go. It is said while they are asked for, because they are about health and belief. */
@@ -72,7 +78,7 @@ export const kept = () =>
     'Nasa device mo lang ito. Ipinapadala sa Kucino para lang gawin ang plano mo, at hindi iniimbak doon.',
     'Resta solo su questo dispositivo. Arriva a Kucino solo per fare il tuo piano e non viene salvato.',
   )
-export function allergies(draft: Draft, set: Set, go: string): Question {
+export function allergies(draft: Draft, set: Setter, go: string): Question {
   const tiles = allergyTiles(draft.allergies, 40, (allergies) => set({ allergies }))
   return {
     title: t('Any allergies?', 'May allergy ka ba?', 'Hai allergie?'),
@@ -86,49 +92,6 @@ export function allergies(draft: Draft, set: Set, go: string): Question {
     pass: {
       label: t('No allergies', 'Walang allergy', 'Nessuna allergia'),
       does: () => set({ allergies: [] }),
-    },
-  }
-}
-/** Six rows of two on a phone. The rest wait behind one press. */
-const FIRST = 12
-export function countries(
-  draft: Draft,
-  lands: readonly Land[],
-  origin: (country: string) => string,
-  set: Set,
-  go: string,
-): Question {
-  // A country with nothing left to show this person is let go of.
-  let chosen = draft.countries.filter((one) => lands.some(({ country }) => country === one))
-  set({ countries: chosen })
-  const tiles = lands.map(({ country, image, tone }, at) => {
-    const on = chosen.includes(country)
-    const node = photoTile('', { name: origin(country), image, tone, on }, (now) => {
-      pressed(node, now)
-      chosen = now ? [...chosen, country] : chosen.filter((one) => one !== country)
-      set({ countries: chosen })
-    })
-    node.hidden = at >= FIRST && !on
-    return node
-  })
-  const rest = tiles.filter(({ hidden }) => hidden)
-  const more = button(
-    'plain ask-more',
-    null,
-    () => {
-      for (const node of rest) node.hidden = false
-      more.remove()
-      rest[0]?.focus({ preventScroll: true })
-    },
-    t('More', 'Higit pa', 'Altro'),
-  )
-  return {
-    title: t('Which food do you love?', 'Anong pagkain ang gusto mo?', 'Quali cucine ami?'),
-    body: el('div', '', el('div', 'ask-countries', ...tiles), rest.length > 0 && more),
-    go,
-    pass: {
-      label: t('All countries', 'Lahat ng bansa', 'Tutti i paesi'),
-      does: () => set({ countries: [] }),
     },
   }
 }

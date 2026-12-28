@@ -48,16 +48,23 @@ export let language: Locale = recipesIn(chosen.tag)
 /** How numbers, dates and lists are written: the app's language, in the device's region. */
 export let writing = formatTag(chosen, device())
 export const preferredLocale = (): Locale => language
+const ENGLISH = closest(['en'], offered)
 /**
- * Changes the language of the app. It is done once that language's words are there; where
- * they cannot be had, English stands in.
+ * Changes the language of the app, once that language's words are there. Says whether it did.
+ * Where they cannot be had, as without a connection, a choice changes nothing and is not kept:
+ * the page would stay as it is and be read out in the wrong voice. Only at the `start` English
+ * stands in, and the choice stays kept for the next start. `follow` takes over what another
+ * tab chose and kept.
  */
-export async function speak(tag: string, persist = true) {
+export async function speak(tag: string, how: 'choose' | 'start' | 'follow' = 'choose') {
   const mine = ++turn
-  const next = closest([tag], offered)
-  const loaded = WRITTEN.includes(next.tag) ? null : await wordsFor(next.tag)
+  const wanted = closest([tag], offered)
+  const loaded = WRITTEN.includes(wanted.tag) ? null : await wordsFor(wanted.tag)
   // A later choice made while these words were on their way wins.
-  if (mine !== turn) return
+  if (mine !== turn) return false
+  const missing = !WRITTEN.includes(wanted.tag) && loaded === null
+  if (missing && how !== 'start') return false
+  const next = missing ? ENGLISH : wanted
   chosen = next
   words = loaded
   tongue = next.tag
@@ -65,7 +72,8 @@ export async function speak(tag: string, persist = true) {
   writing = formatTag(next, device())
   document.documentElement.lang = next.tag
   document.documentElement.dir = next.rtl ? 'rtl' : 'ltr'
-  if (persist) preference(languageKey, next.tag)
+  if (how === 'choose') preference(languageKey, next.tag)
+  return !missing
 }
 /** Whether the words on screen were written by a person in this language. */
 export const written = () => WRITTEN.includes(tongue)

@@ -83,7 +83,7 @@ test('the server is told an order of days, and no dates', () => {
 })
 test('the planner is not in the copy kept in iCloud, and goes with "Erase my data"', () => {
   assert.ok(!readFileSync('apps/mobile/shell/cloud.ts', 'utf8').includes('kucino-week'))
-  assert.match(readFileSync('apps/mobile/settings/privacy.ts', 'utf8'), /forgetWeek\(\)/)
+  assert.match(readFileSync('apps/mobile/settings/erase.ts', 'utf8'), /forgetWeek\(\)/)
 })
 test('a week on the screen takes over what was changed in the planner meanwhile, and only that', () => {
   const base = { '2026-12-26': { lunch: 'adobo', dinner: 'kare' } }

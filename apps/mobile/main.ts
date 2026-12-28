@@ -5,7 +5,7 @@ import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
 import { Kitchen } from './data.ts'
 import { Detail, origin } from './detail.ts'
-import { type Ask, askAgain, askFirst, askOne } from './diet/ask.ts'
+import { type Ask, type Asked, askFirst, askOne } from './diet/ask.ts'
 import { eats } from './diet/choice.ts'
 import { explorePage } from './explore/explore.ts'
 import { startGuide } from './guide.ts'
@@ -22,7 +22,9 @@ import { soonPage } from './menu/page.ts'
 import { bookName, bookPage } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
-import { settingsPage } from './settings/page.ts'
+import { opensOnline, tellLost } from './settings/erase.ts'
+import { settingsAt } from './settings/index.ts'
+import { againName } from './settings/words.ts'
 import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
 import { chrome } from './shell/chrome.ts'
@@ -30,14 +32,14 @@ import { followCloud } from './shell/cloud.ts'
 import { curtainUp } from './shell/curtain.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
-import { ME, meName, noteBehind, stepBack } from './shell/me.ts'
+import { isBeside, ME, meName, noteBehind, stepBack } from './shell/me.ts'
 import { morph, settle } from './shell/morph.ts'
 import { judgePace } from './shell/pace.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
 import { plannerName, type Tab } from './shell/tabs.ts'
-import { action, dismissSheet, el, local, modalOpen, speak, t, tongue } from './ui.ts'
+import { action, dismissSheet, el, local, modalOpen, speak, stored, t, tongue } from './ui.ts'
 import { weekPage } from './week/page.ts'
 import { shoppingPage } from './week/shop.ts'
 
@@ -65,6 +67,8 @@ type Left = {
 let left: Left | null = null
 /** Whether "Me" or the settings are on the screen. */
 let beside = false
+/** Whether the page a settings page was opened from lies right behind it in the history. */
+let stepped = false
 // Coming back to a page returns to where it was left.
 const places = new Map<string, number>()
 const EXPLORE = '#/explore'
@@ -125,7 +129,10 @@ function swap(meat: Meat, portions?: string) {
     active?.focusSwap()
   })
 }
+/** The app has not opened yet: no dish has reached this device. It opens by itself once one does. */
+let unopened = false
 function failure() {
+  unopened = kitchen.every.length === 0
   active?.dispose()
   active = null
   screen?.dispose?.()
@@ -138,9 +145,28 @@ function failure() {
       el(
         'p',
         '',
-        t('This did not open. Try again.', 'Hindi ito nabuksan. Subukan muli.', 'Non si è aperta. Riprova.'),
+        // Erased in another tab: this one is told why it is empty, not that something failed.
+        kitchen.erasedElsewhere
+          ? t(
+              'Your data was erased on this device.',
+              'Nabura ang datos mo sa device na ito.',
+              'I tuoi dati sono stati cancellati su questo dispositivo.',
+            )
+          : // Nothing is wrong with the app: it has no dish to show until it reaches Kucino.
+            unopened && !navigator.onLine
+            ? opensOnline()
+            : t(
+                'This did not open. Try again.',
+                'Hindi ito nabuksan. Subukan muli.',
+                'Non si è aperta. Riprova.',
+              ),
       ),
-      action(t('Try again', 'Subukan muli', 'Riprova'), Refresh, () => location.reload()),
+      kitchen.erasedElsewhere
+        ? action(againName(), Refresh, () => {
+            history.replaceState(null, '', '#/')
+            location.reload()
+          })
+        : action(t('Try again', 'Subukan muli', 'Riprova'), Refresh, () => location.reload()),
       kitchen.cards.length > 0 && action(recipes(), BookOpen, browse, 'secondary'),
     ),
   )
@@ -223,14 +249,17 @@ function pageFor(
         open,
         origin,
         ask: (what) => askOne(asking, what),
+        cook: (session) => cook(session.snapshot, session),
         back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
       })
-    case 'settings':
-      return settingsPage(kitchen, {
-        ask: () => askAgain(asking),
-        again: () => void route(),
-        back: stepBack(ME, meName()),
-      })
+    case 'settings': {
+      const ask = (what: Asked) => askOne(asking, what)
+      const at = settingsAt(here(), shownAt, kitchen, { ask, origin, again: () => void route() })
+      stepped = at?.behind ?? false
+      // Opened anew, the page starts at its top. Come back to, it is where it was left.
+      if (stepped) places.delete(here())
+      return at?.page ?? null
+    }
     case 'legal':
     case 'help': {
       const reading = readingAt(kind, id)
@@ -295,7 +324,7 @@ async function route(portions?: string, arrival = 0) {
   const soon = waits(kind, id) ? await comingSoon() : []
   if (token !== revision) return
   const reading = readingAt(kind, id) !== null
-  const aside = kind === 'profile' || kind === 'settings' || reading
+  const aside = reading || isBeside(kind)
   if (aside && !beside) leave()
   const page = pageFor(kind, id, version, soon)
   if (page) {
@@ -306,7 +335,7 @@ async function route(portions?: string, arrival = 0) {
     show(page, chef && !seen ? `chef-${chef}` : (dish ?? seen))
     // A page to read is left the way it was reached, whichever page that was.
     if (reading) noteBehind(before !== '')
-    else if (aside) noteBehind(before !== '' && before === (kind === 'settings' ? ME : left?.address))
+    else if (aside) noteBehind(kind === 'settings' ? stepped : before !== '' && before === left?.address)
     beside = aside
     lastChef = chef
     lastDish = dish
@@ -393,16 +422,59 @@ const asking: Ask = {
     else if (kitchen.every.length) void route()
   },
 }
+/**
+ * The first questions, once. Without a connection they wait for the dishes: their pictures
+ * would be empty tiles, and after them the app could still not open.
+ */
+let questioned = false
+function question() {
+  if (questioned) return
+  questioned = true
+  askFirst(asking)
+}
+/**
+ * Another tab of this browser changed what is kept, or this one is looked at again. The look
+ * follows, and "Me" and the settings read their rows again, so no row shows what is no longer so.
+ */
+function elsewhere() {
+  applyPalette()
+  applyAccent()
+  const kept = stored('kucino-ui-lang')
+  if (kept && kept !== tongue)
+    void speak(kept, 'follow').then((done) => {
+      if (done && screen) void route()
+    })
+  else if (beside) screen?.refresh?.()
+}
+/** The dishes are here: the iCloud copy is followed from now on, and the page asked for is shown. */
+async function begin() {
+  unopened = false
+  question()
+  followCloud(kitchen, () => void route())
+  await route()
+  void comingSoon()
+}
 applyPalette()
 applyAccent()
 followPhone()
 feel()
 if (history.state?.sheet) history.replaceState(null, '', location.href)
 window.addEventListener('hashchange', () => void route())
+window.addEventListener('storage', ({ key }) => {
+  if (key === null || key.startsWith('kucino-')) elsewhere()
+})
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) elsewhere()
+})
 window.addEventListener('offline', disconnected)
 window.addEventListener('online', () => void kitchen.reconnect().catch(disconnected))
 kitchen.listen(() => {
   news++
+  // The connection came back behind "This did not open": nobody should have to press for it.
+  if (unopened && kitchen.every.length > 0 && !kitchen.denied) {
+    void begin().catch(failure)
+    return
+  }
   if (kitchen.denied || (current && !kitchen.has(current))) {
     ++revision
     current = null
@@ -422,19 +494,16 @@ if ('serviceWorker' in navigator)
 }
 // The words of the chosen language come first, so the first screen is not drawn in English
 // and then again. For the three written languages nothing is fetched.
-void speak(tongue, false)
+void speak(tongue, 'start')
   .then(() => {
     // A first visit is welcomed at once. The dishes go on loading behind the welcome, and under
     // it wait the first questions, so no dish is seen before they are answered.
-    askFirst(asking)
+    if (navigator.onLine) question()
     welcome()
-    return kitchen.init()
+    // An erasing the server could never be told of is said once, whether or not the app opens.
+    return kitchen.init().finally(tellLost)
   })
-  .then(() => {
-    followCloud(kitchen, () => void route())
-    return route()
-  })
-  .then(() => void comingSoon())
+  .then(begin)
   .catch(failure)
 // Not behind the welcome: a film that plays is no page that is scrolled.
 void curtainUp().then(judgePace)

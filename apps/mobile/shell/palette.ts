@@ -15,6 +15,7 @@ const NAMES: Record<Palette, () => string> = {
   mono: () => t('Mono', 'Mono', 'Mono'),
   olive: () => t('Olive', 'Oliba', 'Oliva'),
 }
+export const paletteName = (palette: Palette) => NAMES[palette]()
 export const chosenPalette = (): Palette => {
   const kept = stored(KEY)
   return isPalette(kept) ? kept : 'cozy'

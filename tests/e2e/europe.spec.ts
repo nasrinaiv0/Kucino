@@ -112,6 +112,21 @@ test('a finger turns to the next region and back, and up and down still scrolls'
   await expect(region(page, 'Italy')).toHaveAttribute('aria-selected', 'true')
   await expect(page).toHaveURL(/italy$/)
 })
+test('a finger that goes sideways while the page still fades in does not lead back', async ({ page }) => {
+  await page.goto('/#/menu/europe/france')
+  await expect(dishes(page)).toHaveCount(20)
+  for (let turn = 0; turn < 4; turn++) {
+    await page.goto('/#/menu/europe/italy')
+    await page.waitForFunction(() => document.documentElement.matches(':active-view-transition'))
+    await drag(page, [120, 640], [330, 640])
+    await still(page)
+    await expect(page).toHaveURL(/italy$/)
+    await expect(region(page, 'Italy')).toHaveAttribute('aria-selected', 'true')
+    await page.goto('/#/menu/europe/france')
+    await expect(region(page, 'France')).toHaveAttribute('aria-selected', 'true')
+    await still(page)
+  }
+})
 test('the keyboard walks through the regions, and the row at the foot leads on', async ({ page }) => {
   await page.goto('/#/menu/europe')
   await region(page, 'Italy').focus()

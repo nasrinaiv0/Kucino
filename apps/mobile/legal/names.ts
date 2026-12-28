@@ -1,20 +1,21 @@
 /** The buttons and pages a text names in “ ”, each with the words the app shows for it. */
 import type { LegalDocument } from '../../../packages/contracts/legal.ts'
 import { containsName, mayContainName } from '../facts/allergy.ts'
-import { eraseName, eraseYes, noConnection } from '../settings/words.ts'
+import { againName, copyName, dataName, eraseName, eraseNo, eraseYes } from '../settings/words.ts'
 import { meName, settingsName } from '../shell/me.ts'
 import { planName, plannerName } from '../shell/tabs.ts'
-import { closeName } from '../ui.ts'
 import { talkName } from '../voice/told.ts'
 import { readingName } from './page.ts'
 
 const NAMES: Readonly<Record<string, () => string>> = {
   Me: meName,
   Settings: settingsName,
+  'Your data': dataName,
+  'Download a copy': copyName,
   'Erase my data': eraseName,
-  'Yes, erase it': eraseYes,
-  Close: closeName,
-  'No connection. Try again.': noConnection,
+  'Erase it': eraseYes,
+  'Keep it': eraseNo,
+  'Start again': againName,
   'AI Plan': planName,
   Planner: plannerName,
   Talk: talkName,

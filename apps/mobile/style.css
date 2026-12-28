@@ -362,6 +362,11 @@
     height: 100%;
     margin: 0;
   }
+  html {
+    /* A finger that goes sideways while the browser still fades a page in lies on nothing of
+       ours. Without this the browser takes it for its own way back. */
+    overscroll-behavior: none;
+  }
   body {
     background: var(--paper);
     font: 450 1rem / 1.6 var(--type);
@@ -1843,6 +1848,8 @@
     min-height: 48px;
     padding: 12px 10px;
     border-radius: 16px;
+    /* A button centres what it holds: a name with no second name would stand in the middle. */
+    justify-content: flex-start;
     text-align: start;
   }
   .language .own {

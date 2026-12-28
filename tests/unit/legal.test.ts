@@ -37,11 +37,11 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': '7aa8afb8f70166abe3daa0aec9ea245b738ed6df51b89b7523b8b88cfa6593d6',
+  'privacy 2026-12-28.2': 'ae7a165ba54847433f5ff1624dc64b1708b060b7a27fb2d2602647cf6ca96ca3',
   'terms 2026-12-28.1': '655b18a70a306d37a0e1c4dcc7096188705fa8e321aafebdf40b31c0969b46dd',
-  'delete 2026-12-28.1': 'e3e637fc13c2e3fd164bddd579db5f2368182ea9f201f86cd97d8a5fda3bb976',
-  'account 2026-12-28.1': 'e91f20d1a2149f435589fc752e3282bea696c53c338be7b79b69c0f9c80813c9',
-  'support 2026-12-28.1': '6c479c73cd2e6c26ec0ba42c4c8b2f7d07c1295417b796ce66672ad6c06514b2',
+  'delete 2026-12-28.2': '4202c08b6f355e9921098ea1e60bbd8cdc3b23e5cefa0743fa59b2805b95d539',
+  'account 2026-12-28.2': '1909c991401643413d12535796db9e348270b7fe451989184c502aeee6266fa3',
+  'support 2026-12-28.2': '98371826c050b64e7e0068648cac1b470f0399a174c0977130b94db66cf5d341',
 }
 
 test('the five documents are whole, and each says which version it is', () => {
@@ -183,17 +183,26 @@ test('a button or page named in “ ” is one the app shows, under that very na
   for (const name of [
     'Me',
     'Settings',
+    'Your data',
+    'Download a copy',
     'Erase my data',
-    'Yes, erase it',
-    'No connection. Try again.',
-    'Close',
+    'Erase it',
+    'Keep it',
+    'Start again',
   ])
     assert.ok(named.includes(name), name)
-  for (const gone of ['Your data', 'Download a copy', 'Erase it', 'Keep it', 'Start again'])
+  // The old way to erase asked once more and needed a connection. None of it is told any more.
+  for (const gone of [
+    'Yes, erase it',
+    'No connection. Try again.',
+    'needs a connection',
+    'Kucino asks once more',
+  ])
     assert.ok(!all.flatMap(lines).join('\n').includes(gone), gone)
-  // Nobody is asked for a number they have no way to see.
+  // Whoever is asked for their random number is told where they see it.
   for (const line of all.flatMap(lines))
-    assert.doesNotMatch(line, /send (?:us )?(?:that|your random) number|shows your random number/i, line)
+    if (/random number in your message|Put it in your message/.test(line))
+      assert.match(line, /in a copy made with a connection/, line)
   // Every opening mark has its closing one.
   for (const line of all.flatMap(lines)) assert.equal(line.split('“').length, line.split('”').length, line)
 })
