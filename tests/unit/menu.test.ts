@@ -202,6 +202,6 @@ test('no library picture sits on a recipe it does not match', async () => {
   for (const dish of ['adobo', 'kare', 'sinigang']) assert.deepEqual(real[dish]?.shots, [], dish)
   assert.deepEqual(real.halo?.shots, [2, 3, 4, 5])
   const numbers = Object.values(real).map(({ library }) => library)
-  assert.equal(new Set(numbers).size, 365)
-  assert.equal(numbers.length, 365)
+  assert.equal(new Set(numbers).size, 492)
+  assert.equal(numbers.length, 492)
 })

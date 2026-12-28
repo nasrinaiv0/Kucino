@@ -571,3 +571,14 @@ Small changes by Claude in Codex's files, 28 December, for the owner's "make sur
 - **What changed:** the privacy policy, the erase page, the account page and help were reworded for the joined settings: erasing without a connection, the note of the random number, "Your data", "Download a copy", "Erase it", "Keep it", "Start again". The terms did not change. Every changed sentence is listed against its code in [docs/legal/README.md](../legal/README.md).
 - **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
 - **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.
+
+## 55. Seven more vegetarian menus: what each dish holds (allergens and halal, Codex's domain)
+
+The owner's menus 4 to 10 of The Vegetarian Table gave 127 new dishes. Their rows in `content/menu/diet.json` were read from the book's short line of ingredients, before any recipe was written.
+
+- [ ] **The rows are a first reading.** A recipe that adds a bought part (a sauce, a stock, a pastry) can hold more. The writers report where their recipe differs.
+- [ ] **Vegetarian is true for all 127** because the book says its cheeses have vegetarian rennet or are set with acid, and names "vegetarian" before Worcestershire sauce and stock. Labels decide in the shop.
+- [ ] **Halal:** no for Three-Cup Mushrooms (rice wine is written). Undecided for 35: soy sauce, kecap manis, stock, sour cream and crema, wine or cider vinegar, vanilla, bought ice cream, sponge, pastry, sprinkles and bought sauces. The book's Bananas Foster, poached pears and rarebit are written without alcohol.
+- [ ] **Pictures that show more than the book lists:** a scoop of ice cream beside the apple crisp and the blueberry grunt, a flame behind the Bananas Foster, flags in some table pictures. A cook is seen in every fourth picture.
+- [ ] **Dried beans, cassava leaves, hot sugar and deep oil** come up in many of these dishes; the recipes are still to be written and checked.
+- [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.

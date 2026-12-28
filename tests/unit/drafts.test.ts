@@ -17,12 +17,14 @@ const vegetarian = z.object({ vegetarian: z.object({ dishes: z.array(z.string())
   .vegetarian.dishes
 const [known, eaten] = [dishes.parse(json('dishes')), diets.parse(json('diet'))]
 
-test('every dish on The Vegetarian Table has a recipe and no meat, and the first menu goes round twenty countries', () => {
-  assert.equal(vegetarian.length, 60)
-  assert.equal(new Set(vegetarian).size, 60)
+/** The first three menus of the book. Menus 4 to 10 came on 28 December 2026 and their recipes are being written. */
+const FIRST = 60
+test('The Vegetarian Table has no meat, its first three menus have their recipes, and the first goes round twenty countries', () => {
+  assert.equal(vegetarian.length, 200)
+  assert.equal(new Set(vegetarian).size, 200)
   const written = new Set(drafts.map(({ id }) => id))
   assert.deepEqual(
-    vegetarian.filter((id) => !written.has(id)),
+    vegetarian.slice(0, FIRST).filter((id) => !written.has(id)),
     [],
   )
   assert.equal(new Set(vegetarian.slice(0, 20).map((id) => known[id]?.country.join())).size, 20)
@@ -35,10 +37,14 @@ test('the only dishes still to come are named here, with the reason', () => {
   const whole = ['adobo', 'halo', 'kare', 'sinigang'] // These have a recipe in content/recipes.
   const written = new Set([...whole, ...drafts.map(({ id }) => id)])
   // Its stones are heated to 230 °C and closed in a pot. Nobody has shown us that this is safe at home.
+  // The new dishes of the vegetarian menu wait for their recipes and show as "Coming soon" until then.
+  const later = new Set(vegetarian.slice(FIRST))
+  const missing = Object.keys(known).filter((id) => !written.has(id))
   assert.deepEqual(
-    Object.keys(known).filter((id) => !written.has(id)),
+    missing.filter((id) => !later.has(id)),
     ['khorkhog'],
   )
+  assert(missing.length <= 127, 'a dish that had a recipe has lost it')
 })
 test('the place of a dish does not say its country a second time', () => {
   const name = new Intl.DisplayNames('en', { type: 'region' })

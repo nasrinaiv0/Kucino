@@ -806,3 +806,15 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Opening:** the making of the copy is fetched behind the first page and kept, so the code before the app opens stays under its limit (416 of 420 KiB).
 - **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
 - **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.
+
+## 28 December, seven more vegetarian menus (Claude)
+
+- **The Vegetarian Table has 200 dishes instead of 60.** The owner sent menus 4 to 10 of the book: 140 dishes, five pictures each, all 700 there. 127 are new to Kucino (library numbers v060 to v186, in the book's order). 13 were already in Kucino without meat and keep their recipe, their 3D and their pictures: pav bhaji, ema datshi, rømmegrøt, karjalanpiirakat, æbleskiver, Kaiserschmarrn, shopska salata, fërgesë, varenyky with cherries, šaltibarščiai, Eton mess, gulab jamun and mango sticky rice.
+- **A dish of its own where Kucino's has meat or fish:** Poutine with Mushroom Gravy, Vegetarian Welsh Rarebit, Bryndzové Halušky with Smoked Tofu, Vegetable Momo, Three-Cup Mushrooms and Som Tam Jay.
+- **Rømmegrøt has five pictures again.** Its fifth showed cured ham and was hidden; the new one shows the same porridge on the table without it.
+- **Pictures:** 636 new ones, 1200 by 1600, made by `tools/library.ts` as before. Each has its best part chosen by eye, and the cut cards were looked at on sheets.
+- **126 dishes say "Coming soon"** until their recipes are written; they show their pictures and their country. Humita en Cazuela is written, from the owner's page, doubled to four.
+- **What each dish holds** (`diet.json`) is read from the book's line of ingredients only: all vegetarian, as the book means its cheeses; halal is undecided for 35 where a bought thing decides (soy sauce, stock, vinegar, vanilla, ice cream, bought sauces) and no for Three-Cup Mushrooms, which names rice wine.
+- **41 countries are new to Kucino.** Their names come from the phone itself, as for the others; Kucino keeps no list of names or flags.
+- **The menu page is long:** 100 rows of two cards on a phone, about 33 screens. It scrolls as before and loads each picture only when it comes near. It has no parts and no search of its own; nothing was redesigned.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers. The test of dishes still to come allows the new vegetarian ones and nothing else.
