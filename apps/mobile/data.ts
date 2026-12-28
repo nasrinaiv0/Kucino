@@ -290,6 +290,12 @@ export class Kitchen {
       )
     }
     this.active = (await this.recovery?.sessions()) ?? []
+    if (!this.told) {
+      // What this device keeps itself is there before the server has said anything, and without it.
+      const here = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
+      if (!this.saved.length) this.saved = match(lovedHere(), []).loved.filter(here)
+      if (!this.history.length) this.history = joinMeals(readMeals(stored(COOKED)), []).filter(here)
+    }
   }
   async init() {
     await this.#load()
