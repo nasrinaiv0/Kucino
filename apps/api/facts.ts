@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { z } from 'zod'
+import { recipeHealth } from '../../packages/calculation/health.ts'
 import { nutritionOf } from '../../packages/calculation/nutrition.ts'
 import {
   ALLERGENS,
@@ -21,6 +22,28 @@ const named = z.strictObject({ title: z.string(), url: z.url({ protocol: /^https
 const range = z
   .strictObject({ min: z.int().min(0), max: z.int().max(100) })
   .refine(({ min, max }) => min < max)
+/** A food of the USDA table, and how a kitchen measures it. */
+export const food = z.strictObject({
+  /** The food's number and name in the USDA table. */
+  usda: z.string().regex(/^\d{5}$/),
+  listed: z.string(),
+  per100: z.strictObject({
+    energy: value,
+    protein: value,
+    carbs: value,
+    fat: value,
+    saturated: maybe,
+    fibre: maybe,
+    sugar: maybe,
+    sodium: value,
+  }),
+  edible: z.number().positive().max(1).optional(),
+  density: z.number().positive().optional(),
+  measures: z.record(z.string(), z.number().positive()).optional(),
+  similar: z.literal(true).optional(),
+  produce: z.enum(['fresh', 'dried']).optional(),
+  swells: z.number().min(1).optional(),
+})
 export const foodBook = z.strictObject({
   source: named,
   balance: z.strictObject({
@@ -31,28 +54,8 @@ export const foodBook = z.strictObject({
   discarded: z.record(slug, listed),
   instead: z.record(slug, z.record(slug, slug)),
   adds: z.record(slug, z.array(z.enum(NUTRIENTS))),
-  foods: z.record(
-    slug,
-    z.strictObject({
-      /** The food's number and name in the USDA table. */
-      usda: z.string().regex(/^\d{5}$/),
-      listed: z.string(),
-      per100: z.strictObject({
-        energy: value,
-        protein: value,
-        carbs: value,
-        fat: value,
-        saturated: maybe,
-        fibre: maybe,
-        sugar: maybe,
-        sodium: value,
-      }),
-      edible: z.number().positive().max(1).optional(),
-      density: z.number().positive().optional(),
-      measures: z.record(z.string(), z.number().positive()).optional(),
-      similar: z.literal(true).optional(),
-    }),
-  ),
+  boiled: z.record(slug, listed).optional(),
+  foods: z.record(slug, food),
 })
 const allergen = z.array(z.enum(ALLERGENS)).optional()
 export const allergenBook = z.strictObject({
@@ -86,6 +89,7 @@ export class Facts {
   }
   of(recipe: Recipe): DishFacts {
     return {
+      health: recipeHealth(recipe, this.#foods, this.#sizes),
       allergens: allergensOf(
         recipe.ingredients.map(({ ingredientId }) => ingredientId),
         this.#allergens,
