@@ -29,8 +29,6 @@ export type FoodBook = {
   instead: Record<string, Record<string, string>>
   /** What an ingredient would clearly have added, for when it has to be left out. */
   adds: Record<string, readonly Nutrient[]>
-  /** By recipe, the dry lines boiled in water that is poured away: they weigh more when eaten. */
-  boiled?: Record<string, readonly string[]> | undefined
 }
 /** What the planner already knows about the size of one unit. */
 export type Sizes = Record<string, { unit: string; measures: Record<string, string> }>
@@ -126,47 +124,27 @@ export type Gathered = {
   uncounted: string[]
   similar: string[]
   more: Set<Nutrient>
-  /** Water or ice the dish keeps, without an amount: nobody can say what the dish weighs. */
-  unweighed: boolean
-  /** Lines that are eaten and could not be counted. */
-  unplaced: number
 }
 /**
  * Adds up what the raw ingredients hold. Nothing is guessed: a line without an amount, or without
- * a food in the tables, is named and left out. Water brings weight and nothing else.
+ * a food in the tables, is named and left out.
  */
 export function gather(recipe: Recipe, book: FoodBook, sizes: Sizes): Gathered {
   const onto = pile()
-  const found: Gathered = {
-    pile: onto,
-    counted: 0,
-    uncounted: [],
-    similar: [],
-    more: new Set(),
-    unweighed: false,
-    unplaced: 0,
-  }
+  const found: Gathered = { pile: onto, counted: 0, uncounted: [], similar: [], more: new Set() }
   for (const line of recipe.ingredients) {
     const id = book.instead[recipe.id]?.[line.ingredientId] ?? line.ingredientId
     const food = book.foods[id]
-    const kept = !book.discarded[recipe.id]?.includes(line.id)
-    const grams = food && kept ? eaten(line, food, sizes) : null
-    if (book.nothing.includes(id)) {
-      if (food && grams !== null) heap(onto, food, grams)
-      else if (kept) found.unweighed = true
-      continue
-    }
+    if (book.nothing.includes(id)) continue
+    const grams = food && !book.discarded[recipe.id]?.includes(line.id) ? eaten(line, food, sizes) : null
     if (!food || grams === null) {
       found.uncounted.push(line.id)
-      if (kept) found.unplaced++
       for (const name of book.adds[id] ?? []) found.more.add(name)
       continue
     }
     found.counted++
     if (food.similar) found.similar.push(line.id)
     heap(onto, food, grams)
-    const swollen = book.boiled?.[recipe.id]?.includes(line.id) ? (food.swells ?? 1) - 1 : 0
-    if (swollen > 0) onto.grams += grams * swollen
   }
   return found
 }

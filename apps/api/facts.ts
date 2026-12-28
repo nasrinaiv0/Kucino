@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { z } from 'zod'
-import { recipeHealth } from '../../packages/calculation/health.ts'
+import { type MenuBook, recipeHealth } from '../../packages/calculation/health.ts'
 import { nutritionOf } from '../../packages/calculation/nutrition.ts'
 import {
   ALLERGENS,
@@ -54,9 +54,34 @@ export const foodBook = z.strictObject({
   discarded: z.record(slug, listed),
   instead: z.record(slug, z.record(slug, slug)),
   adds: z.record(slug, z.array(z.enum(NUTRIENTS))),
-  boiled: z.record(slug, listed).optional(),
   foods: z.record(slug, food),
 })
+const FOODS = 'content/menu/foods.json'
+const share = z.number().min(0).max(1)
+const decision = z.strictObject({
+  food: z.string().optional(),
+  keep: z.union([share, z.string()]).optional(),
+  boiled: z.literal(true).optional(),
+  grams: z.number().positive().optional(),
+  shrinks: share.positive().optional(),
+  as: slug.optional(),
+  between: z.tuple([z.number().nonnegative(), z.number().positive()]).optional(),
+  unknown: z.literal(true).optional(),
+  why: z.string().optional(),
+})
+/** What the menu's recipes are counted with (packages/calculation/health.ts says what each part means). */
+export const menuBook = z.strictObject({
+  source: named,
+  rule: named,
+  rules: z.record(z.string(), z.number().nonnegative()),
+  foods: z.record(slug, food),
+  names: z.record(z.string(), z.record(slug, share.positive())),
+  lines: z.record(slug, z.record(z.string().regex(/^(\*|\d+\.\d+)$/), decision)),
+  priced: z.record(slug, z.record(z.string(), decision)),
+})
+export function readMenuBook(file = FOODS): MenuBook | null {
+  return existsSync(file) ? menuBook.parse(JSON.parse(readFileSync(file, 'utf8'))) : null
+}
 const allergen = z.array(z.enum(ALLERGENS)).optional()
 export const allergenBook = z.strictObject({
   foods: z.record(slug, z.strictObject({ contains: allergen, may: allergen })),
@@ -75,6 +100,7 @@ export class Facts {
   #halal = z.record(slug, z.enum(HALAL)).parse(load('halal'))
   #sizes = sizes.parse(load('prices')).items
   #meals = meals.parse(load('meals'))
+  #menu = readMenuBook()
   /** What "balanced" means, and who says so. */
   get balance(): Balance {
     return this.#foods.balance
@@ -87,9 +113,14 @@ export class Facts {
   suits(ingredients: readonly string[], diet: Diet) {
     return suits(suitedTo(ingredients, { halal: this.#halal, allergens: this.#allergens }), diet)
   }
+  /** How healthy a priced recipe is, or why nobody can say. */
+  health(recipe: Recipe) {
+    const feeds = this.#meals[recipe.id]?.feeds ?? null
+    return recipeHealth(recipe, this.#foods, this.#sizes, this.#menu, feeds)
+  }
   of(recipe: Recipe): DishFacts {
     return {
-      health: recipeHealth(recipe, this.#foods, this.#sizes),
+      health: this.health(recipe).health,
       allergens: allergensOf(
         recipe.ingredients.map(({ ingredientId }) => ingredientId),
         this.#allergens,

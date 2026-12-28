@@ -14,7 +14,7 @@ import { NUTRIENTS, type Nutrient } from '../packages/contracts/nutrition.ts'
 
 const FILE = process.argv[3] ?? 'content/nutrition.json'
 /** The menu's file is long: it keeps one food, one name and one recipe on a line. */
-const LONG = ['foods', 'names', 'lines']
+const LONG = ['foods', 'names', 'lines', 'priced']
 const FIELDS = 53
 /** Where each value stands in a line of the table. */
 const COLUMN: Record<Nutrient, number> = {

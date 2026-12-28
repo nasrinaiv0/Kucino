@@ -17,7 +17,7 @@ In the UK model a food with 4 points or more is "less healthy". 4 points is 62 %
 ## What is counted
 
 - **Menu recipes** (`content/menu/recipes`): `content/menu/foods.json` gives every food a recipe names a food of the USDA National Nutrient Database, Release 28, or a mix of them, or nothing (bay, whole spices, bones). The values for 100 g are copied by `node tools/nutrition.ts ABBREV.txt content/menu/foods.json` and never typed. 52 of the 473 foods are a similar food because the table does not list theirs; 34 names are a mix (kecap manis as soy sauce and sugar, desalted cod as fresh cod with a little salt cod).
-- **Priced recipes** (`content/recipes`): `content/nutrition.json`, through the same adder (`gather` and `heap` in `packages/calculation/nutrition.ts`).
+- **Priced recipes** (`content/recipes`): the foods of `content/nutrition.json`, the ones the serving on the page is counted with, put on the pile by the same adder (`heap` in `packages/calculation/nutrition.ts`). What is decided about their lines stands in `priced` of `content/menu/foods.json`, beside the menu's decisions, and a line whose food `content/nutrition.json` lacks is counted as a food of the menu's list (`as`). The decisions change the percentage only: the serving the page shows is worked out as before.
 - **Fruit, vegetables, pulses and nuts** are marked `produce` on the food. Dried ones count double; pulses boiled and drained count at their boiled weight. Potatoes, cassava, yam, plantain, coconut, seeds, tofu, juice and jam are not marked. Olives, mushrooms and tomato puree are.
 - **Weight** is the weight of what goes in, with the decisions below. A line that gives its weight a second way (`also`) is counted by that weight.
 
@@ -37,15 +37,36 @@ In the UK model a food with 4 points or more is "less healthy". 4 points is 62 %
 | a share | part of a line, as the steps say: "250 ml of the cooking water is kept" | 12 |
 | `shrinks` | weight lost in cooking dry: potatoes fried from raw 0.55, grilled or roasted meat 0.75, a baked dish 0.88 | 81 |
 | `grams` | a weight the recipe gives in words, or a stated guess for a piece | 20 |
+| `between` | no amount in the recipe: the fewest and the most grams that could be eaten. The dish gets its percentage if no single point moves from one end to the other, the lower end if the two are at most 6 apart, and none beyond that | priced recipes only, 13 |
 | `unknown` | nobody can tell how much is eaten: no percentage | 13 |
 
 The shares are rules of thumb, not measurements. 5 % for deep-frying oil is the middle of what the owner's book implies for 18 fried dishes, so those dishes cannot also be used to check it. The cooking losses are typical figures from memory and were not checked against an opened source.
 
 ## When there is no percentage
 
-A dish gets none when a food is not in the list, a line has no amount and no decision, the recipe changed since a line was decided, or a decision says `unknown`. 13 of the 483 menu recipes have none: eight fry in oil without an amount (agedashi tofu, akara, alloco, hummus with falafel, luqaimat, peixinhos da horta, smažený sýr, ta'ameya), three sit in a sugar syrup that is partly left (gulab jamun, rasmalai, poached pears), roujiamo leaves a salty braising liquid, and tonkotsu ramen gets its fat from bones the table does not list. Of the 12 priced recipes only two have every eaten line counted and weighed (aglio e olio 74, lemon gelato 54); the others have broth, oil or salt without an amount, or foods the table lacks.
+A dish gets none when a food is not in the list, a line has no amount and no decision, the recipe changed since a line was decided, or a decision says `unknown`. 13 of the 483 menu recipes have none: eight fry in oil without an amount (agedashi tofu, akara, alloco, hummus with falafel, luqaimat, peixinhos da horta, smažený sýr, ta'ameya), three sit in a sugar syrup that is partly left (gulab jamun, rasmalai, poached pears), roujiamo leaves a salty braising liquid, and tonkotsu ramen gets its fat from bones the table does not list.
+
 
 46 other lines without an amount (a pinch of saffron, pepper to taste, sugar for dusting) are left out and the dish keeps its percentage.
+
+## The twelve priced recipes
+
+| Recipe | Percentage | Behind it |
+| --- | --- | --- |
+| Aglio e olio | 72 | the pasta water is poured away, the spaghetti weighs what it takes up, a tenth of the salt of the water stays |
+| Lemon gelato | 54 | sugar, water and lemon, all eaten |
+| Pears in syrup | 74 | all of the syrup is served; "a tiny drop" of water is between none and a tablespoon, and the percentage is the same at both ends |
+| Tinola | 68 | 4 cups of rice rinse water count as water and stay as broth; chili leaves are counted as 15 g of spinach |
+| Adobo | none | the oil for browning has no amount: 64 with none, 48 with 3 tablespoons, too far apart. The rice under it has no amount and is left out |
+| Sinigang, pork | 62 | the lower end. "Cover the meat with water" and tamarind paste without an amount: 62 to 64 between 1 and 3 litres. Salt to taste is 1.5 g a person |
+| Sinigang, beef | 68 | the same: 68 to 70 |
+| Sinigang, chicken | 68 | the same: 68 to 72 |
+| Sinigang, lamb | 66 | the same: 66 to 70 |
+| Kare-kare | 66 | the lower end. The steps do not say whether the oxtail's broth goes into the sauce, and fish sauce is to taste: 66 to 70. Banana blossom is counted as cabbage; rice and shrimp paste on the side are left out |
+| Pancit | 62 | the lower end. Nobody can say how much soaking water the noodles take up: 62 to 64 |
+| Halo-halo | none | nata de coco, kaong and ube jam are sweetened and not in the food table |
+
+Where a line has no amount the dish is weighed at the two ends of what is open, and `recipeHealth` keeps both as `span`. If no point moves between them the percentage is simply that. If the ends lie at most 6 percentage points apart (`CLOSE` in `packages/calculation/health.ts`) the lower end is the dish's percentage: it is an estimate anyway, and this way it never flatters. That gives one to the four sinigang, kare-kare and pancit; pork sinigang and pancit are yellow at 62 although their upper end, 64, is green. Further apart there is none: adobo runs from 48 to 64. Halo-halo has none because three of its foods are not in the table. So ten of the twelve have a percentage. The 6 was decided by the session that draws the ring on 29 December 2026 and waits for Codex to confirm. The rule holds for the priced recipes only; the menu has no `between` lines.
 
 ## What makes the numbers kinder or harsher than the plate
 

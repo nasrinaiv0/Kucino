@@ -31,8 +31,7 @@
   ],
   "discarded": {
     "aglio": [
-      "salt",
-      "water"
+      "salt"
     ]
   },
   "instead": {
@@ -785,10 +784,5 @@
         "sodium": 3
       }
     }
-  },
-  "boiled": {
-    "aglio": [
-      "spaghetti"
-    ]
   }
 }

@@ -1,13 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { z } from 'zod'
 import { serveDraft } from '../../packages/calculation/draft.ts'
 import { draftHealth, type MenuBook, type Worked } from '../../packages/calculation/health.ts'
 import { validPortions } from '../../packages/calculation/scale.ts'
 import type { Locale } from '../../packages/contracts/cooking.ts'
 import type { Draft } from '../../packages/contracts/draft.ts'
-import { slug } from '../../packages/domain/catalog.ts'
 import { parseDraft } from '../../packages/domain/draft.ts'
-import { food } from './facts.ts'
+import { menuBook, readMenuBook } from './facts.ts'
+
+export { menuBook, readMenuBook }
+
 import { StoreError } from './store.ts'
 
 const DIRECTORY = 'content/menu/recipes'
@@ -19,36 +20,6 @@ export function readDrafts(directory = DIRECTORY): Draft[] {
     if (file !== `${draft.id}.json`) throw new Error(`Incorrect recipe file ${file}`)
     return draft
   })
-}
-const FOODS = 'content/menu/foods.json'
-const named = z.strictObject({ title: z.string(), url: z.url({ protocol: /^https$/ }) })
-const share = z.number().min(0).max(1)
-/** What the menu's recipes are counted with (packages/calculation/health.ts says what each part means). */
-export const menuBook = z.strictObject({
-  source: named,
-  rule: named,
-  rules: z.record(z.string(), z.number().nonnegative()),
-  foods: z.record(slug, food),
-  names: z.record(z.string(), z.record(slug, share.positive())),
-  lines: z.record(
-    slug,
-    z.record(
-      z.string().regex(/^(\*|\d+\.\d+)$/),
-      z.strictObject({
-        food: z.string().optional(),
-        keep: z.union([share, z.string()]).optional(),
-        boiled: z.literal(true).optional(),
-        grams: z.number().positive().optional(),
-        shrinks: share.positive().optional(),
-        as: slug.optional(),
-        unknown: z.literal(true).optional(),
-        why: z.string().optional(),
-      }),
-    ),
-  ),
-})
-export function readMenuBook(file = FOODS): MenuBook | null {
-  return existsSync(file) ? menuBook.parse(JSON.parse(readFileSync(file, 'utf8'))) : null
 }
 /** The recipes of the dishes on a menu. They are the same for everyone. */
 export class Drafts {
