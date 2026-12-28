@@ -20,6 +20,11 @@ type Look = Pick<Curve, 'depth'> & {
   blur: number
   /** How far the colours part at the edge, as a share of the reach. */
   split: number
+  /** Room around it for a piece that stretches, as a share of its size. It costs, so only there. */
+  spare: number
+  /** Dots of the shape for each px. The page hands the shape on with every frame it scrolls: one
+     dot is as cheap as frosted glass, three cost it more than twice the work. */
+  fine: number
 }
 /** As deep and as strong for its size as React Bits' glass surface, which the owner chose. */
 const DEEPEST = 20
@@ -28,15 +33,22 @@ const pane = (thin: number): Look => ({
   reach: Math.min(thin * 0.5, DEEPEST * 3),
   blur: 2,
   split: 0,
+  spare: 0,
+  fine: 1,
 })
 /** What a finger lifts off the open tab: clear, and bent so little that the edge of the bar shows
     in it as well, with a fine rainbow along it. */
-const drop = (thin: number): Look => ({ depth: thin * 0.2, reach: thin * 0.07, blur: 0.4, split: 0.5 })
+const drop = (thin: number): Look => ({
+  depth: thin * 0.2,
+  reach: thin * 0.07,
+  blur: 0.7,
+  split: 0.28,
+  spare: 0.25,
+  fine: 3,
+})
 const LOOKS = { glass: pane, lens: drop } as const
 type Kind = keyof typeof LOOKS
 
-const FINEST = 3
-const SPARE = 0.25
 let shelf: SVGSVGElement | undefined
 const made = new Map<string, Promise<string>>()
 
@@ -79,8 +91,7 @@ function bending({ reach, split }: Look) {
 }
 async function make(id: string, size: Size, look: Look) {
   const { width, height } = size
-  // As fine as the screen, or the bend has steps in it.
-  const fine = Math.min(FINEST, Math.max(1, Math.ceil(devicePixelRatio)))
+  const { fine } = look
   const dots = { width: width * fine, height: height * fine }
   const pen = new OffscreenCanvas(dots.width, dots.height)
   const image = new ImageData(
@@ -97,30 +108,35 @@ async function make(id: string, size: Size, look: Look) {
     shelf.setAttribute('aria-hidden', 'true')
     document.body.append(shelf)
   }
-  const map = part('feImage', { ...whole, href, preserveAspectRatio: 'none', result: 'curve' })
+  const map = (result: string) => part('feImage', { ...whole, href, preserveAspectRatio: 'none', result })
+  // Light goes straight through where a stretched piece is larger than its shape.
+  const shaped = look.spare
+    ? [
+        map('curve'),
+        part('feFlood', { 'flood-color': '#808080', result: 'straight' }),
+        part(
+          'feMerge',
+          { result: 'shape' },
+          part('feMergeNode', { in: 'straight' }),
+          part('feMergeNode', { in: 'curve' }),
+        ),
+      ]
+    : [map('shape')]
   shelf.append(
     part(
       'filter',
       {
-        x: -width * SPARE,
-        y: -height * SPARE,
-        width: width * (1 + 2 * SPARE),
-        height: height * (1 + 2 * SPARE),
+        x: -width * look.spare,
+        y: -height * look.spare,
+        width: width * (1 + 2 * look.spare),
+        height: height * (1 + 2 * look.spare),
         id,
         filterUnits: 'userSpaceOnUse',
         primitiveUnits: 'userSpaceOnUse',
         'color-interpolation-filters': 'sRGB',
       },
       part('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: look.blur, result: 'soft' }),
-      map,
-      // Light goes straight through where a stretched drop is larger than its shape.
-      part('feFlood', { 'flood-color': '#808080', result: 'straight' }),
-      part(
-        'feMerge',
-        { result: 'shape' },
-        part('feMergeNode', { in: 'straight' }),
-        part('feMergeNode', { in: 'curve' }),
-      ),
+      ...shaped,
       ...bending(look),
     ),
   )

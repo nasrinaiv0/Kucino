@@ -334,30 +334,43 @@
     text-align: start;
     color: var(--brand);
   }
+  /* As wide as the switch of iOS. Under a finger its knob stands proud and turns to clear glass. */
   .toggle-track {
     flex: none;
-    width: 52px;
-    height: 32px;
-    padding: 3px;
-    border-radius: 16px;
+    width: 62px;
+    height: 28px;
+    padding: 2px;
+    border-radius: 14px;
     background: color-mix(in srgb, var(--brand) 24%, transparent);
     transition: background-color 0.25s var(--ease);
   }
   .toggle-track i {
     display: block;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
+    width: 38px;
+    height: 24px;
+    border-radius: 12px;
     background: #fff;
-    transition: transform 0.3s var(--ease);
+    transition:
+      transform 0.3s var(--ease),
+      scale 0.3s var(--spring),
+      background-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
   }
-  .toggle[aria-checked="true"] .toggle-track {
+  :is(.toggle, .set-row):active > .toggle-track i {
+    scale: 1.4;
+    background: #ffffff2e;
+    box-shadow:
+      inset 1px 1px 1.5px -0.5px #ffffffe6,
+      inset -1px -1px 1.5px -0.5px #ffffff99,
+      0 3px 10px #00000029;
+  }
+  [aria-checked="true"] > .toggle-track {
     background: var(--action);
   }
-  .toggle[aria-checked="true"] .toggle-track i {
+  [aria-checked="true"] > .toggle-track i {
     transform: translateX(20px);
   }
-  [dir="rtl"] .toggle[aria-checked="true"] .toggle-track i {
+  [dir="rtl"] [aria-checked="true"] > .toggle-track i {
     transform: translateX(-20px);
   }
   .plan-note {
