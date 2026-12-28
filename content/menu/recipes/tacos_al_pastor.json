@@ -1,0 +1,307 @@
+{
+  "id": "tacos_al_pastor",
+  "about": {
+    "en": "Strips of pork in a red chile and achiote marinade with browned pineapple, onion and cilantro on corn tortillas. Good with chile de árbol salsa and radishes.",
+    "fil": "Manipis na hiwa ng baboy sa marinade na sili at achiote, may sinunog-sunog na pinya, sibuyas at wansoy sa corn tortilla. Masarap kasama ang salsa at labanos.",
+    "it": "Striscioline di maiale marinate con peperoncino e achiote, ananas rosolato, cipolla e coriandolo su tortillas di mais. Ottimi con salsa piccante e ravanelli."
+  },
+  "drink": {
+    "en": "Hibiscus cooler",
+    "fil": "Malamig na hibiscus",
+    "it": "Bibita fredda all'ibisco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 32,
+    "wait": 180
+  },
+  "place": {
+    "en": "Central Mexico",
+    "fil": "Gitnang Mexico",
+    "it": "Messico centrale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Boneless pork shoulder steaks",
+            "fil": "Steak ng kasim ng baboy, walang buto",
+            "it": "Bistecche di spalla di maiale disossata"
+          },
+          "amount": {
+            "min": "650",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 1 cm thick",
+            "fil": "mga 1 cm ang kapal",
+            "it": "spesse circa 1 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried guajillo chiles",
+            "fil": "Tuyong guajillo chili",
+            "it": "Peperoncini guajillo secchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Achiote paste",
+            "fil": "Achiote paste",
+            "it": "Pasta di achiote"
+          },
+          "amount": {
+            "min": "25",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Bitter orange juice",
+            "fil": "Katas ng maasim na orange",
+            "it": "Succo di arancia amara"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "or 30 ml each orange juice, lime juice and white vinegar",
+            "fil": "o tig-30 ml ng orange juice, katas ng dayap at suka",
+            "it": "oppure 30 ml ciascuno di succo d'arancia, lime e aceto bianco"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cumin",
+            "fil": "Giniling na cumin",
+            "it": "Cumino in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Cinnamon powder",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine salt",
+            "fil": "Pinong asin",
+            "it": "Sale fino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Pineapple slices",
+            "fil": "Hiwa ng pinya",
+            "it": "Fette di ananas"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Corn tortillas",
+            "fil": "Corn tortilla",
+            "it": "Tortillas di mais"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "White onion",
+            "fil": "Puting sibuyas",
+            "it": "Cipolla bianca"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang maliliit",
+            "it": "a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cilantro",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in wedges",
+            "fil": "hiniwang pahaba",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Remove chile stems and seeds. Toast briefly until fragrant, then simmer in the water for 12 minutes. Drain.",
+        "fil": "Alisin ang tangkay at buto ng sili. Isangag sandali hanggang bumango, saka pakuluan sa tubig nang 12 minuto. Salain.",
+        "it": "Togli piccioli e semi ai peperoncini. Tostali un attimo, poi falli sobbollire nell'acqua per 12 minuti. Scolali."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Blend chiles with achiote, juice, garlic, cumin, cinnamon and salt. Let the sauce cool.",
+        "fil": "I-blender ang sili, achiote, katas, bawang, cumin, cinnamon at asin. Palamigin ang sauce.",
+        "it": "Frulla i peperoncini con achiote, succo, aglio, cumino, cannella e sale. Lascia raffreddare la salsa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Coat the pork with the sauce. Cover and keep in the fridge for 3 hours.",
+        "fil": "Pahiran ng sauce ang baboy. Takpan at ilagay sa ref nang 3 oras.",
+        "it": "Ricopri il maiale con la salsa. Copri e tieni in frigo per 3 ore."
+      },
+      "minutes": 180
+    },
+    {
+      "text": {
+        "en": "Brown the pineapple in half of the oil, about 3 minutes each side. Dice it on a clean board.",
+        "fil": "Iprito ang pinya sa kalahati ng mantika, mga 3 minuto bawat side. Hiwain sa malinis na sangkalan.",
+        "it": "Rosola l'ananas in metà dell'olio, circa 3 minuti per lato. Taglialo a cubetti su un tagliere pulito."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Scrape off extra sauce. Sear the pork in the remaining oil in small batches, 2 to 4 minutes each side.",
+        "fil": "Kayurin ang sobrang sauce. Iprito ang baboy sa natirang mantika nang paunti-unti, 2 hanggang 4 na minuto bawat side.",
+        "it": "Togli la salsa in eccesso. Rosola il maiale nell'olio rimasto, poco per volta, da 2 a 4 minuti per lato."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Push a thermometer in from the side: the middle must read 63°C, or cook longer. Rest the pork on a clean plate for 3 minutes.",
+        "fil": "Itusok ang thermometer mula sa gilid: dapat 63°C ang gitna, kung hindi lutuin pa. Ipahinga ang baboy sa malinis na plato nang 3 minuto.",
+        "it": "Infila il termometro di lato: il centro deve segnare 63°C, altrimenti cuoci ancora. Fai riposare la carne su un piatto pulito 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Cut the pork into thin strips. Warm the tortillas in the clean pan.",
+        "fil": "Hiwain ang baboy nang manipis. Initin ang tortilla sa malinis na kawali.",
+        "it": "Taglia il maiale a striscioline. Scalda le tortillas nella padella pulita."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill the tortillas with pork, pineapple, onion and cilantro. Serve with lime wedges.",
+        "fil": "Lagyan ang tortilla ng baboy, pinya, sibuyas at wansoy. Ihain kasama ang dayap.",
+        "it": "Farcisci le tortillas con maiale, ananas, cipolla e coriandolo. Servi con gli spicchi di lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the pork to at least 63°C in the middle and rest it 3 minutes. Throw away the marinade that touched raw meat, use clean tongs and boards for cooked food, and put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang baboy hanggang hindi bababa sa 63°C sa gitna at ipahinga nang 3 minuto. Itapon ang marinade na nadikit sa hilaw na karne, gumamit ng malinis na sipit at sangkalan sa luto, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il maiale ad almeno 63°C al centro e lascialo riposare 3 minuti. Butta la marinata che ha toccato la carne cruda, usa pinze e taglieri puliti per il cotto e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/patis-tacos-al-pastor/jdtnyzq9a",
+      "title": "Tacos al pastor"
+    },
+    {
+      "url": "https://www.dinneratthezoo.com/tacos-al-pastor/",
+      "title": "Tacos al Pastor"
+    },
+    {
+      "url": "https://tastesbetterfromscratch.com/tacos-al-pastor/",
+      "title": "Tacos al Pastor"
+    }
+  ],
+  "unsure": "Amounts, times and temperature follow the North American Culinary Encyclopedia, which says it is not kitchen tested. This is a pan version, not a turning spit. The chile de árbol salsa and radishes it suggests beside the tacos have no recipe here, and the drink is our choice. Only search extracts of the other recipes were read, and nobody has cooked this yet."
+}

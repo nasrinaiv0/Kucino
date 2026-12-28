@@ -1,0 +1,275 @@
+{
+  "id": "kuku_sabzi",
+  "about": {
+    "en": "A thick, deep green egg cake full of parsley, coriander, dill and chives, with walnuts and tart barberries. Served with yogurt and flatbread.",
+    "fil": "Makapal at berdeng-berdeng torta na puno ng parsley, wansoy, dill at chives, may walnut at maasim na barberry. Kasama ang yogurt at flatbread.",
+    "it": "Una frittata alta e verde scuro, piena di prezzemolo, coriandolo, aneto ed erba cipollina, con noci e crespino aspro. Servita con yogurt e pane piatto."
+  },
+  "drink": {
+    "en": "Mint doogh (salted yogurt drink)",
+    "fil": "Mint doogh (maalat na inuming yogurt na may mint)",
+    "it": "Doogh alla menta (bevanda salata di yogurt)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 25,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves and tender stems",
+            "fil": "dahon at malambot na tangkay",
+            "it": "foglie e gambi teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves and tender stems",
+            "fil": "dahon at malambot na tangkay",
+            "it": "foglie e gambi teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Dill",
+            "fil": "Dill",
+            "it": "Aneto"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "without thick stems",
+            "fil": "walang makapal na tangkay",
+            "it": "senza gambi grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Chives",
+            "fil": "Chives (kutsay)",
+            "it": "Erba cipollina"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried barberries",
+            "fil": "Tuyong barberry",
+            "it": "Crespino secco (barberry)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted walnuts",
+            "fil": "Na-toast na walnut",
+            "it": "Noci tostate"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped, a few pieces kept larger",
+            "fil": "tinadtad, magtira ng ilang malalaking piraso",
+            "it": "tritate, con alcuni pezzi più grandi"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Luyang dilaw (turmeric)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "without gelatine",
+            "fil": "walang gelatine",
+            "it": "senza gelatina"
+          }
+        },
+        {
+          "food": {
+            "en": "Flatbread",
+            "fil": "Flatbread",
+            "it": "Pane piatto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "made with oil, without lard",
+            "fil": "gawa sa mantika, walang mantika ng baboy",
+            "it": "fatto con olio, senza strutto"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the barberries and drain. Wash the herbs, dry them very well and chop them finely.",
+        "fil": "Banlawan at salain ang barberry. Hugasan ang herbs, patuyuing mabuti at tadtarin nang pino.",
+        "it": "Sciacqua e scola il crespino. Lava le erbe, asciugale molto bene e tritale fini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 180°C. Beat the eggs with the turmeric and salt.",
+        "fil": "Painitin ang oven sa 180°C. Batihin ang itlog kasama ang turmeric at asin.",
+        "it": "Scalda il forno a 180°C. Sbatti le uova con curcuma e sale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold in the herbs, most of the walnuts and most of the barberries.",
+        "fil": "Ihalo ang herbs, karamihan ng walnut at karamihan ng barberry.",
+        "it": "Incorpora le erbe, quasi tutte le noci e quasi tutto il crespino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Warm the oil in a 28 cm ovenproof pan. Spread in the mixture and cook on medium low heat.",
+        "fil": "Painitin ang mantika sa 28 cm na kawaling puwede sa oven. Ilatag ang halo at lutuin sa mahina-katamtamang apoy.",
+        "it": "Scalda l'olio in una padella da forno di 28 cm. Stendi il composto e cuoci a fuoco medio-basso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Bake until the middle is set and reaches 71°C on a thermometer.",
+        "fil": "I-bake hanggang buo ang gitna at umabot ng 71°C sa thermometer.",
+        "it": "Inforna finché il centro è sodo e raggiunge 71°C al termometro."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Rest for 5 minutes. Turn out onto a plate and cut into 8 wedges.",
+        "fil": "Palipasin nang 5 minuto. Itaob sa plato at hiwain sa 8 tatsulok.",
+        "it": "Lascia riposare 5 minuti. Capovolgi su un piatto e taglia in 8 spicchi."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Scatter the kept walnuts and barberries on top. Serve with the yogurt and flatbread.",
+        "fil": "Ibudbod sa ibabaw ang itinirang walnut at barberry. Ihain kasama ang yogurt at flatbread.",
+        "it": "Cospargi le noci e il crespino tenuti da parte. Servi con yogurt e pane."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The middle must reach 71°C so the eggs are cooked. The pan handle stays very hot after the oven, so hold it with a dry cloth. Put leftovers in the fridge within 2 hours.",
+    "fil": "Dapat umabot ng 71°C ang gitna para luto ang itlog. Napakainit pa ng hawakan ng kawali paglabas sa oven, kaya hawakan gamit ang tuyong basahan. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il centro deve arrivare a 71°C perché le uova siano cotte. Il manico della padella resta rovente dopo il forno: prendilo con un panno asciutto. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/kuku-sabzi-persian-herb-frittata-11946133",
+      "title": "Kuku Sabzi (Persian Herb Frittata)"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/persian-omelette-kuku-sabzi",
+      "title": "Persian omelette (kuku sabzi)"
+    },
+    {
+      "url": "https://foodwise.org/recipes/kuku-sabzi",
+      "title": "Kuku Sabzi"
+    }
+  ],
+  "unsure": "Based on The Vegetarian Table, Menu 03, doubled to serve four. The 28 cm pan keeps the same thickness as the book's 20 cm pan for two. The herb weights are as bought, before chopping. The photos show walnuts and barberries on top, so some are scattered on at the end. Turning it out to show the browned side is a choice. Only search extracts of the compared pages were read, and nobody has cooked this yet."
+}

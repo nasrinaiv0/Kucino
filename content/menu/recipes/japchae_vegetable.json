@@ -1,0 +1,226 @@
+{
+  "id": "japchae_vegetable",
+  "about": {
+    "en": "Glossy sweet potato noodles tossed with spinach, shiitake and carrot in soy and sesame oil. A Korean dish for sharing.",
+    "fil": "Makintab na sweet potato noodles na may spinach, shiitake at carrot sa toyo at sesame oil. Lutuing Koreano na pang-salo-salo.",
+    "it": "Lucidi spaghetti di patata dolce con spinaci, shiitake e carota, conditi con soia e olio di sesamo. Un piatto coreano da condividere."
+  },
+  "drink": {
+    "en": "Citron tea",
+    "fil": "Citron tea (yuja tea)",
+    "it": "Tè al cedro yuja"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 20,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sweet potato glass noodles",
+            "fil": "Sweet potato noodles (dangmyeon)",
+            "it": "Spaghetti di amido di patata dolce (dangmyeon)"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the noodles",
+            "fil": "para sa noodles",
+            "it": "per gli spaghetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed well",
+            "fil": "hinugasang mabuti",
+            "it": "lavati bene"
+          }
+        },
+        {
+          "food": {
+            "en": "Shiitake mushrooms",
+            "fil": "Shiitake mushrooms",
+            "it": "Funghi shiitake"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "stems removed, sliced",
+            "fil": "tinanggalan ng tangkay, hiniwa",
+            "it": "senza gambo, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Carrot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin matchsticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a fiammifero"
+          }
+        },
+        {
+          "food": {
+            "en": "Neutral cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo tostato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Sinangag na linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the noodles in the water following the packet, until soft but springy. Drain, rinse briefly and snip shorter with scissors.",
+        "fil": "Pakuluan ang noodles sa tubig ayon sa pakete hanggang malambot pero makunat. Patuluin, banlawan sandali at gupitin nang mas maikli.",
+        "it": "Lessa gli spaghetti nell'acqua seguendo la confezione, morbidi ma elastici. Scola, sciacqua un attimo e accorciali con le forbici."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toss the noodles with half of the sesame oil so they do not stick.",
+        "fil": "Ihalo ang kalahati ng sesame oil sa noodles para hindi magdikit.",
+        "it": "Condisci gli spaghetti con metà dell'olio di sesamo perché non si attacchino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a wide pan. Stir-fry the mushrooms and carrots until the mushrooms are cooked through and browned.",
+        "fil": "Painitin ang mantika sa malapad na kawali. Igisa ang mushrooms at carrot hanggang lutong-luto at medyo brown ang mushrooms.",
+        "it": "Scalda l'olio in una padella larga. Salta funghi e carote finché i funghi sono ben cotti e dorati."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the spinach and stir until just wilted.",
+        "fil": "Idagdag ang spinach at haluin hanggang kalalanta lang.",
+        "it": "Unisci gli spinaci e mescola finché sono appena appassiti."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the noodles, soy sauce, sugar and the rest of the sesame oil. Toss over heat until glossy and hot.",
+        "fil": "Ilagay ang noodles, toyo, asukal at natirang sesame oil. Haluin sa apoy hanggang makintab at mainit.",
+        "it": "Unisci spaghetti, salsa di soia, zucchero e l'olio di sesamo rimasto. Salta sul fuoco finché sono lucidi e caldi."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Scatter with sesame seeds and serve warm.",
+        "fil": "Budburan ng linga at ihain nang mainit-init.",
+        "it": "Spargi i semi di sesamo e servi tiepido."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook shiitake all the way through, because raw or half-cooked shiitake can cause a skin rash. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuing mabuti ang shiitake, dahil ang hilaw o bahagyang lutong shiitake ay puwedeng magdulot ng pantal. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci bene gli shiitake: crudi o poco cotti possono causare un'eruzione cutanea. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://pickledplum.com/japchae-recipe/",
+      "title": "Japchae Recipe"
+    },
+    {
+      "url": "https://alexandracooks.com/2019/12/01/vegetarian-japchae-korean-glass-noodles/",
+      "title": "Vegetarian Japchae (Korean Glass Noodles)"
+    },
+    {
+      "url": "https://www.tastingtable.com/1505427/mushroom-and-veggie-japchae-recipe",
+      "title": "Mushroom And Veggie Japchae Recipe"
+    }
+  ],
+  "unsure": "From The Vegetarian Table, Menu 02 (the owner's book), doubled from two servings to four. The ingredients picture shows brown long-stemmed mushrooms, the finished pictures show shiitake: shiitake is used. Sesame seeds are in the pictures but not the book. Garlic and onion, common in other recipes, are left out as neither the book nor the pictures show them. Only search extracts of the pages were read. Nobody has cooked this yet."
+}

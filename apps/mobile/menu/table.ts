@@ -13,14 +13,6 @@ export const bookName = (book: Book) =>
   book === 'europe'
     ? t('The European Table', 'Ang Hapag ng Europa', 'La tavola europea')
     : t('The Vegetarian Table', 'Ang Hapag na Walang Karne', 'La tavola vegetariana')
-const said = (book: Book, dishes: readonly Soon[]) =>
-  book === 'europe'
-    ? dishCount(dishes.length)
-    : t(
-        'Twenty dishes from twenty countries',
-        'Dalawampung putahe, dalawampung bansa',
-        'Venti piatti da venti Paesi',
-      )
 
 /** One wide card that opens a menu. A phone shows its first picture, a wide screen all of them. */
 export function bookCard(book: Book, dishes: readonly Soon[]) {
@@ -41,7 +33,13 @@ export function bookCard(book: Book, dishes: readonly Soon[]) {
   const card = el('a', 'table-card')
   card.href = bookPath(book)
   return photoCard(card, {
-    ...{ subject: `${book}-table`, image, tone: photo.tone, title: bookName(book), note: said(book, all) },
+    ...{
+      subject: `${book}-table`,
+      image,
+      tone: photo.tone,
+      title: bookName(book),
+      note: dishCount(all.length),
+    },
   })
 }
 /** The place of a card that is still on its way. */
@@ -90,7 +88,12 @@ export function bookPage(
     el(
       'div',
       'page-scroll',
-      el('header', 'page-head', el('h1', '', title), all.length > 0 && el('p', 'place', said(book, all))),
+      el(
+        'header',
+        'page-head',
+        el('h1', '', title),
+        all.length > 0 && el('p', 'place', dishCount(all.length)),
+      ),
       ...(pages?.parts ?? [
         all.length ? el('div', 'collection', ...all.map((dish) => soonCard(dish, origin))) : missing(),
       ]),

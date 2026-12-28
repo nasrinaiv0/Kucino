@@ -1,0 +1,211 @@
+{
+  "id": "scallion_pancakes",
+  "about": {
+    "en": "Coiled wheat pancakes with green onions and sesame oil, pan-fried until flaky. Served with black vinegar for dipping.",
+    "fil": "Pinaikot na pancake na harina na may dahon ng sibuyas at sesame oil, piniprito hanggang may mga layer. May black vinegar na sawsawan.",
+    "it": "Focaccine di grano arrotolate a spirale con cipollotti e olio di sesamo, cotte in padella finché sono sfogliate. Con aceto nero per intingere."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 35,
+    "wait": 35
+  },
+  "place": {
+    "en": "Northern China",
+    "fil": "Hilagang China",
+    "it": "Cina settentrionale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for dusting",
+            "fil": "at kaunti pang pambudbod",
+            "it": "più un po' per il piano"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "220",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the dough, half for the layers",
+            "fil": "kalahati sa dough, kalahati sa mga layer",
+            "it": "metà per l'impasto, metà per gli strati"
+          }
+        },
+        {
+          "food": {
+            "en": "Green onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "finely chopped, well dried",
+            "fil": "tinadtad nang pino, tuyong-tuyo",
+            "it": "tritati fini e ben asciutti"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo tostato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for frying",
+            "fil": "pamprito",
+            "it": "per cuocere"
+          }
+        },
+        {
+          "food": {
+            "en": "Black vinegar",
+            "fil": "Black vinegar",
+            "it": "Aceto nero cinese"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for dipping",
+            "fil": "sawsawan",
+            "it": "per intingere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the flour, half of the salt and the warm water. Knead for about 8 minutes until smooth.",
+        "fil": "Paghaluin ang harina, kalahati ng asin at maligamgam na tubig. Masahin nang mga 8 minuto hanggang makinis.",
+        "it": "Mescola la farina, metà del sale e l'acqua tiepida. Impasta per circa 8 minuti finché è liscio."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Cover the dough and rest it for 25 minutes.",
+        "fil": "Takpan ang dough at ipahinga nang 25 minuto.",
+        "it": "Copri l'impasto e lascialo riposare 25 minuti."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Cut into 4 pieces. Roll each very thin. Brush with sesame oil, then scatter the remaining salt and green onions.",
+        "fil": "Hatiin sa 4. Irolyo nang napakanipis ang bawat isa. Pahiran ng sesame oil, saka budburan ng natirang asin at dahon ng sibuyas.",
+        "it": "Dividi in 4 pezzi. Stendili sottilissimi. Spennella con olio di sesamo, poi cospargi il sale rimasto e i cipollotti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roll each sheet into a tight log, then coil it like a snail. Tuck in the end and rest 10 minutes.",
+        "fil": "Irolyo ang bawat isa na parang mahabang tubo, saka ipulupot na parang suso. Isuksok ang dulo at ipahinga nang 10 minuto.",
+        "it": "Arrotola ogni sfoglia in un cilindro stretto, poi avvolgilo a chiocciola. Infila l'estremità e fai riposare 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Flatten each coil gently with a rolling pin into a round about 18 cm wide.",
+        "fil": "Dahan-dahang pipiin ng rolling pin ang bawat coil hanggang bilog na mga 18 cm.",
+        "it": "Appiattisci piano ogni chiocciola con il matterello in un disco di circa 18 cm."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry one at a time in 1 tbsp vegetable oil over medium heat, 4 minutes each side, until crisp and cooked inside.",
+        "fil": "Iprito nang isa-isa sa 1 tbsp na vegetable oil sa katamtamang apoy, 4 na minuto bawat side, hanggang malutong at luto ang loob.",
+        "it": "Cuoci una per volta in 1 tbsp di olio di semi a fuoco medio, 4 minuti per lato, finché sono croccanti e cotte dentro."
+      },
+      "minutes": 32
+    },
+    {
+      "text": {
+        "en": "Squeeze each pancake lightly from the sides to loosen the layers. Serve hot with black vinegar.",
+        "fil": "Bahagyang ipitin mula sa gilid ang bawat pancake para maghiwalay ang mga layer. Ihain nang mainit kasama ang black vinegar.",
+        "it": "Stringi leggermente ogni focaccina dai lati per aprire gli strati. Servi calda con l'aceto nero."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Dry the green onions well so the hot oil does not spit. Do not eat raw dough, and put leftovers in the fridge within 2 hours.",
+    "fil": "Patuyuing mabuti ang dahon ng sibuyas para hindi tumalsik ang mantika. Huwag kainin ang hilaw na dough, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Asciuga bene i cipollotti così l'olio non schizza. Non mangiare l'impasto crudo e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/scallion-pancakes/",
+      "title": "Scallion Pancakes"
+    },
+    {
+      "url": "https://omnivorescookbook.com/chinese-scallion-pancakes/",
+      "title": "Chinese Scallion Pancakes"
+    },
+    {
+      "url": "https://www.kingarthurbaking.com/recipes/scallion-pancakes-recipe",
+      "title": "Scallion Pancakes"
+    }
+  ],
+  "unsure": "Ingredients follow The Vegetarian Table, Menu 02, doubled for four. Other recipes often use boiling water; the book says warm, so warm is kept. The second short rest and the salt in the layers are added. Only search extracts were read, and nobody has cooked this yet."
+}
