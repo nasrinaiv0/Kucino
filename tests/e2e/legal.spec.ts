@@ -1,9 +1,8 @@
-import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 import { z } from 'zod'
-import { misfits, scrolled } from './ways.ts'
+import { leaveSettings, misfits, openMe, openSettings, scrolled } from './ways.ts'
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const text = (page: Page) => page.locator('.reading-text')
@@ -124,48 +123,219 @@ test('the address of the page being read stays words: it stands for the newest t
   }
 })
 
-// The rows that lead to these pages are on the settings pages, which another branch builds (work/ux).
-const SETTINGS_HERE = existsSync('apps/mobile/settings/papers.ts')
-test('from Me and its gear, Settings leads to the policy, the terms, the licences, help and “Your data”', async ({
+test('from Me and its gear, Settings leads to the policy, the terms, erasing, the licences and help, and back', async ({
   page,
 }) => {
-  test.skip(!SETTINGS_HERE, 'The settings pages with these rows are not in this branch yet (work/ux).')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/')
   await expect(page.locator('.deck')).toBeVisible()
-  await page.getByRole('link', { name: 'Me', exact: true }).click()
-  await expect(title(page)).toHaveText('Me')
-  await page.getByRole('link', { name: 'Settings', exact: true }).click()
-  await expect(title(page)).toHaveText('Settings')
-  for (const [row, name] of [
-    [/^Privacy policy/, 'Privacy policy'],
-    [/^Terms of use/, 'Terms of use'],
-    [/^Licences/, 'Licences'],
-    [/^Help and contact/, 'Help'],
+  await openSettings(page)
+  const links = page.locator('.papers').getByRole('link')
+  await expect(links).toHaveText(['Privacy policy', 'Terms of use', 'Erase your data', 'Licences', 'Help'])
+  for (const [name, address, first] of [
+    ['Privacy policy', '#/legal/privacy', 'In short'],
+    ['Terms of use', '#/legal/terms', 'Who provides Kucino'],
+    ['Erase your data', '#/legal/delete', 'Erase inside the app'],
+    ['Licences', '#/legal/licences', null],
+    ['Help', '#/help', 'What do the allergy marks mean?'],
   ] as const) {
-    await page.getByRole('link', { name: row }).click()
+    const link = links.filter({ hasText: name })
+    await link.scrollIntoViewIfNeeded()
+    await link.click()
+    await expect(page).toHaveURL(new RegExp(`${address}$`))
     await expect(title(page)).toHaveText(name)
-    await expect(page.locator('.reading-text :is(h2, .reading-licence)').first()).toBeVisible()
+    if (first) await expect(text(page).getByRole('heading', { level: 2 }).first()).toHaveText(first)
+    else await expect(page.locator('.reading-licence').first()).toBeVisible()
     await page.getByRole('link', { name: 'Back', exact: true }).click()
     await expect(title(page)).toHaveText('Settings')
+    await expect(page).toHaveURL(/#\/settings$/)
   }
-  // What the texts name is there under that very name.
-  await page.getByRole('link', { name: /^Your data/ }).click()
-  await expect(title(page)).toHaveText('Your data')
-  await expect(page.getByRole('button', { name: 'Download a copy' })).toBeVisible()
+  // The phone's own back button goes the same way.
+  await links.filter({ hasText: 'Help' }).click()
+  await expect(title(page)).toHaveText('Help')
+  await page.goBack()
+  await expect(title(page)).toHaveText('Settings')
+  // What the texts tell a person to press is there under that very name.
   await page.getByRole('button', { name: 'Erase my data' }).click()
   const sheet = page.getByRole('dialog', { name: 'Erase my data' })
-  await expect(sheet.getByRole('button', { name: 'Erase it' })).toBeVisible()
-  await sheet.getByRole('button', { name: 'Keep it' }).click()
+  await expect(sheet.getByRole('button', { name: 'Yes, erase it' })).toBeVisible()
+  await sheet.getByRole('button', { name: 'Close' }).click()
   await expect(sheet).toBeHidden()
-  // "Your data" leads to the policy, and the policy to the page about erasing.
-  await page.getByRole('link', { name: 'Privacy policy', exact: true }).click()
-  await expect(title(page)).toHaveText('Privacy policy')
-  const erasing = text(page).getByRole('link', { name: 'https://kucino.nasrinai.com/delete-data' })
-  await erasing.scrollIntoViewIfNeeded()
-  await erasing.click()
-  await expect(title(page)).toHaveText('Erase your data')
-  await expect(text(page).getByText('Press “Erase it”. With “Keep it” nothing changes.')).toBeVisible()
+  await links.filter({ hasText: 'Erase your data' }).click()
+  await expect(text(page).getByText('Press “Yes, erase it”. With “Close” nothing changes.')).toBeVisible()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(title(page)).toHaveText('Settings')
+  await leaveSettings(page)
+  await expect(page.locator('.deck')).toBeVisible()
+})
+
+for (const [width, height, theme] of [
+  [320, 568, 'light'],
+  [320, 568, 'dark'],
+  [390, 844, 'light'],
+  [390, 844, 'dark'],
+  [834, 1112, 'light'],
+] as const)
+  test(`the links in the settings fit, can be pressed and read well at ${width}×${height}, ${theme}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    await page.goto('/#/settings')
+    const links = page.locator('.papers').getByRole('link')
+    await expect(links).toHaveCount(5)
+    await shot(page, `app-settings-${width}-${theme}-top`)
+    await links.last().scrollIntoViewIfNeeded()
+    expect(await misfits(page)).toEqual([])
+    await reads(page)
+    // Plain words: no frame, no fill, nothing drawn behind them.
+    const drawn = await links.evaluateAll((all) =>
+      all.map((one) => {
+        const { borderTopWidth, backgroundColor, backgroundImage, boxShadow } = getComputedStyle(one)
+        return [borderTopWidth, backgroundColor, backgroundImage, boxShadow].join(' ')
+      }),
+    )
+    expect([...new Set(drawn)]).toEqual(['0px rgba(0, 0, 0, 0) none none'])
+    await shot(page, `app-settings-${width}-${theme}`)
+    // The keyboard reaches each of them, and shows where it is.
+    await links.first().focus()
+    await page.keyboard.press('Tab')
+    await expect(links.nth(1)).toBeFocused()
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = '200%'
+    })
+    expect(await misfits(page)).toEqual([])
+  })
+
+test('right to left the links in the settings still fit', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('kucino-ui-lang', 'ar'))
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/settings')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  const links = page.locator('.papers').getByRole('link')
+  await expect(links).toHaveCount(5)
+  await links.last().scrollIntoViewIfNeeded()
+  expect(await misfits(page)).toEqual([])
+  await shot(page, 'app-settings-320-arabic')
+})
+
+/** Asks Kucino's server as the app does, from the page itself and with its cookie. */
+const asked = (page: Page, path: string, method = 'GET', profile = '') =>
+  page.evaluate(
+    async ([path, method, profile]) => {
+      const headers: Record<string, string> = { 'X-Kucino': 'recipe' }
+      if (profile) headers['X-Kucino-Profile'] = profile
+      if (method !== 'GET') headers['Content-Type'] = 'application/json'
+      const answer = await fetch(`/v1/${path}`, {
+        method,
+        headers,
+        body: method === 'GET' ? undefined : '{}',
+      })
+      return answer.json()
+    },
+    [path, method, profile] as const,
+  )
+const Profile = z.object({ account: z.string().min(8) })
+const kept = (page: Page, names: readonly string[]) =>
+  page.evaluate((all) => all.map((name) => localStorage.getItem(name)), names)
+/** What the texts say goes from the device, and what they say stays. */
+const GOES = [
+  'kucino-diet',
+  'kucino-plan',
+  'kucino-food',
+  'kucino-plan-reader',
+  'kucino-ui-meat',
+  'kucino-week',
+  'kucino-loved',
+  'kucino-cooked',
+]
+const STAYS = ['kucino-ui-theme', 'kucino-ui-steam', 'kucino-intro-seen']
+
+test('erasing does what the texts say: nothing without a connection, then the server and the device, and the look stays', async ({
+  page,
+  context,
+  playwright,
+  baseURL,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    // Only on the first load: the start after erasing must find what erasing left.
+    if (sessionStorage.getItem('seeded')) return
+    sessionStorage.setItem('seeded', 'yes')
+    const day = new Intl.DateTimeFormat('sv-SE').format(new Date())
+    localStorage.setItem('kucino-plan', JSON.stringify({ budget: 50_000, adults: 3 }))
+    localStorage.setItem('kucino-food', JSON.stringify({ allergies: ['peanut'], like: [], avoid: [] }))
+    localStorage.setItem('kucino-plan-reader', 'no')
+    localStorage.setItem('kucino-ui-meat', 'beef')
+    localStorage.setItem('kucino-week', JSON.stringify({ [day]: { dinner: 'tinola' } }))
+    localStorage.setItem('kucino-cooked', '[]')
+    localStorage.setItem('kucino-ui-theme', 'dark')
+    localStorage.setItem('kucino-ui-steam', 'off')
+  })
+  // A saved dish and a cooking in progress, both known to the server.
+  await page.goto('/?quality=lite#/recipe/adobo')
+  await page.getByRole('button', { name: 'Love this dish' }).click()
+  await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Start cooking' }).click()
+  const cooking = page.getByRole('dialog')
+  await cooking.getByRole('button', { name: 'Start', exact: true }).click()
+  await expect(cooking.getByText('Step 1 of 6')).toBeVisible()
+  await cooking.getByRole('button', { name: 'Close' }).click()
+  const { account } = Profile.parse(await asked(page, 'demo', 'POST'))
+  await expect.poll(() => asked(page, 'me/bookmarks', 'GET', account)).toHaveLength(1)
+  await expect.poll(() => asked(page, 'cooking-sessions', 'GET', account)).toHaveLength(1)
+  const [cookie] = await context.cookies()
+  expect(cookie?.name).toBe('kucino')
+  expect(await kept(page, GOES)).not.toContain(null)
+
+  await openSettings(page)
+  await page.getByRole('button', { name: 'Erase my data' }).click()
+  const confirm = page
+    .getByRole('dialog', { name: 'Erase my data' })
+    .getByRole('button', { name: 'Yes, erase it' })
+  // Without a connection nothing is erased, here or there, and Kucino says so.
+  await context.setOffline(true)
+  await confirm.click()
+  await expect(page.getByText('No connection. Try again.')).toBeVisible()
+  await expect(confirm).toBeEnabled()
+  expect(await kept(page, GOES)).not.toContain(null)
+  await context.setOffline(false)
+  await expect.poll(() => asked(page, 'me/bookmarks', 'GET', account)).toHaveLength(1)
+
+  // With one, Kucino starts again from Home and asks its first questions again.
+  const again = page.waitForEvent('load')
+  await confirm.click()
+  await again
+  await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  await expect(page).toHaveURL(/#\/$/)
+  expect(await kept(page, GOES)).toEqual(GOES.map(() => null))
+  expect(await kept(page, STAYS)).toEqual(['dark', 'off', '1'])
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+
+  // The server: the old key opens nothing any more, and the new number has no rows.
+  const fresh = Profile.parse(await asked(page, 'demo', 'POST')).account
+  expect(fresh).not.toBe(account)
+  expect(await asked(page, 'me/bookmarks', 'GET', fresh)).toEqual([])
+  expect(await asked(page, 'cooking-sessions', 'GET', fresh)).toEqual([])
+  expect(await asked(page, 'me/cooking-history', 'GET', fresh)).toEqual([])
+  const old = await playwright.request.newContext({
+    baseURL,
+    extraHTTPHeaders: { Cookie: `kucino=${cookie?.value}`, Origin: baseURL ?? '', 'X-Kucino': 'recipe' },
+  })
+  const stranger = Profile.parse(await (await old.post('/v1/demo', { data: {} })).json()).account
+  expect([account, fresh]).not.toContain(stranger)
+  await old.dispose()
+
+  // And the app itself: nothing saved, nothing planned, nothing cooked, no cooking to go on with.
+  await page.getByRole('button', { name: 'Anything' }).click()
+  await page.getByRole('button', { name: 'No allergies' }).click()
+  await page.getByRole('button', { name: 'All countries' }).click()
+  await expect(page.locator('dialog')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Continue cooking' })).toHaveCount(0)
+  await openMe(page)
+  for (const nothing of ['Nothing planned yet.', 'Nothing saved yet.', 'Nothing cooked yet.'])
+    await expect(page.getByText(nothing)).toBeVisible()
 })
 
 test('an address that names no text shows no text', async ({ page }) => {
@@ -322,11 +492,14 @@ for (const [address, name] of PUBLIC)
 
 for (const theme of ['light', 'dark'] as const)
   test(`the public pages fit a small phone, ${theme}`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 568 })
     await page.emulateMedia({ colorScheme: theme })
     for (const [address] of PUBLIC) {
+      // A common phone first, for the picture, and then the smallest.
+      await page.setViewportSize({ width: 390, height: 844 })
       await page.goto(address)
       await expect(title(page)).toBeVisible()
+      await shot(page, `web${address.replace('/', '-')}-390-${theme}`)
+      await page.setViewportSize({ width: 320, height: 568 })
       const fit = await page.evaluate(() => {
         const wide = document.documentElement.scrollWidth - innerWidth
         const small = [...document.querySelectorAll<HTMLElement>('header a, nav a, footer a')]

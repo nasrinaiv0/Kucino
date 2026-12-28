@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Documents, type LegalDocument, Licences } from '../../packages/contracts/legal.ts'
@@ -36,11 +35,11 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': '298ace3239c0c7c51f6e917ccd0cc0ab385cedca404920054438181538ab1fed',
+  'privacy 2026-12-28.1': '36db6466bca3c64fe034dcaf24a9e7d8a29321ed869214422dd45cf249b3a0a4',
   'terms 2026-12-28.1': '74fd1310953e332cf4b64f58b689c762a6830718c48fac5698936f0a4965aefc',
-  'delete 2026-12-28.1': '3e60bce339f274f23e76d3012af18bf0876d942cd53138904409ffb7c0349831',
-  'account 2026-12-28.1': '02e3dc505a8c4fa4156b55272db86855e381b2569b34a7e20dc56f36885c86b0',
-  'support 2026-12-28.1': 'a6a25a945d91d77517ed6dbd5f6ecdfed77653cf81e66398827a90ea61d9cb61',
+  'delete 2026-12-28.1': 'd6fe5f10743a70d089392509ac370af0ec4f6cd8bbe3fa8d853fbf10712e7429',
+  'account 2026-12-28.1': '0a9b4a4225523a8c0abe6c781ef93687827adcfbddcc93136d9e9d5edb096c41',
+  'support 2026-12-28.1': 'a0f0f2c21b3df529bba4790ef441d068e4d3919cea26db4e499bbc7f56c90ced',
 }
 
 test('the five documents are whole, and each says which version it is', () => {
@@ -149,9 +148,6 @@ test('a number of days or hours in a text is the one the code holds', async () =
   assert.ok(text.includes('The copy can be used for 24 hours'))
   assert.match(clock, /const day = 86_400_000\b/)
   assert.match(clock, /until: Math\.min\(until, serverNow \+ day\)/)
-  // The note of an erasing the server has not heard of: 7 days too, once the settings pages are here.
-  const owed = 'apps/mobile/settings/owed.ts'
-  if (existsSync(owed)) assert.match(await readFile(owed, 'utf8'), /const LIFE = 7 \* 86_400_000\b/)
   // No other number of days or hours is promised anywhere.
   const periods = [...new Set(text.match(/\b\d+ (?:days|hours)\b/g))].sort()
   assert.deepEqual(periods, ['24 hours', '30 days', '7 days'])
@@ -164,15 +160,9 @@ test('a number of days or hours in a text is the one the code holds', async () =
       doc.id,
     )
 })
-/**
- * The settings pages are built in another branch (work/ux). The texts already name five of its
- * buttons. Until that branch is merged they cannot be found here; from then on they must be.
- */
-const AWAITED = ['Your data', 'Download a copy', 'Erase it', 'Keep it', 'Start again']
 test('a button or page named in “ ” is one the app shows, under that very name', async () => {
   const files = (await readdir('apps/mobile', { recursive: true })).filter((name) => name.endsWith('.ts'))
   const code = (await Promise.all(files.map((name) => readFile(`apps/mobile/${name}`, 'utf8')))).join('\n')
-  const merged = existsSync('apps/mobile/settings/erase.ts')
   // Parts of the texts themselves, and words that are not something to press.
   const own = new Set([
     ...all.flatMap((doc) => [doc.title, ...doc.sections.map(({ heading }) => heading)]),
@@ -185,12 +175,23 @@ test('a button or page named in “ ” is one the app shows, under that very na
     (quoted) => quoted.slice(1, -1),
   )
   assert.ok(named.length >= 12)
-  const missing = named.filter(
-    (name) => !own.has(name) && !code.includes(`'${name}'`) && !(AWAITED.includes(name) && !merged),
-  )
+  const missing = named.filter((name) => !own.has(name) && !code.includes(`'${name}'`))
   assert.deepEqual(missing, [])
-  for (const name of AWAITED)
-    assert.ok(named.includes(name), `${name} is no longer named: take it off the list`)
+  // The way to erase is told with the names the settings page shows today, and with no other.
+  for (const name of [
+    'Me',
+    'Settings',
+    'Erase my data',
+    'Yes, erase it',
+    'No connection. Try again.',
+    'Close',
+  ])
+    assert.ok(named.includes(name), name)
+  for (const gone of ['Your data', 'Download a copy', 'Erase it', 'Keep it', 'Start again'])
+    assert.ok(!all.flatMap(lines).join('\n').includes(gone), gone)
+  // Nobody is asked for a number they have no way to see.
+  for (const line of all.flatMap(lines))
+    assert.doesNotMatch(line, /send (?:us )?(?:that|your random) number|shows your random number/i, line)
   // Every opening mark has its closing one.
   for (const line of all.flatMap(lines)) assert.equal(line.split('“').length, line.split('”').length, line)
 })

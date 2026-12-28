@@ -43,8 +43,7 @@
           "A copy for cooking without a connection. See “The offline copy”.",
           "Your language and the look of the app: light or dark, theme, colour and steam.",
           "Your yes or no to the AI reader, if Kucino ever asked you. See “AI in Kucino”.",
-          "A few notes the app keeps for itself: that you have seen the welcome, whether this device was too slow for the glass effect, and, in the iPhone app, what this device last knew of the iCloud copy.",
-          "After erasing while the server could not be reached: a note of your random number and of when you asked. See “Erasing your data”."
+          "A few notes the app keeps for itself: that you have seen the welcome, whether this device was too slow for the glass effect, and, in the iPhone app, what this device last knew of the iCloud copy."
         ],
         "after": [
           "On the web, this is your browser’s storage for kucino.nasrinai.com. In the phone apps, it is the app’s own storage. The phone apps are built to keep it out of phone backups.",
@@ -220,27 +219,28 @@
       {
         "heading": "Erasing your data",
         "paragraphs": [
-          "Open Settings, then “Your data”, then “Erase my data”. Your answers, your plans, your saved and cooked dishes and the offline copy leave your device at once, with or without a connection.",
-          "Kucino then tells the server to erase what it holds under your random number, and says whether that worked. If the server cannot be reached, Kucino tells it the next time it is online, before it sends anything else. Until then a note of your random number stays on the device. After 7 days Kucino no longer uses the note, and removes it the next time it opens.",
+          "Open the page “Me”, press the gear to open “Settings”, then press “Erase my data”. Kucino asks once more. Press “Yes, erase it”.",
+          "Erasing needs a connection. Kucino first tells the server to erase what it holds under your random number. Only when the server has answered does Kucino clear your device: your answers, your plans, your saved and cooked dishes and the offline copy. Then Kucino starts again from Home.",
+          "Without a connection nothing is erased, on the server or on your device. Kucino says “No connection. Try again.” Press again when you are connected.",
           "Your language and the look of the app stay. On the public site, erasing reaches the server that answers. Any other server forgets at its next restart.",
           "When the cookie ends after 7 days, you get a new random number. The app can then no longer erase what the server holds under the old one. Today those rows go when the server restarts.",
-          "If the server no longer knows your device when you erase, Kucino says so and shows your random number. You can send that number to dpo@nasrinai.com and ask us to erase what is still held under it.",
+          "If the cookie ended while Kucino was open, Kucino also says “No connection. Try again.” Close Kucino, open it again and erase once more.",
           "The page “Erase your Kucino data” says more: https://kucino.nasrinai.com/delete-data"
         ]
       },
       {
         "heading": "A copy of your data",
         "paragraphs": [
-          "Open Settings, then “Your data”, then “Download a copy”. Kucino makes a file on your device. It holds what the device keeps and what the server holds under your random number, and it says what is not in it. The file is sent to nobody. In the phone apps you share it or copy its text.",
-          "The page “Me” also shows your answers, your plan for the week, your saved dishes and your cooked dishes.",
-          "You can also ask us at dpo@nasrinai.com. The server knows no name and no address, so send us your random number. It is in a copy made with a connection. Without it we cannot tell which rows are yours, and we will say so."
+          "Kucino has no button that makes a copy of your data today.",
+          "The page “Me” shows your answers, your plan for the week, your saved dishes and your cooked dishes.",
+          "You can ask us for a copy at dpo@nasrinai.com. Kucino knows no name and no e-mail address for you, so we may not be able to tell which rows are yours. If we cannot, we will say so."
         ]
       },
       {
         "heading": "Your rights and choices",
         "paragraphs": [
           "Wherever you live, you can ask what we hold about you and why, get a copy, correct it, erase or block it, move it to another service and object to its use. You can take back a permission at any time. Asking is free, and we will not treat you worse for it.",
-          "The quickest way is in the app itself: the page “Me” shows and changes your answers, and “Your data” in Settings gives you a copy and erases them. You can also write to dpo@nasrinai.com. Someone you authorize can ask for you.",
+          "The quickest way is in the app itself: the page “Me” shows and changes your answers, and “Erase my data” in Settings erases them. For a copy, or for anything else, write to dpo@nasrinai.com. Someone you authorize can ask for you.",
           "We aim to answer within 30 days, or sooner where your law asks for it. If a request needs longer, or we cannot do all of it, we will tell you why within that time."
         ]
       },
@@ -434,14 +434,14 @@
         "list": [
           "Press the small person button. That opens the page “Me”.",
           "Press the gear at the top. That opens “Settings”.",
-          "Press “Your data”.",
-          "Press “Erase my data”. Kucino says what goes and what stays.",
-          "Press “Erase it”. With “Keep it” nothing changes."
+          "Scroll down and press “Erase my data”. Kucino asks once more.",
+          "Press “Yes, erase it”. With “Close” nothing changes."
         ],
         "after": [
-          "You do not need a connection. Your device is cleared at once.",
-          "Kucino then tells you which of three things happened. The server erased too. Or the server could not be reached, and Kucino will tell it the next time it is online, before it sends anything else. Or the server no longer knows this device, and Kucino shows your random number so that you can write to us.",
-          "Press “Start again”. Kucino starts again from Home and asks its first questions again."
+          "You need a connection. Kucino tells the server first, and clears your device only when the server has answered.",
+          "Without a connection nothing is erased. Kucino says “No connection. Try again.” Press again when you are connected.",
+          "If Kucino says so although you are connected, close Kucino, open it again and erase once more.",
+          "After erasing, Kucino starts again from Home and asks its first questions again."
         ]
       },
       {
@@ -469,8 +469,8 @@
       {
         "heading": "What stays",
         "paragraphs": [
-          "Your language and the look of the app stay: light or dark, theme, colour and steam. So do the app’s own files for use without a connection, and the note that you have seen the welcome.",
-          "If the server could not be reached, a note of your random number and of when you asked also stays on the device. Kucino uses it only to tell the server. It removes it once the server has answered, or the first time it opens after 7 days.",
+          "Your language and the look of the app stay: light or dark, theme, colour and steam.",
+          "So do the app’s own files for use without a connection, and a few notes the app keeps for itself: that you have seen the welcome, whether this device was too slow for the glass effect, and, in the iPhone app, what this device last knew of the iCloud copy.",
           "To remove these too, clear the storage of kucino.nasrinai.com in your browser, or remove the app."
         ]
       },
@@ -486,7 +486,7 @@
         "heading": "What we cannot do",
         "paragraphs": [
           "Kucino holds no name, no e-mail address and no phone number. So we cannot find your rows from your name, or from the address you write from.",
-          "Your rows are kept under your random number and nothing else. “Download a copy” shows that number when the copy is made with a connection. Send it to dpo@nasrinai.com, and we will erase what we can still find under it.",
+          "The server keeps your rows without a name. If you write to dpo@nasrinai.com and ask us to erase them, we may not be able to tell which rows are yours. If we cannot, we will say so. Erasing inside the app is the way that works.",
           "The key in the cookie ends after 7 days, and then you get a new number. After that the app cannot reach the rows under the old number. They hold no name and no address.",
           "Today the public server keeps rows only in its working memory, and a restart clears them. More than one server may be running. Erasing reaches the one that answers, and the others forget at their next restart. So there may be nothing left for us to find.",
           "We have not yet set a fixed period for the server. The privacy policy says the same, and will say so when one is set."
@@ -525,9 +525,9 @@
           "Do it in this order:"
         ],
         "list": [
-          "Open Kucino. Press the small person button, then the gear.",
-          "Press “Your data”, then “Erase my data”, then “Erase it”.",
-          "Wait until Kucino says that the server erased too.",
+          "Open Kucino with a connection. Press the small person button, then the gear.",
+          "Press “Erase my data”, then “Yes, erase it”.",
+          "Wait until Kucino starts again from Home. It does that only after the server has erased too.",
           "Remove the app from your phone. In a browser, clear the storage of kucino.nasrinai.com."
         ],
         "after": [
@@ -552,7 +552,8 @@
       {
         "heading": "If you cannot open the app",
         "paragraphs": [
-          "Write to dpo@nasrinai.com with the words Delete my data in the subject. Kucino knows no name and no address, so send your random number if you have it. It is in a copy made with “Download a copy”. Without it we cannot tell which rows are yours, and we will say so.",
+          "Removing the app, or clearing the storage of kucino.nasrinai.com in your browser, removes what is on your device. It does not tell the server. Today the public server keeps rows only in its working memory, and a restart clears them.",
+          "You can also write to dpo@nasrinai.com with the words Delete my data in the subject. Kucino knows no name and no e-mail address for you, so we may not be able to tell which rows are yours. If we cannot, we will say so.",
           "We aim to answer within 30 days, or sooner where your law asks for it.",
           "For other help, write to support@nasrinai.com."
         ]
@@ -582,16 +583,16 @@
       {
         "heading": "How do I erase my data?",
         "paragraphs": [
-          "Open Settings, then “Your data”, then “Erase my data”. It works without a connection: your device is cleared at once, and the server is told as soon as Kucino reaches it.",
+          "Press the small person button, then the gear, then “Erase my data” and “Yes, erase it”.",
+          "You need a connection. Without one nothing is erased, and Kucino says “No connection. Try again.”",
           "More about it: https://kucino.nasrinai.com/delete-data"
         ]
       },
       {
         "heading": "Can I get a copy of my data?",
         "paragraphs": [
-          "Open Settings, then “Your data”, then “Download a copy”. The file holds what your device keeps and what the server holds under your random number.",
-          "The page “Me” also shows your answers, your saved dishes and your cooked dishes.",
-          "You can also ask at dpo@nasrinai.com. Kucino knows no name and no address, so send your random number. It is in a copy made with a connection."
+          "Not with a button today. The page “Me” shows your answers, your plan for the week, your saved dishes and your cooked dishes.",
+          "You can ask at dpo@nasrinai.com. Kucino knows no name and no e-mail address for you, so we may not be able to tell which rows are yours. If we cannot, we will say so."
         ]
       },
       {

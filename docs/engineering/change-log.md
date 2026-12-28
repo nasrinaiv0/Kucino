@@ -637,3 +637,14 @@ The first six translators found texts still glued together in code. "Prep 20 min
   - **The unit test now also holds:** the 7 days and the cookie's name against `apps/api/http.ts`, the 24 hours against the offline clock, that no other period is in a text, that every button named in “ ” exists in the app under that name, that "encrypted" is said once and "account" only behind "no".
   - **Small:** in a language written from the right the day and the version stay whole. On the public pages every link is 44 px to press. In the app the address of the page being read is words, not a link to itself.
   - **Left for others:** the mailboxes, the live project's settings, the rights, the iPhone privacy file and the store forms. See [docs/legal/README.md](../legal/README.md), "What remains".
+
+## 28 December, the legal pages say what the app does today, and Settings leads to them (Claude)
+
+- **The texts were ahead of the app.** They described settings pages that are not live: a page "Your data", a button "Download a copy", "Erase it", "Keep it", "Start again", erasing without a connection, and a random number shown to the person. Every such sentence was rewritten in `content/legal/documents.json`, in the policy, the erase page, the account page and help. The terms did not change.
+- **Erasing, as it is:** Me, the gear, "Erase my data", "Yes, erase it". It needs a connection. The server is told first and the device is cleared only after its answer. Without a connection nothing is erased and Kucino says "No connection. Try again." Language, looks and a few notes of the app stay.
+- **A copy:** there is no button for one. The texts say so, and that a request by e-mail may fail because Kucino knows no name. No text asks for a number a person cannot see.
+- **The version stays `2026-12-28.1`**, because nobody has been shown the texts. Four fingerprints are new in `tests/unit/legal.test.ts` and `docs/legal/README.md`. The test awaits no name any more, and refuses the names of the pages that are not here.
+- **Settings ends with five plain links:** Privacy policy, Terms of use, Erase your data, Licences, Help (`apps/mobile/settings/papers.ts`). Words only, 44 px to press, no frame and no fill. Both stores ask for the policy inside the app.
+- **Languages:** the 17 interface texts of these pages are now in all 71 catalogues, written by machine. No native speaker has read them.
+- **Tests:** `tests/e2e/legal.spec.ts` walks Home, Me, Settings, each link and back, and erases for real: with a saved dish and a cooking on the server, nothing goes without a connection, and with one the device and the server are empty and the look stays.
+- **Not done:** no lawyer has read the texts. Nothing was put on the live site, so the five public addresses still answer 404 there until the owner says yes to a deployment. When the cookie ended while the app was open, erasing says "No connection" although there is one; the texts say so.
