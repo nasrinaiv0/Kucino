@@ -1,0 +1,319 @@
+{
+  "id": "rogan_josh",
+  "about": {
+    "en": "Lamb on the bone, slowly simmered with yogurt and spices in a deep red sauce. Served with plain rice or flatbread.",
+    "fil": "Tupa na may buto, dahan-dahang pinakuluan sa yogurt at pampalasa hanggang maging matingkad na pula ang sauce. Kasama ang kanin o flatbread.",
+    "it": "Agnello con l'osso cotto piano con yogurt e spezie in una salsa rosso intenso. Servito con riso bianco o pane piatto."
+  },
+  "drink": {
+    "en": "Green tea with saffron",
+    "fil": "Green tea na may saffron",
+    "it": "Tè verde allo zafferano"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 160,
+    "wait": 0
+  },
+  "place": {
+    "en": "Kashmir",
+    "fil": "Kashmir",
+    "it": "Kashmir"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb on the bone",
+            "fil": "Tupa na may buto",
+            "it": "Agnello con l'osso"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, shanks and thick neck pieces",
+            "fil": "halal, biyas at makapal na leeg",
+            "it": "halal, stinchi e collo a pezzi grossi"
+          }
+        },
+        {
+          "food": {
+            "en": "Mustard oil, food grade",
+            "fil": "Mustard oil na pangkain",
+            "it": "Olio di senape per uso alimentare"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Green cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "bahagyang dinikdik",
+            "it": "leggermente schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (pampalasa)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Dahon ng laurel",
+            "it": "Alloro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Kashmiri chilli powder",
+            "fil": "Kashmiri chili powder (pula, hindi gaanong maanghang)",
+            "it": "Peperoncino del Kashmir in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground fennel",
+            "fil": "Fennel powder",
+            "it": "Finocchio in polvere"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground dry ginger",
+            "fil": "Luyang pulbos",
+            "it": "Zenzero secco in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Thick yogurt",
+            "fil": "Malapot na yogurt",
+            "it": "Yogurt denso"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "whisked, not cold",
+            "fil": "binati, hindi malamig",
+            "it": "sbattuto, non freddo"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water for the saffron",
+            "fil": "Maligamgam na tubig para sa saffron",
+            "it": "Acqua tiepida per lo zafferano"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the saffron in the warm water. Heat the mustard oil until it just smokes, lower the heat, then add the ghee.",
+        "fil": "Ibabad ang saffron sa maligamgam na tubig. Initin ang mustard oil hanggang umusok nang bahagya, hinaan, saka ilagay ang ghee.",
+        "it": "Metti lo zafferano nell'acqua tiepida. Scalda l'olio di senape finché fuma appena, abbassa e aggiungi il ghee."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brown the lamb well on all sides, in batches. Take it out.",
+        "fil": "Papulahin ang tupa sa lahat ng gilid, paunti-unti. Hanguin.",
+        "it": "Rosola bene l'agnello da tutti i lati, poco alla volta. Toglilo."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Fry both cardamoms, cloves, cinnamon, bay leaves and cumin in the same pot until they smell good.",
+        "fil": "Igisa sa parehong kaldero ang dalawang cardamom, clove, cinnamon, laurel at cumin hanggang bumango.",
+        "it": "Nella stessa pentola tosta i due cardamomi, chiodi, cannella, alloro e cumino finché profumano."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Return the lamb. Turn the heat low and stir in the chilli, fennel and ginger. Do not let them burn.",
+        "fil": "Ibalik ang tupa. Hinaan ang apoy at ihalo ang chili, fennel at luya. Huwag hayaang masunog.",
+        "it": "Rimetti l'agnello. A fuoco basso unisci peperoncino, finocchio e zenzero. Non farli bruciare."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the yogurt a spoon at a time, stirring well, then the salt. Cook until the oil shows at the edges.",
+        "fil": "Ilagay ang yogurt nang paisa-isang kutsara habang hinahalo, saka ang asin. Lutuin hanggang lumabas ang mantika sa gilid.",
+        "it": "Aggiungi lo yogurt a cucchiaiate, mescolando bene, poi il sale. Cuoci finché l'olio affiora ai bordi."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the hot water. Cover and simmer gently, stirring now and then, until the meat pulls easily from the bone.",
+        "fil": "Ilagay ang mainit na tubig. Takpan at pakuluan nang mahina, haluin paminsan-minsan, hanggang madaling matanggal ang laman sa buto.",
+        "it": "Aggiungi l'acqua calda. Copri e cuoci piano, mescolando ogni tanto, finché la carne si stacca facilmente dall'osso."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Stir in the saffron water and simmer uncovered until the sauce is a little thick. Skim extra fat.",
+        "fil": "Ihalo ang tubig ng saffron at pakuluan nang walang takip hanggang medyo lumapot. Sandukin ang sobrang mantika.",
+        "it": "Unisci l'acqua allo zafferano e cuoci scoperto finché la salsa è un po' densa. Togli il grasso in più."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Take out the bay leaves and cinnamon. Warn everyone about the whole spices and small bones. Serve hot.",
+        "fil": "Alisin ang laurel at cinnamon. Sabihan ang lahat tungkol sa buong pampalasa at maliliit na buto. Ihain nang mainit.",
+        "it": "Togli alloro e cannella. Avvisa tutti delle spezie intere e degli ossicini. Servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until the lamb is very tender and well past 63 °C at the bone; no raw or pink parts. Cool leftovers in shallow boxes and put them in the fridge within 2 hours.",
+    "fil": "Lutuin hanggang napakalambot ng tupa at lampas 63 °C malapit sa buto; walang hilaw o mapulang bahagi. Palamigin ang tira sa mababaw na lalagyan at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Cuoci finché l'agnello è tenerissimo e ben oltre 63 °C vicino all'osso, senza parti crude o rosa. Metti gli avanzi in contenitori bassi e in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/rogan-josh/",
+      "title": "Rogan Josh Recipe (Lamb Rogan Josh)"
+    },
+    {
+      "url": "https://www.saveur.com/recipes/rogan-josh-recipe",
+      "title": "Rogan Josh (Kashmiri Chile-Braised Lamb) - Saveur"
+    },
+    {
+      "url": "https://www.whiskaffair.com/lamb-rogan-josh/",
+      "title": "Lamb Rogan Josh Recipe - Whiskaffair"
+    }
+  ],
+  "unsure": "The dried red flowers in the ingredients picture are read as cockscomb, used only for colour; they are left out. Salt and water are not in the picture. The drink follows the cup in one picture, without its almonds, because the dish itself has no nuts; the rice, bread, dip and radish are sides with no recipe. Only search extracts were read, and nobody has cooked this yet."
+}

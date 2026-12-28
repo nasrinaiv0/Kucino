@@ -1,0 +1,306 @@
+{
+  "id": "poutine",
+  "about": {
+    "en": "Twice-fried potatoes with springy cheddar cheese curds and hot brown beef gravy. A pickle or a vinegar slaw goes well beside it.",
+    "fil": "Dalawang beses piniritong patatas na may makunat na cheddar cheese curds at mainit na brown gravy ng baka. Bagay ang atsara o coleslaw na may suka.",
+    "it": "Patate fritte due volte con grumi elastici di cheddar fresco e salsa bruna di manzo bollente. Stanno bene con cetriolini o insalata di cavolo all'aceto."
+  },
+  "drink": null,
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 42,
+    "wait": 60
+  },
+  "place": {
+    "en": "Centre-du-Québec",
+    "fil": "Centre-du-Québec",
+    "it": "Centre-du-Québec"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Fries",
+        "fil": "Fries",
+        "it": "Patate fritte"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Russet potatoes",
+            "fil": "Russet na patatas",
+            "it": "Patate farinose (russet)"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "g"
+          },
+          "how": {
+            "en": "scrubbed",
+            "fil": "kinuskos at hinugasan",
+            "it": "ben strofinate"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for soaking",
+            "fil": "pambabad",
+            "it": "per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Canola oil",
+            "fil": "Canola oil",
+            "it": "Olio di colza"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for frying",
+            "fil": "pamprito",
+            "it": "per friggere"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Gravy",
+        "fil": "Gravy",
+        "it": "Salsa bruna"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Unsalted butter",
+            "fil": "Butter na walang asin",
+            "it": "Burro non salato"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "25",
+            "unit": "g"
+          },
+          "how": {
+            "en": "all-purpose",
+            "fil": "all-purpose",
+            "it": "00 o 0"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallot",
+            "fil": "Shallot (sibuyas Tagalog)",
+            "it": "Scalogno"
+          },
+          "amount": {
+            "min": "25",
+            "unit": "g"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Unsalted beef stock",
+            "fil": "Sabaw ng baka na walang asin",
+            "it": "Brodo di manzo non salato"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "halal if you need it",
+            "fil": "halal kung kailangan mo",
+            "it": "halal se ti serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Ketchup",
+            "fil": "Ketchup",
+            "it": "Ketchup"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cider vinegar",
+            "fil": "Cider vinegar",
+            "it": "Aceto di mele"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine salt",
+            "fil": "Pinong asin",
+            "it": "Sale fino"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh cheddar cheese curds",
+            "fil": "Sariwang cheddar cheese curds",
+            "it": "Grumi freschi di cheddar"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "pasteurized, kept cold until plating",
+            "fil": "pasteurized, nakaref hanggang ihain",
+            "it": "pastorizzati, in frigo fino all'ultimo"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the potatoes lengthwise into 7 mm sticks. Soak in the cold water for 45 minutes, drain and dry very well.",
+        "fil": "Hiwain ang patatas nang pahaba, 7 mm ang kapal. Ibabad sa malamig na tubig nang 45 minuto, patuluin at tuyuing mabuti.",
+        "it": "Taglia le patate per il lungo a bastoncini di 7 mm. Lasciale in acqua fredda 45 minuti, scolale e asciugale benissimo."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "Melt the butter over medium heat. Stir in the flour until light brown, then add shallot and garlic.",
+        "fil": "Tunawin ang butter sa katamtamang apoy. Haluin ang harina hanggang light brown, saka ilagay ang shallot at bawang.",
+        "it": "Sciogli il burro a fuoco medio. Tosta la farina fino a un bruno chiaro, poi unisci scalogno e aglio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Whisk in the stock slowly, then ketchup, vinegar, half the salt and pepper. Simmer until thick; keep hot.",
+        "fil": "Dahan-dahang i-whisk ang sabaw, ketchup, suka, kalahating asin at paminta. Pakuluan hanggang lumapot; panatilihing mainit.",
+        "it": "Versa il brodo poco a poco con la frusta, poi ketchup, aceto, metà del sale e pepe. Addensa e tieni caldo."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fill a deep pot no more than one third with oil. Fry 4 batches at 160 °C, 4 to 5 minutes each.",
+        "fil": "Lagyan ng mantika ang malalim na kaldero, hanggang sangkatlo lang. Iprito nang 4 na batch sa 160 °C, 4 hanggang 5 minuto bawat isa.",
+        "it": "Riempi d'olio una pentola fonda per non più di un terzo. Friggi in 4 volte a 160 °C, da 4 a 5 minuti ciascuna."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Turn off the heat. Let the fries drain and cool on a rack.",
+        "fil": "Patayin ang apoy. Patuluin at palamigin ang fries sa rack.",
+        "it": "Spegni il fuoco. Lascia scolare e raffreddare le patate su una griglia."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Heat the oil to 190 °C. Fry small batches again, 2 minutes each, until crisp and golden. Drain, add the remaining salt.",
+        "fil": "Initin ang mantika sa 190 °C. Iprito ulit nang paunti-unti, 2 minuto bawat isa, hanggang malutong. Patuluin, lagyan ng natirang asin.",
+        "it": "Porta l'olio a 190 °C. Friggi di nuovo poche alla volta, 2 minuti ciascuna, finché sono dorate. Scola, unisci il sale rimasto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Pile the fries in shallow bowls, scatter the curds through and ladle hot gravy over the middle. Serve at once.",
+        "fil": "Ilagay ang fries sa mababaw na mangkok, ikalat ang curds at buhusan ng mainit na gravy sa gitna. Ihain agad.",
+        "it": "Disponi le patate in ciotole basse, spargi i grumi e versa la salsa calda al centro. Servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Keep water away from hot oil, never fill the pot more than one third, and never leave it alone. Keep the curds cold until plating and put leftovers in the fridge within 2 hours.",
+    "fil": "Ilayo ang tubig sa mainit na mantika, huwag punuin ang kaldero nang lampas sangkatlo, at huwag iwanan. Panatilihing malamig ang curds hanggang ihain at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Tieni l'acqua lontana dall'olio caldo, non riempire la pentola oltre un terzo e non lasciarla mai sola. Tieni i grumi in frigo fino all'ultimo e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/poutine-classic-gravy-fries-recipe/",
+      "title": "Classic Poutine (gravy and fries) - Saveur"
+    },
+    {
+      "url": "https://www.spendwithpennies.com/homemade-poutine/",
+      "title": "Homemade Poutine - Spend With Pennies"
+    }
+  ],
+  "unsure": "From the owner's North American Culinary Encyclopedia, with its amounts and frying temperatures kept. The soaking water is added and the book's two frying rounds are spread over the steps. No drink is given by the book. The book marks the recipe as not kitchen-tested. Halal depends on the beef stock and the rennet in the curds. Only search extracts were read. Nobody has cooked this yet."
+}

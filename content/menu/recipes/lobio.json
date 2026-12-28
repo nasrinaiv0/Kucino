@@ -1,0 +1,241 @@
+{
+  "id": "lobio",
+  "about": {
+    "en": "A thick stew of red kidney beans with garlic, coriander and blue fenugreek, brightened with cilantro and red onion.",
+    "fil": "Malapot na nilagang red kidney beans na may bawang, coriander at blue fenugreek, pinasigla ng wansoy at pulang sibuyas.",
+    "it": "Uno stufato denso di fagioli rossi con aglio, coriandolo e fieno greco blu, ravvivato da coriandolo fresco e cipolla rossa."
+  },
+  "drink": {
+    "en": "Pear lemonade",
+    "fil": "Lemonade na may peras",
+    "it": "Limonata alla pera"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Canned red kidney beans",
+            "fil": "De-latang red kidney beans",
+            "it": "Fagioli rossi in scatola"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "drained weight, rinsed",
+            "fil": "timbang na salado, binanlawan",
+            "it": "peso sgocciolato, sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced; keep a few thin slices for on top",
+            "fil": "hiniwang kubo; magtabi ng ilang manipis na hiwa pang-ibabaw",
+            "it": "a cubetti; tieni qualche fettina per completare"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sunflower oil",
+            "fil": "Sunflower oil",
+            "it": "Olio di girasole"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground coriander",
+            "fil": "Giniling na coriander",
+            "it": "Coriandolo macinato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground blue fenugreek",
+            "fil": "Giniling na blue fenugreek",
+            "it": "Fieno greco blu macinato"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red wine vinegar",
+            "fil": "Red wine vinegar",
+            "it": "Aceto di vino rosso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cilantro",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped, a few leaves kept whole",
+            "fil": "tinadtad, may ilang buong dahon",
+            "it": "tritato, con qualche foglia intera"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Heat the oil over medium heat. Cook the diced onion for 7 minutes until soft.",
+        "fil": "Initin ang mantika sa katamtamang apoy. Lutuin ang hiniwang sibuyas nang 7 minuto hanggang lumambot.",
+        "it": "Scalda l'olio a fuoco medio. Cuoci la cipolla a cubetti per 7 minuti finché è morbida."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the garlic, ground coriander and blue fenugreek. Stir for 30 seconds.",
+        "fil": "Ilagay ang bawang, giniling na coriander at blue fenugreek. Haluin nang 30 segundo.",
+        "it": "Aggiungi aglio, coriandolo macinato e fieno greco blu. Mescola per 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the beans and water. Simmer uncovered for 15 minutes, stirring now and then.",
+        "fil": "Ilagay ang beans at tubig. Pakuluan nang mahina, walang takip, nang 15 minuto, hinahalo paminsan-minsan.",
+        "it": "Unisci fagioli e acqua. Fai sobbollire senza coperchio per 15 minuti, mescolando ogni tanto."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Mash about half of the beans against the side of the pot until the broth thickens.",
+        "fil": "Durugin ang mga kalahati ng beans sa gilid ng kaserola hanggang lumapot ang sabaw.",
+        "it": "Schiaccia circa metà dei fagioli contro il bordo della pentola finché il fondo si addensa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the vinegar and most of the cilantro. Season with salt and pepper.",
+        "fil": "Ihalo ang suka at karamihan ng wansoy. Timplahan ng asin at paminta.",
+        "it": "Unisci l'aceto e quasi tutto il coriandolo fresco. Regola di sale e pepe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon into bowls and top with the onion slices and remaining cilantro.",
+        "fil": "Isandok sa mga mangkok at lagyan ng hiwang sibuyas at natirang wansoy.",
+        "it": "Versa nelle ciotole e completa con le fettine di cipolla e il coriandolo rimasto."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use canned beans as written; dried kidney beans must be soaked and then boiled hard for at least 10 minutes. If you serve in a clay pot, check it is food safe, and put leftovers in the fridge within 2 hours.",
+    "fil": "Gumamit ng de-latang beans gaya ng nakasulat; ang tuyong kidney beans ay kailangang ibabad at pakuluan nang malakas nang hindi bababa sa 10 minuto. Kung palayok ang gagamitin, tiyaking ligtas ito sa pagkain, at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa i fagioli in scatola come scritto; quelli secchi vanno ammollati e poi bolliti forte per almeno 10 minuti. Se servi in un coccio, controlla che sia adatto agli alimenti, e metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://food52.com/recipes/91160-lobio-georgian-bean-stew-recipe",
+      "title": "Lobio (Georgian bean stew)"
+    },
+    {
+      "url": "https://chesnokblog.squarespace.com/blog/2018/2/7/lobio-and-mchadi",
+      "title": "Lobio & Mchadi"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Lobio",
+      "title": "Lobio"
+    }
+  ],
+  "unsure": "Ingredients follow The Vegetarian Table, Menu 03, doubled for four; its quarter cup of cilantro at this size is written as 20 g. Blue fenugreek can be hard to find and is milder than ordinary fenugreek, so do not swap them spoon for spoon. Only search extracts were read, and nobody has cooked this yet."
+}

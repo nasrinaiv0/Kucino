@@ -1,0 +1,204 @@
+{
+ "id": "mango_pomelo_sago",
+ "about": {
+  "en": "A chilled dessert of mango cream with little sago pearls, fresh mango and pomelo. Coconut and evaporated milk make it smooth.",
+  "fil": "Malamig na panghimagas na mango cream na may maliliit na sago, sariwang mangga at suha. Pinakinis ng gata at evaporada.",
+  "it": "Un dolce freddo di crema di mango con perle di sago, mango fresco e pomelo. Latte di cocco ed evaporato lo rendono vellutato."
+ },
+ "drink": {
+  "en": "Chrysanthemum tea",
+  "fil": "Chrysanthemum tea",
+  "it": "Tè al crisantemo"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 25,
+  "cook": 25,
+  "wait": 120
+ },
+ "place": {
+  "en": "Hong Kong",
+  "fil": "Hong Kong",
+  "it": "Hong Kong"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Small sago pearls",
+      "fil": "Maliliit na sago",
+      "it": "Perle di sago piccole"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the sago",
+      "fil": "Tubig para sa sago",
+      "it": "Acqua per il sago"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Rock sugar",
+      "fil": "Rock sugar",
+      "it": "Zucchero candito (rock sugar)"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the syrup",
+      "fil": "Tubig para sa syrup",
+      "it": "Acqua per lo sciroppo"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Ripe mangoes",
+      "fil": "Hinog na mangga",
+      "it": "Manghi maturi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "about 300 g each; peeled, stone out",
+      "fil": "mga 300 g bawat isa; binalatan, walang buto",
+      "it": "circa 300 g ciascuno; sbucciati, senza nocciolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Coconut milk",
+      "fil": "Gata",
+      "it": "Latte di cocco"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "full fat",
+      "fil": "buong taba",
+      "it": "intero"
+     }
+    },
+    {
+     "food": {
+      "en": "Evaporated milk",
+      "fil": "Evaporada",
+      "it": "Latte evaporato"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Pomelo",
+      "fil": "Suha",
+      "it": "Pomelo"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "flesh only, pulled into small bits",
+      "fil": "laman lang, hinimay",
+      "it": "solo la polpa, sgranata"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Heat the rock sugar with its water until it melts. Let it cool.",
+    "fil": "Initin ang rock sugar sa tubig nito hanggang matunaw. Palamigin.",
+    "it": "Scalda lo zucchero con la sua acqua finché si scioglie. Lascia raffreddare."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Boil the sago water. Add the sago and simmer, stirring often, until only a tiny white dot remains.",
+    "fil": "Pakuluin ang tubig. Ilagay ang sago at pakuluan, haluin madalas, hanggang tuldok na lang ang puti.",
+    "it": "Porta a bollore l'acqua. Versa il sago e cuoci, mescolando spesso, finché resta solo un puntino bianco."
+   },
+   "minutes": 12
+  },
+  {
+   "text": {
+    "en": "Cover off the heat until clear. Rinse in cold water and drain.",
+    "fil": "Takpan nang patay ang apoy hanggang luminaw. Banlawan sa malamig na tubig at patuluin.",
+    "it": "Copri a fuoco spento finché diventa trasparente. Sciacqua in acqua fredda e scola."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Dice the mangoes. Blend three quarters with the coconut milk, evaporated milk and syrup until smooth.",
+    "fil": "Hiwain nang kubo ang mangga. I-blend ang tatlong kapat kasama ang gata, evaporada at syrup hanggang makinis.",
+    "it": "Taglia i manghi a cubetti. Frulla tre quarti con latte di cocco, latte evaporato e sciroppo fino a una crema liscia."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the sago into the mango cream. Cover and chill for 2 hours, with the rest of the fruit kept cold too.",
+    "fil": "Ihalo ang sago sa mango cream. Takpan at palamigin sa ref nang 2 oras, pati ang natirang prutas.",
+    "it": "Unisci il sago alla crema. Copri e tieni in frigo per 2 ore, insieme alla frutta rimasta."
+   },
+   "minutes": 120
+  },
+  {
+   "text": {
+    "en": "Ladle into bowls and top with the remaining mango and the pomelo. Serve cold.",
+    "fil": "Isalok sa mangkok at lagyan ng natirang mangga at suha. Ihain nang malamig.",
+    "it": "Versa nelle ciotole e completa con il mango rimasto e il pomelo. Servi freddo."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Keep it cold and put leftovers back in the fridge within 2 hours. Pomelo can upset how some medicines work, like grapefruit; anyone on medicine should ask a pharmacist.",
+  "fil": "Panatilihing malamig at ibalik ang tira sa ref sa loob ng 2 oras. Puwedeng makaapekto ang suha sa ilang gamot, gaya ng grapefruit; magtanong sa parmasyutiko ang umiinom ng gamot.",
+  "it": "Tienilo freddo e rimetti gli avanzi in frigo entro 2 ore. Il pomelo può interferire con alcuni farmaci, come il pompelmo; chi prende medicine chieda al farmacista."
+ },
+ "checked": [
+  {
+   "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/mango-pomelo-sago-9335909",
+   "title": "Mango Pomelo Sago - Food Network"
+  },
+  {
+   "url": "https://rasamalaysia.com/mango-dessert-mango-pomelo-sago/comment-page-1",
+   "title": "Mango Dessert (Mango Pomelo Sago) - Rasa Malaysia"
+  },
+  {
+   "url": "https://www.nyonyacooking.com/recipes/mango-pomelo-sago-dessert~Y38Zn9BR0",
+   "title": "Mango Pomelo Sago - Nyonya Cooking"
+  }
+ ],
+ "unsure": "The two white jugs are taken to be coconut milk and evaporated milk. Sago cooking time differs by brand, so follow the packet if it disagrees. The mint leaf, biscuits and tarts in the pictures are not part of it. Only search extracts were read. Nobody has cooked this yet."
+}

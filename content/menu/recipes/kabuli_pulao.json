@@ -1,0 +1,326 @@
+{
+  "id": "kabuli_pulao",
+  "about": {
+    "en": "Afghan rice with tender lamb shanks, sweet carrots and raisins. Topped with almonds and pistachios.",
+    "fil": "Kanin ng Afghanistan na may malambot na lamb shank, matamis na carrot at pasas. May almonds at pistachio sa ibabaw.",
+    "it": "Riso afgano con stinchi di agnello teneri, carote dolci e uvetta. Sopra, mandorle e pistacchi."
+  },
+  "drink": {
+    "en": "Green tea with cardamom",
+    "fil": "Green tea na may cardamom",
+    "it": "Tè verde al cardamomo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 190,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking the rice",
+            "fil": "Tubig na pambabad ng bigas",
+            "it": "Acqua per l’ammollo del riso"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwang manipis",
+            "it": "a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Lamb shanks",
+            "fil": "Lamb shank (binti ng tupa)",
+            "it": "Stinchi di agnello"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the lamb",
+            "fil": "Tubig para sa tupa",
+            "it": "Acqua per l’agnello"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Cinnamon stick",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Green cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (pampalasa)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Carrots",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang pino at pahaba",
+            "it": "a filetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark raisins",
+            "fil": "Maitim na pasas",
+            "it": "Uvetta scura"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Slivered almonds",
+            "fil": "Almonds na hiniwa",
+            "it": "Mandorle a lamelle"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Slivered pistachios",
+            "fil": "Pistachio na hiniwa",
+            "it": "Pistacchi a filetti"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling the rice",
+            "fil": "Tubig na pampakulo ng bigas",
+            "it": "Acqua per lessare il riso"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the rice until the water runs clearer. Soak it in the soaking water for 1 hour.",
+        "fil": "Hugasan ang bigas hanggang luminaw ang tubig. Ibabad sa tubig na pambabad nang 1 oras.",
+        "it": "Sciacqua il riso finché l’acqua è più chiara. Lascialo in ammollo nella sua acqua per 1 ora."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the onions in half of the oil until deep brown. Add the shanks and brown them.",
+        "fil": "Igisa ang sibuyas sa kalahati ng mantika hanggang maging kayumanggi. Idagdag ang lamb shank at papulahin.",
+        "it": "Rosola le cipolle in metà dell’olio finché sono ben scure. Aggiungi gli stinchi e rosolali."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Add lamb water, 1 tsp salt, black cardamom and cinnamon. Cover and simmer until the meat is very tender.",
+        "fil": "Ilagay ang tubig para sa tupa, 1 tsp asin, black cardamom at cinnamon. Takpan at pakuluan nang mahina hanggang malambot na malambot.",
+        "it": "Unisci acqua per l’agnello, 1 tsp di sale, cardamomo nero e cannella. Copri e cuoci piano finché la carne è tenerissima."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Soften carrots with sugar in the remaining oil. Add raisins and nuts, stir until the raisins swell, then lift out.",
+        "fil": "Palambutin ang carrot na may asukal sa natirang mantika. Idagdag ang pasas at nuts, haluin hanggang bumukol ang pasas, saka hanguin.",
+        "it": "Ammorbidisci le carote con lo zucchero nell’olio rimasto. Unisci uvetta e frutta secca finché l’uvetta si gonfia, poi togli tutto dalla padella."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Crush green cardamom, cloves and cumin. Drain the rice and boil in its water with the remaining salt until still firm. Drain.",
+        "fil": "Durugin ang green cardamom, clove at cumin. Patuluin ang bigas at pakuluan sa tubig nito na may natirang asin hanggang medyo matigas pa. Patuluin.",
+        "it": "Pesta cardamomo verde, chiodi di garofano e cumino. Scola il riso, lessalo nella sua acqua con il sale rimasto finché è ancora al dente e scolalo."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "In an oven pot, layer lamb, rice mixed with spices and 200 ml broth, then carrot mix. Cover; bake at 170 °C.",
+        "fil": "Sa kalderong pang-oven, ilagay ang tupa, kaning hinalo sa pampalasa at 200 ml sabaw, saka carrot. Takpan; i-bake sa 170 °C.",
+        "it": "In una casseruola da forno metti agnello, riso mescolato con spezie e 200 ml di brodo, poi le carote. Copri; cuoci a 170 °C."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Check the lamb is at least 63 °C by the bone. Serve rice over shanks, carrots and nuts on top, remaining broth beside.",
+        "fil": "Tiyaking hindi bababa sa 63 °C ang tupa sa tabi ng buto. Ihain ang kanin sa ibabaw ng lamb shank, carrot at nuts sa pinakaibabaw, at ang natirang sabaw sa tabi.",
+        "it": "Controlla che l’agnello sia almeno a 63 °C vicino all’osso. Servi il riso sugli stinchi, con carote e frutta secca sopra e il brodo rimasto a parte."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the lamb until it is very tender and at least 63 °C by the bone, with 3 minutes of rest. Do not leave rice warm: cool leftovers quickly and put them in the fridge within 2 hours.",
+    "fil": "Lutuin ang tupa hanggang malambot na malambot at hindi bababa sa 63 °C sa tabi ng buto, at ipahinga nang 3 minuto. Huwag iwang mainit-init ang kanin: palamigin agad ang tira at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Cuoci l’agnello finché è tenerissimo e almeno a 63 °C vicino all’osso, con 3 minuti di riposo. Non lasciare il riso al tiepido: raffredda subito gli avanzi e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/afghan-lamb-pilaf-kabuli-pulao/c4jcdkw54",
+      "title": "Afghan lamb pilaf (kabuli pulao)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Kabuli_pulao",
+      "title": "Kabuli pulao"
+    },
+    {
+      "url": "https://ediblesanluisobispo.com/recipe/lamb-kabuli-pulao/",
+      "title": "Lamb Kabuli Pulao"
+    },
+    {
+      "url": "https://foreignfork.com/kabuli-pulao/",
+      "title": "kabuli pulao"
+    }
+  ],
+  "unsure": "There is only an ingredients picture, so the finished look is from published descriptions. The salt for the rice water is part of the 3 tsp. Oven finishing and amounts are our choice. Only search extracts were read, and nobody has cooked this."
+}

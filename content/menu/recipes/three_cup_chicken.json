@@ -1,0 +1,282 @@
+{
+  "id": "three_cup_chicken",
+  "about": {
+    "en": "Chicken pieces glazed dark in sesame oil and soy sauce, with ginger, garlic, chilli and lots of Thai basil. Served in the pot with rice.",
+    "fil": "Manok na makintab sa sesame oil at toyo, may luya, bawang, sili at maraming Thai basil. Inihahain sa palayok kasama ang kanin.",
+    "it": "Pollo lucido e scuro con olio di sesamo e salsa di soia, zenzero, aglio, peperoncino e tanto basilico thai. Servito nella pentola con riso."
+  },
+  "drink": {
+    "en": "Oolong tea",
+    "fil": "Oolong tea",
+    "it": "Tè oolong"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 40,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken thighs",
+            "fil": "Hita ng manok",
+            "it": "Cosce di pollo"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, bone in, chopped in chunks",
+            "fil": "halal, may buto, tinadtad",
+            "it": "halal, con osso, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "dark, toasted",
+            "fil": "dark, toasted",
+            "it": "scuro, tostato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh ginger",
+            "fil": "Sariwang luya",
+            "it": "Zenzero fresco"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "thin slices",
+            "fil": "manipis na hiwa",
+            "it": "a fette sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "peeled, whole",
+            "fil": "binalatan, buo",
+            "it": "sbucciati, interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Pulang sili",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Light soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia chiara"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "halal label if you need it",
+            "fil": "may halal label kung kailangan",
+            "it": "con marchio halal se ti serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "halal label if you need it",
+            "fil": "may halal label kung kailangan",
+            "it": "con marchio halal se ti serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Rock sugar",
+            "fil": "Rock sugar",
+            "it": "Zucchero candito"
+          },
+          "amount": {
+            "min": "25",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or brown sugar",
+            "fil": "o brown sugar",
+            "it": "o zucchero di canna"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Thai basil leaves",
+            "fil": "Dahon ng Thai basil",
+            "it": "Foglie di basilico thai"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "450",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Simmer the rice in its water on low heat, lid on, until soft. Meanwhile, start the chicken.",
+        "fil": "Isaing ang bigas sa tubig nito sa mahinang apoy, may takip, hanggang lumambot. Samantala, simulan ang manok.",
+        "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero. Intanto inizia il pollo."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Warm the sesame oil on medium heat. Fry the ginger until the edges curl, then add garlic and chillies.",
+        "fil": "Initin ang sesame oil sa katamtamang apoy. Igisa ang luya hanggang kumulubot ang gilid, tapos idagdag ang bawang at sili.",
+        "it": "Scalda l'olio di sesamo a fuoco medio. Rosola lo zenzero finché i bordi si arricciano, poi unisci aglio e peperoncini."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the chicken, skin down. Brown it on all sides.",
+        "fil": "Ilagay ang manok, balat pababa. I-brown lahat ng side.",
+        "it": "Aggiungi il pollo dalla parte della pelle. Rosolalo su tutti i lati."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add both soy sauces, sugar and sauce water. Cover and simmer, turning once or twice.",
+        "fil": "Ilagay ang dalawang toyo, asukal at tubig. Takpan at pakuluan nang mahina, baliktarin nang minsan o dalawa.",
+        "it": "Aggiungi le due salse di soia, lo zucchero e l'acqua. Copri e cuoci piano, girando una o due volte."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Uncover and boil until the sauce is thick and sticky. Check that the biggest piece is 74 °C.",
+        "fil": "Buksan at pakuluan hanggang malapot at malagkit ang sauce. Siguraduhing 74 °C ang pinakamalaking piraso.",
+        "it": "Scopri e fai bollire finché la salsa è densa e appiccicosa. Controlla che il pezzo più grosso sia a 74 °C."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Stir in the basil until it wilts. Serve at once with the rice.",
+        "fil": "Ihalo ang basil hanggang malanta. Ihain agad kasama ang kanin.",
+        "it": "Mescola dentro il basilico finché appassisce. Servi subito con il riso."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Cook chicken to 74 °C at the bone; no pink juice. Warm a clay pot slowly, never put a cold one on high heat or a hot one on a cold surface. Put leftover chicken and rice in the fridge within 2 hours.",
+    "fil": "Lutuin ang manok hanggang 74 °C sa may buto; walang mapulang katas. Dahan-dahang initin ang palayok, huwag isalang nang malamig sa malakas na apoy o ipatong nang mainit sa malamig. I-ref ang tirang manok at kanin sa loob ng 2 oras.",
+    "it": "Cuoci il pollo a 74 °C vicino all'osso, senza succhi rosa. Scalda piano la pentola di coccio, mai fredda sul fuoco alto né calda su un piano freddo. Metti in frigo pollo e riso avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/taiwanese-three-cup-chicken/",
+      "title": "Taiwanese Three Cup Chicken"
+    },
+    {
+      "url": "https://www.thekitchn.com/three-cup-chicken-recipe-23614121",
+      "title": "Three Cup Chicken"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/three-cup-chicken/lp9bqlf2h",
+      "title": "Three-Cup Chicken"
+    }
+  ],
+  "unsure": "Rice wine is the usual third cup; it is replaced by water here to keep it free of alcohol, so the taste is flatter. The clear bottle in picture 1 is taken as that liquid. Only search extracts were read and nobody has cooked it. Amounts and times are usual ones. Greens and clam soup in the pictures are not made here."
+}

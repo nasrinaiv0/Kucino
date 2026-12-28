@@ -89,8 +89,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       }))
   }
   /**
-   * Coming dishes that fit. They have no recipe to save or to have cooked, only to look forward
-   * to. What is in them is not known yet, so none is shown to someone who hides an ingredient.
+   * Dishes of the menu that fit. They are not kept among the saved or the cooked ones, and the
+   * cards do not know every ingredient, so none is shown to someone who hides one.
    */
   const later = (wanted: Choice) =>
     shelf === 'all' && !excluded.size
@@ -130,8 +130,13 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     book.hidden = looking || !europe.length
     served.show(table, looking)
     inEurope.show(looking ? europe : [], looking)
+    const rest = coming.filter((dish) => !table.includes(dish) && !europe.includes(dish))
+    others.show(
+      rest.filter(({ recipe }) => recipe),
+      looking,
+    )
     waiting.show(
-      coming.filter((dish) => !table.includes(dish) && !europe.includes(dish)),
+      rest.filter(({ recipe }) => !recipe),
       looking,
     )
     filter.update(found.length + coming.length)
@@ -143,6 +148,9 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     history.replaceState(history.state, '', address('#/explore', choice))
     kinds.reveal()
   }
+  /** On neither of the two menus, and ready to cook. */
+  const others = soonShelf(origin, { title: t('Dishes', 'Mga putahe', 'Piatti') })
+  /** Only dishes whose recipe is still to come may promise one. */
   const waiting = soonShelf(origin)
   const onMenu = (menu: Book) =>
     soonShelf(origin, { title: bookName(menu), link: bookLink(menu), first: TABLE_SHOWN })
@@ -215,6 +223,7 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
       book,
       inEurope.root,
       served.root,
+      others.root,
       waiting.root,
     ),
     head(title, glass(meLink())),

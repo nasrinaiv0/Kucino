@@ -656,3 +656,25 @@ The owner asked for a separate page for settings and for the person, on the patt
 - Allergies are all shown under the name. More than two countries read "Philippines, Italy +2".
 - Very large text: the theme tiles wrap, and the link to the privacy policy and a sheet's title wrap.
 - Tests: `tests/e2e/settings-values.spec.ts` is new; `your-data`, `phone`, `ask` and `settings-owed` grew.
+## 28 December, 110 more recipes (Claude)
+
+- **Nearly every dish of the menu has a recipe now:** 327 written ones in `content/menu/recipes`, and four full ones. Only Khorkhog still says "coming soon": it needs stones at 230 °C in a closed pot, and nothing found shows that this is safe in a home kitchen.
+- **How they came to be:** each was written for Kucino after comparing at least two published recipes, in English, Filipino and Italian, to match the owner's pictures. A second helper who had not written them read all of them and made 321 corrections, 61 for safety and 81 for allergens.
+- **What nobody has done:** cooked them, or read more of the published recipes than a search shows. 46 of the dishes have only a picture of their ingredients, so the finished dish could not be compared.
+- **Diet facts** in `content/menu/diet.json` now follow the written recipes. Where halal turns on a bought sauce, the dish is not marked.
+- **Chilli crab:** the seller kills and cleans the crab, so that nobody has to do it at home.
+- **Tests:** `tests/unit/drafts.test.ts` names the one dish that is still to come; the other rules for written recipes hold for all of them.
+- **Explore:** the dishes that got a recipe have a shelf of their own. Only Khorkhog stands under "Coming soon".
+- **Fixed, an old fault:** a page is drawn a moment before the browser shows it. What the server said in between was lost, so about one visit in twelve to Home had no favourites, and could have missed saved dishes. The page now catches up when it appears. `tests/e2e/hearts.spec.ts` holds the page back on purpose to prove it.
+
+## 28 December, three vegetarian menus and two North American dishes (Claude)
+
+- **The Vegetarian Table has 60 dishes instead of 20.** The owner sent two more menus. 31 dishes are new, nine were already in Kucino from another menu and now stand in both.
+- **Sharper pictures:** the first menu's pictures were cut from small pages (358 to 544 px). 16 dishes now have the owner's 1200 by 1600 ones. Each picture has its best part chosen by eye.
+- **Missing pictures found:** Chole Bhature and Adjarian Khachapuri had only a picture of their ingredients and now have all five. Colcannon has a fifth picture again, one without ham.
+- **Poutine and Tacos al Pastor** are the first two from the owner's North American book. Its other 278 recipes wait for pictures. Tacos al Pastor has four pictures: the one of the cooking has not come.
+- **Written and checked by different helpers:** five wrote the 33 recipes from the owner's pages, five others read them for food safety, allergens and equal numbers in three languages. Among what they changed: too much salt in the vegetable bibimbap, a filling that would have been left over, beans soaked before use, cassava water thrown away.
+- **What nobody has done:** cooked them, or checked them as a food authority.
+- **Large pictures:** `tools/library.ts` packs a picture that would be above 512 KB a little tighter, because the build takes none above that.
+- **The menu says how many dishes it holds** by counting them.
+- **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.

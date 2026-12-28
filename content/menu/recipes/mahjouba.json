@@ -1,0 +1,222 @@
+{
+  "id": "mahjouba",
+  "about": {
+    "en": "Thin semolina flatbreads folded around soft onions and tomatoes with a little chile. Crisp outside, with flaky layers.",
+    "fil": "Manipis na flatbread na semolina na nakatiklop sa malambot na sibuyas at kamatis na may kaunting sili. Malutong sa labas at may mga layer.",
+    "it": "Sfoglie sottili di semola ripiene di cipolle e pomodori stufati con un po' di peperoncino. Croccanti fuori e a strati."
+  },
+  "drink": {
+    "en": "Orange blossom lemonade",
+    "fil": "Lemonade na may orange blossom",
+    "it": "Limonata ai fiori d'arancio"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 55,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fine semolina",
+            "fil": "Pinong semolina",
+            "it": "Semola di grano duro fine"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "220",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "lukewarm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the dough, half for the filling",
+            "fil": "kalahati sa dough, kalahati sa palaman",
+            "it": "metà per l'impasto, metà per il ripieno"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable or olive oil",
+            "fil": "Vegetable oil o olive oil",
+            "it": "Olio di semi o d'oliva"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "3 for the filling, the rest for the dough and pan",
+            "fil": "3 sa palaman, ang natira sa dough at kawali",
+            "it": "3 per il ripieno, il resto per impasto e padella"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced small",
+            "fil": "hiniwang maliliit na kubo",
+            "it": "a cubetti piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced small",
+            "fil": "hiniwang maliliit na kubo",
+            "it": "a cubetti piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Chile paste (harissa)",
+            "fil": "Chile paste (harissa)",
+            "it": "Pasta di peperoncino (harissa)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Flat-leaf parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "g"
+          },
+          "how": {
+            "en": "a few sprigs, for on top",
+            "fil": "ilang tangkay, pang-ibabaw",
+            "it": "qualche ciuffo, per completare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the semolina, half of the salt and the water. Knead for 10 minutes until smooth and stretchy. Add drops of water if stiff.",
+        "fil": "Paghaluin ang semolina, kalahati ng asin at tubig. Masahin nang 10 minuto hanggang makinis at nababanat. Magdagdag ng patak ng tubig kung matigas.",
+        "it": "Mescola la semola, metà del sale e l'acqua. Impasta per 10 minuti finché è liscio ed elastico. Aggiungi gocce d'acqua se è duro."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Make 8 balls. Coat them well with some of the oil, cover, and rest them for 30 minutes.",
+        "fil": "Hatiin sa 8 bola. Pahiran nang husto ng kaunting mantika, takpan, at ipahinga nang 30 minuto.",
+        "it": "Forma 8 palline. Ungile bene con un po' dell'olio, coprile e lasciale riposare 30 minuti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Cook the onions, tomatoes, chile paste, remaining salt and 3 tbsp oil for 20 minutes, stirring, until thick and dry.",
+        "fil": "Lutuin ang sibuyas, kamatis, chile paste, natirang asin at 3 tbsp na mantika nang 20 minuto, hinahalo, hanggang malapot at tuyo.",
+        "it": "Cuoci cipolle, pomodori, harissa, il sale rimasto e 3 tbsp di olio per 20 minuti, mescolando, finché il composto è denso e asciutto."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Spread the filling on a plate and let it cool until no longer hot.",
+        "fil": "Ikalat ang palaman sa plato at palamigin hanggang hindi na mainit.",
+        "it": "Allarga il ripieno su un piatto e lascialo raffreddare finché non scotta più."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Oil the counter. Press and stretch one ball with oiled hands into a very thin sheet, almost see-through.",
+        "fil": "Pahiran ng mantika ang mesa. Gamit ang may mantikang kamay, ipitin at banatin ang isang bola hanggang napakanipis, halos aninag.",
+        "it": "Ungi il piano. Con le mani unte, schiaccia e tira una pallina in una sfoglia sottilissima, quasi trasparente."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread one eighth of the filling in the middle. Fold the four sides over it into a square. Repeat with the rest.",
+        "fil": "Ikalat sa gitna ang ikawalong bahagi ng palaman. Itiklop ang apat na gilid para maging parisukat. Ulitin sa natira.",
+        "it": "Stendi al centro un ottavo del ripieno. Ripiega sopra i quattro lati formando un quadrato. Ripeti con il resto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in a lightly oiled pan over medium heat, 4 minutes each side, until golden and no raw dough shows. Top with parsley.",
+        "fil": "Iprito sa kawaling may kaunting mantika sa katamtamang apoy, 4 na minuto bawat side, hanggang golden at walang hilaw na dough. Lagyan ng parsley.",
+        "it": "Cuoci in padella unta a fuoco medio, 4 minuti per lato, finché sono dorate senza impasto crudo. Completa con prezzemolo."
+      },
+      "minutes": 32
+    }
+  ],
+  "safety": {
+    "en": "Cool the filling quickly and do not leave it out for more than 2 hours. Put leftovers in the fridge within 2 hours and reheat them until steaming hot.",
+    "fil": "Palamigin agad ang palaman at huwag iwan sa labas nang higit sa 2 oras. Ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang umuusok.",
+    "it": "Raffredda in fretta il ripieno e non lasciarlo fuori più di 2 ore. Metti in frigo gli avanzi entro 2 ore e scaldali finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Mhadjeb_(Algerian_Stuffed_Flatbread)",
+      "title": "Cookbook:Mhadjeb (Algerian Stuffed Flatbread)"
+    },
+    {
+      "url": "https://www.saveur.com/article/Recipes/Algerian-Crepes/",
+      "title": "Mahjouba (Algerian Crêpes)"
+    },
+    {
+      "url": "https://mycookingjourney.com/mahjouba-algerian-crepes/",
+      "title": "Mahjouba | Mhadjeb | Algerian Crepes"
+    }
+  ],
+  "unsure": "Ingredients follow The Vegetarian Table, Menu 02, doubled for four. The book has 6 tbsp oil at this size; 10 is written here because stretching and frying need more. The parsley is only in the finished pictures. The frying time for 8 squares assumes two fit in the pan at once. Only search extracts were read, and nobody has cooked this yet."
+}

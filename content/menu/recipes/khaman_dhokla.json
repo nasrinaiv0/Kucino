@@ -1,0 +1,436 @@
+{
+  "id": "khaman_dhokla",
+  "about": {
+    "en": "Soft steamed chickpea flour squares with mustard seeds, green chillies, curry leaves and coconut. Served with green coriander chutney.",
+    "fil": "Malambot na steamed na parisukat na gawa sa chickpea flour, may mustard seeds, siling berde, curry leaves at niyog. Kasama ang green coriander chutney.",
+    "it": "Soffici quadrotti al vapore di farina di ceci con semi di senape, peperoncini verdi, foglie di curry e cocco. Serviti con chutney verde al coriandolo."
+  },
+  "drink": {
+    "en": "Cumin buttermilk",
+    "fil": "Buttermilk na may cumin",
+    "it": "Latticello al cumino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Gujarat",
+    "fil": "Gujarat",
+    "it": "Gujarat"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Cakes",
+        "fil": "Cake",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chickpea flour (besan)",
+            "fil": "Chickpea flour (besan)",
+            "it": "Farina di ceci (besan)"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sifted",
+            "fil": "sinala",
+            "it": "setacciata"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the batter",
+            "fil": "Tubig para sa batter",
+            "it": "Acqua per la pastella"
+          },
+          "amount": {
+            "min": "260",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "freshly squeezed",
+            "fil": "bagong piga",
+            "it": "appena spremuto"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain fruit salt",
+            "fil": "Plain fruit salt",
+            "it": "Fruit salt al naturale (sale effervescente)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "unflavoured",
+            "fil": "walang flavor",
+            "it": "senza aromi"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for the tin",
+            "fil": "Mantika para sa hulmahan",
+            "it": "Olio per lo stampo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Topping",
+        "fil": "Topping",
+        "it": "Condimento"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black mustard seeds",
+            "fil": "Itim na mustard seeds",
+            "it": "Semi di senape nera"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Curry leaves",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "16",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "4 left whole, 2 sliced",
+            "fil": "4 na buo, 2 hiniwa",
+            "it": "4 interi, 2 a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the topping",
+            "fil": "Tubig para sa topping",
+            "it": "Acqua per il condimento"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for the topping",
+            "fil": "Asukal para sa topping",
+            "it": "Zucchero per il condimento"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Ginadgad na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh or thawed",
+            "fil": "sariwa o na-thaw",
+            "it": "fresco o scongelato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander leaves",
+            "fil": "Dahon ng wansoy",
+            "it": "Foglie di coriandolo fresco"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and chopped",
+            "fil": "hinugasan at tinadtad",
+            "it": "lavate e tritate"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Green chutney",
+        "fil": "Green chutney",
+        "it": "Chutney verde"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Coriander for the chutney",
+            "fil": "Wansoy para sa chutney",
+            "it": "Coriandolo per il chutney"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed, leaves and soft stems",
+            "fil": "hinugasan, dahon at malambot na tangkay",
+            "it": "lavato, foglie e gambi teneri"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint leaves",
+            "fil": "Dahon ng mint",
+            "it": "Foglie di menta"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavate"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chilli for the chutney",
+            "fil": "Siling berde para sa chutney",
+            "it": "Peperoncino verde per il chutney"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice for the chutney",
+            "fil": "Katas ng lemon para sa chutney",
+            "it": "Succo di limone per il chutney"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for the chutney",
+            "fil": "Asukal para sa chutney",
+            "it": "Zucchero per il chutney"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the chutney",
+            "fil": "Asin para sa chutney",
+            "it": "Sale per il chutney"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the chutney",
+            "fil": "Tubig para sa chutney",
+            "it": "Acqua per il chutney"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Blend the coriander, mint, chilli, lemon juice, sugar, salt and water for the chutney. Chill it.",
+        "fil": "I-blender ang wansoy, mint, sili, katas ng lemon, asukal, asin at tubig para sa chutney. Palamigin sa ref.",
+        "it": "Frulla coriandolo, menta, peperoncino, succo di limone, zucchero, sale e acqua per il chutney. Mettilo in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Oil a 20 cm tin. Boil water in the steamer, deep enough to last the whole steaming.",
+        "fil": "Pahiran ng mantika ang 20 cm na hulmahan. Magpakulo ng tubig sa steamer, sapat hanggang matapos ang pag-steam.",
+        "it": "Ungi uno stampo da 20 cm. Porta a bollore l'acqua nella vaporiera, abbastanza per tutta la cottura."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the flour, batter water, lemon juice, salt, sugar and turmeric until smooth, with no lumps.",
+        "fil": "Batihin ang harina, tubig para sa batter, katas ng lemon, asin, asukal at turmeric hanggang makinis at walang buo-buo.",
+        "it": "Sbatti farina, acqua per la pastella, succo di limone, sale, zucchero e curcuma fino a una pastella liscia, senza grumi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the fruit salt until the batter foams. Pour it into the tin at once.",
+        "fil": "Ihalo ang fruit salt hanggang bumula ang batter. Ibuhos agad sa hulmahan.",
+        "it": "Incorpora il fruit salt finché la pastella spumeggia. Versala subito nello stampo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam, covered, for 18 minutes, until a skewer comes out clean. Cool for 10 minutes, then cut into squares.",
+        "fil": "I-steam nang may takip sa loob ng 18 minuto, hanggang malinis ang labas ng stick. Palamigin nang 10 minuto at hiwain nang parisukat.",
+        "it": "Cuoci al vapore, coperto, per 18 minuti, finché uno stecchino esce pulito. Lascia intiepidire 10 minuti e taglia a quadrati."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Heat the oil with the mustard seeds until they pop. Add the curry leaves and all chillies, and fry briefly; they spit.",
+        "fil": "Initin ang mantika kasama ang mustard seeds hanggang pumutok. Ilagay ang curry leaves at lahat ng sili at igisa sandali; tatalsik.",
+        "it": "Scalda l'olio con i semi di senape finché scoppiettano. Aggiungi foglie di curry e tutti i peperoncini e friggi un attimo; schizzano."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Carefully add the topping water and sugar. Simmer for a moment, then spoon evenly over the squares.",
+        "fil": "Maingat na idagdag ang tubig at asukal para sa topping. Pakuluan sandali, tapos isandok nang pantay sa mga parisukat.",
+        "it": "Unisci con cautela l'acqua e lo zucchero del condimento. Fai sobbollire un attimo, poi distribuisci sui quadrati."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Scatter the coconut and coriander on top. Serve with the green chutney.",
+        "fil": "Budburan ng niyog at wansoy. Ihain kasama ang green chutney.",
+        "it": "Cospargi con cocco e coriandolo. Servi con il chutney verde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Keep your hands and face away from the steam and the spitting oil. Put leftover squares, chutney and coconut in the fridge within 2 hours.",
+    "fil": "Ilayo ang kamay at mukha sa singaw at tumatalsik na mantika. Ilagay sa ref ang tirang dhokla, chutney at niyog sa loob ng 2 oras.",
+    "it": "Tieni mani e viso lontani dal vapore e dagli schizzi d'olio. Metti in frigo entro 2 ore quadrotti, chutney e cocco avanzati."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/khaman-dhokla/",
+      "title": "Khaman Dhokla Recipe (Instant Khaman)"
+    },
+    {
+      "url": "https://www.cookwithmanali.com/khaman-dhokla/",
+      "title": "khaman dhokla"
+    },
+    {
+      "url": "https://tarladalal.com/green-chutney-1468r",
+      "title": "green chutney for dhokla"
+    },
+    {
+      "url": "https://www.deliciousmagazine.co.uk/recipes/green-coriander-chutney/",
+      "title": "Green coriander chutney"
+    }
+  ],
+  "unsure": "Based on the owner's book, The Vegetarian Table, Menu 02, doubled for four. Sugar, turmeric, curry leaves, whole chillies, coriander, the tempering water and the green chutney are not in the book's list: they were added from the finished pictures and usual recipes, and the amounts are a judgement. The cumin buttermilk has no recipe here. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

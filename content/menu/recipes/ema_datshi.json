@@ -1,0 +1,272 @@
+{
+  "id": "ema_datshi",
+  "about": {
+    "en": "Bhutanese chillies stewed in a creamy cheese sauce. Served with red rice.",
+    "fil": "Mga sili ng Bhutan na nilaga sa malapot na sarsang keso. Kasama ang pulang kanin.",
+    "it": "Peperoncini del Bhutan stufati in una salsa cremosa di formaggio. Con riso rosso."
+  },
+  "drink": {
+    "en": "Warm milk tea",
+    "fil": "Mainit na milk tea",
+    "it": "Tè al latte caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 40,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Red rice",
+            "fil": "Pulang bigas",
+            "it": "Riso rosso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "large and mild if possible, slit",
+            "fil": "malalaki at di gaanong maanghang kung meron, biniyak",
+            "it": "grandi e poco piccanti se possibile, incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "slit",
+            "fil": "biniyak",
+            "it": "incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato",
+            "fil": "Kamatis",
+            "it": "Pomodoro"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the chillies",
+            "fil": "Tubig para sa sili",
+            "it": "Acqua per i peperoncini"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh white cheese",
+            "fil": "Sariwang puting keso (kesong puti)",
+            "it": "Formaggio fresco bianco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled, made without animal rennet",
+            "fil": "dinurog, walang animal rennet",
+            "it": "sbriciolato, senza caglio animale"
+          }
+        },
+        {
+          "food": {
+            "en": "Mild melting cheese",
+            "fil": "Kesong madaling matunaw",
+            "it": "Formaggio dolce da fondere"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated, made without animal rennet",
+            "fil": "ginadgad, walang animal rennet",
+            "it": "grattugiato, senza caglio animale"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the rice and its water in a pot. Cover and simmer until soft while you go on with the next steps.",
+        "fil": "Ilagay ang bigas at tubig nito sa kaldero. Takpan at isaing hanggang lumambot habang ginagawa ang susunod na hakbang.",
+        "it": "Metti il riso e la sua acqua in pentola. Copri e cuoci piano finché è tenero mentre vai avanti con i passi seguenti."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Wear gloves to slit the chillies. Do not touch your eyes.",
+        "fil": "Magsuot ng gloves sa pagbiyak ng sili. Huwag hawakan ang mata.",
+        "it": "Metti i guanti per incidere i peperoncini. Non toccarti gli occhi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put chillies, shallots, garlic, tomato, butter, salt and chilli water in a pot. Cover and simmer until tender.",
+        "fil": "Ilagay sa kaldero ang sili, shallots, bawang, kamatis, mantikilya, asin at tubig para sa sili. Takpan at pakuluan hanggang lumambot.",
+        "it": "Metti in pentola peperoncini, scalogni, aglio, pomodoro, burro, sale e la loro acqua. Copri e cuoci finché sono teneri."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Lower the heat. Scatter both cheeses over, cover and let them melt.",
+        "fil": "Hinaan ang apoy. Ibudbod ang dalawang keso, takpan at hayaang matunaw.",
+        "it": "Abbassa il fuoco. Spargi i due formaggi, copri e lasciali fondere."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Stir gently until the sauce is creamy, without boiling hard.",
+        "fil": "Dahan-dahang haluin hanggang maging malapot at makinis ang sarsa, huwag pakuluin nang malakas.",
+        "it": "Mescola delicatamente finché la salsa è cremosa, senza far bollire forte."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Spoon into a deep bowl and serve hot with the rice.",
+        "fil": "Ilipat sa malalim na mangkok at ihain nang mainit kasama ang kanin.",
+        "it": "Versa in una ciotola fonda e servi caldo con il riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Chillies burn skin and eyes: wear gloves and wash your hands. Use pasteurised cheese, especially for pregnant women and young children. Cool leftover rice and stew quickly and put them in the fridge within 2 hours.",
+    "fil": "Nakakapaso ang sili sa balat at mata: mag-gloves at maghugas ng kamay. Gumamit ng pasteurised na keso, lalo na para sa buntis at maliliit na bata. Palamigin agad ang tirang kanin at ulam at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Il peperoncino brucia pelle e occhi: usa i guanti e lavati le mani. Usa formaggio pastorizzato, soprattutto per donne incinte e bambini piccoli. Raffredda subito riso e stufato avanzati e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ema_datshi",
+      "title": "Ema datshi"
+    },
+    {
+      "url": "https://bongeats.com/recipe/ema-datshi",
+      "title": "Ema Datshi"
+    },
+    {
+      "url": "https://explorepartsunknown.com/bhutan/recipe-ema-datshi",
+      "title": "recipe ema datshi"
+    },
+    {
+      "url": "https://www.yahoo.com/lifestyle/articles/fiery-chili-cheese-stew-bhutan-163552072.html",
+      "title": "A fiery chili-cheese stew from Bhutan"
+    }
+  ],
+  "unsure": "Bhutanese cheese is hard to find; a fresh cheese with a melting cheese is our stand-in. Butter and tomato follow the ingredients picture. The chili relish and sliced cucumber and radish in the served picture are left out. Only search extracts were read, and nobody has cooked this."
+}

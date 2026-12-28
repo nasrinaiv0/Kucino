@@ -1,0 +1,364 @@
+{
+  "id": "xiaolongbao",
+  "about": {
+    "en": "Small steamed pork dumplings with hot soup inside. Served with black vinegar and fine ginger strips.",
+    "fil": "Maliliit na steamed pork dumpling na may mainit na sabaw sa loob. Kasama ang black vinegar at pinong hiwa ng luya.",
+    "it": "Piccoli ravioli di maiale al vapore con brodo caldo dentro. Serviti con aceto nero e zenzero a filetti."
+  },
+  "drink": {
+    "en": "Hot green tea",
+    "fil": "Mainit na green tea",
+    "it": "Tè verde caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 75,
+    "cook": 150,
+    "wait": 270
+  },
+  "place": {
+    "en": "Shanghai and the Jiangnan region",
+    "fil": "Shanghai at rehiyon ng Jiangnan",
+    "it": "Shanghai e regione del Jiangnan"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Soup jelly",
+        "fil": "Soup jelly",
+        "it": "Gelatina di brodo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork skin",
+            "fil": "Balat ng baboy",
+            "it": "Cotenna di maiale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cleaned, no hairs",
+            "fil": "nilinis, walang balahibo",
+            "it": "pulita, senza setole"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the jelly",
+            "fil": "Tubig para sa jelly",
+            "it": "Acqua per la gelatina"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger for the jelly",
+            "fil": "Luya para sa jelly",
+            "it": "Zenzero per la gelatina"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onion for the jelly",
+            "fil": "Dahon ng sibuyas para sa jelly",
+            "it": "Cipollotto per la gelatina"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole",
+            "fil": "buo",
+            "it": "interi"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dough",
+        "fil": "Masa",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "130",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling",
+        "fil": "Palaman",
+        "it": "Ripieno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Minced pork",
+            "fil": "Giniling na baboy",
+            "it": "Carne di maiale macinata"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "with some fat, cold",
+            "fil": "may kaunting taba, malamig",
+            "it": "con un po’ di grasso, fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger for the filling",
+            "fil": "Luya para sa palaman",
+            "it": "Zenzero per il ripieno"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped very fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato finissimo"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions for the filling",
+            "fil": "Dahon ng sibuyas para sa palaman",
+            "it": "Cipollotti per il ripieno"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To cook and serve",
+        "fil": "Panluto at panghain",
+        "it": "Per cuocere e servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig na pang-steam",
+            "it": "Acqua per il vapore"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Black rice vinegar",
+            "fil": "Black vinegar",
+            "it": "Aceto nero di riso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger for dipping",
+            "fil": "Luya para sa sawsawan",
+            "it": "Zenzero per intingere"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin strips",
+            "fil": "hiniwang pinong pahaba",
+            "it": "a filetti sottili"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the pork skin briefly and rinse. Simmer gently with its water, ginger and spring onion until about 300 ml is left.",
+        "fil": "Pakuluan sandali ang balat at banlawan. Pakuluan nang mahina sa tubig nito, luya at dahon ng sibuyas hanggang mga 300 ml na lang.",
+        "it": "Sbollenta la cotenna e sciacquala. Falla sobbollire con la sua acqua, zenzero e cipollotto finché restano circa 300 ml."
+      },
+      "minutes": 120
+    },
+    {
+      "text": {
+        "en": "Strain the liquid. Put it in the fridge for about 4 hours until it sets firm, then cut it into very small cubes.",
+        "fil": "Salain ang sabaw. Ilagay sa ref nang mga 4 na oras hanggang tumigas, saka hiwain nang maliliit na kubo.",
+        "it": "Filtra il liquido. Mettilo in frigo per circa 4 ore finché è sodo, poi taglialo a cubetti piccolissimi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix flour and warm water. Knead until smooth, cover and leave to rest for 30 minutes.",
+        "fil": "Haluin ang harina at maligamgam na tubig. Masahin hanggang makinis, takpan at ipahinga nang 30 minuto.",
+        "it": "Unisci farina e acqua tiepida. Impasta finché è liscio, copri e lascia riposare 30 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Stir pork, soy sauce, sesame oil, sugar, salt, chopped ginger and spring onions until sticky. Fold in the jelly. Keep cold.",
+        "fil": "Haluin ang baboy, toyo, sesame oil, asukal, asin, tinadtad na luya at dahon ng sibuyas hanggang malagkit. Isama ang jelly. Ilagay sa ref.",
+        "it": "Mescola maiale, soia, olio di sesamo, sale, zucchero, zenzero tritato e cipollotti finché è appiccicoso. Unisci la gelatina. Tieni al freddo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the dough into 32 pieces. Roll each into a thin round, a little thicker in the middle.",
+        "fil": "Hatiin ang masa sa 32 piraso. Palaparin ang bawat isa gamit ang rolling pin nang manipis at bilog, medyo makapal sa gitna.",
+        "it": "Taglia l’impasto in 32 pezzi. Stendi ognuno in un disco sottile, un po’ più spesso al centro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put filling in the middle of each round. Pleat the edge all around and twist the top closed.",
+        "fil": "Lagyan ng palaman ang gitna. Itupi-tupi ang gilid paikot at pilipitin ang tuktok para sumara.",
+        "it": "Metti il ripieno al centro. Pizzica il bordo a pieghe tutt’intorno e ruota la punta per chiudere."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam in batches over the boiling water on a lined steamer, spaced apart, lid on, until the middle of the pork reaches 71 °C.",
+        "fil": "I-steam nang paunti-unti sa ibabaw ng kumukulong tubig, sa steamer na may sapin, hindi dikit-dikit, may takip, hanggang 71 °C na ang gitna ng karne.",
+        "it": "Cuoci a più riprese sul vapore dell’acqua bollente, nel cestello foderato, distanziati e coperti, finché il centro della carne arriva a 71 °C."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Serve at once with the vinegar and ginger strips. Bite a small hole first and let the hot soup cool.",
+        "fil": "Ihain agad kasama ang suka at hiniwang luya. Kumagat muna ng maliit na butas at palamigin ang mainit na sabaw.",
+        "it": "Servi subito con aceto e filetti di zenzero. Apri prima un piccolo foro e lascia intiepidire il brodo bollente."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The pork must reach 71 °C in the middle; check one with a thermometer, as time alone is no proof. The soup inside can burn your mouth. Chill the jelly and filling until used; put leftovers in the fridge within 2 hours.",
+    "fil": "Dapat umabot sa 71 °C ang gitna ng baboy; sukatin ang isa gamit ang thermometer, hindi sapat ang oras lang. Nakakapaso ang sabaw sa loob. Panatilihing malamig ang jelly at palaman; ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il maiale deve arrivare a 71 °C al centro; misuralo con un termometro, il tempo da solo non basta. Il brodo dentro può scottare. Tieni al freddo gelatina e ripieno; metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://thewoksoflife.com/steamed-shanghai-soup-dumplings-xiaolongbao/",
+      "title": "steamed shanghai soup dumplings xiaolongbao"
+    },
+    {
+      "url": "https://tasteasianfood.com/xiao-long-bao/",
+      "title": "My xiao long bao story"
+    },
+    {
+      "url": "https://www.joshuaweissman.com/post/easy-authentic-soup-dumplings",
+      "title": "Soup Dumplings (Xiaolongbao)"
+    }
+  ],
+  "unsure": "Amounts for the dough, jelly and filling are ordinary ones chosen by us. The pictures show amber bottles that may be rice wine and vinegar; rice wine is left out. The soup spoon and tea are serving things. Only search extracts were read, and nobody has cooked this."
+}

@@ -1,0 +1,403 @@
+{
+  "id": "pork_vindaloo",
+  "about": {
+    "en": "Pork simmered until tender in a hot, sour paste of dried chillies, garlic, spices and vinegar. Served with rice.",
+    "fil": "Baboy na pinalambot sa maanghang at maasim na paste ng tuyong sili, bawang, pampalasa at suka. Kasama ang kanin.",
+    "it": "Maiale cotto fino a diventare tenero in una pasta piccante e acidula di peperoncini secchi, aglio, spezie e aceto. Con riso."
+  },
+  "drink": {
+    "en": "Iced hibiscus drink",
+    "fil": "Malamig na hibiscus juice",
+    "it": "Bevanda fredda al karkadè"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 120,
+    "wait": 270
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Spice paste",
+        "fil": "Spice paste",
+        "it": "Pasta di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried red chillies (Kashmiri)",
+            "fil": "Tuyong siling pula (Kashmiri)",
+            "it": "Peperoncini rossi secchi (Kashmiri)"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "stems off, mild and red if you can",
+            "fil": "tanggal ang tangkay, mas mainam ang mapula at hindi gaanong maanghang",
+            "it": "senza picciolo, meglio rossi e poco piccanti"
+          }
+        },
+        {
+          "food": {
+            "en": "Vinegar (coconut or cider)",
+            "fil": "Suka (niyog o cider)",
+            "it": "Aceto (di cocco o di mele)"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm",
+            "fil": "maligamgam",
+            "it": "tiepido"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black mustard seeds",
+            "fil": "Itim na buto ng mustasa",
+            "it": "Semi di senape nera"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (clavo de comer)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Stick ng cinnamon",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "broken up",
+            "fil": "pinagputol",
+            "it": "spezzate"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pork",
+        "fil": "Baboy",
+        "it": "Maiale"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pork shoulder",
+            "fil": "Kasim ng baboy",
+            "it": "Spalla di maiale"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 4 cm cubes",
+            "fil": "hiwang kubo na 4 cm",
+            "it": "a cubi di 4 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta fresca di maiale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 4 cm cubes",
+            "fil": "hiwang kubo na 4 cm",
+            "it": "a cubi di 4 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Whole garlic cloves",
+            "fil": "Buong butil ng bawang",
+            "it": "Spicchi d'aglio interi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Jaggery",
+            "fil": "Panutsa (jaggery)",
+            "it": "Zucchero jaggery"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Rice (red or white)",
+            "fil": "Bigas (pula o puti)",
+            "it": "Riso (rosso o bianco)"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the dried chillies in the warm vinegar until soft.",
+        "fil": "Ibabad ang tuyong sili sa maligamgam na suka hanggang lumambot.",
+        "it": "Ammolla i peperoncini nell'aceto tiepido finché sono morbidi."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Blend chillies and vinegar with garlic, ginger, cumin, mustard, pepper, cloves, cinnamon and turmeric.",
+        "fil": "I-blend ang sili at suka kasama ang bawang, luya, cumin, mustasa, paminta, clove, cinnamon at turmeric.",
+        "it": "Frulla peperoncini e aceto con aglio, zenzero, cumino, senape, pepe, garofano, cannella e curcuma."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rub the paste and salt into both cuts of pork. Cover and keep in the fridge.",
+        "fil": "Ipahid ang paste at asin sa kasim at liempo. Takpan at itago sa ref.",
+        "it": "Massaggia spalla e pancetta con pasta e sale. Copri e metti in frigo."
+      },
+      "minutes": 240
+    },
+    {
+      "text": {
+        "en": "Fry the onions in the oil until deep brown.",
+        "fil": "Igisa ang sibuyas sa mantika hanggang maging matingkad na brown.",
+        "it": "Rosola le cipolle nell'olio finché sono ben scure."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Add the pork with its paste. Stir until the paste darkens and smells rich.",
+        "fil": "Ilagay ang baboy kasama ang paste. Haluin hanggang umitim ang paste at bumango.",
+        "it": "Aggiungi il maiale con la pasta. Mescola finché la pasta scurisce e profuma."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add hot water, whole garlic and jaggery. Cover and simmer until very tender.",
+        "fil": "Ilagay ang mainit na tubig, buong bawang at panutsa. Takpan at pahinain hanggang napakalambot.",
+        "it": "Unisci acqua calda, aglio intero e jaggery. Copri e sobbolli finché è tenerissimo."
+      },
+      "minutes": 75
+    },
+    {
+      "text": {
+        "en": "Cook the rice with its water, covered, on low heat until soft.",
+        "fil": "Isaing ang bigas sa tubig nito, may takip, mahinang apoy, hanggang lumambot.",
+        "it": "Cuoci il riso con la sua acqua, coperto, a fuoco basso, finché è tenero."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Simmer the curry uncovered until thick. Taste, let it rest, and serve with the rice.",
+        "fil": "Pakuluan nang walang takip ang curry hanggang lumapot. Tikman, pahingahin, at ihain kasama ang kanin.",
+        "it": "Fai ridurre il curry scoperto. Assaggia, lascia riposare e servi con il riso."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "Cook the pork to at least 63 °C and rest it 3 minutes; for this stew, go on until it is soft. Keep it in the fridge while it marinates. Refrigerate leftovers within 2 hours.",
+    "fil": "Lutuin ang baboy nang hindi bababa sa 63 °C at pahingahin nang 3 minuto; sa lutong ito, ituloy hanggang malambot. Itago sa ref habang binababad. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il maiale ad almeno 63 °C e fallo riposare 3 minuti; in questo stufato continua finché è tenero. Tienilo in frigo mentre marina. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://bongeats.com/recipe/vindaloo",
+      "title": "Pork Vindaloo - Bong Eats"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/12579-goan-pork-vindaloo",
+      "title": "Goan Pork Vindaloo - America's Test Kitchen"
+    },
+    {
+      "url": "https://www.deliciousmagazine.co.uk/recipes/pork-vindaloo/",
+      "title": "Pork vindaloo - delicious. magazine"
+    },
+    {
+      "url": "https://www.saveur.com/article/recipes/pork-vindaloo-spicy-goanese-pork-stew",
+      "title": "Goan Pork Vindaloo Curry - Saveur"
+    }
+  ],
+  "unsure": "The pale liquid in the ingredients picture is read as vinegar. The finished pictures show belly-like pieces, so some belly is used with the shoulder. The breads, bean or cabbage salad and pickled shallots on the table are not part of this recipe. Only search extracts were read. Nobody has cooked this yet."
+}

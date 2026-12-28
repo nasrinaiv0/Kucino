@@ -1,0 +1,497 @@
+{
+  "id": "chole_bhature",
+  "about": {
+    "en": "Dark, tangy spiced chickpeas with puffy fried bread. Served with raw onion, ginger strips and green chilli.",
+    "fil": "Maitim, maasim-asim at mabangong chickpeas na may umaalsang pritong tinapay. Kasama ang hilaw na sibuyas, hiniwang luya at siling berde.",
+    "it": "Ceci speziati, scuri e aciduli, con pane fritto gonfio. Serviti con cipolla cruda, zenzero a listarelle e peperoncino verde."
+  },
+  "drink": {
+    "en": "Sweet lassi",
+    "fil": "Matamis na lassi (yogurt drink)",
+    "it": "Lassi dolce"
+  },
+  "place": {
+    "en": "Delhi and Punjab",
+    "fil": "Delhi at Punjab",
+    "it": "Delhi e Punjab"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 140,
+    "wait": 600
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chickpeas",
+        "fil": "Chickpeas",
+        "it": "Ceci"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried chickpeas",
+            "fil": "Tuyong chickpeas (garbanzos)",
+            "it": "Ceci secchi"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for cooking",
+            "fil": "Tubig na panluto",
+            "it": "Acqua per la cottura"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "add more hot water if it gets low",
+            "fil": "dagdagan ng mainit na tubig kung natutuyo",
+            "it": "aggiungi acqua calda se si asciuga"
+          }
+        },
+        {
+          "food": {
+            "en": "Black tea leaves",
+            "fil": "Dahon ng black tea",
+            "it": "Tè nero in foglie"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried amla (Indian gooseberry)",
+            "fil": "Tuyong amla (Indian gooseberry)",
+            "it": "Amla secca (uva spina indiana)"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Laurel",
+            "it": "Alloro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "1 chopped, 1 sliced for serving",
+            "fil": "1 tinadtad, 1 hiniwa para sa paghahain",
+            "it": "1 tritata, 1 a fette per servire"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half grated, half in thin strips",
+            "fil": "kalahati ginadgad, kalahati hiniwang parang posporo",
+            "it": "metà grattugiato, metà a listarelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slit lengthwise",
+            "fil": "hiniwa nang pahaba",
+            "it": "incisi per il lungo"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Carom seeds (ajwain)",
+            "fil": "Ajwain (carom seeds)",
+            "it": "Semi di ajowan"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small",
+            "fil": "maliit",
+            "it": "piccola"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "pods",
+            "fil": "buo",
+            "it": "baccelli"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried pomegranate seeds",
+            "fil": "Tuyong buto ng granada (anardana)",
+            "it": "Semi di melagrana secchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Bhature bread",
+        "fil": "Bhature (tinapay)",
+        "it": "Pane bhature"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain wheat flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "dagdagan ng kaunti para sa pagrolyo",
+            "it": "più un po' per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Fine semolina",
+            "fil": "Pinong semolina",
+            "it": "Semola fine"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Baking powder",
+            "fil": "Baking powder",
+            "it": "Lievito istantaneo per salati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the dough",
+            "fil": "Asin para sa masa",
+            "it": "Sale per l'impasto"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the dough",
+            "fil": "Tubig para sa masa",
+            "it": "Acqua per l'impasto"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "a little more if dry",
+            "fil": "dagdagan kung tuyo",
+            "it": "un po' di più se serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for dough and frying",
+            "fil": "Mantika para sa masa at pagprito",
+            "it": "Olio per l'impasto e per friggere"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "use 1 spoonful in the dough",
+            "fil": "1 kutsara para sa masa",
+            "it": "un cucchiaio va nell'impasto"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the chickpeas in the soaking water, somewhere cool, at least 8 hours. Drain and rinse.",
+        "fil": "Ibabad ang chickpeas sa tubig na pambabad, sa malamig na lugar, nang 8 oras o higit pa. Patuluin at banlawan.",
+        "it": "Metti in ammollo i ceci nella loro acqua, al fresco, per almeno 8 ore. Scolali e sciacquali."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Tie tea and amla in a cloth. Simmer with chickpeas, cooking water, bay and salt until they mash easily.",
+        "fil": "Itali ang tsaa at amla sa tela. Pakuluan kasama ang chickpeas, tubig na panluto, laurel at asin hanggang madaling durugin.",
+        "it": "Lega tè e amla in una garza. Cuoci con ceci, acqua di cottura, alloro e sale finché si schiacciano facilmente."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Knead flour, semolina, yogurt, sugar, baking powder, dough salt, 1 spoonful of oil and water until soft. Cover and rest 2 hours.",
+        "fil": "Masahin ang harina, semolina, yogurt, asukal, baking powder, asin ng masa, 1 kutsarang mantika at tubig hanggang lumambot. Takpan at pahingahin nang 2 oras.",
+        "it": "Impasta farina, semola, yogurt, zucchero, lievito, sale dell'impasto, 1 cucchiaio d'olio e acqua finché è morbido. Copri e fai riposare 2 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast all the spices in a dry pan until fragrant. Cool, open the cardamom, discard husks and grind fine.",
+        "fil": "I-toast ang lahat ng pampalasa sa tuyong kawali hanggang bumango. Palamigin, buksan ang cardamom, itapon ang balat at gilingin nang pino.",
+        "it": "Tosta tutte le spezie senza olio finché profumano. Fai raffreddare, apri il cardamomo, scarta i gusci e macina fine."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Fry the chopped onion in ghee until brown. Add grated ginger, chillies and tomatoes; cook until soft.",
+        "fil": "Igisa sa ghee ang tinadtad na sibuyas hanggang mapula. Ilagay ang ginadgad na luya, sili at kamatis; lutuin hanggang lumambot.",
+        "it": "Rosola la cipolla tritata nel ghee finché è scura. Aggiungi zenzero grattugiato, peperoncini e pomodori; cuoci finché sono morbidi."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Add the spice powder, chickpeas and their liquid, without cloth or bay. Mash a few and simmer until thick.",
+        "fil": "Ilagay ang pinulbos na pampalasa, chickpeas at sabaw nito, walang tela at laurel. Durugin ang ilan at pakuluan hanggang lumapot.",
+        "it": "Unisci le spezie, i ceci e il loro liquido, senza garza né alloro. Schiacciane qualcuno e sobbolli finché è denso."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Roll 8 ovals. Heat the frying oil to 180 °C. Fry one at a time, pressing gently and turning, until puffed and golden. Drain.",
+        "fil": "Gumawa ng 8 pahabang bilog gamit ang rolling pin. Painitin ang mantika sa 180 °C. Iprito nang isa-isa, diinan nang marahan at baligtarin, hanggang umalsa at mag-golden. Patuluin.",
+        "it": "Stendi 8 ovali. Scalda l'olio a 180 °C. Friggi uno alla volta, premendo piano e girando, finché è gonfio e dorato. Scola."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Serve the chickpeas hot with the bread, sliced onion and ginger strips.",
+        "fil": "Ihain nang mainit ang chickpeas kasama ang tinapay, hiniwang sibuyas at luya.",
+        "it": "Servi i ceci caldi con il pane, le fette di cipolla, le listarelle di zenzero."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the chickpeas until soft right through. Dry hands and tools near hot oil, never leave it alone, and cover a flaming pan with a lid, never water. Refrigerate leftover chickpeas within 2 hours.",
+    "fil": "Lutuin ang chickpeas hanggang malambot hanggang gitna. Tuyuin ang kamay at gamit bago lumapit sa mainit na mantika, huwag itong iwan, at takpan kapag nagliyab, huwag buhusan ng tubig. Ilagay sa ref ang tirang chickpeas sa loob ng 2 oras.",
+    "it": "Cuoci i ceci finché sono morbidi fino al centro. Asciuga mani e attrezzi vicino all'olio caldo, non lasciarlo incustodito e, se prende fuoco, usa un coperchio, mai acqua. Metti in frigo i ceci avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/chole-bhature/",
+      "title": "Chole Bhature, Veg Recipes of India"
+    },
+    {
+      "url": "https://www.spiceupthecurry.com/chole-bhature-recipe/",
+      "title": "Chole Bhature (Spice Up The Curry)"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/chole-bhature-chickpea-curry-with-fried-bread/2uxy9httu",
+      "title": "Chickpea curry with fried bread (SBS Food)"
+    }
+  ],
+  "unsure": "Written when there was only an ingredients picture. Pictures of the finished dish came later and show the same dish, with lime and coriander on top that the recipe does not list. The dark dried pieces are read as amla and the small seeds as ajwain. Amounts are ordinary ones and only search extracts were read. Nobody has cooked this yet."
+}

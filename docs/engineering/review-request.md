@@ -512,7 +512,7 @@ The owner asked for these directly on 28 December 2026, so a coding assistant wr
 - [ ] **Both mailboxes** are unconfirmed, and every text sends people to them.
 - [ ] **Languages:** the legal texts are English only. The app says so in the person's language, in three languages so far.
 
-## 47. Settings after review: erasing, iCloud and what a row shows (privacy, Codex's domain)
+## 50. Settings after review: erasing, iCloud and what a row shows (privacy, Codex's domain)
 
 The legal pages are merged into this branch, so the rows of Settings open them. Review of 28 December found eleven faults; the eight that had to be fixed are, each with a test.
 
@@ -522,3 +522,27 @@ The legal pages are merged into this branch, so the rows of Settings open them. 
 - [ ] **Two new notes are not named in the privacy policy:** `kucino-cloud-empty` and `kucino-erase-lost`. The policy speaks of "a few notes the app keeps for itself" and of the one note of an erasing. The texts are pinned and were not changed here.
 - [ ] **The copy waits 4 seconds for the server**, not 10, and the file says when that part is missing.
 - [ ] **Not done:** a second open tab is not told that the data was erased, "Your data" still has five paragraphs, and the search hint is still cut at its last letter at 200 percent text and 320 px.
+## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
+
+(Sections 43 to 46 belong to work that is still on other branches.)
+
+- [ ] **Raw or soft:** nigiri (raw fish), bibimbap and sukiyaki (raw egg), khachapuri and egg hopper (soft yolk). Each names who should not eat it. Is that enough, or should the firm way be the only one?
+- [ ] **Raw eel** in unagi: its blood is harmful until heated through. 63 °C comes from secondary sources. Would ready-grilled eel be the better recipe?
+- [ ] **Sure or maybe:** chestnut, candlenut and pine nut count as nuts; mustard greens as mustard. Peanut, celery and mustard stand under "may" for ground spices. These are careful guesses, not read from labels.
+- [ ] **Buckwheat** (zaru soba) can cause severe reactions and has no name in the allergen list. Only the safety line warns of it.
+- [ ] **Drinks are not counted** in the allergen facts: lassi and ayran hold milk, barley tea holds gluten.
+- [ ] **Shrimp, crab and cockles share one name.** Somebody allergic to one of them cannot tell them apart.
+- [ ] **Mustard oil** (kosha mangsho, shorshe ilish, rogan josh) is not sold as food in some countries. The recipes say "sold for cooking".
+- [ ] **Halal** is marked only where no line holds pork or alcohol and the meat is named halal. Some schools do not eat crab or shellfish. A person who knows the rules has to confirm it.
+- [ ] **Khorkhog** is held back. Its recipe is not in this repository.
+
+## 49. 31 more vegetarian recipes, poutine and tacos al pastor (food safety, allergens and halal, Codex's domain)
+
+The owner's two new vegetarian menus and their North American book gave the dish, the ingredients, short steps and the pictures. Helpers wrote the 33 recipes from them and others checked them on paper.
+
+- [ ] **Someone has to cook these.** Where a recipe leaves the book, `unsure` says so.
+- [ ] **Safety lines:** look first at yuca con mojo (cassava), aloo tama (bamboo shoots), lobio, ful medames and rellenitos (dried beans), onigiri (warm rice), kuku sabzi and okonomiyaki (egg), agedashi tofu and peixinhos da horta (deep oil), tacos al pastor (pork at 63 °C and three minutes of rest) and agedashi tofu's kombu (iodine).
+- [ ] **Halal is undecided for 19 of them and no for the pork.** Bought soy sauce, miso, pastes, stock, sour cream and wine vinegar decide it. Some older recipes with soy sauce are marked true because they ask for one without added alcohol. The two ways of judging should become one.
+- [ ] **Vegetarian** counts on labels: crema and sour cream without gelatine, tofu pockets and kimchi without fish, flatbread without lard, cheese without animal rennet.
+- [ ] **Things in a picture that the recipe leaves out:** cinnamon on the rellenitos, bread beside the caponata, coconut relish beside the pol roti, raw sprouts beside the pad thai.
+- [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.

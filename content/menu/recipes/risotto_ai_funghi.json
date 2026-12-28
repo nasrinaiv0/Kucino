@@ -1,0 +1,256 @@
+{
+  "id": "risotto_ai_funghi",
+  "about": {
+    "en": "Creamy Arborio rice cooked with porcini and browned mushroom slices, finished with butter and parsley.",
+    "fil": "Malinamnam at malapot na Arborio rice na may porcini at pinrito hanggang brown na hiwa ng kabute, may butter at parsley sa dulo.",
+    "it": "Riso Arborio cremoso con porcini e fette di funghi dorate, mantecato con burro e prezzemolo."
+  },
+  "drink": {
+    "en": "Sparkling pear juice",
+    "fil": "Sparkling pear juice",
+    "it": "Succo di pera frizzante"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 20
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "1400",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "caldo"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried porcini",
+            "fil": "Tuyong porcini",
+            "it": "Porcini secchi"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown mushrooms",
+            "fil": "Brown na kabute",
+            "it": "Funghi champignon bruni"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Arborio rice",
+            "fil": "Arborio rice",
+            "it": "Riso Arborio"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "not rinsed",
+            "fil": "huwag hugasan",
+            "it": "non sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the porcini in 300 ml of the hot stock for 20 minutes. Lift out and chop.",
+        "fil": "Ibabad ang porcini sa 300 ml ng mainit na sabaw nang 20 minuto. Hanguin at tadtarin.",
+        "it": "Metti in ammollo i porcini in 300 ml di brodo caldo per 20 minuti. Scolali e tritali."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Strain the soaking liquid through a coffee filter or fine cloth into the stock. Keep the stock simmering.",
+        "fil": "Salain ang pinagbabaran gamit ang coffee filter o pinong tela papunta sa sabaw. Panatilihing bahagyang kumukulo ang sabaw.",
+        "it": "Filtra il liquido dell'ammollo con un filtro da caffè o un telo fine nel brodo. Tieni il brodo in leggero bollore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brown the sliced mushrooms in the oil, in batches if needed. Add the porcini at the end. Set aside.",
+        "fil": "Iprito ang hiwang kabute sa mantika hanggang mag-brown, hati-hatiin kung kailangan. Idagdag ang porcini sa dulo. Itabi.",
+        "it": "Rosola i funghi a fette nell'olio, anche in più volte. Aggiungi i porcini alla fine. Tieni da parte."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Soften the onion in half of the butter on medium heat.",
+        "fil": "Igisa ang sibuyas sa kalahati ng butter sa katamtamang apoy hanggang lumambot.",
+        "it": "Fai appassire la cipolla in metà del burro a fuoco medio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the rice and stir until the edges look clear.",
+        "fil": "Ilagay ang bigas at haluin hanggang lumiwanag ang gilid ng butil.",
+        "it": "Aggiungi il riso e mescola finché i bordi diventano traslucidi."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add hot stock one ladle at a time, stirring, until the rice is nearly tender.",
+        "fil": "Magdagdag ng mainit na sabaw, paisa-isang sandok, habang hinahalo, hanggang halos malambot na ang kanin.",
+        "it": "Aggiungi il brodo caldo un mestolo alla volta, mescolando, finché il riso è quasi cotto."
+      },
+      "minutes": 17
+    },
+    {
+      "text": {
+        "en": "Stir in most mushrooms, keeping some large slices for the top. Cook until the rice is just tender.",
+        "fil": "Ihalo ang karamihan ng kabute, magtira ng ilang malalaking hiwa. Lutuin hanggang saktong malambot ang kanin.",
+        "it": "Unisci quasi tutti i funghi, tenendo alcune fette grandi. Cuoci finché il riso è appena tenero."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Off heat, beat in most of the remaining butter. Season and add parsley. Top with slices and the last butter.",
+        "fil": "Alisin sa apoy, ihalo nang mabilis ang halos lahat ng natirang butter. Timplahan, lagyan ng parsley, kabute at huling butter.",
+        "it": "Fuori dal fuoco, manteca con quasi tutto il burro rimasto. Condisci, aggiungi prezzemolo, poi le fette e l'ultimo burro."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use mushrooms bought from a shop, never ones you are not sure of. Do not leave the risotto warm: cool leftovers fast, chill them within 1 hour and reheat until piping hot.",
+    "fil": "Gumamit ng kabuteng binili, huwag yung hindi ka sigurado. Huwag iwang maligamgam ang risotto: palamigin agad ang tira, i-ref sa loob ng 1 oras at initin hanggang umuusok.",
+    "it": "Usa funghi comprati in negozio, mai funghi di cui non sei sicuro. Non lasciare il risotto tiepido: raffredda subito gli avanzi, mettili in frigo entro 1 ora e riscaldali finché sono bollenti."
+  },
+  "checked": [
+    {
+      "url": "https://playswellwithbutter.com/mushroom-risotto-recipe/",
+      "title": "Mushroom Risotto"
+    },
+    {
+      "url": "https://www.masterclass.com/articles/porcini-mushroom-risotto-recipe",
+      "title": "Creamy Porcini Mushroom Risotto Recipe"
+    },
+    {
+      "url": "https://www.williams-sonoma.com/recipe/risotto-with-porcini-mushrooms.html",
+      "title": "Risotto with Porcini Mushrooms"
+    }
+  ],
+  "unsure": "Based on The Vegetarian Table, Menu 03, doubled to serve four. No wine and no cheese are used, as the book has neither. The large golden slices in the photo look like fresh porcini; the recipe uses the book's brown mushrooms, cut large. You may need a little hot water if the stock runs out. Only search extracts of the compared pages were read, and nobody has cooked this yet.",
+  "place": {
+    "en": "Northern Italy",
+    "fil": "Hilagang Italya",
+    "it": "Italia del Nord"
+  }
+}

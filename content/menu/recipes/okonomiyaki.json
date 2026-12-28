@@ -1,0 +1,299 @@
+{
+  "id": "okonomiyaki",
+  "about": {
+    "en": "A thick, savoury Japanese pancake full of cabbage, with crisp pork belly. Topped with sweet brown sauce, mayonnaise and dancing fish flakes.",
+    "fil": "Makapal at malinamnam na Japanese pancake na puno ng repolyo, may malutong na liempo. May matamis-alat na brown sauce, mayonnaise at gumagalaw na fish flakes.",
+    "it": "Una frittella giapponese spessa e saporita, piena di cavolo, con maiale croccante. Sopra salsa bruna dolce, maionese e fiocchi di pesce che si muovono."
+  },
+  "drink": {
+    "en": "Iced barley tea",
+    "fil": "Malamig na barley tea",
+    "it": "Tè d'orzo freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 60,
+    "wait": 0
+  },
+  "place": {
+    "en": "Osaka",
+    "fil": "Osaka",
+    "it": "Osaka"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "hiniwa nang maliliit",
+            "it": "tagliato a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Dashi powder",
+            "fil": "Dashi powder (pampalasang isda)",
+            "it": "Dashi in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Nagaimo (long yam)",
+            "fil": "Nagaimo (mahabang yam)",
+            "it": "Nagaimo (igname cinese)"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and grated",
+            "fil": "binalatan at ginadgad",
+            "it": "pelato e grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Tenkasu (crunchy batter bits)",
+            "fil": "Tenkasu (malutong na butil ng harina)",
+            "it": "Tenkasu (briciole di pastella fritta)"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pickled ginger",
+            "fil": "Pulang atsarang luya (beni shoga)",
+            "it": "Zenzero rosso sottaceto (beni shoga)"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "half for the batter, half to serve",
+            "fil": "kalahati sa batter, kalahati sa paghahain",
+            "it": "metà nella pastella, metà per servire"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta fresca di maiale"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in very thin strips",
+            "fil": "hiniwa nang napakanipis",
+            "it": "a fette sottilissime"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Okonomiyaki sauce",
+            "fil": "Okonomiyaki sauce",
+            "it": "Salsa okonomiyaki"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Japanese mayonnaise",
+            "fil": "Japanese mayonnaise",
+            "it": "Maionese giapponese"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Aonori (green seaweed flakes)",
+            "fil": "Aonori (berdeng damong-dagat)",
+            "it": "Aonori (alga verde in fiocchi)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Bonito flakes",
+            "fil": "Bonito flakes (tuyong isda)",
+            "it": "Fiocchi di bonito"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk the flour, water, dashi powder and grated nagaimo until just smooth.",
+        "fil": "Batihin ang harina, tubig, dashi powder at ginadgad na nagaimo hanggang makinis lang.",
+        "it": "Mescola con la frusta farina, acqua, dashi in polvere e nagaimo grattugiato, solo finché è liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fold in the cabbage, eggs, tenkasu, spring onions and half of the pickled ginger. Stir gently to keep air inside.",
+        "fil": "Ihalo ang repolyo, itlog, tenkasu, dahon ng sibuyas at kalahati ng luya. Dahan-dahan lang para may hangin sa loob.",
+        "it": "Unisci cavolo, uova, tenkasu, cipollotti e metà dello zenzero. Mescola piano per tenere dentro l'aria."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat some oil on medium. Pour in a quarter of the batter, 2 cm thick. Lay a quarter of the pork on top.",
+        "fil": "Magpainit ng kaunting mantika sa kawali, katamtamang apoy. Ibuhos ang sangkapat ng batter, 2 cm ang kapal. Ipatong ang sangkapat ng liempo.",
+        "it": "Scalda poco olio in padella a fuoco medio. Versa un quarto della pastella, alta 2 cm. Appoggia sopra un quarto del maiale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and cook until the bottom is golden brown.",
+        "fil": "Takpan at lutuin hanggang golden brown ang ilalim.",
+        "it": "Copri e cuoci finché sotto è ben dorato."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Flip with two spatulas so the pork is underneath. Cover and cook until the pork is crisp. Do not press it down.",
+        "fil": "Baligtarin gamit ang dalawang siyanse para nasa ilalim ang liempo. Takpan at lutuin hanggang malutong ang liempo. Huwag diinan.",
+        "it": "Gira con due palette, così il maiale va sotto. Copri e cuoci finché il maiale è croccante. Non schiacciare."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Flip back. Poke the middle: no wet batter and no pink pork, 71 °C inside. Make 4 pancakes this way.",
+        "fil": "Baligtarin ulit. Tusukin ang gitna: walang basang batter at walang mapulang karne, 71 °C sa loob. Gawin ang 4 na pancake nang ganito.",
+        "it": "Gira di nuovo. Buca il centro: niente pastella liquida né maiale rosa, 71 °C dentro. Fai così 4 frittelle."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Brush with sauce and draw lines of mayonnaise. Top with aonori, bonito flakes and the rest of the pickled ginger.",
+        "fil": "Pahiran ng sauce at guhitan ng mayonnaise. Lagyan ng aonori, bonito flakes at natirang luya.",
+        "it": "Spennella con la salsa e fai righe di maionese. Completa con aonori, fiocchi di bonito e lo zenzero rimasto."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until the middle is set and the pork has no pink, 71 °C inside. Raw nagaimo can make skin itch; wear gloves. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin hanggang buo ang gitna at walang mapula sa liempo, 71 °C sa loob. Nakakakati ang hilaw na nagaimo; mag-gloves. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci finché il centro è rappreso e il maiale non è più rosa, 71 °C dentro. Il nagaimo crudo può far prudere: usa i guanti. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.justonecookbook.com/okonomiyaki/",
+      "title": "Okonomiyaki - Just One Cookbook"
+    },
+    {
+      "url": "https://justhungry.com/okonomiyaki-osaka-style",
+      "title": "Okonomiyaki, Osaka style - Just Hungry"
+    },
+    {
+      "url": "https://japan.recipetineats.com/okonomiyaki-japanese-savoury-pancake/",
+      "title": "Okonomiyaki (Japanese Savoury Pancake) - RecipeTin Japan"
+    }
+  ],
+  "unsure": "The dashi powder is not in the ingredients picture; plain water also works. The white bowl is read as grated nagaimo. Amounts and pan times are ordinary ones put together from search extracts; the recipe pages are blocked from here and were not read whole. A home pan makes them one at a time, so the cooking time depends on the number of pans. Nobody has cooked this yet."
+}

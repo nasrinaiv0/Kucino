@@ -150,8 +150,11 @@ function failure() {
 function cook(data: Scaled, resume?: Session) {
   startGuide(kitchen, data, resume)
 }
+/** Counts what the kitchen has had to say. */
+let news = 0
 function show(page: Page, subject: string | null) {
   settle()
+  const heard = news
   const old = app.querySelector('.page-scroll')
   if (old) places.set(shownAt, old.scrollTop)
   shownAt = here()
@@ -162,6 +165,8 @@ function show(page: Page, subject: string | null) {
     screen = page
     app.replaceChildren(page.root, spoken)
     chrome(page.root)
+    // The browser shows a page a little after it was made. What was said in between, it has missed.
+    if (heard !== news) page.refresh?.()
     page.attached?.()
     document.title = page.title
     returnTo(page, places.get(shownAt) ?? 0)
@@ -398,6 +403,7 @@ window.addEventListener('hashchange', () => void route())
 window.addEventListener('offline', disconnected)
 window.addEventListener('online', () => void kitchen.reconnect().catch(disconnected))
 kitchen.listen(() => {
+  news++
   // The connection came back behind "This did not open": nobody should have to press for it.
   if (unopened && kitchen.every.length > 0 && !kitchen.denied) {
     void opened().catch(failure)

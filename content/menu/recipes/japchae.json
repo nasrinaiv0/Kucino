@@ -1,0 +1,351 @@
+{
+  "id": "japchae",
+  "about": {
+    "en": "Chewy Korean sweet potato noodles tossed with beef, mushrooms and bright vegetables in sesame soy sauce. Topped with egg strips.",
+    "fil": "Makunat na sweet potato noodles ng Korea na may baka, kabute at makukulay na gulay sa toyo at sesame oil. May hiniwang itlog sa ibabaw.",
+    "it": "Spaghetti coreani di patata dolce, con manzo, funghi e verdure colorate in salsa di soia e sesamo. Sopra, striscioline di uovo."
+  },
+  "drink": {
+    "en": "Roasted barley tea",
+    "fil": "Barley tea",
+    "it": "Tè d'orzo tostato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 25,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sweet potato glass noodles",
+            "fil": "Sweet potato noodles (sotanghon ng Korea)",
+            "it": "Spaghetti di patata dolce"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried",
+            "fil": "tuyo",
+            "it": "secchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per bollire"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Beef sirloin",
+            "fil": "Baka, sirloin",
+            "it": "Controfiletto di manzo"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in thin strips",
+            "fil": "halal, hiniwang manipis",
+            "it": "halal, a striscioline sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Shiitake mushrooms",
+            "fil": "Shiitake",
+            "it": "Funghi shiitake"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh, sliced",
+            "fil": "sariwa, hiniwa",
+            "it": "freschi, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried wood ear mushrooms",
+            "fil": "Tuyong tainga ng daga",
+            "it": "Funghi orecchie di Giuda secchi"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water for the wood ears",
+            "fil": "Maligamgam na tubig para sa tainga ng daga",
+            "it": "Acqua tiepida per i funghi secchi"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Carrot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper",
+            "fil": "Pulang bell pepper",
+            "it": "Peperone rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin strips",
+            "fil": "hiniwang pahaba",
+            "it": "a listarelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo tostato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Binusang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the wood ears in the warm water. Mix all the sauce, except the seeds. Stir a third into the beef and chill it.",
+        "fil": "Ibabad ang tainga ng daga sa maligamgam na tubig. Paghaluin ang sauce, maliban sa linga. Ihalo ang ikatlong bahagi sa baka at ilagay ito sa ref.",
+        "it": "Ammolla i funghi secchi nell'acqua tiepida. Mescola la salsa, senza i semi. Versane un terzo sul manzo e mettilo in frigo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Boil the water. Dip in the spinach until soft. Lift it out, cool under the tap, squeeze and add the salt.",
+        "fil": "Pakuluin ang tubig. Ilubog ang spinach hanggang lumambot. Hanguin, palamigin sa gripo, pigain at lagyan ng asin.",
+        "it": "Porta a bollore l'acqua. Tuffa gli spinaci finché sono morbidi. Toglili con la schiumarola, raffreddali sotto il rubinetto, strizzali e salali."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Boil the noodles in the same water until soft and chewy. Drain, cut twice with scissors and toss with half of the remaining sauce.",
+        "fil": "Pakuluan ang noodles sa parehong tubig hanggang malambot at makunat. Salain, gupitin nang dalawang beses at haluan ng kalahati ng natirang sauce.",
+        "it": "Cuoci gli spaghetti nella stessa acqua finché sono morbidi ed elastici. Scolali, tagliali due volte e condiscili con metà della salsa rimasta."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Separate the eggs. Fry the whites and yolks as two thin sheets in 1 tbsp of oil until fully set. Cut into strips.",
+        "fil": "Paghiwalayin ang puti at pula ng itlog. Iprito nang manipis at magkahiwalay sa 1 tbsp na mantika hanggang buo. Hiwain nang pahaba.",
+        "it": "Separa le uova. Cuoci albumi e tuorli in due frittatine sottili in 1 tbsp di olio, finché sono ben rapprese. Tagliale a strisce."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Drain and tear the wood ears. Fry the onion, carrot, pepper, shiitake and wood ears in 1 tbsp of oil until just soft.",
+        "fil": "Salain at punitin ang tainga ng daga. Igisa ang sibuyas, carrot, bell pepper, shiitake at tainga ng daga sa 1 tbsp na mantika hanggang medyo malambot.",
+        "it": "Scola e spezzetta i funghi secchi. Salta cipolla, carota, peperone, shiitake e funghi in 1 tbsp di olio finché sono appena teneri."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Fry the beef in the last 1 tbsp of oil, spread out, until browned with no pink left.",
+        "fil": "Iprito ang baka sa huling 1 tbsp na mantika, nakakalat, hanggang mag-brown at wala nang pink.",
+        "it": "Rosola il manzo nell'ultimo 1 tbsp di olio, ben disteso, finché è dorato e senza parti rosa."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Toss the noodles, beef, vegetables and the rest of the sauce. Top with egg strips and sesame seeds.",
+        "fil": "Paghaluin ang noodles, baka, gulay at natirang sauce. Ipatong ang hiniwang itlog at linga.",
+        "it": "Mescola spaghetti, manzo, verdure e il resto della salsa. Completa con le strisce di uovo e il sesamo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the beef until no pink is left (63 °C) and the shiitake well, as raw ones can cause a rash. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang baka hanggang wala nang pink (63 °C) at lutuing mabuti ang shiitake, dahil puwedeng magka-rash sa hilaw. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il manzo finché non è più rosa (63 °C) e cuoci bene gli shiitake: crudi possono dare uno sfogo. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://maangchi.com/recipe/japchae",
+      "title": "Japchae, Maangchi"
+    },
+    {
+      "url": "https://www.pbs.org/food/recipes/japchae",
+      "title": "Japchae, PBS Food"
+    },
+    {
+      "url": "https://www.thekitchn.com/japchae-recipe-2-23470982",
+      "title": "Japchae (Korean Sweet Potato Noodle Stir-Fry), The Kitchn"
+    }
+  ],
+  "unsure": "The kimchi, beef soup, rice and small sides in the pictures are left out. Halal depends on the soy sauce, which may hold alcohol from brewing. Only search extracts were read. Nobody has cooked this yet."
+}

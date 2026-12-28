@@ -1,0 +1,295 @@
+{
+  "id": "pad_thai_tofu",
+  "about": {
+    "en": "Flat rice noodles in a tamarind sauce with golden tofu, egg, bean sprouts and garlic chives, topped with peanuts and lime.",
+    "fil": "Flat rice noodles sa sarsang sampalok na may golden na tokwa, itlog, toge at kuchay, may mani at dayap sa ibabaw.",
+    "it": "Tagliatelle di riso in salsa di tamarindo con tofu dorato, uova, germogli di soia e aglio cinese, con arachidi e lime."
+  },
+  "drink": {
+    "en": "Thai iced tea",
+    "fil": "Thai iced tea",
+    "it": "Tè freddo thailandese"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 25,
+    "wait": 25
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flat rice noodles",
+            "fil": "Flat rice noodles",
+            "it": "Tagliatelle di riso"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water to soak",
+            "fil": "Maligamgam na tubig pambabad",
+            "it": "Acqua tiepida per l'ammollo"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind purée",
+            "fil": "Tamarind purée (sampalok)",
+            "it": "Purea di tamarindo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the sauce",
+            "fil": "Mainit na tubig para sa sarsa",
+            "it": "Acqua calda per la salsa"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Firm tofu",
+            "fil": "Matigas na tokwa",
+            "it": "Tofu compatto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in cubes, patted dry",
+            "fil": "hiniwang kubo, pinunasan",
+            "it": "a cubetti, asciugato"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettati"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di soia"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic chives",
+            "fil": "Kuchay",
+            "it": "Aglio cinese (erba cipollina aglina)"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cut into 4 cm lengths",
+            "fil": "hiniwa nang 4 cm",
+            "it": "a pezzi di 4 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Crushed peanuts",
+            "fil": "Dinurog na mani",
+            "it": "Arachidi tritate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pang-piga",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the noodles in warm water for about 25 minutes, until bendy but still firm. Drain, keeping a little of the water.",
+        "fil": "Ibabad ang noodles sa maligamgam na tubig nang mga 25 minuto, hanggang lumambot pero makunat pa. Patuluin, pero magtabi ng kaunting tubig.",
+        "it": "Metti le tagliatelle in acqua tiepida per circa 25 minuti, finché si piegano ma restano sode. Scolale e tieni da parte un po' d'acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the tamarind, soy sauce, palm sugar and hot water until the sugar melts.",
+        "fil": "Haluin ang sampalok, toyo, palm sugar at mainit na tubig hanggang matunaw ang asukal.",
+        "it": "Mescola tamarindo, salsa di soia, zucchero di palma e acqua calda finché lo zucchero si scioglie."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat half of the oil in a wok. Fry the tofu for 5 minutes until golden. Take it out.",
+        "fil": "Initin ang kalahati ng mantika sa wok. Iprito ang tokwa nang 5 minuto hanggang golden. Hanguin.",
+        "it": "Scalda metà dell'olio nel wok. Rosola il tofu per 5 minuti finché è dorato. Toglilo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the rest of the oil and the shallots, and cook for 1 minute. Push them aside.",
+        "fil": "Idagdag ang natirang mantika at ang sibuyas, igisa nang 1 minuto. Itabi sa gilid.",
+        "it": "Aggiungi il resto dell'olio e gli scalogni, cuoci 1 minuto. Spostali di lato."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Break in the eggs and scramble for 1 minute or more, until fully set.",
+        "fil": "Basagin ang mga itlog at haluin nang 1 minuto o higit pa, hanggang lutong-luto.",
+        "it": "Rompi le uova e strapazzale per 1 minuto o più, finché sono ben rapprese."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the noodles and sauce. Toss for 4 minutes until tender. Add the kept water by the spoonful if dry.",
+        "fil": "Ilagay ang noodles at sarsa. Haluin nang 4 na minuto hanggang lumambot. Magdagdag ng itinabing tubig paunti-unti kung tuyo.",
+        "it": "Unisci tagliatelle e salsa. Salta per 4 minuti finché sono tenere. Se asciutte, aggiungi a cucchiai l'acqua tenuta da parte."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Return the tofu. Add the sprouts and most of the chives. Stir-fry for 2 minutes until the sprouts are hot through.",
+        "fil": "Ibalik ang tokwa. Ilagay ang toge at karamihan ng kuchay. Igisa nang 2 minuto hanggang uminit nang husto ang toge.",
+        "it": "Rimetti il tofu. Unisci i germogli e quasi tutto l'aglio cinese. Salta 2 minuti finché i germogli sono ben caldi."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Top with peanuts and the rest of the chives. Serve with lime wedges.",
+        "fil": "Budburan ng mani at natirang kuchay. Ihain kasama ang dayap.",
+        "it": "Completa con le arachidi e il resto dell'aglio cinese. Servi con spicchi di lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the bean sprouts through, as raw sprouts can carry harmful bacteria, and cook the eggs until set. This dish has peanuts; put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuing mabuti ang toge dahil puwedeng may masamang bakterya ang hilaw, at lutuin ang itlog hanggang buo. May mani ang lutong ito; ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci bene i germogli, perché crudi possono portare batteri pericolosi, e le uova finché sono rapprese. Il piatto contiene arachidi; metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.deliciousmagazine.co.uk/recipes/tofu-and-mushroom-pad-thai/",
+      "title": "Tofu and mushroom pad Thai"
+    },
+    {
+      "url": "https://smittenkitchen.com/2018/04/crispy-tofu-pad-thai/",
+      "title": "Crispy tofu pad thai"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/11652-vegetarian-pad-thai",
+      "title": "Vegetarian Pad Thai"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/food-safety-fruits-vegetables/sprouts.html",
+      "title": "Food safety tips for sprouts"
+    }
+  ],
+  "unsure": "Based on the owner's book, The Vegetarian Table, Menu 03, doubled for four. The pictures show raw sprouts and chive sticks beside the noodles; raw sprouts are left out for safety, so all sprouts go into the wok. A small home wok works better in two batches. The Thai iced tea has no recipe here. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

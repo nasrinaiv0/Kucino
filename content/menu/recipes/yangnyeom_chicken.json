@@ -1,0 +1,400 @@
+{
+  "id": "yangnyeom_chicken",
+  "about": {
+    "en": "Twice-fried chicken in a sticky, sweet and spicy red glaze with peanuts and sesame. Served with cubes of pickled radish.",
+    "fil": "Dalawang beses na pritong manok sa malagkit, matamis at maanghang na pulang sauce, may mani at linga. Kasama ang atsarang labanos.",
+    "it": "Pollo fritto due volte in una glassa rossa appiccicosa, dolce e piccante, con arachidi e sesamo. Servito con cubetti di daikon sottaceto."
+  },
+  "drink": {
+    "en": "Iced barley tea",
+    "fil": "Malamig na barley tea",
+    "it": "Tè d'orzo freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 50,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Chicken",
+        "fil": "Manok",
+        "it": "Pollo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken wings, drumsticks and thigh pieces",
+            "fil": "Pakpak, drumstick at hita ng manok",
+            "it": "Ali, fusi e pezzi di sovracoscia"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, skin on",
+            "fil": "halal, may balat",
+            "it": "halal, con la pelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the chicken",
+            "fil": "Asin para sa manok",
+            "it": "Sale per il pollo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Potato starch",
+            "fil": "Potato starch",
+            "it": "Fecola di patate"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Wheat flour",
+            "fil": "Harina",
+            "it": "Farina di grano"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Gochujang (chilli paste)",
+            "fil": "Gochujang (chili paste)",
+            "it": "Gochujang (pasta di peperoncino)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for alcohol",
+            "fil": "tingnan sa label kung may alak",
+            "it": "controlla che non ci sia alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Gochugaru (chilli flakes)",
+            "fil": "Gochugaru (chili flakes)",
+            "it": "Gochugaru (fiocchi di peperoncino)"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Honey",
+            "fil": "Pulot",
+            "it": "Miele"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "not for babies under 1 year",
+            "fil": "hindi para sa sanggol na wala pang 1 taon",
+            "it": "non per bambini sotto 1 anno"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar for the sauce",
+            "fil": "Rice vinegar para sa sauce",
+            "it": "Aceto di riso per la salsa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pickled radish",
+        "fil": "Atsarang labanos",
+        "it": "Daikon sottaceto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White radish",
+            "fil": "Labanos",
+            "it": "Daikon"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in 2 cm cubes",
+            "fil": "hiwang kubo na 2 cm",
+            "it": "a cubetti di 2 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the pickle",
+            "fil": "Tubig para sa atsara",
+            "it": "Acqua per la salamoia"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar for the pickle",
+            "fil": "Rice vinegar para sa atsara",
+            "it": "Aceto di riso per la salamoia"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the pickle",
+            "fil": "Asin para sa atsara",
+            "it": "Sale per la salamoia"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To finish",
+        "fil": "Pang-ibabaw",
+        "it": "Per finire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Roasted peanuts",
+            "fil": "Inihaw na mani",
+            "it": "Arachidi tostate"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "dinurog nang magaspang",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame seeds",
+            "fil": "Linga",
+            "it": "Semi di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "toasted",
+            "fil": "tinusta",
+            "it": "tostati"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the pickle water, pickle vinegar, sugar and pickle salt. Add the radish. Chill at least 1 hour.",
+        "fil": "Haluin ang tubig at suka ng atsara, asukal at asin ng atsara. Ilagay ang labanos. Palamigin sa ref nang 1 oras o higit pa.",
+        "it": "Mescola acqua e aceto della salamoia, zucchero e il suo sale. Aggiungi il daikon. Tieni in frigo almeno 1 ora."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dry the chicken well. Toss with its salt, then coat with the potato starch and flour. Shake off extra.",
+        "fil": "Patuyuing mabuti ang manok. Haluan ng asin nito, tapos balutin ng potato starch at harina. Ipagpag ang sobra.",
+        "it": "Asciuga bene il pollo. Condiscilo con il suo sale, poi passalo in fecola e farina. Scuoti via l'eccesso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill a deep pot at most half with oil. Heat to 170 °C. Fry in 3 batches, 10 minutes each. Rest on a rack.",
+        "fil": "Lagyan ng mantika ang malalim na kaldero, hanggang kalahati lang. Painitin sa 170 °C. Iprito sa 3 batch, 10 minuto bawat isa. Pagpahingahin sa rack.",
+        "it": "Riempi d'olio una pentola alta, al massimo a metà. Scalda a 170 °C. Friggi in 3 volte, 10 minuti ciascuna. Fai riposare su una griglia."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Heat oil to 185 °C. Fry each batch again until crisp. The thickest piece needs 74 °C by the bone; if not, fry longer.",
+        "fil": "Painitin ang mantika sa 185 °C. Iprito ulit ang bawat batch hanggang lumutong. Dapat 74 °C ang pinakamakapal na piraso sa tabi ng buto; kung hindi pa, iprito pa.",
+        "it": "Porta l'olio a 185 °C. Friggi di nuovo ogni gruppo finché è croccante. Il pezzo più grosso deve avere 74 °C vicino all'osso; se no, friggi ancora."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "In a wide pan, simmer the gochujang, chilli flakes, honey, soy sauce, sauce vinegar, garlic, ginger and sauce water until glossy.",
+        "fil": "Sa malapad na kawali, pakuluan nang mahina ang gochujang, chili flakes, pulot, toyo, suka ng sauce, bawang, luya at tubig ng sauce hanggang kumintab.",
+        "it": "In una padella larga sobbolli gochujang, peperoncino, miele, soia, aceto della salsa, aglio, zenzero e acqua finché è lucida."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Turn the chicken in the sauce until every piece is coated.",
+        "fil": "Baligtarin ang manok sa sauce hanggang mabalutan ang bawat piraso.",
+        "it": "Gira il pollo nella salsa finché ogni pezzo è ben coperto."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Scatter over the peanuts and sesame. Serve at once with the drained radish.",
+        "fil": "Budburan ng mani at linga. Ihain agad kasama ang pinatulong labanos.",
+        "it": "Cospargi con arachidi e sesamo. Servi subito con il daikon scolato."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fry until the thickest piece reaches 74 °C by the bone, with no pink; wash hands, board and bowl after raw chicken. Never leave hot oil alone; put out an oil fire with a lid, never water. Refrigerate leftovers within 2 hours.",
+    "fil": "Iprito hanggang 74 °C ang pinakamakapal na piraso sa tabi ng buto, walang pink; hugasan ang kamay, sangkalan at mangkok pagkatapos ng hilaw na manok. Huwag iwan ang mainit na mantika; takpan kapag nagliyab, huwag buhusan ng tubig. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Friggi finché il pezzo più grosso arriva a 74 °C vicino all'osso, senza rosa; lava mani, tagliere e ciotola dopo il pollo crudo. Non lasciare mai l'olio caldo incustodito; se prende fuoco usa un coperchio, mai acqua. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.beyondkimchee.com/spicy-korean-fried-chicken/",
+      "title": "Korean Fried Chicken (Spicy Yangnyeom Style), Beyond Kimchee"
+    },
+    {
+      "url": "https://www.maangchi.com/recipe/yangnyeom-tongdak",
+      "title": "Sweet, sour and spicy Korean fried chicken (Maangchi)"
+    },
+    {
+      "url": "https://norecipes.com/korean-fried-chicken-recipe/",
+      "title": "Korean fried chicken (No Recipes)"
+    }
+  ],
+  "unsure": "The clear bottle is read as rice vinegar and the orange syrup as honey. The cabbage salad in the pictures is left out. Amounts and frying heat are ordinary ones; only search extracts were read. Nobody has cooked this yet."
+}

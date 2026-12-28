@@ -17,18 +17,34 @@ const vegetarian = z.object({ vegetarian: z.object({ dishes: z.array(z.string())
   .vegetarian.dishes
 const [known, eaten] = [dishes.parse(json('dishes')), diets.parse(json('diet'))]
 
-test('every dish on The Vegetarian Table has a recipe, a country of its own and no meat', () => {
-  assert.equal(vegetarian.length, 20)
+test('every dish on The Vegetarian Table has a recipe and no meat, and the first menu goes round twenty countries', () => {
+  assert.equal(vegetarian.length, 60)
+  assert.equal(new Set(vegetarian).size, 60)
   const written = new Set(drafts.map(({ id }) => id))
   assert.deepEqual(
     vegetarian.filter((id) => !written.has(id)),
     [],
   )
-  assert.equal(new Set(vegetarian.map((id) => known[id]?.country.join())).size, 20)
+  assert.equal(new Set(vegetarian.slice(0, 20).map((id) => known[id]?.country.join())).size, 20)
   for (const id of vegetarian) {
     assert.equal(eaten[id]?.vegetarian, true, id)
     assert(!eaten[id]?.contains.some((name) => name === 'fish' || name === 'shrimp'), id)
   }
+})
+test('the only dishes still to come are named here, with the reason', () => {
+  const whole = ['adobo', 'halo', 'kare', 'sinigang'] // These have a recipe in content/recipes.
+  const written = new Set([...whole, ...drafts.map(({ id }) => id)])
+  // Its stones are heated to 230 °C and closed in a pot. Nobody has shown us that this is safe at home.
+  assert.deepEqual(
+    Object.keys(known).filter((id) => !written.has(id)),
+    ['khorkhog'],
+  )
+})
+test('the place of a dish does not say its country a second time', () => {
+  const name = new Intl.DisplayNames('en', { type: 'region' })
+  for (const { id, place } of drafts)
+    for (const country of known[id]?.country ?? [])
+      assert(!place?.en.split(', ').includes(name.of(country) ?? country), `${id}: ${place?.en}`)
 })
 const foods = (draft: Draft) => draft.parts.flatMap(({ lines }) => lines.map(({ food }) => food.en))
 test('a dish vegetarians are shown names nothing that comes from an animal’s body', () => {

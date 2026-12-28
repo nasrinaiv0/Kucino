@@ -1,0 +1,447 @@
+{
+  "id": "pho_bo",
+  "about": {
+    "en": "Clear beef broth with star anise and charred ginger, over flat rice noodles with brisket and thin slices of beef. Served with lime, chilli and herbs.",
+    "fil": "Malinaw na sabaw ng baka na may star anise at sunog-sunog na luya, sa malapad na rice noodles na may brisket at manipis na karne. Kasama ang dayap, sili at dahon.",
+    "it": "Brodo di manzo limpido con anice stellato e zenzero abbrustolito, su tagliatelle di riso con punta di petto e fettine di manzo. Con lime, peperoncino ed erbe."
+  },
+  "drink": {
+    "en": "Iced lotus tea",
+    "fil": "Malamig na lotus tea",
+    "it": "Tè al loto freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 250,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Broth",
+        "fil": "Sabaw",
+        "it": "Brodo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Beef marrow bones",
+            "fil": "Buto ng baka na may utak",
+            "it": "Ossa di manzo con midollo"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Beef brisket",
+            "fil": "Brisket ng baka",
+            "it": "Punta di petto di manzo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in one piece",
+            "fil": "halal, isang buo",
+            "it": "halal, in un pezzo"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blanching",
+            "fil": "Tubig pang-unang pakulo",
+            "it": "Acqua per sbollentare"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the broth",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per il brodo"
+          },
+          "amount": {
+            "min": "4000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved, skin on",
+            "fil": "hinati, may balat",
+            "it": "a metà, con la buccia"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in one or two pieces, smashed",
+            "fil": "isa o dalawang piraso, dinikdik",
+            "it": "in uno o due pezzi, schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise (sangke)",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Cinnamon stick",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black cardamom",
+            "fil": "Black cardamom",
+            "it": "Cardamomo nero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "pods, cracked",
+            "fil": "binasag nang bahagya",
+            "it": "baccelli, schiacciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (clavo de comer)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rock sugar",
+            "fil": "Rock sugar",
+            "it": "Zucchero candito"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Bowls",
+        "fil": "Mangkok",
+        "it": "Ciotole"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh flat rice noodles",
+            "fil": "Sariwang malapad na rice noodles",
+            "it": "Tagliatelle di riso fresche"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or half the weight dried",
+            "fil": "o kalahati ng timbang kung tuyo",
+            "it": "o metà peso se secche"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the noodles",
+            "fil": "Tubig para sa noodles",
+            "it": "Acqua per le tagliatelle"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Beef sirloin",
+            "fil": "Sirloin ng baka",
+            "it": "Controfiletto di manzo"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, very cold, to slice thin",
+            "fil": "halal, malamig na malamig, para mahiwa nang manipis",
+            "it": "halal, molto freddo, da affettare sottile"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion for the top",
+            "fil": "Sibuyas pang-ibabaw",
+            "it": "Cipolla per guarnire"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin rings",
+            "fil": "hiniwang manipis na bilog",
+            "it": "ad anelli sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sawtooth coriander",
+            "fil": "Ngo gai (sawtooth coriander)",
+            "it": "Coriandolo a foglie lunghe"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "leave out if you cannot find it",
+            "fil": "puwedeng wala kung hindi mahanap",
+            "it": "se non lo trovi, fai senza"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pahati",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cover the bones with the blanching water and boil. Drain and rinse off the scum.",
+        "fil": "Ilubog ang buto sa tubig pang-unang pakulo at pakuluan. Itapon ang tubig at hugasan ang buto.",
+        "it": "Copri le ossa con l'acqua per sbollentare e fai bollire. Scola e sciacqua via la schiuma."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Char the halved onions and ginger in a dry pan until black in places.",
+        "fil": "Sunugin nang bahagya ang hinating sibuyas at luya sa tuyong kawali hanggang may itim na parte.",
+        "it": "Abbrustolisci cipolle a metà e zenzero in padella senza olio finché sono neri a tratti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Simmer bones, brisket, onion and ginger in the broth water, skimming often, until the brisket is tender.",
+        "fil": "Pakuluan nang mahina ang buto, brisket, sibuyas at luya sa tubig para sa sabaw, sumandok ng bula, hanggang lumambot ang brisket.",
+        "it": "Sobbolli ossa, punta di petto, cipolla e zenzero nell'acqua per il brodo, schiumando spesso, finché la carne è tenera."
+      },
+      "minutes": 150
+    },
+    {
+      "text": {
+        "en": "Lift out the brisket. Cover it and keep it in the fridge until you serve.",
+        "fil": "Hanguin ang brisket. Takpan at ilagay sa ref hanggang ihain.",
+        "it": "Togli la punta di petto. Coprila e tienila in frigo fino a quando servi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the spices in a dry pan. Add them, sugar, fish sauce and salt to the pot. Simmer.",
+        "fil": "I-toast ang mga pampalasa sa tuyong kawali. Ilagay sa kaldero kasama ang asukal, patis at asin. Pakuluan nang mahina.",
+        "it": "Tosta le spezie in padella senza olio. Mettile in pentola con zucchero, salsa di pesce e sale. Sobbolli."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Strain the broth and keep it boiling. Cook the noodles in their water, following the packet, and drain.",
+        "fil": "Salain ang sabaw at panatilihing kumukulo. Lutuin ang noodles sa tubig nito ayon sa pakete, at patuluin.",
+        "it": "Filtra il brodo e tienilo in bollore. Cuoci le tagliatelle nella loro acqua, come dice la confezione, e scolale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Slice the brisket and sirloin thin. Dip the sirloin in boiling broth until no pink is left.",
+        "fil": "Hiwain nang manipis ang brisket at sirloin. Ilubog ang sirloin sa kumukulong sabaw hanggang wala nang pink.",
+        "it": "Affetta sottili punta di petto e controfiletto. Immergi il controfiletto nel brodo bollente finché non è più rosa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill bowls with noodles, meat, onion rings and herbs. Pour in boiling broth. Add lime and chilli.",
+        "fil": "Lagyan ang mangkok ng noodles, karne, sibuyas at dahon. Buhusan ng kumukulong sabaw. Dagdagan ng dayap at sili.",
+        "it": "Metti nelle ciotole tagliatelle, carne, anelli di cipolla ed erbe. Versa il brodo bollente. Aggiungi lime e peperoncino."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the thin beef until no pink is left, especially for children, older people and pregnancy. Wash the knife and board after the raw beef. Cool leftover broth in shallow containers and fridge it within 2 hours.",
+    "fil": "Lutuin ang manipis na karne hanggang wala nang pink, lalo na para sa bata, matanda at buntis. Hugasan ang kutsilyo at sangkalan pagkatapos ng hilaw na baka. Palamigin ang tirang sabaw sa mababaw na lalagyan at i-ref sa loob ng 2 oras.",
+    "it": "Cuoci le fettine finché non sono più rosa, soprattutto per bambini, anziani e in gravidanza. Lava coltello e tagliere dopo la carne cruda. Raffredda il brodo avanzato in contenitori bassi e mettilo in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/vietnamese-pho-recipe/",
+      "title": "Vietnamese Pho"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/pho-bo-beef-pho/th4oe619r",
+      "title": "Pho bo (beef pho)"
+    },
+    {
+      "url": "https://foodnetwork.com/fnk/recipes/pho-bo-vietnamese-beef-noodle-soup-7151827.amp",
+      "title": "Pho Bo: Vietnamese Beef Noodle Soup"
+    }
+  ],
+  "unsure": "The pictures show the thin slices still pink; here they are cooked through for safety. The amber bottle is taken to be fish sauce. The fried dough sticks and the garlic vinegar in the pictures are sides left out. Amounts are ordinary ones. Only search extracts were read. Nobody has cooked this."
+}

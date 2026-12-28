@@ -1,0 +1,241 @@
+{
+  "id": "peixinhos_da_horta",
+  "about": {
+    "en": "Green beans in a light batter, fried until crisp. Served with lemon wedges and a pinch of sea salt.",
+    "fil": "Green beans na binalutan ng magaang na batter at prinito hanggang malutong. May kasamang lemon wedges at kaunting sea salt.",
+    "it": "Fagiolini piattoni in pastella leggera, fritti finché croccanti. Con spicchi di limone e un pizzico di sale in fiocchi."
+  },
+  "drink": {
+    "en": "Lemonade",
+    "fil": "Lemonade",
+    "it": "Limonata"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 25,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flat green beans",
+            "fil": "Flat green beans (o Baguio beans)",
+            "it": "Fagiolini piattoni"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "trimmed",
+            "fil": "tinanggal ang dulo",
+            "it": "spuntati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for blanching",
+            "fil": "Tubig pang-blanch",
+            "it": "Acqua per scottare"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "to cool the beans",
+            "fil": "pampalamig ng beans",
+            "it": "per raffreddare i fagiolini"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Batter",
+        "fil": "Batter",
+        "it": "Pastella"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold sparkling water",
+            "fil": "Malamig na sparkling water",
+            "it": "Acqua frizzante fredda"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Wheat flour",
+            "fil": "Harina",
+            "it": "Farina di grano"
+          },
+          "amount": {
+            "min": "180",
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To fry and serve",
+        "fil": "Pamprito at panghain",
+        "it": "Per friggere e servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Frying oil",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough to be 4 cm deep in the pan",
+            "fil": "sapat para 4 cm ang lalim sa kawali",
+            "it": "quanto basta per 4 cm di profondità"
+          }
+        },
+        {
+          "food": {
+            "en": "Flaky sea salt",
+            "fil": "Magaspang na sea salt",
+            "it": "Sale in fiocchi"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemons",
+            "fil": "Lemon",
+            "it": "Limoni"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pa-wedge",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the beans in the blanching water, then cool them in the cold water.",
+        "fil": "Pakuluan ang beans sa tubig pang-blanch, saka palamigin sa malamig na tubig.",
+        "it": "Scotta i fagiolini nell'acqua bollente, poi raffreddali nell'acqua fredda."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Drain the beans and dry them completely with a clean cloth.",
+        "fil": "Patuluin ang beans at tuyuing mabuti gamit ang malinis na tela.",
+        "it": "Scola i fagiolini e asciugali del tutto con un panno pulito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the eggs with the sparkling water and salt. Stir in the flour just until combined; small lumps are fine.",
+        "fil": "Batihin ang itlog kasama ang sparkling water at asin. Ihalo ang harina hanggang magsama lang; ayos lang ang maliliit na buo.",
+        "it": "Sbatti le uova con l'acqua frizzante e il sale. Incorpora la farina quanto basta; qualche grumo va bene."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a deep pan to 175°C. Fill the pan no more than halfway.",
+        "fil": "Painitin ang mantika sa malalim na kawali hanggang 175°C. Huwag lalampas sa kalahati ng kawali.",
+        "it": "Scalda l'olio in una pentola alta a 175°C, senza riempirla oltre metà."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Dip the beans one by one. Fry in small batches for 2 to 3 minutes until crisp and golden.",
+        "fil": "Isawsaw ang beans nang isa-isa. Iprito nang paunti-unti sa loob ng 2 hanggang 3 minuto hanggang malutong at golden.",
+        "it": "Intingi i fagiolini uno a uno. Friggi poco per volta da 2 a 3 minuti finché sono croccanti e dorati."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Drain on paper, sprinkle with flaky salt and serve at once with the lemon.",
+        "fil": "Patuluin sa paper towel, budburan ng sea salt at ihain agad kasama ang lemon.",
+        "it": "Scola su carta, cospargi di sale in fiocchi e servi subito con il limone."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never leave hot oil alone, keep a lid close and never use water on an oil fire. Dry the beans well so the oil does not spit, and do not eat green beans raw. Put leftovers in the fridge within 2 hours.",
+    "fil": "Huwag iwan ang mainit na mantika, maglaan ng takip sa tabi at huwag buhusan ng tubig ang nagliliyab na mantika. Tuyuin ang beans para hindi tumalsik, at huwag kainin nang hilaw ang green beans. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non lasciare mai l'olio caldo incustodito, tieni un coperchio vicino e non usare mai acqua sull'olio in fiamme. Asciuga bene i fagiolini per evitare schizzi e non mangiarli crudi. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://leitesculinaria.com/7741/recipes-portuguese-deep-fried-green-beans.html",
+      "title": "Portuguese Deep-Fried Green Beans"
+    },
+    {
+      "url": "https://www.foodfromportugal.com/recipes/peixinhos-horta-fried-green-beans/",
+      "title": "Peixinhos da Horta (Portuguese Fried Green Beans)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Peixinhos_da_horta",
+      "title": "Peixinhos da horta"
+    }
+  ],
+  "unsure": "From The Vegetarian Table, Menu 03 (the owner's book), doubled from two servings to four. The book's salt for the batter is kept, and flaky salt for the top follows the pictures. The finished pictures show slimmer, rounder beans than the flat ones in the book and the ingredients picture; either works. Only search extracts of the pages were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,333 @@
+{
+  "id": "sisig",
+  "about": {
+    "en": "Pork boiled, grilled and chopped small with chicken liver, onion, chili and calamansi. Served on a hot iron plate with egg and chicharon.",
+    "fil": "Baboy na pinakuluan, inihaw at tinadtad kasama ang atay ng manok, sibuyas, sili at calamansi. Inihahain sa sizzling plate na may itlog at chicharon.",
+    "it": "Maiale lessato, grigliato e tritato con fegatini di pollo, cipolla, peperoncino e calamansi. Su piastra rovente con uovo e cotenne croccanti."
+  },
+  "drink": {
+    "en": "Calamansi juice",
+    "fil": "Calamansi juice",
+    "it": "Succo di calamansi"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 105,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta fresca di maiale"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in large pieces",
+            "fil": "malalaking piraso",
+            "it": "a pezzi grandi"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork shoulder",
+            "fil": "Kasim",
+            "it": "Spalla di maiale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "skin on if you can",
+            "fil": "may balat kung meron",
+            "it": "con la cotenna se possibile"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Dahon ng laurel",
+            "it": "Foglie di alloro"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Pamintang buo",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "half crushed, half chopped",
+            "fil": "kalahati dinikdik, kalahati tinadtad",
+            "it": "metà schiacciato, metà tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Chicken livers",
+            "fil": "Atay ng manok",
+            "it": "Fegatini di pollo"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cleaned",
+            "fil": "nilinis",
+            "it": "puliti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "hiniwang maliliit",
+            "it": "tritata fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Bird's eye chillies",
+            "fil": "Siling labuyo",
+            "it": "Peperoncini piccanti"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped, less if you like",
+            "fil": "tinadtad, bawasan kung gusto",
+            "it": "tritati, meno se preferisci"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cane vinegar",
+            "fil": "Suka",
+            "it": "Aceto di canna"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Calamansi",
+            "fil": "Calamansi",
+            "it": "Calamansi o lime"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg",
+            "fil": "Itlog",
+            "it": "Uovo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork cracklings",
+            "fil": "Chicharon",
+            "it": "Cotenne di maiale soffiate"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought, crushed lightly",
+            "fil": "nabibili, bahagyang dinurog",
+            "it": "comprate, spezzettate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the pork in the water with bay, peppercorns, salt and crushed garlic. Simmer until a knife slides in easily.",
+        "fil": "Ilagay ang baboy sa tubig na may laurel, paminta, asin at dinikdik na bawang. Pakuluan nang mahina hanggang madaling matusok ng kutsilyo.",
+        "it": "Metti il maiale nell'acqua con alloro, pepe, sale e aglio schiacciato. Cuoci a fuoco basso finché un coltello entra facilmente."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Drain and pat dry. Grill or broil the pork until brown and crisp at the edges.",
+        "fil": "Patuluin at punasan. Ihawin o i-broil ang baboy hanggang mag-brown at lumutong ang gilid.",
+        "it": "Scola e asciuga. Griglia il maiale finché è dorato e croccante sui bordi."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Fry the livers in half of the oil until no pink is left and they reach 74 °C.",
+        "fil": "Iprito ang atay sa kalahati ng mantika hanggang wala nang pink at umabot sa 74 °C.",
+        "it": "Rosola i fegatini in metà dell'olio finché non sono più rosa e raggiungono 74 °C."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Chop the pork and liver very small on a clean board.",
+        "fil": "Tadtarin nang pino ang baboy at atay sa malinis na sangkalan.",
+        "it": "Trita finemente maiale e fegatini su un tagliere pulito."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry chopped garlic and half of the onion in the rest of the oil. Add the meat and fry hard.",
+        "fil": "Igisa ang tinadtad na bawang at kalahati ng sibuyas sa natirang mantika. Ilagay ang karne at iprito nang malakas.",
+        "it": "Soffriggi aglio tritato e metà cipolla nell'olio rimasto. Aggiungi la carne e rosolala a fuoco vivo."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Stir in soy sauce, vinegar, calamansi juice, chillies and the rest of the onion.",
+        "fil": "Ihalo ang toyo, suka, calamansi, sili at natirang sibuyas.",
+        "it": "Unisci salsa di soia, aceto, succo di calamansi, peperoncini e la cipolla rimasta."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Heat an iron plate or pan very hot. Add the sisig, crack the egg on top and stir until set.",
+        "fil": "Painitin nang husto ang sizzling plate o kawali. Ilagay ang sisig, basagin ang itlog at haluin hanggang mabuo.",
+        "it": "Scalda molto una piastra di ghisa o padella. Metti il sisig, rompici l'uovo e mescola finché si rapprende."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Scatter the cracklings and serve at once.",
+        "fil": "Budburan ng chicharon at ihain agad.",
+        "it": "Cospargi le cotenne e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Liver must reach 74 °C with no pink inside. Cook the egg until firm for pregnant women, small children, older or weak people. The iron plate burns, so hold it by its wooden board. Refrigerate leftovers within 2 hours.",
+    "fil": "Dapat umabot sa 74 °C ang atay, walang pink sa loob. Lutuin ang itlog hanggang tumigas para sa buntis, maliliit na bata, matatanda o mahina. Nakakapaso ang sizzling plate kaya hawakan sa kahoy. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il fegato deve arrivare a 74 °C, senza rosa all'interno. Cuoci sodo l'uovo per donne incinte, bambini piccoli, anziani o persone deboli. La piastra scotta: prendila dal legno. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://panlasangpinoy.com/pork-sisig/",
+      "title": "Pork Sisig Recipe (Panlasang Pinoy)"
+    },
+    {
+      "url": "https://www.foxyfolksy.com/sisig/",
+      "title": "Sisig (Foxy Folksy)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Sisig",
+      "title": "Sisig (Wikipedia)"
+    }
+  ],
+  "unsure": "There is only a picture of the ingredients, none of the finished plate. Pig face and ears, common in this dish, are not in the picture and are left out. Water, salt and oil are not in the picture either. Amounts are ordinary ones from search extracts; the pages were not read. Nobody has cooked this yet.",
+  "place": {
+    "en": "Pampanga",
+    "fil": "Pampanga",
+    "it": "Pampanga"
+  }
+}

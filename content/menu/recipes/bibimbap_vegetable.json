@@ -1,0 +1,278 @@
+{
+  "id": "bibimbap_vegetable",
+  "about": {
+    "en": "Hot rice with spinach, carrot, zucchini, shiitake and a fried egg, mixed with gochujang at the table.",
+    "fil": "Mainit na kanin na may spinach, carrot, zucchini, shiitake at pritong itlog, hinahalo sa gochujang sa mesa.",
+    "it": "Riso caldo con spinaci, carote, zucchine, shiitake e uovo fritto, da mescolare a tavola con il gochujang."
+  },
+  "drink": {
+    "en": "Barley tea",
+    "fil": "Barley tea",
+    "it": "Tè d'orzo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 45,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Rice",
+        "fil": "Kanin",
+        "it": "Riso"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Short grain white rice",
+            "fil": "Puting bigas na bilog ang butil",
+            "it": "Riso bianco a chicco corto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed until the water is clearer",
+            "fil": "hinugasan hanggang luminaw ang tubig",
+            "it": "sciacquato finché l'acqua è più chiara"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "390",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Vegetables",
+        "fil": "Gulay",
+        "it": "Verdure"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Carrot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Zucchini",
+            "fil": "Zucchini",
+            "it": "Zucchine"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang parang posporo",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh shiitake",
+            "fil": "Sariwang shiitake",
+            "it": "Shiitake freschi"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "stems removed, sliced",
+            "fil": "walang tangkay, hiniwa",
+            "it": "senza gambo, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil (langis ng linga)",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Gochujang (Korean chilli paste)",
+            "fil": "Gochujang (Korean chilli paste)",
+            "it": "Gochujang (pasta di peperoncino coreana)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for alcohol",
+            "fil": "tingnan sa label kung may alak",
+            "it": "controlla che non ci sia alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Na-toast na linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the rice and water in a covered pot. Boil, then simmer on lowest heat for 12 minutes. Rest covered for 10 minutes.",
+        "fil": "Ilagay ang bigas at tubig sa kaserolang may takip. Pakuluan, saka hinaan nang todo nang 12 minuto. Hayaang nakatakip nang 10 minuto.",
+        "it": "Metti riso e acqua in una pentola coperta. Porta a bollore, poi cuoci al minimo per 12 minuti. Lascia riposare coperto 10 minuti."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Heat 2 tsp of the sesame oil in a pan. Fry the spinach with a pinch of salt until just wilted. Set aside.",
+        "fil": "Magpainit ng 2 tsp ng sesame oil sa kawali. Igisa ang spinach na may kurot ng asin hanggang malanta. Itabi.",
+        "it": "Scalda 2 tsp di olio di sesamo in padella. Salta gli spinaci con un pizzico di sale finché appassiscono. Tieni da parte."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Fry the carrots, then the zucchini, each with 2 tsp oil and a pinch of salt, until tender.",
+        "fil": "Igisa ang carrot, tapos ang zucchini, tig-2 tsp ng langis at kurot ng asin, hanggang lumambot.",
+        "it": "Salta le carote, poi le zucchine, ognuna con 2 tsp di olio e un pizzico di sale, finché tenere."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fry the shiitakes with 1 tbsp oil and the rest of the salt until browned and soft.",
+        "fil": "Igisa ang shiitake sa 1 tbsp ng langis at natirang asin hanggang mag-brown at lumambot.",
+        "it": "Salta gli shiitake con 1 tbsp di olio e il sale rimasto finché dorati e morbidi."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fry the eggs in the remaining oil until the whites and yolks are firm.",
+        "fil": "Iprito ang itlog sa natirang langis hanggang buo na ang puti at pula.",
+        "it": "Friggi le uova nell'olio rimasto finché albume e tuorlo sono sodi."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Fill 4 bowls with hot rice. Arrange the vegetables and an egg on top. Add gochujang and sesame seeds. Mix before eating.",
+        "fil": "Lagyan ng mainit na kanin ang 4 na mangkok. Ayusin sa ibabaw ang gulay at itlog. Lagyan ng gochujang at linga. Haluin bago kainin.",
+        "it": "Riempi 4 ciotole di riso caldo. Disponi sopra verdure e uovo. Aggiungi gochujang e sesamo. Mescola prima di mangiare."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the eggs until firm and the shiitakes well, as raw ones give some people an itchy rash. Cool leftover rice fast, chill it within 1 hour and reheat it until piping hot.",
+    "fil": "Lutuin ang itlog hanggang buo at lutuing mabuti ang shiitake, dahil may nagkaka-rash sa hilaw. Palamigin agad ang tirang kanin, i-ref sa loob ng 1 oras at initin hanggang umuusok.",
+    "it": "Cuoci le uova finché sono sode e bene gli shiitake: crudi, a qualcuno danno uno sfogo che prude. Raffredda subito il riso avanzato, mettilo in frigo entro 1 ora e riscaldalo finché è bollente."
+  },
+  "checked": [
+    {
+      "url": "https://www.thekitchn.com/bibimbap-recipe-23652213",
+      "title": "Bibimbap (Korean Mixed Rice Bowl)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/easy-weeknight-bibimbap-3689825",
+      "title": "Easy Weeknight Bibimbap"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/11639-vegetable-bibimbap",
+      "title": "Vegetable Bibimbap"
+    },
+    {
+      "url": "https://www.food.gov.uk/sites/default/files/media/document/sfbb-chinese-05-cooking-04-rice_0.pdf",
+      "title": "Food Standards Agency: rice safety sheet"
+    }
+  ],
+  "unsure": "Based on The Vegetarian Table, Menu 02, doubled to serve four. The book uses cooked rice; raw rice and water were worked out for about 700 g cooked. Sesame seeds come from the finished photos, not the book. The book asks for eggs fried until set, so they are firm, not runny. One photo shows the zucchini in half rounds; the recipe uses the sticks of the ingredients photo. Only search extracts of the compared pages were read, and nobody has cooked this yet.",
+  "place": {
+    "en": "Associated with Jeonju",
+    "fil": "Kilala sa Jeonju",
+    "it": "Legato a Jeonju"
+  }
+}

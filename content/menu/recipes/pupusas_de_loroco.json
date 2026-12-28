@@ -1,0 +1,386 @@
+{
+ "id": "pupusas_de_loroco",
+ "about": {
+  "en": "Thick corn cakes filled with melting cheese and loroco flower buds, browned on a griddle. Served with curtido cabbage slaw and tomato salsa.",
+  "fil": "Makapal na corn cake na may palamang natutunaw na keso at loroco (bulaklak), niluto sa kawali. Kasama ang curtido na repolyo at tomato salsa.",
+  "it": "Spesse focaccine di mais ripiene di formaggio filante e boccioli di loroco, dorate sulla piastra. Servite con insalata di cavolo curtido e salsa di pomodoro."
+ },
+ "drink": {
+  "en": "Horchata de morro",
+  "fil": "Horchata de morro",
+  "it": "Horchata de morro"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 45,
+  "cook": 35,
+  "wait": 60
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Curtido",
+    "fil": "Curtido",
+    "it": "Curtido"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Green cabbage",
+      "fil": "Berdeng repolyo",
+      "it": "Cavolo cappuccio"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "finely shredded",
+      "fil": "ginayat nang pino",
+      "it": "tagliato sottile"
+     }
+    },
+    {
+     "food": {
+      "en": "Carrot",
+      "fil": "Carrot",
+      "it": "Carota"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut into thin sticks",
+      "fil": "hiniwang parang posporo",
+      "it": "a bastoncini sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "half sliced, half chopped",
+      "fil": "kalahati hiniwa nang manipis, kalahati tinadtad",
+      "it": "metà a fettine, metà tritata"
+     }
+    },
+    {
+     "food": {
+      "en": "Cider vinegar",
+      "fil": "Cider vinegar",
+      "it": "Aceto di mele"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for the slaw",
+      "fil": "para sa curtido",
+      "it": "per il curtido"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried oregano",
+      "fil": "Tuyong oregano",
+      "it": "Origano secco"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the slaw",
+      "fil": "Asin para sa curtido",
+      "it": "Sale per il curtido"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Tomato salsa",
+    "fil": "Tomato salsa",
+    "it": "Salsa di pomodoro"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Ripe tomatoes",
+      "fil": "Hinog na kamatis",
+      "it": "Pomodori maturi"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "hiniwa",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Mild green chilli",
+      "fil": "Siling pansigang",
+      "it": "Peperoncino verde dolce"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "without seeds",
+      "fil": "tinanggalan ng buto",
+      "it": "senza semi"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the salsa",
+      "fil": "Asin para sa salsa",
+      "it": "Sale per la salsa"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Sariwang wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Pupusas",
+    "fil": "Pupusa",
+    "it": "Pupusas"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Masa harina",
+      "fil": "Masa harina",
+      "it": "Masa harina (farina di mais nixtamalizzato)"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water for the dough",
+      "fil": "Maligamgam na tubig para sa masa",
+      "it": "Acqua tiepida per l'impasto"
+     },
+     "amount": {
+      "min": "420",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Mozzarella",
+      "fil": "Mozzarella",
+      "it": "Mozzarella"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "firm, shredded; look for \"vegetarian\" on the label",
+      "fil": "matigas, ginadgad; hanapin ang \"vegetarian\" sa label",
+      "it": "compatta, a filetti; cerca \"vegetariano\" sull'etichetta"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooked loroco buds",
+      "fil": "Lutong loroco",
+      "it": "Boccioli di loroco cotti"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     },
+     "how": {
+      "en": "jarred or thawed, drained, chopped",
+      "fil": "galing garapon o na-thaw, pinatulo, tinadtad",
+      "it": "in vasetto o scongelati, scolati e tritati"
+     }
+    },
+    {
+     "food": {
+      "en": "Vegetable oil",
+      "fil": "Vegetable oil",
+      "it": "Olio vegetale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for your hands and the pan",
+      "fil": "para sa kamay at kawali",
+      "it": "per le mani e la padella"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix the cabbage, carrot, sliced onion, vinegar, slaw water, oregano and slaw salt. Chill for 1 hour.",
+    "fil": "Paghaluin ang repolyo, carrot, hiniwang sibuyas, suka, tubig para sa curtido, oregano at asin. Palamigin sa ref nang 1 oras.",
+    "it": "Mescola cavolo, carota, cipolla a fettine, aceto, acqua, origano e sale per il curtido. Lascia in frigo 1 ora."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer the tomatoes, garlic, chilli, salsa salt and half of the chopped onion for 15 minutes. Mash or blend.",
+    "fil": "Pakuluan nang mahina ang kamatis, bawang, sili, asin para sa salsa at kalahati ng tinadtad na sibuyas nang 15 minuto. Durugin o i-blender.",
+    "it": "Fai sobbollire pomodori, aglio, peperoncino, sale e metà della cipolla tritata per 15 minuti. Schiaccia o frulla."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Stir the rest of the chopped onion and the fresh coriander into the salsa.",
+    "fil": "Ihalo sa salsa ang natirang tinadtad na sibuyas at ang wansoy.",
+    "it": "Unisci alla salsa il resto della cipolla tritata e il coriandolo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the masa, salt and warm water into a soft dough that does not crack. Cover and rest for 10 minutes.",
+    "fil": "Paghaluin ang masa, asin at maligamgam na tubig hanggang malambot at hindi nagbibitak. Takpan at pahingahin nang 10 minuto.",
+    "it": "Impasta masa, sale e acqua tiepida fino a un impasto morbido che non si crepa. Copri e lascia riposare 10 minuti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the cheese with the loroco and divide into 8 heaps. Divide the dough into 8 balls.",
+    "fil": "Paghaluin ang keso at loroco at hatiin sa 8. Hatiin din ang masa sa 8 bola.",
+    "it": "Mescola formaggio e loroco e dividi in 8 mucchietti. Dividi l'impasto in 8 palline."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "With oiled hands, hollow each ball, fill it, close it and pat gently into a 10 cm round.",
+    "fil": "Pahiran ng mantika ang kamay. Hukayin ang bawat bola, palamanan, isara at tapikin nang marahan hanggang 10 cm na bilog.",
+    "it": "Con le mani unte, scava ogni pallina, riempila, chiudila e schiacciala piano in un disco di 10 cm."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Cook on a lightly oiled pan over medium heat, 5 minutes per side, until spotted brown and hot inside.",
+    "fil": "Lutuin sa bahagyang nilangisang kawali sa katamtamang apoy, 5 minuto bawat side, hanggang may brown na tuldok at mainit ang loob.",
+    "it": "Cuoci in padella appena unta a fuoco medio, 5 minuti per lato, finché sono maculate di bruno e calde dentro."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Serve hot with the curtido and the tomato salsa.",
+    "fil": "Ihain nang mainit kasama ang curtido at tomato salsa.",
+    "it": "Servi calde con il curtido e la salsa di pomodoro."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "The melted filling is very hot, so let each pupusa stand for a minute before you bite. Keep the curtido cold, and put all leftovers in the fridge within 2 hours.",
+  "fil": "Napakainit ng natunaw na palaman, kaya palipasin muna sandali bago kagatin. Panatilihing malamig ang curtido, at ilagay sa ref ang lahat ng tira sa loob ng 2 oras.",
+  "it": "Il ripieno fuso è bollente: aspetta un attimo prima di mordere. Tieni il curtido al fresco e metti in frigo tutti gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.goodmorningamerica.com/food/story/pupusas-recipe-chef-karla-vasquez-110594228",
+   "title": "Pupusas recipe"
+  },
+  {
+   "url": "https://www.americastestkitchen.com/articles/1553-how-to-make-pupusas",
+   "title": "How to make pupusas"
+  },
+  {
+   "url": "https://www.nhlbi.nih.gov/health/educational/wecan/eat-right/encurtido.htm",
+   "title": "Encurtido Salvadoreño Recipe"
+  },
+  {
+   "url": "https://www.thecuriouschickpea.com/salvadoran-salsa-roja-tomato-sauce/",
+   "title": "Salvadoran salsa roja tomato sauce"
+  }
+ ],
+ "unsure": "Based on the owner's book, The Vegetarian Table, Menu 02, doubled for four. The book names curtido and tomato salsa without a recipe, so both are worked out from published recipes. The dough water is more than the book's, so the dough does not crack. The loroco sprig in the picture is decoration. The horchata de morro has no recipe here. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

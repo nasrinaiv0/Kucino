@@ -1,0 +1,420 @@
+{
+ "id": "tempura",
+ "about": {
+  "en": "Prawns and vegetables in a thin, crisp batter, fried until light. Served with warm dipping sauce, grated daikon and matcha salt.",
+  "fil": "Hipon at gulay na may manipis at malutong na balot, pinirito hanggang magaan. May mainit na sawsawan, ginadgad na labanos at matcha salt.",
+  "it": "Gamberi e verdure in una pastella sottile e croccante, fritti leggeri. Serviti con salsa calda, daikon grattugiato e sale al matcha."
+ },
+ "drink": {
+  "en": "Green tea",
+  "fil": "Green tea",
+  "it": "Tè verde"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 30,
+  "cook": 40,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Large raw prawns",
+      "fil": "Malalaking hilaw na hipon",
+      "it": "Gamberi grandi crudi"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "peeled, tails left on, dark vein out",
+      "fil": "binalatan, iwan ang buntot, alisin ang itim na bituka",
+      "it": "sgusciati, con la coda, senza filo nero"
+     }
+    },
+    {
+     "food": {
+      "en": "Kabocha squash",
+      "fil": "Kalabasang kabocha",
+      "it": "Zucca kabocha"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "thin wedges, 5 mm thick",
+      "fil": "manipis na hiwa, 5 mm ang kapal",
+      "it": "spicchi sottili di 5 mm"
+     }
+    },
+    {
+     "food": {
+      "en": "Small aubergines",
+      "fil": "Maliliit na talong",
+      "it": "Melanzane piccole"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "halved, cut into fans",
+      "fil": "hinati, hiniwang parang pamaypay",
+      "it": "a metà, tagliate a ventaglio"
+     }
+    },
+    {
+     "food": {
+      "en": "Lotus root",
+      "fil": "Ugat ng lotus",
+      "it": "Radice di loto"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "peeled slices, 5 mm thick",
+      "fil": "binalatang hiwa, 5 mm ang kapal",
+      "it": "fette sbucciate di 5 mm"
+     }
+    },
+    {
+     "food": {
+      "en": "Shishito peppers",
+      "fil": "Siling shishito",
+      "it": "Peperoncini dolci shishito"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "pricked once with a knife tip",
+      "fil": "tusukin nang isang beses gamit ang dulo ng kutsilyo",
+      "it": "bucati una volta con la punta del coltello"
+     }
+    },
+    {
+     "food": {
+      "en": "Shiso leaves",
+      "fil": "Dahon ng shiso",
+      "it": "Foglie di shiso"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "washed and dried well",
+      "fil": "hinugasan at pinatuyong mabuti",
+      "it": "lavate e ben asciugate"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for deep frying",
+      "fil": "pang-deep fry",
+      "it": "per friggere"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Batter",
+    "fil": "Balot",
+    "it": "Pastella"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour for the batter",
+      "fil": "Harina para sa batter",
+      "it": "Farina per la pastella"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "kept cold",
+      "fil": "panatilihing malamig",
+      "it": "tenuta fredda"
+     }
+    },
+    {
+     "food": {
+      "en": "Plain flour for dusting",
+      "fil": "Harina pang-alikabok",
+      "it": "Farina per infarinare"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for the prawns",
+      "fil": "para sa hipon",
+      "it": "per i gamberi"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cold",
+      "fil": "malamig",
+      "it": "freddo"
+     }
+    },
+    {
+     "food": {
+      "en": "Ice water",
+      "fil": "Tubig na may yelo",
+      "it": "Acqua ghiacciata"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "measured without the ice",
+      "fil": "sukat na walang yelo",
+      "it": "misurata senza il ghiaccio"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Dipping sauce and sides",
+    "fil": "Sawsawan at pamparis",
+    "it": "Salsa e contorni"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Water for the stock",
+      "fil": "Tubig para sa sabaw",
+      "it": "Acqua per il brodo"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried kombu",
+      "fil": "Tuyong kombu",
+      "it": "Alga kombu secca"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Bonito flakes",
+      "fil": "Bonito flakes",
+      "it": "Fiocchi di bonito"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Soy sauce",
+      "fil": "Toyo",
+      "it": "Salsa di soia"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "with no added alcohol",
+      "fil": "walang dagdag na alak",
+      "it": "senza alcol aggiunto"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Daikon",
+      "fil": "Labanos (daikon)",
+      "it": "Daikon"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated, lightly squeezed",
+      "fil": "ginadgad, bahagyang piniga",
+      "it": "grattugiato e strizzato un poco"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Matcha powder",
+      "fil": "Matcha powder",
+      "it": "Matcha in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Fine salt",
+      "fil": "Pinong asin",
+      "it": "Sale fino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Warm the kombu in the stock water until small bubbles show. Take it out, add bonito flakes, rest, then strain.",
+    "fil": "Initin ang kombu sa tubig ng sabaw hanggang may maliliit na bula. Alisin ito, ilagay ang bonito flakes, ibabad, saka salain.",
+    "it": "Scalda la kombu nell'acqua per il brodo fino alle prime bollicine. Toglila, unisci il bonito, lascia riposare e filtra."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Simmer the stock with soy sauce and sugar. Mix the matcha with the salt. Keep the grated daikon and ginger cold.",
+    "fil": "Pakuluan nang mahina ang sabaw kasama ang toyo at asukal. Paghaluin ang matcha at asin. Ilagay sa ref ang daikon at luya.",
+    "it": "Fai sobbollire il brodo con salsa di soia e zucchero. Mescola matcha e sale. Tieni daikon e zenzero al fresco."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Make 3 small cuts across each prawn belly and press it straight. Dry prawns, tails too, and vegetables very well with paper.",
+    "fil": "Gumawa ng 3 maliit na hiwa sa tiyan ng bawat hipon at ituwid. Patuyuing mabuti ang hipon, pati buntot, at gulay gamit ang papel.",
+    "it": "Fai 3 taglietti sul ventre di ogni gambero e raddrizzalo. Asciuga benissimo gamberi, code comprese, e verdure con la carta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the oil to 170°C in a deep pot, filled no more than half. Keep a lid nearby.",
+    "fil": "Initin ang mantika sa 170°C sa malalim na kaldero, hanggang kalahati lang. Maghanda ng takip sa tabi.",
+    "it": "Scalda l'olio a 170°C in una pentola profonda, piena al massimo a metà. Tieni vicino un coperchio."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir the egg into the ice water. Add the batter flour and mix only briefly, leaving lumps. A drop in the oil should float up.",
+    "fil": "Haluin ang itlog sa tubig na may yelo. Ilagay ang harina para sa batter at haluin nang saglit, may buo-buo pa. Ang isang patak sa mantika ay dapat lumutang.",
+    "it": "Sbatti l'uovo nell'acqua ghiacciata. Unisci la farina per la pastella e mescola poco, lasciando grumi. Una goccia nell'olio deve tornare a galla."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Dip squash, lotus root, aubergine and peppers in batter. Fry a few at a time until tender. Dip and fry the leaves last, 30 seconds.",
+    "fil": "Isawsaw sa batter ang kalabasa, lotus, talong at sili. Iprito nang paunti-unti hanggang lumambot. Ihuli ang mga dahon, isawsaw at iprito nang 30 segundo.",
+    "it": "Passa zucca, loto, melanzane e peperoncini nella pastella. Friggi pochi pezzi per volta finché sono teneri. Per ultime le foglie: pastella e 30 secondi di frittura."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Dust the prawns with flour, hold the tail, dip and fry. They are done when pink and no longer glassy inside.",
+    "fil": "Alikabukan ng harina ang hipon, hawakan sa buntot, isawsaw at iprito. Luto na kapag pink at hindi na malinaw ang loob.",
+    "it": "Infarina i gamberi, tienili per la coda, immergi e friggi. Sono pronti quando sono rosa e non più traslucidi dentro."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Drain on a rack and throw away leftover batter. Serve at once with the warm sauce, daikon, ginger and matcha salt.",
+    "fil": "Patuluin sa rack at itapon ang natirang batter. Ihain agad kasama ang mainit na sawsawan, daikon, luya at matcha salt.",
+    "it": "Scola su una griglia e butta la pastella avanzata. Servi subito con la salsa calda, daikon, zenzero e sale al matcha."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Never leave hot oil alone; cover a fire with a lid, never use water. Cook prawns until opaque right through. Put leftovers in the fridge within 2 hours.",
+  "fil": "Huwag iwan ang mainit na mantika; takpan ang apoy, huwag buhusan ng tubig. Lutuin ang hipon hanggang hindi na malinaw ang loob. Ilagay sa ref ang tira sa loob ng 2 oras.",
+  "it": "Non lasciare mai solo l'olio caldo; soffoca le fiamme con un coperchio, mai acqua. Cuoci i gamberi finché sono opachi fino al centro. Metti in frigo gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.kikkoman.com/en/cookbook/washoku/tempura.html",
+   "title": "Tempura - Kikkoman cookbook"
+  },
+  {
+   "url": "https://www.justonecookbook.com/shrimp-tempura",
+   "title": "Shrimp Tempura - Just One Cookbook"
+  },
+  {
+   "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/shrimp-and-vegetable-tempura-12891068",
+   "title": "Shrimp and Vegetable Tempura - Food Network"
+  }
+ ],
+ "unsure": "The green powder in the pictures is taken to be matcha salt. The sauce is usually made with mirin; it is left out because it holds alcohol, and sugar takes its place. Amounts are ordinary ones. Some pictures also show a mushroom, rice and soup, which are not in this recipe. Only search extracts were read. Nobody has cooked this yet."
+}

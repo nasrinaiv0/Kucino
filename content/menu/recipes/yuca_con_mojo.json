@@ -1,0 +1,224 @@
+{
+  "id": "yuca_con_mojo",
+  "about": {
+    "en": "Tender cassava under a warm dressing of garlic, sour orange and olive oil, with red onion softened in it.",
+    "fil": "Malambot na kamoteng-kahoy na may mainit na sawsawang bawang, maasim na orange at olive oil, kasama ang pinalambot na pulang sibuyas.",
+    "it": "Manioca tenera sotto un condimento caldo di aglio, arancia amara e olio d'oliva, con cipolla rossa appassita."
+  },
+  "drink": {
+    "en": "Iced mint lemonade",
+    "fil": "Malamig na mint lemonade",
+    "it": "Limonata fredda alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Frozen peeled sweet cassava",
+            "fil": "Frozen na binalatang kamoteng-kahoy (matamis)",
+            "it": "Manioca dolce surgelata, sbucciata"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "the kind sold for boiling",
+            "fil": "yung pang-laga",
+            "it": "del tipo da lessare"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for boiling",
+            "fil": "pang-laga",
+            "it": "per lessare"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin slices",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour orange juice",
+            "fil": "Katas ng maasim na orange",
+            "it": "Succo di arancia amara"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "or half orange and half lime juice",
+            "fil": "o kalahating orange at kalahating dayap",
+            "it": "oppure metà succo d'arancia e metà di lime"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped, for on top",
+            "fil": "tinadtad, pang-ibabaw",
+            "it": "tritato, per completare"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Put the frozen cassava in a large pot with the water and some salt. Bring to a boil.",
+        "fil": "Ilagay ang frozen na kamoteng-kahoy sa malaking kaserola na may tubig at kaunting asin. Pakuluin.",
+        "it": "Metti la manioca ancora surgelata in una pentola grande con l'acqua e un po' di sale. Porta a bollore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil for about 30 minutes, following the pack, until a knife slides in easily and no piece is hard.",
+        "fil": "Pakuluan nang mga 30 minuto, ayon sa pakete, hanggang madaling tumusok ang kutsilyo at walang matigas na bahagi.",
+        "it": "Fai bollire circa 30 minuti, seguendo la confezione, finché il coltello entra facilmente e nessun pezzo è duro."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Drain and throw away all the water. Split the pieces and pull out the stringy core. Keep the cassava warm.",
+        "fil": "Salain at itapon lahat ng tubig. Hatiin ang mga piraso at tanggalin ang mahiblang gitna. Panatilihing mainit.",
+        "it": "Scola e butta via tutta l'acqua. Apri i pezzi e togli l'anima fibrosa. Tieni la manioca in caldo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Warm the oil over medium-low heat. Cook the onion for 5 minutes until it softens but stays pink.",
+        "fil": "Initin ang mantika sa mahina-katamtamang apoy. Lutuin ang sibuyas nang 5 minuto hanggang lumambot pero rosas pa rin.",
+        "it": "Scalda l'olio a fuoco medio-basso. Cuoci la cipolla 5 minuti finché si ammorbidisce ma resta rosa."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the garlic and cook for 1 minute. Do not let it brown.",
+        "fil": "Ilagay ang bawang at lutuin nang 1 minuto. Huwag hayaang mag-brown.",
+        "it": "Aggiungi l'aglio e cuoci 1 minuto. Non farlo dorare."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Take the pan off the heat. Carefully stir in the juice and salt, as it may spit.",
+        "fil": "Alisin sa apoy. Dahan-dahang ihalo ang katas at asin dahil puwedeng tumalsik.",
+        "it": "Togli dal fuoco. Unisci con attenzione il succo e il sale, perché può schizzare."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour the warm dressing over the cassava. Scatter the parsley on top and serve.",
+        "fil": "Ibuhos ang mainit na sawsawan sa kamoteng-kahoy. Budburan ng parsley at ihain.",
+        "it": "Versa il condimento caldo sulla manioca. Cospargi di prezzemolo e servi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never eat cassava raw or half cooked: use sweet cassava sold peeled for boiling, cook it soft right through and throw the water away. Put leftovers in the fridge within 2 hours.",
+    "fil": "Huwag kainin ang kamoteng-kahoy na hilaw o kulang sa luto: gumamit ng matamis na binalatan para sa paglaga, lutuin hanggang malambot ang loob at itapon ang tubig. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non mangiare mai la manioca cruda o poco cotta: usa quella dolce, sbucciata, da lessare, cuocila fino al cuore e butta l'acqua. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://asassyspoon.com/yuca",
+      "title": "Cuban Yuca con Mojo (Tender Boiled Yuca with Garlic Mojo)"
+    },
+    {
+      "url": "https://thatgirlcookshealthy.com/yuca-con-mojo-cuban-style/",
+      "title": "Yuca con Mojo, Cuban style"
+    },
+    {
+      "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava",
+      "title": "Cassava (Food Standards Australia New Zealand)"
+    }
+  ],
+  "unsure": "Ingredients follow The Vegetarian Table, Menu 02, doubled for four. The water, the amount of salt and the orange and lime swap are added. The green herb is only in the finished pictures and looks like parsley; it could be cilantro. Only search extracts were read, and nobody has cooked this yet."
+}

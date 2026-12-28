@@ -1,0 +1,265 @@
+{
+  "id": "patbingsu",
+  "about": {
+    "en": "Korean shaved milk ice piled with sweet red beans, soft rice cakes and almonds. Finished with condensed milk, for sharing.",
+    "fil": "Ginadgad na yelong gatas ng Korea na may matamis na pulang munggo, malambot na kakanin at almonds. May kondensada, pang-salu-salo.",
+    "it": "Ghiaccio di latte grattugiato alla coreana con fagioli rossi dolci, tortini di riso morbidi e mandorle. Con latte condensato, da condividere."
+  },
+  "drink": {
+    "en": "Warm barley tea",
+    "fil": "Mainit na barley tea",
+    "it": "Tè d'orzo caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 75,
+    "wait": 480
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Milk ice",
+        "fil": "Yelong gatas",
+        "it": "Ghiaccio di latte"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Condensed milk for the ice",
+            "fil": "Kondensada para sa yelo",
+            "it": "Latte condensato per il ghiaccio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Red beans",
+        "fil": "Pulang munggo",
+        "it": "Fagioli rossi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried adzuki beans",
+            "fil": "Tuyong pulang munggo (adzuki)",
+            "it": "Fagioli azuki secchi"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Toppings",
+        "fil": "Toppings",
+        "it": "Guarnizione"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain soft rice cakes",
+            "fil": "Malambot na rice cake (mochi)",
+            "it": "Tortini di riso morbidi (mochi)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "no alcohol or gelatine on the label, in small cubes",
+            "fil": "walang alcohol o gelatin sa label, maliliit na kubo",
+            "it": "senza alcol né gelatina in etichetta, a cubetti piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted soybean powder",
+            "fil": "Binusang soybean powder",
+            "it": "Farina di soia tostata"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sliced almonds",
+            "fil": "Hiniwang almonds",
+            "it": "Mandorle a lamelle"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried jujubes",
+            "fil": "Tuyong jujube",
+            "it": "Giuggiole secche"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "pitted, sliced",
+            "fil": "walang buto, hiniwa",
+            "it": "snocciolate, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Condensed milk",
+            "fil": "Kondensada",
+            "it": "Latte condensato"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold milk",
+            "fil": "Malamig na gatas",
+            "it": "Latte freddo"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Stir the condensed milk for the ice into the milk. Freeze flat in a bag for 8 hours.",
+        "fil": "Ihalo ang kondensada para sa yelo sa gatas. I-freeze nang pahiga sa bag nang 8 oras.",
+        "it": "Mescola nel latte il latte condensato per il ghiaccio. Congela in un sacchetto steso per 8 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the beans hard in the water for 10 minutes, then cover and simmer until you can crush one easily. Add water if dry.",
+        "fil": "Pakuluan nang malakas ang munggo sa tubig nang 10 minuto, tapos hinaan at takpan hanggang madaling durugin. Dagdagan ng tubig kung matuyo.",
+        "it": "Fai bollire forte i fagioli in acqua per 10 minuti, poi cuoci piano coperto finché si schiacciano facilmente. Aggiungi acqua se asciugano."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Add sugar and salt. Cook, stirring, until thick and glossy. Chill the beans in the fridge.",
+        "fil": "Ilagay ang asukal at asin. Lutuin, haluin, hanggang malapot at makintab. Palamigin sa ref.",
+        "it": "Unisci zucchero e sale. Cuoci mescolando finché è denso e lucido. Raffredda in frigo."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Toast the almonds in a dry pan until golden. Roll the rice cakes in the soybean powder, keeping some back.",
+        "fil": "Ibusa ang almonds hanggang golden. Igulong ang rice cake sa soybean powder, at magtira ng kaunti.",
+        "it": "Tosta le mandorle in padella finché sono dorate. Passa i tortini nella farina di soia, tenendone un po'."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Shave the frozen milk, or break it up and pulse in a blender until fluffy. Heap into cold bowls.",
+        "fil": "Gadgarin ang nagyelong gatas, o hati-hatiin at i-blender nang patigil-tigil hanggang mahimulmol. Ilagay sa malamig na mangkok.",
+        "it": "Grattugia il latte gelato, o spezzalo e frullalo a impulsi fino a renderlo soffice. Ammucchialo in ciotole fredde."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Top with beans, rice cakes, almonds, jujubes and the leftover powder. Pour condensed and cold milk over. Serve now.",
+        "fil": "Ilagay ang munggo, rice cake, almonds, jujube at natirang powder. Buhusan ng kondensada at gatas. Ihain agad.",
+        "it": "Guarnisci con fagioli, tortini, mandorle, giuggiole e la farina rimasta. Versa latte condensato e latte freddo. Servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Rice cakes are sticky and can choke: cut them small and watch young children and older people. Put cooked beans in the fridge within 2 hours and eat them within 3 days.",
+    "fil": "Malagkit ang rice cake at puwedeng bumara sa lalamunan: hiwain nang maliit at bantayan ang bata at matatanda. Ilagay sa ref ang lutong munggo sa loob ng 2 oras; ubusin sa loob ng 3 araw.",
+    "it": "I tortini di riso sono appiccicosi e possono soffocare: tagliali piccoli e controlla bambini e anziani. Metti in frigo i fagioli cotti entro 2 ore e consumali entro 3 giorni."
+  },
+  "checked": [
+    {
+      "url": "https://www.maangchi.com/recipe/patbingsu",
+      "title": "Patbingsu, Maangchi"
+    },
+    {
+      "url": "https://www.koreanbapsang.com/patbingsu",
+      "title": "Patbingsu, Korean Bapsang"
+    },
+    {
+      "url": "https://www.beyondkimchee.com/bingsu-korean-shaved-ice/",
+      "title": "Bingsu Korean Shaved Ice, Beyond Kimchee"
+    }
+  ],
+  "unsure": "The white block in the picture is read as frozen milk and the powder as roasted soybean. The rice cakes are bought; many hold alcohol to stay fresh, so the recipe asks for ones without. The warm tea beside the bowl is taken as barley tea. Only search extracts were read. Nobody has made this yet."
+}

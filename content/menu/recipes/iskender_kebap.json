@@ -1,0 +1,364 @@
+{
+ "id": "iskender_kebap",
+ "about": {
+  "en": "Thin slices of lamb over pide bread, with tomato sauce, hot butter and thick yogurt. Fried green peppers come with it.",
+  "fil": "Manipis na hiwa ng tupa sa ibabaw ng pide bread, may tomato sauce, mainit na butter at malapot na yogurt. May kasamang piniritong siling berde.",
+  "it": "Fettine sottili di agnello su pane pide, con salsa di pomodoro, burro caldo e yogurt denso. Accompagnate da peperoni verdi fritti."
+ },
+ "drink": {
+  "en": "Ayran (salted yogurt drink)",
+  "fil": "Ayran (maalat na yogurt drink)",
+  "it": "Ayran (bevanda salata allo yogurt)"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 35,
+  "cook": 75,
+  "wait": 30
+ },
+ "place": {
+  "en": "Bursa",
+  "fil": "Bursa",
+  "it": "Bursa"
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Meat",
+    "fil": "Karne",
+    "it": "Carne"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Lamb leg or shoulder",
+      "fil": "Hita o balikat ng tupa",
+      "it": "Coscia o spalla d'agnello"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal, in very thin slices",
+      "fil": "halal, hiniwang napakanipis",
+      "it": "halal, a fette sottilissime"
+     }
+    },
+    {
+     "food": {
+      "en": "Minced lamb or beef",
+      "fil": "Giniling na tupa o baka",
+      "it": "Agnello o manzo macinato"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal",
+      "fil": "halal",
+      "it": "halal"
+     }
+    },
+    {
+     "food": {
+      "en": "Lamb or beef fat",
+      "fil": "Taba ng tupa o baka",
+      "it": "Grasso d'agnello o di manzo"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal, in thin strips",
+      "fil": "halal, hiniwang manipis",
+      "it": "halal, a striscioline sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Onion",
+      "fil": "Sibuyas",
+      "it": "Cipolla"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "grated, with its juice",
+      "fil": "ginadgad, kasama ang katas",
+      "it": "grattugiata, con il suo succo"
+     }
+    },
+    {
+     "food": {
+      "en": "Black pepper",
+      "fil": "Paminta",
+      "it": "Pepe nero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "freshly ground",
+      "fil": "bagong giling",
+      "it": "macinato al momento"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried oregano or thyme",
+      "fil": "Tuyong oregano o thyme",
+      "it": "Origano o timo secco"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "3/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Tomato sauce",
+    "fil": "Tomato sauce",
+    "it": "Salsa di pomodoro"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Tomatoes",
+      "fil": "Kamatis",
+      "it": "Pomodori"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "grated, skins thrown away",
+      "fil": "ginadgad, itapon ang balat",
+      "it": "grattugiati, senza buccia"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomato paste",
+      "fil": "Tomato paste",
+      "it": "Concentrato di pomodoro"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water",
+      "fil": "Tubig",
+      "it": "Acqua"
+     },
+     "amount": {
+      "min": "100",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the sauce",
+      "fil": "Asin para sa sauce",
+      "it": "Sale per la salsa"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Pide bread",
+      "fil": "Pide bread",
+      "it": "Pane pide"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "large, about 400 g, in bite-size pieces",
+      "fil": "malaki, mga 400 g, hiniwa nang pakagat",
+      "it": "grande, circa 400 g, a bocconi"
+     }
+    },
+    {
+     "food": {
+      "en": "Butter",
+      "fil": "Butter",
+      "it": "Burro"
+     },
+     "amount": {
+      "min": "80",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick plain yogurt",
+      "fil": "Malapot na plain yogurt",
+      "it": "Yogurt bianco denso"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Long green peppers",
+      "fil": "Mahabang siling berde",
+      "it": "Peperoni verdi lunghi"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "mild ones, pricked",
+      "fil": "hindi gaanong maanghang, tinusok",
+      "it": "dolci, bucherellati"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for the peppers",
+      "fil": "para sa sili",
+      "it": "per i peperoni"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Mix the minced meat with the onion, black pepper, oregano or thyme and salt.",
+    "fil": "Haluin ang giniling sa sibuyas, paminta, oregano o thyme at asin.",
+    "it": "Mescola la carne macinata con cipolla, pepe, origano o timo e sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Overlap the slices on foil. Spread the mince and fat on top. Roll tightly and wrap.",
+    "fil": "Ilatag sa foil ang mga hiwa nang magkakapatong. Ikalat ang giniling at taba. Irolyo nang mahigpit at balutin.",
+    "it": "Sovrapponi le fette sulla stagnola. Stendi sopra macinato e grasso. Arrotola stretto e avvolgi."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Bake the roll on a tray at 180 °C until the middle reads 71 °C. Cool it for 30 minutes, until firm.",
+    "fil": "I-bake ang rolyo sa tray sa 180 °C hanggang 71 °C ang gitna. Palamigin nang 30 minuto, hanggang tumigas.",
+    "it": "Cuoci il rotolo in teglia a 180 °C finché il centro segna 71 °C. Lascialo raffreddare 30 minuti, finché è sodo."
+   },
+   "minutes": 50
+  },
+  {
+   "text": {
+    "en": "Cook the tomatoes, tomato paste, water, sauce salt and a little of the butter until thick.",
+    "fil": "Lutuin ang kamatis, tomato paste, tubig, asin ng sauce at kaunti ng butter hanggang lumapot.",
+    "it": "Cuoci pomodori, concentrato, acqua, sale per la salsa e un po' del burro finché si addensa."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Fry the peppers in the oil until soft and blistered. Warm the bread in a dry pan.",
+    "fil": "Iprito ang sili sa mantika hanggang lumambot at may paltos. Initin ang tinapay sa tuyong kawali.",
+    "it": "Friggi i peperoni nell'olio finché sono morbidi e abbrustoliti. Scalda il pane in padella senza olio."
+   },
+   "minutes": 6
+  },
+  {
+   "text": {
+    "en": "Cut the roll into very thin slices. Brown them quickly in a hot pan, with no pink left.",
+    "fil": "Hiwain ang rolyo nang napakanipis. I-sear nang mabilis sa mainit na kawali, hanggang wala nang pink.",
+    "it": "Taglia il rotolo a fette sottilissime. Rosolale in fretta in padella calda, senza parti rosa."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Put the bread on plates. Spoon on some sauce, then the meat, then the rest of the sauce.",
+    "fil": "Ilagay ang tinapay sa mga plato. Lagyan ng kaunting sauce, saka ang karne, saka ang natirang sauce.",
+    "it": "Metti il pane nei piatti. Versa un po' di salsa, poi la carne, poi la salsa rimasta."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Heat the rest of the butter until light brown. Add yogurt and peppers to the plates, then pour the butter.",
+    "fil": "Initin ang natirang butter hanggang bahagyang mag-brown. Ilagay ang yogurt at sili sa plato, saka ibuhos ang butter.",
+    "it": "Scalda il burro rimasto finché è nocciola. Aggiungi yogurt e peperoni nei piatti, poi versa il burro."
+   },
+   "minutes": 3
+  }
+ ],
+ "safety": {
+  "en": "Cook the meat roll until the middle reads 71 °C. Hot butter can spit and burn, so pour it carefully. Put leftovers in the fridge within 2 hours.",
+  "fil": "Lutuin ang rolyo ng karne hanggang 71 °C ang gitna. Puwedeng tumalsik at makapaso ang mainit na butter, kaya ibuhos nang maingat. Ilagay sa ref ang tira sa loob ng 2 oras.",
+  "it": "Cuoci il rotolo di carne finché il centro segna 71 °C. Il burro caldo può schizzare e scottare: versalo con attenzione. Metti in frigo gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.giverecipe.com/homemade-iskender-kebab/",
+   "title": "Homemade Iskender Kebab - Give Recipe"
+  },
+  {
+   "url": "https://www.lezzet.com.tr/en/recipe/homemade-iskender-kebab",
+   "title": "Homemade Iskender Kebab - Lezzet"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/%C4%B0skender_kebap",
+   "title": "İskender kebap - Wikipedia"
+  },
+  {
+   "url": "https://www.foodsafety.gov/print/pdf/node/10",
+   "title": "Safe minimum internal temperatures - FoodSafety.gov"
+  }
+ ],
+ "unsure": "At home there is no upright spit, so the meat is baked as a roll and sliced; a chilled roll slices thinner. The pictured meats and fat are used, but their weights are guesses. Only the ingredients picture exists, so the plating is the usual one. The peppercorns are used ground, and the dried herb is taken to be oregano or thyme. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

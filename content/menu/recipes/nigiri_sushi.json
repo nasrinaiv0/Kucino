@@ -1,0 +1,463 @@
+{
+ "id": "nigiri_sushi",
+ "about": {
+  "en": "Small hand-pressed mounds of vinegared rice topped with tuna, sea bream, prawn and rolled omelette. Served with soy sauce, wasabi and pickled ginger.",
+  "fil": "Maliliit na kanin na may suka, hinubog sa kamay at pinatungan ng tuna, sea bream, hipon at rolled omelette. May kasamang toyo, wasabi at atsarang luya.",
+  "it": "Piccoli bocconi di riso all'aceto modellati a mano, con tonno, orata, gambero e frittata arrotolata. Serviti con salsa di soia, wasabi e zenzero marinato."
+ },
+ "drink": {
+  "en": "Green tea",
+  "fil": "Green tea",
+  "it": "Tè verde"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 60,
+  "cook": 30,
+  "wait": 45
+ },
+ "place": {
+  "en": "Tokyo",
+  "fil": "Tokyo",
+  "it": "Tokyo"
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Sushi rice",
+    "fil": "Sushi rice",
+    "it": "Riso per sushi"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Japanese short grain rice",
+      "fil": "Japanese rice (maikli ang butil)",
+      "it": "Riso giapponese a chicco corto"
+     },
+     "amount": {
+      "min": "350",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "420",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Kombu",
+      "fil": "Kombu (tuyong seaweed)",
+      "it": "Alga kombu"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "a small square",
+      "fil": "maliit na parisukat",
+      "it": "un quadratino"
+     }
+    },
+    {
+     "food": {
+      "en": "Rice vinegar",
+      "fil": "Rice vinegar",
+      "it": "Aceto di riso"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "unseasoned",
+      "fil": "walang halong timpla",
+      "it": "non condito"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Toppings",
+    "fil": "Mga pang-ibabaw",
+    "it": "Sopra il riso"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Tuna",
+      "fil": "Tuna",
+      "it": "Tonno"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sold for eating raw, frozen before, in one block",
+      "fil": "pang-kain nang hilaw, dating naka-freeze, buo",
+      "it": "venduto per il consumo crudo, già congelato, a trancio"
+     }
+    },
+    {
+     "food": {
+      "en": "Sea bream",
+      "fil": "Sea bream (isda)",
+      "it": "Orata"
+     },
+     "amount": {
+      "min": "120",
+      "unit": "g"
+     },
+     "how": {
+      "en": "fillet sold for eating raw, frozen before, no skin",
+      "fil": "fillet na pang-kain nang hilaw, dating naka-freeze, walang balat",
+      "it": "filetto per consumo crudo, già congelato, senza pelle"
+     }
+    },
+    {
+     "food": {
+      "en": "Large raw prawns",
+      "fil": "Malalaking hilaw na hipon",
+      "it": "Gamberi grandi crudi"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in the shell",
+      "fil": "may balat",
+      "it": "con il guscio"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the prawns",
+      "fil": "Tubig para sa hipon",
+      "it": "Acqua per i gamberi"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the prawns",
+      "fil": "Asin para sa hipon",
+      "it": "Sale per i gamberi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "with ice",
+      "fil": "may yelo",
+      "it": "con ghiaccio"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Rolled omelette",
+    "fil": "Rolled omelette",
+    "it": "Frittata arrotolata"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar for the omelette",
+      "fil": "Asukal para sa omelette",
+      "it": "Zucchero per la frittata"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Soy sauce for the omelette",
+      "fil": "Toyo para sa omelette",
+      "it": "Salsa di soia per la frittata"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "with no added alcohol",
+      "fil": "walang dagdag na alak",
+      "it": "senza alcol aggiunto"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the omelette",
+      "fil": "Tubig para sa omelette",
+      "it": "Acqua per la frittata"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Nori",
+      "fil": "Nori",
+      "it": "Alga nori"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut in thin bands",
+      "fil": "hiniwang manipis na pahaba",
+      "it": "tagliata a fascette"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Water for your hands",
+      "fil": "Tubig para sa kamay",
+      "it": "Acqua per le mani"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Rice vinegar for your hands",
+      "fil": "Suka para sa kamay",
+      "it": "Aceto di riso per le mani"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Wasabi",
+      "fil": "Wasabi",
+      "it": "Wasabi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "paste",
+      "fil": "paste",
+      "it": "in pasta"
+     }
+    },
+    {
+     "food": {
+      "en": "Soy sauce",
+      "fil": "Toyo",
+      "it": "Salsa di soia"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "with no added alcohol",
+      "fil": "walang dagdag na alak",
+      "it": "senza alcol aggiunto"
+     }
+    },
+    {
+     "food": {
+      "en": "Pickled ginger",
+      "fil": "Atsarang luya (gari)",
+      "it": "Zenzero marinato"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Rinse the rice until the water runs almost clear. Leave it in its water with the kombu.",
+    "fil": "Hugasan ang bigas hanggang halos malinaw na ang tubig. Ibabad sa tubig nito kasama ang kombu.",
+    "it": "Sciacqua il riso finché l'acqua è quasi limpida. Lascialo in ammollo nella sua acqua con la kombu."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Remove the kombu. Cover, boil, then cook on the lowest heat until the water is gone. Rest it covered.",
+    "fil": "Alisin ang kombu. Takpan, pakuluan, at isaing sa pinakamahinang apoy hanggang matuyo. Pahingahin nang may takip.",
+    "it": "Togli la kombu. Copri, porta a bollore e cuoci al minimo finché l'acqua è assorbita. Lascia riposare coperto."
+   },
+   "minutes": 25
+  },
+  {
+   "text": {
+    "en": "Dissolve the sugar and salt in the vinegar. Fold it gently into the hot rice, fanning until just warm. Cover with a damp cloth.",
+    "fil": "Tunawin ang asukal at asin sa suka. Dahan-dahang ihalo sa mainit na kanin habang pinapaypayan hanggang maligamgam. Takpan ng basang tela.",
+    "it": "Sciogli zucchero e sale nell'aceto. Incorporali delicatamente al riso caldo, sventolando finché è tiepido. Copri con un panno umido."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Push a skewer along each prawn belly. Boil in salted water until pink, opaque and firm. Cool in the cold water.",
+    "fil": "Tuhugin ang bawat hipon sa may tiyan para tuwid. Pakuluan sa maalat na tubig hanggang pink, hindi na malinaw, at siksik. Palamigin sa malamig na tubig.",
+    "it": "Infila uno stecco lungo la pancia di ogni gambero. Lessa in acqua salata finché sono rosa, opachi e sodi. Raffredda nell'acqua fredda."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Beat eggs, omelette sugar, soy sauce and water. Cook thin layers in the oil, rolling each, until firm right through. Cool and cut 8 slices.",
+    "fil": "Batihin ang itlog, asukal para rito, toyo at tubig. Lutuin nang manipis sa mantika, irolyo bawat patong, hanggang buo hanggang loob. Palamigin at hiwain sa 8.",
+    "it": "Sbatti uova, zucchero, salsa di soia e acqua per la frittata. Cuoci strati sottili nell'olio, arrotolandoli, finché è soda anche dentro. Raffredda e taglia 8 fette."
+   },
+   "minutes": 8
+  },
+  {
+   "text": {
+    "en": "Unskewer, peel and split the prawns, then open flat. With a clean knife and board, cut 8 tuna and 8 bream slices. Keep cold.",
+    "fil": "Alisin ang tuhog, balatan ang hipon, hiwain ang tiyan at ibuka. Gamit ang malinis na kutsilyo at sangkalan, humiwa ng 8 tuna at 8 sea bream. Ilagay sa ref.",
+    "it": "Togli gli stecchi, sguscia i gamberi, incidi la pancia e aprili. Con coltello e tagliere puliti, taglia 8 fette di tonno e 8 di orata. Tieni in frigo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Mix the hand water and vinegar. With wet hands, press 32 small oval balls. Add wasabi and a topping. Band the omelette with nori.",
+    "fil": "Paghaluin ang tubig at suka para sa kamay. Sa basang kamay, humubog ng 32 maliliit na pahabang kanin. Lagyan ng kaunting wasabi at pang-ibabaw. Bigkisan ng nori ang omelette.",
+    "it": "Mescola acqua e aceto per le mani. Con le mani bagnate, modella 32 piccoli ovali di riso. Aggiungi un velo di wasabi e la copertura. Fascia la frittata con nori."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Serve at once with the soy sauce, pickled ginger and the rest of the wasabi.",
+    "fil": "Ihain agad kasama ang toyo, atsarang luya at natitirang wasabi.",
+    "it": "Servi subito con salsa di soia, zenzero marinato e il wasabi rimasto."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Use only fish sold for eating raw and frozen first; keep it cold and eat it at once. Pregnant people, young children, older people and those with weak immunity should skip raw fish. Put leftover rice and omelette in the fridge within 2 hours.",
+  "fil": "Gumamit lang ng isdang pang-kain nang hilaw na dumaan sa freezer; panatilihing malamig at kainin agad. Bawal ang hilaw na isda sa buntis, maliliit na bata, matatanda at mahina ang resistensya. Ilagay sa ref ang tirang kanin at omelette sa loob ng 2 oras.",
+  "it": "Usa solo pesce venduto per il consumo crudo e già congelato; tienilo freddo e mangialo subito. Niente pesce crudo in gravidanza, per bambini piccoli, anziani e chi ha difese basse. Metti in frigo riso e frittata avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.fda.gov/media/80777/download",
+   "title": "fda.gov: Fish and Fishery Products Hazards guidance"
+  },
+  {
+   "url": "https://www.gov.uk/government/publications/freezing-fish-fishery-products-and-treatment-for-parasites/freezing-fish-fishery-products-and-treatment-for-parasites",
+   "title": "Freezing fish, fishery products and treatment for parasites"
+  },
+  {
+   "url": "https://www.justonecookbook.com/how-to-make-sushi-rice/",
+   "title": "how to make sushi rice"
+  },
+  {
+   "url": "https://pinchandswirl.com/salmon-nigiri/",
+   "title": "salmon nigiri"
+  },
+  {
+   "url": "https://www.foodrepublic.com/recipes/how-to-cook-shrimp-for-nigiri-sushi",
+   "title": "How To Cook Shrimp For Nigiri Sushi"
+  },
+  {
+   "url": "https://www.masterclass.com/articles/tamago-sushi-recipe",
+   "title": "Tamago Sushi Recipe: How to Make Japanese Tamago Sushi"
+  }
+ ],
+ "unsure": "The pictures also show fatty tuna, gizzard shad, sea urchin and glazed eel: these are left out to keep it a home recipe. The dark vinegar in the picture is replaced with rice vinegar, and the omelette has no mirin. The rolled omelette amounts are estimated. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

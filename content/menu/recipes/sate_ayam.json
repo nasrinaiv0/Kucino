@@ -1,0 +1,363 @@
+{
+  "id": "sate_ayam",
+  "about": {
+    "en": "Indonesian chicken skewers glazed with sweet soy, with a thick peanut sauce. Served with rice cakes, fried shallots and lime.",
+    "fil": "Inihaw na manok sa stick ng Indonesia na may matamis na toyo at malapot na peanut sauce. Kasama ang rice cake, pritong shallot at dayap.",
+    "it": "Spiedini di pollo indonesiani glassati con soia dolce e una densa salsa di arachidi. Con tortini di riso, scalogno fritto e lime."
+  },
+  "drink": {
+    "en": "Iced sweet tea",
+    "fil": "Malamig na matamis na tsaa",
+    "it": "Tè freddo dolce"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 30,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Skewers",
+        "fil": "Satay",
+        "it": "Spiedini"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken thighs",
+            "fil": "Manok, hita",
+            "it": "Cosce di pollo"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, boneless, in small cubes",
+            "fil": "halal, walang buto, hiniwang maliliit",
+            "it": "halal, disossate, a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet soy sauce (kecap manis)",
+            "fil": "Matamis na toyo (kecap manis)",
+            "it": "Salsa di soia dolce (kecap manis)"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Bamboo skewers",
+            "fil": "Bamboo stick",
+            "it": "Stecchi di bambù"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "soaked",
+            "fil": "binabad sa tubig",
+            "it": "ammollati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Peanut sauce",
+        "fil": "Peanut sauce",
+        "it": "Salsa di arachidi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Peanuts",
+            "fil": "Mani",
+            "it": "Arachidi"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "roasted, unsalted",
+            "fil": "binusa, walang asin",
+            "it": "tostate, non salate"
+          }
+        },
+        {
+          "food": {
+            "en": "Candlenuts",
+            "fil": "Candlenut (kemiri)",
+            "it": "Noci kemiri"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped small",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Sibuyas Tagalog",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out if you like it mild",
+            "fil": "alisin ang buto kung ayaw ng maanghang",
+            "it": "senza semi se li vuoi delicati"
+          }
+        },
+        {
+          "food": {
+            "en": "Palm sugar",
+            "fil": "Palm sugar",
+            "it": "Zucchero di palma"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Makrut lime leaves",
+            "fil": "Dahon ng kaffir lime",
+            "it": "Foglie di lime kaffir"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sauce",
+            "fil": "Tubig para sa sauce",
+            "it": "Acqua per la salsa"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ready-made rice cakes (lontong)",
+            "fil": "Lutong lontong o puso",
+            "it": "Tortini di riso (lontong) pronti"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "ready to eat, sliced",
+            "fil": "puwede nang kainin, hiniwa",
+            "it": "pronti da mangiare, a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Fried shallots",
+            "fil": "Pritong sibuyas",
+            "it": "Scalogno fritto"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the chicken with 3 tbsp of sweet soy and 1 tbsp of oil. Chill. Soak the skewers in their water.",
+        "fil": "Haluin ang manok sa 3 tbsp na kecap manis at 1 tbsp na mantika. Ilagay sa ref. Ibabad ang stick sa tubig.",
+        "it": "Mescola il pollo con 3 tbsp di soia dolce e 1 tbsp di olio. Tieni in frigo. Ammolla gli stecchi nella loro acqua."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Fry the candlenuts, shallots, garlic and chillies in the remaining oil until golden and cooked through.",
+        "fil": "Igisa ang candlenut, shallot, bawang at sili sa natirang mantika hanggang golden at lutong-luto.",
+        "it": "Friggi noci kemiri, scalogni, aglio e peperoncini nell'olio rimasto finché sono dorati e ben cotti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Blend them with the peanuts and half of the sauce water to a rough paste.",
+        "fil": "I-blender kasama ang mani at kalahati ng tubig para sa sauce hanggang maging magaspang na paste.",
+        "it": "Frullali con le arachidi e metà dell'acqua per la salsa fino a una pasta grossolana."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the paste with the remaining water, palm sugar, lime leaves and salt, stirring, until thick.",
+        "fil": "Pakuluan nang mahina ang paste kasama ang natirang tubig, palm sugar, dahon ng lime at asin, haluin hanggang lumapot.",
+        "it": "Cuoci piano la pasta con l'acqua rimasta, zucchero di palma, foglie di lime e sale, mescolando, finché si addensa."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Thread the chicken onto the skewers. Heat a grill or grill pan until very hot.",
+        "fil": "Tuhugin ang manok sa stick. Painitin nang husto ang ihawan o grill pan.",
+        "it": "Infila il pollo sugli stecchi. Scalda molto bene la griglia o la bistecchiera."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grill, turning often and brushing with the last sweet soy, until the middle reaches 74 °C and no pink remains. Throw away any soy left.",
+        "fil": "Ihawin, madalas baligtarin at pahiran ng natirang kecap manis, hanggang 74 °C ang gitna at wala nang pink. Itapon ang matitirang kecap manis.",
+        "it": "Griglia, girando spesso e spennellando con la soia dolce rimasta, finché il centro arriva a 74 °C e non è più rosa. Butta la soia avanzata."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Serve with the rice cakes and peanut sauce. Scatter fried shallots and squeeze lime on top.",
+        "fil": "Ihain kasama ang lontong at peanut sauce. Budburan ng pritong sibuyas at pigaan ng dayap.",
+        "it": "Servi con i tortini di riso e la salsa di arachidi. Cospargi di scalogno fritto e spremi il lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Chicken must reach 74 °C in the middle, with clear juices. Use clean plates and a clean brush for cooked skewers. Never eat candlenuts raw. Fridge leftovers within 2 hours.",
+    "fil": "Dapat 74 °C ang gitna ng manok at malinaw ang katas. Malinis na plato at brush para sa luto. Huwag kainin nang hilaw ang candlenut. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il pollo deve arrivare a 74 °C al centro, con succhi chiari. Usa piatti e pennello puliti per la carne cotta. Mai mangiare crude le noci kemiri. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/satay-chicken-with-peanut-sauce/",
+      "title": "Satay Chicken with Peanut Sauce, RecipeTin Eats"
+    },
+    {
+      "url": "https://whattocooktoday.com/sate-ayam-bumbu-kacang.html",
+      "title": "Sate Ayam Bumbu Kacang, What To Cook Today"
+    },
+    {
+      "url": "https://dailycookingquest.com/sate-ayam-madura-chicken-satay-with-peanut-sauce.html",
+      "title": "Sate Ayam Madura, Daily Cooking Quest"
+    }
+  ],
+  "unsure": "The pale round nuts in the picture are read as candlenuts and the dark bottle as sweet soy. The lontong is bought, with no recipe. Only search extracts were read. Nobody has cooked this yet.",
+  "place": {
+    "en": "Madura and Java",
+    "fil": "Madura at Java",
+    "it": "Madura e Giava"
+  }
+}

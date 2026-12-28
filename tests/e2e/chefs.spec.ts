@@ -24,10 +24,11 @@ test('a chef shows what they are known for, and their dishes lead there and back
   await page.getByRole('button', { name: 'Jamie Oliver' }).click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
 
-  // A dish still to come has a page of its own, from which back leads to the chef too.
+  // A dish of the menu has a page of its own, from which back leads to the chef too.
   await plates(page).filter({ hasText: 'Pad Thai' }).click()
   await expect(title(page, 'Pad Thai')).toBeVisible()
-  await expect(page.getByText('Coming soon', { exact: true })).toBeVisible()
+  await expect(page.getByText('Rice noodles', { exact: false }).first()).toBeVisible()
+  await expect(page.getByText('Coming soon', { exact: true })).toHaveCount(0)
   await expect(page.locator('.also-cooked')).toContainText('Also cooked by Jamie Oliver')
   await page.locator('.back').click()
   await expect(title(page, 'Jamie Oliver')).toBeVisible()
@@ -45,7 +46,7 @@ test('someone who did not come from a chef goes back to Explore, as before', asy
   await expect(plates(page)).toHaveCount(4)
   await page.goto('/?quality=lite#/explore')
   await page.getByRole('searchbox').fill('pad thai')
-  await page.locator('.soon .catalog-item').click()
+  await page.locator('.soon .catalog-item[href="#/dish/pad_thai"]').click()
   await expect(title(page, 'Pad Thai')).toBeVisible()
   await page.getByRole('link', { name: 'Explore', exact: true }).click()
   await page.locator('.page-scroll > .collection .catalog-item').filter({ hasText: 'aglio' }).click()

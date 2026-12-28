@@ -1,0 +1,328 @@
+{
+  "id": "shah_plov",
+  "about": {
+    "en": "Saffron rice with tender lamb, chestnuts and dried fruit, baked inside a buttery flatbread shell. Cut open at the table.",
+    "fil": "Saffron rice na may malambot na tupa, chestnut at pinatuyong prutas, na niluto sa loob ng balot ng manipis na tinapay na may ghee. Hinihiwa sa mesa.",
+    "it": "Riso allo zafferano con agnello tenero, castagne e frutta disidratata, cotto in un guscio di pane sottile e burroso. Si apre in tavola."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Black tea",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 155,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling the rice",
+            "fil": "Tubig na pampakulo ng bigas",
+            "it": "Acqua per lessare il riso"
+          },
+          "amount": {
+            "min": "2500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the rice",
+            "fil": "Asin para sa kanin",
+            "it": "Sale per il riso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the lamb",
+            "fil": "Asin para sa karne",
+            "it": "Sale per l'agnello"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Boneless lamb",
+            "fil": "Karne ng tupa na walang buto",
+            "it": "Agnello disossato"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal lamb, in 3 cm cubes",
+            "fil": "halal na tupa, hiwang kubo na 3 cm",
+            "it": "agnello halal, a cubi di 3 cm"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the lamb",
+            "fil": "Tubig para sa karne",
+            "it": "Acqua per l'agnello"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Clarified butter",
+            "fil": "Ghee",
+            "it": "Burro chiarificato"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Chestnuts",
+            "fil": "Kastanyas",
+            "it": "Castagne"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "cooked and peeled",
+            "fil": "luto at binalatan",
+            "it": "cotte e sbucciate"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried apricots",
+            "fil": "Pinatuyong apricot",
+            "it": "Albicocche secche"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Golden raisins",
+            "fil": "Gintong pasas",
+            "it": "Uvetta sultanina"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried yellow plums",
+            "fil": "Pinatuyong dilaw na plum",
+            "it": "Prugne gialle secche"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "no stones",
+            "fil": "walang buto",
+            "it": "senza nocciolo"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "threads",
+            "fil": "hibla",
+            "it": "in stimmi"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water for the saffron",
+            "fil": "Mainit na tubig para sa saffron",
+            "it": "Acqua calda per lo zafferano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Thin lavash bread",
+            "fil": "Manipis na lavash",
+            "it": "Pane lavash sottile"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "large soft sheets",
+            "fil": "malalaki at malambot",
+            "it": "fogli grandi e morbidi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the rice in its soaking water. Put the saffron in its hot water.",
+        "fil": "Ibabad ang bigas sa tubig na pambabad. Ibabad ang saffron sa mainit na tubig nito.",
+        "it": "Metti il riso nella sua acqua di ammollo. Lascia lo zafferano in infusione nell'acqua calda."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Brown the lamb in 2 tbsp butter. Add onions, lamb salt and lamb water. Cover and simmer until tender.",
+        "fil": "Papulahin ang tupa sa 2 tbsp ng ghee. Ilagay ang sibuyas, asin at tubig para sa karne. Takpan at palambutin.",
+        "it": "Rosola l'agnello in 2 tbsp di burro. Aggiungi cipolle, sale e acqua per l'agnello. Copri e cuoci finché è tenero."
+      },
+      "minutes": 75
+    },
+    {
+      "text": {
+        "en": "Fry the chestnuts, apricots, raisins and plums gently in 2 tbsp butter until glossy.",
+        "fil": "Igisa nang mahina ang kastanyas, apricot, pasas at plum sa 2 tbsp ng ghee hanggang kumintab.",
+        "it": "Salta piano castagne, albicocche, uvetta e prugne in 2 tbsp di burro finché sono lucide."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Drain the rice. Boil it in fresh salted water until still firm in the middle. Drain well.",
+        "fil": "Patuluin ang bigas. Pakuluan sa bagong tubig na may asin hanggang matigas pa ang gitna. Patuluin nang mabuti.",
+        "it": "Scola il riso. Lessalo in nuova acqua salata finché è ancora sodo al centro. Scolalo bene."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 180 °C. Butter a heavy round ovenproof pot. Line it with overlapping lavash, hanging over the edge, and butter it.",
+        "fil": "Painitin ang oven sa 180 °C. Pahiran ng ghee ang makapal na bilog na kalderong puwede sa oven. Sapinan ng magkakapatong na lavash na lampas sa gilid, pahiran din.",
+        "it": "Scalda il forno a 180 °C. Imburra una pentola tonda pesante adatta al forno. Foderala con lavash sovrapposto che sporga dal bordo e imburralo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Layer rice, then drained lamb and fruit, then rice. Pour over saffron water and remaining butter. Fold the lavash over and cover.",
+        "fil": "Patong-patong: kanin, pinatulong karne at prutas, tapos kanin. Buhusan ng saffron water at natirang ghee. Itiklop ang lavash at takpan.",
+        "it": "Fai uno strato di riso, poi agnello scolato e frutta, poi riso. Versa zafferano e burro rimasto. Richiudi il lavash e copri."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bake until the shell is deep golden and crisp and the middle is steaming hot.",
+        "fil": "I-bake hanggang golden at malutong ang balot at umuusok sa init ang gitna.",
+        "it": "Inforna finché il guscio è ben dorato e croccante e il centro è bollente."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Rest, then turn out onto a big plate. Cut the top into petals and open it. Boil the lamb juices and serve beside.",
+        "fil": "Pahingahin, saka itaob sa malaking plato. Hiwain ang ibabaw na parang talulot at buksan. Pakuluan ang sabaw ng tupa at ihain sa tabi.",
+        "it": "Lascia riposare, poi capovolgi su un grande piatto. Taglia la cima a petali e aprila. Fai bollire il sugo dell'agnello e servilo a parte."
+      },
+      "minutes": 10
+    }
+  ],
+  "safety": {
+    "en": "Cook the lamb until tender, at least 63 °C with 3 minutes of rest, and wash hands and board after raw meat. The pot and crust are very hot when you turn it out. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang tupa hanggang malambot, hindi bababa sa 63 °C at 3 minutong pahinga, at hugasan ang kamay at sangkalan pagkahawak sa hilaw. Napakainit ng kaldero at balot kapag itinaob. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci l'agnello finché è tenero, almeno 63 °C con 3 minuti di riposo, e lava mani e tagliere dopo la carne cruda. Pentola e crosta scottano quando capovolgi. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vice.com/en/article/shakh-plov-recipe/",
+      "title": "Shakh Plov recipe (Vice)"
+    },
+    {
+      "url": "https://azerbaijan.travel/azerbaijani-plov",
+      "title": "Azerbaijani Plov recipe"
+    },
+    {
+      "url": "https://www.omanobserver.om/article/1100343/features/food/shah-pilaf-traditional-iftar-dish-of-azerbaijan",
+      "title": "Shah pilaf, traditional iftar dish of Azerbaijan"
+    }
+  ],
+  "unsure": "The meat in the picture could be lamb or beef: lamb is used. The yellow dried fruit is taken to be dried plums, and the round pale pieces to be chestnuts. There is only the ingredients picture. Amounts and oven time are estimates. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}
