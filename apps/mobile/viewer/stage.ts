@@ -1,17 +1,19 @@
-import type { Group } from 'three'
+import type { Object3D } from 'three'
 import type { FileRef, ModelRef, Scene } from '../../../packages/contracts/scene.ts'
+import { modelBytes } from './bytes.ts'
 import { contentsOf, Tide } from './contents.ts'
 import { type Fact, separate, survey } from './depart.ts'
+import { effort } from './effort.ts'
 import { Crossfade } from './fade.ts'
 import { clearModel, degrees, Figure, inspect, type Part } from './figure.ts'
-import { loadModel, modelBytes } from './load.ts'
+import { loadModel } from './load.ts'
 import { mix, Transition } from './motion.ts'
 import { Orbit } from './orbit.ts'
 import { Shown } from './shown.ts'
 import { type Grid, layout, type Rect } from './space.ts'
 import { Spill } from './spill.ts'
 import { type Item, type Shot, Spread, tilted } from './spread.ts'
-import { Studio } from './studio.ts'
+import { breath, furnish, Studio } from './studio.ts'
 import type { Motion } from './sway.ts'
 
 type Events = {
@@ -42,6 +44,8 @@ const DROP_FADE = 14
 const PIXELS = { lite: { ratio: 2.5, all: 1_300_000 }, full: { ratio: 3, all: 2_300_000 } } as const
 /** So long after the page last scrolled, it counts as resting. */
 const SCROLLED = 180
+/** A finger that was just put down may be about to scroll, tap or turn. It has this long to say which. */
+const TOUCHED = 320
 const DROPS = { lite: 70, full: 150 } as const
 /** A dish glides to where a finger let it go, in step with the picture sliding on the page. */
 const GLIDE = 65
@@ -53,6 +57,11 @@ function saving() {
   const nav: Navigator & { connection?: { saveData: boolean } } = navigator
   return !!nav.connection?.saveData
 }
+/** How many dots the resting picture has to a CSS pixel. */
+function sharpness({ w, h }: Grid, quality: Staged['quality']) {
+  const { ratio, all } = PIXELS[quality]
+  return Math.min(devicePixelRatio || 1, ratio, Math.sqrt(all / (w * h)))
+}
 export class Stage {
   readonly timeline = new Transition()
   readonly orbit: Orbit
@@ -63,6 +72,7 @@ export class Stage {
   #surface: HTMLCanvasElement
   #scene: Staged
   #grid: Grid
+  #dots = devicePixelRatio
   #laid: ReturnType<typeof layout>
   #spread: Spread
   #selected = -1
@@ -80,13 +90,17 @@ export class Stage {
   /** Nothing is drawn before the shaders are there, or the page would stand still for them. */
   #ready = false
   #prepared = false
-  #scrolledAt = 0
+  /** Whether the picture on the screen is finished, or on its way there. */
+  #still = false
+  #refining = false
+  /** Something changed while drawing was paused. */
+  #owed = false
+  /** Until then the page has something better to do than refine a picture. */
+  #busyUntil = 0
   #disposed = false
-  #resolution = 1
-  #slow = 0
-  #smooth = 0
   #frames = 0
   #movedAt = 0
+  #chased = false
   #settle = 0
   #failed = new Set<number>()
   #debug: boolean
@@ -117,22 +131,33 @@ export class Stage {
   static async open(
     canvas: HTMLCanvasElement,
     scene: Staged,
+    /** The finished dish, asked for before this code was here to read it. */
+    bytes: Promise<ArrayBuffer>,
     grid: Grid,
     events: Events,
     signal: AbortSignal,
   ) {
-    const data = await modelBytes(scene.finished, signal)
+    // The room is worked out while the model is still on its way.
+    const small = scene.quality === 'lite'
+    const [data] = await Promise.all([bytes, furnish(small)])
     const asset = await loadModel(data, true, signal)
     let studio: Studio | undefined
     let stage: Stage | undefined
     try {
-      studio = new Studio(canvas, scene.quality === 'lite')
-      stage = new Stage(canvas, scene, grid, events, new Figure(asset), studio)
+      // Each of these keeps the page busy for a while, so it may answer a finger in between.
+      await breath()
+      studio = new Studio(canvas, small, false, [grid.w, grid.h, sharpness(grid, scene.quality)])
+      await breath()
+      const figure = new Figure(asset)
+      await breath()
+      signal.throwIfAborted()
+      stage = new Stage(canvas, scene, grid, events, figure, studio)
+      await breath()
       // The still picture stays until nothing is left that would hold up the first frame.
-      await Promise.all([studio.prepare('turning'), studio.prepare('resting'), studio.upload(asset, signal)])
+      await Promise.all([studio.prepare(), studio.upload(asset, signal)])
       signal.throwIfAborted()
       stage.#ready = true
-      // Without these the dish still turns; it is only not refined.
+      // Without this the dish still turns; it is only not refined.
       stage.#prepare().catch((error: unknown) => console.warn('Shaders', error))
       stage.redraw()
       return stage
@@ -198,18 +223,21 @@ export class Stage {
     surface.addEventListener('webglcontextlost', this.#lost)
     this.orbit.intro()
     document.addEventListener('scroll', this.#scrolling, { capture: true, passive: true })
+    document.addEventListener('pointerdown', this.#touching, { capture: true, passive: true })
   }
-  /** The last shaders, for refining a resting picture, while the dish can already be turned. */
+  /** What refining a resting picture needs, while the dish can already be turned. */
   async #prepare() {
-    await this.#view.prepare('developing')
+    await this.#view.prepareDevelop()
     this.#prepared = true
     if (this.#disposed) return
     this.redraw()
   }
-  /** The page comes first: the picture is refined only while nothing scrolls. */
-  #scrolling = () => {
-    this.#scrolledAt = performance.now()
+  /** The page comes first: the picture is refined only while nothing scrolls and no finger lands. */
+  #wait(ms: number) {
+    this.#busyUntil = Math.max(this.#busyUntil, performance.now() + ms)
   }
+  #scrolling = () => this.#wait(SCROLLED)
+  #touching = () => this.#wait(TOUCHED)
   #lost = (event: Event) => {
     event.preventDefault()
     if (!this.#disposed) this.#events.error()
@@ -312,7 +340,11 @@ export class Stage {
     }
   }
   update(grid: Grid, page: number, index: number) {
-    const changed = grid !== this.#grid || page !== this.#page
+    // The page asks for this whenever a font arrives or a box is measured. A picture that is
+    // the same is not drawn again, and above all not refined all over again.
+    const changed = page !== this.#page || JSON.stringify(grid) !== JSON.stringify(this.#grid)
+    const same = !changed && index === this.#selected && devicePixelRatio === this.#dots
+    this.#dots = devicePixelRatio
     this.#grid = grid
     this.#page = page
     this.#selected = index
@@ -322,7 +354,7 @@ export class Stage {
       this.#time()
     }
     if (this.timeline.open) this.#load()
-    this.redraw()
+    if (!same) this.redraw()
   }
   #clear() {
     this.#inFlight.abort()
@@ -349,12 +381,16 @@ export class Stage {
         if (!job) return
         const { index, slot } = job
         const ref = this.#scene.ingredients[index]?.raw
-        let root: Group | undefined
+        let root: Object3D | undefined
         try {
           if (!ref || this.#failed.has(index)) throw new Error('Unavailable ingredient')
-          root = await this.#fetch(ref, signal)
-          await this.#view.upload(root, signal)
-          const figure = new Figure(root)
+          const model = await this.#fetch(ref, signal)
+          root = model
+          const figure = new Figure(model)
+          root = figure.pivot
+          // Its shaders too, or the dish would stop in mid-flight to wait for them.
+          await Promise.all([this.#view.prepare(root), this.#view.upload(root, signal)])
+          signal.throwIfAborted()
           this.#items.push({ figure, index, slot, born: performance.now() })
           this.#view.scene.add(figure.pivot)
           this.#awaited--
@@ -389,10 +425,13 @@ export class Stage {
     const bytes = (await this.#warmed.get(ref.sha256)) ?? (await modelBytes(ref, signal))
     return loadModel(bytes, false, signal)
   }
-  pause(paused: boolean) {
+  /** `gone` is a page that is no longer shown at all. What its picture holds cannot be relied on. */
+  pause(paused: boolean, gone = document.hidden) {
+    if (paused && (gone || this.#framing)) this.#owed = true
     if (this.#paused === paused) return
     this.#paused = paused
     this.#last = 0
+    this.#chased = false
     if (paused) {
       cancelAnimationFrame(this.#raf)
       this.#raf = 0
@@ -402,11 +441,17 @@ export class Stage {
       if (this.timeline.open && this.#items.length < this.#laid.slots.length) this.#clear()
     } else {
       if (this.timeline.open) this.#load()
-      this.redraw()
+      // A picture that was finished under a sheet, or out of sight, is still the right one, and
+      // one that was being refined goes on from where it was.
+      if (this.#owed || !(this.#still || this.#refining)) this.redraw()
+      else if (this.#refining) this.#raf = requestAnimationFrame(this.#develop)
     }
   }
   redraw() {
+    if (this.#paused) this.#owed = true
     if (!this.#ready || this.#paused || this.#disposed || this.#framing) return
+    this.#owed = false
+    this.#refining = false
     // A new frame always replaces one that was only refining the still picture.
     cancelAnimationFrame(this.#raf)
     clearTimeout(this.#calm)
@@ -429,18 +474,12 @@ export class Stage {
     const held = this.orbit.dragging || this.#place.held
     const moving = this.timeline.moving || inertia || held || swinging || this.#spread.arriving
     const tracking = this.#movedAt && at - this.#movedAt < 160
-    if (tracking && ms > 0 && ms < 300) {
-      this.#slow = ms > 25 ? this.#slow + 1 : 0
-      this.#smooth = ms < 19 ? this.#smooth + 1 : 0
-      if (this.#slow >= 3) {
-        this.#resolution = Math.max(0.54, this.#resolution * 0.8)
-        this.#slow = 0
-      }
-      if (this.#smooth >= 45) {
-        this.#resolution = Math.min(1, this.#resolution + 0.1)
-        this.#smooth = 0
-      }
-    }
+    // Between two moves of a finger any time can pass, so there only what a move had to wait counts.
+    const { asked } = this.orbit
+    this.orbit.asked = 0
+    const late = this.#chased ? ms : asked ? Math.min(ms, performance.now() - asked) : 0
+    if (late > 0) effort.seen(late)
+    this.#chased = false
     if (moving) {
       this.#movedAt = at
       clearTimeout(this.#settle)
@@ -460,8 +499,10 @@ export class Stage {
       (!this.timeline.open || this.#awaited <= 0 || performance.now() >= this.#fadeBy)
     )
       this.#fade.release()
-    if (this.timeline.moving || inertia || swinging || this.#spread.arriving) this.redraw()
-    else if (!held) {
+    if (this.timeline.moving || inertia || swinging || this.#spread.arriving) {
+      this.#chased = true
+      this.redraw()
+    } else if (!held) {
       this.#last = 0
       if (!moving && !tracking) this.#beginDevelop()
     }
@@ -477,6 +518,7 @@ export class Stage {
     // A finger may be about to tap again, so leave it a moment before working.
     this.#calm = window.setTimeout(() => {
       if (this.#paused || this.#disposed || this.#framing) return
+      this.#refining = true
       this.#view.startDevelop()
       this.#raf = requestAnimationFrame(this.#develop)
     }, CALM)
@@ -484,7 +526,7 @@ export class Stage {
   #develop = () => {
     this.#raf = 0
     if (this.#paused || this.#disposed) return
-    const quiet = this.#scrolledAt + SCROLLED - performance.now()
+    const quiet = this.#busyUntil - performance.now()
     if (quiet > 0) {
       this.#view.waited(quiet)
       this.#calm = window.setTimeout(() => {
@@ -495,14 +537,17 @@ export class Stage {
     try {
       const done = this.#view.developStep()
       this.#frames++
-      if (done) this.#mark(true)
-      else this.#raf = requestAnimationFrame(this.#develop)
+      if (done) {
+        this.#refining = false
+        this.#mark(true)
+      } else this.#raf = requestAnimationFrame(this.#develop)
     } catch {
       this.#events.error()
     }
   }
 
   #mark(still: boolean) {
+    this.#still = still
     const host = this.#surface.parentElement
     if (host) host.dataset.still = String(still)
     if (still) this.#warm()
@@ -520,10 +565,7 @@ export class Stage {
     const spread = this.#spread
     const view = this.#view
     const pitch = tilted(this.orbit.pitch, p)
-    const most = PIXELS[this.#scene.quality]
-    const ratio =
-      Math.min(devicePixelRatio || 1, most.ratio, Math.sqrt(most.all / (w * h))) *
-      (active ? this.#resolution : 1)
+    const ratio = sharpness(this.#grid, this.#scene.quality) * (active ? effort.share : 1)
     view.resize(w, h, ratio)
     const inset = w < 600 ? Math.max(27, Math.min(46, w * 0.105)) : 72
     const frame = this.#frameRect
@@ -622,6 +664,7 @@ export class Stage {
     cancelAnimationFrame(this.#raf)
     this.#surface.removeEventListener('webglcontextlost', this.#lost)
     document.removeEventListener('scroll', this.#scrolling, true)
+    document.removeEventListener('pointerdown', this.#touching, true)
     this.orbit.dispose()
     this.#clear()
     this.#spill.dispose()

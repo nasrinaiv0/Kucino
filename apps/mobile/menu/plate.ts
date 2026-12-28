@@ -1,4 +1,5 @@
 import { el, modalOpen, reduced, steamWanted, t } from '../ui.ts'
+import { modelBytes } from '../viewer/bytes.ts'
 import { type Grid, plan } from '../viewer/space.ts'
 import type { Stage, Staged } from '../viewer/stage.ts'
 import { Steam } from '../viewer/steam.ts'
@@ -65,7 +66,7 @@ export class Plate {
     document.addEventListener('sheet-closed', cover(false), { signal })
     document.addEventListener('visibilitychange', this.#look, { signal })
     document.addEventListener('steam-changed', () => this.#vapour(), { signal })
-    window.addEventListener('pagehide', () => this.#stage?.pause(true), { signal })
+    window.addEventListener('pagehide', () => this.#stage?.pause(true, true), { signal })
     window.addEventListener('pageshow', this.#look, { signal })
     reduced.addEventListener('change', this.#look, { signal })
     root.addEventListener('pointermove', (e) => e.buttons && this.#steam?.blow(e.movementX), {
@@ -107,10 +108,15 @@ export class Plate {
     const late = window.setTimeout(() => this.#rest(), PATIENCE)
     try {
       if (!window.WebGL2RenderingContext || !crypto.subtle) throw new Error('Unsupported browser')
+      const scene = staged(this.#plate)
+      const bytes = modelBytes(scene.finished, signal)
+      // Whoever waits for it hears of a failure. Until then nobody does, and that is no error.
+      bytes.catch(nothing)
       const { Stage } = await import('../viewer/stage.ts')
       const stage = await Stage.open(
         this.#canvas,
-        staged(this.#plate),
+        scene,
+        bytes,
         this.#grid,
         {
           ...{ select: nothing, page: nothing, landed: nothing, missing: nothing },
