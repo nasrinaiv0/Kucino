@@ -483,3 +483,41 @@ Also from 27 December, for security and privacy:
 - [ ] **Mustard oil** (kosha mangsho, shorshe ilish, rogan josh) is not sold as food in some countries. The recipes say "sold for cooking".
 - [ ] **Halal** is marked only where no line holds pork or alcohol and the meat is named halal. Some schools do not eat crab or shellfish. A person who knows the rules has to confirm it.
 - [ ] **Khorkhog** is held back. Its recipe is not in this repository.
+
+## 48. Accounts: sign-in by a code, private rows, the admin (security, identity, privacy: Codex's domain)
+
+Built by Claude because the owner asked for it on 28 December ("make Kucino available for no sign in but limited access", sign-in by a code "as long as free and secure", "i want the admin email will be stored in vercel environment"). Security and identity are Codex's. **Nothing here was reviewed by Codex, nothing was applied to any hosted project, and accounts are off on the live site** until the owner does the steps below. Please review before that.
+
+What there is:
+
+- `supabase/migrations/20261228020000_accounts.sql`: hearts, week plan, cookings, meals, each row locked to its person. Tried on a throwaway Postgres 16 (`tests/storage/accounts.test.ts`, `supabase/tests/accounts.sql`).
+- `apps/api/account`: configuration (`project.ts`), the four calls to `/auth/v1` (`auth.ts`), the check of a token against the published keys (`token.ts`), cookies, the brake on codes, rows asked for with the person's own token (`rows.ts`), cooking through the one Store (`kitchen.ts`), and the routes (`door.ts`, `routes.ts`).
+- Tests: `tests/integration/account.test.ts` and `kitchen.ts` against a stand-in that signs real ES256 tokens; `tests/storage/account-rows.test.ts` runs the same journeys with the real tables answering.
+- What the pages may call: [data and API, section 6a](../data-api.md). No page uses it yet.
+
+Please check:
+
+- [ ] **No secret key.** Only the publishable key is read (`project.ts` refuses a secret key and the old all-powerful token). Every row request carries the person's own token. Is anything missing that only a secret key could do? (Nothing was found.)
+- [ ] **The token check** (`token.ts`): ES256 and RS256 only, by the project's published keys, issuer, audience `authenticated`, role, expiry, not anonymous. A project that still signs with a shared secret (HS256) cannot be used: everybody would be a guest. Unknown keys are asked for at most once a minute.
+- [ ] **Admin.** `KUCINO_ADMIN_EMAIL` is compared with the address in the checked token, and only when the token says the sign-in was by a code (`amr` holds `otp`). I could not confirm on a real project that a renewed token still says so. If it does not, the admin stops being admin after an hour: safe, and wrong. Nothing is unlocked by `admin` yet, and there are no paid plans.
+- [ ] **Same answer, same time** for every address on `POST /v1/account/code`: 2.5 seconds, whatever the project answered by then. The brake counts in one server's memory, so several servers each count for themselves. The project's own limits are what holds.
+- [ ] **A wrong and an old code** are told apart only by this server's memory of when it asked. The project says the same for both.
+- [ ] **A deleted account** leaves tokens that live for up to an hour. Rows are gone and writes are refused by the database. `POST /v1/demo` asks the project whether the person is still there and signs the device out. Between two page loads such a device still reads empty lists. Is that enough?
+- [ ] **Renewal.** A pair that the project no longer takes makes a guest, and the cookies are cleared only when the page opens. This leans on the project giving the same new pair to a second request within ten seconds (refresh token reuse interval).
+- [ ] A request with a made-up stay cookie makes the server ask the project once to renew it (four seconds at most). Only the server's general limit of 3600 requests a minute bounds that.
+- [ ] **The second attack on the tables** (a write that passes every check and is then undone by the caller, 1.8 GB in a minute): every row about to be written is now also counted by sequences, which a rollback does not undo. 512 sequences for everybody, two for each person by their id, 32 MiB an hour. Two people share both sequences one time in 65,536, and then share that allowance. Is that acceptable, or should it be done outside the database?
+- [ ] **Not solved:** nothing in the database bounds the size of the whole project. Many accounts together can still fill the free 500 MB, each within its allowance. Somebody has to watch the size (owner's step 6).
+- [ ] **Missing in the tables** (left as they are, by the brief): `finish_cooking` takes no expected revision, so a finish that races a step on another device keeps the finish's own data. A finished cooking's notes travel in the cooking's `data`.
+- [ ] A cooking keeps its last 40 command receipts. A request repeated later than that meets `revision_conflict` instead of its old answer.
+- [ ] Taking from a pantry is not kept for signed-in people. No screen does it yet.
+- [ ] The privacy texts (section 41, legal documents) do not mention accounts, the address, or Supabase as the place they are kept. They must before accounts are switched on.
+
+The owner's steps, in this order. I could not open either dashboard, so the names of the settings are from memory: check each against what the dashboard shows.
+
+1. **Supabase, the Kucino project (free plan).** Authentication, sign-in providers: Email on, "Confirm email" on, everything else off (anonymous sign-ins, phone, every social provider).
+2. **Supabase, email.** The "Magic Link" template must show the code, `{{ .Token }}`, and no link. Code length 6, and "Email OTP expiration" 600 seconds (Kucino says "old" after ten minutes). The built-in mail sender is for trying out only and writes to few addresses an hour: real people need the owner's own SMTP sender. Whether a free one will do is the owner's decision.
+3. **Supabase, signing keys.** Project settings, JWT keys: the project must sign with an asymmetric key (ES256). Access token life one hour. Refresh token rotation on, reuse interval 10 seconds.
+4. **Supabase, the tables.** After Codex has reviewed it: run `supabase/migrations/20261228020000_accounts.sql` once in the SQL editor. Nobody has run it anywhere.
+5. **Vercel, project kucino, Production:** `KUCINO_SUPABASE_URL` (the project's address, `https://….supabase.co`), `KUCINO_SUPABASE_KEY` (the **publishable** key, `sb_publishable_…`; never the secret key, which Kucino refuses), `KUCINO_ADMIN_EMAIL` (marked Sensitive). Then deploy again. A changed value counts from the next deployment. `KUCINO_ACCOUNTS=off` switches accounts off again without removing anything.
+6. **Afterwards:** look at the database size in Supabase now and then (free plan: 500 MB), and switch on its usage mails.
+

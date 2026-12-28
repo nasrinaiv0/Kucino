@@ -3,7 +3,12 @@ import { readFile } from 'node:fs/promises'
 import { createServer, type ServerResponse } from 'node:http'
 import { z } from 'zod'
 import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
+import { GUEST } from '../../packages/contracts/account.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
+import { Accounts } from './account/door.ts'
+import { type Project, readProject } from './account/project.ts'
+import { door, keptWeek, said, whoIs } from './account/routes.ts'
+import { away } from './account/wire.ts'
 import { Catalog } from './catalog.ts'
 import { Drafts } from './drafts.ts'
 import { body, error, guard, HostedProfiles, Profiles, reply } from './http.ts'
@@ -47,6 +52,11 @@ type Options = {
   catalog?: Catalog
   /** The addresses of a hosted copy. Its servers come and go, and none keeps anything for long. */
   hosts?: readonly string[]
+  /** Where signed-in people are kept. Without it there are only guests, as before accounts. */
+  accounts?: Project | null
+  /** How long asking for a code takes, and what time it is. Only a test says otherwise. */
+  pace?: number
+  clock?: () => number
 }
 export function app(options: Options) {
   const catalog = options.catalog ?? new Catalog()
@@ -56,6 +66,9 @@ export function app(options: Options) {
   const store = new Store(options.db, (_, id, version) => catalog.allowed(id, version))
   const planner = new Planner(() => catalog.recipes())
   const drafts = new Drafts()
+  const accounts = options.accounts
+    ? new Accounts(options.accounts, { secure: !!options.hosts, pace: options.pace, now: options.clock })
+    : null
   let windowStart = 0,
     requests = 0
   const server = createServer(
@@ -71,6 +84,7 @@ export function app(options: Options) {
         }
         if (++requests > 3600) throw new StoreError(429, 'rate_limit')
         if (path.startsWith('/media/') && method === 'GET') {
+          // Pictures and models are handed out to the guest profile, which a signed-in person keeps.
           const record = catalog.asset(req.url ?? '', profiles.actor(req) ?? 'guest')
           const { sha256, bytes } = record.file
           const data = record.preview ?? (await readFile(`build/library/${sha256}`).catch(() => null))
@@ -93,44 +107,70 @@ export function app(options: Options) {
           await staticFile(path, res)
           return
         }
-        const actor = profiles.actor(req)
+        const guest = profiles.actor(req)
+        const signed = await whoIs(accounts, req, res)
+        const person = signed === 'away' ? null : signed
+        // Signed in, a person is who their checked token says. Otherwise the guest of this device.
+        const actor = person?.id ?? guest
         const expected = req.headers['x-kucino-profile']
         const privateRoute =
           path.startsWith('/v1/me/') ||
           path.startsWith('/v1/cooking-sessions') ||
+          path === '/v1/account' ||
           (path === '/v1/demo' && method === 'DELETE')
+        if (path === '/v1/account/leave' && signed === 'away')
+          return reply(res, await door(accounts, req, res, path, null, ''))
+        // The device goes on from its own copy and asks again. It must not be taken for a guest.
+        if (signed === 'away' && (privateRoute || expected !== undefined || path === '/v1/demo')) throw away()
         // The cookie determines identity. A tab must prove it still expects
         // that identity before it can read, change, or clear private state.
         if ((privateRoute || expected !== undefined) && (!actor || actor !== expected))
           throw new StoreError(401, 'changed_profile')
+        if (path.startsWith('/v1/account')) {
+          const forwarded = String(req.headers['x-forwarded-for'] ?? '')
+            .split(',')[0]
+            ?.trim()
+          const caller = (options.hosts ? forwarded : req.socket.remoteAddress) || 'unknown'
+          return reply(res, await door(accounts, req, res, path, person, caller))
+        }
+        const mine = person && accounts ? accounts.kitchen(person, catalog) : null
         if (path === '/v1/demo') {
           if (method === 'POST') {
             await body(req, z.strictObject({}))
-            const account = actor ?? profiles.open(res)
+            const here = accounts ? await accounts.arrive(req, res, person) : null
+            const profile = guest ?? profiles.open(res)
+            const account = here?.id ?? profile
             const serverNow = Date.now(),
               until = Math.min(profiles.session(req)?.until ?? Infinity, serverNow + 86400000)
             return reply(res, {
               account,
-              cards: catalog.cards(account),
+              cards: catalog.cards(profile),
               serverNow,
               until,
               availability: demoAvailability,
+              person: here && said(here),
+              accounts: !!accounts,
+              guest: GUEST,
             })
           }
           if (method === 'DELETE') {
-            if (actor) store.forget(actor)
+            // Erasing takes every row. The account stays, and so does the sign-in if the page asks.
+            await mine?.erase()
+            if (mine && url.searchParams.get('stay') === '1') return reply(res, { closed: true })
+            if (person) await accounts?.leave(req, res, person)
+            if (guest) store.forget(guest)
             profiles.close(req, res)
             return reply(res, { closed: true })
           }
         }
         const [, , group = '', id = '', action = '', version = '', suffix = ''] = path.split('/')
         if (method === 'GET' && group === 'recipes') {
-          if (!id) return reply(res, catalog.cards(actor ?? 'guest'))
+          if (!id) return reply(res, catalog.cards(guest ?? 'guest'))
           if (action !== 'versions' || !version || !parts(path, suffix ? 6 : 5)) throw missing()
           const recipe = catalog.recipe(id, version)
           if (suffix === 'scene') {
             const tier = z.enum(['lite', 'full']).parse(url.searchParams.get('tier') ?? 'full')
-            const scene = catalog.scene(id, version, tier, actor ?? 'guest')
+            const scene = catalog.scene(id, version, tier, guest ?? 'guest')
             if (!scene) throw missing()
             return reply(res, scene)
           }
@@ -156,21 +196,26 @@ export function app(options: Options) {
         // A hosted copy knows only the people one short-lived server has met. That is not everyone.
         if (path === '/v1/popular' && method === 'GET')
           return reply(res, options.hosts ? [] : store.popular(catalog.kin()))
+        if (path === '/v1/me/week') return reply(res, await keptWeek(mine, req))
+        // A signed-in person's things are their own rows in the database, a guest's are here.
+        const kept = mine ?? store
         if (group === 'me' && id === 'bookmarks') {
-          if (!action && method === 'GET' && parts(path, 3)) return reply(res, store.bookmarks(actor))
+          if (!action && method === 'GET' && parts(path, 3)) return reply(res, await kept.bookmarks(actor))
           if (action && parts(path, 4) && (method === 'PUT' || method === 'DELETE')) {
             const pin = method === 'PUT' ? await body(req, request.pin) : null
-            store.bookmark(actor, action, pin?.version ?? null)
-            return reply(res, store.bookmarks(actor))
+            await kept.bookmark(actor, action, pin?.version ?? null)
+            return reply(res, await kept.bookmarks(actor))
           }
         }
-        if (method === 'GET' && path === '/v1/me/cooking-history') return reply(res, store.history(actor))
+        if (method === 'GET' && path === '/v1/me/cooking-history')
+          return reply(res, await kept.history(actor))
         if (group === 'cooking-sessions') {
           // Another server had it. Calling it gone would make the app drop the dish, so it is
           // told to try later, and cooking goes on from the copy on the device.
-          if (options.hosts && id && !store.holds(actor, id)) throw new StoreError(503, 'session_elsewhere')
+          if (options.hosts && id && !mine && !store.holds(actor, id))
+            throw new StoreError(503, 'session_elsewhere')
           if (method === 'GET' && parts(path, id ? 3 : 2))
-            return reply(res, id ? store.get(actor, id) : store.active(actor))
+            return reply(res, id ? await kept.get(actor, id) : await kept.active(actor))
           if (method === 'POST') {
             const key = z.uuid().parse(req.headers['idempotency-key'])
             if (!id && parts(path, 2)) {
@@ -179,17 +224,17 @@ export function app(options: Options) {
               if (!validPortions(recipe, start.portions)) throw new StoreError(422, 'invalid_portions')
               return reply(
                 res,
-                store.start(actor, key, scaleRecipe(recipe, start.portions, start.locale)),
+                await kept.start(actor, key, scaleRecipe(recipe, start.portions, start.locale)),
                 201,
               )
             }
             if (action === 'events' && parts(path, 4)) {
               const { expectedRevision, event } = await body(req, request.update)
-              return reply(res, store.event(actor, id, key, expectedRevision, event))
+              return reply(res, await kept.event(actor, id, key, expectedRevision, event))
             }
             if (action === 'complete' && parts(path, 4)) {
               const { expectedRevision, ...finish } = await body(req, request.complete)
-              return reply(res, store.complete(actor, id, key, expectedRevision, finish))
+              return reply(res, await kept.complete(actor, id, key, expectedRevision, finish))
             }
           }
         }
@@ -207,7 +252,9 @@ if (import.meta.main) {
   const port = Number(process.env.PORT ?? 4173)
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid port')
   mkdirSync('.cache', { mode: 0o700, recursive: true })
-  const server = app({ db: process.env.KUCINO_TEST === '1' ? ':memory:' : '.cache/recipes.sqlite' })
+  const db = process.env.KUCINO_TEST === '1' ? ':memory:' : '.cache/recipes.sqlite'
+  // No accounts unless a project is named. A stand-in on this machine may be named here too.
+  const server = app({ db, accounts: readProject(process.env, true) })
   server.listen(port, '127.0.0.1', () => console.log(`Kucino local demo http://127.0.0.1:${port}`))
   for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => server.close())
 }

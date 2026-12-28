@@ -125,4 +125,25 @@ The implemented service (on your computer and as the hosted web copy) uses camel
 | `POST /cooking-sessions/{id}/complete` | Require confirmation, actual portions, expected revision and explicit pantry choice. The demo UI leaves pantry use off. Transactions, idempotency and isolated pantry consent tests are described in [session storage](engineering/session-store.md). |
 | `GET /me/cooking-history` | Confirmed meals for the current profile including edition, time and actual portions. No viewing or gesture creates a history entry. |
 
+### 6a. Accounts: what the pages may call
+
+Built on the server and not yet used by any page. **Off unless the owner names a project** in the server's environment (`KUCINO_SUPABASE_URL`, `KUCINO_SUPABASE_KEY`, see [review request, section 48](engineering/review-request.md)): then every route below answers `404 accounts_unavailable`, `POST /demo` says `accounts: false`, and everything else is as before. Types: [account contract](../packages/contracts/account.ts). Code: `apps/api/account`. Not reviewed by Codex yet.
+
+| Resource under `/v1` | Behavior |
+| --- | --- |
+| `POST /demo` with `{}` | As before, and three more fields: `person` (`{email, admin}` or `null` for a guest), `accounts` (whether signing in is offered) and `guest` (`{saved: 20, plannedDays: 3}`, what a guest may keep). `account` is the person's id when signed in, the guest profile otherwise. The page sends it back as `X-Kucino-Profile`. |
+| `POST /account/code` with `{email}` | Has a code sent. Always `{sent: true}` after the same wait, whether the address has an account, has none or is the owner's. `429 too_soon`: asked a minute ago, five times this hour, or ten times from this place. `503 mail_unavailable`: no mail goes out just now. |
+| `POST /account/enter` with `{email, code}` | `code` is 6 to 10 digits. Answers `{account, person}` and sets the cookies. **From then on the page sends `account` as `X-Kucino-Profile`** and opens again with `POST /demo`. `401 code_wrong`, `401 code_old` (asked more than ten minutes ago, as far as this server remembers), `429 too_soon` (five guesses at one address in a quarter of an hour), `503 accounts_unavailable`. |
+| `POST /account/leave` with `{}` | Signs this device out. Always works here. Afterwards the page opens again with `POST /demo` and **no** `X-Kucino-Profile`: it is the guest of this device again. |
+| `DELETE /account` | Deletes the account and every row, then the cookies. Needs `X-Kucino-Profile`. Other devices are guests from their next `POST /demo`. |
+| `DELETE /demo?stay=1` | Signed in: erases every row and stays signed in. Without `stay=1` it erases, signs this device out and ends the guest profile, as it always did. |
+| `GET /me/week`, `PUT /me/week` with `{revision, days}` | The week of a signed-in person: `days` as in `POST /plans/week`, dishes by day and meal and nothing else. `revision` is 0 before the first write and is sent back as it was read. `409 revision_conflict` with `details.revision` when another device wrote meanwhile. `401 sign_in` for a guest, whose week stays on the device. |
+| `/me/bookmarks`, `/me/cooking-history`, `/cooking-sessions…` | Unchanged for the page. For a signed-in person they are kept in that person's own rows and are the same on every device. New: `422 too_many` (ten cookings under way), `429 rate_limit` (the writing allowance of an hour), `503 accounts_unavailable` (retryable: go on from the copy on the device). |
+
+- The page never holds a token. They are in `__Host-kucino-in` and `__Host-kucino-stay` (HttpOnly, Secure, SameSite=Strict), renewed by the server. `connect-src 'self'` stays.
+- `401 changed_profile` means what it always meant: open again with `POST /demo` and compare `account`. It also comes when an account was deleted on another device.
+- Who the admin is, is never said. `person.admin` is `true` only for the person signed in by a code to the owner's address. Nothing is unlocked by it yet: there are no paid plans.
+- The guest limits are not enforced by the server. A guest's saved dishes and week are on the guest's device, where the page holds them to `guest`.
+- Allergies, diet and the household are never sent to these routes. `PUT /me/week` refuses a body that carries them.
+
 Private resources and DELETE require `X-Kucino-Profile` matching the session cookie. This precondition prevents stale tabs from acting on a replacement profile. It cannot select an identity. For mutations require same-origin, `X-Kucino: recipe` and JSON for bodies. Session writes require a UUID `Idempotency-Key`. Reuse exactly the same body on retry. Handle 401/403 by closing private views, 404/410 by withdrawing that edition, 409 by reviewing concurrent changes, 422 by correcting invalid input and 429 by backing off. Media uses a separate registered path and policy. Production requires real authentication, tenant enforcement and reviewed retention and rights policies.

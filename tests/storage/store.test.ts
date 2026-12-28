@@ -581,3 +581,51 @@ test('erasing keeps only the pantry ledger that may not be deleted, without the 
   )
   assert.equal(db.prepare("SELECT count(*) AS n FROM inventory_movements WHERE owner='a'").get()?.n, 2)
 })
+
+test('a cooking handed to another keeper comes back whole, with its receipts and its meal', (t) => {
+  const { store, clock } = setup(t)
+  const other = setup(t).store
+  const [begin, check, end] = [randomUUID(), randomUUID(), randomUUID()]
+  const id = randomUUID()
+  assert.equal(store.start('a', begin, snapshot(), id).id, id)
+  denied(() => store.start('a', randomUUID(), snapshot(), 'not-an-id'), 400, 'invalid_key')
+  clock.time += 5
+  const moved = store.event('a', id, check, 1, verified)
+  const kept = store.keep('a', id)
+  // The recipe does not travel: whoever takes the cooking back brings it from the collection.
+  assert.doesNotMatch(JSON.stringify(kept), /Fixture|rice/)
+  assert.deepEqual([kept.revision, kept.receipts.length, kept.meal], [2, 2, null])
+
+  other.take('b', snapshot(), JSON.parse(JSON.stringify(kept)))
+  assert.deepEqual(other.get('b', id), { ...moved, timers: other.get('b', id).timers })
+  // The same requests once more are answered as before, and not done twice.
+  assert.equal(other.start('b', begin, snapshot(), id).revision, 2)
+  assert.equal(other.event('b', id, check, 1, verified).revision, 2)
+  denied(() => other.event('b', id, randomUUID(), 1, verified), 409, 'revision_conflict')
+  const done = other.complete('b', id, end, 2, finish)
+  const ended = other.keep('b', id)
+  assert.deepEqual([ended.state, ended.meal?.portions, ended.receipts.length], ['completed', '2', 3])
+
+  const third = setup(t).store
+  third.take('c', snapshot(), ended)
+  assert.deepEqual(third.complete('c', id, end, 2, finish), done)
+  assert.deepEqual(third.complete('c', id, randomUUID(), 2, finish), done)
+  assert.equal(third.history('c').length, 1)
+  // A keeper cannot bring a cooking whose recipe is not the collection's own.
+  const forged = snapshot()
+  forged.lines = []
+  denied(() => setup(t).store.take('d', forged, kept), 422, 'invalid_snapshot')
+})
+
+test('only the newest receipts travel with a cooking, and the first always does', (t) => {
+  const { store } = setup(t)
+  const begin = randomUUID()
+  const { id } = store.start('a', begin, snapshot())
+  for (let revision = 1; revision <= 60; revision++)
+    store.event('a', id, randomUUID(), revision, { kind: 'playback', positionMs: revision })
+  const { receipts } = store.keep('a', id)
+  assert.equal(receipts.length, 40)
+  assert.ok(receipts.some((one) => one.operation === 'start' && one.key === begin))
+  assert.equal(Math.max(...receipts.map((one) => one.revision)), 61)
+  assert.ok(JSON.stringify(store.keep('a', id)).length < 8000)
+})
