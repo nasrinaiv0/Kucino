@@ -39,7 +39,9 @@ function row(root: HTMLElement, { glyph, name, about }: Told, end: Element | nul
     set(value, phrase) {
       now.textContent = value
       now.hidden = !value
+      // A phrase from before would no longer hold the words on the row, so it never outlives them.
       if (phrase) root.setAttribute('aria-label', phrase)
+      else root.removeAttribute('aria-label')
     },
     refresh() {},
   }
