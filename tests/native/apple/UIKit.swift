@@ -31,6 +31,7 @@ extension UIApplicationDelegate { public static func main() {} }
     public init(windowScene: UIWindowScene) { super.init(frame: .zero) }
     @available(*, unavailable) public required init?(coder: NSCoder) { nil }
     open var rootViewController: UIViewController?
+    open var windowScene: UIWindowScene? { nil }
     open func makeKeyAndVisible() {}
 }
 @MainActor open class UIViewController: UIResponder {

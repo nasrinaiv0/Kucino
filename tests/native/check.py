@@ -232,14 +232,15 @@ class TestNative(unittest.TestCase):
             binary = Path(directory) / "test"
             run("swiftc", "-j", "2", "-module-cache-path", directory, "-parse-as-library",
                 "-swift-version", "5", "-warnings-as-errors", IOS / "ShellOrder.swift",
-                IOS / "CloudOrder.swift", IOS / "VoiceOrder.swift", HERE / "OrdersTest.swift", "-o", binary)
+                IOS / "CloudOrder.swift", IOS / "VoiceOrder.swift", IOS / "ShopOrder.swift",
+                HERE / "OrdersTest.swift", "-o", binary)
             run(binary)
 
     def test_swift_types(self):
         """Checks the whole app against stand-ins for its frameworks. This is not Apple's SDK."""
         with tempfile.TemporaryDirectory() as directory:
             cache = ["-module-cache-path", directory, "-swift-version", "5"]
-            for name in ("UIKit", "WebKit", "AVFAudio", "Speech"):
+            for name in ("UIKit", "WebKit", "AVFAudio", "Speech", "StoreKit"):
                 run("swiftc", *cache, "-parse-as-library", "-emit-module", "-I", directory,
                     "-module-name", name, "-o", Path(directory) / f"{name}.swiftmodule",
                     HERE / f"apple/{name}.swift")
