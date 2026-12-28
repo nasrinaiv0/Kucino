@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Page, type Route, test } from '@playwright/test'
 import { eraseSheet } from './ways.ts'
 
 type Copies = Record<string, string>
@@ -109,6 +109,71 @@ test('forgetting the profile also empties the copy, and it does not come back', 
   await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'false')
   await page.waitForTimeout(2000)
   await expect(page.getByRole('button', { name: 'Love this dish' })).toHaveAttribute('aria-pressed', 'false')
+})
+test('erasing empties iCloud at once, though the server never answers and the app is closed meanwhile', async ({
+  page,
+  context,
+}) => {
+  const [first] = await page.request.get('/v1/recipes').then((reply) => reply.json())
+  const { copies } = await phone(page)
+  await page.goto(`/#/recipe/${first.id}`)
+  const heart = page.getByRole('button', { name: 'Love this dish' })
+  await expect(heart).toBeVisible({ timeout: 30_000 })
+  await heart.click()
+  await expect.poll(() => JSON.parse(copies.saved ?? '{}').items?.[first.id]?.on).toBe(true)
+  const sheet = await eraseSheet(page)
+  // The server takes the request and never answers it.
+  const unanswered: Route[] = []
+  await page.route('**/v1/demo', (route) =>
+    route.request().method() === 'DELETE' ? void unanswered.push(route) : route.continue(),
+  )
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  await expect(sheet.locator('.erase-said')).toContainText('Telling Kucino’s server')
+  // The person takes the app for stuck and closes it, three seconds in.
+  await page.waitForTimeout(3000)
+  expect(JSON.parse(copies.saved ?? '{}').items).toEqual({})
+  // With the app the connection goes too: the request is lost, not delivered late.
+  for (const route of unanswered) await route.abort()
+  await page.close()
+  // The next start, with the same iCloud and a server that answers again.
+  const next = await context.newPage()
+  await phone(next, copies)
+  await next.goto('/')
+  await expect(next.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
+  for (const name of ['Skip', 'No allergies', 'All countries'])
+    await next.getByRole('button', { name }).click()
+  await next.goto(`/#/recipe/${first.id}`)
+  const after = next.getByRole('button', { name: 'Love this dish' })
+  await expect(after).toHaveAttribute('aria-pressed', 'false', { timeout: 30_000 })
+  await next.waitForTimeout(2500)
+  await expect(after).toHaveAttribute('aria-pressed', 'false')
+  expect(JSON.parse(copies.saved ?? '{}').items).toEqual({})
+})
+test('an iCloud that could not be emptied at the erasing is emptied at the next start, before it is read', async ({
+  page,
+}) => {
+  const [first] = await page.request.get('/v1/recipes').then((reply) => reply.json())
+  const erased = Date.now() - 60_000
+  const items = { [first.id]: { version: first.version, at: erased - 60_000, on: true } }
+  // What is left when the app was closed before iCloud answered: the old copy, and the note.
+  const { copies } = await phone(page, { saved: JSON.stringify({ since: 0, items }) })
+  await page.addInitScript((at) => {
+    if (sessionStorage.getItem('seeded')) return
+    sessionStorage.setItem('seeded', 'yes')
+    localStorage.setItem('kucino-cloud-empty', String(at))
+  }, erased)
+  const saves: string[] = []
+  page.on('request', (request) => {
+    if (/bookmarks\/./.test(request.url())) saves.push(request.method())
+  })
+  await page.goto(`/#/recipe/${first.id}`)
+  await expect.poll(() => JSON.parse(copies.saved ?? '{}')).toEqual({ since: erased, items: {} })
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kucino-cloud-empty'))).toBeNull()
+  const heart = page.getByRole('button', { name: 'Love this dish' })
+  await expect(heart).toHaveAttribute('aria-pressed', 'false', { timeout: 30_000 })
+  await page.waitForTimeout(2500)
+  await expect(heart).toHaveAttribute('aria-pressed', 'false')
+  expect(saves).toEqual([])
 })
 test('nothing of the planner or the meat choice ever reaches iCloud', async ({ page }) => {
   await page.addInitScript(() => {
