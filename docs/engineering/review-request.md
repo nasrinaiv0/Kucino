@@ -348,7 +348,7 @@ The owner asked for this. Real people now stand beside dishes, so it needs an ed
 
 - [ ] **Rights.** The surfaces of these models are the owner's photographs, which look made by AI. The question in section 23 about how they were made now covers the models too.
 - [ ] **What is shown but was never seen.** The outside of bowls and the far side of food are inferred. Is a line about it needed beside "AI image made for Kucino", which stays on the page?
-- [ ] **App size.** `content/plated` adds about 75 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
+- [ ] **App size.** `content/plated` adds about 91 MB. On the web a dish is fetched only on its own page. Inside the iPhone and Android apps every file would be packed. Decide whether they load it from the network instead, before a store build.
 - [ ] `apps/api/server.ts`: `.glb` is served as a plain static file with its length, under the same hashed names and cache rule as the pictures.
 - [ ] `apps/mobile/viewer/load.ts` accepts a reply without `Content-Length`, because a proxy may drop it. The SHA-256 from the build is still checked before a model is used.
 - [ ] `content/plated/plates.json` pins each file and the photograph it came from. It is not part of `content/bindings.json`, which holds only dishes with a recipe.

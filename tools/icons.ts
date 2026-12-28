@@ -145,7 +145,6 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Undo', 'back-2'],
   ['Wallet', 'wallet-4'],
   ['Warning', 'alert'],
-  ['WarningCircle', 'warning'],
   ['WifiOff', 'wifi-off'],
   ['Wind', 'wind'],
   ['X', 'close'],

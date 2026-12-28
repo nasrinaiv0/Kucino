@@ -1,5 +1,5 @@
 import type { Allergen, DishFacts } from '../../../packages/contracts/nutrition.ts'
-import { WarningCircle } from '../icons.ts'
+import { Warning } from '../icons.ts'
 import { type Child, el, icon, t, writing } from '../ui.ts'
 
 /** The cereals that "gluten" stands for here. A dish with any of them has this allergen. */
@@ -64,7 +64,7 @@ export const containsName = () => t('Contains', 'Mayroong', 'Contiene')
 export const mayContainName = () => t('May contain', 'Maaaring may', 'Può contenere')
 /** What the dish can set off, before anything else about it. */
 export function allergyNotice({ contains, may }: DishFacts['allergens'], sign: Child = null) {
-  const title = el('h2', '', icon(WarningCircle, 18), t('Allergy notice', 'Paalala sa allergy', 'Allergie'))
+  const title = el('h2', '', icon(Warning, 18), t('Allergy notice', 'Paalala sa allergy', 'Allergie'))
   title.id = 'allergy'
   const known = contains.length + may.length > 0
   const note = el(
