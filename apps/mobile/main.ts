@@ -140,9 +140,25 @@ function failure() {
       el(
         'p',
         '',
-        t('This did not open. Try again.', 'Hindi ito nabuksan. Subukan muli.', 'Non si è aperta. Riprova.'),
+        // Erased in another tab: this one is told why it is empty, not that something failed.
+        kitchen.erasedElsewhere
+          ? t(
+              'Your data was erased on this device.',
+              'Nabura ang datos mo sa device na ito.',
+              'I tuoi dati sono stati cancellati su questo dispositivo.',
+            )
+          : t(
+              'This did not open. Try again.',
+              'Hindi ito nabuksan. Subukan muli.',
+              'Non si è aperta. Riprova.',
+            ),
       ),
-      action(t('Try again', 'Subukan muli', 'Riprova'), Refresh, () => location.reload()),
+      kitchen.erasedElsewhere
+        ? action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => {
+            history.replaceState(null, '', '#/')
+            location.reload()
+          })
+        : action(t('Try again', 'Subukan muli', 'Riprova'), Refresh, () => location.reload()),
       kitchen.cards.length > 0 && action(recipes(), BookOpen, browse, 'secondary'),
     ),
   )

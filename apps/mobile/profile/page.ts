@@ -33,7 +33,7 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
   let asked = false
   // A server that stays silent is not a lost connection: only the device knows whether it has one.
   const heard = (): Heard =>
-    kitchen.told ? 'yes' : !asked ? 'waiting' : navigator.onLine ? 'silent' : 'offline'
+    kitchen.told ? 'yes' : !asked || kitchen.asking ? 'waiting' : navigator.onLine ? 'silent' : 'offline'
   // What a screen reader is told when someone asks again: that it waits, and how it ended.
   const says = el('p', 'me-says')
   says.setAttribute('role', 'status')
@@ -103,8 +103,8 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
           'quiet me-kept',
           t(
             'On this device, partly on Kucino’s server.',
-            'Nasa device na ito, bahagi sa server ng Kucino.',
-            'Su questo dispositivo, in parte sul server di Kucino.',
+            'Dito, at bahagi sa server ng Kucino.',
+            'Qui, e in parte sul server di Kucino.',
           ),
           ' ',
           kept,
@@ -122,6 +122,16 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
     actions.back,
   )
   const forget = onWeek(refresh)
+  // The connection is back and the server is being asked again (main.ts). Until it has answered,
+  // "Kucino did not answer" would not be true.
+  const back = () => {
+    refresh()
+    void kitchen
+      .reconnect()
+      .catch(() => {})
+      .then(refresh)
+  }
+  window.addEventListener('online', back)
   return {
     root,
     title: `${name} · Kucino`,
@@ -133,6 +143,9 @@ export function profilePage(kitchen: Kitchen, actions: Actions): Page {
       })
     },
     refresh,
-    dispose: forget,
+    dispose() {
+      forget()
+      window.removeEventListener('online', back)
+    },
   }
 }

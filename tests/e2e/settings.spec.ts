@@ -252,16 +252,29 @@ test('steam is one switch, and the whole row turns it', async ({ page }) => {
   await expect(page.getByRole('switch', { name: 'Steam' })).toBeChecked()
   expect(await root(page).getAttribute('data-calm')).toBeNull()
 })
-test('the voice row says where listening happens and how to stop it, and promises nothing more', async ({
-  page,
-}) => {
+test('in a phone app the voice row says where listening happens and how to stop it', async ({ page }) => {
+  // What the Android app gives the page to talk to (voice/driver.ts).
+  await page.addInitScript(() => Object.defineProperty(window, 'KucinoVoice', { value: { post() {} } }))
+  await page.goto('/#/settings')
+  await page.getByRole('button', { name: 'Voice while cooking' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Voice while cooking' })
+  await expect(sheet).toContainText('press Listen and Kucino reads the step aloud')
+  await expect(sheet).toContainText('Only then does Kucino listen, and what it hears stays on your phone.')
+  await expect(sheet).toContainText('press Talk again or close the steps. It never starts by itself.')
+  // Nothing about a browser where there is none.
+  await expect(sheet.locator('p')).toHaveCount(3)
+  await expect(sheet.getByText('In a web browser')).toHaveCount(0)
+})
+test('in a browser the voice row says it cannot listen, and promises nothing more', async ({ page }) => {
   await page.goto('/#/settings')
   const row = page.getByRole('button', { name: 'Voice while cooking' })
   await row.click()
   const sheet = page.getByRole('dialog', { name: 'Voice while cooking' })
-  await expect(sheet).toContainText('Only then does Kucino listen, and what it hears stays on your phone.')
-  await expect(sheet).toContainText('press Talk again or close the steps. It never starts by itself.')
+  await expect(sheet).toContainText('press Listen and Kucino reads the step aloud')
   await expect(sheet).toContainText('In a web browser Kucino cannot listen at all.')
+  // No button "Talk" exists here, so nothing is said about pressing it.
+  await expect(sheet.locator('p')).toHaveCount(2)
+  await expect(sheet.getByText('Talk')).toHaveCount(0)
   // It explains. It is not a switch that would look as if it turned a microphone on.
   await expect(sheet.getByRole('switch')).toHaveCount(0)
   await sheet.getByRole('button', { name: 'Close' }).click()

@@ -26,10 +26,10 @@ export function part({ title, count, more, busy }: Top, ...inside: Child[]) {
   name.tabIndex = -1
   if (count) {
     // The list says how many it holds to a screen reader, so this is for the eye only. It is
-    // part of the heading's line, so it follows the last word however the name wraps.
+    // part of the heading's line and tied to its last word, so it never stands alone under it.
     const number = el('span', 'me-count', new Intl.NumberFormat(writing).format(count))
     number.setAttribute('aria-hidden', 'true')
-    name.append(' ', number)
+    name.append('\u00a0', number)
   }
   const top = el('div', 'section-top', name)
   if (more) top.append(more)

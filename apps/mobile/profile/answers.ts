@@ -54,7 +54,8 @@ export function answerRows(origin: (country: string) => string, ask: (what: Aske
   const refresh = () => {
     eat.set(eatNow(), eatSaid())
     allergies.set(allergiesNow())
-    countries.set(countriesNow(origin))
+    // Two names and how many more, as in the settings: a list cut short would look half kept.
+    countries.set(countriesBrief(origin), countriesSaid(origin))
   }
   refresh()
   return { rows: [eat.root, allergies.root, countries.root], refresh }

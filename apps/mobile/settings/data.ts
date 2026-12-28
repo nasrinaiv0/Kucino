@@ -97,15 +97,17 @@ export function dataPage(kitchen: Kitchen, back: HTMLElement): Page {
             'Mga puso, nalutong putahe at kasalukuyang niluluto, sa ilalim ng random na numero. Walang pangalan, walang account.',
             'Cuori, piatti cucinati e ricette in corso, sotto un numero casuale. Nessun nome, nessun account.',
           ),
+          // What a plan takes along (plan/wish.ts, asRequest): the country is the one of three
+          // time zones the app knows, and otherwise the country of the browser's language.
           t(
-            'Your answers and allergies go there with each plan. The plan is worked out and they are not kept.',
-            'Ipinapadala roon ang mga sagot at allergy mo sa bawat plano. Ginagawa ang plano at hindi sila iniimbak.',
-            'Le tue risposte e le allergie arrivano lì con ogni piano. Il piano viene calcolato e non vengono conservate.',
+            'Each plan sends what you asked for, your answers and allergies, the hour and a country taken from your time zone or language. None of it is kept.',
+            'Dala ng bawat plano ang hiniling mo, mga sagot at allergy mo, ang oras at isang bansang kinuha sa time zone o wika mo. Walang iniimbak dito.',
+            'Ogni piano invia ciò che hai chiesto, le tue risposte e le allergie, l’ora e un paese ricavato dal fuso orario o dalla lingua. Niente di questo viene conservato.',
           ),
           t(
-            'Kucino never asks where you are. With a plan it sends the hour and the country of your device’s time zone.',
-            'Hindi kailanman tinatanong ng Kucino kung nasaan ka. Kasama ng plano ang oras at ang bansa ng time zone ng device mo.',
-            'Kucino non chiede mai dove sei. Con un piano invia l’ora e il paese del fuso orario del dispositivo.',
+            'Kucino never asks where you are.',
+            'Hindi tinatanong ng Kucino kung nasaan ka.',
+            'Kucino non chiede mai dove sei.',
           ),
         ),
         policy,

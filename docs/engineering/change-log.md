@@ -656,6 +656,16 @@ The owner asked for a separate page for settings and for the person, on the patt
 - Allergies are all shown under the name. More than two countries read "Philippines, Italy +2".
 - Very large text: the theme tiles wrap, and the link to the privacy policy and a sheet's title wrap.
 - Tests: `tests/e2e/settings-values.spec.ts` is new; `your-data`, `phone`, `ask` and `settings-owed` grew.
+## 28 December, Settings and Me joined, and their words checked against the code (Claude)
+
+- Main and the "Me" page are merged in. The review section of the settings repairs is now number 50, because main took 47.
+- "Me": "Show all" never gets narrower than its words, goes under the heading where the text is very large, and has the colour of things to press. The number stays with the last word of its heading. Many countries read "Philippines, Italy +2", as in Settings. While the server is asked again after a lost connection the parts say "One moment…". The line about where things are kept is one line at 390 px in Filipino and Italian too.
+- A second open tab is told "Your data was erased on this device." and offers "Start again".
+- The hint in the search field of Settings is "Find", which is read to its end at very large text. A screen reader still hears "Search settings".
+- "Your data" no longer says "the country of your device's time zone". `placeOf()` in `apps/mobile/plan/wish.ts` knows three time zones and otherwise takes the country of the browser's language, so the line says "a country taken from your time zone or language". The two lines about a plan are one.
+- The voice sheet shows a browser two lines and a phone app three: nobody reads about a button they do not have.
+- Tests: `tests/e2e/profile-fits.spec.ts` is new; `settings`, `settings-values`, `your-data`, `profile` and `profile-page` changed with what the app now says.
+
 ## 28 December, 110 more recipes (Claude)
 
 - **Nearly every dish of the menu has a recipe now:** 327 written ones in `content/menu/recipes`, and four full ones. Only Khorkhog still says "coming soon": it needs stones at 230 °C in a closed pot, and nothing found shows that this is safe in a home kitchen.

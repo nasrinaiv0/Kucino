@@ -145,3 +145,34 @@ test('in German and very large text all three themes can be read and pressed', a
   await tiles.last().click()
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'olive')
 })
+for (const lang of ['en', 'fil', 'it', 'de'] as const)
+  test(`the hint in the search field is read to its last letter at very large text in ${lang}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.addInitScript((tongue) => localStorage.setItem('kucino-ui-lang', tongue), lang)
+    await page.goto('/#/settings')
+    await expect(page.locator('.set-find input')).toBeVisible()
+    await veryLarge(page)
+    const [words, room] = await page.locator('.set-find input').evaluate((field) => {
+      if (!(field instanceof HTMLInputElement)) return [1, 0]
+      const style = getComputedStyle(field)
+      const probe = document.createElement('span')
+      probe.textContent = field.placeholder
+      probe.style.font = style.font
+      probe.style.letterSpacing = style.letterSpacing
+      probe.style.position = 'absolute'
+      probe.style.whiteSpace = 'nowrap'
+      document.body.append(probe)
+      const wide = probe.getBoundingClientRect().width
+      probe.remove()
+      return [
+        wide,
+        field.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight),
+      ]
+    })
+    expect(words).toBeGreaterThan(0)
+    expect(words).toBeLessThanOrEqual(room ?? 0)
+    // What the field is for is still said in full to a screen reader.
+    if (lang === 'en') await expect(page.getByRole('searchbox', { name: 'Search settings' })).toBeVisible()
+  })

@@ -127,6 +127,12 @@ function byRevision(sessions: Session[], entry: Session) {
   )
 }
 
+/** The profile another tab says it erased, or nothing where the message says no such thing. */
+function erasedOf(data: unknown): string | null {
+  if (typeof data !== 'object' || data === null) return null
+  const number: unknown = Reflect.get(data, 'erased')
+  return typeof number === 'string' ? number : null
+}
 export class Kitchen {
   /** The whole collection. Only for what must not depend on taste: a dish on the stove, and iCloud. */
   every: RecipeCard[] = []
@@ -140,6 +146,8 @@ export class Kitchen {
   recovery: Offline | null = null
   disconnected = false
   denied = false
+  /** Another tab of this browser erased everything. This one has nothing left to show, and says why. */
+  erasedElsewhere = false
   #account = ''
   #left = false
   #expires = 0
@@ -152,7 +160,9 @@ export class Kitchen {
     try {
       this.#channel = new BroadcastChannel('kucino-demo-profile')
       this.#channel.onmessage = ({ data }) => {
-        if (this.#account && data === this.#account) void this.purge(false)
+        // A tab that erased says so first, and then that the profile is gone, as any tab does.
+        if (this.#account && erasedOf(data) === this.#account) this.erasedElsewhere = true
+        if (this.#account && (data === this.#account || this.erasedElsewhere)) void this.purge(false)
       }
     } catch {
       // The profile precondition still protects every private HTTP operation.
@@ -301,6 +311,10 @@ export class Kitchen {
     await this.#load()
     if (!this.disconnected) void this.refresh()
   }
+  /** The server is being asked again after a lost connection, and has not answered yet. */
+  get asking() {
+    return this.#inFlight !== null
+  }
   async reconnect() {
     if (this.#inFlight) return this.#inFlight
     this.#inFlight = (async () => {
@@ -417,6 +431,7 @@ export class Kitchen {
     forget(LOVED)
     forget(COOKED)
     this.#left = true
+    if (number) this.#channel?.postMessage({ erased: number })
     await this.purge()
     await Offline.clear().catch(() => {})
     cleared()

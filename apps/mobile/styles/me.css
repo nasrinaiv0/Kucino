@@ -72,12 +72,14 @@
   .mine-part {
     min-width: 0;
   }
+  /* Measured in letters: where the text is very large, what stands beside the heading goes under it. */
   .mine-part .section-top {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    gap: 10px 12px;
     margin: 0 6px 8px;
   }
   .mine-part h2 {
-    flex: 1 1 auto;
+    flex: 1 1 9rem;
     min-width: 0;
     font-size: 1.15rem;
     letter-spacing: -0.01em;
@@ -94,10 +96,13 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  /* Its touch area is taller than the line, and takes no more room for it. */
+  /* Its touch area is taller than the line, and takes no more room for it. It never gets
+     narrower than its words, and has the colour of things to press. */
   .mine-part .section-top .more {
+    flex: none;
     margin-block: -10px;
     margin-inline-start: auto;
+    color: var(--sub);
   }
 
   /* Rows on one soft surface: no line between them, only their own room. */
@@ -179,15 +184,8 @@
     text-align: end;
     overflow-wrap: anywhere;
   }
-  /* Many countries are cut after two lines, with the sign that there are more. Allergies never
-     are: a name that is not shown would read as an answer that was not kept. */
-  .entries .entry:nth-child(3) small {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-  }
+  /* No answer is ever cut: a name that is not shown would read as one that was not kept. Many
+     countries are two names and a number instead (profile/answers.ts). */
   /* Too narrow for both side by side: the answer goes under its name. */
   @container (max-width: 19rem) {
     .entries .row-text {

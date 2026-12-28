@@ -63,8 +63,15 @@ test('"Your data" says in a few lines what is where, and has two things to do', 
   await expect(body).toContainText('Your answers, allergies, planner, hearts and cooked dishes.')
   await expect(body).toContainText('Hearts, cooked dishes and cooking in progress, under a random number.')
   // What the old lines left out: the answers travel with a plan, and so do the hour and a country.
-  await expect(body).toContainText('Your answers and allergies go there with each plan.')
-  await expect(body).toContainText('the hour and the country of your device’s time zone')
+  await expect(body).toContainText(
+    'Each plan sends what you asked for, your answers and allergies, the hour and',
+  )
+  // The country is not always that of the time zone (plan/wish.ts, placeOf), so it is not called that.
+  await expect(body).toContainText('a country taken from your time zone or language. None of it is kept.')
+  await expect(body).toContainText('Kucino never asks where you are.')
+  await expect(page.getByText('the country of your device’s time zone')).toHaveCount(0)
+  // Two short parts, and no more than three lines in the longer one.
+  await expect(body.locator('.data-part p')).toHaveCount(5)
   for (const gone of ['No location', 'are counted', 'stay on this device until'])
     await expect(page.getByText(gone)).toHaveCount(0)
   await expect(body.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '#/legal/privacy')

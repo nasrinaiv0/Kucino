@@ -521,7 +521,9 @@ The legal pages are merged into this branch, so the rows of Settings open them. 
 - [ ] **One case reads worse than it is:** the server erased, but its answer never arrived. The next start gets 401 and the person is told the server "may still hold" their data. The app cannot tell the two apart. Could `DELETE /v1/demo` answer the old key once more with "already erased"?
 - [ ] **Two new notes are not named in the privacy policy:** `kucino-cloud-empty` and `kucino-erase-lost`. The policy speaks of "a few notes the app keeps for itself" and of the one note of an erasing. The texts are pinned and were not changed here.
 - [ ] **The copy waits 4 seconds for the server**, not 10, and the file says when that part is missing.
-- [ ] **Not done:** a second open tab is not told that the data was erased, "Your data" still has five paragraphs, and the search hint is still cut at its last letter at 200 percent text and 320 px.
+- [x] **Done afterwards:** a second open tab is told that the data was erased (a message `{ erased: number }` on the channel `kucino-demo-profile`, before the old one), and the search hint is "Find".
+- [ ] **The privacy policy says something the code does not do.** It reads "The country your device’s time zone belongs to … This comes from the time zone setting." `placeOf()` in `apps/mobile/plan/wish.ts` knows three time zones (Manila, Rome, London) and otherwise sends the country of the browser's language. "Your data" now says "a country taken from your time zone or language". The pinned legal text in `content/legal/documents.json` was not changed here and has to follow.
+- [ ] **"Your data" still has five lines.** Each is true of the code as read on 28 December; the two about a plan became one, and "Kucino never asks where you are." stands alone. It names what a plan sends in general words ("what you asked for, your answers and allergies, the hour and a country"), not field by field; the policy has the list.
 ## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
 
 (Sections 43 to 46 belong to work that is still on other branches.)

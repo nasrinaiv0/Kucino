@@ -33,7 +33,8 @@ export function settingsPage({ again, back, ...doing }: Actions): Page {
   const hint = t('Search settings', 'Maghanap sa mga setting', 'Cerca nelle impostazioni')
   const field = el('input')
   field.type = 'search'
-  field.placeholder = hint
+  // One word under the heading "Settings": the longer one was cut where the text is very large.
+  field.placeholder = t('Find', 'Hanapin', 'Trova')
   field.autocomplete = 'off'
   field.spellcheck = false
   field.enterKeyHint = 'search'

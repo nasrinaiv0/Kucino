@@ -42,7 +42,7 @@ test('someone new finds what they answered, nothing invented, and one thing to d
   await expect(page).toHaveTitle('Me · Kucino')
   await expect(page.getByRole('button', { name: 'How you eat: Anything' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Allergies None chosen' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Countries you love All countries' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Countries you love: All countries' })).toBeVisible()
   // The three answers are one group, and nothing else is in it.
   await expect(part(page, 'What you told Kucino').getByRole('button')).toHaveCount(3)
   // Where it is kept is one line. What is on the server is said, and the rest is one tap away.
@@ -192,6 +192,10 @@ test('without a connection it says so and offers to try again, and never claims 
   await part(page, 'Dishes you love').getByRole('button', { name: 'Try again' }).press('Enter')
   await expect(page.locator('.me-says')).toHaveText('No connection.')
   await context.setOffline(false)
+  // The page asks again by itself now, and the server still fails it. That is not a lost connection.
+  await expect(part(page, 'Dishes you cooked').getByRole('button')).toHaveText(
+    /Kucino did not answer\..*Try again/,
+  )
   await cooked(page, [['adobo', '4']])
   await part(page, 'Dishes you cooked').getByRole('button', { name: 'Try again' }).press('Enter')
   await expect(part(page, 'Dishes you cooked').getByRole('button')).toContainText('Chicken Adobo')

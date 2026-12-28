@@ -122,7 +122,11 @@ test.describe('Profile lifecycle', () => {
     await sheet.getByRole('button', { name: 'Erase it' }).click()
     await expect(sheet).toContainText(SERVER_TOO)
     await expect(other.getByRole('dialog')).toHaveCount(0)
-    await expect(other.getByRole('button', { name: 'Try again' })).toBeVisible()
+    // The other tab is told why it is empty. "This did not open" would send someone looking for a fault.
+    await expect(other.getByText('Your data was erased on this device.')).toBeVisible()
+    await expect(other.getByText('This did not open.')).toHaveCount(0)
+    await expect(other.getByRole('button', { name: 'Try again' })).toHaveCount(0)
+    await expect(other.getByRole('button', { name: 'Start again' })).toBeVisible()
     await sheet.getByRole('button', { name: 'Start again' }).click()
     await afresh(page)
     await recipe(page)
