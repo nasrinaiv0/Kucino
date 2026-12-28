@@ -1,9 +1,14 @@
 import type { Locale } from './cooking.ts'
-import type { Macro } from './nutrition.ts'
+import type { Health } from './health.ts'
+import type { Macro, Nutrition } from './nutrition.ts'
 import type { Amount, Local } from './recipe.ts'
 
-/** What a book says one serving holds: kcal, and grams for the rest. */
-export type Stated = Record<'energy' | Macro | 'saturated' | 'fibre', number>
+/**
+ * What one serving holds: kcal, and grams for the rest. A book gives no sugar and no sodium (in
+ * milligrams): they are here only where Kucino worked the serving out from the food tables.
+ */
+export type Stated = Record<'energy' | Macro | 'saturated' | 'fibre', number> &
+  Partial<Record<'sugar' | 'sodium', number>>
 export type Minutes =
   | { prep: number; cook: number; wait: number }
   /** A book that gives one time for everything. The wait is an estimate, told in words by `rest`. */
@@ -52,8 +57,13 @@ export type ServedDraft = Pick<Draft, 'id' | 'serves' | 'minutes'> & {
   portion: string | null
   /** The title of the owner's book it was taken from. */
   book: string | null
-  /** For one serving, however many are cooked. `shares` is how much of the energy each brings, in percent. */
-  nutrition: { amounts: Stated; shares: Record<Macro, number> } | null
+  /**
+   * For one serving, however many are cooked. `shares` is how much of the energy each brings, in
+   * percent. `source` is the food tables it was worked out from, and null where the book says it.
+   */
+  nutrition: { amounts: Stated; shares: Record<Macro, number>; source: Nutrition['source'] | null } | null
+  /** How healthy it is, from the recipe's own amounts. Null where that cannot be worked out. */
+  health: Health | null
   parts: { name: string | null; lines: { food: string; how: string; measurement: string }[] }[]
   steps: { text: string; minutes: number | null }[]
 }

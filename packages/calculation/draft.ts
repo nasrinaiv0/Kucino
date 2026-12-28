@@ -28,7 +28,8 @@ export function serveDraft(draft: Draft, portions: string, locale: Locale): Serv
     ...{ about: say(draft.about), drink: told(draft.drink), safety: say(draft.safety) },
     ...{ rest: told(draft.rest), place: told(draft.place), portion: told(draft.portion) },
     book: draft.book?.title ?? null,
-    nutrition: amounts ? { amounts, shares: shareOut(amounts) } : null,
+    nutrition: amounts ? { amounts, shares: shareOut(amounts), source: null } : null,
+    health: null,
     parts: draft.parts.map(({ name, lines }) => ({
       name: name && say(name),
       lines: lines.map(({ food, how, amount, also }) => {
