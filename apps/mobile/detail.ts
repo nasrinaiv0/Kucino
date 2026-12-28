@@ -24,7 +24,7 @@ import {
   ShieldCheck,
   Tiles,
   Timer,
-  WarningCircle,
+  Warning,
 } from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
@@ -122,12 +122,7 @@ export function warnings(r: Recipe) {
     el('h3', '', icon(ShieldCheck, 20), t('Food safety', 'Kaligtasan sa pagkain', 'Sicurezza alimentare')),
     el('p', '', local(r.safety)),
     link(r.safetyURL, t('Safety guidance', 'Patnubay sa kaligtasan', 'Indicazioni di sicurezza')),
-    el(
-      'h3',
-      '',
-      icon(WarningCircle, 19),
-      t('Allergens to check', 'Mga allergen', 'Allergeni da controllare'),
-    ),
+    el('h3', '', icon(Warning, 19), t('Allergens to check', 'Mga allergen', 'Allergeni da controllare')),
     el('ul', 'tags', ...r.allergens.map((a) => el('li', '', local(a)))),
     el(
       'p',

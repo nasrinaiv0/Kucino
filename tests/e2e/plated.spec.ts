@@ -57,3 +57,19 @@ test('its photos are all still there, and a model that does not come leaves the 
   await page.getByRole('link', { name: 'Explore', exact: true }).first().click()
   await expect(plate(page)).toHaveCount(0)
 })
+for (const [id, name, tier] of [
+  ['galbi', 'Galbi', 'full'],
+  ['masala_dosa', 'Masala Dosa', 'lite'],
+] as const)
+  test(`${name}, rebuilt with wet, clear and metal parts, stands on its page and turns`, async ({ page }) => {
+    const faults: string[] = []
+    page.on('console', (line) => line.type() === 'error' && faults.push(line.text()))
+    await page.goto(`/?quality=${tier}#/dish/${id}`)
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible()
+    await assembled(page)
+    const before = await yaw(page)
+    await page.getByRole('img', { name: `${name}. Drag to turn, pinch to zoom.` }).focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(() => yaw(page)).toBeGreaterThan(before + 10)
+    expect(faults).toEqual([])
+  })
