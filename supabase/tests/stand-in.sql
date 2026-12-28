@@ -7,7 +7,8 @@ create role supabase_auth_admin nologin noinherit;
 create role owner_like nologin bypassrls;
 grant anon, authenticated to owner_like;
 create schema auth authorization supabase_auth_admin;
-create table auth.users (id uuid primary key, email text);
+create table auth.users (id uuid primary key, email varchar(255), created_at timestamptz default now(),
+  last_sign_in_at timestamptz);
 alter table auth.users owner to supabase_auth_admin;
 create table auth.sessions (id uuid primary key, user_id uuid not null references auth.users (id) on delete cascade);
 alter table auth.sessions owner to supabase_auth_admin;
