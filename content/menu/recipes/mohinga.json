@@ -1,0 +1,460 @@
+{
+  "id": "mohinga",
+  "about": {
+    "en": "Thick fish soup with lemongrass over thin rice noodles. Topped with egg, crisp split pea fritters, coriander and lime.",
+    "fil": "Malapot na sabaw ng isda na may tanglad sa ibabaw ng manipis na rice noodles. May itlog, malutong na okoy na split peas, wansoy at dayap.",
+    "it": "Zuppa densa di pesce alla citronella su sottili spaghetti di riso. Con uovo, frittelle croccanti di piselli spezzati, coriandolo e lime."
+  },
+  "drink": {
+    "en": "Green tea",
+    "fil": "Green tea",
+    "it": "Tè verde"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 45,
+    "cook": 75,
+    "wait": 240
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Fish soup",
+        "fil": "Sabaw ng isda",
+        "it": "Zuppa di pesce"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White fish fillets",
+            "fil": "Fillet ng puting isda",
+            "it": "Filetti di pesce bianco"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "catfish if you can",
+            "fil": "hito kung meron",
+            "it": "pesce gatto se lo trovi"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "2 bruised whole, 2 chopped fine",
+            "fil": "2 pinitpit nang buo, 2 tinadtad nang pino",
+            "it": "2 schiacciati interi, 2 tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Turmeric (luyang dilaw)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "half for the fish, half for the paste",
+            "fil": "kalahati sa isda, kalahati sa paste",
+            "it": "metà per il pesce, metà per il soffritto"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the soup",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per la zuppa"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallot (o maliit na sibuyas)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "4 chopped, 6 left whole",
+            "fil": "4 tinadtad, 6 buo",
+            "it": "4 tritati, 6 interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "soaked in hot water",
+            "fil": "binabad sa mainit na tubig",
+            "it": "ammollati in acqua calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Chilli powder",
+            "fil": "Chili powder",
+            "it": "Peperoncino in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil for the paste",
+            "fil": "Mantika para sa paste",
+            "it": "Olio per il soffritto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted rice powder",
+            "fil": "Tinostang giniling na bigas",
+            "it": "Farina di riso tostato"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Chickpea flour",
+            "fil": "Chickpea flour (harinang garbanzos)",
+            "it": "Farina di ceci"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water for the flours",
+            "fil": "Malamig na tubig para sa harina",
+            "it": "Acqua fredda per le farine"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana stem",
+            "fil": "Ubod ng saging",
+            "it": "Fusto di banano (cuore)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tender centre, in rounds",
+            "fil": "malambot na gitna, hiwang pabilog",
+            "it": "il centro tenero, a rondelle"
+          }
+        },
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Split pea fritters",
+        "fil": "Okoy na split peas",
+        "it": "Frittelle di piselli spezzati"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Yellow split peas",
+            "fil": "Dilaw na split peas",
+            "it": "Piselli gialli spezzati"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking the peas",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice flour",
+            "fil": "Harinang bigas",
+            "it": "Farina di riso"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the batter",
+            "fil": "Tubig para sa batter",
+            "it": "Acqua per la pastella"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantikang pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Thin rice noodles",
+            "fil": "Manipis na rice noodles",
+            "it": "Spaghetti di riso sottili"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for eggs and noodles",
+            "fil": "Tubig para sa itlog at noodles",
+            "it": "Acqua per uova e spaghetti"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwang pa-wedge",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the split peas in their water for at least 4 hours, until you can bite one through. Drain well.",
+        "fil": "Ibabad ang split peas sa tubig nito nang 4 na oras o higit pa, hanggang kaya nang kagatin. Patuluing mabuti.",
+        "it": "Metti in ammollo i piselli nella loro acqua per almeno 4 ore, finché si spezzano con i denti. Scolali bene."
+      },
+      "minutes": 240
+    },
+    {
+      "text": {
+        "en": "Simmer fish with whole lemongrass, half the turmeric and soup water until white and flaking. Lift it out, flake, remove skin and bones.",
+        "fil": "Pakuluan nang mahina ang isda kasama ang buong tanglad, kalahati ng turmeric at tubig ng sabaw hanggang pumuti at maghimay. Hanguin, himayin, alisin ang balat at tinik.",
+        "it": "Sobbolli il pesce con la citronella intera, metà curcuma e l'acqua della zuppa finché è bianco e si sfalda. Toglilo, sfaldalo, leva pelle e lische."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Pound chopped lemongrass and shallot, garlic, ginger and soaked chillies. Fry in paste oil with chilli powder, turmeric and fish.",
+        "fil": "Dikdikin ang tinadtad na tanglad at shallot, bawang, luya at sili. Igisa sa mantika ng paste kasama ang chili powder, turmeric at isda.",
+        "it": "Pesta citronella e scalogni tritati, aglio, zenzero e peperoncini. Soffriggi nell'olio con peperoncino in polvere, curcuma e pesce."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Toast the chickpea flour in a dry pan until nutty. Whisk it with rice powder and cold water.",
+        "fil": "I-toast ang chickpea flour sa tuyong kawali hanggang bumango. Haluin kasama ang giniling na bigas at malamig na tubig.",
+        "it": "Tosta la farina di ceci senza olio finché profuma. Stemperala con la farina di riso tostato nell'acqua fredda."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Add flour mix, fried fish mix, banana stem, whole shallots and fish sauce to the broth. Simmer, stirring often.",
+        "fil": "Ilagay sa sabaw ang tinunaw na harina, iginisang isda, ubod ng saging, buong shallot at patis. Pakuluan nang mahina, haluin nang madalas.",
+        "it": "Unisci al brodo le farine, il soffritto di pesce, il banano, gli scalogni interi e la salsa di pesce. Sobbolli mescolando."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Mix peas, rice flour, salt and batter water. Heat the frying oil to 180 °C. Fry flat spoonfuls in batches until crisp. Drain.",
+        "fil": "Haluin ang split peas, harinang bigas, asin at tubig ng batter. Painitin ang mantikang pamprito sa 180 °C. Iprito nang pa-kutsara at pipi, paunti-unti, hanggang lumutong. Patuluin.",
+        "it": "Mescola piselli, farina di riso, sale e acqua della pastella. Scalda l'olio per friggere a 180 °C. Friggi cucchiaiate schiacciate, poche alla volta, finché croccanti. Scola."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Boil the eggs in the water for 10 minutes, then peel. Cook the noodles in the same water as the packet says.",
+        "fil": "Ilaga ang itlog sa tubig nang 10 minuto, saka balatan. Lutuin ang noodles sa parehong tubig ayon sa pakete.",
+        "it": "Fai bollire le uova nell'acqua per 10 minuti e sgusciale. Cuoci gli spaghetti nella stessa acqua come dice la confezione."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Take the lemongrass stalks out of the soup. Put noodles in bowls and ladle over hot soup. Add halved eggs, fritters, coriander and lime.",
+        "fil": "Alisin ang buong tanglad sa sabaw. Ilagay ang noodles sa mangkok at sabawan nang mainit. Dagdagan ng hinating itlog, okoy, wansoy at dayap.",
+        "it": "Togli i gambi di citronella dalla zuppa. Metti gli spaghetti nelle ciotole e copri con zuppa calda. Aggiungi uova a metà, frittelle, coriandolo e lime."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Fish is done at 63 °C, when it turns white and flakes. Check carefully for bones. Never leave frying oil alone. Refrigerate leftover soup, eggs and noodles within 2 hours and boil the soup again.",
+    "fil": "Luto ang isda sa 63 °C, kapag maputi at naghihimay. Suriing mabuti kung may tinik. Huwag iwan ang mainit na mantika. Ilagay sa ref ang tirang sabaw, itlog at noodles sa loob ng 2 oras at pakuluan ulit ang sabaw.",
+    "it": "Il pesce è cotto a 63 °C, quando è bianco e si sfalda. Controlla bene le lische. Non lasciare l'olio caldo incustodito. Metti in frigo zuppa, uova e spaghetti avanzati entro 2 ore e fai ribollire la zuppa."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/mohinga/hbuscxazn",
+      "title": "Mohinga (SBS Food)"
+    },
+    {
+      "url": "https://www.deliciousmagazine.co.uk/recipes/mohinga-burmese-fish-soup/",
+      "title": "Mohinga, Burmese fish soup (delicious. magazine)"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mohinga",
+      "title": "Mohinga (Wikipedia)"
+    }
+  ],
+  "unsure": "There is only an ingredients picture. The pale rounds are read as banana stem. The amber bottle is read as fish sauce. Some recipes add shrimp paste; it is not used. Only search extracts were read. Nobody has cooked this yet."
+}

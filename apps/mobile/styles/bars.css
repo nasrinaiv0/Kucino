@@ -97,11 +97,19 @@
   }
   .tabs,
   .fold {
-    /* A little clearer than a sheet: it carries marks, not words. */
-    --glass: color-mix(in srgb, var(--paper) 72%, transparent);
+    /* Clearer than a sheet: it carries marks, not words. */
+    --glass: color-mix(in srgb, var(--paper) 62%, transparent);
     transition:
       opacity 0.22s var(--ease),
       transform 0.5s var(--spring);
+  }
+  /* On clearer glass the accent goes some way to the ink, and so stands out from dark food better
+     than it did on whiter glass. The kit's glass has colours of its own (styles/material.css). */
+  :root:not([data-appearance="dark"]) :is(.tabs, .fold):not([data-lg-tone]) {
+    --mark: color-mix(in srgb, var(--cinnamon) 55%, var(--roast));
+  }
+  :root[data-appearance="dark"] :is(.tabs, .fold) {
+    --glass: color-mix(in srgb, var(--paper) 72%, transparent);
   }
   .tabs {
     position: absolute;

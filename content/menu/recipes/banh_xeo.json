@@ -1,0 +1,431 @@
+{
+  "id": "banh_xeo",
+  "about": {
+    "en": "Crisp yellow rice crepes filled with shrimp, pork belly, mung beans and bean sprouts. Wrapped in lettuce and herbs and dipped in lime fish sauce.",
+    "fil": "Malutong at dilaw na rice crepe na may hipon, liempo, monggo at toge. Ibinabalot sa lettuce at dahon-dahon at isinasawsaw sa patis na may dayap.",
+    "it": "Crêpe di riso gialle e croccanti ripiene di gamberi, pancetta, fagioli mung e germogli. Si avvolgono in lattuga ed erbe e si intingono in salsa di pesce al lime."
+  },
+  "drink": {
+    "en": "Iced jasmine tea",
+    "fil": "Iced jasmine tea",
+    "it": "Tè al gelsomino freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 50,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Batter",
+        "fil": "Batter",
+        "it": "Pastella"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Rice flour",
+            "fil": "Harina ng bigas (rice flour)",
+            "it": "Farina di riso"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "not glutinous",
+            "fil": "hindi malagkit",
+            "it": "non glutinoso"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the batter",
+            "fil": "Tubig para sa batter",
+            "it": "Acqua per la pastella"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a rondelle"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling",
+        "fil": "Palaman",
+        "it": "Ripieno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Split yellow mung beans",
+            "fil": "Hinating dilaw na monggo",
+            "it": "Fagioli mung gialli decorticati"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the mung beans",
+            "fil": "Tubig para sa monggo",
+            "it": "Acqua per i fagioli mung"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Shrimp",
+            "fil": "Hipon",
+            "it": "Gamberi"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and cleaned",
+            "fil": "binalatan at nilinis",
+            "it": "sgusciati e puliti"
+          }
+        },
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta fresca"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thin slices",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "affettata"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di fagioli mung"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed and dried",
+            "fil": "hinugasan at pinatuyo",
+            "it": "lavati e asciugati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dipping sauce and to serve",
+        "fil": "Sawsawan at panghain",
+        "it": "Salsa e per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fish sauce",
+            "fil": "Patis",
+            "it": "Salsa di pesce"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the sauce",
+            "fil": "para sa sawsawan",
+            "it": "per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuti"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritati"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled carrot and white radish",
+            "fil": "Atsarang carrot at labanos",
+            "it": "Carota e daikon in agrodolce"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronti"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce and mustard leaves",
+            "fil": "Lettuce at dahon ng mustasa",
+            "it": "Lattuga e foglie di senape"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Mint and perilla leaves",
+            "fil": "Mint at perilla",
+            "it": "Menta e perilla"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the mung beans in half of their water, then drain. Simmer in the rest until soft and dry.",
+        "fil": "Ibabad ang monggo sa kalahati ng tubig nito, saka patuluin. Pakuluan sa natirang tubig hanggang lumambot at matuyo.",
+        "it": "Ammolla i fagioli mung in metà della loro acqua, poi scolali. Cuocili nel resto finché sono morbidi e asciutti."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Whisk rice flour, turmeric, salt, coconut milk, batter water and spring onion until smooth. Let it rest.",
+        "fil": "Batihin ang rice flour, turmeric, asin, gata, tubig at dahon ng sibuyas hanggang makinis. Hayaang magpahinga.",
+        "it": "Sbatti farina di riso, curcuma, sale, latte di cocco, acqua e cipollotti finché è liscio. Lascia riposare."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Stir the fish sauce and sugar into the warm water. Add lime juice, garlic and chillies.",
+        "fil": "Tunawin ang patis at asukal sa maligamgam na tubig. Ilagay ang katas ng dayap, bawang at sili.",
+        "it": "Sciogli salsa di pesce e zucchero nell'acqua tiepida. Aggiungi succo di lime, aglio e peperoncini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry pork and onion in a little oil until browned, with no pink left. Add the shrimp until pink all through. Take everything out.",
+        "fil": "Igisa ang baboy at sibuyas sa kaunting mantika hanggang mag-brown at wala nang pink ang baboy. Ilagay ang hipon hanggang pumula pati loob. Hanguin lahat.",
+        "it": "Rosola maiale e cipolla in poco olio finché la carne è dorata, senza parti rosa. Aggiungi i gamberi finché sono rosa anche dentro. Togli tutto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Oil a hot non-stick pan. Stir the batter, pour in about 1/6 of it and swirl it thin to the edges.",
+        "fil": "Lagyan ng mantika ang mainit na non-stick pan. Haluin ang batter, ibuhos ang mga 1/6 nito at ikalat nang manipis hanggang gilid.",
+        "it": "Ungi una padella antiaderente calda. Mescola la pastella, versane circa 1/6 e ruota per stenderla sottile fino ai bordi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put some shrimp, pork, mung beans and sprouts on one half. Cover until the sprouts are soft, then uncover until crisp.",
+        "fil": "Maglagay ng parte ng hipon, baboy, monggo at toge sa kalahati. Takpan hanggang lumambot ang toge, saka buksan hanggang lumutong.",
+        "it": "Metti una parte di gamberi, maiale, fagioli e germogli su una metà. Copri finché i germogli sono morbidi, poi scopri finché è croccante."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fold the crepe over and slide it out. Make 5 more the same way with the remaining oil, batter and filling.",
+        "fil": "Tiklupin ang crepe at ilipat sa plato. Gumawa pa ng 5 sa natirang mantika, batter at palaman.",
+        "it": "Piega la crêpe e falla scivolare nel piatto. Preparane altre 5 allo stesso modo con l'olio, la pastella e il ripieno rimasti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve at once with the leaves, herbs, pickles and sauce. Wrap a piece in a leaf and dip.",
+        "fil": "Ihain agad kasama ang lettuce, dahon, atsara at sawsawan. Ibalot ang piraso sa dahon at isawsaw.",
+        "it": "Servi subito con foglie, erbe, verdure in agrodolce e salsa. Avvolgi un pezzo in una foglia e intingi."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the shrimp until pink all through and the pork to at least 63 °C, then let it rest 3 minutes. Wash leaves and sprouts well; people who are pregnant, old or ill should cook sprouts fully. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang hipon hanggang pink hanggang loob at ang baboy nang hindi bababa sa 63 °C, saka ipahinga nang 3 minuto. Hugasang mabuti ang dahon at toge; dapat lutuin nang husto ang toge para sa buntis, matanda o may sakit. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci i gamberi finché sono rosa anche dentro e il maiale ad almeno 63 °C, poi fallo riposare 3 minuti. Lava bene foglie e germogli; in gravidanza, per anziani o malati cuoci del tutto i germogli. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/vietnamese-banh-xeo",
+      "title": "vietnamese banh xeo (SBS)"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/12581-banh-xeo-sizzling-vietnamese-crepes",
+      "title": "Banh Xeo, sizzling Vietnamese crepes (America's Test Kitchen)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/sizzling-saigon-crepes-recipe-1938838",
+      "title": "Sizzling Saigon Crepes"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones chosen here. The pickles are bought or made ahead. The shrimp in the picture have shells and heads; they are peeled here. There is only the ingredients picture. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

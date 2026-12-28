@@ -1,0 +1,435 @@
+{
+  "id": "jaffna_crab_curry",
+  "about": {
+    "en": "Crab in a dark, peppery curry with roasted spices, coconut and tamarind, finished with moringa leaves. Served with string hoppers or rice.",
+    "fil": "Alimango sa maitim at mapamintang curry na may tinostang pampalasa, niyog at sampalok, may dahon ng malunggay. Kasama ang string hoppers o kanin.",
+    "it": "Granchio in un curry scuro e pepato con spezie tostate, cocco e tamarindo, finito con foglie di moringa. Servito con string hoppers o riso."
+  },
+  "drink": {
+    "en": "Fresh lime juice with water",
+    "fil": "Sariwang katas ng dayap sa tubig",
+    "it": "Acqua e succo di lime fresco"
+  },
+  "place": {
+    "en": "Jaffna",
+    "fil": "Jaffna",
+    "it": "Jaffna"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 45,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Mud crabs",
+            "fil": "Alimango",
+            "it": "Granchi di mangrovia"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "alive when bought",
+            "fil": "buhay kapag binili",
+            "it": "vivi all'acquisto"
+          }
+        },
+        {
+          "food": {
+            "en": "Tamarind",
+            "fil": "Sampalok",
+            "it": "Tamarindo"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "seedless pulp",
+            "fil": "laman na walang buto",
+            "it": "polpa senza semi"
+          }
+        },
+        {
+          "food": {
+            "en": "Hot water",
+            "fil": "Mainit na tubig",
+            "it": "Acqua calda"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the tamarind",
+            "fil": "para sa sampalok",
+            "it": "per il tamarindo"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "10",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Curry leaves",
+            "fil": "Dahon ng curry",
+            "it": "Foglie di curry"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan leaves",
+            "fil": "Dahon ng pandan",
+            "it": "Foglie di pandano"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "tied in knots",
+            "fil": "itinali",
+            "it": "annodate"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slit",
+            "fil": "hiniwa sa gitna",
+            "it": "incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Moringa leaves",
+            "fil": "Dahon ng malunggay",
+            "it": "Foglie di moringa"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "picked from the stalks",
+            "fil": "himay na",
+            "it": "staccate dai rametti"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in wedges",
+            "fil": "hiniwa",
+            "it": "a spicchi"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Roasted spices",
+        "fil": "Tinostang pampalasa",
+        "it": "Spezie tostate"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Grated coconut",
+            "fil": "Kinayod na niyog",
+            "it": "Cocco grattugiato"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fennel seeds",
+            "fil": "Fennel seeds (haras)",
+            "it": "Semi di finocchio"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Pamintang buo",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Fenugreek seeds",
+            "fil": "Fenugreek",
+            "it": "Semi di fieno greco"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Roasted curry powder",
+            "fil": "Roasted curry powder (Jaffna o Sri Lankan)",
+            "it": "Curry in polvere tostato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "String hoppers or cooked rice",
+            "fil": "String hoppers o kanin",
+            "it": "String hoppers o riso cotto"
+          },
+          "amount": null,
+          "how": {
+            "en": "for serving",
+            "fil": "panghain",
+            "it": "per servire"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Have the crabs killed and cleaned. Remove the gills, halve the bodies and crack the claws.",
+        "fil": "Ipapatay at ipalinis ang alimango. Alisin ang hasang, hatiin ang katawan at biyakin ang sipit.",
+        "it": "Fai uccidere e pulire i granchi. Togli le branchie, taglia i corpi a metà e schiaccia le chele."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Soak the tamarind in the hot water. Squeeze it and strain out the fibres.",
+        "fil": "Ibabad ang sampalok sa mainit na tubig. Pigain at salain ang himaymay.",
+        "it": "Ammolla il tamarindo nell'acqua calda. Strizzalo e filtra le fibre."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Toast coconut until brown, then seeds, peppercorns and dried chillies. Grind with a little of the water.",
+        "fil": "I-toast ang niyog hanggang brown, saka ang mga buto, paminta at tuyong sili. Gilingin na may kaunti sa tubig.",
+        "it": "Tosta il cocco finché è bruno, poi semi, pepe e peperoncini secchi. Macina con un po' dell'acqua."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fry shallots, garlic, curry leaves and pandan in the oil until golden.",
+        "fil": "Igisa ang shallots, bawang, dahon ng curry at pandan sa mantika hanggang mag-golden.",
+        "it": "Soffriggi scalogni, aglio, foglie di curry e pandano nell'olio finché sono dorati."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add curry powder, ground spices, tamarind juice, the rest of the water, chillies and salt. Simmer.",
+        "fil": "Ilagay ang curry powder, giniling na pampalasa, katas ng sampalok, natirang tubig, sili at asin. Pakuluan nang mahina.",
+        "it": "Unisci curry, spezie macinate, succo di tamarindo, il resto dell'acqua, peperoncini e sale. Sobbolli."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the crab. Cover and simmer, turning once, until shells are orange and the meat is white all through.",
+        "fil": "Ilagay ang alimango. Takpan at pakuluan, baligtarin nang minsan, hanggang orange ang shell at puti ang laman hanggang loob.",
+        "it": "Aggiungi il granchio. Copri e sobbolli, girando una volta, finché il guscio è arancione e la polpa bianca fino al centro."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir in coconut milk and moringa. Warm gently until the leaves are soft.",
+        "fil": "Ihalo ang gata at malunggay. Initin nang mahina hanggang lumambot ang dahon.",
+        "it": "Unisci latte di cocco e moringa. Scalda piano finché le foglie sono morbide."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Serve hot with lime wedges and string hoppers or rice.",
+        "fil": "Ihain nang mainit kasama ang dayap at string hoppers o kanin.",
+        "it": "Servi caldo con spicchi di lime e string hoppers o riso."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Buy live, lively crabs and cook them the day they are killed, until the meat is opaque all through. Warm a clay pot slowly, and fridge leftovers within 2 hours.",
+    "fil": "Bumili ng buhay at magalaw na alimango at lutuin sa araw na pinatay, hanggang puti at luto hanggang loob. Dahan-dahang painitin ang palayok, at i-ref ang tira sa loob ng 2 oras.",
+    "it": "Compra granchi vivi e vivaci e cuocili il giorno stesso, finché la polpa è opaca fino al centro. Scalda piano il coccio e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/jaffna-crab-curry/kdmb8rn5b",
+      "title": "Jaffna crab curry"
+    },
+    {
+      "url": "https://www.splendidtable.org/story/2022/12/16/jaffna-crab-curry",
+      "title": "Jaffna crab curry"
+    },
+    {
+      "url": "https://www.maggi.lk/recipes/maggi-jaffna-crab-curry-recipe",
+      "title": "Jaffna Crab Curry"
+    }
+  ],
+  "unsure": "The brown powder in the picture is taken to be roasted curry powder. Oil, water and salt are not shown. The string hoppers, coconut sambol and dal in the pictures are sides with no recipe. Only search extracts were read. Nobody has cooked this."
+}

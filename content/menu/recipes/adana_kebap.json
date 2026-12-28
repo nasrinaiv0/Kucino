@@ -1,0 +1,277 @@
+{
+  "id": "adana_kebap",
+  "about": {
+    "en": "Long, juicy minced lamb kebabs with red pepper, grilled on flat skewers. Served on lavash with sumac onions, grilled tomatoes and chillies.",
+    "fil": "Mahaba at makatas na kebab na giniling na tupa na may pulang pepper, inihaw sa patag na tuhog. Kasama ang lavash, sibuyas na may sumac, inihaw na kamatis at sili.",
+    "it": "Lunghi kebab succosi di agnello macinato con peperone rosso, grigliati su spiedi piatti. Serviti su lavash con cipolle al sumac, pomodori e peperoncini grigliati."
+  },
+  "drink": {
+    "en": "Ayran, a salted yogurt drink",
+    "fil": "Ayran (maalat na yogurt drink)",
+    "it": "Ayran (bevanda di yogurt salata)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 20,
+    "wait": 60
+  },
+  "place": {
+    "en": "Adana",
+    "fil": "Adana",
+    "it": "Adana"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Kebabs",
+        "fil": "Kebab",
+        "it": "Kebab"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Minced lamb",
+            "fil": "Giniling na tupa",
+            "it": "Agnello macinato"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, not very fatty, very cold",
+            "fil": "halal, hindi masyadong mataba, napakalamig",
+            "it": "halal, non troppo grasso, ben freddo"
+          }
+        },
+        {
+          "food": {
+            "en": "Lamb tail fat",
+            "fil": "Taba ng buntot ng tupa",
+            "it": "Grasso di coda di agnello"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in tiny dice; or other halal lamb fat",
+            "fil": "halal, hiniwang maliliit na kubo; o ibang halal na taba ng tupa",
+            "it": "halal, a dadini minuscoli; o altro grasso di agnello halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper, long and sweet",
+            "fil": "Mahabang pulang bell pepper",
+            "it": "Peperone rosso lungo e dolce"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped very fine",
+            "fil": "tinadtad nang pinong-pino",
+            "it": "tritato finissimo"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper flakes (pul biber)",
+            "fil": "Red pepper flakes (pul biber)",
+            "it": "Peperoncino in fiocchi (pul biber)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "1 1/2 tsp for the meat, the rest for the onions",
+            "fil": "1 1/2 tsp sa karne, ang natira sa sibuyas",
+            "it": "1 1/2 tsp per la carne, il resto per le cipolle"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Pang-serve",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Red onions",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolle rosse"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin half rings",
+            "fil": "hiniwang manipis na kalahating bilog",
+            "it": "a mezzelune sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac (maasim na pulang pampalasa)",
+            "it": "Sumac"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves",
+            "fil": "dahon",
+            "it": "in foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies, long",
+            "fil": "Mahabang siling berde",
+            "it": "Peperoncini verdi lunghi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Lavash or thin flatbread",
+            "fil": "Lavash o manipis na tinapay",
+            "it": "Lavash o pane piatto sottile"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Squeeze the chopped red pepper dry. Knead it with the lamb, fat, pepper flakes and 1 1/2 tsp salt until sticky.",
+        "fil": "Pigain ang tinadtad na pulang pepper. Masahin kasama ang tupa, taba, pepper flakes at 1 1/2 tsp asin hanggang dumikit-dikit.",
+        "it": "Strizza il peperone tritato. Impastalo con agnello, grasso, fiocchi di peperoncino e 1 1/2 tsp sale finché è appiccicoso."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cover the meat and chill it, so it stays on the skewers.",
+        "fil": "Takpan ang karne at palamigin, para hindi malaglag sa tuhog.",
+        "it": "Copri la carne e mettila in frigo, così resta sugli spiedi."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "With wet hands, press the meat into 4 long, flat kebabs on wide flat metal skewers. Pinch ridges along them.",
+        "fil": "Basain ang kamay at ihulma ang karne sa 4 na mahaba at patag na kebab sa malapad na bakal na tuhog. Gumawa ng mga guhit.",
+        "it": "Con le mani bagnate, premi la carne su spiedi larghi e piatti: 4 kebab lunghi. Segnali a creste con le dita."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Wash your hands. Rub the onions with the rest of the salt. Mix in the sumac and parsley.",
+        "fil": "Maghugas ng kamay. Lamasin ang sibuyas sa natirang asin. Ihalo ang sumac at parsley.",
+        "it": "Lavati le mani. Massaggia le cipolle con il sale rimasto. Unisci sumac e prezzemolo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the grill or oven grill very hot. Grill the tomatoes and green chillies until soft and charred, then set aside.",
+        "fil": "Painitin nang husto ang ihawan o oven grill. Ihawin ang kamatis at siling berde hanggang lumambot at medyo sunog, saka itabi.",
+        "it": "Scalda molto la griglia o il grill del forno. Cuoci pomodori e peperoncini verdi finché sono morbidi e abbrustoliti, poi mettili da parte."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Grill the kebabs, turning often, until browned and 71 °C in the thickest part, with no pink inside.",
+        "fil": "Ihawin ang kebab, baligtarin nang madalas, hanggang mamula at 71 °C sa pinakamakapal, walang mapula sa loob.",
+        "it": "Griglia i kebab girandoli spesso, finché sono coloriti e a 71 °C nel punto più spesso, senza rosa dentro."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Warm the lavash on the grill for a moment. Serve the kebabs on it with the tomatoes, chillies and onions.",
+        "fil": "Initin sandali ang lavash sa ihawan. Ihain ang kebab sa ibabaw, kasama ang kamatis, sili at sibuyas.",
+        "it": "Scalda un attimo il lavash sulla griglia. Servi i kebab sopra, con pomodori, peperoncini e cipolle."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Cook the minced lamb to 71 °C in the middle; time or colour outside is not proof. Keep raw meat cold and wash hands and tools after it. Use charcoal only outdoors, and fridge leftovers within 2 hours.",
+    "fil": "Lutuin ang giniling na tupa hanggang 71 °C sa gitna; hindi sapat ang oras o kulay sa labas. Panatiling malamig ang hilaw na karne at maghugas ng kamay at gamit pagkatapos. Sa labas ng bahay lang mag-uling, at sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci l'agnello macinato fino a 71 °C al centro: tempo e colore fuori non bastano. Tieni la carne cruda al freddo e lava mani e utensili dopo. Usa la carbonella solo all'aperto e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.themediterraneandish.com/adana-kebabs/",
+      "title": "Adana Kebabs - The Mediterranean Dish"
+    },
+    {
+      "url": "https://www.saveur.com/turkish-ground-lamb-kebabs-recipe",
+      "title": "Adana Kebabs (Turkish Ground Lamb Skewers) - Saveur"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/15644-grilled-adana-style-kebabs",
+      "title": "Grilled Adana-Style Kebabs - America's Test Kitchen"
+    },
+    {
+      "url": "https://vidarbergum.com/recipe/adana-kebab",
+      "title": "Adana kebab (Turkish ground meat kebab) - Vidar Bergum"
+    }
+  ],
+  "unsure": "The white dice in the picture are read as lamb tail fat, which may be hard to buy; other lamb fat works. The picture shows hand chopping with a curved knife; bought minced lamb is used here. There is no picture of the finished dish. Grilling times differ between sources and depend on the grill. Only search extracts were read, and nobody has cooked this yet."
+}

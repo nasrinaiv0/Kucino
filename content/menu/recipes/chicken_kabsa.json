@@ -1,0 +1,441 @@
+{
+  "id": "chicken_kabsa",
+  "about": {
+    "en": "Spiced rice cooked in chicken broth with tomato and dried lime, with chicken on top. Finished with almonds, pine nuts and raisins.",
+    "fil": "Mabangong kanin na niluto sa sabaw ng manok na may kamatis at tuyong lime, may manok sa ibabaw. May almond, pine nut at pasas.",
+    "it": "Riso speziato cotto nel brodo di pollo con pomodoro e lime secco, con il pollo sopra. Finito con mandorle, pinoli e uvetta."
+  },
+  "drink": {
+    "en": "Laban (salted yogurt drink)",
+    "fil": "Laban (maalat na yogurt drink)",
+    "it": "Laban (bevanda di yogurt salata)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 80,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Chicken",
+            "fil": "Manok",
+            "it": "Pollo"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in 4 big pieces with bone",
+            "fil": "halal, 4 malalaking piraso na may buto",
+            "it": "halal, in 4 pezzi grandi con osso"
+          }
+        },
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the pot",
+            "fil": "Tubig para sa kaldero",
+            "it": "Acqua per la pentola"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slit",
+            "fil": "biniyak",
+            "it": "incisi"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato paste",
+            "fil": "Tomato paste",
+            "it": "Concentrato di pomodoro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Karot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Spices",
+        "fil": "Mga pampalasa",
+        "it": "Spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Dried limes",
+            "fil": "Tuyong lime (loomi)",
+            "it": "Lime secchi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "pricked with a knife",
+            "fil": "tinusok ng kutsilyo",
+            "it": "forati col coltello"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon stick",
+            "fil": "Cinnamon stick",
+            "it": "Stecca di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom",
+            "fil": "Cardamom",
+            "it": "Cardamomo verde"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Black peppercorns",
+            "fil": "Buong paminta",
+            "it": "Pepe nero in grani"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "bahagyang dinikdik",
+            "it": "leggermente pestati"
+          }
+        },
+        {
+          "food": {
+            "en": "Saffron",
+            "fil": "Saffron",
+            "it": "Zafferano"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "threads",
+            "fil": "hibla",
+            "it": "in pistilli"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "On top",
+        "fil": "Pang-ibabaw",
+        "it": "Sopra"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Sliced almonds",
+            "fil": "Hiniwang almond",
+            "it": "Mandorle a lamelle"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pine nuts",
+            "fil": "Pine nut",
+            "it": "Pinoli"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Golden raisins",
+            "fil": "Dilaw na pasas",
+            "it": "Uvetta dorata"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the rice in the soaking water for 30 minutes, then drain it.",
+        "fil": "Ibabad ang bigas sa tubig na pambabad ng 30 minuto, saka salain.",
+        "it": "Metti il riso nell'acqua per l'ammollo per 30 minuti, poi scolalo."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Heat most of the ghee in a wide pot. Fry the onion until golden, then add garlic, ginger, chillies and spices.",
+        "fil": "Painitin ang karamihan ng ghee sa malapad na kaldero. Igisa ang sibuyas hanggang ginintuan, saka ang bawang, luya, sili at pampalasa.",
+        "it": "Scalda quasi tutto il ghee in una pentola larga. Rosola la cipolla finché dorata, poi aggiungi aglio, zenzero, peperoncini e spezie."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add tomatoes, tomato paste, salt and chicken. Stir for 5 minutes, then pour in the pot water.",
+        "fil": "Ilagay ang kamatis, tomato paste, asin at manok. Haluin ng 5 minuto, saka ibuhos ang tubig para sa kaldero.",
+        "it": "Aggiungi pomodori, concentrato, sale e pollo. Mescola per 5 minuti, poi versa l'acqua per la pentola."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Cover and simmer 35 minutes, turning the chicken once, until it is 74 °C in the thickest part. Lift it out.",
+        "fil": "Takpan at pakuluan nang mahina ng 35 minuto, baligtarin minsan ang manok, hanggang 74 °C ang pinakamakapal na bahagi. Hanguin ito.",
+        "it": "Copri e cuoci piano 35 minuti, girando il pollo una volta, finché ha 74 °C nel punto più spesso. Toglilo."
+      },
+      "minutes": 35
+    },
+    {
+      "text": {
+        "en": "Stir rice and carrot into the broth. Cover tightly and cook on the lowest heat for 18 minutes.",
+        "fil": "Ihalo ang bigas at karot sa sabaw. Takpang mabuti at lutuin sa pinakamahinang apoy ng 18 minuto.",
+        "it": "Unisci riso e carota al brodo. Copri bene e cuoci al minimo per 18 minuti."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Meanwhile brown the chicken under a hot grill for 8 minutes.",
+        "fil": "Habang niluluto ang kanin, papulahin ang manok sa ilalim ng mainit na grill ng oven ng 8 minuto.",
+        "it": "Intanto fai dorare il pollo sotto il grill caldo per 8 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fry almonds, pine nuts and raisins in the rest of the ghee. Pile rice on a platter with chicken and nuts.",
+        "fil": "Iprito ang almond, pine nut at pasas sa natirang ghee. Ihain ang kanin sa bandehado kasama ang manok at nuts.",
+        "it": "Rosola mandorle, pinoli e uvetta nel ghee rimasto. Servi il riso su un piatto largo con pollo e frutta secca."
+      },
+      "minutes": 3
+    }
+  ],
+  "safety": {
+    "en": "Chicken is done at 74 °C in the thickest part, with no pink near the bone. Wash hands and board after raw chicken. Cool leftover rice quickly and put everything in the fridge within 2 hours.",
+    "fil": "Luto ang manok sa 74 °C sa pinakamakapal na bahagi, walang pink malapit sa buto. Maghugas ng kamay at sangkalan pagkatapos humawak ng hilaw na manok. Palamigin agad ang tirang kanin at i-ref ang lahat sa loob ng 2 oras.",
+    "it": "Il pollo è cotto a 74 °C nel punto più spesso, senza rosa vicino all'osso. Lava mani e tagliere dopo il pollo crudo. Raffredda in fretta il riso avanzato e metti tutto in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.thedeliciouscrescent.com/chicken-kabsa/",
+      "title": "Chicken Kabsa - The Delicious Crescent"
+    },
+    {
+      "url": "https://www.hungrypaprikas.com/chicken-machboos/",
+      "title": "Chicken Machboos (Rice and Chicken Kabsa) - Hungry Paprikas"
+    },
+    {
+      "url": "https://www.thedailymeal.com/recipes/kabsa-spiced-chicken-and-rice-almonds-and-raisins-recipe/",
+      "title": "Kabsa (Spiced Chicken and Rice with Almonds and Raisins) - The Daily Meal"
+    }
+  ],
+  "unsure": "The picture shows two split small chickens; the recipe uses the same weight in 4 pieces so it fits a home pot. Amounts are ordinary ones chosen by us. The drink is our suggestion. Pine nuts are counted with nuts to be careful. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}

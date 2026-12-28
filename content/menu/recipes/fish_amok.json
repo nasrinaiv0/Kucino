@@ -1,0 +1,449 @@
+{
+ "id": "fish_amok",
+ "about": {
+  "en": "White fish in a coconut curry, steamed in banana leaf cups until softly set. Served with steamed rice.",
+  "fil": "Puting isda sa curry na may gata, pinasingawan sa mga tasang dahon ng saging hanggang mamuo nang malambot. Kasama ang mainit na kanin.",
+  "it": "Pesce bianco in un curry al cocco, cotto al vapore in coppette di foglia di banano finché è appena rappreso. Servito con riso al vapore."
+ },
+ "drink": {
+  "en": "Iced lemongrass tea",
+  "fil": "Malamig na tsaa na tanglad",
+  "it": "Tè freddo alla citronella"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 40,
+  "cook": 25,
+  "wait": 15
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "White fish fillet",
+      "fil": "Fillet ng puting isda",
+      "it": "Filetto di pesce bianco"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "firm, no bones, in 3 cm pieces",
+      "fil": "matigas ang laman, walang tinik, hiwang 3 cm",
+      "it": "sodo, senza spine, a pezzi di 3 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Coconut milk",
+      "fil": "Gata",
+      "it": "Latte di cocco"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "full fat",
+      "fil": "purong gata",
+      "it": "intero"
+     }
+    },
+    {
+     "food": {
+      "en": "Egg",
+      "fil": "Itlog",
+      "it": "Uovo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Fish sauce",
+      "fil": "Patis",
+      "it": "Salsa di pesce"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Palm sugar",
+      "fil": "Panutsa o palm sugar",
+      "it": "Zucchero di palma"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinayod",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Noni leaves",
+      "fil": "Dahon ng noni (apatot)",
+      "it": "Foglie di noni"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "young, or use chard",
+      "fil": "mura, o gumamit ng chard",
+      "it": "giovani, oppure usa bietole"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for steaming",
+      "fil": "Tubig na pang-steam",
+      "it": "Acqua per il vapore"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Banana leaf cups",
+      "fil": "Tasang dahon ng saging",
+      "it": "Coppette di foglia di banano"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "about 300 ml each, fixed with toothpicks, or use ramekins",
+      "fil": "mga 300 ml bawat isa, tinusukan ng toothpick, o gumamit ng ramekin",
+      "it": "da circa 300 ml, fermate con stuzzicadenti, o usa stampini"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Curry paste",
+    "fil": "Curry paste",
+    "it": "Pasta di curry"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Dried red chillies",
+      "fil": "Tuyong siling pula",
+      "it": "Peperoncini rossi secchi"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "to soak the chillies",
+      "fil": "pambabad sa sili",
+      "it": "per ammollare i peperoncini"
+     }
+    },
+    {
+     "food": {
+      "en": "Lemongrass",
+      "fil": "Tanglad",
+      "it": "Citronella"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "white part, sliced thin",
+      "fil": "puting bahagi, hiniwa nang manipis",
+      "it": "parte bianca, a rondelle sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Galangal",
+      "fil": "Galangal (langkawas)",
+      "it": "Galanga"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced thin",
+      "fil": "hiniwa nang manipis",
+      "it": "a fettine sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "10",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh turmeric",
+      "fil": "Sariwang luyang dilaw",
+      "it": "Curcuma fresca"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Makrut lime zest",
+      "fil": "Balat ng kaffir lime",
+      "it": "Scorza di lime kaffir"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "kinayod",
+      "it": "grattugiata"
+     }
+    },
+    {
+     "food": {
+      "en": "Shallots",
+      "fil": "Sibuyas tagalog",
+      "it": "Scalogni"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Makrut lime leaves",
+      "fil": "Dahon ng kaffir lime",
+      "it": "Foglie di lime kaffir"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "leaf"
+     },
+     "how": {
+      "en": "cut in hair-thin strips",
+      "fil": "hiniwang kasinnipis ng buhok",
+      "it": "tagliate a filini"
+     }
+    },
+    {
+     "food": {
+      "en": "Red chilli threads",
+      "fil": "Hiniwang pinong siling pula",
+      "it": "Filini di peperoncino rosso"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Lime",
+      "fil": "Lime o dayap",
+      "it": "Lime"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in wedges",
+      "fil": "hiniwa sa apat",
+      "it": "a spicchi"
+     }
+    },
+    {
+     "food": {
+      "en": "White rice",
+      "fil": "Bigas",
+      "it": "Riso bianco"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Soak the chillies in the hot water until soft, then drain.",
+    "fil": "Ibabad ang sili sa mainit na tubig hanggang lumambot, tapos patuluin.",
+    "it": "Ammolla i peperoncini nell'acqua calda finché sono morbidi, poi scolali."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Pound or blend the chillies with all the other paste ingredients until smooth. Loosen with a little of the coconut milk.",
+    "fil": "Dikdikin o i-blender ang sili at lahat ng iba pang sangkap ng paste hanggang makinis. Palabnawin sa kaunti ng gata.",
+    "it": "Pesta o frulla i peperoncini con tutti gli altri ingredienti della pasta fino a renderla liscia. Ammorbidiscila con un po' del latte di cocco."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Set aside 4 tbsp of coconut milk. Mix the rest with paste, egg, fish sauce and sugar.",
+    "fil": "Magtabi ng 4 tbsp ng gata. Haluin ang natira sa paste, itlog, patis at asukal.",
+    "it": "Metti da parte 4 cucchiai di latte di cocco. Mescola il resto con pasta, uovo, salsa di pesce e zucchero."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Stir in the fish. Line the cups with torn noni leaves and fill with the fish mix.",
+    "fil": "Ihalo ang isda. Sapinan ng pinunit na dahon ng noni ang mga tasa at punuin ng isda.",
+    "it": "Unisci il pesce. Fodera le coppette con le foglie di noni spezzate e riempile con il pesce."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Steam over the boiling water, lid on, until set and the fish reads 63 °C.",
+    "fil": "Pasingawan sa kumukulong tubig, may takip, hanggang mamuo at 63 °C ang isda.",
+    "it": "Cuoci sopra l'acqua bollente, coperto, finché è rappreso e il pesce segna 63 °C."
+   },
+   "minutes": 20
+  },
+  {
+   "text": {
+    "en": "Meanwhile, simmer the rice in its water on low heat, with the lid on, until soft.",
+    "fil": "Samantala, isaing ang bigas sa tubig nito sa mahinang apoy, may takip, hanggang lumambot.",
+    "it": "Intanto cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Warm the saved coconut milk until it bubbles, then spoon it on top. Add lime leaves and chilli threads. Serve with rice and lime.",
+    "fil": "Initin ang itinabing gata hanggang bumula, tapos ilagay sa ibabaw. Lagyan ng dahon ng lime at sili. Ihain kasama ang kanin at lime.",
+    "it": "Scalda il latte di cocco tenuto da parte finché sobbolle, poi versalo sopra. Aggiungi foglie di lime e peperoncino. Servi con riso e lime."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the fish to 63 °C in the middle, until it flakes, and watch for bones and toothpicks. Steam burns, so lift the lid away from you. Put leftovers in the fridge within 2 hours.",
+  "fil": "Lutuin ang isda hanggang 63 °C ang gitna at natutuklap, at mag-ingat sa tinik at toothpick. Nakakapaso ang singaw, kaya buksan ang takip palayo sa iyo. Ilagay sa ref ang tira sa loob ng 2 oras.",
+  "it": "Cuoci il pesce fino a 63 °C al centro, finché si sfalda, e fai attenzione a spine e stuzzicadenti. Il vapore scotta: apri il coperchio lontano da te. Metti in frigo gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.sbs.com.au/food/recipes/steamed-curried-fish-wrapped-banana-leaves-amok-trey",
+   "title": "Steamed curried fish wrapped in banana leaves (amok trey) - SBS Food"
+  },
+  {
+   "url": "https://www.saveur.com/fish-baked-in-curry-custard-amok-recipe",
+   "title": "Fish Baked in Curry Custard (Amok) - Saveur"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fish_amok",
+   "title": "Fish amok - Wikipedia"
+  },
+  {
+   "url": "https://www.foodsafety.gov/print/pdf/node/10",
+   "title": "Safe minimum internal temperatures - FoodSafety.gov"
+  }
+ ],
+ "unsure": "The big leaves are taken to be noni, and the amber liquid fish sauce. The pictured cups look stapled: toothpicks are used instead, so no metal falls in the food. Shrimp paste, used in some recipes, is not pictured and left out. Only the ingredients picture exists. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

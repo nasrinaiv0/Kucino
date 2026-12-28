@@ -1,0 +1,258 @@
+{
+  "id": "kunefe",
+  "about": {
+    "en": "Crisp golden pastry threads with melted cheese inside, soaked in lemon syrup. Topped with pistachios and thick cream, eaten hot.",
+    "fil": "Malutong at golden na hibla ng pastry na may natunaw na keso sa loob, binasa ng lemon syrup. May pistachio at makapal na cream, kinakain nang mainit.",
+    "it": "Fili di pasta croccanti e dorati con formaggio fuso all'interno, bagnati di sciroppo al limone. Con pistacchi e panna densa, si mangia caldo."
+  },
+  "drink": {
+    "en": "Turkish black tea",
+    "fil": "Turkish black tea (matapang na tsaa)",
+    "it": "Tè nero turco"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Syrup",
+        "fil": "Syrup",
+        "it": "Sciroppo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Pastry",
+        "fil": "Pastry",
+        "it": "Pasta"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Unsalted melting cheese",
+            "fil": "Kesong walang asin na natutunaw",
+            "it": "Formaggio filante senza sale"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh mozzarella works, pasteurised, made without animal rennet",
+            "fil": "puwede ang sariwang mozzarella, pasteurized, walang animal rennet",
+            "it": "va bene la mozzarella fresca, pastorizzata, senza caglio animale"
+          }
+        },
+        {
+          "food": {
+            "en": "Kadayif pastry",
+            "fil": "Kadayif (hibla-hiblang pastry)",
+            "it": "Pasta kadayif"
+          },
+          "amount": {
+            "min": "250",
+            "unit": "g"
+          },
+          "how": {
+            "en": "thawed if frozen",
+            "fil": "tunawin kung frozen",
+            "it": "scongelata se surgelata"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Grape molasses (pekmez)",
+            "fil": "Grape molasses (pekmez)",
+            "it": "Melassa d'uva (pekmez)"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Ground pistachios",
+            "fil": "Giniling na pistachio",
+            "it": "Pistacchi tritati"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Kaymak (thick cream)",
+            "fil": "Kaymak (makapal na cream)",
+            "it": "Kaymak (panna densa)"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "or clotted cream, cold",
+            "fil": "o clotted cream, malamig",
+            "it": "o panna rappresa, fredda"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the sugar and water until slightly thick. Add the lemon juice, then leave it to cool.",
+        "fil": "Pakuluan ang asukal at tubig hanggang bahagyang lumapot. Ilagay ang katas ng lemon, tapos palamigin.",
+        "it": "Fai bollire zucchero e acqua finché si addensano un poco. Aggiungi il succo di limone e lascia raffreddare."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Slice the cheese and leave it to drain on paper in the fridge.",
+        "fil": "Hiwain ang keso at patuluin sa paper towel sa ref.",
+        "it": "Affetta il formaggio e lascialo scolare su carta in frigo."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Cut the pastry threads short. Rub them well with the melted butter until all are coated.",
+        "fil": "Gupitin nang maikli ang pastry. Lamasin sa tinunaw na butter hanggang mabalot lahat.",
+        "it": "Taglia corti i fili di pasta. Strofinali bene con il burro fuso finché sono tutti unti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Brush a round 28 cm pan with the molasses. Press in half of the pastry firmly.",
+        "fil": "Pahiran ng molasses ang bilog na 28 cm na kawali. Idiin nang mahigpit ang kalahati ng pastry.",
+        "it": "Spennella una padella rotonda da 28 cm con la melassa. Premici dentro con forza metà della pasta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover with the cheese, keeping the edge clear. Press the rest of the pastry on top.",
+        "fil": "Ilagay ang keso, huwag umabot sa gilid. Idiin sa ibabaw ang natitirang pastry.",
+        "it": "Distribuisci il formaggio lasciando libero il bordo. Premi sopra il resto della pasta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook on low heat, turning the pan often, until the bottom is deep golden.",
+        "fil": "Lutuin sa mahinang apoy, ipihit ang kawali nang madalas, hanggang matingkad na golden ang ilalim.",
+        "it": "Cuoci a fuoco basso, ruotando spesso la padella, finché il fondo è ben dorato."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Slide it onto a plate and flip it back into the pan. Brown the other side.",
+        "fil": "Ilipat sa plato at baligtarin pabalik sa kawali. I-brown ang kabilang side.",
+        "it": "Fallo scivolare su un piatto e capovolgilo nella padella. Dora l'altro lato."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Pour the cool syrup over the hot pastry. Top with pistachios and kaymak and serve at once.",
+        "fil": "Ibuhos ang malamig na syrup sa mainit na pastry. Lagyan ng pistachio at kaymak at ihain agad.",
+        "it": "Versa lo sciroppo freddo sulla pasta calda. Completa con pistacchi e kaymak e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use cheese and cream made from pasteurised milk and keep them cold. Hot syrup and the hot pan burn badly, so flip with oven gloves. Put leftovers in the fridge within 2 hours.",
+    "fil": "Gumamit ng keso at cream na gawa sa pasteurized na gatas at panatilihing malamig. Nakakapaso nang matindi ang mainit na syrup at kawali, kaya mag-oven gloves sa pagbaligtad. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Usa formaggio e panna di latte pastorizzato e tienili al freddo. Sciroppo e padella bollenti ustionano: capovolgi con i guanti da forno. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/cheese-pastry-kunefe",
+      "title": "Cheese pastry kunefe (SBS Food)"
+    },
+    {
+      "url": "https://vidarbergum.com/recipe/kunefe-turkish-cheese-pastry",
+      "title": "Kunefe, Turkish cheese pastry (Vidar Bergum)"
+    },
+    {
+      "url": "https://www.giverecipe.com/kunefe-sweet-cheese-pastry",
+      "title": "Kunefe sweet cheese pastry (Give Recipe)"
+    }
+  ],
+  "unsure": "The dark liquid in the ingredients picture is taken to be grape molasses for the pan; it could be something else. Amounts are ordinary ones from search extracts; the pages were not read. The milk and tea in the serving picture are not part of the recipe. Nobody has cooked this yet.",
+  "place": {
+    "en": "Hatay, southern Turkey",
+    "fil": "Hatay, timog Turkey",
+    "it": "Hatay, Turchia meridionale"
+  }
+}

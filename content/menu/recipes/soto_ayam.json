@@ -1,0 +1,416 @@
+{
+  "id": "soto_ayam",
+  "about": {
+    "en": "Golden turmeric chicken soup with glass noodles, egg and crisp vegetables. Served with chili paste, lime and prawn crackers.",
+    "fil": "Dilaw na chicken soup na may luyang dilaw, sotanghon, itlog at malutong na gulay. Kasama ang sili paste, dayap at prawn crackers.",
+    "it": "Zuppa di pollo dorata alla curcuma con spaghetti di soia, uovo e verdure croccanti. Con pasta di peperoncino, lime e cracker di gamberi."
+  },
+  "drink": {
+    "en": "Warm sweet jasmine tea",
+    "fil": "Mainit na matamis na jasmine tea",
+    "it": "Tè al gelsomino dolce e caldo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 75,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Spice paste",
+        "fil": "Spice paste",
+        "it": "Pasta di spezie"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Fresh turmeric",
+            "fil": "Sariwang luyang dilaw",
+            "it": "Curcuma fresca"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Candlenuts",
+            "fil": "Candlenuts",
+            "it": "Noci candela (kemiri)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "clove"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Soup",
+        "fil": "Sabaw",
+        "it": "Zuppa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Whole chicken, cut up",
+            "fil": "Manok, hiniwa",
+            "it": "Pollo a pezzi"
+          },
+          "amount": {
+            "min": "1200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the soup",
+            "fil": "Tubig para sa sabaw",
+            "it": "Acqua per la zuppa"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemongrass",
+            "fil": "Tanglad",
+            "it": "Citronella"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "bruised",
+            "fil": "pinitpit",
+            "it": "schiacciata"
+          }
+        },
+        {
+          "food": {
+            "en": "Galangal",
+            "fil": "Galangal (langkawas)",
+            "it": "Galanga"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Makrut lime leaves",
+            "fil": "Dahon ng kaffir lime",
+            "it": "Foglie di lime kaffir"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Glass noodles",
+            "fil": "Sotanghon",
+            "it": "Spaghetti di soia verde (trasparenti)"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "finely shredded",
+            "fil": "ginayat nang pino",
+            "it": "a striscioline"
+          }
+        },
+        {
+          "food": {
+            "en": "Bean sprouts",
+            "fil": "Toge",
+            "it": "Germogli di fagiolo mungo (germogli di soia)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water",
+            "fil": "Kumukulong tubig",
+            "it": "Acqua bollente"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for noodles and vegetables",
+            "fil": "para sa noodles at gulay",
+            "it": "per spaghetti e verdure"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chillies",
+            "fil": "Siling pula",
+            "it": "Peperoncini rossi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fried shallots",
+            "fil": "Piniritong shallots",
+            "it": "Scalogno fritto"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Prawn crackers",
+            "fil": "Prawn crackers (kropek)",
+            "it": "Cracker di gamberi"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "g"
+          },
+          "how": {
+            "en": "already fried, ready to eat",
+            "fil": "prito na, puwede nang kainin",
+            "it": "già fritti, pronti da mangiare"
+          }
+        },
+        {
+          "food": {
+            "en": "Celery leaves",
+            "fil": "Dahon ng kintsay",
+            "it": "Foglie di sedano"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritate"
+          }
+        },
+        {
+          "food": {
+            "en": "Limes",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "halved",
+            "fil": "hinati",
+            "it": "a metà"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Blend turmeric, ginger, candlenuts, shallots, garlic and oil. Fry with lemongrass, galangal and lime leaves until fragrant.",
+        "fil": "I-blender ang luyang dilaw, luya, candlenuts, shallots, bawang at mantika. Igisa kasama ang tanglad, galangal at dahon hanggang bumango.",
+        "it": "Frulla curcuma, zenzero, noci candela, scalogni, aglio e olio. Soffriggi con citronella, galanga e foglie di lime finché profuma."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add chicken, soup water and most of the salt. Simmer until the thickest piece reaches 74 °C inside.",
+        "fil": "Idagdag ang manok, tubig ng sabaw at halos lahat ng asin. Pakuluan nang mahina hanggang 74 °C ang loob ng pinakamakapal na piraso.",
+        "it": "Aggiungi pollo, acqua per la zuppa e quasi tutto il sale. Fai sobbollire finché il pezzo più spesso arriva a 74 °C al centro."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "Boil the eggs until firm. Cool them in cold water, peel and halve.",
+        "fil": "Pakuluan ang itlog hanggang buo at matigas ang pula. Palamigin sa malamig na tubig, balatan at hatiin.",
+        "it": "Fai rassodare le uova. Raffreddale in acqua fredda, sgusciale e tagliale a metà."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Lift out the chicken and shred the meat off the bones. Strain the broth and keep it hot.",
+        "fil": "Hanguin ang manok at himayin ang laman mula sa buto. Salain ang sabaw at panatilihing mainit.",
+        "it": "Togli il pollo e sfilaccia la carne dalle ossa. Filtra il brodo e tienilo caldo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Keep the boiling water on the heat. Boil cabbage and sprouts for 2 minutes and lift out. Boil the noodles until soft and lift out.",
+        "fil": "Panatilihing kumukulo ang tubig sa kalan. Pakuluan ang repolyo at toge nang 2 minuto at hanguin. Pakuluan ang sotanghon hanggang lumambot at hanguin.",
+        "it": "Tieni l’acqua bollente sul fuoco. Lessa cavolo e germogli per 2 minuti e toglili. Lessa gli spaghetti finché sono morbidi e toglili."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Boil the chillies in the noodle water until soft. Pound them with the remaining salt into a paste.",
+        "fil": "Pakuluan ang sili sa pinagpakuluan ng noodles hanggang lumambot. Dikdikin kasama ang natirang asin hanggang maging paste.",
+        "it": "Lessa i peperoncini nell’acqua degli spaghetti finché sono teneri. Pestali in pasta con il sale rimasto."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Crush a quarter of the crackers with half of the fried shallots into a crumbly powder.",
+        "fil": "Durugin ang sangkapat ng kropek kasama ang kalahati ng piniritong shallots hanggang maging pulbos.",
+        "it": "Sbriciola un quarto dei cracker con metà dello scalogno fritto in una polvere."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill bowls with noodles, vegetables, chicken and egg. Add hot broth, remaining shallots, celery, lime, paste, powder and crackers.",
+        "fil": "Ilagay sa mangkok ang sotanghon, gulay, manok at itlog. Buhusan ng mainit na sabaw at lagyan ng natirang piniritong shallots, kintsay, dayap, paste, pulbos at kropek.",
+        "it": "Metti nelle ciotole spaghetti, verdure, pollo e uovo. Aggiungi brodo bollente, scalogno fritto rimasto, sedano, lime, pasta, polvere e cracker."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the chicken to 74 °C in the middle. Boil the bean sprouts, as raw ones can carry germs, and never eat candlenuts raw: they can make you sick. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin ang manok hanggang 74 °C ang gitna. Pakuluan ang toge dahil puwedeng may mikrobyo ang hilaw, at huwag kumain ng hilaw na candlenuts: puwede kang magkasakit. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci il pollo a 74 °C al centro. Lessa i germogli, perché crudi possono portare germi, e non mangiare mai crude le noci candela: possono farti stare male. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://rasamalaysia.com/soto-ayam-recipe",
+      "title": "soto ayam recipe"
+    },
+    {
+      "url": "https://www.wokandskillet.com/indonesian-chicken-soup-soto-ayam/",
+      "title": "Wok & Skillet"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipe/soto-ayam-chicken-noodle-soup-with-turmeric/8oi683635",
+      "title": "soto ayam chicken noodle soup with turmeric"
+    }
+  ],
+  "unsure": "There is only an ingredients picture. We took the white crackers for prawn crackers and the yellow powder for a crushed cracker topping; both are guesses. The chopped leaves may be celery or parsley. Some versions use coconut milk, which is not used here. Only search extracts were read, and nobody has cooked this."
+}

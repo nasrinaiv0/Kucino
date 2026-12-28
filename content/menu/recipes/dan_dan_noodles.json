@@ -1,0 +1,346 @@
+{
+ "id": "dan_dan_noodles",
+ "about": {
+  "en": "Wheat noodles in a spicy sesame and chili oil sauce, topped with crisp minced pork, preserved greens and peanuts. Bok choy on the side.",
+  "fil": "Wheat noodles sa maanghang na sesame at chili oil sauce, may malutong na giniling na baboy, preserved mustasa at mani. May bok choy.",
+  "it": "Noodles di grano in una salsa piccante di sesamo e olio al peperoncino, con maiale croccante, foglie di senape in salamoia e arachidi. Accompagnati da bok choy."
+ },
+ "drink": {
+  "en": "Jasmine tea",
+  "fil": "Jasmine tea",
+  "it": "Tè al gelsomino"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 20,
+  "cook": 20,
+  "wait": 0
+ },
+ "place": {
+  "en": "Sichuan",
+  "fil": "Sichuan",
+  "it": "Sichuan"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Fresh wheat noodles",
+      "fil": "Sariwang wheat noodles",
+      "it": "Noodles di grano freschi"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for boiling",
+      "fil": "Tubig na pakuluan",
+      "it": "Acqua per cuocere"
+     },
+     "amount": {
+      "min": "3000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Bok choy",
+      "fil": "Bok choy (pechay)",
+      "it": "Bok choy (pak choi)"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "small, halved and washed",
+      "fil": "maliliit, hinati at hinugasan",
+      "it": "piccoli, tagliati a metà e lavati"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Dahon ng sibuyas",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced thin",
+      "fil": "hiniwa nang manipis",
+      "it": "a rondelle sottili"
+     }
+    },
+    {
+     "food": {
+      "en": "Roasted peanuts",
+      "fil": "Binusang mani",
+      "it": "Arachidi tostate"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "dinurog nang magaspang",
+      "it": "tritate"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Pork topping",
+    "fil": "Toppings na baboy",
+    "it": "Condimento di maiale"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Minced pork",
+      "fil": "Giniling na baboy",
+      "it": "Maiale macinato"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Preserved mustard greens (ya cai)",
+      "fil": "Preserved mustasa (ya cai)",
+      "it": "Foglie di senape in salamoia (ya cai)"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped; rinse if very salty",
+      "fil": "tinadtad; banlawan kung sobrang alat",
+      "it": "tritate; sciacquale se molto salate"
+     }
+    },
+    {
+     "food": {
+      "en": "Dark soy sauce",
+      "fil": "Dark soy sauce",
+      "it": "Salsa di soia scura"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for the pork",
+      "fil": "para sa baboy",
+      "it": "per il maiale"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Sauce",
+    "fil": "Sauce",
+    "it": "Salsa"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Sesame paste",
+      "fil": "Sesame paste",
+      "it": "Pasta di sesamo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "Chinese sesame paste or tahini",
+      "fil": "Chinese sesame paste o tahini",
+      "it": "pasta di sesamo cinese o tahina"
+     }
+    },
+    {
+     "food": {
+      "en": "Soy sauce",
+      "fil": "Toyo",
+      "it": "Salsa di soia"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Black vinegar",
+      "fil": "Black vinegar",
+      "it": "Aceto nero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped very fine",
+      "fil": "tinadtad nang pinong-pino",
+      "it": "tritato finissimo"
+     }
+    },
+    {
+     "food": {
+      "en": "Chili oil with flakes",
+      "fil": "Chili oil na may siling durog",
+      "it": "Olio al peperoncino con i fiocchi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sichuan peppercorns",
+      "fil": "Sichuan peppercorns",
+      "it": "Pepe di Sichuan in grani"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Toast the Sichuan peppercorns in a dry pan until they smell good. Crush them to a powder.",
+    "fil": "I-toast ang Sichuan peppercorns sa tuyong kawali hanggang bumango. Durugin hanggang maging pulbos.",
+    "it": "Tosta il pepe di Sichuan in padella senza olio finché profuma. Pestalo in polvere."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Fry the pork in the oil, breaking it up, until crisp, with no pink left and 71 °C inside.",
+    "fil": "Iprito ang baboy sa mantika, pinaghihiwa-hiwalay, hanggang lumutong, wala nang pink, at 71 °C ang loob.",
+    "it": "Rosola il maiale nell'olio, sgranandolo, finché è croccante, senza parti rosa e a 71 °C dentro."
+   },
+   "minutes": 8
+  },
+  {
+   "text": {
+    "en": "Stir the preserved greens and dark soy sauce into the pork. Take the pan off the heat.",
+    "fil": "Ihalo ang preserved mustasa at dark soy sauce sa baboy. Alisin ang kawali sa apoy.",
+    "it": "Unisci le foglie di senape e la soia scura al maiale. Togli la padella dal fuoco."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Mix the sesame paste, soy sauce, vinegar, sugar, garlic and chili oil. Divide between four bowls.",
+    "fil": "Haluin ang sesame paste, toyo, black vinegar, asukal, bawang at chili oil. Hatiin sa apat na mangkok.",
+    "it": "Mescola pasta di sesamo, salsa di soia, aceto, zucchero, aglio e olio al peperoncino. Dividi in quattro ciotole."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the water. Cook the bok choy until bright green and just soft. Lift it out.",
+    "fil": "Pakuluan ang tubig. Lutuin ang bok choy hanggang matingkad ang berde at bahagyang lumambot. Hanguin.",
+    "it": "Fai bollire l'acqua. Cuoci il bok choy finché è verde vivo e appena tenero. Scolalo."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Cook the noodles in the same water until just soft. Keep some of the water.",
+    "fil": "Lutuin ang noodles sa parehong tubig hanggang sakto ang lambot. Magtabi ng kaunting tubig.",
+    "it": "Cuoci i noodles nella stessa acqua finché sono al dente. Tieni da parte un po' d'acqua."
+   },
+   "minutes": 4
+  },
+  {
+   "text": {
+    "en": "Put 3 tbsp of noodle water in each bowl and stir. Add the noodles.",
+    "fil": "Lagyan ng 3 tbsp ng pinagpakuluang tubig ang bawat mangkok at haluin. Ilagay ang noodles.",
+    "it": "Metti 3 cucchiai di acqua di cottura in ogni ciotola e mescola. Aggiungi i noodles."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Top with pork, bok choy, peanuts, spring onions and Sichuan pepper. Mix well before eating.",
+    "fil": "Ilagay sa ibabaw ang baboy, bok choy, mani, dahon ng sibuyas at Sichuan pepper. Haluing mabuti bago kainin.",
+    "it": "Completa con maiale, bok choy, arachidi, cipollotti e pepe di Sichuan. Mescola bene prima di mangiare."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the minced pork to 71 °C in the middle, with no pink left. This dish holds peanuts and sesame. Put leftover pork and noodles in the fridge within 2 hours.",
+  "fil": "Lutuin ang giniling na baboy hanggang 71 °C ang gitna, wala nang pink. May mani at linga ang pagkaing ito. Ilagay sa ref ang tirang baboy at noodles sa loob ng 2 oras.",
+  "it": "Cuoci il maiale macinato fino a 71 °C al centro, senza parti rosa. Questo piatto contiene arachidi e sesamo. Metti in frigo maiale e noodles avanzati entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://thewoksoflife.com/dan-dan-noodles/",
+   "title": "Dan Dan Noodles - The Woks of Life"
+  },
+  {
+   "url": "https://www.americastestkitchen.com/recipes/13148-dan-dan-mian-sichuan-noodles-with-chili-sauce-and-pork",
+   "title": "Dan Dan Mian (Sichuan Noodles with Chili Sauce and Pork) - America's Test Kitchen"
+  },
+  {
+   "url": "https://omnivorescookbook.com/dan-dan-noodles/",
+   "title": "Dan Dan Noodles - Omnivore's Cookbook"
+  }
+ ],
+ "unsure": "The two dark bottles in the ingredients picture are taken to be soy sauce and black vinegar; dark soy, sugar and oil are guesses. The sesame seeds seen in the bowl are taken to be in the chili oil. No rice wine is used. The jasmine tea is only offered as the drink. Sesame paste thickness varies, so loosen the sauce with more noodle water. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

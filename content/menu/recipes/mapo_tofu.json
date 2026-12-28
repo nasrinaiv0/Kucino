@@ -1,0 +1,404 @@
+{
+ "id": "mapo_tofu",
+ "about": {
+  "en": "Soft tofu and minced beef in a red, numbing chili bean sauce with black beans. Served with steamed rice.",
+  "fil": "Malambot na tofu at giniling na baka sa mapula at maanghang na chili bean sauce na may black beans. Namamanhid nang kaunti ang dila. Kasama ang mainit na kanin.",
+  "it": "Tofu morbido e manzo macinato in una salsa rossa e piccante di fave, con fagioli neri. Il pepe di Sichuan pizzica. Servito con riso al vapore."
+ },
+ "drink": {
+  "en": "Jasmine tea",
+  "fil": "Jasmine tea",
+  "it": "Tè al gelsomino"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 20,
+  "cook": 30,
+  "wait": 0
+ },
+ "place": {
+  "en": "Chengdu, Sichuan",
+  "fil": "Chengdu, Sichuan",
+  "it": "Chengdu, Sichuan"
+ },
+ "parts": [
+  {
+   "name": null,
+   "lines": [
+    {
+     "food": {
+      "en": "Soft tofu",
+      "fil": "Malambot na tofu",
+      "it": "Tofu morbido"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 2 cm cubes",
+      "fil": "hiwang kubo na 2 cm",
+      "it": "a cubetti di 2 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the tofu",
+      "fil": "Tubig para sa tofu",
+      "it": "Acqua per il tofu"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "for the tofu water",
+      "fil": "para sa tubig ng tofu",
+      "it": "per l'acqua del tofu"
+     }
+    },
+    {
+     "food": {
+      "en": "Minced beef",
+      "fil": "Giniling na baka",
+      "it": "Manzo macinato"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "buy halal beef if you need halal",
+      "fil": "bumili ng halal na baka kung kailangan ng halal",
+      "it": "scegli manzo halal se ti serve"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped fine",
+      "fil": "tinadtad nang pino",
+      "it": "tritato fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "15",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped fine",
+      "fil": "tinadtad nang pino",
+      "it": "tritato fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions or young leeks",
+      "fil": "Dahon ng sibuyas o murang leek",
+      "it": "Cipollotti o porri giovani"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "cut in slanted pieces",
+      "fil": "hiniwa nang pahilis",
+      "it": "a pezzi in diagonale"
+     }
+    },
+    {
+     "food": {
+      "en": "Sichuan peppercorns",
+      "fil": "Sichuan peppercorns",
+      "it": "Pepe di Sichuan in grani"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Sauce",
+    "fil": "Sauce",
+    "it": "Salsa"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Chili bean paste (doubanjiang)",
+      "fil": "Chili bean paste (doubanjiang)",
+      "it": "Pasta di fave piccante (doubanjiang)"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "check the label for alcohol",
+      "fil": "tingnan sa label kung may alak",
+      "it": "controlla che non contenga alcol"
+     }
+    },
+    {
+     "food": {
+      "en": "Fermented black beans",
+      "fil": "Tausi (fermented black beans)",
+      "it": "Fagioli neri fermentati"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquati"
+     }
+    },
+    {
+     "food": {
+      "en": "Chili oil with flakes",
+      "fil": "Chili oil na may siling durog",
+      "it": "Olio al peperoncino con i fiocchi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Soy sauce",
+      "fil": "Toyo",
+      "it": "Salsa di soia"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "with no added alcohol",
+      "fil": "walang dagdag na alak",
+      "it": "senza alcol aggiunto"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the sauce",
+      "fil": "Tubig para sa sauce",
+      "it": "Acqua per la salsa"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "hot",
+      "fil": "mainit",
+      "it": "calda"
+     }
+    },
+    {
+     "food": {
+      "en": "Cornstarch",
+      "fil": "Cornstarch",
+      "it": "Amido di mais"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cold water",
+      "fil": "Malamig na tubig",
+      "it": "Acqua fredda"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for the cornstarch",
+      "fil": "para sa cornstarch",
+      "it": "per l'amido"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "White rice",
+      "fil": "Bigas",
+      "it": "Riso bianco"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "rinsed",
+      "fil": "hinugasan",
+      "it": "sciacquato"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the rice",
+      "fil": "Tubig para sa kanin",
+      "it": "Acqua per il riso"
+     },
+     "amount": {
+      "min": "450",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Simmer the rice in its water on low heat, with the lid on, until soft.",
+    "fil": "Isaing ang bigas sa tubig nito sa mahinang apoy, may takip, hanggang lumambot.",
+    "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+   },
+   "minutes": 15
+  },
+  {
+   "text": {
+    "en": "Toast the Sichuan peppercorns in a dry pan until they smell good. Crush them to a powder.",
+    "fil": "I-toast ang Sichuan peppercorns sa tuyong kawali hanggang bumango. Durugin hanggang maging pulbos.",
+    "it": "Tosta il pepe di Sichuan in padella senza olio finché profuma. Pestalo in polvere."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Warm the tofu in its water with the salt, on low heat, without a hard boil. Drain it gently.",
+    "fil": "Initin ang tofu sa tubig nito na may asin, mahinang apoy, huwag pakuluin nang malakas. Patuluin nang dahan-dahan.",
+    "it": "Scalda il tofu nella sua acqua con il sale, a fuoco basso, senza bollore forte. Scolalo con delicatezza."
+   },
+   "minutes": 4
+  },
+  {
+   "text": {
+    "en": "Fry the beef in the oil, breaking it up, until brown, with no pink left and 71 °C inside.",
+    "fil": "Igisa ang baka sa mantika, pinaghihiwa-hiwalay, hanggang mag-brown, wala nang pink, at 71 °C ang loob.",
+    "it": "Rosola il manzo nell'olio, sgranandolo, finché è scuro, senza parti rosa e a 71 °C dentro."
+   },
+   "minutes": 7
+  },
+  {
+   "text": {
+    "en": "Add the garlic, ginger, bean paste, black beans and chili oil. Stir until the oil turns deep red.",
+    "fil": "Ilagay ang bawang, luya, bean paste, tausi at chili oil. Haluin hanggang maging matingkad na pula ang mantika.",
+    "it": "Unisci aglio, zenzero, pasta di fave, fagioli neri e olio al peperoncino. Mescola finché l'olio diventa rosso intenso."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Add the sauce water, soy sauce, sugar and tofu. Simmer. Move the pan; do not stir hard.",
+    "fil": "Ilagay ang tubig para sa sauce, toyo, asukal at tofu. Pakuluan nang mahina. Igalaw ang kawali, huwag haluin nang malakas.",
+    "it": "Aggiungi acqua per la salsa, salsa di soia, zucchero e tofu. Cuoci piano. Muovi la padella, non mescolare forte."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Mix the cornstarch with the cold water. Pour it in little by little until the sauce is thick. Add the spring onions.",
+    "fil": "Tunawin ang cornstarch sa malamig na tubig. Ibuhos nang paunti-unti hanggang lumapot ang sauce. Ilagay ang dahon ng sibuyas.",
+    "it": "Sciogli l'amido nell'acqua fredda. Versalo poco alla volta finché la salsa è densa. Aggiungi i cipollotti."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Sprinkle the Sichuan pepper on top. Serve hot with the rice.",
+    "fil": "Budburan ng Sichuan pepper sa ibabaw. Ihain nang mainit kasama ang kanin.",
+    "it": "Cospargi con il pepe di Sichuan. Servi caldo con il riso."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the minced beef to 71 °C in the middle, with no pink left. Put leftover tofu and rice in the fridge within 2 hours. Bought chili oil and bean paste can hold peanut or sesame, and the bean paste is made of broad beans: skip this dish if you have G6PD deficiency (favism).",
+  "fil": "Lutuin ang giniling na baka hanggang 71 °C ang gitna, wala nang pink. Ilagay sa ref ang tirang tofu at kanin sa loob ng 2 oras. Puwedeng may mani o linga ang nabibiling chili oil at bean paste, at gawa sa broad beans (fava) ang bean paste: huwag itong kainin kung may G6PD deficiency (favism) ka.",
+  "it": "Cuoci il manzo macinato fino a 71 °C al centro, senza parti rosa. Metti in frigo tofu e riso avanzati entro 2 ore. Olio al peperoncino e pasta di fave pronti possono contenere arachidi o sesamo, e la pasta è fatta di fave: evita questo piatto se hai il favismo (carenza di G6PD)."
+ },
+ "checked": [
+  {
+   "url": "https://www.americastestkitchen.com/cooksillustrated/articles/516-how-to-make-mapo-tofu",
+   "title": "How to Make Mapo Tofu"
+  },
+  {
+   "url": "https://www.splendidtable.org/story/2022/05/20/mapo-tofu",
+   "title": "Mapo Tofu - The Splendid Table"
+  },
+  {
+   "url": "https://omnivorescookbook.com/authentic-mapo-tofu/",
+   "title": "Mapo Tofu - Omnivore's Cookbook"
+  }
+ ],
+ "unsure": "The red mince in the pictures is taken to be beef. Soy sauce, sugar and the water are not in the ingredients picture. The smashed cucumber and tea are left out as sides. Amounts are ordinary ones, not measured from the pictures. No rice wine is used. Halal turns on the beef, bean paste and soy sauce you buy. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

@@ -10,6 +10,14 @@ import WebKit
 @MainActor
 final class Glass: NSObject, WKScriptMessageHandlerWithReply {
     static let name = "glass"
+    /// Older iPhones have no such glass. The page is not offered it there, and so makes no
+    /// boxes for it: each would be one more scrolling layer under every bar and button.
+    static var isOffered: Bool {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) { return true }
+        #endif
+        return false
+    }
     /// WebKit shows a new box a few frames after the page makes it.
     private static let frames = 15
     private static let frame: UInt64 = 16_000_000

@@ -1,0 +1,359 @@
+{
+  "id": "dal_makhani",
+  "about": {
+    "en": "Whole black lentils and red kidney beans simmered slowly with tomato, butter and cream. Served with rice.",
+    "fil": "Buong itim na lentils at pulang kidney beans na dahan-dahang pinakuluan sa kamatis, butter at cream. Kasama ang kanin.",
+    "it": "Lenticchie nere intere e fagioli rossi cotti lentamente con pomodoro, burro e panna. Serviti con riso."
+  },
+  "drink": {
+    "en": "Salted lassi",
+    "fil": "Salted lassi (maalat na yogurt drink)",
+    "it": "Lassi salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 160,
+    "wait": 720
+  },
+  "place": {
+    "en": "Punjab",
+    "fil": "Punjab",
+    "it": "Punjab"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole black urad lentils",
+            "fil": "Buong black urad dal",
+            "it": "Lenticchie nere urad intere"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red kidney beans",
+            "fil": "Tuyong pulang kidney beans",
+            "it": "Fagioli rossi secchi"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for cooking",
+            "fil": "Tubig sa pagluto",
+            "it": "Acqua di cottura"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "plus more hot water if it gets thick",
+            "fil": "dagdagan ng mainit na tubig kung lumapot",
+            "it": "più altra acqua calda se si addensa"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "grated",
+            "fil": "ginadgad",
+            "it": "grattugiato"
+          }
+        },
+        {
+          "food": {
+            "en": "Green cardamom pods",
+            "fil": "Green cardamom",
+            "it": "Baccelli di cardamomo verde"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "bahagyang pinitpit",
+            "it": "leggermente schiacciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (clavo)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh tomatoes",
+            "fil": "Sariwang kamatis",
+            "it": "Pomodori freschi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato puree",
+            "fil": "Tomato puree",
+            "it": "Passata di pomodoro"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chilli powder, mild",
+            "fil": "Banayad na chili powder",
+            "it": "Peperoncino in polvere dolce"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cream",
+            "fil": "Cream",
+            "it": "Panna fresca"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried fenugreek leaves",
+            "fil": "Tuyong dahon ng fenugreek (kasuri methi)",
+            "it": "Foglie di fieno greco secche"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "crushed in your hand",
+            "fil": "durugin sa kamay",
+            "it": "sbriciolate in mano"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Basmati rice",
+            "fil": "Basmati rice",
+            "it": "Riso basmati"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the lentils and beans. Soak them in the soaking water overnight, then drain and rinse again.",
+        "fil": "Hugasan ang lentils at beans. Ibabad sa tubig na pambabad magdamag, saka patuluin at banlawan ulit.",
+        "it": "Sciacqua lenticchie e fagioli. Lasciali nell'acqua per l'ammollo tutta la notte, poi scolali e sciacquali di nuovo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Put them in the cooking water. Boil hard for at least 10 minutes and skim off the foam.",
+        "fil": "Ilagay sa tubig sa pagluto. Pakuluan nang malakas nang hindi bababa sa 10 minuto at alisin ang bula.",
+        "it": "Mettili nell'acqua di cottura. Falli bollire forte per almeno 10 minuti e togli la schiuma."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the salt. Cover and simmer until the beans crush easily between your fingers. Stir now and then.",
+        "fil": "Ilagay ang asin. Takpan at pakuluan nang mahina hanggang madaling madurog ang beans sa daliri. Haluin paminsan-minsan.",
+        "it": "Aggiungi il sale. Copri e cuoci piano finché i fagioli si schiacciano tra le dita. Mescola ogni tanto."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Melt the ghee and half of the butter in a second pan. Fry garlic, ginger, cardamom and cloves until fragrant.",
+        "fil": "Tunawin ang ghee at kalahati ng butter sa isa pang kawali. Igisa ang bawang, luya, cardamom at clove hanggang bumango.",
+        "it": "Sciogli il ghee e metà del burro in un'altra padella. Soffriggi aglio, zenzero, cardamomo e garofano finché profumano."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the fresh tomatoes, puree and chilli powder. Cook until the fat shines on top.",
+        "fil": "Ilagay ang sariwang kamatis, puree at chili powder. Lutuin hanggang lumutang ang mantika.",
+        "it": "Unisci pomodori freschi, passata e peperoncino. Cuoci finché il grasso affiora lucido."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Pour the tomato mix into the lentils. Mash some beans and simmer, stirring often so nothing sticks.",
+        "fil": "Ibuhos ang ginisang kamatis sa lentils. Durugin ang ilang beans at pakuluan nang mahina, madalas haluin para hindi dumikit.",
+        "it": "Versa il pomodoro nelle lenticchie. Schiaccia un po' di fagioli e cuoci piano, mescolando spesso perché non attacchi."
+      },
+      "minutes": 40
+    },
+    {
+      "text": {
+        "en": "Meanwhile simmer the rice in its water with the lid on, until soft.",
+        "fil": "Samantala, isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+        "it": "Intanto cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Stir in the cream, fenugreek and the rest of the butter. Warm through and serve with the rice.",
+        "fil": "Ihalo ang cream, fenugreek at natirang butter. Initin pa at ihain kasama ang kanin.",
+        "it": "Aggiungi panna, fieno greco e il burro rimasto. Scalda ancora e servi con il riso."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "Kidney beans must boil hard for at least 10 minutes, as undercooked beans can make you very ill; never start them in a slow cooker. Put leftover dal and rice in the fridge within 2 hours.",
+    "fil": "Kailangang pakuluan nang malakas ang kidney beans nang hindi bababa sa 10 minuto, dahil ang kulang sa luto ay puwedeng magpasakit nang malala; huwag simulan sa slow cooker. Ilagay sa ref ang tirang dal at kanin sa loob ng 2 oras.",
+    "it": "I fagioli rossi devono bollire forte per almeno 10 minuti: poco cotti possono far stare molto male; non iniziare mai la cottura in pentola a cottura lenta. Metti in frigo dal e riso avanzati entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/dal-makhani-restaurant-style-recipe/",
+      "title": "Dal Makhani Recipe (Authentic Punjabi Style)"
+    },
+    {
+      "url": "https://www.pbs.org/food/recipes/dal-makhani-buttered-black-lentils",
+      "title": "Dal Makhani recipe (PBS Food)"
+    },
+    {
+      "url": "https://www.cookwithmanali.com/dal-makhani/",
+      "title": "dal makhani (Cook With Manali)"
+    }
+  ],
+  "unsure": "There is only the ingredients picture, so the look of the finished dish is not known. No onion is used, as none shows. The white butter in the picture is taken as ordinary butter. Rice is added as a side. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

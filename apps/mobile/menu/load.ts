@@ -8,7 +8,7 @@ import type { Soon } from './dishes.ts'
 const PATIENCE = 1500
 let held: Promise<readonly Soon[]> | null = null
 /**
- * Dishes whose recipes are still to come. The list is fetched on its own once the app is open,
+ * The dishes of the menu, with a written recipe or still waiting for one. The list is fetched on its own once the app is open,
  * and pages work without it: with no connection there are simply no such dishes.
  */
 export async function comingSoon(): Promise<readonly Soon[]> {

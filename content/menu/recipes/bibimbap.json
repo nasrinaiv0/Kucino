@@ -1,0 +1,453 @@
+{
+  "id": "bibimbap",
+  "about": {
+    "en": "Warm rice with beef, seasoned vegetables, egg yolk and red pepper paste in a hot bowl. Mix it all before you eat.",
+    "fil": "Mainit na kanin na may baka, tinimplang gulay, pula ng itlog at red pepper paste sa mainit na mangkok. Haluin lahat bago kumain.",
+    "it": "Riso caldo con manzo, verdure condite, tuorlo e pasta di peperoncino in una ciotola rovente. Mescola tutto prima di mangiare."
+  },
+  "drink": {
+    "en": "Roasted barley tea",
+    "fil": "Mainit na barley tea",
+    "it": "Tè d'orzo tostato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 50,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Short grain rice",
+            "fil": "Short grain rice (malagkit nang bahagya)",
+            "it": "Riso a chicco corto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Soybean sprouts",
+            "fil": "Toge ng soya",
+            "it": "Germogli di soia gialla"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Spinach",
+            "fil": "Spinach",
+            "it": "Spinaci"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed",
+            "fil": "hinugasan",
+            "it": "lavati"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the vegetables",
+            "fil": "Tubig para sa gulay",
+            "it": "Acqua per le verdure"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "boiling",
+            "fil": "kumukulo",
+            "it": "bollente"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrot",
+            "fil": "Karot",
+            "it": "Carota"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang pino na pahaba",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Zucchini",
+            "fil": "Zucchini",
+            "it": "Zucchina"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin sticks",
+            "fil": "hiniwang pino na pahaba",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Shiitake mushrooms",
+            "fil": "Shiitake mushroom",
+            "it": "Funghi shiitake"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Fernbrake (gosari)",
+            "fil": "Gosari (pakong tuyo)",
+            "it": "Felce gosari"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought already boiled and soaked",
+            "fil": "bilhin ang pinakuluan at nababad na",
+            "it": "comprata già bollita e ammollata"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "a pinch for each vegetable",
+            "fil": "kurot sa bawat gulay",
+            "it": "un pizzico per ogni verdura"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame oil",
+            "fil": "Toasted sesame oil",
+            "it": "Olio di sesamo tostato"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "very fresh, yolks only",
+            "fil": "sariwang-sariwa, pula lang",
+            "it": "freschissime, solo i tuorli"
+          }
+        },
+        {
+          "food": {
+            "en": "Pine nuts",
+            "fil": "Pine nuts",
+            "it": "Pinoli"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Toasted na linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Nori sheet",
+            "fil": "Nori sheet",
+            "it": "Foglio di alga nori"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut into thin strips",
+            "fil": "gupitin nang manipis",
+            "it": "a striscioline"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Beef",
+        "fil": "Baka",
+        "it": "Manzo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Beef sirloin",
+            "fil": "Sirloin ng baka",
+            "it": "Controfiletto di manzo"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in thin strips",
+            "fil": "halal, hiniwang manipis",
+            "it": "halal, a striscioline sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Gochujang (Korean chili paste)",
+            "fil": "Gochujang (Korean chili paste)",
+            "it": "Gochujang (pasta di peperoncino coreana)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "check the label for alcohol",
+            "fil": "tingnan sa label kung may alak",
+            "it": "controlla che non ci sia alcol"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Honey",
+            "fil": "Honey",
+            "it": "Miele"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the beef with soy sauce, sugar, garlic and 1 tbsp of the sesame oil. Keep it in the fridge.",
+        "fil": "Haluin ang baka sa toyo, asukal, bawang at 1 tbsp ng sesame oil. Itabi sa ref.",
+        "it": "Mescola il manzo con soia, zucchero, aglio e 1 tbsp di olio di sesamo. Tienilo in frigo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the rice in its water with the lid on, until soft. Stir the gochujang, warm water and honey into a sauce.",
+        "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang lumambot. Haluin ang gochujang, maligamgam na tubig at honey para sa sauce.",
+        "it": "Cuoci il riso nella sua acqua, coperto, finché è tenero. Mescola gochujang, acqua tiepida e miele per la salsa."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Boil the sprouts in the water until cooked through. Lift them out. Dip the spinach briefly, then squeeze it dry.",
+        "fil": "Pakuluan ang toge sa tubig hanggang maluto nang husto. Hanguin. Ilubog sandali ang spinach, tapos pigain.",
+        "it": "Lessa i germogli nell'acqua finché sono ben cotti. Scolali. Tuffa brevemente gli spinaci, poi strizzali."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Fry carrot, zucchini, mushrooms and fernbrake one by one in 2 tbsp of the cooking oil until soft. Salt each with a pinch.",
+        "fil": "Igisa nang isa-isa ang karot, zucchini, mushroom at gosari sa 2 tbsp ng mantika hanggang lumambot. Lagyan ng kurot na asin ang bawat isa.",
+        "it": "Salta uno alla volta carota, zucchina, funghi e felce in 2 tbsp di olio di semi finché sono morbidi. Sala ognuno con un pizzico."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Dress the sprouts and spinach with the rest of the salt and 1 tbsp of the sesame oil.",
+        "fil": "Timplahan ang toge at spinach ng natirang asin at 1 tbsp ng sesame oil.",
+        "it": "Condisci germogli e spinaci con il sale rimasto e 1 tbsp di olio di sesamo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the beef on high heat until no pink is left and the thickest strip reaches 63 °C. Rest 3 minutes.",
+        "fil": "Igisa ang baka sa malakas na apoy hanggang wala nang pink at 63 °C ang pinakamakapal. Ipahinga nang 3 minuto.",
+        "it": "Rosola il manzo a fuoco alto finché non è più rosa e al centro segna 63 °C. Lascia riposare 3 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Brush a stone pot or pan with the rest of both oils. Press in the rice and heat until the bottom crackles and browns.",
+        "fil": "Pahiran ang stone pot o kawali ng natirang mantika at sesame oil. Idiin ang kanin at initin hanggang lumutong at mag-brown ang ilalim.",
+        "it": "Ungi una pentola di pietra o padella con gli oli rimasti. Premi dentro il riso e scalda finché il fondo scoppietta e si dora."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Arrange beef and vegetables on the rice. Add yolks, pine nuts, sesame, nori and sauce. Mix well at the table.",
+        "fil": "Ayusin ang baka at gulay sa kanin. Ilagay ang pula ng itlog, pine nuts, linga, nori at sauce. Haluing mabuti sa mesa.",
+        "it": "Disponi manzo e verdure sul riso. Aggiungi tuorli, pinoli, sesamo, nori e salsa. Mescola bene a tavola."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "A raw or soft yolk is not for pregnant women, small children, older or weak people: fry their eggs until firm. Never eat fernbrake raw. Keep the hot stone pot on a board and put leftovers in the fridge within 2 hours.",
+    "fil": "Hindi para sa buntis, maliliit na bata, matatanda o mahina ang resistensya ang hilaw o malasadong pula ng itlog: lutuin nang buo ang itlog nila. Huwag kainin nang hilaw ang gosari. Ipatong sa sangkalan ang mainit na stone pot at ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il tuorlo crudo o morbido non è adatto a donne incinte, bambini piccoli, anziani o persone deboli: cuoci sodo il loro uovo. La felce non si mangia cruda. Tieni la pentola di pietra rovente su un tagliere e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/bibimbap/",
+      "title": "Bibimbap (RecipeTin Eats)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/fnk/recipes/bibimbap-with-gochujang-marinated-beef-8876368",
+      "title": "Bibimbap with Gochujang-Marinated Beef"
+    },
+    {
+      "url": "https://www.loveandlemons.com/bibimbap-recipe/",
+      "title": "Bibimbap Recipe (Love and Lemons)"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones chosen from search extracts; the pages themselves were not read. The ginkgo nuts in the pictures are left out: too many can make people ill. The soup, kimchi and other side dishes are left out. The yolk is raw as in the pictures. The sauce is the usual gochujang mix, not seen in detail. Nobody has cooked this yet."
+}

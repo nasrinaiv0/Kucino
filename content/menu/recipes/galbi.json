@@ -1,0 +1,294 @@
+{
+  "id": "galbi",
+  "about": {
+    "en": "Scored beef short ribs in a pear and soy marinade, grilled until the edges char. Wrapped in lettuce and perilla leaves.",
+    "fil": "Beef short ribs na may guhit, binabad sa pear at toyo, inihaw hanggang medyo sunog ang gilid. Ibinabalot sa lettuce at perilla.",
+    "it": "Costine di manzo incise, marinate con pera e soia e grigliate finché i bordi si scuriscono. Si avvolgono in foglie di lattuga e perilla."
+  },
+  "drink": {
+    "en": "Cold barley tea",
+    "fil": "Malamig na barley tea",
+    "it": "Tè d'orzo freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 20,
+    "wait": 240
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Beef short ribs",
+            "fil": "Beef short ribs (tadyang ng baka)",
+            "it": "Costine di manzo"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "kg"
+          },
+          "how": {
+            "en": "cut into thin long strips on the bone by the butcher",
+            "fil": "ipahiwa sa butcher nang manipis at mahaba, kasama ang buto",
+            "it": "fatte tagliare dal macellaio a strisce sottili e lunghe, con l'osso"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Marinade",
+        "fil": "Marinade",
+        "it": "Marinata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Asian pear",
+            "fil": "Asian pear",
+            "it": "Pera asiatica (nashi)"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled and grated",
+            "fil": "binalatan at ginadgad",
+            "it": "sbucciata e grattugiata"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "with no added alcohol",
+            "fil": "walang dagdag na alak",
+            "it": "senza alcol aggiunto"
+          }
+        },
+        {
+          "food": {
+            "en": "Brown sugar",
+            "fil": "Brown sugar",
+            "it": "Zucchero di canna"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Honey",
+            "fil": "Pulot (honey)",
+            "it": "Miele"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sesame oil",
+            "fil": "Sesame oil",
+            "it": "Olio di sesamo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped fine",
+            "fil": "tinadtad nang pino",
+            "it": "tritato fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced, half kept for the top",
+            "fil": "hiniwa, kalahati pang-ibabaw",
+            "it": "a rondelle, metà per guarnire"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "freshly crushed",
+            "fil": "bagong durog",
+            "it": "pestato al momento"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Tinostang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce",
+            "fil": "Lettuce",
+            "it": "Lattuga"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "head"
+          },
+          "how": {
+            "en": "washed leaves",
+            "fil": "mga dahon, hinugasan",
+            "it": "foglie lavate"
+          }
+        },
+        {
+          "food": {
+            "en": "Perilla leaves",
+            "fil": "Dahon ng perilla",
+            "it": "Foglie di perilla"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "washed; leave out if you cannot find them",
+            "fil": "hinugasan; puwedeng wala kung hindi mahanap",
+            "it": "lavate; se non le trovi, fai senza"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut shallow crosses on both sides of the meat with a sharp knife.",
+        "fil": "Gumawa ng mababaw na guhit na pakrus sa magkabilang panig ng karne gamit ang matalas na kutsilyo.",
+        "it": "Incidi la carne a griglia, poco a fondo, su entrambi i lati con un coltello affilato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix the pear, soy sauce, sugar, honey, sesame oil, garlic, pepper and half of the spring onions.",
+        "fil": "Haluin ang pear, toyo, asukal, pulot, sesame oil, bawang, paminta at kalahati ng dahon ng sibuyas.",
+        "it": "Mescola pera, salsa di soia, zucchero, miele, olio di sesamo, aglio, pepe e metà dei cipollotti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Coat the ribs well. Cover and leave in the fridge for 4 hours.",
+        "fil": "Balutin nang mabuti ang ribs. Takpan at ibabad sa ref nang 4 oras.",
+        "it": "Ricopri bene le costine. Copri e lascia in frigo per 4 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a grill or griddle pan until very hot. Let the marinade drip off the meat.",
+        "fil": "Painitin nang husto ang ihawan o griddle pan. Patuluin ang marinade sa karne.",
+        "it": "Scalda molto bene la griglia o la piastra. Lascia colare la marinata dalla carne."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grill in batches, turning often, until charred at the edges, with 63 °C in the thickest part.",
+        "fil": "Ihawin nang paunti-unti, madalas baligtarin, hanggang medyo sunog ang gilid at 63 °C ang pinakamakapal na parte.",
+        "it": "Griglia poche alla volta, girando spesso, finché i bordi sono scuri e il punto più spesso è a 63 °C."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Rest the meat on a clean plate for 3 minutes. Cut it into bites with kitchen scissors.",
+        "fil": "Ipahinga ang karne sa malinis na plato nang 3 minuto. Gupitin nang kasinlaki ng isang subo gamit ang kitchen scissors.",
+        "it": "Fai riposare la carne su un piatto pulito per 3 minuti. Tagliala a bocconi con le forbici da cucina."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Top with sesame seeds and the rest of the spring onions. Wrap in lettuce and perilla leaves.",
+        "fil": "Budburan ng linga at natirang dahon ng sibuyas. Ibalot sa lettuce at perilla.",
+        "it": "Cospargi con il sesamo e il resto dei cipollotti. Avvolgi nella lattuga e nella perilla."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the meat to 63 °C in the middle and rest it 3 minutes. Throw away the used marinade, never grill charcoal indoors, and fridge leftovers within 2 hours.",
+    "fil": "Lutuin ang karne hanggang 63 °C sa gitna at ipahinga nang 3 minuto. Itapon ang ginamit na marinade, huwag mag-uling sa loob ng bahay, at i-ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci la carne a 63 °C al centro e falla riposare 3 minuti. Butta la marinata usata, non accendere mai la carbonella in casa e metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.recipetineats.com/korean-bbq-marinated-beef-short-ribs-galbi/",
+      "title": "Korean BBQ marinated beef short ribs (Galbi)"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/la-galbi-9544662.amp",
+      "title": "L.A. Galbi"
+    },
+    {
+      "url": "https://www.sbs.com.au/food/recipes/barbecued-beef-ribs-galbi",
+      "title": "Barbecued beef ribs (galbi)"
+    }
+  ],
+  "unsure": "Amounts are ordinary ones, not measured from the pictures. Mirin, used in many recipes, is left out; ginger is not shown and is left out. The bowls of kimchi, radish, chilli sauce, garlic, chilli and oil dip in the pictures are sides with no recipe. Only search extracts were read. Nobody has cooked this."
+}

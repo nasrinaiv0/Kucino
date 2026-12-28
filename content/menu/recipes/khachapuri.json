@@ -1,0 +1,278 @@
+{
+  "id": "khachapuri",
+  "about": {
+    "en": "Boat-shaped bread filled with melted cheese, topped with an egg and butter. Stir the middle and dip the crust.",
+    "fil": "Tinapay na hugis-bangka, puno ng tunaw na keso, may itlog at mantikilya sa gitna. Haluin ang gitna at isawsaw ang gilid.",
+    "it": "Pane a forma di barca con formaggio fuso, uovo e burro. Mescola il centro e intingi la crosta."
+  },
+  "drink": {
+    "en": "Pear lemonade",
+    "fil": "Lemonade na may peras",
+    "it": "Limonata alla pera"
+  },
+  "place": {
+    "en": "Adjara",
+    "fil": "Adjara",
+    "it": "Agiaria"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 20,
+    "wait": 90
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Dough",
+        "fil": "Masa",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain wheat flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "dagdagan ng kaunti para sa pagrolyo",
+            "it": "più un po' per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "lukewarm, not hot",
+            "fil": "maligamgam, hindi mainit",
+            "it": "tiepido, non caldo"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried instant yeast",
+            "fil": "Instant dry yeast",
+            "it": "Lievito di birra secco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter for the dough",
+            "fil": "Mantikilya para sa masa",
+            "it": "Burro per l'impasto"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soft",
+            "fil": "malambot",
+            "it": "morbido"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling and top",
+        "fil": "Palaman at pang-ibabaw",
+        "it": "Ripieno e finitura"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Grated mozzarella",
+            "fil": "Ginadgad na mozzarella",
+            "it": "Mozzarella grattugiata"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "the firm kind, made without animal rennet",
+            "fil": "yung matigas na klase, walang animal rennet",
+            "it": "quella compatta, senza caglio animale"
+          }
+        },
+        {
+          "food": {
+            "en": "Feta cheese",
+            "fil": "Feta cheese",
+            "it": "Feta"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled, made without animal rennet",
+            "fil": "dinurog, walang animal rennet",
+            "it": "sbriciolata, senza caglio animale"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg for the filling",
+            "fil": "Itlog para sa palaman",
+            "it": "Uovo per il ripieno"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Egg for brushing",
+            "fil": "Itlog na pampahid",
+            "it": "Uovo per spennellare"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "beaten",
+            "fil": "binati",
+            "it": "sbattuto"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs for the top",
+            "fil": "Itlog pang-ibabaw",
+            "it": "Uova per la superficie"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter for the top",
+            "fil": "Mantikilya pang-ibabaw",
+            "it": "Burro per finire"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "4 small pieces",
+            "fil": "4 maliit na piraso",
+            "it": "4 pezzetti"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Stir yeast into the milk. Add flour, salt and dough butter. Knead until smooth and soft.",
+        "fil": "Haluin ang yeast sa gatas. Ilagay ang harina, asin at mantikilya ng masa. Masahin hanggang makinis at malambot.",
+        "it": "Sciogli il lievito nel latte. Aggiungi farina, sale e il burro dell'impasto. Lavora finché è liscio e morbido."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Cover the dough and leave it somewhere warm until it doubles.",
+        "fil": "Takpan ang masa at iwan sa mainit-init na lugar hanggang dumoble.",
+        "it": "Copri l'impasto e lascialo al tiepido finché raddoppia."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 230 °C with two trays inside. Mix the mozzarella, feta and filling egg.",
+        "fil": "Painitin ang oven sa 230 °C kasama ang dalawang tray sa loob. Haluin ang mozzarella, feta at itlog ng palaman.",
+        "it": "Scalda il forno a 230 °C con due teglie dentro. Mescola mozzarella, feta e l'uovo del ripieno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the dough in 4. Roll ovals on baking paper. Roll up the long sides and pinch the ends into boats.",
+        "fil": "Hatiin ang masa sa 4. Gawing pahabang bilog gamit ang rolling pin, sa baking paper. Irolyo ang mahabang gilid at ipitin ang mga dulo para maging bangka.",
+        "it": "Dividi l'impasto in 4. Stendi ovali su carta forno. Arrotola i lati lunghi e pizzica le punte formando barchette."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fill the boats with cheese. Brush the crust with beaten egg. Bake on the hot trays until golden, swapping them halfway.",
+        "fil": "Lagyan ng keso ang mga bangka. Pahiran ng binating itlog ang gilid. I-bake sa mainit na mga tray hanggang mag-golden; pagpalitin ang tray sa kalagitnaan.",
+        "it": "Riempi le barchette con il formaggio. Spennella il bordo con l'uovo sbattuto. Cuoci sulle teglie calde finché dorate, scambiandole a metà cottura."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Make a hollow in each and crack in an egg. Bake until the white is set; bake longer for firm yolks.",
+        "fil": "Gumawa ng butas sa gitna at basagan ng itlog ang bawat isa. I-bake hanggang buo na ang puti; tagalan pa kung gusto ng luto ang dilaw.",
+        "it": "Fai un incavo in ognuna e rompici un uovo. Cuoci finché l'albume è rappreso; di più se vuoi il tuorlo sodo."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Put butter on each and serve at once. Stir egg and butter into the hot cheese.",
+        "fil": "Lagyan ng mantikilya ang bawat isa at ihain agad. Haluin ang itlog at mantikilya sa mainit na keso.",
+        "it": "Metti il burro su ognuna e servi subito. Mescola uovo e burro nel formaggio caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "A runny yolk is not fully cooked. For small children, pregnant or older people and weak immune systems, bake until white and yolk are firm, or use pasteurised eggs. Refrigerate leftovers within 2 hours.",
+    "fil": "Hindi pa lubos na luto ang malasadong dilaw. Para sa maliliit na bata, buntis, matatanda at mahina ang resistensya, lutuin hanggang buo ang puti at dilaw, o gumamit ng pasteurised na itlog. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il tuorlo morbido non è del tutto cotto. Per bambini piccoli, donne incinte, anziani e persone con difese basse, cuoci finché albume e tuorlo sono sodi, o usa uova pastorizzate. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/adjaruli-khachapuri/fc5xtbi5n",
+      "title": "Adjaruli Khachapuri (SBS Food)"
+    },
+    {
+      "url": "https://www.kingarthurbaking.com/recipes/khachapuri-georgian-cheese-bread-recipe",
+      "title": "Khachapuri, Georgian Cheese Bread (King Arthur Baking)"
+    },
+    {
+      "url": "https://www.splendidtable.org/story/2017/12/04/adjarian-khachapuri",
+      "title": "Adjarian Khachapuri (The Splendid Table)"
+    }
+  ],
+  "unsure": "Written when there was only an ingredients picture; the shape came from the published recipes. Pictures of the finished bread came later and show the same shape. The yeast is not in the picture. The white cheeses are read as feta and mozzarella in place of Georgian sulguni. Only search extracts were read. Nobody has cooked this yet."
+}

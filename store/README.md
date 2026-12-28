@@ -40,7 +40,7 @@ The App Store icon comes from the uploaded build. Type these in by hand:
 | `listing/google-play/whats-new.txt` | Release notes, on the page of the release (500) |
 | `google-play/icon.png` | App icon, 512 × 512. Cut from the owner's icon in the iPhone app |
 
-Category: Food & Drink. Privacy policy: `https://kucino.nasrinai.com/privacy`. Data deletion: `https://kucino.nasrinai.com/delete-data`. E-mail for the listing: `support@nasrinai.com`.
+Category: Food & Drink. Privacy policy: `https://kucino.nasrinai.com/privacy`. Data deletion: `https://kucino.nasrinai.com/delete-data`. Account deletion: `https://kucino.nasrinai.com/delete-account` (it says there is no account yet). E-mail for the listing: `support@nasrinai.com`.
 
 `node tools/store.ts` holds every text to its limit and to the wording rules below. `tests/unit/store.test.ts` runs it.
 
@@ -90,7 +90,7 @@ So allergies and diet are in Google's form and not in Apple's. Both answers are 
 | --- | --- | --- | --- |
 | Product Interaction | Yes, to be careful | Hearts, the step and timers of cooking in progress, and cooked dishes with their time and portions | The server keeps them so they can be shown again, which is longer than one request (`apps/api/store.ts`). There is no name or e-mail, but they are kept under a number that belongs to one person's app, and Apple's own examples of unlinked data take such a number away first |
 | User ID | Yes | A random number. The app holds a random key in a cookie for 7 days, and the server keeps a hash of it | It is sent with every request and kept beside the rows above (`apps/api/http.ts`) |
-| Other Diagnostic Data | Yes, to be careful | The web host's own record of a request: internet address, time and path | Our code writes no log. A web host keeps one, and the host works for us. **Not checked** at the host: what it keeps and for how long |
+| Other Diagnostic Data | Yes, to be careful | The web host's own record of a request: internet address, time and path | Our code writes no log. A web host keeps one, and the host works for us. The host is Vercel: the log it shows us is kept for one day, and it names no period for its own records of addresses (`content/legal/documents.json`) |
 
 Answer **No** to the rest, for these reasons:
 
@@ -118,7 +118,7 @@ Change the answers before a build or a server setting that does one of these. Th
 - **Does the app collect or share data?** It collects. We answer **No** for sharing: the web host works for us. YouTube is the open point below.
 - **Is all data encrypted in transit?** Yes. The store build allows no plain connection (`apps/native/android/build.py` writes `cleartextTrafficPermitted="false"`).
 - **How do people create an account?** They do not. There is none.
-- **Can people ask for their data to be deleted?** Yes: *Erase my data* in Settings, and `https://kucino.nasrinai.com/delete-data`. That page must be live first.
+- **Can people ask for their data to be deleted?** Yes: *Erase my data* in Settings, and `https://kucino.nasrinai.com/delete-data`. It is live since 28 December.
 - **What is every type below used for?** App functionality.
 
 | Data type | Collected | Only processed for a moment | Required or optional | What it is | Why this answer |
@@ -128,7 +128,7 @@ Change the answers before a build or a server setting that does one of these. Th
 | Other info (Personal info) | Yes | Yes | Optional | Budget, household, own prices, the hour and the country worked out from the time zone | The same. No type fits well. **Codex decides** whether this row is needed |
 | App interactions (App activity) | Yes | No | Optional | Hearts, cooking in progress and cooked dishes | Kept on the server so they can be shown again (`apps/api/store.ts`). The app works without a heart or a cooked dish |
 | Device or other IDs | Yes | No | Required | The random number | Kept beside the rows above, and sent with every request (`apps/api/http.ts`). No account, name or advertising number |
-| Diagnostics (App info and performance) | Yes, to be careful | No | Required | The web host's record of requests: internet address, time and path | Our code writes no log, but a web host keeps one. **Not checked** at the host |
+| Diagnostics (App info and performance) | Yes, to be careful | No | Required | The web host's record of requests: internet address, time and path | Our code writes no log, but a web host keeps one. The host is Vercel: the log it shows us is kept for one day, and it names no period for its own records of addresses (`content/legal/documents.json`) |
 
 Answer **No** to location, contacts, photos and videos, files, calendar, messages, financial info, web browsing and installed apps. Answer **No** to audio: `RECORD_AUDIO` is asked for, but speech is turned into words on the phone (`Voice.java`, `createOnDeviceSpeechRecognizer`) and no sound is sent. **Not tried on a phone.**
 
@@ -225,7 +225,7 @@ Read in search summaries, not on Google's pages. Read the linked page before you
 | [Health apps](https://support.google.com/googleplay/android-developer/answer/14738291) | The declaration, and the "not a medical device" sentence | Category above. The sentence is in the description, checked |
 | [AI-generated content](https://support.google.com/googleplay/android-developer/answer/13985936) | Apps that generate content take reports in the app | Kucino only shows pictures made beforehand. **Missing** only if the reader is switched on |
 | [Spam and web views](https://support.google.com/googleplay/android-developer/answer/9899034) | No app that only shows a website without the owner's leave | It is the owner's own site, with voice, haptics and an error screen in the app. Keep proof that the site is the owner's |
-| Data deletion | The form asks how people delete their data | *Erase my data*, and `/delete-data`. **Missing** until that page is live |
+| Data deletion | The form asks how people delete their data | *Erase my data*, and `/delete-data`, live since 28 December |
 | [Testing](https://support.google.com/googleplay/android-developer/answer/14151465) | A new personal account tests with 12 people for 14 days first | **Open**: which kind of account is it? |
 | Large screens | From April 2027 apps fill a folded and unfolded screen | The app follows the screen and locks nothing. Not tried on a foldable |
 

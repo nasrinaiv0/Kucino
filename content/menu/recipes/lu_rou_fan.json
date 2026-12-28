@@ -1,0 +1,368 @@
+{
+  "id": "lu_rou_fan",
+  "about": {
+    "en": "Strips of pork belly braised slowly in soy sauce with shallots and shiitakes. Served over rice with a soy egg and yellow pickled radish.",
+    "fil": "Pork belly na dahan-dahang pinalambot sa toyo, kasama ang shallots at shiitake. Nasa ibabaw ng kanin, may itlog sa toyo at dilaw na atsarang labanos.",
+    "it": "Listarelle di pancetta di maiale stufate piano nella salsa di soia con scalogni e shiitake. Sul riso, con un uovo alla soia e daikon giallo sottaceto."
+  },
+  "drink": {
+    "en": "Iced oolong tea",
+    "fil": "Malamig na oolong tea",
+    "it": "Tè oolong freddo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 105,
+    "wait": 30
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Pork belly",
+            "fil": "Liempo",
+            "it": "Pancetta di maiale fresca"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick strips",
+            "fil": "hiniwang makakapal na pahaba",
+            "it": "a listarelle spesse"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried shiitake",
+            "fil": "Tuyong shiitake",
+            "it": "Shiitake secchi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for soaking",
+            "fil": "pambabad",
+            "it": "per l'ammollo"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the eggs",
+            "fil": "Tubig para sa itlog",
+            "it": "Acqua per le uova"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Shallots",
+            "fil": "Shallots (sibuyas Tagalog)",
+            "it": "Scalogni"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fried shallots",
+            "fil": "Pritong shallots",
+            "it": "Scalogni fritti"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "già pronti"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Sauce",
+        "fil": "Sauce",
+        "it": "Salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Light soy sauce",
+            "fil": "Toyo (light soy sauce)",
+            "it": "Salsa di soia chiara"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark soy sauce",
+            "fil": "Dark soy sauce",
+            "it": "Salsa di soia scura"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice wine",
+            "fil": "Rice wine (Shaoxing)",
+            "it": "Vino di riso (Shaoxing)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "this is alcohol; water works too",
+            "fil": "may alak ito; puwede ring tubig",
+            "it": "è alcol; va bene anche acqua"
+          }
+        },
+        {
+          "food": {
+            "en": "Rock sugar",
+            "fil": "Rock sugar",
+            "it": "Zucchero candito"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Five-spice powder",
+            "fil": "Five-spice powder",
+            "it": "Polvere cinque spezie"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Star anise",
+            "fil": "Star anise (sangke)",
+            "it": "Anice stellato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Short-grain rice",
+            "fil": "Bigas na maliit ang butil",
+            "it": "Riso a chicco corto"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled yellow radish",
+            "fil": "Dilaw na atsarang labanos",
+            "it": "Daikon giallo sottaceto"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "slices",
+            "fil": "hiwa",
+            "it": "fette"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the shiitakes in the warm water. Cut off the stems, dice the caps, keep the water.",
+        "fil": "Ibabad ang shiitake sa maligamgam na tubig. Alisin ang tangkay, hiwaing maliliit, itabi ang tubig.",
+        "it": "Ammolla gli shiitake nell'acqua tiepida. Togli i gambi, taglia i cappelli a dadini e tieni l'acqua."
+      },
+      "minutes": 30
+    },
+    {
+      "text": {
+        "en": "Boil the eggs in their water until hard. Cool them in cold water and peel.",
+        "fil": "Pakuluan ang itlog sa tubig nito hanggang matigas. Palamigin sa malamig na tubig at balatan.",
+        "it": "Lessa le uova nella loro acqua finché sono sode. Raffreddale in acqua fredda e sbucciale."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Fry the pork in a heavy pot, without oil, until browned and the fat runs out.",
+        "fil": "Iprito ang liempo sa makapal na kaldero, walang mantika, hanggang mag-brown at lumabas ang taba.",
+        "it": "Rosola il maiale in una pentola pesante, senza olio, finché è dorato e rilascia il grasso."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add the shallots, garlic and shiitakes. Stir until soft and fragrant.",
+        "fil": "Ilagay ang shallots, bawang at shiitake. Haluin hanggang lumambot at bumango.",
+        "it": "Aggiungi scalogni, aglio e shiitake. Mescola finché sono morbidi e profumati."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add both soy sauces, rice wine, rock sugar, five-spice and star anise. Stir until the meat shines.",
+        "fil": "Ilagay ang dalawang toyo, rice wine, rock sugar, five-spice at star anise. Haluin hanggang kuminang ang karne.",
+        "it": "Unisci le due salse di soia, vino di riso, zucchero, cinque spezie e anice. Mescola finché la carne è lucida."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Add the water, soaking water, fried shallots and eggs. Cover and simmer gently, stirring now and then, until very tender.",
+        "fil": "Ilagay ang tubig, pinagbabaran, pritong shallots at itlog. Takpan, pakuluan nang mahina, haluin paminsan-minsan hanggang napakalambot.",
+        "it": "Unisci acqua, acqua di ammollo, scalogni fritti e uova. Copri e sobbolli piano, mescolando ogni tanto, finché è tenerissimo."
+      },
+      "minutes": 75
+    },
+    {
+      "text": {
+        "en": "Simmer the rice in its water with the lid on, until soft.",
+        "fil": "Isaing ang bigas sa tubig nito, may takip, hanggang lumambot.",
+        "it": "Cuoci il riso nella sua acqua, coperto e a fuoco basso, finché è tenero."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Remove the star anise. Spoon pork over the rice. Add halved eggs and radish.",
+        "fil": "Alisin ang star anise. Isandok ang baboy sa kanin. Lagyan ng hinating itlog at labanos.",
+        "it": "Togli l'anice stellato. Versa il maiale sul riso. Aggiungi le uova a metà e il daikon."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the pork until very tender with no pink inside, at least 63 °C. Cooked rice must not sit warm: fridge leftovers within 2 hours and reheat until steaming.",
+    "fil": "Lutuin ang baboy hanggang napakalambot at wala nang pink sa loob, di bababa sa 63 °C. Huwag iwang mainit-init ang kanin: i-ref ang tira sa loob ng 2 oras at initin hanggang umuusok.",
+    "it": "Cuoci il maiale finché è tenerissimo e non più rosa dentro, almeno 63 °C. Il riso cotto non va lasciato tiepido: metti gli avanzi in frigo entro 2 ore e riscaldali finché fumano."
+  },
+  "checked": [
+    {
+      "url": "https://thewoksoflife.com/lu-rou-fan-taiwanese-braised-pork-rice-bowl/",
+      "title": "Lu Rou Fan (Taiwanese Braised Pork Rice Bowl)"
+    },
+    {
+      "url": "https://redhousespice.com/lu-rou-fan/",
+      "title": "Lu Rou Fan"
+    },
+    {
+      "url": "https://omnivorescookbook.com/lu-rou-fan/",
+      "title": "Lu Rou Fan"
+    }
+  ],
+  "unsure": "The amber bottle in the ingredients picture is taken to be rice wine; it could be another liquid. Amounts are ordinary ones, not measured. The greens and fried tofu in the pictures are sides with no recipe. Only search extracts were read. Nobody has cooked this."
+}

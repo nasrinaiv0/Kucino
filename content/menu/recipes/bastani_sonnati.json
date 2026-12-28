@@ -1,0 +1,289 @@
+{
+ "id": "bastani_sonnati",
+ "about": {
+  "en": "Golden saffron ice cream scented with rose water, with pistachios and crunchy flakes of frozen cream. Served with thin wafers.",
+  "fil": "Gintong saffron ice cream na amoy rose water, may pistachio at malulutong na piraso ng nagyelong cream. Kasama ang manipis na wafer.",
+  "it": "Gelato dorato allo zafferano profumato all'acqua di rose, con pistacchi e scaglie croccanti di panna ghiacciata. Servito con cialde sottili."
+ },
+ "drink": {
+  "en": "Black tea",
+  "fil": "Black tea",
+  "it": "Tè nero"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 30,
+  "cook": 15,
+  "wait": 600
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Ice cream",
+    "fil": "Ice cream",
+    "it": "Gelato"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Whole milk",
+      "fil": "Buong gatas (full cream milk)",
+      "it": "Latte intero"
+     },
+     "amount": {
+      "min": "600",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "pasteurised",
+      "fil": "pasteurised",
+      "it": "pastorizzato"
+     }
+    },
+    {
+     "food": {
+      "en": "Thick cream",
+      "fil": "Makapal na cream",
+      "it": "Panna densa"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "pasteurised",
+      "fil": "pasteurised",
+      "it": "pastorizzata"
+     }
+    },
+    {
+     "food": {
+      "en": "Cream for the flakes",
+      "fil": "Cream para sa flakes",
+      "it": "Panna per le scaglie"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "pasteurised",
+      "fil": "pasteurised",
+      "it": "pastorizzata"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar",
+      "fil": "Asukal",
+      "it": "Zucchero"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Salep powder",
+      "fil": "Salep powder (sahlab)",
+      "it": "Polvere di salep"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     },
+     "how": {
+      "en": "pure, not the sweet drink mix; or 1 tbsp cornstarch",
+      "fil": "puro, hindi matamis na drink mix; o 1 tbsp na cornstarch",
+      "it": "puro, non il preparato dolce per bevande; oppure 1 cucchiaio di amido di mais"
+     }
+    },
+    {
+     "food": {
+      "en": "Saffron",
+      "fil": "Saffron",
+      "it": "Zafferano in pistilli"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Sugar for the saffron",
+      "fil": "Asukal para sa saffron",
+      "it": "Zucchero per lo zafferano"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Hot water",
+      "fil": "Mainit na tubig",
+      "it": "Acqua calda"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "not boiling",
+      "fil": "hindi kumukulo",
+      "it": "non bollente"
+     }
+    },
+    {
+     "food": {
+      "en": "Rose water",
+      "fil": "Rose water",
+      "it": "Acqua di rose"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "for cooking, no alcohol",
+      "fil": "pang-pagkain, walang alkohol",
+      "it": "per alimenti, senza alcol"
+     }
+    },
+    {
+     "food": {
+      "en": "Pistachios",
+      "fil": "Pistachio",
+      "it": "Pistacchi"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "unsalted, sliced",
+      "fil": "walang asin, hiniwa",
+      "it": "non salati, a fettine"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Dried rose petals",
+      "fil": "Tuyong talulot ng rosas",
+      "it": "Petali di rosa essiccati"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "sold for eating",
+      "fil": "pang-pagkain",
+      "it": "per alimenti"
+     }
+    },
+    {
+     "food": {
+      "en": "Thin wafers",
+      "fil": "Manipis na wafer",
+      "it": "Cialde sottili"
+     },
+     "amount": {
+      "min": "8",
+      "unit": "piece"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Pour the flake cream in a thin layer on a lined tray. Freeze it until hard.",
+    "fil": "Ibuhos nang manipis ang cream para sa flakes sa tray na may papel. I-freeze hanggang tumigas.",
+    "it": "Versa la panna per le scaglie in uno strato sottile su un vassoio rivestito. Congela finché è dura."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Grind the saffron with its sugar. Add the hot water and leave it to turn deep orange.",
+    "fil": "Durugin ang saffron kasama ang asukal nito. Lagyan ng mainit na tubig at iwan hanggang maging matingkad na orange.",
+    "it": "Pesta lo zafferano con il suo zucchero. Aggiungi l'acqua calda e lascia che diventi arancio intenso."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Mix sugar and salep, whisk into cold milk, then heat gently, stirring all the time, until slightly thick.",
+    "fil": "Paghaluin ang asukal at salep, ihalo nang mabuti sa malamig na gatas, saka initin nang mahina at haluin lagi hanggang lumapot nang kaunti.",
+    "it": "Mescola zucchero e salep, uniscili al latte freddo con la frusta e scalda piano, mescolando sempre, finché si addensa un po'."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Set the pot in iced water and stir until cool. Stir in the saffron, rose water and thick cream.",
+    "fil": "Ibabad ang kaldero sa tubig na may yelo at haluin hanggang lumamig. Ihalo ang saffron, rose water at makapal na cream.",
+    "it": "Metti la pentola in acqua e ghiaccio e mescola finché è fredda. Unisci zafferano, acqua di rose e panna densa."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Freeze in a shallow box. Beat it hard every 30 minutes until thick and creamy, about 3 hours.",
+    "fil": "I-freeze sa mababaw na lalagyan. Batihin nang malakas tuwing 30 minuto hanggang malapot at creamy, mga 3 oras.",
+    "it": "Congela in un contenitore basso. Sbatti con forza ogni 30 minuti finché è denso e cremoso, per circa 3 ore."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Break the frozen cream into small flakes. Fold them in with half of the pistachios. Freeze until firm.",
+    "fil": "Durugin ang nagyelong cream sa maliliit na piraso. Ihalo kasama ang kalahati ng pistachio. I-freeze hanggang tumigas.",
+    "it": "Spezza la panna ghiacciata in piccole scaglie. Incorporale con metà dei pistacchi. Congela finché è sodo."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Let it soften a little in the fridge. Scoop, top with petals and remaining pistachios, and serve with wafers.",
+    "fil": "Palambutin nang kaunti sa ref. I-scoop, lagyan ng talulot at natirang pistachio, at ihain kasama ang wafer.",
+    "it": "Lascia ammorbidire un po' in frigo. Fai le palline, completa con petali e pistacchi rimasti e servi con le cialde."
+   },
+   "minutes": 10
+  }
+ ],
+ "safety": {
+  "en": "Use pasteurised milk and cream, clean tools, and cool the mixture fast. Do not freeze it again after it has fully melted. Use only rose water and petals sold for eating.",
+  "fil": "Gumamit ng pasteurised na gatas at cream at malinis na gamit, at palamigin agad ang halo. Huwag nang i-freeze ulit kapag natunaw nang husto. Rose water at talulot na pang-pagkain lang ang gamitin.",
+  "it": "Usa latte e panna pastorizzati e utensili puliti, e raffredda in fretta il composto. Non ricongelarlo dopo che si è sciolto del tutto. Usa solo acqua di rose e petali per alimenti."
+ },
+ "checked": [
+  {
+   "url": "https://www.themediterraneandish.com/persian-ice-cream-bastani-sonnati/",
+   "title": "Persian Ice Cream (Bastani Sonnati)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bastani_sonnati",
+   "title": "Bastani"
+  },
+  {
+   "url": "https://www.thedeliciouscrescent.com/persian-saffron-ice-cream/",
+   "title": "persian saffron ice cream"
+  }
+ ],
+ "unsure": "The white powder in the picture is taken as salep; real salep is hard to find and bought blends can hold milk, coconut or cornstarch. Cornstarch in its place is usual, but its amount here was not tried. No eggs are used, as none are pictured. No ice cream machine is needed here, so it may be icier than churned ice cream. Only search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

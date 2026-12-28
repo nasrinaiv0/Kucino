@@ -1,0 +1,235 @@
+{
+  "id": "pajeon",
+  "about": {
+    "en": "Crisp golden pancakes full of long scallions, cut in wedges. Served with a soy and rice vinegar dip.",
+    "fil": "Malutong at golden na pancake na puno ng mahahabang dahon ng sibuyas, hiniwang tatsulok. Kasama ang sawsawang toyo at rice vinegar.",
+    "it": "Frittelle piatte dorate e croccanti piene di cipollotti lunghi, tagliate a spicchi. Servite con una salsina di soia e aceto di riso."
+  },
+  "drink": {
+    "en": "Plum tea",
+    "fil": "Plum tea (tsaa na may plum)",
+    "it": "Tè alle prugne"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 0
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Pancakes",
+        "fil": "Pancake",
+        "it": "Frittelle"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Scallions",
+            "fil": "Dahon ng sibuyas (scallion)",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "1 set aside for the dip",
+            "fil": "magtabi ng 1 para sa sawsawan",
+            "it": "tienine 1 per la salsina"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "All-purpose flour",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "very cold",
+            "fil": "napakalamig",
+            "it": "freddissima"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Vegetable oil",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 per pancake",
+            "fil": "2 kada pancake",
+            "it": "2 per frittella"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dip",
+        "fil": "Sawsawan",
+        "it": "Salsina"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar",
+            "fil": "Rice vinegar",
+            "it": "Aceto di riso"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Toasted sesame seeds",
+            "fil": "Tinostang linga",
+            "it": "Semi di sesamo tostati"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Trim the scallions. Slice 1 thinly for the dip and cut the rest into 10 cm lengths. Halve thick white ends.",
+        "fil": "Linisin ang scallion. Hiwain nang pino ang 1 para sa sawsawan at gupitin ang iba nang 10 cm. Hatiin ang makakapal na puti.",
+        "it": "Pulisci i cipollotti. Affetta 1 per la salsina e taglia il resto a pezzi di 10 cm. Dividi a metà le parti bianche grosse."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the soy sauce, rice vinegar, sesame and sliced scallion together.",
+        "fil": "Paghaluin ang toyo, rice vinegar, linga at hiniwang scallion.",
+        "it": "Mescola salsa di soia, aceto di riso, sesamo e cipollotto affettato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the flour, cold water, eggs and salt just until no dry flour is left.",
+        "fil": "Batihin ang harina, malamig na tubig, itlog at asin hanggang wala nang tuyong harina.",
+        "it": "Sbatti farina, acqua fredda, uova e sale solo finché non resta farina asciutta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat 2 tablespoons oil in a pan over medium-high heat. Lay in 1/4 of the scallions.",
+        "fil": "Initin ang 2 kutsarang mantika sa kawali sa medyo malakas na apoy. Ilatag ang 1/4 ng scallion.",
+        "it": "Scalda 2 cucchiai d'olio in padella a fuoco medio-alto. Disponi 1/4 dei cipollotti."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Pour 1/4 of the batter over them, thinly. Fry for 4 minutes until the bottom is crisp and golden.",
+        "fil": "Ibuhos nang manipis ang 1/4 ng batter sa ibabaw. Iprito nang 4 na minuto hanggang malutong at golden ang ilalim.",
+        "it": "Versaci sopra 1/4 della pastella, sottile. Friggi 4 minuti finché sotto è croccante e dorata."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Turn over, press flat and fry 4 minutes more, until no batter is raw in the middle.",
+        "fil": "Baligtarin, idiin nang bahagya at iprito pa nang 4 na minuto, hanggang walang hilaw na batter sa gitna.",
+        "it": "Gira, schiaccia e friggi altri 4 minuti, finché al centro non c'è più pastella cruda."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Make 3 more pancakes the same way. Cut into wedges and serve hot with the dip.",
+        "fil": "Gumawa pa ng 3 pancake sa parehong paraan. Hiwain at ihain nang mainit kasama ang sawsawan.",
+        "it": "Prepara altre 3 frittelle allo stesso modo. Tagliale a spicchi e servi calde con la salsina."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook until the egg batter is set right through, and take care with the hot oil. Put leftovers in the fridge within 2 hours.",
+    "fil": "Lutuin hanggang buo na ang batter na may itlog pati sa gitna, at mag-ingat sa mainit na mantika. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci finché la pastella all'uovo è rappresa fino al centro e fai attenzione all'olio caldo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/pajeon-korean-scallion-pancakes-recipe",
+      "title": "Pajeon (Korean Scallion Pancakes)"
+    },
+    {
+      "url": "https://www.masterclass.com/articles/pajeon-recipe",
+      "title": "Pajeon recipe"
+    },
+    {
+      "url": "https://www.justonecookbook.com/korean-pancake",
+      "title": "Korean pancake"
+    },
+    {
+      "url": "https://mission-food.com/pajeon-korean-scallion-pancakes/",
+      "title": "Pajeon (Korean Scallion Pancakes)"
+    }
+  ],
+  "unsure": "Based on the owner's book, The Vegetarian Table, Menu 02, doubled for four, so four pancakes. The oil is the book's amount doubled per pan of two, raised to 2 tbsp a pancake to get the crisp edge in the pictures. The sesame and sliced scallion in the dip come from the pictures. The plum tea has no recipe here. Many recipes add starch or rice flour for more crunch; the book does not. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

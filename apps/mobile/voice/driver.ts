@@ -150,6 +150,8 @@ function browser(language: string): Voice | null {
     },
   }
 }
+/** Whether this is one of the phone apps, the only places where anything listens. */
+export const listens = () => !!handler('voice') || !!window.KucinoVoice
 /** The voice for this device, or nothing where it cannot speak this language. */
 export function voiceFor(language: string): Voice | null {
   const apple = handler('voice')

@@ -1,0 +1,374 @@
+{
+  "id": "plov",
+  "about": {
+    "en": "Rice cooked in layers over lamb, two colours of carrot, chickpeas and dried fruit. Served with the carrots and meat on top.",
+    "fil": "Kanin na niluto nang patong-patong sa ibabaw ng tupa, dalawang kulay ng carrot, chickpeas at pinatuyong prutas. Inihahain na nasa ibabaw ang carrot at karne.",
+    "it": "Riso cotto a strati sopra agnello, carote di due colori, ceci, uvetta e crespino. Si serve con carote e carne sopra."
+  },
+  "drink": {
+    "en": "Green tea",
+    "fil": "Green tea",
+    "it": "Tè verde"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 190,
+    "wait": 480
+  },
+  "place": {
+    "en": "Samarkand",
+    "fil": "Samarkand",
+    "it": "Samarcanda"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Dried chickpeas",
+            "fil": "Tuyong chickpeas (garbanzos)",
+            "it": "Ceci secchi"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the chickpeas",
+            "fil": "Tubig para sa chickpeas",
+            "it": "Acqua per i ceci"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lamb on the bone",
+            "fil": "Tupa na may buto",
+            "it": "Agnello con l’osso"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in thick pieces",
+            "fil": "halal, makakapal na hiwa",
+            "it": "halal, a pezzi spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Lamb fat",
+            "fil": "Taba ng tupa",
+            "it": "Grasso di agnello"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in cubes",
+            "fil": "halal, hiniwang kubo",
+            "it": "halal, a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Cooking oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fette"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the meat",
+            "fil": "Tubig para sa karne",
+            "it": "Acqua per la carne"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried red chillies",
+            "fil": "Tuyong siling pula",
+            "it": "Peperoncini rossi secchi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "whole",
+            "fil": "buo",
+            "it": "interi"
+          }
+        },
+        {
+          "food": {
+            "en": "Coriander seeds",
+            "fil": "Buto ng wansoy",
+            "it": "Semi di coriandolo"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "lightly crushed",
+            "fil": "bahagyang dinurog",
+            "it": "leggermente schiacciati"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Yellow carrots",
+            "fil": "Dilaw na carrot",
+            "it": "Carote gialle"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick sticks",
+            "fil": "hiniwang pahaba at makapal",
+            "it": "a bastoncini spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Orange carrots",
+            "fil": "Carrot",
+            "it": "Carote arancioni"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in thick sticks",
+            "fil": "hiniwang pahaba at makapal",
+            "it": "a bastoncini spessi"
+          }
+        },
+        {
+          "food": {
+            "en": "Golden raisins",
+            "fil": "Dilaw na pasas",
+            "it": "Uvetta sultanina"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Dried barberries",
+            "fil": "Dried barberries",
+            "it": "Crespino essiccato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Medium or long white rice",
+            "fil": "Puting bigas, medium o long grain",
+            "it": "Riso bianco a chicco medio o lungo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "head"
+          },
+          "how": {
+            "en": "whole, outer skin off",
+            "fil": "buo, tanggal ang panlabas na balat",
+            "it": "intere, senza la pelle esterna"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "hot",
+            "fil": "mainit",
+            "it": "calda"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the chickpeas overnight in half of their water. Drain, boil in the rest until almost soft, and drain again.",
+        "fil": "Ibabad ang chickpeas magdamag sa kalahati ng tubig nito. Patuluin, pakuluan sa natitirang tubig hanggang halos malambot, saka patuluin ulit.",
+        "it": "Metti i ceci in ammollo per una notte in metà della loro acqua. Scolali, lessali nel resto finché sono quasi teneri e scolali di nuovo."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "In a heavy pot, melt the lamb fat in the oil. Brown the lamb on all sides.",
+        "fil": "Sa mabigat na kaldero, tunawin ang taba sa mantika. Papulahin ang tupa sa lahat ng gilid.",
+        "it": "In una pentola pesante sciogli il grasso nell’olio. Rosola l’agnello da tutti i lati."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Add the onions and fry until golden.",
+        "fil": "Idagdag ang sibuyas at igisa hanggang mag-golden.",
+        "it": "Aggiungi le cipolle e falle dorare."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Add meat water, salt, chillies, coriander and half of the cumin. Simmer gently with the lid on.",
+        "fil": "Ilagay ang tubig ng karne, asin, sili, buto ng wansoy at kalahati ng cumin. Pakuluan nang mahina, may takip.",
+        "it": "Unisci l’acqua per la carne, sale, peperoncini, coriandolo e metà del cumino. Cuoci piano, coperto."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Layer carrots, chickpeas, raisins, barberries and remaining cumin on top. Do not stir. Simmer.",
+        "fil": "Ipatong ang carrot, chickpeas, pasas, barberries at natitirang cumin. Huwag haluin. Pakuluan nang mahina.",
+        "it": "Disponi a strati carote, ceci, uvetta, crespino e il cumino rimasto. Non mescolare. Fai sobbollire."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Rinse the rice, spread it over, push in the garlic and pour in rice water. Boil uncovered until the surface is dry.",
+        "fil": "Hugasan ang bigas, ilatag sa ibabaw, ibaon ang bawang at ibuhos ang tubig ng kanin. Pakuluan nang walang takip hanggang matuyo ang ibabaw.",
+        "it": "Sciacqua il riso, stendilo sopra, affonda l’aglio e versa l’acqua per il riso. Fai bollire scoperto finché la superficie è asciutta."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Cover tightly and steam on very low heat until the rice is tender. Do not stir.",
+        "fil": "Takpan nang mahigpit at iwan sa napakahinang apoy hanggang lumambot ang kanin. Huwag haluin.",
+        "it": "Copri bene e lascia cuocere a fuoco bassissimo finché il riso è tenero. Non mescolare."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Check the lamb is tender and at least 63 °C. Serve rice first, then carrots, meat and garlic on top.",
+        "fil": "Tiyaking malambot ang tupa at hindi bababa sa 63 °C. Unang ihain ang kanin, saka carrot, karne at bawang sa ibabaw.",
+        "it": "Controlla che l’agnello sia tenero e almeno a 63 °C. Servi prima il riso, poi carote, carne e aglio sopra."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The lamb must be tender and at least 63 °C, with 3 minutes of rest. Boil soaked chickpeas until soft; never eat them raw. Do not leave rice warm: cool leftovers quickly and put them in the fridge within 2 hours.",
+    "fil": "Dapat malambot ang tupa at hindi bababa sa 63 °C, at ipahinga nang 3 minuto. Pakuluan ang binabad na chickpeas hanggang lumambot; huwag kainin nang hilaw. Huwag iwang nakatiwangwang ang kanin: palamigin agad at ilagay sa ref sa loob ng 2 oras.",
+    "it": "L’agnello deve essere tenero e almeno a 63 °C, con 3 minuti di riposo. Cuoci i ceci ammollati finché sono teneri; mai mangiarli crudi. Non lasciare il riso al caldo: raffredda subito gli avanzi e mettili in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://petersfoodadventures.com/plov/",
+      "title": "petersfoodadventures.com"
+    },
+    {
+      "url": "https://eathealthy365.com/authentic-uzbek-plov/",
+      "title": "Authentic Uzbek Plov"
+    },
+    {
+      "url": "https://www.smithsonianmag.com/travel/rich-or-poor-uzbeks-eat-plov-180983483/",
+      "title": "rich or poor uzbeks eat plov"
+    },
+    {
+      "url": "https://www.nationalgeographic.com/travel/article/everything-you-need-to-know-about-plov",
+      "title": "What is plov? Meet the rice dish at the heart of Nowruz celebrations"
+    }
+  ],
+  "unsure": "There is only an ingredients picture, so the finished look and the layered serving are from published descriptions. Amounts and water are ordinary ones; rice differs, so the water may need changing. Only search extracts were read, and nobody has cooked this."
+}

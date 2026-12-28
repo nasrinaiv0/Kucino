@@ -1,6 +1,6 @@
 # Credits for things Kucino did not make
 
-This page lists outside work that ships inside the app, with its licence. It is a record, not a legal check: what is still to be confirmed is listed in [compliance.md](compliance.md#do-these-first). The app has no licences screen yet.
+This page lists outside work that ships inside the app, with its licence. It is a record, not a legal check: what is still to be confirmed is listed in [compliance.md](compliance.md#do-these-first). Since 28 December 2026 the app shows the licences of what ships in it at `#/legal/licences` (`tools/licences.ts`, `content/legal/notices.json`). A new package or a new outside work needs its line there.
 
 ## Icons
 
@@ -8,7 +8,7 @@ Four marks of the bottom bar (house, tiles, chat bubbles and chef hat) were trac
 
 The planner's calendar, the filter's two spoons, the snack's cookie and ten of the allergy marks were drawn for Kucino (`tools/icons.ts`).
 
-Every other icon is the solid style of [MingCute Icon](https://github.com/Richard9394/MingCute), Apache Licence 2.0, read from the `@iconify-json/mingcute` 1.2.10 package. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts` unchanged; the package itself is needed only to run that tool. The licence text must go into the app's licence screen before release.
+Every other icon is the solid style of [MingCute Icon](https://github.com/Richard9394/MingCute), Apache Licence 2.0, read from the `@iconify-json/mingcute` 1.2.10 package. `tools/icons.ts` copies the shapes Kucino uses into `apps/mobile/icons.ts` unchanged; the package itself is needed only to run that tool. The licence text is on the app's licences page (`content/legal/apache-2.0.txt`, because the package carries no licence file of its own).
 
 There is one weight, solid, and no star or sparkle shape anywhere, by owner direction (25 December 2026).
 

@@ -1,0 +1,430 @@
+{
+ "id": "jhol_momo",
+ "about": {
+  "en": "Steamed chicken dumplings in a warm, thin tomato soup with toasted sesame and peanuts.",
+  "fil": "Pinasingawang dumpling na manok sa mainit at malabnaw na sabaw ng kamatis na may binusang linga at mani.",
+  "it": "Ravioli di pollo al vapore in una zuppa calda e leggera di pomodoro, con sesamo e arachidi tostati."
+ },
+ "drink": {
+  "en": "Milk tea",
+  "fil": "Tsaa na may gatas",
+  "it": "Tè al latte"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 60,
+  "cook": 45,
+  "wait": 30
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Dough",
+    "fil": "Masa",
+    "it": "Impasto"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Plain flour",
+      "fil": "Harina (all-purpose)",
+      "it": "Farina 00"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "keep a little for rolling",
+      "fil": "magtabi ng kaunti para sa pagrolyo",
+      "it": "tienine un po' per stendere"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the dough",
+      "fil": "Tubig para sa masa",
+      "it": "Acqua per l'impasto"
+     },
+     "amount": {
+      "min": "160",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt for the dough",
+      "fil": "Asin para sa masa",
+      "it": "Sale per l'impasto"
+     },
+     "amount": {
+      "min": "1/2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Filling",
+    "fil": "Palaman",
+    "it": "Ripieno"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Minced chicken",
+      "fil": "Giniling na manok",
+      "it": "Pollo macinato"
+     },
+     "amount": {
+      "min": "500",
+      "unit": "g"
+     },
+     "how": {
+      "en": "halal",
+      "fil": "halal",
+      "it": "halal"
+     }
+    },
+    {
+     "food": {
+      "en": "Red onion",
+      "fil": "Pulang sibuyas",
+      "it": "Cipolla rossa"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "chopped very small",
+      "fil": "tinadtad nang pino",
+      "it": "tritata fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Spring onions",
+      "fil": "Dahon ng sibuyas",
+      "it": "Cipollotti"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritati"
+     }
+    },
+    {
+     "food": {
+      "en": "Fresh coriander",
+      "fil": "Wansoy",
+      "it": "Coriandolo fresco"
+     },
+     "amount": {
+      "min": "20",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped, some leaves kept whole",
+      "fil": "tinadtad, magtabi ng ilang buong dahon",
+      "it": "tritato, con qualche foglia intera da parte"
+     }
+    },
+    {
+     "food": {
+      "en": "Ginger",
+      "fil": "Luya",
+      "it": "Zenzero"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "grated",
+      "fil": "ginadgad",
+      "it": "grattugiato"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "6",
+      "unit": "clove"
+     },
+     "how": {
+      "en": "chopped fine",
+      "fil": "tinadtad nang pino",
+      "it": "tritato fine"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground cumin",
+      "fil": "Giniling na cumin",
+      "it": "Cumino in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "3",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "keep a little for the steamer",
+      "fil": "magtabi ng kaunti para sa steamer",
+      "it": "tienine un po' per la vaporiera"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "tsp"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Soup (jhol)",
+    "fil": "Sabaw (jhol)",
+    "it": "Zuppa (jhol)"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Tomatoes",
+      "fil": "Kamatis",
+      "it": "Pomodori"
+     },
+     "amount": {
+      "min": "5",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "hiniwa",
+      "it": "a pezzi"
+     }
+    },
+    {
+     "food": {
+      "en": "Sesame seeds",
+      "fil": "Linga",
+      "it": "Semi di sesamo"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Roasted peanuts",
+      "fil": "Binusang mani",
+      "it": "Arachidi tostate"
+     },
+     "amount": {
+      "min": "40",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cumin seeds",
+      "fil": "Buto ng cumin",
+      "it": "Semi di cumino"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Dried red chillies",
+      "fil": "Tuyong siling pula",
+      "it": "Peperoncini rossi secchi"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "stems removed",
+      "fil": "inalisan ng tangkay",
+      "it": "senza picciolo"
+     }
+    },
+    {
+     "food": {
+      "en": "Timur or Sichuan peppercorns",
+      "fil": "Timur o Sichuan peppercorns",
+      "it": "Timur o pepe di Sichuan"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Ground turmeric",
+      "fil": "Turmeric powder",
+      "it": "Curcuma in polvere"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for the soup",
+      "fil": "Tubig para sa sabaw",
+      "it": "Acqua per la zuppa"
+     },
+     "amount": {
+      "min": "700",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Lime",
+      "fil": "Lime o dayap",
+      "it": "Lime"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Water for steaming",
+      "fil": "Tubig na pang-steam",
+      "it": "Acqua per il vapore"
+     },
+     "amount": {
+      "min": "1000",
+      "unit": "ml"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Knead the flour, dough water and dough salt until smooth. Cover and rest.",
+    "fil": "Masahin ang harina, tubig at asin ng masa hanggang makinis. Takpan at pagpahingahin.",
+    "it": "Impasta farina, acqua e sale per l'impasto finché è liscio. Copri e lascia riposare."
+   },
+   "minutes": 30
+  },
+  {
+   "text": {
+    "en": "Mix chicken, onion, spring onions, coriander, half the ginger, garlic and oil, the ground cumin and half the salt.",
+    "fil": "Haluin ang manok, sibuyas, dahon ng sibuyas, wansoy, kalahati ng luya, bawang at mantika, giniling na cumin at kalahati ng asin.",
+    "it": "Mescola pollo, cipolla, cipollotti, coriandolo, metà di zenzero, aglio e olio, il cumino in polvere e metà del sale."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Roll 32 thin rounds on a floured board. Put filling in each and pleat shut. Keep them covered.",
+    "fil": "Gumawa ng 32 manipis na bilog sa sangkalang may harina. Lagyan ng palaman at itiklop-tiklop pasara. Panatilihing nakatakip.",
+    "it": "Stendi 32 dischi sottili sul piano infarinato. Metti il ripieno e chiudi a pieghe. Tienili coperti."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Toast the sesame, peanuts, cumin seeds, chillies and peppercorns in a dry pan. Keep some seeds and nuts.",
+    "fil": "Ibusa sa tuyong kawali ang linga, mani, buto ng cumin, sili at peppercorns. Magtabi ng kaunting linga at mani.",
+    "it": "Tosta in padella sesamo, arachidi, semi di cumino, peperoncini e pepe. Tieni da parte un po' di semi e arachidi."
+   },
+   "minutes": 3
+  },
+  {
+   "text": {
+    "en": "Cook the tomatoes, turmeric and remaining ginger, garlic and oil until soft. Let them cool a little.",
+    "fil": "Igisa ang kamatis, turmeric at natirang luya, bawang at mantika hanggang lumambot. Palamigin nang kaunti.",
+    "it": "Cuoci pomodori, curcuma e il resto di zenzero, aglio e olio finché sono morbidi. Lasciali intiepidire."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Blend them with the toasted mix, soup water and remaining salt. Simmer, then add lime juice.",
+    "fil": "I-blender kasama ang binusa, tubig ng sabaw at natirang asin. Pakuluan nang mahina, tapos lagyan ng katas ng lime.",
+    "it": "Frulla con il mix tostato, l'acqua e il sale rimasto. Fai sobbollire, poi aggiungi succo di lime."
+   },
+   "minutes": 5
+  },
+  {
+   "text": {
+    "en": "Oil the steamer. Steam the dumplings in batches over boiling water, not touching, until the filling reads 74 °C.",
+    "fil": "Pahiran ng mantika ang steamer. Pasingawan ang dumpling nang paunti-unti sa kumukulong tubig, hindi nagdidikit, hanggang 74 °C ang palaman.",
+    "it": "Ungi la vaporiera. Cuoci i ravioli in più volte sull'acqua bollente, senza che si tocchino, finché il ripieno è a 74 °C."
+   },
+   "minutes": 12
+  },
+  {
+   "text": {
+    "en": "Pour hot soup into bowls. Add the dumplings, coriander leaves, sesame and peanuts.",
+    "fil": "Magsalin ng mainit na sabaw sa mangkok. Ilagay ang dumpling, dahon ng wansoy, linga at mani.",
+    "it": "Versa la zuppa calda nelle ciotole. Aggiungi ravioli, foglie di coriandolo, sesamo e arachidi."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Cook the chicken filling to 74 °C, and wash hands and boards after raw chicken. Steam burns, so lift the lid away from you. Put leftovers in the fridge within 2 hours.",
+  "fil": "Lutuin ang palamang manok hanggang 74 °C, at hugasan ang kamay at sangkalan pagkahawak ng hilaw na manok. Nakakapaso ang singaw, kaya buksan ang takip palayo sa iyo. Ilagay sa ref ang tira sa loob ng 2 oras.",
+  "it": "Cuoci il ripieno di pollo fino a 74 °C e lava mani e taglieri dopo il pollo crudo. Il vapore scotta: apri il coperchio lontano da te. Metti in frigo gli avanzi entro 2 ore."
+ },
+ "checked": [
+  {
+   "url": "https://www.sbs.com.au/food/recipe/chicken-momos-in-jhol/k7wywt38g",
+   "title": "Chicken momos in jhol - SBS Food"
+  },
+  {
+   "url": "https://myriadrecipes.com/homemade-jhol-momo/",
+   "title": "Homemade Jhol Momo - Myriad Recipes"
+  },
+  {
+   "url": "https://hebbarskitchen.com/momos-soup-recipe-momos-jhol-achar/",
+   "title": "Momos soup recipe, momo jhol achar - Hebbar's Kitchen"
+  },
+  {
+   "url": "https://www.foodsafety.gov/print/pdf/node/10",
+   "title": "Safe minimum internal temperatures - FoodSafety.gov"
+  }
+ ],
+ "unsure": "The pictured mince could be another meat: chicken is used. Flour, water, salt and oil amounts are ordinary ones. The red chilli paste, yellow pickle and milk tea beside the bowl are left out, except the tea as a drink. The recipe pages are blocked from here: only the search extracts were read, not the whole pages. Nobody has cooked this yet."
+}

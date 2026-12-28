@@ -1,0 +1,461 @@
+{
+  "id": "lamb_shawarma",
+  "about": {
+    "en": "Thin slices of spiced lamb roasted until the edges crisp. Wrapped in pita with tahini sauce, sumac onions, parsley and pink pickles.",
+    "fil": "Manipis na hiwa ng tupa na may pampalasa, inihurno hanggang lumutong ang gilid. Binabalot sa pita na may tahini sauce, sibuyas na may sumac, parsley at kulay rosas na atsara.",
+    "it": "Fettine di agnello speziato arrostite finché i bordi sono croccanti. Nella pita con salsa tahina, cipolle al sommacco, prezzemolo e sottaceti rosa."
+  },
+  "drink": {
+    "en": "Mint lemonade",
+    "fil": "Lemonade na may mint",
+    "it": "Limonata alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 30,
+    "wait": 240
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb shoulder or leg",
+            "fil": "Kasim o hita ng tupa",
+            "it": "Spalla o coscia di agnello"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in thin slices",
+            "fil": "halal, hiniwang manipis",
+            "it": "halal, a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Lamb fat",
+            "fil": "Taba ng tupa",
+            "it": "Grasso di agnello"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal, in thin slices",
+            "fil": "halal, hiniwang manipis",
+            "it": "halal, a fettine"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Marinade",
+        "fil": "Marinade",
+        "it": "Marinata"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          },
+          "how": {
+            "en": "without gelatine",
+            "fil": "walang gelatine",
+            "it": "senza gelatina"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cider vinegar",
+            "fil": "Cider vinegar",
+            "it": "Aceto di mele"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuto"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic for the marinade",
+            "fil": "Bawang para sa marinade",
+            "it": "Aglio per la marinata"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinikdik",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground coriander",
+            "fil": "Giniling na coriander seed",
+            "it": "Coriandolo macinato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground allspice",
+            "fil": "Giniling na allspice",
+            "it": "Pimento macinato"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground black pepper",
+            "fil": "Giniling na paminta",
+            "it": "Pepe nero macinato"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cardamom",
+            "fil": "Giniling na cardamom",
+            "it": "Cardamomo macinato"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cinnamon",
+            "fil": "Giniling na cinnamon",
+            "it": "Cannella in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground cloves",
+            "fil": "Giniling na clove",
+            "it": "Chiodi di garofano in polvere"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated nutmeg",
+            "fil": "Gadgad na nutmeg",
+            "it": "Noce moscata grattugiata"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Tahini sauce",
+        "fil": "Tahini sauce",
+        "it": "Salsa tahina"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Tahini",
+            "fil": "Tahini",
+            "it": "Tahina"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon for the sauce",
+            "fil": "Lemon para sa sauce",
+            "it": "Limone per la salsa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuto"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic for the sauce",
+            "fil": "Bawang para sa sauce",
+            "it": "Aglio per la salsa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinikdik",
+            "it": "schiacciato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "80",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the sauce",
+            "fil": "Asin para sa sauce",
+            "it": "Sale per la salsa"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in thin half rings",
+            "fil": "hiniwang pahalang nang manipis",
+            "it": "a mezze rondelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Sumac",
+            "fil": "Sumac",
+            "it": "Sommacco"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "leaves picked",
+            "fil": "dahon lang",
+            "it": "solo le foglie"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled turnips",
+            "fil": "Atsarang singkamas o labanos",
+            "it": "Rape rosse sottaceto"
+          },
+          "amount": {
+            "min": "150",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought",
+            "fil": "nabibili",
+            "it": "comprate"
+          }
+        },
+        {
+          "food": {
+            "en": "Pita bread",
+            "fil": "Pita bread",
+            "it": "Pane pita"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large",
+            "fil": "malaki",
+            "it": "grandi"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix all the marinade with the lamb and fat. Cover and keep in the fridge for 4 hours.",
+        "fil": "Haluin ang lahat ng marinade sa tupa at taba. Takpan at ilagay sa ref nang 4 oras.",
+        "it": "Mescola tutta la marinata con agnello e grasso. Copri e metti in frigo per 4 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 230 °C. Spread lamb and fat in one layer on a large tray.",
+        "fil": "Painitin ang oven sa 230 °C. Ilatag ang tupa at taba nang isang patong sa malaking tray.",
+        "it": "Scalda il forno a 230 °C. Stendi agnello e grasso in un solo strato su una teglia grande."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Roast until the edges are brown and no pink is left, at least 63 °C inside. Rest 3 minutes.",
+        "fil": "Ihurno hanggang brown ang gilid at wala nang pink, 63 °C man lang sa loob. Ipahinga nang 3 minuto.",
+        "it": "Arrostisci finché i bordi sono dorati e non resta rosa, almeno 63 °C al centro. Lascia riposare 3 minuti."
+      },
+      "minutes": 20
+    },
+    {
+      "text": {
+        "en": "Whisk tahini, lemon, garlic and salt. Add the cold water little by little until smooth.",
+        "fil": "Batihin ang tahini, lemon, bawang at asin. Unti-unting idagdag ang malamig na tubig hanggang makinis.",
+        "it": "Sbatti tahina, limone, aglio e sale. Unisci l'acqua fredda poco alla volta finché è liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rub the onion with the sumac and add the parsley.",
+        "fil": "Lamasin nang bahagya ang sibuyas sa sumac at ihalo ang parsley.",
+        "it": "Strofina la cipolla con il sommacco e aggiungi il prezzemolo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cut the lamb into thin strips. Fry it in a hot pan with its juices until crisp at the edges.",
+        "fil": "Hiwain ang tupa nang pahaba. Iprito sa mainit na kawali kasama ang katas hanggang lumutong ang gilid.",
+        "it": "Taglia l'agnello a striscioline. Rosolalo in padella calda con il suo sugo finché i bordi sono croccanti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Warm the pita. Fill with lamb, onion, pickles and tahini sauce, then roll it up.",
+        "fil": "Initin ang pita. Palamanan ng tupa, sibuyas, atsara at tahini sauce, tapos irolyo.",
+        "it": "Scalda la pita. Farciscila con agnello, cipolla, sottaceti e salsa tahina, poi arrotola."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Marinate in the fridge, never on the counter, and throw away unused marinade. The lamb is done when no pink is left and the thickest slice reads 63 °C. Put leftovers in the fridge within 2 hours.",
+    "fil": "Sa ref i-marinate, huwag sa mesa, at itapon ang natirang marinade. Luto ang tupa kapag wala nang pink at 63 °C ang pinakamakapal na hiwa. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Marina in frigo, mai sul piano di lavoro, e butta la marinata avanzata. L'agnello è pronto quando non è più rosa e la fetta più spessa segna 63 °C. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipe/lamb-shawarma-with-tahini-and-lemon/t3qbd8lfb",
+      "title": "Lamb shawarma with tahini and lemon (SBS Food)"
+    },
+    {
+      "url": "https://food52.com/recipes/85418-easy-lamb-shawarma-recipe",
+      "title": "Easy Lamb Shawarma With Tahini Dressing (Food52)"
+    },
+    {
+      "url": "https://thegingerpig.co.uk/blogs/recipes/marinated-shawarma-lamb-shoulder/",
+      "title": "Marinated shawarma lamb shoulder"
+    }
+  ],
+  "unsure": "There is only a picture of the ingredients, none of the finished dish, so the wrap is the usual way. The white bowl could be garlic sauce or yogurt: yogurt is used. A home oven stands in for the turning spit. Amounts are ordinary ones from search extracts; the pages were not read. Nobody has cooked this yet."
+}

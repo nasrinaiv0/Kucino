@@ -1,0 +1,481 @@
+{
+ "id": "gado_gado",
+ "about": {
+  "en": "A plate of cooked and fresh vegetables, fried tofu and tempeh, egg and rice cake under a thick peanut sauce. Served with crisp crackers.",
+  "fil": "Isang plato ng luto at sariwang gulay, pritong tokwa at tempeh, itlog at rice cake na may malapot na peanut sauce. May malutong na crackers.",
+  "it": "Un piatto di verdure cotte e crude, tofu e tempeh fritti, uova e riso pressato sotto una densa salsa di arachidi. Con cracker croccanti."
+ },
+ "drink": {
+  "en": "Iced tea",
+  "fil": "Iced tea",
+  "it": "Tè freddo"
+ },
+ "serves": 4,
+ "minutes": {
+  "prep": 35,
+  "cook": 50,
+  "wait": 0
+ },
+ "parts": [
+  {
+   "name": {
+    "en": "Peanut sauce",
+    "fil": "Peanut sauce",
+    "it": "Salsa di arachidi"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Roasted peanuts",
+      "fil": "Binusang mani",
+      "it": "Arachidi tostate"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Roasted cashews",
+      "fil": "Binusang kasoy",
+      "it": "Anacardi tostati"
+     },
+     "amount": {
+      "min": "50",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Garlic",
+      "fil": "Bawang",
+      "it": "Aglio"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "clove"
+     }
+    },
+    {
+     "food": {
+      "en": "Red chillies",
+      "fil": "Siling pula",
+      "it": "Peperoncini rossi"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "to taste",
+      "fil": "ayon sa panlasa",
+      "it": "quanto basta"
+     }
+    },
+    {
+     "food": {
+      "en": "Palm sugar",
+      "fil": "Palm sugar (panutsa)",
+      "it": "Zucchero di palma"
+     },
+     "amount": {
+      "min": "30",
+      "unit": "g"
+     },
+     "how": {
+      "en": "chopped",
+      "fil": "tinadtad",
+      "it": "tritato"
+     }
+    },
+    {
+     "food": {
+      "en": "Tamarind pulp",
+      "fil": "Sampalok (laman)",
+      "it": "Polpa di tamarindo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tbsp"
+     },
+     "how": {
+      "en": "no seeds",
+      "fil": "walang buto",
+      "it": "senza semi"
+     }
+    },
+    {
+     "food": {
+      "en": "Kaffir lime leaves",
+      "fil": "Dahon ng kaffir lime",
+      "it": "Foglie di lime kaffir"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "leaf"
+     }
+    },
+    {
+     "food": {
+      "en": "Coconut milk",
+      "fil": "Gata",
+      "it": "Latte di cocco"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Warm water",
+      "fil": "Maligamgam na tubig",
+      "it": "Acqua tiepida"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     }
+    },
+    {
+     "food": {
+      "en": "Salt",
+      "fil": "Asin",
+      "it": "Sale"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "tsp"
+     }
+    },
+    {
+     "food": {
+      "en": "Limes",
+      "fil": "Dayap",
+      "it": "Lime"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "juiced",
+      "fil": "pinigaan ng katas",
+      "it": "spremuti"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "Salad",
+    "fil": "Salad",
+    "it": "Insalata"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Eggs",
+      "fil": "Itlog",
+      "it": "Uova"
+     },
+     "amount": {
+      "min": "4",
+      "unit": "piece"
+     }
+    },
+    {
+     "food": {
+      "en": "Potatoes",
+      "fil": "Patatas",
+      "it": "Patate"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "peeled",
+      "fil": "binalatan",
+      "it": "sbucciate"
+     }
+    },
+    {
+     "food": {
+      "en": "Firm tofu",
+      "fil": "Matigas na tokwa",
+      "it": "Tofu compatto"
+     },
+     "amount": {
+      "min": "300",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in cubes, patted dry",
+      "fil": "hiwang kubo, pinatuyo",
+      "it": "a cubetti, asciugato"
+     }
+    },
+    {
+     "food": {
+      "en": "Tempeh",
+      "fil": "Tempeh",
+      "it": "Tempeh"
+     },
+     "amount": {
+      "min": "250",
+      "unit": "g"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Cooking oil",
+      "fil": "Mantika",
+      "it": "Olio di semi"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "ml"
+     },
+     "how": {
+      "en": "for frying",
+      "fil": "pamprito",
+      "it": "per friggere"
+     }
+    },
+    {
+     "food": {
+      "en": "Long beans",
+      "fil": "Sitaw",
+      "it": "Fagiolini lunghi"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "in 4 cm pieces",
+      "fil": "hiwang 4 cm",
+      "it": "a pezzi di 4 cm"
+     }
+    },
+    {
+     "food": {
+      "en": "Water spinach",
+      "fil": "Kangkong",
+      "it": "Spinaci d'acqua"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "washed well, cut short",
+      "fil": "hinugasang mabuti, hiniwa nang maikli",
+      "it": "ben lavati, tagliati corti"
+     }
+    },
+    {
+     "food": {
+      "en": "Chayote",
+      "fil": "Sayote",
+      "it": "Chayote"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "peeled, sliced",
+      "fil": "binalatan, hiniwa",
+      "it": "sbucciato, a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "White cabbage",
+      "fil": "Repolyo",
+      "it": "Cavolo cappuccio"
+     },
+     "amount": {
+      "min": "200",
+      "unit": "g"
+     },
+     "how": {
+      "en": "shredded",
+      "fil": "ginayat",
+      "it": "a striscioline"
+     }
+    },
+    {
+     "food": {
+      "en": "Bean sprouts",
+      "fil": "Toge",
+      "it": "Germogli di fagiolo mungo"
+     },
+     "amount": {
+      "min": "150",
+      "unit": "g"
+     }
+    },
+    {
+     "food": {
+      "en": "Cucumber",
+      "fil": "Pipino",
+      "it": "Cetriolo"
+     },
+     "amount": {
+      "min": "1",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "sliced",
+      "fil": "hiniwa",
+      "it": "a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Tomatoes",
+      "fil": "Kamatis",
+      "it": "Pomodori"
+     },
+     "amount": {
+      "min": "2",
+      "unit": "piece"
+     },
+     "how": {
+      "en": "in wedges",
+      "fil": "hiniwang pahaba",
+      "it": "a spicchi"
+     }
+    }
+   ]
+  },
+  {
+   "name": {
+    "en": "To serve",
+    "fil": "Panghain",
+    "it": "Per servire"
+   },
+   "lines": [
+    {
+     "food": {
+      "en": "Rice cake (lontong)",
+      "fil": "Lontong (siksik na kanin)",
+      "it": "Lontong (riso pressato)"
+     },
+     "amount": {
+      "min": "400",
+      "unit": "g"
+     },
+     "how": {
+      "en": "ready to eat, sliced",
+      "fil": "yari na at puwede nang kainin, hiniwa",
+      "it": "pronto da mangiare, a fette"
+     }
+    },
+    {
+     "food": {
+      "en": "Crackers (krupuk)",
+      "fil": "Krupuk",
+      "it": "Cracker krupuk"
+     },
+     "amount": {
+      "min": "60",
+      "unit": "g"
+     },
+     "how": {
+      "en": "ready fried; prawn or plain, check the label",
+      "fil": "yari na; hipon o plain, tingnan ang label",
+      "it": "già fritti; ai gamberi o semplici, controlla"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "text": {
+    "en": "Boil the eggs for 10 minutes, then cool and peel them. Boil the potatoes until a knife slides in easily, then slice.",
+    "fil": "Ilaga ang itlog nang 10 minuto, palamigin at balatan. Pakuluan ang patatas hanggang madaling matusok ng kutsilyo, saka hiwain.",
+    "it": "Lessa le uova per 10 minuti, raffreddale e sgusciale. Lessa le patate finché un coltello entra facilmente, poi affettale."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Fry the tofu and tempeh in the oil until golden and crisp. Drain.",
+    "fil": "Iprito ang tokwa at tempeh sa mantika hanggang ginintuan at malutong. Patuluin.",
+    "it": "Friggi tofu e tempeh nell'olio finché sono dorati e croccanti. Scolali."
+   },
+   "minutes": 10
+  },
+  {
+   "text": {
+    "en": "Grind peanuts, cashews, garlic, chillies and palm sugar to a rough paste.",
+    "fil": "Gilingin ang mani, kasoy, bawang, sili at palm sugar hanggang maging magaspang na paste.",
+    "it": "Trita arachidi, anacardi, aglio, peperoncini e zucchero di palma in una pasta grezza."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Simmer the paste with coconut milk, water, tamarind, lime leaves and salt, stirring, until thick. Take out the leaves. Add lime juice.",
+    "fil": "Pakuluan ang paste sa gata, tubig, sampalok, dahon ng lime at asin, haluin hanggang lumapot. Alisin ang mga dahon. Ilagay ang katas ng dayap.",
+    "it": "Cuoci la pasta con cocco, acqua, tamarindo, foglie di lime e sale, mescolando, finché addensa. Togli le foglie. Aggiungi il succo di lime."
+   },
+   "minutes": 8
+  },
+  {
+   "text": {
+    "en": "Boil the beans, chayote, cabbage and water spinach, one kind at a time, until just tender.",
+    "fil": "Pakuluan ang sitaw, sayote, repolyo at kangkong, isa-isa, hanggang sakto ang lambot.",
+    "it": "Sbollenta fagiolini, chayote, cavolo e spinaci d'acqua, un tipo alla volta, finché sono appena teneri."
+   },
+   "minutes": null
+  },
+  {
+   "text": {
+    "en": "Boil the bean sprouts until steaming hot right through, then drain well.",
+    "fil": "Pakuluan ang toge hanggang mainit na mainit pati loob, saka patuluing mabuti.",
+    "it": "Fai bollire i germogli finché sono caldissimi anche dentro, poi scolali bene."
+   },
+   "minutes": 2
+  },
+  {
+   "text": {
+    "en": "Arrange everything with the cucumber, tomatoes and rice cake. Halve the eggs, pour over sauce and add crackers.",
+    "fil": "Ayusin ang lahat kasama ang pipino, kamatis at lontong. Hatiin ang itlog, buhusan ng sauce at lagyan ng krupuk.",
+    "it": "Disponi tutto con cetriolo, pomodori e lontong. Taglia a metà le uova, versa la salsa e aggiungi i cracker."
+   },
+   "minutes": null
+  }
+ ],
+ "safety": {
+  "en": "Wash all vegetables well, and boil the bean sprouts, as raw ones can carry germs. Put the sauce and leftovers in the fridge within 2 hours. Peanuts and cashews are strong allergens.",
+  "fil": "Hugasang mabuti ang gulay, at pakuluan ang toge dahil puwedeng may mikrobyo ang hilaw. Ilagay sa ref ang sauce at tira sa loob ng 2 oras. Malakas na allergen ang mani at kasoy.",
+  "it": "Lava bene le verdure e fai bollire i germogli, perché crudi possono portare germi. Metti in frigo salsa e avanzi entro 2 ore. Arachidi e anacardi sono allergeni forti."
+ },
+ "checked": [
+  {
+   "url": "https://www.sbs.com.au/food/recipes/gado-gado",
+   "title": "Gado gado - SBS Food"
+  },
+  {
+   "url": "https://www.recipetineats.com/gado-gado/",
+   "title": "Gado-gado - RecipeTin Eats"
+  },
+  {
+   "url": "https://www.thekitchn.com/gado-gado-recipe-23649720",
+   "title": "Gado Gado - The Kitchn"
+  }
+ ],
+ "unsure": "The rice cake and crackers are taken as bought ready. The dark paste in the picture is taken to be tamarind; shrimp paste, often used, is left out. Vegetarian and halal depend on the crackers. Only search extracts were read. Nobody has cooked this yet."
+}

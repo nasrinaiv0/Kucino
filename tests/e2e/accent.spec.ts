@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { leaveSettings, openSettings } from './ways.ts'
+import { leaveUnder, openLook } from './ways.ts'
 
 const token = (name: string) =>
   `getComputedStyle(document.documentElement).getPropertyValue('${name}').trim()`
@@ -8,7 +8,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
   await page.goto('/#/')
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'own')
   const before = await page.evaluate(token('--action'))
-  await openSettings(page)
+  await openLook(page)
   const accents = page.getByRole('group', { name: 'Colour' })
   await expect(accents.getByRole('button')).toHaveCount(6)
   await expect(accents.getByRole('button', { name: 'Theme colour' })).toHaveAttribute('aria-pressed', 'true')
@@ -21,7 +21,7 @@ test('an accent chosen in the options colours the app at once and is kept', asyn
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'sage')
   await expect(accents.getByRole('button', { name: 'Sage' })).toHaveAttribute('aria-pressed', 'true')
   expect(await page.evaluate(token('--action'))).not.toBe(before)
-  await leaveSettings(page)
+  await leaveUnder(page)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('data-accent', 'sage')
   // The accent is in the open tab's icon. The pill behind it is a shade of the ink, not of the accent.

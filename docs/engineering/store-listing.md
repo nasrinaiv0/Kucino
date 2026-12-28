@@ -20,6 +20,7 @@ The draft that stood here is gone. The texts people read are the public pages, w
 - Privacy policy: <https://kucino.nasrinai.com/privacy>
 - Terms: <https://kucino.nasrinai.com/terms>
 - Erasing your data: <https://kucino.nasrinai.com/delete-data>
+- Deleting an account: <https://kucino.nasrinai.com/delete-account> (there is none yet, and the page says so)
 - Help: <https://kucino.nasrinai.com/support>
 
 On 27 December 2026 these addresses did not answer yet. They have to be live, and say the same as the pages inside the app, before either app is sent for review. No lawyer has read them.

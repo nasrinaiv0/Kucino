@@ -1,6 +1,11 @@
 {
   "vegetarian": {
-    "cover": ["moqueca_de_banana", "palak_paneer", "tacos_de_hongos", "pavlova"],
+    "cover": [
+      "moqueca_de_banana",
+      "palak_paneer",
+      "tacos_de_hongos",
+      "pavlova"
+    ],
     "dishes": [
       "palak_paneer",
       "mapo_tofu_shiitake",
@@ -21,24 +26,186 @@
       "papa_huancaina",
       "moqueca_de_banana",
       "smashed_avocado",
-      "pavlova"
+      "pavlova",
+      "masala_dosa",
+      "chole_bhature",
+      "khaman_dhokla",
+      "shakshuka",
+      "mahjouba",
+      "ful_medames",
+      "rellenitos_de_platano",
+      "pupusas_de_loroco",
+      "baleadas_sencillas",
+      "yuca_con_mojo",
+      "kitsune_udon",
+      "miso_eggplant",
+      "onigiri",
+      "okonomiyaki_vegetable",
+      "agedashi_tofu",
+      "bibimbap_vegetable",
+      "japchae_vegetable",
+      "pajeon",
+      "tteokbokki_vegetable",
+      "scallion_pancakes",
+      "risotto_ai_funghi",
+      "caponata",
+      "pad_thai_tofu",
+      "green_curry_vegetable",
+      "tortilla_de_patatas",
+      "gazpacho_andaluz",
+      "kasespatzle",
+      "kartoffelpuffer_mit_apfelmus",
+      "khachapuri",
+      "lobio",
+      "kuku_sabzi",
+      "mirza_ghasemi",
+      "goi_cuon_chay",
+      "pol_roti",
+      "aloo_tama",
+      "rosti",
+      "gombapaprikas",
+      "peixinhos_da_horta",
+      "liege_waffles",
+      "colcannon"
     ]
   },
   "europe": {
-    "cover": ["pizza_margherita", "gambas_al_ajillo", "kanelbullar", "saltibarsciai"],
+    "cover": [
+      "pizza_margherita",
+      "gambas_al_ajillo",
+      "kanelbullar",
+      "saltibarsciai"
+    ],
     "numbered": "e",
-    "also": { "spanakopita": 195 },
+    "also": {
+      "spanakopita": 195
+    },
     "regions": [
-      {"id": "italy", "called": ["IT"], "with": ["MT", "SM"], "cover": "pizza_margherita"},
-      {"id": "france", "called": ["FR"], "with": ["MC"], "cover": "boeuf_bourguignon"},
-      {"id": "spain", "called": ["ES", "PT"], "with": ["AD"], "cover": "gambas_al_ajillo"},
-      {"id": "britain", "called": ["GB", "IE"], "with": ["IM"], "cover": "fish_and_chips"},
-      {"id": "nordics", "called": ["SE", "NO"], "with": ["DK", "FI", "IS"], "cover": "kanelbullar"},
-      {"id": "germany", "called": ["DE", "AT"], "with": ["CH", "LI"], "cover": "laugenbrezel"},
-      {"id": "belgium", "called": ["BE", "PL"], "with": ["NL", "LU", "CZ", "SK"], "cover": "gaufres_de_liege"},
-      {"id": "ukraine", "called": ["UA", "LT"], "with": ["EE", "LV", "BY", "RU", "MD"], "cover": "borshch_z_pampushkamy"},
-      {"id": "hungary", "called": ["HU", "RO"], "with": ["SI", "HR", "RS", "BA"], "cover": "gulyasleves"},
-      {"id": "greece", "called": ["GR", "BG"], "with": ["AL", "XK", "ME", "MK"], "cover": "moussaka"}
+      {
+        "id": "italy",
+        "called": [
+          "IT"
+        ],
+        "with": [
+          "MT",
+          "SM"
+        ],
+        "cover": "pizza_margherita"
+      },
+      {
+        "id": "france",
+        "called": [
+          "FR"
+        ],
+        "with": [
+          "MC"
+        ],
+        "cover": "boeuf_bourguignon"
+      },
+      {
+        "id": "spain",
+        "called": [
+          "ES",
+          "PT"
+        ],
+        "with": [
+          "AD"
+        ],
+        "cover": "gambas_al_ajillo"
+      },
+      {
+        "id": "britain",
+        "called": [
+          "GB",
+          "IE"
+        ],
+        "with": [
+          "IM"
+        ],
+        "cover": "fish_and_chips"
+      },
+      {
+        "id": "nordics",
+        "called": [
+          "SE",
+          "NO"
+        ],
+        "with": [
+          "DK",
+          "FI",
+          "IS"
+        ],
+        "cover": "kanelbullar"
+      },
+      {
+        "id": "germany",
+        "called": [
+          "DE",
+          "AT"
+        ],
+        "with": [
+          "CH",
+          "LI"
+        ],
+        "cover": "laugenbrezel"
+      },
+      {
+        "id": "belgium",
+        "called": [
+          "BE",
+          "PL"
+        ],
+        "with": [
+          "NL",
+          "LU",
+          "CZ",
+          "SK"
+        ],
+        "cover": "gaufres_de_liege"
+      },
+      {
+        "id": "ukraine",
+        "called": [
+          "UA",
+          "LT"
+        ],
+        "with": [
+          "EE",
+          "LV",
+          "BY",
+          "RU",
+          "MD"
+        ],
+        "cover": "borshch_z_pampushkamy"
+      },
+      {
+        "id": "hungary",
+        "called": [
+          "HU",
+          "RO"
+        ],
+        "with": [
+          "SI",
+          "HR",
+          "RS",
+          "BA"
+        ],
+        "cover": "gulyasleves"
+      },
+      {
+        "id": "greece",
+        "called": [
+          "GR",
+          "BG"
+        ],
+        "with": [
+          "AL",
+          "XK",
+          "ME",
+          "MK"
+        ],
+        "cover": "moussaka"
+      }
     ]
   }
 }

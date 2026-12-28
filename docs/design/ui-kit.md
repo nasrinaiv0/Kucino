@@ -2,6 +2,8 @@
 
 Owner direction: use [`@moerat/liquid-glass`](https://www.npmjs.com/package/@moerat/liquid-glass) as the default UI kit for the web and Android app.
 
+**Turned off since 28 December 2026.** The owner reported twice that Kucino lags, and asked for it to be as fast as possible on iPhone and Android. The kit copies the page and its pictures and draws them again in every frame that moves. Measured on Home, Explore and the European book with a finger scrolling (440 × 956 at 3×, software drawing): 1.3 to 1.9 s of page work against 0.4 to 0.7 s, 2.6 to 5.8 s of drawing against 0.3 to 1.1 s, and 300 to 500 MB more memory. Everybody now has the page's own frosted glass (`apps/mobile/styles/material.css`), which the graphics chip draws by itself. The iPhone app has Apple's own glass, as before. What is gone in browsers and on Android: the bend at the edge, the lens that slides along the tabs, and the light in a pressed button. To see the kit again: `localStorage.setItem('kucino-ui-glass', 'kit')`. What follows describes the kit when it is on.
+
 ## Install
 
 ```sh
@@ -44,6 +46,19 @@ Colours come from tokens in `apps/mobile/style.css`. A theme (`data-palette`: `c
 
 - **A question fills the screen** (`apps/mobile/diet`): one short line, answers to tap, at most one main button and one quiet way on. `photoTile` is a photograph melting into its own colour with a name in it. A chosen one gets a tick and keeps its light while the others step back.
 - **A warning on a dish** is `warning()` in `diet/sign.ts`: a yellow sign and its reason, such as "Has milk". It takes the place of the line under the name and never stands without words.
+
+## Settings rows
+
+For Settings and any list of the same kind (`apps/mobile/settings/row.ts`, `styles/settings.css`). The rows on "Me" are the older, taller kind (`shell/entry.ts`) and stay as they are.
+
+- **A row** is at least 48 px tall: a small bare mark (22 px, the quiet colour, nothing behind it), its name, what it is set to on the far side in the language's own words, and one chevron (`rowTo`, `rowFor`) or one switch (`rowSwitch`), never both. A row that does its one thing at once, as "Version" does, has neither.
+- **What a row does** is one hidden line. The search reads it and a screen reader says it after the name. Give every row its own line: two rows with the same line cannot be told apart.
+- **A group** is a quiet heading over one soft surface (`group`). No lines between rows and none around the group. Groups are told apart by space and by the tone of the surface.
+- **A long value gives way before the name does**, down to its longest word and two lines. With very large text it goes under the name.
+- **A switch** is the whole row. The small track only shows which way it stands. Use a switch only for something that is on or off at once. Something to be explained, as the voice is, is a row that opens a sheet.
+- **Short picks open a sheet, heavy ones a page.** Language and meat are sheets. The look and the data are pages under Settings (`#/settings/look`, `#/settings/data`).
+- **Columns:** one on a phone, two from 834 px, three from 1200 px. A group is never split over two.
+- **Red is for erasing only** (`--danger`, `.danger`): red words on the soft surface, never a red slab. The safe choice is the main button of its sheet and has the focus.
 
 ## No fill behind small marks
 

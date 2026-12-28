@@ -1,0 +1,363 @@
+{
+  "id": "mansaf",
+  "about": {
+    "en": "Lamb cooked until tender in a tangy dried yogurt sauce, served over turmeric rice and thin bread with fried almonds and pine nuts.",
+    "fil": "Tupa na pinalambot sa maasim-alat na sauce na gawa sa tuyong yogurt, nakapatong sa dilaw na kanin at manipis na tinapay, may prinitong almond at pine nut.",
+    "it": "Agnello tenerissimo in una salsa di yogurt essiccato, servito su riso alla curcuma e pane sottile con mandorle e pinoli tostati."
+  },
+  "drink": {
+    "en": "Mint tea",
+    "fil": "Mint tea",
+    "it": "Tè alla menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 150,
+    "wait": 720
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Lamb and sauce",
+        "fil": "Tupa at sauce",
+        "it": "Agnello e salsa"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Lamb shanks and neck pieces, bone in",
+            "fil": "Lamb shank at leeg ng tupa, may buto",
+            "it": "Stinchi e collo di agnello con osso"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "halal",
+            "fil": "halal",
+            "it": "halal"
+          }
+        },
+        {
+          "food": {
+            "en": "Jameed (dried yogurt balls)",
+            "fil": "Jameed (tuyong yogurt na binilog)",
+            "it": "Jameed (palline di yogurt essiccato)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "broken into pieces",
+            "fil": "pinagputol-putol",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "warm",
+            "fil": "maligamgam",
+            "it": "tiepida"
+          }
+        },
+        {
+          "food": {
+            "en": "Plain yogurt",
+            "fil": "Plain yogurt",
+            "it": "Yogurt bianco"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "full fat, without gelatine",
+            "fil": "full cream, walang gelatin",
+            "it": "intero, senza gelatina"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the lamb",
+            "fil": "para sa tupa",
+            "it": "per l'agnello"
+          }
+        },
+        {
+          "food": {
+            "en": "Cinnamon sticks",
+            "fil": "Stick ng cinnamon",
+            "it": "Stecche di cannella"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cardamom pods",
+            "fil": "Cardamom",
+            "it": "Baccelli di cardamomo"
+          },
+          "amount": {
+            "min": "8",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cloves",
+            "fil": "Clove (clavo de comer)",
+            "it": "Chiodi di garofano"
+          },
+          "amount": {
+            "min": "5",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Bay leaves",
+            "fil": "Dahon ng laurel",
+            "it": "Foglie di alloro"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "leaf"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Rice and serving",
+        "fil": "Kanin at panghain",
+        "it": "Riso e per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "White rice",
+            "fil": "Bigas",
+            "it": "Riso bianco"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "rinsed",
+            "fil": "hinugasan",
+            "it": "sciacquato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the rice",
+            "fil": "Tubig para sa kanin",
+            "it": "Acqua per il riso"
+          },
+          "amount": {
+            "min": "750",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Turmeric",
+            "fil": "Luyang dilaw (turmeric)",
+            "it": "Curcuma"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the rice",
+            "fil": "para sa kanin",
+            "it": "per il riso"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Blanched almonds",
+            "fil": "Binalatang almond",
+            "it": "Mandorle pelate"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Pine nuts",
+            "fil": "Pine nut",
+            "it": "Pinoli"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Thin flatbread (shrak or markouk)",
+            "fil": "Manipis na flatbread (shrak)",
+            "it": "Pane sottile (shrak o markouk)"
+          },
+          "amount": {
+            "min": "3",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Perehil",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "15",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the jameed in its warm water overnight in the fridge. Blend it with that water until smooth.",
+        "fil": "Ibabad magdamag sa ref ang jameed sa maligamgam na tubig nito. I-blend kasama ang tubig hanggang makinis.",
+        "it": "Ammolla il jameed nella sua acqua tiepida, in frigo, tutta la notte. Frullalo con quell'acqua finché è liscio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the lamb in its water. Skim the foam, add the spices, cover and simmer.",
+        "fil": "Pakuluan ang tupa sa tubig nito. Alisin ang bula, ilagay ang mga pampalasa, takpan at pahinain.",
+        "it": "Porta a bollore l'agnello nella sua acqua. Schiuma, aggiungi le spezie, copri e sobbolli."
+      },
+      "minutes": 90
+    },
+    {
+      "text": {
+        "en": "Whisk the yogurt into the jameed. Heat in a big pot, stirring one way, until it boils.",
+        "fil": "Batihin ang yogurt sa jameed. Initin sa malaking kaldero, haluin nang iisang direksyon, hanggang kumulo.",
+        "it": "Sbatti lo yogurt nel jameed. Scalda in una pentola grande, mescolando in un solo verso, fino al bollore."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Move the lamb to the sauce with 500 ml of its strained broth. Simmer uncovered until very tender.",
+        "fil": "Ilipat ang tupa sa sauce kasama ang 500 ml ng sinalang sabaw nito. Pahinain nang walang takip hanggang napakalambot.",
+        "it": "Metti l'agnello nella salsa con 500 ml del suo brodo filtrato. Sobbolli scoperto finché è tenerissimo."
+      },
+      "minutes": 45
+    },
+    {
+      "text": {
+        "en": "Cook the rice with its water, turmeric, salt and half of the ghee, covered, on low heat.",
+        "fil": "Isaing ang bigas sa tubig nito na may turmeric, asin at kalahati ng ghee, may takip, mahinang apoy.",
+        "it": "Cuoci il riso con la sua acqua, curcuma, sale e metà del ghee, coperto, a fuoco basso."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Fry the almonds and pine nuts in the rest of the ghee until golden.",
+        "fil": "Iprito ang almond at pine nut sa natirang ghee hanggang mag-golden.",
+        "it": "Tosta mandorle e pinoli nel ghee rimasto finché sono dorati."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Line a tray with bread and wet it with sauce. Add rice, then lamb. Scatter nuts and parsley.",
+        "fil": "Ilatag ang tinapay sa bandehado at basain ng sauce. Ipatong ang kanin at tupa. Budburan ng almond, pine nut at perehil.",
+        "it": "Stendi il pane su un vassoio e bagnalo di salsa. Aggiungi riso e agnello. Cospargi frutta secca e prezzemolo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Serve with the rest of the hot sauce in a bowl for pouring.",
+        "fil": "Ihain kasama ang natirang mainit na sauce sa mangkok na pambuhos.",
+        "it": "Servi con il resto della salsa calda in una ciotola, da versare."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The lamb is done when it falls from the bone, past 63 °C in the middle. Bring the jameed and yogurt sauce to a full boil. Put leftovers in the fridge within 2 hours.",
+    "fil": "Luto ang tupa kapag humihiwalay na sa buto, lampas 63 °C ang gitna. Pakuluing mabuti ang sauce na jameed at yogurt. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "L'agnello è pronto quando si stacca dall'osso, oltre 63 °C al centro. Porta a pieno bollore la salsa di jameed e yogurt. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/mansaf-recipe",
+      "title": "Mansaf - Saveur"
+    },
+    {
+      "url": "https://www.internationalcuisine.com/jordanian-mansaf/",
+      "title": "Jordanian Mansaf - International Cuisine"
+    },
+    {
+      "url": "https://palestineinadish.com/recipes/main-dishes/mansaf-recipe/",
+      "title": "Mansaf - Palestine in a Dish"
+    }
+  ],
+  "unsure": "Jameed is salty and sold dried or as a ready liquid in Middle Eastern shops; no salt is added to the sauce, so taste it. The jameed and yogurt amounts are estimates. Only search extracts were read. Nobody has cooked this yet."
+}

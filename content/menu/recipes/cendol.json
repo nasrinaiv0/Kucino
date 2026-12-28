@@ -1,0 +1,258 @@
+{
+  "id": "cendol",
+  "about": {
+    "en": "Soft green pandan jellies over shaved ice with coconut milk, palm sugar syrup and red beans.",
+    "fil": "Malambot na berdeng pandan jelly sa kinaskas na yelo na may gata, syrup ng palm sugar at pulang beans.",
+    "it": "Morbide gocce verdi di gelatina al pandan su ghiaccio tritato con latte di cocco, sciroppo di zucchero di palma e fagioli rossi."
+  },
+  "drink": {
+    "en": "Hot pandan tea",
+    "fil": "Mainit na pandan tea",
+    "it": "Tè caldo al pandan"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 25,
+    "wait": 60
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Green jellies",
+        "fil": "Berdeng jelly",
+        "it": "Gocce verdi"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Pandan leaves",
+            "fil": "Dahon ng pandan",
+            "it": "Foglie di pandan"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the pandan",
+            "fil": "Tubig para sa pandan",
+            "it": "Acqua per il pandan"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice flour",
+            "fil": "Rice flour (harinang bigas)",
+            "it": "Farina di riso"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Mung bean starch",
+            "fil": "Mung bean starch (hunkwe)",
+            "it": "Amido di fagiolo mungo"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice water",
+            "fil": "Tubig na may yelo",
+            "it": "Acqua ghiacciata"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "safe to drink",
+            "fil": "malinis na inumin",
+            "it": "potabile"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "To serve",
+        "fil": "Panghain",
+        "it": "Per servire"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Palm sugar (gula melaka)",
+            "fil": "Palm sugar (gula melaka o panutsa)",
+            "it": "Zucchero di palma (gula melaka)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the syrup",
+            "fil": "Tubig para sa syrup",
+            "it": "Acqua per lo sciroppo"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red kidney beans",
+            "fil": "Pulang kidney beans",
+            "it": "Fagioli rossi"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "sweetened, ready cooked from a tin",
+            "fil": "luto na sa lata, matamis",
+            "it": "dolci, già cotti in scatola"
+          }
+        },
+        {
+          "food": {
+            "en": "Ice",
+            "fil": "Yelo",
+            "it": "Ghiaccio"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "shaved or crushed",
+            "fil": "kinaskas o dinurog",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut up most of the pandan and blend with its water. Strain through a cloth to get green juice.",
+        "fil": "Gupitin ang karamihan ng pandan at i-blend kasama ang tubig nito. Salain sa tela para makuha ang berdeng katas.",
+        "it": "Taglia quasi tutto il pandan e frullalo con la sua acqua. Filtra in un telo per avere il succo verde."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whisk the juice with rice flour, mung bean starch and half of the salt, until no lumps remain.",
+        "fil": "Batihin ang katas kasama ang rice flour, mung bean starch at kalahati ng asin, hanggang walang buo-buo.",
+        "it": "Frusta il succo con farina di riso, amido e metà del sale, senza grumi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook on medium-low heat, stirring all the time, about 8 minutes, until very thick and glossy.",
+        "fil": "Lutuin sa mahina-katamtamang apoy habang hinahalo, mga 8 minuto, hanggang napakalapot at makintab.",
+        "it": "Cuoci a fuoco medio basso mescolando sempre, circa 8 minuti, finché molto densa e lucida."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Press the hot paste through a colander with big holes into the ice water. Chill in the fridge for 60 minutes.",
+        "fil": "Idiin ang mainit na masa sa colander na malalaki ang butas papunta sa tubig na may yelo. Palamigin sa ref ng 60 minuto.",
+        "it": "Premi la pasta calda attraverso uno scolapasta a fori larghi nell'acqua ghiacciata. Tieni in frigo 60 minuti."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Simmer palm sugar, syrup water and a knotted pandan leaf until syrupy. Cool it and remove the leaf.",
+        "fil": "Pakuluan nang mahina ang palm sugar, tubig at ibinuhol na pandan hanggang lumapot. Palamigin at alisin ang dahon.",
+        "it": "Fai sobbollire zucchero, acqua e una foglia annodata finché sciropposo. Raffredda e togli la foglia."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Stir the rest of the salt into the coconut milk. Warm it until just steaming, then chill.",
+        "fil": "Ihalo ang natirang asin sa gata. Initin hanggang umusok lang, saka palamigin.",
+        "it": "Unisci il sale rimasto al latte di cocco. Scaldalo finché fuma appena, poi raffreddalo."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Fill bowls with ice. Add drained jellies and beans, then pour over coconut milk and syrup.",
+        "fil": "Lagyan ng yelo ang mangkok. Ilagay ang jelly at beans, saka buhusan ng gata at syrup.",
+        "it": "Riempi le ciotole di ghiaccio. Aggiungi le gocce scolate e i fagioli, poi versa latte di cocco e sciroppo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Use safe drinking water for the ice. Keep jellies and coconut milk cold and eat them the same day. If you use dried kidney beans, soak them and boil hard for 10 minutes before simmering.",
+    "fil": "Gumamit ng malinis na inuming tubig sa yelo. Panatilihing malamig ang jelly at gata at ubusin sa araw ding iyon. Kung tuyong kidney beans ang gamit, ibabad at pakuluan nang malakas ng 10 minuto bago lutuin nang mahina.",
+    "it": "Usa acqua potabile per il ghiaccio. Tieni al freddo gocce e latte di cocco e consumali in giornata. Se usi fagioli secchi, ammollali e falli bollire forte 10 minuti prima di cuocerli piano."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/cendol",
+      "title": "Cendol - SBS Food"
+    },
+    {
+      "url": "https://whattocooktoday.com/cendol.html",
+      "title": "Cendol - What To Cook Today"
+    },
+    {
+      "url": "https://www.siftandsimmer.com/cendol",
+      "title": "Cendol - Sift and Simmer"
+    }
+  ],
+  "unsure": "The two white flours in picture 1 are taken to be rice flour and mung bean starch. The layered cakes in picture 5 are a side and not in the recipe. The recipe pages could not be opened: only search extracts were read. Nobody has cooked this version yet."
+}
