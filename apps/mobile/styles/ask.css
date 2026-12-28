@@ -203,6 +203,11 @@
   :is(.ask-diets, .ask-countries):has([aria-pressed="true"]) .ask-photo[aria-pressed="false"] {
     opacity: 0.72;
   }
+  /* Shown with the long list of countries, over the pictures. */
+  .ask-find {
+    width: 100%;
+    margin: 0 0 12px;
+  }
   .ask-more {
     justify-self: start;
     min-height: var(--tap);
