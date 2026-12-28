@@ -9,7 +9,8 @@ export function languageSheet(choose: (tag: string) => void) {
   const hint = t('Find a language', 'Maghanap ng wika', 'Trova una lingua')
   const field = el('input', 'filter-find')
   field.type = 'search'
-  field.placeholder = hint
+  // One word, as in the settings: the longer hint was cut where the text is very large.
+  field.placeholder = t('Find', 'Hanapin', 'Trova')
   field.autocomplete = 'off'
   field.spellcheck = false
   field.setAttribute('aria-label', hint)

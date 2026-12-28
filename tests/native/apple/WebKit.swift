@@ -63,6 +63,7 @@ public struct WKAudiovisualMediaTypes: OptionSet, Sendable {
     open var canGoBack: Bool { false }
     open var url: URL? { nil }
     @discardableResult open func goBack() -> WKNavigation? { nil }
+    @discardableResult open func reload() -> WKNavigation? { nil }
     @discardableResult open func load(_ request: URLRequest) -> WKNavigation? { nil }
     open func pauseAllMediaPlayback(completionHandler: (() -> Void)?) {}
     open func evaluateJavaScript(_ script: String,
@@ -89,6 +90,7 @@ public enum WKNavigationResponsePolicy: Int { case cancel, allow, download }
     func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async
         -> WKNavigationResponsePolicy
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!)
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!)
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError: any Error)
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error)
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView)

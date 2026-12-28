@@ -135,6 +135,20 @@ export class Offline {
     return state.values.find(([name]) => name === key)?.[1] as T | undefined
   }
 
+  /** What is kept here about the person, for the copy of their data. Of recipes only which, not their text. */
+  async held() {
+    const { values, drafts } = await this.#read()
+    const value = (key: string) => values.find(([name]) => name === key)?.[1]
+    return {
+      hearts: value('saved'),
+      plan: value('plan'),
+      week: value('week'),
+      cooking: drafts.map((draft) => visible(draft, this.now())),
+      unsent: drafts.reduce((sum, draft) => sum + draft.queue.length, 0),
+      recipes: values.map(([name]) => name).filter((name) => /^(detail|menu)\./.test(name)),
+    }
+  }
+
   retire(id: string, version: string) {
     return this.#write((state) => removeEdition(state, id, version))
   }

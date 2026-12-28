@@ -25,6 +25,9 @@ test('home turns through the dishes and opens the one in front', async ({ page }
     .getByRole('button', { name: 'Halo-Halo Philippines Halal-friendly', exact: true })
     .boundingBox()
   expect((front?.x ?? 0) + (front?.width ?? 0) / 2).toBeCloseTo(195, -1)
+  // While Home fades in, a press goes nowhere. The test would then bring the whole card into
+  // sight by turning the counter itself, and press the dish in front.
+  await page.waitForFunction(() => !document.documentElement.matches(':active-view-transition'))
   // A dish at the side comes to the front first; it does not open by surprise.
   await page
     .getByRole('button', { name: `${SIDE} Italy Chef’s specialty Halal-friendly`, exact: true })
@@ -268,8 +271,10 @@ test('steam drifts over a hot dish and can be turned off', async ({ page }) => {
   await page.goto('/?quality=lite#/recipe/adobo')
   await expect(page.locator('canvas.steam')).toBeAttached()
   await openSettings(page)
-  const steam = page.getByRole('heading', { name: 'Steam' }).locator('+ .segments')
-  await steam.getByRole('button', { name: 'Off' }).click()
+  const steam = page.getByRole('switch', { name: 'Steam' })
+  await expect(steam).toBeChecked()
+  await steam.click()
+  await expect(steam).not.toBeChecked()
   await leaveSettings(page)
   await expect(page.locator('canvas.steam')).toHaveCount(0)
   await page.reload()

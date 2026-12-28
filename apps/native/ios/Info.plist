@@ -61,6 +61,10 @@
     <string>Kucino uses the microphone only while voice control is on, to hear words like “pause” and “continue” as you cook. What it hears stays on this device.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
     <string>Kucino turns what you say into words on this device, to follow commands like “pause” and “continue”. Nothing you say is sent anywhere.</string>
+    <!-- iPhones with a 120 Hz screen hold an app's own animations to 60 without this. It is for
+         what the app itself moves: the cover, alerts and Apple's glass. Scrolling a page is at
+         the screen's rate anyway, and how often WebKit draws a page's animation is its own. -->
+    <key>CADisableMinimumFrameDurationOnPhone</key><true/>
     <!-- The first screen's own colours, light and dark, so nothing flashes. -->
     <key>UILaunchScreen</key><dict><key>UIColorName</key><string>Launch</string></dict>
     <key>UISupportedInterfaceOrientations</key>

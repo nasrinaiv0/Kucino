@@ -18,6 +18,8 @@ import { joinMeals, marked, match, readMeals, readSaves, writeSaves } from './ke
 import { Offline } from './offline.ts'
 import { covers } from './plan/food.ts'
 import { readWish } from './plan/wish.ts'
+import type { OfflineCopy, ServerCopy } from './settings/copy.ts'
+import { type Erased, LOST, lapsed, OWED, readOwed, settled, writeOwed } from './settings/owed.ts'
 import { forget, language, preference, stored } from './ui.ts'
 import { sameWeek } from './week/ask.ts'
 
@@ -83,6 +85,34 @@ export async function request<T>(
     settled()
   }
 }
+/**
+ * Tells the server of an erasing it has not heard of yet (settings/owed.ts), and says how that
+ * went. `later` is a later start than the erasing itself: where the server can then no longer
+ * be told, the number is kept for the person to be told once (settings/erase.ts).
+ */
+async function tellOwed(later = true) {
+  const raw = stored(OWED)
+  const owed = readOwed(raw, Date.now())
+  if (!owed) {
+    const number = lapsed(raw, Date.now())
+    if (number) preference(LOST, number)
+    forget(OWED)
+    return 'none'
+  }
+  let status = 0
+  try {
+    if (navigator.onLine) {
+      await request('demo', 'DELETE', undefined, undefined, owed.account)
+      status = 200
+    }
+  } catch (error) {
+    status = error instanceof ApiError ? error.status : 0
+  }
+  const answer = settled(status)
+  if (answer === 'unknown' && later) preference(LOST, owed.account)
+  if (answer !== 'later') forget(OWED)
+  return answer
+}
 const LOVED = 'kucino-loved'
 const COOKED = 'kucino-cooked'
 /** Read each time: another tab may have changed it. */
@@ -97,6 +127,12 @@ function byRevision(sessions: Session[], entry: Session) {
   )
 }
 
+/** The profile another tab says it erased, or nothing where the message says no such thing. */
+function erasedOf(data: unknown): string | null {
+  if (typeof data !== 'object' || data === null) return null
+  const number: unknown = Reflect.get(data, 'erased')
+  return typeof number === 'string' ? number : null
+}
 export class Kitchen {
   /** The whole collection. Only for what must not depend on taste: a dish on the stove, and iCloud. */
   every: RecipeCard[] = []
@@ -110,7 +146,10 @@ export class Kitchen {
   recovery: Offline | null = null
   disconnected = false
   denied = false
+  /** Another tab of this browser erased everything. This one has nothing left to show, and says why. */
+  erasedElsewhere = false
   #account = ''
+  #left = false
   #expires = 0
   #counting = 0
   #inFlight: Promise<void> | null = null
@@ -121,7 +160,9 @@ export class Kitchen {
     try {
       this.#channel = new BroadcastChannel('kucino-demo-profile')
       this.#channel.onmessage = ({ data }) => {
-        if (this.#account && data === this.#account) void this.purge(false)
+        // A tab that erased says so first, and then that the profile is gone, as any tab does.
+        if (this.#account && erasedOf(data) === this.#account) this.erasedElsewhere = true
+        if (this.#account && (data === this.#account || this.erasedElsewhere)) void this.purge(false)
       }
     } catch {
       // The profile precondition still protects every private HTTP operation.
@@ -155,8 +196,27 @@ export class Kitchen {
       : { event: action, expectedRevision: revision }
     return this.#request<Session>(`${sessions}/${id}${finish ? '/complete' : '/events'}`, 'POST', body, key)
   }
+  /** What the pages were last told. */
+  #said = ''
+  /** All that a page can read here. The cards of an edition never change, so their names will do. */
+  #state() {
+    const cards = this.every.map((card) => `${card.id}@${card.version}`).join()
+    const lists = [this.saved, this.history, this.active, this.popular]
+    const flags = [this.told, this.disconnected, this.denied, stored(LOVED), stored(COOKED)]
+    return JSON.stringify([cards, lists, flags])
+  }
   #notify() {
+    // Once everything is erased the page only waits to be started again.
+    if (this.#left) return
+    this.#said = this.#state()
     for (const cb of this.#listeners) cb()
+  }
+  /**
+   * After a look at the server, which every page asks for when it opens. Mostly the server says
+   * what is known already, and then no page is made again for it.
+   */
+  #heard() {
+    if (this.#state() !== this.#said) this.#notify()
   }
   /**
    * The dishes this person is shown. Every page reads this, so none can forget how they eat.
@@ -211,6 +271,8 @@ export class Kitchen {
   async #load() {
     let profile: SnapshotMeta | null = null
     try {
+      // An erasing the server has not heard of goes first. Until it has, nothing else is sent.
+      if ((await tellOwed()) === 'later') throw new TypeError('owed')
       profile = await this.#request<SnapshotMeta>('demo', 'POST', {})
       if (this.#account && this.#account !== profile.account) {
         await this.purge()
@@ -255,19 +317,32 @@ export class Kitchen {
       )
     }
     this.active = (await this.recovery?.sessions()) ?? []
+    if (!this.told) {
+      // What this device keeps itself is there before the server has said anything, and without it.
+      const here = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
+      if (!this.saved.length) this.saved = match(lovedHere(), []).loved.filter(here)
+      if (!this.history.length) this.history = joinMeals(readMeals(stored(COOKED)), []).filter(here)
+    }
   }
   async init() {
     await this.#load()
+    // The first page is made from this, so it has been told.
+    this.#said = this.#state()
     if (!this.disconnected) void this.refresh()
+  }
+  /** The server is being asked again after a lost connection, and has not answered yet. */
+  get asking() {
+    return this.#inFlight !== null
   }
   async reconnect() {
     if (this.#inFlight) return this.#inFlight
     this.#inFlight = (async () => {
       await this.#load()
       await this.refresh()
-      this.#notify()
     })().finally(() => {
+      // Told only now: until here a page that asks hears that the server is still being asked.
       this.#inFlight = null
+      this.#notify()
     })
     return this.#inFlight
   }
@@ -282,7 +357,7 @@ export class Kitchen {
         this.every = this.every.filter((card) =>
           known.some((c) => c.id === card.id && c.version === card.version),
         )
-        this.#notify()
+        this.#heard()
       }
       const [saved, history, active] = await Promise.all([
         this.#request<Bookmark[]>('me/bookmarks'),
@@ -319,7 +394,7 @@ export class Kitchen {
       if (e instanceof ApiError && [401, 403].includes(e.status)) await this.purge()
       else if (!(e instanceof ApiError)) this.disconnected = true
     }
-    this.#notify()
+    this.#heard()
   }
   /** Asks again for the hearts the server has forgotten. The list on this device is what counts. */
   async #remind(served: Bookmark[]) {
@@ -343,7 +418,7 @@ export class Kitchen {
       const popular = await this.#request<Popular[]>('popular')
       if (mine !== this.#counting || this.denied) return
       this.popular = popular
-      this.#notify()
+      this.#heard()
     } catch {
       // Hearts and lists work without numbers.
     }
@@ -365,12 +440,49 @@ export class Kitchen {
     this.#notify()
     await recovery?.forget()
   }
-  async leave() {
-    if (!navigator.onLine || this.disconnected) throw new ApiError(503, 'offline')
-    await this.#request('demo', 'DELETE')
+  /**
+   * "Erase my data". Everything about this person leaves the device at once, connection or not.
+   * Then the server is told. Where it cannot be, a note stays, and it is told before anything
+   * else is sent (`#load`). Says which of the two happened, and the number that was erased.
+   */
+  async leave(cleared: () => void = () => {}): Promise<{ erased: Erased; number: string }> {
+    const number = this.#account
+    if (number) preference(OWED, writeOwed(number, Date.now()))
     forget(LOVED)
     forget(COOKED)
+    this.#left = true
+    if (number) this.#channel?.postMessage({ erased: number })
     await this.purge()
+    await Offline.clear().catch(() => {})
+    cleared()
+    const answer = number ? await tellOwed(false) : 'unknown'
+    return { erased: answer === 'told' ? 'both' : answer === 'later' ? 'device' : 'unknown', number }
+  }
+  /**
+   * What the server holds for this person, asked for now. Nothing where it cannot be reached,
+   * or does not answer within `wait` milliseconds: the copy says so and nobody is kept waiting.
+   */
+  async held(wait = 4000): Promise<ServerCopy | null> {
+    if (this.disconnected || this.denied || !navigator.onLine) return null
+    const limit = new AbortController()
+    const timer = window.setTimeout(() => limit.abort(), wait)
+    const ask = <T>(path: string) => this.#request<T>(path, 'GET', undefined, undefined, limit.signal)
+    try {
+      const [hearts, cooked, cooking] = await Promise.all([
+        ask<Bookmark[]>('me/bookmarks'),
+        ask<History[]>('me/cooking-history'),
+        ask<Session[]>(sessions),
+      ])
+      return { number: this.#account, hearts, cooked, cooking }
+    } catch {
+      return null
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+  /** What this device keeps about them for use without a connection. */
+  async keptOffline(): Promise<OfflineCopy | null> {
+    return (await this.recovery?.held().catch(() => null)) ?? null
   }
   async detail(card: RecipeCard, portions?: string, locale: Locale = language) {
     const path = pathFor(card)

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
 import { z } from 'zod'
-import { leaveSettings, misfits, openMe, openSettings, scrolled } from './ways.ts'
+import { eraseSheet, leaveUnder, misfits, openMe, openSettings, scrolled } from './ways.ts'
 
 const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const text = (page: Page) => page.locator('.reading-text')
@@ -17,14 +17,17 @@ async function reads(page: Page) {
   expect(violations.map((v) => `${v.id} ${v.nodes[0]?.target}`)).toEqual([])
 }
 
+/** The terms did not change when the settings pages came, so they keep their first version. */
 const IN_APP = [
-  ['#/legal/privacy', 'Privacy policy', 'In short'],
-  ['#/legal/terms', 'Terms of use', 'Who provides Kucino'],
-  ['#/legal/delete', 'Erase your data', 'Erase inside the app'],
-  ['#/legal/account', 'Delete your account', 'Two choices'],
-  ['#/help', 'Help', 'What do the allergy marks mean?'],
+  ['#/legal/privacy', 'Privacy policy', 'In short', '2026-12-28.2'],
+  ['#/legal/terms', 'Terms of use', 'Who provides Kucino', '2026-12-28.1'],
+  ['#/legal/delete', 'Erase your data', 'Erase inside the app', '2026-12-28.2'],
+  ['#/legal/account', 'Delete your account', 'Two choices', '2026-12-28.2'],
+  ['#/help', 'Help', 'What do the allergy marks mean?', '2026-12-28.2'],
 ] as const
-for (const [address, name, first] of IN_APP)
+/** The rows of the settings that lead to a text, in the order they stand. */
+const papers = (page: Page) => page.locator('.settings a:is([href^="#/legal/"], [href="#/help"])')
+for (const [address, name, first, version] of IN_APP)
   test(`${address} opens as a page of the app, with one heading and words that read well`, async ({
     page,
   }) => {
@@ -41,7 +44,7 @@ for (const [address, name, first] of IN_APP)
     await expect(
       page.locator('.reading-heading').getByText(/^Updated (?:28 December|December 28,) 2026$/),
     ).toBeVisible()
-    await expect(text(page).getByText('Version 2026-12-28.1')).toBeVisible()
+    await expect(text(page).getByText(`Version ${version}`)).toBeVisible()
     // A plain line with the way back, no round button and no glass, and none of the app's own
     // tabs: this is a page beside the others.
     await expect(page.locator('main :is(.circle, .material)')).toHaveCount(0)
@@ -149,23 +152,27 @@ test('the address of the page being read stays words: it stands for the newest t
   }
 })
 
-test('from Me and its gear, Settings leads to the policy, the terms, erasing, the licences and help, and back', async ({
+test('from Me and its gear, Settings leads to the policy, help, the terms and the licences, “Your data” to erasing, and back', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/')
   await expect(page.locator('.deck')).toBeVisible()
   await openSettings(page)
-  const links = page.locator('.papers').getByRole('link')
-  await expect(links).toHaveText(['Privacy policy', 'Terms of use', 'Erase your data', 'Licences', 'Help'])
-  for (const [name, address, first] of [
-    ['Privacy policy', '#/legal/privacy', 'In short'],
-    ['Terms of use', '#/legal/terms', 'Who provides Kucino'],
-    ['Erase your data', '#/legal/delete', 'Erase inside the app'],
-    ['Licences', '#/legal/licences', null],
-    ['Help', '#/help', 'What do the allergy marks mean?'],
+  const links = papers(page)
+  await expect(links.locator('.set-name')).toHaveText([
+    'Privacy policy',
+    'Help and contact',
+    'Terms of use',
+    'Licences',
+  ])
+  for (const [row, name, address, first] of [
+    ['Privacy policy', 'Privacy policy', '#/legal/privacy', 'In short'],
+    ['Help and contact', 'Help', '#/help', 'What do the allergy marks mean?'],
+    ['Terms of use', 'Terms of use', '#/legal/terms', 'Who provides Kucino'],
+    ['Licences', 'Licences', '#/legal/licences', null],
   ] as const) {
-    const link = links.filter({ hasText: name })
+    const link = links.filter({ hasText: row })
     await link.scrollIntoViewIfNeeded()
     await link.click()
     await expect(page).toHaveURL(new RegExp(`${address}$`))
@@ -180,21 +187,27 @@ test('from Me and its gear, Settings leads to the policy, the terms, erasing, th
     await expect(page).toHaveURL(/#\/settings$/)
   }
   // The phone's own back button goes the same way.
-  await links.filter({ hasText: 'Help' }).click()
+  await links.filter({ hasText: 'Help and contact' }).click()
   await expect(title(page)).toHaveText('Help')
   await page.goBack()
   await expect(title(page)).toHaveText('Settings')
   // What the texts tell a person to press is there under that very name.
+  await page.getByRole('link', { name: /^Your data/ }).click()
+  await expect(title(page)).toHaveText('Your data')
+  await expect(page.getByRole('button', { name: 'Download a copy' })).toBeVisible()
   await page.getByRole('button', { name: 'Erase my data' }).click()
   const sheet = page.getByRole('dialog', { name: 'Erase my data' })
-  await expect(sheet.getByRole('button', { name: 'Yes, erase it' })).toBeVisible()
-  await sheet.getByRole('button', { name: 'Close' }).click()
+  await expect(sheet.getByRole('button', { name: 'Erase it' })).toBeVisible()
+  await sheet.getByRole('button', { name: 'Keep it' }).click()
   await expect(sheet).toBeHidden()
-  await links.filter({ hasText: 'Erase your data' }).click()
-  await expect(text(page).getByText('Press “Yes, erase it”. With “Close” nothing changes.')).toBeVisible()
+  // The page about erasing is one tap from where a person erases, and leads back there.
+  await page.getByRole('link', { name: 'Erase your data', exact: true }).click()
+  await expect(page).toHaveURL(/#\/legal\/delete$/)
+  await expect(title(page)).toHaveText('Erase your data')
+  await expect(text(page).getByText('Press “Erase it”. With “Keep it” nothing changes.')).toBeVisible()
   await page.getByRole('link', { name: 'Back', exact: true }).click()
-  await expect(title(page)).toHaveText('Settings')
-  await leaveSettings(page)
+  await expect(title(page)).toHaveText('Your data')
+  await leaveUnder(page)
   await expect(page.locator('.deck')).toBeVisible()
 })
 
@@ -211,8 +224,8 @@ for (const [width, height, theme] of [
     await page.setViewportSize({ width, height })
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     await page.goto('/#/settings')
-    const links = page.locator('.papers').getByRole('link')
-    await expect(links).toHaveCount(5)
+    const links = papers(page)
+    await expect(links).toHaveCount(4)
     await shot(page, `app-settings-${width}-${theme}-top`)
     await links.last().scrollIntoViewIfNeeded()
     expect(await misfits(page)).toEqual([])
@@ -242,8 +255,8 @@ test('right to left the links in the settings still fit', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/settings')
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-  const links = page.locator('.papers').getByRole('link')
-  await expect(links).toHaveCount(5)
+  const links = papers(page)
+  await expect(links).toHaveCount(4)
   await links.last().scrollIntoViewIfNeeded()
   expect(await misfits(page)).toEqual([])
   await shot(page, 'app-settings-320-arabic')
@@ -281,7 +294,10 @@ const GOES = [
 ]
 const STAYS = ['kucino-ui-theme', 'kucino-ui-steam', 'kucino-intro-seen', 'kucino-voice-told']
 
-test('erasing does what the texts say: nothing without a connection, then the server and the device, and the look stays', async ({
+const NOTE = 'kucino-erase'
+const DEVICE = 'Erased on this device. Kucino’s server will be told as soon as it can be reached.'
+
+test('erasing does what the texts say: the device at once without a connection, the server at the next start, and the look stays', async ({
   page,
   context,
   playwright,
@@ -319,26 +335,32 @@ test('erasing does what the texts say: nothing without a connection, then the se
   expect(cookie?.name).toBe('kucino')
   expect(await kept(page, GOES)).not.toContain(null)
 
-  await openSettings(page)
-  await page.getByRole('button', { name: 'Erase my data' }).click()
-  const confirm = page
-    .getByRole('dialog', { name: 'Erase my data' })
-    .getByRole('button', { name: 'Yes, erase it' })
-  // Without a connection nothing is erased, here or there, and Kucino says so.
+  // Kucino says what goes and what stays, and that the dish on the stove stops too.
+  const sheet = await eraseSheet(page)
+  await expect(sheet).toContainText('This goes: your answers, allergies, planner, hearts, cooked dishes')
+  await expect(sheet).toContainText('This stays: your language and the look you chose.')
+  await expect(sheet).toContainText('The dish you are cooking stops too.')
+  // Without a connection the device is cleared at once, and Kucino says what is still owed.
   await context.setOffline(true)
-  await confirm.click()
-  await expect(page.getByText('No connection. Try again.')).toBeVisible()
-  await expect(confirm).toBeEnabled()
-  expect(await kept(page, GOES)).not.toContain(null)
-  await context.setOffline(false)
-  await expect.poll(() => asked(page, 'me/bookmarks', 'GET', account)).toHaveLength(1)
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  await expect(sheet).toContainText(DEVICE)
+  await expect(sheet).toContainText('Kucino opens again once there is a connection.')
+  expect(await kept(page, GOES)).toEqual(GOES.map(() => null))
+  expect(await kept(page, STAYS)).toEqual(['dark', 'off', '1', '1'])
+  // One note stays: the random number and when the person asked.
+  const [note] = await kept(page, [NOTE])
+  expect(z.object({ account: z.string(), at: z.number() }).parse(JSON.parse(note ?? 'null')).account).toBe(
+    account,
+  )
 
-  // With one, Kucino starts again from Home and asks its first questions again.
+  // With a connection again, Kucino tells the server before anything else, and starts from Home.
+  await context.setOffline(false)
   const again = page.waitForEvent('load')
-  await confirm.click()
+  await sheet.getByRole('button', { name: 'Start again' }).click()
   await again
   await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
   await expect(page).toHaveURL(/#\/$/)
+  await expect.poll(() => kept(page, [NOTE])).toEqual([null])
   expect(await kept(page, GOES)).toEqual(GOES.map(() => null))
   expect(await kept(page, STAYS)).toEqual(['dark', 'off', '1', '1'])
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
@@ -368,7 +390,7 @@ test('erasing does what the texts say: nothing without a connection, then the se
     await expect(page.getByText(nothing)).toBeVisible()
 })
 
-test('a connection that breaks off after the server erased: opening Kucino again and erasing once more clears the device', async ({
+test('with a connection the server erases at once, and Kucino says so before it starts again', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -386,39 +408,19 @@ test('a connection that breaks off after the server erased: opening Kucino again
   const mine = ['kucino-plan', 'kucino-food', 'kucino-loved']
   expect(await kept(page, mine)).not.toContain(null)
 
-  // The order reaches the server, which erases and answers. The answer never arrives.
-  const answers: number[] = []
-  await page.route('**/v1/demo', async (route) => {
-    if (route.request().method() !== 'DELETE') return route.fallback()
-    answers.push((await route.fetch()).status())
-    await route.abort('connectionreset')
-  })
-  await openSettings(page)
-  await page.getByRole('button', { name: 'Erase my data' }).click()
-  await page
-    .getByRole('dialog', { name: 'Erase my data' })
-    .getByRole('button', { name: 'Yes, erase it' })
-    .click()
-  await expect(page.getByText('No connection. Try again.')).toBeVisible()
-  expect(answers).toEqual([200])
-  // The device still holds its part, as the texts say.
-  expect(await kept(page, mine)).not.toContain(null)
-  await page.unroute('**/v1/demo')
-
-  // Kucino is opened again, and erasing once more clears the device.
-  await page.goto('/?quality=lite#/')
-  await page.reload()
-  await expect(page.locator('.deck')).toBeVisible()
-  await openSettings(page)
-  await page.getByRole('button', { name: 'Erase my data' }).click()
+  const sheet = await eraseSheet(page)
+  // Nothing was cooking, so nothing is said of it.
+  await expect(sheet).not.toContainText('The dish you are cooking stops too.')
+  await sheet.getByRole('button', { name: 'Erase it' }).click()
+  await expect(sheet).toContainText('Erased on this device and on Kucino’s server.')
+  expect(await kept(page, [...mine, NOTE])).toEqual([null, null, null, null])
   const again = page.waitForEvent('load')
-  await page
-    .getByRole('dialog', { name: 'Erase my data' })
-    .getByRole('button', { name: 'Yes, erase it' })
-    .click()
+  await sheet.getByRole('button', { name: 'Start again' }).click()
   await again
   await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
-  expect(await kept(page, mine)).toEqual(mine.map(() => null))
+  const fresh = Profile.parse(await asked(page, 'demo', 'POST')).account
+  expect(fresh).not.toBe(account)
+  expect(await asked(page, 'me/bookmarks', 'GET', fresh)).toEqual([])
 })
 
 test('in another language, the buttons a text names in English stand beside the words the app shows', async ({
@@ -437,17 +439,19 @@ test('in another language, the buttons a text names in English stand beside the 
   for (const english of [
     'Me',
     'Settings',
+    'Your data',
+    'Download a copy',
     'Erase my data',
-    'Yes, erase it',
-    'Close',
-    'No connection. Try again.',
+    'Erase it',
+    'Keep it',
+    'Start again',
   ]) {
     const local = arabic[english]
     expect(local, english).toBeTruthy()
     expect(shown).toContain(`“${english}” = ${local}`)
   }
   // The very words of the button that erases, as the settings of this device show it.
-  await page.goto('/#/settings')
+  await page.goto('/#/settings/data')
   await expect(page.getByRole('button', { name: arabic['Erase my data'], exact: true })).toBeVisible()
   await page.goto('/#/legal/delete')
   await expect(names.first()).toBeVisible()
@@ -645,13 +649,13 @@ test('the words are not part of what the app loads first, and are kept for later
 })
 
 const PUBLIC = [
-  ['/privacy', 'Privacy policy'],
-  ['/terms', 'Terms of use'],
-  ['/delete-data', 'Erase your Kucino data'],
-  ['/delete-account', 'Delete your Kucino account'],
-  ['/support', 'Help'],
+  ['/privacy', 'Privacy policy', '2026-12-28.2'],
+  ['/terms', 'Terms of use', '2026-12-28.1'],
+  ['/delete-data', 'Erase your Kucino data', '2026-12-28.2'],
+  ['/delete-account', 'Delete your Kucino account', '2026-12-28.2'],
+  ['/support', 'Help', '2026-12-28.2'],
 ] as const
-for (const [address, name] of PUBLIC)
+for (const [address, name, version] of PUBLIC)
   test(`${address} answers with a plain page of its own, without the app`, async ({ page }) => {
     const refused: string[] = []
     page.on('console', (message) => {
@@ -665,7 +669,7 @@ for (const [address, name] of PUBLIC)
     await expect(title(page)).toHaveCount(1)
     await expect(page).toHaveTitle(`${name} · Kucino`)
     await expect(page.getByText('Updated 28 December 2026')).toBeVisible()
-    await expect(page.getByText('Version 2026-12-28.1')).toBeVisible()
+    await expect(page.getByText(`Version ${version}`)).toBeVisible()
     await expect(page.getByText('Kucino is a product of NasrinAI.').last()).toBeVisible()
     // No app shell, no script, and no style written into the page.
     await expect(page.locator('script, style, [style], #app, .tabs')).toHaveCount(0)
@@ -751,7 +755,7 @@ test('the tabs change the text in place, the fill follows, and one step back lea
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#/settings')
-  await page.locator('.papers').getByRole('link', { name: 'Privacy policy' }).click()
+  await papers(page).filter({ hasText: 'Privacy policy' }).click()
   await expect(title(page)).toHaveText('Privacy policy')
   const bar = page.locator('.reading-tabs')
   const tabs = bar.getByRole('link')

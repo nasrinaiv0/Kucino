@@ -470,6 +470,22 @@ Also from 27 December, for security and privacy:
 - Steam over a hot dish is decoration. Nothing in the app may read it as "hot enough". `apps/mobile/viewer/airs.ts` says so in one line.
 - `tests/unit/backdrops.test.ts` compares each picture's list with the recipe. The list was written by hand; please look at the eight pictures once with the allergens in mind.
 
+## 45. Settings, "Your data" and erasing without a connection (privacy and release, Codex's domain)
+
+Built on the owner's direct request, 28 December 2026. No lawyer has read any text named here.
+
+- [ ] **The lines on "Your data"** (`apps/mobile/settings/data.ts`) say what is on the device and what is on the server. Please check each against `apps/api/store.ts`, `apps/api/server.ts`, `apps/mobile/data.ts` and `apps/mobile/kept.ts`, and against the privacy policy once it exists. They must say the same.
+- [ ] **Erasing offline** (`Kitchen.leave` and `tellOwed` in `apps/mobile/data.ts`, `apps/mobile/settings/owed.ts`). The device is cleared first. A note `kucino-erase` keeps the random number and a time until the server has answered. `#load` sends the erasing before the first `POST /v1/demo`. Is "before anything else is sent" true for every request the app can make at start? The browser test `tests/e2e/your-data.spec.ts` counts them on one path only.
+- [ ] **The note holds the profile number in `localStorage`** for up to seven days. It is the only thing about the person left on the device after erasing. Is that acceptable, and is seven days right?
+- [ ] **A key that has ended.** After seven days the cookie is gone and `DELETE /v1/demo` answers 401. The app then says it cannot erase what the server may still hold and gives dpo@nasrinai.com with the number. On the hosted copy the data is in memory and the number is a hash, so nobody may be able to act on such a letter. A real database needs a way to erase by number, or a keeping period. This limit was known before (section 39 and `compliance.md`) and is not solved here.
+- [ ] **On the hosted copy erasing reaches only the server that answers.** Unchanged.
+- [ ] **The copy of the data** (`apps/mobile/settings/copy.ts`) is made on the device. It holds what `GET /v1/me/bookmarks`, `/v1/me/cooking-history` and `/v1/cooking-sessions` return, not `cooking_events` or `outbox_events`, because no route returns them. The file says so. Is that enough for a right of access, or is a server route needed?
+- [ ] **Sharing the copy from the phone apps** uses `navigator.share` with a file. Whether the iPhone and Android web views allow it was not tried on a phone. Where they do not, the text is shown with a copy button.
+- [ ] **The voice sheet** (`apps/mobile/settings/sheets.ts`) says only the phone apps listen, on the phone, after "Talk". Please check it against `apps/native/ios/Voice.swift` and `apps/native/android/Voice.java`.
+- [ ] **The version row** takes the commit from `VERCEL_GIT_COMMIT_SHA` on the web host and from git elsewhere (`tools/release.ts`). Should the store builds show the store's build number instead of, or beside, the commit?
+- [ ] **`docs/engineering/compliance.md` lines 21, 123, 179 and 191** still describe the old Privacy part and `apps/mobile/settings/privacy.ts`, which no longer exists. They were left for whoever owns that file.
+- [ ] **Words in 71 languages** for every new text are missing. Until then those texts are in English there, the erase sheet included.
+
 ## 44. Legal pages (legal documents and store compliance, Codex's domain)
 
 The owner asked for these directly on 28 December 2026, so a coding assistant wrote them. Legal documents are Codex's by AGENTS.md. **No lawyer and no second reviewer has read them.** The map is [docs/legal/README.md](../legal/README.md).
@@ -501,6 +517,19 @@ The owner asked for these directly on 28 December 2026, so a coding assistant wr
 - [ ] **Android says what listening does before the microphone question** (`apps/mobile/voice/controls.ts`, `apps/mobile/voice/told.ts`): one line, "Continue" and "Not now", shown until it has been accepted once on the device. It is the page's doing, not `Voice.java`'s. Is that enough for Google's rule on a disclosure before a permission, and does it come first on a real phone?
 - [ ] **Two store requirements are still open in the policy:** no sentence that providers give equal protection, and no keeping period for the server or the host. Neither can be written without the host's agreement.
 
+## 50. Settings after review: erasing, iCloud and what a row shows (privacy, Codex's domain)
+
+The legal pages are merged into this branch, so the rows of Settings open them. Review of 28 December found eleven faults; the eight that had to be fixed are, each with a test.
+
+- [ ] **iCloud is emptied before the server is told** (`apps/mobile/shell/cloud.ts`, `forgetCloud`). A note `kucino-cloud-empty` stays until iCloud has answered. A start that finds it empties the copy before reading it. Is the order right, and should the Swift side confirm the write?
+- [ ] **A lost erasing is said once** (`kucino-erase-lost`, `tellLost` in `apps/mobile/settings/erase.ts`): when a start finds the note older than 7 days, or the server answers 401 or 403 to it. The words are those of the sheet for a device the server no longer knows.
+- [ ] **One case reads worse than it is:** the server erased, but its answer never arrived. The next start gets 401 and the person is told the server "may still hold" their data. The app cannot tell the two apart. Could `DELETE /v1/demo` answer the old key once more with "already erased"?
+- [ ] **Two new notes are not named in the privacy policy:** `kucino-cloud-empty` and `kucino-erase-lost`. The policy speaks of "a few notes the app keeps for itself" and of the one note of an erasing. The texts are pinned and were not changed here.
+- [ ] **The copy waits 4 seconds for the server**, not 10, and the file says when that part is missing.
+- [x] **Done afterwards:** a second open tab is told that the data was erased (a message `{ erased: number }` on the channel `kucino-demo-profile`, before the old one), and the search hint is "Find".
+- [ ] **The privacy policy says something the code does not do.** It reads "The country your device’s time zone belongs to … This comes from the time zone setting." `placeOf()` in `apps/mobile/plan/wish.ts` knows three time zones (Manila, Rome, London) and otherwise sends the country of the browser's language. "Your data" now says "a country taken from your time zone or language". The pinned legal text in `content/legal/documents.json` was not changed here and has to follow.
+- [ ] **"Your data" still has five lines.** Each is true of the code as read on 28 December; the two about a plan became one, and "Kucino never asks where you are." stands alone. It names what a plan sends in general words ("what you asked for, your answers and allergies, the hour and a country"), not field by field; the policy has the list.
+
 ## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
 
 (Sections 43 to 46 belong to work that is still on other branches.)
@@ -525,3 +554,20 @@ The owner's two new vegetarian menus and their North American book gave the dish
 - [ ] **Vegetarian** counts on labels: crema and sour cream without gelatine, tofu pockets and kimchi without fish, flatbread without lard, cheese without animal rennet.
 - [ ] **Things in a picture that the recipe leaves out:** cinnamon on the rellenitos, bread beside the caponata, coconut relish beside the pol roti, raw sprouts beside the pad thai.
 - [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+## 51. The phone shells and speed (native build configuration, Codex's domain)
+
+Small changes by Claude in Codex's files, 28 December, for the owner's "make sure kucino is super optimized for ios and android". Compiled against the stand-in SDKs and run in the host tests only. No Mac, no Xcode build, no phone.
+
+- [ ] **`Info.plist` has `CADisableMinimumFrameDurationOnPhone`.** A build setting. It lets the app's own animations use 120 Hz on ProMotion iPhones. It does not change how often WebKit draws a page. Does it cost battery worth naming, and is it wanted on iPad (the key is for phones only)?
+- [ ] **A page whose process was taken away opens again by itself** (`App.swift` `webViewWebContentProcessDidTerminate`, `RecipeActivity.java` `reopen`). Before, both showed "Recipes unavailable" with a button. A second loss within 60 seconds still asks the person. A timer or a cooking in progress is lost with the page as before; voice is closed and the screen may sleep again. Android now also remembers the page it was on for "Try again". Is one silent reopening right when the renderer crashed instead of being killed (`RenderProcessGoneDetail.didCrash`)?
+- [ ] **The web view is not opaque until the first page has finished** (`App.swift`), and the view, the cover and the area under the page have the colour of the launch screen (`Launch` in the asset catalogue) instead of the system's white or black. To see on a phone: no white frame between launch screen and page, light and dark.
+- [ ] **The glass bridge is not registered below iOS 26** (`Glass.isOffered`). It answered `false` there after up to 15 frames, and the page had already put a scrolling box under every bar, sheet and field. Now the page makes none.
+- [ ] **Not done, to decide with a phone in hand:** Android `setRendererPriorityPolicy`, `setOffscreenPreRaster`, a display mode above 60 Hz, a warm web view before the first screen, answering memory warnings by telling the page to drop 3D. Each needs a device to show that it helps.
+
+
+## 53. Legal texts, version 2026-12-28.2 (legal documents, Codex's domain)
+
+- **What changed:** the privacy policy, the erase page, the account page and help were reworded for the joined settings: erasing without a connection, the note of the random number, "Your data", "Download a copy", "Erase it", "Keep it", "Start again". The terms did not change. Every changed sentence is listed against its code in [docs/legal/README.md](../legal/README.md).
+- **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
+- **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.

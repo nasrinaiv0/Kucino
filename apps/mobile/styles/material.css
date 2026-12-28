@@ -37,6 +37,17 @@
   /* Bars, buttons and fields are clearer than a sheet, so their quiet words are less quiet. */
   .material:not(.sheet-panel) {
     --muted: color-mix(in srgb, var(--ink) 92%, transparent);
+    /* Light from above on the left, which glass this small catches in a fine line at its edge
+       and once more, weaker, where it leaves again. After React Bits' glass surface, whose own
+       engine draws the page a second time in every frame that moves. This is drawn once. */
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #fffffff2, inset -1px -1px 1px -0.5px #ffffff99, inset 0 0 14px #ffffff66,
+      inset 0 10px 16px -12px #ffffffbf;
+  }
+  :root[data-appearance="dark"] .material:not(.sheet-panel) {
+    --gleam:
+      inset 1px 1.5px 1px -0.5px #ffffff80, inset -1px -1px 1px -0.5px #ffffff40, inset 0 0 16px #fbf7f212,
+      inset 0 12px 18px -14px #fbf7f247;
   }
   /* Small glass turns with what is behind it, and what stands on it turns with the glass. */
   :root:not([data-appearance="dark"]) .material[data-lg-tone="dark"] {

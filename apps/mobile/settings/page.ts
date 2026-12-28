@@ -1,74 +1,91 @@
-/** The settings, on a page of their own. A choice shows at once and the page stays where it is. */
-import type { Kitchen } from '../data.ts'
-import { offersMeat } from '../diet/choice.ts'
-import { Bone, Languages, Play } from '../icons.ts'
-import { welcomeAgain } from '../intro/index.ts'
-import { rememberMeat } from '../meats/choice.ts'
-import { meatPicker } from '../meats/swap.ts'
-import { eatRow } from '../profile/answers.ts'
-import { afterClose } from '../shell/after.ts'
+/**
+ * The settings: one list of short rows in groups, with a field above it to find a row in. What
+ * the person eats is here too, and the heavier choices lie one tap further: the look, and their
+ * data. The field is empty again whenever the page is made anew, so nothing typed is carried on.
+ */
+import { Search } from '../icons.ts'
 import { head } from '../shell/chrome.ts'
-import { entry } from '../shell/entry.ts'
-import { languageSheet } from '../shell/language.ts'
 import { settingsName } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
-import { TONGUES } from '../shell/tongues.ts'
-import { el, fill, icon, speak, t, tongue } from '../ui.ts'
-import { steam, theme } from './look.ts'
-import { papers } from './papers.ts'
-import { privacy } from './privacy.ts'
+import { button, el, fill, icon, t } from '../ui.ts'
+import { matches } from './find.ts'
+import { maker, papers } from './papers.ts'
+import { type Doing, yours } from './yours.ts'
 
-type Actions = {
-  /** Asks the first questions again, and calls `refresh` once they are answered. */
-  ask: () => void
+type Actions = Omit<Doing, 'spoken'> & {
   /** Draws this page again, in another language. */
   again: () => void
   back: HTMLElement
+  /** The address shown before this page. Come back from one of its rows, that row has the focus. */
+  from: string
 }
 /** The language was just chosen here, so its row gets the focus back on the page drawn anew. */
 let spoken = false
 
-export function settingsPage(kitchen: Kitchen, { ask, again, back }: Actions): Page {
+export function settingsPage({ again, back, from, ...doing }: Actions): Page {
   const name = settingsName()
-  // One row for all the languages: the list is long, so it opens as a sheet of its own.
-  const language = entry(Languages, t('Language', 'Wika', 'Lingua'), () => {
-    const panel = languageSheet((tag) =>
-      afterClose(panel, () => {
-        void speak(tag).then(() => {
-          spoken = true
-          again()
-        })
-      }),
-    )
+  const first = yours({
+    ...doing,
+    spoken() {
+      spoken = true
+      again()
+    },
   })
-  const own = TONGUES.find(({ tag }) => tag === tongue)?.own ?? 'English'
-  language.set(own, fill(t('Language: {name}', 'Wika: {name}', 'Lingua: {name}'), { name: own }))
-  const eat = eatRow(ask)
-  const film = entry(
-    Play,
-    t('Watch the intro', 'Panoorin ang pambungad', 'Guarda l’introduzione'),
-    welcomeAgain,
+  const groups = [...first.groups, ...papers()]
+  const hint = t('Search settings', 'Maghanap sa mga setting', 'Cerca nelle impostazioni')
+  const field = el('input')
+  field.type = 'search'
+  // One word under the heading "Settings": the longer one was cut where the text is very large.
+  field.placeholder = t('Find', 'Hanapin', 'Trova')
+  field.autocomplete = 'off'
+  field.spellcheck = false
+  field.enterKeyHint = 'search'
+  field.setAttribute('aria-label', hint)
+  const said = el('p', '')
+  const none = el(
+    'div',
+    'set-none',
+    said,
+    button(
+      'small-action',
+      null,
+      () => {
+        field.value = ''
+        find()
+        field.focus()
+      },
+      t('Clear', 'Alisin', 'Azzera'),
+    ),
   )
-  const meat = el('section', '')
-  let offered: string | null = null
+  none.setAttribute('role', 'status')
+  /** Shows the rows that fit what is typed. A row hidden for its own reasons stays hidden. */
+  function find() {
+    const query = field.value.trim()
+    let shown = 0
+    for (const { root, name: heading, rows } of groups) {
+      let here = 0
+      for (const row of rows) {
+        const fits = matches(query, [row.name, row.about, heading], row.words)
+        row.item.classList.toggle('set-out', !fits)
+        if (fits && !row.item.hidden) here += 1
+      }
+      root.hidden = here === 0
+      shown += here
+    }
+    none.hidden = shown > 0
+    said.textContent = fill(
+      t(
+        'No settings match “{query}”',
+        'Walang setting na tugma sa “{query}”',
+        'Nessuna impostazione per “{query}”',
+      ),
+      { query },
+    )
+  }
+  field.addEventListener('input', find)
   function refresh() {
-    eat.refresh()
-    // Someone who eats no meat has none to choose, and for halal there is no pork.
-    const now = `${offersMeat('beef')} ${offersMeat('pork')}`
-    if (now === offered) return
-    offered = now
-    meat.hidden = !offersMeat('beef')
-    if (meat.hidden) meat.replaceChildren()
-    else
-      meat.replaceChildren(
-        el(
-          'h2',
-          '',
-          icon(Bone),
-          t('Meat in pork dishes', 'Karne sa putaheng baboy', 'Carne nei piatti di maiale'),
-        ),
-        meatPicker(rememberMeat),
-      )
+    for (const { rows } of groups) for (const row of rows) row.refresh()
+    find()
   }
   refresh()
   const root = el(
@@ -78,12 +95,10 @@ export function settingsPage(kitchen: Kitchen, { ask, again, back }: Actions): P
       'div',
       'page-scroll',
       el('header', 'page-head', el('h1', '', name)),
-      el(
-        'div',
-        'setting-parts',
-        el('div', '', el('div', 'entries', language.root, eat.root, film.root), meat),
-        el('div', '', theme(), steam(), privacy(kitchen), papers()),
-      ),
+      el('label', 'set-find', icon(Search, 18), field),
+      none,
+      el('div', 'set-groups', ...groups.map((one) => one.root)),
+      el('p', 'set-maker', maker()),
     ),
     head(name),
     back,
@@ -92,7 +107,12 @@ export function settingsPage(kitchen: Kitchen, { ask, again, back }: Actions): P
     root,
     title: `${name} · Kucino`,
     attached() {
-      if (spoken) language.root.focus({ preventScroll: true })
+      // The row that led away: a keyboard goes on from where it was, not from the top again.
+      const led = groups
+        .flatMap(({ rows }) => rows)
+        .find(({ root: row }) => row.getAttribute('href') === from)
+      if (spoken) first.language.root.focus({ preventScroll: true })
+      else led?.root.focus({ preventScroll: true })
       spoken = false
     },
     refresh,
