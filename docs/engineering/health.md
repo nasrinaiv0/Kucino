@@ -66,7 +66,7 @@ A dish gets none when a food is not in the list, a line has no amount and no dec
 | Pancit | none | nobody can say how much soaking water the noodles take up: 62 to 64 |
 | Halo-halo | none | nata de coco, kaong and ube jam are sweetened and not in the food table |
 
-The figures after "none" are what the percentage is at the two ends of what is open. They are kept by `recipeHealth` as `span` and are not shown to anyone. Six of the eight would be green at both ends, so showing the lower end is a choice the owner could make; it is not made here.
+The figures after "none" are what the percentage is at the two ends of what is open. They are kept by `recipeHealth` as `span` and are not shown to anyone. Four of the eight are green at both ends (the beef, chicken and lamb sinigang and kare-kare) and two stand on the edge of green (pork sinigang, pancit). Showing the lower end is a choice the owner could make; it is not made here.
 
 ## What makes the numbers kinder or harsher than the plate
 
