@@ -13,6 +13,8 @@ const NAMES: Readonly<Record<string, string>> = {
   'kucino-plan-reader': 'Whether the AI reader may read what you type',
   'kucino-ui-meat': 'Meat in pork dishes',
   'kucino-week': 'Planner',
+  'kucino-week-base': 'Planner as your account last had it',
+  'kucino-holder': 'Number of the account whose things are here',
   'kucino-loved': 'Dishes you love',
   'kucino-cooked': 'Dishes you cooked',
   'kucino-ui-lang': 'Language',
@@ -41,7 +43,14 @@ export type OfflineCopy = {
   recipes: readonly string[]
 }
 /** What the server answered for this person. */
-export type ServerCopy = { number: string; hearts: unknown; cooked: unknown; cooking: unknown }
+export type ServerCopy = {
+  number: string
+  hearts: unknown
+  cooked: unknown
+  cooking: unknown
+  /** Only for somebody signed in. */
+  account?: { email: string; week: unknown }
+}
 export type CopyParts = {
   /** Every `kucino-` entry of this browser's storage, as it is kept. */
   kept: Readonly<Record<string, string>>
@@ -86,6 +95,7 @@ export function copyOf(parts: CopyParts) {
     onKucinosServer: server
       ? {
           'Your random number': server.number,
+          ...(server.account && { 'Your email': server.account.email, Planner: server.account.week }),
           'Dishes you love': server.hearts,
           'Dishes you cooked': server.cooked,
           'Cooking in progress': server.cooking,

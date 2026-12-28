@@ -3,6 +3,7 @@
  * choice. It works without a connection. This device is cleared at once, and the person is told
  * plainly whether Kucino's server has erased too or will be told the next time it is reached.
  */
+import { theDoor } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { forgetAnswers } from '../diet/choice.ts'
 import { Refresh, Trash } from '../icons.ts'
@@ -135,6 +136,18 @@ export function eraseSheet(kitchen: Kitchen) {
         'Resta: la lingua e l’aspetto che hai scelto.',
       ),
     ),
+    // The account is deleted on its own page. This empties it.
+    theDoor().person
+      ? el(
+          'p',
+          '',
+          t(
+            'Your account stays, but empty, and you are signed out.',
+            'Mananatili ang account mo pero walang laman, at masa-sign out ka.',
+            'Il tuo account resta, ma vuoto, e vieni disconnesso.',
+          ),
+        )
+      : '',
     el('p', 'quiet', t('This cannot be undone.', 'Hindi na ito maibabalik.', 'Non si può annullare.')),
     el('div', 'erase-choice', keep, erase),
   )

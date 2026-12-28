@@ -527,12 +527,15 @@ export class Kitchen {
     const timer = window.setTimeout(() => limit.abort(), wait)
     const ask = <T>(path: string) => this.#request<T>(path, 'GET', undefined, undefined, limit.signal)
     try {
-      const [hearts, cooked, cooking] = await Promise.all([
+      const { person } = theDoor()
+      const [hearts, cooked, cooking, week] = await Promise.all([
         ask<Bookmark[]>('me/bookmarks'),
         ask<History[]>('me/cooking-history'),
         ask<Session[]>(sessions),
+        person ? ask<KeptWeek>('me/week') : null,
       ])
-      return { number: this.#account, hearts, cooked, cooking }
+      const mine = { number: this.#account, hearts, cooked, cooking }
+      return person ? { ...mine, account: { email: person.email, week: week?.days } } : mine
     } catch {
       return null
     } finally {
