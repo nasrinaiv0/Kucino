@@ -66,6 +66,35 @@ test('three questions come before any dish, one tap each, and are asked once', a
   await expect(page.locator('.deck')).toBeVisible()
   await expect(screen(page)).toHaveCount(0)
 })
+test('the terms and the privacy policy are one quiet line under the first question, and nothing waits for them', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await expect(question(page, 'How do you eat?')).toBeVisible()
+  const line = screen(page).locator('.ask-papers')
+  await expect(line).toHaveText('Terms · Privacy')
+  await expect(line.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '#/legal/terms')
+  await expect(line.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '#/legal/privacy')
+  for (const name of ['Terms', 'Privacy']) {
+    const box = await line.getByRole('link', { name }).boundingBox()
+    expect(Math.min(box?.width ?? 0, box?.height ?? 0), name).toBeGreaterThanOrEqual(44)
+  }
+  // No box to tick and no button that agrees to anything: the answers are there to be tapped.
+  await expect(screen(page).locator('input')).toHaveCount(0)
+  await expect(screen(page).getByRole('button', { name: /agree|accept/i })).toHaveCount(0)
+  expect(await overflow(page)).toBe(0)
+  // Someone who goes to read finds the question again when they come back, and nothing was kept.
+  await line.getByRole('link', { name: 'Terms' }).click()
+  await expect(page).toHaveURL(/#\/legal\/terms$/)
+  await expect(screen(page)).toHaveCount(0)
+  await page.goBack()
+  await expect(question(page, 'How do you eat?')).toBeVisible()
+  expect(await kept(page, 'kucino-diet')).toBeNull()
+  await page.getByRole('button', { name: 'Vegetarian' }).click()
+  await expect(question(page, 'Any allergies?')).toBeVisible()
+  // The line stands where the answers are first given, and only there.
+  await expect(screen(page).locator('.ask-papers')).toHaveCount(0)
+})
 test('a vegetarian is never shown meat: not on Home, in Explore, on a chef, in a plan or by address', async ({
   page,
 }) => {

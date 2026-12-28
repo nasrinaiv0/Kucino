@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { openSettings } from './ways.ts'
+import { eraseSheet } from './ways.ts'
 
 async function recipe(page: Page) {
   await page.goto('/#/recipe/adobo')
@@ -34,11 +34,13 @@ test.describe('Edition and profile transport faults', () => {
   })
 })
 
+/** The sheet that asks before erasing. Its button "Erase it" is returned, not yet pressed. */
 async function resetPrompt(page: Page) {
-  await openSettings(page)
-  await page.getByRole('button', { name: 'Erase my data' }).click()
-  return page.getByRole('button', { name: 'Yes, erase it' })
+  const sheet = await eraseSheet(page)
+  return sheet.getByRole('button', { name: 'Erase it' })
 }
+/** The last press of the sheet, after which the app starts again. */
+const startAgain = (page: Page) => page.getByRole('dialog').getByRole('button', { name: 'Start again' })
 
 /** After a reset the app starts from Home and asks its first questions, as it does of a new device. */
 async function afresh(page: Page) {
@@ -51,7 +53,7 @@ async function afresh(page: Page) {
 
 test.describe('Profile lifecycle', () => {
   test.use({ serviceWorkers: 'block' })
-  test('a failed profile reset is retryable and preserves unsynchronized local steps across reload', async ({
+  test('a reset without a connection clears this device at once, unsent steps too, and says the server is still to be told', async ({
     page,
     context,
   }) => {
@@ -63,15 +65,24 @@ test.describe('Profile lifecycle', () => {
     await dialog.getByRole('button', { name: 'Close' }).click()
     const reset = await resetPrompt(page)
     await context.setOffline(true)
+    await page.waitForFunction(() => !navigator.onLine)
     await reset.click()
-    await expect(page.getByText('No connection. Try again.')).toBeVisible()
-    await expect(reset).toBeEnabled()
+    // It used to say "No connection. Try again." and erase nothing at all.
+    await expect(page.getByRole('dialog')).toContainText(
+      'Erased on this device. Kucino’s server could not be reached.',
+    )
+    await expect(page.getByText('No connection. Try again.')).toHaveCount(0)
+    expect(await page.evaluate(() => localStorage.getItem('kucino-diet'))).toBeNull()
     await context.setOffline(false)
-    await page.reload()
+    await page.unroute('**/v1/cooking-sessions/*/events')
+    const again = page.waitForEvent('load')
+    await startAgain(page).click()
+    await again
+    await afresh(page)
+    // The step taken before is not waiting anywhere: the dish starts from its beginning.
     await recipe(page)
-    await page.getByRole('button', { name: 'Continue cooking' }).click()
-    await page.getByRole('button', { name: 'Resume', exact: true }).click()
-    await expect(page.getByText('Step 2 of 6')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Continue cooking' })).toHaveCount(0)
   })
   test('a confirmed reset also forgets the household, what it avoids and the meat it chose', async ({
     page,
@@ -87,8 +98,9 @@ test.describe('Profile lifecycle', () => {
     await recipe(page)
     const reset = await resetPrompt(page)
     // The reset ends by loading the page again. Looking sooner would look while it still works.
-    const again = page.waitForEvent('load')
     await reset.click()
+    const again = page.waitForEvent('load')
+    await startAgain(page).click()
     await again
     await expect(page.getByRole('heading', { name: 'How do you eat?' })).toBeVisible()
     expect(
@@ -115,6 +127,7 @@ test.describe('Profile lifecycle', () => {
     await reset.click()
     await expect(other.getByRole('dialog')).toHaveCount(0)
     await expect(other.getByRole('button', { name: 'Try again' })).toBeVisible()
+    await startAgain(page).click()
     await afresh(page)
     await recipe(page)
     await expect(page.getByRole('button', { name: 'Start cooking' })).toBeVisible()

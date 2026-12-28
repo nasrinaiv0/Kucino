@@ -127,7 +127,10 @@ test('everything about the look is on one page: it shows at once, the row says i
   await dark.click()
   await expect(root(page)).toHaveAttribute('data-appearance', 'dark')
   await expect(dark).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('button', { name: 'Auto', exact: true })).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.getByRole('button', { name: 'Auto', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
   await page.getByRole('button', { name: 'Olive' }).click()
   await expect(root(page)).toHaveAttribute('data-palette', 'olive')
   await page.getByRole('button', { name: 'Sea', exact: true }).click()
@@ -214,7 +217,10 @@ test('a recipe is found again for as many people, at the same place, with the me
   const beef = sheet.getByRole('button', { name: 'Beef', exact: true })
   await beef.click()
   await expect(beef).toHaveAttribute('aria-pressed', 'true')
-  await expect(sheet.getByRole('button', { name: 'Pork', exact: true })).toHaveAttribute('aria-pressed', 'false')
+  await expect(sheet.getByRole('button', { name: 'Pork', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
   await sheet.getByRole('button', { name: 'Close' }).click()
   await expect(page.getByRole('button', { name: 'Meat in pork dishes Beef' })).toBeFocused()
   await expect(title(page)).toHaveText('Settings')
@@ -261,7 +267,10 @@ test('the voice row says where listening happens and how to stop it, and promise
   await sheet.getByRole('button', { name: 'Close' }).click()
   await expect(row).toBeFocused()
 })
-test('the version row shows the real version and build, and copies it when pressed', async ({ page, context }) => {
+test('the version row shows the real version and build, and copies it when pressed', async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/#/settings')
   const { version } = JSON.parse(await readFile('apps/native/store.json', 'utf8'))
@@ -306,9 +315,14 @@ for (const [width, height, theme, columns] of [
     }
     await page.goto('/#/settings')
     // One column on a phone, two from 834 and three from 1200. A group is never split over two.
-    const groups = await page.locator('.set-group').evaluateAll((all) =>
-      all.map((group) => ({ left: Math.round(group.getBoundingClientRect().left), pieces: group.getClientRects().length })),
-    )
+    const groups = await page
+      .locator('.set-group')
+      .evaluateAll((all) =>
+        all.map((group) => ({
+          left: Math.round(group.getBoundingClientRect().left),
+          pieces: group.getClientRects().length,
+        })),
+      )
     expect(new Set(groups.map(({ left }) => left)).size).toBe(columns)
     expect(groups.every(({ pieces }) => pieces === 1)).toBe(true)
   })
@@ -358,7 +372,9 @@ for (const [tab, address] of [
   ['Planner', '/#/planner'],
   ['Chefs', '/#/chefs'],
 ] as const)
-  test(`the round person button leads to Me from ${tab}, and the arrow leads back there`, async ({ page }) => {
+  test(`the round person button leads to Me from ${tab}, and the arrow leads back there`, async ({
+    page,
+  }) => {
     await page.goto(address)
     await expect(page.locator('.tab-link[aria-current]')).toHaveText(tab)
     const me = page.getByRole('link', { name: 'Me', exact: true })
