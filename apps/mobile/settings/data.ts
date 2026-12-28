@@ -101,9 +101,9 @@ export function dataPage(kitchen: Kitchen, back: HTMLElement): Page {
             'Le tue risposte e le allergie arrivano lì con ogni piano. Il piano viene calcolato e non vengono conservate.',
           ),
           t(
-            'Kucino never asks where you are. With a plan it sends the hour and the country your device is set to.',
-            'Hindi kailanman tinatanong ng Kucino kung nasaan ka. Kasama ng plano ang oras at ang bansang naka-set sa device mo.',
-            'Kucino non chiede mai dove sei. Con un piano invia l’ora e il paese impostato sul dispositivo.',
+            'Kucino never asks where you are. With a plan it sends the hour and the country of your device’s time zone.',
+            'Hindi kailanman tinatanong ng Kucino kung nasaan ka. Kasama ng plano ang oras at ang bansa ng time zone ng device mo.',
+            'Kucino non chiede mai dove sei. Con un piano invia l’ora e il paese del fuso orario del dispositivo.',
           ),
         ),
         policy,

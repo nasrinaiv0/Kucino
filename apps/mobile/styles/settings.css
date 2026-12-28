@@ -117,10 +117,13 @@
     min-width: 0;
     overflow-wrap: anywhere;
   }
-  /* What it is set to, on the far side, in as many as two lines. */
+  /*
+   * What it is set to, on the far side, in as many as two lines. Where both do not fit on one
+   * line it gives way first, down to its longest word, so the name stays whole while it can.
+   */
   .set-now {
-    flex: 0 1 auto;
-    min-width: 0;
+    flex: 0 100000 auto;
+    min-width: min-content;
     max-width: 50%;
     display: -webkit-box;
     overflow: hidden;
@@ -131,7 +134,7 @@
     font-size: 0.9rem;
     font-weight: 500;
     text-align: end;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     font-variant-numeric: tabular-nums;
   }
   .set-go {
@@ -190,7 +193,9 @@
     .set-now {
       order: 2;
       flex-basis: 100%;
+      min-width: 0;
       max-width: none;
+      overflow-wrap: anywhere;
       padding-inline-start: 34px;
       text-align: start;
     }

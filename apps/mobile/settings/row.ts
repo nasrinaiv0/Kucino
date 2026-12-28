@@ -29,7 +29,8 @@ function row(root: HTMLElement, { glyph, name, about }: Told, end: Element | nul
   said.hidden = true
   root.className = 'set-row'
   root.setAttribute('aria-describedby', said.id)
-  root.append(icon(glyph, 22), el('span', 'set-name', name), now, ...(end ? [end] : []))
+  // The space is for a screen reader and for whoever copies the row. A row lays its parts out itself.
+  root.append(icon(glyph, 22), el('span', 'set-name', name), ' ', now, ...(end ? [end] : []))
   return {
     item: el('li', '', root, said),
     root,
