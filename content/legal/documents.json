@@ -1,0 +1,641 @@
+{
+  "privacy": {
+    "id": "privacy",
+    "title": "Privacy policy",
+    "version": "2026-12-28.1",
+    "sections": [
+      {
+        "heading": "In short",
+        "paragraphs": [
+          "Kucino needs no account. It never asks for your name, your e-mail address or your phone number.",
+          "Your allergies, how you eat and your plans stay on your device. They go to Kucino’s server only to work out a plan, and the server does not keep them.",
+          "Dishes you save and dishes you cook are kept on the server under a random number, not under your name.",
+          "Kucino shows no ads, sells nothing about you and does not track you. You can erase your data in Settings. The rest of this page gives the details."
+        ]
+      },
+      {
+        "heading": "Who is responsible",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI. NasrinAI runs Kucino from the Philippines and decides how the information on this page is used. In this policy, “we” and “us” mean NasrinAI.",
+          "Privacy questions: dpo@nasrinai.com",
+          "Help: support@nasrinai.com"
+        ]
+      },
+      {
+        "heading": "No account",
+        "paragraphs": [
+          "Kucino has no accounts and no passwords. It does not ask who you are.",
+          "Kucino never asks for your camera, your location, your contacts or your photos. It sends you no notifications."
+        ]
+      },
+      {
+        "heading": "What stays on your device",
+        "paragraphs": [
+          "Kucino keeps these on the device you use:"
+        ],
+        "list": [
+          "Your allergies, the foods you leave out and your favourite foods.",
+          "How you eat, such as vegetarian or halal, and the countries whose food you like.",
+          "The meat you chose for pork dishes.",
+          "What your plan needs: your budget, how many adults and children eat, the meal, the foods you have at home, prices you typed in, dishes you chose for a plan and how you want dishes put in order.",
+          "Your plan for the week.",
+          "The dishes you saved and the dishes you cooked.",
+          "A copy for cooking without a connection. See “The offline copy”.",
+          "Your language and the look of the app: light or dark, theme, colour and steam.",
+          "Your yes or no to the AI reader, if Kucino ever asked you. See “AI in Kucino”.",
+          "A few notes the app keeps for itself: that you have seen the welcome, whether this device was too slow for the glass effect, and, in the iPhone app, what this device last knew of the iCloud copy.",
+          "After erasing while the server could not be reached: a note of your random number and of when you asked. See “Erasing your data”."
+        ],
+        "after": [
+          "On the web, this is your browser’s storage for kucino.nasrinai.com. In the phone apps, it is the app’s own storage. The phone apps are built to keep it out of phone backups.",
+          "Anyone who can open your unlocked device can open Kucino and see these answers."
+        ]
+      },
+      {
+        "heading": "What is sent for a plan, and not kept",
+        "paragraphs": [
+          "When you ask for a plan, your device sends Kucino’s server what the plan needs:"
+        ],
+        "list": [
+          "Your allergies, the foods you leave out and your favourite foods.",
+          "How you eat, and the meat you chose.",
+          "Your budget, how many adults and children eat, and the meal.",
+          "The country whose food you asked for, and how you want the dishes put in order.",
+          "The foods you have at home, prices you typed in and dishes you already chose.",
+          "Your language.",
+          "The hour on your device’s clock, to choose a fitting meal.",
+          "The country your device’s time zone belongs to, to choose dishes from there. This comes from the time zone setting. It is never a reading of where you are.",
+          "Any words you typed."
+        ],
+        "after": [
+          "A plan for a week sends the same, without the hour, the country of the time zone, how to put dishes in order and typed words. It sends which dish is on which day and which meals to fill, without dates.",
+          "The server works out the plan and sends it back. It does not store what you sent, and it does not write it to a log.",
+          "Opening a recipe tells the server which dish, for how many people and in which language. The server needs that to send the recipe, and does not keep it."
+        ]
+      },
+      {
+        "heading": "What the server keeps, under a random number",
+        "paragraphs": [
+          "When you first open Kucino, the server makes a long random key and puts it in a cookie named “kucino”. Under a random number that belongs to that key, the server keeps:"
+        ],
+        "list": [
+          "The dishes you saved, and when.",
+          "Cooking in progress: the recipe for the number of people you chose, your language, the step you are on, the steps you finished, your timers and how far the reading aloud has got.",
+          "The dishes you cooked: when, and for how many people.",
+          "A short record of each cooking action, so that nothing is counted twice.",
+          "One line for each change to your cooking: which cooking, what kind of change, and when."
+        ],
+        "after": [
+          "The cookie lasts 7 days. Kucino needs it to work. Scripts cannot read it, and your browser sends it only to Kucino. Kucino uses no other cookie, and none for ads or statistics.",
+          "When the cookie ends, you get a new random number. Your device then sends your saved dishes again.",
+          "The server does not ask for your name, and its own code does not read or store your internet address.",
+          "Kucino can count how many people saved or cooked a dish, as numbers only. On the public site this count is switched off today."
+        ]
+      },
+      {
+        "heading": "Allergies and how you eat",
+        "paragraphs": [
+          "An allergy says something about your health. Halal, kosher or vegetarian can say something about what you believe. Many laws protect this kind of information more strictly than a name.",
+          "You do not have to answer. You can skip these questions, and Kucino still works.",
+          "We ask for one reason: to leave out dishes that do not suit you, and to warn you on the ones you open.",
+          "Your answers stay on your device. They go to the server only with a plan, and are not kept there. They are never put in the iCloud copy.",
+          "By choosing an answer, you allow Kucino to use it in this way. You can take that back at any time. Change an answer on the page “Me”. Clear all of them with “Erase my data” in Settings."
+        ]
+      },
+      {
+        "heading": "The offline copy",
+        "paragraphs": [
+          "So that you can cook without a connection, your device keeps a copy of the dish list, your saved dishes, the recipes you opened, your last plan and week, and cooking in progress with any steps not yet sent. The last plan holds your allergies and how you eat.",
+          "The copy is scrambled with a key that lies beside it on the same device. That stops a casual look. It does not stop someone who has your unlocked device and knows where to look.",
+          "The copy can be used for 24 hours after your device last reached Kucino. It is not deleted after that. It stays until you erase your data or a newer copy takes its place.",
+          "Kucino also keeps its own pages, fonts and the words of your language on the device, so that the app opens without a connection."
+        ]
+      },
+      {
+        "heading": "The iCloud copy on iPhone",
+        "paragraphs": [
+          "The iPhone app can keep a second copy of a few small things in your own iCloud: the list of saved dishes, your language, light or dark, theme and colour. Nothing else.",
+          "Your allergies, how you eat, the meat you chose, your plans and your cooking are never put there.",
+          "This happens only if your copy of the app was built with iCloud and you use iCloud on your phone. The copy lies in your iCloud, not on Kucino’s server. Apple stores it and handles it under its own privacy policy.",
+          "A list of saved dishes can still hint at how you eat. “Erase my data” empties that list in iCloud. Your language and the look of the app stay."
+        ]
+      },
+      {
+        "heading": "Microphone and speech",
+        "paragraphs": [
+          "Only the phone apps can listen, and only after you press “Talk” while you cook. Your phone asks for your permission first.",
+          "Your phone turns what you say into words on the phone itself. No sound and no words are sent to Kucino or to anyone else. Kucino records nothing. If a phone cannot do this by itself, talking is not offered.",
+          "The website never listens. Its pages are not allowed to use the microphone.",
+          "Reading the steps aloud uses a voice that is on your device.",
+          "You can take the permission back in your phone’s settings at any time."
+        ]
+      },
+      {
+        "heading": "Videos from YouTube",
+        "paragraphs": [
+          "Some dishes have a video. It plays inside Kucino in YouTube’s own player. YouTube is a service of Google.",
+          "Nothing goes to YouTube until you press play. Then YouTube gets your internet address and details of your device and browser, as any site you visit does.",
+          "Kucino asks for the version of the player that YouTube calls privacy-enhanced. Even so, once you press play, YouTube may keep its own information on your device and may load Google’s advertising services.",
+          "Kucino does not see what YouTube collects and does not control it. YouTube’s terms and Google’s privacy policy apply to the video:"
+        ],
+        "list": [
+          "https://www.youtube.com/t/terms",
+          "https://policies.google.com/privacy"
+        ]
+      },
+      {
+        "heading": "Links to other sites",
+        "paragraphs": [
+          "Some pages link to other sites: where a recipe comes from, a chef’s own page, a licence. Nothing goes to those sites until you press a link.",
+          "Then the site you open gets your internet address, as any site you visit does. Kucino does not tell it which page you came from. Each site follows its own privacy policy."
+        ]
+      },
+      {
+        "heading": "Where Kucino runs",
+        "paragraphs": [
+          "Kucino’s website and server are hosted by Vercel, a hosting company in the United States. Its network sends Kucino’s pages from many countries, usually from one near you. The server that works out plans runs in Singapore. The phone apps show the same website.",
+          "The host sees your internet address with every request, as every web host does. We have not yet confirmed what the host records and for how long.",
+          "Kucino’s fonts come from Kucino’s own address. Kucino loads no outside font, statistics or advertising service.",
+          "We stay responsible for your information when a provider handles it for us. We are still confirming provider contracts and how long providers keep their records. We will update this policy when they are set."
+        ]
+      },
+      {
+        "heading": "How your information is protected",
+        "paragraphs": [
+          "The public site is reached over HTTPS only. What travels between your device and Kucino is encrypted on the way. The phone apps from the stores are built to refuse a plain connection.",
+          "The cookie is marked so that scripts cannot read it. Your browser sends it only to Kucino, and only over HTTPS.",
+          "The server keeps your rows under a number worked out from the key in the cookie. It does not keep the key.",
+          "Kucino’s pages load code, fonts and pictures only from Kucino’s own address. The one exception is the YouTube player, after you press play.",
+          "On your device, your answers are as safe as the device itself. Lock it. No service can promise that nothing ever goes wrong, and we do not."
+        ]
+      },
+      {
+        "heading": "AI in Kucino",
+        "paragraphs": [
+          "The dish pictures were made with AI before they were put in the app. So was the voice of the welcome. Nothing about you was used to make them.",
+          "Plans are worked out by fixed rules on Kucino’s server. On the public site no AI model reads your answers today.",
+          "Kucino has an optional AI reader for the words you type. On the public site it is switched off today. If we ever switch it on, Kucino will ask you first and name the company. It would send only the line you typed and Kucino’s list of foods. If you typed an allergy into that line, the allergy would go with it. You could say no and still get plans.",
+          "Languages other than English, Filipino and Italian are translated by machine."
+        ]
+      },
+      {
+        "heading": "Why we use this information",
+        "paragraphs": [
+          "Where the law asks for a legal reason, these are ours."
+        ],
+        "list": [
+          "To give you what you asked for: recipes, plans, saved dishes, cooking, the cookie and the offline copy.",
+          "Your permission, which you can take back: allergies and how you eat, the microphone, the iCloud copy and playing a YouTube video.",
+          "Our interest in a safe, working service: limits against misuse and fixing faults.",
+          "A legal duty: answering privacy requests."
+        ],
+        "after": [
+          "We get all of this from you and your device. We get nothing about you from anyone else."
+        ]
+      },
+      {
+        "heading": "No ads, no sale, no tracking",
+        "paragraphs": [
+          "Kucino shows no ads. We do not sell your information or share it for advertising. Kucino does not track you across other apps and websites, and it builds no advertising profile of you.",
+          "Kucino has no advertising or statistics code of its own. One thing is not ours to decide: what YouTube does, and whether it shows its own ads, once you press play on a video. See “Videos from YouTube”.",
+          "Because Kucino does not track you, browser signals such as Do Not Track and Global Privacy Control change nothing here."
+        ]
+      },
+      {
+        "heading": "How long things stay",
+        "paragraphs": [
+          "We would rather tell you what is true today than promise a period we have not set."
+        ],
+        "list": [
+          "On your device: until you erase your data, clear the site’s storage in your browser or remove the app.",
+          "The cookie: 7 days.",
+          "What you send for a plan: not kept.",
+          "On the server: today the public server keeps saved dishes and cooking only in its working memory. A restart clears it, and we cannot say when that happens. More than one server may be running, and each knows only what it was told.",
+          "The host’s own records of internet addresses: not yet confirmed."
+        ],
+        "after": [
+          "We have not set fixed periods for the server. If Kucino gets a lasting database, we will set them, state them here and publish a new version of this policy first."
+        ]
+      },
+      {
+        "heading": "Erasing your data",
+        "paragraphs": [
+          "Open Settings, then “Your data”, then “Erase my data”. Your answers, your plans, your saved and cooked dishes and the offline copy leave your device at once, with or without a connection.",
+          "Kucino then tells the server to erase what it holds under your random number, and says whether that worked. If the server cannot be reached, Kucino tells it the next time it is online, before it sends anything else. Until then a note of your random number stays on the device. After 7 days Kucino no longer uses the note, and removes it the next time it opens.",
+          "Your language and the look of the app stay. On the public site, erasing reaches the server that answers. Any other server forgets at its next restart.",
+          "When the cookie ends after 7 days, you get a new random number. The app can then no longer erase what the server holds under the old one. Today those rows go when the server restarts.",
+          "If the server no longer knows your device when you erase, Kucino says so and shows your random number. You can send that number to dpo@nasrinai.com and ask us to erase what is still held under it.",
+          "The page “Erase your Kucino data” says more: https://kucino.nasrinai.com/delete-data"
+        ]
+      },
+      {
+        "heading": "A copy of your data",
+        "paragraphs": [
+          "Open Settings, then “Your data”, then “Download a copy”. Kucino makes a file on your device. It holds what the device keeps and what the server holds under your random number, and it says what is not in it. The file is sent to nobody. In the phone apps you share it or copy its text.",
+          "The page “Me” also shows your answers, your plan for the week, your saved dishes and your cooked dishes.",
+          "You can also ask us at dpo@nasrinai.com. The server knows no name and no address, so send us your random number. It is in a copy made with a connection. Without it we cannot tell which rows are yours, and we will say so."
+        ]
+      },
+      {
+        "heading": "Your rights and choices",
+        "paragraphs": [
+          "Wherever you live, you can ask what we hold about you and why, get a copy, correct it, erase or block it, move it to another service and object to its use. You can take back a permission at any time. Asking is free, and we will not treat you worse for it.",
+          "The quickest way is in the app itself: the page “Me” shows and changes your answers, and “Your data” in Settings gives you a copy and erases them. You can also write to dpo@nasrinai.com. Someone you authorize can ask for you.",
+          "We aim to answer within 30 days, or sooner where your law asks for it. If a request needs longer, or we cannot do all of it, we will tell you why within that time."
+        ]
+      },
+      {
+        "heading": "Rights where you live",
+        "paragraphs": [
+          "The law where you live can give you more. This is a summary, not the full law. Some of these laws may not cover a business of our size, but you can use these rights with us anyway."
+        ],
+        "list": [
+          "Philippines: you have the right to be informed, to object, to see and correct your data, to have it erased or blocked, to take it with you and to claim damages. You can complain to the National Privacy Commission.",
+          "European Union, EEA and Switzerland: you can see, correct and erase your data, limit how it is used, take it with you and object when we rely on our own interests. You can complain to the data protection authority where you live or work.",
+          "United Kingdom: you have the same rights as in the European Union. You can complain to us, and to the Information Commissioner’s Office.",
+          "California: you can ask what we collect, where it came from, why we use it and who receives it. You can have it corrected or deleted. You could also tell us not to sell or share it, but we never do. We use sensitive details, such as an allergy, only for what you asked us to do.",
+          "Other US states: many states let you see, correct, delete and copy your data, and say no to targeted ads, sale and profiling. We do none of those three. If we refuse a request, reply with the word Appeal and we will look at it again. You can also contact your state’s attorney general.",
+          "Brazil: you can ask us to confirm that we use your data, and to show, correct, block, move or delete it. You can complain to the national data protection authority.",
+          "Canada: you can see and correct your data and take back your consent. You can complain to the Office of the Privacy Commissioner of Canada or to the commissioner of your province.",
+          "Australia and New Zealand: you can see and correct your data. You can go to the Office of the Australian Information Commissioner, or to the Privacy Commissioner in New Zealand.",
+          "Singapore: you can see your data and how it was used, correct it and take back your consent. You can complain to the Personal Data Protection Commission.",
+          "Everywhere else: tell us where you live, and we will handle your request under the law that applies to you."
+        ]
+      },
+      {
+        "heading": "Complaints",
+        "paragraphs": [
+          "To complain about how we use your information, write to dpo@nasrinai.com with the word Complaint in the subject. We aim to confirm that we have it within 30 days, and to tell you the result without undue delay.",
+          "You may also complain to your local data protection authority, including the Philippine National Privacy Commission. You do not have to write to us first, unless your law says so."
+        ]
+      },
+      {
+        "heading": "Age",
+        "paragraphs": [
+          "Kucino is made for adults. If you are under 18, use it with a parent or guardian. It is not directed to children under 13.",
+          "Kucino does not ask your age. If a child used Kucino, a parent or guardian can use “Erase my data” on that device, or write to dpo@nasrinai.com."
+        ]
+      },
+      {
+        "heading": "If something goes wrong",
+        "paragraphs": [
+          "If a data breach is likely to put you at real risk, we will tell the authorities that must be told, including the National Privacy Commission, within the time the law sets.",
+          "Kucino has no name or address for you, so we cannot write to you one by one. We will say it on this page: https://kucino.nasrinai.com/privacy"
+        ]
+      },
+      {
+        "heading": "Changes to this policy",
+        "paragraphs": [
+          "This version applies from 28 December 2026. If we change how we use your information in a way that matters, we will say so on this page before it applies, and ask for your permission where the law requires it.",
+          "The app shows the version it holds. Without a connection that can be an older one. The newest is at https://kucino.nasrinai.com/privacy",
+          "Write to dpo@nasrinai.com for an earlier version."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI, Philippines.",
+          "Privacy: dpo@nasrinai.com",
+          "Help: support@nasrinai.com",
+          "Please leave anything secret out of your message. Kucino never needs it."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "id": "terms",
+    "title": "Terms of use",
+    "version": "2026-12-28.1",
+    "sections": [
+      {
+        "heading": "Who provides Kucino",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI. In these terms, “we” and “us” mean NasrinAI. “You” means the person using Kucino.",
+          "Help: support@nasrinai.com",
+          "Privacy: dpo@nasrinai.com"
+        ]
+      },
+      {
+        "heading": "Who can use Kucino",
+        "paragraphs": [
+          "Kucino is made for adults. If you are under 18, use it with a parent or guardian. It is not directed to children under 13.",
+          "Kucino is free. It has no accounts and sells nothing.",
+          "We run Kucino from the Philippines. It has not been checked against the rules of every country."
+        ]
+      },
+      {
+        "heading": "What Kucino is, and is not",
+        "paragraphs": [
+          "Kucino is a recipe app. It shows dishes, plans meals around a budget and guides you while you cook."
+        ],
+        "list": [
+          "Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition, and it does not give medical or nutrition advice. Ask a doctor or a dietitian about your health.",
+          "Kucino cannot promise that food is safe. You cook, and you decide when food is done.",
+          "A cooking time in a recipe, or a timer that ends, is not proof that food is cooked through or safe to eat.",
+          "The allergen marks, and the vegetarian and halal marks, are Kucino’s own reading of the written ingredients. No food expert, laboratory or halal authority has confirmed them. The halal mark is not a certificate.",
+          "Products differ from shop to shop. Check every label, every time. If an allergy could be dangerous for you, do not rely on Kucino.",
+          "Nutrition figures and prices are estimates. A shop charges what it charges.",
+          "Kucino is not an emergency service."
+        ]
+      },
+      {
+        "heading": "Recipes, pictures and voice",
+        "paragraphs": [
+          "Recipes are recreated or written for Kucino. No chef made them, checked them or endorses them. The chefs named in Kucino are not affiliated with Kucino.",
+          "The dish pictures are made with AI, and the 3D dishes are built from such pictures. They show a serving idea. Your cooked dish may look different.",
+          "The voice of the welcome is made by a computer. It is not a real person.",
+          "Languages other than English, Filipino and Italian are translated by machine. Their recipes and safety notes stay in English. These terms are written in English.",
+          "If a recipe or a picture is wrong, tell us at support@nasrinai.com and name the dish."
+        ]
+      },
+      {
+        "heading": "Videos from YouTube",
+        "paragraphs": [
+          "Some dishes have a video. It plays in YouTube’s own player, and YouTube’s terms apply to it: https://www.youtube.com/t/terms",
+          "Kucino does not own these videos. The cook in a video is not Kucino, and a channel’s name does not mean that it works with Kucino.",
+          "The recipe in a video may differ from Kucino’s. Check its allergens yourself."
+        ]
+      },
+      {
+        "heading": "Fair use",
+        "paragraphs": [
+          "Use Kucino for yourself and the people you cook for. Please do not:"
+        ],
+        "list": [
+          "Break into Kucino, or try to.",
+          "Flood it with automatic requests.",
+          "Copy its recipes, pictures or 3D dishes in bulk.",
+          "Pass Kucino or its content off as your own.",
+          "Use it to break the law."
+        ],
+        "after": [
+          "We may limit requests to keep Kucino working for everyone."
+        ]
+      },
+      {
+        "heading": "Kucino’s name, design and content",
+        "paragraphs": [
+          "Kucino’s name, logo, design, pictures, 3D dishes and software belong to NasrinAI or to others. You may use them inside Kucino for your own cooking.",
+          "Some recipes come from Wikibooks under a share-alike licence. Their pages say so, and you may reuse those recipes under that licence.",
+          "Open-source parts keep their own licences. The app lists them under “Licences”.",
+          "Other owners’ names and marks, such as YouTube, belong to them. Showing them does not mean a partnership."
+        ]
+      },
+      {
+        "heading": "Changes and interruptions",
+        "paragraphs": [
+          "We work to keep Kucino available and correct, but we cannot promise that it will never stop or contain a mistake. A device, a connection or another provider can interrupt it.",
+          "We may change or remove parts of Kucino.",
+          "Kucino keeps your things on your device, and today the public server keeps them only in its working memory. Saved dishes and cooked dishes can be lost. Write down a recipe you cannot do without."
+        ]
+      },
+      {
+        "heading": "Our responsibility to you",
+        "paragraphs": [
+          "We will provide Kucino with reasonable care and skill. You are responsible for what you cook and eat, for checking labels and for deciding whether food is safe. As far as the law allows, we are not responsible for losses caused by a recipe followed without that care, by information you entered or by services we do not control.",
+          "This does not limit responsibility for fraud, deliberate wrongdoing, gross negligence, our data privacy duties or anything else the law does not let us limit. If you are a consumer, you keep all your rights under consumer law.",
+          "We have not yet set out the governing law, where disputes are heard or any limit on liability. We will add them here, with a new version and date, before they apply to you. Local consumer protections and other mandatory rights continue to apply."
+        ]
+      },
+      {
+        "heading": "Changes to these terms",
+        "paragraphs": [
+          "This version applies from 28 December 2026. If a change affects your rights, we will say so on this page before it applies. If you do not agree, you can stop using Kucino and erase your data.",
+          "The app shows the version it holds. Without a connection that can be an older one. The newest is at https://kucino.nasrinai.com/terms"
+        ]
+      },
+      {
+        "heading": "Complaints",
+        "paragraphs": [
+          "Write to support@nasrinai.com with the word Complaint in the subject and say what happened. You do not have to wait for us to use your rights.",
+          "Consumers in the Philippines can complain to the Department of Trade and Industry. For personal data, you can complain to the National Privacy Commission."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI, Philippines.",
+          "Help: support@nasrinai.com",
+          "Privacy: dpo@nasrinai.com"
+        ]
+      }
+    ]
+  },
+  "delete": {
+    "id": "delete",
+    "title": "Erase your Kucino data",
+    "version": "2026-12-28.1",
+    "sections": [
+      {
+        "heading": "Erase inside the app",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI. Kucino has no accounts, so there is no account to close. You erase your data yourself, in the app or on kucino.nasrinai.com."
+        ],
+        "list": [
+          "Press the small person button. That opens the page “Me”.",
+          "Press the gear at the top. That opens “Settings”.",
+          "Press “Your data”.",
+          "Press “Erase my data”. Kucino says what goes and what stays.",
+          "Press “Erase it”. With “Keep it” nothing changes."
+        ],
+        "after": [
+          "You do not need a connection. Your device is cleared at once.",
+          "Kucino then tells you which of three things happened. The server erased too. Or the server could not be reached, and Kucino will tell it the next time it is online, before it sends anything else. Or the server no longer knows this device, and Kucino shows your random number so that you can write to us.",
+          "Press “Start again”. Kucino starts again from Home and asks its first questions again."
+        ]
+      },
+      {
+        "heading": "What goes from your device",
+        "paragraphs": [],
+        "list": [
+          "Your allergies, the foods you leave out and your favourite foods.",
+          "How you eat, and the countries whose food you like.",
+          "The meat you chose.",
+          "Your budget and the rest of what your plan needs.",
+          "Your yes or no to the AI reader, if Kucino ever asked you.",
+          "Your plan for the week.",
+          "Your saved dishes and your cooked dishes.",
+          "The offline copy."
+        ]
+      },
+      {
+        "heading": "What goes from the server",
+        "paragraphs": [
+          "Everything kept under your random number: saved dishes, cooking in progress, cooked dishes, the records of your cooking actions and the line kept for each change to your cooking. The cookie is cleared too.",
+          "In the iPhone app, the list of saved dishes in your iCloud copy is emptied.",
+          "One kind of record is built never to be deleted: cooking that took food from a pantry list. No part of Kucino makes such a record today."
+        ]
+      },
+      {
+        "heading": "What stays",
+        "paragraphs": [
+          "Your language and the look of the app stay: light or dark, theme, colour and steam. So do the app’s own files for use without a connection, and the note that you have seen the welcome.",
+          "If the server could not be reached, a note of your random number and of when you asked also stays on the device. Kucino uses it only to tell the server. It removes it once the server has answered, or the first time it opens after 7 days.",
+          "To remove these too, clear the storage of kucino.nasrinai.com in your browser, or remove the app."
+        ]
+      },
+      {
+        "heading": "After you remove the app",
+        "paragraphs": [
+          "Removing the app removes what Kucino kept on that phone. In a browser, clearing the site’s storage does the same.",
+          "Neither tells the server. What the server holds under your random number stays there until the server restarts. So erase inside the app first, and remove the app after.",
+          "The small iCloud copy on iPhone stays in your iCloud until you erase inside the app, or remove Kucino’s data in your iCloud settings."
+        ]
+      },
+      {
+        "heading": "What we cannot do",
+        "paragraphs": [
+          "Kucino holds no name, no e-mail address and no phone number. So we cannot find your rows from your name, or from the address you write from.",
+          "Your rows are kept under your random number and nothing else. “Download a copy” shows that number when the copy is made with a connection. Send it to dpo@nasrinai.com, and we will erase what we can still find under it.",
+          "The key in the cookie ends after 7 days, and then you get a new number. After that the app cannot reach the rows under the old number. They hold no name and no address.",
+          "Today the public server keeps rows only in its working memory, and a restart clears them. More than one server may be running. Erasing reaches the one that answers, and the others forget at their next restart. So there may be nothing left for us to find.",
+          "We have not yet set a fixed period for the server. The privacy policy says the same, and will say so when one is set."
+        ]
+      },
+      {
+        "heading": "Help, and if you disagree",
+        "paragraphs": [
+          "Write to dpo@nasrinai.com or support@nasrinai.com. We will tell you honestly what we can and cannot do.",
+          "You can also complain to the Philippine National Privacy Commission or to the data protection authority where you live."
+        ]
+      }
+    ]
+  },
+  "account": {
+    "id": "account",
+    "title": "Delete your Kucino account",
+    "version": "2026-12-28.1",
+    "sections": [
+      {
+        "heading": "Two choices",
+        "paragraphs": [
+          "Kucino is a product of NasrinAI. This page is about removing everything for good. To clear your data and keep using Kucino, see https://kucino.nasrinai.com/delete-data"
+        ]
+      },
+      {
+        "heading": "Today there is no account",
+        "paragraphs": [
+          "Kucino has no accounts today. You use it without a name, an e-mail address or a password, so there is no account to delete.",
+          "If Kucino ever offers accounts, you will be able to delete yours inside the app, and this page will say how before that starts."
+        ]
+      },
+      {
+        "heading": "Remove everything for good",
+        "paragraphs": [
+          "Do it in this order:"
+        ],
+        "list": [
+          "Open Kucino. Press the small person button, then the gear.",
+          "Press “Your data”, then “Erase my data”, then “Erase it”.",
+          "Wait until Kucino says that the server erased too.",
+          "Remove the app from your phone. In a browser, clear the storage of kucino.nasrinai.com."
+        ],
+        "after": [
+          "There is no way back. We cannot restore what you erased."
+        ]
+      },
+      {
+        "heading": "What goes",
+        "paragraphs": [
+          "Your allergies and how you eat, your plans, your saved and cooked dishes and the offline copy go from your device.",
+          "What the server holds under your random number goes too: saved dishes, cooking in progress, cooked dishes and the records of your cooking.",
+          "Removing the app, or clearing the browser’s storage, takes the rest: your language and the look of the app."
+        ]
+      },
+      {
+        "heading": "What we may still hold",
+        "paragraphs": [
+          "The company that hosts Kucino may keep its own records of internet addresses. We have not yet confirmed what it records and for how long.",
+          "E-mails you sent us stay in our mailbox until you ask us to delete them."
+        ]
+      },
+      {
+        "heading": "If you cannot open the app",
+        "paragraphs": [
+          "Write to dpo@nasrinai.com with the words Delete my data in the subject. Kucino knows no name and no address, so send your random number if you have it. It is in a copy made with “Download a copy”. Without it we cannot tell which rows are yours, and we will say so.",
+          "We aim to answer within 30 days, or sooner where your law asks for it.",
+          "For other help, write to support@nasrinai.com."
+        ]
+      }
+    ]
+  },
+  "support": {
+    "id": "support",
+    "title": "Help",
+    "version": "2026-12-28.1",
+    "sections": [
+      {
+        "heading": "What do the allergy marks mean?",
+        "paragraphs": [
+          "“Contains” means an ingredient of the recipe has it. “May contain” means an ingredient can have it, depending on the product you buy. The list may miss some.",
+          "The marks are Kucino’s own reading of the written ingredients. No food expert has confirmed them, and products differ. Check every label, every time. If an allergy could be dangerous for you, do not rely on Kucino.",
+          "Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition. Ask a doctor or a dietitian about your health."
+        ]
+      },
+      {
+        "heading": "Where are my answers kept?",
+        "paragraphs": [
+          "On your device. They go to Kucino’s server only to work out a plan, and the server does not keep them.",
+          "Saved dishes and cooked dishes are also kept on the server, under a random number and not under your name."
+        ]
+      },
+      {
+        "heading": "How do I erase my data?",
+        "paragraphs": [
+          "Open Settings, then “Your data”, then “Erase my data”. It works without a connection: your device is cleared at once, and the server is told as soon as Kucino reaches it.",
+          "More about it: https://kucino.nasrinai.com/delete-data"
+        ]
+      },
+      {
+        "heading": "Can I get a copy of my data?",
+        "paragraphs": [
+          "Open Settings, then “Your data”, then “Download a copy”. The file holds what your device keeps and what the server holds under your random number.",
+          "The page “Me” also shows your answers, your saved dishes and your cooked dishes.",
+          "You can also ask at dpo@nasrinai.com. Kucino knows no name and no address, so send your random number. It is in a copy made with a connection."
+        ]
+      },
+      {
+        "heading": "How does talking to Kucino work?",
+        "paragraphs": [
+          "In the phone apps, press “Talk” while you cook and say “pause” or “continue”. Your phone asks for the microphone first.",
+          "Your phone understands the words by itself. No sound leaves it. The website cannot listen.",
+          "If nothing happens, turn on the microphone for Kucino in your phone’s settings. On some phones and in some languages talking is not offered."
+        ]
+      },
+      {
+        "heading": "Does Kucino work without the internet?",
+        "paragraphs": [
+          "Yes, once you have opened it with a connection. Recipes you opened and cooking in progress work for 24 hours after your device last reached Kucino.",
+          "New plans and videos need a connection."
+        ]
+      },
+      {
+        "heading": "Are the pictures real photos?",
+        "paragraphs": [
+          "No. The dish pictures are made with AI, and the 3D dishes are built from such pictures. They show a serving idea. Your dish may look different, and that is fine."
+        ]
+      },
+      {
+        "heading": "A recipe or a picture is wrong. How do I tell you?",
+        "paragraphs": [
+          "Write to support@nasrinai.com. Name the dish and say what is wrong. If it is about an allergen, say so in the first line."
+        ]
+      },
+      {
+        "heading": "Which languages does Kucino speak?",
+        "paragraphs": [
+          "English, Filipino and Italian are written by us. The other languages are translated by machine, and their recipes and safety notes stay in English.",
+          "The privacy policy, the terms and this help are in English. Change the language in Settings."
+        ]
+      },
+      {
+        "heading": "How do I reach you?",
+        "paragraphs": [
+          "Help: support@nasrinai.com",
+          "Privacy: dpo@nasrinai.com",
+          "Please leave anything secret out of your message. Kucino never needs it."
+        ]
+      }
+    ]
+  }
+}

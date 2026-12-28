@@ -7,6 +7,7 @@ import { build } from 'esbuild'
 import { z } from 'zod'
 import { Catalog } from '../apps/api/catalog.ts'
 import { SECURITY_HEADERS } from '../apps/api/http.ts'
+import { LEGAL_PAGES } from '../packages/domain/legal.ts'
 
 const OUT = '.vercel/output'
 const API = `${OUT}/functions/api.func`
@@ -91,6 +92,12 @@ await writeFile(
         // A preview for the owner. Search engines should wait for the real opening.
         { src: '/.*', headers: { ...SECURITY_HEADERS, 'X-Robots-Tag': 'noindex, nofollow' }, continue: true },
         { src: '^/(?:|index\\.html|worker\\.js)$', headers: { 'Cache-Control': 'no-cache' }, continue: true },
+        // The privacy policy, the terms, erasing and help, at the short addresses the stores are given.
+        ...LEGAL_PAGES.map(({ address, file }) => ({
+          src: `^${address}/?$`,
+          dest: `/${file}`,
+          headers: { 'Cache-Control': 'no-cache' },
+        })),
         // These names change whenever their contents do.
         {
           src: '^/(?:part-[A-Z0-9]{8}|main-[A-Z0-9]{8}|.+-[0-9a-f]{16})\\.[a-z0-9]+$',
