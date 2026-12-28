@@ -38,6 +38,11 @@ export function view(surface: HTMLElement) {
     get optics() {
       return drawing
     },
+    /** The folded tabs, or the round button that stands for them: one of them is always away. The
+        name of the page is away with what holds it. */
+    get hidden() {
+      return [surface, surface.parentElement].some((one) => one && getComputedStyle(one).opacity === '0')
+    },
     get box(): Box {
       const { left, top, width, height } = surface.getBoundingClientRect()
       return { x: left, y: top, width, height }

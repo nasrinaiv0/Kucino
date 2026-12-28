@@ -8,8 +8,11 @@ import { apart, type Box, grown, meet, moved, type Point, shared, TILE, tilesOve
 import { LAP, type Laid, type Optics, type Taken } from './optics.ts'
 import { type Shrink, type Sketch, sketch } from './sketch.ts'
 
-/** Pieces are ready this many screens ahead, and are given up when they are twice as far. */
+/** Pieces are ready this many screens ahead. What is drawn for the bar at the bottom is kept for the
+    buttons at the top as well, which come to it later. */
 const AHEAD = 0.75
+const KEPT = 1.6
+const GIVEN_UP = 2
 /** The page has to go this far, in px, before pieces are looked for again. */
 const STEP = 64
 const FAR = 1e6
@@ -25,19 +28,23 @@ type Tile = {
   bare: boolean
   /** Counts up with every drawing. */
   stamp: number
+  /** How far its row had scrolled then. */
+  slid: number
 }
-/** A piece of glass: where it is on the screen, and what draws it. */
-export type Glass = { box: Box; optics: Optics }
+/** A piece of glass: where it is on the screen, what draws it, and whether it is there but not seen. */
+export type Glass = { box: Box; optics: Optics; hidden?: boolean }
 type Layer = {
   node: HTMLElement
   /** The part of its parent, or of the screen, that it shows itself in. */
   box: Box
   within: Layer | null
   tiles: Map<string, Tile>
+  /** Where its own first dot is on the screen. */
+  at: Point
 }
 const blank = (area: Box): Tile => ({
   ...{ area, pictures: new Map(), fresh: new Set(), read: null },
-  ...{ waits: [], bare: false, stamp: 0 },
+  ...{ waits: [], bare: false, stamp: 0, slid: 0 },
 })
 function forget(tile: Tile, optics: Optics) {
   const picture = tile.pictures.get(optics)
@@ -54,32 +61,41 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     const { left, top } = page.getBoundingClientRect()
     return { x: left, y: top, width: page.clientWidth, height: page.clientHeight }
   }
-  const first: Layer = { node: page, box: seen(), within: null, tiles: new Map() }
+  const first: Layer = { node: page, box: seen(), within: null, tiles: new Map(), at: { x: 0, y: 0 } }
   let layers: Layer[] = [first]
   let stamp = 0
   /** Where the page was when nothing was left to draw. */
   let calm: string | null = null
-  /** Where a layer's own first dot is on the screen now. */
-  const origin = ({ node, box, within }: Layer): Point => {
-    const from = within ? origin(within) : { x: 0, y: 0 }
-    return { x: from.x + box.x - node.scrollLeft, y: from.y + box.y - node.scrollTop }
+  /** Reads how far everything has scrolled. This is all that a frame asks of the page. */
+  const look = () => {
+    // Those that hold others come before them.
+    for (const layer of layers) {
+      const { node, box, within } = layer
+      const from = within?.at ?? { x: 0, y: 0 }
+      layer.at = { x: from.x + box.x - node.scrollLeft, y: from.y + box.y - node.scrollTop }
+    }
   }
-  const frame = ({ box, within }: Layer) => (within ? moved(box, origin(within)) : box)
+  const frame = ({ box, within }: Layer) => (within ? moved(box, within.at) : box)
   const key = (layer: Layer, { x, y }: Box) => (layer === first ? `${y}` : `${x} ${y}`)
   /** The rows of the page are one piece from side to side. */
   const cut = (layer: Layer, area: Box) => tilesOver(layer === first ? { ...area, x: 0, width: 1 } : area)
 
   const paint = (layer: Layer, tile: Tile, wanted: readonly Glass[], near: boolean) => {
     if (!pen) throw new Error('No canvas')
-    const from = origin(layer)
+    const from = layer.at
     const side = layer === first ? { x: 0, width: page.scrollWidth } : {}
-    tile.read ??= sketch(layer.node, from, grown({ ...tile.area, ...side }, LAP, LAP), shrink)
-    const { read } = tile
-    for (const { node, box } of read.rails) {
-      const known = layers.find((one) => one.node === node)
-      if (known) known.box = box
-      else layers.push({ node, box, within: layer, tiles: new Map() })
+    if (!tile.read) {
+      tile.slid = layer.node.scrollLeft
+      tile.read = sketch(layer.node, from, grown({ ...tile.area, ...side }, LAP, LAP), shrink)
+      for (const { node, box } of tile.read.rails) {
+        const known = layers.find((one) => one.node === node)
+        if (known) known.box = box
+        else layers.push({ node, box, within: layer, tiles: new Map(), at: layer.at })
+      }
+      // Drawing it is the next thing to do, so that no one thing takes long.
+      return
     }
+    const { read } = tile
     const there = read.pictures.filter(({ image }) => image.complete)
     // It is drawn when they are there. Under the glass it shows what the page shows.
     tile.bare = there.length < read.pictures.length && !near
@@ -101,11 +117,18 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     // Setting a size also empties the paper.
     paper.width = right - left + 2 * LAP
     paper.height = tile.area.height + 2 * LAP
+    pen.translate(LAP - left, LAP - tile.area.y)
+    // Between two buttons there is much that no glass will show.
+    pen.beginPath()
+    for (const { part } of parts) {
+      const { x, y, width, height } = grown(part, LAP, LAP)
+      pen.rect(x, y, width, height)
+    }
+    pen.clip()
     if (layer === first) {
       pen.fillStyle = plain(page)
-      pen.fillRect(0, 0, paper.width, paper.height)
+      pen.fillRect(left - LAP, tile.area.y - LAP, paper.width, paper.height)
     }
-    pen.translate(LAP - left, LAP - tile.area.y)
     for (const stroke of read.strokes) stroke(pen)
     for (const { optics, part } of parts) {
       const old = tile.pictures.get(optics)
@@ -117,12 +140,13 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
   }
   /** What of a layer a piece of glass will soon lie over, measured from the layer's first dot. */
   const reach = (layer: Layer, glass: Box, screens: number) => {
-    const from = origin(layer)
-    const zone = grown(glass, layer === first ? 0 : TILE / 2, page.clientHeight * screens)
+    const from = layer.at
+    const zone = grown(glass, layer === first ? 0 : TILE / 2, first.box.height * screens)
     const area = layer === first ? zone : shared(zone, grown(frame(layer), TILE / 2, 0))
     return area && moved(area, { x: -from.x, y: -from.y })
   }
   return {
+    look,
     /** What lies behind a piece of glass, or null while some is missing or cannot be drawn. */
     behind({ box: glass, optics }: Glass): Laid[] | null {
       const laid: Laid[] = []
@@ -135,12 +159,13 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
       for (const layer of layers) {
         const view = layer === first ? glass : shared(glass, frame(layer))
         if (!view || !layer.node.isConnected) continue
-        const from = origin(layer)
+        const from = layer.at
         const area = moved(view, { x: -from.x, y: -from.y })
         for (const square of cut(layer, area)) {
           const tile = layer.tiles.get(key(layer, square))
           const picture = tile?.pictures.get(optics)
-          if (!tile || !picture || tile.read?.blind.some((box) => meet(box, area))) return null
+          const turned = tile?.read?.turned && Math.abs(tile.slid - layer.node.scrollLeft) > 1
+          if (!tile || !picture || turned || tile.read?.blind.some((box) => meet(box, area))) return null
           laid.push({
             ...picture,
             stamp: tile.stamp,
@@ -154,17 +179,27 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     /** Draws the piece that is needed soonest, and says whether the glass shows it now. Null when
         there is nothing left to draw. */
     next(glasses: readonly Glass[]): boolean | null {
-      const at = [glasses.length, page.scrollTop / STEP, page.scrollLeft / STEP].map(Math.round).join()
+      look()
+      const at = [
+        glasses.filter(({ hidden }) => !hidden).length,
+        glasses.length,
+        first.at.y / STEP,
+        first.at.x / STEP,
+      ]
+        .map(Math.round)
+        .join()
       if (calm === at) return null
       let best: { layer: Layer; tile: Tile; far: number } | undefined
+      // What nobody sees is only made ready for where it is.
       const needs = (layer: Layer, area: Box, screens: number) =>
-        glasses.filter(({ box }) => {
-          const zone = reach(layer, box, screens)
+        glasses.filter(({ box, hidden }) => {
+          const zone = reach(layer, box, hidden ? 0 : screens)
           return zone && meet(zone, layer === first ? { ...area, x: zone.x, width: 1 } : area)
         })
       for (const layer of layers) {
-        for (const { box, optics } of glasses) {
-          const [zone, near] = [reach(layer, box, AHEAD), reach(layer, box, 0)]
+        for (const { box, optics, hidden } of glasses) {
+          const near = reach(layer, box, 0)
+          const zone = hidden ? near : reach(layer, box, AHEAD)
           for (const square of zone ? cut(layer, zone) : []) {
             const tile = layer.tiles.get(key(layer, square)) ?? blank(square)
             const far = near ? apart(near, layer === first ? { ...square, x: near.x } : square) : FAR
@@ -172,20 +207,21 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
             if (!best || far < best.far) best = { layer, tile, far }
           }
         }
-        for (const [name, tile] of layer.tiles) {
-          const kept = needs(layer, tile.area, AHEAD * 2)
-          for (const optics of tile.pictures.keys())
-            if (!kept.some((one) => one.optics === optics)) forget(tile, optics)
-          if (!kept.length) layer.tiles.delete(name)
-        }
       }
       if (!best) {
         calm = at
+        // What was read of the page is kept: it is small, and the finger often comes back.
+        for (const layer of layers)
+          for (const tile of layer.tiles.values()) {
+            const kept = tile.pictures.size ? needs(layer, tile.area, GIVEN_UP) : []
+            for (const optics of tile.pictures.keys())
+              if (!kept.some((one) => one.optics === optics)) forget(tile, optics)
+          }
         return null
       }
       const { layer, tile, far } = best
       layer.tiles.set(key(layer, tile.area), tile)
-      const wanted = needs(layer, tile.area, AHEAD).filter(({ optics }) => !tile.fresh.has(optics))
+      const wanted = needs(layer, tile.area, KEPT).filter(({ optics }) => !tile.fresh.has(optics))
       paint(layer, tile, wanted, !far)
       return !far
     },
@@ -203,8 +239,9 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     changed(node: Element) {
       calm = null
       const layer = layers.findLast((one) => one.node.contains(node)) ?? first
+      look()
       const { left, top, width, height } = node.getBoundingClientRect()
-      const { x, y } = origin(layer)
+      const { x, y } = layer.at
       const box = { x: left - x, y: top - y, width, height }
       for (const tile of layer.tiles.values()) {
         const area = layer === first ? { ...tile.area, x: box.x, width: 1 } : tile.area
@@ -213,6 +250,17 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
         Object.assign(tile, { waits: [], bare: false })
         if (!(node instanceof HTMLImageElement)) tile.read = null
       }
+    },
+    /** A row has been scrolled sideways. Only cards that turn as they go look different then. */
+    slid(node: HTMLElement) {
+      const layer = layers.find((one) => one.node === node)
+      if (!layer) return
+      calm = null
+      for (const tile of layer.tiles.values())
+        if (tile.read?.turned) {
+          tile.fresh.clear()
+          tile.read = null
+        }
     },
     /** The page has another shape or other colours: nothing drawn before is right. */
     clear() {

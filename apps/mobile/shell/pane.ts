@@ -65,9 +65,12 @@ function wake(time = 0) {
 function frame(now: number) {
   ticking = 0
   const from = performance.now()
+  store?.look()
   for (const one of views) {
-    const { optics, box, surface } = one
-    if (!optics || !box.width || getComputedStyle(surface).opacity === '0') continue
+    const { optics } = one
+    if (!optics || one.hidden) continue
+    const { box } = one
+    if (!box.width) continue
     const squares = store?.behind({ optics, box })
     if (squares) one.draw(squares)
     else one.hide()
@@ -83,13 +86,14 @@ function work() {
   if (!store) return
   const glasses: Glass[] = []
   for (const one of views) {
-    const { rest: box } = one
-    if (!box.width) continue
+    const { rest: box, hidden } = one
+    // While the page moves, only what is seen counts.
+    if (!box.width || (hidden && performance.now() < until)) continue
     if (!one.optics || one.optics.lost) {
       one.lay()
       return wake()
     }
-    if (one.optics.ready()) glasses.push({ optics: one.optics, box })
+    if (one.optics.ready()) glasses.push({ optics: one.optics, box, hidden })
     else working ||= window.setTimeout(() => careful(work), SETTLE / 4)
   }
   const shows = store.next(glasses)
@@ -124,6 +128,10 @@ function open(whole: HTMLElement, scroll: HTMLElement) {
     moves: wake,
     changed(nodes) {
       for (const node of nodes) if (node.isConnected) mine.changed(node)
+      wake()
+    },
+    slid(row) {
+      mine.slid(row)
       wake()
     },
     afresh() {

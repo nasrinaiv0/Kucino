@@ -4,7 +4,19 @@
  * has to be true to colour and place, not to the last detail. What it cannot draw it reports, and
  * the glass stays frosted there.
  */
-import { type Box, fade, fitted, grown, laid, line, listed, meet, type Point, shared } from './behind.ts'
+import {
+  type Box,
+  type Fade,
+  fade,
+  fitted,
+  grown,
+  laid,
+  line,
+  listed,
+  meet,
+  type Point,
+  shared,
+} from './behind.ts'
 import { channels } from './colour.ts'
 import type { Small } from './shrink.ts'
 
@@ -19,6 +31,8 @@ export type Sketch = {
   rails: readonly { node: HTMLElement; box: Box }[]
   /** Places that cannot be drawn: a dish in 3D, a film, a card that is turning. */
   blind: Box[]
+  /** Cards here turn as their row is scrolled, so it is right only for where the row was. */
+  turned: boolean
 }
 type Picture = { image: HTMLImageElement; box: Box; small: () => Small }
 /** Children may stand out of their parent by this much, in px. */
@@ -52,6 +66,31 @@ function outline({ x, y, width, height }: Box, own: CSSStyleDeclaration) {
   shape.roundRect(x, y, width, height, round)
   return shape
 }
+function shade(pen: Pen, part: Box, { turn, stops }: Fade) {
+  const paint = pen.createLinearGradient(...line(part, turn))
+  for (const { at, colour } of stops) paint.addColorStop(at, rgba(colour))
+  pen.fillStyle = paint
+  pen.fillRect(part.x, part.y, part.width, part.height)
+}
+let layer: Pen | null = null
+/** Draws something that fades out to one side: on paper of its own first, of which the clear part is
+    then taken away. */
+function faded(pen: Pen, box: Box, mask: Fade, draw: (pen: Pen) => void) {
+  layer ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (!layer) return
+  Object.assign(layer.canvas, { width: pen.canvas.width, height: pen.canvas.height })
+  layer.setTransform(pen.getTransform())
+  layer.beginPath()
+  layer.rect(box.x, box.y, box.width, box.height)
+  layer.clip()
+  draw(layer)
+  layer.globalCompositeOperation = 'destination-in'
+  shade(layer, box, mask)
+  pen.save()
+  pen.resetTransform()
+  pen.drawImage(layer.canvas, 0, 0)
+  pen.restore()
+}
 /** What draws the background of a box. Null when there is a picture in it that cannot be drawn. */
 function ground(box: Box, own: CSSStyleDeclaration): Stroke[] | null {
   const { backgroundColor, backgroundImage } = own
@@ -73,12 +112,9 @@ function ground(box: Box, own: CSSStyleDeclaration): Stroke[] | null {
     if (!one) return null
     const part = laid(box, sizes[index] ?? 'auto', places[index] ?? '0% 0%')
     strokes.push((pen) => {
-      const paint = pen.createLinearGradient(...line(part, one.turn))
-      for (const { at, colour } of one.stops) paint.addColorStop(at, rgba(colour))
       pen.save()
       pen.clip(shape)
-      pen.fillStyle = paint
-      pen.fillRect(part.x, part.y, part.width, part.height)
+      shade(pen, part, one)
       pen.restore()
     })
   }
@@ -111,7 +147,8 @@ function mark(svg: SVGSVGElement, box: Box): Stroke[] {
 
 /** `origin` is where the page's own first dot is on the screen, `area` is measured from there. */
 export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shrink): Sketch {
-  const strokes: Stroke[] = []
+  let strokes: Stroke[] = []
+  let turned = false
   const pictures: Picture[] = []
   const rails: { node: HTMLElement; box: Box }[] = []
   const unknown: Box[] = []
@@ -127,7 +164,8 @@ export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shri
     if (Math.max(box.width, box.height) > TRIFLE) unknown.push(box)
   }
   const words = (text: Text, own: CSSStyleDeclaration) => {
-    const { color, letterSpacing, textTransform } = own
+    const { color, direction, textTransform } = own
+    const cased = (word: string) => (textTransform === 'uppercase' ? word.toUpperCase() : word)
     const font = `${own.fontStyle} ${own.fontWeight} ${own.fontSize} ${own.fontFamily}`
     const read: { word: string; box: Box }[] = []
     const write = (from: number, to: number) => {
@@ -141,25 +179,28 @@ export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shri
       }
       const box = lines[0] && place(lines[0])
       if (!box || !meet(box, area)) return
-      const word = text.data.slice(from, to)
-      read.push({ word: textTransform === 'uppercase' ? word.toUpperCase() : word, box })
+      read.push({ word: cased(text.data.slice(from, to)), box })
     }
-    for (const { index, 0: word } of text.data.matchAll(/\S+/g)) write(index, index + word.length)
+    // Most words stand in one line, which is read and drawn as a whole.
+    range.selectNodeContents(text)
+    const [line, second] = range.getClientRects()
+    if (line && !second) {
+      const box = place(line)
+      if (meet(box, area)) read.push({ word: cased(text.data.trim().replaceAll(/\s+/g, ' ')), box })
+    } else for (const { index, 0: word } of text.data.matchAll(/\S+/g)) write(index, index + word.length)
     if (!read.length) return
     strokes.push((pen) => {
       pen.font = font
       pen.fillStyle = color
+      pen.direction = direction === 'rtl' ? 'rtl' : 'ltr'
+      pen.textAlign = 'left'
       const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = pen.measureText('x')
       for (const { word, box } of read) {
-        const foot = box.y + (box.height * up) / (up + down)
-        if (letterSpacing === 'normal') {
-          pen.fillText(word, box.x, foot)
-          continue
-        }
-        // Letters set closer or wider: the word is as long as on the page, in every browser.
+        const { width } = pen.measureText(word)
+        // As long as on the page in every browser, also where the letters are set closer or wider.
         pen.save()
-        pen.translate(box.x, foot)
-        pen.scale(box.width / pen.measureText(word).width, 1)
+        pen.translate(box.x, box.y + (box.height * up) / (up + down))
+        if (width) pen.scale(box.width / width, 1)
         pen.fillText(word, 0, 0)
         pen.restore()
       }
@@ -191,11 +232,27 @@ export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shri
     const empty = !box.width || !box.height
     if ((!empty && !meet(box, near)) || node.matches(APART)) return
     const own = getComputedStyle(node)
-    const { opacity, position, overflowX } = own
+    const { opacity, position } = own
     if (own.visibility === 'hidden' || opacity === '0' || (empty && own.display === 'none')) return
     if (position === 'sticky' || position === 'fixed') return
     if (node.matches(LIVE) || !flat(own.transform) || !/^(none|drop-shadow)/.test(own.filter))
       return blind(box)
+    turned ||= own.transform.startsWith('matrix3d')
+    const mask = fade(own.maskImage)
+    if (!mask) return fill(node, own, box, empty)
+    const around = strokes
+    strokes = []
+    fill(node, own, box, empty)
+    const inner = strokes
+    strokes = around
+    strokes.push((pen) =>
+      faded(pen, box, mask, (sheet) => {
+        for (const stroke of inner) stroke(sheet)
+      }),
+    )
+  }
+  const fill = (node: Element, own: CSSStyleDeclaration, box: Box, empty: boolean) => {
+    const { opacity, overflowX } = own
     const under = empty ? [] : ground(box, own)
     if (!under) blind(box)
     const cut = overflowX !== 'visible' && !empty && node.childElementCount > 0 ? outline(box, own) : null
@@ -222,7 +279,7 @@ export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shri
       else if (child instanceof Text && child.data.trim()) words(child, own)
   }
   inside(root, getComputedStyle(root))
-  return { strokes, pictures, rails, blind: unknown.flatMap((box) => shared(box, area) ?? []) }
+  return { strokes, pictures, rails, turned, blind: unknown.flatMap((box) => shared(box, area) ?? []) }
 }
 function scrolls(node: HTMLElement, { overflowX, overflowY }: CSSStyleDeclaration) {
   const moves = /auto|scroll/
