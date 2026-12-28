@@ -54,8 +54,9 @@ test.describe('without the code that splits a menu', () => {
     const parts = (await readdir('build/web')).filter((name) => /^part-.*\.js$/.test(name))
     const texts = await Promise.all(parts.map((name) => readFile(`build/web/${name}`, 'utf8')))
     const split = parts.filter((_, at) => texts[at]?.includes('region-dishes'))
-    expect(split).toHaveLength(1)
-    await page.route(`**/${split[0]}`, (route) => route.abort())
+    // An earlier build may have left its own copy beside it.
+    expect(split.length).toBeGreaterThan(0)
+    for (const name of split) await page.route(`**/${name}`, (route) => route.abort())
     await page.goto('/#/menu/vegetarian')
     await expect(page.locator('.table .catalog-item')).toHaveCount(200)
     await expect(page.getByRole('tab')).toHaveCount(0)
