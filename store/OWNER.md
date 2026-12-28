@@ -24,9 +24,9 @@ You need one of the two for each app. GitHub builds Android on a Linux machine, 
 | 5 | Make one Android upload key and keep a copy off the internet. It signs every later version | Before first upload |
 | 6 | Store it. GitHub: secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Codemagic: *Code signing identities, Android keystores*, reference name `kucino_upload` | Before first upload |
 | 7 | Get the team's Apple Distribution certificate as a `.p12` with its private key, and an App Store profile for `com.nasrinai.kucino`. See the third risk first | Before first upload |
-| 8 | Store them. GitHub: secrets `IOS_TEAM_ID`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`. Codemagic: *Code signing identities, iOS certificates* and *iOS provisioning profiles* | Before first upload |
+| 8 | Store them. GitHub: secrets `IOS_TEAM_ID`, `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `IOS_PROFILE_BASE64`. Codemagic: the certificate and the profile under *Code signing identities* | Before first upload |
 | 9 | Store an App Store Connect API key with the App Manager role. GitHub: secrets `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_PRIVATE_KEY`. Codemagic: *Team integrations, Developer Portal*, key name `KUCINO_ASC` | Before first upload |
-| 10 | Build the signed bundle and download it: GitHub with platform `android` and *sign* ticked, or Codemagic `kucino-android-aab` | Before first upload |
+| 10 | Build the signed bundle and download it: GitHub with platform `android` and *sign* ticked, or Codemagic `kucino-android-aab`, whose Linux machine needs billing switched on there | Before first upload |
 | 11 | Build the signed iPhone app and send it to TestFlight: GitHub with platform `ios`, *sign* and *testflight* ticked, or Codemagic `kucino-ios-testflight` | Before first upload |
 | 12 | Say yes to putting this release on `https://kucino.nasrinai.com`. Both apps show that site | Before review |
 | 13 | Say yes or no to a real database. Without one the server forgets hearts and cooked dishes at every restart | Before review |
