@@ -1,0 +1,191 @@
+{
+  "id": "kondowole",
+  "about": {
+    "en": "A smooth, stiff dough of fermented cassava flour with a jammy tomato and onion relish. Pinch off a piece and scoop.",
+    "fil": "Makinis at matigas na masa mula sa pinaasim na harina ng kamoteng kahoy, may malapot na sawsawan ng kamatis at sibuyas. Pumitas at ipangsalok.",
+    "it": "Un impasto liscio e sodo di farina di manioca fermentata con un sugo denso di pomodoro e cipolla. Se ne stacca un pezzo per raccogliere il sugo."
+  },
+  "drink": {
+    "en": "Baobab juice",
+    "fil": "Baobab juice",
+    "it": "Succo di baobab"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "The north, along the lake",
+    "fil": "Hilaga, sa tabi ng lawa",
+    "it": "Il nord, lungo il lago"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Relish",
+        "fil": "Sawsawan",
+        "it": "Sugo"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Onions",
+            "fil": "Sibuyas",
+            "it": "Cipolle"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in thin slivers",
+            "fil": "hiniwang manipis",
+            "it": "a fettine sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomatoes",
+            "fil": "Kamatis",
+            "it": "Pomodori"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Dough",
+        "fil": "Masa",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Fermented cassava flour for cooking",
+            "fil": "Pinaasim na harina ng kamoteng kahoy na panluto",
+            "it": "Farina di manioca fermentata da cucina"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought ready prepared; never raw cassava flour of unknown origin",
+            "fil": "nabibiling handa na; huwag ang harinang hindi alam kung paano ginawa",
+            "it": "comprata già trattata; mai farina di manioca di origine ignota"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut up the onions and tomatoes. Fry the onions in the oil on medium heat.",
+        "fil": "Hiwain ang sibuyas at kamatis. Igisa ang sibuyas sa mantika sa katamtamang apoy.",
+        "it": "Taglia cipolle e pomodori. Soffriggi le cipolle nell'olio a fuoco medio."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Add the tomatoes and salt. Simmer without a lid until jammy.",
+        "fil": "Ilagay ang kamatis at asin. Pakuluan nang walang takip hanggang lumapot.",
+        "it": "Aggiungi pomodori e sale. Cuoci senza coperchio finché è denso come una confettura."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "In another pot, bring the water to a boil.",
+        "fil": "Sa isa pang kaldero, pakuluin ang tubig.",
+        "it": "In un'altra pentola porta a bollore l'acqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Lower the heat. Beat in the cassava flour little by little with a sturdy wooden spoon.",
+        "fil": "Hinaan ang apoy. Unti-unting ihalo ang harina gamit ang matibay na sandok na kahoy.",
+        "it": "Abbassa il fuoco. Incorpora la farina poco alla volta, battendo con un robusto cucchiaio di legno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook and stir until smooth and fully cooked, at least 10 minutes or as the packet says.",
+        "fil": "Lutuin at haluin hanggang makinis at lutong-luto, hindi bababa sa 10 minuto o ayon sa pakete.",
+        "it": "Cuoci mescolando finché è liscio e ben cotto, almeno 10 minuti o come dice la confezione."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Shape into mounds with a wet spoon and serve with the relish.",
+        "fil": "Hubugin nang pabilog gamit ang basang sandok at ihain kasama ang sawsawan.",
+        "it": "Forma delle cupole con un cucchiaio bagnato e servi con il sugo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cassava must be properly processed and cooked through: use only flour sold for cooking and never taste it raw. The thick dough is very hot; cool it a little before touching.",
+    "fil": "Dapat maayos ang pagproseso at lutong-luto ang kamoteng kahoy: harinang pangluto lang ang gamitin at huwag tikman nang hilaw. Napakainit ng masa; palamigin muna nang kaunti.",
+    "it": "La manioca va lavorata bene e cotta del tutto: usa solo farina venduta per cucinare e non assaggiarla cruda. L'impasto scotta: lascialo intiepidire."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Kondowole",
+      "title": "Kondowole"
+    },
+    {
+      "url": "https://www.theafricangourmet.com/2020/04/cassava-nsima-and-pumpkin-leaves.html?m=1",
+      "title": "Cassava nsima and pumpkin leaves"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The amounts of salt are added. The onion is cut in slivers rather than diced, as the pictures show. The green leaves in the relish in the pictures are not in the book and are left out. No published recipe with full amounts was found. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

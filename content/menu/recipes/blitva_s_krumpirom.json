@@ -1,0 +1,201 @@
+{
+  "id": "blitva_s_krumpirom",
+  "about": {
+    "en": "Chard and potatoes tossed in olive oil and gently warmed garlic, with a few potatoes crushed to bind the greens.",
+    "fil": "Chard at patatas na hinalo sa olive oil at pinainit na bawang, may ilang patatas na dinurog para kumapit sa gulay.",
+    "it": "Bietole e patate condite con olio d'oliva e aglio appena scaldato, con qualche patata schiacciata a legare le verdure."
+  },
+  "drink": {
+    "en": "Chilled lemonade",
+    "fil": "Malamig na lemonade",
+    "it": "Limonata fresca"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Dalmatian coast",
+    "fil": "Baybayin ng Dalmatia",
+    "it": "La costa della Dalmazia"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in chunks",
+            "fil": "binalatan, malalaking hiwa",
+            "it": "sbucciate, a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Swiss chard",
+            "fil": "Swiss chard",
+            "it": "Bietole"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "washed; stems and leaves apart, chopped",
+            "fil": "hinugasan; hiwalay ang tangkay at dahon, tinadtad",
+            "it": "lavate; coste e foglie separate, tagliate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2500",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for boiling",
+            "fil": "pampakulo",
+            "it": "per la cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the water, then to taste",
+            "fil": "sa tubig, saka ayon sa panlasa",
+            "it": "per l'acqua, poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced thin",
+            "fil": "hiniwa nang manipis",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Extra virgin olive oil",
+            "fil": "Extra virgin olive oil",
+            "it": "Olio extravergine d'oliva"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Black pepper",
+            "fil": "Paminta",
+            "it": "Pepe nero"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and chunk the potatoes. Separate the chard stems and leaves, wash well and chop.",
+        "fil": "Balatan at hiwain ang patatas. Paghiwalayin ang tangkay at dahon ng chard, hugasang mabuti at tadtarin.",
+        "it": "Sbuccia e taglia le patate. Separa coste e foglie delle bietole, lavale bene e tagliale."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil the potatoes in the salted water for 12 minutes.",
+        "fil": "Pakuluan ang patatas sa inasnang tubig nang 12 minuto.",
+        "it": "Lessa le patate in acqua salata per 12 minuti."
+      },
+      "minutes": 12
+    },
+    {
+      "text": {
+        "en": "Add the chard stems and boil 4 minutes.",
+        "fil": "Idagdag ang tangkay ng chard at pakuluan nang 4 minuto.",
+        "it": "Aggiungi le coste e cuoci 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the leaves and cook 3 minutes. Drain when everything is tender.",
+        "fil": "Idagdag ang dahon at lutuin nang 3 minuto. Patuluin kapag malambot na lahat.",
+        "it": "Aggiungi le foglie e cuoci 3 minuti. Scola quando è tutto tenero."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Warm the garlic in the olive oil for 1 minute without browning it.",
+        "fil": "Painitin ang bawang sa olive oil nang 1 minuto, huwag papagbrownin.",
+        "it": "Scalda l'aglio nell'olio per 1 minuto senza farlo colorire."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Toss the vegetables with the garlic oil for 2 minutes. Crush some potatoes and season with salt and pepper.",
+        "fil": "Haluin ang gulay sa garlic oil nang 2 minuto. Durugin ang ilang patatas at timplahan ng asin at paminta.",
+        "it": "Salta le verdure nell'olio all'aglio per 2 minuti. Schiaccia qualche patata e regola di sale e pepe."
+      },
+      "minutes": 2
+    }
+  ],
+  "safety": {
+    "en": "Wash the chard well, as soil hides in the folds. Put leftovers in the fridge within 2 hours.",
+    "fil": "Hugasang mabuti ang chard dahil may lupang nagtatago sa mga tupi. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lava bene le bietole: la terra si nasconde tra le pieghe. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.themediterraneandish.com/blitva-croatian-potato-and-swiss-chard/",
+      "title": "Blitva, Croatian potato and Swiss chard"
+    },
+    {
+      "url": "https://www.saveur.com/article/recipes/blitva-swiss-chard-with-potatoes",
+      "title": "Swiss chard with potatoes (blitva)"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. The water and salt for boiling are added. The bread and lemon in the pictures are not in the book and are left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

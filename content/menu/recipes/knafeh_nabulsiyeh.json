@@ -1,0 +1,231 @@
+{
+  "id": "knafeh_nabulsiyeh",
+  "about": {
+    "en": "A crisp, fine golden crust over warm, stretchy white cheese, with orange blossom syrup and crushed pistachios on top.",
+    "fil": "Malutong at pinong ginintuang pastry sa ibabaw ng mainit at humihilang puting keso, may orange blossom syrup at dinurog na pistachio.",
+    "it": "Una crosta fine e croccante, dorata, sopra formaggio bianco caldo e filante, con sciroppo ai fiori d'arancio e pistacchi."
+  },
+  "drink": {
+    "en": "Cardamom coffee",
+    "fil": "Kapeng may cardamom",
+    "it": "Caffè al cardamomo"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 35,
+    "wait": 240
+  },
+  "place": {
+    "en": "Nablus, in the West Bank, where it is made with local white cheese",
+    "fil": "Nablus sa West Bank, kung saan gawa ito sa lokal na puting keso",
+    "it": "Nablus, in Cisgiordania, dove si fa con il formaggio bianco del posto"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Kataifi pastry",
+            "fil": "Kataifi pastry",
+            "it": "Pasta kataifi"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh",
+            "fil": "sariwa",
+            "it": "fresca"
+          }
+        },
+        {
+          "food": {
+            "en": "Ghee",
+            "fil": "Ghee",
+            "it": "Ghee (burro chiarificato)"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted",
+            "fil": "tinunaw",
+            "it": "fuso"
+          }
+        },
+        {
+          "food": {
+            "en": "Desalted Nabulsi cheese or low-moisture mozzarella",
+            "fil": "Tinanggalan ng alat na Nabulsi cheese o mozzarella na hindi matubig",
+            "it": "Formaggio Nabulsi dissalato o mozzarella asciutta"
+          },
+          "amount": {
+            "min": "260",
+            "unit": "g"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": null,
+          "how": {
+            "en": "cold; only if the cheese is salty",
+            "fil": "malamig; kung maalat lang ang keso",
+            "it": "fredda; solo se il formaggio è salato"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the syrup",
+            "fil": "para sa syrup",
+            "it": "per lo sciroppo"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon juice",
+            "fil": "Katas ng lemon",
+            "it": "Succo di limone"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Orange blossom water",
+            "fil": "Orange blossom water",
+            "it": "Acqua di fiori d'arancio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Pistachios",
+            "fil": "Pistachio",
+            "it": "Pistacchi"
+          },
+          "amount": {
+            "min": "30",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crushed",
+            "fil": "dinurog",
+            "it": "tritati"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "If the cheese is salty, slice it and soak in the fridge in cold water, changing it, until mild. Pat dry.",
+        "fil": "Kung maalat ang keso, hiwain at ibabad sa malamig na tubig sa ref, palitan ang tubig, hanggang matabang. Patuyuin.",
+        "it": "Se il formaggio è salato, affettalo e tienilo in acqua fredda in frigo, cambiandola, finché è dolce. Asciuga."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the sugar, the 120 ml of water and the lemon juice for 7 minutes. Stir in the blossom water and cool.",
+        "fil": "Pakuluan ang asukal, 120 ml na tubig at katas ng lemon nang 7 minuto. Ihalo ang blossom water at palamigin.",
+        "it": "Fai sobbollire zucchero, i 120 ml d'acqua e limone per 7 minuti. Unisci l'acqua di fiori d'arancio e raffredda."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Heat the oven to 200°C. Pulse the pastry into fine crumbs and toss with the ghee, keeping a little back.",
+        "fil": "Painitin ang oven sa 200°C. Durugin nang pino ang pastry at ihalo sa ghee, magtabi ng kaunting ghee.",
+        "it": "Scalda il forno a 200°C. Sbriciola fine la pasta e condiscila col ghee, tenendone un poco da parte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Grease a 26 cm ovenproof pan with the kept ghee and press the crumbs in evenly.",
+        "fil": "Pahiran ang 26 cm na kawaling pang-oven ng itinabing ghee at pantay na idiin ang pastry.",
+        "it": "Ungi una padella da forno di 26 cm col ghee tenuto e premi le briciole in modo uniforme."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread grated or crumbled cheese over, leaving the edge bare. Bake 20 to 25 minutes until golden underneath.",
+        "fil": "Ikalat ang ginadgad o dinurog na keso, iwang walang laman ang gilid. Ihurno nang 20 hanggang 25 minuto hanggang ginintuan ang ilalim.",
+        "it": "Distribuisci il formaggio grattugiato o sbriciolato, lasciando libero il bordo. Cuoci 20-25 minuti finché il fondo è dorato."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Wearing oven gloves, carefully turn it over onto a large plate.",
+        "fil": "Suot ang oven gloves, maingat na baligtarin sa malaking plato.",
+        "it": "Con i guanti da forno, capovolgi con cautela su un piatto grande."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Drizzle with the syrup, scatter the pistachios and serve hot.",
+        "fil": "Buhusan ng syrup, budburan ng pistachio at ihain nang mainit.",
+        "it": "Irrora con lo sciroppo, cospargi i pistacchi e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The pan, the syrup and melted cheese are very hot: turn it over away from your body. Use pasteurised cheese. Refrigerate leftovers within 2 hours.",
+    "fil": "Napakainit ng kawali, syrup at tunaw na keso: baligtarin nang palayo sa katawan. Gumamit ng pasteurized na keso. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Padella, sciroppo e formaggio fuso scottano molto: capovolgi lontano dal corpo. Usa formaggio pastorizzato. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://tastecooking.com/recipes/knafeh-nabulseyeh/",
+      "title": "Knafeh nabulseyeh"
+    },
+    {
+      "url": "https://www.americastestkitchen.com/recipes/17095-knafeh",
+      "title": "Knafeh"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Kataifi is bought ready. The soaking water and the soak are added; the 4 hours counted as waiting is not needed with mozzarella or cheese sold desalted. One 26 cm pan takes the doubled amount of the book's 18 cm skillet. The rose petals in one picture are not in the book, and the deep orange colour of the pictures may come from food colouring, which the book does not use. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

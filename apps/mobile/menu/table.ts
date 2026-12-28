@@ -4,9 +4,8 @@ import { backLink } from '../shell/back.ts'
 import { photoCard } from '../shell/card.ts'
 import type { Page } from '../shell/page.ts'
 import { button, el, icon, picture, t } from '../ui.ts'
-import { type Book, bookPath, books, inBook } from './books.ts'
+import { type Book, bookAt, bookPath, books, inBook } from './books.ts'
 import type { Soon } from './dishes.ts'
-import { regionPages } from './regions.ts'
 import { soonCard } from './shelf.ts'
 
 export const bookName = (book: Book) =>
@@ -60,17 +59,27 @@ type Around = {
   /** Asks for the dishes once more. */
   again: () => void
 }
+/** How a large menu is split. Fetched only when such a menu is opened. */
+type Split = typeof import('./regions.ts').regionPages
+/** Without it, as when the connection is gone, a menu is shown as one long list. */
+export async function splitter(id: string | undefined): Promise<Split | null> {
+  if (!books[bookAt(id)].regions.length) return null
+  return import('./regions.ts').then(
+    ({ regionPages }) => regionPages,
+    () => null,
+  )
+}
 /** The menu itself, its dishes in the owner's order: all of them, or one region at a time. */
 export function bookPage(
   book: Book,
   region: string | undefined,
   dishes: readonly Soon[],
+  split: Split | null,
   { origin, moved, again }: Around,
 ): Page {
   const title = bookName(book)
   const all = inBook(dishes, book)
-  const pages =
-    all.length && books[book].regions.length ? regionPages(book, region, all, origin, moved) : null
+  const pages = all.length && split ? split(book, region, all, origin, moved) : null
   const missing = () =>
     el(
       'div',

@@ -1,0 +1,224 @@
+{
+  "id": "ponnukokur",
+  "about": {
+    "en": "Paper-thin pancakes folded around soft whipped cream and rhubarb jam, or rolled with a little sugar.",
+    "fil": "Sing-nipis ng papel na pancake, tiniklop na may malambot na whipped cream at rhubarb jam, o nirolyo na may kaunting asukal.",
+    "it": "Crêpe sottilissime piegate con panna montata morbida e confettura di rabarbaro, oppure arrotolate con un po' di zucchero."
+  },
+  "drink": {
+    "en": "Icelandic coffee",
+    "fil": "Kapeng Icelandic",
+    "it": "Caffè islandese"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 35,
+    "wait": 15
+  },
+  "place": {
+    "en": "Family kitchens across the country",
+    "fil": "Mga kusinang pampamilya sa buong bansa",
+    "it": "Le cucine di famiglia di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Eggs",
+            "fil": "Itlog",
+            "it": "Uova"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Butter",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "melted; keep a little for the pan",
+            "fil": "tinunaw; magtabi ng kaunti para sa kawali",
+            "it": "fuso; tienine un po' per la padella"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the batter",
+            "fil": "para sa batter",
+            "it": "per la pastella"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Whipping cream",
+            "fil": "Whipping cream",
+            "it": "Panna fresca da montare"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Rhubarb jam",
+            "fil": "Rhubarb jam",
+            "it": "Confettura di rabarbaro"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar for rolling",
+            "fil": "Asukal na pang-rolyo",
+            "it": "Zucchero per arrotolare"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "only for the rolled ones",
+            "fil": "para lang sa irorolyo",
+            "it": "solo per quelle arrotolate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Whisk the flour, milk, eggs, sugar and salt until smooth.",
+        "fil": "Batihin ang harina, gatas, itlog, asukal at asin hanggang makinis.",
+        "it": "Sbatti farina, latte, uova, zucchero e sale fino a una pastella liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add most of the melted butter and let the batter rest for 15 minutes.",
+        "fil": "Ihalo ang halos lahat ng tinunaw na butter at pahingahin ang batter nang 15 minuto.",
+        "it": "Unisci quasi tutto il burro fuso e lascia riposare la pastella per 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Brush a shallow skillet with the remaining butter. Pour in a little batter and swirl to coat thinly.",
+        "fil": "Pahiran ng natirang butter ang mababaw na kawali. Magbuhos ng kaunting batter at iikot para manipis.",
+        "it": "Ungi una padella bassa con il burro rimasto. Versa poca pastella e ruota per un velo sottile."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook 1 minute until the edges lift. Flip and cook 30 seconds more.",
+        "fil": "Lutuin nang 1 minuto hanggang umangat ang gilid. Baligtarin at lutuin pa nang 30 segundo.",
+        "it": "Cuoci 1 minuto finché i bordi si staccano. Gira e cuoci altri 30 secondi."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Repeat with the rest and let the pancakes cool a little.",
+        "fil": "Ulitin sa natira at palamigin nang kaunti ang mga pancake.",
+        "it": "Ripeti con il resto e lascia intiepidire le crêpe."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Whip the cream to soft peaks. Spread half the pancakes with jam and cream and fold into quarters.",
+        "fil": "Batihin ang cream hanggang malambot ang tulis. Pahiran ng jam at cream ang kalahati ng pancake at tiklupin sa apat.",
+        "it": "Monta la panna morbida. Farcisci metà delle crêpe con confettura e panna e piegale in quattro."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Sprinkle the others with the sugar for rolling, roll them up and serve with more jam.",
+        "fil": "Budburan ng asukal na pang-rolyo ang iba, irolyo at ihain na may dagdag na jam.",
+        "it": "Cospargi le altre con lo zucchero, arrotolale e servi con altra confettura."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Keep the cream in the fridge until you use it, and eat filled pancakes soon. Put leftovers in the fridge within 2 hours.",
+    "fil": "Itago ang cream sa ref hanggang gagamitin, at kainin agad ang may palaman. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Tieni la panna in frigo fino all'uso e mangia presto le crêpe farcite. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://cluballiance.aaa.com/the-extra-mile/articles/series/traveler/icelandic-pancakes",
+      "title": "Icelandic pancakes recipe"
+    },
+    {
+      "url": "https://thestoriedrecipe.com/traditional-ponnukokur-icelandic-pancakes-crepes/",
+      "title": "Traditional pönnukökur"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. The sugar for rolling is added: the book's card says the pancakes may be rolled with sugar, the pictures show both ways, and the book's steps only fold them. The fresh rhubarb and leaves in the first picture are not used, as the book uses jam. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,259 @@
+{
+  "id": "kisir",
+  "about": {
+    "en": "Fine bulgur dressed with tomato and pepper pastes, lemon, pomegranate molasses and fresh herbs, spooned into lettuce leaves.",
+    "fil": "Pinong bulgur na tinimplahan ng tomato at pepper paste, lemon, pomegranate molasses at sariwang herbs, isinasandok sa dahon ng lettuce.",
+    "it": "Bulgur fine condito con concentrati di pomodoro e peperone, limone, melassa di melagrana ed erbe, in foglie di lattuga."
+  },
+  "drink": {
+    "en": "Black tea",
+    "fil": "Black tea (tsaang itim)",
+    "it": "Tè nero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 5,
+    "wait": 25
+  },
+  "place": {
+    "en": "The south, above all the cooking of Hatay and Gaziantep",
+    "fil": "Timog, lalo na sa lutuin ng Hatay at Gaziantep",
+    "it": "Il sud, soprattutto la cucina di Hatay e Gaziantep"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Fine bulgur",
+            "fil": "Pinong bulgur",
+            "it": "Bulgur fine"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water",
+            "fil": "Kumukulong tubig",
+            "it": "Acqua bollente"
+          },
+          "amount": {
+            "min": "310",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato paste",
+            "fil": "Tomato paste",
+            "it": "Concentrato di pomodoro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Mild pepper paste",
+            "fil": "Pepper paste na hindi maanghang",
+            "it": "Pasta di peperoni dolce"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Olive oil",
+            "fil": "Olive oil",
+            "it": "Olio d'oliva"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juiced",
+            "fil": "piniga",
+            "it": "spremuto"
+          }
+        },
+        {
+          "food": {
+            "en": "Pomegranate molasses",
+            "fil": "Pomegranate molasses",
+            "it": "Melassa di melagrana"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced fine",
+            "fil": "hiniwa nang pino",
+            "it": "affettati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Parsley",
+            "fil": "Parsley",
+            "it": "Prezzemolo"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh mint",
+            "fil": "Sariwang mint",
+            "it": "Menta fresca"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritata"
+          }
+        },
+        {
+          "food": {
+            "en": "Lettuce leaves",
+            "fil": "Dahon ng lettuce",
+            "it": "Foglie di lattuga"
+          },
+          "amount": {
+            "min": "12",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "washed and dried",
+            "fil": "hinugasan at pinatuyo",
+            "it": "lavate e asciugate"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Pour the boiling water over the bulgur in a bowl. Cover for 15 minutes until tender, then cool slightly.",
+        "fil": "Ibuhos ang kumukulong tubig sa bulgur sa mangkok. Takpan nang 15 minuto hanggang lumambot, saka palamigin nang kaunti.",
+        "it": "Versa l'acqua bollente sul bulgur in una ciotola. Copri 15 minuti, finché è tenero, poi fai intiepidire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Mix the tomato paste, pepper paste, oil, lemon juice, salt and molasses.",
+        "fil": "Paghaluin ang tomato paste, pepper paste, olive oil, katas ng lemon, asin at molasses.",
+        "it": "Mescola concentrato, pasta di peperoni, olio, limone, sale e melassa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Work the mixture evenly into the grains with your hands or a spoon.",
+        "fil": "Ihalo nang pantay sa bulgur gamit ang kamay o kutsara.",
+        "it": "Amalgama il condimento al bulgur in modo uniforme, con le mani o un cucchiaio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Slice the spring onions finely and chop the parsley and mint. Fold them into the cooled bulgur.",
+        "fil": "Hiwain nang pino ang dahon ng sibuyas at tadtarin ang parsley at mint. Dahan-dahang ihalo sa lumamig na bulgur.",
+        "it": "Affetta i cipollotti e trita prezzemolo e menta. Incorporali al bulgur freddo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Rest for 10 minutes so the flavours come together.",
+        "fil": "Pahingahin nang 10 minuto para magsama ang lasa.",
+        "it": "Fai riposare 10 minuti perché i sapori si uniscano."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon small portions into clean lettuce leaves.",
+        "fil": "Isandok nang maliliit sa malinis na dahon ng lettuce.",
+        "it": "Distribuisci piccole porzioni nelle foglie di lattuga."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Wash the herbs and lettuce well. Do not leave the bulgur salad out: keep it cold and refrigerate within 2 hours.",
+    "fil": "Hugasang mabuti ang herbs at lettuce. Huwag iwan sa labas ang salad: panatilihing malamig at ilagay sa ref sa loob ng 2 oras.",
+    "it": "Lava bene erbe e lattuga. Non lasciare l'insalata fuori: tienila al freddo e mettila in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.themediterraneandish.com/kisir-bulgur-salad/",
+      "title": "Kisir bulgur salad"
+    },
+    {
+      "url": "https://vidarbergum.com/recipe/kisir-spicy-turkish-bulgur-wheat-salad",
+      "title": "Kisir, spicy Turkish bulgur wheat salad"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The cups of parsley and mint in the book are given in grams. Pepper paste is bought; choose a mild one. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the pictures show lemon wedges and a parsley sprig beside it; the book squeezes its lemon into the dressing."
+}

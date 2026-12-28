@@ -1,0 +1,232 @@
+{
+  "id": "di_san_xian",
+  "about": {
+    "en": "Eggplant, potatoes and green pepper browned in a hot wok, then tossed in a glossy garlic and soy glaze.",
+    "fil": "Talong, patatas at berdeng bell pepper na pinapula sa mainit na wok, saka inihalo sa makintab na sarsang toyo at bawang.",
+    "it": "Melanzana, patate e peperone verde rosolati nel wok ben caldo, poi saltati in una glassa lucida di soia e aglio."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "The northeast",
+    "fil": "Hilagang-silangan",
+    "it": "Il nord-est"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Eggplants",
+            "fil": "Talong",
+            "it": "Melanzane"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in bite-size chunks",
+            "fil": "hiwang pang-isang subo",
+            "it": "a bocconi"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "peeled, in bite-size chunks",
+            "fil": "binalatan, hiwang pang-isang subo",
+            "it": "sbucciate, a bocconi"
+          }
+        },
+        {
+          "food": {
+            "en": "Green bell peppers",
+            "fil": "Berdeng bell pepper",
+            "it": "Peperoni verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in chunks",
+            "fil": "hiniwang malalaki",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "sliced",
+            "fil": "hiniwa",
+            "it": "a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for the sauce",
+            "fil": "para sa sarsa",
+            "it": "per la salsa"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for parboiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per sbollentare"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable oil",
+            "fil": "Mantika",
+            "it": "Olio vegetale"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the vegetables into bite-size chunks. Boil the potatoes in the parboiling water for 6 minutes, then drain and dry them.",
+        "fil": "Hiwain ang gulay nang pang-isang subo. Pakuluan ang patatas sa tubig na pampakulo nang 6 minuto, salain at patuyuin.",
+        "it": "Taglia le verdure a bocconi. Sbollenta le patate 6 minuti nell'acqua, poi scolale e asciugale."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Mix the soy sauce, sugar, cornstarch and sauce water.",
+        "fil": "Paghaluin ang toyo, asukal, cornstarch at tubig para sa sarsa.",
+        "it": "Mescola salsa di soia, zucchero, amido e l'acqua per la salsa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the potatoes in 2 tbsp of the oil over medium-high heat for 6 minutes until crisp and tender. Set aside.",
+        "fil": "Iprito ang patatas sa 2 tbsp ng mantika sa medyo malakas na apoy nang 6 minuto hanggang malutong at malambot. Itabi.",
+        "it": "Friggi le patate in 2 tbsp d'olio a fuoco medio-alto per 6 minuti, finché sono croccanti e tenere. Tienile da parte."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Brown the eggplant in the rest of the oil for 7 minutes, in two batches if the wok is crowded.",
+        "fil": "Papulahin ang talong sa natirang mantika nang 7 minuto, dalawang salang kung siksikan ang wok.",
+        "it": "Rosola la melanzana nell'olio rimasto per 7 minuti, in due volte se il wok è troppo pieno."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Add the peppers and garlic and toss for 2 minutes.",
+        "fil": "Idagdag ang bell pepper at bawang at haluin nang 2 minuto.",
+        "it": "Aggiungi peperoni e aglio e salta 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Return the potatoes, stir the sauce again and pour it in. Toss 1 minute until glossy and serve at once.",
+        "fil": "Ibalik ang patatas, haluin ulit ang sarsa at ibuhos. Haluin nang 1 minuto hanggang kumintab at ihain agad.",
+        "it": "Rimetti le patate, mescola di nuovo la salsa e versala. Salta 1 minuto finché è lucida e servi subito."
+      },
+      "minutes": 1
+    }
+  ],
+  "safety": {
+    "en": "Dry the potatoes well before they meet the hot oil, or it spits. Never leave a hot wok of oil alone. Refrigerate leftovers within 2 hours.",
+    "fil": "Patuyuing mabuti ang patatas bago ilagay sa mainit na mantika para hindi tumilamsik. Huwag iwan ang mainit na wok na may mantika. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Asciuga bene le patate prima di metterle nell'olio caldo, o schizza. Non lasciare mai solo il wok con l'olio. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://omnivorescookbook.com/di-san-xian-recipe/",
+      "title": "Di San Xian"
+    },
+    {
+      "url": "https://thewoksoflife.com/di-san-xian-stir-fry/",
+      "title": "Di San Xian Stir Fry"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The water for parboiling is added. The book slices the garlic, while the pictures show it chopped small. No salt is added: the soy sauce seasons it. Some soy sauces are brewed with alcohol, so halal is left open. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

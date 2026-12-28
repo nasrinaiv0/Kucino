@@ -1,0 +1,231 @@
+{
+  "id": "bryndzove_halusky_tofu",
+  "about": {
+    "en": "Tiny potato dumplings folded into a tangy sheep cheese sauce, with crisp smoked tofu on top.",
+    "fil": "Maliliit na dumpling ng patatas na hinalo sa maasim-asim na sauce ng keso ng tupa, may malutong na smoked tofu sa ibabaw.",
+    "it": "Piccoli gnocchetti di patate avvolti in una crema saporita di formaggio di pecora, con tofu affumicato croccante sopra."
+  },
+  "drink": {
+    "en": "Sparkling mineral water",
+    "fil": "Sparkling mineral water",
+    "it": "Acqua minerale frizzante"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 25,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "The mountain villages",
+    "fil": "Mga nayon sa kabundukan",
+    "it": "I paesi di montagna"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Smoked tofu",
+            "fil": "Smoked tofu",
+            "it": "Tofu affumicato"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "diced fine",
+            "fil": "hiniwang maliliit na kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetarian sheep cheese",
+            "fil": "Vegetarian na keso ng tupa",
+            "it": "Formaggio di pecora vegetariano"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "soft and tangy, bryndza or feta type, pasteurised; look for \"vegetarian\" on the label",
+            "fil": "malambot at maasim-asim, uring bryndza o feta, pasteurized; hanapin ang \"vegetarian\" sa label",
+            "it": "morbido e saporito, tipo bryndza o feta, pastorizzato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Sour cream",
+            "fil": "Sour cream",
+            "it": "Panna acida"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "without gelatine: read the label",
+            "fil": "walang gelatine: basahin ang label",
+            "it": "senza gelatina: leggi l'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled",
+            "fil": "binalatan",
+            "it": "sbucciate"
+          }
+        },
+        {
+          "food": {
+            "en": "Flour",
+            "fil": "Harina",
+            "it": "Farina"
+          },
+          "amount": {
+            "min": "260",
+            "unit": "g"
+          },
+          "how": {
+            "en": "a little more if the batter is runny",
+            "fil": "dagdagan kung malabnaw",
+            "it": "un po' di più se l'impasto è molle"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the batter",
+            "fil": "para sa batter",
+            "it": "per l'impasto"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "3000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for boiling",
+            "fil": "pampakulo",
+            "it": "per la cottura"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the water",
+            "fil": "Asin para sa tubig",
+            "it": "Sale per l'acqua"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Fry the tofu in the oil until crisp. Mash the cheese with the sour cream in a large bowl.",
+        "fil": "Iprito ang tofu sa mantika hanggang malutong. Durugin ang keso kasama ang sour cream sa malaking mangkok.",
+        "it": "Friggi il tofu nell'olio finché è croccante. Schiaccia il formaggio con la panna acida in una ciotola grande."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Boil the water with its salt. Finely grate the potatoes.",
+        "fil": "Pakuluin ang tubig na may asin. Gadgarin nang pino ang patatas.",
+        "it": "Porta a bollore l'acqua salata. Grattugia fini le patate."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir in the salt and enough flour to make a thick, sticky batter.",
+        "fil": "Ihalo ang asin at sapat na harina para maging malapot at malagkit na batter.",
+        "it": "Unisci il sale e tanta farina da avere un impasto denso e appiccicoso."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Press a batch of batter through a dumpling maker or coarse colander into the boiling water.",
+        "fil": "Idiin ang isang salang ng batter sa dumpling maker o colander na malaki ang butas, diretso sa kumukulong tubig.",
+        "it": "Passa una parte dell'impasto nell'attrezzo per gnocchetti, o in uno scolapasta a fori larghi, nell'acqua bollente."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook 2-3 minutes after they float. Lift out and repeat. Keep a cup of the cooking water.",
+        "fil": "Lutuin nang 2-3 minuto pagkalutang. Hanguin at ulitin. Magtabi ng isang tasa ng pinagpakuluan.",
+        "it": "Cuoci 2-3 minuti da quando salgono a galla. Scolali e ripeti. Tieni una tazza di acqua di cottura."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Fold the dumplings into the cheese with a few spoonfuls of cooking water. Scatter the crisp tofu on top.",
+        "fil": "Ihalo ang dumpling sa keso kasama ang ilang kutsara ng pinagpakuluan. Ibudbod ang malutong na tofu sa ibabaw.",
+        "it": "Mescola gli gnocchetti al formaggio con qualche cucchiaio di acqua di cottura. Spargi sopra il tofu croccante."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The batter holds raw flour: taste only cooked dumplings, which must be firm with no raw centre. Use pasteurised cheese. Put leftovers in the fridge within 2 hours.",
+    "fil": "May hilaw na harina ang batter: luto lang ang tikman, dapat siksik at walang hilaw sa gitna. Gumamit ng pasteurized na keso. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "L'impasto contiene farina cruda: assaggia solo gli gnocchetti cotti, sodi e senza centro crudo. Usa formaggio pastorizzato. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Bryndzov%C3%A9_halu%C5%A1ky",
+      "title": "Cookbook: Bryndzové halušky"
+    },
+    {
+      "url": "https://tarasmulticulturaltable.com/bryndzove-halusky-slovak-potato-dumplings-with-sheep-cheese/",
+      "title": "Bryndzové halušky, Slovak potato dumplings with sheep cheese"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 08, doubled from two servings to four. The boiling water and its salt are added. The colander in place of a dumpling maker is added. The chives in the pictures are not in the book and are left out. A food expert or the owner should confirm which sheep cheese with vegetarian rennet can be had. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the cream line now asks for one without gelatine, which some thickened creams hold."
+}

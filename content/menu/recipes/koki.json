@@ -1,0 +1,217 @@
+{
+  "id": "koki",
+  "about": {
+    "en": "A soft steamed pudding of black-eyed peas, coloured golden orange with red palm oil and cooked in banana leaves.",
+    "fil": "Malambot na pinasingawang puding ng black-eyed peas, ginintuang kahel dahil sa red palm oil, niluto sa dahon ng saging.",
+    "it": "Un budino morbido di fagioli dall'occhio al vapore, color arancio dorato grazie all'olio di palma rosso, cotto in foglie di banano."
+  },
+  "drink": {
+    "en": "Fresh orange juice",
+    "fil": "Sariwang orange juice",
+    "it": "Spremuta d'arancia"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 35,
+    "cook": 60,
+    "wait": 240
+  },
+  "place": {
+    "en": "Home kitchens across the country",
+    "fil": "Mga kusina sa buong bansa",
+    "it": "Le cucine di casa di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Dried peeled split black-eyed peas",
+            "fil": "Tuyong binalatan at biniyak na black-eyed peas",
+            "it": "Fagioli dall'occhio secchi, decorticati e spezzati"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red chile",
+            "fil": "Pulang sili",
+            "it": "Peperoncino rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out if you like it mild",
+            "fil": "alisin ang buto kung ayaw ng maanghang",
+            "it": "senza semi se lo vuoi delicato"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the batter",
+            "fil": "Tubig para sa batter",
+            "it": "Acqua per la pastella"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red palm oil",
+            "fil": "Red palm oil",
+            "it": "Olio di palma rosso"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "gently warmed",
+            "fil": "bahagyang ininit",
+            "it": "appena intiepidito"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Banana leaves",
+            "fil": "Dahon ng saging",
+            "it": "Foglie di banano"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "large; thawed if frozen",
+            "fil": "malalaki; i-thaw kung frozen",
+            "it": "grandi; scongelate se surgelate"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for steaming",
+            "fil": "Tubig para sa steamer",
+            "it": "Acqua per il vapore"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "boiling; keep more ready",
+            "fil": "kumukulo; maghanda ng dagdag",
+            "it": "bollente; tienine altra pronta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the peas in their water in the fridge. Drain them.",
+        "fil": "Ibabad ang peas sa tubig sa loob ng ref. Salain.",
+        "it": "Metti i fagioli a bagno in frigo. Scolali."
+      },
+      "minutes": 240
+    },
+    {
+      "text": {
+        "en": "Blend the peas with the chile and batter water to a smooth thick paste.",
+        "fil": "I-blender ang peas, sili at tubig pang-batter hanggang makinis at malapot.",
+        "it": "Frulla i fagioli con il peperoncino e l'acqua della pastella fino a una crema densa e liscia."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Beat the batter, adding the warm palm oil and salt a little at a time.",
+        "fil": "Batihin ang batter habang unti-unting idinadagdag ang maligamgam na palm oil at asin.",
+        "it": "Monta la pastella aggiungendo poco alla volta l'olio di palma tiepido e il sale."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Rinse the banana leaves and soften them in hot water. Cut them into pieces.",
+        "fil": "Hugasan ang dahon ng saging at palambutin sa mainit na tubig. Gupitin.",
+        "it": "Lava le foglie di banano e ammorbidiscile in acqua calda. Tagliale a pezzi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Line 8 heatproof ramekins with leaf. Divide the batter and fold the leaves over.",
+        "fil": "Sapinan ng dahon ang 8 ramekin. Hatiin ang batter at itupi ang dahon sa ibabaw.",
+        "it": "Fodera 8 stampini da forno con le foglie. Dividi la pastella e richiudi le foglie."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Steam, covered, over simmering water, topping up with boiling water as needed.",
+        "fil": "Pasingawan nang may takip, dagdagan ng kumukulong tubig kapag kailangan.",
+        "it": "Cuoci al vapore, coperto, aggiungendo acqua bollente quando serve."
+      },
+      "minutes": 60
+    },
+    {
+      "text": {
+        "en": "Check that the centres are set and cooked through. Serve in the leaves.",
+        "fil": "Siguruhing buo at luto ang gitna. Ihain sa dahon.",
+        "it": "Controlla che il centro sia sodo e cotto. Servi nelle foglie."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Open one parcel away from your face; a knife should come out clean, and the leaves are not eaten. Do not let the steamer boil dry. Chill leftovers within 2 hours.",
+    "fil": "Buksan ang balot nang palayo sa mukha; dapat malinis ang kutsilyo paglabas, at hindi kinakain ang dahon. Huwag hayaang matuyo ang steamer. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Apri un fagottino lontano dal viso; il coltello deve uscire pulito, e le foglie non si mangiano. Non far asciugare la vaporiera. Metti in frigo gli avanzi entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://africanbites.com/koki-beans/comment-page-2",
+      "title": "Koki Beans"
+    },
+    {
+      "url": "https://www.preciouscore.com/koki-beans-recipe",
+      "title": "Koki beans recipe"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Koki_(food)",
+      "title": "Koki (food)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 07, doubled from two servings to four. The book uses four ramekins for two, so there are 8 here. The water for soaking and steaming is added. The pictures show parcels tied without ramekins, which also works if the batter is thick. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

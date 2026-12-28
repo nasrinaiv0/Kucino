@@ -1,0 +1,160 @@
+{
+  "id": "bannann_peze",
+  "about": {
+    "en": "Green plantains fried, pressed flat and fried again until golden with crisp edges, served with lime and spicy pickled cabbage (pikliz).",
+    "fil": "Berdeng saging na saba-style (plantain) na pinirito, pinipi at pinirito ulit hanggang malutong ang gilid, may kasamang dayap at maanghang na atsarang repolyo (pikliz).",
+    "it": "Platano verde fritto, schiacciato e fritto di nuovo finché dorato e croccante ai bordi, con lime e cavolo piccante sotto aceto (pikliz)."
+  },
+  "drink": {
+    "en": "Passion fruit juice",
+    "fil": "Passion fruit juice",
+    "it": "Succo di frutto della passione"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 25,
+    "wait": 0
+  },
+  "place": {
+    "en": "Part of the fried street food called fritay",
+    "fil": "Bahagi ng pritong pagkaing kalye na tinatawag na fritay",
+    "it": "Tra i fritti di strada chiamati fritay"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Green plantains",
+            "fil": "Berdeng plantain",
+            "it": "Platani verdi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil for frying",
+            "fil": "Mantika na pamprito",
+            "it": "Olio per friggere"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "cut in wedges",
+            "fil": "hiniwa",
+            "it": "a spicchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Pikliz",
+            "fil": "Pikliz (maanghang na atsarang repolyo)",
+            "it": "Pikliz (cavolo piccante sotto aceto)"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought, or made ahead; look for \"vegetarian\" on the label",
+            "fil": "nabibili o ginawa nang maaga; hanapin ang \"vegetarian\" sa label",
+            "it": "comprato o fatto in anticipo; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the plantains and cut into thick diagonal pieces. Pat dry.",
+        "fil": "Balatan ang plantain at hiwaing pahilis nang makapal. Punasan hanggang tuyo.",
+        "it": "Sbuccia i platani e tagliali in pezzi spessi in diagonale. Asciugali."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil to 160°C in a small deep pan. Fry in batches for 4 minutes until tender. Drain.",
+        "fil": "Painitin ang mantika sa 160°C sa maliit na malalim na kawali. Iprito nang paunti-unti nang 4 minuto hanggang lumambot. Patuluin.",
+        "it": "Scalda l'olio a 160°C in un pentolino alto. Friggi a porzioni per 4 minuti finché teneri. Scola."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Press each piece flat between two plates lined with baking paper.",
+        "fil": "Pipiin ang bawat piraso sa pagitan ng dalawang platong may baking paper.",
+        "it": "Schiaccia ogni pezzo tra due piatti foderati di carta forno."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Raise the oil to 180°C. Fry again for 2 minutes until crisp.",
+        "fil": "Itaas ang init sa 180°C. Iprito ulit nang 2 minuto hanggang malutong.",
+        "it": "Porta l'olio a 180°C. Friggi di nuovo 2 minuti finché croccanti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Drain and salt straight away. Serve with lime wedges and pikliz.",
+        "fil": "Patuluin at asinan agad. Ihain kasama ang dayap at pikliz.",
+        "it": "Scola e sala subito. Servi con spicchi di lime e pikliz."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never fill the pan more than a third with oil and keep it dry: wet plantain spits. Watch the heat with a thermometer. Fridge leftovers within 2 hours.",
+    "fil": "Hanggang sangkatlo lang ang mantika sa kawali at walang tubig: tumitilamsik ang basang plantain. Bantayan ang init gamit ang thermometer. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Riempi la pentola d'olio al massimo per un terzo e niente acqua: il platano umido schizza. Controlla con un termometro. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.savorythoughts.com/?p=3367",
+      "title": "Haitian fried plantains"
+    },
+    {
+      "url": "https://globalkitchentravels.com/?p=214243",
+      "title": "Bannann Peze, Haitian style fried plantain"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Pikliz",
+      "title": "Pikliz"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the baking paper for pressing; the amount of oil is the book's doubled. Several compared recipes also soak the pieces in salted water; the book does not, and it is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

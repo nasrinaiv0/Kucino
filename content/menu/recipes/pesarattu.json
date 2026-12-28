@@ -1,0 +1,242 @@
+{
+  "id": "pesarattu",
+  "about": {
+    "en": "Thin, crisp crêpes of whole green mung beans and ginger. Diced onion and green chilli are pressed into the top as they cook.",
+    "fil": "Manipis at malutong na crêpe mula sa buong monggo at luya. Idinidiin sa ibabaw ang hiniwang sibuyas at siling berde habang niluluto.",
+    "it": "Crêpe sottili e croccanti di fagioli mung verdi interi e zenzero. Cipolla e peperoncino verde si premono sulla superficie mentre cuociono."
+  },
+  "drink": {
+    "en": "South Indian coffee",
+    "fil": "Kapeng South Indian (matapang, may gatas)",
+    "it": "Caffè dell'India del Sud"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 420
+  },
+  "place": {
+    "en": "Andhra Pradesh, on the southeastern coast",
+    "fil": "Andhra Pradesh, sa timog-silangang baybayin",
+    "it": "Andhra Pradesh, sulla costa sud-orientale"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Whole green mung beans",
+            "fil": "Buong monggo (berde)",
+            "it": "Fagioli mung verdi interi"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "dried",
+            "fil": "tuyo",
+            "it": "secchi"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice",
+            "fil": "Bigas",
+            "it": "Riso"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for soaking",
+            "fil": "Tubig na pambabad",
+            "it": "Acqua per l'ammollo"
+          },
+          "amount": {
+            "min": "1000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "cold",
+            "fil": "malamig",
+            "it": "fredda"
+          }
+        },
+        {
+          "food": {
+            "en": "Ginger",
+            "fil": "Luya",
+            "it": "Zenzero"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Cumin seeds",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "fresh, for blending",
+            "fil": "bago, pang-blender",
+            "it": "fresca, per frullare"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "small, diced fine",
+            "fil": "maliit, hiniwa nang pinong kubo",
+            "it": "piccole, a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chilli",
+            "fil": "Siling berde",
+            "it": "Peperoncino verde"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "sliced fine",
+            "fil": "hiniwa nang manipis",
+            "it": "a rondelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soak the mung beans and rice in the soaking water in the fridge for 6 to 8 hours. Drain and rinse.",
+        "fil": "Ibabad ang monggo at bigas sa tubig na pambabad, sa loob ng ref, nang 6 hanggang 8 oras. Salain at hugasan.",
+        "it": "Metti in ammollo mung e riso nell'acqua in frigo per 6-8 ore. Scola e sciacqua."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Blend them with the ginger, cumin, salt and fresh water into a smooth, pourable batter.",
+        "fil": "I-blender kasama ang luya, cumin, asin at bagong tubig hanggang maging makinis at naibubuhos na batter.",
+        "it": "Frulla tutto con zenzero, cumino, sale e acqua fresca fino a una pastella liscia e fluida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat a griddle or wide pan on medium-high heat and wipe it with a little of the oil.",
+        "fil": "Initin ang kawali o griddle sa medyo malakas na apoy at pahiran ng kaunting mantika.",
+        "it": "Scalda una piastra o padella larga a fuoco medio-alto e ungila con un velo d'olio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread a ladle of batter into a thin circle. Press onion and chilli into the top and drizzle oil around the edge.",
+        "fil": "Ikalat ang isang sandok ng batter nang manipis at pabilog. Idiin ang sibuyas at sili sa ibabaw at patakan ng mantika ang gilid.",
+        "it": "Stendi un mestolo di pastella in un cerchio sottile. Premi sopra cipolla e peperoncino e versa un filo d'olio sul bordo."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cook for 3 minutes until crisp underneath. Flip and cook 2 minutes more until cooked through.",
+        "fil": "Lutuin nang 3 minuto hanggang malutong ang ilalim. Baligtarin at lutuin pa nang 2 minuto hanggang maluto ang loob.",
+        "it": "Cuoci 3 minuti finché sotto è croccante. Gira e cuoci altri 2 minuti finché è cotta dentro."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Repeat with the rest of the batter, wiping the pan with oil each time. Serve hot.",
+        "fil": "Ulitin sa natitirang batter, pahiran ng mantika ang kawali bawat salang. Ihain habang mainit.",
+        "it": "Ripeti con il resto della pastella, ungendo la piastra ogni volta. Servi calde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Soak the beans in the fridge and keep the batter cold until you cook it. Cook each crêpe through: no raw, pasty centre. Put leftovers in the fridge within 2 hours.",
+    "fil": "Sa ref ibabad ang monggo at panatilihing malamig ang batter hanggang lutuin. Lutuing mabuti ang bawat crêpe: walang hilaw na gitna. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Fai l'ammollo in frigo e tieni fredda la pastella fino alla cottura. Cuoci bene ogni crêpe: niente centro crudo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/andhra-pesarattu-whole-moong-dosa/",
+      "title": "Pesarattu Recipe"
+    },
+    {
+      "url": "https://www.vegrecipesofindia.com/moong-dal-dosa-pesarattu-a-cripsy-dosa-made-from-moong-dal/",
+      "title": "Pesarattu Recipe (Crispy Moong Dal Dosa)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. The amount of soaking water, the preheating and greasing of the pan are added. The white and green chutneys, the orange sauce, the ginger strips and the herbs in the pictures are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

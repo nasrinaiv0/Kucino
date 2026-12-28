@@ -18,7 +18,7 @@ const written = menus.parse(JSON.parse(await readFile('content/menu/menus.json',
 const { places, books, named } = shelved(known, written)
 const dishes = Object.keys(known).map((id) => ({ id, places: places.get(id) ?? {} }))
 const { regions } = books.europe
-const parts = byRegion(dishes, 'europe', regions.length)
+const parts = byRegion(dishes, 'europe', regions)
 
 test('each region holds the dishes of its own countries, in the order of the book', () => {
   assert.equal(regions.length, 10)
@@ -58,12 +58,29 @@ test('the vegetarian menu keeps its order, and a dish can be on both', () => {
     inBook(dishes, 'vegetarian').map(({ id }) => id),
     written.vegetarian.dishes,
   )
-  assert.deepEqual(places.get('spanakopita'), { europe: 195, vegetarian: 11 })
-  assert.deepEqual(places.get('pierogi_ruskie'), { europe: 131, vegetarian: 14 })
+  assert.deepEqual(places.get('spanakopita'), {
+    europe: 195,
+    vegetarian: written.vegetarian.dishes.indexOf('spanakopita') + 1,
+  })
+  assert.deepEqual(places.get('pierogi_ruskie'), {
+    europe: 131,
+    vegetarian: written.vegetarian.dishes.indexOf('pierogi_ruskie') + 1,
+  })
   assert.equal(places.get('laksa'), undefined)
   for (const book of BOOKS)
     for (const dish of books[book].cover) assert.ok(places.get(dish)?.[book], `${dish} in ${book}`)
   assert.ok(named.every((id) => known[id]))
+})
+test('the vegetarian menu is told apart by parts of the world, and its sweets stand together', () => {
+  const { regions } = books.vegetarian
+  const parts = byRegion(dishes, 'vegetarian', regions)
+  assert.deepEqual(parts.flat(), inBook(dishes, 'vegetarian'))
+  for (const [at, { id, cover }] of regions.entries()) {
+    const part = (parts[at] ?? []).map((dish) => dish.id)
+    assert.ok(part.length >= 8, id)
+    assert.ok(part.includes(cover), id)
+    for (const dish of part) assert.equal(known[dish]?.type === 'dessert', id === 'sweets', dish)
+  }
 })
 test('without a list of menus no dish is on one', () => {
   assert.equal(shelved(known, {}).places.size, 0)

@@ -1,0 +1,184 @@
+{
+  "id": "sago_gula_melaka",
+  "about": {
+    "en": "A cool dome of translucent sago pearls with salted coconut milk and deep amber palm sugar syrup running down the sides.",
+    "fil": "Malamig na hugis-simboryong sago na malinaw, may gata na may asin at maitim na arnibal ng palm sugar na umaagos sa gilid.",
+    "it": "Una cupola fresca di perle di sago trasparenti, con latte di cocco salato e sciroppo ambrato di zucchero di palma."
+  },
+  "drink": {
+    "en": "Teh tarik",
+    "fil": "Teh tarik (hinilang tsaang may gatas)",
+    "it": "Teh tarik (tè al latte)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 35,
+    "wait": 120
+  },
+  "place": {
+    "en": "Melaka, the old port that gives the palm sugar its name",
+    "fil": "Melaka, ang lumang daungang pinagmulan ng pangalan ng palm sugar",
+    "it": "Melaka, l'antico porto che dà il nome allo zucchero di palma"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Small sago pearls",
+            "fil": "Maliliit na sago",
+            "it": "Perle piccole di sago"
+          },
+          "amount": {
+            "min": "180",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the sago",
+            "fil": "Tubig para sa sago",
+            "it": "Acqua per il sago"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Gula melaka palm sugar",
+            "fil": "Gula melaka (palm sugar)",
+            "it": "Zucchero di palma gula melaka"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the syrup",
+            "fil": "Tubig para sa arnibal",
+            "it": "Acqua per lo sciroppo"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan leaves",
+            "fil": "Dahon ng pandan",
+            "it": "Foglie di pandan"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "leaf"
+          },
+          "how": {
+            "en": "knotted",
+            "fil": "ibinuhol",
+            "it": "annodate"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Boil the sago in the 2000 ml of water for 12 to 15 minutes, stirring often.",
+        "fil": "Pakuluan ang sago sa 2000 ml na tubig nang 12 hanggang 15 minuto, haluin nang madalas.",
+        "it": "Lessa il sago nei 2000 ml d'acqua per 12-15 minuti, mescolando spesso."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Cover off the heat for 10 minutes, until the pearls are clear.",
+        "fil": "Takpan nang wala sa apoy nang 10 minuto, hanggang luminaw ang sago.",
+        "it": "Copri, fuori dal fuoco, per 10 minuti, finché le perle sono trasparenti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Rinse briefly in a fine sieve, drain and press into 4 damp cups. Chill for 2 hours.",
+        "fil": "Banlawan sandali sa pinong salaan, patuluin at idiin sa 4 na basang tasa. Palamigin sa ref nang 2 oras.",
+        "it": "Sciacqua un attimo in un colino fine, scola e premi in 4 coppette umide. Metti in frigo 2 ore."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer the sugar with the 100 ml of water and the pandan for 6 minutes. Remove the leaves and cool.",
+        "fil": "Pakuluan nang mahina ang asukal, 100 ml na tubig at pandan nang 6 na minuto. Alisin ang dahon at palamigin.",
+        "it": "Fai sobbollire lo zucchero con i 100 ml d'acqua e il pandan per 6 minuti. Togli le foglie e raffredda."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Warm the coconut milk with the salt for 2 minutes and cool.",
+        "fil": "Painitin ang gata at asin nang 2 minuto at palamigin.",
+        "it": "Scalda il latte di cocco col sale per 2 minuti e lascia raffreddare."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Turn the sago out into bowls, then pour over the coconut milk and syrup.",
+        "fil": "Itaob ang sago sa mga mangkok, saka buhusan ng gata at arnibal.",
+        "it": "Sforma il sago nelle ciotole, poi versa il latte di cocco e lo sciroppo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The sago water and syrup scald. Put the sago, syrup and coconut milk in the fridge within 2 hours, and eat within a day.",
+    "fil": "Nakakapaso ang tubig ng sago at ang arnibal. Ilagay sa ref ang sago, arnibal at gata sa loob ng 2 oras, at ubusin sa loob ng isang araw.",
+    "it": "L'acqua del sago e lo sciroppo scottano. Metti sago, sciroppo e latte di cocco in frigo entro 2 ore e consuma entro un giorno."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/recipes/chilled-sago-palm-sugar-syrup-sago-gula-melaka",
+      "title": "Chilled sago with palm sugar syrup"
+    },
+    {
+      "url": "https://www.gourmettraveller.com.au/recipes/fast-recipes/sago-pudding-17095",
+      "title": "Sago pudding"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. Nothing was added to the ingredients; the pinch of salt is given as 1/4 tsp. The pandan tip stuck in the dome in some pictures is decoration. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

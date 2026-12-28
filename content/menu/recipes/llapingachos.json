@@ -1,0 +1,259 @@
+{
+  "id": "llapingachos",
+  "about": {
+    "en": "Pan-seared potato cakes filled with fresh white cheese, served with a silky peanut sauce and lime-softened red onion.",
+    "fil": "Piniritong tortang patatas na may sariwang puting keso sa loob, kasama ang makinis na peanut sauce at sibuyas na pula na binabad sa dayap.",
+    "it": "Tortini di patate rosolati in padella, ripieni di formaggio fresco, con salsa di arachidi vellutata e cipolla rossa marinata al lime."
+  },
+  "drink": {
+    "en": "Naranjilla juice",
+    "fil": "Naranjilla juice",
+    "it": "Succo di naranjilla"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 45,
+    "wait": 15
+  },
+  "place": {
+    "en": "The central highlands, especially Ambato",
+    "fil": "Ang gitnang kabundukan, lalo na sa Ambato",
+    "it": "Gli altipiani centrali, soprattutto Ambato"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "900",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "for boiling",
+            "fil": "pampakulo",
+            "it": "per bollire"
+          }
+        },
+        {
+          "food": {
+            "en": "Queso fresco",
+            "fil": "Queso fresco (malambot na kesong puti)",
+            "it": "Queso fresco (formaggio bianco fresco)"
+          },
+          "amount": {
+            "min": "160",
+            "unit": "g"
+          },
+          "how": {
+            "en": "crumbled; look for \"vegetarian\" on the label",
+            "fil": "dinurog; hanapin ang \"vegetarian\" sa label",
+            "it": "sbriciolato; cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onion",
+            "fil": "Dahon ng sibuyas (spring onion)",
+            "it": "Cipollotto"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Achiote oil",
+            "fil": "Mantikang atsuete",
+            "it": "Olio di annatto (achiote)"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "bought, or oil warmed with annatto seeds and strained",
+            "fil": "nabibili, o mantikang pinainitan ng atsuete at sinala",
+            "it": "comprato, oppure olio scaldato con semi di annatto e filtrato"
+          }
+        },
+        {
+          "food": {
+            "en": "Peanut butter",
+            "fil": "Peanut butter",
+            "it": "Burro di arachidi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "unsweetened",
+            "fil": "walang asukal",
+            "it": "senza zucchero"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "thinly sliced",
+            "fil": "hiniwa nang manipis",
+            "it": "affettata fine"
+          }
+        },
+        {
+          "food": {
+            "en": "Lime",
+            "fil": "Dayap",
+            "it": "Lime"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juice only",
+            "fil": "katas lang",
+            "it": "solo il succo"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "for the pot; a little more to season",
+            "fil": "sa pinapakuluan; dagdag pa sa timpla",
+            "it": "per l'acqua; un po' anche per condire"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel and cube the potatoes. Boil them in the water with most of the salt for 18 minutes until tender. Drain and mash.",
+        "fil": "Balatan at hiwaing kubo ang patatas. Pakuluan sa tubig na may halos lahat ng asin nang 18 minuto hanggang lumambot. Salain at durugin.",
+        "it": "Sbuccia le patate e tagliale a cubi. Lessale nell'acqua con quasi tutto il sale per 18 minuti. Scola e schiaccia."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Soften the spring onion in half of the achiote oil. Fold into the mash and let it cool.",
+        "fil": "Igisa ang dahon ng sibuyas sa kalahati ng mantikang atsuete. Ihalo sa dinurog na patatas at palamigin.",
+        "it": "Fai appassire il cipollotto in metà dell'olio di annatto. Uniscilo alle patate e lascia raffreddare."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toss the sliced onion with the lime juice and a pinch of the salt. Set aside.",
+        "fil": "Haluin ang hiniwang sibuyas sa katas ng dayap at kaunting asin. Itabi.",
+        "it": "Condisci la cipolla con il succo di lime e un pizzico di sale. Metti da parte."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Shape 8 potato cakes around the crumbled queso fresco. Chill them for 15 minutes.",
+        "fil": "Bumuo ng 8 tortang patatas na may dinurog na queso fresco sa loob. Ilagay sa ref nang 15 minuto.",
+        "it": "Forma 8 tortini con il queso fresco sbriciolato al centro. Mettili in frigo 15 minuti."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Sear in the remaining oil on medium heat for 5 minutes per side, in batches, until golden.",
+        "fil": "Iprito sa natitirang mantika sa katamtamang apoy nang 5 minuto bawat side, paunti-unti, hanggang ginintuan.",
+        "it": "Rosolali nell'olio rimasto a fuoco medio per 5 minuti per lato, pochi alla volta, finché dorati."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Warm the milk with the peanut butter on low heat, whisking until smooth. Season with salt.",
+        "fil": "Painitin ang gatas at peanut butter sa mahinang apoy, batihin hanggang makinis. Timplahan ng asin.",
+        "it": "Scalda il latte con il burro di arachidi a fuoco basso, frustando finché liscio. Sala."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon the sauce beside the cakes and serve with the marinated onion.",
+        "fil": "Isandok ang sauce sa tabi ng torta at ihain kasama ang binabad na sibuyas.",
+        "it": "Versa la salsa accanto ai tortini e servi con la cipolla marinata."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "The sauce holds peanut: tell everyone at the table. Use cheese and milk that are pasteurised. Put leftovers in the fridge within 2 hours.",
+    "fil": "May mani ang sauce: sabihan ang lahat ng kakain. Gumamit ng pasteurized na keso at gatas. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "La salsa contiene arachidi: avvisa chi è a tavola. Usa formaggio e latte pastorizzati. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.laylita.com/recipes/salsa-de-mani-or-peanut-sauce",
+      "title": "Salsa de maní or peanut sauce"
+    },
+    {
+      "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/llapingachos-ecuadorian-stuffed-potato-pancakes-24914575",
+      "title": "Llapingachos (Ecuadorian Stuffed Potato Pancakes)"
+    },
+    {
+      "url": "https://www.internationalcuisine.com/ecuador-llapingachos/",
+      "title": "Ecuador llapingachos"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the water and salt for boiling, unsweetened peanut butter, and how achiote oil is made if not bought. The pictures also show chopped peanuts, cilantro, lettuce and tomato, which the book does not name and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

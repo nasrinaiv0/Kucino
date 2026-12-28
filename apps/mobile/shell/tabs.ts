@@ -1,5 +1,6 @@
 import { CalendarHeart, Chats, ChefHat, type Glyph, House, Tiles } from '../icons.ts'
 import { el, icon, t } from '../ui.ts'
+import { wanted } from './engine.ts'
 import { lens } from './lens.ts'
 import { glass } from './material.ts'
 
@@ -36,7 +37,7 @@ const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string
 const ICON = 28
 /** The tab last open, so the page's own pill can set out from there. */
 let last = -1
-let tabs: { parts: [HTMLElement, HTMLElement]; show: (at: number) => void } | undefined
+let tabs: { parts: readonly HTMLElement[]; show: (at: number) => void } | undefined
 
 /** Icons only: each link carries its name for screen readers and as a tooltip. */
 function make() {
@@ -49,15 +50,18 @@ function make() {
   const links = parts.map(({ link }) => link)
   const pill = el('span', 'tab-pill')
   const nav = el('nav', 'tabs', pill, ...links)
+  const bead = el('span', 'tab-drop')
+  bead.style.setProperty('--count', `${links.length}`)
   nav.style.setProperty('--count', `${links.length}`)
   const chosen = () => links.findIndex((link) => link.hasAttribute('aria-current'))
-  const { part, follow } = lens({
-    bar: nav,
-    parts: links,
-    pill,
-    chosen,
-    choose: (index) => links[index]?.click(),
-  })
+  const row = { bar: nav, parts: links, pill, bead, chosen, choose: (index: number) => links[index]?.click() }
+  const { part, follow } = lens(row)
+  if (!wanted())
+    // Until it is there, and without it, a tab opens by a tap as ever.
+    void import('./drop.ts').then(
+      ({ drop }) => drop(row),
+      () => {},
+    )
   // Only for a finger or a mouse: to everyone else the tabs never went away.
   const fold = el('button', 'fold')
   fold.type = 'button'
@@ -78,8 +82,7 @@ function make() {
     fold.replaceChildren(...(canvas ? [canvas] : []), icon(TABS[at]?.glyph ?? House, ICON))
     follow()
   }
-  const both: [HTMLElement, HTMLElement] = [glass(nav, part), glass(fold)]
-  return { parts: both, show }
+  return { parts: [glass(nav, part), bead, glass(fold)], show }
 }
 /** The place a page keeps for the tabs, and which of them it belongs to. */
 export function tabSeat(current: Tab) {

@@ -1,0 +1,243 @@
+{
+  "id": "humita_en_cazuela",
+  "about": {
+    "en": "Fresh sweet corn simmered with squash, onion and red pepper into a thick golden stew. Soft white cheese melts into it at the end.",
+    "fil": "Sariwang matamis na mais na pinakuluan kasama ang kalabasa, sibuyas at pulang bell pepper hanggang lumapot at maging ginintuan. Sa dulo, hinahaluan ng malambot na kesong puti.",
+    "it": "Mais dolce fresco cotto piano con zucca, cipolla e peperone rosso, fino a farne uno stufato denso e dorato. Alla fine vi si scioglie un formaggio bianco morbido."
+  },
+  "drink": {
+    "en": "Peach nectar",
+    "fil": "Peach nectar",
+    "it": "Nettare di pesca"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Andean northwest: Salta, Jujuy and Tucumán",
+    "fil": "Hilagang-kanlurang Andes: Salta, Jujuy at Tucumán",
+    "it": "Il nord-ovest andino: Salta, Jujuy e Tucumán"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Sweet corn kernels",
+            "fil": "Butil ng matamis na mais",
+            "it": "Chicchi di mais dolce"
+          },
+          "amount": {
+            "min": "700",
+            "unit": "g"
+          },
+          "how": {
+            "en": "fresh, cut from about 6 cobs; frozen ones, thawed, also work",
+            "fil": "sariwa, hiniwa mula sa mga 6 na busal; puwede rin ang frozen na pinalambot",
+            "it": "freschi, tagliati da circa 6 pannocchie; vanno bene anche surgelati, scongelati"
+          }
+        },
+        {
+          "food": {
+            "en": "Milk",
+            "fil": "Gatas",
+            "it": "Latte"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced fine",
+            "fil": "hiniwa nang pinong kubo",
+            "it": "a dadini piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Red pepper",
+            "fil": "Pulang bell pepper",
+            "it": "Peperone rosso"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "seeds out, diced fine",
+            "fil": "inalis ang buto, hiniwa nang pinong kubo",
+            "it": "senza semi, a dadini piccoli"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "sunflower or another mild one",
+            "fil": "sunflower o ibang walang lasa",
+            "it": "di girasole o un altro dal gusto neutro"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet paprika",
+            "fil": "Matamis na paprika",
+            "it": "Paprica dolce"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Squash",
+            "fil": "Kalabasa",
+            "it": "Zucca"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and coarsely grated",
+            "fil": "binalatan at ginadgad nang magaspang",
+            "it": "sbucciata e grattugiata grossa"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "100",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "only if the stew sticks",
+            "fil": "kung dumidikit lang sa kaldero",
+            "it": "solo se lo stufato si attacca"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka timplahan ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Queso fresco",
+            "fil": "Queso fresco (malambot na kesong puti)",
+            "it": "Queso fresco (formaggio bianco fresco)"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in small cubes; look for \"vegetarian\" on the label",
+            "fil": "hiniwang maliliit na kubo; hanapin ang \"vegetarian\" sa label",
+            "it": "a cubetti; cerca \"vegetariano\" sull'etichetta"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Blend two thirds of the corn with the milk until coarsely ground. Keep the other kernels whole.",
+        "fil": "I-blender ang dalawang-katlo ng mais kasama ang gatas hanggang magaspang ang giling. Itabi nang buo ang natitirang butil.",
+        "it": "Frulla due terzi del mais con il latte fino a una crema grossolana. Tieni interi gli altri chicchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil in a heavy pot on medium heat. Soften the onion and red pepper in it, stirring now and then.",
+        "fil": "Initin ang mantika sa makapal na kaldero sa katamtamang apoy. Igisa ang sibuyas at bell pepper hanggang lumambot, haluin paminsan-minsan.",
+        "it": "Scalda l'olio in una pentola dal fondo spesso a fuoco medio. Fai appassire cipolla e peperone, mescolando ogni tanto."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Stir in the paprika and the squash and cook for 1 minute.",
+        "fil": "Ihalo ang paprika at kalabasa at lutuin nang 1 minuto.",
+        "it": "Unisci la paprica e la zucca e cuoci per 1 minuto."
+      },
+      "minutes": 1
+    },
+    {
+      "text": {
+        "en": "Add the ground corn and the whole kernels. Simmer gently until thick, stirring often. Add the water if it starts to stick.",
+        "fil": "Idagdag ang giniling na mais at ang buong butil. Pakuluan sa mahinang apoy hanggang lumapot, haluin nang madalas. Dagdagan ng tubig kung dumidikit.",
+        "it": "Aggiungi il mais frullato e i chicchi interi. Fai sobbollire piano finché è denso, mescolando spesso. Aggiungi l'acqua se comincia ad attaccarsi."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Season with the salt. Stir in the cheese and let it soften. Serve in warm bowls.",
+        "fil": "Timplahan ng asin. Ihalo ang keso at hayaang lumambot. Ihain sa mainit na mangkok.",
+        "it": "Regola di sale. Unisci il formaggio e lascialo ammorbidire. Servi in ciotole calde."
+      },
+      "minutes": 2
+    }
+  ],
+  "safety": {
+    "en": "Thick corn stew spits when it bubbles: keep the heat low and stir with a long spoon. Use cheese made from pasteurised milk. Put leftovers in the fridge within 2 hours.",
+    "fil": "Tumitilamsik ang malapot na mais kapag kumukulo: panatilihing mahina ang apoy at gumamit ng mahabang sandok. Gumamit ng kesong gawa sa pasteurized na gatas. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Lo stufato denso di mais schizza quando bolle: tieni il fuoco basso e mescola con un cucchiaio lungo. Usa formaggio di latte pastorizzato. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.food.com/recipe/humitas-south-american-corn-pudding-92397",
+      "title": "Humitas - South American Corn Pudding"
+    },
+    {
+      "url": "https://www.eatright.org/recipes/snacks-and-sides/humita-in-a-pot",
+      "title": "Humita in a Pot"
+    },
+    {
+      "url": "https://www.saveur.com/article/Recipes/Humita-al-Plato-Fresh-Corn-Tamal",
+      "title": "Fresh Corn Tamal (Humita al Plato)"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. The amount of salt, the kind of oil, the water against sticking and the 1 minute for the paprika are added. The green herb scattered on the dish in the pictures is not in the book and is left out. The pictures show a clay dish; any bowl does. The book grinds raw corn with milk and uses no egg or sugar, as one of the compared recipes does. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

@@ -1,0 +1,245 @@
+{
+  "id": "poha",
+  "about": {
+    "en": "Soft flattened rice turned yellow with turmeric, with peanuts, mustard seeds, curry leaves and lemon.",
+    "fil": "Malambot na pinipig-estilong kanin (poha) na dilaw sa turmeric, may mani, buto ng mustasa, dahon ng curry at lemon.",
+    "it": "Fiocchi di riso morbidi, gialli di curcuma, con arachidi, semi di senape, foglie di curry e limone."
+  },
+  "drink": {
+    "en": "Ginger tea",
+    "fil": "Ginger tea (salabat)",
+    "it": "Tè allo zenzero"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 18,
+    "wait": 0
+  },
+  "place": {
+    "en": "Maharashtra and Madhya Pradesh",
+    "fil": "Maharashtra at Madhya Pradesh",
+    "it": "Maharashtra e Madhya Pradesh"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Thick poha (flattened rice flakes)",
+            "fil": "Makapal na poha (pinipi na bigas)",
+            "it": "Poha spesso (fiocchi di riso schiacciato)"
+          },
+          "amount": {
+            "min": "320",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for rinsing",
+            "fil": "Tubig na panghugas",
+            "it": "Acqua per sciacquare"
+          },
+          "amount": null,
+          "how": {
+            "en": "cool, as needed",
+            "fil": "malamig, ayon sa kailangan",
+            "it": "fresca, quanta ne serve"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Raw peanuts",
+            "fil": "Hilaw na mani",
+            "it": "Arachidi crude"
+          },
+          "amount": {
+            "min": "70",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh curry leaves",
+            "fil": "Sariwang dahon ng curry",
+            "it": "Foglie di curry fresche"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Mustard seeds",
+            "fil": "Buto ng mustasa",
+            "it": "Semi di senape"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1/2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juice, plus wedges if you like",
+            "fil": "katas, at hiwa kung gusto",
+            "it": "il succo, e spicchi se vuoi"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Rinse the poha in a sieve for 15 seconds, then leave to soften for 5 minutes.",
+        "fil": "Hugasan ang poha sa salaan nang 15 segundo, saka palambutin nang 5 minuto.",
+        "it": "Sciacqua il poha in un colino per 15 secondi, poi lascialo ammorbidire 5 minuti."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Dice the onion and slice the chilli.",
+        "fil": "Hiwaing kubo ang sibuyas at hiwain ang sili.",
+        "it": "Taglia a dadini la cipolla e affetta i peperoncini."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry the peanuts in the oil for 3 minutes. Lift them out.",
+        "fil": "Iprito ang mani sa mantika nang 3 minuto. Hanguin.",
+        "it": "Friggi le arachidi nell'olio per 3 minuti. Toglile."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Pop the mustard seeds in the same pan, then add curry leaves and chilli.",
+        "fil": "Paputukin ang buto ng mustasa sa parehong kawali, saka idagdag ang dahon ng curry at sili.",
+        "it": "Fai scoppiettare la senape nella stessa padella, poi unisci foglie di curry e peperoncino."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the onion and cook for about 5 minutes until translucent.",
+        "fil": "Idagdag ang sibuyas at lutuin nang mga 5 minuto hanggang maging malinaw.",
+        "it": "Aggiungi la cipolla e cuoci circa 5 minuti, finché traslucida."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Stir in the turmeric, salt and drained poha.",
+        "fil": "Ihalo ang turmeric, asin at sinalang poha.",
+        "it": "Mescola curcuma, sale e poha scolato."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Cover and steam on low heat for 3 minutes.",
+        "fil": "Takpan at pasingawan sa mahinang apoy nang 3 minuto.",
+        "it": "Copri e lascia cuocere a vapore a fuoco basso per 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Fluff gently with a fork. Add the peanuts and lemon juice and serve at once.",
+        "fil": "Dahan-dahang himayin gamit ang tinidor. Idagdag ang mani at katas ng lemon at ihain agad.",
+        "it": "Sgrana piano con una forchetta. Unisci arachidi e limone e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "This holds whole peanuts: tell everyone, and keep them from small children, who can choke. Curry leaves spit in hot oil, so stand back. Eat soon after cooking and put leftovers in the fridge within 1 hour.",
+    "fil": "May buong mani ito: sabihan ang lahat, at huwag ibigay sa maliliit na bata dahil puwedeng mabulunan. Tumitilamsik ang dahon ng curry sa mainit na mantika, kaya lumayo. Kainin agad at ilagay sa ref ang tira sa loob ng 1 oras.",
+    "it": "Ci sono arachidi intere: avvisa tutti e non darle ai bambini piccoli, che possono soffocare. Le foglie di curry schizzano nell'olio caldo, stai indietro. Mangia subito e metti gli avanzi in frigo entro 1 ora."
+  },
+  "checked": [
+    {
+      "url": "https://www.vegrecipesofindia.com/kanda-poha-or-onion-poha/.",
+      "title": "Poha Recipe (Flattened Rice Breakfast)"
+    },
+    {
+      "url": "https://www.indianhealthyrecipes.com/poha-recipe-kanda-batata-poha/",
+      "title": "Poha Recipe (Spiced Flattened Rice)"
+    },
+    {
+      "url": "https://archanaskitchen.com/maharashtrian-kanda-poha",
+      "title": "Maharashtrian Kanda Poha"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the rinsing water, the low heat and the salt amount. Several compared recipes add a little sugar; the book does not, and it is left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: a warning about whole peanuts and small children is added."
+}

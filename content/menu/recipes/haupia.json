@@ -1,0 +1,157 @@
+{
+  "id": "haupia",
+  "about": {
+    "en": "Chilled coconut pudding cut into tender white squares, served with fresh diced mango.",
+    "fil": "Malamig na coconut pudding na hiniwa sa malambot at puting parisukat, may kasamang sariwang mangga.",
+    "it": "Budino di cocco freddo tagliato in teneri quadratini bianchi, servito con mango fresco a dadini."
+  },
+  "drink": {
+    "en": "Pineapple juice",
+    "fil": "Pineapple juice",
+    "it": "Succo di ananas"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 10,
+    "cook": 12,
+    "wait": 180
+  },
+  "place": {
+    "en": "Hawaii",
+    "fil": "Hawaii",
+    "it": "Hawaii"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cornstarch",
+            "fil": "Cornstarch",
+            "it": "Amido di mais"
+          },
+          "amount": {
+            "min": "50",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cold water",
+            "fil": "Malamig na tubig",
+            "it": "Acqua fredda"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Coconut milk",
+            "fil": "Gata",
+            "it": "Latte di cocco"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Mango",
+            "fil": "Mangga",
+            "it": "Mango"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "ripe, diced",
+            "fil": "hinog, hiniwang kubo",
+            "it": "maturo, a dadini"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the cornstarch and sugar with the cold water until no lumps remain.",
+        "fil": "Haluin ang cornstarch at asukal sa malamig na tubig hanggang walang buo-buo.",
+        "it": "Sciogli amido e zucchero nell'acqua fredda senza grumi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Bring the coconut milk just to a simmer.",
+        "fil": "Painitin ang gata hanggang magsimulang kumulo nang mahina.",
+        "it": "Porta il latte di cocco appena a sobbollire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the slurry again and whisk it into the coconut milk.",
+        "fil": "Haluin ulit ang cornstarch mixture at ibuhos sa gata habang binabati.",
+        "it": "Rimescola l'amido e uniscilo al latte di cocco con la frusta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir over low heat for 7 minutes until thick and glossy.",
+        "fil": "Haluin sa mahinang apoy nang 7 minuto hanggang malapot at makintab.",
+        "it": "Mescola a fuoco basso per 7 minuti, finché è denso e lucido."
+      },
+      "minutes": 7
+    },
+    {
+      "text": {
+        "en": "Spread in a small dish, cover and chill for 3 hours until set.",
+        "fil": "Ikalat sa maliit na lalagyan, takpan at palamigin sa ref nang 3 oras hanggang mabuo.",
+        "it": "Stendi in un piccolo stampo, copri e tieni in frigo 3 ore finché è sodo."
+      },
+      "minutes": 180
+    },
+    {
+      "text": {
+        "en": "Cut into squares and serve with the diced mango.",
+        "fil": "Hiwain sa parisukat at ihain kasama ang mangga.",
+        "it": "Taglia a quadratini e servi con il mango."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Chill the pudding soon after it stops steaming and keep it cold until serving. Put leftovers back in the fridge at once, within 2 hours at most.",
+    "fil": "Ilagay sa ref ang pudding pagkawala ng singaw at panatilihing malamig hanggang ihain. Ibalik agad sa ref ang tira, hindi lalampas sa 2 oras.",
+    "it": "Metti il budino in frigo appena smette di fumare e tienilo freddo fino al momento di servire. Rimetti subito gli avanzi in frigo, al massimo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.tastingtable.com/cook/recipes/how-to-make-haupia-hawaiian-coconut-pudding-recipe-hawaiian-dessert-mark-noguchi-pili-group",
+      "title": "Haupia, coconut pudding"
+    },
+    {
+      "url": "https://www.food.com/amp/recipe/haupia-recipe-456213",
+      "title": "Haupia recipe"
+    }
+  ],
+  "unsure": "The ingredients, origin, drink and steps are from the owner's book, The Vegetarian Table, Menu 09, doubled from two servings to four. Nothing is added to the ingredients. The toasted coconut shreds, mint and flowers in the pictures are not in the book and are left out. The recipe pages are blocked from here: only search extracts were read. Nobody has cooked this yet."
+}

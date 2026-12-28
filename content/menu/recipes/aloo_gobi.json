@@ -1,0 +1,241 @@
+{
+  "id": "aloo_gobi",
+  "about": {
+    "en": "Potatoes and cauliflower florets cooked with cumin and turmeric until browned at the edges, finished with lemon and cilantro.",
+    "fil": "Patatas at cauliflower na niluto sa cumin at turmeric hanggang mamula ang gilid, tinapos sa lemon at wansoy.",
+    "it": "Patate e cimette di cavolfiore cotte con cumino e curcuma finché rosolate ai bordi, con limone e coriandolo."
+  },
+  "drink": {
+    "en": "Salted lassi",
+    "fil": "Salted lassi (maalat na yogurt drink)",
+    "it": "Lassi salato"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "The Punjab, as home cooking",
+    "fil": "Punjab, lutong-bahay",
+    "it": "Il Punjab, cucina di casa"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Cauliflower",
+            "fil": "Cauliflower",
+            "it": "Cavolfiore"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cumin seeds",
+            "fil": "Buto ng cumin",
+            "it": "Semi di cumino"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground turmeric",
+            "fil": "Turmeric powder",
+            "it": "Curcuma in polvere"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Grated ginger",
+            "fil": "Ginadgad na luya",
+            "it": "Zenzero grattugiato"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "3/2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "then to taste",
+            "fil": "saka ayon sa panlasa",
+            "it": "poi a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Lemon",
+            "fil": "Lemon",
+            "it": "Limone"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "juice; extra wedges are optional",
+            "fil": "katas; puwedeng may dagdag na hiwa",
+            "it": "il succo; spicchi in più a piacere"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh cilantro",
+            "fil": "Sariwang wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "tritato"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the potatoes and cut into 2 cm chunks. Cut the cauliflower into similar florets. Slice the onion.",
+        "fil": "Balatan ang patatas at hiwaing 2 cm. Hatiin ang cauliflower nang ganoon din kalaki. Hiwain ang sibuyas.",
+        "it": "Sbuccia le patate e tagliale a tocchi di 2 cm. Dividi il cavolfiore in cimette simili. Affetta le cipolle."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Toast the cumin in the hot oil for 30 seconds.",
+        "fil": "I-toast ang cumin sa mainit na mantika nang 30 segundo.",
+        "it": "Tosta il cumino nell'olio caldo per 30 secondi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Add the onion and ginger and stir for 4 minutes.",
+        "fil": "Idagdag ang sibuyas at luya at haluin nang 4 minuto.",
+        "it": "Aggiungi cipolla e zenzero e mescola per 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add potatoes, turmeric, salt and the water. Cover and cook on low heat for 8 minutes.",
+        "fil": "Idagdag ang patatas, turmeric, asin at tubig. Takpan at lutuin sa mahinang apoy nang 8 minuto.",
+        "it": "Unisci patate, curcuma, sale e acqua. Copri e cuoci a fuoco basso per 8 minuti."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Stir in the cauliflower and cover for 10 minutes more.",
+        "fil": "Ihalo ang cauliflower at takpan pa nang 10 minuto.",
+        "it": "Aggiungi il cavolfiore e copri altri 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Uncover and brown for 5 minutes, until the potatoes are tender.",
+        "fil": "Alisin ang takip at pamulahin nang 5 minuto hanggang malambot ang patatas.",
+        "it": "Scopri e fai rosolare 5 minuti, finché le patate sono tenere."
+      },
+      "minutes": 5
+    },
+    {
+      "text": {
+        "en": "Finish with the lemon juice and chopped cilantro.",
+        "fil": "Lagyan ng katas ng lemon at tinadtad na wansoy.",
+        "it": "Completa con succo di limone e coriandolo tritato."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cumin in hot oil burns in moments: have the onion ready. Wash the cilantro well. Put leftovers in the fridge within 2 hours.",
+    "fil": "Mabilis masunog ang cumin sa mainit na mantika: ihanda na ang sibuyas. Hugasang mabuti ang wansoy. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Il cumino nell'olio caldo brucia in un attimo: tieni pronta la cipolla. Lava bene il coriandolo. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.indianhealthyrecipes.com/aloo-gobi-recipe/",
+      "title": "Aloo Gobi Recipe"
+    },
+    {
+      "url": "https://www.spiceupthecurry.com/aloo-gobi-recipe/",
+      "title": "Aloo gobi recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Added: the salt and low heat under the lid; the book's 3 tbsp of water is doubled. The ingredient picture shows red onion chopped; the book says to slice the onion. The flatbread and yogurt beside one bowl are not in the book. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

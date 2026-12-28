@@ -1,0 +1,243 @@
+{
+  "id": "yasai_yakisoba",
+  "about": {
+    "en": "Wheat noodles stir-fried with crisp cabbage, carrot and shiitake in a dark, tangy soy and tomato sauce, with pickled ginger on top.",
+    "fil": "Wheat noodles na iginisa kasama ang malutong na repolyo, karot at shiitake sa maitim na sarsang toyo at ketchup, may atsarang luya sa ibabaw.",
+    "it": "Spaghetti di grano saltati con cavolo croccante, carota e shiitake in una salsa scura di soia e pomodoro, con zenzero marinato."
+  },
+  "drink": {
+    "en": "Hojicha",
+    "fil": "Hojicha (tinustang green tea)",
+    "it": "Hojicha (tè verde tostato)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 15,
+    "wait": 0
+  },
+  "place": {
+    "en": "Griddle-fried noodles popular at festivals",
+    "fil": "Pansit sa griddle na patok sa mga pista",
+    "it": "Tagliolini alla piastra amati nelle feste"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked yakisoba noodles",
+            "fil": "Lutong yakisoba noodles",
+            "it": "Noodle per yakisoba cotti"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought ready steamed",
+            "fil": "nabibiling napasingawan na",
+            "it": "già cotti al vapore"
+          }
+        },
+        {
+          "food": {
+            "en": "Cabbage",
+            "fil": "Repolyo",
+            "it": "Cavolo cappuccio"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          },
+          "how": {
+            "en": "in strips",
+            "fil": "hiniwang pahaba",
+            "it": "a striscioline"
+          }
+        },
+        {
+          "food": {
+            "en": "Carrots",
+            "fil": "Karot",
+            "it": "Carote"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "in strips",
+            "fil": "hiniwang pahaba",
+            "it": "a bastoncini sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Shiitake mushrooms",
+            "fil": "Shiitake",
+            "it": "Funghi shiitake"
+          },
+          "amount": {
+            "min": "200",
+            "unit": "g"
+          },
+          "how": {
+            "en": "caps only, sliced",
+            "fil": "takip lang, hiniwa",
+            "it": "solo le cappelle, a fettine"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Soy sauce",
+            "fil": "Toyo",
+            "it": "Salsa di soia"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Ketchup",
+            "fil": "Ketchup",
+            "it": "Ketchup"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Rice vinegar",
+            "fil": "Rice vinegar",
+            "it": "Aceto di riso"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sugar",
+            "fil": "Asukal",
+            "it": "Zucchero"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Pickled ginger",
+            "fil": "Atsarang luya",
+            "it": "Zenzero marinato"
+          },
+          "amount": {
+            "min": "40",
+            "unit": "g"
+          },
+          "how": {
+            "en": "bought, for the top",
+            "fil": "nabibili, pang-ibabaw",
+            "it": "già pronto, per guarnire"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Cut the cabbage, carrots and mushroom caps into strips. Mix the soy sauce, ketchup, vinegar and sugar.",
+        "fil": "Hiwain nang pahaba ang repolyo, karot at takip ng shiitake. Paghaluin ang toyo, ketchup, suka at asukal.",
+        "it": "Taglia a striscioline cavolo, carote e cappelle. Mescola soia, ketchup, aceto e zucchero."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Heat the oil on a wide griddle or wok. Stir-fry the mushrooms and carrots for 3 minutes.",
+        "fil": "Initin ang mantika sa malapad na griddle o wok. Igisa ang shiitake at karot nang 3 minuto.",
+        "it": "Scalda l'olio su una piastra larga o nel wok. Salta funghi e carote per 3 minuti."
+      },
+      "minutes": 3
+    },
+    {
+      "text": {
+        "en": "Add the cabbage and toss for another 2 minutes.",
+        "fil": "Idagdag ang repolyo at haluin nang 2 minuto pa.",
+        "it": "Aggiungi il cavolo e salta altri 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Add the noodles and water. Loosen with tongs and let the edges brown for 2 minutes.",
+        "fil": "Ilagay ang noodles at tubig. Paghiwa-hiwalayin ng tongs at hayaang magkulay ang gilid nang 2 minuto.",
+        "it": "Unisci noodle e acqua. Sgranali con le pinze e lascia rosolare i bordi per 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Pour in the sauce and stir-fry over high heat for 2 minutes until hot and glossy.",
+        "fil": "Ibuhos ang sarsa at igisa sa malakas na apoy nang 2 minuto hanggang mainit at makintab.",
+        "it": "Versa la salsa e salta a fuoco vivo per 2 minuti, finché è tutto caldo e lucido."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Top with the pickled ginger and serve at once.",
+        "fil": "Lagyan ng atsarang luya sa ibabaw at ihain agad.",
+        "it": "Completa con lo zenzero marinato e servi subito."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Cook the shiitake through; half-cooked shiitake can cause a rash. Do not leave cooked noodles at room temperature; refrigerate leftovers within 2 hours.",
+    "fil": "Lutuing mabuti ang shiitake; puwedeng magdulot ng pantal ang hilaw na shiitake. Huwag iwan sa labas ang lutong noodles; ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Cuoci bene gli shiitake: poco cotti possono dare un'eruzione cutanea. Non lasciare i noodle cotti fuori dal frigo; metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.justonecookbook.com/vegetable-yakisoba/",
+      "title": "Vegetable Yakisoba"
+    },
+    {
+      "url": "https://thewoksoflife.com/vegetable-yakisoba/",
+      "title": "Vegetable Yakisoba"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 05, doubled from two servings to four. Nothing is added to the book ingredients but the amount of pickled ginger. On a small pan cook in two batches. Some bought noodles hold egg and some soy sauces alcohol, so read the labels. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

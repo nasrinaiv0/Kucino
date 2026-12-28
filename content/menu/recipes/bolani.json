@@ -1,0 +1,270 @@
+{
+  "id": "bolani",
+  "about": {
+    "en": "Thin flatbread folded around soft potato, green onion, cilantro and chile, then pan-fried until blistered and golden. It is cut into wedges.",
+    "fil": "Manipis na tinapay na may palamang malambot na patatas, dahon ng sibuyas, wansoy at sili, saka ipiniprito hanggang may paltos at ginintuan. Hinihiwa nang patatsulok.",
+    "it": "Una focaccia sottile piegata su patate morbide, cipollotti, coriandolo e peperoncino, poi cotta in padella finché è dorata e a bolle. Si taglia a spicchi."
+  },
+  "drink": {
+    "en": "Mint yogurt drink",
+    "fil": "Mint yogurt drink (inuming yogurt na may mint)",
+    "it": "Bevanda allo yogurt e menta"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 70,
+    "wait": 25
+  },
+  "place": {
+    "en": "Griddle cooks across the country",
+    "fil": "Mga nagluluto sa kawali sa buong bansa",
+    "it": "Le piastre di tutto il paese"
+  },
+  "parts": [
+    {
+      "name": {
+        "en": "Dough",
+        "fil": "Masa",
+        "it": "Impasto"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Plain flour",
+            "fil": "Harina",
+            "it": "Farina 00"
+          },
+          "amount": {
+            "min": "360",
+            "unit": "g"
+          },
+          "how": {
+            "en": "plus a little for rolling",
+            "fil": "dagdagan nang kaunti sa pagrolyo",
+            "it": "più un poco per stendere"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "220",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the dough",
+            "fil": "Asin para sa masa",
+            "it": "Sale per l'impasto"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "2 tsp go into the dough, the rest into the pan",
+            "fil": "2 kutsarita sa masa, ang natira sa kawali",
+            "it": "2 cucchiaini nell'impasto, il resto in padella"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "Filling",
+        "fil": "Palaman",
+        "it": "Ripieno"
+      },
+      "lines": [
+        {
+          "food": {
+            "en": "Potatoes",
+            "fil": "Patatas",
+            "it": "Patate"
+          },
+          "amount": {
+            "min": "500",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled and diced",
+            "fil": "binalatan at hiniwang kubo",
+            "it": "sbucciate e a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the potatoes",
+            "fil": "Tubig para sa patatas",
+            "it": "Acqua per le patate"
+          },
+          "amount": {
+            "min": "1500",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Spring onions",
+            "fil": "Dahon ng sibuyas",
+            "it": "Cipollotti"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "finely sliced",
+            "fil": "hiniwa nang pino",
+            "it": "a rondelle sottili"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh coriander",
+            "fil": "Wansoy",
+            "it": "Coriandolo fresco"
+          },
+          "amount": {
+            "min": "20",
+            "unit": "g"
+          },
+          "how": {
+            "en": "about 1 loosely filled cup, chopped",
+            "fil": "mga 1 tasang hindi siksik, tinadtad",
+            "it": "circa 1 tazza non pressata, tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Green chillies",
+            "fil": "Siling berde",
+            "it": "Peperoncini verdi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritati fini"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt for the filling",
+            "fil": "Asin para sa palaman",
+            "it": "Sale per il ripieno"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Knead the flour, warm water, dough salt and 2 tsp of the oil until smooth.",
+        "fil": "Masahin ang harina, maligamgam na tubig, asin at 2 kutsaritang mantika hanggang kuminis.",
+        "it": "Impasta farina, acqua tiepida, sale e 2 cucchiaini d'olio finché l'impasto è liscio."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Cover the dough and let it rest.",
+        "fil": "Takpan ang masa at pagpahingahin.",
+        "it": "Copri l'impasto e lascialo riposare."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Boil the potatoes in their water until very soft, then drain well.",
+        "fil": "Pakuluan ang patatas sa tubig nito hanggang napakalambot, saka salaing mabuti.",
+        "it": "Lessa le patate nella loro acqua finché sono morbidissime, poi scolale bene."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Mash the potatoes roughly with the spring onions, coriander, chillies and filling salt. Let it cool a little.",
+        "fil": "Ligisin nang magaspang ang patatas kasama ang dahon ng sibuyas, wansoy, sili at asin. Palamigin nang kaunti.",
+        "it": "Schiaccia grossolanamente le patate con cipollotti, coriandolo, peperoncini e sale. Lascia intiepidire."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide the dough into 8 balls. Roll each into a very thin circle.",
+        "fil": "Hatiin ang masa sa 8 bola. Irolyo ang bawat isa nang napakanipis na bilog.",
+        "it": "Dividi l'impasto in 8 palline. Stendi ognuna in un disco molto sottile."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spread filling on one half of each circle, fold over and press the edges tightly shut.",
+        "fil": "Ipahid ang palaman sa kalahati ng bawat bilog, itupi at diinang mabuti ang gilid.",
+        "it": "Spalma il ripieno su metà di ogni disco, richiudi e sigilla bene i bordi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Fry in a little of the oil on medium heat until golden and cooked through, 3 to 4 minutes per side.",
+        "fil": "Iprito sa kaunting mantika sa katamtamang apoy hanggang ginintuan at luto ang loob, 3 hanggang 4 na minuto bawat panig.",
+        "it": "Cuoci in poco olio a fuoco medio finché sono dorate e cotte dentro, 3-4 minuti per lato."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Cut into wedges and serve hot.",
+        "fil": "Hiwain nang patatsulok at ihain nang mainit.",
+        "it": "Taglia a spicchi e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Lay each flatbread into the hot oil away from you. Chill leftovers within 2 hours and reheat until hot all through.",
+    "fil": "Ilapag ang tinapay sa mainit na mantika nang palayo sa iyo. Ilagay sa ref ang tira sa loob ng 2 oras at initin hanggang mainit ang gitna.",
+    "it": "Adagia la focaccia nell'olio caldo lontano da te. Metti in frigo gli avanzi entro 2 ore e riscaldali bene fino al centro."
+  },
+  "checked": [
+    {
+      "url": "https://www.sbs.com.au/food/the-cook-up-with-adam-liaw/recipe/bolani/nr66dl9oh",
+      "title": "Bolani (SBS Food)"
+    },
+    {
+      "url": "https://foodtasia.com/afghani-bolani-potato-green-onion-stuffed-flatbread/print/6038/",
+      "title": "Afghani Bolani, potato green onion stuffed flatbread"
+    },
+    {
+      "url": "https://www.irishexaminer.com/recipes/recipe-7029.html",
+      "title": "Bolani: Stuffed Afghan flatbreads"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the four steps are from the owner's book, The Vegetarian Table, Menu 06, doubled from two servings to four. The book rolls four circles for two, so there are 8 here. The water for the potatoes and the split of the salt are added. The yogurt dip, tomato salad and whole chillies in the pictures are sides and are left out. The pictures show red chilli flecks; the book's green chilli is used. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet. Checked 28 December 2026: the book's half cup of cilantro, doubled, was written as 240 ml; it is now 20 g, an estimate."
+}

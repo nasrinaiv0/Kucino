@@ -1,0 +1,189 @@
+{
+  "id": "klepon",
+  "about": {
+    "en": "Soft green pandan rice balls rolled in grated coconut, with a dark palm sugar centre that spills out at the first bite.",
+    "fil": "Malambot na berdeng bola ng malagkit na may pandan, pinagulong sa kinayod na niyog, may palamang palm sugar na tumutulo sa unang kagat.",
+    "it": "Morbide palline verdi di riso al pandan passate nel cocco, con un cuore di zucchero di palma che cola al primo morso."
+  },
+  "drink": {
+    "en": "Jasmine tea",
+    "fil": "Jasmine tea",
+    "it": "Tè al gelsomino"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 30,
+    "cook": 20,
+    "wait": 0
+  },
+  "place": {
+    "en": "Java, where they are sold with other small market sweets",
+    "fil": "Java, kung saan ibinebenta kasama ng iba pang kakanin sa palengke",
+    "it": "Giava, dove si vendono con altri dolcetti al mercato"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Glutinous rice flour",
+            "fil": "Harina ng malagkit",
+            "it": "Farina di riso glutinoso"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Warm water",
+            "fil": "Maligamgam na tubig",
+            "it": "Acqua tiepida"
+          },
+          "amount": {
+            "min": "190",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Pandan paste",
+            "fil": "Pandan paste",
+            "it": "Pasta di pandan"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Dark palm sugar",
+            "fil": "Maitim na palm sugar",
+            "it": "Zucchero di palma scuro"
+          },
+          "amount": {
+            "min": "90",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh grated coconut",
+            "fil": "Sariwang kinayod na niyog",
+            "it": "Cocco fresco grattugiato"
+          },
+          "amount": {
+            "min": "120",
+            "unit": "g"
+          },
+          "how": {
+            "en": "frozen, thawed, also works",
+            "fil": "puwede rin ang frozen na pinalambot",
+            "it": "va bene anche surgelato, scongelato"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "1/4",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for steaming and boiling",
+            "fil": "Tubig pang-steam at pampakulo",
+            "it": "Acqua per vapore e bollitura"
+          },
+          "amount": null,
+          "how": {
+            "en": "plenty",
+            "fil": "marami",
+            "it": "abbondante"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Mix the coconut with the salt and steam for 8 minutes. Cool on a plate.",
+        "fil": "Paghaluin ang niyog at asin at i-steam nang 8 minuto. Palamigin sa plato.",
+        "it": "Mescola il cocco col sale e cuocilo al vapore per 8 minuti. Lascialo raffreddare su un piatto."
+      },
+      "minutes": 8
+    },
+    {
+      "text": {
+        "en": "Finely chop the palm sugar.",
+        "fil": "Tadtarin nang pino ang palm sugar.",
+        "it": "Trita fine lo zucchero di palma."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the pandan into the warm water and gradually knead into the flour until soft and pliable.",
+        "fil": "Ihalo ang pandan sa maligamgam na tubig at unti-unting masahin sa harina hanggang malambot at nahuhubog.",
+        "it": "Sciogli il pandan nell'acqua tiepida e impasta poco a poco con la farina fino a una pasta morbida."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Divide into 20 balls. Flatten each, put a little sugar in the middle, seal tightly and roll smooth.",
+        "fil": "Hatiin sa 20 bola. Pisain ang bawat isa, lagyan ng kaunting asukal sa gitna, isara nang mahigpit at bilugin.",
+        "it": "Dividi in 20 palline. Appiattisci ognuna, metti un po' di zucchero al centro, chiudi bene e arrotonda."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil in batches until they float, then cook 2 minutes more.",
+        "fil": "Pakuluan nang pa-batch hanggang lumutang, saka lutuin pa ng 2 minuto.",
+        "it": "Lessale poche per volta finché salgono a galla, poi cuoci altri 2 minuti."
+      },
+      "minutes": 2
+    },
+    {
+      "text": {
+        "en": "Drain and roll in the coconut.",
+        "fil": "Patuluin at pagulungin sa niyog.",
+        "it": "Scolale e passale nel cocco."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Let them cool for 5 minutes before eating, as the filling is hot.",
+        "fil": "Palamigin nang 5 minuto bago kainin dahil mainit ang palaman.",
+        "it": "Lasciale intiepidire 5 minuti prima di mangiarle, perché il ripieno scotta."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "The melted sugar squirts out hot: eat each ball whole and with care. Chewy balls can choke small children. Eat the same day, as coconut spoils quickly.",
+    "fil": "Sumisirit nang mainit ang tunaw na asukal: isubo nang buo at maingat. Puwedeng mabulunan ang maliliit na bata. Ubusin sa araw ding iyon dahil madaling mapanis ang niyog.",
+    "it": "Lo zucchero fuso schizza bollente: mangia ogni pallina intera e con cautela. Sono gommose e i bambini piccoli possono soffocare. Consuma in giornata: il cocco si guasta presto."
+  },
+  "checked": [
+    {
+      "url": "https://www.wandercooks.com/klepon-indonesian-rice-cakes/",
+      "title": "Klepon (Indonesian rice cakes)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/Cookbook:Klepon",
+      "title": "Cookbook: Klepon"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The water for steaming and boiling is added. The book's pinch of salt is given as 1/4 tsp. The amount of water for the dough can need a spoonful more or less. The book shapes ten for two, so twenty here. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

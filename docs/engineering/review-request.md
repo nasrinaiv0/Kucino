@@ -571,3 +571,38 @@ Small changes by Claude in Codex's files, 28 December, for the owner's "make sur
 - **What changed:** the privacy policy, the erase page, the account page and help were reworded for the joined settings: erasing without a connection, the note of the random number, "Your data", "Download a copy", "Erase it", "Keep it", "Start again". The terms did not change. Every changed sentence is listed against its code in [docs/legal/README.md](../legal/README.md).
 - **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
 - **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.
+
+## 54. Legal texts, version 2026-12-28.3 (legal documents, Codex's domain)
+
+- [ ] **"What Kucino stores" and "What Kucino does not store"** (privacy policy) are short forms of the parts below them. Please check each line against the table in [docs/legal/README.md](../legal/README.md), above all "It uses them to work out a plan and does not keep them".
+- [ ] **Signing in changes them.** The version that opens it has to add the e-mail address, hearts, the week plan, cooking in progress and the history, and Supabase as the company that keeps them.
+- **Not done:** no lawyer has read them.
+
+## 55. Seven more vegetarian menus: what each dish holds (allergens and halal, Codex's domain)
+
+The owner's menus 4 to 10 of The Vegetarian Table gave 127 new dishes. Their rows in `content/menu/diet.json` were read from the book's short line of ingredients, before any recipe was written.
+
+- [ ] **The rows are a first reading.** A recipe that adds a bought part (a sauce, a stock, a pastry) can hold more. The writers report where their recipe differs.
+- [ ] **Vegetarian is true for all 127** because the book says its cheeses have vegetarian rennet or are set with acid, and names "vegetarian" before Worcestershire sauce and stock. Labels decide in the shop.
+- [ ] **Halal:** no for Three-Cup Mushrooms (rice wine is written). Undecided for 35: soy sauce, kecap manis, stock, sour cream and crema, wine or cider vinegar, vanilla, bought ice cream, sponge, pastry, sprinkles and bought sauces. The book's Bananas Foster, poached pears and rarebit are written without alcohol.
+- [ ] **Pictures that show more than the book lists:** a scoop of ice cream beside the apple crisp and the blueberry grunt, a flame behind the Bananas Foster, flags in some table pictures. A cook is seen in every fourth picture.
+- [ ] **Dried beans, cassava leaves, hot sugar and deep oil** come up in many of these dishes; the recipes are still to be written and checked.
+- [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+### The 126 recipes, written and read a second time (food safety, Codex's domain)
+
+Helpers wrote the recipes from the owner's book and from search extracts; another session read all 126 on paper and changed 42. Nobody has cooked one. `unsure` in each file says what was added or changed.
+
+- [ ] **Someone has to cook these.** The book is for two and every amount is doubled: pans, batches and times were worked out, not tried.
+- [ ] **Dried beans:** rajma chawal, githeri, maharage ya nazi, ibiharage, porotos granados, prebranac, gallo pinto and rice and peas ask for tinned beans or a soak and a hard boil of 10 minutes. Is that sentence enough where the book says only "cooked"?
+- [ ] **Cassava:** isombe and matapa allow only leaves sold cooked and ready to eat, kondowole only flour sold for cooking, vakalolo only sweet cassava, grated, squeezed and steamed 60 minutes. Can these be bought safely where Kucino's cooks live, and should vakalolo be published at all?
+- [ ] **Fava beans:** ta'ameya and timman bagilla warn about G6PD deficiency. The wording needs a medical reader.
+- [ ] **Unripe papaya and raw yardlong beans** in Som Tam Jay: the note warns pregnant people and those allergic to latex. The beans stay raw, as the book says.
+- [ ] **Soaked and fermented at home:** pesarattu, akara, koki and ta'ameya soak in the fridge (the book says so); num ansom chek now does too (the book does not). Canjeero and mofo gasy ferment 2 hours at room temperature. Mishti doi sets at 40 to 43 °C for 6 to 8 hours in a yogurt maker.
+- [ ] **Egg custards** (watalappan, leche flan) ask for 71 °C in the centre; cachapas, raggmunk, štruklji and clafoutis ask to be set through.
+- [ ] **Hot sugar and deep oil:** hokey pokey at 150 °C, maple taffy at 115 °C, mishti doi's and leche flan's caramel; akara, ta'ameya, luqaimat, doubles, alloco, bannann peze, malai kofta and smažený sýr fry at 160 to 180 °C; where the oil is deep the pan is a third full at most.
+- [ ] **Rice, sago and millet that are eaten cold** (Shwe Yin Aye, sago gula melaka, dégué): kept cold and eaten the same day or the next. Is that right?
+- [ ] **Choking:** whole peanuts and cashews (poha, Som Tam Jay, bisi bele bath), klepon and maple taffy carry a line for small children. Other dishes with nuts on top do not.
+- [ ] **Halal, two ways of judging again:** bought phyllo, kataifi, pandan paste and jelly leave it undecided; bought pita, flatbread, chapati, tortillas and dumpling wrappers (fattoush, galayet bandora, rolex, quesillo, vegetable momo) are still called halal although some are kept fresh with alcohol. Cheese decides it for mămăligă but not for the other cheese dishes. One rule is needed.
+- [ ] **`tools/allergy-facts.ts`:** "Vegetarian Worcestershire sauce" now gives sulphites, and wheat, celery and soy as possible, not fish. Rye flour in sklandrausis is listed as wheat, for gluten. Please confirm both.
+- [ ] **Pictures that still disagree with the recipe:** the apple crisp sits in a pastry shell in three pictures; pouding chômeur and watalappan are shown as one large pudding, not cups; mouhalabieh as a turned-out dome; knafeh deep orange; pista kulfi clear green; timman bagilla white where the book's turmeric makes it yellow; ibiharage without its bananas.

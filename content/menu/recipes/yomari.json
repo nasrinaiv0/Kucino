@@ -1,0 +1,191 @@
+{
+  "id": "yomari",
+  "about": {
+    "en": "Steamed rice flour dumplings with a pointed tip, filled with molten dark sugar and toasted sesame.",
+    "fil": "Pinasingawang dumpling na gawa sa rice flour na may matulis na dulo, may palamang tunaw na maitim na asukal at tinostang linga.",
+    "it": "Ravioli di farina di riso al vapore con la punta, ripieni di zucchero scuro fuso e sesamo tostato."
+  },
+  "drink": {
+    "en": "Nepali spiced tea",
+    "fil": "Nepali spiced tea (tsaang may pampalasa)",
+    "it": "Tè speziato nepalese"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 40,
+    "cook": 25,
+    "wait": 10
+  },
+  "place": {
+    "en": "Kathmandu Valley, where Newar families make them for Yomari Punhi",
+    "fil": "Lambak ng Kathmandu, kung saan ginagawa ito ng mga pamilyang Newar tuwing Yomari Punhi",
+    "it": "La valle di Kathmandu, dove le famiglie newari li preparano per lo Yomari Punhi"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Finely milled rice flour",
+            "fil": "Pinong rice flour",
+            "it": "Farina di riso finissima"
+          },
+          "amount": {
+            "min": "240",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Boiling water",
+            "fil": "Kumukulong tubig",
+            "it": "Acqua bollente"
+          },
+          "amount": {
+            "min": "220",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Chaku or dark jaggery",
+            "fil": "Chaku o maitim na jaggery",
+            "it": "Chaku o jaggery scuro"
+          },
+          "amount": {
+            "min": "140",
+            "unit": "g"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Ground toasted sesame",
+            "fil": "Giniling na tinostang linga",
+            "it": "Sesamo tostato macinato"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Water",
+            "fil": "Tubig",
+            "it": "Acqua"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          },
+          "how": {
+            "en": "for the filling",
+            "fil": "para sa palaman",
+            "it": "per il ripieno"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "mild; for hands and basket",
+            "fil": "walang lasa; para sa kamay at steamer",
+            "it": "neutro; per mani e cestello"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for the steamer",
+            "fil": "Tubig para sa steamer",
+            "it": "Acqua per la vaporiera"
+          },
+          "amount": null,
+          "how": {
+            "en": "enough to steam",
+            "fil": "sapat pang-steam",
+            "it": "quanta basta per il vapore"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Melt the chaku with the 2 tbsp of water over low heat. Stir in the sesame and cool to a thick paste.",
+        "fil": "Tunawin ang chaku sa 2 tbsp ng tubig sa mahinang apoy. Ihalo ang linga at palamigin hanggang lumapot.",
+        "it": "Sciogli il chaku con i 2 cucchiai d'acqua a fuoco basso. Unisci il sesamo e fai raffreddare a pasta densa."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Stir the boiling water gradually into the rice flour with a spoon.",
+        "fil": "Unti-unting ihalo ang kumukulong tubig sa rice flour gamit ang kutsara.",
+        "it": "Versa poco a poco l'acqua bollente sulla farina di riso, mescolando con un cucchiaio."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "When cool enough, knead with lightly oiled hands until smooth. Cover for 10 minutes.",
+        "fil": "Kapag kaya nang hawakan, masahin gamit ang kamay na may kaunting mantika hanggang pino. Takpan nang 10 minuto.",
+        "it": "Quando si può toccare, impasta con le mani unte fino a renderlo liscio. Copri per 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Divide into 12 balls. Pinch each into a hollow cone, spoon in filling and seal the open end into a point.",
+        "fil": "Hatiin sa 12 bilog. Hubugin ang bawat isa na parang hungkag na apa, lagyan ng palaman at isara nang patulis.",
+        "it": "Dividi in 12 palline. Modella ognuna a cono cavo, riempi e chiudi l'apertura a punta."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Oil the steamer basket and steam the dumplings over boiling water for 15 to 18 minutes, until the wrappers are tender.",
+        "fil": "Pahiran ng mantika ang steamer at pasingawan ang dumpling sa kumukulong tubig nang 15 hanggang 18 minuto, hanggang lumambot ang balot.",
+        "it": "Ungi il cestello e cuoci i ravioli al vapore per 15-18 minuti, finché l'involucro è tenero."
+      },
+      "minutes": 18
+    },
+    {
+      "text": {
+        "en": "Cool for 5 minutes before eating.",
+        "fil": "Palamigin nang 5 minuto bago kainin.",
+        "it": "Lascia intiepidire 5 minuti prima di mangiare."
+      },
+      "minutes": 5
+    }
+  ],
+  "safety": {
+    "en": "The filling is like hot syrup inside: wait before biting and warn children. Mind the steam. Refrigerate leftovers within 2 hours and steam again until hot.",
+    "fil": "Parang mainit na syrup ang palaman: maghintay bago kagatin at balaan ang mga bata. Ingat sa singaw. Ilagay sa ref ang tira sa loob ng 2 oras at i-steam ulit hanggang uminit.",
+    "it": "Il ripieno è come sciroppo bollente: aspetta prima di mordere e avvisa i bambini. Attento al vapore. Metti gli avanzi in frigo entro 2 ore e riscaldali al vapore."
+  },
+  "checked": [
+    {
+      "url": "https://www.rnz.co.nz/collections/recipes/yomari",
+      "title": "Yomari"
+    },
+    {
+      "url": "https://myrepublica.nagariknetwork.com/news/sweet-delicacy-yomari-and-its-recipe",
+      "title": "Sweet delicacy yomari and its recipe"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the book's steps are from the owner's book, The Vegetarian Table, Menu 10, doubled from two servings to four. The water for the steamer is added. The book shapes six for two, so twelve here. Chaku is sold in Nepali shops; dark jaggery works. Bought chaku can hold ghee or nuts: read the label. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

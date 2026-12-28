@@ -1,0 +1,183 @@
+{
+  "id": "mangu",
+  "about": {
+    "en": "Green plantains boiled and mashed with butter until smooth, topped with warm red onions turned pink in cider vinegar.",
+    "fil": "Nilagang berdeng plantain na dinurog kasama ang mantikilya hanggang makinis, may ibabaw na mainit na pulang sibuyas na naging rosas sa apple cider vinegar.",
+    "it": "Platano verde lessato e schiacciato con burro fino a renderlo cremoso, coperto di cipolle rosse tiepide diventate rosa nell'aceto di mele."
+  },
+  "drink": {
+    "en": "Morir soñando",
+    "fil": "Morir soñando (gatas at orange juice)",
+    "it": "Morir soñando (latte e succo d'arancia)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 20,
+    "cook": 30,
+    "wait": 0
+  },
+  "place": {
+    "en": "Countrywide, a favourite morning meal",
+    "fil": "Sa buong bansa, paboritong almusal",
+    "it": "In tutto il paese, a colazione"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Green plantains",
+            "fil": "Berdeng plantain",
+            "it": "Platani verdi"
+          },
+          "amount": {
+            "min": "6",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Water for boiling",
+            "fil": "Tubig na pampakulo",
+            "it": "Acqua per bollire"
+          },
+          "amount": {
+            "min": "2000",
+            "unit": "ml"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tsp"
+          },
+          "how": {
+            "en": "most for the water, a pinch for the onion",
+            "fil": "karamihan sa tubig, kurot sa sibuyas",
+            "it": "quasi tutto nell'acqua, un pizzico per la cipolla"
+          }
+        },
+        {
+          "food": {
+            "en": "Butter",
+            "fil": "Mantikilya",
+            "it": "Burro"
+          },
+          "amount": {
+            "min": "60",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Red onion",
+            "fil": "Pulang sibuyas",
+            "it": "Cipolla rossa"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          }
+        },
+        {
+          "food": {
+            "en": "Cider vinegar",
+            "fil": "Apple cider vinegar",
+            "it": "Aceto di mele"
+          },
+          "amount": {
+            "min": "4",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Peel the plantains, quarter them lengthwise and cut into chunks.",
+        "fil": "Balatan ang plantain, hatiin sa apat pahaba at hiwain.",
+        "it": "Sbuccia i platani, dividili in quattro per il lungo e tagliali a tocchi."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Boil in the water with most of the salt for 20 to 25 minutes until very tender.",
+        "fil": "Pakuluan sa tubig na may halos lahat ng asin nang 20 hanggang 25 minuto hanggang napakalambot.",
+        "it": "Lessa nell'acqua con quasi tutto il sale per 20-25 minuti, finché tenerissimi."
+      },
+      "minutes": 25
+    },
+    {
+      "text": {
+        "en": "Slice the onion thinly. Toss with the vinegar and a pinch of salt. Leave for 10 minutes.",
+        "fil": "Hiwain nang manipis ang sibuyas. Haluin sa suka at kurot na asin. Iwan nang 10 minuto.",
+        "it": "Affetta fine le cipolle. Condisci con aceto e un pizzico di sale. Lascia 10 minuti."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Lift the onion out and sauté in the oil for 4 minutes. Off the heat, add the saved vinegar.",
+        "fil": "Iahon ang sibuyas at igisa sa mantika nang 4 minuto. Alisin sa apoy at idagdag ang itinabing suka.",
+        "it": "Scola la cipolla e saltala nell'olio per 4 minuti. Fuori dal fuoco aggiungi l'aceto tenuto."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Drain the plantains, saving the water. Mash with the butter and enough water until soft and smooth.",
+        "fil": "Salain ang plantain at itabi ang pinaglagaan. Durugin kasama ang mantikilya at sapat na sabaw hanggang makinis.",
+        "it": "Scola i platani tenendo l'acqua. Schiaccia con burro e acqua quanto basta fino a una crema."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Spoon the pink onions over the top and serve warm.",
+        "fil": "Ilagay ang rosas na sibuyas sa ibabaw at ihain habang mainit.",
+        "it": "Metti sopra le cipolle rosa e servi caldo."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Mash while very hot and hold the pot with a cloth. Pull the pan off the heat before adding vinegar, as it spits. Fridge leftovers within 2 hours.",
+    "fil": "Durugin habang mainit at hawakan ang kaldero gamit ang basahan. Alisin sa apoy ang kawali bago ilagay ang suka dahil tumitilamsik. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Schiaccia quando è bollente tenendo la pentola con un panno. Togli la padella dal fuoco prima di aggiungere l'aceto, che schizza. Avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.dominicancooking.com/mangu",
+      "title": "Mangú"
+    },
+    {
+      "url": "https://salimaskitchen.com/mangu/",
+      "title": "Mangu"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Mang%C3%BA",
+      "title": "Mangú"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: the water and salt for boiling. The avocado, tomato and lettuce in one picture are not in the book and are left out. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

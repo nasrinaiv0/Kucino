@@ -1,0 +1,254 @@
+{
+  "id": "porotos_granados",
+  "about": {
+    "en": "Cranberry beans simmered with ripe tomato and golden squash, thickened with fresh corn and scented with basil.",
+    "fil": "Cranberry beans na pinakuluan kasama ang hinog na kamatis at kalabasa, pinalapot ng sariwang mais at pinabango ng basil.",
+    "it": "Fagioli borlotti cotti con pomodoro maturo e zucca dorata, addensati con mais fresco e profumati di basilico."
+  },
+  "drink": {
+    "en": "Mote con huesillos",
+    "fil": "Mote con huesillos (malamig na inumin na may trigo at pinatuyong peach)",
+    "it": "Mote con huesillos (bevanda di pesche secche e grano)"
+  },
+  "serves": 4,
+  "minutes": {
+    "prep": 15,
+    "cook": 40,
+    "wait": 0
+  },
+  "place": {
+    "en": "The central region, at the height of summer",
+    "fil": "Ang gitnang rehiyon, sa kasagsagan ng tag-araw",
+    "it": "La regione centrale, in piena estate"
+  },
+  "parts": [
+    {
+      "name": null,
+      "lines": [
+        {
+          "food": {
+            "en": "Cooked cranberry beans",
+            "fil": "Lutong cranberry beans",
+            "it": "Fagioli borlotti cotti"
+          },
+          "amount": {
+            "min": "600",
+            "unit": "g"
+          },
+          "how": {
+            "en": "tinned and drained, or cooked from dried as the safety note says",
+            "fil": "de-lata at sinala, o niluto mula sa tuyo ayon sa paalala sa kaligtasan",
+            "it": "in scatola e scolati, o cotti da secchi come indica la nota di sicurezza"
+          }
+        },
+        {
+          "food": {
+            "en": "Squash",
+            "fil": "Kalabasa",
+            "it": "Zucca"
+          },
+          "amount": {
+            "min": "400",
+            "unit": "g"
+          },
+          "how": {
+            "en": "peeled, in cubes",
+            "fil": "binalatan, hiwang kubo",
+            "it": "sbucciata, a cubetti"
+          }
+        },
+        {
+          "food": {
+            "en": "Fresh sweet corn kernels",
+            "fil": "Sariwang butil ng matamis na mais",
+            "it": "Chicchi di mais dolce fresco"
+          },
+          "amount": {
+            "min": "300",
+            "unit": "g"
+          }
+        },
+        {
+          "food": {
+            "en": "Tomato",
+            "fil": "Kamatis",
+            "it": "Pomodoro"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "chopped",
+            "fil": "tinadtad",
+            "it": "a pezzi"
+          }
+        },
+        {
+          "food": {
+            "en": "Onion",
+            "fil": "Sibuyas",
+            "it": "Cipolla"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "piece"
+          },
+          "how": {
+            "en": "diced",
+            "fil": "hiniwang kubo",
+            "it": "a dadini"
+          }
+        },
+        {
+          "food": {
+            "en": "Garlic",
+            "fil": "Bawang",
+            "it": "Aglio"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "clove"
+          },
+          "how": {
+            "en": "minced",
+            "fil": "tinadtad nang pino",
+            "it": "tritato"
+          }
+        },
+        {
+          "food": {
+            "en": "Oil",
+            "fil": "Mantika",
+            "it": "Olio di semi"
+          },
+          "amount": {
+            "min": "2",
+            "unit": "tbsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Sweet paprika",
+            "fil": "Matamis na paprika",
+            "it": "Paprica dolce"
+          },
+          "amount": {
+            "min": "1",
+            "unit": "tsp"
+          }
+        },
+        {
+          "food": {
+            "en": "Vegetable stock",
+            "fil": "Sabaw ng gulay (vegetable stock)",
+            "it": "Brodo vegetale"
+          },
+          "amount": {
+            "min": "800",
+            "unit": "ml"
+          },
+          "how": {
+            "en": "look for \"vegetarian\" on the label",
+            "fil": "hanapin ang \"vegetarian\" sa label",
+            "it": "cerca \"vegetariano\" sull'etichetta"
+          }
+        },
+        {
+          "food": {
+            "en": "Basil leaves",
+            "fil": "Dahon ng basil",
+            "it": "Foglie di basilico"
+          },
+          "amount": {
+            "min": "16",
+            "unit": "leaf"
+          }
+        },
+        {
+          "food": {
+            "en": "Salt",
+            "fil": "Asin",
+            "it": "Sale"
+          },
+          "amount": null,
+          "how": {
+            "en": "to taste",
+            "fil": "ayon sa panlasa",
+            "it": "a piacere"
+          }
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "text": {
+        "en": "Soften the diced onion in the oil in a big pot for 6 minutes.",
+        "fil": "Igisa ang hiniwang sibuyas sa mantika sa malaking kaldero nang 6 minuto.",
+        "it": "Fai appassire la cipolla nell'olio in una pentola grande per 6 minuti."
+      },
+      "minutes": 6
+    },
+    {
+      "text": {
+        "en": "Add the garlic, paprika and chopped tomato. Cook for 4 minutes.",
+        "fil": "Idagdag ang bawang, paprika at kamatis. Lutuin nang 4 minuto.",
+        "it": "Aggiungi aglio, paprica e pomodoro. Cuoci 4 minuti."
+      },
+      "minutes": 4
+    },
+    {
+      "text": {
+        "en": "Add the squash and stock. Cover and simmer for 15 minutes until the squash is tender.",
+        "fil": "Idagdag ang kalabasa at sabaw. Takpan at pakuluan nang mahina nang 15 minuto hanggang lumambot.",
+        "it": "Unisci zucca e brodo. Copri e sobbolli 15 minuti, finché la zucca è tenera."
+      },
+      "minutes": 15
+    },
+    {
+      "text": {
+        "en": "Blend half of the corn with a ladle of the broth. Pour it back in with the whole corn and beans.",
+        "fil": "I-blender ang kalahati ng mais kasama ang isang sandok ng sabaw. Ibalik sa kaldero kasama ang buong mais at beans.",
+        "it": "Frulla metà del mais con un mestolo di brodo. Rimettilo in pentola con il mais intero e i fagioli."
+      },
+      "minutes": null
+    },
+    {
+      "text": {
+        "en": "Simmer for 10 minutes, stirring often.",
+        "fil": "Pakuluan nang mahina nang 10 minuto, haluin nang madalas.",
+        "it": "Sobbolli 10 minuti, mescolando spesso."
+      },
+      "minutes": 10
+    },
+    {
+      "text": {
+        "en": "Add the torn basil, season with salt and serve in deep bowls.",
+        "fil": "Idagdag ang pinunit na basil, timplahan ng asin at ihain sa malalim na mangkok.",
+        "it": "Aggiungi il basilico spezzettato, sala e servi in ciotole fonde."
+      },
+      "minutes": null
+    }
+  ],
+  "safety": {
+    "en": "Never eat dried beans undercooked: soak them overnight, then boil hard for 10 minutes before any gentle simmer, or use tinned. Put leftovers in the fridge within 2 hours.",
+    "fil": "Huwag kumain ng hilaw o kulang sa luto na tuyong beans: ibabad magdamag, saka pakuluan nang malakas nang 10 minuto bago hinaan, o gumamit ng de-lata. Ilagay sa ref ang tira sa loob ng 2 oras.",
+    "it": "Non mangiare mai fagioli secchi poco cotti: ammollali una notte e falli bollire forte 10 minuti prima di sobbollire, oppure usa quelli in scatola. Metti gli avanzi in frigo entro 2 ore."
+  },
+  "checked": [
+    {
+      "url": "https://www.saveur.com/article/Recipes/Chilean-Bean-Stew-",
+      "title": "Chilean Bean Stew"
+    },
+    {
+      "url": "https://www.kevinmeyer.com/porotos-granados-chiles-summer-harvest-bean-stew/",
+      "title": "Porotos Granados"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Porotos_granados",
+      "title": "Porotos granados"
+    }
+  ],
+  "unsure": "The ingredients, the origin, the drink and the steps are from the owner's book, The Vegetarian Table, Menu 04, doubled from two servings to four. Added: that the beans may be tinned or cooked from dried (the book says cooked). The bread in one picture is not part of the recipe. The recipe pages are blocked from here: only the search extracts were read. Nobody has cooked this yet."
+}

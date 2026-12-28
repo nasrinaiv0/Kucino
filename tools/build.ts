@@ -235,8 +235,9 @@ for (const name of needed) cache.push(`/${basename(name)}`)
 // still opens in that language with no connection. The other languages are never fetched.
 for (const [name, output] of entries) {
   const inputs = Object.keys(output.inputs)
-  // The list of coming dishes is kept in the same way. Its pictures are not.
-  if (inputs.includes('apps/mobile/menu/dishes.ts')) onUse.push(`/${basename(name)}`)
+  // The list of coming dishes and the parts of a large menu are kept in the same way. The pictures are not.
+  if (inputs.some((input) => /^apps\/mobile\/menu\/(dishes|regions)\.ts$/.test(input)))
+    onUse.push(`/${basename(name)}`)
   if (inputs.length > 0 && inputs.every((input) => input.startsWith('apps/mobile/locales/')))
     onUse.push(`/${basename(name)}`)
 }
