@@ -81,7 +81,7 @@ From reading the code. If a shared database is switched on, the hearts row becom
 | Location, contacts, photos, advertising number | Never asked for | | Not collected |
 | YouTube player | After a press | By Google | **Open.** The iPhone app lets the player reach two of Google's advertising addresses. Codex checks whether "no tracking" still holds. |
 
-`apps/native/ios/PrivacyInfo.xcprivacy` says today that nothing is collected. It must be changed to agree with the form before the first upload.
+`apps/native/ios/PrivacyInfo.xcprivacy` declares, since 28 December, a user ID, other user content and product interaction, each for the app to work, linked to the random number and not for tracking. Codex confirms these against the form before the first upload.
 
 **Age:** no violence, gambling or chat between people. Some recipes hold wine or beer, so say yes to mild alcohol references.
 

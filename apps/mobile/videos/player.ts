@@ -98,5 +98,15 @@ export function videoSection(videos: Video[], poster: string | undefined) {
         'Da YouTube. La ricetta può essere diversa: controlla gli allergeni.',
       ),
     ),
+    // Said before play is pressed, because that press is what tells YouTube who is watching.
+    el(
+      'p',
+      'quiet',
+      t(
+        'YouTube gets your internet address.',
+        'Nakukuha ng YouTube ang internet address mo.',
+        'YouTube riceve il tuo indirizzo internet.',
+      ),
+    ),
   )
 }

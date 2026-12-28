@@ -59,6 +59,9 @@ export const labelNote = () =>
     'Suriin lagi ang label. Maaaring may kulang dito.',
     'Controlla sempre l’etichetta. Qui può mancare qualcosa.',
   )
+/** The two marks of the notice. The help page explains them by these names. */
+export const containsName = () => t('Contains', 'Mayroong', 'Contiene')
+export const mayContainName = () => t('May contain', 'Maaaring may', 'Può contenere')
 /** What the dish can set off, before anything else about it. */
 export function allergyNotice({ contains, may }: DishFacts['allergens'], sign: Child = null) {
   const title = el('h2', '', icon(WarningCircle, 18), t('Allergy notice', 'Paalala sa allergy', 'Allergie'))
@@ -69,13 +72,7 @@ export function allergyNotice({ contains, may }: DishFacts['allergens'], sign: C
     'allergy',
     title,
     sign,
-    known &&
-      el(
-        'dl',
-        '',
-        row(t('Contains', 'Mayroong', 'Contiene'), contains),
-        row(t('May contain', 'Maaaring may', 'Può contenere'), may),
-      ),
+    known && el('dl', '', row(containsName(), contains), row(mayContainName(), may)),
     el('p', 'quiet', labelNote()),
   )
   note.setAttribute('aria-labelledby', title.id)

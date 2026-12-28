@@ -17,11 +17,10 @@ export function meLink(cls = '') {
   return link
 }
 /**
- * The round arrow of such a page. Where the page behind it is the one it leads to, it steps back
- * as the phone's own button does. Otherwise, as on an address opened by itself, it is a link.
+ * Makes a link that leads back step back as the phone's own button does, where the page behind it
+ * is the one it leads to. Otherwise, as on an address opened by itself, it stays a link.
  */
-export function stepBack(href: string, name: string) {
-  const back = backLink(href, name)
+export function stepping(back: HTMLAnchorElement) {
   back.addEventListener('click', (event) => {
     if (history.state?.behind !== true) return
     event.preventDefault()
@@ -29,6 +28,8 @@ export function stepBack(href: string, name: string) {
   })
   return back
 }
+/** The round arrow of such a page. */
+export const stepBack = (href: string, name: string) => stepping(backLink(href, name))
 /** Notes on this step of the history whether the page it leads back to lies right behind it. */
 export function noteBehind(behind: boolean) {
   if (history.state === null) history.replaceState({ behind }, '', location.href)

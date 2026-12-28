@@ -4,6 +4,7 @@ import { createServer, type ServerResponse } from 'node:http'
 import { z } from 'zod'
 import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
+import { publicFile } from '../../packages/domain/legal.ts'
 import { Catalog } from './catalog.ts'
 import { Drafts } from './drafts.ts'
 import { body, error, guard, HostedProfiles, Profiles, reply } from './http.ts'
@@ -25,9 +26,11 @@ const types: Record<string, string> = {
   mp3: 'audio/mpeg',
   webmanifest: 'application/manifest+json',
   txt: 'text/plain',
+  json: 'application/json',
 }
 async function staticFile(path: string, res: ServerResponse) {
-  const file = path === '/' ? 'index.html' : path.slice(1)
+  // The privacy policy, the terms, erasing and help have short addresses of their own.
+  const file = path === '/' ? 'index.html' : (publicFile(path) ?? path.slice(1))
   const type = types[file.split('.').at(-1) ?? '']
   if (typeof type !== 'string' || !/^[a-zA-Z0-9_-]+\.[a-z0-9]+$/.test(file))
     throw new StoreError(404, 'unavailable')
