@@ -553,9 +553,13 @@ What there is:
 - `supabase/migrations/20261228202144_accounts.sql`: hearts, week plan, cookings, meals, each row locked to its person. Tried on a throwaway Postgres 16 (`tests/storage/accounts.test.ts`, `supabase/tests/accounts.sql`).
 - `apps/api/account`: configuration (`project.ts`), the four calls to `/auth/v1` (`auth.ts`), the check of a token against the published keys (`token.ts`), cookies, the brake on codes, rows asked for with the person's own token (`rows.ts`), cooking through the one Store (`kitchen.ts`), and the routes (`door.ts`, `routes.ts`).
 - Tests: `tests/integration/account.test.ts` and `kitchen.ts` against a stand-in that signs real ES256 tokens; `tests/storage/account-rows.test.ts` runs the same journeys with the real tables answering. What three independent reviews found is in `tests/integration/account-guard.test.ts`, `account-wear.test.ts` and `account-outage.test.ts`, `tests/storage/accounts.test.ts`, `account-delete.test.ts` and `account-limits.test.ts`, each as the journey that went wrong.
-- What the pages may call: [data and API, section 6a](../data-api.md). No page uses it yet.
+- What the pages may call: [data and API, section 6a](../data-api.md).
+- The pages (29 December): `apps/mobile/account` (`steps.ts` the address and the code, `mine.ts` signing out and deleting, `door.ts` who is there and what a guest may keep, `limit.ts` what a guest is told), `apps/mobile/week/{agree,sync}.ts` (one week on two devices) and the hand-over in `apps/mobile/data.ts`. They show nothing where the server says `accounts: false`, which is so until the variables are set. Tests: `tests/e2e/account.spec.ts` against the same stand-in, `tests/unit/{account-door,week-sync}.test.ts`.
 
 Please check:
+
+- [ ] **What stays on a shared device.** Signing out takes the hearts, the week and the meals of the account off the device; what was cooked before signing in, and the answers about food and allergies, stay with the device. The privacy policy still says that there are no accounts: its new version has to go out at the moment accounts are switched on, not before.
+- [ ] **The limits of a guest** (20 hearts, 3 planned days) are only told on the device for the week, because a guest's week never reaches the server.
 
 - [ ] **No secret key.** Only the publishable key is read (`project.ts` refuses a secret key and the old all-powerful token). Every row request carries the person's own token. Is anything missing that only a secret key could do? (Nothing was found.)
 - [ ] **The token check** (`token.ts`): ES256 and RS256 only, by the project's published keys, issuer, audience `authenticated`, role, expiry, not anonymous. A project that still signs with a shared secret (HS256) cannot be used: everybody would be a guest. Unknown keys are asked for at most once a minute.
