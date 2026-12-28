@@ -155,8 +155,25 @@ export class Kitchen {
       : { event: action, expectedRevision: revision }
     return this.#request<Session>(`${sessions}/${id}${finish ? '/complete' : '/events'}`, 'POST', body, key)
   }
+  /** What the pages were last told. */
+  #said = ''
+  /** All that a page can read here. The cards of an edition never change, so their names will do. */
+  #state() {
+    const cards = this.every.map((card) => `${card.id}@${card.version}`).join()
+    const lists = [this.saved, this.history, this.active, this.popular]
+    const flags = [this.told, this.disconnected, this.denied, stored(LOVED), stored(COOKED)]
+    return JSON.stringify([cards, lists, flags])
+  }
   #notify() {
+    this.#said = this.#state()
     for (const cb of this.#listeners) cb()
+  }
+  /**
+   * After a look at the server, which every page asks for when it opens. Mostly the server says
+   * what is known already, and then no page is made again for it.
+   */
+  #heard() {
+    if (this.#state() !== this.#said) this.#notify()
   }
   /**
    * The dishes this person is shown. Every page reads this, so none can forget how they eat.
@@ -258,6 +275,8 @@ export class Kitchen {
   }
   async init() {
     await this.#load()
+    // The first page is made from this, so it has been told.
+    this.#said = this.#state()
     if (!this.disconnected) void this.refresh()
   }
   async reconnect() {
@@ -282,7 +301,7 @@ export class Kitchen {
         this.every = this.every.filter((card) =>
           known.some((c) => c.id === card.id && c.version === card.version),
         )
-        this.#notify()
+        this.#heard()
       }
       const [saved, history, active] = await Promise.all([
         this.#request<Bookmark[]>('me/bookmarks'),
@@ -319,7 +338,7 @@ export class Kitchen {
       if (e instanceof ApiError && [401, 403].includes(e.status)) await this.purge()
       else if (!(e instanceof ApiError)) this.disconnected = true
     }
-    this.#notify()
+    this.#heard()
   }
   /** Asks again for the hearts the server has forgotten. The list on this device is what counts. */
   async #remind(served: Bookmark[]) {
@@ -343,7 +362,7 @@ export class Kitchen {
       const popular = await this.#request<Popular[]>('popular')
       if (mine !== this.#counting || this.denied) return
       this.popular = popular
-      this.#notify()
+      this.#heard()
     } catch {
       // Hearts and lists work without numbers.
     }
