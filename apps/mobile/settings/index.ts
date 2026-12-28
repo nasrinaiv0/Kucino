@@ -8,6 +8,8 @@ import { LOOK, lookPage } from './look.ts'
 import { settingsPage } from './page.ts'
 import type { Doing } from './yours.ts'
 
+/** The app's papers: the policies, the licences and help (legal/page.ts). */
+const READING = /^#\/(?:legal\/|help$)/
 type Actions = Omit<Doing, 'spoken'> & { again: () => void }
 /**
  * The page at `address`, shown after the page at `before`. Its arrow leads back to the page it
@@ -17,7 +19,8 @@ type Actions = Omit<Doing, 'spoken'> & { again: () => void }
 export function settingsAt(address: string, before: string, kitchen: Kitchen, actions: Actions) {
   const known = [SETTINGS, LOOK, DATA].find((one) => one === address)
   if (!known) return null
-  const { href, behind } = openedFrom(known, before, ME)
+  // Coming back from a text to read is no new way in: the arrow still leads where it led before.
+  const { href, behind } = openedFrom(known, READING.test(before) ? '' : before, ME)
   const back = stepBack(href, backName(href))
   const page: Page =
     known === LOOK

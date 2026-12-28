@@ -112,7 +112,8 @@ for (const [width, height, lang] of [
 test('at 834 wide the page has two columns, and on a phone one', async ({ page }) => {
   const lefts = () =>
     page
-      .locator('.mine-part')
+      // Nothing is cooking, so that part is not shown and has no place.
+      .locator('.mine-part:visible')
       .evaluateAll((all) => all.map((one) => Math.round(one.getBoundingClientRect().left)))
   await page.setViewportSize({ width: 834, height: 1194 })
   await page.goto('/#/profile')

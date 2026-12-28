@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Documents, type LegalDocument, Licences } from '../../packages/contracts/legal.ts'
 import {
   addressesIn,
   dayOf,
+  isPolicy,
   LEGAL_PAGES,
+  POLICIES,
   PRIVACY_MAIL,
   publicFile,
   SUPPORT_MAIL,
@@ -36,11 +37,11 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': '298ace3239c0c7c51f6e917ccd0cc0ab385cedca404920054438181538ab1fed',
-  'terms 2026-12-28.1': '74fd1310953e332cf4b64f58b689c762a6830718c48fac5698936f0a4965aefc',
-  'delete 2026-12-28.1': '3e60bce339f274f23e76d3012af18bf0876d942cd53138904409ffb7c0349831',
-  'account 2026-12-28.1': '02e3dc505a8c4fa4156b55272db86855e381b2569b34a7e20dc56f36885c86b0',
-  'support 2026-12-28.1': 'a6a25a945d91d77517ed6dbd5f6ecdfed77653cf81e66398827a90ea61d9cb61',
+  'privacy 2026-12-28.2': 'ae7a165ba54847433f5ff1624dc64b1708b060b7a27fb2d2602647cf6ca96ca3',
+  'terms 2026-12-28.1': '655b18a70a306d37a0e1c4dcc7096188705fa8e321aafebdf40b31c0969b46dd',
+  'delete 2026-12-28.2': '4202c08b6f355e9921098ea1e60bbd8cdc3b23e5cefa0743fa59b2805b95d539',
+  'account 2026-12-28.2': '1909c991401643413d12535796db9e348270b7fe451989184c502aeee6266fa3',
+  'support 2026-12-28.2': '98371826c050b64e7e0068648cac1b470f0399a174c0977130b94db66cf5d341',
 }
 
 test('the five documents are whole, and each says which version it is', () => {
@@ -149,9 +150,6 @@ test('a number of days or hours in a text is the one the code holds', async () =
   assert.ok(text.includes('The copy can be used for 24 hours'))
   assert.match(clock, /const day = 86_400_000\b/)
   assert.match(clock, /until: Math\.min\(until, serverNow \+ day\)/)
-  // The note of an erasing the server has not heard of: 7 days too, once the settings pages are here.
-  const owed = 'apps/mobile/settings/owed.ts'
-  if (existsSync(owed)) assert.match(await readFile(owed, 'utf8'), /const LIFE = 7 \* 86_400_000\b/)
   // No other number of days or hours is promised anywhere.
   const periods = [...new Set(text.match(/\b\d+ (?:days|hours)\b/g))].sort()
   assert.deepEqual(periods, ['24 hours', '30 days', '7 days'])
@@ -164,15 +162,9 @@ test('a number of days or hours in a text is the one the code holds', async () =
       doc.id,
     )
 })
-/**
- * The settings pages are built in another branch (work/ux). The texts already name five of its
- * buttons. Until that branch is merged they cannot be found here; from then on they must be.
- */
-const AWAITED = ['Your data', 'Download a copy', 'Erase it', 'Keep it', 'Start again']
 test('a button or page named in “ ” is one the app shows, under that very name', async () => {
   const files = (await readdir('apps/mobile', { recursive: true })).filter((name) => name.endsWith('.ts'))
   const code = (await Promise.all(files.map((name) => readFile(`apps/mobile/${name}`, 'utf8')))).join('\n')
-  const merged = existsSync('apps/mobile/settings/erase.ts')
   // Parts of the texts themselves, and words that are not something to press.
   const own = new Set([
     ...all.flatMap((doc) => [doc.title, ...doc.sections.map(({ heading }) => heading)]),
@@ -185,12 +177,32 @@ test('a button or page named in “ ” is one the app shows, under that very na
     (quoted) => quoted.slice(1, -1),
   )
   assert.ok(named.length >= 12)
-  const missing = named.filter(
-    (name) => !own.has(name) && !code.includes(`'${name}'`) && !(AWAITED.includes(name) && !merged),
-  )
+  const missing = named.filter((name) => !own.has(name) && !code.includes(`'${name}'`))
   assert.deepEqual(missing, [])
-  for (const name of AWAITED)
-    assert.ok(named.includes(name), `${name} is no longer named: take it off the list`)
+  // The way to erase is told with the names the settings page shows today, and with no other.
+  for (const name of [
+    'Me',
+    'Settings',
+    'Your data',
+    'Download a copy',
+    'Erase my data',
+    'Erase it',
+    'Keep it',
+    'Start again',
+  ])
+    assert.ok(named.includes(name), name)
+  // The old way to erase asked once more and needed a connection. None of it is told any more.
+  for (const gone of [
+    'Yes, erase it',
+    'No connection. Try again.',
+    'needs a connection',
+    'Kucino asks once more',
+  ])
+    assert.ok(!all.flatMap(lines).join('\n').includes(gone), gone)
+  // Whoever is asked for their random number is told where they see it.
+  for (const line of all.flatMap(lines))
+    if (/random number in your message|Put it in your message/.test(line))
+      assert.match(line, /in a copy made with a connection/, line)
   // Every opening mark has its closing one.
   for (const line of all.flatMap(lines)) assert.equal(line.split('“').length, line.split('”').length, line)
 })
@@ -215,6 +227,7 @@ test('the privacy policy has every part the stores and the law ask about', () =>
     'Microphone and speech',
     'Videos from YouTube',
     'Links to other sites',
+    'When you write to us',
     'Where Kucino runs',
     'How your information is protected',
     'AI in Kucino',
@@ -238,8 +251,17 @@ test('the privacy policy has every part the stores and the law ask about', () =>
     'Singapore',
     'National Privacy Commission',
     'YouTube gets your internet address',
+    // The country sent with a plan comes from the time zone only where Kucino knows the zone.
+    'from your device’s time zone or, where it does not know that zone, from your device’s language',
+    // The video player is told the site it plays on, so that much reaches YouTube too.
+    'which video you play and that you play it in Kucino',
+    'whether you want balanced macros',
+    'we get the address you write from and what you wrote',
+    'No native speaker has checked its Filipino and Italian yet',
   ])
     assert.ok(text.includes(fact), fact)
+  // Nothing is said to be written or checked by people when nobody has shown that it was.
+  for (const doc of all) for (const line of lines(doc)) assert.doesNotMatch(line, /written by us/i, line)
   // The sentence the stores ask of an app that touches health, where people look first: in the
   // terms and in the first answer of help.
   const device = 'Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition'
@@ -281,7 +303,7 @@ test('a public page is a plain document: its title, its date and version, and no
     assert.ok(html.includes(`<title>${doc.title} · Kucino</title>`), page.id)
     assert.ok(html.includes(`Updated ${updatedOn(doc.version)}`), page.id)
     assert.ok(html.includes(`Version ${doc.version}`), page.id)
-    assert.equal(html.match(/<h2>/g)?.length, doc.sections.length, page.id)
+    assert.equal(html.match(/<h2\b/g)?.length, doc.sections.length, page.id)
     // The site's security policy lets no script and no written-in style through.
     assert.doesNotMatch(html, /<script|<style|\sstyle=|\son[a-z]+=|javascript:/i, page.id)
     assert.equal(html.match(/rel="stylesheet"/g)?.length, 1, page.id)
@@ -296,6 +318,45 @@ test('a public page is a plain document: its title, its date and version, and no
   const [terms] = LEGAL_PAGES.filter(({ id }) => id === 'terms')
   assert.ok(terms)
   assert.ok(legalPage(odd, terms, '/s.css', '/f.png').includes('<h1>A &lt;b&gt; &amp; &quot;c&quot;</h1>'))
+})
+test('a public page says whose it is, has the three policies as tabs, and numbers its parts itself', () => {
+  assert.deepEqual([...POLICIES], ['terms', 'privacy', 'delete'])
+  for (const page of LEGAL_PAGES) {
+    const doc = documents[page.id]
+    const html = legalPage(doc, page, '/s.css', '/f.png')
+    const policy = isPolicy(page.id)
+    assert.ok(html.includes('<p>Kucino by NasrinAI</p>'), page.id)
+    // Kucino's own mark is drawn into the page, and nothing there is read twice.
+    assert.match(html, /<span class="brand" aria-hidden="true"><svg [^>]*fill="currentColor"/, page.id)
+    for (const [svg] of html.matchAll(/<svg [^>]*>/g)) assert.ok(svg.includes('aria-hidden="true"'), page.id)
+    // Every page leads to all five, the open one among them.
+    for (const { address } of LEGAL_PAGES) assert.ok(html.includes(`<a href="${address}"`), page.id)
+    assert.equal(html.match(/<nav class="policies"/g)?.length ?? 0, policy ? 1 : 0, page.id)
+    if (policy) {
+      const [tabs = ''] = html.match(/<nav class="policies".*?<\/nav>/) ?? []
+      assert.deepEqual(
+        [...tabs.matchAll(/>([^<]+)<\/a>/g)].map(([, name]) => name),
+        ['Terms', 'Privacy', 'Erase data'],
+      )
+      assert.equal(tabs.match(/aria-current="page"/g)?.length, 1, page.id)
+    }
+    // "On this page" names every part, folded shut, and every link has its part.
+    const links = [...html.matchAll(/<a href="#(section-\d+)">/g)].map(([, id]) => id)
+    assert.equal(links.length, policy ? doc.sections.length : 0, page.id)
+    for (const id of links) assert.ok(html.includes(`<h2 id="${id}" tabindex="-1">`), `${page.id}: ${id}`)
+    assert.equal(html.includes('On this page'), policy, page.id)
+    assert.doesNotMatch(html, /<details[^>]* open/, page.id)
+    // The numbers are the page's, never the text's, and a screen reader is spared them.
+    if (page.id === 'support') assert.doesNotMatch(html, /<h2[^>]*><span/)
+    else
+      doc.sections.forEach((_, at) => {
+        assert.ok(html.includes(`tabindex="-1"><span aria-hidden="true">${at + 1}. </span>`), page.id)
+      })
+    for (const { heading } of doc.sections) assert.doesNotMatch(heading, /^\d/, heading)
+    assert.ok(html.includes('<a href="#text">Back to top</a>'), page.id)
+    assert.ok(html.includes('This page is in English.'), page.id)
+    assert.ok(html.includes('Nasa Ingles ang pahinang ito.'), page.id)
+  }
 })
 test('the stylesheet of the public pages has light and dark, and nothing the look forbids', async () => {
   const sheet = (await readFile('content/legal/pages.css', 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '')

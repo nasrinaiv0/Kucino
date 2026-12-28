@@ -256,12 +256,14 @@ export function modalOpen() {
 export function dismissSheet() {
   if (current) current.close()
 }
+/** What the round button of a sheet is called. */
+export const closeName = () => t('Close', 'Isara', 'Chiudi')
 export function sheet(title: string, kind = '', onClose?: () => void): Sheet {
   const dialog = el('dialog', `sheet ${kind}`)
   const body = el('div', 'sheet-body')
   const heading = el('h2', '', title)
   heading.id = 'sheet-title'
-  const back = button('circle close', t('Close', 'Isara', 'Chiudi'), () => close(), icon(X, 19))
+  const back = button('circle close', closeName(), () => close(), icon(X, 19))
   const grip = el('div', 'grip', el('span'))
   const header = el('header', 'sheet-header', heading, back)
   const panel = glass(el('section', 'sheet-panel', grip, header, body))

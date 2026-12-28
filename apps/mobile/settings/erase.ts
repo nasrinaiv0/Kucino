@@ -12,8 +12,8 @@ import { forgetCloud } from '../shell/cloud.ts'
 import { action, button, el, fill, forget, sheet, stored, t } from '../ui.ts'
 import { forgetWeek } from '../week/store.ts'
 import { type Erased, LOST } from './owed.ts'
+import { againName, eraseName, eraseNo, eraseYes } from './words.ts'
 
-export const eraseName = () => t('Erase my data', 'Burahin ang datos ko', 'Cancella i miei dati')
 /** The app starts again from Home, as on a new device, once the step of the sheet is taken back. */
 function restart() {
   const home = () => {
@@ -79,9 +79,9 @@ export function eraseSheet(kitchen: Kitchen) {
   // Read before anything is cleared: afterwards nothing is on the stove.
   const cooking = kitchen.active.length > 0
   const panel = sheet(eraseName(), 'set-sheet erase-sheet', () => done && restart())
-  const keep = button('primary', null, () => panel.close(), t('Keep it', 'Panatilihin', 'Tienili'))
+  const keep = button('primary', null, () => panel.close(), eraseNo())
   const erase = action(
-    t('Erase it', 'Burahin', 'Cancella'),
+    eraseYes(),
     Trash,
     async () => {
       erase.disabled = keep.disabled = true
@@ -109,7 +109,7 @@ export function eraseSheet(kitchen: Kitchen) {
         result.focus({ preventScroll: true })
       })
       result.textContent = said(erased, number)
-      const again = action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => panel.close())
+      const again = action(againName(), Refresh, () => panel.close())
       // Without the server the app has nothing to show: better said here than found out after.
       const needs = erased === 'device' && el('p', 'quiet', opensOnline())
       panel.body.replaceChildren(result, ...(needs ? [needs] : []), again)

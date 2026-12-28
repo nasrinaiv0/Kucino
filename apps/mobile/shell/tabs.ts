@@ -5,6 +5,7 @@ import { glass } from './material.ts'
 
 export type Tab = 'home' | 'explore' | 'plan' | 'week' | 'chefs'
 export const plannerName = () => t('Planner', 'Planner', 'Settimana')
+export const planName = () => t('AI Plan', 'AI Plan', 'Piano AI')
 const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string }[] = [
   { tab: 'home', href: '#/', glyph: House, label: () => t('Home', 'Home', 'Home') },
   {
@@ -17,7 +18,7 @@ const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string
     tab: 'plan',
     href: '#/plan',
     glyph: Chats,
-    label: () => t('AI Plan', 'AI Plan', 'Piano AI'),
+    label: planName,
   },
   {
     tab: 'week',

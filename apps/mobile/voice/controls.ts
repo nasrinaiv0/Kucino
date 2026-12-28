@@ -12,6 +12,7 @@ import { type Voice, type VoiceEvent, voiceFor } from './driver.ts'
 import { type Command, sayable } from './heard.ts'
 import { narrator, type Telling } from './narrator.ts'
 import { type Follows, talk } from './talk.ts'
+import { listeningTold, mustTell, talkName, told } from './told.ts'
 
 export type StepMoves = {
   /** Goes on a step, or says why not. Never finishes the recipe. */
@@ -39,7 +40,7 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
 
   const read = tool(Speaker, '', () => press())
   const speed = button('plain speed', null, () => teller.faster())
-  const ears = tool(Microphone, t('Talk', 'Kausapin', 'Parla'), () => hear(!listening))
+  const ears = tool(Microphone, talkName(), () => hear(!listening))
   ears.setAttribute('aria-label', t('Talk to Kucino', 'Kausapin si Kucino', 'Parla con Kucino'))
   const note = el('p', 'voice-note')
   note.setAttribute('role', 'status')
@@ -85,7 +86,25 @@ export function cookVoice(voice: Voice | null = voiceFor(language)) {
     reads = true
     teller.read(texts())
   }
+  /** Android's question for the microphone gives no reason, so Kucino gives it first and waits for a tap. */
+  function explain() {
+    const leave = () => {
+      note.replaceChildren()
+      ears.focus({ preventScroll: true })
+    }
+    const go = button('secondary', null, () => {
+      told()
+      leave()
+      hear(true)
+    })
+    go.textContent = t('Continue', 'Ituloy', 'Continua')
+    const stay = button('plain', null, leave)
+    stay.textContent = t('Not now', 'Hindi muna', 'Non ora')
+    note.replaceChildren(el('span', 'voice-said', listeningTold()), el('span', 'voice-asks', go, stay))
+    go.focus({ preventScroll: true })
+  }
   function hear(on: boolean) {
+    if (on && mustTell()) return explain()
     if (on) {
       asked = true
       voice?.listen()

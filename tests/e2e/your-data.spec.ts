@@ -268,12 +268,7 @@ test('erasing with a connection clears this device and the server, and leaves th
   const again = page.waitForEvent('load')
   await eraseAll(page)
   await again
-  expect(await keys(page)).toEqual([
-    'kucino-intro-seen',
-    'kucino-ui-glass',
-    'kucino-ui-lang',
-    'kucino-ui-palette',
-  ])
+  expect(await keys(page)).toEqual(['kucino-intro-seen', 'kucino-ui-lang', 'kucino-ui-palette'])
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'olive')
   await expect(page).toHaveURL(/\/#\/$/)
   await afresh(page)
@@ -298,7 +293,7 @@ test('erasing without a connection clears this device at once, and tells the ser
   // Said before "Start again" is pressed: without a connection there is nothing to start.
   await expect(sheet).toContainText('Kucino opens again once there is a connection.')
   // Nothing of the person is left here but the note of what the server is still owed.
-  expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen', 'kucino-ui-glass'])
+  expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen'])
   expect(await keptOffline(page)).toBe(0)
   const seen = calls(page)
   await context.setOffline(false)
@@ -384,7 +379,7 @@ test('with a server that does not answer, the sheet says at once that the device
   await expect(said).toHaveAttribute('role', 'status')
   // Nothing is left to press that could look like a way back.
   await expect(sheet.getByRole('button', { name: /Keep it|Erase it/ })).toHaveCount(0)
-  expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen', 'kucino-ui-glass'])
+  expect(await keys(page)).toEqual(['kucino-erase', 'kucino-intro-seen'])
   // The app gives up by itself, and then says how things stand.
   await expect(said).toHaveText(TOLD, { timeout: 15_000 })
   await expect(said).toBeFocused()

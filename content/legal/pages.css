@@ -1,7 +1,8 @@
 /*
- * Kucino's public pages: privacy, terms, erasing and help (tools/legal.ts). They are plain
- * documents without the app, so this is all the styling they have. Light and dark follow the
- * device. Groups are told apart by space, as in the app: no lines, frames or gradients.
+ * Kucino's public pages: privacy, terms, erasing, deleting an account and help (tools/legal.ts).
+ * They are plain documents without the app, so this is all the styling they have. Light and dark
+ * follow the device. The layout is that of the same pages in the app (apps/mobile/styles/legal.css):
+ * flat cards on the ground of the page, with no lines, frames or gradients.
  */
 @font-face {
   font-family: "Google Sans Flex";
@@ -11,26 +12,35 @@
 }
 :root {
   color-scheme: light dark;
-  --paper: #fbf7f2;
+  --ground: #f3ebe1;
+  --card: #ffffff;
   --ink: #3b261d;
   --muted: #6f584c;
   --sub: #9e472a;
+  --fill: #a0672a;
+  --on-fill: #ffffff;
   --tap: 44px;
+  --pad: clamp(15px, 4.15cqw, 26px);
+  --label: max(13px, 0.82rem);
   --focus: 0 0 14px 5px color-mix(in srgb, var(--ink) 34%, transparent);
 }
+/* The darkest tone the app has, and cards one step lighter. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #231610;
+    --ground: #170e0a;
+    --card: #231610;
     --ink: #fbf7f2;
     --muted: #d9c5b4;
     --sub: #e6b15b;
+    --fill: #e6b15b;
+    --on-fill: #231610;
   }
 }
 * {
   box-sizing: border-box;
 }
 html {
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
   font-family: "Google Sans Flex", ui-rounded, -apple-system, blinkmacsystemfont, system-ui, sans-serif;
   font-variation-settings: "ROND" 100;
@@ -38,13 +48,19 @@ html {
   text-size-adjust: 100%;
 }
 body {
-  max-width: 42rem;
-  margin: 0 auto;
-  padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
-    max(40px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
-  font-size: 1.0625rem;
+  margin: 0;
+  padding: calc(6px + env(safe-area-inset-top)) max(clamp(14px, 4vw, 56px), env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom)) max(clamp(14px, 4vw, 56px), env(safe-area-inset-left));
+  font-size: 1rem;
+  font-weight: 450;
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+header,
+main,
+footer {
+  max-width: 44rem;
+  margin-inline: auto;
 }
 h1,
 h2,
@@ -59,91 +75,272 @@ a {
 }
 :focus-visible {
   outline: none;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: var(--focus);
+}
+/* The whole text is only a place to come to, from the first link and from the last. */
+main:focus {
+  outline: none;
+  box-shadow: none;
 }
 .skip {
   position: absolute;
   inset-inline-start: 20px;
   top: -80px;
+  z-index: 1;
   padding: 10px 14px;
-  background: var(--paper);
+  border-radius: 12px;
+  background: var(--card);
 }
 .skip:focus {
   top: 12px;
 }
+
+/* The top line: the way back as an arrow and a word, and the name of the page in the middle. */
 header {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  margin-bottom: 22px;
+}
+/* Where the name does not fit in one piece it falls to a second line, which is out of sight: the
+   same words are in the card right below. */
+header p {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 20px;
+  justify-content: center;
+  height: 1.3em;
+  overflow: hidden;
+  font-weight: 590;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+header p::before {
+  content: "";
+  height: 100%;
 }
 header a,
-nav a {
+.plain a {
   display: inline-flex;
   align-items: center;
+  min-width: var(--tap);
   min-height: var(--tap);
+  color: var(--ink);
   text-decoration: none;
 }
 .home {
-  color: var(--ink);
-  font-size: 1.3rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  justify-self: start;
+  gap: 2px;
+  margin-inline-start: -4px;
+  padding-inline-end: 8px;
+  font-size: 0.875rem;
+  font-weight: 520;
+  letter-spacing: -0.012em;
 }
-nav {
+.end nav,
+.plain {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 18px;
+  column-gap: 1.4rem;
+  font-size: var(--label);
 }
-nav a {
-  justify-content: center;
-  min-width: var(--tap);
-  color: var(--muted);
-}
-nav a[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 800;
-}
+
 main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 34px;
-  margin-top: 28px;
+  gap: clamp(12px, 2vw, 18px);
+  container-type: inline-size;
 }
-h1 {
-  font-size: clamp(2rem, 9vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-}
-.dated {
-  display: grid;
-  gap: 2px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-section {
+.card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  align-content: start;
+  gap: 0.7rem;
+  padding: var(--pad);
+  border-radius: 22px;
+  background: var(--card);
 }
-h2 {
-  font-size: 1.28rem;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+.card :is(h2, p, li) {
+  text-wrap: pretty;
 }
-ul {
+
+/* Whose page it is, its title and its day, and Kucino's own mark at the end. */
+.heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.6rem, 4cqw, 1.5rem);
+}
+.heading p {
+  color: var(--muted);
+  font-size: var(--label);
+  line-height: 1.45;
+}
+.heading p:first-child {
+  font-weight: 600;
+  line-height: 1.35;
+}
+h1 {
+  margin-block: 0.35rem 0.4rem;
+  font-size: clamp(1.28rem, 4.8cqw, 1.75rem);
+  font-weight: 740;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.04rem;
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+/* One bar of three equal tabs. */
+.policies {
   display: grid;
-  gap: 8px;
-  padding-inline-start: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--card);
+}
+.policies a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0.3rem;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: var(--label);
+  font-weight: 680;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+.policies a[aria-current="page"] {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+
+/* The names of the parts. Shut it is a line on the ground, open it is a card. */
+.contents {
+  margin-block: -8px;
+  padding-inline: var(--pad);
+  border-radius: 22px;
+  font-size: var(--label);
+}
+.contents[open] {
+  margin-block: 0;
+  padding-bottom: 0.75rem;
+  background: var(--card);
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  flex: none;
+  color: var(--muted);
+}
+[open] > summary svg {
+  transform: rotate(180deg);
+}
+.contents ul {
+  padding: 0;
+  list-style: none;
+}
+.contents li a {
+  display: block;
+  min-height: var(--tap);
+  padding-block: 0.6rem;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+/* A part of the text: its number and heading, and its words in the quieter ink. */
+h2 {
+  font-size: clamp(0.97rem, 2.85cqw, 1.16rem);
+  font-weight: 720;
+  line-height: 1.36;
+  letter-spacing: -0.02em;
+  scroll-margin-top: var(--pad);
+}
+:is(section, .answers) :is(p, li) {
+  color: var(--muted);
+  font-size: clamp(max(14px, 0.86rem), 2.4cqw, 0.997rem);
+  line-height: 1.64;
+  letter-spacing: -0.005em;
+}
+.card ul {
+  display: grid;
+  gap: 0.45rem;
+  padding-inline-start: 1.15rem;
+}
+
+/* The questions on one card, each a line that opens to its answer. */
+.answers {
+  gap: 0;
+  padding-block: 8px;
+}
+.answers details[open] {
+  padding-bottom: 1.1rem;
+}
+.answers summary {
+  min-height: 56px;
+}
+.answers h2 {
+  font-weight: 660;
+}
+.answers :is(p, ul) + :is(p, ul) {
+  margin-top: 0.7rem;
+}
+
+/* The foot: which version this is and in which language, quiet ways on, and who to write to. */
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  padding-inline: var(--pad);
+  color: var(--muted);
+  font-size: var(--label);
+}
+.end p {
+  flex: 1 0 100%;
+}
+.end a[aria-current="page"] {
+  color: var(--muted);
+  text-decoration: none;
+}
+.end a {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  color: var(--ink);
 }
 footer {
   display: grid;
-  margin-top: 48px;
+  margin-top: 12px;
+  padding-inline: clamp(15px, 4vw, 26px);
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: var(--label);
 }
 footer p {
   display: flex;
@@ -152,10 +349,27 @@ footer p {
   column-gap: 0.35em;
   min-height: var(--tap);
 }
-footer a {
+footer p a {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
+}
+
+/* With little room, or very large text, the word beside the mark goes first. After that the tabs
+   lie under each other, and the mark goes as well. */
+@container (max-width: 20rem) {
+  .brand span {
+    display: none;
+  }
+}
+@container (max-width: 16rem) {
+  .heading,
+  .policies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brand {
+    display: none;
+  }
 }
 @media (prefers-contrast: more) {
   :focus-visible {
@@ -165,5 +379,72 @@ footer a {
   }
   a {
     text-decoration: underline;
+  }
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+  .policies a[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+/*
+ * On paper only the words: no ways to press, and dark letters on white. The answers of Help stand
+ * open.
+ */
+@media print {
+  :root {
+    color-scheme: light;
+    --ground: #ffffff;
+    --card: #ffffff;
+    --ink: #1f1511;
+    --muted: #3b2f29;
+    --sub: #1f1511;
+    --pad: 0px;
+  }
+  body {
+    padding: 0;
+  }
+  header,
+  .skip,
+  .policies,
+  .contents,
+  .plain,
+  .end a,
+  summary svg {
+    display: none;
+  }
+  header,
+  main,
+  footer {
+    max-width: none;
+  }
+  main {
+    display: block;
+  }
+  .card {
+    margin-bottom: 22px;
+  }
+  :is(section, details, .heading, footer) {
+    break-inside: avoid;
+  }
+  h2 {
+    break-after: avoid;
+  }
+  .answers details {
+    padding-bottom: 16px;
+  }
+  .answers ::details-content {
+    content-visibility: visible;
+    block-size: auto;
+  }
+  summary,
+  footer p {
+    min-height: 0;
+  }
+  footer {
+    padding-inline: 0;
   }
 }

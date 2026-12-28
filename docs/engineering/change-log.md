@@ -688,3 +688,89 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Large pictures:** `tools/library.ts` packs a picture that would be above 512 KB a little tighter, because the build takes none above that.
 - **The menu says how many dishes it holds** by counting them.
 - **Tests:** `tests/unit/{drafts,menu}.test.ts` and `tests/e2e/table.spec.ts` follow the new numbers.
+
+## 28 December, the lag (Claude)
+
+- Owner: "the site is lagging", "make sure kucino is super optimized for ios and android".
+- **The glass kit is off for everybody.** It copied the page and drew it again in every frame that moved: about three times the page's work and five to seven times the drawing while a finger scrolls, and 300 to 500 MB more memory. The page's own frosted glass is there instead and looks nearly the same. See [ui-kit.md](../design/ui-kit.md).
+- **Earlier speed checks were wrong about scrolling.** Their made-up scroll gesture never moved the page. The new ones send real touches and check that the page went somewhere.
+- **The browser tests now start as everybody does,** with the page's own glass. The tests of the kit turn it on themselves.
+- Not measured on a real phone.
+
+## 28 December, the legal pages are joined (Claude)
+
+- **Texts and layout are one now.** The top line of the public pages is the owner's picture: the way back at the left and the name of the page in the middle. "Delete account" and "Help" went to the end.
+- **The policy names the host's records** instead of saying "not yet confirmed": Vercel records addresses with city and country, the log it shows us is kept one day, and no other period is known. Read in search results, since Vercel's pages could not be opened from here.
+- **In another language** the list of button names is a card like the others.
+- **Tests:** legal, settings, profile and profile-page in the browser (80), all unit tests.
+
+## 28 December, legal pages (Claude)
+
+- **Kucino has a privacy policy, terms of use, a page on erasing and help.** The words are in one file, `content/legal/documents.json`, each text with a version (`2026-12-28.1`). They are short sentences, in English. **No lawyer has read them.**
+- **They say what the code does**, and what is not done: no account, what stays on the device, what a plan sends and that it is not kept, what the server keeps under a random number, the cookie of 7 days, allergies and diet as sensitive information, the offline copy, the iCloud copy, the microphone, YouTube, the web host, AI. No keeping period is promised, because none is set. [docs/legal/README.md](../legal/README.md) sets each sentence against file and line.
+- **Four public pages in the web build:** `/privacy`, `/terms`, `/delete-data` and `/support` (`tools/legal.ts`). Plain documents with one stylesheet, no script and no style of their own, light and dark, readable at 320 px. They do not load the app. **Not on the live site: nothing was deployed.**
+- **Five pages of the app:** `#/legal/privacy`, `#/legal/terms`, `#/legal/delete`, `#/legal/licences` and `#/help` (`apps/mobile/legal`). One round arrow, no tabs. The words are fetched only when such a page opens and are kept for use without a connection. The phone apps open no mail link, so an address is words with a "Copy" button.
+- **Licences:** `tools/licences.ts` lists what really ships, from the build's own record: the code packages in the browser's files, two fonts, the icon set, and notices for the Wikibooks recipes, two recipes from old cookbooks, the chef portraits, the food values and the kitchen sounds. A package nobody has described stops the build.
+- **Beside a video:** "YouTube gets your internet address." (`apps/mobile/videos/player.ts`).
+- **Words cannot change unseen:** a test holds the SHA-256 of each version's words. New words need a new version.
+- **Not done:** Settings does not lead to these pages yet (built with the new settings pages). The interface words are in three languages, not 74. Erasing still needs a connection. There is no export file. The store forms are untouched.
+- **Tests:** `tests/unit/legal.test.ts`, `tests/e2e/legal.spec.ts`. `tests/unit/locales.test.ts` fails until the 16 new interface texts are in the other 71 languages.
+- **After a review, the same day.** Someone who did not write the texts read them against the code. What changed:
+  - **Erasing and the copy of the data** are now told as the app with the new settings pages does them (branch `work/ux`): Me, the gear, Settings, "Your data", "Erase my data", "Erase it" or "Keep it", "Start again", and "Download a copy". Erasing clears the device at once, with or without a connection. **These sentences are not true of this branch alone.** The two branches must be merged before anything is published.
+  - **Two new parts in the policy:** "How your information is protected" (HTTPS only, the cookie, the number worked out from its key, nothing loaded from other addresses, and no promise that nothing ever goes wrong) and "Links to other sites".
+  - **Said more exactly:** what a week sends, the line the server writes for each change to the cooking, that opening a recipe tells the server which dish, what else the device keeps, that a typed allergy would go to the AI reader with the line, "no advertising profile", the host's country.
+  - **Promises taken back:** a complaint is confirmed within 30 days as an aim. Notices are given "on this page", because the app has no notice. The terms no longer say who owns each picture and mark.
+  - **Help** carries "Kucino is not a medical device…" in its first answer.
+  - **The version stays `2026-12-28.1`** and the four fingerprints were replaced, because nobody had been shown the texts.
+  - **The unit test now also holds:** the 7 days and the cookie's name against `apps/api/http.ts`, the 24 hours against the offline clock, that no other period is in a text, that every button named in “ ” exists in the app under that name, that "encrypted" is said once and "account" only behind "no".
+  - **Small:** in a language written from the right the day and the version stay whole. On the public pages every link is 44 px to press. In the app the address of the page being read is words, not a link to itself.
+  - **Left for others:** the mailboxes, the live project's settings, the rights, the iPhone privacy file and the store forms. See [docs/legal/README.md](../legal/README.md), "What remains".
+- **After a second check, the same day.** A reader tried the texts in a browser and found thirteen faults. What changed:
+  - **Said truly now:** the country sent with a plan comes from the time zone or, where Kucino does not know it, from the language. YouTube learns which video plays and that it plays in Kucino. Balanced macros are in the lists. "Me", "AI Plan", "Planner" and "Settings" each show part of the answers. Nobody is said to have written or checked the Filipino and Italian.
+  - **New in the texts:** what an e-mail to Kucino brings and how long it stays. What to do when the connection breaks off while erasing (tried in a browser: the server had erased, the device had not, and erasing once more after opening again cleared it). That the app and each browser have their own data.
+  - **Settings** says what the policy says: "Kept only on this device. Sent to Kucino just to make your plan, never stored there." and "Hearts and cooked dishes are also on Kucino's server, under a random number."
+  - **In another language** a text starts with the buttons it names, each beside the words the app shows (`apps/mobile/legal/names.ts`).
+  - **Android** says "Kucino listens only while “Talk” is on. No sound leaves your phone." and waits for "Continue" before the phone asks for the microphone (`apps/mobile/voice/told.ts`). Not tried on a phone.
+  - **The iPhone privacy file** declares a user ID, other user content and product interaction. Codex confirms.
+  - **Not done, and why:** the sentence on providers' equal protection and a keeping period, because nobody has the host's agreement. Apple's labels and Google's Data safety form, which are filled in the stores.
+  - **The version stays `2026-12-28.1`**, four fingerprints were replaced. The two new interface texts are in all 71 catalogues, written by machine.
+
+## 28 December, the legal pages say what the app does today, and Settings leads to them (Claude)
+
+- **The texts were ahead of the app.** They described settings pages that are not live: a page "Your data", a button "Download a copy", "Erase it", "Keep it", "Start again", erasing without a connection, and a random number shown to the person. Every such sentence was rewritten in `content/legal/documents.json`, in the policy, the erase page, the account page and help. The terms did not change.
+- **Erasing, as it is:** Me, the gear, "Erase my data", "Yes, erase it". It needs a connection. The server is told first and the device is cleared only after its answer. Without a connection nothing is erased and Kucino says "No connection. Try again." Language, looks and a few notes of the app stay.
+- **A copy:** there is no button for one. The texts say so, and that a request by e-mail may fail because Kucino knows no name. No text asks for a number a person cannot see.
+- **The version stays `2026-12-28.1`**, because nobody has been shown the texts. Four fingerprints are new in `tests/unit/legal.test.ts` and `docs/legal/README.md`. The test awaits no name any more, and refuses the names of the pages that are not here.
+- **Settings ends with five plain links:** Privacy policy, Terms of use, Erase your data, Licences, Help (`apps/mobile/settings/papers.ts`). Words only, 44 px to press, no frame and no fill. Both stores ask for the policy inside the app.
+- **Languages:** the 17 interface texts of these pages are now in all 71 catalogues, written by machine. No native speaker has read them.
+- **Tests:** `tests/e2e/legal.spec.ts` walks Home, Me, Settings, each link and back, and erases for real: with a saved dish and a cooking on the server, nothing goes without a connection, and with one the device and the server are empty and the look stays.
+- **Not done:** no lawyer has read the texts. Nothing was put on the live site, so the five public addresses still answer 404 there until the owner says yes to a deployment. When the cookie ended while the app was open, erasing says "No connection" although there is one; the texts say so.
+
+## 28 December, the legal pages in the layout the owner showed (Claude)
+
+- **The owner sent a picture of the same kind of page in their other app and said: "follow exactly the layout here".** Only its layout was taken, no word of it. The pages in the app and the public pages now share it, from top to bottom:
+  - A plain top line: an arrow and "Back", and the name of the page in the middle. No round button and no glass. On the public pages it is an arrow and "Kucino", with "Delete account" and "Help" at the right.
+  - A card with "Kucino by NasrinAI", the title and the day, and Kucino's own mark at its end.
+  - One bar with three equal tabs: Terms, Privacy, Erase data. In the app the fill glides by `transform`, the text changes in place, and one step back leaves all three.
+  - "On this page", folded shut. Open it is a card with the name of every part. A name leads to its part and takes the focus along.
+  - One flat card for every part. The page makes the numbers, so the texts and their fingerprints did not change, and a screen reader is not told them.
+  - The version, "Delete account" and "Back to contents" ("Back to top" on the public pages).
+- **"Delete your account" and Help** have no tabs and no list. Help is one card of questions that unfold. Licences has the same top line and heading card.
+- **Colours:** Kucino's own. In dark the ground is `--night`, the darkest tone, and the cards are `--paper`. In light the ground is `--soft` and the cards are white, because white on `--paper` can hardly be seen. The open tab is `--action` with white in light and `--gold` with dark words in dark, over 4.5:1 in every theme and accent.
+- **Sizes:** the picture is from a phone 440 px wide. The letters are measured against it there: "Back" is 14 px and the page's name 16 px, because Kucino's letters are wider than those of the other app. A text is never under 14 px and a label never under 13 px. Tabs stay 44 px high, so on a narrower phone they look a little taller than in the picture.
+- **The same in the app and on the web:** the rest of the app grows a little with the screen (17 px on a 440 px phone). These pages do not. They start from the reader's own size, 16 px unless they changed it (`--letter` in `apps/mobile/style.css`), and still grow with it. On Apple devices that size comes from Dynamic Type; that part was not tried on an iPhone.
+- **On paper:** both sheets have print rules. There is all of the text, dark on white, without tabs, lists, links of the frame or buttons, and the answers of Help stand open. That last part needs a browser of 2025 or later; in an older one, open the answers first.
+- **Large text:** a name that does not fit in the top line is left out whole instead of cut, since the same words are in the card below. When the tabs go under each other the fill stays inside their bar.
+- **The public pages still have no script** and no style written into them. The line that they are in English moved from the top to the foot, so the heading card is the one in the picture. The three contacts stay.
+- **Code:** `apps/mobile/legal/frame.ts` (top line, card, tabs), `contents.ts` (list and foot), `apps/mobile/shell/mark.ts` (the mark as numbers, for the app and the build), `tools/legal.ts`, `content/legal/pages.css`.
+- **Languages:** five new texts in all 71 catalogues, written by machine. No native speaker has read them.
+- **Tests:** the tabs and their one step back, the glide and its absence with reduced motion, contrast in every theme and accent, "On this page", the public pages with scripts switched off, the mirrored frame in Arabic, and nothing wider than the screen at 320, 390, 834 and 1440 with text at 100 and 200 percent.
+
+## 28 December, Me and Settings joined with the legal pages (Claude)
+
+- **For a person:** Settings and "Me" are two pages, each with its own way in. "Your data" is two short lines, the policy, "Download a copy" and "Erase my data". The copy is a page that opens by a tap. Erasing works without a connection and says in two sentences what happened. Find in Settings knows everyday words ("delete", "dark mode", "nuts") in every language. "Me" shows what is cooking now, and says why dishes are hidden.
+- **Joined:** the legal pages, their layout and the glass kit switched off came from `claude/wonderful-newton-7jushj`. Settings keeps its own rows and leads to the policy, help, the terms and the licences. "Erase your data" is on "Your data", beside the policy.
+- **Legal texts:** the privacy policy, the erase page, the account page and help say what the joined app does, as version 2026-12-28.2. The terms did not change. See [docs/legal/README.md](../legal/README.md).
+- **Opening:** the making of the copy is fetched behind the first page and kept, so the code before the app opens stays under its limit (416 of 420 KiB).
+- **Languages:** twelve new texts, six of them lists of everyday words for Find, in all 71 catalogues, written by machine. No native speaker has read them.
+- **Not done:** nothing was tried on a phone or in WebKit. The voice sheet keeps its wording.

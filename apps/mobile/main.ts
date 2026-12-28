@@ -24,14 +24,17 @@ import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
 import { opensOnline, tellLost } from './settings/erase.ts'
 import { settingsAt } from './settings/index.ts'
+import { againName } from './settings/words.ts'
 import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
 import { chrome } from './shell/chrome.ts'
 import { followCloud } from './shell/cloud.ts'
+import { curtainUp } from './shell/curtain.ts'
 import { dock } from './shell/dock.ts'
 import { feel } from './shell/haptics.ts'
 import { isBeside, ME, meName, noteBehind, stepBack } from './shell/me.ts'
 import { morph, settle } from './shell/morph.ts'
+import { judgePace } from './shell/pace.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
 import { followPhone } from './shell/phone.ts'
@@ -157,7 +160,7 @@ function failure() {
               ),
       ),
       kitchen.erasedElsewhere
-        ? action(t('Start again', 'Magsimula muli', 'Ricomincia'), Refresh, () => {
+        ? action(againName(), Refresh, () => {
             history.replaceState(null, '', '#/')
             location.reload()
           })
@@ -258,7 +261,12 @@ function pageFor(
     case 'legal':
     case 'help': {
       const reading = readingAt(kind, id)
-      return reading && readingPage(reading)
+      if (!reading) return null
+      return readingPage(reading, (address) => {
+        // Another tab of the same page: the address is replaced, so Back still leaves in one step.
+        history.replaceState(history.state, '', address)
+        shownAt = address
+      })
     }
     default:
       return null
@@ -484,3 +492,5 @@ void speak(tongue, 'start')
   })
   .then(opened)
   .catch(failure)
+// Not behind the welcome: a film that plays is no page that is scrolled.
+void curtainUp().then(judgePace)

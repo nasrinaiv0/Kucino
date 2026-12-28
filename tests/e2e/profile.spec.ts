@@ -63,7 +63,9 @@ test.describe('Profile lifecycle', () => {
     await sheet.getByRole('button', { name: 'Erase it' }).click()
     // It used to say "No connection. Try again." and erase nothing at all.
     // Nothing is claimed for the server that it has not done.
-    await expect(sheet).toContainText('Erased on this device. Kucino’s server could not be reached.')
+    await expect(sheet).toContainText(
+      'Erased on this device. Kucino’s server will be told as soon as it can be reached.',
+    )
     await expect(sheet.getByText(SERVER_TOO)).toHaveCount(0)
     await expect(page.getByText('No connection. Try again.')).toHaveCount(0)
     expect(await page.evaluate(() => localStorage.getItem('kucino-diet'))).toBeNull()

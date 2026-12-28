@@ -1,11 +1,13 @@
 /** The last three groups of the settings: privacy, help, and what Kucino is. */
 import { Copyright, Document, Folder, Help, Info, ShieldCheck } from '../icons.ts'
+import { readingName } from '../legal/page.ts'
 import { clip } from '../shell/clip.ts'
 import { announce, t } from '../ui.ts'
-import { DATA, dataName } from './data.ts'
+import { DATA } from './data.ts'
 import { WORDS } from './everyday.ts'
 import { group, rowFor, rowTo } from './row.ts'
 import { release, releaseText } from './version.ts'
+import { dataName } from './words.ts'
 
 /** The app's papers. They are pages of the app itself, made elsewhere: the settings only lead there. */
 const PRIVACY = '#/legal/privacy'
@@ -52,7 +54,7 @@ export function papers() {
   })
   const policy = rowTo(PRIVACY, {
     glyph: ShieldCheck,
-    name: t('Privacy policy', 'Patakaran sa privacy', 'Informativa sulla privacy'),
+    name: readingName('privacy'),
     words: WORDS.policy(),
     about: t(
       'How Kucino handles what it knows about you',
@@ -72,7 +74,7 @@ export function papers() {
   })
   const terms = rowTo(TERMS, {
     glyph: Document,
-    name: t('Terms of use', 'Mga tuntunin ng paggamit', 'Condizioni d’uso'),
+    name: readingName('terms'),
     words: WORDS.terms(),
     about: t(
       'The rules for using Kucino',
@@ -82,7 +84,7 @@ export function papers() {
   })
   const licences = rowTo(LICENCES, {
     glyph: Copyright,
-    name: t('Licences', 'Mga lisensya', 'Licenze'),
+    name: readingName('licences'),
     words: WORDS.licences(),
     about: t(
       'Fonts, icons, code and recipes made by others',

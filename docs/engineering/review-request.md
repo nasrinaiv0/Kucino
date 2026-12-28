@@ -445,7 +445,7 @@ Also from 27 December, for security and privacy:
 - [ ] **Store switch.** `KUCINO_STORE` in `apps/native/ios/Navigation.swift` and `for_store` in `apps/native/android/build.py` replace the local test address with the live one. Can any path still reach a local address, plain HTTP or another host?
 - [ ] **Target 36 on Android.** Edge to edge, back gesture and large screens were not tried on Android 16.
 - [ ] **`ITSAppUsesNonExemptEncryption` is false**, because only standard encryption is used (HTTPS and the browser's own for the offline copy). Is that the right answer?
-- [ ] **`PrivacyInfo.xcprivacy` says nothing is collected**, yet hearts and cooked dishes reach the live server under a random number. The file and the store form must agree. A test pins the empty list, so change both.
+- [ ] **`PrivacyInfo.xcprivacy` said nothing is collected**, yet hearts and cooked dishes reach the live server under a random number. Since 28 December it declares a user ID, other user content and product interaction, and the test pins those (section 44). The store form must agree.
 - [ ] **YouTube's frame** may reach two of Google's advertising addresses (`apps/native/ios/Network.json`). Does "no tracking" hold?
 - [ ] **Two new keys on the device,** `kucino-loved` and `kucino-cooked`. Neither goes into iCloud. A list of cooked dishes can hint at how someone eats.
 - [ ] **Reminding the server** (`#remind` in `apps/mobile/data.ts`): one request for each heart it has lost, one after another, at the start. A profile that is no longer this person's stops it.
@@ -454,7 +454,7 @@ Also from 27 December, for security and privacy:
 ## 40. Speed (frontend, Claude's domain; for a reviewer who did not build it)
 
 - [ ] **`apps/mobile/shell/decode.ts` replaces `window.createImageBitmap`** for the glass kit, and only for pictures of this site. Can another library be surprised by it?
-- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Are its limits right on a real, older Android phone?
+- [ ] **`apps/mobile/shell/pace.ts` remembers on the device** that a phone was slow (`kucino-ui-pace`, a time and nothing else). Since 28 December it only decides on the light 3D model, and looks on from the first page. The glass kit is off for everybody. Are its limits right on a real, older Android phone?
 - [ ] **The 3D view shows its still picture until everything is ready** (`#ready` in `apps/mobile/viewer/stage.ts`). Is the wait acceptable on a slow phone?
 - [ ] **Field numbers.** LCP, INP and CLS were measured only in a slowed browser. Nothing collects them from real people, and doing so would need a privacy decision.
 
@@ -492,14 +492,14 @@ The owner asked for these directly on 28 December 2026, so a coding assistant wr
 
 - [ ] **Read the four texts** in `content/legal/documents.json` against the table of claims in docs/legal/README.md. Is any sentence untrue of the code, or true only on one platform?
 - [ ] **Rows marked "code only":** phone backup, the iCloud copy, the microphone and speech on the device. None was tried on a phone, and the policy states them.
-- [ ] **"The server does not write it to a log."** True of `apps/api`. What the web host logs was not looked at. The policy says the host's records are "not yet confirmed". Is that enough?
+- [ ] **"The server does not write it to a log."** True of `apps/api`. What the web host logs was not looked at. The policy says that Vercel records addresses with city and country, that the log it shows us is kept one day, and that no other period is known. This was read in search results only. Is it right, and is it enough?
 - [ ] **Allergies and diet:** the policy treats choosing an answer as permission, and names health and belief. Should the first questions ask a separate "yes" (`apps/mobile/diet/steps.ts`)?
-- [ ] **Erasing.** The texts now describe the app with the new settings pages (`work/ux`, section 45): the device is cleared at once, the server is told then or the next time it is reached, and a note of the random number stays for 7 days at most. They still say honestly that erasing reaches only the server that answers and that after the cookie's 7 days the app cannot reach the rows under the old number. A real database needs a keeping period and a clean-up first. **Read the texts against the merged app, not against this branch.**
-- [ ] **Erasing by hand.** The texts tell a person to send their random number to `dpo@nasrinai.com` when the app could not reach their rows. No tool erases by number. Is that promise one you can keep?
-- [ ] **"A copy of your data"** points to "Download a copy" in the new settings pages, to "Me" and to an e-mail address. Is that enough where a law gives a right to a copy?
+- [ ] **Erasing.** The texts now describe this app, not the new settings pages (`work/ux`): a connection is needed, the server is told first, the device is cleared after its answer, and without a connection nothing goes (`apps/mobile/settings/privacy.ts`, `Kitchen.leave` in `apps/mobile/data.ts`). A browser test erases for real (`tests/e2e/legal.spec.ts`). Is anything left on the device or the server that the erase page does not name?
+- [ ] **Requests by e-mail.** The texts say a person can ask `dpo@nasrinai.com` for a copy or for erasing, and that Kucino may not be able to tell which rows are theirs. Today it never can, since rows hang on a number worked out from the cookie. Is saying so enough where a law gives a right to a copy?
+- [ ] **"A copy of your data"** says there is no button for one today, points to "Me" and to the e-mail address. The new settings pages bring "Download a copy"; the texts must follow in the same release.
 - [ ] **"How your information is protected"** is new: HTTPS only, the cookie's marks, the number worked out from the key, nothing loaded from other addresses. It is the one place a text says "encrypted". The live site was read on 28 December: plain HTTP answered 301 to HTTPS with `Strict-Transport-Security`. Is every sentence of it true on the host?
 - [ ] **The AI reader "is switched off today".** True only while the three settings of `apps/api/reader.ts:23-26` are not all set on the live project. Nobody looked. Look before publishing, and make it a release rule: no reader setting without a new policy version first.
-- [ ] **Store forms must agree with the policy.** It says the server keeps saved and cooked dishes under a random number tied to a cookie, and that allergies and diet are sent with each plan and not kept. `apps/native/ios/PrivacyInfo.xcprivacy` still declares nothing, and `tests/native/check.py:189-191` holds that in place: change both together. Google's Data safety form and health declaration are not filled in.
+- [ ] **Store forms must agree with the policy.** It says the server keeps saved and cooked dishes under a random number tied to a cookie, and that allergies and diet are sent with each plan and not kept. `apps/native/ios/PrivacyInfo.xcprivacy` now declares a user ID, other user content and product interaction, each for the app to work, linked and not for tracking, and `tests/native/check.py` holds that. Are these the right three kinds for a random number in a cookie, and is "linked" right? Google's Data safety form and health declaration are not filled in; allergies and diet belong there as sent with a plan and not kept.
 - [ ] **"No tracking" beside YouTube.** The policy says YouTube "may load Google's advertising services" after play. The phone apps let two advertising addresses through inside the video frame.
 - [ ] **The terms set no governing law, no place for disputes and no limit of liability,** and say so. Is the responsibility section safe to publish as it stands?
 - [ ] **The terms and the first answer of help say Kucino "is not a medical device"** and gives no medical or nutrition advice, for Google's health rule. The store description needs the same sentence and does not have it.
@@ -508,9 +508,14 @@ The owner asked for these directly on 28 December 2026, so a coding assistant wr
 - [ ] **`tools/build.ts`:** the legal texts are a part of the code that is not in the first load, and that part is added to the offline list after the size check. Does anything else now slip past the check the same way?
 - [ ] **Licences:** `tools/licences.ts` leaves out `zod` and the AI company's kit because they run on the server only. The Apache text for the icons comes from `content/legal/apache-2.0.txt`, since the package has no licence file. Right?
 - [ ] **The pin:** `tests/unit/legal.test.ts` holds one SHA-256 for each text. The texts were never published, so these first fingerprints may still be replaced until the owner says yes. They were replaced once, after the review of 28 December.
-- [ ] **Two checks wait for the merge with the settings pages:** five button names are excused in the unit test until `apps/mobile/settings/erase.ts` exists, and one browser test is skipped until `apps/mobile/settings/papers.ts` does. Both must pass on the merged app.
+- [ ] **Nothing waits any more:** the unit test excuses no name and no browser test is skipped. When the new settings pages are merged, five texts must be rewritten for them (docs/legal/README.md, "Whoever merges the new settings pages").
+- [ ] **One message for two things:** erasing after the cookie ended while the app was open fails with "No connection. Try again." (`apps/mobile/settings/privacy.ts:33-38`). The texts say so. Should the app tell the two apart?
+- [ ] **Five links at the end of Settings** (`apps/mobile/settings/papers.ts`): Privacy policy, Terms of use, Erase your data, Licences, Help. Is "Erase your data" beside the button "Erase my data" clear enough for a store reviewer who looks for the way to delete?
 - [ ] **Both mailboxes** are unconfirmed, and every text sends people to them.
-- [ ] **Languages:** the legal texts are English only. The app says so in the person's language, in three languages so far.
+- [ ] **Languages:** the legal texts are English only. The app says so in the person's language. Above the English text it now lists each button the text names beside the words the app shows for it (`apps/mobile/legal/names.ts`). The public pages have no such list.
+- [ ] **After a second check, 28 December** (a reader who tried the texts in a browser). Changed in the texts: the country sent with a plan (time zone, else language), what YouTube learns after play, balanced macros in every list, what "Me", "AI Plan", "Planner" and "Settings" each show, a part about e-mail, a connection that breaks off while erasing, the app and each browser having their own data, and no claim that people wrote or checked the Filipino and Italian. Read each against docs/legal/README.md.
+- [ ] **Android says what listening does before the microphone question** (`apps/mobile/voice/controls.ts`, `apps/mobile/voice/told.ts`): one line, "Continue" and "Not now", shown until it has been accepted once on the device. It is the page's doing, not `Voice.java`'s. Is that enough for Google's rule on a disclosure before a permission, and does it come first on a real phone?
+- [ ] **Two store requirements are still open in the policy:** no sentence that providers give equal protection, and no keeping period for the server or the host. Neither can be written without the host's agreement.
 
 ## 50. Settings after review: erasing, iCloud and what a row shows (privacy, Codex's domain)
 
@@ -524,6 +529,7 @@ The legal pages are merged into this branch, so the rows of Settings open them. 
 - [x] **Done afterwards:** a second open tab is told that the data was erased (a message `{ erased: number }` on the channel `kucino-demo-profile`, before the old one), and the search hint is "Find".
 - [ ] **The privacy policy says something the code does not do.** It reads "The country your device’s time zone belongs to … This comes from the time zone setting." `placeOf()` in `apps/mobile/plan/wish.ts` knows three time zones (Manila, Rome, London) and otherwise sends the country of the browser's language. "Your data" now says "a country taken from your time zone or language". The pinned legal text in `content/legal/documents.json` was not changed here and has to follow.
 - [ ] **"Your data" still has five lines.** Each is true of the code as read on 28 December; the two about a plan became one, and "Kucino never asks where you are." stands alone. It names what a plan sends in general words ("what you asked for, your answers and allergies, the hour and a country"), not field by field; the policy has the list.
+
 ## 47. The last 110 recipes (food safety, allergens and halal, Codex's domain)
 
 (Sections 43 to 46 belong to work that is still on other branches.)
@@ -548,3 +554,9 @@ The owner's two new vegetarian menus and their North American book gave the dish
 - [ ] **Vegetarian** counts on labels: crema and sour cream without gelatine, tofu pockets and kimchi without fish, flatbread without lard, cheese without animal rennet.
 - [ ] **Things in a picture that the recipe leaves out:** cinnamon on the rellenitos, bread beside the caponata, coconut relish beside the pol roti, raw sprouts beside the pad thai.
 - [ ] **Rights:** the pictures are the owner's; how they were made is still to be confirmed.
+
+## 51. Legal texts, version 2026-12-28.2 (legal documents, Codex's domain)
+
+- **What changed:** the privacy policy, the erase page, the account page and help were reworded for the joined settings: erasing without a connection, the note of the random number, "Your data", "Download a copy", "Erase it", "Keep it", "Start again". The terms did not change. Every changed sentence is listed against its code in [docs/legal/README.md](../legal/README.md).
+- **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
+- **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.

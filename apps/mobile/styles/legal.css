@@ -1,56 +1,363 @@
-/* The pages to read: privacy, terms, erasing, licences and help. One calm column of words. */
+/*
+ * The pages to read: privacy, terms, erasing, licences and help. A plain top line, a card with the
+ * title, one bar of tabs, and a card for every part of the text. The cards are flat fills on the
+ * ground of the page. The public pages have the same layout (content/legal/pages.css).
+ */
 @layer legal {
-  /* The round arrow stands over the title, as on the settings. */
-  .reading .page-head {
+  .reading {
+    --edge: clamp(14px, 4vw, 56px);
+    --column: calc(44 * var(--letter));
+    --ground: var(--soft);
+    --sheet: var(--card);
+    --fill: var(--action);
+    --on-fill: var(--button);
+    --pad: clamp(15px, 4.15cqw, 26px);
+    --label: max(13px, 0.82 * var(--letter));
     display: grid;
-    gap: 6px;
-    margin-top: 58px;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--ground);
+    /* The reader's own size, as on the public pages, and not the app's size for this screen. */
+    font-size: var(--letter);
+    /* Figures of one width bring wide spaces with them, and here is much to read and nothing to add up. */
+    font-variant-numeric: normal;
   }
+  /* The darkest tone the app has, and cards one step lighter. */
+  :root[data-appearance="dark"] .reading {
+    --ground: var(--night);
+    --sheet: var(--paper);
+    --fill: var(--gold);
+    --on-fill: var(--paper);
+  }
+  /* The words never pass behind the clock here, so nothing is needed there. */
+  .reading::before {
+    display: none;
+  }
+
+  /* The top line: the way back as an arrow and a word, and the name in the middle. */
+  .reading-top {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding-top: calc(var(--top) + 6px);
+    margin-inline: max(var(--edge), (100% - var(--column)) / 2);
+  }
+  .reading-back {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 2px;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    margin-inline-start: -4px;
+    padding-inline-end: 8px;
+    border-radius: 14px;
+    color: var(--ink);
+    font-size: calc(0.875 * var(--letter));
+    font-weight: 520;
+    text-decoration: none;
+  }
+  /* Where it does not fit in one piece it falls to a second line, which is out of sight: the same
+     words are in the card right below. */
+  .reading-name {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    height: 1.3em;
+    overflow: hidden;
+    font-size: var(--letter);
+    font-weight: 590;
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+    white-space: nowrap;
+  }
+  .reading-name::before {
+    content: "";
+    height: 100%;
+  }
+
   .reading .page-scroll {
     --foot: max(14px, var(--bottom));
+    padding-top: 22px;
   }
   /* The whole text takes the keyboard, so its glow lies inside the page. */
   .reading .page-scroll:focus-visible {
     box-shadow: var(--focus-in);
   }
+  .reading .page-scroll > .reading-column {
+    margin-inline: max(var(--edge), (100% - var(--column)) / 2);
+  }
+  .reading-column,
   .reading-text,
-  .reading-text section,
+  .reading-card,
   .reading-licences {
     display: grid;
+    align-content: start;
     /* A long address never makes the page wider than the screen. */
     grid-template-columns: minmax(0, 1fr);
   }
+  .reading-column,
   .reading-text {
-    gap: 28px;
-    max-width: 40rem;
+    gap: clamp(12px, 2vw, 18px);
+  }
+  .reading-column {
+    container-type: inline-size;
+  }
+  .reading-text {
     user-select: text;
     -webkit-user-select: text;
   }
-  .reading-text section {
-    gap: 10px;
+  .reading-card {
+    gap: calc(0.7 * var(--letter));
+    padding: var(--pad);
+    border-radius: 22px;
+    background: var(--sheet);
   }
-  .reading-text h2 {
-    font-size: 1.12rem;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.012em;
-  }
-  .reading-text :is(p, li) {
+  .reading-card :is(h2, p, li) {
     overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  /* Whose page it is, its title and its day, and Kucino's own mark at the end. */
+  .reading-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.6 * var(--letter), 4cqw, 1.5 * var(--letter));
+  }
+  .reading-heading p {
+    color: var(--muted);
+    font-size: var(--label);
+    line-height: 1.45;
+  }
+  .reading-heading p:first-child {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .reading-heading h1 {
+    margin-block: calc(0.35 * var(--letter)) calc(0.4 * var(--letter));
+    font-size: clamp(1.28 * var(--letter), 4.8cqw, 1.75 * var(--letter));
+    font-weight: 740;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  /* A line tall while the day is still on its way, so nothing moves when it comes. */
+  .reading-day {
+    min-height: 1.45em;
+  }
+  .reading-brand {
+    display: flex;
+    align-items: center;
+    gap: calc(0.45 * var(--letter));
+    color: var(--ink);
+    font-size: calc(1.04 * var(--letter));
+    font-weight: 780;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+  }
+
+  /* One bar of three equal tabs. The fill glides to the one that is open. */
+  .reading-tabs {
+    --at: 0;
+    --gap: 3px;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--gap);
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--sheet);
+  }
+  .reading-tabs:has(> :nth-child(2)[aria-current]) {
+    --at: 1;
+  }
+  .reading-tabs:has(> :nth-child(3)[aria-current]) {
+    --at: 2;
+  }
+  .reading-tabs a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    padding: calc(0.3 * var(--letter));
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: var(--label);
+    font-weight: 680;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.18s var(--ease);
+  }
+  .reading-tabs a[aria-current] {
+    color: var(--on-fill);
+  }
+  .reading-fill {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    z-index: -1;
+    width: calc((100% - 8px - 2 * var(--gap)) / 3);
+    border-radius: 12px;
+    background: var(--fill);
+    transform: translateX(calc(var(--at) * (100% + var(--gap)) * var(--way, 1)));
+    transition: transform 0.5s var(--spring);
+    pointer-events: none;
+  }
+  [dir="rtl"] .reading-fill {
+    --way: -1;
+  }
+
+  /* The names of the parts. Shut it is a line on the ground, open it is a card. */
+  .reading-contents {
+    margin-block: -8px;
+    padding-inline: var(--pad);
+    border-radius: 22px;
+    font-size: var(--label);
+  }
+  .reading-contents[open] {
+    margin-block: 0;
+    padding-bottom: calc(0.75 * var(--letter));
+    background: var(--sheet);
+  }
+  .reading :is(.reading-contents, .reading-answers) summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(1 * var(--letter));
+    min-height: var(--tap);
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .reading summary::-webkit-details-marker {
+    display: none;
+  }
+  .reading summary > svg {
+    flex: none;
+    color: var(--muted);
+    transition: transform 0.3s var(--ease);
+  }
+  .reading [open] > summary > svg {
+    transform: rotate(180deg);
+  }
+  .reading .reading-contents ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    list-style: none;
+  }
+  .reading-contents button {
+    display: block;
+    width: 100%;
+    min-height: var(--tap);
+    padding: calc(0.5 * var(--letter)) 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* A part of the text: its number and heading, and its words in the quieter ink. */
+  .reading-text h2 {
+    border-radius: 8px;
+    font-size: clamp(0.97 * var(--letter), 2.85cqw, 1.16 * var(--letter));
+    font-weight: 720;
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    scroll-margin-top: var(--pad);
+  }
+  .reading-text section :is(p, li),
+  .reading-text details:not(.reading-contents) :is(p, li) {
+    color: var(--muted);
+    font-size: clamp(max(14px, 0.86 * var(--letter)), 2.4cqw, 0.997 * var(--letter));
+    line-height: 1.64;
+    letter-spacing: -0.005em;
+  }
+  .reading-card ul {
+    display: grid;
+    gap: calc(0.45 * var(--letter));
+    padding-inline-start: calc(1.15 * var(--letter));
   }
   /* English in a page that reads from the right: a long text starts at its own left edge. */
-  .reading-text :is(section, details)[dir="ltr"] {
+  .reading-text [dir="ltr"] {
     text-align: left;
   }
-  .reading-text ul {
-    display: grid;
-    gap: 8px;
-    padding-inline-start: 1.25rem;
-    line-height: 1.6;
+
+  /* The questions on one card, each a line that opens to its answer. */
+  .reading-answers {
+    gap: 0;
+    padding-block: 8px;
   }
-  .reading-dated {
-    display: grid;
-    gap: 2px;
+  .reading-answers details[open] {
+    padding-bottom: calc(1.1 * var(--letter));
+  }
+  .reading-answers :is(p, ul) + :is(p, ul) {
+    margin-top: calc(0.7 * var(--letter));
+  }
+  .reading .reading-answers summary {
+    min-height: 56px;
+  }
+  .reading-answers h2 {
+    font-weight: 660;
+  }
+
+  /* The foot: which version this is, and two quiet ways on. */
+  .reading-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 calc(1.4 * var(--letter));
+    padding-inline: var(--pad);
+    color: var(--muted);
+    font-size: var(--label);
+  }
+  .reading-end p {
+    flex: 1 0 100%;
+  }
+  .reading-end :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--tap);
+    min-height: var(--tap);
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 660;
+    text-align: start;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  /* The buttons a text names in English, each beside its name in the language of the app. */
+  .reading-text .reading-names {
+    gap: 6px;
+    padding: var(--pad);
+    list-style: none;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .reading-names li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .reading-names bdi {
+    font-weight: 650;
+    color: var(--ink);
   }
   /* An address is words to copy here: the phone apps open no mail. */
   .reading-address {
@@ -71,10 +378,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px 16px;
-    min-height: 64px;
-    padding: 10px 16px;
-    border-radius: var(--large);
-    background: var(--card);
+    min-height: 56px;
   }
   .reading-mail p {
     display: grid;
@@ -83,25 +387,31 @@
   .reading-text > .secondary {
     justify-self: start;
   }
+  .reading-text .secondary {
+    font-size: calc(0.98 * var(--letter));
+  }
   .reading-licences {
     gap: 8px;
   }
+  .reading-text > .quiet,
+  .reading-licence :is(small, .quiet) {
+    font-size: var(--label);
+  }
   .reading-licence {
     padding: 0 16px;
-    border-radius: var(--large);
-    background: var(--card);
+    border-radius: 22px;
+    background: var(--sheet);
   }
   .reading-licence summary {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     align-content: center;
     min-height: 64px;
     padding-block: 10px;
     line-height: 1.35;
     cursor: pointer;
     list-style: none;
-  }
-  .reading-licence summary::-webkit-details-marker {
-    display: none;
   }
   .reading-licence summary:focus-visible {
     border-radius: 12px;
@@ -110,16 +420,114 @@
     margin: 8px 0 0;
     padding-bottom: 16px;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: var(--label);
     line-height: 1.5;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  /* With little room, or very large text, the word beside the mark goes first. After that the
+     tabs lie under each other, and the mark goes as well. */
+  @container (max-width: 20em) {
+    .reading-brand span {
+      display: none;
+    }
+  }
+  @container (max-width: 16em) {
+    .reading-heading {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reading-brand {
+      display: none;
+    }
+    .reading-tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .reading-fill {
+      inset: 4px 4px auto;
+      width: auto;
+      height: calc((100% - 8px - 2 * var(--gap)) / 3);
+      /* A property of its own, so between the two forms the fill never leaves the bar. */
+      transform: none;
+      translate: 0 calc(var(--at) * (100% + var(--gap)));
+      transition-property: translate;
+    }
+  }
+  @media (forced-colors: active) {
+    .reading-tabs a[aria-current] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
   /* On its side a phone has no height to spare. */
   @media (min-width: 560px) and (max-height: 500px) {
-    .reading .page-head {
-      margin-top: 8px;
-      margin-inline-start: calc(var(--edge) + 56px);
+    .reading-top {
+      padding-top: var(--top);
+    }
+    .reading .page-scroll {
+      padding-top: 8px;
+    }
+  }
+  /*
+   * On paper only the words: no ways to press, dark letters on white, and all of the text, where
+   * the screen shows one window on it. The answers of Help stand open.
+   */
+  @media print {
+    :root:has(.reading) {
+      color-scheme: light;
+    }
+    :root:has(.reading),
+    :root:has(.reading) :is(body, #app) {
+      height: auto;
+      padding: 0;
+      overflow: visible;
+      background: #ffffff;
+    }
+    :root .reading,
+    :root[data-appearance="dark"] .reading {
+      --ground: #ffffff;
+      --sheet: #ffffff;
+      --ink: #1f1511;
+      --muted: #3b2f29;
+      --sub: #1f1511;
+      --pad: 0px;
+      --column: 100%;
+      --edge: 0px;
+      display: block;
+      height: auto;
+      color: var(--ink);
+    }
+    .reading .page-scroll {
+      height: auto;
+      overflow: visible;
+      padding: 0;
+    }
+    :is(.reading-top, .reading-tabs, .reading-contents),
+    .reading :is(.secondary, summary > svg),
+    .reading-end :is(a, button) {
+      display: none;
+    }
+    .reading-column,
+    .reading-text {
+      display: block;
+    }
+    .reading-card {
+      margin-bottom: 22px;
+    }
+    .reading :is(section, details, .reading-heading) {
+      break-inside: avoid;
+    }
+    .reading h2 {
+      break-after: avoid;
+    }
+    .reading-answers details {
+      padding-bottom: 16px;
+    }
+    .reading-answers ::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+    .reading :is(summary, .reading-mail) {
+      min-height: 0;
     }
   }
 }

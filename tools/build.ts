@@ -227,8 +227,9 @@ console.log(`${Math.ceil(waited / 1024)} KiB of code before the app opens`)
 if (waited > OPENING) throw new Error('Too much code before the app opens. What pulled it in?')
 // The legal texts are not part of the opening. They are fetched behind it and kept, so the
 // privacy policy, the terms and the help open later without a connection as well.
-for (const [name, output] of entries)
-  if (Object.keys(output.inputs).some((input) => input.startsWith('content/legal/'))) include(name)
+// So is the making of a copy of one's data, which must work without a connection as well.
+const kept = (input: string) => input.startsWith('content/legal/') || input === 'apps/mobile/settings/hand.ts'
+for (const [name, output] of entries) if (Object.keys(output.inputs).some(kept)) include(name)
 for (const name of needed) cache.push(`/${basename(name)}`)
 // A language's words are fetched when it is chosen and kept from then on, so that the app
 // still opens in that language with no connection. The other languages are never fetched.
