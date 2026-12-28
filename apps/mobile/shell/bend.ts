@@ -4,8 +4,8 @@
  * the page anyway. Nothing of the page is copied and nothing here runs while a finger scrolls.
  *
  * Only Chromium can do this: Android, and Chrome and Edge on a computer. Safari takes the rule and
- * draws no glass at all, so there and on a phone that falls behind the glass stays as it was. The
- * iPhone app has Apple's own.
+ * draws no glass at all, so there the glass draws what is behind it by itself (pane.ts). On a phone
+ * that falls behind it stays as it was. The iPhone app has Apple's own.
  */
 import { type Curve, curve } from './curve.ts'
 import { quiet } from './engine.ts'
@@ -23,7 +23,7 @@ type Look = Pick<Curve, 'depth'> & {
 }
 /** As deep and as strong for its size as React Bits' glass surface, which the owner chose. */
 const DEEPEST = 20
-const pane = (thin: number): Look => ({
+export const pane = (thin: number): Look => ({
   depth: Math.min(DEEPEST, thin * 0.25),
   reach: Math.min(thin * 0.5, DEEPEST * 3),
   blur: 2,
@@ -40,6 +40,15 @@ const SPARE = 0.25
 let shelf: SVGSVGElement | undefined
 const made = new Map<string, Promise<string>>()
 
+/** Safari, and every browser on an iPhone or iPad. Not the iPhone app, which has Apple's own glass. */
+function safari() {
+  const { userAgent } = navigator
+  return (
+    /AppleWebKit\//.test(userAgent) &&
+    !/Chrom(e|ium)\//.test(userAgent) &&
+    !window.webkit?.messageHandlers?.glass
+  )
+}
 export function bends() {
   return /Chrom(e|ium)\//.test(navigator.userAgent) && !quiet() && !wasSlow()
 }
@@ -143,6 +152,11 @@ function shape(surface: HTMLElement, kind: Kind) {
   return known
 }
 export function bend(surface: HTMLElement, kind: Kind = 'glass') {
+  if (safari() && kind === 'glass' && !quiet() && !wasSlow())
+    void import('./pane.ts').then(
+      ({ clear }) => clear(surface),
+      () => {},
+    )
   if (!bends()) return
   let latest = ''
   const place = async (size: string) => {

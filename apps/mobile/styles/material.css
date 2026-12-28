@@ -71,6 +71,42 @@
       inset 1px 1.5px 1px -0.5px #ffffff8c, inset -1px -1px 1px -0.5px #ffffff4d, inset 0 0 6px #ffffff1f,
       0 0 0 0.5px #00000066;
   }
+  /* The same in Safari, which cannot bend the page: a picture of what lies behind, bent as it is
+     drawn (shell/pane.ts). It has the veil in it. It fades in over the frosted glass, and only
+     then is that put away. */
+  .sight {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    color: var(--glass);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s var(--ease);
+  }
+  .sight.seen {
+    opacity: 1;
+    transition-duration: 0.24s;
+  }
+  .sight > canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+  }
+  .sight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--gleam);
+  }
+  .material.clear {
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--glow), var(--float);
+  }
   /* Small glass turns with what is behind it, and what stands on it turns with the glass. */
   :root:not([data-appearance="dark"]) .material[data-lg-tone="dark"] {
     --ink: var(--butter);
@@ -251,7 +287,8 @@
       background: var(--paper);
       backdrop-filter: none;
     }
-    .pane {
+    .pane,
+    .sight {
       display: none;
     }
   }
