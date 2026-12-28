@@ -40,9 +40,9 @@ export function troubleWords(why: Trouble) {
       )
     case 'away':
       return t(
-        'Signing in does not work right now. You can go on as a guest.',
-        'Hindi gumagana ang pag-sign in ngayon. Puwede kang magpatuloy bilang guest.',
-        'Ora non è possibile accedere. Puoi continuare come ospite.',
+        'Signing in does not work right now.',
+        'Hindi gumagana ang pag-sign in ngayon.',
+        'Ora non è possibile accedere.',
       )
   }
 }

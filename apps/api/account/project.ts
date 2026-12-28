@@ -9,8 +9,6 @@ export type Project = {
   /** `https://<project>.supabase.co`, nothing after it. Every request goes there and nowhere else. */
   origin: string
   key: string
-  /** The owner's address, trimmed and in small letters. Never leaves the server. */
-  admin: string | null
 }
 type Env = Readonly<Record<string, string | undefined>>
 
@@ -40,15 +38,10 @@ function origin(address: string, local: boolean) {
   return plain && url.protocol === 'https:' && !url.port && url.hostname.includes('.') ? url.origin : null
 }
 export const address = z.email().max(254)
-/** Unset, empty or not an address: nobody is admin. */
-export function adminOf(value: string | undefined) {
-  const read = address.safeParse((value ?? '').trim().toLowerCase())
-  return read.success ? read.data : null
-}
 
 /**
  * From the server's environment. All unset means that accounts are off, and so does anything
- * that cannot be read: Kucino then has guests only and behaves as it did before accounts.
+ * that cannot be read: nobody can sign in then, and Kucino behaves as it did before accounts.
  * `KUCINO_ACCOUNTS=off` switches them off without taking the other values away.
  */
 export function readProject(env: Env, local = false): Project | null {
@@ -60,5 +53,5 @@ export function readProject(env: Env, local = false): Project | null {
     console.warn('Kucino accounts are off: the address or the key of the project cannot be used')
     return null
   }
-  return { origin: at, key, admin: adminOf(env.KUCINO_ADMIN_EMAIL) }
+  return { origin: at, key }
 }

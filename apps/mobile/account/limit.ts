@@ -1,4 +1,4 @@
-/** What a guest is told at the end of what a guest may keep: once, plainly, and never while cooking. */
+/** What is said at the end of what is kept without signing in: once, plainly, and never while cooking. */
 
 import { count } from '../plan/words.ts'
 import { afterClose } from '../shell/after.ts'
@@ -40,14 +40,11 @@ export const heartsLimit = () =>
       n: count(theDoor().guest.saved),
     }),
   )
-/** `keep`: a whole week was made, and a guest may still keep the first days of it. */
+/** `keep`: a whole week was made, and its first days may still be kept. */
 export function daysLimit(keep?: () => void) {
   const n = count(theDoor().guest.plannedDays)
   limit(
-    fill(
-      t('Guests plan {n} days', 'Ang guest ay nagpaplano ng {n} araw', 'Gli ospiti pianificano {n} giorni'),
-      { n },
-    ),
+    fill(t('You can plan {n} days', 'Makakapagplano ka ng {n} araw', 'Puoi pianificare {n} giorni'), { n }),
     keep && { label: fill(t('Keep {n} days', 'Itago ang {n} araw', 'Tieni {n} giorni'), { n }), take: keep },
   )
 }

@@ -57,9 +57,7 @@ export class Accounts {
 
   #signed(claims: Claims, access: string): Signed {
     const { id, email, session, expires } = claims
-    // The address of the checked token against the owner's, which only the server knows. An
-    // address alone opens nothing: the token has to come from a code that was sent to it.
-    return { id, email, access, session, expires, admin: claims.byCode && email === this.#project.admin }
+    return { id, email, access, session, expires }
   }
   #keep(res: ServerResponse, session: Session, claims: Claims) {
     writeCookies(res, this.#secure, session, Math.max(1, Math.floor((claims.expires - this.#now()) / 1000)))

@@ -30,8 +30,6 @@ export type Ask = {
   origin: (country: string) => string
   /** What happens once every question is answered and kept. */
   done: () => void
-  /** What happens after that on a first visit, once. */
-  first?: () => void
 }
 
 /** Asks on a first visit. Where nothing can be kept it would ask at every start, so it does not. */
@@ -134,7 +132,6 @@ function open(ask: Ask, first: boolean, only?: number) {
     // The app is drawn again with the answers before it is shown.
     done()
     leave()
-    if (first) ask.first?.()
   }
   /** Someone goes to read the terms or the policy first. The questions come back when they do. */
   function read(href: string) {

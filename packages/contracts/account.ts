@@ -1,20 +1,20 @@
 import type { DayMenu } from './plan.ts'
 
 /**
- * What a guest may keep: so many saved dishes and so many planned days. Somebody signed in has no
- * such limit. The page holds a guest to it, because a guest's things are on the guest's own device.
- * The server only says the numbers, here and in the answer to `POST /v1/demo`.
+ * What somebody who is not signed in may keep: so many saved dishes and so many planned days.
+ * Somebody signed in has no such limit. The page holds to it, because without a sign-in the things
+ * are on the person's own device. The server only says the numbers, in the answer to `POST /v1/demo`.
  */
 export const GUEST = { saved: 20, plannedDays: 3 } as const
 
-/** Who is signed in. `admin` is all the page ever learns about who the admin is. */
-export type Person = { email: string; admin: boolean }
+/** Who is signed in. */
+export type Person = { email: string }
 
 /** Added to the answer of `POST /v1/demo`. */
 export type Door = {
-  /** Nobody is signed in: a guest. */
+  /** Nothing when nobody is signed in. */
   person: Person | null
-  /** Whether signing in is offered at all. Where it is not, there are only guests. */
+  /** Whether signing in is offered at all. Where it is not, nobody is held to a limit. */
   accounts: boolean
   guest: typeof GUEST
 }

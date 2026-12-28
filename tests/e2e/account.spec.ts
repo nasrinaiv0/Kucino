@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright'
 import { type Browser, expect, type Page, test } from '@playwright/test'
-import { ADMIN, doorway } from './doorway.ts'
+import { doorway } from './doorway.ts'
 
 const ANA = 'ana@kucino.test'
 type Doorway = Awaited<ReturnType<typeof doorway>>
@@ -105,30 +105,17 @@ test('signing out takes the person off this device and leaves the account whole'
   await signIn(page)
   await expect(page.locator('.me-swipe li')).toHaveCount(1)
 })
-test('a guest is asked for the admin email, and the right one opens everything', async ({ browser }) => {
+test('"Not now" under the sign-in leads back, and nothing speaks of a guest', async ({ browser }) => {
   const page = await device(browser)
   await page.goto(`${house.url}/#/profile`)
   await page.getByRole('link', { name: 'Sign in' }).click()
-  await button(page, 'Continue as guest').click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Are you the admin?')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sign in')
+  await expect(page.locator('.account-page')).not.toContainText(/guest|admin/i)
   await button(page, 'Not now').click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Me')
-
+  // An address nobody knows is answered like any other.
   await page.getByRole('link', { name: 'Sign in' }).click()
-  await button(page, 'Continue as guest').click()
-  await page.getByRole('textbox', { name: 'Admin email' }).fill(ADMIN)
-  await button(page, 'Send code').click()
-  await expect.poll(() => house.supabase.mail.get(ADMIN)).toBeTruthy()
-  await page.getByRole('textbox', { name: 'Code' }).fill(house.supabase.mail.get(ADMIN) ?? '')
-  await button(page, 'Sign in').click()
-  await page.getByRole('link', { name: `Account ${ADMIN}` }).click()
-  await expect(page.getByText('Admin: everything is open.')).toBeVisible()
-})
-test('a wrong admin email gets the very same answer', async ({ browser }) => {
-  const page = await device(browser)
-  await page.goto(`${house.url}/#/account`)
-  await button(page, 'Continue as guest').click()
-  await page.getByRole('textbox', { name: 'Admin email' }).fill('someone@kucino.test')
+  await page.getByRole('textbox', { name: 'Email' }).fill('someone@kucino.test')
   await button(page, 'Send code').click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Enter the code')
   await expect(page.getByText('We sent it to someone@kucino.test.')).toBeVisible()
@@ -183,29 +170,29 @@ test('deleting the account is asked twice and takes everything', async ({ browse
     ),
   ).toEqual([])
 })
-test('a guest keeps three days, and hears so once a fourth is planned', async ({ browser }) => {
+test('without signing in three days are kept, and the fourth says so plainly', async ({ browser }) => {
   const three = Object.fromEntries([0, 1, 2].map((day) => [ahead(day), { dinner: 'adobo' }]))
   const page = await device(browser, { 'kucino-week': JSON.stringify(three) })
   await page.goto(`${house.url}/#/planner`)
   await page.locator(`[data-slot="${ahead(3)} dinner"]`).evaluate((node: HTMLElement) => node.click())
   await page.locator('.pick').first().click()
-  await expect(page.getByRole('heading', { name: 'Guests plan 3 days' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'You can plan 3 days' })).toBeVisible()
+  await expect(button(page, 'Sign in')).toBeFocused()
   await button(page, 'Not now').click()
+  // What was kept before stays.
   expect(
     await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('kucino-week') ?? '{}')).length),
   ).toBe(3)
 })
-test('a first visit is asked once, and a guest goes on', async ({ browser }) => {
+test('nobody is asked to sign in when the app opens', async ({ browser }) => {
   const page = await device(browser, { 'kucino-diet': '' })
   await page.goto(`${house.url}/`)
   await button(page, 'Anything').click()
   await button(page, 'No allergies').click()
   await button(page, 'All countries').click()
-  await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toBeVisible()
-  await button(page, 'Continue as guest').click()
-  await button(page, 'Not now').click()
   await expect(page.locator('main.home')).toBeVisible()
   await expect(page).toHaveURL(/\/(#\/)?$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Sign in' })).toHaveCount(0)
   await page.reload()
   await expect(page.locator('main.home')).toBeVisible()
   await expect(page).toHaveURL(/\/(#\/)?$/)

@@ -9,8 +9,6 @@ export type Claims = {
   email: string
   /** In milliseconds. */
   expires: number
-  /** Whether this very sign-in was by a code sent to the address, and not in some other way. */
-  byCode: boolean
   /** The sign-in this token belongs to, which it keeps when renewed. */
   session: string | null
 }
@@ -25,7 +23,6 @@ const said = z.object({
   role: z.literal('authenticated'),
   email: z.email().max(254),
   is_anonymous: z.boolean().optional(),
-  amr: z.array(z.object({ method: z.string() })).optional(),
   session_id: z.uuid().optional(),
 })
 const published = z.object({ keys: z.array(z.unknown()).max(64) })
@@ -135,7 +132,7 @@ export class Keys {
         : verify('sha256', signed, key, signature)
     const claims = good ? said.safeParse(read(second)) : null
     if (!claims?.success) return null
-    const { iss, aud, exp, sub, email, is_anonymous, amr, session_id } = claims.data
+    const { iss, aud, exp, sub, email, is_anonymous, session_id } = claims.data
     if (
       iss !== `${this.#project.origin}/auth/v1` ||
       ![aud].flat().includes('authenticated') ||
@@ -143,12 +140,6 @@ export class Keys {
       is_anonymous === true
     )
       return null
-    return {
-      id: sub,
-      email: email.trim().toLowerCase(),
-      expires: exp * 1000,
-      byCode: amr?.some(({ method }) => method === 'otp') ?? false,
-      session: session_id ?? null,
-    }
+    return { id: sub, email: email.trim().toLowerCase(), expires: exp * 1000, session: session_id ?? null }
   }
 }

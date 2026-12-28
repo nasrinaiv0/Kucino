@@ -22,11 +22,7 @@ export async function kucino(t: After, project: Project | null, clock?: () => nu
   assert(at && typeof at === 'object')
   return `http://127.0.0.1:${at.port}`
 }
-export const projectOf = (supabase: StandIn, admin: string | null = null): Project => ({
-  origin: supabase.origin,
-  key: supabase.key,
-  admin,
-})
+export const projectOf = (supabase: StandIn): Project => ({ origin: supabase.origin, key: supabase.key })
 
 /** Everything any server answered, to search afterwards for what must never be said. */
 export const heard: string[] = []
@@ -90,7 +86,7 @@ export function visitor(url: string, from = '') {
     async open() {
       const answer = await it.ask('/v1/demo', 'POST', {})
       assert.equal(answer.status, 200, answer.text)
-      const said = answer.json as { account: string; person: { email: string; admin: boolean } | null }
+      const said = answer.json as { account: string; person: { email: string } | null }
       it.profile = said.account
       return said
     },

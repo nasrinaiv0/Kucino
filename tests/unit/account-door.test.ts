@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { afterEach, test } from 'node:test'
 import {
   closed,
   daysFull,
   firstDays,
   heartsFull,
-  isGuest,
+  limited,
   readDoor,
   setDoor,
 } from '../../apps/mobile/account/door.ts'
@@ -14,11 +15,11 @@ import { GUEST } from '../../packages/contracts/account.ts'
 afterEach(() => setDoor(closed()))
 const days = (...names: string[]) => Object.fromEntries(names.map((name) => [name, { dinner: 'adobo' }]))
 
-test('where nobody can sign in, nobody is held to what a guest may keep', () => {
-  assert.deepEqual([isGuest(), heartsFull(500)], [false, false])
+test('where nobody can sign in, nobody is held to a limit', () => {
+  assert.deepEqual([limited(), heartsFull(500)], [false, false])
   assert.equal(daysFull(days(), days('1', '2', '3', '4', '5')), false)
 })
-test('a guest keeps 20 dishes and 3 days, and what was there before stays', () => {
+test('without signing in 20 dishes and 3 days are kept, and what was there before stays', () => {
   setDoor({ person: null, accounts: true, guest: GUEST })
   assert.deepEqual([heartsFull(19), heartsFull(20)], [false, true])
   assert.equal(daysFull(days('1', '2'), days('1', '2', '3')), false)
@@ -31,15 +32,25 @@ test('a guest keeps 20 dishes and 3 days, and what was there before stays', () =
   ])
 })
 test('somebody signed in has no limit', () => {
-  setDoor({ person: { email: 'ana@kucino.test', admin: false }, accounts: true, guest: GUEST })
-  assert.deepEqual([isGuest(), heartsFull(500)], [false, false])
+  setDoor({ person: { email: 'ana@kucino.test' }, accounts: true, guest: GUEST })
+  assert.deepEqual([limited(), heartsFull(500)], [false, false])
   assert.equal(daysFull(days(), days('1', '2', '3', '4')), false)
 })
 test('the copy of the door on the device is read with care', () => {
   for (const odd of [null, 7, 'x', {}, { person: { email: 'a@b.c', admin: true } }])
     assert.deepEqual(readDoor(odd), closed())
   assert.deepEqual(readDoor({ accounts: true, person: { email: 5, admin: true } }).person, null)
-  assert.deepEqual(readDoor({ accounts: true, person: { email: 'a@b.c', admin: 'yes' } }).person, {
-    ...{ email: 'a@b.c', admin: false },
+  // What an older copy still says beside the address is not carried on.
+  assert.deepEqual(readDoor({ accounts: true, person: { email: 'a@b.c', admin: true } }).person, {
+    email: 'a@b.c',
   })
+})
+test('no text of the app speaks of a guest or an admin', () => {
+  // A catalogue holds the English of every text, and the tests fail when one is missing from it.
+  const texts = Object.keys(JSON.parse(readFileSync('apps/mobile/locales/de.json', 'utf8')))
+  assert.ok(texts.length > 500)
+  assert.deepEqual(
+    texts.filter((text) => /\bguests?\b|\badmin/i.test(text)),
+    [],
+  )
 })

@@ -2,6 +2,17 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+## 29 December, signing in without a guest or an admin (Claude)
+
+Newest first from here on: the entries below this one are in the order they were written.
+
+- Owner, 29 December: "no guest no admin. Just implement the signing in features. But user can use the app without signing in but limited." This stage changes no database and uses only the tables already applied. It stays switched off while the project is not named in the environment.
+- The admin is gone: the page "Are you the admin?", `KUCINO_ADMIN_EMAIL`, `admin` in the contract and in every test, and the reading of `amr` that only served it (`apps/api/account/project.ts`, `token.ts`, `door.ts`, `routes.ts`, `packages/contracts/account.ts`).
+- The word "guest" is gone from every text a person sees, in the code's three languages and the 71 catalogues: six texts removed, two added ("Signing in does not work right now.", cut from the line each catalogue already had; "You can plan {n} days", written by machine like the rest and read by no native speaker). `node tools/locales.ts` prints nothing. A unit test fails if a text speaks of a guest or an admin again.
+- Nobody is asked to sign in when the app opens: the door after the first questions and `greet` are removed from `apps/mobile/main.ts`. Sign-in is the address, then the code, with a quiet "Not now" under it that leads back. The rows "Sign in" / "Account" in Me and Settings are as before, and so is deleting the account.
+- Without signing in 20 hearts and 3 planned days are kept. At the limit the sheet names it ("You saved 20 dishes", "You can plan 3 days") and offers "Sign in" and "Not now". What was kept before stays.
+- Evidence at this commit: `npm test` 624 of 624 (623 before, one new); `tests/e2e/account.spec.ts` in Chromium 11 of 11 against the stand-in (390 wide, and 320/390 dark/834 for the scan); typecheck clean; lint 49 warnings as before, no error; 405 KiB of code before the app opens. Not run: the other browser tests, WebKit, any phone, any real project.
+
 ## 20–21 December 2026, foundation
 
 - Inspected both upstream branch trees, merged architecture PR #1 and the complete design and requirements set. Baseline e19b8b7eb57f364e2c4b6b4ccb9cfb948685ebc2. Scoped Codex ownership was explicitly authorized. No application code existed. Added the isolated Node 24 TypeScript workspace, exact dependency lock, formatter, strict compiler settings, build exclusions and contract tests. No project secrets or production endpoints.

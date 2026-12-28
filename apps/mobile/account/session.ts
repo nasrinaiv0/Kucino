@@ -28,7 +28,7 @@ async function outcome<T>(asked: Promise<T>): Promise<Outcome<T>> {
 export const sendCode = (email: string) => outcome(request<{ sent: true }>('account/code', 'POST', { email }))
 export async function enter(kitchen: Kitchen, email: string, code: string) {
   const answer = await outcome(request<{ person: Person }>('account/enter', 'POST', { email, code }))
-  // Everything on the screen was asked for as a guest. The app starts again as this person.
+  // Everything on the screen was asked for before signing in. The app starts again as this person.
   if (answer.done) await kitchen.handOver()
   return answer
 }

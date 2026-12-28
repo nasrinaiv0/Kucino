@@ -7,12 +7,11 @@ import { app } from '../../apps/api/server.ts'
 import { standIn } from '../integration/supabase.ts'
 import { projectOf } from '../integration/visitor.ts'
 
-export const ADMIN = 'owner@kucino.test'
 export async function doorway() {
   const supabase = await standIn()
   let ahead = 0
   const clock = () => Date.now() + ahead
-  const server = app({ db: ':memory:', accounts: projectOf(supabase, ADMIN), pace: 60, clock })
+  const server = app({ db: ':memory:', accounts: projectOf(supabase), pace: 60, clock })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   const at = server.address()

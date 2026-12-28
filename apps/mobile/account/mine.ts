@@ -66,7 +66,7 @@ function deleteSheet(kitchen: Kitchen) {
   )
   keep.focus({ preventScroll: true })
 }
-export function mine(kitchen: Kitchen, { email, admin }: Person) {
+export function mine(kitchen: Kitchen, { email }: Person) {
   const said = el('p', 'account-said')
   said.setAttribute('role', 'alert')
   const out = button(
@@ -86,16 +86,6 @@ export function mine(kitchen: Kitchen, { email, admin }: Person) {
     'div',
     'account-step',
     el('p', 'account-who', email),
-    admin &&
-      el(
-        'p',
-        '',
-        t(
-          'Admin: everything is open. There are no paid plans yet.',
-          'Admin: bukas ang lahat. Wala pang bayad na plan.',
-          'Amministratore: è tutto aperto. Non ci sono ancora piani a pagamento.',
-        ),
-      ),
     el(
       'p',
       'quiet',

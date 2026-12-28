@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict'
 import { createHmac } from 'node:crypto'
 import { test } from 'node:test'
-import { adminOf, readProject } from '../../apps/api/account/project.ts'
+import { readProject } from '../../apps/api/account/project.ts'
 import { ask } from '../../apps/api/account/wire.ts'
 import { ACCOUNT_ERRORS, GUEST } from '../../packages/contracts/account.ts'
 import { standIn } from './supabase.ts'
@@ -16,9 +16,8 @@ const OWNER = 'owner@kucino.test'
 const code = (answer: { json: unknown }) => (answer.json as { code: string }).code
 const MINUTE = 60_000
 
-test('without a project there are only guests, and nothing else changes', async (t) => {
+test('without a project nobody can sign in, and nothing else changes', async (t) => {
   assert.equal(readProject({}), null)
-  assert.equal(readProject({ KUCINO_ADMIN_EMAIL: OWNER }), null)
   const guest = visitor(await kucino(t, null))
   const answer = await guest.ask('/v1/demo', 'POST', {})
   const said = answer.json as Record<string, unknown>
@@ -51,9 +50,7 @@ test('the project is named by its plain https address and a publishable key, or 
   assert.deepEqual(readProject(good), {
     origin: 'https://abcdefgh.supabase.co',
     key: good.KUCINO_SUPABASE_KEY,
-    admin: null,
   })
-  assert.equal(readProject({ ...good, KUCINO_ADMIN_EMAIL: '  Owner@Kucino.Test ' })?.admin, OWNER)
   assert.equal(readProject({ ...good, KUCINO_ACCOUNTS: 'off' }), null)
   const secret = `sb_secret_${'x'.repeat(30)}`
   const allPowerful = `e30.${Buffer.from('{"role":"service_role"}').toString('base64url')}.sig`
@@ -75,15 +72,13 @@ test('the project is named by its plain https address and a publishable key, or 
   )
   assert.equal(warned.length, bad.length)
   assert.doesNotMatch(warned.join(' '), /supabase\.co|sb_|service_role/)
-  for (const none of [undefined, '', ' ', 'owner', 'a@b', `${'a'.repeat(250)}@kucino.test`])
-    assert.equal(adminOf(none), null)
 })
 
 test('a code signs in; the page gets cookies it cannot read, and no token', async (t) => {
   const supabase = await standIn()
   t.after(supabase.close)
   let ahead = 0
-  const url = await kucino(t, projectOf(supabase, OWNER), () => Date.now() + ahead)
+  const url = await kucino(t, projectOf(supabase), () => Date.now() + ahead)
   const page = visitor(url)
   const guest = await page.open()
   assert.equal(guest.person, null)
@@ -101,7 +96,7 @@ test('a code signs in; the page gets cookies it cannot read, and no token', asyn
   assert.match(mailed ?? '', /^[0-9]{8}$/)
   const entered = await page.ask('/v1/account/enter', 'POST', { email: ANA, code: mailed })
   assert.equal(entered.status, 200, entered.text)
-  assert.deepEqual(entered.json, { account: supabase.id(ANA), person: { email: ANA, admin: false } })
+  assert.deepEqual(entered.json, { account: supabase.id(ANA), person: { email: ANA } })
   assert.deepEqual(
     entered.cookies.map((one) => one.replace(/=[^;]+/, '=…').replace(/Max-Age=\d+/, 'Max-Age=n')),
     [
@@ -113,7 +108,7 @@ test('a code signs in; the page gets cookies it cannot read, and no token', asyn
   assert.equal((await page.ask('/v1/me/bookmarks')).status, 401)
   page.profile = supabase.id(ANA) ?? ''
   const signed = await page.open()
-  assert.deepEqual([signed.account, signed.person], [supabase.id(ANA), { email: ANA, admin: false }])
+  assert.deepEqual([signed.account, signed.person], [supabase.id(ANA), { email: ANA }])
   assert.deepEqual((await page.ask('/v1/me/bookmarks')).json, [])
 
   // A code is used once. Ten minutes on, the same wrong code is an old one.
@@ -152,14 +147,14 @@ test('a hosted copy keeps the tokens in __Host- cookies', async (t) => {
   ])
 })
 
-test('every address gets the same answer in the same time, and only a code makes an admin', async (t) => {
+test('every address gets the same answer in the same time, and a token cannot say who somebody is', async (t) => {
   const supabase = await standIn()
   t.after(supabase.close)
-  const url = await kucino(t, projectOf(supabase, OWNER), undefined, 200)
+  const url = await kucino(t, projectOf(supabase), undefined, 200)
   const known = visitor(url)
   await known.open()
   await known.signIn(supabase, 'known@kucino.test')
-  // The stand-in is slow for an address it never saw and for the owner's, as a real one might be.
+  // The stand-in is slow for an address it never saw and for another, as a real one might be.
   supabase.slow.set('new@kucino.test', 150).set(OWNER, 90)
   const times: number[] = []
   const answers: string[] = []
@@ -176,35 +171,23 @@ test('every address gets the same answer in the same time, and only a code makes
   )
   assert.ok(Math.min(...times) >= 195, 'the answer comes before its time')
 
-  const owner = visitor(url)
-  await owner.open()
-  const entered = await owner.ask('/v1/account/enter', 'POST', {
-    email: OWNER,
-    code: supabase.mail.get(OWNER),
+  // What a token says of its person beside the address counts for nothing.
+  const session = JSON.parse(
+    Buffer.from((known.jar.get('kucino-in') ?? '').split('.')[1] ?? '', 'base64url').toString(),
+  )
+  const page = visitor(url)
+  page.jar.set(
+    'kucino-in',
+    supabase.token({
+      ...session,
+      user_metadata: { email: OWNER, admin: true },
+      app_metadata: { admin: true },
+    }),
+  )
+  page.profile = String(session.sub)
+  assert.deepEqual(((await page.ask('/v1/demo', 'POST', {})).json as { person: unknown }).person, {
+    email: 'known@kucino.test',
   })
-  assert.deepEqual(entered.json, { account: supabase.id(OWNER), person: { email: OWNER, admin: true } })
-  owner.profile = supabase.id(OWNER) ?? ''
-  assert.deepEqual((await owner.open()).person, { email: OWNER, admin: true })
-  assert.deepEqual((await known.open()).person, { email: 'known@kucino.test', admin: false })
-
-  // The owner's address in a token that did not come from a code (a password, were they ever
-  // turned on in the dashboard) is a person and no admin. What user_metadata says counts for nothing.
-  const session = (page: ReturnType<typeof visitor>) =>
-    JSON.parse(Buffer.from((page.jar.get('kucino-in') ?? '').split('.')[1] ?? '', 'base64url').toString())
-  const told = async (claims: Record<string, unknown>) => {
-    const page = visitor(url)
-    page.jar.set('kucino-in', supabase.token(claims))
-    page.profile = String(claims.sub)
-    return ((await page.ask('/v1/demo', 'POST', {})).json as { person: unknown }).person
-  }
-  const byPassword = { ...session(owner), amr: [{ method: 'password' }], user_metadata: { admin: true } }
-  assert.deepEqual(await told(byPassword), { email: OWNER, admin: false })
-  const pretender = {
-    ...session(known),
-    user_metadata: { email: OWNER, admin: true },
-    app_metadata: { admin: true },
-  }
-  assert.deepEqual(await told(pretender), { email: 'known@kucino.test', admin: false })
 })
 
 test('codes are not asked for, or guessed, without end', async (t) => {

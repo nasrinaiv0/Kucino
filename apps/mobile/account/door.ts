@@ -1,5 +1,5 @@
 /**
- * Whether signing in is offered here, who is signed in, and what a guest may keep. The kitchen
+ * Whether signing in is offered here, who is signed in, and what is kept without signing in. The kitchen
  * says it once the server has (data.ts); the pages only read it. Where nobody can sign in, there
  * are no limits: nobody is told to sign in where that cannot be done.
  */
@@ -21,16 +21,17 @@ export function readDoor(kept: unknown): Door {
   const person: unknown = Reflect.get(kept, 'person')
   const email: unknown = typeof person === 'object' && person !== null ? Reflect.get(person, 'email') : null
   if (!accounts || typeof email !== 'string') return { ...closed(), accounts }
-  return { ...closed(), accounts, person: { email, admin: Reflect.get(person ?? {}, 'admin') === true } }
+  return { ...closed(), accounts, person: { email } }
 }
-export const isGuest = () => door.accounts && !door.person
-export const heartsFull = (saved: number) => isGuest() && saved >= door.guest.saved
-/** Whether a guest would plan more days than a guest keeps. Days that were there before stay theirs. */
+/** Held to the limits: signing in is offered here, and this person has not. */
+export const limited = () => door.accounts && !door.person
+export const heartsFull = (saved: number) => limited() && saved >= door.guest.saved
+/** Whether more days would be planned than are kept without signing in. Days that were there before stay. */
 export const daysFull = (before: Dated, after: Dated) =>
-  isGuest() &&
+  limited() &&
   Object.keys(after).length > door.guest.plannedDays &&
   Object.keys(after).some((day) => !before[day])
-/** The days a guest may keep of a new week: what was planned already, then the earliest. */
+/** The days that may be kept of a new week: what was planned already, then the earliest. */
 export function firstDays(before: Dated, after: Dated): Dated {
   const days = Object.keys(after).sort((a, b) => Number(!before[a]) - Number(!before[b]) || (a < b ? -1 : 1))
   const room = Math.max(door.guest.plannedDays, days.filter((day) => before[day]).length)

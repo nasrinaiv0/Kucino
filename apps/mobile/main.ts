@@ -1,6 +1,6 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
-import { ACCOUNT, isGuest, theDoor } from './account/door.ts'
+import { theDoor } from './account/door.ts'
 import { quantityLabel } from './amounts.ts'
 import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
@@ -461,31 +461,13 @@ function disconnected() {
   screen?.refresh?.()
 }
 /** Answers change which dishes there are. "Me" and the settings follow in place, any other page is made again. */
-let redrawn = Promise.resolve()
 const asking: Ask = {
   kitchen,
   origin,
   done: () => {
     if (beside) screen?.refresh?.()
-    else if (kitchen.every.length) redrawn = route()
+    else if (kitchen.every.length) void route()
   },
-  // Only once the page behind is drawn: it notes its own address, and the arrow leads back to it.
-  first: () => {
-    void redrawn.then(() => {
-      greeting = true
-      greet()
-    })
-  },
-}
-/**
- * Where people can sign in, a first visit to Home is asked once whether it wants to, after the
- * first questions. "Continue as guest" is there as well, and a dish somebody was sent opens at once.
- */
-let greeting = false
-function greet() {
-  if (!greeting || !shownAt) return
-  greeting = false
-  if (isGuest() && here() === '#/') location.hash = ACCOUNT
 }
 /**
  * The first questions, once. Without a connection they wait for the dishes: their pictures
@@ -517,7 +499,6 @@ async function begin() {
   question()
   followCloud(kitchen, () => void route())
   await route()
-  greet()
   if (theDoor().person) void import('./week/sync.ts').then(({ followWeek }) => followWeek(kitchen))
   void comingSoon()
 }

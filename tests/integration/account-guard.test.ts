@@ -290,7 +290,7 @@ test('a project that does not take the key signs nobody out and tells no tales',
   assert.equal((await page.ask('/v1/me/bookmarks')).status, 200)
   // "Is this person still there?" answered with the wrong key is no "gone" either.
   supabase.refuse.set('/auth/v1/user', 401)
-  assert.deepEqual((await page.open()).person, { email: ANA, admin: false })
+  assert.deepEqual((await page.open()).person, { email: ANA })
   assert.equal(page.profile, id)
   assert.ok(page.jar.has('kucino-stay'))
   assert.equal(what(await page.ask('/v1/account', 'DELETE')), '503 accounts_unavailable')
@@ -381,7 +381,7 @@ test('one key the server cannot read does not cost the keys it can', async (t) =
     supabase.otherKeys.push(key)
     const page = visitor(await kucino(t, projectOf(supabase)))
     await page.open()
-    assert.deepEqual((await page.signIn(supabase, ANA)).person, { email: ANA, admin: false }, name)
+    assert.deepEqual((await page.signIn(supabase, ANA)).person, { email: ANA }, name)
   }
   // With no usable key at all, nobody can be told from a forger: that is "away", for everybody.
   const supabase = await standIn()

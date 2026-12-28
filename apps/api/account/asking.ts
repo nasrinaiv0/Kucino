@@ -42,7 +42,7 @@ export class Asking {
 
   /**
    * Sends a code. The answer, and the time it takes, are the same for an address that has an
-   * account, for one that has none and for the owner's: nothing here looks at which it is.
+   * account and for one that has none: nothing here looks at which it is.
    *
    * "Too soon" is said only for what this caller did itself. That others asked for the same
    * address is never said: then nothing is sent, and the answer is the same as when it was.

@@ -13,7 +13,7 @@ const TRAVEL = 22
 /** The step reached, so that a look into the mailbox or the privacy policy does not lose it. */
 let reached: Step = { at: 'email', email: '' }
 
-export function accountPage(kitchen: Kitchen, back: HTMLElement, guest: () => void): Page {
+export function accountPage(kitchen: Kitchen, back: HTMLElement, later: () => void): Page {
   const { person } = theDoor()
   const title = el('h1', '', person ? accountName() : signInName())
   title.tabIndex = -1
@@ -26,9 +26,9 @@ export function accountPage(kitchen: Kitchen, back: HTMLElement, guest: () => vo
     const next = shown(step, {
       kitchen,
       go,
-      guest() {
+      later() {
         reached = { at: 'email', email: '' }
-        guest()
+        later()
       },
     })
     dispose = next.dispose

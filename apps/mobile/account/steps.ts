@@ -1,7 +1,6 @@
 /**
- * Signing in, one question at a time: the address, then the code that was sent to it. The admin
- * comes in by the same two steps. The answer is the same for every address, so nobody can find
- * out here whose address is known, or which is the admin's.
+ * Signing in, one question at a time: the address, then the code that was sent to it. The answer
+ * is the same for every address, so nobody can find out here whose address is known.
  */
 import type { Kitchen } from '../data.ts'
 import { startAgain } from '../shell/after.ts'
@@ -10,10 +9,7 @@ import { signInName } from './names.ts'
 import { enter, sendCode, type Trouble } from './session.ts'
 import { notNow, troubleWords } from './words.ts'
 
-export type Step =
-  | { at: 'email'; email: string }
-  | { at: 'admin'; email: string }
-  | { at: 'code'; email: string; from: 'email' | 'admin'; sent: number }
+export type Step = { at: 'email'; email: string } | { at: 'code'; email: string; sent: number }
 /** The server lets the same address ask again after this long. */
 const AGAIN = 60_000
 /** Kucino's codes have eight digits; the server takes six to ten. */
@@ -25,8 +21,8 @@ type Shown = { title: string; body: HTMLElement; field: HTMLInputElement; dispos
 type Doing = {
   kitchen: Kitchen
   go: (step: Step, side: number) => void
-  /** Goes on as a guest. */
-  guest: () => void
+  /** "Not now": back to where the person came from. */
+  later: () => void
 }
 function field(name: string, set: Partial<HTMLInputElement>) {
   const input = el('input', 'account-field')
@@ -66,11 +62,8 @@ function form(input: HTMLInputElement, press: string, send: (value: string) => P
 }
 const quiet = (label: string, press: () => void) => button('plain', null, press, label)
 
-function address(step: Extract<Step, { at: 'email' | 'admin' }>, { go, guest }: Doing): Shown {
-  const admin = step.at === 'admin'
-  const name = admin
-    ? t('Admin email', 'Email ng admin', 'Email dell’amministratore')
-    : t('Email', 'Email', 'Email')
+function address(step: Extract<Step, { at: 'email' }>, { go, later }: Doing): Shown {
+  const name = t('Email', 'Email', 'Email')
   const input = field(name, {
     ...{ type: 'email', name: 'email', autocomplete: 'email', inputMode: 'email' },
     ...{ enterKeyHint: 'send', placeholder: name, value: step.email, maxLength: 254 },
@@ -80,31 +73,25 @@ function address(step: Extract<Step, { at: 'email' | 'admin' }>, { go, guest }: 
     if (!ADDRESS.test(email)) return 'address'
     const answer = await sendCode(email)
     if (!answer.done) return answer.why
-    go({ at: 'code', email, from: step.at, sent: Date.now() }, 1)
+    go({ at: 'code', email, sent: Date.now() }, 1)
     return null
   })
-  const other = admin
-    ? quiet(notNow(), guest)
-    : quiet(t('Continue as guest', 'Magpatuloy bilang guest', 'Continua come ospite'), () =>
-        go({ at: 'admin', email: '' }, 1),
-      )
   return {
-    title: admin ? t('Are you the admin?', 'Ikaw ba ang admin?', 'Sei l’amministratore?') : signInName(),
+    title: signInName(),
     body: el(
       'div',
       'account-step',
-      !admin &&
-        el(
-          'p',
-          '',
-          t(
-            'Your dishes and your week, on every device. Free.',
-            'Ang mga putahe at linggo mo, sa bawat device. Libre.',
-            'I tuoi piatti e la tua settimana, su ogni dispositivo. Gratis.',
-          ),
+      el(
+        'p',
+        '',
+        t(
+          'Your dishes and your week, on every device. Free.',
+          'Ang mga putahe at linggo mo, sa bawat device. Libre.',
+          'I tuoi piatti e la tua settimana, su ogni dispositivo. Gratis.',
         ),
+      ),
       send,
-      other,
+      quiet(notNow(), later),
     ),
     field: input,
     dispose() {},
@@ -163,7 +150,7 @@ function code(step: Extract<Step, { at: 'code' }>, { kitchen, go }: Doing): Show
         'account-others',
         again,
         quiet(t('Other email', 'Ibang email', 'Altra email'), () =>
-          go({ at: step.from, email: step.email }, -1),
+          go({ at: 'email', email: step.email }, -1),
         ),
       ),
     ),
