@@ -20,6 +20,7 @@ import {
   eatNow,
   eatSaid,
   hasAllergies,
+  hasCountries,
   NAMES,
 } from '../profile/answers.ts'
 import { afterClose } from '../shell/after.ts'
@@ -93,7 +94,11 @@ function food({ ask, origin }: Doing) {
     allergies.root.classList.toggle('set-whole', hasAllergies())
     allergies.set(allergiesNow())
   }
-  countries.refresh = () => countries.set(countriesBrief(origin), countriesSaid(origin))
+  // Two country names and a count are more than the far side holds in many languages.
+  countries.refresh = () => {
+    countries.root.classList.toggle('set-whole', hasCountries())
+    countries.set(countriesBrief(origin), countriesSaid(origin))
+  }
   // Someone who eats no meat has none to choose, and for halal there is no pork.
   meat.refresh = () => {
     meat.item.hidden = !offersMeat('beef')

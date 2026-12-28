@@ -33,6 +33,8 @@ export function countriesNow(origin: (country: string) => string) {
 }
 /** Whether any allergy was chosen. A row that lists them then gives the list all the room it needs. */
 export const hasAllergies = () => readWish().allergies.length > 0
+/** Whether any country was chosen. Their names are long in many languages and need the same room. */
+export const hasCountries = () => (answers()?.countries.length ?? 0) > 0
 /**
  * The countries where there is little room: the first two and how many more, as in
  * "Philippines, Italy +2". A list that simply ran out would look as if the rest were not kept.
