@@ -64,7 +64,9 @@ const EVERYDAY: Record<string, [string, string[]][]> = {
   fil: [
     ['burahin', ['Ang datos mo']],
     ['tanggalin', ['Ang datos mo']],
-    ['kopya', ['Ang datos mo']],
+    // The version is copied by a tap, so it answers to the same word.
+    ['kopya', ['Ang datos mo', 'Bersyon']],
+    ['i-download', ['Ang datos mo']],
     ['delete', ['Ang datos mo']],
     ['mani', ['Mga allergy']],
     ['gatas', ['Mga allergy']],
@@ -97,7 +99,9 @@ const EVERYDAY: Record<string, [string, string[]][]> = {
     ['dunkel', ['Darstellung']],
     ['Farbe', ['Darstellung']],
     ['E-Mail', ['Hilfe und Kontakt']],
+    // Not the language row, though "Estonian" has these letters in its middle.
     ['Ton', ['Stimme beim Kochen']],
+    ['vorlesen', ['Stimme beim Kochen']],
   ],
   ar: [
     ['حذف', ['بياناتك']],

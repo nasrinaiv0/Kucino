@@ -78,3 +78,24 @@ test('a word is found with or without its plural, and from its first letters', (
   assert.ok(matches('eras', ['erasing']))
   assert.ok(!matches('rasing', ['erase']))
 })
+test('an everyday word is found by its start only, so a short word does not find a language by its middle', () => {
+  const rows = [
+    { name: 'Wika', about: '', group: '', words: 'Romanian Estonian Deutsch' },
+    { name: 'Mga allergy', about: '', group: '', words: 'mani gatas' },
+  ]
+  assert.deepEqual(
+    found('mani', rows).map(({ name }) => name),
+    ['Mga allergy'],
+  )
+  assert.deepEqual(
+    found('deut', rows).map(({ name }) => name),
+    ['Wika'],
+  )
+  // What a person can read on the row is still found by any part of it.
+  assert.ok(matches('lerg', ['Mga allergy']))
+  assert.ok(!matches('toni', ['Wika'], 'Estonian'))
+  // A word typed with a hyphen is found by its parts.
+  assert.ok(matches('E-Mail', ['Hilfe'], 'E-Mail Post'))
+  assert.ok(matches('i-download', ['Ang datos mo'], 'burahin i-download'))
+  assert.ok(!matches('e-mail', ['Hilfe'], 'Post'))
+})

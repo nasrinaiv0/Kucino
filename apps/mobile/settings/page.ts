@@ -65,7 +65,7 @@ export function settingsPage({ again, back, from, ...doing }: Actions): Page {
     for (const { root, name: heading, rows } of groups) {
       let here = 0
       for (const row of rows) {
-        const fits = matches(query, [row.name, row.about, heading, row.words])
+        const fits = matches(query, [row.name, row.about, heading], row.words)
         row.item.classList.toggle('set-out', !fits)
         if (fits && !row.item.hidden) here += 1
       }

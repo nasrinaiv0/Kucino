@@ -24,17 +24,25 @@ export const stem = (word: string) =>
 
 /**
  * Whether every typed word stands somewhere in these texts: a row's name, what it does, its
- * group, its everyday words. A word is found anywhere in a text, or as the start of one of its
- * words once both have lost their plural.
+ * group. A word is found anywhere in them, or as the start of one of their words once both have
+ * lost their plural. In `words`, the everyday words nobody sees, only a start counts: "mani"
+ * must find the peanut, and not the language Romanian.
  */
-export function matches(query: string, texts: readonly string[]) {
+export function matches(query: string, texts: readonly string[], words = '') {
   const all = fold(texts.join(' '))
-  const stems = all.split(/[^\p{L}\p{N}]+/u).map(stem)
-  return wordsOf(query).every((word) => all.includes(word) || stems.some((one) => one.startsWith(stem(word))))
+  const stems = fold(`${all} ${words}`)
+    .split(/[^\p{L}\p{N}]+/u)
+    .map(stem)
+  // "e-mail" is typed as one word and kept as two: each part has to start a word.
+  const starts = (word: string) => {
+    const parts = word.split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    return parts.length > 0 && parts.every((part) => stems.some((one) => one.startsWith(stem(part))))
+  }
+  return wordsOf(query).every((word) => all.includes(word) || starts(word))
 }
 
 /** One row as the search sees it, and the rows of a list that fit what was typed. */
 export type Findable = { name: string; about: string; group: string; words?: string }
 export function found<Row extends Findable>(query: string, rows: readonly Row[]): Row[] {
-  return rows.filter(({ name, about, group, words = '' }) => matches(query, [name, about, group, words]))
+  return rows.filter(({ name, about, group, words = '' }) => matches(query, [name, about, group], words))
 }
