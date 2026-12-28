@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { AxeBuilder } from '@axe-core/playwright'
 import { expect, type Page, test } from '@playwright/test'
@@ -109,6 +110,63 @@ test('a page of Kucino named in a text opens inside the app, and the arrow leads
   await expect(page.locator('.deck')).toBeVisible()
 })
 
+test('the address of the page being read stays words: it stands for the newest text on the web', async ({
+  page,
+}) => {
+  for (const [inApp, own] of [
+    ['#/legal/privacy', 'https://kucino.nasrinai.com/privacy'],
+    ['#/legal/terms', 'https://kucino.nasrinai.com/terms'],
+  ] as const) {
+    await page.goto(`/${inApp}`)
+    await expect(text(page).locator('.reading-address', { hasText: own }).first()).toBeAttached()
+    await expect(text(page).getByRole('link', { name: own })).toHaveCount(0)
+  }
+})
+
+// The rows that lead to these pages are on the settings pages, which another branch builds (work/ux).
+const SETTINGS_HERE = existsSync('apps/mobile/settings/papers.ts')
+test('from Me and its gear, Settings leads to the policy, the terms, the licences, help and “Your data”', async ({
+  page,
+}) => {
+  test.skip(!SETTINGS_HERE, 'The settings pages with these rows are not in this branch yet (work/ux).')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#/')
+  await expect(page.locator('.deck')).toBeVisible()
+  await page.getByRole('link', { name: 'Me', exact: true }).click()
+  await expect(title(page)).toHaveText('Me')
+  await page.getByRole('link', { name: 'Settings', exact: true }).click()
+  await expect(title(page)).toHaveText('Settings')
+  for (const [row, name] of [
+    [/^Privacy policy/, 'Privacy policy'],
+    [/^Terms of use/, 'Terms of use'],
+    [/^Licences/, 'Licences'],
+    [/^Help and contact/, 'Help'],
+  ] as const) {
+    await page.getByRole('link', { name: row }).click()
+    await expect(title(page)).toHaveText(name)
+    await expect(page.locator('.reading-text :is(h2, .reading-licence)').first()).toBeVisible()
+    await page.getByRole('link', { name: 'Back', exact: true }).click()
+    await expect(title(page)).toHaveText('Settings')
+  }
+  // What the texts name is there under that very name.
+  await page.getByRole('link', { name: /^Your data/ }).click()
+  await expect(title(page)).toHaveText('Your data')
+  await expect(page.getByRole('button', { name: 'Download a copy' })).toBeVisible()
+  await page.getByRole('button', { name: 'Erase my data' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Erase my data' })
+  await expect(sheet.getByRole('button', { name: 'Erase it' })).toBeVisible()
+  await sheet.getByRole('button', { name: 'Keep it' }).click()
+  await expect(sheet).toBeHidden()
+  // "Your data" leads to the policy, and the policy to the page about erasing.
+  await page.getByRole('link', { name: 'Privacy policy', exact: true }).click()
+  await expect(title(page)).toHaveText('Privacy policy')
+  const erasing = text(page).getByRole('link', { name: 'https://kucino.nasrinai.com/delete-data' })
+  await erasing.scrollIntoViewIfNeeded()
+  await erasing.click()
+  await expect(title(page)).toHaveText('Erase your data')
+  await expect(text(page).getByText('Press “Erase it”. With “Keep it” nothing changes.')).toBeVisible()
+})
+
 test('an address that names no text shows no text', async ({ page }) => {
   await page.goto('/#/legal/nothing')
   await expect(page.locator('.reading')).toHaveCount(0)
@@ -150,6 +208,13 @@ test('in a language written from the right the English text still reads from the
   await expect(first.getByRole('heading', { level: 2 })).toHaveText('Who provides Kucino')
   // A line in the person's own language says why.
   await expect(page.locator('.page-head .quiet')).toBeVisible()
+  // The day and the version are each kept whole, whichever way the words around them run.
+  await expect(page.locator('.reading-dated bdi')).toHaveCount(2)
+  await expect(page.locator('.reading-dated bdi').last()).toHaveText('2026-12-28.1')
+  const apart = await page
+    .locator('.reading-dated bdi')
+    .evaluateAll((all) => all.map((node) => getComputedStyle(node).unicodeBidi))
+  expect(apart).toEqual(['isolate', 'isolate'])
   expect(await misfits(page)).toEqual([])
   await shot(page, 'app-terms-390-arabic')
 })
@@ -255,8 +320,8 @@ for (const theme of ['light', 'dark'] as const)
       await expect(title(page)).toBeVisible()
       const fit = await page.evaluate(() => {
         const wide = document.documentElement.scrollWidth - innerWidth
-        const small = [...document.querySelectorAll<HTMLElement>('header a, nav a')]
-          .filter((one) => one.offsetHeight < 44)
+        const small = [...document.querySelectorAll<HTMLElement>('header a, nav a, footer a')]
+          .filter((one) => Math.min(one.offsetWidth, one.offsetHeight) < 44)
           .map((one) => `${one.textContent} ${one.offsetWidth}x${one.offsetHeight}`)
         return [...(wide > 0 ? [`${wide} too wide`] : []), ...small]
       })

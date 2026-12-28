@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { readdir, readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { Documents, type LegalDocument, Licences } from '../../packages/contracts/legal.ts'
 import {
@@ -35,10 +36,10 @@ const fingerprint = (doc: LegalDocument) => createHash('sha256').update(wordsOf(
  * content/legal/documents.json, note it in docs/legal/README.md and put the new pair here.
  */
 const PUBLISHED: Record<string, string> = {
-  'privacy 2026-12-28.1': 'fe64522055a0f4836652ba5e364189b573f9eba078851e80e26daffda4dfbef3',
-  'terms 2026-12-28.1': '9647363102060cc3fac4a585e2e361b5ddc148a4c4559addd2e5fdea8c6610ce',
-  'delete 2026-12-28.1': '0967b985edf15197dbc45e10f615c37a665dde055dccd1dca9cb9ce2fda086c6',
-  'support 2026-12-28.1': '65f741ec8120fdec7d11bf568a441792d18625432f058377eb262f687133b07b',
+  'privacy 2026-12-28.1': '298ace3239c0c7c51f6e917ccd0cc0ab385cedca404920054438181538ab1fed',
+  'terms 2026-12-28.1': '74fd1310953e332cf4b64f58b689c762a6830718c48fac5698936f0a4965aefc',
+  'delete 2026-12-28.1': '3e60bce339f274f23e76d3012af18bf0876d942cd53138904409ffb7c0349831',
+  'support 2026-12-28.1': 'a6a25a945d91d77517ed6dbd5f6ecdfed77653cf81e66398827a90ea61d9cb61',
 }
 
 test('the four documents are whole, and each says which version it is', () => {
@@ -110,9 +111,85 @@ test('nothing is sold, so no word of selling or signing in appears', () => {
 })
 test('no promise is made that the code does not keep', () => {
   const promised =
-    /\bencrypt|\bsecure(?:ly)?\b|bank-grade|military|no data (?:is )?collected|collects? no data|guarantee|100%|\bwithin \d+ (?:hours|days) we delete/i
+    /\bsecure(?:ly)?\b|bank-grade|military|no data (?:is )?collected|collects? no data|guarantee|100%|\bwithin \d+ (?:hours|days) we delete/i
   for (const doc of all)
     for (const line of lines(doc)) assert.doesNotMatch(line, promised, `${doc.id}: ${line}`)
+  // "Encrypted" is said once, of the way between a device and Kucino, in the one part about protection.
+  const said = all.flatMap((doc) =>
+    doc.sections.flatMap((part) =>
+      [part.heading, ...part.paragraphs, ...(part.list ?? []), ...(part.after ?? [])]
+        .filter((line) => /encrypt/i.test(line))
+        .map((line) => `${doc.id} / ${part.heading}: ${line}`),
+    ),
+  )
+  assert.equal(said.length, 1, said.join('\n'))
+  assert.match(said[0] ?? '', /^privacy \/ How your information is protected: .*HTTPS.*encrypted on the way/)
+  // A time to answer is something we aim for, never a promise nobody has agreed to keep.
+  for (const doc of all)
+    for (const line of lines(doc)) if (line.includes('30 days')) assert.match(line, /\baim\b/, line)
+  // No account exists, so the word only ever stands behind "no".
+  for (const doc of all)
+    for (const line of lines(doc))
+      assert.doesNotMatch(line, /(?<!\bno )\b(?:accounts?|passwords?)\b|card number/i, `${doc.id}: ${line}`)
+})
+test('a number of days or hours in a text is the one the code holds', async () => {
+  const text = all.flatMap(lines).join('\n')
+  // The cookie: its name and its 7 days (apps/api/http.ts).
+  const http = await readFile('apps/api/http.ts', 'utf8')
+  assert.ok(text.includes('The cookie lasts 7 days.'))
+  assert.ok(text.includes('a cookie named “kucino”'))
+  assert.match(http, /const WEEK = 7 \* 86400000\b/)
+  assert.match(http, /`kucino=\$\{raw\}; \$\{COOKIE\}; Secure; Max-Age=\$\{WEEK \/ 1000\}`/)
+  assert.match(http, /const COOKIE = 'Path=\/; HttpOnly; SameSite=Strict'/)
+  // The offline copy: 24 hours after the device last reached Kucino (apps/mobile/offline/clock.ts).
+  const clock = await readFile('apps/mobile/offline/clock.ts', 'utf8')
+  assert.ok(text.includes('The copy can be used for 24 hours'))
+  assert.match(clock, /const day = 86_400_000\b/)
+  assert.match(clock, /until: Math\.min\(until, serverNow \+ day\)/)
+  // The note of an erasing the server has not heard of: 7 days too, once the settings pages are here.
+  const owed = 'apps/mobile/settings/owed.ts'
+  if (existsSync(owed)) assert.match(await readFile(owed, 'utf8'), /const LIFE = 7 \* 86_400_000\b/)
+  // No other number of days or hours is promised anywhere.
+  const periods = [...new Set(text.match(/\b\d+ (?:days|hours)\b/g))].sort()
+  assert.deepEqual(periods, ['24 hours', '30 days', '7 days'])
+  // The day a text applies from is the day its version names.
+  for (const doc of [documents.privacy, documents.terms])
+    assert.ok(
+      lines(doc)
+        .join('\n')
+        .includes(`This version applies from ${updatedOn(doc.version)}.`),
+      doc.id,
+    )
+})
+/**
+ * The settings pages are built in another branch (work/ux). The texts already name five of its
+ * buttons. Until that branch is merged they cannot be found here; from then on they must be.
+ */
+const AWAITED = ['Your data', 'Download a copy', 'Erase it', 'Keep it', 'Start again']
+test('a button or page named in “ ” is one the app shows, under that very name', async () => {
+  const files = (await readdir('apps/mobile', { recursive: true })).filter((name) => name.endsWith('.ts'))
+  const code = (await Promise.all(files.map((name) => readFile(`apps/mobile/${name}`, 'utf8')))).join('\n')
+  const merged = existsSync('apps/mobile/settings/erase.ts')
+  // Parts of the texts themselves, and words that are not something to press.
+  const own = new Set([
+    ...all.flatMap((doc) => [doc.title, ...doc.sections.map(({ heading }) => heading)]),
+    'we',
+    'us',
+    'You',
+    'kucino',
+  ])
+  const named = [...new Set(all.flatMap(lines).flatMap((line) => line.match(/“[^”]*”/g) ?? []))].map(
+    (quoted) => quoted.slice(1, -1),
+  )
+  assert.ok(named.length >= 12)
+  const missing = named.filter(
+    (name) => !own.has(name) && !code.includes(`'${name}'`) && !(AWAITED.includes(name) && !merged),
+  )
+  assert.deepEqual(missing, [])
+  for (const name of AWAITED)
+    assert.ok(named.includes(name), `${name} is no longer named: take it off the list`)
+  // Every opening mark has its closing one.
+  for (const line of all.flatMap(lines)) assert.equal(line.split('“').length, line.split('”').length, line)
 })
 test('the age line is the one that was decided, in the policy and in the terms', () => {
   const age =
@@ -134,7 +211,9 @@ test('the privacy policy has every part the stores and the law ask about', () =>
     'The iCloud copy on iPhone',
     'Microphone and speech',
     'Videos from YouTube',
+    'Links to other sites',
     'Where Kucino runs',
+    'How your information is protected',
     'AI in Kucino',
     'Why we use this information',
     'No ads, no sale, no tracking',
@@ -158,6 +237,11 @@ test('the privacy policy has every part the stores and the law ask about', () =>
     'YouTube gets your internet address',
   ])
     assert.ok(text.includes(fact), fact)
+  // The sentence the stores ask of an app that touches health, where people look first: in the
+  // terms and in the first answer of help.
+  const device = 'Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition'
+  assert.ok(lines(documents.terms).join('\n').includes(device))
+  assert.ok(documents.support.sections[0]?.paragraphs.join('\n').includes(device))
 })
 test('a short address leads to its page, and to nothing else', () => {
   assert.deepEqual(
@@ -191,7 +275,7 @@ test('a public page is a plain document: its title, its date and version, and no
     assert.equal(html.match(/<h1>/g)?.length, 1, page.id)
     assert.ok(html.includes(`<h1>${doc.title}</h1>`), page.id)
     assert.ok(html.includes(`<title>${doc.title} · Kucino</title>`), page.id)
-    assert.ok(html.includes('Updated 28 December 2026'), page.id)
+    assert.ok(html.includes(`Updated ${updatedOn(doc.version)}`), page.id)
     assert.ok(html.includes(`Version ${doc.version}`), page.id)
     assert.equal(html.match(/<h2>/g)?.length, doc.sections.length, page.id)
     // The site's security policy lets no script and no written-in style through.

@@ -9,7 +9,6 @@ import {
   SUPPORT_MAIL,
   updatedOn,
 } from '../../../packages/domain/legal.ts'
-import { fill } from '../shell/words.ts'
 import { type Child, el, t, writing } from '../ui.ts'
 import { mailRow } from './copy.ts'
 import { licenceList } from './licences.ts'
@@ -22,25 +21,27 @@ const TEXTS: Record<Exclude<Reading, 'licences' | 'help'>, LegalDocument> = {
 }
 /**
  * A line of a text. The phone apps open no mail and no outside address, so those stay words to
- * read or copy. One of Kucino's own public pages leads to the same page inside the app.
+ * read or copy. One of Kucino's own public pages leads to the same page inside the app. The
+ * address of the page being read stays words: there it stands for the newest text on the web.
  */
-function line(text: string): Child[] {
+function line(text: string, here: string): Child[] {
   return addressesIn(text).map((part) => {
     const own = LEGAL_PAGES.find(({ address }) => part.text === SITE + address)
-    if (!own) return part.kind === 'words' ? part.text : el('span', 'reading-address', part.text)
+    if (!own || own.inApp === here)
+      return part.kind === 'words' ? part.text : el('span', 'reading-address', part.text)
     const inside = el('a', '', part.text)
     inside.href = own.inApp
     return inside
   })
 }
-const paragraphs = (all: readonly string[] = []) => all.map((text) => el('p', '', ...line(text)))
-function part({ heading, paragraphs: first, list, after }: Section) {
+function part({ heading, paragraphs: first, list, after }: Section, here: string) {
+  const paragraphs = (all: readonly string[] = []) => all.map((text) => el('p', '', ...line(text, here)))
   const section = el(
     'section',
     '',
     el('h2', '', heading),
     ...paragraphs(first),
-    list ? el('ul', '', ...list.map((item) => el('li', '', ...line(item)))) : null,
+    list ? el('ul', '', ...list.map((item) => el('li', '', ...line(item, here)))) : null,
     ...paragraphs(after),
   )
   // Written in English whatever the app speaks, so it is read aloud as English and from the left.
@@ -48,16 +49,30 @@ function part({ heading, paragraphs: first, list, after }: Section) {
   section.dir = 'ltr'
   return section
 }
+/**
+ * A label with a value in it. The value is kept whole and apart: where the label has no
+ * translation yet it is English beside a day written from the right, and they must not mix.
+ */
+function told(label: string, mark: string, value: string) {
+  const [before = '', after = ''] = label.split(mark)
+  return el('span', '', before, el('bdi', '', value), after)
+}
 function dated(version: string) {
-  const day = updatedOn(version, writing)
   return el(
     'p',
     'quiet reading-dated',
-    el('span', '', fill(t('Updated {day}', 'Na-update noong {day}', 'Aggiornato il {day}'), { day })),
-    el('span', '', fill(t('Version {version}', 'Bersyon {version}', 'Versione {version}'), { version })),
+    told(
+      t('Updated {day}', 'Na-update noong {day}', 'Aggiornato il {day}'),
+      '{day}',
+      updatedOn(version, writing),
+    ),
+    told(t('Version {version}', 'Bersyon {version}', 'Versione {version}'), '{version}', version),
   )
 }
-const whole = (doc: LegalDocument) => [dated(doc.version), ...doc.sections.map(part)]
+const whole = (doc: LegalDocument) => {
+  const here = LEGAL_PAGES.find(({ id }) => id === doc.id)?.inApp ?? ''
+  return [dated(doc.version), ...doc.sections.map((section) => part(section, here))]
+}
 /** The questions people ask, and then how to write to Kucino, since no mail link can be opened here. */
 function help() {
   const support: LegalDocument = documents.support

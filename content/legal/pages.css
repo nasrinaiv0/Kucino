@@ -98,6 +98,8 @@ nav {
   column-gap: 18px;
 }
 nav a {
+  justify-content: center;
+  min-width: var(--tap);
   color: var(--muted);
 }
 nav a[aria-current="page"] {
@@ -139,10 +141,21 @@ ul {
 }
 footer {
   display: grid;
-  gap: 4px;
   margin-top: 48px;
   color: var(--muted);
   font-size: 0.92rem;
+}
+footer p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.35em;
+  min-height: var(--tap);
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
 }
 @media (prefers-contrast: more) {
   :focus-visible {

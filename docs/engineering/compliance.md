@@ -18,7 +18,7 @@ How Kucino holds up against Apple's and Google's design and store rules is in [p
 | 6 | **Confirm your rights** to the logo, the four tab icons, the halal mark, the pictures, the recipe book and the voice. | We have no proof of any of them. The halal mark's maker is unknown. | Owner | Before a store, the book now |
 | 7 | **Ask a lawyer about the chefs' faces and names.** | A photo licence does not cover the person in it. | Lawyer | Before a store |
 | 8 | **Try the iPhone backup on a real phone.** | The code now keeps the answers out of it. Nobody has seen it work. | Codex | Before a store |
-| 9 | **Let people erase their answers without internet.** | "Erase my data" stops when offline, and the allergies stay. | Code | Soon |
+| 9 | **Let people erase their answers without internet.** | "Erase my data" stops when offline, and the allergies stay. The new settings pages (branch `work/ux`) clear the device at once and tell the server later, and the legal texts already say so: they must be merged together. | Code | Soon |
 | 10 | **Label AI pictures on cards, the first questions and the top of a dish page.** | They carry no label there. | Code, lawyer for the EU | Soon |
 | 11 | **Have people read the allergy, safety and privacy words** in the 71 machine-translated languages. | No native speaker has read them. | Owner finds readers | Before a store |
 
