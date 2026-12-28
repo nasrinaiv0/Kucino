@@ -7,6 +7,7 @@
     <key>CFBundleIdentifier</key><string>dev.kucino.recipes.simulator</string>
     <key>CFBundleName</key><string>KucinoDemo</string>
     <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
     <key>CFBundleLocalizations</key>
     <!-- Every language the page has, so that each can be chosen for Kucino in the phone's settings. -->
     <array>
@@ -27,6 +28,7 @@
         <string>vi</string><string>zh-Hans</string><string>zh-Hant</string><string>zu</string>
     </array>
     <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSRequiresIPhoneOS</key><true/>
     <key>CFBundleShortVersionString</key><string>0.1.0</string>
     <key>CFBundleVersion</key><string>1</string>
     <!-- Only the phone's own HTTPS. Nothing in the app does encryption of its own. -->

@@ -1,6 +1,7 @@
 """Host checks. No SDK, device, emulator, network or signing needed."""
 import argparse
 import json
+import os
 import plistlib
 import re
 import struct
@@ -23,8 +24,19 @@ STORE = json.loads((NATIVE / "store.json").read_text())
 LOCAL = "http://127.0.0.1:4173"
 sys.path.insert(0, str(ROOT))
 from apps.native.android import build  # noqa: E402
+from apps.native.ios import check_ipa, store_plist  # noqa: E402
 
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
+APPLE_KEYS = {"APP_STORE_CONNECT_ISSUER_ID", "APP_STORE_CONNECT_KEY_ID", "APP_STORE_CONNECT_PRIVATE_KEY"}
+
+
+def parsed(path):
+    """The file as a YAML reader sees it, where one is installed. The other checks read the text."""
+    try:
+        import yaml
+    except ImportError:
+        return None
+    return yaml.safe_load(path.read_text())
 
 
 def run(*args):
@@ -78,6 +90,24 @@ class TestNative(unittest.TestCase):
             # Once as a file, once in what is compiled.
             self.assertRegex(project, rf"PBXFileReference;[^\n]+path = {source.name};")
             self.assertRegex(project, rf"/\* {source.name} \*/ = {{isa = PBXBuildFile;")
+        # Every translated text goes into the app, or iOS shows English in its place.
+        for strings in IOS.glob("*.lproj/*.strings"):
+            self.assertRegex(project, rf"path = {strings.parent.name}/{strings.name};")
+            self.assertRegex(project, rf"/\* {strings.name} \*/ = {{isa = PBXBuildFile;")
+        # The project builds only the app people install. Nothing of the demo may be left in it.
+        scheme = (IOS / "Kucino.xcodeproj/xcshareddata/xcschemes/Kucino.xcscheme").read_text()
+        self.assertNotIn("Demo", project + scheme)
+        self.assertIn('BlueprintName = "Kucino"', scheme)
+        self.assertIn("-scheme Kucino ", (IOS / "archive.sh").read_text())
+        settings = dict(re.findall(r"^\t\t\t(\w+) = \"?([^;\"]+)\"?;$", project, re.MULTILINE))
+        self.assertEqual(settings["PRODUCT_NAME"], STORE["name"])
+        self.assertEqual(settings["PRODUCT_BUNDLE_IDENTIFIER"], STORE["id"])
+        self.assertEqual(settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"], "KUCINO_STORE")
+        self.assertEqual(settings["INFOPLIST_FILE"], "build/Info.plist")
+        self.assertEqual(settings["ASSETCATALOG_COMPILER_APPICON_NAME"], "AppIcon")
+        self.assertEqual(settings["TARGETED_DEVICE_FAMILY"], "1,2")
+        # Apple takes nothing below iOS 13. The app's own lowest is 17.
+        self.assertEqual(settings["IPHONEOS_DEPLOYMENT_TARGET"], "17.0")
         entitlements = plistlib.loads((IOS / "Cloud.entitlements").read_bytes())
         self.assertEqual(entitlements, {"com.apple.developer.ubiquity-kvstore-identifier":
                                         "$(TeamIdentifierPrefix)$(CFBundleIdentifier)"})
@@ -96,6 +126,74 @@ class TestNative(unittest.TestCase):
             self.assertIn(f"`{name}`", guide)
             # A secret only ever enters a step by name, never inside a command.
             self.assertRegex(text, rf"(?m)^\s+{name}: \${{{{ (?:secrets|vars)\.{name} }}}}$")
+        # The Xcode of the owner's other apps, named and checked, not whatever the machine has.
+        self.assertIn("runs-on: xcode-27\n", text)
+        self.assertIn("DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer\n", text)
+        self.assertIn('test "$(xcrun --sdk iphoneos --show-sdk-version)" = 27.2\n', text)
+        # Uploading is asked for each time, and only ever reaches TestFlight.
+        self.assertEqual(len(re.findall(r"testflight\.sh", text)), 1)
+        self.assertNotRegex(text, r"(?i)submit|altool|fastlane")
+        workflow = parsed(folder / "native-build.yml")
+        if workflow is None:
+            self.skipTest("No YAML reader here. The text checks above passed.")
+        # YAML reads a bare `on` as true.
+        self.assertEqual(list(workflow[True]), ["workflow_dispatch"])
+        inputs = workflow[True]["workflow_dispatch"]["inputs"]
+        self.assertEqual(set(inputs), {"platform", "build", "sign", "testflight"})
+        self.assertEqual((inputs["sign"]["default"], inputs["testflight"]["default"]), (False, False))
+        self.assertEqual(inputs["platform"]["default"], "android")
+        self.assertNotIn("default", inputs["build"])
+        self.assertEqual(set(workflow["jobs"]), {"android", "ios"})
+        used = {}
+        for job in workflow["jobs"].values():
+            for step in job["steps"]:
+                for name, value in step.get("env", {}).items():
+                    if "secrets." in str(value):
+                        used.setdefault(name, []).append(step.get("if"))
+        # The App Store Connect key reaches a step only when the upload was ticked.
+        for name in APPLE_KEYS:
+            self.assertEqual(used[name], ["inputs.testflight", "inputs.sign && inputs.testflight"])
+        self.assertTrue(all(conditions == ["inputs.sign"] for name, conditions in used.items()
+                            if name not in APPLE_KEYS))
+        upload = workflow["jobs"]["ios"]["steps"][-1]
+        self.assertIn('test "$GITHUB_REF" = refs/heads/main\n', upload["run"])
+        self.assertIn("sh apps/native/ios/testflight.sh artifacts/Kucino-signed.ipa\n", upload["run"])
+
+    def test_codemagic(self):
+        """The owner's pattern: started by hand, and nothing is sent to review or to Google Play."""
+        text = (ROOT / "codemagic.yaml").read_text()
+        self.assertTrue(text.startswith(
+            "# Workflows start manually from Codemagic. Keep webhooks and automatic triggers disabled.\n"))
+        self.assertNotRegex(text, r"(?m)^\s*(triggering|when|google_play|email|slack|scripts_after|cache):")
+        self.assertEqual(len(re.findall(r"(?m)^\s*publishing:", text)), 1)
+        self.assertEqual(re.findall(r"(?m)^\s*(submit_to_\w+): (\w+)$", text),
+                         [("submit_to_testflight", "false"), ("submit_to_app_store", "false")])
+        self.assertEqual(set(re.findall(r"(?m)^\s*xcode: (\S+)$", text)), {"'27.2'"})
+        # Signing files are named by reference. No key, password or address of one is in the file.
+        self.assertNotRegex(text, r"(?i)BEGIN |password:|\.p8|\.p12|\.jks|keystore:")
+        self.assertIn(f"bundle_identifier: {STORE['id']}\n", text)
+        file = parsed(ROOT / "codemagic.yaml")
+        if file is None:
+            self.skipTest("No YAML reader here. The text checks above passed.")
+        flows = file["workflows"]
+        self.assertEqual(list(flows), ["kucino-ios-verify", "kucino-ios-ipa", "kucino-android-aab",
+                                       "kucino-ios-testflight"])
+        for name, flow in flows.items():
+            self.assertLessEqual(set(flow), {"name", "instance_type", "max_build_duration", "inputs", "integrations",
+                                             "environment", "scripts", "artifacts", "publishing"})
+            signed = name != "kucino-ios-verify"
+            # A signed build asks for its number and leaves from main. The first one needs neither.
+            self.assertEqual("build" in flow.get("inputs", {}), signed)
+            self.assertEqual(flow["scripts"][0]["script"] == 'test "${CM_BRANCH:-}" = main', signed)
+            self.assertEqual(any(key.endswith("_signing") for key in flow["environment"]), signed)
+            self.assertEqual("publishing" in flow, name == "kucino-ios-testflight")
+            self.assertEqual("integrations" in flow, name == "kucino-ios-testflight")
+        self.assertEqual(flows["kucino-ios-testflight"]["publishing"], {"app_store_connect": {
+            "auth": "integration", "submit_to_testflight": False, "submit_to_app_store": False}})
+        self.assertEqual(flows["kucino-ios-testflight"]["scripts"], flows["kucino-ios-ipa"]["scripts"])
+        self.assertEqual(flows["kucino-android-aab"]["instance_type"], "linux_x2")
+        self.assertEqual(flows["kucino-android-aab"]["artifacts"],
+                         ["artifacts/Kucino-signed.aab", "artifacts/sha256.txt"])
 
     def test_android_orders(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -186,9 +284,31 @@ class TestNative(unittest.TestCase):
         for language in ("fil", "it"):
             text = (IOS / f"{language}.lproj/InfoPlist.strings").read_text()
             self.assertEqual(set(re.findall(r'^"([^"]+)" = "[^"]+";$', text, re.MULTILINE)), reasons)
+
+    def test_privacy_manifest(self):
+        """What the server keeps is declared. The reason for each answer is in store/README.md."""
         privacy = plistlib.loads((IOS / "PrivacyInfo.xcprivacy").read_bytes())
-        self.assertFalse(privacy["NSPrivacyTracking"])
-        self.assertEqual(privacy["NSPrivacyCollectedDataTypes"], [])
+        self.assertEqual(set(privacy), {"NSPrivacyTracking", "NSPrivacyTrackingDomains",
+                                        "NSPrivacyCollectedDataTypes", "NSPrivacyAccessedAPITypes"})
+        self.assertIs(privacy["NSPrivacyTracking"], False)
+        self.assertEqual(privacy["NSPrivacyTrackingDomains"], [])
+        kinds = [kind.pop("NSPrivacyCollectedDataType") for kind in privacy["NSPrivacyCollectedDataTypes"]]
+        # Hearts and cooked dishes, the random number they are kept under, and the host's record of requests.
+        self.assertEqual(kinds, ["NSPrivacyCollectedDataTypeProductInteraction", "NSPrivacyCollectedDataTypeUserID",
+                                 "NSPrivacyCollectedDataTypeOtherDiagnosticData"])
+        for kind in privacy["NSPrivacyCollectedDataTypes"]:
+            self.assertEqual(kind, {
+                "NSPrivacyCollectedDataTypeLinked": True, "NSPrivacyCollectedDataTypeTracking": False,
+                "NSPrivacyCollectedDataTypePurposes": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]})
+        # The Swift code uses none of the interfaces Apple wants a reason for.
+        self.assertEqual(privacy["NSPrivacyAccessedAPITypes"], [])
+        swift = "".join(source.read_text() for source in IOS.glob("*.swift"))
+        self.assertNotRegex(swift, r"UserDefaults|systemUptime|modificationDate|creationDate|volumeAvailable"
+                                   r"|activeInputModes|mach_absolute_time|\bstat\(")
+        # The store pack has to give the same answers.
+        answers = (ROOT / "store/README.md").read_text()
+        for name in ("Product Interaction", "User ID", "Other Diagnostic Data"):
+            self.assertRegex(answers, rf"(?m)^\| {name} \| Yes")
 
     def test_app_icons(self):
         """The owner's icon in the forms each shop asks for. How it looks needs a device."""
@@ -342,13 +462,104 @@ class TestStore(unittest.TestCase):
         self.assertGreater(rules.count(local), 0)
         self.assertNotIn("127", rules.replace(local, site))
 
+    def test_android_build_number(self):
+        """One place gives the version code, and it refuses what Google Play would refuse."""
+        before = os.environ.get("ANDROID_BUILD")
+        try:
+            for text in ("0", "-1", "1.5", "07", "", "2100000001", "seven"):
+                os.environ["ANDROID_BUILD"] = text
+                with self.assertRaises(SystemExit, msg=text):
+                    build.build_number()
+            os.environ["ANDROID_BUILD"] = "2100000000"
+            self.assertEqual(build.build_number(), 2_100_000_000)
+            os.environ["ANDROID_BUILD"] = "7"
+            with tempfile.TemporaryDirectory() as directory:
+                copy, _ = build.for_store(Path(directory))
+                self.assertEqual(xml.parse(copy / "AndroidManifest.xml").getroot().get(ATTR + "versionCode"), "7")
+            del os.environ["ANDROID_BUILD"]
+            self.assertEqual(build.build_number(), 1)
+        finally:
+            os.environ.pop("ANDROID_BUILD", None)
+            if before is not None:
+                os.environ["ANDROID_BUILD"] = before
+        workflow = (ROOT / ".github/workflows/native-build.yml").read_text()
+        self.assertIn("ANDROID_BUILD: ${{ inputs.build }}\n", workflow)
+        self.assertIn("IOS_BUILD: ${{ inputs.build }}\n", workflow)
+        self.assertNotIn("run_number", workflow)
+
     def test_ios_package(self):
         script = (IOS / "archive.sh").read_text()
-        for line in ('plutil -remove NSAppTransportSecurity "$plist"', "plutil -replace WKAppBoundDomains",
+        for line in ('python3 -B store_plist.py "$plist"', "-scheme Kucino ",
                      "SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE", '"PRODUCT_BUNDLE_IDENTIFIER=$bundle"'):
             self.assertIn(line, script)
-        info = plistlib.loads((IOS / "Info.plist").read_bytes())
-        self.assertIs(info["ITSAppUsesNonExemptEncryption"], False)
+        self.assertNotIn("plutil -replace", script)
+        demo = plistlib.loads((IOS / "Info.plist").read_bytes())
+        self.assertIs(demo["ITSAppUsesNonExemptEncryption"], False)
+        info = store_plist.store_info("12")
+        # Round the file once, as Xcode will read it.
+        info = plistlib.loads(plistlib.dumps(info))
+        self.assertNotIn("127.0.0.1", json.dumps(info))
+        self.assertNotIn("Demo", json.dumps(info))
+        changed = {"CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)", "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+                   "CFBundleName": STORE["name"], "CFBundleDisplayName": STORE["name"],
+                   "CFBundleShortVersionString": STORE["version"], "CFBundleVersion": "12",
+                   "WKAppBoundDomains": [STORE["site"].removeprefix("https://")]}
+        gone = {"CFBundleSupportedPlatforms", "MinimumOSVersion", "UIDeviceFamily", "NSAppTransportSecurity"}
+        self.assertEqual({key: info[key] for key in changed}, changed)
+        self.assertEqual(set(demo) - set(info), gone)
+        scene = info.pop("UIApplicationSceneManifest")["UISceneConfigurations"]["UIWindowSceneSessionRoleApplication"]
+        self.assertEqual([one["UISceneDelegateClassName"] for one in scene], ["$(PRODUCT_MODULE_NAME).SceneDelegate"])
+        self.assertIn("final class SceneDelegate:", (IOS / "App.swift").read_text())
+        demo.pop("UIApplicationSceneManifest")
+        # Everything else is the file that the other checks read: texts, languages, launch colour, encryption.
+        self.assertEqual({key: value for key, value in info.items() if key not in changed},
+                         {key: value for key, value in demo.items() if key not in changed and key not in gone})
+        self.assertIs(store_plist.store_info("3", cloud=True)["KucinoCloud"], True)
+        for text in ("0", "1.2", "", "next", "01"):
+            with self.assertRaises(SystemExit, msg=text):
+                store_plist.store_info(text)
+
+    def ipa(self, folder, info, leave=()):
+        """A made-up package with the files of a signed one. Nothing in it is signed."""
+        app = "Payload/Kucino.app/"
+        files = {"Info.plist": plistlib.dumps(info, fmt=plistlib.FMT_BINARY),
+                 "PrivacyInfo.xcprivacy": (IOS / "PrivacyInfo.xcprivacy").read_bytes()}
+        for name in ("Kucino", "Assets.car", "Network.json", "sources.txt", "embedded.mobileprovision",
+                     "_CodeSignature/CodeResources"):
+            files[name] = b"made up for a test"
+        path = Path(folder) / "Kucino.ipa"
+        with zipfile.ZipFile(path, "w") as package:
+            for name, data in files.items():
+                if name not in leave:
+                    package.writestr(app + name, data)
+        return path
+
+    def test_ipa_check(self):
+        """What the pipelines look for inside a signed IPA before it may be uploaded."""
+        good = store_plist.store_info("12")
+        # What Xcode fills in or adds on a Mac. 2720 is how Xcode 27.2 writes itself.
+        good.update({"CFBundleIdentifier": STORE["id"], "CFBundleExecutable": "Kucino", "UIDeviceFamily": [1, 2],
+                     "MinimumOSVersion": "17.0", "DTXcode": "2720", "DTPlatformVersion": "27.2",
+                     "CFBundleIcons": {"CFBundlePrimaryIcon": {"CFBundleIconName": "AppIcon"}}})
+        with tempfile.TemporaryDirectory() as directory:
+            self.assertEqual(check_ipa.problems(self.ipa(directory, good), "12"), [])
+            self.assertEqual(len(check_ipa.problems(self.ipa(directory, good), "13")), 1)
+            for name in ("embedded.mobileprovision", "_CodeSignature/CodeResources", "PrivacyInfo.xcprivacy",
+                         "Assets.car", "Kucino"):
+                self.assertEqual(len(check_ipa.problems(self.ipa(directory, good, leave=(name,)))), 1, name)
+            for key, value in (("DTXcode", "1640"), ("DTPlatformVersion", "18.5"), ("CFBundleIcons", {}),
+                               ("CFBundleIdentifier", "dev.kucino.recipes.simulator"),
+                               ("WKAppBoundDomains", ["kucino.nasrinai.com", "example.org"]),
+                               ("NSAppTransportSecurity", {"NSAllowsArbitraryLoads": True})):
+                self.assertEqual(len(check_ipa.problems(self.ipa(directory, {**good, key: value}))), 1, key)
+            # The simulator's own file is refused on nearly every count.
+            demo = plistlib.loads((IOS / "Info.plist").read_bytes())
+            self.assertGreater(len(check_ipa.problems(self.ipa(directory, demo))), 6)
+        upload = (IOS / "testflight.sh").read_text()
+        # Apple checks the package, then the same file goes up. Nothing else is asked of Apple.
+        self.assertEqual(re.findall(r"^deliver (--[\w-]+)$", upload, re.MULTILINE), ["--validate-app", "--upload-app"])
+        self.assertIn('python3 -B "$here/check_ipa.py" "$ipa"', upload)
+        self.assertEqual(upload.count("altool \""), 1)
 
 
 def check_apk(path):

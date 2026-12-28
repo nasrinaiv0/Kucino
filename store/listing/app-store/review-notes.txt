@@ -1,0 +1,34 @@
+Thank you for reviewing Kucino. There is no account and no sign-in, so no demo account is needed. Nothing is sold: no purchases and no subscription.
+
+WHAT THE APP IS
+Kucino is a recipe app. The recipes, pictures and 3D dishes come from our own site, https://kucino.nasrinai.com, shown in a WKWebView that is limited to that one address (App-Bound Domains). What you see is the live site, so it has to be online during review. With no connection on the very first start the app shows "Recipes unavailable" and a "Try again" button. After a first visit, the dishes you opened are kept for cooking without a connection for up to 24 hours.
+
+WHAT IS NATIVE
+• Voice while cooking. The phone reads each step aloud (AVSpeechSynthesizer) and hears "next", "back", "pause", "continue" and "repeat" (SFSpeechRecognizer, on the device only). A web page cannot do this.
+• Liquid Glass from UIKit behind the app's bars, sheets and fields on iOS 26 and later.
+• Haptics on tabs, switches and steps. The screen stays awake while cooking. The status bar follows the theme, a tap on it scrolls to the top, and the edge swipe goes back.
+• The loading screen, the "Recipes unavailable" screen, and the question asked before an outside link opens in the browser.
+• The answers the page stores are kept out of the device backup.
+
+HOW TO TRY THE VOICE
+Open any dish, press "Start cooking", then "Talk". iOS asks for the microphone and for speech recognition. The microphone is open only while voice control is on, and the page says "Listening" while it is. Sound never leaves the device: the app sets requiresOnDeviceRecognition, and where the device cannot recognise a language by itself, the app says so and the buttons do the same job. The app works fully if you answer "Don't Allow".
+
+WHAT IS MADE WITH AI
+• Many dish pictures, and the voice and pictures of the short welcome film, were made with AI before release. The welcome film and the picture strip of a dish say so. Small cards carry no label yet. The app itself generates no pictures and no sound.
+• The tab named "AI Plan" builds a menu and a shopping list from a budget, a household, a diet and allergies. Today fixed rules on our server do this. No outside AI company receives anything. Code that lets an AI model read the typed line exists, is switched off, and would ask each person first.
+• Steps are read aloud by the device's own voice.
+
+DATA
+• Allergies, diet, budget and the week plan stay on the device. They go to our server with each request for a plan, so it can do the sums, and are not stored or logged there.
+• Hearts and cooked dishes are kept on our server under a random number held in a cookie. No name, e-mail, location or contacts. "Erase my data" in Settings removes them on the device and on the server. It needs a connection.
+• No tracking and no analytics code. The App Privacy answers say the same.
+• The privacy policy, the terms and help are in the app under Settings, and at https://kucino.nasrinai.com/privacy, /terms and /support.
+
+VIDEOS
+Some dishes offer a cooking video. It is YouTube's own embedded player (youtube-nocookie.com) in a frame. Nothing is asked of YouTube until someone presses play. Then YouTube receives the device's internet address, and a video may carry YouTube's own adverts. Kucino shows none of its own. No other outside address can open inside the app.
+
+FOOD AND HEALTH
+Allergy warnings, nutrition and prices are estimates and are marked as such. "Halal-friendly" is our reading of the ingredients, not a certificate. Kucino gives no medical advice. It tells people to read the label and to ask a doctor.
+
+CONTACT
+support@nasrinai.com

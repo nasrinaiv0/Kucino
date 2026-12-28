@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -78,6 +79,14 @@ def once(path, old, new):
     path.write_text(text.replace(old, new))
 
 
+def build_number():
+    """The version code, from ANDROID_BUILD and nowhere else. Google Play wants a higher one for every upload."""
+    text = os.environ.get("ANDROID_BUILD", "1")
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", text) or int(text) > 2_100_000_000:
+        raise SystemExit("ANDROID_BUILD must be a whole number from 1 to 2100000000")
+    return int(text)
+
+
 def for_store(work):
     """A copy of the source with everything that belongs to the local demo taken out."""
     store = json.loads((HERE.parent / "store.json").read_text())
@@ -94,8 +103,7 @@ def for_store(work):
         '    <base-config cleartextTrafficPermitted="false" />\n</network-security-config>\n')
     manifest = copy / "AndroidManifest.xml"
     once(manifest, 'android:label="Kucino Demo"', f'android:label="{store["name"]}"')
-    # Google Play wants a higher number for every upload.
-    once(manifest, 'android:versionCode="1"', f'android:versionCode="{int(os.environ.get("ANDROID_BUILD", 1))}"')
+    once(manifest, 'android:versionCode="1"', f'android:versionCode="{build_number()}"')
     once(manifest, 'android:versionName="0.1.0"', f'android:versionName="{store["version"]}"')
     return copy, ["--rename-manifest-package", store["id"]]
 
@@ -112,7 +120,9 @@ def assemble(tools, work, *, bundle=False, store=False):
     resources = work / "resources.zip"
     generated = work / "generated"
     apk = work / "base.apk"
-    run(aapt, "compile", "--dir", source / "res", "-o", resources)
+    # From inside the folder: aapt2 writes the path it was given into the resource table, and a
+    # temporary folder has a new name each time. So the same source gives the same bytes.
+    subprocess.run([aapt, "compile", "--dir", "res", "-o", resources], check=True, cwd=source)
     run(aapt, "link", "-I", framework, "--manifest", source / "AndroidManifest.xml",
         "-A", HERE.parent / "assets", "--java", generated, "-o", apk,
         *renamed, *(["--proto-format"] if bundle else []), resources)

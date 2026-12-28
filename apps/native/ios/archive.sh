@@ -35,21 +35,13 @@ esac
 
 rm -rf build/archive
 mkdir -p build/archive
-# The simulator's own keys go, and Xcode writes the device's.
+# The Info.plist of the app people install. Python, so the same file is checked on Linux.
 plist=build/Info.plist
-cp Info.plist "$plist"
-for key in CFBundleSupportedPlatforms MinimumOSVersion UIDeviceFamily; do plutil -remove "$key" "$plist"; done
-plutil -replace CFBundleIdentifier -string '$(PRODUCT_BUNDLE_IDENTIFIER)' "$plist"
-plutil -replace CFBundleShortVersionString -string "$(store version)" "$plist"
-plutil -replace CFBundleVersion -string "${IOS_BUILD:-1}" "$plist"
-plutil -replace CFBundleDisplayName -string "$(store name)" "$plist"
-plutil -replace CFBundleName -string "$(store name)" "$plist"
-# The live address is HTTPS, so the opening for the local server goes.
-plutil -remove NSAppTransportSecurity "$plist"
-plutil -replace WKAppBoundDomains -json "[\"${site#https://}\"]" "$plist"
+python3 -B store_plist.py "$plist"
+plutil -lint "$plist"
 
 archive=build/archive/Kucino.xcarchive
-set -- -project Kucino.xcodeproj -scheme KucinoDemo -configuration Release \
+set -- -project Kucino.xcodeproj -scheme Kucino -configuration Release \
     -destination generic/platform=iOS -derivedDataPath build/derived "PRODUCT_BUNDLE_IDENTIFIER=$bundle" \
     SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE
 
@@ -58,8 +50,8 @@ if [ "$mode" = unsigned ]; then
     exit
 fi
 
+# store_plist.py has already written the switch into Info.plist.
 if [ "${IOS_ICLOUD:-}" = true ]; then
-    plutil -replace KucinoCloud -bool true "$plist"
     set -- "$@" CODE_SIGN_ENTITLEMENTS=Cloud.entitlements
 fi
 

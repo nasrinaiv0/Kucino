@@ -1,0 +1,189 @@
+# Workflows start manually from Codemagic. Keep webhooks and automatic triggers disabled.
+#
+# Four workflows. The first time, run them in this order:
+#   kucino-ios-verify      No signing. The first real Xcode build of Kucino. Run this one first.
+#   kucino-ios-ipa         A signed IPA to download. Uploads nothing.
+#   kucino-android-aab     A signed AAB to download. Uploads nothing: the first bundle of a new app
+#                          has to be added in Play Console by hand.
+#   kucino-ios-testflight  The same signed IPA, then uploaded to App Store Connect, where it shows
+#                          under TestFlight. Nothing here sends a build to App Review.
+# The owner's steps, in order: store/OWNER.md. Nothing in this file has run yet.
+#
+# Where the keys come from. Codemagic's pages (docs.codemagic.io) could not be opened from the
+# machine this was written on. Their source was read instead on 27 December 2026:
+# github.com/codemagic-ci-cd/codemagic-docs (yaml-basic-configuration, yaml-code-signing,
+# yaml-publishing, knowledge-codemagic/build-inputs) and github.com/codemagic-ci-cd/cli-tools
+# (docs/xcode-project). Every key below is written there. "Not read" marks what was not found there.
+# A workflow with no `triggering:` block starts only by hand ("If no events are defined, you can
+# start builds only manually"), so there is none, and tests/native/check.py refuses one.
+definitions:
+  inputs:
+    build: &build
+      description: Build number, the same for both apps. 1 the first time, then one more than the last number a store has seen.
+      type: string
+    icloud: &icloud
+      description: true only once the identifier and the profile carry iCloud key-value storage.
+      type: choice
+      default: 'false'
+      options:
+        - 'false'
+        - 'true'
+  scripts:
+    - &toolchain
+      name: Say which commit and which Xcode
+      script: |
+        set -eu
+        git rev-parse HEAD
+        xcodebuild -version
+        # Apple takes uploads only from Xcode 26 or later with an iOS 26 SDK or later.
+        sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+        echo "iOS SDK $sdk"
+        test "${sdk%%.*}" -ge 26
+    - &main_only
+      name: Signed builds leave from main only
+      script: test "${CM_BRANCH:-}" = main
+    - &signed_ipa
+      name: Sign, export and check the IPA
+      script: |
+        set -eu
+        # The Info.plist of the app people install, with this build's number (IOS_BUILD).
+        python3 -B apps/native/ios/store_plist.py apps/native/ios/build/Info.plist
+        xcode-project use-profiles --project apps/native/ios/Kucino.xcodeproj
+        extra=
+        if [ "$IOS_ICLOUD" = true ]; then extra=" CODE_SIGN_ENTITLEMENTS=Cloud.entitlements"; fi
+        # COMPILER_INDEX_STORE_ENABLE=NO is what build-ipa passes when nothing is given.
+        xcode-project build-ipa --project apps/native/ios/Kucino.xcodeproj --scheme Kucino \
+          --archive-xcargs "COMPILER_INDEX_STORE_ENABLE=NO$extra"
+        set -- build/ios/ipa/*.ipa
+        if [ $# -ne 1 ] || [ ! -f "$1" ]; then
+          echo "Expected one signed IPA in build/ios/ipa." >&2
+          exit 1
+        fi
+        python3 -B apps/native/ios/check_ipa.py "$1" --build "$IOS_BUILD"
+        shasum -a 256 "$1" | tee build/ios/ipa/sha256.txt
+  # The certificate and the App Store profile for com.nasrinai.kucino are fetched from the team's
+  # code signing identities. Nothing about them is written in this repository.
+  signing: &ios_signing
+    distribution_type: app_store
+    bundle_identifier: com.nasrinai.kucino
+  artifacts: &ipa_files
+    - build/ios/ipa/*.ipa
+    - build/ios/ipa/sha256.txt
+    - /tmp/xcodebuild_logs/*.log
+
+workflows:
+  kucino-ios-verify:
+    name: Kucino iOS · unsigned build (run this first)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      # The Xcode the owner's other two apps build with. Which versions Codemagic offers today: not read.
+      xcode: '27.2'
+    scripts:
+      - *toolchain
+      - name: Archive for a real iPhone, without signing
+        script: |
+          set -eu
+          sh apps/native/ios/archive.sh unsigned
+          # iOS installs nothing unsigned, so this is an archive to look into and not an IPA.
+          ditto -c -k --keepParent apps/native/ios/build/archive/Kucino.xcarchive \
+            apps/native/ios/build/Kucino-unsigned.xcarchive.zip
+    artifacts:
+      - apps/native/ios/build/Kucino-unsigned.xcarchive.zip
+      - apps/native/ios/build/Info.plist
+
+  kucino-ios-ipa:
+    name: Kucino iOS · signed IPA artifact
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    inputs:
+      build: *build
+      icloud: *icloud
+    environment:
+      xcode: '27.2'
+      ios_signing: *ios_signing
+      vars:
+        IOS_BUILD: ${{ inputs.build }}
+        IOS_ICLOUD: ${{ inputs.icloud }}
+    scripts:
+      - *main_only
+      - *toolchain
+      - *signed_ipa
+    artifacts: *ipa_files
+
+  kucino-android-aab:
+    name: Kucino Android · signed AAB artifact
+    # The pinned Android tools run on x86-64 Linux only. Codemagic's page says Linux machines need
+    # billing switched on. The same bundle can be made on GitHub instead (.github/workflows/native-build.yml).
+    instance_type: linux_x2
+    max_build_duration: 20
+    inputs:
+      build: *build
+    environment:
+      # Which Python this machine brings: not read. The build needs 3.11 or later and says so if it is older.
+      ubuntu: 24.04
+      java: 21
+      # The upload keystore, under this reference name in the team's code signing identities.
+      # Codemagic then sets CM_KEYSTORE_PATH, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS and CM_KEY_PASSWORD.
+      android_signing:
+        - kucino_upload
+      vars:
+        ANDROID_BUILD: ${{ inputs.build }}
+    scripts:
+      - *main_only
+      - name: Build the bundle with the pinned tools
+        script: |
+          set -eu
+          git rev-parse HEAD
+          python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' || {
+            echo "Python 3.11 or later is needed." >&2
+            exit 1
+          }
+          python3 -B apps/native/android/bundle.py --tools "$HOME/kucino-tools" --fetch \
+            --out artifacts/Kucino-unsigned.aab
+      - name: Sign with the upload key
+        script: |
+          set -eu
+          # sign.sh takes the keystore as text and the passwords by name.
+          export ANDROID_KEYSTORE_BASE64="$(base64 -w0 "$CM_KEYSTORE_PATH")"
+          export ANDROID_KEYSTORE_PASSWORD="$CM_KEYSTORE_PASSWORD"
+          export ANDROID_KEY_ALIAS="$CM_KEY_ALIAS"
+          export ANDROID_KEY_PASSWORD="$CM_KEY_PASSWORD"
+          sh apps/native/android/sign.sh artifacts/Kucino-unsigned.aab artifacts/Kucino-signed.aab
+          rm artifacts/Kucino-unsigned.aab
+          sha256sum artifacts/Kucino-signed.aab > artifacts/sha256.txt
+    artifacts:
+      - artifacts/Kucino-signed.aab
+      - artifacts/sha256.txt
+
+  kucino-ios-testflight:
+    name: Kucino iOS · signed IPA, uploaded to TestFlight (never to App Review)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    # The name the App Store Connect API key has under Team integrations, Developer Portal.
+    integrations:
+      app_store_connect: KUCINO_ASC
+    inputs:
+      build: *build
+      icloud: *icloud
+    environment:
+      xcode: '27.2'
+      ios_signing: *ios_signing
+      vars:
+        IOS_BUILD: ${{ inputs.build }}
+        IOS_ICLOUD: ${{ inputs.icloud }}
+    scripts:
+      - *main_only
+      - *toolchain
+      - *signed_ipa
+    artifacts: *ipa_files
+    publishing:
+      app_store_connect:
+        # The key named under `integrations` uploads the IPA. Apple needs an app record first.
+        auth: integration
+        # Codemagic's page gives false as the default for both. They are written out so that
+        # nobody has to look it up, and tests/native/check.py refuses any other value.
+        # No beta review for outside testers. The owner's own testers need none.
+        submit_to_testflight: false
+        # Never. Sending a build to App Review is a press of the owner's in App Store Connect.
+        submit_to_app_store: false
