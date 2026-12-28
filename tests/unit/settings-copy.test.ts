@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { type CopyParts, copyName, copyOf, copyText } from '../../apps/mobile/settings/copy.ts'
+import { copyPage, copyParts, copyPlain, EXACT } from '../../apps/mobile/settings/readable.ts'
 
 const made = new Date(Date.UTC(2026, 11, 28, 9, 30))
 const parts: CopyParts = {
@@ -36,7 +37,8 @@ test('the copy has a date, the app it came from, and the two places by name', ()
   ])
   assert.equal(copy.made, '2026-12-28T09:30:00.000Z')
   assert.equal(copy.app, 'Kucino 1.0.0 (40a6e25)')
-  assert.equal(copyName(made), 'kucino-my-data-2026-12-28.json')
+  // A page that opens by a tap, not a file of brackets.
+  assert.equal(copyName(made), 'kucino-my-data-2026-12-28.html')
 })
 test('what is on the device is listed under names a person can read, as values and not as text', () => {
   const device: Record<string, unknown> = copyOf(parts).onThisDevice
@@ -85,4 +87,73 @@ test('the file is JSON that reads back as the same copy, and says what it leaves
   assert.ok(copyOf(parts).notInThisFile.some((line) => line.includes('cookie')))
   // Indented, so a person can read it as it is.
   assert.ok(copyText(parts).includes('\n  "made"'))
+})
+
+const DISHES: Record<string, string> = { adobo: 'Chicken Adobo', tinola: 'Chicken Tinola' }
+const named = (id: string) => DISHES[id] ?? id
+const full: CopyParts = {
+  ...parts,
+  kept: {
+    ...parts.kept,
+    'kucino-diet': '{"eat":"halal","countries":["PH","IT"]}',
+    'kucino-food': '{"allergies":["milk","tree_nut"]}',
+    'kucino-loved': JSON.stringify({ items: { adobo: { on: true, at: made.getTime(), version: '1.0.0' } } }),
+    'kucino-week': JSON.stringify({ '2026-12-29': { dinner: 'tinola' } }),
+  },
+  server: {
+    number: 'n-1',
+    hearts: [{ recipeId: 'adobo', version: '1.0.0' }],
+    cooked: [{ recipeId: 'tinola', version: '1.0.0', completedAt: 1 }],
+    cooking: [{ snapshot: { recipe: { id: 'adobo', version: '1.0.0' } } }],
+  },
+}
+const lines = (title: string) => copyParts(full, named).find((part) => part.title === title)?.lines
+
+test('the copy reads like a page: answers in words and dishes by their names, not by codes', () => {
+  assert.deepEqual(lines('How you eat'), ['Halal'])
+  assert.deepEqual(lines('Allergies'), ['milk', 'tree nut'])
+  assert.deepEqual(lines('Countries you love'), ['Philippines', 'Italy'])
+  assert.deepEqual(lines('Planner'), ['2026-12-29, dinner: Chicken Tinola'])
+  assert.deepEqual(lines('On Kucino’s server'), [
+    'Your random number: n-1',
+    'Dishes you love: Chicken Adobo',
+    'Dishes you cooked: Chicken Tinola',
+    'Cooking in progress: Chicken Adobo',
+  ])
+  // Nothing answered is said in words too, never left out.
+  const none = copyParts({ ...parts, kept: {}, server: null }, named)
+  assert.deepEqual(none.find(({ title }) => title === 'How you eat')?.lines, ['Not answered'])
+  assert.deepEqual(none.find(({ title }) => title === 'Allergies')?.lines, ['None chosen'])
+  assert.match(
+    none.find(({ title }) => title === 'On Kucino’s server')?.lines[0] ?? '',
+    /could not be reached/,
+  )
+})
+test('the page is one file that opens by itself, with the exact data at its end', () => {
+  const page = copyPage(full, named)
+  assert.ok(page.startsWith('<!doctype html>'))
+  assert.ok(page.includes('<h1>Your Kucino data</h1>'))
+  assert.ok(page.includes('<li>Chicken Adobo</li>'))
+  // It asks nothing of the network: no script, no picture, no link to load.
+  assert.doesNotMatch(page, /<script|<img|<link|src=|href=/)
+  const exact = /<pre id="exact">([\s\S]*)<\/pre>/.exec(page)?.[1] ?? ''
+  const plain = exact
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+  assert.deepEqual(JSON.parse(plain), copyOf(full))
+  assert.ok(page.indexOf(EXACT) > page.indexOf('Dishes you love'))
+})
+test('what a person wrote cannot become part of the page', () => {
+  const sly = copyPage({ ...full, kept: { 'kucino-later-thing': '<script>alert(1)</script>' } }, named)
+  assert.ok(!sly.includes('<script>'))
+  assert.ok(sly.includes('&lt;script&gt;'))
+})
+test('the same as plain text, for a device that can only show it', () => {
+  const text = copyPlain(full, named)
+  assert.ok(text.startsWith('Your Kucino data\n\nMade on 28 December 2026 with Kucino 1.0.0 (40a6e25).'))
+  assert.ok(text.includes('How you eat\n- Halal'))
+  assert.ok(!text.includes('<'))
+  assert.deepEqual(JSON.parse(text.slice(text.indexOf(EXACT) + EXACT.length)), copyOf(full))
 })

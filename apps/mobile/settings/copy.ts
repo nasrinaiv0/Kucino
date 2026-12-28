@@ -1,7 +1,8 @@
 /**
- * The copy of a person's data that "Download a copy" hands over: everything Kucino keeps about
- * them on this device, and what its server returns for them, under names that can be read. The
- * file is in English. Only its shape is here, so it is tested without a page or a server.
+ * The exact data in the copy that "Download a copy" hands over: everything Kucino keeps about
+ * a person on this device, and what its server returns for them, under names that can be read.
+ * It stands at the end of a page in plain words (readable.ts). The file is in English. Only its
+ * shape is here, so it is tested without a page or a server.
  */
 
 /** What each thing kept in this browser is, in the order it is listed. */
@@ -98,6 +99,6 @@ export function copyOf(parts: CopyParts) {
     ],
   }
 }
-/** The name of the file, with the day it was made. */
-export const copyName = (made: Date) => `kucino-my-data-${made.toISOString().slice(0, 10)}.json`
+/** The name of the file, with the day it was made. It is a page that opens by a tap (readable.ts). */
+export const copyName = (made: Date) => `kucino-my-data-${made.toISOString().slice(0, 10)}.html`
 export const copyText = (parts: CopyParts) => JSON.stringify(copyOf(parts), null, 2)

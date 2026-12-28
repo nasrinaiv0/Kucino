@@ -1,7 +1,7 @@
 /**
- * Hands a person the copy of their data. A browser saves it as a file. The phone apps show the
- * site in a web view that cannot save files, so there it is shared, and where that cannot be
- * done either it is shown, with a button that copies it.
+ * Hands a person the copy of their data: a page that opens by a tap. A browser saves it as a
+ * file. The phone apps show the site in a web view that cannot save files, so there it is
+ * shared, and where that cannot be done either it is shown as text, with a button that copies it.
  */
 import { Copy } from '../icons.ts'
 import { clip } from '../shell/clip.ts'
@@ -48,8 +48,12 @@ function show(name: string, text: string) {
   )
 }
 /** Says how the copy was handed over, so the page can tell the person. */
-export async function handOver(name: string, text: string): Promise<'saved' | 'shared' | 'shown' | 'left'> {
-  const file = new File([text], name, { type: 'application/json' })
+export async function handOver(
+  name: string,
+  page: string,
+  plain: string,
+): Promise<'saved' | 'shared' | 'shown' | 'left'> {
+  const file = new File([page], name, { type: 'text/html' })
   if (!inApp()) {
     download(file)
     return 'saved'
@@ -63,6 +67,6 @@ export async function handOver(name: string, text: string): Promise<'saved' | 's
     // The person closed the share sheet: nothing more is wanted.
     if (error instanceof DOMException && error.name === 'AbortError') return 'left'
   }
-  show(name, text)
+  show(name, plain)
   return 'shown'
 }
