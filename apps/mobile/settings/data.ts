@@ -69,8 +69,7 @@ export function dataPage(kitchen: Kitchen, back: HTMLElement): Page {
             'Cuori, piatti cucinati e ciò che stai cucinando, senza il tuo nome. Le tue risposte vengono inviate per fare un piano e non conservate.',
           ),
         ),
-        policy,
-        erasing,
+        el('div', 'data-links', policy, erasing),
         el(
           'div',
           'data-acts',

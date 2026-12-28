@@ -352,9 +352,15 @@
     line-height: 1.5;
   }
   /* A long name in very large text goes on to a second line, and is read to its end. */
-  .data-body > .more {
+  .data-links > .more {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+  /* The two texts to read, side by side where they fit and under each other where they do not. */
+  .data-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 28px;
   }
   .data-acts {
     display: flex;
