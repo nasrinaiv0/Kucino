@@ -35,9 +35,12 @@ test('the only dishes still to come are named here, with the reason', () => {
   const whole = ['adobo', 'halo', 'kare', 'sinigang'] // These have a recipe in content/recipes.
   const written = new Set([...whole, ...drafts.map(({ id }) => id)])
   // Its stones are heated to 230 °C and closed in a pot. Nobody has shown us that this is safe at home.
+  // Raw cassava and its leaves are poisonous: a food expert reads these first (content/menu/held).
   assert.deepEqual(
-    Object.keys(known).filter((id) => !written.has(id)),
-    ['khorkhog'],
+    Object.keys(known)
+      .filter((id) => !written.has(id))
+      .sort(),
+    ['isombe', 'khorkhog', 'kondowole', 'matapa', 'vakalolo'],
   )
 })
 test('the place of a dish does not say its country a second time', () => {
