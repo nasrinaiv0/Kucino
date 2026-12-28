@@ -572,6 +572,12 @@ Small changes by Claude in Codex's files, 28 December, for the owner's "make sur
 - **Please check:** that the new words say no more than the code does; that a request by e-mail which names the random number can be answered at all (no tool finds rows by it yet); and the case of an erasing that reached the server while its answer was lost, after which the app says the server "no longer knows this device".
 - **Not done:** no lawyer and no native speaker read them. Nothing was published by this work.
 
+## 54. Legal texts, version 2026-12-28.3 (legal documents, Codex's domain)
+
+- [ ] **"What Kucino stores" and "What Kucino does not store"** (privacy policy) are short forms of the parts below them. Please check each line against the table in [docs/legal/README.md](../legal/README.md), above all "It uses them to work out a plan and does not keep them".
+- [ ] **Signing in changes them.** The version that opens it has to add the e-mail address, hearts, the week plan, cooking in progress and the history, and Supabase as the company that keeps them.
+- **Not done:** no lawyer has read them.
+
 ## 55. Seven more vegetarian menus: what each dish holds (allergens and halal, Codex's domain)
 
 The owner's menus 4 to 10 of The Vegetarian Table gave 127 new dishes. Their rows in `content/menu/diet.json` were read from the book's short line of ingredients, before any recipe was written.

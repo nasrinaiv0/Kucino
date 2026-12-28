@@ -19,11 +19,11 @@ async function reads(page: Page) {
 
 /** The terms did not change when the settings pages came, so they keep their first version. */
 const IN_APP = [
-  ['#/legal/privacy', 'Privacy policy', 'In short', '2026-12-28.2'],
+  ['#/legal/privacy', 'Privacy policy', 'In short', '2026-12-28.3'],
   ['#/legal/terms', 'Terms of use', 'Who provides Kucino', '2026-12-28.1'],
   ['#/legal/delete', 'Erase your data', 'Erase inside the app', '2026-12-28.2'],
   ['#/legal/account', 'Delete your account', 'Two choices', '2026-12-28.2'],
-  ['#/help', 'Help', 'What do the allergy marks mean?', '2026-12-28.2'],
+  ['#/help', 'Help', 'What do the allergy marks mean?', '2026-12-28.3'],
 ] as const
 /** The rows of the settings that lead to a text, in the order they stand. */
 const papers = (page: Page) => page.locator('.settings a:is([href^="#/legal/"], [href="#/help"])')
@@ -649,11 +649,11 @@ test('the words are not part of what the app loads first, and are kept for later
 })
 
 const PUBLIC = [
-  ['/privacy', 'Privacy policy', '2026-12-28.2'],
+  ['/privacy', 'Privacy policy', '2026-12-28.3'],
   ['/terms', 'Terms of use', '2026-12-28.1'],
   ['/delete-data', 'Erase your Kucino data', '2026-12-28.2'],
   ['/delete-account', 'Delete your Kucino account', '2026-12-28.2'],
-  ['/support', 'Help', '2026-12-28.2'],
+  ['/support', 'Help', '2026-12-28.3'],
 ] as const
 for (const [address, name, version] of PUBLIC)
   test(`${address} answers with a plain page of its own, without the app`, async ({ page }) => {

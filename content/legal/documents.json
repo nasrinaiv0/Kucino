@@ -2,7 +2,7 @@
   "privacy": {
     "id": "privacy",
     "title": "Privacy policy",
-    "version": "2026-12-28.2",
+    "version": "2026-12-28.3",
     "sections": [
       {
         "heading": "In short",
@@ -11,6 +11,35 @@
           "Your allergies, how you eat and your plans stay on your device. They go to Kucino’s server only to work out a plan, and the server does not keep them.",
           "Dishes you save and dishes you cook are kept on the server under a random number, not under your name.",
           "Kucino shows no ads, sells nothing about you and does not track you. You can erase your data in Settings. The rest of this page gives the details."
+        ]
+      },
+      {
+        "heading": "What Kucino stores",
+        "paragraphs": [
+          "The short list, by where it is kept. The parts below say more about each."
+        ],
+        "list": [
+          "On your device: your allergies, how you eat, the meat you chose, what your plan needs, your plan for the week, your saved and cooked dishes, the offline copy, your language, the look of the app and a few notes the app keeps for itself.",
+          "On Kucino’s server, under a random number: the dishes you saved, cooking in progress, the dishes you cooked and a short record of your cooking actions.",
+          "In your browser or app: one cookie with a random key, for 7 days.",
+          "In your own iCloud, only if your iPhone app has the iCloud copy: your saved dishes, your language and the look of the app.",
+          "At Vercel, the company that hosts Kucino: the internet address each request comes from, and the city and country it works out from that.",
+          "In our mailbox: what you write to us, and the address you write from."
+        ]
+      },
+      {
+        "heading": "What Kucino does not store",
+        "paragraphs": [
+          "Kucino never asks for these, or uses them once and forgets them."
+        ],
+        "list": [
+          "Your name, your phone number or your birthday. Your e-mail address only if you write to us.",
+          "Your allergies, how you eat, your budget or your plans on the server. It uses them to work out a plan and does not keep them.",
+          "Where you are. For a plan, your device sends a country and the hour. Neither is kept.",
+          "Your photos, your contacts or anything from your camera.",
+          "Your voice, or the words you say while you cook.",
+          "Card or bank details. Nothing in Kucino costs money today.",
+          "What you do in other apps or on other sites."
         ]
       },
       {
@@ -576,7 +605,7 @@
   "support": {
     "id": "support",
     "title": "Help",
-    "version": "2026-12-28.2",
+    "version": "2026-12-28.3",
     "sections": [
       {
         "heading": "What do the allergy marks mean?",
@@ -590,7 +619,8 @@
         "heading": "Where are my answers kept?",
         "paragraphs": [
           "On your device. They go to Kucino’s server only to work out a plan, and the server does not keep them.",
-          "Saved dishes and cooked dishes are also kept on the server, under a random number and not under your name."
+          "Saved dishes and cooked dishes are also kept on the server, under a random number and not under your name.",
+          "The short list of what is stored and what is not: https://kucino.nasrinai.com/privacy"
         ]
       },
       {

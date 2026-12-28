@@ -19,7 +19,7 @@ import { bookAt, bookPath } from './menu/books.ts'
 import type { Soon } from './menu/dishes.ts'
 import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
-import { bookName, bookPage } from './menu/table.ts'
+import { bookName, bookPage, splitter } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
 import { opensOnline, tellLost } from './settings/erase.ts'
@@ -213,6 +213,7 @@ function pageFor(
   id: string | undefined,
   part: string | undefined,
   soon: readonly Soon[],
+  split: Awaited<ReturnType<typeof splitter>>,
 ): Page | null {
   switch (kind) {
     case undefined:
@@ -225,7 +226,7 @@ function pageFor(
       return dish ? soonPage(dish, origin, through, (people) => kitchen.draft(dish.id, people)) : null
     }
     case 'menu':
-      return bookPage(bookAt(id), part, soon, {
+      return bookPage(bookAt(id), part, soon, split, {
         origin,
         moved(address) {
           // Turning to another region replaces the address, so Back still leaves in one step.
@@ -321,12 +322,15 @@ async function route(portions?: string, arrival = 0) {
   const first = !opened
   opened = true
   const [kind, id, version] = parts(location.hash)
-  const soon = waits(kind, id) ? await comingSoon() : []
+  const [soon, split] = await Promise.all([
+    waits(kind, id) ? comingSoon() : [],
+    kind === 'menu' ? splitter(id) : null,
+  ])
   if (token !== revision) return
   const reading = readingAt(kind, id) !== null
   const aside = reading || isBeside(kind)
   if (aside && !beside) leave()
-  const page = pageFor(kind, id, version, soon)
+  const page = pageFor(kind, id, version, soon, split)
   if (page) {
     const before = shownAt
     const chef = kind === 'chefs' ? (id ?? lastChef) : null

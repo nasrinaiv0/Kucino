@@ -6,11 +6,11 @@ Written on 28 December 2026 by a coding assistant. **No lawyer has read any of t
 
 | Text | Version | Public address | In the app | Fingerprint (SHA-256 of its words) |
 | --- | --- | --- | --- | --- |
-| Privacy policy | 2026-12-28.2 | `/privacy` | `#/legal/privacy` | `ae7a165ba5484743…` |
+| Privacy policy | 2026-12-28.3 | `/privacy` | `#/legal/privacy` | `35b80a9b9fde2014…` |
 | Terms of use | 2026-12-28.1 | `/terms` | `#/legal/terms` | `655b18a70a306d37…` |
 | Erase your Kucino data | 2026-12-28.2 | `/delete-data` | `#/legal/delete` | `4202c08b6f355e99…` |
 | Delete your Kucino account | 2026-12-28.2 | `/delete-account` | `#/legal/account` | `1909c99140164341…` |
-| Help | 2026-12-28.2 | `/support` | `#/help` | `98371826c050b64e…` |
+| Help | 2026-12-28.3 | `/support` | `#/help` | `249140e24e3f3968…` |
 | Licences | made by the build | none | `#/legal/licences` | none |
 
 - The words are in one file, [content/legal/documents.json](../../content/legal/documents.json). The public pages and the pages of the app are both made from it, so they cannot differ.
@@ -29,6 +29,7 @@ Written on 28 December 2026 by a coding assistant. **No lawyer has read any of t
 | 2026-12-28.1 | all five | Changed a third time the same day, after a second checker read the texts against the running app, still before anyone was shown them. The version stays and four fingerprints were replaced (the account page did not change). The country sent with a plan comes from the time zone or, where Kucino does not know the zone, from the device's language. YouTube learns which video is played and that it is played in Kucino. The wish for balanced macros is in every list. What is shown where: "Me", "AI Plan", "Planner", "Settings". A new part, "When you write to us". A connection that breaks off in the middle. The app and each browser have their own data. Nobody is said to have written or checked the Filipino and Italian. The Android app says what listening does before the phone asks. |
 | 2026-12-28.1 | privacy, delete | Changed a fourth time the same day, still before anyone was shown them. The host is named with what it says it records (address, city, country), and that the log it shows us is kept one day. Read in search results of Vercel's own pages, which could not be opened from the build machine: Codex or the owner should confirm them, and whether its data processing terms cover the plan in use. |
 | 2026-12-28.2 | privacy, delete, account, help | The settings pages "Your data" and the new way to erase were joined with these texts. Version .1 is live, so the four texts whose words changed have a new version; the terms did not change and keep theirs. Erasing: Me, the gear, "Your data", "Erase my data", "Erase it" or "Keep it"; it needs no connection, the device is cleared at once, the server is told then or at the next start, and a note of the random number stays until it has answered or 7 days have passed; then Kucino says once that it could not tell the server, with the number and the address to write to. "Start again". A copy: "Download a copy" makes one page in English, on the device, sent to nobody; the random number is in a copy made with a connection, so a request by e-mail can name it. The notes the app keeps for itself: when the device was last found too slow for the detailed 3D dishes (it had said "for the glass effect"), and the notes of an erasing. Answers are changed on "Me" or in "Settings". |
+| 2026-12-28.3 | privacy, help | The owner asked for what is stored and what is not. Two short lists stand after "In short": "What Kucino stores", by place, and "What Kucino does not store". They repeat what the parts below already said, and nothing about how Kucino works changed. Help points to them. The lists in the database for signed-in people are not named: nobody can sign in yet, so nothing is stored there. They are added with the version that opens signing in. |
 
 ## How they are made
 
