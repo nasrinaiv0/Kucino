@@ -55,19 +55,25 @@ export function guard(req: IncomingMessage, res: ServerResponse, hosts: readonly
     throw new StoreError(403, 'origin')
   const origin = `${hosts ? 'https' : 'http'}://${host}`
   if (req.headers['sec-fetch-site'] === 'cross-site' && raw !== '/') throw new StoreError(403, 'origin')
-  if (req.method !== 'GET' && (req.headers.origin !== origin || req.headers['x-kucino'] !== 'recipe'))
+  // The owner console has a word of its own, so that no page of the app can speak for it.
+  const word = raw.startsWith('/owner/') ? 'owner' : 'recipe'
+  if (req.method !== 'GET' && (req.headers.origin !== origin || req.headers['x-kucino'] !== word))
     throw new StoreError(403, 'origin')
   return new URL(raw, origin)
 }
 
-export async function body<T extends z.ZodType>(req: IncomingMessage, schema: T): Promise<z.output<T>> {
+export async function body<T extends z.ZodType>(
+  req: IncomingMessage,
+  schema: T,
+  most = 8192,
+): Promise<z.output<T>> {
   if (req.headers['content-type']?.split(';')[0] !== 'application/json')
     throw new StoreError(400, 'content_type')
   const chunks: Buffer[] = []
   let length = 0
   for await (const chunk of req) {
     length += chunk.length
-    if (length > 8192) throw new StoreError(413, 'too_large')
+    if (length > most) throw new StoreError(413, 'too_large')
     chunks.push(chunk)
   }
   try {

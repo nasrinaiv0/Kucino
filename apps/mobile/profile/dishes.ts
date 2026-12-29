@@ -1,4 +1,5 @@
 /** The dishes of this person: planned, loved and cooked. Only what is known, and never a guess. */
+
 import { MEALS } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
@@ -9,6 +10,7 @@ import { ArrowRight, CalendarHeart, Heart } from '../icons.ts'
 import { standIn } from '../meats/family.ts'
 import { readWish } from '../plan/wish.ts'
 import { mealIn } from '../plan/words.ts'
+import { partOn } from '../plans/state.ts'
 import { dishRow } from '../shell/row.ts'
 import { el, fill, icon, t } from '../ui.ts'
 import { daysFrom, keyOf } from '../week/days.ts'
@@ -40,7 +42,14 @@ export const lovedHidden = (kitchen: Kitchen) =>
   kitchen.every.filter(({ id, version }) => kitchen.bookmarked(id, version)).length - lovedOf(kitchen).length
 
 /** Kept on this device, so it is there at once and without a connection. */
+/** In place of a part the owner switched off: nothing to see, and nothing for a screen reader. */
+function gone() {
+  const nothing = el('div')
+  nothing.hidden = true
+  return nothing
+}
 export function weekPart(kitchen: Kitchen, { open }: Doing) {
+  if (!partOn('planner')) return gone()
   const title = t('This week', 'Ngayong linggo', 'Questa settimana')
   const week = theWeek()
   const food = readWish()
@@ -77,6 +86,7 @@ export function weekPart(kitchen: Kitchen, { open }: Doing) {
 }
 /** A row to swipe sideways. Hearts are kept on this device too, so they show without the server. */
 export function lovedPart(kitchen: Kitchen, { open, origin, heard, again }: Asking) {
+  if (!partOn('hearts')) return gone()
   const title = t('Dishes you love', 'Mga putaheng gusto mo', 'Piatti che ami')
   const cards = lovedOf(kitchen)
   const hidden = lovedHidden(kitchen)

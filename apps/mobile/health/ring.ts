@@ -1,4 +1,5 @@
 import type { Level } from '../../../packages/contracts/health.ts'
+import { partOn } from '../plans/state.ts'
 import { button, el, fill, motion, t, writing } from '../ui.ts'
 import { hueOf, levelOf } from './grade.ts'
 
@@ -49,7 +50,7 @@ export const healthBadge = (score: number) =>
 
 /** Beside the name on a dish's own page. It leads to the nutrition facts, where it is explained. */
 export function healthRing(score: number | null | undefined) {
-  if (!score) return null
+  if (!score || !partOn('healthRing')) return null
   const node = button(
     'health large',
     healthName(score),

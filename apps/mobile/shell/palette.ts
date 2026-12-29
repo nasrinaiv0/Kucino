@@ -1,5 +1,5 @@
 import { Check } from '../icons.ts'
-import { applyTheme, button, el, icon, motion, preference, pressed, stored, t } from '../ui.ts'
+import { applyTheme, button, el, icon, motion, ownerLook, preference, pressed, stored, t } from '../ui.ts'
 import { applyAccent } from './accent.ts'
 
 /**
@@ -18,7 +18,7 @@ const NAMES: Record<Palette, () => string> = {
 export const paletteName = (palette: Palette) => NAMES[palette]()
 export const chosenPalette = (): Palette => {
   const kept = stored(KEY)
-  return isPalette(kept) ? kept : 'cozy'
+  return isPalette(kept) ? kept : ownerLook.palette
 }
 /** Without an argument it restores the saved choice, which is what the app does as it starts. */
 export function applyPalette(palette?: Palette) {

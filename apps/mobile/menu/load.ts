@@ -2,6 +2,7 @@ import { suits } from '../../../packages/domain/diet.ts'
 import { answers, eats } from '../diet/choice.ts'
 import { clearFirst, lovedFirst } from '../diet/kept.ts'
 import { soonCaution } from '../diet/sign.ts'
+import { shownDishes } from '../plans/state.ts'
 import type { Soon } from './dishes.ts'
 
 /** A page would rather open without these dishes than wait longer for them. */
@@ -13,7 +14,7 @@ let held: Promise<readonly Soon[]> | null = null
  */
 export async function comingSoon(): Promise<readonly Soon[]> {
   const eat = eats()
-  const fitting = (await everyDish()).filter((dish) => suits(dish.suits, eat))
+  const fitting = shownDishes(await everyDish()).filter((dish) => suits(dish.suits, eat))
   const ordered = lovedFirst(fitting, answers()?.countries ?? [], ({ country }) => country)
   return clearFirst(ordered, (dish) => soonCaution(dish))
 }
