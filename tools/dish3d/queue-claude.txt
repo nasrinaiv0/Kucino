@@ -67,48 +67,48 @@ wiener_schnitzel
 yangnyeom_chicken
 zaru_soba
 
-# Only a picture of the ingredients so far. They wait for a photograph from above:
-# adana_kebap
-# assam_laksa
-# banh_mi
-# banh_xeo
-# bun_bo_hue
-# bun_cha
-# butter_chicken
-# char_kway_teow
-# chelow_kabab
-# chicken_kabsa
-# chilli_crab
-# curry_laksa
-# dal_makhani
-# fesenjan
-# fish_amok
-# gado_gado
-# goi_cuon
-# green_curry
-# hummus_falafel
-# hyderabadi_biryani
-# iskender_kebap
-# kabuli_pulao
-# khao_soi
-# khinkali
-# laap_gai
-# lamb_mandi
-# lamb_shawarma
-# mansaf
-# masgouf
-# massaman_curry
-# mohinga
-# musakhan
-# nasi_goreng
-# nasi_lemak
-# pad_kra_pao
-# plov
-# sate_ayam
-# shah_plov
-# sisig
-# som_tum
-# soto_ayam
-# tabbouleh_fattoush
-# tandoori_chicken
-# tom_yum_goong
+# Photographed on 29 December, easiest first
+musakhan
+hyderabadi_biryani
+kabuli_pulao
+masgouf
+adana_kebap
+chelow_kabab
+char_kway_teow
+pad_kra_pao
+iskender_kebap
+nasi_goreng
+plov
+chicken_kabsa
+mansaf
+lamb_mandi
+laap_gai
+dal_makhani
+butter_chicken
+massaman_curry
+fesenjan
+sisig
+khinkali
+nasi_lemak
+tandoori_chicken
+lamb_shawarma
+hummus_falafel
+sate_ayam
+green_curry
+fish_amok
+gado_gado
+goi_cuon
+banh_mi
+shah_plov
+banh_xeo
+tom_yum_goong
+assam_laksa
+curry_laksa
+khao_soi
+mohinga
+soto_ayam
+bun_bo_hue
+tabbouleh_fattoush
+som_tum
+bun_cha
+chilli_crab
