@@ -17,8 +17,8 @@ HERE = Path(__file__).resolve().parent
 
 def build_number(text):
     """Apple wants a higher number for every upload of one version."""
-    if not re.fullmatch(r"[1-9][0-9]{0,8}", text):
-        raise SystemExit("IOS_BUILD must be a whole number from 1 upwards")
+    if not re.fullmatch(r"[1-9][0-9]{0,8}(\.[1-9][0-9]{0,3})?", text):
+        raise SystemExit("IOS_BUILD must be a whole number from 1 upwards, or two of them such as 104.2")
     return text
 
 
