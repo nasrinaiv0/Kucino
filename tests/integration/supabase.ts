@@ -22,6 +22,9 @@ type Options = {
   born?: (id: string, email: string) => void
   signed?: (session: string, user: string) => void
   left?: (session: string) => void
+  /** Told of every authenticator that is begun, confirmed or taken away, and of the sign-in made with one. */
+  factor?: (id: string, user: string, status: 'unverified' | 'verified' | 'gone') => void
+  shown?: (session: string, factor: string) => void
 }
 type Factor = { id: string; status: 'unverified' | 'verified'; secret: string }
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
@@ -35,7 +38,7 @@ export function totp(secret: string, at = Date.now()) {
   const from = (mac.at(-1) ?? 0) & 15
   return String((mac.readUInt32BE(from) & 0x7fffffff) % 1_000_000).padStart(6, '0')
 }
-export async function standIn({ rows: keeper, born, signed, left }: Options = {}) {
+export async function standIn({ rows: keeper, born, signed, left, factor: told, shown }: Options = {}) {
   const memory = memoryRows()
   const rows = keeper ?? memory.ask
   const passwords = new Map<string, string>()
@@ -104,6 +107,12 @@ export async function standIn({ rows: keeper, born, signed, left }: Options = {}
       return id
     },
     factors: (email: string) => factors.get(users.get(email) ?? '') ?? [],
+    /** What the dashboard does when the owner of the project removes somebody's authenticators. */
+    unfactor(email: string) {
+      const user = users.get(email) ?? ''
+      for (const { id } of factors.get(user) ?? []) told?.(id, user, 'gone')
+      factors.delete(user)
+    },
     publicPem: publicKey.export({ type: 'spki', format: 'pem' }).toString(),
     id: (email: string) => users.get(email),
     close: () => {
@@ -152,6 +161,7 @@ export async function standIn({ rows: keeper, born, signed, left }: Options = {}
       const secret = Array.from(randomBytes(32), (byte) => ALPHABET[byte & 31]).join('')
       const made: Factor = { id: randomUUID(), status: 'unverified', secret }
       factors.set(who, [...mine, made])
+      told?.(made.id, who, 'unverified')
       const qr_code =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 3"><path d="M0 0h1v1H0z"/></svg>'
       return {
@@ -167,6 +177,7 @@ export async function standIn({ rows: keeper, born, signed, left }: Options = {}
         who,
         mine.filter((one) => one !== factor),
       )
+      told?.(factor.id, who, 'gone')
       return { status: 200, body: { id } }
     }
     if (action === 'challenge') return { status: 200, body: { id: randomUUID(), expires_at: 0 } }
@@ -175,6 +186,8 @@ export async function standIn({ rows: keeper, born, signed, left }: Options = {}
       if (!good || typeof body.challenge_id !== 'string')
         return { status: 422, body: { code: 422, error_code: 'mfa_verification_failed' } }
       factor.status = 'verified'
+      told?.(factor.id, who, 'verified')
+      shown?.(session, factor.id)
       // As on Supabase: every other sign-in of this person ends.
       for (const other of new Set(
         [...refreshes.values()].filter((one) => one.user === who).map((one) => one.session),

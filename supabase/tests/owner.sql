@@ -64,6 +64,9 @@ begin
     $$update private.settings set value = '{}'$$,
     $$select private.set_plan('00000000-0000-4000-8000-000000000001', 'apple', null)$$,
     $$select * from private.people('', null, null, null)$$,
+    $$select private.owner_new('ana@example.test')$$,
+    $$select private.owner_code('ABCD-EFGH-JKLM')$$,
+    $$update private.owners set factor = gen_random_uuid()$$,
     'select private.owner_or_refuse()'
   ] loop
     perform probe.refused(who || ': ' || one, one, '42501');
@@ -92,9 +95,24 @@ from generate_series(1, 7) n;
 \set s_ric '\'50000000-0000-4000-8000-000000000004\''
 \set s_rem '\'50000000-0000-4000-8000-000000000005\''
 \set s_gon '\'50000000-0000-4000-8000-000000000006\''
--- Ola, Ric, Rem and Gon are owners, made as the owner of the project makes them.
+-- Ola, Ric, Rem and Gon are owners, made as the owner of the project makes them, and each sat
+-- down with an authenticator of their own: the project confirmed it and made their sign-in with it.
+insert into auth.mfa_factors (id, user_id, status)
+select ('60000000-0000-4000-8000-00000000000' || n)::uuid, ('00000000-0000-4000-8000-00000000000' || n)::uuid, 'verified'
+from generate_series(3, 6) n;
+update auth.sessions set factor_id = ('6' || substr(id::text, 2))::uuid where right(id::text, 1) in ('3', '4', '5', '6');
 set local role owner_like;
-insert into private.owners (user_id) values (:ola), (:ric), (:rem), (:gon);
+select private.owner_new('ola@example.test') as ola, private.owner_new('ric@example.test') as ric,
+  private.owner_new('rem@example.test') as rem, private.owner_new('gon@example.test') as gon \gset code_
+reset role;
+select probe.act('authenticated', :ola, 'aal2', :s_ola);
+select probe.same('Ola sits down', public.owner_seat(:'code_ola'), true);
+select probe.act('authenticated', :ric, 'aal2', :s_ric);
+select probe.same('Ric sits down', public.owner_seat(:'code_ric'), true);
+select probe.act('authenticated', :rem, 'aal2', :s_rem);
+select probe.same('Rem sits down', public.owner_seat(:'code_rem'), true);
+select probe.act('authenticated', :gon, 'aal2', :s_gon);
+select probe.same('Gon sits down', public.owner_seat(:'code_gon'), true);
 reset role;
 
 -- Ana keeps two hearts and a meal, to be counted and never named.
@@ -112,6 +130,8 @@ select probe.same('a guest reads the settings, empty so far', public.kucino_sett
 select probe.every_call('a guest', '42501');
 select probe.closed('a guest');
 select probe.refused('a guest: owner_known', 'select public.owner_known()', '42501');
+select probe.refused('a guest: owner_begin', $$select public.owner_begin('ABCD-EFGH-JKLM')$$, '42501');
+select probe.refused('a guest: owner_seat', $$select public.owner_seat('ABCD-EFGH-JKLM')$$, '42501');
 select probe.refused('a guest: my_plan', 'select * from public.my_plan()', '42501');
 reset role;
 
@@ -119,14 +139,14 @@ reset role;
 select probe.act('authenticated', :ana, 'aal1', :s_ana);
 select probe.every_call('a person', 'PT403');
 select probe.closed('a person');
-select probe.same('a person is not known as an owner', public.owner_known(), false);
+select probe.same('a person is not known as an owner', public.owner_known(), 'none');
 select probe.act('authenticated', :ana, 'aal2', :s_ana);
 select probe.every_call('a person with a second factor', 'PT403');
 reset role;
 
 -- 3. An owner without the second factor: known as an owner, and nothing opens.
 select probe.act('authenticated', :ric, 'aal1', :s_ric);
-select probe.same('an owner is known before the second factor', public.owner_known(), true);
+select probe.same('an owner is known before the second factor', public.owner_known(), 'seated');
 select probe.every_call('an owner at aal1', 'PT403');
 select probe.act('authenticated', :ric, null, :s_ric);
 select probe.every_call('an owner whose token says no level', 'PT403');
@@ -143,7 +163,7 @@ delete from private.owners where user_id = :rem;
 reset role;
 select probe.act('authenticated', :rem, 'aal2', :s_rem);
 select probe.every_call('a removed owner', 'PT403');
-select probe.same('a removed owner is not known', public.owner_known(), false);
+select probe.same('a removed owner is not known', public.owner_known(), 'none');
 reset role;
 
 -- 5. An owner who signed out, or whose token names another's or no sign-in.
@@ -162,13 +182,135 @@ insert into private.owners (user_id) values (:nameless);
 reset role;
 select probe.act('authenticated', :nameless, 'aal2', '50000000-0000-4000-8000-000000000007', true);
 select probe.every_call('a nameless owner', 'PT403');
-select probe.same('a nameless owner is not known', public.owner_known(), false);
+select probe.same('a nameless owner is not known', public.owner_known(), 'none');
 select probe.act('service_role');
 select probe.every_call('the secret key', '42501');
 select probe.closed('the secret key');
 select probe.act('authenticated', null, 'aal2', :s_ola);
 select probe.every_call('a token that names nobody', 'PT403');
 reset role;
+-- 6b. Sitting down. Una is made an owner in the SQL editor and is given a set-up code. Until she
+-- has shown it together with a code of her own authenticator she is no owner to anybody: not with
+-- her password alone, and not with an authenticator that somebody set up at the project directly.
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-000000000008', 'una@example.test'),
+  ('00000000-0000-4000-8000-000000000009', 'vic@example.test');
+insert into auth.users (id, email, email_confirmed_at) values ('00000000-0000-4000-8000-00000000000a', 'new@example.test', null);
+\set una '\'00000000-0000-4000-8000-000000000008\''
+\set vic '\'00000000-0000-4000-8000-000000000009\''
+\set s_una '\'50000000-0000-4000-8000-000000000008\''
+\set s_thief '\'50000000-0000-4000-8000-0000000000f8\''
+\set s_vic '\'50000000-0000-4000-8000-000000000009\''
+\set f_una '\'60000000-0000-4000-8000-000000000008\''
+\set f_thief '\'60000000-0000-4000-8000-0000000000f8\''
+insert into auth.sessions (id, user_id) values (:s_una, :una), (:s_thief, :una), (:s_vic, :vic);
+set local role owner_like;
+select probe.refused('an address nobody has', $$select private.owner_new('nobody@example.test')$$, 'P0001');
+select probe.refused('an address that was never confirmed', $$select private.owner_new('new@example.test')$$, 'P0001');
+select probe.refused('no address', $$select private.owner_new(null)$$, 'P0001');
+select private.owner_new(' Una@Example.test ') as una \gset code_
+reset role;
+select probe.same('the code is twelve letters and digits in three groups, none that reads as another',
+  :'code_una' ~ '^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$', true);
+select probe.same('only its hash is kept, for thirty minutes', (select count(*) from private.owners o where o.user_id = :una
+  and o.factor is null and o.code_hash = sha256(convert_to(replace(:'code_una', '-', ''), 'UTF8'))
+  and o.code_until = now() + interval '30 minutes'), 1::bigint);
+-- Somebody else with the code in hand: it is Una's, and counts for nobody else.
+select probe.act('authenticated', :vic, 'aal1', :s_vic);
+select probe.same('another person with the code: not begun', public.owner_begin(:'code_una'), false);
+select probe.act('authenticated', :vic, 'aal2', :s_vic);
+select probe.same('another person with the code: not seated', public.owner_seat(:'code_una'), false);
+select probe.every_call('another person with the code', 'PT403');
+-- The password alone.
+select probe.act('authenticated', :una, 'aal1', :s_una);
+select probe.same('an owner who has not sat down is known as that', public.owner_known(), 'unseated');
+select probe.every_call('an unseated owner with the password', 'PT403');
+select probe.same('the password and the code, before any authenticator: not seated', public.owner_seat(:'code_una'), false);
+reset role;
+-- Whoever has the password sets up an authenticator of their own at the project, without the code.
+insert into auth.mfa_factors (id, user_id, status) values (:f_thief, :una, 'verified');
+update auth.sessions set factor_id = :f_thief where id = :s_thief;
+select probe.act('authenticated', :una, 'aal2', :s_thief);
+select probe.every_call('the password and an authenticator set up without the code', 'PT403');
+select probe.closed('the password and an authenticator set up without the code');
+select probe.same('a guessed code seats nobody', public.owner_seat('ABCD-EFGH-JKLM'), false);
+select probe.same('nor a second guess', public.owner_begin('2222-3333-4444'), false);
+select probe.same('nor no code', public.owner_seat(null), false);
+reset role;
+select probe.same('two wrong tries are counted', (select code_tries::int from private.owners where user_id = :una), 2);
+delete from auth.mfa_factors where id = :f_thief;
+-- Una herself: the code right after the password, however she types it.
+select probe.act('authenticated', :una, 'aal1', :s_una);
+select probe.same('the code begins the set-up', public.owner_begin(lower(replace(:'code_una', '-', ' '))), true);
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.same('a token that says aal2 while the project made no such sign-in', public.owner_seat(:'code_una'), false);
+reset role;
+insert into auth.mfa_factors (id, user_id, status) values (:f_una, :una, 'unverified');
+update auth.sessions set factor_id = :f_una where id = :s_una;
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.same('an authenticator that was never confirmed', public.owner_seat(:'code_una'), false);
+reset role;
+update auth.mfa_factors set status = 'verified' where id = :f_una;
+select probe.act('authenticated', :una, 'aal2', :s_vic);
+select probe.same('another person''s sign-in', public.owner_seat(:'code_una'), false);
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.every_call('an owner one step before sitting down', 'PT403');
+select probe.same('Una sits down', public.owner_seat(:'code_una'), true);
+select probe.same('and is seated', public.owner_known(), 'seated');
+select probe.same('and reads the settings', (select count(*) from public.owner_settings()), 0::bigint);
+select probe.same('the code is used up', public.owner_begin(:'code_una'), false);
+select probe.same('for seating too', public.owner_seat(:'code_una'), false);
+reset role;
+select probe.same('nothing of the code is kept', (select count(*) from private.owners
+  where user_id = :una and factor = :f_una and code_hash is null and code_until is null and code_tries = 0), 1::bigint);
+-- Seated, the console opens only to a sign-in made with that very authenticator, while it is there.
+insert into auth.mfa_factors (id, user_id, status) values (:f_thief, :una, 'verified');
+select probe.act('authenticated', :una, 'aal2', :s_thief);
+select probe.every_call('a sign-in made with another authenticator of the same account', 'PT403');
+select probe.same('which cannot be seated either', public.owner_seat(:'code_una'), false);
+reset role;
+update auth.mfa_factors set status = 'unverified' where id = :f_una;
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.every_call('the authenticator is no longer confirmed', 'PT403');
+reset role;
+delete from auth.mfa_factors where id = :f_una;
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.every_call('the authenticator was removed', 'PT403');
+reset role;
+insert into auth.mfa_factors (id, user_id, status) values (:f_una, :una, 'verified');
+-- A lost phone: the line is run again. The owner is unseated at once, and the old code is nothing.
+set local role owner_like;
+select private.owner_new('una@example.test') as una2 \gset code_
+reset role;
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.every_call('an owner who was unseated', 'PT403');
+select probe.same('the old code is nothing', public.owner_begin(:'code_una'), false);
+select probe.same('the new one is', public.owner_begin(:'code_una2'), true);
+-- Five wrong tries, and the right code is refused too until a new one is made.
+select probe.same('wrong 2', public.owner_begin('AAAA-AAAA-AAAA'), false);
+select probe.same('wrong 3', public.owner_seat('AAAA-AAAA-AAAB'), false);
+select probe.same('wrong 4', public.owner_begin(repeat('A', 80)), false);
+select probe.same('wrong 4 again', public.owner_begin('AAAA-AAAA-AAAC'), false);
+select probe.same('wrong 5', public.owner_begin('AAAA-AAAA-AAAD'), false);
+select probe.same('after five the right code is refused', public.owner_seat(:'code_una2'), false);
+select probe.same('and begins nothing', public.owner_begin(:'code_una2'), false);
+reset role;
+select probe.same('five are counted and no more', (select code_tries::int from private.owners where user_id = :una), 5);
+-- A code that is older than thirty minutes.
+set local role owner_like;
+select private.owner_new('una@example.test') as una3 \gset code_
+reset role;
+update private.owners set code_until = now() where user_id = :una;
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.same('a code past its time', public.owner_seat(:'code_una3'), false);
+reset role;
+select probe.same('is not counted as a wrong one', (select code_tries::int from private.owners where user_id = :una), 0);
+-- An owner written into the table by hand, as before there was a set-up code: no owner anywhere.
+update private.owners set code_hash = null, code_until = null where user_id = :una;
+select probe.act('authenticated', :una, 'aal2', :s_una);
+select probe.every_call('an owner without a code and without a seat', 'PT403');
+select probe.same('whom no code seats', public.owner_seat(''), false);
+reset role;
+delete from auth.users where id in (:una, :vic, '00000000-0000-4000-8000-00000000000a');
 select probe.same('nothing was written by any of them', (select count(*) from private.settings)
   + (select count(*) from private.plans) + (select count(*) from private.owner_log), 0::bigint);
 select probe.same('and Ana is still there', (select count(*) from auth.users where id = :ana), 1::bigint);
@@ -278,6 +420,30 @@ select probe.refused('nor is its person deleted', format('select public.owner_de
 select probe.same('once something was bought, plans may be required',
   public.owner_write_settings('plans', '{"required":true,"freeDays":5}', 1), 2);
 reset role;
+-- A gift on top of a purchase: Zed bought for a year and was given a gift without end, which
+-- counts while it is there. When the gift ends, what he bought counts again at once; and a short
+-- gift never takes the place of a purchase that runs longer.
+insert into auth.users (id, email) values ('00000000-0000-4000-8000-00000000000b', 'zed@example.test');
+\set zed '\'00000000-0000-4000-8000-00000000000b\''
+set local role owner_like;
+insert into private.purchases (store, original, user_id, plan, until_ms, revoked, sandbox, seen_ms)
+  values ('google', 'R1', :zed, 'yearly', (extract(epoch from now() + interval '300 days') * 1000)::bigint, false, false, 1);
+select private.set_plan(:zed, 'gift', null);
+reset role;
+select probe.act('authenticated', :ola, 'aal2', :s_ola);
+select probe.same('the gift ends and the purchase counts', (select plan || ' ' || source from public.owner_end_plan(:zed)), 'premium google');
+select probe.refused('which the owner cannot end', format('select * from public.owner_end_plan(%L)', :zed), 'PT409');
+select probe.refused('nor give over', format('select * from public.owner_give_plan(%L, now() + interval ''2 days'')', :zed), 'PT409');
+reset role;
+set local role owner_like;
+select private.set_plan(:zed, 'gift', now() + interval '1 day');
+reset role;
+select probe.act('authenticated', :ola, 'aal2', :s_ola);
+select probe.same('a short gift does not shorten what was bought',
+  (select plan || ' ' || source from public.owner_give_plan(:zed, now() + interval '2 days')), 'premium google');
+reset role;
+delete from auth.users where id = :zed;
+
 -- The purchase runs out: the owner may give a gift again, and the person may be deleted.
 set local role owner_like;
 select private.set_plan(:ana, 'google', now() - interval '1 minute');
@@ -301,7 +467,7 @@ select probe.same('the log names her nowhere', (select count(*) from private.own
 select probe.same('it says that a person was deleted, and nothing else of it',
   (select to_jsonb(l) - 'id' - 'at' - 'owner' from private.owner_log l where what = 'person_deleted'),
   '{"what": "person_deleted", "after": null, "before": null, "person": null, "subject": null}'::jsonb);
-select probe.same('and still that plans were given', (select count(*) from private.owner_log where what like 'plan_%'), 4::bigint);
+select probe.same('and still that plans were given', (select count(*) from private.owner_log where what like 'plan_%'), 6::bigint);
 -- A person who deletes their own account is forgotten by the log the same way.
 select probe.act('authenticated', :ola, 'aal2', :s_ola);
 select count(*) from public.owner_give_plan(:ben) \gset ignored_

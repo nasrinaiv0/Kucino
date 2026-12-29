@@ -8,10 +8,15 @@ create role owner_like nologin bypassrls;
 grant anon, authenticated to owner_like;
 create schema auth authorization supabase_auth_admin;
 create table auth.users (id uuid primary key, email varchar(255), created_at timestamptz default now(),
-  last_sign_in_at timestamptz);
+  last_sign_in_at timestamptz, email_confirmed_at timestamptz default now());
 alter table auth.users owner to supabase_auth_admin;
-create table auth.sessions (id uuid primary key, user_id uuid not null references auth.users (id) on delete cascade);
+create table auth.sessions (id uuid primary key, user_id uuid not null references auth.users (id) on delete cascade,
+  factor_id uuid);
 alter table auth.sessions owner to supabase_auth_admin;
+create type auth.factor_status as enum ('unverified', 'verified');
+create table auth.mfa_factors (id uuid primary key, user_id uuid not null references auth.users (id) on delete cascade,
+  status auth.factor_status not null, factor_type text not null default 'totp');
+alter table auth.mfa_factors owner to supabase_auth_admin;
 create function auth.jwt() returns jsonb language sql stable as
   $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select (auth.jwt() ->> 'sub')::uuid $$;

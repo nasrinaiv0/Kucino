@@ -5,10 +5,10 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Enrolment, Me } from '../../packages/contracts/owner.ts'
-import { totp } from '../integration/supabase.ts'
-import { kucino, visitor } from '../integration/visitor.ts'
+import { type StandIn, totp } from '../integration/supabase.ts'
+import { type Heard, kucino, visitor } from '../integration/visitor.ts'
 import { cluster } from './cluster.ts'
-import { CALLS, code, desk, owner, PASSWORD, world } from './console.ts'
+import { CALLS, code, desk, owner, ownerNew, PASSWORD, setupOf, world } from './console.ts'
 
 const { psql, options } = cluster()
 const BOSS = 'boss@example.test'
@@ -115,19 +115,21 @@ test('a wrong password, nobody, and somebody who is no owner hear the very same'
     assert.equal((await desk(url).ask('enter', 'POST', wrong)).status, 400)
 })
 test(
-  'address and password, then the authenticator: only after its code does anything open',
+  'address and password, the set-up code the first time, then the authenticator: only after its code does anything open',
   options,
   async (t) => {
     const { url, supabase } = await world(t, psql)
     owner(supabase, psql, BOSS)
+    const setup = setupOf(BOSS)
     const boss = desk(url)
     const entered = await boss.ask('enter', 'POST', {
-      email: ` ${BOSS.toUpperCase()} `.trim(),
-      password: PASSWORD,
+      ...{ email: ` ${BOSS.toUpperCase()} `.trim(), password: PASSWORD },
+      // Typed as people type: small letters, spaces for the dashes.
+      setup: setup.toLowerCase().replaceAll('-', ' '),
     })
     assert.equal(entered.status, 200, entered.text)
     const first = entered.json as Me
-    assert.deepEqual([first.step, first.email], ['enrol', BOSS])
+    assert.deepEqual([first.step, first.email, first.setup], ['enrol', BOSS, true])
     assert.ok(first.until > Date.now() && first.until <= Date.now() + 3_600_000)
     // One cookie of its own: no script reads it, no other site sends it, and no call of the app carries it.
     const [cookie = '', ...others] = entered.cookies
@@ -135,70 +137,246 @@ test(
     assert.match(cookie, /^kucino-owner=[^;]+; Path=\/owner\/v1; HttpOnly; SameSite=Strict; Max-Age=\d+$/)
     assert.ok(Number(/Max-Age=(\d+)/.exec(cookie)?.[1]) <= 3600)
     assert.doesNotMatch(entered.text, /eyJ|access|refresh|token/)
-    // With the password alone: nothing.
+    // With the password and the set-up code alone: nothing.
     for (const [method, path, body] of CALLS)
       assert.equal(code(await boss.ask(path, method, body)), '403 second_factor', path)
-    assert.equal(((await boss.ask('me')).json as Me).step, 'enrol')
-    assert.equal(code(await boss.ask('verify', 'POST', { code: '123456' })), '409 not_enrolled')
-    const shown = await boss.ask('factor', 'POST', {})
+    assert.equal(code(await boss.ask('me')), '403 no_owner')
+    assert.equal(code(await boss.ask('verify', 'POST', { code: '123456', setup })), '409 not_enrolled')
+    // No authenticator secret without the set-up code, once more.
+    assert.equal(code(await boss.ask('factor', 'POST', {})), '403 no_owner')
+    assert.deepEqual(supabase.factors(BOSS), [])
+    const shown = await boss.ask('factor', 'POST', { setup })
     const { qr, secret } = shown.json as Enrolment
     assert.match(qr, /^<svg /)
     assert.match(secret, /^[A-Z2-7]{16,}$/)
     // Asked again before a code was given: a new secret, and the old one is gone.
-    const again = (await boss.ask('factor', 'POST', {})).json as Enrolment
+    const again = (await boss.ask('factor', 'POST', { setup })).json as Enrolment
     assert.notEqual(again.secret, secret)
     assert.deepEqual(
       supabase.factors(BOSS).map((one) => one.secret),
       [again.secret],
     )
-    assert.equal(code(await boss.ask('verify', 'POST', { code: totp(secret) })), '401 wrong')
+    assert.equal(code(await boss.ask('verify', 'POST', { code: totp(secret), setup })), '401 wrong')
     for (const bad of ['12345', '1234567', 'abcdef', 123456])
-      assert.equal((await boss.ask('verify', 'POST', { code: bad })).status, 400)
-    const inside = await boss.ask('verify', 'POST', { code: totp(again.secret) })
+      assert.equal((await boss.ask('verify', 'POST', { code: bad, setup })).status, 400)
+    // The right code without the set-up code seats nobody.
+    assert.equal(code(await boss.ask('verify', 'POST', { code: totp(again.secret) })), '409 not_enrolled')
+    assert.equal(count('select count(*) from private.owners where factor is not null'), 0)
+    const inside = await boss.ask('verify', 'POST', { code: totp(again.secret), setup })
     assert.equal(inside.status, 200, inside.text)
-    assert.equal((inside.json as Me).step, 'in')
+    assert.deepEqual([(inside.json as Me).step, (inside.json as Me).setup], ['in', false])
     assert.doesNotMatch(inside.text, /eyJ|access|refresh|token/)
     assert.equal(((await boss.ask('me')).json as Me).step, 'in')
     assert.equal((await boss.ask('settings')).status, 200)
-    // A confirmed factor is not replaced by whoever has the password.
+    // Seated with the authenticator behind this sign-in, and the set-up code is used up.
+    assert.equal(
+      psql('select factor from private.owners where code_hash is null and code_until is null').trim(),
+      supabase.factors(BOSS)[0]?.id,
+    )
+    // From now on: address, password, code. A confirmed factor is not replaced by whoever has the password,
+    // with or without the old set-up code.
     const thief = desk(url)
     const second = await thief.ask('enter', 'POST', { email: BOSS, password: PASSWORD })
-    assert.equal((second.json as Me).step, 'verify')
-    assert.equal(code(await thief.ask('factor', 'POST', {})), '409 enrolled')
+    assert.deepEqual([(second.json as Me).step, (second.json as Me).setup], ['verify', false])
+    assert.equal(code(await thief.ask('factor', 'POST', {})), '403 no_owner')
+    assert.equal(code(await thief.ask('factor', 'POST', { setup })), '403 no_owner')
     assert.equal(code(await thief.ask('settings')), '403 second_factor')
+    assert.equal(supabase.factors(BOSS).length, 1)
     // As on Supabase, the new sign-in with its code ends the other ones.
     await thief.enter(supabase, BOSS)
     assert.equal(code(await boss.ask('settings')), '403 no_owner')
   },
 )
-test('guessing the code or the password is braked', options, async (t) => {
-  const { url, supabase } = await world(t, psql)
-  owner(supabase, psql, BOSS)
-  const boss = desk(url)
-  await boss.ask('enter', 'POST', { email: BOSS, password: PASSWORD })
-  const { secret } = (await boss.ask('factor', 'POST', {})).json as Enrolment
-  for (let n = 0; n < 5; n++)
-    assert.equal(code(await boss.ask('verify', 'POST', { code: '000000' })), '401 wrong')
-  // Now even the right code waits, from this browser and from any other.
-  assert.equal(code(await boss.ask('verify', 'POST', { code: totp(secret) })), '429 too_soon')
-  const guesser = desk(url)
-  for (let n = 0; n < 5; n++)
+/** Straight to the project, past Kucino's server, as anybody with the publishable key can. */
+async function direct(supabase: StandIn, path: string, body?: unknown, token?: string) {
+  const answer = await fetch(`${supabase.origin}/auth/v1/${path}`, {
+    method: 'POST',
+    headers: {
+      ...{ apikey: supabase.key, 'content-type': 'application/json' },
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: JSON.stringify(body ?? {}),
+  })
+  return (await answer.json()) as { access_token?: string; id?: string; totp?: { secret: string } }
+}
+test(
+  'the password alone, before the owner has sat down, opens nothing: not here, and not around this server',
+  options,
+  async (t) => {
+    const { url, supabase } = await world(t, psql)
+    owner(supabase, psql, BOSS)
+    const ana = supabase.make(ANA, PASSWORD)
+    const plain = (answer: Heard) => `${answer.status} ${answer.text.replace(/"request_id":"[^"]+"/, '')}`
+    // The thief has the owner's password, and the owner has not set up yet.
+    const stranger = await desk(url).ask('enter', 'POST', { email: BOSS, password: 'not the password' })
+    const thief = desk(url)
+    const tried = await thief.ask('enter', 'POST', { email: BOSS, password: PASSWORD })
+    assert.equal(plain(tried), plain(stranger), 'the right password of an unseated owner is told apart')
+    assert.equal(code(tried), '401 wrong')
+    assert.deepEqual(tried.cookies, [])
+    assert.equal(count(`select count(*) from auth.sessions where user_id = '${supabase.id(BOSS)}'`), 0)
+    const guessed = await thief.ask('enter', 'POST', {
+      email: BOSS,
+      password: PASSWORD,
+      setup: 'AAAA-BBBB-CCCC',
+    })
+    assert.equal(plain(guessed), plain(stranger))
+    assert.equal(code(await thief.ask('factor', 'POST', {})), '401 sign_in')
+    assert.deepEqual(supabase.factors(BOSS), [], 'a secret was handed out')
+    // Around the server: the thief signs in at the project itself and sets up an authenticator there.
+    const aal1 = (await direct(supabase, 'token?grant_type=password', { email: BOSS, password: PASSWORD }))
+      .access_token
+    const made = await direct(supabase, 'factors', { factor_type: 'totp' }, aal1)
+    const { id: challenge } = await direct(supabase, `factors/${made.id}/challenge`, {}, aal1)
+    const strong = (
+      await direct(
+        supabase,
+        `factors/${made.id}/verify`,
+        { challenge_id: challenge, code: totp(made.totp?.secret ?? '') },
+        aal1,
+      )
+    ).access_token
+    assert.match(strong ?? '', /^eyJ/)
+    thief.browser.jar.set('kucino-owner', strong ?? '')
+    // A token of the owner's account that says aal2, from a sign-in the project made: and nothing opens.
+    for (const [method, path, body] of CALLS)
+      assert.equal(code(await thief.ask(path, method, body)), '403 no_owner', `${method} ${path}`)
+    assert.equal(code(await thief.ask('me')), '403 no_owner')
     assert.equal(
-      code(await guesser.ask('enter', 'POST', { email: BOSS, password: `guess ${n}` })),
-      '401 wrong',
+      code(await thief.ask('verify', 'POST', { code: '000000', setup: 'AAAA-BBBB-CCCD' })),
+      '403 no_owner',
     )
-  const asked = supabase.asked.length
-  // Five wrong tries for one address in a quarter of an hour: the right password waits too, wherever it comes from.
-  assert.equal(code(await guesser.ask('enter', 'POST', { email: BOSS, password: PASSWORD })), '429 too_soon')
-  assert.equal(
-    code(await desk(url).ask('enter', 'POST', { email: BOSS, password: PASSWORD })),
-    '429 too_soon',
-  )
-  assert.equal(supabase.asked.length, asked, 'a braked try still reached the project')
-})
+    assert.equal(count('select count(*) from private.owners where factor is not null'), 0)
+    assert.equal(count(`select count(*) from auth.users where id = '${ana}'`), 1)
+    assert.equal(count('select count(*) from private.owner_log'), 0)
+
+    // The owner comes with the set-up code and finds an authenticator that is not theirs.
+    const boss = desk(url)
+    const met = await boss.ask('enter', 'POST', { email: BOSS, password: PASSWORD, setup: setupOf(BOSS) })
+    assert.deepEqual([(met.json as Me).step, (met.json as Me).setup], ['verify', true])
+    assert.equal(code(await boss.ask('factor', 'POST', { setup: setupOf(BOSS) })), '409 enrolled')
+    // The way out, as the paper says it: the authenticators are removed in the dashboard (the password
+    // is changed there too), and the line is run again.
+    supabase.unfactor(BOSS)
+    ownerNew(psql, BOSS)
+    await desk(url).enter(supabase, BOSS)
+    assert.equal(count('select count(*) from private.owners where factor is not null'), 1)
+    // What the thief still holds is worth nothing.
+    for (const [method, path, body] of CALLS)
+      assert.equal(code(await thief.ask(path, method, body)), '403 no_owner', `after: ${method} ${path}`)
+  },
+)
+test(
+  'the set-up code: five wrong tries, thirty minutes, and a new one for a lost phone',
+  options,
+  async (t) => {
+    const { url, supabase } = await world(t, psql)
+    owner(supabase, psql, BOSS)
+    const enter = (setup?: string) =>
+      desk(url).ask('enter', 'POST', { email: BOSS, password: PASSWORD, setup })
+    for (let n = 0; n < 5; n++) assert.equal(code(await enter(`AAAA-AAAA-AAA${'BCDEF'[n]}`)), '401 wrong')
+    // After five the right code is refused as well, until the owner of the project makes a new one.
+    assert.equal(code(await enter(setupOf(BOSS))), '401 wrong')
+    const old = setupOf(BOSS)
+    ownerNew(psql, BOSS)
+    assert.equal(code(await enter(old)), '401 wrong')
+    // Past its thirty minutes.
+    psql("update private.owners set code_until = now() - interval '1 second'")
+    assert.equal(code(await enter(setupOf(BOSS))), '401 wrong')
+    ownerNew(psql, BOSS)
+    const inside = await desk(url).enter(supabase, BOSS)
+    assert.equal((await inside.ask('people')).status, 200)
+
+    // A lost phone, or a new one: the line is run again. The owner is unseated at that moment.
+    ownerNew(psql, BOSS)
+    for (const [method, path, body] of CALLS)
+      assert.equal(code(await inside.ask(path, method, body)), '403 no_owner', `unseated: ${method} ${path}`)
+    assert.equal(code(await enter()), '401 wrong')
+    // The old authenticator is still at the project and at hand: it is seated again with the new code.
+    const back = desk(url)
+    const met = await back.ask('enter', 'POST', { email: BOSS, password: PASSWORD, setup: setupOf(BOSS) })
+    assert.deepEqual([(met.json as Me).step, (met.json as Me).setup], ['verify', true])
+    const secret = supabase.factors(BOSS)[0]?.secret ?? ''
+    assert.equal(code(await back.ask('verify', 'POST', { code: totp(secret) })), '403 no_owner')
+    const again = desk(url)
+    await again.ask('enter', 'POST', { email: BOSS, password: PASSWORD, setup: setupOf(BOSS) })
+    assert.equal(
+      (await again.ask('verify', 'POST', { code: totp(secret), setup: setupOf(BOSS) })).status,
+      200,
+    )
+    assert.equal((await again.ask('people')).status, 200)
+    // The authenticator is taken away at the project and nothing else is done: said plainly, to whoever has the password.
+    supabase.unfactor(BOSS)
+    assert.equal(code(await again.ask('people')), '403 no_owner')
+    assert.equal(code(await enter()), '409 not_enrolled')
+    // Removed, and the line run again: a new authenticator.
+    ownerNew(psql, BOSS)
+    const fresh = await desk(url).enter(supabase, BOSS)
+    assert.equal((await fresh.ask('people')).status, 200)
+  },
+)
+test(
+  'guessing the code or the password is braked, and a stranger locks nobody else out',
+  options,
+  async (t) => {
+    const { url, supabase } = await world(t, psql)
+    owner(supabase, psql, BOSS)
+    await desk(url).enter(supabase, BOSS)
+    const secret = supabase.factors(BOSS)[0]?.secret ?? ''
+    const boss = desk(url)
+    await boss.ask('enter', 'POST', { email: BOSS, password: PASSWORD })
+    for (let n = 0; n < 5; n++)
+      assert.equal(code(await boss.ask('verify', 'POST', { code: '000000' })), '401 wrong')
+    // Now even the right code waits, from this browser and from any other.
+    assert.equal(code(await boss.ask('verify', 'POST', { code: totp(secret) })), '429 too_soon')
+    const enters = () => supabase.asked.filter(({ path }) => path.includes('grant_type=password')).length
+    const real = () => desk(url).ask('enter', 'POST', { email: BOSS, password: PASSWORD })
+    // Five wrong passwords for the owner's address from one place: that place waits, the right password included.
+    const guesser = desk(url)
+    for (let n = 0; n < 5; n++)
+      assert.equal(
+        code(await guesser.ask('enter', 'POST', { email: BOSS, password: `guess ${n}` })),
+        '401 wrong',
+      )
+    const asked = enters()
+    assert.equal(
+      code(await guesser.ask('enter', 'POST', { email: BOSS, password: PASSWORD })),
+      '429 too_soon',
+    )
+    assert.equal(enters(), asked, 'a braked try still reached the project')
+    // And the owner, from anywhere else, comes in.
+    assert.equal(code(await real()), '200 ')
+    // One place floods the door with any addresses: it is stopped after ten, and the project hears no more of it.
+    const flood = desk(url)
+    const before = enters()
+    const seen = new Map<string, number>()
+    for (let n = 0; n < 125; n++) {
+      const said = code(await flood.ask('enter', 'POST', { email: `x${n}@example.test`, password: 'x' }))
+      seen.set(said, (seen.get(said) ?? 0) + 1)
+    }
+    assert.deepEqual(Object.fromEntries(seen), { '401 wrong': 10, '429 too_soon': 115 })
+    assert.equal(enters() - before, 10)
+    assert.equal(code(await real()), '200 ')
+    // Many places guess at the owner's address: after a hundred in a quarter of an hour it waits for
+    // everybody, so guessing has an end. A hundred, not five: one stranger alone cannot bring that about.
+    const many = Array.from({ length: 20 }, () => desk(url))
+    const all = await Promise.all(
+      many.map(async (one) => {
+        const said: string[] = []
+        for (let n = 0; n < 5; n++)
+          said.push(code(await one.ask('enter', 'POST', { email: BOSS, password: `guess ${n}` })))
+        return said
+      }),
+    )
+    assert.equal(all.flat().filter((said) => said === '401 wrong').length, 95)
+    assert.equal(all.flat().filter((said) => said === '429 too_soon').length, 5)
+    assert.equal(code(await real()), '429 too_soon')
+  },
+)
 test('every wrong person is refused at every call, whatever they hold', options, async (t) => {
   const { url, supabase } = await world(t, psql)
   owner(supabase, psql, BOSS)
+  await desk(url).enter(supabase, BOSS)
   const every = async (who: string, one: ReturnType<typeof desk>, wanted: string) => {
     for (const [method, path, body] of CALLS)
       assert.equal(code(await one.ask(path, method, body)), wanted, `${who}: ${method} ${path}`)

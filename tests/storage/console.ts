@@ -21,6 +21,15 @@ export const kept = (psql: Psql) => ({
   signed: (session: string, user: string) =>
     void psql(`insert into auth.sessions (id, user_id) values ('${session}', '${user}')`),
   left: (session: string) => void psql(`delete from auth.sessions where id = '${session}'`),
+  factor: (id: string, user: string, status: 'unverified' | 'verified' | 'gone') =>
+    void psql(
+      status === 'gone'
+        ? `delete from auth.mfa_factors where id = '${id}'`
+        : `insert into auth.mfa_factors (id, user_id, status) values ('${id}', '${user}', '${status}')
+           on conflict (id) do update set status = excluded.status`,
+    ),
+  shown: (session: string, factor: string) =>
+    void psql(`update auth.sessions set factor_id = '${factor}' where id = '${session}'`),
 })
 /**
  * Each test leaves the database as it found it. Only a superuser can, and only by switching the
@@ -38,10 +47,20 @@ export async function world(t: After, psql: Psql) {
   const url = await kucino(t, projectOf(supabase), undefined, 80)
   return { supabase, url }
 }
-/** A person with a password who is on the table of owners. */
+const codes = new Map<string, string>()
+/** The set-up code that the owner of the project was last given for this address. */
+export const setupOf = (email: string) => codes.get(email) ?? ''
+/** What the owner of the project runs in the SQL editor: makes the owner, or unseats one. A new set-up code. */
+export function ownerNew(psql: Psql, email: string) {
+  const made = psql(`select private.owner_new('${email}')`).trim()
+  assert.match(made, /^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/)
+  codes.set(email, made)
+  return made
+}
+/** A person with a password who was made an owner, and holds a set-up code. Not seated yet. */
 export function owner(supabase: StandIn, psql: Psql, email: string) {
   const id = supabase.make(email, PASSWORD)
-  psql(`insert into private.owners (user_id) values ('${id}')`)
+  ownerNew(psql, email)
   return id
 }
 let callers = 10
@@ -59,12 +78,16 @@ export function desk(url: string) {
     token: () => browser.jar.get('kucino-owner') ?? '',
     /** Address and password, the authenticator set up, and its code given: inside. */
     async enter(supabase: StandIn, email: string) {
-      const entered = await it.ask('enter', 'POST', { email, password: PASSWORD })
+      // The first time with the set-up code, as the page sends it; afterwards without.
+      const seated = supabase.factors(email).some(({ status }) => status === 'verified')
+      const setup = seated ? undefined : setupOf(email)
+      const entered = await it.ask('enter', 'POST', { email, password: PASSWORD, setup })
       assert.equal(entered.status, 200, entered.text)
+      assert.equal((entered.json as Me).setup, !seated)
       if ((entered.json as Me).step === 'enrol')
-        assert.equal((await it.ask('factor', 'POST', {})).status, 200)
+        assert.equal((await it.ask('factor', 'POST', { setup })).status, 200)
       const secret = supabase.factors(email).at(-1)?.secret ?? ''
-      const inside = await it.ask('verify', 'POST', { code: totp(secret) })
+      const inside = await it.ask('verify', 'POST', { code: totp(secret), setup })
       assert.equal(inside.status, 200, inside.text)
       assert.equal((inside.json as Me).step, 'in')
       return it

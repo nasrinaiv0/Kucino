@@ -11,8 +11,12 @@ import type { Section, Settings } from './settings.ts'
 
 /** Where somebody stands: the second factor is still to be set up, still to be given, or done. */
 export type Step = 'enrol' | 'verify' | 'in'
-/** `POST enter`, `POST verify`, `GET me`. `until`: when this sign-in ends by itself (ms), an hour at most. */
-export type Me = { step: Step; email: string; until: number }
+/**
+ * `POST enter`, `POST verify`, `GET me`. `until`: when this sign-in ends by itself (ms), an hour at
+ * most. `setup`: this is the first set-up, begun with the set-up code from the project's SQL
+ * editor; `POST factor` and `POST verify` then need that code again (`{setup}`).
+ */
+export type Me = { step: Step; email: string; until: number; setup: boolean }
 /** `POST factor`: shown once. `qr` is an SVG picture as text: show it as an image, never as markup. */
 export type Enrolment = { qr: string; secret: string }
 

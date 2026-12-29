@@ -18,7 +18,7 @@ const names = (list: string) => {
   if (!all.every((one) => name.test(one))) throw new Error(`not a plain list of columns: ${list}`)
   return all.join(', ')
 }
-const ONE = ['kucino_settings', 'owner_known', 'owner_write_settings']
+const ONE = ['kucino_settings', 'owner_known', 'owner_begin', 'owner_seat', 'owner_write_settings']
 // What the Data API answers for the refusals of the database.
 const STATUS: Record<string, number> = { '23505': 409, '42501': 403, '23514': 400 }
 

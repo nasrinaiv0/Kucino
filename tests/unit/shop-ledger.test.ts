@@ -26,6 +26,11 @@ test('the rule of the table: one person, the newest word, and no change for the 
       row: row({ ...change, seen: NOW + 5 }),
       outcome: 'kept',
     })
+  // Two words of one moment: a refund is not undone by the word from before it, sent again.
+  const refunded = row({ revoked: true })
+  assert.deepEqual(settle(refunded, row()), { row: refunded, outcome: 'stale' })
+  assert.equal(settle(refunded, row({ seen: NOW + 1 })).outcome, 'kept')
+  assert.equal(settle(row(), refunded).outcome, 'kept')
   // A live purchase never becomes a test purchase, nor the other way round.
   assert.equal(settle(row(), row({ sandbox: true, seen: NOW + 5 })).outcome, 'stale')
   assert.equal(settle(row({ sandbox: true }), row({ seen: NOW + 5 })).outcome, 'stale')

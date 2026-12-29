@@ -4,17 +4,30 @@
 -- Everything is in the schema `private`, which the Data API does not show, with row level security
 -- and every right taken away. The only ways in are the functions at the end. Each of the owner's
 -- begins with private.owner_or_refuse(): the caller is in the table of owners, their token says
--- that a second factor was shown (aal2), and their sign-in is still there. The server checks the
--- same before it asks, and is not believed here: no key of Kucino's can do more than its caller.
+-- that a second factor was shown (aal2), their sign-in is still there, and it was made with the
+-- very authenticator this owner sat down with. The server checks the same before it asks, and is
+-- not believed here: no key of Kucino's can do more than its caller.
 --
 -- An owner is made, and unmade, by the owner of the project in the SQL editor and nowhere else:
---   insert into private.owners (user_id) select id from auth.users where email = '<the address>';
+--   select private.owner_new('<the address>');
 --   delete from private.owners where user_id = (select id from auth.users where email = '<the address>');
--- Nothing in Kucino can write that table.
+-- The first answers with a set-up code, once: twelve letters and digits, good for thirty minutes
+-- and five tries. Until somebody has typed it at the console and shown a code of their
+-- authenticator, this owner is no owner anywhere: the password alone opens nothing, and neither
+-- does an authenticator that somebody set up at the project without the set-up code.
+-- A lost phone: remove the old authenticator in the dashboard (Authentication, Users, the user),
+-- then run the first line again. It unseats the owner and gives a new code.
+-- Nothing in Kucino can write that table but the seating itself.
 
 create table private.owners (
   user_id uuid primary key references auth.users (id) on delete cascade,
-  added_at timestamptz not null default now()
+  added_at timestamptz not null default now(),
+  -- The authenticator this owner sat down with (auth.mfa_factors.id). Nothing: not seated.
+  factor uuid,
+  -- The set-up code: only its hash, until when it is good, and how often a wrong one was tried.
+  code_hash bytea check (code_hash is null or octet_length(code_hash) = 32),
+  code_until timestamptz,
+  code_tries smallint not null default 0 check (code_tries between 0 and 5)
 );
 
 -- One row for each section of the settings. What a value may hold is the server's to say
@@ -81,10 +94,98 @@ create trigger owner_log_kept before update or delete on private.owner_log
 create trigger owner_log_not_emptied before truncate on private.owner_log
   for each statement execute function private.keep_log();
 
+-- Makes an owner, or unseats one, and answers with the set-up code (see the top). For the owner
+-- of the project alone, in the SQL editor: nobody is given this. Running it again makes a new code
+-- and the old one opens nothing.
+create function private.owner_new(address text) returns text
+language plpgsql set search_path = '' as $$
+declare
+  -- No I, O, 0 or 1: nothing that is read as something else.
+  letters constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  -- Two random numbers of 122 bits each, stirred; twelve letters of it are 60 bits.
+  seed constant bytea := sha256(convert_to(gen_random_uuid()::text || gen_random_uuid()::text, 'UTF8'));
+  who uuid;
+  made text := '';
+begin
+  select u.id into who from auth.users u
+    where lower(u.email::text) = lower(btrim(address)) and u.email_confirmed_at is not null;
+  if who is null then
+    raise exception 'No confirmed account has the address "%". Make it first in the dashboard: Authentication, Users, Add user, with a password and "Auto Confirm User" switched on. Then run this line again.',
+      coalesce(btrim(address), '');
+  end if;
+  for at in 0..11 loop
+    made := made || substr(letters, (get_byte(seed, at) & 31) + 1, 1);
+  end loop;
+  insert into private.owners as o (user_id, code_hash, code_until)
+    values (who, sha256(convert_to(made, 'UTF8')), now() + interval '30 minutes')
+    on conflict (user_id) do update
+      set factor = null, code_hash = excluded.code_hash, code_until = excluded.code_until, code_tries = 0;
+  return substr(made, 1, 4) || '-' || substr(made, 5, 4) || '-' || substr(made, 9, 4);
+end $$;
+
+-- Whether the caller, an owner who is not seated yet, brings the set-up code. A wrong one is
+-- counted, and after five no code is good any more until owner_new() is run again. It answers and
+-- never raises, so that the count stays written. Spaces, dashes and small letters do not matter.
+create function private.owner_code(given text) returns boolean
+language plpgsql set search_path = '' as $$
+declare
+  me constant uuid := auth.uid();
+  held private.owners;
+begin
+  select * into held from private.owners o where o.user_id = me for update;
+  if held.user_id is null or held.factor is not null or held.code_hash is null
+      or held.code_until <= now() or held.code_tries >= 5 or given is null or length(given) > 64 then
+    return false;
+  end if;
+  if sha256(convert_to(upper(regexp_replace(given, '[^A-Za-z0-9]', '', 'g')), 'UTF8')) = held.code_hash then
+    return true;
+  end if;
+  update private.owners o set code_tries = o.code_tries + 1 where o.user_id = me;
+  return false;
+end $$;
+
+-- Asked right after the password, and again before an authenticator secret is handed out: is this
+-- the owner who was given the set-up code? It opens nothing by itself.
+create function private.owner_begin(code text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null or coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) then
+    return false;
+  end if;
+  return private.owner_code(code);
+end $$;
+
+-- Sits the owner down: the authenticator behind THIS sign-in becomes the one that opens the
+-- console, and the set-up code is used up. It needs the code once more, a token that says a second
+-- factor was shown, and a sign-in that the project itself made with a confirmed authenticator of
+-- this very person.
+create function private.owner_seat(code text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare
+  me constant uuid := auth.uid();
+  said constant jsonb := auth.jwt();
+  shown uuid;
+begin
+  if me is null or coalesce((said ->> 'is_anonymous')::boolean, false) or said ->> 'aal' is distinct from 'aal2' then
+    return false;
+  end if;
+  select s.factor_id into shown from auth.sessions s
+    join auth.mfa_factors f on f.id = s.factor_id and f.user_id = me and f.status::text = 'verified'
+    where s.user_id = me and s.id::text = said ->> 'session_id';
+  if shown is null or not private.owner_code(code) then
+    return false;
+  end if;
+  update private.owners o set factor = shown, code_hash = null, code_until = null, code_tries = 0
+    where o.user_id = me;
+  return true;
+end $$;
+
 -- Who may use the console. One refusal for everybody else, whatever they lack: a guest, a
--- signed-in person, an owner whose token has no second factor, an owner who was taken off the
--- table (their token lives up to an hour longer and opens nothing here), an owner who signed out
--- or was deleted, and a token made with the project's secret key, which names no person.
+-- signed-in person, an owner whose token has no second factor, an owner who is not seated, an
+-- owner whose sign-in was made with another authenticator than the one they sat down with (or with
+-- one that is gone), an owner who was taken off the table (their token lives up to an hour longer
+-- and opens nothing here), an owner who signed out or was deleted, and a token made with the
+-- project's secret key, which names no person.
 create function private.owner_or_refuse() returns uuid
 language plpgsql stable set search_path = '' as $$
 declare
@@ -94,20 +195,26 @@ begin
   if me is null
       or coalesce((said ->> 'is_anonymous')::boolean, false)
       or said ->> 'aal' is distinct from 'aal2'
-      or not exists (select from private.owners o where o.user_id = me)
-      or not exists (select from auth.sessions s where s.user_id = me and s.id::text = said ->> 'session_id') then
+      or not exists (
+        select from private.owners o
+          join auth.sessions s on s.user_id = o.user_id and s.factor_id = o.factor
+          join auth.mfa_factors f on f.id = o.factor and f.user_id = o.user_id and f.status::text = 'verified'
+        where o.user_id = me and s.id::text = said ->> 'session_id') then
     raise exception 'no_owner' using errcode = 'PT403';
   end if;
   return me;
 end $$;
 
--- Whether the caller is on the table of owners at all, said to the caller alone and before the
--- second factor: the server asks it right after the password, to send everybody else away with
--- the answer a wrong password gets. It opens nothing.
-create function private.owner_known() returns boolean
+-- Where the caller stands on the table of owners, said to the caller alone and before the second
+-- factor: 'seated', 'unseated' (the set-up code is still to be shown) or 'none'. The server asks
+-- it right after the password, to send everybody else away with the answer a wrong password gets.
+-- It opens nothing.
+create function private.owner_known() returns text
 language sql stable security definer set search_path = '' as $$
-  select coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) is not true
-    and exists (select from private.owners o where o.user_id = auth.uid())
+  select coalesce((
+    select case when o.factor is null then 'unseated' else 'seated' end from private.owners o
+    where o.user_id = auth.uid() and coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) is not true
+  ), 'none')
 $$;
 
 -- THE ONE PLACE where a plan is set. Today only a gift comes through here (below). A purchase
@@ -118,6 +225,16 @@ language sql set search_path = '' as $$
   insert into private.plans as p (user_id, source, until) values (person, source, until)
     on conflict (user_id) do update set source = excluded.source, until = excluded.until, set_at = now()
 $$;
+
+-- After a gift was given or ended: what the person bought counts again, at once. The purchases
+-- are kept by the migration after this one; where it is not there, there is nothing to count.
+create function private.plan_settled(person uuid) returns void
+language plpgsql set search_path = '' as $$
+begin
+  if to_regprocedure('private.shop_settle_plan(uuid)') is not null then
+    execute 'select private.shop_settle_plan($1)' using person;
+  end if;
+end $$;
 
 -- What the console sees of people: the address, when they joined and last came, the plan, and
 -- how MANY hearts and meals. Never which dishes. Fifty at a time, in the order of the address.
@@ -180,11 +297,15 @@ begin
   if ends <= now() or ends > now() + interval '87600 hours' or not isfinite(ends) then
     raise exception 'wrong_time' using errcode = 'PT422';
   end if;
+  -- One at a time for each person, with the shop (shop_settle_plan): a gift and a purchase that
+  -- arrive together are written one after the other, and the gift never over a bought plan.
+  perform pg_advisory_xact_lock(hashtextextended('kucino plan ' || person::text, 0));
   select * into was from private.plans p where p.user_id = person for update;
   if was.source <> 'gift' and (was.until is null or was.until > now()) then
     raise exception 'bought' using errcode = 'PT409';
   end if;
   perform private.set_plan(person, 'gift', ends);
+  perform private.plan_settled(person);
   insert into private.owner_log (owner, what, person, before, after) values (me, 'plan_given', person,
     case when was.user_id is not null then jsonb_build_object('source', was.source, 'until', was.until) end,
     jsonb_build_object('source', 'gift', 'until', ends));
@@ -204,12 +325,16 @@ begin
   if not found then
     raise exception 'no_such_person' using errcode = 'PT404';
   end if;
+  -- One at a time for each person, with the shop (shop_settle_plan): a gift and a purchase that
+  -- arrive together are written one after the other, and the gift never over a bought plan.
+  perform pg_advisory_xact_lock(hashtextextended('kucino plan ' || person::text, 0));
   select * into was from private.plans p where p.user_id = person for update;
   if was.source <> 'gift' then
     raise exception 'bought' using errcode = 'PT409';
   end if;
   if was.user_id is not null then
     delete from private.plans p where p.user_id = person;
+    perform private.plan_settled(person);
     insert into private.owner_log (owner, what, person, before) values (me, 'plan_ended', person,
       jsonb_build_object('source', was.source, 'until', was.until));
   end if;
@@ -339,10 +464,11 @@ end $$;
 do $$
 begin
   if not has_table_privilege(current_user, 'auth.sessions', 'select')
+      or not has_table_privilege(current_user, 'auth.mfa_factors', 'select')
       or not has_table_privilege(current_user, 'auth.users', 'select')
       or not has_table_privilege(current_user, 'auth.users', 'update')
       or not has_table_privilege(current_user, 'auth.users', 'delete') then
-    raise exception 'the owner of these functions may not read auth.sessions, or read, update and delete auth.users';
+    raise exception 'the owner of these functions may not read auth.sessions and auth.mfa_factors, or read, update and delete auth.users';
   end if;
 end $$;
 
@@ -352,8 +478,12 @@ language sql stable security invoker set search_path = '' as $$ select private.r
 create function public.my_plan()
 returns table (plan text, source text, until timestamptz, joined timestamptz)
 language sql stable security invoker set search_path = '' as $$ select * from private.my_plan() $$;
-create function public.owner_known() returns boolean
+create function public.owner_known() returns text
 language sql stable security invoker set search_path = '' as $$ select private.owner_known() $$;
+create function public.owner_begin(code text) returns boolean
+language sql security invoker set search_path = '' as $$ select private.owner_begin(code) $$;
+create function public.owner_seat(code text) returns boolean
+language sql security invoker set search_path = '' as $$ select private.owner_seat(code) $$;
 create function public.owner_people(starts text default '', after_email text default null, after_id uuid default null)
 returns table (id uuid, email text, joined timestamptz, last_seen timestamptz, owner boolean,
   plan text, source text, until timestamptz, hearts bigint, meals bigint)
@@ -391,14 +521,16 @@ declare
 begin
   for one in select p.oid::regprocedure as name from pg_proc p
     where (p.pronamespace = 'private'::regnamespace and p.proname in ('keep_log', 'owner_or_refuse', 'owner_known',
+        'owner_new', 'owner_code', 'owner_begin', 'owner_seat', 'plan_settled',
         'set_plan', 'people', 'owner_people', 'owner_person', 'owner_give_plan', 'owner_end_plan',
         'owner_delete_person', 'read_settings', 'owner_settings', 'owner_write_settings', 'owner_log_read', 'my_plan'))
       or (p.pronamespace = 'public'::regnamespace and p.proname in ('kucino_settings', 'my_plan', 'owner_known',
+        'owner_begin', 'owner_seat',
         'owner_people', 'owner_person', 'owner_give_plan', 'owner_end_plan', 'owner_delete_person',
         'owner_settings', 'owner_write_settings', 'owner_log')) loop
     execute format('revoke all on function %s from public, anon, authenticated, service_role', one.name);
-    -- The inner ones (keep_log, owner_or_refuse, set_plan, people) are given to nobody.
-    if one.name::text ~ '^(private\.)?(owner_known|owner_people|owner_person|owner_give_plan|owner_end_plan|owner_delete_person|owner_settings|owner_write_settings|owner_log_read|owner_log|my_plan)\(' then
+    -- The inner ones (keep_log, owner_or_refuse, owner_new, owner_code, set_plan, plan_settled, people) are given to nobody.
+    if one.name::text ~ '^(private\.)?(owner_known|owner_begin|owner_seat|owner_people|owner_person|owner_give_plan|owner_end_plan|owner_delete_person|owner_settings|owner_write_settings|owner_log_read|owner_log|my_plan)\(' then
       execute format('grant execute on function %s to authenticated', one.name);
     end if;
   end loop;

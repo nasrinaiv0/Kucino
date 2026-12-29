@@ -50,7 +50,7 @@ export function ownerRoutes(project: Project, options: Options) {
     if (asked === 'POST enter') return reply(res, await console.enter(req, res, caller))
     if (asked === 'POST leave') return reply(res, await console.leave(req, res))
     if (asked === 'GET me') return reply(res, await console.me(req, res))
-    if (asked === 'POST factor') return reply(res, await console.enrol(req, res))
+    if (asked === 'POST factor') return reply(res, await console.enrol(req, res, caller))
     if (asked === 'POST verify') return reply(res, await console.verify(req, res, caller))
     const owner = await console.who(req, res)
     // Said here for a clear answer. The database says it again, and its word is what holds.

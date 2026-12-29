@@ -173,6 +173,13 @@ select probe.same('a refund', public.shop_keep(probe.bought('apple', 'A1', :ana,
 select probe.act('authenticated', null, :ana);
 select probe.same('ends the plan at once', (select plan from public.my_plan()), 'free');
 select probe.act('anon', :'secret');
+-- A copy of the word from before the refund, sent again with the refund's own time: the refund holds.
+select probe.same('the word before a refund, at the refund''s very moment', public.shop_keep(probe.bought('apple', 'A1', :ana, :two_months, 3000)), 'stale');
+select probe.same('the purchase stays taken back', (public.shop_find('apple', 'A1') ->> 'revoked')::boolean, true);
+select probe.act('authenticated', null, :ana);
+select probe.same('and the plan stays ended', (select plan from public.my_plan()), 'free');
+select probe.act('anon', :'secret');
+select probe.same('the refund said twice is the same word', public.shop_keep(probe.bought('apple', 'A1', :ana, :two_months, 3000, revoked => true)), 'same');
 select probe.same('the store takes the refund back', public.shop_keep(probe.bought('apple', 'A1', :ana, :two_months, 4000)), 'kept');
 select probe.same('the plan runs again', (select count(*) from private.shop_find('apple', 'A1') where true), 1::bigint);
 select probe.act('authenticated', null, :ana);

@@ -78,8 +78,12 @@ export class OwnerRows {
     if (!found) throw new StoreError(404, 'unavailable')
     return found
   }
-  /** On the table of owners at all? Asked before the second factor; it opens nothing. */
-  known = () => this.#call(z.boolean(), 'owner_known', {})
+  /** Where this person stands on the table of owners. Asked before the second factor; it opens nothing. */
+  known = () => this.#call(z.enum(['seated', 'unseated', 'none']), 'owner_known', {})
+  /** Whether this is the set-up code of an owner who has not sat down. A wrong one is counted by the database. */
+  begin = (code: string) => this.#call(z.boolean(), 'owner_begin', { code })
+  /** Sits the owner down with the authenticator behind this sign-in. Needs the set-up code once more. */
+  seat = (code: string) => this.#call(z.boolean(), 'owner_seat', { code })
   people = (starts: string, after: { email: string; id: string } | null) =>
     this.#call(people, 'owner_people', {
       ...{ starts, after_email: after?.email ?? null, after_id: after?.id ?? null },

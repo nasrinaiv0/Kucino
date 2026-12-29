@@ -39,6 +39,8 @@ export function settle(known: Purchase | undefined, next: Purchase): { row: Purc
   if (next.seen < known.seen) return { row: known, outcome: 'stale' }
   // A purchase once seen in the live store is never turned into a test purchase, or back.
   if (next.sandbox !== known.sandbox) return { row: known, outcome: 'stale' }
+  // Two words of the same moment: the one that takes the purchase back holds.
+  if (next.seen === known.seen && known.revoked && !next.revoked) return { row: known, outcome: 'stale' }
   const same = next.until === known.until && next.revoked === known.revoked && next.plan === known.plan
   return same ? { row: { ...known, seen: next.seen }, outcome: 'same' } : { row: next, outcome: 'kept' }
 }

@@ -180,7 +180,10 @@ begin
     outcome := 'kept';
   elsif known.user_id <> next.user_id then
     return 'taken';
-  elsif next.seen_ms < known.seen_ms or next.sandbox <> known.sandbox then
+  elsif next.seen_ms < known.seen_ms or next.sandbox <> known.sandbox
+      -- Two words of the same moment: the one that takes the purchase back holds. A copy of the
+      -- word from before a refund, sent again, must not bring the plan back.
+      or (next.seen_ms = known.seen_ms and known.revoked and not next.revoked) then
     outcome := 'stale';
   elsif next.until_ms = known.until_ms and next.revoked = known.revoked and next.plan = known.plan then
     update private.purchases p set seen_ms = next.seen_ms
