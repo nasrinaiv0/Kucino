@@ -904,7 +904,7 @@ The owner asked for a separate page for settings and for the person, on the patt
 
 ## 29 December, the same glass in Safari, off by default (Claude)
 
-- **For a person:** nothing changes. Safari keeps its frosted glass. Opened with `?glass=try`, this device gets glass that bends the food behind the bar and the round buttons, and a drop whose rim shows the page above and below the bar in fine colours. `?glass=off` takes it away.
+- **For a person:** nothing changes. Safari keeps its frosted glass. With `?glass=try` in the address it has glass that bends the food behind the bar and the round buttons, and a drop whose rim shows the page above and below the bar in fine colours. Without the word it is off again.
 - **Why it is off:** it costs more than was agreed, and it has never run in a real Safari. The owner tries it on an iPhone first.
 - **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, one file of 28 KB that is fetched only with the switch on. The opening did not grow (418 KiB, limit 420). See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
 
@@ -917,5 +917,5 @@ The owner asked for a separate page for settings and for the person, on the patt
 | Memory of the browser | 960 MB | 1050 MB | |
 
 - **Measured** in Chromium that called itself an iPhone, with the graphics chip done in software, on a busy machine. On a phone that falls behind the glass gives itself up.
-- **On the device:** one more key, `kucino-glass-try`, only where the switch was used. "Download a copy" names it, "Erase my data" leaves it like the look of the app. The privacy policy lists the parts of the look and the app's own notes, and this one is not among them. The text was not changed; see [review-request.md](review-request.md).
-- **Tests:** Safari fetches nothing of it by default, the switch turns it on, lasts through a reload and turns it off, and Chromium does not mind it. The arithmetic of strips, crops and gradients. With the switch on: the glass appears, lasts through a scroll and rests, the rim of the drop, a dish in 3D stays frosted, and none of it on a slow phone or with more contrast.
+- **On the device:** nothing is stored, so the privacy policy stays complete.
+- **Tests:** Safari fetches nothing of it by default, `?glass=try` turns it on, stays in the address through tabs, dishes, regions, another language, a reload and an erasing, and is stored nowhere, and Chromium does not mind it. The arithmetic of strips, crops and gradients. With the switch on: the glass appears, lasts through a scroll and rests, the rim of the drop, a dish in 3D stays frosted, and none of it on a slow phone or with more contrast.

@@ -4,10 +4,9 @@
  * the page anyway. Nothing of the page is copied and nothing here runs while a finger scrolls.
  *
  * Only Chromium can do this: Android, and Chrome and Edge on a computer. Safari takes the rule and
- * draws no glass at all, so there the frosted glass stays, unless this device was asked to try the
- * glass that draws what is behind it by itself (pane.ts). The iPhone app has Apple's own.
+ * draws no glass at all, so there the frosted glass stays, unless the address asks to try the glass
+ * that draws what is behind it by itself (pane.ts). The iPhone app has Apple's own.
  */
-import { forget, preference, stored } from '../ui.ts'
 import { type Curve, curve } from './curve.ts'
 import { quiet } from './engine.ts'
 import { wasSlow } from './pace.ts'
@@ -64,17 +63,10 @@ function safari() {
 }
 /**
  * Glass in Safari is off for everybody: it costs a scroll more than twice the work, and no real
- * iPhone has shown it yet. Opening the site with `?glass=try` turns it on for this device, and
- * `?glass=off` turns it off again.
+ * iPhone has shown it yet. `?glass=try` in the address turns it on. The app moves by what follows
+ * the `#`, so that word stays while somebody looks around, and nothing of it is kept on the device.
  */
-const TRY = 'kucino-glass-try'
-function tried() {
-  const asked = new URLSearchParams(location.search).get('glass')
-  if (asked === 'try') preference(TRY, '1')
-  if (asked === 'off') forget(TRY)
-  // Where storage is closed, it lasts as long as the address says so.
-  return asked === 'try' || stored(TRY) === '1'
-}
+const tried = () => new URLSearchParams(location.search).get('glass') === 'try'
 export function bends() {
   return /Chrom(e|ium)\//.test(navigator.userAgent) && !quiet() && !wasSlow()
 }

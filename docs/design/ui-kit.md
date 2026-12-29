@@ -19,7 +19,7 @@ The owner chose the look of React Bits' [GlassSurface](https://reactbits.dev/com
 
 Safari, and every browser on an iPhone, cannot bend a page while it draws it. There the app draws what lies behind the glass a second time, small and beforehand, and the graphics chip looks at that through the same shape. **It is off by default.** It costs more than was agreed (see the table), and it has never run in a real Safari, so the owner tries it on an iPhone first.
 
-- **To try it:** open the site with `?glass=try`, before any `#`: `/?glass=try#/explore`. This device then keeps it (`kucino-glass-try`), also without the address. `?glass=off` turns it off again. The app on the home screen of an iPhone has a storage of its own, so there it stays off.
+- **To try it:** open the site with `?glass=try`, before any `#`: `/?glass=try#/explore`. It lasts as long as the word is in the address: the app moves by what follows the `#`, so it stays while you look around and through a reload. Without it the glass is off. Nothing is kept on the device. The app on the home screen starts without the word, so there it stays off.
 - **Everybody else** in Safari has the frosted glass of before. Nothing of the new code is fetched (one file of 28 KB), only the lines that ask for the switch and a few rules of style. Chromium does not look at the switch.
 - **If nothing changes after `?glass=try`:** the phone may ask for more contrast or less transparency, or it was found slow in the last 14 days (`kucino-ui-pace`).
 

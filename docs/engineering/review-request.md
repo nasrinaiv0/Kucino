@@ -630,7 +630,3 @@ The owner asked for a percentage on every dish. Claude built the rule, the data 
 - [ ] **A percentage on a dish is a health claim.** Whether it may be shown at all, and with which words, is a legal and store question.
 - [ ] **The page of a recipe without the book's numbers now shows a serving from the food tables**, with sugar and sodium. The 200 book recipes keep the book's numbers although the percentage comes from the tables: seven differ by more than 30 % in energy.
 
-
-## 57. Glass in Safari, a switch for this device (privacy, Codex's domain)
-
-- [ ] **One more key on the device that the privacy policy does not name:** `kucino-glass-try`, only where someone opened the site with `?glass=try`. The policy lists the look of the app as "light or dark, theme, colour and steam", and the app's own notes one by one. The delete page says with the same lists what stays after erasing. This key is in neither list, and it stays. "Download a copy" names it. The texts are pinned and were not changed here.
