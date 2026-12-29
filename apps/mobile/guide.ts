@@ -6,6 +6,7 @@ import { duration, timerTools, timeUp } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, warnings } from './detail.ts'
 import { heldBy, markHeld } from './facts/held.ts'
+import { photosFor } from './gallery/photos.ts'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
 import { partOn } from './plans/state.ts'
 import { awake } from './shell/awake.ts'
@@ -275,6 +276,14 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     }
     return items
   }
+  /** Where the pictures have a side of their own (styles/cooking.css) no step leaves it empty. */
+  function goal() {
+    const src = photosFor(recipe.id)[0]?.src ?? card?.preview?.url
+    if (!src) return []
+    const image = picture(src)
+    image.loading = 'lazy'
+    return [el('div', 'step-dish', image)]
+  }
   function step() {
     if (!session || !alive) return
     if (session.state === 'completed') {
@@ -379,7 +388,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
         // What goes in is seen before anything is read.
         ...(items.children.length
           ? [items, el('p', 'quiet', t('Total amounts', 'Kabuuang dami', 'Dosi totali'))]
-          : []),
+          : goal()),
       ),
       el('div', 'half', prep, current.critical && safety, tools, timer.row, timers, spoken?.note),
       el('div', 'step-actions', previous, advance),

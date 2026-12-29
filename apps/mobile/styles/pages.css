@@ -619,7 +619,7 @@
     -webkit-mask-image: linear-gradient(to top, #0003 30%, #0008 56%, #000d 76%);
     mask-image: linear-gradient(to top, #0003 30%, #0008 56%, #000d 76%);
   }
-  .dish .plate + .chef-text {
+  .dish .plate ~ .chef-text {
     margin-top: -40px;
   }
   /* Beside the words, where a chef's portrait stands (chefs.css). The page is then one column
@@ -634,7 +634,7 @@
     [dir="rtl"] .dish .plate {
       --away: to left;
     }
-    .dish .plate + .chef-text {
+    .dish .plate ~ .chef-text {
       margin-top: 0;
     }
   }
@@ -819,8 +819,8 @@
     }
   }
 
-  /* Upright, the name sits in each card, so this heading is only for screen readers. */
-  @media (orientation: portrait), (max-width: 639px) {
+  /* The name sits in each card, so this heading is only for screen readers. */
+  @media (orientation: portrait), (max-width: 639px), (min-height: 501px) {
     .facing {
       position: absolute;
       width: 1px;
@@ -830,8 +830,8 @@
       white-space: nowrap;
     }
   }
-  /* Tablets on their side and desktops: photographs lead, words sit beside them. */
-  @media (min-width: 640px) and (orientation: landscape) {
+  /* A phone on its side has no height for a name in the card: the words stand beside it. */
+  @media (min-width: 640px) and (max-height: 500px) and (orientation: landscape) {
     .counter {
       display: grid;
       grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);

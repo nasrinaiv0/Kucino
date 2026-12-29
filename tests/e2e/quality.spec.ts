@@ -40,8 +40,11 @@ test('responsive layouts keep settled objects, labels, controls and the article 
       },
       [scale * 100, scale > 1] as const,
     )
-    // A phone on its side has the dish beside its recipe, as tall as the screen.
-    const share = height <= 500 && width >= 560 ? 1 : 0.3
+    // A phone on its side has the dish beside its recipe, as tall as the screen. An upright tablet
+    // gives it two fifths. How it shares its side with a row of pictures is in wide.spec.ts.
+    const beside = width >= 840 && height > 500
+    // Sinigang has no pictures of its own, so with two panes the dish has its whole side.
+    const share = beside || (height <= 500 && width >= 560) ? 1 : width >= 600 ? 0.4 : 0.3
     await expect
       // The top inset pads the app; the floating dock absorbs the bottom one.
       .poll(async () => Math.abs((await root.boundingBox())?.height ?? 0) - share * (height - 12))

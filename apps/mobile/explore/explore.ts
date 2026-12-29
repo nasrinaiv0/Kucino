@@ -156,7 +156,8 @@ export function explorePage(kitchen: Kitchen, actions: Actions, soon: readonly S
     soonShelf(origin, { title: bookName(menu), link: bookLink(menu), first: TABLE_SHOWN })
   const served = onMenu('vegetarian')
   const inEurope = onMenu('europe')
-  const book = el('section', 'on-table', bookCard('europe', soon))
+  // The second only where both fit beside each other (styles/wide.css).
+  const book = el('section', 'on-table', bookCard('europe', soon), bookCard('vegetarian', soon))
   const filter = dishFilter({
     cards: kitchen.cards,
     choice,
