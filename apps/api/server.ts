@@ -6,7 +6,8 @@ import { scaleRecipe, validPortions } from '../../packages/calculation/scale.ts'
 import { GUEST } from '../../packages/contracts/account.ts'
 import { demoAvailability } from '../../packages/domain/availability.ts'
 import { publicFile } from '../../packages/domain/legal.ts'
-import { callerOf, hostedCaller } from './account/caller.ts'
+import { Brake } from './account/brake.ts'
+import { type Block, callerOf, hostedCaller } from './account/caller.ts'
 import { Accounts } from './account/door.ts'
 import { type Project, readProject } from './account/project.ts'
 import { door, forEverybody, keptWeek, said, whoIs } from './account/routes.ts'
@@ -16,13 +17,14 @@ import { Catalog } from './catalog.ts'
 import { Drafts } from './drafts.ts'
 import { body, error, guard, HostedProfiles, Profiles, reply } from './http.ts'
 import { digest } from './media.ts'
+import { Minute } from './minute.ts'
 import { ownerRoutes } from './owner/routes.ts'
 import { Planner } from './plans.ts'
 import * as request from './requests.ts'
 import { dishOf, forPlan, hidden, mayHeart, partOff, planNeeded, shown } from './settings/apply.ts'
 import { everyDish } from './settings/dishes.ts'
 import { PublicSettings } from './settings/reader.ts'
-import { fromStore, openShop, shopRoutes } from './shop/routes.ts'
+import { fromStore, openShop, shopRoutes, storeNotice } from './shop/routes.ts'
 import { readShop, type ShopSettings } from './shop/settings.ts'
 import type { Shop } from './shop/shop.ts'
 import { Store, StoreError } from './store.ts'
@@ -58,6 +60,9 @@ function parts(route: string, count: number) {
   return route.split('/').filter(Boolean).length === count
 }
 const missing = () => new StoreError(404, 'unavailable')
+/** Calls in a minute: from one caller, and from everybody together. */
+const PER_CALLER = 1200
+const FOR_ALL = 12_000
 
 type Options = {
   db: string
@@ -72,6 +77,8 @@ type Options = {
   /** Where the owner console's page is, and how long its password check takes. */
   ownerPages?: string
   ownerPace?: number
+  /** The blocks of a proxy that stands before the host, if any (account/caller.ts). */
+  proxies?: readonly Block[]
   /** In-app purchases. Without it nothing is sold, and every address of the shop says so. */
   shop?: ShopSettings | null
   /** Only a test builds the shop itself, to stand in for the stores and the table. */
@@ -109,10 +116,11 @@ export function app(options: Options) {
   const shop = options.shopOf?.(planChanged) ?? openShop(options.shop ?? null, planChanged)
   const clock = options.clock ?? Date.now
   const from = (req: IncomingMessage) =>
-    options.hosts ? hostedCaller(req.headers['x-forwarded-for']) : callerOf(req.socket.remoteAddress)
-  let windowStart = 0,
-    requests = 0,
-    fromStores = 0
+    options.hosts
+      ? hostedCaller(req.headers['x-forwarded-for'], req.headers['cf-connecting-ip'], options.proxies)
+      : callerOf(req.socket.remoteAddress)
+  const minute = new Minute()
+  const shopBrake = new Brake(clock)
   const server = createServer(
     { maxHeaderSize: 8192, requestTimeout: 10000, headersTimeout: 9000 },
     async (req, res) => {
@@ -120,21 +128,22 @@ export function app(options: Options) {
         const url = guard(req, res, options.hosts)
         const path = url.pathname,
           method = req.method
-        if (Date.now() - windowStart > 60000) {
-          windowStart = Date.now()
-          requests = 0
-          fromStores = 0
-        }
+        const caller = from(req)
         if (path.startsWith('/v1/shop/')) {
           // Switched off: not even an answer that tells a store from a stranger.
           if (!shop) throw new StoreError(404, 'shop_unavailable')
-          // The stores have a pace of their own, so a flood there cannot stop the app, nor the app them.
-          if (fromStore(method, path)) {
-            if (++fromStores > 600) throw new StoreError(429, 'rate_limit')
-            return reply(res, await shopRoutes(shop, req, path, null, clock()))
-          }
+          // The stores have a count of their own (shop/routes.ts): a flood there cannot stop the
+          // app, nor the app them, nor junk a store's own word.
+          if (fromStore(method, path))
+            return reply(res, await storeNotice(shop, req, path, caller, clock(), minute))
         }
-        if (++requests > 3600) throw new StoreError(429, 'rate_limit')
+        // One caller first, so that a flood from one place ends there and uses up nothing of what
+        // is for everybody. High enough for an office behind one address, and for a proxy's address
+        // that many people share (account/caller.ts). Pictures, models and pages are counted apart.
+        if (path.startsWith('/v1/') || path.startsWith('/owner/v1/')) {
+          if (minute.add(`calls ${caller}`) > PER_CALLER || minute.add('calls') > FOR_ALL)
+            throw new StoreError(429, 'rate_limit')
+        } else if (minute.add(`files ${caller}`) > 6 * PER_CALLER) throw new StoreError(429, 'rate_limit')
         if (path.startsWith('/media/') && method === 'GET') {
           // Pictures and models are handed out to the guest profile, which a signed-in person keeps.
           const record = catalog.asset(req.url ?? '', profiles.actor(req) ?? 'guest')
@@ -157,7 +166,7 @@ export function app(options: Options) {
         if (path === '/owner' || path.startsWith('/owner/')) {
           // No project, no console: not even its page.
           if (!owner) throw missing()
-          return await owner(req, res, url, from(req))
+          return await owner(req, res, url, caller)
         }
         if (!path.startsWith('/v1/')) {
           if (method !== 'GET') throw missing()
@@ -165,7 +174,6 @@ export function app(options: Options) {
           return
         }
         const guest = profiles.actor(req)
-        const caller = from(req)
         // Recipes and cooking never wait for the project that keeps accounts, awake or asleep.
         const set = settings.now()
         const asked = dishOf(path)
@@ -199,7 +207,7 @@ export function app(options: Options) {
           return reply(res, await door(accounts, req, res, path, person, caller))
         // Only for who is signed in, as their checked token says. The page names nobody.
         if (path.startsWith('/v1/shop/'))
-          return reply(res, await shopRoutes(shop, req, path, person?.id ?? null, clock()))
+          return reply(res, await shopRoutes(shop, req, path, person?.id ?? null, clock(), shopBrake))
         const mine = person && accounts ? accounts.kitchen(person, catalog) : null
         const off = partOff(set, method, path)
         if (off === 'quiet') return reply(res, [])

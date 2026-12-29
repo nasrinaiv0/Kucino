@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { callerOf, hostedCaller } from '../../apps/api/account/caller.ts'
+import { callerOf, hostedCaller, readBlocks } from '../../apps/api/account/caller.ts'
 
 test('a caller is an address, and a whole /64 of the new kind is one caller', () => {
   assert.equal(callerOf('203.0.113.7'), '203.0.113.7')
@@ -52,4 +52,25 @@ test('behind a host, the caller is the last address the host wrote, not the firs
   assert.equal(hostedCaller(['198.51.100.1', '203.0.113.7']), '203.0.113.7')
   assert.equal(hostedCaller(undefined), 'unknown')
   assert.equal(hostedCaller('203.0.113.7, '), 'unknown')
+})
+
+test('a proxy before the host is believed about the caller only from its own addresses', () => {
+  const proxies = readBlocks(
+    ' 198.51.100.0/24, 2001:db8:f00::/48 ,nonsense, 10.0.0.0/4, 203.0.113.9/40, ::/0',
+  )
+  assert.equal(proxies.length, 2, 'what is no block, or half the internet, is left out')
+  // Heard from the proxy: the caller it names.
+  assert.equal(hostedCaller('198.51.100.20', '192.0.2.44', proxies), '192.0.2.44')
+  assert.equal(hostedCaller('2001:db8:f00:1::9', '2001:db8:aaaa:1::1', proxies), '2001:db8:aaaa:1::/64')
+  // Heard from anybody else, who wrote the proxy's header themselves: the address the host saw.
+  assert.equal(hostedCaller('203.0.113.7', '192.0.2.44', proxies), '203.0.113.7')
+  assert.equal(hostedCaller('198.51.101.20', '192.0.2.44', proxies), '198.51.101.20')
+  assert.equal(hostedCaller('192.0.2.44, 203.0.113.7', '192.0.2.44', proxies), '203.0.113.7')
+  // What the proxy names has to be one address.
+  assert.equal(hostedCaller('198.51.100.20', 'somebody', proxies), '198.51.100.20')
+  assert.equal(hostedCaller('198.51.100.20', ['192.0.2.44', '192.0.2.45'], proxies), '198.51.100.20')
+  assert.equal(hostedCaller('198.51.100.20', undefined, proxies), '198.51.100.20')
+  // Without a list nothing a caller can write is believed.
+  assert.equal(hostedCaller('198.51.100.20', '192.0.2.44'), '198.51.100.20')
+  assert.equal(hostedCaller('198.51.100.20', '192.0.2.44', readBlocks(undefined)), '198.51.100.20')
 })

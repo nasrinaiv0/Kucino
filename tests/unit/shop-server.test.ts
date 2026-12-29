@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
 import { test } from 'node:test'
+import { Brake } from '../../apps/api/account/brake.ts'
 import { error, reply } from '../../apps/api/http.ts'
+import { Minute } from '../../apps/api/minute.ts'
 import { MemoryLedger } from '../../apps/api/shop/ledger.ts'
-import { openShop, shopRoutes } from '../../apps/api/shop/routes.ts'
+import { fromStore, openShop, shopRoutes, storeNotice } from '../../apps/api/shop/routes.ts'
 import { Rows } from '../../apps/api/shop/rows.ts'
 import { readShop } from '../../apps/api/shop/settings.ts'
 import { Shop } from '../../apps/api/shop/shop.ts'
@@ -121,8 +123,14 @@ test('the three addresses: a signed-in person brings a proof, and the stores sen
   const apple = authority()
   let shop: Shop | null = new Shop(new MemoryLedger(), null, { roots: apple.roots, app: 6700000001 })
   let person: string | null = ANA
+  const [minute, brake] = [new Minute(), new Brake()]
   const server = createServer((req, res) => {
-    shopRoutes(shop, req, new URL(req.url ?? '/', 'http://x').pathname, person, NOW).then(
+    const path = new URL(req.url ?? '/', 'http://x').pathname
+    const answered =
+      shop && fromStore(req.method, path)
+        ? storeNotice(shop, req, path, 'a caller', NOW, minute)
+        : shopRoutes(shop, req, path, person, NOW, brake)
+    answered.then(
       (data) => reply(res, data),
       (failure) => error(res, failure),
     )
