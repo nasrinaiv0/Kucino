@@ -15,6 +15,13 @@ Newest first from here on: the entries below the first group are in the order th
 - Not looked at on a real iPad, foldable or iPhone Duo.
 - Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
 
+## 29 December, the apps tell the page where the tabs, the camera and the bend are (Claude)
+
+- **iPhone Duo** (`Room.swift`, `RoomWord.swift`): the app tells the page at which side iOS stands its bars, how far the camera and the clock reach down there, and where the screen bends while it is half open. It says so again on every change. Older iPhones and iPads answer that there is nothing to tell, and the page goes by the shape of its window.
+- **Android foldables** (`Fold.java`): the bend comes from the library the phone's maker puts on the phone, without adding one to the app. Folding, a keyboard or another screen no longer starts the page again. A phone on its side has no black strip beside its camera before Android 15.
+- **Xcode 27.0 cannot build the app any more;** 26 can, without the Duo part, and 27.1 and later can with it. Both pipelines name 27.2.
+- **Checked on Linux only:** `tests/native/check.py` 31 of 31, the Android host tests 18 of 18, the store APK assembled. The Swift was checked against stand-ins and not by Xcode, and no device ran either app. Codex has to review it: [review request 59](review-request.md), with what is not verified and what to look at.
+
 ## 29 December, more dishes in 3D (Claude)
 
 - **Peking duck,** built piece by piece from the owner's picture: the ring of slices with skin and meat, the scored breast on its band of meat, the plate. The C++ forge was the last step. 80,003 triangles in full, 1.4 MB; 0.9 MB for lighter phones.

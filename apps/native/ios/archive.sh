@@ -8,7 +8,7 @@ set -eu
 umask 077
 cd "$(dirname "$0")"
 if [ "$(uname -s)" != Darwin ]; then
-    echo "A Mac with Xcode 26 or later is required." >&2
+    echo "A Mac with Xcode 26, or with 27.1 or later, is required." >&2
     exit 1
 fi
 mode=${1:-unsigned}

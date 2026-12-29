@@ -12,10 +12,11 @@ public final class OrdersTest {
         same(ShellOrder.SYSTEM, ShellOrder.of("look:system:#9e472a"));
         same(ShellOrder.DARK, ShellOrder.of("look:dark:#FFFFFF"));
         same(ShellOrder.EDGES, ShellOrder.of("edges"));
+        same(ShellOrder.ROOM, ShellOrder.of("room"));
         same(ShellOrder.DONE, ShellOrder.of("touch:done"));
         same(ShellOrder.ON, ShellOrder.of("awake:on"));
         same(ShellOrder.OFF, ShellOrder.of("awake:off"));
-        for (String refused : new String[] {null, "on", "awake", "awake:yes", "awake:on:off", "", "touch", "touch:buzz", "TICK", "look:dark",
+        for (String refused : new String[] {null, "room:", "room:1", "ROOM", "on", "awake", "awake:yes", "awake:on:off", "", "touch", "touch:buzz", "TICK", "look:dark",
                 "look:dim:#9e472a", "look:dark:#9e47", "look:dark:#9e472a ", "edges:1", "touch:tick\n"}) {
             same(null, ShellOrder.of(refused));
         }

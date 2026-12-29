@@ -10,6 +10,9 @@ enum ShellOrder: Equatable {
     /// `awake:on`: a recipe is being cooked, so the screen stays on. `awake:off` lets it sleep.
     case awake(Bool)
 
+    /// `room`: where the tabs may stand, what the camera takes and where the screen bends.
+    case room
+
     static let longest = 24
 
     init?(_ body: Any) {
@@ -26,6 +29,7 @@ enum ShellOrder: Equatable {
                   hex.allSatisfy(\.isHexDigit), let accent = UInt32(hex, radix: 16)
             else { return nil }
             self = .look(theme, accent: accent)
+        case "room" where parts.count == 1: self = .room
         case "awake" where parts.count == 2:
             switch parts[1] {
             case "on": self = .awake(true)
