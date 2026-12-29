@@ -43,8 +43,8 @@ function play(answers: Record<string, unknown>) {
   }
   return { api, asked, acknowledged, answers, breakIt }
 }
-const bring = (shop: Shop, person: string, proof = TOKEN) =>
-  shop.accept(person, { store: 'google', proof, plan: 'monthly' }, NOW)
+const bring = (shop: Shop, person: string, proof = TOKEN, at = NOW) =>
+  shop.accept(person, { store: 'google', proof, plan: 'monthly' }, at)
 
 test("Google's own answer about the token becomes the plan, and Google is told once", async () => {
   const google = play({ [TOKEN]: answer() })
@@ -98,6 +98,8 @@ test('a token Google does not know, of another person or of another product is r
 test('waiting, on hold, paused and expired purchases open nothing', async () => {
   const google = play({})
   const shop = new Shop(new MemoryLedger(), google.api)
+  // Each asking is a moment later: at one and the same moment a word never undoes "taken back".
+  let at = NOW
   const states: [string, string][] = [
     ['SUBSCRIPTION_STATE_PENDING', 'shop_waiting'],
     ['SUBSCRIPTION_STATE_ON_HOLD', 'shop_revoked'],
@@ -107,7 +109,7 @@ test('waiting, on hold, paused and expired purchases open nothing', async () => 
   ]
   for (const [state, code] of states) {
     google.answers[TOKEN] = answer({ subscriptionState: state })
-    await assert.rejects(bring(shop, ANA), refused(code), state)
+    await assert.rejects(bring(shop, ANA, TOKEN, ++at), refused(code), state)
   }
   const past = [
     {
@@ -118,12 +120,12 @@ test('waiting, on hold, paused and expired purchases open nothing', async () => 
   ]
   for (const state of ['SUBSCRIPTION_STATE_CANCELED', 'SUBSCRIPTION_STATE_EXPIRED']) {
     google.answers[TOKEN] = answer({ subscriptionState: state, lineItems: past })
-    await assert.rejects(bring(shop, ANA), refused('shop_expired'), state)
+    await assert.rejects(bring(shop, ANA, TOKEN, ++at), refused('shop_expired'), state)
   }
   assert.deepEqual(google.acknowledged, [])
   // Cancelled, and still paid for until the end of the month.
   google.answers[TOKEN] = answer({ subscriptionState: 'SUBSCRIPTION_STATE_CANCELED' })
-  assert.equal((await bring(shop, ANA)).until, NOW + 30 * DAY)
+  assert.equal((await bring(shop, ANA, TOKEN, ++at)).until, NOW + 30 * DAY)
 })
 
 test('a test purchase opens the app for a tester only', async () => {

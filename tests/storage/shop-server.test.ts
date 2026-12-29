@@ -220,11 +220,12 @@ test('the two addresses for the stores take no page, no cookie, and only so much
   })
   assert.equal(await plain(url, '/v1/shop/apple', forged), '400 shop_forged')
   assert.equal((await fetch(`${url}/v1/shop/apple`)).status, 401)
-  // A pace of its own: the stores cannot use up the app's, nor the app theirs.
+  // A count of its own, by caller and only of what came to nothing: the stores cannot use up the
+  // app's, nor the app theirs, and what Apple signed is kept whatever came before it
+  // (tests/integration/floods.test.ts has the flood from one place and the store from another).
   const flood = await Promise.all(Array.from({ length: 620 }, () => plain(url, '/v1/shop/google', PUSH)))
-  assert.ok(flood.includes('429 rate_limit'))
-  assert.ok(flood.filter((one) => one === '200 noted').length > 550)
-  assert.equal(await plain(url, '/v1/shop/apple', good), '429 rate_limit')
+  assert.ok(flood.filter((one) => one === '429 rate_limit').length > 500)
+  assert.equal(await plain(url, '/v1/shop/apple', good), '200 noted')
   assert.equal((await visitor(url).ask('/v1/demo', 'POST', {})).status, 200)
 })
 

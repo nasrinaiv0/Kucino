@@ -185,9 +185,15 @@ test('every address gets the same answer in the same time, and a token cannot sa
     }),
   )
   page.profile = String(session.sub)
+  // The account's own tag beside the address (the store is given it with a purchase), and nothing else.
   assert.deepEqual(((await page.ask('/v1/demo', 'POST', {})).json as { person: unknown }).person, {
+    id: supabase.id('known@kucino.test'),
     email: 'known@kucino.test',
   })
+  assert.match(
+    supabase.id('known@kucino.test'),
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+  )
 })
 
 test('codes are not asked for, or guessed, without end', async (t) => {
