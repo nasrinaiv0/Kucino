@@ -78,7 +78,7 @@ export function flowing({ scroll, row, field, filter, me }: Parts) {
     // Where nothing can be filtered the field reaches the end of the row, and still makes room for Me.
     const room = filter.hidden ? (size + 8) * moved : Math.abs(left - from)
     row.classList.toggle('arrived', arrived)
-    field.style.setProperty('--room', `${arrived ? room.toFixed(2) : 0}px`)
+    row.style.setProperty('--room', `${arrived ? room.toFixed(2) : 0}px`)
     end.draw(mirrored && !arrived ? capsule(room, long, size / 2) : capsule(0, long - room, size / 2))
     if (alone) return
     const r = size / 2

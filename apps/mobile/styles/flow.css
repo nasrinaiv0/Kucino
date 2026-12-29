@@ -25,6 +25,10 @@
   .drops {
     box-shadow: none;
   }
+  /* The two buttons end up on the row of the search, so they are above it. */
+  .explore > .top {
+    z-index: 4;
+  }
   .explore .top > .circle {
     position: relative;
     pointer-events: auto;
@@ -73,6 +77,12 @@
   }
   .explore .top .shade {
     inset-inline: auto 0;
+  }
+  /* Under the field, wherever that begins. */
+  .explore .search > .shade {
+    --rest: calc(var(--beside) + var(--room, 0px));
+    inset-inline: auto var(--rest);
+    width: calc(100% - var(--rest));
   }
   :root[data-appearance="dark"] .explore .light {
     stroke-opacity: 0.32;
