@@ -48,7 +48,15 @@ export type Offer = z.infer<typeof offer>
 
 export const bought = z.discriminatedUnion('store', [
   z.strictObject({ store: z.literal('apple'), proof: z.string().min(100).max(PROOF).regex(letters) }),
-  z.strictObject({ store: z.literal('google'), proof: z.string().min(20).max(TOKEN).regex(letters), plan }),
+  /**
+   * The plan is what the person pressed, where the phone knows it. Google Play does not tell the
+   * phone the plan of a purchase it finds later, and the server takes the plan from Google anyway.
+   */
+  z.strictObject({
+    store: z.literal('google'),
+    proof: z.string().min(20).max(TOKEN).regex(letters),
+    plan: plan.optional(),
+  }),
 ])
 export type Bought = z.infer<typeof bought>
 

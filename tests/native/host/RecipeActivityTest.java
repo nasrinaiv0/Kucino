@@ -484,6 +484,64 @@ public final class RecipeActivityTest {
         }
     }
 
+    @Test
+    public void shopOrdersAreChecked() {
+        String ana = "11111111-1111-4111-8111-11111111aBcD";
+        String buy = "{\"do\":\"buy\",\"plan\":\"yearly\",\"person\":\"" + ana + "\"}";
+        assertEquals(ShopOrder.Kind.PLANS, ShopOrder.of("{\"do\":\"plans\"}").kind);
+        assertEquals(ShopOrder.Kind.RESTORE, ShopOrder.of("{\"do\":\"restore\"}").kind);
+        assertEquals(ShopOrder.Kind.MANAGE, ShopOrder.of("{\"do\":\"manage\"}").kind);
+        assertEquals(ShopOrder.Kind.FINISH, ShopOrder.of("{\"do\":\"finish\",\"id\":\"2000000000000077\"}").kind);
+        assertEquals("yearly", ShopOrder.of(buy).plan);
+        // Google keeps the person in small letters, as the server compares it.
+        assertEquals(ana.toLowerCase(Locale.ROOT), ShopOrder.of(buy).person);
+        for (String refused : new String[] {null, "", "{}", "plans", "{\"do\":\"sell\"}", "{\"do\":\"PLANS\"}",
+                "{\"do\":\"plans\",\"more\":1}", "{\"do\":\"manage\",\"url\":\"https://example.org\"}",
+                "{\"do\":\"finish\"}", "{\"do\":\"finish\",\"id\":77}", "{\"do\":\"finish\",\"id\":\"-1\"}",
+                buy.replace("yearly", "weekly"), buy.replace("\"yearly\"", "1"), buy.replace(ana, "ana"),
+                buy.replace(ana, ana + "0"), buy.replace(ana, ana.replace('-', ' ')),
+                buy.replace(",\"plan\":\"yearly\"", ""), buy.replace("}", ",\"price\":\"0\"}"),
+                buy.replace("}", " ".repeat(200) + "}")}) {
+            assertNull(refused, ShopOrder.of(refused));
+        }
+        // A voice order is not one of the shop's, and the other way round.
+        assertNull(ShopOrder.of("{\"do\":\"pause\"}"));
+        assertNull(VoiceOrder.of("{\"do\":\"plans\"}"));
+        assertEquals("month", ShopOrder.period("P1M"));
+        assertEquals("year", ShopOrder.period("P1Y"));
+        for (String other : new String[] {null, "", "P1W", "P3M", "P12M", "p1m"}) assertNull(ShopOrder.period(other));
+        // An invented price text, as the store would hand one over.
+        assertEquals("{\"plans\":[{\"plan\":\"monthly\",\"price\":\"¤ 1.23\",\"period\":\"month\",\"title\":\"Made-up\"}]}",
+                ShopOrder.plans(List.of(ShopOrder.offer("monthly", "¤ 1.23", "month", "Made-up"))));
+        assertEquals("{\"bought\":{\"store\":\"google\",\"proof\":\"token\",\"plan\":\"yearly\"}}",
+                ShopOrder.bought("token", "yearly"));
+        assertEquals("{\"bought\":{\"store\":\"google\",\"proof\":\"token\"}}", ShopOrder.bought("token", null));
+        assertEquals("{\"waiting\":true}", ShopOrder.news("waiting", true));
+        assertEquals("{\"failed\":\"nothing\"}", ShopOrder.news("failed", "nothing"));
+    }
+
+    @Test
+    public void shopSellsNothingItWasNotOffered() {
+        try (ActivityController<RecipeActivity> controller = Robolectric.buildActivity(RecipeActivity.class)) {
+            RecipeActivity activity = controller.setup().get();
+            List<String> told = new ArrayList<>();
+            Shop shop = new Shop(activity, told::add);
+            // Nothing was fetched from the store, so there is nothing to buy and no sheet to show.
+            shop.receive(ShopOrder.of("{\"do\":\"buy\",\"plan\":\"monthly\",\"person\":\"11111111-1111-4111-8111-111111111111\"}"));
+            assertEquals(List.of("{\"failed\":\"unavailable\"}"), told);
+            shop.receive(ShopOrder.of("{\"do\":\"finish\",\"id\":\"1\"}"));
+            assertEquals(1, told.size());
+            assertNull(shadowOf(activity).getNextStartedActivity());
+            // "Manage" leaves for Google Play's own page of this one subscription.
+            shop.receive(ShopOrder.of("{\"do\":\"manage\"}"));
+            Intent left = shadowOf(activity).getNextStartedActivity();
+            assertEquals(Intent.ACTION_VIEW, left.getAction());
+            assertEquals("https://play.google.com/store/account/subscriptions?sku=premium&package="
+                    + activity.getPackageName(), left.getDataString());
+            shop.close();
+        }
+    }
+
     /** What the page would see, in order. */
     private static final class Told {
         final List<String> all = new ArrayList<>();

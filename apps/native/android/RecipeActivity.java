@@ -52,6 +52,7 @@ public final class RecipeActivity extends Activity {
     private Navigation policy;
     private Shell shell;
     private Voice voice;
+    private Shop shop;
     private boolean linked;
     /** The page to open. After dark mode, text size or low memory restarts the app, the one left. */
     private String place = Navigation.HOME;
@@ -66,8 +67,9 @@ public final class RecipeActivity extends Activity {
         frame = new FrameLayout(this);
         frame.setBackgroundColor(getColor(R.color.surface));
         setContentView(frame);
-        voice = new Voice(this, this::tellPage);
-        shell = new Shell(this, frame, voice::receive);
+        voice = new Voice(this, detail -> tellPage("kucino-voice", detail));
+        shop = new Shop(this, detail -> tellPage("kucino-shop", detail));
+        shell = new Shell(this, frame, this::ordered);
         if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false);
         // Never take an initial URL, script, session or file from the launching intent.
         policy = new Navigation(sourceLinks());
@@ -85,11 +87,19 @@ public final class RecipeActivity extends Activity {
     }
 
     /** Hands one event to the page itself. The video player's frame does not see it. */
-    private void tellPage(String detail) {
+    private void tellPage(String event, String detail) {
+        // What is said or bought goes to our own page and to no other.
         if (page != null && Navigation.isPage(page.getUrl())) {
-            page.evaluateJavascript("window.dispatchEvent(new CustomEvent('kucino-voice', { detail: "
+            page.evaluateJavascript("window.dispatchEvent(new CustomEvent('" + event + "', { detail: "
                     + detail + " }))", null);
         }
+    }
+
+    /** One JSON order from the page: for the shop if it is one of the shop's, else for the voice. */
+    private void ordered(String message) {
+        ShopOrder order = ShopOrder.of(message);
+        if (order == null) voice.receive(message);
+        else shop.receive(order);
     }
 
     private void followHistory() {
@@ -361,6 +371,7 @@ public final class RecipeActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        shop.close();
         disposePage();
         super.onDestroy();
     }

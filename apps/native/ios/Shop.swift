@@ -69,6 +69,8 @@ final class Shop: NSObject, WKScriptMessageHandler {
                                 title: product.displayName))
         }
         tell(.plans(offers))
+        // The page listens now: hand over what was paid while nobody did.
+        for await result in Transaction.unfinished { arrived(result) }
     }
 
     private func buy(_ plan: ShopOrder.Plan, _ person: UUID) async {

@@ -24,6 +24,7 @@ def bundle(tools, work, out, fetch):
     libraries = tools / "bundletool"
     files = build.locked(HERE / "bundletool.lock")
     build.check_tools(tools, fetch)
+    build.check_tools(tools / "billing", fetch, build.locked(build.HERE / "billing.lock"))
     build.check_tools(libraries, fetch, files)
     module = work / "base.zip"
     package = build.assemble(tools, work, bundle=True, store=True)

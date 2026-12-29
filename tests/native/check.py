@@ -409,6 +409,49 @@ class TestNative(unittest.TestCase):
         self.assertEqual([node.text for node in config.iter("domain")], ["127.0.0.1"])
         self.assertEqual(config.find("domain-config").get("cleartextTrafficPermitted"), "true")
 
+    def test_library_manifests(self):
+        """What a library declares is joined to the app's manifest, under the app's own name."""
+        made = xml.fromstring(
+            '<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="made.up">'
+            '<uses-sdk android:minSdkVersion="21"/><uses-permission android:name="android.permission.INTERNET"/>'
+            '<uses-permission android:name="com.android.vending.BILLING"/>'
+            '<permission android:name="${applicationId}.OWN" android:protectionLevel="signature"/>'
+            '<queries><intent><action android:name="made.up.BIND"/></intent></queries>'
+            '<application><activity android:name="made.up.Sheet" android:exported="false"/>'
+            '<provider android:name="made.up.Start" android:authorities="${applicationId}.start"/>'
+            "</application></manifest>")
+        with tempfile.TemporaryDirectory() as directory:
+            out = build.libraries.merge(ANDROID / "AndroidManifest.xml", [made, made], Path(directory) / "m.xml",
+                                        "com.example.app")
+            root = xml.parse(out).getroot()
+        self.assertEqual(root.get("package"), "dev.kucino.recipes.demo")
+        self.assertEqual([node.get(ATTR + "name") for node in root.findall("uses-permission")],
+                         ["android.permission.INTERNET", "android.permission.RECORD_AUDIO",
+                          "com.android.vending.BILLING"])
+        self.assertEqual([node.get(ATTR + "name") for node in root.findall("permission")], ["com.example.app.OWN"])
+        self.assertEqual(len(root.find("queries")), 3)
+        app = root.find("application")
+        self.assertEqual([node.get(ATTR + "name") for node in app], [".RecipeActivity", "made.up.Sheet", "made.up.Start"])
+        self.assertEqual(app.find("provider").get(ATTR + "authorities"), "com.example.app.start")
+        for odd in ("<uses-feature/>", "<application><activity-alias/></application>",
+                    '<application><meta-data android:value="${other}"/></application>'):
+            with self.subTest(odd), tempfile.TemporaryDirectory() as directory, self.assertRaises(SystemExit):
+                build.libraries.merge(ANDROID / "AndroidManifest.xml",
+                                      [xml.fromstring(f'<manifest xmlns:android="{ATTR[1:-1]}">{odd}</manifest>')],
+                                      Path(directory) / "m.xml")
+
+    def test_billing_lock(self):
+        """Every library is pinned by its hash and comes from Google's or Maven's own host."""
+        files = build.locked(ANDROID / "billing.lock")
+        self.assertIn("billing-9.2.1.aar", files)
+        self.assertEqual(len(files), len((ANDROID / "billing.lock").read_text().splitlines()))
+        for name, (address, digest) in files.items():
+            self.assertRegex(digest, r"^[0-9a-f]{64}$", name)
+            self.assertRegex(address, r"^https://(dl\.google\.com/dl/android/maven2|repo\.maven\.apache\.org/maven2)/", name)
+        hosts = {name: address.split("/")[2] for name, (address, _) in files.items()}
+        self.assertEqual(hosts["billing-9.2.1.aar"], "dl.google.com")
+        self.assertEqual(hosts["kotlin-stdlib-1.8.22.jar"], "repo.maven.apache.org")
+
     def test_data_transfer_exclusions(self):
         app = xml.parse(ANDROID / "AndroidManifest.xml").find("application")
         self.assertEqual(app.get(ATTR + "dataExtractionRules"), "@xml/data_extraction")
@@ -586,6 +629,9 @@ def check_apk(path):
             raise ValueError("Incomplete Android package")
         if len(names) != len(set(names)) or any(name.startswith("META-INF/") for name in names):
             raise ValueError("Unexpected or signed package")
+        # Java code only. Without machine code, the 16 KB page rule of Google Play has nothing to check.
+        if any(name.startswith("lib/") or name.endswith(".so") for name in names):
+            raise ValueError("Machine code in the package")
         if b"APK Sig Block 42" in path.read_bytes():
             raise ValueError("APK signing block present")
         if archive.read("assets/sources.txt") != LINKS.read_bytes():
