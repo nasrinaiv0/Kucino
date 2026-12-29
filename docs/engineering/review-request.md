@@ -235,7 +235,7 @@ Added on 26 December.
 
 - [ ] The pictures look made by an image model, and nothing in the library says how, by whom or under what terms. The app calls them "AI image made for Kucino" on the owner's word. The owner confirms their origin and the right to publish them: they are in this public repository.
 - [ ] Names, countries and main ingredients of 108 dishes in `content/menu/dishes.json` were written from general knowledge and the pictures. An editor checks them, first those with more than one country.
-- [ ] No coming dish carries a halal mark, a price, a time or a recipe. `tests/unit/menu.test.ts` keeps the pork pictures off adobo and kare-kare.
+- [ ] No coming dish carries a halal mark, a price, a time or a recipe. The pork pictures of adobo and kare-kare were never shown, and on 29 December the owner sent pictures made for the recipes, with chicken and oxtail. Somebody should look at them once more: both dishes carry the halal mark.
 - [ ] Some of the pictures show a cook's face. If they are not of real people, nothing is needed; if any is, their consent is.
 
 ## 21. Layers on the 3D food (please confirm)
@@ -841,3 +841,13 @@ Owner, 29 December 2026: "use the actions in github scan how vayad did that". **
   - [ ] **One Admin key and one certificate for two apps.** Whoever gets Kucino's secrets has Vayad's as well. A key of its own for Kucino costs nothing; a second certificate has no place in the team.
   - [ ] **`mac-retry.yml` holds `actions: write`.** It runs only the version on `main`, takes nothing from a pull request and only asks for failed jobs again, at most 12 times.
   - [ ] **Purchases without the capability are a warning, not a stop**, so that the app can be tried before the store products exist.
+
+## 62. The new pictures of 58 dishes (food safety and allergens, content)
+
+The owner's pictures of 29 December were looked at beside each recipe. No dish that carries the halal mark shows pork, and no vegetarian dish shows meat. The diet and allergen facts still follow the written recipe. These pictures show food that the recipe and the facts do not have, so please decide for each whether the fact, the recipe or the picture changes:
+
+- **Bread, and so wheat:** naan with butter chicken, flatbread on the table with plov, lamb mandi and kabuli pulao.
+- **Milk:** a glass of milk tea beside nasi lemak.
+- **Meat that is cut or shown differently:** fesenjan looks like chicken and its recipe is duck; chelow kabab shows only the minced skewers; adobo shows thighs where the recipe says wings; bún bò Huế has what looks like a slab of blood in the picture from above (that dish is not marked halal).
+- **Missing from the picture:** the prawns of nasi goreng, the egg yolk of chelow kabab.
+- The four kinds of sinigang, adobo, kare-kare and the other recipes of the kitchen take their pictures from `content/menu` like every dish, under numbers that begin with k where the library has none.

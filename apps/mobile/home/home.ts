@@ -25,7 +25,6 @@ import { dishRow } from '../shell/row.ts'
 import type { Tab } from '../shell/tabs.ts'
 import { action, el, icon, language, local, t } from '../ui.ts'
 import { deck } from './deck.ts'
-import { pictured } from './face.ts'
 
 const CHEFS_SHOWN = 8
 const LOGO = 34
@@ -36,18 +35,20 @@ type Actions = {
   /** The dish last looked at, so coming back finds it in front. */
   last: RecipeCard | null
 }
+/** The dish that Home opens on. */
+const GREETING = 'halo'
 export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const { cards: all } = kitchen
   const cards = gather(all, chosenMeat())
   const last = cards.findIndex((c) => actions.last && familyOf(c.id) === familyOf(actions.last.id))
   const food = readWish()
   const loved = answers()?.countries ?? []
-  // A photograph of something this person loves and can eat greets them. Failing that, a dish
-  // on either side shows at once that the counter turns.
+  // The greeting is something this person loves and can eat. Where it is another dish, one on
+  // either side of it shows at once that the counter turns.
   const welcome = (c: RecipeCard) => !cautionOf(c, food) && (!loved.length || loved.includes(c.country))
-  const photographed = cards.findIndex((c) => pictured(c) && welcome(c))
+  const greeting = cards.findIndex((c) => c.id === GREETING && welcome(c))
   const beside = cards.findIndex((c, at) => at > 0 && welcome(c))
-  const start = last >= 0 ? last : photographed >= 0 ? photographed : Math.max(0, beside)
+  const start = last >= 0 ? last : greeting >= 0 ? greeting : Math.max(0, beside)
   const name = el('h1', '')
   const place = el('p', 'place')
   const facing = el('div', 'facing', name, place)
