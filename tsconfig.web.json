@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "module": "ESNext", "moduleResolution": "Bundler" },
-  "include": ["apps/mobile/**/*.ts", "apps/console/**/*.ts", "tests/**/*.ts", "tools/vendor.d.ts", "playwright.config.ts"]
+  "include": ["apps/mobile/**/*.ts", "apps/console/**/*.ts", "apps/owner/**/*.ts", "tests/**/*.ts", "tools/vendor.d.ts", "playwright.config.ts"]
 }

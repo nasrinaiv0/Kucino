@@ -25,8 +25,11 @@ const root = process.getuid?.() === 0
 const id = (flag: '-u' | '-g') => Number(execFileSync('id', [flag, 'postgres'], { encoding: 'utf8' }))
 const who = () => (root ? { uid: id('-u'), gid: id('-g') } : {})
 
-/** Call once in a test file. `options` skips its tests, and says so, where Postgres is missing. */
-export function cluster() {
+/** Whether there is a Postgres on this machine at all. */
+export const installed = !!newest
+
+/** One throwaway Postgres, for whoever begins and ends it: a test file (below), or a browser test. */
+export function postgres() {
   let place = ''
   const psql = (sql: string, ...more: string[]) =>
     execFileSync(
@@ -43,7 +46,7 @@ export function cluster() {
       child.on('close', () => resolve(said))
       child.stdin.end(sql)
     })
-  before(() => {
+  const begin = () => {
     if (!newest) return
     place = mkdtempSync(join(tmpdir(), 'kucino-pg-'))
     chmodSync(place, 0o700)
@@ -57,12 +60,19 @@ export function cluster() {
     // In order, as the role that owns the tables on Supabase, which is no superuser.
     for (const file of readdirSync(migrations).sort())
       psql(`set role owner_like;\n${readFileSync(join(migrations, file), 'utf8')}`)
-  })
-  after(() => {
+  }
+  const end = () => {
     if (!place) return
     execFileSync(tool('pg_ctl'), ['-D', `${place}/data`, '-m', 'immediate', 'stop'], { ...who(), cwd: place })
     rmSync(place, { recursive: true, force: true })
-  })
+  }
+  return { psql, start, begin, end }
+}
+/** Call once in a test file. `options` skips its tests, and says so, where Postgres is missing. */
+export function cluster() {
+  const { psql, start, begin, end } = postgres()
+  before(begin)
+  after(end)
   const options = newest
     ? {}
     : { skip: 'Postgres is not installed here, so the account tables were NOT tested' }

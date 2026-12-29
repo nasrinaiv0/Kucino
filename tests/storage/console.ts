@@ -13,20 +13,27 @@ type After = { after: (done: () => void) => void }
 type Psql = (sql: string, ...more: string[]) => string
 export const PASSWORD = 'a long sentence nobody guesses'
 
+/** The stand-in's rows and people on a real Postgres. */
+export const kept = (psql: Psql) => ({
+  rows: postgresRows(psql),
+  born: (id: string, email: string) =>
+    void psql(`insert into auth.users (id, email) values ('${id}', '${email}')`),
+  signed: (session: string, user: string) =>
+    void psql(`insert into auth.sessions (id, user_id) values ('${session}', '${user}')`),
+  left: (session: string) => void psql(`delete from auth.sessions where id = '${session}'`),
+})
+/**
+ * Each test leaves the database as it found it. Only a superuser can, and only by switching the
+ * log's own guard off, as nobody on the project can.
+ */
+export const swept = (psql: Psql) =>
+  psql(`set session_replication_role = replica; truncate private.owner_log;
+    set session_replication_role = origin; delete from private.settings; delete from auth.users`)
 export async function world(t: After, psql: Psql) {
-  const supabase = await standIn({
-    rows: postgresRows(psql),
-    born: (id, email) => psql(`insert into auth.users (id, email) values ('${id}', '${email}')`),
-    signed: (session, user) =>
-      psql(`insert into auth.sessions (id, user_id) values ('${session}', '${user}')`),
-    left: (session) => psql(`delete from auth.sessions where id = '${session}'`),
-  })
+  const supabase = await standIn(kept(psql))
   t.after(() => {
     supabase.close()
-    // Each test leaves the database as it found it.
-    // Only a superuser, and only by switching the log's own guard off, as nobody on the project can.
-    psql(`set session_replication_role = replica; truncate private.owner_log;
-      set session_replication_role = origin; delete from private.settings; delete from auth.users`)
+    swept(psql)
   })
   const url = await kucino(t, projectOf(supabase), undefined, 80)
   return { supabase, url }

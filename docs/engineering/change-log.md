@@ -2,6 +2,8 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+Newest first from here on: the entries below the next three are in the order they were written.
+
 ## 29 December, in-app purchases joined to the accounts and the owner's tables (Claude)
 
 - **Server:** `/v1/shop/accept` is answered for who is signed in, as the accounts' own door says, and for nobody the page names. `/v1/shop/apple` and `/v1/shop/google` are for the stores' servers: no page, no cookie, their own size limit and their own pace. Without the shop's secret every one of them is `404 shop_unavailable`. The hosted entry reads the same settings; the web host's routes already sent `/v1/…` to the function.
@@ -13,9 +15,17 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 - **Papers:** [data and API, 6b-2](../data-api.md), [review request 58](review-request.md), [the owner's steps](store-listing.md#in-app-purchases-the-two-plans).
 - **Not done:** nothing was applied to a hosted project, and no store, key or phone was used. The owner console has no button for testers. Google's push is still not checked for its sender.
 
-## 29 December, the owner console's engine, settings and plans (Claude)
+## 29 December, the pages of the owner site (Claude)
 
-Newest first from here on: the entries below the next one are in the order they were written.
+- Owner, 29 December: "make the owner console that can manage and change the subscription of the users. Create a functional owner site that can configure all settings of kucino". These are its pages, at `/owner/`, over the engine of the entry below. No server code, contract or migration was changed.
+- `apps/owner`: Enter (address and password, the authenticator's code, the first set-up), People (search, a person, give or end Premium, delete after typing the address), Settings (parts, limits, look, notice, dishes, plans; a switch or a stepper saves by itself and goes back if it is refused, texts and lists have a Save that comes when something changed), History (the log in sentences), Leave. Strict TypeScript without a framework or a new dependency; every answer of the server is read by zod before it is believed.
+- `tools/owner.ts` bundles it into `build/owner/{index.html,owner.js,owner.css}` and can be run alone. The app's files, its offline cache and its opening are untouched. zod's messages in other languages are left out, which halves the script.
+- The look is Kucino's Cozy colours by the device's light or dark, with the system's own letters: the page's rules (`apps/api/owner/page.ts`) allow no font file.
+- Tests: `tests/unit/owner-pages.test.ts`, `owner-sentences.test.ts`, two more in `owner-apart.test.ts`; `tests/e2e/owner-console.spec.ts` runs the real server on a throwaway Postgres with the migrations on it, with sign-in by the stand-in. For that `tests/storage/cluster.ts` and `console.ts` give their parts to a browser test as well, and `doorway.ts` takes a keeper of rows.
+- Evidence, with work/owner at bb59a1b merged in: `npm test` 675 of 675; `owner-console.spec.ts` in Chromium 17 of 17 (axe, width and 44 px targets on every page at 320, 390, 834, 1440 in light and dark, and 2560 in both); typecheck clean; lint 49 warnings as before, no error; the whole build passes with 411 KiB of code before the app opens. The other browser tests were not run again, but for `account.spec.ts`, which shares the doorway.
+- Not tried: a real project, a real authenticator picture, a phone, Safari or any browser but Chromium, a screen reader.
+
+## 29 December, the owner console's engine, settings and plans (Claude)
 
 - Owner, 29 December: a console for the owner; seven limited days, then a plan bought only in the App Store and Google Play. This is the engine: contract, database migration (applied nowhere), server, and the settings applied by the server and the page. The console's pages and the shop are other work. Review request, section 57.
 - `packages/contracts/settings.ts`: one catalogue (`parts`, `limits`, `dishes`, `notice`, `look`, `plans`), every key with a built-in value, read key by key so that a broken one falls back alone. No price in it. `packages/domain/standing.ts`: the one rule "may this person go on", used by server and page.

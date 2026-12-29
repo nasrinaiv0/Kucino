@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { basename } from 'node:path'
 import { build, type Plugin } from 'esbuild'
 import { z } from 'zod'
@@ -10,6 +10,7 @@ import { introLibrary } from './intro.ts'
 import { legalPages } from './legal.ts'
 import { licences, shipped } from './licences.ts'
 import { menuLibrary, records } from './menu.ts'
+import { ownerSite } from './owner.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
 import { release } from './release.ts'
@@ -305,9 +306,5 @@ await emit(
 )
 // Older builds may still lie in the same folder, so what belongs to this one is written down.
 await writeFile('build/files.json', JSON.stringify([...made].sort()))
-// The owner console is a page of its own, in a folder of its own: not among the app's files
-// above, so neither in its offline cache nor on the web host's shelves. Only the server hands it
-// out, and only where a project is named (apps/api/owner).
-await rm('build/owner', { recursive: true, force: true })
-await cp('apps/owner', 'build/owner', { recursive: true })
+await ownerSite()
 console.log('Shell', version)
