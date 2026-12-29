@@ -22,6 +22,9 @@ import * as request from './requests.ts'
 import { dishOf, forPlan, hidden, mayHeart, partOff, planNeeded, shown } from './settings/apply.ts'
 import { everyDish } from './settings/dishes.ts'
 import { PublicSettings } from './settings/reader.ts'
+import { fromStore, openShop, shopRoutes } from './shop/routes.ts'
+import { readShop, type ShopSettings } from './shop/settings.ts'
+import type { Shop } from './shop/shop.ts'
 import { Store, StoreError } from './store.ts'
 
 const types: Record<string, string> = {
@@ -69,6 +72,10 @@ type Options = {
   /** Where the owner console's page is, and how long its password check takes. */
   ownerPages?: string
   ownerPace?: number
+  /** In-app purchases. Without it nothing is sold, and every address of the shop says so. */
+  shop?: ShopSettings | null
+  /** Only a test builds the shop itself, to stand in for the stores and the table. */
+  shopOf?: (changed: (person: string) => void) => Shop
 }
 export function app(options: Options) {
   const catalog = options.catalog ?? new Catalog()
@@ -97,10 +104,15 @@ export function app(options: Options) {
         ...{ pages: options.ownerPages, pace: options.ownerPace, now: options.clock },
       })
     : null
+  // A purchase that was written or taken back is asked for anew, not answered from a minute ago.
+  const planChanged = (person: string) => standings?.forget(person)
+  const shop = options.shopOf?.(planChanged) ?? openShop(options.shop ?? null, planChanged)
+  const clock = options.clock ?? Date.now
   const from = (req: IncomingMessage) =>
     options.hosts ? hostedCaller(req.headers['x-forwarded-for']) : callerOf(req.socket.remoteAddress)
   let windowStart = 0,
-    requests = 0
+    requests = 0,
+    fromStores = 0
   const server = createServer(
     { maxHeaderSize: 8192, requestTimeout: 10000, headersTimeout: 9000 },
     async (req, res) => {
@@ -111,6 +123,16 @@ export function app(options: Options) {
         if (Date.now() - windowStart > 60000) {
           windowStart = Date.now()
           requests = 0
+          fromStores = 0
+        }
+        if (path.startsWith('/v1/shop/')) {
+          // Switched off: not even an answer that tells a store from a stranger.
+          if (!shop) throw new StoreError(404, 'shop_unavailable')
+          // The stores have a pace of their own, so a flood there cannot stop the app, nor the app them.
+          if (fromStore(method, path)) {
+            if (++fromStores > 600) throw new StoreError(429, 'rate_limit')
+            return reply(res, await shopRoutes(shop, req, path, null, clock()))
+          }
         }
         if (++requests > 3600) throw new StoreError(429, 'rate_limit')
         if (path.startsWith('/media/') && method === 'GET') {
@@ -158,6 +180,7 @@ export function app(options: Options) {
           path.startsWith('/v1/me/') ||
           path.startsWith('/v1/cooking-sessions') ||
           path === '/v1/account' ||
+          path.startsWith('/v1/shop/') ||
           (path === '/v1/demo' && method === 'DELETE')
         if (path === '/v1/account/leave' && signed === 'away')
           return reply(res, await door(accounts, req, res, path, null, caller))
@@ -174,6 +197,9 @@ export function app(options: Options) {
           throw new StoreError(401, 'changed_profile')
         if (path.startsWith('/v1/account'))
           return reply(res, await door(accounts, req, res, path, person, caller))
+        // Only for who is signed in, as their checked token says. The page names nobody.
+        if (path.startsWith('/v1/shop/'))
+          return reply(res, await shopRoutes(shop, req, path, person?.id ?? null, clock()))
         const mine = person && accounts ? accounts.kitchen(person, catalog) : null
         const off = partOff(set, method, path)
         if (off === 'quiet') return reply(res, [])
@@ -327,7 +353,7 @@ if (import.meta.main) {
   mkdirSync('.cache', { mode: 0o700, recursive: true })
   const db = process.env.KUCINO_TEST === '1' ? ':memory:' : '.cache/recipes.sqlite'
   // No accounts unless a project is named. A stand-in on this machine may be named here too.
-  const server = app({ db, accounts: readProject(process.env, true) })
+  const server = app({ db, accounts: readProject(process.env, true), shop: readShop(process.env) })
   server.listen(port, '127.0.0.1', () => console.log(`Kucino local demo http://127.0.0.1:${port}`))
   for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => server.close())
 }

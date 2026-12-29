@@ -201,7 +201,8 @@ test('the shop is fetched late: nothing the app opens with imports it', async ()
   for (const file of files) {
     if (!file.endsWith('.ts') || file.startsWith('plans/')) continue
     const source = await readFile(`apps/mobile/${file}`, 'utf8')
-    // `import('./plans/wire.ts')` when the plan page opens is the only way in.
-    assert.doesNotMatch(source, /from\s+'[^']*\/plans\/[^']*'|contracts\/shop\.ts'/, file)
+    // `import('./plans/wire.ts')` when the plan page opens is the only way in. What the owner
+    // set about plans (plans/state.ts) is not the shop, and the app does open with that.
+    assert.doesNotMatch(source, /from\s+'[^']*\/plans\/(?:shop|wire)\.ts'|contracts\/shop\.ts'/, file)
   }
 })

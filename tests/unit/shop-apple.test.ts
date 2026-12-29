@@ -181,3 +181,26 @@ test('the same proof twice changes nothing', async () => {
   assert.deepEqual(await ledger.find('apple', '2000000000000001'), row)
   assert.equal(await ledger.keep({ ...(row ?? assert.fail()) }), 'same')
 })
+
+test('an account that is gone gets nothing written, and nobody is told that a plan changed', async () => {
+  const maker = authority()
+  const changed: string[] = []
+  const tell = (person: string) => void changed.push(person)
+  const gone = {
+    keep: async () => 'nobody' as const,
+    find: async () => null,
+    tester: async () => false,
+    proven: async () => false,
+  }
+  const shop = new Shop(gone, null, { roots: maker.roots, changed: tell })
+  const proof = { store: 'apple' as const, proof: signedBy(maker, transaction()) }
+  await assert.rejects(shop.accept(ANA, proof, NOW), { status: 403, code: 'shop_other_person' })
+  assert.deepEqual(changed, [])
+  // Kept: whoever remembers Ana's plan hears of it once.
+  const kept = new Shop(new MemoryLedger(), null, {
+    roots: maker.roots,
+    changed: tell,
+  })
+  await kept.accept(ANA, proof, NOW)
+  assert.deepEqual(changed, [ANA])
+})

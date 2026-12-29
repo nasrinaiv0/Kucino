@@ -6,7 +6,7 @@ import type { ShopSettings } from './settings.ts'
 
 const away = () => new StoreError(503, 'shop_unavailable')
 const LIMIT = 4000
-const outcome = z.enum(['kept', 'same', 'stale', 'taken'])
+const outcome = z.enum(['kept', 'same', 'stale', 'taken', 'nobody'])
 const row = z.strictObject({
   store: z.enum(['apple', 'google']),
   original: z.string().min(1).max(2000),
@@ -25,8 +25,8 @@ type Fetch = (url: string, init: RequestInit) => Promise<Response>
  * `x-kucino-shop` against a hash kept in a private table before it does anything, so the secret
  * opens these four and no table, and the publishable key alone opens none of them.
  *
- * The functions and the table are Codex's to write (database and migrations); `settle` in
- * ledger.ts is the rule `shop_keep` has to follow. Times cross as whole milliseconds.
+ * They are in supabase/migrations/20261229120000_shop.sql. `shop_keep` follows `settle` in
+ * ledger.ts and sets the person's plan in the same transaction. Times cross as whole milliseconds.
  */
 export class Rows implements Ledger {
   #settings: Pick<ShopSettings, 'origin' | 'key' | 'writer'>
