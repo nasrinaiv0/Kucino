@@ -34,6 +34,38 @@ enum Pictures {
             }
             addEventListener('error', (event) => { if (event.message) note(event.message) })
             addEventListener('unhandledrejection', (event) => note(event.reason))
+
+            // Whether the offline copy (apps/mobile/offline/vault.ts) stands on the device, with a key that can be read.
+            const answer = (request) => new Promise((resolve, reject) => {
+              request.onsuccess = () => resolve(request.result)
+              request.onerror = () => reject(request.error)
+            })
+            const offline = async () => {
+              try {
+                if ((await indexedDB.databases()).some((one) => one.name === 'kucino-offline')) {
+                  const opening = indexedDB.open('kucino-offline')
+                  // Only the page may make it.
+                  opening.onupgradeneeded = () => opening.transaction.abort()
+                  const base = await answer(opening)
+                  try {
+                    const box = await answer(base.transaction('secure').objectStore('secure').get('profile'))
+                    if (box?.key instanceof CryptoKey) return 'yes'
+                  } finally {
+                    base.close()
+                  }
+                }
+                // Copying a key asks for the same as storing it, and says why it cannot be done.
+                structuredClone(await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt']))
+                return 'no, the page has stored nothing, though it could'
+              } catch (fault) {
+                return `no, ${fault}`
+              }
+            }
+            const look = async () => {
+              window.kucinoOffline = await offline()
+              if (kucinoOffline !== 'yes') setTimeout(look, 1000)
+            }
+            addEventListener('load', look)
             """
         config.userContentController.addUserScript(
             WKUserScript(source: "{\(script)}", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -90,6 +122,7 @@ enum Pictures {
             loaded: document.readyState === 'complete' && [...document.images].every((one) => one.complete || !seen(one)),
             dish: document.querySelector('#app .viewer, #app .plate')?.dataset.state ?? '',
             over: over.map((one) => one.ariaLabel || one.innerText.slice(0, 60)).join(', '),
+            offline: window.kucinoOffline ?? '',
             faults: window.kucinoFaults ?? [],
           })
         })()

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Photographs the app on a simulator: take.sh iPhone|iPad|Duo. Needs a Mac with Xcode 27.1 or later.
 # The app shows the live site, so this needs a connection and shows what is live, not this branch's pages.
-# Nothing is signed. The pictures, a report and the test's log go into artifacts/pictures/<device>.
+# No key signs anything. The pictures, a report and the test's log go into artifacts/pictures/<device>.
 set -euo pipefail
 device=${1:-}
 case $device in
@@ -24,12 +24,25 @@ xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --ba
 
 cd "$root/apps/native/ios"
 IOS_BUILD=1 python3 -B store_plist.py build/Info.plist
+# Every signed app has an application-identifier, and without one iOS refuses it the keychain. WebKit keeps
+# there the key that lets a page store a CryptoKey, as apps/mobile/offline/vault.ts does. On a simulator these
+# rights stand in two sections of the program itself. Xcode writes them when it signs, and this is its way.
+rights=$PWD/build/pictures-rights
+plutil -convert xml1 -o "$rights.xml" "$here/Simulator.entitlements"
+/usr/bin/derq query -f xml -i "$rights.xml" -o "$rights.der" --raw
 # The store app with one file more, Pictures.swift. No other build sets KUCINO_PICTURES.
 xcodebuild build -project Kucino.xcodeproj -scheme Kucino -configuration Release \
     -destination "platform=iOS Simulator,id=$udid" -derivedDataPath build/pictures \
     CODE_SIGNING_ALLOWED=NO ONLY_ACTIVE_ARCH=YES \
+    "OTHER_LDFLAGS=-Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker $rights.xml -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker $rights.der" \
     'SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE KUCINO_PICTURES'
-xcrun simctl install "$udid" build/pictures/Build/Products/Release-iphonesimulator/Kucino.app
+app=build/pictures/Build/Products/Release-iphonesimulator/Kucino.app
+otool -l "$app/Kucino" > build/pictures-sections.txt
+for section in __entitlements __ents_der; do
+    grep -q "sectname $section\$" build/pictures-sections.txt || { echo "The app was built without $section." >&2; exit 1; }
+done
+codesign --force --sign - "$app"
+xcrun simctl install "$udid" "$app"
 
 photograph() { # <Xcode's folder> [HINGE]
     env DEVELOPER_DIR="$1" TEST_RUNNER_PICTURES="$out" TEST_RUNNER_DEVICE="$device" \
@@ -60,6 +73,10 @@ else
 fi
 
 # For whoever has to find out why.
+# WebKit says here why it could not reach its key. -34018 is a missing right.
+xcrun simctl spawn "$udid" log show --last 1h --style compact --predicate \
+    'eventMessage CONTAINS "WebCrypto master key" OR (process == "Kucino" AND eventMessage CONTAINS "-34018")' \
+    > "$out/keychain.txt" 2>&1 || true
 xcrun simctl io "$udid" enumerate > "$out/displays.txt" 2>&1 || true
 xcrun simctl io "$udid" screenshot --type=png "$out/last.png" || true
 find "$HOME/Library/Logs/DiagnosticReports" -name 'Kucino*.ips' -exec cp {} "$out/" \; 2> /dev/null || true
