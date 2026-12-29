@@ -7,9 +7,11 @@ export const forged = () => new StoreError(400, 'shop_forged')
 
 /**
  * SHA-256 of "Apple Root CA - G3", the only root Apple signs App Store transactions under
- * (https://www.apple.com/certificateauthority/). Written from memory: that page could not be
- * opened from here, so compare it there before the first real purchase. A wrong value refuses
- * every purchase, it never lets one in.
+ * (https://www.apple.com/certificateauthority/). That page could not be opened from the machine
+ * this was written on. It was compared instead with the certificate file in a published package
+ * (tests/unit/shop-root.test.ts says which, and holds them together). That is a second source
+ * and not Apple's word: compare it on Apple's page once before the shop is opened. A wrong value
+ * refuses every purchase, it never lets one in.
  */
 export const APPLE_ROOTS: readonly string[] = [
   '63343abfb89a6a03ebb57e9b3f5fa7be7c4f5c756f3017b3a8c488c3653e9179',

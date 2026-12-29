@@ -263,6 +263,8 @@ set local role owner_like;
 insert into private.plans (user_id, source, until) values (:ben, 'gift', now() - interval '1 minute');
 -- What a verified purchase would write, by the one function that sets a plan.
 select private.set_plan(:ana, 'apple', now() + interval '1 year');
+-- And what keeping it marks (supabase/tests/shop.sql tries the keeping itself).
+update private.shop_door set proven_at = now();
 reset role;
 select probe.act('authenticated', :ben, 'aal1');
 select probe.same('a gift that ran out is free', (select plan from public.my_plan()), 'free');
@@ -338,10 +340,10 @@ select probe.same('no function in the open schema runs with more rights than its
 select probe.same('every function with more rights names its search path',
   (select count(*) from pg_proc p where p.pronamespace = 'private'::regnamespace and p.prosecdef
     and not coalesce(p.proconfig, '{}') @> array['search_path=""']), 0::bigint);
-select probe.same('a guest may call the reading of the settings and nothing else',
-  (select string_agg(p.pronamespace::regnamespace || '.' || p.proname, ',' order by 1) from pg_proc p
+select probe.same('a guest may call the reading of the settings, the four of the shop that ask for its secret, and nothing else',
+  (select string_agg(p.pronamespace::regnamespace || '.' || p.proname, ',' order by p.pronamespace::regnamespace::text, p.proname) from pg_proc p
     where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
-      and has_function_privilege('anon', p.oid, 'execute')), 'private.read_settings,public.kucino_settings');
+      and has_function_privilege('anon', p.oid, 'execute')), 'private.read_settings,private.shop_find,private.shop_keep,private.shop_proven,private.shop_tester,public.kucino_settings,public.shop_find,public.shop_keep,public.shop_proven,public.shop_tester');
 select probe.same('the secret key may call none of it',
   (select count(*) from pg_proc p where p.pronamespace in ('public'::regnamespace, 'private'::regnamespace)
     and (p.proname ~ '^owner|plan|people|settings|keep_log') and has_function_privilege('service_role', p.oid, 'execute')), 0::bigint);

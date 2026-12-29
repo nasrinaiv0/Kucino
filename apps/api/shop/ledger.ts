@@ -24,13 +24,14 @@ export type Purchase = {
 /**
  * kept: written. same: said before, nothing changed. stale: older than what is known.
  * taken: this purchase belongs to somebody else, and stays theirs.
+ * nobody: the account it names is not there (any more). Only the live table says so.
  */
-export type Outcome = 'kept' | 'same' | 'stale' | 'taken'
+export type Outcome = 'kept' | 'same' | 'stale' | 'taken' | 'nobody'
 
 /**
  * The rule of the table, in one place. One purchase serves one person for ever; the newest word
- * of the store wins; the same word twice is no change. The database function that Codex writes
- * for the live table has to decide exactly so (tests/unit/shop-ledger.test.ts says how).
+ * of the store wins; the same word twice is no change. The database function of the live
+ * table (supabase/migrations, shop_keep) decides exactly so (tests/unit/shop-ledger.test.ts says how).
  */
 export function settle(known: Purchase | undefined, next: Purchase): { row: Purchase; outcome: Outcome } {
   if (!known) return { row: next, outcome: 'kept' }
@@ -51,7 +52,7 @@ export function opens(row: Purchase, now: number, tester: boolean) {
 export type Ledger = {
   keep(next: Purchase): Promise<Outcome>
   find(store: Purchase['store'], original: string): Promise<Purchase | null>
-  /** Whether the owner's console has marked this person as a tester. */
+  /** Whether this person is on the table of testers. */
   tester(person: string): Promise<boolean>
   /** Whether a purchase from a live store was ever accepted. The console asks before `plans.required`. */
   proven(): Promise<boolean>

@@ -9,6 +9,8 @@ export type ShopOptions = {
   app?: number | null
   /** Only the tests name other roots than Apple's. */
   roots?: readonly string[]
+  /** Told whose plan may have changed, so that nothing remembered about it is used again. */
+  changed?: (person: string) => void
 }
 /** What a notification led to. `ignored`: true, but nothing of ours to write. */
 export type Noted = Outcome | 'ignored'
@@ -34,12 +36,20 @@ export class Shop {
     return this.#ledger.proven()
   }
 
+  async #keep(bought: Purchase): Promise<Outcome> {
+    const outcome = await this.#ledger.keep(bought)
+    if (outcome !== 'taken' && outcome !== 'nobody') this.#options.changed?.(bought.person)
+    return outcome
+  }
+
   async #grant(person: string, bought: Purchase, finish: string | null, now: number): Promise<Accepted> {
     if (bought.person !== person) throw new StoreError(403, 'shop_other_person')
     // A purchase from a store's test surroundings is written for nobody but a tester.
     if (bought.sandbox && !(await this.#ledger.tester(person))) throw new StoreError(403, 'shop_sandbox')
-    const outcome = await this.#ledger.keep(bought)
+    const outcome = await this.#keep(bought)
     if (outcome === 'taken') throw new StoreError(409, 'shop_taken')
+    // The account went while its owner was buying. There is nobody to write it for.
+    if (outcome === 'nobody') throw new StoreError(403, 'shop_other_person')
     // Something newer is known already, such as a refund. That counts, not this older proof.
     const row =
       outcome === 'stale' ? ((await this.#ledger.find(bought.store, bought.original)) ?? bought) : bought
@@ -73,7 +83,7 @@ export class Shop {
     })
     if (!purchase) return 'ignored'
     if (purchase.sandbox && !(await this.#ledger.tester(purchase.person))) return 'ignored'
-    return this.#ledger.keep(purchase)
+    return this.#keep(purchase)
   }
 
   /**
@@ -87,10 +97,10 @@ export class Shop {
     if (!known) return 'ignored'
     const answer = await this.#play.subscription(token)
     // Google no longer knows it: it opens nothing from now on.
-    if (answer === null) return this.#ledger.keep({ ...known, revoked: true, seen: now })
+    if (answer === null) return this.#keep({ ...known, revoked: true, seen: now })
     try {
       const { acknowledged: _, ...bought } = readPlay(answer, token, now)
-      return await this.#ledger.keep(bought)
+      return await this.#keep(bought)
     } catch (error) {
       if (error instanceof StoreError && error.status !== 503) return 'ignored'
       throw error

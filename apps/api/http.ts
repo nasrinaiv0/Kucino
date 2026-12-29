@@ -55,6 +55,13 @@ export function guard(req: IncomingMessage, res: ServerResponse, hosts: readonly
     throw new StoreError(403, 'origin')
   const origin = `${hosts ? 'https' : 'http'}://${host}`
   if (req.headers['sec-fetch-site'] === 'cross-site' && raw !== '/') throw new StoreError(403, 'origin')
+  // Apple and Google call from their own servers: no page, so no origin and no word of ours, and
+  // nothing a browser adds. What they bring is checked by its signature or asked again at Google.
+  if (req.method === 'POST' && (raw === '/v1/shop/apple' || raw === '/v1/shop/google')) {
+    const browser = ['origin', 'cookie', 'referer', 'sec-fetch-site', 'x-kucino', 'x-kucino-profile']
+    if (browser.some((name) => req.headers[name] !== undefined)) throw new StoreError(403, 'origin')
+    return new URL(raw, origin)
+  }
   // The owner console has a word of its own, so that no page of the app can speak for it.
   const word = raw.startsWith('/owner/') ? 'owner' : 'recipe'
   if (req.method !== 'GET' && (req.headers.origin !== origin || req.headers['x-kucino'] !== word))

@@ -295,10 +295,12 @@ select probe.same('no function in the open schema runs with more rights than its
   where n.nspname = 'public' and p.prosecdef), 0);
 select probe.same('guests hold no right on any table', (select count(*) from information_schema.role_table_grants
   where table_schema = 'public' and grantee in ('anon', 'PUBLIC')), 0);
-select probe.same('guests may read the settings and call nothing else', (select count(*) from pg_proc p
+-- The four of the shop do nothing for a guest who has not its secret (supabase/tests/shop.sql).
+select probe.same('guests may read the settings, knock at the shop, and call nothing else', (select count(*) from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace
   where n.nspname in ('public', 'private') and has_function_privilege('anon', p.oid, 'execute')
-    and (n.nspname, p.proname) not in (('public', 'kucino_settings'), ('private', 'read_settings'))), 0);
+    and (n.nspname, p.proname) not in (('public', 'kucino_settings'), ('private', 'read_settings'))
+    and p.proname not in ('shop_keep', 'shop_find', 'shop_tester', 'shop_proven')), 0);
 analyze public.hearts;
 select probe.same('no estimate is made from everybody''s rows', (select count(*) from pg_stats where schemaname = 'public'), 0);
 -- What a later migration makes is closed until it is opened.

@@ -8,11 +8,15 @@ import type { ShopSettings } from './settings.ts'
 import { Shop } from './shop.ts'
 
 /** The shop of the live server, or nothing while its settings are not there. */
-export function openShop(settings: ShopSettings | null): Shop | null {
+export function openShop(settings: ShopSettings | null, changed?: (person: string) => void): Shop | null {
   if (!settings) return null
   const play = settings.google ? new PlayApi(settings.google) : null
-  return new Shop(new Rows(settings), play, { app: settings.app })
+  return new Shop(new Rows(settings), play, { app: settings.app, changed })
 }
+
+/** The two addresses the stores themselves call. No page has any business there. */
+export const fromStore = (method: string | undefined, path: string) =>
+  method === 'POST' && (path === '/v1/shop/apple' || path === '/v1/shop/google')
 
 /** A notification from Apple is larger than anything a page sends. */
 const LONGEST = 64_000

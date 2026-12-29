@@ -54,6 +54,12 @@ export class Standings {
       return last
     }
   }
+  /** A purchase was just written or taken back for this person: the next question asks anew. */
+  forget(person: string) {
+    const last = this.#known.get(person)
+    // The answer is kept for when the project is away, and marked too old to be given unasked.
+    if (last) this.#known.set(person, { ...last, at: Math.min(last.at, this.#now() - MINUTE) })
+  }
   /**
    * Whether a plan runs for this person. `null`: it cannot be told, because the project has not
    * said within the three days its last answer holds. Nobody is sent to buy on a `null`.

@@ -55,7 +55,7 @@ The names are fixed in the code. A different spelling in a console means the app
 | 8 | *App Information → App Store Server Notifications*: *Production Server URL* and *Sandbox Server URL*, both `https://kucino.nasrinai.com/v1/shop/apple`, both **Version 2** | Apple tells the server of renewals, refunds and endings. Without it a refund is only noticed at the next proof from the phone ([Apple's guide](https://developer.apple.com/documentation/appstoreservernotifications/enabling-app-store-server-notifications)) |
 | 9 | *App Information → General Information → Apple ID*: copy the number into the variable `KUCINO_SHOP_APPLE_APP` | The server then refuses a transaction signed for any other app of the same team |
 | 10 | *Users and Access → Sandbox → Test Accounts → +*: an e-mail address that is no Apple account yet | To buy without money on a test phone |
-| 11 | On the test iPhone, with a TestFlight build: buy with the sandbox account. The server refuses it (`shop_sandbox`) until that person is marked as a tester in the owner console | A sandbox purchase never opens the live app for anybody else |
+| 11 | On the test iPhone, with a TestFlight build: buy with the sandbox account. The server refuses it (`shop_sandbox`) until that person is on the table of testers (below) | A sandbox purchase never opens the live app for anybody else |
 
 No key of Apple's is needed by the server: it checks Apple's signature with the Apple root certificate, and asks Apple nothing.
 
@@ -72,19 +72,21 @@ No key of Apple's is needed by the server: it checks Apple's signature with the 
 | 7 | Play Console → *Users and permissions → Invite new users*: the e-mail of the service account, for the app Kucino, with *View financial data* and *Manage orders and subscriptions* | Google's API refuses the account otherwise. A new permission can take a day to work (from memory, not read) |
 | 8 | Put `client_email` of the JSON key into `KUCINO_SHOP_GOOGLE_EMAIL` and `private_key` into `KUCINO_SHOP_GOOGLE_KEY`, in Vercel, marked sensitive. Delete the downloaded file | The key is a secret. It belongs in no file of the repository |
 | 9 | *Monetize with Play → Monetization setup → Real-time developer notifications*: a Pub/Sub topic. In Google Cloud, give `google-play-developer-notifications@system.gserviceaccount.com` the role *Pub/Sub Publisher* on the topic, and add a **push** subscription to `https://kucino.nasrinai.com/v1/shop/google` | Google tells the server of renewals and refunds. **Wait for Codex's word first:** see review request 58, the server does not yet check who sends the push |
-| 10 | *Settings → License testing*: add the testers' Google accounts | They buy without money. The server refuses such a purchase (`shop_sandbox`) until the person is marked as a tester in the owner console |
+| 10 | *Settings → License testing*: add the testers' Google accounts | They buy without money. The server refuses such a purchase (`shop_sandbox`) until the person is on the table of testers (below) |
 
 ### On the web host (Vercel)
 
 | Variable | What | Secret |
 | --- | --- | --- |
-| `KUCINO_SHOP_WRITER` | A long random text of your own making, 32 characters or more. It is the only thing that may write a plan. Codex's migration stores its hash in the database | **Yes** |
+| `KUCINO_SHOP_WRITER` | The only thing that may write a plan. You do not invent it: in Supabase's dashboard open *SQL Editor*, run `select private.shop_new_writer();` and copy the 64 characters it shows into this variable, marked sensitive. Paste it nowhere else. The database keeps only its hash. Running the line again makes a new one and ends the old | **Yes** |
 | `KUCINO_SUPABASE_URL`, `KUCINO_SUPABASE_KEY` | The project's address and its publishable key, as the accounts work already asks for | No |
 | `KUCINO_SHOP_APPLE_APP` | Apple's number of the app (step 9 above) | No |
 | `KUCINO_SHOP_GOOGLE_EMAIL`, `KUCINO_SHOP_GOOGLE_KEY` | The service account (step 8 above) | The key: **yes** |
 | `KUCINO_SHOP` | `off` switches the shop off and keeps the other values | No |
 
-The page never holds `KUCINO_SHOP_WRITER`. The plan was a database role that may only call the one function. Supabase's documentation ([signing keys](https://supabase.com/docs/guides/auth/signing-keys), read through its documentation search, the site itself could not be opened) says a token signed with a key of ours may name any database role. But that same key could then also name the all-powerful role, so it would be no smaller a secret than the secret key. Chosen instead: four database functions that anybody may call and that do nothing without the writer's text, which they compare with a stored hash. Codex writes them and decides (review request 58).
+The page never holds `KUCINO_SHOP_WRITER`. The plan was a database role that may only call the one function. Supabase's documentation ([signing keys](https://supabase.com/docs/guides/auth/signing-keys), read through its documentation search, the site itself could not be opened) says a token signed with a key of ours may name any database role. But that same key could then also name the all-powerful role, so it would be no smaller a secret than the secret key. Chosen instead: four database functions that do nothing without the writer's text, which they compare with a stored hash (`supabase/migrations/20261229120000_shop.sql`). Supabase's guide [Securing your API](https://supabase.com/docs/guides/api/securing-your-api) describes this use of a request header for an additional key. The migration is applied to no project; Codex reviews it first (review request 58).
+
+**Testers.** Who may open Kucino with a store's test purchase is said in the same SQL editor: `insert into private.shop_testers (user_id) select id from auth.users where email = '<the address>';`. The owner console has no button for it yet.
 
 ### What the rules say about sign-in and free days
 
@@ -99,8 +101,8 @@ Apple's [review guidelines](https://developer.apple.com/app-store/review/guideli
 
 ### What is not built
 
-- The plan page's look, the settings, the database migration and the seven-day rule: other work.
-- The routes `/v1/shop/accept`, `/v1/shop/apple` and `/v1/shop/google` exist (`apps/api/shop/routes.ts`) but `apps/api/server.ts` does not call them yet: who is signed in comes from the accounts work on another branch.
+- The plan page's look, the settings and the seven-day rule: other work.
+- The shop wants the project's new publishable key (`sb_publishable_…`). With the older `anon` key the accounts work and the shop stays off.
 - Android: changing from monthly to yearly while a plan runs. Google wants the old purchase named in the request. Today the person ends the plan in Google Play and buys the other.
 - A purchase that arrives while the plan page is closed (a parent says yes a day later) waits in the phone until the plan page is next opened. Apple also tells the server itself. On Android the server learns of it only then; after three days without it, Google gives the money back.
 
