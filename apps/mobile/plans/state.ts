@@ -34,9 +34,11 @@ function parsed(text: string | null): unknown {
 }
 /**
  * The first day Kucino was used on this device. Kept on the device and nowhere else: clearing the
- * browser begins it again, and nothing is done against that.
+ * browser begins it again, and nothing is done against that. While no plan is needed there is
+ * nothing to count, so nothing is kept: the free days begin when the owner asks for plans.
  */
 export function firstDay(now = Date.now()): number {
+  if (!settings.plans.required) return now
   const kept = Number(stored(FIRST))
   if (Number.isFinite(kept) && kept > 0) return Math.min(kept, now)
   preference(FIRST, String(now))
@@ -67,12 +69,14 @@ export function hearPlans(told: { settings?: unknown; plans?: unknown }, signedI
 /**
  * Signed out, or another person: what was known of the plan goes. With "Erase my data" (`all`)
  * the owner's settings kept here go too; the server says them again at the next start. The first
- * day stays, or erasing would begin the free days again.
+ * day stays while plans are needed, or erasing would begin the free days again.
  */
 export function forgetPlan(all = false) {
   known = null
   forget(PLAN)
-  if (all) forget(SET)
+  if (!all) return
+  forget(SET)
+  if (!settings.plans.required) forget(FIRST)
 }
 /** Called whenever the settings or the plan may have changed. */
 export function onPlans(tell: () => void) {

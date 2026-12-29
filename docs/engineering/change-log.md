@@ -10,6 +10,14 @@ Newest first from here on: the entries below the first group are in the order th
 - **Checked beside its photograph** by a separate reviewer: 8 of 10, not a wide pass. Still weak: the skin on the slices is darker than the photograph from behind, and the meat side of the breast is too even. **Inferred:** the height of the breast, its sides and back, and the meat under it. The sauces, the pancakes and the table are not part of the model.
 - **The packer** (`tools/slim.ts`, `tools/mend.ts`): a dish of many small pieces that has more triangles than a phone should turn is thinned further, only as far as it must be, and refused beyond three tenths of a millimetre. A thin leaf whose two sides cancel out, or a corner where the picture runs nowhere, keeps the direction it had; before, such a dish could not be packed. Dishes packed earlier are untouched. Tests: `tests/unit/slim.test.ts`, `mend.test.ts`, 8 of 8.
 
+## 29 December, seven free days, then a plan (Claude)
+
+- Owner, 29 December: without signing in, limited use for seven days; then signing in and a plan, bought only in the App Store or Google Play. The rule is switched off (`plans.required`), and nobody sees any of this until the owner switches it on.
+- `apps/mobile/plans/gate.ts`: after the free days every page leads to the plan page, except help, the legal papers, somebody's own data, signing in, and a dish that is on the stove. "Me" says from the first day how many days are left and that a plan is needed after them; it is never called a trial.
+- The plan page (`page.ts`, `open.ts`) says what a plan gives. On the website nothing is sold: it says that plans are bought in the apps. The words are in all 71 languages, written by machine and read by no native speaker.
+- **The first day is kept only while plans are needed.** With the rule off nothing about it is stored, and "Erase my data" takes away one that was. With the rule on it stays after erasing, and the erase page and the privacy policy must say so before the owner switches it on.
+- Tests: `tests/e2e/plans.spec.ts`, `tests/unit/shop-plain.test.ts`, `plan-seat.test.ts`.
+
 ## 29 December, what an independent attack found in the console and the shop, closed (Claude)
 
 An attacker's session tried the joined branch (812ac52) on a throwaway copy and found seven things. Each is now a test that failed before and holds after. Nothing was applied to a hosted project; both migrations were changed in place, because neither is applied anywhere. The applied `20261228202144_accounts.sql` is untouched.

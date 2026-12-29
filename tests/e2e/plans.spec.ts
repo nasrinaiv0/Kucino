@@ -128,3 +128,37 @@ test('a dish on the stove is finished, whatever day it is', async ({ browser }) 
   await page.goto(recipe)
   await expect(over(page)).toBeHidden()
 })
+test('while no plan is needed the first day is not kept, and the free days begin with the rule', async ({
+  browser,
+}) => {
+  const page = await device(browser, 90)
+  const kept = () => page.evaluate(() => localStorage.getItem('kucino-first-day'))
+  const heard = () => page.waitForResponse(({ url, ok }) => url().endsWith('/v1/demo') && ok())
+  await page.addInitScript(() => {
+    if (localStorage.getItem('forgot-once')) return
+    localStorage.setItem('forgot-once', '1')
+    localStorage.removeItem('kucino-first-day')
+  })
+  await page.route('**/v1/demo', async (route) => {
+    const answer = await route.fetch()
+    const said = JSON.parse(await answer.text())
+    said.settings.plans.required = needed
+    await route.fulfill({ response: answer, body: JSON.stringify(said) })
+  })
+  let needed = false
+  for (const address of ['', 'profile', 'settings']) {
+    const answer = heard()
+    await page.goto(`${house.url}/#/${address}`)
+    await page.reload()
+    await answer
+    await expect(page.locator('main h1').first()).toBeAttached()
+  }
+  expect(await kept()).toBeNull()
+  needed = true
+  const answer = heard()
+  await page.reload()
+  await answer
+  await page.goto(`${house.url}/#/profile`)
+  await expect(page.getByRole('link', { name: /Kucino Premium/ })).toContainText('Free for 7 more days')
+  expect(Date.now() - Number(await kept())).toBeLessThan(DAY)
+})
