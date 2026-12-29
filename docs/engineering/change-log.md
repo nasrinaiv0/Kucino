@@ -26,6 +26,13 @@ Tests: `corner.spec.ts` (new, phone and tablet with a notch), `desk.spec.ts`, `f
 - Not looked at on a real iPad, foldable or iPhone Duo.
 - Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
 
+## 29 December, two faults seen on an iPhone (Claude)
+
+- **A glowing box around "Get ready"** and other headings. A heading takes the focus so that a screen reader begins there; Safari then drew the mark that belongs to buttons. Now nothing that cannot be pressed is marked. Buttons and fields keep theirs.
+- **The head of Explore lay over the search field** after scrolling. The search row is now the head once the large name has left, and what is scrolled fades out before it reaches it.
+- Seen in Chromium only, not yet on the phone.
+- Tests: `tests/e2e/focus.spec.ts`, `tests/e2e/apart.spec.ts` (15 pages in 8 sizes at 5 places each).
+
 ## 29 December, the apps tell the page where the tabs, the camera and the bend are (Claude)
 
 - **iPhone Duo** (`Room.swift`, `RoomWord.swift`): the app tells the page at which side iOS stands its bars, how far the camera and the clock reach down there, and where the screen bends while it is half open. It says so again on every change. Older iPhones and iPads answer that there is nothing to tell, and the page goes by the shape of its window.
