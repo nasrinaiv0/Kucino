@@ -901,6 +901,39 @@
   "yaw": 0,
   "air": "hot"
  },
+ "peking_duck": {
+  "photo": "6d16b268c302792a8c0637876e6348bc772c7e75fdad7ba75907bc59df2d1b22",
+  "full": {
+   "sha256": "4376d20042c51c9fabad327a095648053d1808e2e1302e4cc8d107e35e81b57f",
+   "bytes": 1402556,
+   "triangles": 80003,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_meat",
+    "food_slices",
+    "food_slice",
+    "food_breast"
+   ]
+  },
+  "lite": {
+   "sha256": "40bb2aa6d5b97de7b9dd09648917a48e9c7e61e2603147920ea2ab57591268b1",
+   "bytes": 851212,
+   "triangles": 41991,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_meat",
+    "food_slices",
+    "food_slice",
+    "food_breast"
+   ]
+  },
+  "still": "7411a4e58115f7cf9ae90f00e443a794397b806140d858e19d0b2adc9cf2c088",
+  "shape": 1.5493,
+  "yaw": 0,
+  "air": "hot"
+ },
  "pork_vindaloo": {
   "photo": "10a3b25e50f69900942d460caa2331a94d79761b9f97221072e4b0de8025c9f8",
   "full": {

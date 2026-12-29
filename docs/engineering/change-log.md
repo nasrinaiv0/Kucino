@@ -2,9 +2,14 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+## 29 December, more dishes in 3D (Claude)
+
+- **Peking duck,** built piece by piece from the owner's picture: the ring of slices with skin and meat, the scored breast on its band of meat, the plate. The C++ forge was the last step. 80,003 triangles in full, 1.4 MB; 0.9 MB for lighter phones.
+- **Checked beside its photograph** by a separate reviewer: 8 of 10, not a wide pass. Still weak: the skin on the slices is darker than the photograph from behind, and the meat side of the breast is too even. **Inferred:** the height of the breast, its sides and back, and the meat under it. The sauces, the pancakes and the table are not part of the model.
+
 ## 29 December, signing in without a guest or an admin (Claude)
 
-Newest first from here on: the entries below this one are in the order they were written.
+Newest first from here on: the entries below the first group are in the order they were written.
 
 - Owner, 29 December: "no guest no admin. Just implement the signing in features. But user can use the app without signing in but limited." This stage changes no database and uses only the tables already applied. It stays switched off while the project is not named in the environment.
 - The admin is gone: the page "Are you the admin?", `KUCINO_ADMIN_EMAIL`, `admin` in the contract and in every test, and the reading of `amr` that only served it (`apps/api/account/project.ts`, `token.ts`, `door.ts`, `routes.ts`, `packages/contracts/account.ts`).
