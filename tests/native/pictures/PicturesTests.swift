@@ -15,6 +15,7 @@ final class PicturesTests: XCTestCase {
         var loaded: Bool?
         var dish: String?
         var over: String?
+        var offline: String?
         var faults: [String]
         var isReady: Bool { opened == true && loaded == true }
         var isUpright: Bool? { if let wide, let tall { tall > wide } else { nil } }
@@ -24,6 +25,8 @@ final class PicturesTests: XCTestCase {
                          ("chat", "#/plan"), ("planner", "#/planner"), ("settings", "#/settings")]
     /// How often the first picture of an iPhone Duo is asked for again, for the whole test.
     private var patience = 60
+    /// What was last written down about the offline copy.
+    private var offline: String?
     private let isDuo = ProcessInfo.processInfo.environment["DEVICE"] == "Duo"
 
     /// An iPhone, an iPad, or an iPhone Duo as it starts: closed.
@@ -58,6 +61,7 @@ final class PicturesTests: XCTestCase {
                     XCTFail("\(title) did not open. \(words(of: report, app))")
                 }
                 if name == "recipe" { try dish(title, app) }
+                try copy(title, app)
                 wait(2)
                 try shoot(title, app)
                 XCUIDevice.shared.orientation = .landscapeLeft
@@ -105,6 +109,15 @@ final class PicturesTests: XCTestCase {
         for _ in 0..<60 where read(app)?.dish == "LOADING" { wait(1) }
         try note("\(title): 3D dish \(read(app)?.dish ?? "unknown")")
         wait(4)
+    }
+
+    /// Whether the offline copy is kept on the device. Written down for the first page and whenever it changes.
+    /// The page has to work without it as well, so this fails nothing.
+    @MainActor private func copy(_ title: String, _ app: XCUIApplication) throws {
+        if offline == nil { for _ in 0..<20 where read(app)?.offline != "yes" { wait(1) } }
+        let answer = read(app)?.offline.flatMap { $0.isEmpty ? nil : $0 } ?? "unknown"
+        if answer != offline { try note("\(title): offline copy kept on the device: \(answer)") }
+        offline = answer
     }
 
     @MainActor private func turned(_ app: XCUIApplication, from upright: Bool?) {
