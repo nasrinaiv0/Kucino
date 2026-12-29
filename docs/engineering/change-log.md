@@ -4,6 +4,11 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, every check on GitHub (Claude)
+
+- **Every change that is proposed for main is now checked on GitHub** (`.github/workflows/checks.yml`): types, style, unit tests, the build, and every browser test in eight parts. No secret, nothing is published, and it does not start in a private repository, so it costs nothing.
+- **Tests that had fallen behind the app were put right:** Explore's person button makes room for the search, the settings stand beside their list from 1200 points, and dish cards say which allergens an ingredient holds.
+
 ## 29 December, a workshop for dishes in 3D that anybody can run (Claude)
 
 The owner, 29 December: "remember codex will only help to create 3Ds", "make codex starts in north america", and a second Codex for the vegetarian menu. For that everything needed to build a dish now lies in the repository, in [`tools/dish3d`](../../tools/dish3d/METHOD.md).
