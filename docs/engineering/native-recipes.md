@@ -209,6 +209,8 @@ A step gets its secrets by name and deletes the files it makes from them. The th
 | Permissions | `INTERNET`, `RECORD_AUDIO` |
 | Inside | One `base` module with Java code only: no native library, so nothing for the 16 KB page rule |
 
+**Since 29 December 2026** the bundle also holds Google Play Billing 9.2.1 ([what was added](review-request.md), section 58): 426,059 bytes, built twice with the same bytes (SHA-256 `8298e24635b308cd050dc7154575900bd5b6695484d178ac1987b76794bb538c`), permissions `INTERNET`, `RECORD_AUDIO`, `com.android.vending.BILLING`, `ACCESS_NETWORK_STATE` and the app's own `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, still Java code only. The pinned libraries are fetched into `billing` inside the tools folder. `tests/native/check.py` then ran 30 checks and the host tests 15.
+
 It is not signed and is not kept in the repository. The class names inside still begin with `dev.kucino.recipes.demo`. Nobody sees them and the stores do not ask, so they were left.
 
 **What was checked, 28 December 2026, on Linux.** `python3 -B tests/native/check.py`: 28 checks. They build the store Info.plist and read it back, hold the project, the scheme and `archive.sh` to one name and id, type-check the Swift twice (as the demo and as the store app) against small stand-ins for Apple's frameworks (`tests/native/apple`), read both pipeline files as YAML and refuse any start but by hand, any upload but TestFlight, and any secret written out. The Xcode project was read back by the `xcodeproj` library (1.28.1): one target, ten Swift files, six resources, no missing file. **Nothing was compiled by Xcode, run on a phone or simulator, signed, or uploaded, and neither pipeline has ever run.**

@@ -2,6 +2,16 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+## 29 December, in-app purchases: two plans, both stores, switched off (Claude)
+
+- **Server** (`apps/api/shop`): reads Apple's signed transactions and V2 notifications with Node's own crypto and no new package, asks Google through an interface, and keeps one rule: a purchase belongs to one person, the newest word of the store wins, a sandbox purchase opens nothing except for a marked tester. Off unless its variables are set. 31 tests with keys and certificates made in the tests: other bundle, other person, expired, revoked, sandbox, forged chain, wrong algorithm, replay, two people with one purchase, notifications out of order.
+- **Page** (`packages/contracts/shop.ts`, `apps/mobile/plans/shop.ts`): the channel `shop` and the state of buying as one of eleven kinds, with no look. Fetched when the plan page opens; a test holds that nothing the app starts with imports it. A Google proof may now come without its plan: Google Play does not tell the phone the plan of a purchase it finds later, and the server takes it from Google anyway.
+- **iPhone** (`Shop.swift`, `ShopOrder.swift`): StoreKit 2. Listens for transactions from the first moment, finishes one only after the server accepted it, and "manage" opens Apple's own sheet. Checked on Linux against a stand-in for StoreKit, never by Xcode.
+- **Android** (`Shop.java`, `ShopOrder.java`): Google Play Billing 9.2.1, the newest on 28 December. The build still has no Gradle: `billing.lock` pins 56 files by hash, `libraries.py` unpacks them, refuses machine code and joins the manifests, and R8 leaves out what nothing reaches. The unsigned store bundle grew from 48,593 to 426,059 bytes. Built twice, the same bytes.
+- **Papers:** [the owner's clicks in both consoles, the variables, and what the rules say](store-listing.md#in-app-purchases-the-two-plans); [review request 58](review-request.md); the privacy answers now declare Purchase History on both stores, and the privacy manifest with them.
+- **No price is in any file.** The app shows only what the App Store or Google Play returns.
+- **Not done:** no account, key, purchase, upload or signing; no phone ran it. The pinned Apple root and Google's field names are from memory, because `www.apple.com`, `developers.google.com`, `support.google.com` and `supabase.com` were refused by this machine's network. The server's routes are not yet joined to `server.ts`.
+
 ## 20–21 December 2026, foundation
 
 - Inspected both upstream branch trees, merged architecture PR #1 and the complete design and requirements set. Baseline e19b8b7eb57f364e2c4b6b4ccb9cfb948685ebc2. Scoped Codex ownership was explicitly authorized. No application code existed. Added the isolated Node 24 TypeScript workspace, exact dependency lock, formatter, strict compiler settings, build exclusions and contract tests. No project secrets or production endpoints.

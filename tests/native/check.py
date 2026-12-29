@@ -306,9 +306,11 @@ class TestNative(unittest.TestCase):
         self.assertIs(privacy["NSPrivacyTracking"], False)
         self.assertEqual(privacy["NSPrivacyTrackingDomains"], [])
         kinds = [kind.pop("NSPrivacyCollectedDataType") for kind in privacy["NSPrivacyCollectedDataTypes"]]
-        # Hearts and cooked dishes, the random number they are kept under, and the host's record of requests.
+        # Hearts and cooked dishes, the random number they are kept under, the host's record of requests,
+        # and the plan a person bought.
         self.assertEqual(kinds, ["NSPrivacyCollectedDataTypeProductInteraction", "NSPrivacyCollectedDataTypeUserID",
-                                 "NSPrivacyCollectedDataTypeOtherDiagnosticData"])
+                                 "NSPrivacyCollectedDataTypeOtherDiagnosticData",
+                                 "NSPrivacyCollectedDataTypePurchaseHistory"])
         for kind in privacy["NSPrivacyCollectedDataTypes"]:
             self.assertEqual(kind, {
                 "NSPrivacyCollectedDataTypeLinked": True, "NSPrivacyCollectedDataTypeTracking": False,
@@ -320,7 +322,7 @@ class TestNative(unittest.TestCase):
                                    r"|activeInputModes|mach_absolute_time|\bstat\(")
         # The store pack has to give the same answers.
         answers = (ROOT / "store/README.md").read_text()
-        for name in ("Product Interaction", "User ID", "Other Diagnostic Data"):
+        for name in ("Product Interaction", "User ID", "Other Diagnostic Data", "Purchase History"):
             self.assertRegex(answers, rf"(?m)^\| {name} \| Yes")
 
     def test_app_icons(self):

@@ -25,7 +25,7 @@ The App Store icon comes from the uploaded build. Type these in by hand:
 | Primary category | Food & Drink |
 | Privacy Policy URL | `https://kucino.nasrinai.com/privacy` |
 | Support URL | `https://kucino.nasrinai.com/support` |
-| Price | Free. No in-app purchases |
+| Price | Free to download. Two in-app purchases, the monthly and the yearly plan, once they exist in the store: [the owner's clicks](../docs/engineering/store-listing.md#in-app-purchases-the-two-plans). Their prices are set in the two consoles and written nowhere here |
 | Copyright | The year and the legal name of the owner of Kucino. **Missing**: the owner gives the legal name |
 | Contact for App Review | A name, a telephone number and an e-mail of the owner's. Not kept in this public repository |
 | Custom License Agreement | Leave empty. Apple's standard agreement then applies next to our own terms |
@@ -80,7 +80,7 @@ So allergies and diet are in Google's form and not in Apple's. Both answers are 
 
 ### Apple: App Privacy
 
-`apps/native/ios/PrivacyInfo.xcprivacy` lists the same three types, and `tests/native/check.py` holds the two together.
+`apps/native/ios/PrivacyInfo.xcprivacy` lists the same four types, and `tests/native/check.py` holds the two together.
 
 - **Do you or your partners collect data?** Yes.
 - **Is any of it used for tracking?** No. There is no advertising or analytics code, and `NSPrivacyTracking` is false. See [what stays open](#what-stays-open-for-codex).
@@ -91,6 +91,7 @@ So allergies and diet are in Google's form and not in Apple's. Both answers are 
 | Product Interaction | Yes, to be careful | Hearts, the step and timers of cooking in progress, and cooked dishes with their time and portions | The server keeps them so they can be shown again, which is longer than one request (`apps/api/store.ts`). There is no name or e-mail, but they are kept under a number that belongs to one person's app, and Apple's own examples of unlinked data take such a number away first |
 | User ID | Yes | A random number. The app holds a random key in a cookie for 7 days, and the server keeps a hash of it | It is sent with every request and kept beside the rows above (`apps/api/http.ts`) |
 | Other Diagnostic Data | Yes, to be careful | The web host's own record of a request: internet address, time and path | Our code writes no log. A web host keeps one, and the host works for us. The host is Vercel: the log it shows us is kept for one day, and it names no period for its own records of addresses (`content/legal/documents.json`) |
+| Purchase History | Yes | Which of the two plans a person bought, until when it runs, and the store's number of the purchase | The server keeps it beside the person who is signed in, so the plan can be honoured on every device (`apps/api/shop`). No card, no bank and no amount: the store takes the money and tells us none of that. The code is in the build from now on, so the answer is given now, though nothing is sold until the plans exist in the store |
 
 Answer **No** to the rest, for these reasons:
 
@@ -101,7 +102,7 @@ Answer **No** to the rest, for these reasons:
 | Words typed to the plan page (Other User Content) | The same |
 | Voice (Audio Data) | The phone turns speech into words on the device. No sound is sent (`Voice.swift`, `requiresOnDeviceRecognition`) |
 | Saved recipes and looks in iCloud | They go to the person's own iCloud. We cannot read them. Off unless the build carries the entitlement |
-| Name, e-mail, telephone, contacts, photos, camera, location, purchases, advertising number | Never asked for |
+| Name, e-mail, telephone, contacts, photos, camera, location, advertising number | Never asked for |
 
 Change the answers before a build or a server setting that does one of these. The AI reader is a setting of the web host (`KUCINO_READER`, `apps/api/reader.ts`), so it can change with no upload; nobody here has looked at the host's settings:
 
@@ -111,7 +112,7 @@ Change the answers before a build or a server setting that does one of these. Th
 | switches on the outside AI reader for the plan page | Other User Content, and name the company in the policy. Rule 5.1.2(i) wants a yes from each person first |
 | adds an account | Email Address or whatever it asks for, and account deletion (rule 5.1.1(v)) |
 | adds crash or usage reporting | Crash Data, Performance Data, and the company in the policy |
-| sells anything | Purchase History |
+| sells anything besides the two plans | Look at Purchase History again |
 
 ### Google: Data safety
 
@@ -128,9 +129,10 @@ Change the answers before a build or a server setting that does one of these. Th
 | Other info (Personal info) | Yes | Yes | Optional | Budget, household, own prices, the hour and the country worked out from the time zone | The same. No type fits well. **Codex decides** whether this row is needed |
 | App interactions (App activity) | Yes | No | Optional | Hearts, cooking in progress and cooked dishes | Kept on the server so they can be shown again (`apps/api/store.ts`). The app works without a heart or a cooked dish |
 | Device or other IDs | Yes | No | Required | The random number | Kept beside the rows above, and sent with every request (`apps/api/http.ts`). No account, name or advertising number |
+| Purchase history (Financial info) | Yes | No | Optional | Which plan was bought, until when, and Google's token for the purchase | Kept on the server beside the person who is signed in (`apps/api/shop`). Nobody has to buy a plan |
 | Diagnostics (App info and performance) | Yes, to be careful | No | Required | The web host's record of requests: internet address, time and path | Our code writes no log, but a web host keeps one. The host is Vercel: the log it shows us is kept for one day, and it names no period for its own records of addresses (`content/legal/documents.json`) |
 
-Answer **No** to location, contacts, photos and videos, files, calendar, messages, financial info, web browsing and installed apps. Answer **No** to audio: `RECORD_AUDIO` is asked for, but speech is turned into words on the phone (`Voice.java`, `createOnDeviceSpeechRecognizer`) and no sound is sent. **Not tried on a phone.**
+Answer **No** to location, contacts, photos and videos, files, calendar, messages, web browsing and installed apps. Under financial info only *Purchase history* is yes; payment info, credit score and other financial info are no: Google Play takes the money and tells us nothing of the card. Answer **No** to audio: `RECORD_AUDIO` is asked for, but speech is turned into words on the phone (`Voice.java`, `createOnDeviceSpeechRecognizer`) and no sound is sent. **Not tried on a phone.**
 
 ### What stays open for Codex
 
@@ -201,7 +203,8 @@ What a reviewer is likely to check, and where Kucino stands. **Missing** means d
 | 2.3.10 | Name no other phone platform, in the texts and in the app | Texts: met, checked. **Not checked**: the pages of the app and the legal pages |
 | 2.5.6 | Web content is shown with WebKit | Met, `WKWebView` |
 | 2.5.14 | Ask before recording, and show that it is on | iOS asks after *Talk* is pressed, and the page says "Listening". Not tried on a phone |
-| 3.1.1 | Sell digital things only by in-app purchase | Nothing is sold |
+| 3.1.1 | Sell digital things only by in-app purchase, and offer a way to restore | The two plans are sold with StoreKit 2 and with nothing else (`Shop.swift`); `restore` is one of the orders of the channel. **Not tried**: no purchase was ever made, and the plan page with its *Restore* button is other work |
+| 3.1.2 | A subscription works on all the person's devices, and the page says what one gets before asking | The plan is kept on the server for the person signed in. The wording of the plan page is other work, and Schedule 2 of the agreement asks for the length, the price and links to the terms and the privacy policy on it |
 | 4.2 | More than a website in a frame | **The highest risk.** See [OWNER.md](OWNER.md#risks) |
 | 5.1.1(i) | Privacy policy in App Store Connect and easy to reach in the app | **Missing** until `/privacy` is live and the page in the app is merged. On 27 December the address answered "not found" |
 | 5.1.1(ii) | A yes before data is collected, and a way to take it back | The microphone asks. Hearts are a press of the person's own. *Erase my data* takes everything back |
