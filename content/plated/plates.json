@@ -453,25 +453,53 @@
  "kimchi_jjigae": {
   "photo": "634b69a8ed7aef9b7a3f620d1d69f3e8d63d26597e2f1cfc7ab209ce357bd34a",
   "full": {
-   "sha256": "9b94578ccc9097a76f1ffcd788accfef56e25a62867fabc0bce008424ba84171",
-   "bytes": 1143904,
-   "triangles": 65936,
+   "sha256": "7ce265f8ea470be878d010faee590454beb693ee85558e22128dc2c734b949f4",
+   "bytes": 2457092,
+   "triangles": 109748,
    "nodes": [
     "vessel",
-    "food_bed"
+    "food_bed",
+    "food_deep",
+    "food_shred",
+    "food_chilli",
+    "food_tofu",
+    "food_pork",
+    "food_kimchi",
+    "food_leaf",
+    "food_green",
+    "food_scallion",
+    "food_red",
+    "food_seed",
+    "food_bubble",
+    "food_flake",
+    "vessel_handles"
    ]
   },
   "lite": {
-   "sha256": "b25f31d234faade454a1b200db147b6d5fe86d0bf6bb7c2e5797639bcfdf2004",
-   "bytes": 473552,
-   "triangles": 28350,
+   "sha256": "a88154e0a7acd424a45948ba40d7a7ba362b2d2198a73daf20ed5f8f5d6dfcce",
+   "bytes": 1631304,
+   "triangles": 41813,
    "nodes": [
     "vessel",
-    "food_bed"
+    "food_bed",
+    "food_deep",
+    "food_shred",
+    "food_chilli",
+    "food_tofu",
+    "food_pork",
+    "food_kimchi",
+    "food_leaf",
+    "food_green",
+    "food_scallion",
+    "food_red",
+    "food_seed",
+    "food_bubble",
+    "food_flake",
+    "vessel_handles"
    ]
   },
-  "still": "26dad9f7d058ec3a0173ef6b3dbc54b077c17a87a2d57f73f351cd1d8657c78d",
-  "shape": 1.2481,
+  "still": "8e3b6cc894912aa75bd29c51294d864d537a91ab61d4f4920552fbed8570e84e",
+  "shape": 1.4061,
   "yaw": 0,
   "air": "hot"
  },
