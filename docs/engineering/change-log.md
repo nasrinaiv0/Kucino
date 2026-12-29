@@ -9,7 +9,7 @@ Newest first from here on: the entries below the first group are in the order th
 - **The camera fits the pan and not its handles** (`apps/mobile/viewer/figure.ts`): the handles may reach into the margin by an eighth at most. Kimchi stew, three-cup chicken, tteokbokki and dongpo pork stand larger on every screen, and nothing is cut off. Seen at 320, 390 and 951 px.
 - **GitHub's checks** give up a download of the finished build after two minutes and try again. One had hung for twenty.
 
-Tests: the viewer's unit tests and a typecheck here; all on GitHub.
+Tests: `geometry` (a new one for the handles) here; all on GitHub.
 
 ## 29 December, a taller touch on Android and one dish taken back (Claude)
 
