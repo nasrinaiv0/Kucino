@@ -2,6 +2,13 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+## 29 December, two faults seen on an iPhone (Claude)
+
+- **A glowing box around "Get ready"** and other headings. A heading takes the focus so that a screen reader begins there; Safari then drew the mark that belongs to buttons. Now nothing that cannot be pressed is marked. Buttons and fields keep theirs.
+- **The head of Explore lay over the search field** after scrolling. The search row is now the head once the large name has left, and what is scrolled fades out before it reaches it.
+- Seen in Chromium only, not yet on the phone.
+- Tests: `tests/e2e/focus.spec.ts`, `tests/e2e/apart.spec.ts` (15 pages in 8 sizes at 5 places each).
+
 ## 29 December, signing in without a guest or an admin (Claude)
 
 Newest first from here on: the entries below this one are in the order they were written.
