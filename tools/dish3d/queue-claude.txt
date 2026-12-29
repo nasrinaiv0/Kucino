@@ -1,0 +1,114 @@
+# One dish a line, in this order. How: METHOD.md. No dish is in two queues.
+
+# Live already, and being built anew in whole pieces
+bastani_sonnati
+bibimbap
+cendol
+chapli_kebab
+chettinad_chicken
+dan_dan_noodles
+egg_hopper
+ema_datshi
+galbi
+galouti_kebab
+gulab_jamun
+haleem
+jaffna_crab_curry
+japchae
+jhol_momo
+kosha_mangsho
+kunefe
+kung_pao_chicken
+laal_maas
+lamb_karahi
+lanzhou_beef_noodles
+lu_rou_fan
+mango_pomelo_sago
+mango_sticky_rice
+mapo_tofu
+mas_huni
+matcha_anmitsu
+misal_pav
+nalli_nihari
+pork_vindaloo
+prawn_ghee_roast
+rasmalai
+rogan_josh
+samgyetang
+shorshe_ilish
+sukiyaki
+taiwanese_beef_noodles
+tonkatsu
+tteokbokki
+xiaolongbao
+
+# Begun, or next
+khorkhog
+pho_bo
+tempura
+xinjiang_lamb_skewers
+
+# All others
+beef_rendang
+char_siu
+dim_sum
+hainanese_chicken_rice
+halo
+lasagne_verdi_alla_bolognese
+nigiri_sushi
+okonomiyaki
+pad_thai
+patbingsu
+quiche_lorraine
+roujiamo
+takoyaki
+unagi_kabayaki
+wiener_schnitzel
+yangnyeom_chicken
+zaru_soba
+
+# Only a picture of the ingredients so far. They wait for a photograph from above:
+# adana_kebap
+# assam_laksa
+# banh_mi
+# banh_xeo
+# bun_bo_hue
+# bun_cha
+# butter_chicken
+# char_kway_teow
+# chelow_kabab
+# chicken_kabsa
+# chilli_crab
+# curry_laksa
+# dal_makhani
+# fesenjan
+# fish_amok
+# gado_gado
+# goi_cuon
+# green_curry
+# hummus_falafel
+# hyderabadi_biryani
+# iskender_kebap
+# kabuli_pulao
+# khao_soi
+# khinkali
+# laap_gai
+# lamb_mandi
+# lamb_shawarma
+# mansaf
+# masgouf
+# massaman_curry
+# mohinga
+# musakhan
+# nasi_goreng
+# nasi_lemak
+# pad_kra_pao
+# plov
+# sate_ayam
+# shah_plov
+# sisig
+# som_tum
+# soto_ayam
+# tabbouleh_fattoush
+# tandoori_chicken
+# tom_yum_goong

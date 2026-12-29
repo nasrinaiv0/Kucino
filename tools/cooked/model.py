@@ -282,7 +282,7 @@ class Dish:
         merged = {key: join(value) for key, value in self.parts.items()}
         count = sum(len(s.indices) for s in merged.values())
         print(self.name, count, "triangles", len(merged), "calls", flush=True)
-        assert count <= 140000 and len(merged) <= 64
+        assert count <= 320000 and len(merged) <= 64
         ao = {}
         opaque = {k: v for k, v in merged.items() if self.materials[k[1]].alpha == 1}
         if samples:
@@ -347,7 +347,7 @@ class Glb:
         key = name if png else id(pixels)
         if key not in self.images:
             image = Image.fromarray(np.clip(np.rint(pixels), 0, 255).astype("uint8"))
-            assert max(image.size) <= 1024
+            assert max(image.size) <= 2048
             file = BytesIO()
             if png:
                 image.save(file, format="PNG", compress_level=6)
@@ -390,9 +390,11 @@ class Glb:
         points = axis(s.pos) / 100.
         normals = axis(s.norm)
         assert np.min(np.linalg.norm(normals, axis=1)) > .9999, node
-        rgb24 = np.clip(s.color / 255., 0, 1)
+        rgb24 = np.clip(s.color[:, :3] / 255., 0, 1)
+        # A fourth colour says how much a thin thing hides of what is behind it.
+        alpha = np.clip(s.color[:, 3] / 255., 0, 1) if s.color.shape[1] > 3 else np.ones(len(points))
         linear = np.where(rgb24 < .04045, rgb24 / 12.92, ((rgb24 + .055) / 1.055) ** 2.4)
-        rgba = np.rint(np.column_stack((linear, np.ones(len(points)))) * 65535)
+        rgba = np.rint(np.column_stack((linear, alpha)) * 65535)
         attrs = dict(POSITION=self.stream(points, extents=True), NORMAL=self.stream(normals),
                      COLOR_0=self.stream(rgba, "<u2"))
         if mat.texture:
@@ -413,7 +415,7 @@ class Glb:
         meta += b" " * ((-len(meta)) % 4)
         assert len(self.doc["images"]) <= 24
         length = 28 + len(meta) + len(self.data)
-        assert length < 12_000_000
+        assert length < 24_000_000
         content = (struct.pack("<4sIII4s", b"glTF", 2, length, len(meta), b"JSON") + meta +
                    struct.pack("<I4s", len(self.data), b"BIN\0") + self.data)
         temp = path.with_suffix(".tmp")

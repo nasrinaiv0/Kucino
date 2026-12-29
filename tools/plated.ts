@@ -7,13 +7,15 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import { compile } from './forge/engine.ts'
 import { finish } from './forge/finish.ts'
+import { servings } from './forge/gloss.ts'
 import { compile as pack } from './pack.ts'
 import { digest, filesOf, type Plate, plate, plates, RECORD, TIERS } from './plates.ts'
 import { slim } from './slim.ts'
 import { takeStills } from './stills.ts'
 import { parseGlb } from './validate.ts'
 
-const DEST = 'content/plated'
+/** tools/dish3d/pack.sh sets another folder, so that several builders never write the same file. */
+const DEST = process.env.PLATED ?? 'content/plated'
 const ELEVATION = 40
 const STILL = 1280
 /** What tools/plated/make.py wrote into the model about where it came from. */
@@ -39,12 +41,13 @@ const kept = () =>
     () => ({}) as Record<string, Plate>,
   )
 const tool = await compile()
+const plans = await servings()
 const made = new Map<string, Omit<Plate, 'still' | 'shape'>>()
 for (const dish of names) {
   const source = await readFile(join(from, `${dish}.glb`))
   const { forge, ...extras } = authored.parse(parseGlb(source).json).asset.extras
-  // One that comes from a newer forge than this one is finished already.
-  const finished = forge ? source : await finish(tool, `plated/${dish}`, source)
+  // One that has been through a forge already is only packed.
+  const finished = forge ? source : await finish(tool, `plated/${dish}`, source, plans[dish] ?? {})
   const result = await pack(await slim(finished), 'cooked', true)
   const files = filesOf(dish)
   const [full, lite] = await Promise.all(

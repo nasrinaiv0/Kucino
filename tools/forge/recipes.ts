@@ -118,7 +118,13 @@ const WORK: readonly (readonly [RegExp, Work])[] = [
   // Raised from a photograph (tools/plated), so the shape and the grain are already there.
   [/^pictured egg/i, { fade: 1 }],
   [/^pictured (pork|beef|lamb|chicken|duck|fish|shrimp|crab)/i, { fade: 1.7 }],
-  [/^pictured/i, { fade: 2 }],
+  [/^pictured (rice|seaweed)/i, { fade: 5 }],
+  // Built piece by piece: every edge is meant, so nothing is smoothed away, and less light comes through.
+  // What the eye passes through keeps its own measure of that, so none is worked out for it.
+  [/^pictured pieces clear/i, {}],
+  [/^pictured pieces/i, { fade: 2.8 }],
+  [/^pictured/i, { relax: 1, fade: 1.7 }],
+  [/^bare paper/i, { fade: 9 }],
 ]
 /** Raw ingredients. Their names come from the ingredient studio and start with MAT_. */
 const RAW: readonly (readonly [RegExp, Work])[] = [
