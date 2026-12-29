@@ -6,15 +6,13 @@ import assert from 'node:assert/strict'
 import { randomUUID } from 'node:crypto'
 import { test } from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
-import type { PlansTold } from '../../packages/contracts/plan-of.ts'
-import { DEFAULTS, type Settings } from '../../packages/contracts/settings.ts'
+import { DEFAULTS } from '../../packages/contracts/settings.ts'
 import { type StandIn, standIn } from './supabase.ts'
 import { type Heard, kucino, projectOf, visitor } from './visitor.ts'
 
 const ANA = 'ana@kucino.test'
 const DAY = 86_400_000
 type Card = { id: string; version: string }
-type Opened = { settings?: Settings; plans?: PlansTold; cards: Card[] }
 const code = (answer: Heard) => `${answer.status} ${(answer.json as { code?: string } | null)?.code ?? ''}`
 type After = { after: (done: () => void) => void }
 
@@ -31,7 +29,7 @@ async function set(t: After, settings: Record<string, unknown>, clock?: () => nu
     await sleep(20)
   }
   await sleep(30)
-  const opened = (await browser.open()) as unknown as Opened
+  const opened = await browser.open()
   return { supabase, url, browser, opened }
 }
 const heart = (browser: ReturnType<typeof visitor>, { id, version }: Card) =>
@@ -63,7 +61,7 @@ test('with nothing set, and on a project without these functions, Kucino is as i
   const url = await kucino(t, projectOf(old))
   const there = visitor(url)
   await sleep(150)
-  const before = (await there.signIn(old, ANA)) as unknown as Opened
+  const before = await there.signIn(old, ANA)
   assert.deepEqual(before.settings, DEFAULTS)
   assert.deepEqual(before.plans, { required: false, freeDays: 7, known: null })
   for (const card of before.cards.slice(0, 3)) assert.equal((await heart(there, card)).status, 200, card.id)
@@ -154,7 +152,7 @@ test('once plans are required: limits signed in too, a plan lifts them, and afte
   const { opened, browser, supabase } = await set(t, settings)
   assert.deepEqual(opened.plans, { required: true, freeDays: 7, known: null })
   const [a, b, c, d] = opened.cards as [Card, Card, Card, Card]
-  const told = (await browser.signIn(supabase, ANA)) as unknown as Opened
+  const told = await browser.signIn(supabase, ANA)
   const known = told.plans?.known
   assert.deepEqual(known?.plan, { kind: 'free', source: null, until: null })
   assert.ok(known && Math.abs(known.joined - Date.now()) < 5000 && Math.abs(known.at - Date.now()) < 5000)
@@ -168,7 +166,7 @@ test('once plans are required: limits signed in too, a plan lifts them, and afte
 
   // A gift from the owner: no limit, as soon as the page opens again.
   plan(supabase, ANA, new Date(Date.now() + 30 * DAY).toISOString())
-  const gifted = (await browser.open()) as unknown as Opened
+  const gifted = await browser.open()
   assert.equal(gifted.plans?.known?.plan.kind, 'premium')
   assert.equal((await heart(browser, c)).status, 200)
   assert.equal((await browser.ask('/v1/me/week', 'PUT', { revision: 1, days: two })).status, 200)
@@ -176,7 +174,7 @@ test('once plans are required: limits signed in too, a plan lifts them, and afte
   // The gift has ended, and the account is older than the free days.
   plan(supabase, ANA, new Date(Date.now() - DAY).toISOString())
   supabase.memory.owner.joined.set(supabase.id(ANA) ?? '', new Date(Date.now() - 8 * DAY).toISOString())
-  const over = (await browser.open()) as unknown as Opened
+  const over = await browser.open()
   assert.deepEqual(over.plans?.known?.plan, { kind: 'free', source: null, until: null })
   assert.equal(code(await heart(browser, d)), '403 plan_needed')
   const three = { ...two, '2027-01-06': { dinner: 'adobo' } }
@@ -231,7 +229,7 @@ test('nobody waits for the project: asleep or away, the last good settings hold,
   for (let minute = 1; minute <= 3; minute++) {
     now += 61_000
     const began = performance.now()
-    const again = (await visitor(url).open()) as unknown as Opened
+    const again = await visitor(url).open()
     assert.ok(performance.now() - began < 1500, 'somebody waited for the project')
     assert.deepEqual(again.settings?.limits, { hearts: 5, days: 2 })
     assert.equal(again.settings?.parts.chat, false)
@@ -245,14 +243,14 @@ test('nobody waits for the project: asleep or away, the last good settings hold,
   sleeping.asleep = true
   const cold = await kucino(t, projectOf(sleeping))
   const began = performance.now()
-  const first = (await visitor(cold).open()) as unknown as Opened
+  const first = await visitor(cold).open()
   assert.ok(performance.now() - began < 1500)
   assert.deepEqual(first.settings, DEFAULTS)
   // An answer that is no settings changes nothing.
   const odd = await standIn()
   t.after(odd.close)
-  odd.memory.owner.settings = ['parts'] as unknown as Record<string, unknown>
+  odd.memory.owner.settings = ['parts']
   const strange = await kucino(t, projectOf(odd))
   await sleep(150)
-  assert.deepEqual(((await visitor(strange).open()) as unknown as Opened).settings, DEFAULTS)
+  assert.deepEqual((await visitor(strange).open()).settings, DEFAULTS)
 })
