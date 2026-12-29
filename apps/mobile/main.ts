@@ -21,7 +21,6 @@ import type { Soon } from './menu/dishes.ts'
 import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
 import { bookName, bookPage, splitter } from './menu/table.ts'
-import { planPage } from './plan/page.ts'
 import { gate } from './plans/gate.ts'
 import { onPlans, partOn, recallPlans } from './plans/state.ts'
 import { profilePage } from './profile/page.ts'
@@ -217,6 +216,7 @@ type Late = {
   shop: typeof import('./week/shop.ts').shoppingPage | null
   account: typeof import('./account/page.ts').accountPage | null
   settings: typeof import('./settings/index.ts') | null
+  chat: typeof import('./plan/page.ts').planPage | null
   plans: typeof import('./plans/open.ts').plansAt | null
   unsure: typeof import('./plans/unsure.ts').unsurePage | null
 }
@@ -224,6 +224,12 @@ type Late = {
 const shopping = (): Promise<Late['shop']> =>
   import('./week/shop.ts').then(
     ({ shoppingPage }) => shoppingPage,
+    () => null,
+  )
+/** The chat with everything it can show. Kept on the phone from the start. */
+const chats = (): Promise<Late['chat']> =>
+  import('./plan/page.ts').then(
+    ({ planPage }) => planPage,
     () => null,
   )
 /** Only few open it, and it is kept on the phone as well, so it can say that there is no connection. */
@@ -267,7 +273,7 @@ function pageFor(
   id: string | undefined,
   part: string | undefined,
   soon: readonly Soon[],
-  { split, shop, account, settings, plans, unsure }: Late,
+  { split, shop, account, settings, chat, plans, unsure }: Late,
 ): Page | null {
   switch (kind) {
     case undefined:
@@ -291,7 +297,7 @@ function pageFor(
         again: () => void route(),
       })
     case 'plan':
-      return planPage(kitchen, { open, origin }, id === 'week')
+      return chat?.(kitchen, { open, origin }, id === 'week') ?? null
     case 'planner':
       return id === 'shopping' ? (shop?.(kitchen) ?? null) : weekPage(kitchen, { open, bar })
     case 'chefs': {
@@ -418,12 +424,13 @@ async function route(portions?: string, arrival = 0) {
     history.replaceState(null, '', ME)
     return route()
   }
-  const [soon, split, shop, account, settings, plans, unsureOne] = await Promise.all([
+  const [soon, split, shop, account, settings, chat, plans, unsureOne] = await Promise.all([
     waits(kind, id) ? comingSoon() : [],
     kind === 'menu' ? splitter(id) : null,
     kind === 'planner' && id === 'shopping' ? shopping() : null,
     kind === 'account' ? accounts() : null,
     kind === 'settings' || kind === 'account' || (panes() === 2 && isReading(kind)) ? settingPages() : null,
+    kind === 'plan' ? chats() : null,
     kind === 'premium' ? planPages() : null,
     kind === 'unsure' ? unsure() : null,
   ])
@@ -431,7 +438,15 @@ async function route(portions?: string, arrival = 0) {
   const reading = readingAt(kind, id) !== null
   const aside = reading || isBeside(kind)
   if (aside && !beside) leave()
-  const page = pageFor(kind, id, version, soon, { split, shop, account, settings, plans, unsure: unsureOne })
+  const page = pageFor(kind, id, version, soon, {
+    split,
+    shop,
+    account,
+    settings,
+    chat,
+    plans,
+    unsure: unsureOne,
+  })
   if (page) {
     const before = shownAt
     const chef = kind === 'chefs' ? (id ?? lastChef) : null

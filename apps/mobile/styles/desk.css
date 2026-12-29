@@ -38,6 +38,26 @@
     padding-bottom: calc(24px + var(--bottom));
     container: show / inline-size;
   }
+  /* The dish in 3D takes what its name, its price and its button leave. */
+  .plan-live {
+    height: clamp(280px, 100svh - var(--top) - var(--head) - 210px, 640px);
+  }
+  .plan-window .plan-live {
+    height: calc(100svh - var(--top) - var(--head) - 190px);
+  }
+  .plan-live > .viewer {
+    height: 100%;
+  }
+  :root[data-panes="2"] .plan-show .counter-text {
+    margin-top: 0;
+  }
+  /* What to buy stands beside the day's meals where the first side is wide enough by itself. */
+  :root[data-panes="2"] .plan-show .plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-panes="2"] .plan-show .plan-side {
+    position: static;
+  }
   :root[data-panes="2"] .plan-talking {
     grid-column: 2;
     margin-inline-end: 12px;
