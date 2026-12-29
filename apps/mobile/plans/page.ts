@@ -11,7 +11,7 @@ import type { Page } from '../shell/page.ts'
 import { button, el, fill, icon, t } from '../ui.ts'
 import { choiceOf } from './choice.ts'
 import type { Offer, Plans, View } from './view.ts'
-import { perTime, troubleSaid } from './words.ts'
+import { dayOf, perTime, planName, troubleSaid } from './words.ts'
 
 export type PlanPage = {
   plans: Plans
@@ -29,6 +29,9 @@ const page = (address: string, words: string) => {
   const link = el('a', '', words)
   link.href = address
   return link
+}
+const home = () => {
+  location.hash = '#/'
 }
 const said = (words: string, role: 'status' | 'alert' = 'status') => {
   const line = el('p', 'plan-said', words)
@@ -103,7 +106,32 @@ export function premiumPage({ plans, photo, left, signedIn, back }: PlanPage): P
           again(),
         ]
       case 'away':
-        return [said(troubleSaid('unavailable'), 'alert'), again(), restore()]
+        return [said(troubleSaid(view.why), 'alert'), again(), restore()]
+      case 'unchecked':
+        return [
+          said(troubleSaid(view.why), 'alert'),
+          button(
+            'primary',
+            null,
+            plans.again,
+            view.why === 'sign_in' ? signInName() : t('Try again', 'Subukan muli', 'Riprova'),
+          ),
+        ]
+      case 'owned':
+        return [
+          said(
+            fill(
+              t(
+                'You have Premium. {plan}, paid until {day}.',
+                'May Premium ka na. {plan}, bayad hanggang {day}.',
+                'Hai Premium. {plan}, pagato fino al {day}.',
+              ),
+              { plan: planName(view), day: dayOf(view.until) },
+            ),
+          ),
+          button('primary', null, home, t('Start cooking', 'Simulan ang pagluto', 'Inizia a cucinare')),
+          button('plain', null, plans.manage, t('Manage plan', 'Pamahalaan ang plan', 'Gestisci piano')),
+        ]
       case 'web':
         return [
           said(
