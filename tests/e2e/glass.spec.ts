@@ -210,18 +210,19 @@ test.describe('with the kit turned on', () => {
       }, behind)
       const ink = await panel.locator('h2').evaluate((node) => getComputedStyle(node).color)
       const quiet = await panel.evaluate((node) => getComputedStyle(node).getPropertyValue('--muted'))
-      const box = await panel.boundingBox()
-      if (!box) throw new Error('no sheet')
-      // The strip between the handle and the title holds glass and nothing else.
-      const clip = {
-        x: Math.round(box.x + box.width / 2 - 60),
-        y: Math.round(box.y + 22),
-        width: 40,
-        height: 6,
-      }
       await expect
         .poll(
           async () => {
+            // Asked for each time, because the sheet may still be on its way up.
+            const box = await panel.boundingBox()
+            if (!box) return 0
+            // The strip between the handle and the title holds glass and nothing else.
+            const clip = {
+              x: Math.round(box.x + box.width / 2 - 60),
+              y: Math.round(box.y + 22),
+              width: 40,
+              height: 6,
+            }
             const { data } = await sharp(await page.screenshot({ clip }))
               .raw()
               .toBuffer({ resolveWithObject: true })
