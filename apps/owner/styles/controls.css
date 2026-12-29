@@ -1,0 +1,266 @@
+/* What is pressed and filled in. Everything a finger presses is 44 px or more. */
+.main,
+.soft,
+.plain,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 8px 20px;
+  border-radius: var(--round);
+  font-weight: 650;
+  text-align: center;
+}
+.main {
+  min-height: 52px;
+  padding-inline: 28px;
+  background: var(--action);
+  color: #ffffff;
+}
+.main.grave {
+  background: var(--grave);
+}
+.main:disabled {
+  background: var(--soft);
+  color: var(--muted);
+  cursor: default;
+}
+.main[aria-disabled] {
+  opacity: 0.6;
+}
+.soft {
+  background: var(--soft);
+}
+.plain {
+  color: var(--muted);
+}
+.chip {
+  padding-inline: 10px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+.chip[aria-pressed="true"] {
+  background: var(--chosen);
+  color: var(--ink);
+}
+.round {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+}
+.round[data-end] {
+  opacity: 0.35;
+}
+.turned svg {
+  rotate: 180deg;
+}
+/* A row: its name, and on the far side what it is set to. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: var(--medium);
+  text-align: start;
+}
+.row-name {
+  flex: 1 1 0;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.row-now {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.row > svg:last-child {
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .row:is(a, button):not([aria-current]):hover,
+  .round:hover,
+  .menu-item:hover {
+    background: color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+}
+.rows-of {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 8px;
+  border-radius: var(--large);
+  background: var(--soft);
+}
+.rows-of > .said {
+  padding: 0 12px 8px;
+}
+.pad {
+  gap: 16px;
+  padding: 16px;
+}
+.pad > .said {
+  padding: 0;
+}
+/* The switch. The knob is all that moves. */
+.track {
+  flex: none;
+  width: 52px;
+  height: 32px;
+  padding: 4px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+.track i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+}
+[aria-checked="true"] > .track {
+  background: var(--action);
+}
+[aria-checked="true"] > .track i {
+  transform: translateX(20px);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  margin-inline-end: -8px;
+}
+.stepper[data-gone] {
+  visibility: hidden;
+}
+.step-value {
+  width: 48px;
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--well);
+  font-weight: 700;
+  text-align: center;
+}
+.labelled {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.field-name {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.field {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--medium);
+  background: var(--soft);
+  appearance: none;
+}
+.search .field-name {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.search .field {
+  border-radius: var(--round);
+  padding-inline: 20px;
+}
+.rows-of .field:not(:focus-visible) {
+  background: var(--well);
+}
+.field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.field::-webkit-search-cancel-button {
+  display: none;
+}
+.field::-webkit-date-and-time-value {
+  text-align: start;
+}
+/* One of a few. The pill, or the row with the mark, is the one that is chosen. */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 28px;
+  background: var(--well);
+}
+.pills label {
+  flex: 1 1 auto;
+}
+:is(.pills, .rows) label {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+}
+:is(.pills, .rows) label > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding-inline: 12px;
+  border-radius: 24px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.pills label > span {
+  justify-content: center;
+  padding-inline: 6px;
+  font-size: 0.9375rem;
+}
+.rows label > span {
+  min-height: 52px;
+  padding-inline: 16px;
+  border-radius: var(--medium);
+  color: var(--ink);
+}
+:is(.pills, .rows) input:checked + span {
+  background: var(--chosen);
+  color: var(--ink);
+}
+:is(.pills, .rows) input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.rows {
+  display: grid;
+  gap: 4px;
+}
+.tick {
+  margin-inline-start: auto;
+  visibility: hidden;
+}
+input:checked + span > .tick {
+  visibility: visible;
+}
+.drop {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: #a0672a;
+}
+.drop[data-palette="mono"] {
+  background: var(--mono);
+}
+.drop[data-palette="olive"] {
+  background: var(--olive);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .track i {
+    transition: transform 0.45s var(--spring);
+  }
+}

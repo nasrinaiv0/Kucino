@@ -2,9 +2,18 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
-## 29 December, the owner console's engine, settings and plans (Claude)
+## 29 December, the pages of the owner site (Claude)
 
-Newest first from here on: the entries below the next one are in the order they were written.
+Newest first from here on: the entries below the next two are in the order they were written.
+
+- Owner, 29 December: "make the owner console that can manage and change the subscription of the users. Create a functional owner site that can configure all settings of kucino". These are its pages, at `/owner/`, over the engine of the entry below. No server code, contract or migration was changed.
+- `apps/owner`: Enter (address and password, the authenticator's code, the first set-up), People (search, a person, give or end Premium, delete after typing the address), Settings (parts, limits, look, notice, dishes, plans; a switch or a stepper saves by itself and goes back if it is refused, texts and lists have a Save that comes when something changed), History (the log in sentences), Leave. Strict TypeScript without a framework or a new dependency; every answer of the server is read by zod before it is believed.
+- `tools/owner.ts` bundles it into `build/owner/{index.html,owner.js,owner.css}` and can be run alone. The app's files, its offline cache and its opening are untouched. zod's messages in other languages are left out, which halves the script.
+- The look is Kucino's Cozy colours by the device's light or dark, with the system's own letters: the page's rules (`apps/api/owner/page.ts`) allow no font file.
+- Tests: `tests/unit/owner-pages.test.ts`, `owner-sentences.test.ts`, two more in `owner-apart.test.ts`; `tests/e2e/owner-console.spec.ts` runs the real server on a throwaway Postgres with the migrations on it, with sign-in by the stand-in. For that `tests/storage/cluster.ts` and `console.ts` give their parts to a browser test as well, and `doorway.ts` takes a keeper of rows.
+- Not tried: a real project, a real authenticator picture, a phone, Safari or any browser but Chromium, a screen reader.
+
+## 29 December, the owner console's engine, settings and plans (Claude)
 
 - Owner, 29 December: a console for the owner; seven limited days, then a plan bought only in the App Store and Google Play. This is the engine: contract, database migration (applied nowhere), server, and the settings applied by the server and the page. The console's pages and the shop are other work. Review request, section 57.
 - `packages/contracts/settings.ts`: one catalogue (`parts`, `limits`, `dishes`, `notice`, `look`, `plans`), every key with a built-in value, read key by key so that a broken one falls back alone. No price in it. `packages/domain/standing.ts`: the one rule "may this person go on", used by server and page.

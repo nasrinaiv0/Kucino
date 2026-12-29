@@ -1,0 +1,214 @@
+/*
+ * The owner site: Kucino's Cozy colours and calm type. Surfaces are told apart by tone and
+ * space; there is no border, rim, line, ring or gradient. Light and dark follow the device.
+ * The colours are those of the app (apps/mobile/style.css, "cozy"), checked there for contrast.
+ */
+:root {
+  color-scheme: light dark;
+  --paper: #fbf7f2;
+  --soft: #f3ebe1;
+  --card: #ffffff;
+  --lift: #ffffff;
+  --well: #ffffff;
+  --sheet: #fbf7f2;
+  --ink: #3b261d;
+  --muted: #6f584c;
+  --sub: #9e472a;
+  --chosen: #f6e4c4;
+  --action: #a0672a;
+  --danger: #a3261c;
+  --grave: #a3261c;
+  --tap: 44px;
+  --round: 999px;
+  --large: 24px;
+  --medium: 16px;
+  --edge: 16px;
+  --bar: calc(64px + env(safe-area-inset-bottom, 0px));
+  --type: ui-rounded, -apple-system, blinkmacsystemfont, "Segoe UI", roboto, system-ui, sans-serif;
+  /* A spring of stiffness 300 and damping 28, sampled as in the app. */
+  --spring: linear(
+    0,
+    0.054,
+    0.176,
+    0.324,
+    0.473,
+    0.608,
+    0.721,
+    0.812,
+    0.88,
+    0.931,
+    0.965,
+    0.988,
+    1.002,
+    1.009,
+    1.013,
+    1.013,
+    1.012,
+    1.009,
+    1.005,
+    1.002,
+    1
+  );
+  --shade: #3b261d29;
+  --mono: #1b1c1e;
+  --olive: #656a2c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #231610;
+    --soft: #33221a;
+    --card: #3b261d;
+    --lift: #4e3427;
+    --well: #231610;
+    --sheet: #33221a;
+    --ink: #fbf7f2;
+    --muted: #d9c5b4;
+    --sub: #e6b15b;
+    --chosen: #5a3b28;
+    --danger: #ffb4a8;
+    --shade: #00000066;
+    --mono: #f1f1f3;
+    --olive: #a3a65a;
+  }
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+/* Over every rule that lays something out. */
+[hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden is hidden, whatever lays it out */
+  display: none !important;
+}
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 500 1rem / 1.45 var(--type);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+h3 {
+  padding-inline: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 450;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+svg {
+  flex: none;
+}
+:is(h1, h2):focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+/* A field that is written in has its caret, and a warmer ground. */
+.field:focus-visible,
+.step-value:focus-visible {
+  outline: none;
+  background: var(--chosen);
+}
+.quiet {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 450;
+}
+.strong {
+  font-weight: 650;
+}
+/* An address is never cut: it goes on to the next line where it has to. */
+.address {
+  overflow-wrap: anywhere;
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.said {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+:is(.said, .ends):empty {
+  display: none;
+}
+.said.wrong {
+  color: var(--danger);
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.main, .soft, .plain, .round, .chip, .tab, .menu-item, .row:is(a, button)) {
+    transition: transform 0.4s var(--spring);
+  }
+  :is(.main, .soft, .plain, .round, .chip, .tab, .menu-item, .row:is(a, button)):active {
+    transform: scale(0.97);
+  }
+}
+@media (forced-colors: active) {
+  :is(.main, .soft, .chip, .field, .track, .step-value) {
+    border: 1px solid;
+  }
+}
