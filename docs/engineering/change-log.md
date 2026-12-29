@@ -4,6 +4,14 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, a taller touch on Android and one dish taken back (Claude)
+
+- **The tabs keep 48 px to touch on Android.** The slimmer bar had left them 44, which is Apple's measure. The bar stays 52 px high and looks the same. The test on a small Android phone had caught it on GitHub.
+- **Peking duck is out of the app in 3D again** and shows its photographs. It went live before a second look at the view people see first was finished: there its slices have dull, thick skin, and the photograph is better. It comes back when it wins.
+- **A new rule for every dish in 3D:** it replaces what is in the app only if it wins or draws at the usual view and close up. The form from all sides counts after that.
+
+Tests: `phone`, `glass`, `bend`, `plates`, here; all on GitHub.
+
 ## 29 December, Explore's head, the last corrections (Claude)
 
 - **Filters stays on its glass.** A general animation of buttons also moved this one, so it slid in when Explore
