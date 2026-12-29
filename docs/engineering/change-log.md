@@ -4,6 +4,16 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, Explore's head, the last corrections (Claude)
+
+- **Filters stays on its glass.** A general animation of buttons also moved this one, so it slid in when Explore
+  opened and would have lagged behind its glass in a scroll. A test compares it with the row in every picture.
+- **A phone on its side** shows the name, the search and the two buttons in one row, as a tablet does.
+- **A chosen ingredient** comes back into sight after the phone is turned or the letters grow.
+- The 3D workshop keeps the outlines a dish uses, so a build comes out the same on another computer.
+
+Tests: Explore's head, small glass, phone gestures and the four files that failed on GitHub, here; all on GitHub.
+
 ## 29 December, Filters and Me flow into one pill, and the iPhone app opens (Claude)
 
 The owner: "I want filters and Me button will combine like a liquid then becomes two buttons when scrolling. Me is at the right side."
