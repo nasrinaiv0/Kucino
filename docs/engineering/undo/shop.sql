@@ -12,6 +12,13 @@ drop function if exists public.shop_keep(jsonb), public.shop_find(text, text), p
 drop function if exists private.shop_keep(jsonb), private.shop_find(text, text), private.shop_tester(uuid),
   private.shop_proven(), private.shop_settle_plan(uuid), private.shop_or_refuse(), private.shop_new_writer();
 -- owner_write_settings as 20261229090000_owner.sql made it: "a plan is needed" wants a bought plan.
+-- Only where the console's tables still are: without private.settings there is nothing to write.
+do $undo$
+begin
+  if to_regclass('private.settings') is null then
+    return;
+  end if;
+  execute $made$
 create or replace function private.owner_write_settings(section text, value jsonb, seen integer) returns integer
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -46,6 +53,8 @@ begin
     values (me, 'settings_written', owner_write_settings.section, was.value, owner_write_settings.value);
   return coalesce(was.revision, 0) + 1;
 end $$;
+  $made$;
+end $undo$;
 drop table if exists private.purchases, private.shop_testers, private.shop_door;
 commit;
 notify pgrst, 'reload schema';

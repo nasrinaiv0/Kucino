@@ -60,9 +60,11 @@ function parts(route: string, count: number) {
   return route.split('/').filter(Boolean).length === count
 }
 const missing = () => new StoreError(404, 'unavailable')
-/** Calls in a minute: from one caller, and from everybody together. */
+/**
+ * Calls of one caller in a minute. There is no count for everybody together: a few callers would
+ * use it up within their own, and it would stop the app for all the others.
+ */
 const PER_CALLER = 1200
-const FOR_ALL = 12_000
 
 type Options = {
   db: string
@@ -119,7 +121,7 @@ export function app(options: Options) {
     options.hosts
       ? hostedCaller(req.headers['x-forwarded-for'], req.headers['cf-connecting-ip'], options.proxies)
       : callerOf(req.socket.remoteAddress)
-  const minute = new Minute()
+  const minute = new Minute(clock)
   const shopBrake = new Brake(clock)
   const server = createServer(
     { maxHeaderSize: 8192, requestTimeout: 10000, headersTimeout: 9000 },
@@ -137,13 +139,12 @@ export function app(options: Options) {
           if (fromStore(method, path))
             return reply(res, await storeNotice(shop, req, path, caller, clock(), minute))
         }
-        // One caller first, so that a flood from one place ends there and uses up nothing of what
-        // is for everybody. High enough for an office behind one address, and for a proxy's address
-        // that many people share (account/caller.ts). Pictures, models and pages are counted apart.
-        if (path.startsWith('/v1/') || path.startsWith('/owner/v1/')) {
-          if (minute.add(`calls ${caller}`) > PER_CALLER || minute.add('calls') > FOR_ALL)
-            throw new StoreError(429, 'rate_limit')
-        } else if (minute.add(`files ${caller}`) > 6 * PER_CALLER) throw new StoreError(429, 'rate_limit')
+        // By caller, so that a flood from one place ends there and takes nothing from anybody else.
+        // High enough for an office behind one address, and for a proxy's address that many people
+        // share (account/caller.ts). Pictures, models and pages are counted apart.
+        const calls = path.startsWith('/v1/') || path.startsWith('/owner/v1/')
+        const [kind, most] = calls ? ['calls', PER_CALLER] : ['files', 6 * PER_CALLER]
+        if (minute.add(`${kind} ${caller}`) > most) throw new StoreError(429, 'rate_limit')
         if (path.startsWith('/media/') && method === 'GET') {
           // Pictures and models are handed out to the guest profile, which a signed-in person keeps.
           const record = catalog.asset(req.url ?? '', profiles.actor(req) ?? 'guest')

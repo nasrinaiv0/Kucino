@@ -357,9 +357,9 @@ test(
     assert.deepEqual(Object.fromEntries(seen), { '401 wrong': 10, '429 too_soon': 115 })
     assert.equal(enters() - before, 10)
     assert.equal(code(await real()), '200 ')
-    // Many places guess at the owner's address: after a hundred in a quarter of an hour it waits for
-    // everybody, so guessing has an end. A hundred, not five: one stranger alone cannot bring that about.
-    const many = Array.from({ length: 20 }, () => desk(url))
+    // Many places guess at the owner's address, five each. They are all heard and all wrong, and the
+    // owner still comes in: a count for the address over all callers would lock out the one it guards.
+    const many = Array.from({ length: 21 }, () => desk(url))
     const all = await Promise.all(
       many.map(async (one) => {
         const said: string[] = []
@@ -368,9 +368,8 @@ test(
         return said
       }),
     )
-    assert.equal(all.flat().filter((said) => said === '401 wrong').length, 95)
-    assert.equal(all.flat().filter((said) => said === '429 too_soon').length, 5)
-    assert.equal(code(await real()), '429 too_soon')
+    assert.equal(all.flat().filter((said) => said === '401 wrong').length, 105)
+    assert.equal(code(await real()), '200 ')
   },
 )
 test('every wrong person is refused at every call, whatever they hold', options, async (t) => {
