@@ -2,10 +2,13 @@
 import { chip, type Laid, type Look } from './chip.ts'
 import { GLASS } from './shaders.ts'
 
+/** Dots of the page for each px. It is softened far more than this takes from it. */
+const FINE = 0.5
+
 export type Optics = ReturnType<typeof optics>
 
 export function optics() {
-  const own = chip(GLASS, 1)
+  const own = chip(GLASS, FINE)
   const { gl } = own
   return {
     ...own,

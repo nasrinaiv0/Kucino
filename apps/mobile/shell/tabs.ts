@@ -34,7 +34,7 @@ const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string
     label: () => t('Chefs', 'Mga chef', 'Chef'),
   },
 ]
-const ICON = 28
+const ICON = 25
 /** The tab last open, so the page's own pill can set out from there. */
 let last = -1
 let tabs: { parts: readonly HTMLElement[]; show: (at: number) => void } | undefined

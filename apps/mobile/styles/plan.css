@@ -360,8 +360,9 @@
     scale: 1.4;
     background: #ffffff2e;
     box-shadow:
-      inset 1px 1px 1.5px -0.5px #ffffffe6,
-      inset -1px -1px 1.5px -0.5px #ffffff99,
+      inset 0 1.2px 1px -0.5px #ffffffe6,
+      inset 0 -1px 1px -0.5px #ffffff8c,
+      inset 0 0 0 0.5px #2b1a1459,
       0 3px 10px #00000029;
   }
   [aria-checked="true"] > .toggle-track {

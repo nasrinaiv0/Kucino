@@ -8,7 +8,7 @@ import { pane } from './bend.ts'
 import { HEAD, PLACE, SOFTEN } from './shaders.ts'
 
 /** Parts reach over each other by this much, or their edges would show once they are soft. */
-export const LAP = 8
+export const LAP = 12
 /** So long the programs may take, in ms, where the browser does not say when they are done. */
 const MAKING = 150
 /** How much of the blur in shaders.ts bend.ts wants. */
@@ -21,6 +21,8 @@ export type Look = {
   depth: number
   reach: number
   rich: number
+  /** Brighter first, which cuts off what is very bright, and then darker again. */
+  lift: number
   dim: number
   veil: readonly number[]
 }
@@ -28,13 +30,14 @@ export type Look = {
 export type Taken = { texture: WebGLTexture; w: number; h: number }
 /** Such a part, and where it lies behind the glass, in shares of the glass. */
 export type Laid = Taken & { stamp: number; to: Box; clip: Box }
+export type Pair = readonly [WebGLTexture, WebGLTexture]
 export type Bench = { texture: WebGLTexture | null; width: number; height: number }
 export type Chip = ReturnType<typeof chip>
 export const FULL = { x: 0, y: 0, width: 1, height: 1 }
 
 /** One canvas and what draws on it. Every piece of glass has its own: a copy of one drawing for each
     piece made the page wait 6 ms in every frame, and this 0.1 ms. `fine` is how many dots of the
-    page it wants for each px. Only where that is one the page is softened as it comes. */
+    page it wants for each px. Below one, the page is softened as it comes. */
 export function chip(code: string, fine: number) {
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl2', {
@@ -93,8 +96,8 @@ export function chip(code: string, fine: number) {
     gl.uniform1f(at('up'), up)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }
-  /** Softens a picture by way of a second one into a third. */
-  const softly = (raw: WebGLTexture, half: WebGLTexture, soft: WebGLTexture, w: number, h: number) => {
+  /** Softens a picture by way of a second one into a third. Those have `each` dots for a px. */
+  const softly = (raw: WebGLTexture, [half, soft]: Pair, w: number, h: number, each: number) => {
     gl.useProgram(soften.use)
     for (const [to, source, across, down] of [
       [half, raw, 1 / w, 0],
@@ -102,12 +105,12 @@ export function chip(code: string, fine: number) {
     ] as const) {
       onto(to, w, h)
       gl.bindTexture(gl.TEXTURE_2D, source)
-      gl.uniform2f(soften.at('along'), across * SOFT * fine, down * SOFT * fine)
+      gl.uniform2f(soften.at('along'), across * SOFT * each, down * SOFT * each)
       draw(soften, FULL, 1)
     }
   }
   const spare: Taken[] = []
-  const rough = new Map<string, readonly [WebGLTexture, WebGLTexture]>()
+  const rough = new Map<string, Pair>()
   let bench: Bench = { texture: null, width: 0, height: 0 }
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
@@ -141,7 +144,7 @@ export function chip(code: string, fine: number) {
       gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, x * fine)
       gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y * fine)
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, source)
-      if (pair) softly(...pair, own, w, h)
+      if (pair) softly(pair[0], [pair[1], own], w, h, fine)
       return { texture: own, w, h }
     },
     /** Gives a part back. */
@@ -182,8 +185,8 @@ export function chip(code: string, fine: number) {
     },
     end: () => draw(glass, FULL, -1),
     /** The colours of a glass, for both kinds. */
-    colours({ rich, dim, veil: [red = 0, green = 0, blue = 0, opacity = 0] }: Look) {
-      gl.uniform2f(glass.at('light'), rich, dim)
+    colours({ rich, lift, dim, veil: [red = 0, green = 0, blue = 0, opacity = 0] }: Look) {
+      gl.uniform3f(glass.at('light'), rich, lift, dim)
       gl.uniform4f(glass.at('veil'), red, green, blue, opacity)
     },
   }

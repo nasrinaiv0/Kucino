@@ -403,5 +403,6 @@ test('the page has its own glass where nobody turned the kit on', async ({ page 
   await page.goto('/#/plan')
   await expect(page.locator('.ask')).toBeVisible()
   await expect(page.locator('[data-lg-canvas]')).toHaveCount(0)
-  expect(await frost(page, '.ask')).toContain('blur')
+  // Blurred, or blurred and bent (shell/bend.ts).
+  expect(await frost(page, '.ask')).toMatch(/blur|#bend-glass/)
 })

@@ -2,9 +2,18 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
-## 29 December, signing in without a guest or an admin (Claude)
+## 29 December, glass after iOS 27.3 and a slimmer bar (Claude)
 
-Newest first from here on: the entries below this one are in the order they were written.
+Newest first from here on: the entries below "signing in" are in the order they were written.
+
+- Owner, 29 December: "fix the glass effect it should be the same with ios 27.3" and "make the bottom nav bar slimmer".
+- The look, one set of values for Chromium and Safari (`pane` in `apps/mobile/shell/bend.ts`, `styles/material.css`): the edge bends nearly to the middle (depth and reach 0.48 of the height), frost of 4.5 px so that words behind it cannot be read, light from straight above (a fine line on top, a weaker one below), an edge a little darker than the middle, no white ring. In the dark theme the glass is a light grey over the page and the open tab a darker place in it.
+- The search field and the Ask field have the same glass with a thicker veil. Sheets stay frosted.
+- The drop stands 7 px above and below the bar, is drawn longer and thinner by a fast finger, and settles with a stiffness of 300 and a damping of 28.
+- The bar is 52 px high instead of 60, its marks 25 px instead of 28. Every tab keeps 44 px to touch.
+- Repaired on the way: in Safari the rim of the drop could show another part of the page than the one behind it. The Ask field was 58 px high and its round button off centre, because of a margin meant for another button.
+
+## 29 December, signing in without a guest or an admin (Claude)
 
 - Owner, 29 December: "no guest no admin. Just implement the signing in features. But user can use the app without signing in but limited." This stage changes no database and uses only the tables already applied. It stays switched off while the project is not named in the environment.
 - The admin is gone: the page "Are you the admin?", `KUCINO_ADMIN_EMAIL`, `admin` in the contract and in every test, and the reading of `amr` that only served it (`apps/api/account/project.ts`, `token.ts`, `door.ts`, `routes.ts`, `packages/contracts/account.ts`).

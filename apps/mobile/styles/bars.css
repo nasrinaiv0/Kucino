@@ -7,7 +7,7 @@
     --mark: var(--cinnamon);
     /* The row of tabs, and how far it floats above the edge. It may sit a little into the room
        kept for the home indicator, as the system's own does. */
-    --row: 60px;
+    --row: 52px;
     --lifted: max(14px, calc(var(--bottom) - 8px));
     --foot: calc(var(--row) + var(--lifted));
     /* What lies between the field for asking and the foot of the page. */
@@ -95,10 +95,12 @@
     height: var(--row);
     pointer-events: none;
   }
+  /* Clearer than a sheet: it carries marks, not words. Glass that bends has a veil of its own. */
+  :is(.tabs, .fold):not(.bent) {
+    --glass: color-mix(in srgb, var(--paper) 62%, transparent);
+  }
   .tabs,
   .fold {
-    /* Clearer than a sheet: it carries marks, not words. */
-    --glass: color-mix(in srgb, var(--paper) 62%, transparent);
     transition:
       opacity 0.22s var(--ease),
       transform 0.5s var(--spring);
@@ -106,9 +108,9 @@
   /* On clearer glass the accent goes some way to the ink, and so stands out from dark food better
      than it did on whiter glass. The kit's glass has colours of its own (styles/material.css). */
   :root:not([data-appearance="dark"]) :is(.tabs, .tab-drop, .fold):not([data-lg-tone]) {
-    --mark: color-mix(in srgb, var(--cinnamon) 55%, var(--roast));
+    --mark: color-mix(in srgb, var(--cinnamon) 40%, var(--roast));
   }
-  :root[data-appearance="dark"] :is(.tabs, .fold) {
+  :root[data-appearance="dark"] :is(.tabs, .fold):not(.bent) {
     --glass: color-mix(in srgb, var(--paper) 72%, transparent);
   }
   .tabs {
@@ -117,7 +119,7 @@
     display: grid;
     grid-template-columns: repeat(var(--count), 1fr);
     padding: 4px;
-    border-radius: 30px;
+    border-radius: 26px;
     pointer-events: auto;
     transform-origin: left center;
     /* A finger on the bar moves its lens (shell/lens.ts), never the page. */
@@ -130,8 +132,8 @@
   .fold {
     position: absolute;
     inset: 2px auto 2px 0;
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     color: var(--mark);
     opacity: 0;
@@ -161,7 +163,7 @@
     display: grid;
     place-items: center;
     color: var(--muted);
-    border-radius: 26px;
+    border-radius: 22px;
     position: relative;
   }
   /* Behind the open tab: a quiet shade of the ink, as far from the glass on every side, so the
@@ -173,10 +175,10 @@
     inset-inline-start: calc(4px + var(--at) * var(--wide));
     --wide: calc((100% - 8px) / var(--count));
     width: var(--wide);
-    border-radius: 26px;
+    border-radius: 22px;
     /* Not seen: the lens reads its accent here. */
     color: var(--mark);
-    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
     pointer-events: none;
     animation: tab-glide 0.5s var(--spring) backwards;
   }
@@ -190,6 +192,10 @@
   }
   :root[data-appearance="dark"] .tab-pill {
     background: color-mix(in srgb, var(--ink) 15%, transparent);
+  }
+  /* Glass that bends is a light grey over a dark page, and the pill a darker place in it. */
+  :root[data-appearance="dark"] .tabs:is(.bent, .clear) .tab-pill {
+    background: #00000042;
   }
   .tabs[data-glass-shown]:not([data-lg-fallback], [data-glass-resizing]) .tab-pill {
     visibility: hidden;
@@ -206,11 +212,11 @@
   .tab-drop {
     --rise: calc(var(--lift, 0) * 100%);
     position: absolute;
-    top: -10px;
-    left: calc((100% - 8px) / var(--count) / -2 - 20px);
-    width: calc((100% - 8px) / var(--count) + 40px);
-    height: calc(100% + 20px);
-    border-radius: 40px;
+    top: -7px;
+    left: calc((100% - 8px) / var(--count) / -2 - 15px);
+    width: calc((100% - 8px) / var(--count) + 30px);
+    height: calc(100% + 14px);
+    border-radius: 33px;
     overflow: hidden;
     visibility: hidden;
     pointer-events: none;
@@ -221,16 +227,19 @@
   :root[data-appearance="dark"] .tab-drop {
     background: color-mix(in srgb, var(--ink) calc(15% * (1 - var(--lift, 0))), transparent);
   }
+  :root[data-appearance="dark"] .tabs:is(.bent, .clear) + .tab-drop {
+    background: color-mix(in srgb, #000000 calc(26% * (1 - var(--lift, 0))), transparent);
+  }
   .tab-gloss {
     position: absolute;
     inset: 0;
     border-radius: inherit;
     opacity: var(--lift, 0);
     box-shadow:
-      inset 1px 1.5px 1.5px -0.5px #ffffffe6,
-      inset -1px -1px 1.5px -0.5px #ffffff99,
-      inset 0 0 6px #ffffff1f,
-      inset 0 0 0 0.6px #2b1a1480;
+      inset 0 1.4px 1px -0.5px #ffffffe6,
+      inset 0 -1.2px 1px -0.5px #ffffff8c,
+      inset 0 0 6px #2b1a141f,
+      inset 0 0 0 0.5px #2b1a1459;
   }
   /* The same edge in Safari, drawn (shell/rim.ts). */
   .tab-rim {
@@ -279,7 +288,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: 26px;
+    border-radius: 22px;
     box-shadow: var(--focus-in);
   }
   @media (hover: hover) {
@@ -309,7 +318,7 @@
   }
   .ask .ask-more {
     background: var(--soft);
-    color: var(--ink);
+    color: var(--sub);
   }
   .ask .send {
     background: var(--action);
@@ -324,8 +333,12 @@
     pointer-events: none;
   }
   /* While typing the glass clears to paper. No ring is drawn. */
-  .ask:focus-within {
+  .ask.ask:focus-within {
     --glass: color-mix(in srgb, var(--paper) 94%, transparent);
+    background: var(--glass);
+  }
+  .ask:focus-within > .sight {
+    opacity: 0;
   }
   /* With the keyboard up the tabs are behind it, so the field drops to sit on the keys. */
   .dock.typing .ask {

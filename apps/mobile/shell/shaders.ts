@@ -28,10 +28,10 @@ const EDGE = `vec3 edge(vec2 p, vec2 size, float round_, float depth) {
 }
 `
 /** The same colours as the CSS filters `saturate` and `brightness`, and then the veil on top. */
-const TINT = `uniform vec2 light; uniform vec4 veil;
+const TINT = `uniform vec3 light; uniform vec4 veil;
 vec3 tint(vec3 c) {
-  c = clamp(mix(vec3(dot(c, vec3(.213, .715, .072))), c, light.x), 0., 1.) * light.y;
-  return mix(min(c, 1.), veil.rgb, veil.a);
+  c = clamp(mix(vec3(dot(c, vec3(.213, .715, .072))), c, light.x), 0., 1.);
+  return mix(min(min(c * light.y, 1.) * light.z, 1.), veil.rgb, veil.a);
 }
 `
 /** A piece of glass: it looks at the page through the curve of curve.ts. */
@@ -51,6 +51,8 @@ vec3 under(vec2 at) {
   vec3 bent = edge(p, bar.zw, pane.x, pane.y);
   vec3 glass = tint(texture(soft, (at - bent.xy * pane.z) / whole * share).rgb);
   c = mix(c, glass, clamp(.5 - bent.z * 2., 0., 1.));
+  // The bar's own edge, as styles/material.css darkens it.
+  c *= 1. - .16 * exp(-bent.z * bent.z);
   return mix(c, ink.rgb, ink.a * texture(marks, (spot + (at - middle) / larger) / whole).a);
 }
 void main() {

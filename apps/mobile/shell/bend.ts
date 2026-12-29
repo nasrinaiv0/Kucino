@@ -26,12 +26,13 @@ type Look = Pick<Curve, 'depth'> & {
      dot is as cheap as frosted glass, three cost it more than twice the work. */
   fine: number
 }
-/** As deep and as strong for its size as React Bits' glass surface, which the owner chose. */
-const DEEPEST = 20
+/** The glass of iOS 27, for its size: the edge is nearly half as deep as the piece is high, so the
+    bend goes on to the middle, and what is behind is softened until words cannot be read. */
+const DEEPEST = 30
 export const pane = (thin: number): Look => ({
-  depth: Math.min(DEEPEST, thin * 0.25),
-  reach: Math.min(thin * 0.5, DEEPEST * 3),
-  blur: 1.5,
+  depth: Math.min(DEEPEST, thin * 0.48),
+  reach: Math.min(DEEPEST, thin * 0.48),
+  blur: 4.5,
   split: 0,
   spare: 0,
   fine: 1,

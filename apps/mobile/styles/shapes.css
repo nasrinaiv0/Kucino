@@ -60,10 +60,10 @@
       animation-name: tab-climb;
     }
     .tab-drop {
-      top: calc((100% - 8px) / var(--count) / -2 - 20px);
-      left: -10px;
-      width: calc(100% + 20px);
-      height: calc((100% - 8px) / var(--count) + 40px);
+      top: calc((100% - 8px) / var(--count) / -2 - 15px);
+      left: -7px;
+      width: calc(100% + 14px);
+      height: calc((100% - 8px) / var(--count) + 30px);
     }
     .tab-row > i {
       transform: translateY(calc(var(--place) - var(--at, 0px)));
@@ -207,7 +207,7 @@
       --under: 0px;
     }
     .page .dock.composing {
-      grid-template-columns: 56px minmax(0, 1fr);
+      grid-template-columns: 48px minmax(0, 1fr);
       align-items: center;
     }
     .composing > * {

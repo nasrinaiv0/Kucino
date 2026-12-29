@@ -18,6 +18,8 @@ const GIVEN_UP = 2
 /** The page has to go this far, in px, before pieces are looked for again. */
 const STEP = 64
 const FAR = 1e6
+/** Parts lie on even px, for the glass that wants half a dot for each. */
+const even = (at: number) => Math.floor(at / 2) * 2
 /** Counts every drawing, on every page. */
 let stamp = 0
 
@@ -72,9 +74,7 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     const parts = wanted.map(({ box, optics }) => ({
       optics,
       part:
-        layer === first
-          ? { ...tile.area, x: Math.floor(box.x - from.x), width: Math.ceil(box.width) + 1 }
-          : tile.area,
+        layer === first ? { ...tile.area, x: even(box.x - from.x), width: even(box.width) + 4 } : tile.area,
     }))
     const left = Math.min(...parts.map(({ part }) => part.x))
     const paper = draw(

@@ -22,7 +22,7 @@ const frost = (page: Page, name: string) =>
     .first()
     .evaluate((node) => getComputedStyle(node).backdropFilter)
 
-test('the bar and the buttons bend what is behind them, and glass that holds words does not', async ({
+test('the bar, the buttons and the fields bend what is behind them, and a sheet does not', async ({
   page,
 }) => {
   const wrong: string[] = []
@@ -31,8 +31,11 @@ test('the bar and the buttons bend what is behind them, and glass that holds wor
   await expect(page.locator('.tabs')).toHaveClass(/bent/)
   await expect(page.locator('.top > .material').first()).toHaveClass(/bent/)
   expect(await frost(page, '.tabs')).toContain('url(')
-  expect(await frost(page, '.search label')).not.toContain('url(')
-  expect(await frost(page, '.search label')).toContain('blur')
+  await expect(page.locator('.search label')).toHaveClass(/bent/)
+  await page.locator('.filter-button').click()
+  await expect(page.locator('.sheet-panel')).toBeVisible()
+  expect(await frost(page, '.sheet-panel')).not.toContain('url(')
+  expect(await frost(page, '.sheet-panel')).toContain('blur')
   await expect(page.locator('svg.bends')).toHaveCount(1)
   expect(wrong).toEqual([])
 })

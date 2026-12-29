@@ -9,7 +9,7 @@ import { channels } from './colour.ts'
 import { type Optics, optics } from './optics.ts'
 
 /** What is soft needs no more dots than this, and the round ends are cut by the browser itself. */
-const FINEST = 2
+const FINEST = 1
 /** As long as styles/material.css fades it in, in ms. */
 const FADED = 260
 /** A button goes with its page, and what drew it is kept for the next. */
@@ -118,15 +118,17 @@ function read(surface: HTMLElement, sight: HTMLElement): Look {
   sight.style.removeProperty('--gleam')
   const own = getComputedStyle(sight)
   const frost = own.getPropertyValue('--frost')
-  const amount = (name: string) => Number(new RegExp(`${name}\\(([\\d.]+)`).exec(frost)?.[1] ?? 1)
+  const amounts = (name: string) =>
+    [...frost.matchAll(new RegExp(`${name}\\(([\\d.]+)`, 'g'))].map(([, amount]) => Number(amount))
+  const [rich = 1] = amounts('saturate')
+  const [lift = 1, dim = 1] = amounts('brightness')
   const thin = Math.min(surface.offsetWidth, surface.offsetHeight)
   const corner = own.borderTopLeftRadius
   const radius = Number.parseFloat(corner) || 0
   const look = {
     ...pane(thin),
     radius: Math.min(corner.endsWith('%') ? (radius / 100) * thin : radius, thin / 2),
-    rich: amount('saturate'),
-    dim: amount('brightness'),
+    ...{ rich, lift, dim },
     veil: channels(own.color),
   }
   const gleam = own.getPropertyValue('--gleam')

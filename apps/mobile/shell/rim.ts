@@ -7,7 +7,7 @@
 import { type Box, grown } from './behind.ts'
 import { drop } from './bend.ts'
 import { mark, type Pen } from './brush.ts'
-import { type Chip, chip, type Laid, type Look } from './chip.ts'
+import { type Chip, chip, type Laid, type Look, type Pair } from './chip.ts'
 import { channels } from './colour.ts'
 import { RIM } from './shaders.ts'
 
@@ -15,6 +15,8 @@ import { RIM } from './shaders.ts'
 const ROOM = 32
 /** Dots for each px: of the page behind the rim, and of the rim itself. */
 const [FINE, FINEST] = [2, 3]
+/** What the glass of the bar shows is soft and needs fewer. */
+const SOFT = 0.5
 
 type Told = {
   /** What lies behind it, once that is drawn. */
@@ -36,7 +38,8 @@ const boxOf = (node: Element): Box => {
 export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told) {
   let own: Rim | undefined
   let marks: WebGLTexture | undefined
-  let soft: readonly [WebGLTexture, WebGLTexture] | undefined
+  let soft: Pair | undefined
+  let whole: WebGLTexture | null = null
   let share: [number, number] = [1, 1]
   let laid = ''
   let size = ''
@@ -81,18 +84,22 @@ export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told)
     const bench = laid === now ? null : optics.lay(w, h, squares)
     if (bench?.texture) {
       laid = now
+      whole = bench.texture
       if (soft) for (const texture of soft) gl.deleteTexture(texture)
-      soft = [optics.sheet(bench.width, bench.height), optics.sheet(bench.width, bench.height)]
-      optics.softly(bench.texture, soft[0], soft[1], bench.width, bench.height)
+      const few = [bench.width, bench.height].map((one) => Math.ceil((one * SOFT) / FINE))
+      const [across = 1, down = 1] = few
+      soft = [optics.sheet(across, down), optics.sheet(across, down)]
+      optics.softly(bench.texture, soft, across, down, SOFT)
       gl.activeTexture(gl.TEXTURE1)
       gl.bindTexture(gl.TEXTURE_2D, soft[1])
       gl.activeTexture(gl.TEXTURE2)
       stamp(parts, one)
       gl.activeTexture(gl.TEXTURE0)
-      gl.bindTexture(gl.TEXTURE_2D, bench.texture)
       share = [w / bench.width, h / bench.height]
     }
     const at = optics.begin()
+    // A part that has come in since for later use would be seen instead.
+    gl.bindTexture(gl.TEXTURE_2D, whole)
     for (const [unit, name] of ['map', 'soft', 'marks'].entries()) gl.uniform1i(at(name), unit)
     const [drops, bars] = [boxOf(bead), boxOf(bar)]
     const round = drop(Math.min(wide, tall))
