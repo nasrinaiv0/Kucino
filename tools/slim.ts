@@ -8,6 +8,10 @@ import { encodeGlb, parseGlb } from './validate.ts'
 
 /** How far a surface may move, in metres. A dish is as wide as the screen, where this is half a dot. */
 const ERROR = 0.0001
+/** What a phone can turn without a stutter, a little under what `validate.ts` lets pass. */
+const MOST = 138_000
+/** A dish of many small pieces is thinned a little further, only as far as it must be. */
+const COARSER = [1, 1.25, 1.6, 2, 2.5, 3] as const
 /**
  * The share of that for smooth things, and what a full turn of their light counts for. A vessel is
  * polished, so its mirrored lines break where a triangle is a little off. A soup or a leaf meets it.
@@ -88,7 +92,7 @@ async function redraw(bytes: Buffer, kind: keyof typeof SIDE) {
   return next.length < bytes.length ? next : bytes
 }
 /** The corners that are left, three to a triangle. */
-function fewer(name: string, faces: Uint32Array, streams: ReadonlyMap<string, Values>) {
+function fewer(name: string, faces: Uint32Array, streams: ReadonlyMap<string, Values>, coarser: number) {
   const places = streams.get('POSITION')
   if (!(places instanceof Float32Array)) throw new Error('Incomplete mesh')
   const [, share, turn] = SMOOTH.find(([pattern]) => pattern.test(name)) ?? ROUGH
@@ -106,14 +110,22 @@ function fewer(name: string, faces: Uint32Array, streams: ReadonlyMap<string, Va
   // The weights are given in metres, and wanted as shares of the size of the mesh.
   const size = simplifier.getScale(places, 3)
   const weights = kept.flatMap(({ width, weight }) => Array<number>(width).fill(weight / size))
-  const limit = ERROR * share
+  const limit = ERROR * share * coarser
   return simplifier.simplifyWithAttributes(faces, places, 3, all, width, weights, null, 0, limit, [
     'ErrorAbsolute',
   ])[0]
 }
 /** Takes and gives a whole model, not yet packed. */
-export async function slim(source: Buffer) {
+export async function slim(source: Buffer, most = MOST) {
   await simplifier.ready
+  for (const coarser of COARSER) {
+    const { model, triangles } = await thinner(source, coarser)
+    if (triangles <= most) return model
+  }
+  throw new Error(`Still more than ${most} triangles: leave out what nobody sees`)
+}
+async function thinner(source: Buffer, coarser: number) {
+  let triangles = 0
   const { json, bin } = parseGlb(source)
   const doc = document.parse(json)
   const { accessors, bufferViews } = doc
@@ -150,7 +162,8 @@ export async function slim(source: Buffer) {
     const streams = new Map(Object.entries(part.attributes).map(([key, at]) => [key, read(at)]))
     const faces = Uint32Array.from(read(part.indices).values)
     const values = new Map([...streams].map(([key, one]) => [key, one.values]))
-    const left = fewer(doc.materials[part.material]?.name ?? '', faces, values)
+    const left = fewer(doc.materials[part.material]?.name ?? '', faces, values, coarser)
+    triangles += left.length / 3
     mend(faces, left, values)
     const [places, count] = simplifier.compactMesh(left)
     for (const [key, { entry, values }] of streams) {
@@ -178,5 +191,5 @@ export async function slim(source: Buffer) {
         type: 'SCALAR',
       }) - 1
   }
-  return encodeGlb({ ...doc, buffers: [{ byteLength: size }] }, Buffer.concat(chunks))
+  return { triangles, model: encodeGlb({ ...doc, buffers: [{ byteLength: size }] }, Buffer.concat(chunks)) }
 }

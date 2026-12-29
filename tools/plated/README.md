@@ -40,7 +40,7 @@ node tools/plated.ts <made> [dish ...]
 
 Then look at every picture beside its photograph.
 
-Seven dishes were made by a newer builder and a newer forge, which are not in this branch: galbi, tteokbokki, masala_dosa, dongpo_pork, pav_bhaji, karimeen_pollichathu and three_cup_chicken. Their models say so (`forge` in the extras) and `plated.ts` then only slims, packs and pictures them. **Do not make them again with the scripts here:** they would lose their look.
+Eight dishes were made by a newer builder and a newer forge, which are not in this branch: galbi, tteokbokki, masala_dosa, dongpo_pork, pav_bhaji, karimeen_pollichathu, three_cup_chicken and peking_duck. Their models say so (`forge` in the extras) and `plated.ts` then only slims, packs and pictures them. **Do not make them again with the scripts here:** they would lose their look.
 
 A material may carry these words from that forge, and `apps/mobile/viewer` follows them:
 

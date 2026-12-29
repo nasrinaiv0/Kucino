@@ -4,8 +4,8 @@
  * the page anyway. Nothing of the page is copied and nothing here runs while a finger scrolls.
  *
  * Only Chromium can do this: Android, and Chrome and Edge on a computer. Safari takes the rule and
- * draws no glass at all, so there and on a phone that falls behind the glass stays as it was. The
- * iPhone app has Apple's own.
+ * draws no glass at all, so there the frosted glass stays, unless the address asks to try the glass
+ * that draws what is behind it by itself (pane.ts). The iPhone app has Apple's own.
  */
 import { type Curve, curve } from './curve.ts'
 import { quiet } from './engine.ts'
@@ -28,7 +28,7 @@ type Look = Pick<Curve, 'depth'> & {
 }
 /** As deep and as strong for its size as React Bits' glass surface, which the owner chose. */
 const DEEPEST = 20
-const pane = (thin: number): Look => ({
+export const pane = (thin: number): Look => ({
   depth: Math.min(DEEPEST, thin * 0.25),
   reach: Math.min(thin * 0.5, DEEPEST * 3),
   blur: 1.5,
@@ -38,7 +38,7 @@ const pane = (thin: number): Look => ({
 })
 /** What a finger lifts off the open tab: clear, and bent so little that the edge of the bar shows
     in it as well, with a fine rainbow along it. */
-const drop = (thin: number): Look => ({
+export const drop = (thin: number): Look => ({
   depth: thin * 0.2,
   reach: thin * 0.09,
   blur: 0.15,
@@ -52,6 +52,21 @@ type Kind = keyof typeof LOOKS
 let shelf: SVGSVGElement | undefined
 const made = new Map<string, Promise<string>>()
 
+/** Safari, and every browser on an iPhone or iPad. Not the iPhone app, which has Apple's own glass. */
+function safari() {
+  const { userAgent } = navigator
+  return (
+    /AppleWebKit\//.test(userAgent) &&
+    !/Chrom(e|ium)\//.test(userAgent) &&
+    !window.webkit?.messageHandlers?.glass
+  )
+}
+/**
+ * Glass in Safari is off for everybody: it costs a scroll more than twice the work, and no real
+ * iPhone has shown it yet. `?glass=try` in the address turns it on. The app moves by what follows
+ * the `#`, so that word stays while somebody looks around, and nothing of it is kept on the device.
+ */
+const tried = () => new URLSearchParams(location.search).get('glass') === 'try'
 export function bends() {
   return /Chrom(e|ium)\//.test(navigator.userAgent) && !quiet() && !wasSlow()
 }
@@ -159,6 +174,11 @@ function shape(surface: HTMLElement, kind: Kind) {
   return known
 }
 export function bend(surface: HTMLElement, kind: Kind = 'glass') {
+  if (safari() && tried() && !quiet() && !wasSlow())
+    void import('./pane.ts').then(
+      ({ clear, lift }) => (kind === 'glass' ? clear(surface) : lift(surface)),
+      () => {},
+    )
   if (!bends()) return
   let latest = ''
   const place = async (size: string) => {

@@ -111,3 +111,10 @@ test('slimming twice the same dish gives the same bytes', async () => {
   assert.ok(first.equals(second))
   assert.ok(parseGlb(first).bin.length < parseGlb(source).bin.length)
 })
+test('a dish with too many triangles is thinned further, and one that cannot be is refused', async () => {
+  const source = await dish()
+  const count = async (model: Buffer) => (await validateUpload(model, 'cooked')).triangles
+  const usual = await count(await slim(source))
+  assert.ok((await count(await slim(source, usual - 1))) < usual)
+  await assert.rejects(slim(source, 1), /Still more than 1 triangles/)
+})
