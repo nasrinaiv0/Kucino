@@ -13,13 +13,14 @@ import menu  # noqa: E402  (of tools/plated)
 
 # What the outlines and their numbers depend on. Change one of these and the numbers change too.
 MEASURED = "circle oval rim wide mend rect beyond".split()
+KEPT = "parts measured outlines".split()        # where the numbered parts lie: see places.py
 LOOSE = "strew threads paper cup pool".split()      # may share a part with what lies on them
 
 
 def whole(dish):
     base, body = read(HOME / f"plans/{dish}.json"), read(HOME / f"bodies/{dish}.json", {})
     tones = WORK / "tones" / dish
-    plan = {k: v for k, v in base.items() if k not in ("parts", "measured")} | {"tint": [1, 1, 1]}
+    plan = {k: v for k, v in base.items() if k not in KEPT} | {"tint": [1, 1, 1]}
     if tones.with_suffix(".json").exists():
         plan["tones"] = read(tones.with_suffix(".json"))
     plan |= read(tones.with_suffix(".look"), {})

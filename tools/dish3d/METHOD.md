@@ -49,7 +49,7 @@ Without `plans/<dish>.json` the first run looks for the vessel, an oval or a rec
 
 If no vessel is found, a line with `CHECK` says so. A board, a tray or a leaf without a rim needs `rect`, `tray` or a drawn `rim`: see `../plated/README.md`.
 
-**Numbers stay the same everywhere.** The outline model can answer a little differently on another processor. The plan therefore keeps where each numbered part lies, and every run gives each part its own number back. A line with `CHECK` names a part that was not found again: draw it.
+**Numbers stay the same everywhere.** The outline model can answer a little differently on another processor. The plan therefore keeps where each numbered part lies, and every run gives each part its own number back. A part that your `bodies` file uses is kept with its whole outline and drawn from it where it is not found again, so hand in the `plans` file with it. A line with `CHECK` names what is still missing: draw it.
 
 ## The file
 
@@ -196,6 +196,14 @@ Somebody who did not build the dish judges it: another session or another person
 4. Does it shine as it should: broth clear, glaze smooth, bread matt?
 5. Does anything float, sink or cut into another piece? Look at the foot of each piece from low.
 6. The same again close, from the front and from behind.
+
+**Not good enough, seen in dishes that are begun here.** Each of these keeps a dish below 8:
+- *The back and the sides are one flat brown wall* (strudel). A cut or baked side shows layers, crust or crumb all round: `flesh` in layers, or a `face` from picture 3 on every side.
+- *The cut face is missing from above* (strudel). Where picture 2 shows the filling, the model shows it too: a `prism` whose `faces` cover that side.
+- *Powdered sugar ends in hard-edged patches, like stickers* (æbleskiver). Sugar, cocoa and flour thin out towards their edge and lie only on what points up: two or three fine `strew` entries, dense in the middle and sparse further out, not a `pool` or a printed part.
+- *White food is grey* (whipped cream, coconut cubes). Cream, rice, coconut and china stay as light and warm as in the photograph, also in shade: `as_lit`, a light `flesh` for the sides, no dark `side_tone`.
+- *The main food lies flat on the plate like a print* (the draft of rosti). A food that fills the plate often gets no part number, so the draft leaves it as ground. Draw its outline with `line` and give it its height.
+- *Streaks run down a pale side* (coconut cubes). The photograph was stretched there: use `from`, `flesh` or a `face`.
 
 Each fault is written down with its place, the `name` of its entry, whether it blocks, and the key that would repair it. A black frame round the view from above and a plain table are not faults. A dish below 8 is repaired and judged again. If it does not get there, it is handed over as not finished, with its faults. It is never packed to be done with it.
 

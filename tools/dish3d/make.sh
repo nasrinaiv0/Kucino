@@ -15,6 +15,8 @@ plan() {   # Puts the plan together, and looks at the photograph again if what t
     said=$(P $H/plan.py $D) || exit 3
   fi
   [ -z "$said" ] || echo "$said"
+  case "$said" in *"there is no part"*) stop "Nothing was built. Look at $WORK/seen/$D/parts.jpg and correct the numbers in $H/bodies/$D.json";; esac
+  [ ! -f $H/bodies/$D.json ] || P $H/places.py $D keep
 }
 build() {  # $1 is 1 for a quick run that only measures the colours
   rm -f "$WORK/made/$D.glb" "$WORK/one/$D.jpg" "$WORK/one/$D.views.jpg"

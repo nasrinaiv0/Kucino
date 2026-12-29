@@ -19,6 +19,7 @@ The owner, 29 December: "remember codex will only help to create 3Ds", "make cod
 - **Dishes in whole pieces.** The newer Blender builder and forge came over with 41 dishes that were begun. They are starts and not finished dishes; nothing in the app changed.
 - **Three lists.** `queue-codex.txt` (North America, then Europe), `queue-codex-vegetarian.txt` (169 dishes) and `queue-claude.txt` (40 to build anew, and the rest). A unit test makes sure that no dish is in two. 44 dishes have only a picture of their ingredients and wait for one from above.
 - **No shared files.** Builders write only files with the name of their dish. `join.sh` puts packed dishes into the app and writes `plates.json`.
+- **Tried out.** Three dishes were built again and look as before; haupia went from nothing to packed, joined and taken back; rosti, an AVIF photograph, went from nothing to a draft. Each plan keeps the outlines its pieces use, because the measuring model does not find every part on every computer.
 - The forge is compiled once for each state of its source, so two dishes can be finished at the same time.
 
 Tests: `dish3d.test.ts` (new), `plates`, `slim`, `forge`, `gloss`, `retouch`, `wares`.

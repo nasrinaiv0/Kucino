@@ -39,4 +39,10 @@ def numbers(place):
         return [place]
     if isinstance(place, list):
         return [n for one in place for n in numbers(one)]
-    return numbers(place.get("parts", [])) if isinstance(place, dict) else []
+    return numbers(place.get("parts", [])) + numbers(place.get("less", [])) if isinstance(place, dict) else []
+
+
+def used(dish):
+    """All part numbers that a bodies file needs."""
+    bodies = read(HOME / f"bodies/{dish}.json", {}).get("bodies", [])
+    return sorted({n for one in bodies for n in numbers(one.get("where", [])) + numbers(one.get("hollow", {}).get("parts", []))})

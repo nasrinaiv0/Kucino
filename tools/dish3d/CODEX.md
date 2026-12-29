@@ -71,6 +71,8 @@ You write one small file per dish: `tools/dish3d/bodies/<dish>.json`. What the t
 
 Traps we already met: never change `circle` or `oval` after reading part numbers · a hidden layer needs the larger outline or it steals the picture of the piece on it · in soup keep `rough` at .31 or more for solid food, or it is treated as broth · `wrap` and `lace` do not work on one piece · lamp stains on cream need `as_lit` · a line beginning with `CHECK` names a slip, repair it first.
 
+Not good enough, seen in dishes that others began: a back or side that is one flat brown wall · a cut face that picture 2 shows and the model does not · powdered sugar that ends in hard-edged patches like stickers · cream, coconut or rice that looks grey · streaks down a pale side. `METHOD.md` says what to use instead.
+
 ## 5. When is it good enough
 
 Another session or person than the builder judges it, without being told the builder's opinion. If you have nobody, start a fresh session, give it only the five pictures, the sheet and this table, and say in your report that it was not independent.
