@@ -2,6 +2,8 @@ import { expect, type Page, test } from '@playwright/test'
 
 /** Where a round button of the head stands, once the page has come to rest. */
 async function place(page: Page, address: string, button: string) {
+  // A fresh start each time, so that the button is never the one of the page before.
+  await page.goto('about:blank')
   await page.goto(address)
   const at = page.locator(button).first()
   await expect(at).toBeVisible()

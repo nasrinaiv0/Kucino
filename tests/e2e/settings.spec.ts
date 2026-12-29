@@ -305,15 +305,16 @@ for (const [width, height, theme, columns] of [
   [390, 844, 'dark', 1],
   [844, 390, 'dark', 2],
   [834, 1112, 'light', 2],
-  [1200, 800, 'light', 3],
-  [1440, 900, 'dark', 3],
+  // Here the list stands beside what is opened from it, so it is one column again.
+  [1200, 800, 'light', 1],
+  [1440, 900, 'dark', 1],
 ] as const)
   test(`the settings fit and read well at ${width}×${height}, ${theme}`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
     for (const path of ['/#/settings', '/#/settings/look', '/#/settings/data']) {
       await page.goto(path)
-      await expect(title(page)).toBeVisible()
+      await expect(title(page).last()).toBeVisible()
       expect(await misfits(page), path).toEqual([])
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(violations.map((v) => `${path} ${v.id} ${v.nodes[0]?.target}`)).toEqual([])
@@ -328,7 +329,7 @@ for (const [width, height, theme, columns] of [
       await page.evaluate(() => document.documentElement.style.removeProperty('font-size'))
     }
     await page.goto('/#/settings')
-    // One column on a phone, two from 834 and three from 1200. A group is never split over two.
+    // One column on a phone, two on a tablet held upright. A group is never split over two.
     const groups = await page.locator('.set-group').evaluateAll((all) =>
       all.map((group) => ({
         left: Math.round(group.getBoundingClientRect().left),
@@ -396,6 +397,12 @@ for (const [tab, address] of [
     expect(Math.min(box?.width ?? 0, box?.height ?? 0)).toBeGreaterThanOrEqual(44)
     // It stays within reach while the page is read.
     await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 300))
+    if (tab === 'Explore') {
+      // There the search takes its place under the clock, so the button makes room until the top is back.
+      await expect(me).toBeHidden()
+      await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 0))
+      await expect(me).toBeVisible()
+    }
     await expect(me).toBeInViewport()
     await me.click()
     await expect(title(page)).toHaveText('Me')
