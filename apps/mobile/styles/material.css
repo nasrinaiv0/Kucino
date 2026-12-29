@@ -48,29 +48,32 @@
       inset 0 1px 0.6px -0.4px #ffffff66, inset 0 -1px 0.6px -0.4px #ffffff33, inset 0 0 5px #00000038,
       0 0 1px #00000080;
   }
-  /* Glass that bends what is behind it at its edge (shell/bend.ts). One even veil, not a rim and
-     a middle: the colour of the food goes through all of it, and the bend shows by itself. */
   .bends {
     position: absolute;
     width: 0;
     height: 0;
     pointer-events: none;
   }
-  .material.bent {
+  /* Small glass is one even veil: the colour of the food goes through all of it, and what is behind
+     is softened until words cannot be read. Where the browser can bend it at the edge as well,
+     shell/bend.ts puts that in place of the blur. The kit's glass has a veil of its own. All of it
+     weighs no more than `.material` itself, so less transparency, below, still has the last word. */
+  .material:where(:not(.sheet-panel, [data-lg-surface])) {
+    --bend: blur(4.5px);
     --glass: color-mix(in srgb, var(--paper) 60%, transparent);
     --frost: var(--bend) saturate(1.5) brightness(1.06);
   }
   /* What is very bright behind it is cut off first and then dimmed, so a dark photograph keeps its
      shapes and a white plate stays dark enough for the marks. */
-  :root[data-appearance="dark"] .material.bent {
+  :where(:root[data-appearance="dark"]) .material:where(:not(.sheet-panel, [data-lg-surface])) {
     --glass: color-mix(in srgb, color-mix(in srgb, var(--paper) 30%, #ffffff) 22%, transparent);
     --frost: var(--bend) saturate(1.5) brightness(1.2) brightness(0.44);
   }
   /* A field holds words, which keep 4.5:1 over black and over white. */
-  .material.bent:is(label, form) {
+  .material:where(:is(label, form):not([data-lg-surface])) {
     --glass: color-mix(in srgb, var(--paper) 68%, transparent);
   }
-  :root[data-appearance="dark"] .material.bent:is(label, form) {
+  :where(:root[data-appearance="dark"]) .material:where(:is(label, form):not([data-lg-surface])) {
     --glass: color-mix(in srgb, color-mix(in srgb, var(--paper) 80%, #ffffff) 56%, transparent);
   }
   /* The same in Safari, which cannot bend the page: a picture of what lies behind, bent as it is

@@ -17,14 +17,18 @@ void main() {
     + (texture(map, uv + along * 1.4073) + texture(map, uv - along * 1.4073)) * .3040
     + (texture(map, uv + along * 3.2943) + texture(map, uv - along * 3.2943)) * .0940;
 }`
-/** How far a curved edge moves what is seen at `p`, in shares of its reach, and to which side. */
-const EDGE = `vec3 edge(vec2 p, vec2 size, float round_, float depth) {
+/** How far a curved edge moves what is seen at `p`, in shares of its reach, and to which side. The
+    same as curve.ts. */
+const EDGE = `float bow(float s, float pull) {
+  return pull > 0. ? pull * s * s - (pull + 1.) * pow(s, 12.) : 1. - sqrt(1. - s * s);
+}
+vec3 edge(vec2 p, vec2 size, float round_, float depth, float pull) {
   vec2 q = abs(p) - (size * .5 - round_);
   bool corner = q.x > 0. && q.y > 0.;
   float far = corner ? length(q) : max(q.x, q.y);
   float steep = clamp(1. + (far - round_) / depth, 0., 1.);
   vec2 way = corner ? q / far : q.x > q.y ? vec2(1, 0) : vec2(0, 1);
-  return vec3(sign(p) * way * (1. - sqrt(1. - steep * steep)), far - round_);
+  return vec3(sign(p) * way * bow(steep, pull), far - round_);
 }
 `
 /** The same colours as the CSS filters `saturate` and `brightness`, and then the veil on top. */
@@ -38,29 +42,37 @@ vec3 tint(vec3 c) {
 export const GLASS = `uniform sampler2D map; uniform vec2 size, share; uniform vec3 shape;
 ${EDGE}${TINT}void main() {
   vec2 p = (uv - .5) * size;
-  vec2 at = p - edge(p, size, shape.x, shape.y).xy * shape.z;
+  vec2 at = p - edge(p, size, shape.x, shape.y, 0.).xy * shape.z;
   dot_ = vec4(tint(texture(map, (at / size + .5) * share).rgb), 1);
 }`
-/** The edge of the drop over the tabs (rim.ts). `middle`, `bar` and `spot` are in px from the first dot of what lies behind. */
+/** The edge of the drop over the tabs (rim.ts). `middle`, `bar` and `spots` are in px from the first
+    dot of what lies behind. A spot is the middle of a mark and how much larger it is. */
 export const RIM = `uniform sampler2D map, soft, marks;
-uniform vec2 size, whole, share, middle, stretch, spot; uniform vec4 shape, bar, ink; uniform vec3 pane; uniform float larger;
+uniform vec2 size, whole, share, middle, stretch, lens; uniform vec4 shape, bar, ink; uniform vec3 pane, spots[5];
 ${EDGE}${TINT}
-vec3 under(vec2 at) {
+vec4 under(vec2 at) {
   vec3 c = texture(map, at / whole * share).rgb;
   vec2 p = at - bar.xy;
-  vec3 bent = edge(p, bar.zw, pane.x, pane.y);
+  vec3 bent = edge(p, bar.zw, pane.x, pane.y, 0.);
   vec3 glass = tint(texture(soft, (at - bent.xy * pane.z) / whole * share).rgb);
-  c = mix(c, glass, clamp(.5 - bent.z * 2., 0., 1.));
+  c = mix(c, glass, clamp(.5 - bent.z, 0., 1.));
   // The bar's own edge, as styles/material.css darkens it.
-  c *= 1. - .16 * exp(-bent.z * bent.z);
-  return mix(c, ink.rgb, ink.a * texture(marks, (spot + (at - middle) / larger) / whole).a);
+  c *= 1. - .1 * exp(-bent.z * bent.z);
+  vec3 spot = spots[0];
+  for (int i = 1; i < 5; i++) if (distance(at, spots[i].xy) < distance(at, spot.xy)) spot = spots[i];
+  return vec4(c, ink.a * texture(marks, (spot.xy + (at - spot.xy) / spot.z) / whole).a);
 }
 void main() {
   vec2 p = (uv - .5) * size;
-  vec2 bent = edge(p, size, shape.x, shape.y).xy;
+  vec3 bent = edge(p, size, shape.x, shape.y, lens.x);
+  float steep = clamp(1. + bent.z / shape.y, 0., 1.);
+  vec2 off = vec2(lens.y * steep, 0);
   vec3 c;
-  for (int i = 0; i < 3; i++)
-    c[i] = under(middle + (p - bent * shape.z * (1. + float(i - 1) * shape.w)) * stretch)[i];
-  float rim = clamp(length(bent) * 40., 0., 1.);
+  for (int i = 0; i < 3; i++) {
+    vec2 at = middle + (p - bent.xy * shape.z * (1. + float(i - 1) * shape.w)) * stretch;
+    vec4 seen = (under(at + off.xy) + under(at - off.xy) + under(at + off.yx) + under(at - off.yx)) / 4.;
+    c[i] = mix(seen[i], ink[i], seen.a);
+  }
+  float rim = smoothstep(0., .12, steep);
   dot_ = vec4(c * rim, rim);
 }`

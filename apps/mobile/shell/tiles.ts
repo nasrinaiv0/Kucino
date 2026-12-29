@@ -12,9 +12,10 @@ import { blank, type Eye, forget, type Glass, type Layer, type Tile } from './sq
 
 /** Pieces are ready this many screens ahead. What is drawn for the bar at the bottom is kept for the
     buttons at the top as well, which come to it later. */
-const AHEAD = 0.75
-const KEPT = 1.6
-const GIVEN_UP = 2
+const AHEAD = 1.25
+/** And this many once nobody has touched the page for a while, so that a swipe finds them ready. */
+const FURTHER = 3.5
+const GIVEN_UP = 4.5
 /** The page has to go this far, in px, before pieces are looked for again. */
 const STEP = 64
 const FAR = 1e6
@@ -33,14 +34,17 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
   let layers: Layer[] = [first]
   /** Where the page was when nothing was left to draw. */
   let calm: string | null = null
-  /** Reads how far everything has scrolled. This is all that a frame asks of the page. */
+  /** Reads how far everything has scrolled, and says how far the page has gone since the last time.
+      This is all that a frame asks of the page. */
   const look = () => {
+    const before = first.at.y
     // Those that hold others come before them.
     for (const layer of layers) {
       const { node, box, within } = layer
       const from = within?.at ?? { x: 0, y: 0 }
       layer.at = { x: from.x + box.x - node.scrollLeft, y: from.y + box.y - node.scrollTop }
     }
+    return Math.abs(first.at.y - before)
   }
   const frame = ({ box, within }: Layer) => (within ? moved(box, within.at) : box)
   const key = (layer: Layer, { x, y }: Box) => (layer === first ? `${y}` : `${x} ${y}`)
@@ -63,13 +67,13 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     }
     const { read } = tile
     const there = read.pictures.filter(({ image }) => image.complete)
-    // It is drawn when they are there. Under the glass it shows what the page shows.
+    // Until they are there it shows what the page shows without them, and is drawn once more then.
     tile.bare = there.length < read.pictures.length && !near
-    if (tile.bare) return
     const small = there.map(({ image, small, box }) => ({ box, one: image.naturalWidth ? small() : '' }))
     tile.waits = small.flatMap(({ one }) => (typeof one === 'string' && one ? [one] : []))
-    if (tile.waits.length) return
-    for (const { one, box } of small) if (!one && one !== '') read.blind.push(box)
+    const whole = !tile.bare && !tile.waits.length
+    if (!whole && wanted.every(({ optics }) => tile.pictures.has(optics))) return
+    if (whole) for (const { one, box } of small) if (!one && one !== '') read.blind.push(box)
 
     const parts = wanted.map(({ box, optics }) => ({
       optics,
@@ -87,7 +91,7 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
       const old = tile.pictures.get(optics)
       if (old) optics.drop(old)
       tile.pictures.set(optics, { ...optics.take(paper, part.x - left, 0, part.width, part.height), part })
-      tile.fresh.add(optics)
+      if (whole) tile.fresh.add(optics)
     }
     tile.stamp = ++stamp
   }
@@ -131,16 +135,16 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
     },
     /** Draws the piece that is needed soonest, and says whether the glass shows it now. Null when
         there is nothing left to draw. */
-    next(glasses: readonly Glass[]): boolean | null {
+    next(glasses: readonly Glass[], rested: boolean): boolean | null {
       look()
+      const ahead = rested ? FURTHER : AHEAD
       const at = [
+        ahead,
         glasses.filter(({ hidden }) => !hidden).length,
         glasses.length,
-        first.at.y / STEP,
-        first.at.x / STEP,
-      ]
-        .map(Math.round)
-        .join()
+        Math.round(first.at.y / STEP),
+        Math.round(first.at.x / STEP),
+      ].join()
       if (calm === at) return null
       let best: { layer: Layer; tile: Tile; far: number } | undefined
       // What nobody sees is only made ready for where it is.
@@ -152,7 +156,7 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
       for (const layer of layers) {
         for (const { box, optics, hidden } of glasses) {
           const near = reach(layer, box, 0)
-          const zone = hidden ? near : reach(layer, box, AHEAD)
+          const zone = hidden ? near : reach(layer, box, ahead)
           for (const square of zone ? cut(layer, zone) : []) {
             const tile = layer.tiles.get(key(layer, square)) ?? blank(square)
             const far = near ? apart(near, layer === first ? { ...square, x: near.x } : square) : FAR
@@ -174,7 +178,7 @@ export function tiles(page: HTMLElement, shrink: Shrink) {
       }
       const { layer, tile, far } = best
       layer.tiles.set(key(layer, tile.area), tile)
-      const wanted = needs(layer, tile.area, KEPT).filter(({ optics }) => !tile.fresh.has(optics))
+      const wanted = needs(layer, tile.area, FURTHER).filter(({ optics }) => !tile.fresh.has(optics))
       // The drop over the tabs wants it finer than the others.
       const finer = wanted.filter(({ optics }) => optics.fine > 1)
       paint(layer, tile, finer.length ? finer : wanted, !far)

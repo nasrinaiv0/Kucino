@@ -5,7 +5,7 @@
  * the glass stays frosted there.
  */
 import { type Box, fade, fitted, grown, meet, type Point, shared } from './behind.ts'
-import { faded, ground, mark, outline, type Stroke } from './brush.ts'
+import { faded, ground, mark, outline, type Pen, type Stroke } from './brush.ts'
 import type { Small } from './shrink.ts'
 
 export type Shrink = (image: HTMLImageElement, width: number, height: number) => Small
@@ -34,6 +34,15 @@ const flat = (transform: string) => {
   if (transform === 'none' || transform.startsWith('matrix3d')) return true
   const [, across = 0, down = 0] = (/^matrix\((.*)\)$/.exec(transform)?.[1] ?? '0,1,1').split(',').map(Number)
   return Math.abs(across) < 0.01 && Math.abs(down) < 0.01
+}
+/** How far down in its line a font stands, in shares of the line. Measuring is slow, fonts are few. */
+const known = new Map<string, number>()
+function ascent(pen: Pen, font: string) {
+  const old = known.get(font)
+  if (old !== undefined) return old
+  const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = pen.measureText('x')
+  known.set(font, up / (up + down))
+  return up / (up + down)
 }
 /** `origin` is where the page's own first dot is on the screen, `area` is measured from there. */
 export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shrink): Sketch {
@@ -84,15 +93,10 @@ export function sketch(root: HTMLElement, origin: Point, area: Box, shrink: Shri
       pen.fillStyle = color
       pen.direction = direction === 'rtl' ? 'rtl' : 'ltr'
       pen.textAlign = 'left'
-      const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = pen.measureText('x')
+      const share = ascent(pen, font)
       for (const { word, box } of read) {
-        const { width } = pen.measureText(word)
-        // As long as on the page in every browser, also where the letters are set closer or wider.
-        pen.save()
-        pen.translate(box.x, box.y + (box.height * up) / (up + down))
-        if (width) pen.scale(box.width / width, 1)
-        pen.fillText(word, 0, 0)
-        pen.restore()
+        // Never longer than on the page, where the letters may be set closer.
+        pen.fillText(word, box.x, box.y + box.height * share, box.width)
       }
     })
   }

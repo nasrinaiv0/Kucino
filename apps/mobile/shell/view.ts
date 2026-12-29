@@ -111,11 +111,8 @@ export function view(surface: HTMLElement) {
   }
   return own
 }
-/** What the glass would be made of in a browser that bends the page, as the style sheet has it. */
+/** What the glass is made of, as the style sheet has it. */
 function read(surface: HTMLElement, sight: HTMLElement): Look {
-  surface.classList.add('bent')
-  surface.style.setProperty('--bend', 'none')
-  sight.style.removeProperty('--gleam')
   const own = getComputedStyle(sight)
   const frost = own.getPropertyValue('--frost')
   const amounts = (name: string) =>
@@ -125,15 +122,10 @@ function read(surface: HTMLElement, sight: HTMLElement): Look {
   const thin = Math.min(surface.offsetWidth, surface.offsetHeight)
   const corner = own.borderTopLeftRadius
   const radius = Number.parseFloat(corner) || 0
-  const look = {
+  return {
     ...pane(thin),
     radius: Math.min(corner.endsWith('%') ? (radius / 100) * thin : radius, thin / 2),
     ...{ rich, lift, dim },
     veil: channels(own.color),
   }
-  const gleam = own.getPropertyValue('--gleam')
-  surface.classList.remove('bent')
-  surface.style.removeProperty('--bend')
-  sight.style.setProperty('--gleam', gleam)
-  return look
 }

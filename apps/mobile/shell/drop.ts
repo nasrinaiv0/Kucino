@@ -26,6 +26,9 @@ const FOLLOW: Feel = [0.2, 0.85]
 const SETTLE: Feel = [0.363, 0.81]
 const GIVE: Feel = [0.5, 0.9]
 const LARGER = 0.16
+/** From here to there, in shares of the way to its rim, the marks go back to the size they have in
+    the bar: one that lies half under the rim goes through it in one piece. */
+const [FULL, PLAIN] = [0.3, 0.75]
 /** How much longer than a tab and taller than its cell the drop is once it is up, in px. It stands
     7 px higher than the bar on either side, so the page shows in it there, as on iOS. */
 const PROUD = { along: 30, across: 22 }
@@ -147,7 +150,17 @@ export function drop({ bar, parts, bead, chosen, choose }: Row) {
     bead.style.setProperty('--at', at)
     bead.style.setProperty('--lift', within(lift.at, 0, 1).toFixed(3))
     bead.style.transform = `${upright() ? `translateY(${at})` : `translateX(${at})`} scale(${x.toFixed(4)}, ${y.toFixed(4)})`
-    row.style.scale = `${((1 + LARGER * lift.at) / x).toFixed(4)} ${((1 + LARGER * lift.at) / y).toFixed(4)}`
+    row.style.scale = `${(1 / x).toFixed(4)} ${(1 / y).toFixed(4)}`
+    const half = ((upright() ? height + taller : width + wider) * (upright() ? y : x)) / 2
+    for (const [index, copy] of [...row.children].entries()) {
+      const one = parts[index]
+      if (!one || !(copy instanceof HTMLElement)) continue
+      const away = within((Math.abs(middle(one) - place.at) / half - FULL) / (PLAIN - FULL), 0, 1)
+      copy.style.setProperty(
+        '--larger',
+        (1 + LARGER * lift.at * (1 - away * away * (3 - 2 * away))).toFixed(4),
+      )
+    }
     cut((width + wider) * x, (height + taller) * y)
     frame = requestAnimationFrame(draw)
   }

@@ -95,9 +95,11 @@
     height: var(--row);
     pointer-events: none;
   }
-  /* Clearer than a sheet: it carries marks, not words. Glass that bends has a veil of its own. */
-  :is(.tabs, .fold):not(.bent) {
+  :is(.tabs, .fold)[data-lg-surface] {
     --glass: color-mix(in srgb, var(--paper) 62%, transparent);
+  }
+  :root[data-appearance="dark"] :is(.tabs, .fold)[data-lg-surface] {
+    --glass: color-mix(in srgb, var(--paper) 72%, transparent);
   }
   .tabs,
   .fold {
@@ -109,9 +111,6 @@
      than it did on whiter glass. The kit's glass has colours of its own (styles/material.css). */
   :root:not([data-appearance="dark"]) :is(.tabs, .tab-drop, .fold):not([data-lg-tone]) {
     --mark: color-mix(in srgb, var(--cinnamon) 40%, var(--roast));
-  }
-  :root[data-appearance="dark"] :is(.tabs, .fold):not(.bent) {
-    --glass: color-mix(in srgb, var(--paper) 72%, transparent);
   }
   .tabs {
     position: absolute;
@@ -194,7 +193,7 @@
     background: color-mix(in srgb, var(--ink) 15%, transparent);
   }
   /* Glass that bends is a light grey over a dark page, and the pill a darker place in it. */
-  :root[data-appearance="dark"] .tabs:is(.bent, .clear) .tab-pill {
+  :root[data-appearance="dark"] .tabs:not([data-lg-surface], .native) .tab-pill {
     background: #00000042;
   }
   .tabs[data-glass-shown]:not([data-lg-fallback], [data-glass-resizing]) .tab-pill {
@@ -221,20 +220,27 @@
     visibility: hidden;
     pointer-events: none;
     color: var(--mark);
-    background: color-mix(in srgb, var(--ink) calc(9% * (1 - var(--lift, 0))), transparent);
+    background: color-mix(in srgb, var(--ink) calc(7% * (1 - var(--lift, 0))), transparent);
     box-shadow: 0 4px 14px color-mix(in srgb, #0000001f var(--rise), transparent);
   }
   :root[data-appearance="dark"] .tab-drop {
     background: color-mix(in srgb, var(--ink) calc(15% * (1 - var(--lift, 0))), transparent);
   }
-  :root[data-appearance="dark"] .tabs:is(.bent, .clear) + .tab-drop {
+  :root[data-appearance="dark"] .tabs:not([data-lg-surface], .native) + .tab-drop {
     background: color-mix(in srgb, #000000 calc(26% * (1 - var(--lift, 0))), transparent);
   }
+  /* Larger than the drop, which cuts it: at its rim the glass looks out past itself. */
   .tab-gloss {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
+    inset: -10px;
+    border-radius: 33px;
     opacity: var(--lift, 0);
+  }
+  .tab-gloss::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 33px;
     box-shadow:
       inset 0 1.4px 1px -0.5px #ffffffe6,
       inset 0 -1.2px 1px -0.5px #ffffff8c,
@@ -265,7 +271,7 @@
   .tab-row > i {
     position: absolute;
     translate: -50% -50%;
-    transform: translateX(calc(var(--place) - var(--at, 0px)));
+    transform: translateX(calc(var(--place) - var(--at, 0px))) scale(var(--larger, 1));
   }
   .tab-row svg {
     display: block;

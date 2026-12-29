@@ -14,7 +14,7 @@ import { RIM } from './shaders.ts'
 /** As far as the drop reaches past the bar when it is pulled. */
 const ROOM = 32
 /** Dots for each px: of the page behind the rim, and of the rim itself. */
-const [FINE, FINEST] = [2, 3]
+const [FINE, FINEST] = [2, 2]
 /** What the glass of the bar shows is soft and needs fewer. */
 const SOFT = 0.5
 
@@ -67,6 +67,15 @@ export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told)
     gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0)
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas)
   }
+  /** Where each mark lies in the bar, and how large the drop shows it. */
+  const spots = ({ bead, bar }: Parts, { box }: Rim) => {
+    const copies = bead.querySelectorAll('i')
+    return [...bar.querySelectorAll('svg')].flatMap((svg, index) => {
+      const { x, y, width, height } = boxOf(svg)
+      const larger = Number(copies[index]?.style.getPropertyValue('--larger')) || 1
+      return [x + width / 2 - box.x, y + height / 2 - box.y, larger]
+    })
+  }
   const hide = () => own?.optics.canvas.classList.remove('seen')
   const draw = (one: Rim, squares: readonly Laid[], tint: Look) => {
     if (!parts) return
@@ -104,14 +113,14 @@ export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told)
     const [drops, bars] = [boxOf(bead), boxOf(bar)]
     const round = drop(Math.min(wide, tall))
     const middle = [drops.x + drops.width / 2 - box.x, drops.y + drops.height / 2 - box.y] as const
-    const copy = bead.querySelector('svg')
     const [red = 0, green = 0, blue = 0, opacity = 1] = channels(getComputedStyle(bead).color)
     const corner = Number.parseFloat(getComputedStyle(bead).borderTopLeftRadius) || 0
     gl.uniform2f(at('size'), wide, tall)
     gl.uniform2f(at('whole'), box.width, box.height)
     gl.uniform2f(at('share'), ...share)
     gl.uniform2f(at('middle'), ...middle)
-    gl.uniform2f(at('spot'), ...middle)
+    gl.uniform2f(at('lens'), round.pull, round.mist)
+    gl.uniform3fv(at('spots'), spots(parts, one))
     gl.uniform2f(at('stretch'), drops.width / wide, drops.height / tall)
     gl.uniform4f(at('shape'), Math.min(corner, wide / 2, tall / 2), round.depth, round.reach, round.split)
     gl.uniform4f(
@@ -123,7 +132,6 @@ export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told)
     )
     gl.uniform3f(at('pane'), tint.radius, tint.depth, tint.reach)
     gl.uniform4f(at('ink'), red, green, blue, opacity)
-    gl.uniform1f(at('larger'), copy ? copy.getBoundingClientRect().width / copy.clientWidth : 1)
     optics.colours(tint)
     optics.end()
     optics.canvas.classList.add('seen')
