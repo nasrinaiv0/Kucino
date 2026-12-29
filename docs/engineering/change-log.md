@@ -4,6 +4,20 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, a workshop for dishes in 3D that anybody can run (Claude)
+
+The owner, 29 December: "remember codex will only help to create 3Ds", "make codex starts in north america", and a second Codex for the vegetarian menu. For that everything needed to build a dish now lies in the repository, in [`tools/dish3d`](../../tools/dish3d/METHOD.md).
+
+- **Three commands.** `setup.sh` prepares Blender as a Python package, the two measuring models (checked by SHA-256) and the C++ forge. `make.sh <dish>` goes from the photograph to a sheet of nine pictures. `pack.sh <dish>` makes the app's files and checks them. Everything on the way lies in `.cache/dish3d`.
+- **From nothing.** A dish that was never measured gets its rim, its outlines and a first draft by itself. Where the photograph cuts a plate off, the rim goes on outside as a whole plate.
+- **The photographs of the menu.** The tools read `content/menu` in place of a library outside the repository. Of 283 older measurements 16 vegetarian ones were made on another picture; they were left out, and those dishes are measured again.
+- **Dishes in whole pieces.** The newer Blender builder and forge came over with 41 dishes that were begun. They are starts and not finished dishes; nothing in the app changed.
+- **Three lists.** `queue-codex.txt` (North America, then Europe), `queue-codex-vegetarian.txt` (169 dishes) and `queue-claude.txt` (40 to build anew, and the rest). A unit test makes sure that no dish is in two. 44 dishes have only a picture of their ingredients and wait for one from above.
+- **No shared files.** Builders write only files with the name of their dish. `join.sh` puts packed dishes into the app and writes `plates.json`.
+- The forge is compiled once for each state of its source, so two dishes can be finished at the same time.
+
+Tests: `dish3d.test.ts` (new), `plates`, `slim`, `forge`, `gloss`, `retouch`, `wares`.
+
 ## 29 December, corner buttons in one place (Claude)
 
 The owner, with a screen recording of Explore, "Me" and Settings: "the settings and the me icon is not aligned".

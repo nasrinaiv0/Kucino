@@ -1,0 +1,13 @@
+{
+ "layers": [],
+ "rise": 0.3,
+ "tint": [1, 1, 1],
+ "bodies": [
+  {"name": "nest", "kind": "mound", "where": [0], "high": 3.1, "full": 0.45, "rough": 0.4, "crag": 0, "slope": 1.1, "gain": 0, "own": 1, "side_tone": [150, 105, 40]},
+  {"name": "spaghetti", "kind": "threads", "where": [0], "size": 0.29, "rough": 0.17, "fine": 0.05, "long": 40, "tone": [246, 208, 122], "mixed": 0.35},
+  {"name": "cheese", "kind": "strew", "where": [0], "shape": "shred", "size": 0.42, "pick": "light", "cover": 0.45, "count": 1100, "rough": 0.7, "tone": [255, 250, 225], "apart": 0.8, "lift": 0.6},
+  {"name": "zest", "kind": "strew", "where": [0], "shape": "shred", "size": 0.45, "pick": "yellow", "cover": 0.2, "count": 220, "rough": 0.5, "tone": [255, 215, 20], "apart": 1.1},
+  {"name": "pepper", "kind": "strew", "where": [0], "shape": "crumb", "size": 0.09, "cover": 0.5, "count": 160, "tone": [45, 35, 25], "rough": 0.6},
+  {"name": "crumbs", "kind": "strew", "where": [0], "shape": "crumb", "size": 0.13, "count": 900, "cover": 0.4, "pick": "light", "tone": [255, 250, 228], "rough": 0.7}
+ ]
+}

@@ -5,9 +5,11 @@
 #include <cstring>
 #include "grains.hpp"
 #include "layers.hpp"
+#include "moist.hpp"
+#include "retouch.hpp"
 
 namespace {
-constexpr uint32_t MAGIC = 0x3147464b, MOST = 420000;
+constexpr uint32_t MAGIC = 0x3147464b, SKIN = 0x534b494e, TOUCH = 0x48435452, MOST = 420000;
 [[noreturn]] void fail(const char* why) {
     std::fprintf(stderr, "forge: %s\n", why);
     std::exit(1);
@@ -89,15 +91,89 @@ void send(const Mesh& m) {
     for (const auto& f : m.faces) corners.insert(corners.end(), f.begin(), f.end());
     write(corners);
 }
+/** The other job: one picture of a dish in, and how wet each spot of it is out. */
+int skin() {
+    Skin one;
+    one.size = whole(1024), one.wet = number();
+    if (one.size < 64 || one.wet < 0 || one.wet > 1) fail("impossible skin");
+    // Four bytes for each spot: red, green, blue, and how rough. Then one for how wet it may be.
+    const size_t count = size_t(one.size) * one.size;
+    const auto spots = read<uint8_t>(count * 4);
+    one.food = read<uint8_t>(count);
+    for (size_t i = 0; i < count; i++) {
+        const uint8_t* s = &spots[i * 4];
+        one.colour.push_back({s[0] / 255., s[1] / 255., s[2] / 255.});
+        one.rough.push_back(s[3] / 255.);
+    }
+    std::vector<uint8_t> result;
+    for (const Moist& m : moisten(one))
+        for (const double v : {m.film, m.rough, m.liquid}) result.push_back(uint8_t(std::lround(std::clamp(v, 0., 1.) * 255)));
+    write(result);
+    if (std::fflush(stdout)) fail("cannot write");
+    return 0;
+}
+std::vector<V3> picture(uint32_t size) {
+    const auto bytes = read<uint8_t>(size_t(size) * size * 3);
+    std::vector<V3> spots;
+    spots.reserve(bytes.size() / 3);
+    for (size_t i = 0; i < bytes.size(); i += 3) spots.push_back({bytes[i] / 255., bytes[i + 1] / 255., bytes[i + 2] / 255.});
+    return spots;
+}
+void send(const std::vector<V3>& spots) {
+    std::vector<uint8_t> bytes;
+    bytes.reserve(spots.size() * 3);
+    for (const V3& s : spots)
+        for (int k = 0; k < 3; k++) bytes.push_back(uint8_t(std::lround(std::clamp(s[k], 0., 1.) * 255)));
+    write(bytes);
+}
+/** The last job: one picture of a dish and all of its pieces in, the picture and its corners retouched out. */
+int touchUp() {
+    Sheet sheet;
+    sheet.size = whole(2048), sheet.less = whole(2048);
+    Touch touch;
+    touch.seed = int(whole());
+    touch.depth = number(), touch.fine = number(), touch.broad = number(), touch.fat = number();
+    for (V3& gain : touch.gain) gain = vector();
+    touch.colour = number(), touch.contrast = number();
+    if (sheet.size < 64 || sheet.less < 64) fail("impossible sheet");
+    for (const double v : {touch.depth, touch.fine, touch.broad, touch.fat + 1, touch.colour, touch.contrast})
+        if (v < 0 || v > 4) fail("impossible retouch");
+    const uint32_t count = whole(64);
+    std::vector<Mesh> meshes(count);
+    std::vector<Garment> all;
+    for (uint32_t i = 0; i < count; i++) {
+        const Worn worn = Worn(whole(2));
+        meshes[i] = mesh();
+        all.push_back({&meshes[i], worn});
+    }
+    sheet.colour = picture(sheet.size), sheet.bumps = picture(sheet.size), sheet.shine = picture(sheet.less);
+    for (V3& n : sheet.bumps) n = unit(n * 2 - V3{1, 1, 1}, {0, 0, 1});
+    retouch(all, sheet, touch);
+    for (V3& n : sheet.bumps) n = n * .5 + V3{.5, .5, .5};
+    send(sheet.colour), send(sheet.bumps), send(sheet.shine);
+    for (const Garment& one : all)
+        if (one.worn == Worn::CORNERS) {
+            std::vector<float> colours;
+            for (const Point& p : one.mesh->points)
+                for (int k = 0; k < 3; k++) colours.push_back(float(p.color[k]));
+            write(colours);
+        }
+    if (std::fflush(stdout)) fail("cannot write");
+    return 0;
+}
 }  // namespace
 
 int main() {
-    if (whole(UINT32_MAX) != MAGIC) fail("not a forge job");
+    const uint32_t job = whole(UINT32_MAX);
+    if (job == SKIN) return skin();
+    if (job == TOUCH) return touchUp();
+    if (job != MAGIC) fail("not a forge job");
     const int seed = int(whole());
     Bake light;
     light.rays = whole(4096), light.inner = whole(4096), light.reach = number();
     const uint32_t table = whole(256);
-    const double span = number();
+    const double span = number(), seat = number();
+    if (seat < 0 || seat > 1) fail("impossible shadow");
     const uint32_t count = whole(64);
     std::vector<Mesh> meshes(count);
     std::vector<Body> bodies;
@@ -122,6 +198,6 @@ int main() {
     for (uint32_t i = 0; i < layers; i++) lay(meshes, solid, layer(count), seed + int(i) * 211);
     bake(bodies, light);
     for (const Mesh& m : meshes) send(m);
-    if (table) write(ground(bodies, table, light.rays, span));
+    if (table) write(ground(bodies, table, light.rays, span, seat));
     if (std::fflush(stdout)) fail("cannot write");
 }

@@ -1,0 +1,14 @@
+{
+ "layers": [],
+ "bodies": [
+  {"name": "bean", "kind": "log", "where": [22, 41, 20, 35, 24, 45, 29, 30, 18, 33, 12, 15, 40, 38, 27, 11, 23, 17, 10, 14, 16, 31, 36, 28, 34, 26, 37, 25, 32, 8, {"parts": [13], "less": [43]}, 21], "rough": 0.34, "crag": 0.008, "tall": 0.95, "sink": 0.45, "side_tone": [226, 168, 94], "fit": "hull", "finish": "wet"},
+  {"name": "pork", "kind": "slab", "where": [[6, 3], [7, 4]], "high": 2.2, "sink": 0.45, "rough": 0.3, "crag": 0.02, "mixed": 1},
+  {"name": "chorizo", "kind": "slab", "where": [1, 2], "fit": "oval", "high": 2.2, "sink": 0.5, "round": 0.2, "rough": 0.33, "crag": 0.03, "edge": 0.18},
+  {"name": "morcilla", "kind": "slab", "where": [0], "fit": "oval", "high": 2.2, "sink": 0.45, "round": 0.2, "rough": 0.5, "crag": 0.03, "edge": 0.12, "finish": "meat"},
+  {"name": "lug", "kind": "lug", "where": [{"line": [[75, 545], [40, 600], [8, 665], [5, 770], [25, 850], [60, 915], [110, 900], [110, 560]]}, {"line": [[1560, 560], [1600, 620], [1632, 690], [1632, 790], [1605, 880], [1570, 930], [1520, 900], [1520, 570]]}]},
+  {"name": "paprika", "kind": "strew", "where": [{"circle": [830, 820, 600]}], "shape": "crumb", "size": 0.07, "count": 260, "cover": 1, "tone": [190, 70, 20], "rough": 0.4}
+ ],
+ "rise": 1.7,
+ "bank": 1.15,
+ "wet": 0.9
+}

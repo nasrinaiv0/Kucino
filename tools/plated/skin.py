@@ -106,6 +106,17 @@ def unlit(picture, within, broad=.45, shine=.75):
     return seen + (calm * 1.06 - seen) * (smooth(spot, 1.2) * shine)[..., None]
 
 
+def tinted(picture, tint):
+    """Makes red, green and blue lighter or darker by these shares. Black stays black and white stays white.
+
+    The app's light gives food back a little darker and stronger than its photograph. `tint` in
+    dishes.json is what was measured to be missing, seen from above."""
+    if not tint:
+        return picture
+    x, by = picture.clip(0, 255) / 255, np.array(tint[::-1], float)
+    return 255 * x * by / (1 + (by - 1) * x)
+
+
 def crisp(picture, by=.45):
     soft = np.stack([smooth(picture[..., i], 1.3) for i in range(3)], -1)
     return (picture + by * (picture - soft)).clip(0, 255)
