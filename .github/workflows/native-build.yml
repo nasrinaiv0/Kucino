@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       platform:
-        description: Which app. iOS uses a Mac, which costs far more per minute.
+        description: Which app, or pictures of the iPhone app on simulators of an iPhone, an iPad and an iPhone Duo.
         type: choice
-        options: [android, ios, both]
+        options: [android, ios, both, pictures]
         default: android
       build:
         description: Build number, the same for both apps. 1 the first time, then one more than the last number a store has seen.
@@ -39,7 +39,7 @@ concurrency:
 jobs:
   android:
     name: Android AAB
-    if: inputs.platform != 'ios'
+    if: inputs.platform == 'android' || inputs.platform == 'both'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: ${{ inputs.sign && 'app-stores' || '' }}
@@ -76,7 +76,7 @@ jobs:
 
   ios:
     name: iOS archive
-    if: inputs.platform != 'android'
+    if: inputs.platform == 'ios' || inputs.platform == 'both'
     # The Mac and the Xcode the owner's other two apps build with. Apple takes uploads from Xcode 26 or later.
     runs-on: xcode-27
     timeout-minutes: 45
@@ -147,3 +147,33 @@ jobs:
           test "$GITHUB_REF" = refs/heads/main
           sh apps/native/ios/testflight.sh artifacts/Kucino-signed.ipa
           echo "Build $IOS_BUILD was uploaded. Apple needs some minutes before it shows under TestFlight. Nothing was sent to App Review." >> "$GITHUB_STEP_SUMMARY"
+
+  # The app as it looks on Apple's simulators, with the live site in it. No secret, nothing signed.
+  # Each device gets a Mac of its own: a second simulator on the same one can stall (seen in Vayad).
+  pictures:
+    name: Pictures (${{ matrix.device }})
+    if: inputs.platform == 'pictures' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad, Duo]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Photograph the app on the simulator
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: bash tests/native/pictures/take.sh "$DEVICE"
+      # Also when it failed: the picture of the fault is what is wanted then.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: kucino-pictures-${{ matrix.device }}
+          path: artifacts/pictures/${{ matrix.device }}
+          if-no-files-found: error
+          retention-days: 7

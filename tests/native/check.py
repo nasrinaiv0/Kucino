@@ -1,5 +1,8 @@
 """Host checks. No SDK, device, emulator, network or signing needed."""
 import argparse
+import contextlib
+import importlib.util
+import io
 import json
 import os
 import plistlib
@@ -145,7 +148,13 @@ class TestNative(unittest.TestCase):
         self.assertEqual((inputs["sign"]["default"], inputs["testflight"]["default"]), (False, False))
         self.assertEqual(inputs["platform"]["default"], "android")
         self.assertNotIn("default", inputs["build"])
-        self.assertEqual(set(workflow["jobs"]), {"android", "ios"})
+        jobs = workflow["jobs"]
+        self.assertEqual(set(jobs), {"android", "ios", "pictures"})
+        # The job that takes pictures is given nothing: no secret, no environment, no signing.
+        pictures = jobs.pop("pictures")
+        self.assertNotIn("environment", pictures)
+        self.assertNotIn("secrets.", json.dumps(pictures))
+        self.assertIn("github.event.repository.private == false", pictures["if"])
         used = {}
         for job in workflow["jobs"].values():
             for step in job["steps"]:
@@ -268,7 +277,8 @@ class TestNative(unittest.TestCase):
             # Once as the simulator's demo and once as the app people install, whose module is named
             # after the product and which is given the live address.
             demo = ["-module-name", "KucinoDemo"]
-            for module in (demo, ["-module-name", STORE["name"], "-D", "KUCINO_STORE"]):
+            store = ["-module-name", STORE["name"], "-D", "KUCINO_STORE"]
+            for module in (demo, store, [*store, "-D", "KUCINO_PICTURES"]):
                 run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
                     *module, "-I", directory, *copies)
             # Once more as Xcode 26 reads it, which knows nothing of the iPhone Duo.
@@ -276,6 +286,67 @@ class TestNative(unittest.TestCase):
                 copy.write_text(copy.read_text().replace("#if compiler(>=6.4)", "#if false"))
             run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
                 *demo, "-I", directory, *copies)
+
+    def test_pictures(self):
+        """The test that photographs the app, against stand-ins too, and what it may never touch."""
+        folder = HERE / "pictures"
+        with tempfile.TemporaryDirectory() as directory:
+            module = Path(directory) / "XCTest.swiftmodule"
+            run("swiftc", "-module-cache-path", directory, "-swift-version", "5", "-parse-as-library", "-emit-module",
+                "-module-name", "XCTest", "-o", module, HERE / "apple/XCTest.swift")
+            for hinge in ([], ["-D", "HINGE"]):
+                run("swiftc", "-module-cache-path", directory, "-swift-version", "5", "-parse-as-library",
+                    "-warnings-as-errors", "-typecheck", "-module-name", "Pictures", "-I", directory, *hinge,
+                    folder / "PicturesTests.swift")
+        # The helper is compiled out of every app that people get.
+        helper = (IOS / "Pictures.swift").read_text()
+        self.assertTrue(helper.startswith("#if KUCINO_PICTURES\n") and helper.endswith("#endif\n"))
+        app = (IOS / "App.swift").read_text()
+        kept = re.sub(r"(?ms)^ *#if KUCINO_PICTURES\n.*?^ *#(?:else|endif)\n", "", app)
+        self.assertGreater(app.count("Pictures."), 0)
+        self.assertNotIn("Pictures.", kept)
+        for name in ("archive.sh", "build.sh", "testflight.sh", "Kucino.xcodeproj/project.pbxproj"):
+            self.assertNotIn("KUCINO_PICTURES", (IOS / name).read_text(), name)
+        self.assertNotIn("KUCINO_PICTURES", (ROOT / "codemagic.yaml").read_text())
+        for path in (ROOT / ".github/workflows").glob("*.yml"):
+            self.assertNotIn("KUCINO_PICTURES", path.read_text(), path.name)
+        self.assertIn(STORE["id"], (folder / "PicturesTests.swift").read_text())
+        # It opens the app as the browser tests do: past the welcome and the first questions.
+        for key in re.findall(r"name: '(kucino-[a-z-]+)', value", (ROOT / "playwright.config.ts").read_text()):
+            self.assertIn(f"'{key}'", helper)
+
+    def test_picture_simulators(self):
+        """Which simulator is taken, and that only one that stalls is started again."""
+        spec = importlib.util.spec_from_file_location("simulator", HERE / "pictures/simulator.py")
+        simulator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(simulator)
+
+        def device(name, udid, available=True):
+            return {"name": name, "udid": udid, "isAvailable": available}
+        start = "com.apple.CoreSimulator.SimRuntime."
+        devices = {start + "iOS-27-1-iPhone19-1": [device("iPhone Duo", "older")],
+                   start + "iOS-27-2-iPhone19-1": [device("iPhone Duo", "duo")],
+                   start + "iOS-27-20": [device("iPhone 18 Pro Max", "wrong")],
+                   start + "iOS-27-2": [device("iPhone 18 Pro", "small"), device("iPhone 18 Pro Max", "off", False),
+                                        device("iPhone 18 Pro Max", "phone")]}
+        self.assertEqual(simulator.find(devices, "iPhone Duo", "27.2"), "duo")
+        self.assertEqual(simulator.find(devices, "iPhone 18 Pro Max", "27.2"), "phone")
+        with self.assertRaisesRegex(SystemExit, "iPad"):
+            simulator.find(devices, "iPad Pro 13-inch (M5)", "27.2")
+        calls = []
+
+        def stalls(command, timeout):
+            calls.append(command[2])
+            if calls == ["bootstatus"]:
+                raise subprocess.TimeoutExpired("simctl", timeout)
+        with contextlib.redirect_stdout(io.StringIO()):
+            simulator.boot("phone", stalls)
+        self.assertEqual(calls, ["bootstatus", "shutdown", "bootstatus"])
+
+        def broken(command, timeout):
+            raise subprocess.CalledProcessError(1, "simctl")
+        with self.assertRaises(subprocess.CalledProcessError):
+            simulator.boot("phone", broken)
 
     def test_swift_syntax(self):
         run("swiftc", "-frontend", "-parse", *sorted(IOS.glob("*.swift")))

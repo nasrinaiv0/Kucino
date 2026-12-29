@@ -71,6 +71,7 @@ public enum UIUserInterfaceStyle: Int, Sendable { case unspecified, light, dark 
     open var bottomAnchor: NSLayoutYAxisAnchor { .init() }
     open var leadingAnchor: NSLayoutXAxisAnchor { .init() }
     open var trailingAnchor: NSLayoutXAxisAnchor { .init() }
+    open var accessibilityIdentifier: String?
     open func addSubview(_ view: UIView) {}
     open func insertSubview(_ view: UIView, at index: Int) {}
     open func insertSubview(_ view: UIView, belowSubview other: UIView) {}
@@ -98,6 +99,8 @@ public enum UIUserInterfaceStyle: Int, Sendable { case unspecified, light, dark 
     }
 }
 extension NSObject {
+    @MainActor public var isAccessibilityElement: Bool { get { false } set {} }
+    @MainActor public var accessibilityLabel: String? { get { nil } set {} }
     @MainActor public var accessibilityElementsHidden: Bool { get { false } set {} }
     @MainActor public var accessibilityViewIsModal: Bool { get { false } set {} }
 }

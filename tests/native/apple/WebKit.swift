@@ -26,7 +26,12 @@
     open func compileContentRuleList(forIdentifier: String!, encodedContentRuleList: String!,
                                      completionHandler: (@MainActor (WKContentRuleList?, (any Error)?) -> Void)!) {}
 }
+public enum WKUserScriptInjectionTime: Int { case atDocumentStart, atDocumentEnd }
+@MainActor open class WKUserScript: NSObject {
+    public init(source: String, injectionTime: WKUserScriptInjectionTime, forMainFrameOnly: Bool) {}
+}
 @MainActor open class WKUserContentController: NSObject {
+    open func addUserScript(_ script: WKUserScript) {}
     open func add(_ rules: WKContentRuleList) {}
     open func add(_ handler: any WKScriptMessageHandler, name: String) {}
     open func addScriptMessageHandler(_ handler: any WKScriptMessageHandlerWithReply,
