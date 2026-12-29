@@ -11,9 +11,9 @@ import {
   DEFAULTS,
   noticeNow,
   type Part,
-  readSettings,
+  readPlain,
   type Settings,
-} from '../../../packages/contracts/settings.ts'
+} from '../../../packages/contracts/settings-plain.ts'
 import { type Standing, standing } from '../../../packages/domain/standing.ts'
 import { setLimits, theDoor } from '../account/door.ts'
 import { forget, preference, stored } from '../ui.ts'
@@ -44,7 +44,7 @@ export function firstDay(now = Date.now()): number {
 }
 /** From the device, as the app starts. */
 export function recallPlans() {
-  settings = readSettings(parsed(stored(SET)))
+  settings = readPlain(parsed(stored(SET)))
   known = readKnown(parsed(stored(PLAN)))
 }
 /**
@@ -55,7 +55,7 @@ export function hearPlans(told: { settings?: unknown; plans?: unknown }, signedI
   const plans: unknown = told.plans
   const said = typeof plans === 'object' && plans !== null ? readKnown(Reflect.get(plans, 'known')) : null
   // A server without a project says nothing of settings: everything is as built.
-  settings = readSettings(told.settings)
+  settings = readPlain(told.settings)
   if (!signedIn) known = null
   else if (said) known = said
   if (told.settings === undefined) forget(SET)
