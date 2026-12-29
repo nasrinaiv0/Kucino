@@ -11,4 +11,4 @@ node tools/dish3d/join.ts "$@" || stop "Nothing was joined"
 echo "--- checks"
 node --test --test-reporter=dot tests/unit/plates.test.ts tests/unit/dish3d.test.ts || stop "A check failed"
 git status --short -- content tools/dish3d
-echo "Now write the entry in docs/engineering/change-log.md, run npm run check, and commit all of this together."
+echo "Now write the entry in docs/engineering/change-log.md, run npm run build && npm run check, and commit all of this together."

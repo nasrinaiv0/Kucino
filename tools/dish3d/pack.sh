@@ -19,4 +19,4 @@ echo "--- checks"
 node tools/dish3d/join.ts --check "$D" || stop "A check failed"
 node --test --test-reporter=dot tests/unit/dish3d.test.ts tests/unit/slim.test.ts || stop "A check failed"
 git status --short -- tools/dish3d
-echo "Checked: the files of $D belong together. Still to run before a pull request: npm run typecheck, npm run lint, npm test"
+echo "Checked: the files of $D belong together. Still to run before a pull request: npm run build && npm run check"

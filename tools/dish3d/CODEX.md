@@ -55,8 +55,6 @@ You write one small file per dish: `tools/dish3d/bodies/<dish>.json`. What the t
 
 **Finish.** `bash tools/dish3d/pack.sh <dish>` makes the files for the app (full, light, still picture and their entry) and `<dish>.sheet.jpg`, the sheet with the version that is live now, in `tools/dish3d/ready`, and runs the checks. The app itself does not change yet: the dish goes into it when the work of all builders is joined.
 
-**Packing: not needed yet.** Hand in the `bodies` and `plans` files and the sheet. Packing happens when the work is joined.
-
 ## 4. What makes it look real
 
 - **Too flat is the most common fault.** Everything a hand could pick up is a solid of its own with real sides. Meatball 3 to 4 cm, chicken piece 2 to 4, slice of cake 5 to 7, chip 1.2, rice heap 2.5 to 4, herb leaf 0.1. The low view must look like picture 5.
@@ -111,6 +109,6 @@ In the pull request, for each dish:
 2. The mark, who gave it, and the faults that remain.
 3. What was inferred.
 4. Triangles and megabytes, full and light.
-5. The checks you ran with their results: `npm run typecheck`, `npm run lint`, `npm test`, `python3 -m unittest discover tests/asset-cooked`. None of them has to wait for the joining. A check that you did not run is written down as not run.
+5. The checks you ran with their results: `npm run build` first, for some tests read what it makes, then `npm run typecheck`, `npm run lint`, `npm test`, `python3 -m unittest discover tests/asset-cooked`. None of them has to wait for the joining. A check that you did not run is written down as not run.
 
 Start now with the first three dishes of `queue-codex.txt`: haupia, torrejas de maíz and two-bean chili. Work on one dish until it is right before you begin the next one.

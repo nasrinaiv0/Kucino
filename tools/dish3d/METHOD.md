@@ -222,7 +222,7 @@ Several builders work at the same time. These files hold entries of many dishes,
 | `tools/plated/dishes.json`, `tools/plated/marks.json` | Nobody. They hold the older dishes. A dish made here lives in `bodies/` and `plans/` |
 | `content/menu`, `METHOD.md`, `examples/`, the scripts of this folder | The owner's coordinator |
 
-**Joining.** One person, on the branch where the work of all builders comes together, never two at the same time: `bash tools/dish3d/join.sh <dish...>`, or without names for all that are ready. It compares every file with its entry and every entry with its photograph before it moves the first one. Then it moves the models into `content/plated`, writes `plates.json`, takes the dishes out of their queue and runs the checks. After that come the entry in the change log and `npm run check`.
+**Joining.** One person, on the branch where the work of all builders comes together, never two at the same time: `bash tools/dish3d/join.sh <dish...>`, or without names for all that are ready. It compares every file with its entry and every entry with its photograph before it moves the first one. Then it moves the models into `content/plated`, writes `plates.json`, takes the dishes out of their queue and runs the checks. After that come the entry in the change log and `npm run build && npm run check`. Some tests read what the build makes.
 
 **Bindings.** `content/bindings.json` pins only the recipes with step-by-step cooking and their ingredients (`content/cooked`, `content/raw`). Dishes made here are not in it. So a dish in 3D never changes it, and `tools/bindings.ts` is not run. If a check about bindings fails after your work, something outside this folder was touched: take that back.
 
