@@ -1,5 +1,5 @@
 /**
- * The red border around an ingredient that holds a food people are allergic to, with its name in
+ * The reddish tile of an ingredient that holds a food people are allergic to, with its name in
  * words, so that the colour never says it alone. Whoever named their allergies sees only those,
  * and also, in yellow, what an ingredient from some shops may hold. The server says what is in it.
  */
@@ -31,5 +31,5 @@ export function markHeld(row: HTMLElement, words: HTMLElement, held: Held | unde
   row.classList.add(sure ? 'holds' : 'may-hold')
   const spoken = sure && el('span', 'sr', `${containsName()}: `)
   const says = sure ? listed(allergens) : cautionLine({ kind: 'may', allergens })
-  words.append(el('span', 'held', icon(Warning, 13), el('span', '', spoken, says)))
+  words.append(el('span', 'holds-words', icon(Warning, 13), el('span', '', spoken, says)))
 }

@@ -32,6 +32,7 @@ export function shopWindow(kitchen: Kitchen, { open, origin }: Actions) {
   function away() {
     table?.dispose()
     table = null
+    root.replaceChildren()
   }
   function fill() {
     root.hidden = !wanted || panes() < 2

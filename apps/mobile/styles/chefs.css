@@ -139,12 +139,10 @@
   }
   .back {
     position: absolute;
-    top: 12px;
-    inset-inline-start: 14px;
+    top: calc(var(--corner-top) + var(--top));
+    inset-inline-start: var(--edge, 16px);
     display: grid;
     place-items: center;
-    width: max(46px, var(--tap));
-    height: max(46px, var(--tap));
     border-radius: 50%;
     color: var(--ink);
   }
