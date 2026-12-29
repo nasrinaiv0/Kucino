@@ -6,6 +6,7 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 - **Peking duck,** built piece by piece from the owner's picture: the ring of slices with skin and meat, the scored breast on its band of meat, the plate. The C++ forge was the last step. 80,003 triangles in full, 1.4 MB; 0.9 MB for lighter phones.
 - **Checked beside its photograph** by a separate reviewer: 8 of 10, not a wide pass. Still weak: the skin on the slices is darker than the photograph from behind, and the meat side of the breast is too even. **Inferred:** the height of the breast, its sides and back, and the meat under it. The sauces, the pancakes and the table are not part of the model.
+- **The packer** (`tools/slim.ts`, `tools/mend.ts`): a dish of many small pieces that has more triangles than a phone should turn is thinned further, only as far as it must be, and refused beyond three tenths of a millimetre. A thin leaf whose two sides cancel out, or a corner where the picture runs nowhere, keeps the direction it had; before, such a dish could not be packed. Dishes packed earlier are untouched. Tests: `tests/unit/slim.test.ts`, `mend.test.ts`, 8 of 8.
 
 ## 29 December, signing in without a guest or an admin (Claude)
 

@@ -74,15 +74,18 @@ export function mend(
     if ((is[i] ?? 0) <= GROWN * (was[i] ?? 0)) continue
     const [face, u, v] = [unit(take(out, i)), take(along, i), take(down, i)]
     let normal = take(normals, i)
-    const leans = dot(normal, face) < LEAN
+    // The two sides of a thin leaf that shares its corners cancel out, and then nothing is known.
+    const leans = Math.hypot(...face) > 0.5 && dot(normal, face) < LEAN
     if (leans) {
       normal = face
       normals.set(face, i * 3)
     }
     if (tangents instanceof Float32Array) {
       const hand = dot(cross(normal, u), v) < 0 ? -1 : 1
-      if (leans || hand !== tangents[i * 4 + 3])
-        tangents.set([...unit(plus(u, normal, -dot(u, normal))), hand], i * 4)
+      const flat = unit(plus(u, normal, -dot(u, normal)))
+      // Where the picture does not run anywhere, the direction the corner had is as good as any.
+      if (Math.hypot(...flat) > 0.5 && (leans || hand !== tangents[i * 4 + 3]))
+        tangents.set([...flat, hand], i * 4)
     }
     if (leans) turned++
   }
