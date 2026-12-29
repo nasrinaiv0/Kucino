@@ -97,15 +97,6 @@
     :root[data-bars="head"] .explore .search {
       top: 8px;
     }
-    /* A menu: the way back and the name of the menu are one row. */
-    .table .page-head {
-      margin-top: 0;
-      padding-top: calc(14px + (46px - 2.6rem) / 2);
-      padding-inline-start: 58px;
-    }
-    .table .page-head h1 {
-      font-size: 2.3rem;
-    }
   }
   @media (min-width: 900px) and (min-height: 501px) {
     .collection,

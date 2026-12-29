@@ -278,11 +278,11 @@
   }
   :root[data-bars="right"] :is(.chef, .table) > .back,
   :root[data-bars="right"] .recipe .shelf {
-    right: calc((var(--side) + 48px) / -2);
+    right: calc((var(--side) + var(--corner)) / -2);
   }
   :root[data-bars="left"] :is(.chef, .table) > .back,
   :root[data-bars="left"] .recipe .shelf {
-    left: calc((var(--side) + 48px) / -2);
+    left: calc((var(--side) + var(--corner)) / -2);
   }
   :root:is([data-bars="left"], [data-bars="right"]) .table .page-head {
     margin-top: 0;

@@ -108,15 +108,15 @@
       flex-direction: column-reverse;
       justify-content: flex-end;
       top: calc(12px + var(--top));
-      inset-inline: calc((var(--side) + var(--tap)) / -2) auto;
-      width: var(--tap);
+      inset-inline: calc((var(--side) + var(--corner)) / -2) auto;
+      width: var(--corner);
       height: auto;
     }
     .page:has(.tabs) > .top > .top-name {
       display: none;
     }
     .page .dock > .seat {
-      top: calc(var(--top) + 2 * var(--tap) + 28px);
+      top: calc(var(--top) + 2 * var(--corner) + 28px);
     }
   }
   /* A Duo has the tabs low at its side: above them are the camera, the clock and the page's buttons. */
@@ -133,7 +133,7 @@
       flex-direction: column-reverse;
       justify-content: flex-end;
       top: calc(max(8px, var(--clear)) + var(--top));
-      width: var(--tap);
+      width: var(--corner);
       height: auto;
     }
     .top-name {
@@ -146,11 +146,11 @@
   }
   :root[data-bars="right"] .top {
     inset-inline: auto;
-    right: calc((var(--side) + var(--tap)) / -2);
+    right: calc((var(--side) + var(--corner)) / -2);
     left: auto;
   }
   :root[data-bars="left"] .top {
-    left: calc((var(--side) + var(--tap)) / -2);
+    left: calc((var(--side) + var(--corner)) / -2);
     right: auto;
   }
 

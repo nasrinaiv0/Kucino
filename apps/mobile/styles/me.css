@@ -22,13 +22,6 @@
   :is(.profile, .settings) .page-scroll {
     --foot: max(14px, var(--bottom));
   }
-  /* The gear is as large as the round arrow on the other side, as far from the edge, and level with it. */
-  .profile .gear {
-    width: max(46px, var(--tap));
-    height: max(46px, var(--tap));
-    margin-top: 4px;
-    margin-inline-end: calc(14px - var(--edge));
-  }
   /* Where it is kept: one sentence, and after its last word the way to the page that says the rest. */
   .me-kept {
     max-width: 34rem;

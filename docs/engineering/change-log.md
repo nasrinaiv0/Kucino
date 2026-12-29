@@ -14,16 +14,34 @@ Newest first from here on: the entries below the first group are in the order th
 - Not looked at on a real iPad, foldable or iPhone Duo; the bend was told to the page by the test.
 - Tests: `tests/e2e/wide.spec.ts`.
 
-## 29 December, a layout for every screen, and a red border on allergens (Claude)
+## 29 December, corner buttons in one place (Claude)
 
-- Owner, 29 December: different layouts for tablet, iPad, foldable phone and iPhone Duo; nothing overlaps; use the whole screen; the chat in two columns with the presentation at the left; settings organised; a red border on an ingredient that contains an allergen.
+The owner, with a screen recording of Explore, "Me" and Settings: "the settings and the me icon is not aligned".
+
+- **One place and one size.** The person on Explore stood 4 px higher, 6 px further in and 2 px smaller than the gear on "Me", so it jumped when one page followed the other. The person, the gear, the filter and the round arrow now share `--corner` and `--corner-top` (`styles/bars.css`), and stand in line with the title and the cards.
+- **The arrow stays below the clock.** With a notch the arrow of "Me", Settings and the menus did not count the status bar and would have lain under the clock in the installed app.
+- **Names of allergens on one line.** They lie at the foot of every tile, so in one row they stand side by side ("make it fixed placement at the bottom to align them together").
+- **A tab that did not open.** The words on an allergen tile were called `held`, as is the bar of tabs while a finger is on it, and took its layout: a tap on "AI Plan" could open Chefs. Never published; the words have a name of their own.
+
+Tests: `corner.spec.ts` (new, phone and tablet with a notch), `desk.spec.ts`, `facts.spec.ts`, `apart.spec.ts`.
+
+## 29 December, a layout for every screen, and a reddish tile on allergens (Claude)
+
+- Owner, 29 December: different layouts for tablet, iPad, foldable phone and iPhone Duo; nothing overlaps; use the whole screen; the chat in two columns with the presentation at the left; settings organised; a mark on an ingredient that contains an allergen, first as a red border, then as a reddish background instead.
 - **Where the tabs stand** (`apps/mobile/shell/shape.ts`, `room.ts`, `styles/room.css`): at the foot of a phone, named at the top of an iPad, as a rail beside the page on Android tablets, opened foldables, desks and a phone on its side, and on the camera's side of an iPhone Duo. The page decides by its window; the phone app may say more (`room:<bars>:<clear>:<fold>`).
 - **Two panes** from 840 px (`styles/desk.css`). Chat: the dish in 3D, the plan and the week at the first side, the talk at the other (`plan/window.ts`, `plan/live.ts`; one dish is drawn at a time). Settings: the list stays, and what is opened stands beside it, also the legal pages and the help (`settings/desk.ts`). Planner: all seven days on the screen.
 - **The chat is fetched when it is opened** and kept for offline use, which takes it out of the code before the app opens.
 - **Nothing floats over anything else.** Explore's search row is the head once the large name has left, and a page fades out before it reaches what floats. `tests/e2e/apart.spec.ts` measures it on 15 pages in 8 sizes.
-- **Red border** (`apps/mobile/facts/held.ts`, `packages/domain/allergen-lines.ts`): every ingredient with an allergen has one, with the allergen in words. Whoever named allergies sees only those, and in yellow what may be in it. The rules read the ingredient's name and need a food expert (review request, section 60). They found one fact the dishes lacked: chestnuts in matcha anmitsu.
+- **Reddish tile** (`apps/mobile/facts/held.ts`, `packages/domain/allergen-lines.ts`): every ingredient with an allergen stands on one, with the allergen in words. Whoever named allergies sees only those, and on yellow what may be in it. The rules read the ingredient's name and need a food expert (review request, section 60). They found one fact the dishes lacked: chestnuts in matcha anmitsu.
 - Not looked at on a real iPad, foldable or iPhone Duo.
 - Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
+
+## 29 December, two faults seen on an iPhone (Claude)
+
+- **A glowing box around "Get ready"** and other headings. A heading takes the focus so that a screen reader begins there; Safari then drew the mark that belongs to buttons. Now nothing that cannot be pressed is marked. Buttons and fields keep theirs.
+- **The head of Explore lay over the search field** after scrolling. The search row is now the head once the large name has left, and what is scrolled fades out before it reaches it.
+- Seen in Chromium only, not yet on the phone.
+- Tests: `tests/e2e/focus.spec.ts`, `tests/e2e/apart.spec.ts` (15 pages in 8 sizes at 5 places each).
 
 ## 29 December, the apps tell the page where the tabs, the camera and the bend are (Claude)
 

@@ -78,24 +78,34 @@ test('the facts fit a very small phone in a long language', async ({ page }) => 
   expect(wide).toEqual([])
 })
 
-test('an ingredient that holds an allergen has a red border and says which', async ({ page }) => {
+test('an ingredient that holds an allergen stands on a reddish tile and says which', async ({ page }) => {
   await page.goto('/#/recipe/adobo')
   const soy = page.locator('.ingredients li').filter({ hasText: 'Soy sauce' })
   await expect(soy).toHaveClass(/\bholds\b/)
-  await expect(soy.locator('.held')).toContainText('Soy, gluten')
-  expect(await soy.evaluate((row) => getComputedStyle(row).outlineStyle)).toBe('solid')
+  await expect(soy.locator('.holds-words')).toContainText('Soy, gluten')
+  // Redder than the tile beside it, and without a line around it.
+  const tone = (row: Element) => {
+    const { backgroundColor, outlineStyle } = getComputedStyle(row)
+    return { backgroundColor, outlineStyle }
+  }
+  const [marked, plain] = [
+    await soy.evaluate(tone),
+    await page.locator('.ingredients li').filter({ hasText: 'Garlic' }).evaluate(tone),
+  ]
+  expect(marked.outlineStyle).toBe('none')
+  expect(marked.backgroundColor).not.toBe(plain.backgroundColor)
   await expect(page.locator('.ingredients li').filter({ hasText: 'Garlic' })).not.toHaveClass(/holds/)
   await page.goto('/#/dish/masala_dosa')
   const ghee = page.locator('.needs li').filter({ hasText: 'Ghee' }).first()
   await expect(ghee).toHaveClass(/\bholds\b/)
-  await expect(ghee.locator('.held')).toContainText('Milk')
+  await expect(ghee.locator('.holds-words')).toContainText('Milk')
 })
 test('whoever named an allergy sees only that one, and in yellow where it may be in it', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kucino-food', '{"allergies":["sulphites"]}'))
   await page.goto('/#/recipe/adobo')
   const vinegar = page.locator('.ingredients li').filter({ hasText: 'vinegar' })
   await expect(vinegar).toHaveClass(/\bmay-hold\b/)
-  await expect(vinegar.locator('.held')).toContainText('May have sulphites')
+  await expect(vinegar.locator('.holds-words')).toContainText('May have sulphites')
   await expect(page.locator('.ingredients li').filter({ hasText: 'Soy sauce' })).not.toHaveClass(
     /holds|may-hold/,
   )
