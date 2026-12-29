@@ -20,7 +20,7 @@ import { forget, preference, stored } from '../ui.ts'
 
 const FIRST = 'kucino-first-day'
 const SET = 'kucino-owner-set'
-const PLAN = 'kucino-plan'
+const PLAN = 'kucino-premium'
 let settings: Settings = DEFAULTS
 let known: Known | null = null
 let heard: (() => void)[] = []
@@ -64,10 +64,15 @@ export function hearPlans(told: { settings?: unknown; plans?: unknown }, signedI
   else forget(PLAN)
   for (const tell of heard) tell()
 }
-/** Signed out, or another person: what was known of the plan goes. */
-export function forgetPlan() {
+/**
+ * Signed out, or another person: what was known of the plan goes. With "Erase my data" (`all`)
+ * the owner's settings kept here go too; the server says them again at the next start. The first
+ * day stays, or erasing would begin the free days again.
+ */
+export function forgetPlan(all = false) {
   known = null
   forget(PLAN)
+  if (all) forget(SET)
 }
 /** Called whenever the settings or the plan may have changed. */
 export function onPlans(tell: () => void) {

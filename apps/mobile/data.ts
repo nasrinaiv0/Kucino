@@ -515,6 +515,7 @@ export class Kitchen {
     forget(LOVED)
     forget(COOKED)
     forget(HOLDER)
+    forgetPlan(true)
     this.#left = true
     if (number) this.#channel?.postMessage({ erased: number })
     await this.purge()

@@ -94,7 +94,8 @@ test('a hidden dish is not served to anybody, and what is no dish is dropped fro
   ]
   for (const path of asks) assert.equal(code(await browser.ask(path)), '404 unavailable', path)
   await browser.signIn(supabase, ANA)
-  for (const path of asks) assert.equal(code(await browser.ask(path)), '404 unavailable', `signed in: ${path}`)
+  for (const path of asks)
+    assert.equal(code(await browser.ask(path)), '404 unavailable', `signed in: ${path}`)
   assert.equal(code(await begin(browser, adobo)), '404 unavailable')
   // The budget plan is made of the dishes that are left.
   const other = opened.cards[0]
