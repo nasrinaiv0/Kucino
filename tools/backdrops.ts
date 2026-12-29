@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import sharp from 'sharp'
 import { z } from 'zod'
 import { MINI } from './crop.ts'
+import { kept } from './menu.ts'
 import { contrastWithWhite } from './tone.ts'
 
 /** Pixels across: at most twice what is shown. The large ones are for the counter, the rest for a grid. */
@@ -23,10 +24,12 @@ const DISH = [
 export const cardStills = (dish: string, still: Buffer, emit: Emit, stamp: Stamp) =>
   Promise.all(
     DISH.map(async ({ width, quality }) => {
-      const image = await sharp(still)
-        .resize(width)
-        .webp({ quality, alphaQuality: 80, effort: 6, smartSubsample: true })
-        .toBuffer()
+      const how = { quality, alphaQuality: 80, effort: 6, smartSubsample: true }
+      // Made once for a still and these settings, then used again by every later build.
+      const image = await kept(
+        `card-${width}-${stamp(still)}-${stamp(Buffer.from(JSON.stringify(how)))}`,
+        () => sharp(still).resize(width).webp(how).toBuffer(),
+      )
       return emit(`card-${dish}-${stamp(image)}.webp`, image)
     }),
   )
@@ -47,10 +50,10 @@ const scenes = z.record(
   }),
 )
 export async function backdropLibrary(directory: string, emit: Emit, stamp: Stamp) {
-  const kept = scenes.parse(JSON.parse(await readFile(join(directory, 'scenes.json'), 'utf8')))
+  const known = scenes.parse(JSON.parse(await readFile(join(directory, 'scenes.json'), 'utf8')))
   const files = new Set((await readdir(directory)).filter((file) => file.endsWith('.webp')))
   const found = new Map<string, readonly [tone: string, card: string, large: string]>()
-  for (const [dish, { table }] of Object.entries(kept)) {
+  for (const [dish, { table }] of Object.entries(known)) {
     if (!files.has(`${dish}.webp`)) throw new Error(`No picture behind ${dish}`)
     const data = await readFile(join(directory, `${dish}.webp`))
     if (data.length > LARGEST) throw new Error(`The picture behind ${dish} is too heavy`)

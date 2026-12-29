@@ -4,6 +4,17 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, a layout for every screen, and a red border on allergens (Claude)
+
+- Owner, 29 December: different layouts for tablet, iPad, foldable phone and iPhone Duo; nothing overlaps; use the whole screen; the chat in two columns with the presentation at the left; settings organised; a red border on an ingredient that contains an allergen.
+- **Where the tabs stand** (`apps/mobile/shell/shape.ts`, `room.ts`, `styles/room.css`): at the foot of a phone, named at the top of an iPad, as a rail beside the page on Android tablets, opened foldables, desks and a phone on its side, and on the camera's side of an iPhone Duo. The page decides by its window; the phone app may say more (`room:<bars>:<clear>:<fold>`).
+- **Two panes** from 840 px (`styles/desk.css`). Chat: the dish in 3D, the plan and the week at the first side, the talk at the other (`plan/window.ts`, `plan/live.ts`; one dish is drawn at a time). Settings: the list stays, and what is opened stands beside it, also the legal pages and the help (`settings/desk.ts`). Planner: all seven days on the screen.
+- **The chat is fetched when it is opened** and kept for offline use, which takes it out of the code before the app opens.
+- **Nothing floats over anything else.** Explore's search row is the head once the large name has left, and a page fades out before it reaches what floats. `tests/e2e/apart.spec.ts` measures it on 15 pages in 8 sizes.
+- **Red border** (`apps/mobile/facts/held.ts`, `packages/domain/allergen-lines.ts`): every ingredient with an allergen has one, with the allergen in words. Whoever named allergies sees only those, and in yellow what may be in it. The rules read the ingredient's name and need a food expert (review request, section 60). They found one fact the dishes lacked: chestnuts in matcha anmitsu.
+- Not looked at on a real iPad, foldable or iPhone Duo.
+- Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
+
 ## 29 December, more dishes in 3D (Claude)
 
 - **Peking duck,** built piece by piece from the owner's picture: the ring of slices with skin and meat, the scored breast on its band of meat, the plate. The C++ forge was the last step. 80,003 triangles in full, 1.4 MB; 0.9 MB for lighter phones.

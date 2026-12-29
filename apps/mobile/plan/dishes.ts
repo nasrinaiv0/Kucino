@@ -24,8 +24,8 @@ const GLYPH = { fits: Check, unsure: Help, over: Warning } as const
 
 /** Up to five dishes on the turning counter, and what the one in front costs. */
 export function dishes({ kitchen, open, turned, keep: save }: Options) {
-  // The card already carries the name in view; this one is for screen readers, as the dish changes.
-  const name = el('h2', 'sr')
+  // A card on the counter carries the name in view. Then this one is only read aloud (plan.css).
+  const name = el('h2', 'dish-name')
   const fit = el('p', 'plan-fit')
   const makes = el('p', 'quiet')
   const count = el('span', 'plan-count')

@@ -785,3 +785,12 @@ Please check, in this order:
   - Licences: the billing library and Play services are under the Android Software Development Kit License, not an open one ([credits](credits.md)).
 - **Not done:** no real account, key, purchase, upload or signing. Xcode never built the Swift: it was checked on Linux against a stand-in for StoreKit written from Apple's documentation. No phone ran either app. No lawyer read the rules quoted in the owner's steps, and Google's policy pages could not be opened.
 
+## 60. Which ingredient holds which allergen (food safety and allergens, Codex's domain)
+
+Owner, 29 December 2026: "add red border in the ingredients if it detects that contains allergen".
+
+- **What it does.** `packages/domain/allergen-lines.ts` reads the English name of each ingredient and says what it contains and what it may contain. The server sends that with every ingredient of a menu recipe (`packages/calculation/draft.ts`); the twelve full recipes take it from their own facts (`apps/api/facts.ts`). `tools/allergy-facts.ts` uses the same rules for the dishes, so an ingredient and its dish cannot disagree.
+- **What people see.** Red and the name for "contains". Yellow and "May have …" only for an allergy somebody chose. An ingredient without a border is not called free of anything; the notice above the list still says to check the label.
+- **Please check, with a food expert:** every rule in the file. They were made by reading, not from a source. Doubtful ones: soy sauce as wheat, hoisin and oyster sauce as wheat, dark chocolate and sausages as "may" for milk, kimchi as "may" for fish and shellfish, rye listed as wheat, "shrimp" standing for all shellfish and squid.
+- **Known gap.** Twelve dishes contain something no ingredient line explains, because it is only seen in the picture or served beside it, such as bread (`tests/unit/allergens.test.ts` lists them). Their notice says it; no line can.
+- Changed content: `content/menu/diet.json`, matcha anmitsu now contains nuts (chestnuts).
