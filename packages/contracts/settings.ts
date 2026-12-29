@@ -1,4 +1,17 @@
 import { z } from 'zod'
+import {
+  DEFAULTS,
+  DISH,
+  LINE,
+  MOST,
+  PALETTES,
+  type Part,
+  type Section,
+  type Settings,
+  THEMES,
+} from './settings-plain.ts'
+
+export * from './settings-plain.ts'
 
 /**
  * What the owner can set in the console, in one catalogue. Every key has a built-in value that is
@@ -7,15 +20,7 @@ import { z } from 'zod'
  * Not here, and never settable: allergy notices, disclaimers, food-safety steps, legal texts, keys
  * and passwords, 3D models and pictures. Those are published with the app.
  */
-export const SECTIONS = ['parts', 'limits', 'dishes', 'notice', 'look', 'plans'] as const
-export type Section = (typeof SECTIONS)[number]
-export const PARTS = [
-  ...(['chat', 'planner', 'hearts', 'voice'] as const),
-  ...(['intro', 'videos', 'healthRing', 'steam'] as const),
-]
-export type Part = (typeof PARTS)[number]
-
-const dish = z.string().regex(/^[a-z0-9_]{1,64}$/)
+const dish = z.string().regex(DISH)
 const dishes = (most: number) =>
   z
     .array(dish)
@@ -24,8 +29,8 @@ const dishes = (most: number) =>
 /** One short line of plain text: no line break, no control character, nothing that looks like markup. */
 const line = z
   .string()
-  .max(140)
-  .regex(/^[^\p{Cc}<>]*$/u)
+  .max(MOST.line)
+  .regex(LINE)
   .transform((text) => text.trim())
 const on = z.boolean()
 
@@ -37,37 +42,31 @@ export const sections = {
   }),
   /** What is kept without a plan: so many hearts, so many planned days. `null`: no limit. With a plan there is none. */
   limits: z.strictObject({
-    hearts: z.int().min(1).max(500).nullable(),
-    days: z.int().min(1).max(7).nullable(),
+    hearts: z.int().min(1).max(MOST.hearts).nullable(),
+    days: z.int().min(1).max(MOST.days).nullable(),
   }),
   /** Dishes by their id in the menu: not shown at all, only with a plan, and the Chef's specials in order. */
-  dishes: z.strictObject({ hidden: dishes(600), premium: dishes(600), picks: dishes(24) }),
+  dishes: z.strictObject({
+    hidden: dishes(MOST.dishes),
+    premium: dishes(MOST.dishes),
+    picks: dishes(MOST.picks),
+  }),
   /** One line on Home, until the end of a day ("2027-01-31"), or with no end. Empty: no line. */
   notice: z.strictObject({ en: line, fil: line, it: line, until: z.iso.date().nullable() }),
   /** How the app looks to somebody who has not chosen yet. */
   look: z.strictObject({
-    palette: z.enum(['cozy', 'mono', 'olive']),
-    theme: z.enum(['system', 'light', 'dark']),
+    palette: z.enum(PALETTES),
+    theme: z.enum(THEMES),
   }),
   /**
    * `required`: after `freeDays` days a plan is needed to go on. Off until there is something to
    * buy: the database refuses to switch it on before a purchase was verified.
    */
-  plans: z.strictObject({ required: on, freeDays: z.int().min(1).max(30) }),
+  plans: z.strictObject({ required: on, freeDays: z.int().min(1).max(MOST.freeDays) }),
 } as const
-export type Settings = { [S in Section]: z.output<(typeof sections)[S]> }
-
-export const DEFAULTS: Settings = {
-  parts: {
-    ...{ chat: true, planner: true, hearts: true, voice: true },
-    ...{ intro: true, videos: true, healthRing: true, steam: true },
-  },
-  limits: { hearts: 20, days: 3 },
-  dishes: { hidden: [], premium: [], picks: [] },
-  notice: { en: '', fil: '', it: '', until: null },
-  look: { palette: 'cozy', theme: 'system' },
-  plans: { required: false, freeDays: 7 },
-}
+/** What the catalogue reads is what the page's own reader is typed to: the two cannot drift apart unseen. */
+type Read = { [S in Section]: z.output<(typeof sections)[S]> }
+export const sameShape: [Read] extends [Settings] ? ([Settings] extends [Read] ? true : never) : never = true
 
 /** One key of one section: what was kept if it can be read, the built-in value if not. */
 function key<T>(reads: z.ZodType<T>, kept: unknown, name: string, builtIn: T): T {
@@ -114,9 +113,4 @@ export function readSettings(kept: unknown): Settings {
       freeDays: key(plans.shape.freeDays, of('plans'), 'freeDays', DEFAULTS.plans.freeDays),
     },
   }
-}
-/** The line of the notice in a language, or nothing: empty, or past its last day (by the day in UTC). */
-export function noticeNow(notice: Settings['notice'], now: number): Settings['notice'] | null {
-  if (notice.until !== null && new Date(now).toISOString().slice(0, 10) > notice.until) return null
-  return notice.en || notice.fil || notice.it ? notice : null
 }
