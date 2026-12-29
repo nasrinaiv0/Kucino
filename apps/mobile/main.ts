@@ -303,12 +303,13 @@ function pageFor(
         back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
       })
     case 'premium':
-      return (
-        plans?.(kitchen, soon, {
-          go,
-          back: stepBack(left?.address ?? ME, t('Back', 'Bumalik', 'Indietro')),
-        }) ?? null
-      )
+      stepped = false
+      if (!plans) return null
+      {
+        const plan = plans(kitchen, soon, { go, before: shownAt })
+        stepped = plan.behind
+        return plan.page
+      }
     case 'unsure':
       return (
         unsure?.(
@@ -433,7 +434,9 @@ async function route(portions?: string, arrival = 0) {
     if (reading) noteBehind(before !== '')
     else if (aside)
       noteBehind(
-        kind === 'settings' || kind === 'account' ? stepped : before !== '' && before === left?.address,
+        kind === 'settings' || kind === 'account' || kind === 'premium'
+          ? stepped
+          : before !== '' && before === left?.address,
       )
     beside = aside
     lastChef = chef
