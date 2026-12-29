@@ -17,7 +17,7 @@ An attacker's session tried the joined branch (812ac52) on a throwaway copy and 
 - **Taking it out again:** `docs/engineering/undo/shop.sql` and `owner.sql`, held to the migrations by a test (undo, then both apply again without an error).
 - **Papers:** [data and API 6a, 6b, 6b-2, 6c](../data-api.md), [review request 57 and 58](review-request.md).
 - **Not verified, said in the review request:** Supabase's own behaviour (`auth.sessions.factor_id`, enrolling below `aal2`, reading `auth.mfa_factors` as `postgres`) is from its source and documentation, not from a run; Vercel behind Cloudflare was not tried, and Cloudflare's pages could not be opened from here.
-- **Checked here:** RESULTS
+- **Checked here:** typecheck clean; lint 50 warnings and no error, none in a file of this work; `npm test` 746 tests, 745 pass in the whole run, and the one that did not (`account-outage`, a test of waiting times) passes alone three times of three; the database tests on a throwaway Postgres 16; the whole build passes with 413 KiB of code before the app opens; in Chromium `owner-console`, `owner-set`, `account`, `plans` and `settings`: 62 of 62.
 
 ## 29 December, in-app purchases joined to the accounts and the owner's tables (Claude)
 
