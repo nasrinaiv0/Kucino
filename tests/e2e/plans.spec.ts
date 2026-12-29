@@ -54,7 +54,7 @@ test('in the free days Kucino opens, and "Me" says from the first day what comes
   await row.click()
   await expect(page.getByRole('heading', { level: 1, name: 'Kucino Premium' })).toBeVisible()
   await expect(page.locator('main')).toContainText('Free for 7 more days')
-  await page.getByRole('link', { name: 'Back' }).click()
+  await page.locator('main .circle.back, main a.back').first().click()
   await expect(page.locator('main.page.profile')).toBeVisible()
 })
 test('after the free days every page asks for a plan, except help, papers and own data', async ({
