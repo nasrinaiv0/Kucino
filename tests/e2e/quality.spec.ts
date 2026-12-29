@@ -40,12 +40,21 @@ test('responsive layouts keep settled objects, labels, controls and the article 
       },
       [scale * 100, scale > 1] as const,
     )
-    // A phone on its side has the dish beside its recipe, as tall as the screen.
-    const share = height <= 500 && width >= 560 ? 1 : 0.3
+    // A phone on its side has the dish beside its recipe, as tall as the screen. An upright tablet
+    // gives it two fifths, and with two panes it is as tall as its row of pictures leaves it.
+    const beside = width >= 840 && height > 500
+    const share = height <= 500 && width >= 560 ? 1 : width >= 600 ? 0.4 : 0.3
+    const pictures = page.locator('.recipe > .photos')
     await expect
       // The top inset pads the app; the floating dock absorbs the bottom one.
-      .poll(async () => Math.abs((await root.boundingBox())?.height ?? 0) - share * (height - 12))
+      .poll(async () => {
+        const dish = await root.boundingBox()
+        const end = beside ? ((await pictures.boundingBox())?.y ?? 0) - 12 : share * (height - 12)
+        return Math.abs((dish?.height ?? 0) - end)
+      })
       .toBeCloseTo(0, 0)
+    // Its pictures never leave it too little.
+    if (beside) expect((await root.boundingBox())?.height).toBeGreaterThan(height / 2)
     await expect.poll(async () => (await frame(page)).frames).toBeGreaterThan(old)
     const state = await settled(page)
     if (!state.f.moveText) expect(state.labels.length).toBeGreaterThan(0)

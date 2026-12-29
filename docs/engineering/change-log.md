@@ -4,6 +4,16 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, the food has a side of its own on wide screens (Claude)
+
+- **Recipes** (`styles/beside.css`, `gallery/beside.ts`): with two panes the dish and its pictures stay large on the first side, and the words, ingredients and steps scroll beside them. The same on a menu dish and a chef's page. "Start cooking" has a row of its own from 600 px and on a closed iPhone Duo, so it covers neither words nor food. On an upright iPad a chef's portrait leads the page, because a face does not fit half of it.
+- **Home** (`styles/wide.css`): the deck is as large as the window allows, the menu tables stand side by side, and the chefs are in one row. **Explore, the menus and the chefs** have three to twelve columns, the search and the filter share one row with the name, and a last row is filled where the number of cards allows it.
+- **Cooking** (`styles/cooking.css`): what goes in is on one side as large pictures; the words, the timers and the buttons are on the other, and only the words scroll. A step that needs nothing shows the dish.
+- **Half open:** like a laptop, the food is above the bend and the words and buttons are below it; like a book, nothing lies on the bend. On an iPhone Duo the way back stands in the strip under the camera.
+- Phones under 600 px and a phone on its side keep their layout.
+- Not looked at on a real iPad, foldable or iPhone Duo; the bend was told to the page by the test.
+- Tests: `tests/e2e/wide.spec.ts`.
+
 ## 29 December, a layout for every screen, and a red border on allergens (Claude)
 
 - Owner, 29 December: different layouts for tablet, iPad, foldable phone and iPhone Duo; nothing overlaps; use the whole screen; the chat in two columns with the presentation at the left; settings organised; a red border on an ingredient that contains an allergen.
