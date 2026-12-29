@@ -42,7 +42,8 @@ const meeting = (page: Page) =>
       return (
         there &&
         floats &&
-        !one.matches('.top-name') &&
+        // A glass or its shadow under two buttons is no part of its own.
+        !one.matches('.top-name, [aria-hidden="true"]') &&
         one.checkVisibility({ opacityProperty: true, visibilityProperty: true })
       )
     })

@@ -1,0 +1,82 @@
+/*
+ * Explore's head. Filters and Me are two drops of glass at the top of the page, and one pill of
+ * two buttons once the search has come up to them (explore/flow.ts). The buttons carry only
+ * their marks. The glass lies behind both and is cut to its outline.
+ */
+@layer flow {
+  .explore .search {
+    /* Room for the button for filters, which is part of the head and only looks as if it stood here. */
+    --beside: calc(var(--corner) + 8px);
+    min-height: var(--corner);
+  }
+  .explore.unfiltered .search {
+    --beside: 0px;
+  }
+  .explore .search input {
+    min-height: var(--corner);
+    border-radius: calc(var(--corner) / 2);
+  }
+  /* On the way up the field is only cut shorter. Arrived it really is, so that words and the
+     cross to clear them stay in sight. */
+  .explore .search label {
+    margin-inline-end: calc(var(--beside) + var(--room, 0px));
+  }
+  .explore .search label,
+  .drops {
+    box-shadow: none;
+  }
+  .explore .top > .circle {
+    position: relative;
+    background: none;
+    pointer-events: auto;
+  }
+  .explore .top > .filter-button,
+  .drops {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+  .drops {
+    height: 340px;
+    pointer-events: none;
+  }
+  .drops.arrived {
+    height: var(--corner);
+  }
+  /* Glass's own edge: light caught in a fine line. There is no other border. */
+  .explore .light,
+  .explore .shade {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .explore .light {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-opacity: 0.85;
+  }
+  .explore .shade {
+    fill: color-mix(in srgb, var(--roast) 15%, transparent);
+    filter: blur(9px);
+    transform: translateY(5px);
+  }
+  .explore .top .shade {
+    inset-inline: auto 0;
+  }
+  :root[data-appearance="dark"] .explore .light {
+    stroke-opacity: 0.32;
+  }
+  :root[data-appearance="dark"] .explore .shade {
+    fill: #00000059;
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .explore .light {
+      stroke: var(--muted);
+    }
+  }
+}

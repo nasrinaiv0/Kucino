@@ -238,3 +238,36 @@ test('retiring one pending edition preserves other meals and clears its own deta
     unrelated: 'private-text',
   })
 })
+
+test('a device that cannot keep the key works without a copy, and stores nothing unsealed', async ({
+  page,
+}) => {
+  // What WebKit does in an iPhone app that has no access to its key chain.
+  await page.addInitScript(() => {
+    const put = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function (value: unknown, key?: IDBValidKey) {
+      if (
+        typeof value === 'object' &&
+        value !== null &&
+        Object.values(value).some((v) => v instanceof CryptoKey)
+      )
+        throw new DOMException('The object can not be cloned.', 'DataCloneError')
+      return put.call(this, value, key)
+    }
+  })
+  await page.goto('/#/explore')
+  await expect(page.getByRole('heading', { level: 1, name: 'Explore' })).toBeVisible()
+  await expect(page.getByText('This did not open')).toHaveCount(0)
+  const kept = await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open('kucino-offline')
+        request.onerror = () => reject(request.error)
+        request.onsuccess = () => {
+          const all = request.result.transaction('secure').objectStore('secure').getAll()
+          all.onsuccess = () => resolve(all.result)
+        }
+      }),
+  )
+  expect(kept).toEqual([])
+})

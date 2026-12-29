@@ -43,14 +43,20 @@ function commit(db: IDBDatabase, token: string | undefined, next: Box | null) {
     const tx = db.transaction('secure', 'readwrite')
     const store = tx.objectStore('secure')
     let matched = false
-    tx.onabort = () => reject(tx.error ?? problem(507, 'offline_write_failed'))
+    let refused: unknown
+    tx.onabort = () => reject(refused ?? tx.error ?? problem(507, 'offline_write_failed'))
     tx.oncomplete = () => resolve(matched)
     const request = store.get('profile')
     request.onsuccess = () => {
       if (request.result?.token !== token) return
       matched = true
-      if (next) store.put(next, 'profile')
-      else store.delete('profile')
+      try {
+        if (next) store.put(next, 'profile')
+        else store.delete('profile')
+      } catch (error) {
+        refused = error
+        tx.abort()
+      }
     }
   })
 }
@@ -132,7 +138,15 @@ export class Vault {
         return result
       }
       const sealed = next ? await seal(bytes, next.generation === generation ? box?.key : undefined) : null
-      if (await commit(this.#db, box?.token, sealed)) return result
+      try {
+        if (await commit(this.#db, box?.token, sealed)) return result
+      } catch (error) {
+        // An iPhone app without access to its key chain cannot keep the key. Kucino then works
+        // without a copy for offline, and never with an unsealed one.
+        if (!(error instanceof DOMException && error.name === 'DataCloneError')) throw error
+        this.#db.close()
+        this.#db = null
+      }
     }
     throw problem(409, 'offline_busy')
   }
