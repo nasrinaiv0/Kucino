@@ -178,6 +178,31 @@ Only where a project is named; without one none of this exists and every answer 
 - What the server holds to by itself: a hidden dish is not in `cards` or `GET /recipes` and answers `404 unavailable` at `GET /recipes/<id>/…`, `GET /menu/<id>` and `POST /cooking-sessions`; a dish in `premium` answers `403 plan_needed` there to whoever has no running plan, and `503 accounts_unavailable` when that cannot be found out (never `plan_needed` on a guess); with `parts.chat` off `POST /plans/generate` is `404 unavailable`, with `parts.planner` off `POST /plans/week` and `/me/week`, with `parts.hearts` off the writes under `/me/bookmarks` (its two reading calls answer `[]`, so a page from before still opens).
 - Once `plans.required` is on: the limits hold signed in too, a running plan lifts them, and after `freeDays` days from the day the account was made a new heart or a new planned day is `403 plan_needed`. Reading, removing, cooking, signing out and deleting the account stay open. The server knows no device, so for somebody not signed in the days are counted by the page alone.
 
+### 6b-2. In-app purchases: `/v1/shop`
+
+Only where the shop's own secret is set as well (`KUCINO_SHOP_WRITER`, [the owner's steps](engineering/store-listing.md#in-app-purchases-the-two-plans)); otherwise every address below is `404 shop_unavailable`. Types in the [shop contract](../packages/contracts/shop.ts). Written by Claude on the owner's word; not reviewed by Codex ([review request 58](engineering/review-request.md)).
+
+| Call | Who | Answer |
+| --- | --- | --- |
+| `POST /shop/accept` with `{"store":"apple","proof":"<the signed transaction>"}` or `{"store":"google","proof":"<the purchase token>","plan":"yearly"}` (`plan` may be left out) | The page of somebody signed in, with the origin, `x-kucino: recipe` and `x-kucino-profile` of every private call. At most 20 kB | `{"plan":"monthly","until":1801440000000,"finish":"2000000000000077","test":false}`. `finish` is Apple's number for the app to finish, `null` for Google. `test` is true for a store's test purchase of a tester |
+| `POST /shop/apple` with `{"signedPayload":"…"}` | Apple's server (App Store Server Notifications, version 2). At most 64 kB | `{"noted":true}` |
+| `POST /shop/google` with a Pub/Sub push | Google's server. At most 20 kB | `{"noted":true}` |
+
+- The page names nobody: the purchase is written for who is signed in, and only if the store's own proof names that same account (`appAccountToken`, Google's obfuscated account id).
+- Refusals of `accept`: `401 sign_in` (a guest), `401 changed_profile`, `400 shop_forged` (not Apple's signature, or Google does not know the token), `403 shop_other_app`, `403 shop_other_person`, `409 shop_taken` (the purchase belongs to another account, and stays theirs), `410 shop_expired`, `410 shop_revoked`, `403 shop_sandbox` (a test purchase of somebody who is no tester), `409 shop_waiting` (not paid yet), `404 shop_unavailable` for a Google proof where no service account is set, `503 shop_unavailable` when the database or Google does not answer.
+- The two addresses for the stores take no sign-in, no cookie and no origin, and are refused with `403 origin` if they carry anything a browser adds. They have a pace of their own (600 a minute for each server, then `429 rate_limit`, and the store comes again). What Apple sends is believed by its signature alone; a push from Google only makes the server ask Google again about a token somebody signed in once brought.
+- A plan that was bought, renewed, refunded or taken back is in `plans.known` of the next `POST /demo`. The server that wrote it forgets what it remembered of that person at once; another server of the hosted copy may answer from its memory for up to a minute more.
+
+In the database (`supabase/migrations/20261229120000_shop.sql`, applied to no project):
+
+| Table (`private`) | Holds | Who can read it |
+| --- | --- | --- |
+| `purchases` | One row for each store purchase: the store, the store's own id of it (Apple's original transaction id, Google's purchase token), the account it belongs to, monthly or yearly, until when, refunded or not, test or not, and when the store said so. No name, address, card or amount | Nobody through the app or the Data API. Only the four functions below, and the owner of the project in Supabase's dashboard |
+| `shop_testers` | The accounts that may use a store's test purchases | The same. Written only in the SQL editor |
+| `shop_door` | One row: the hash of the shop's secret, and when a purchase from a live store was first kept | The same |
+
+`shop_keep`, `shop_find`, `shop_tester` and `shop_proven` are the only way in. Each wants the header `x-kucino-shop` and compares its hash with the kept one; a guest without it, a signed-in person and the project's secret key are all refused. `shop_keep` answers `kept`, `same`, `stale`, `taken` or `nobody`, and sets the person's plan through `private.set_plan` in the same transaction. A deleted account's purchases go with it. `plans.required` can be switched on only after `shop_door` says that a live purchase was kept.
+
 ### 6c. The owner console: `/owner/v1`
 
 A page of its own at `/owner/` with its own server code (`apps/api/owner`), types in the [owner contract](../packages/contracts/owner.ts). Without a project everything under `/owner` is `404`. Not reviewed by Codex. **Every call needs the header `x-kucino: owner`** (reading ones too), `Origin` of the page itself on writes, and JSON bodies of at most 8 kB (30 kB for one section of settings). Every answer has `Cache-Control: no-store`. Errors have the usual shape; `code` is what the console puts into words.

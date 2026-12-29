@@ -2,6 +2,17 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
+## 29 December, in-app purchases joined to the accounts and the owner's tables (Claude)
+
+- **Server:** `/v1/shop/accept` is answered for who is signed in, as the accounts' own door says, and for nobody the page names. `/v1/shop/apple` and `/v1/shop/google` are for the stores' servers: no page, no cookie, their own size limit and their own pace. Without the shop's secret every one of them is `404 shop_unavailable`. The hosted entry reads the same settings; the web host's routes already sent `/v1/…` to the function.
+- **Database** (`supabase/migrations/20261229120000_shop.sql`, applied to no project): the table of purchases, the table of testers, and four functions that open only with a secret whose hash the database keeps. The secret is made in Supabase's SQL editor and pasted into Vercel, nowhere else. A plan is written only through `private.set_plan`; one purchase belongs to one account; a refund ends the plan in the same moment; a deleted account's purchases go with it; "plans are required" now waits for a kept purchase from a live store.
+- **Apple's root** was compared with the certificate file in the npm package `@foxy.io/apple-pay-decrypt` 2.0.1 and with the constant in `app-store-server-api` 1.0.0: the same. A test holds certificate and pin together. Apple's own page is still to be looked at once.
+- **Tests:** every wrong caller of the database functions (`supabase/tests/shop.sql`), and the whole way through the server onto a throwaway Postgres: bought, at once in the plan, another person with the same purchase, refunded by a notice from "Apple", the older notice after the newer, the account deleted.
+- **Checked here:** typecheck clean; lint without errors; `npm test` 720 tests, 715 pass. The five that fail failed before this work on this branch: three want `build/library/index.json`, which this working copy does not have, one more is the recipe journey that needs the same, and one says the plan page's new words are missing from the other languages. Database tests 82 of 82 on a throwaway Postgres 16.
+- **Others' files changed for the new rule:** `supabase/tests/owner.sql`, `supabase/tests/accounts.sql` and `tests/storage/owner-desk.test.ts` (which functions a guest may call; what makes "plans are required" possible), and the function `private.owner_write_settings`, written again in the new migration with one condition changed.
+- **Papers:** [data and API, 6b-2](../data-api.md), [review request 58](review-request.md), [the owner's steps](store-listing.md#in-app-purchases-the-two-plans).
+- **Not done:** nothing was applied to a hosted project, and no store, key or phone was used. The owner console has no button for testers. Google's push is still not checked for its sender.
+
 ## 29 December, the owner console's engine, settings and plans (Claude)
 
 Newest first from here on: the entries below the next one are in the order they were written.
