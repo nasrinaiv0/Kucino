@@ -6,6 +6,13 @@ This charter applies the same responsibility allocation as [Vayad AGENTS.md](htt
 
 ## 1. Ownership
 
+**Owner direction, 29 December 2026: "remember codex will only help to create 3Ds".** This comes before the table and every other sentence in this file that names Codex.
+
+- Codex builds dishes in 3D, only the dishes of its own list (`tools/dish3d/queue-codex.txt`), following `tools/dish3d/METHOD.md`. It changes nothing else: no app pages, backend, database, security, sign-in, payments, recipes, legal texts, builds or releases.
+- Everything the table gives to Codex is Claude's work from now on. The rules and limits of that work stay as they are, and so do the owner's approvals for publishing, signing, store uploads, database changes and costs.
+- Codex does not review Claude's work. A different session than the author reviews it, and the report says that this is not an outside review.
+- The recipe pictures in `content/photos` are not made by anybody until the owner says who does it.
+
 | Domain | Accountable implementation lead |
 | --- | --- |
 | Security, threat modeling, identity/authentication, authorization, household/tenant isolation, privacy, secure AI/tool execution, payment/webhook and supply-chain hardening | Codex |
