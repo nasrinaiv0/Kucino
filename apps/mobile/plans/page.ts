@@ -10,17 +10,22 @@ import { settingsName } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
 import { button, el, fill, icon, t } from '../ui.ts'
 import { choiceOf } from './choice.ts'
+import { daysSaid } from './now.ts'
 import type { Offer, Plans, View } from './view.ts'
 import { dayOf, perTime, planName, troubleSaid } from './words.ts'
 
 export type PlanPage = {
   plans: Plans
-  photo: Pick<Photo, 'src' | 'width' | 'height' | 'focus'>
-  /** Days without a plan that are still left. None: the app goes no further from here. */
-  left: number
+  /** Nothing where the picture has not reached this device yet. */
+  photo: Pick<Photo, 'src' | 'width' | 'height' | 'focus'> | null
+  /** The free days are over: the app goes no further from here. */
+  over: boolean
+  /** Free days left, today included. Nothing where no days are counted. */
+  daysLeft: number | null
   signedIn: boolean
   /** Only while days are left, or for somebody who has a plan. */
   back: HTMLElement | null
+  home: () => void
 }
 const name = () => t('Kucino Premium', 'Kucino Premium', 'Kucino Premium')
 const reason = (glyph: Parameters<typeof icon>[0], words: string) =>
@@ -30,16 +35,14 @@ const page = (address: string, words: string) => {
   link.href = address
   return link
 }
-const home = () => {
-  location.hash = '#/'
-}
 const said = (words: string, role: 'status' | 'alert' = 'status') => {
   const line = el('p', 'plan-said', words)
   line.setAttribute('role', role)
   return line
 }
 
-export function premiumPage({ plans, photo, left, signedIn, back }: PlanPage): Page {
+export function premiumPage(shown: PlanPage): Page {
+  const { plans, photo, over, daysLeft, signedIn, back, home } = shown
   let chosen: Offer['plan'] | null = null
   const body = el('div', 'plan-body')
   const again = () => button('secondary', null, plans.again, t('Try again', 'Subukan muli', 'Riprova'))
@@ -147,7 +150,7 @@ export function premiumPage({ plans, photo, left, signedIn, back }: PlanPage): P
                 'primary',
                 null,
                 () => {
-                  location.hash = '#/account'
+                  location.hash = '#/account/plan'
                 },
                 signInName(),
               ),
@@ -159,9 +162,9 @@ export function premiumPage({ plans, photo, left, signedIn, back }: PlanPage): P
   const title = el(
     'h1',
     '',
-    left > 0
-      ? name()
-      : t('Keep cooking with Kucino', 'Tuloy ang pagluluto sa Kucino', 'Continua a cucinare con Kucino'),
+    over
+      ? t('Keep cooking with Kucino', 'Tuloy ang pagluluto sa Kucino', 'Continua a cucinare con Kucino')
+      : name(),
   )
   title.tabIndex = -1
   const root = el(
@@ -170,14 +173,13 @@ export function premiumPage({ plans, photo, left, signedIn, back }: PlanPage): P
     el(
       'div',
       'page-scroll',
-      el('div', 'plan-photo box', framed(photo)),
+      photo && el('div', 'plan-photo box', framed(photo)),
       el(
         'div',
         'plan-column',
         el('header', 'page-head', title),
-        left > 0
-          ? null
-          : el(
+        over
+          ? el(
               'p',
               'plan-over',
               t(
@@ -185,7 +187,8 @@ export function premiumPage({ plans, photo, left, signedIn, back }: PlanPage): P
                 'Tapos na ang mga libreng araw mo. Walang nawala.',
                 'I tuoi giorni gratis sono finiti. Non hai perso nulla.',
               ),
-            ),
+            )
+          : daysLeft !== null && el('p', 'plan-over', daysSaid(daysLeft)),
         el(
           'ul',
           'plan-reasons',

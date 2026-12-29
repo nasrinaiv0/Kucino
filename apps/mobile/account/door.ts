@@ -20,8 +20,9 @@ export function readDoor(kept: unknown): Door {
   const accounts = Reflect.get(kept, 'accounts') === true
   const person: unknown = Reflect.get(kept, 'person')
   const email: unknown = typeof person === 'object' && person !== null ? Reflect.get(person, 'email') : null
-  if (!accounts || typeof email !== 'string') return { ...closed(), accounts }
-  return { ...closed(), accounts, person: { email } }
+  const id: unknown = typeof person === 'object' && person !== null ? Reflect.get(person, 'id') : null
+  if (!accounts || typeof email !== 'string' || typeof id !== 'string') return { ...closed(), accounts }
+  return { ...closed(), accounts, person: { id, email } }
 }
 /**
  * What this person may keep at most, or nothing where there is no limit. The numbers are the

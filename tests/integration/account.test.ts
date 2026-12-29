@@ -96,7 +96,7 @@ test('a code signs in; the page gets cookies it cannot read, and no token', asyn
   assert.match(mailed ?? '', /^[0-9]{8}$/)
   const entered = await page.ask('/v1/account/enter', 'POST', { email: ANA, code: mailed })
   assert.equal(entered.status, 200, entered.text)
-  assert.deepEqual(entered.json, { account: supabase.id(ANA), person: { email: ANA } })
+  assert.deepEqual(entered.json, { account: supabase.id(ANA), person: { id: supabase.id(ANA), email: ANA } })
   assert.deepEqual(
     entered.cookies.map((one) => one.replace(/=[^;]+/, '=…').replace(/Max-Age=\d+/, 'Max-Age=n')),
     [
@@ -108,7 +108,7 @@ test('a code signs in; the page gets cookies it cannot read, and no token', asyn
   assert.equal((await page.ask('/v1/me/bookmarks')).status, 401)
   page.profile = supabase.id(ANA) ?? ''
   const signed = await page.open()
-  assert.deepEqual([signed.account, signed.person], [supabase.id(ANA), { email: ANA }])
+  assert.deepEqual([signed.account, signed.person], [supabase.id(ANA), { id: supabase.id(ANA), email: ANA }])
   assert.deepEqual((await page.ask('/v1/me/bookmarks')).json, [])
 
   // A code is used once. Ten minutes on, the same wrong code is an old one.

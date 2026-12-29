@@ -2,13 +2,13 @@ import {
   type Accepted,
   type Bought,
   type Failure,
-  news,
   type Offer,
   type Order,
   type Plan,
   REFUSALS,
   type Refusal,
-} from '../../../packages/contracts/shop.ts'
+  readNews,
+} from '../../../packages/contracts/shop-plain.ts'
 
 /**
  * Buying a plan, as the plan page sees it: one state at a time and nothing about how it looks.
@@ -132,9 +132,8 @@ export class Shop {
   }
 
   #hear(said: unknown) {
-    const read = news.safeParse(said)
-    if (!read.success) return
-    const heard = read.data
+    const heard = readNews(said)
+    if (!heard) return
     const offers = this.#offers
     if ('bought' in heard) return void this.#bring(heard.bought)
     if (this.#state.kind === 'owned' || this.#busy) return

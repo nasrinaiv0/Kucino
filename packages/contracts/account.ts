@@ -7,8 +7,8 @@ import type { DayMenu } from './plan.ts'
  */
 export const GUEST = { saved: 20, plannedDays: 3 } as const
 
-/** Who is signed in. */
-export type Person = { email: string }
+/** Who is signed in. `id` is the random number of the account: the stores get it with a purchase, and nothing else. */
+export type Person = { id: string; email: string }
 
 /** Added to the answer of `POST /v1/demo`. */
 export type Door = {

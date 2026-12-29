@@ -85,9 +85,9 @@ function address(step: Extract<Step, { at: 'email' }>, { go, later }: Doing): Sh
         'p',
         '',
         t(
-          'Your dishes and your week, on every device. Free.',
-          'Ang mga putahe at linggo mo, sa bawat device. Libre.',
-          'I tuoi piatti e la tua settimana, su ogni dispositivo. Gratis.',
+          'Your dishes and your week, on every device.',
+          'Ang mga putahe at linggo mo, sa bawat device.',
+          'I tuoi piatti e la tua settimana, su ogni dispositivo.',
         ),
       ),
       send,
@@ -110,7 +110,8 @@ function code(step: Extract<Step, { at: 'code' }>, { kitchen, go }: Doing): Show
     if (!CODE.test(digits)) return 'wrong'
     const answer = await enter(kitchen, step.email, digits)
     if (!answer.done) return answer.why
-    startAgain('#/profile')
+    // On the way to a plan it leads back to the plan (plans/open.ts).
+    startAgain(location.hash.endsWith('/plan') ? '#/premium' : '#/profile')
     return null
   })
   const status = el('p', 'account-said')

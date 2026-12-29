@@ -1,4 +1,9 @@
-import { type Accepted, accepted, type Bought, type Order } from '../../../packages/contracts/shop.ts'
+import {
+  type Accepted,
+  type Bought,
+  type Order,
+  readAccepted,
+} from '../../../packages/contracts/shop-plain.ts'
 import { request } from '../data.ts'
 import { handler } from '../shell/native.ts'
 import { say } from '../shell/phone.ts'
@@ -33,7 +38,9 @@ export function phoneWire(): Wire | null {
 
 /** The server looks at the proof for the person who is signed in. The page names nobody. */
 async function accept(proof: Bought): Promise<Accepted> {
-  return accepted.parse(await request<unknown>('shop/accept', 'POST', proof))
+  const answer = readAccepted(await request<unknown>('shop/accept', 'POST', proof))
+  if (!answer) throw new Error('The answer to a purchase was not as agreed')
+  return answer
 }
 
 /** The shop of this device. The plan page calls this when it opens, and `close` when it goes. */

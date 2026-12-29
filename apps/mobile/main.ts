@@ -1,6 +1,6 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
-import { theDoor } from './account/door.ts'
+import { ACCOUNT, theDoor } from './account/door.ts'
 import { quantityLabel } from './amounts.ts'
 import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
@@ -22,6 +22,7 @@ import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
 import { bookName, bookPage, splitter } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
+import { gate } from './plans/gate.ts'
 import { onPlans, partOn, recallPlans } from './plans/state.ts'
 import { profilePage } from './profile/page.ts'
 import { LOST } from './settings/owed.ts'
@@ -214,6 +215,8 @@ type Late = {
   shop: typeof import('./week/shop.ts').shoppingPage | null
   account: typeof import('./account/page.ts').accountPage | null
   settings: typeof import('./settings/index.ts').settingsAt | null
+  plans: typeof import('./plans/open.ts').plansAt | null
+  unsure: typeof import('./plans/unsure.ts').unsurePage | null
 }
 /** Kept on the phone from the start (tools/build.ts), so the list also opens in a shop without a signal. */
 const shopping = (): Promise<Late['shop']> =>
@@ -233,6 +236,22 @@ const settingPages = (): Promise<Late['settings']> =>
     ({ settingsAt }) => settingsAt,
     () => null,
   )
+/** Kept on the phone too: with the free days over, the app has to say so without a connection. */
+const planPages = (): Promise<Late['plans']> =>
+  import('./plans/open.ts').then(
+    ({ plansAt }) => plansAt,
+    () => null,
+  )
+const unsure = (): Promise<Late['unsure']> =>
+  import('./plans/unsure.ts').then(
+    ({ unsurePage }) => unsurePage,
+    () => null,
+  )
+/** Goes to an address, also when it is the one already there. */
+function go(address: string) {
+  if (here() === address) void route()
+  else location.hash = address
+}
 /** An erasing the server could never be told of is said once, whether or not the app opens. */
 const tellLost = () => {
   if (stored(LOST)) void import('./settings/erase.ts').then((one) => one.tellLost()).catch(() => {})
@@ -243,7 +262,7 @@ function pageFor(
   id: string | undefined,
   part: string | undefined,
   soon: readonly Soon[],
-  { split, shop, account, settings }: Late,
+  { split, shop, account, settings, plans, unsure }: Late,
 ): Page | null {
   switch (kind) {
     case undefined:
@@ -283,10 +302,27 @@ function pageFor(
         cook: (session) => cook(session.snapshot, session),
         back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
       })
+    case 'premium':
+      return (
+        plans?.(kitchen, soon, {
+          go,
+          back: stepBack(left?.address ?? ME, t('Back', 'Bumalik', 'Indietro')),
+        }) ?? null
+      )
+    case 'unsure':
+      return (
+        unsure?.(
+          () =>
+            void kitchen.reconnect().then(
+              () => route(),
+              () => {},
+            ),
+        ) ?? null
+      )
     case 'account':
     case 'settings': {
       const ask = (what: Asked) => askOne(asking, what)
-      const at = settings?.(here(), shownAt, kitchen, {
+      const at = settings?.(kind === 'account' ? ACCOUNT : here(), shownAt, kitchen, {
         ...{ ask, origin, again: () => void route() },
         account: account && ((back, leave) => account(kitchen, back, leave)),
       })
@@ -350,12 +386,19 @@ function withMeat(card: RecipeCard | undefined, back: Left | null) {
 }
 /** Pages that show dishes of the menu, and so wait for its list. */
 const waits = (kind?: string, id?: string) =>
-  kind === 'explore' || kind === 'dish' || kind === 'menu' || (kind === 'chefs' && !!id)
+  kind === 'explore' || kind === 'dish' || kind === 'premium' || kind === 'menu' || (kind === 'chefs' && !!id)
 async function route(portions?: string, arrival = 0) {
   const token = ++revision
   const first = !opened
   opened = true
-  const [kind, id, version] = parts(location.hash)
+  const [asked, id, version] = parts(location.hash)
+  const stove = asked === 'recipe' && kitchen.active.some(({ snapshot }) => snapshot.recipe.id === id)
+  // The address stays as it is, so with a plan the page that was asked for is there.
+  const kind = { on: asked, plan: 'premium', retry: 'unsure' }[gate(asked, stove)]
+  if (kind === 'premium' && !theDoor().accounts) {
+    history.replaceState(null, '', '#/')
+    return route()
+  }
   if (partGone(kind)) {
     // A part the owner switched off has no page: an address kept from before leads Home.
     history.replaceState(null, '', '#/')
@@ -366,18 +409,20 @@ async function route(portions?: string, arrival = 0) {
     history.replaceState(null, '', ME)
     return route()
   }
-  const [soon, split, shop, account, settings] = await Promise.all([
+  const [soon, split, shop, account, settings, plans, unsureOne] = await Promise.all([
     waits(kind, id) ? comingSoon() : [],
     kind === 'menu' ? splitter(id) : null,
     kind === 'planner' && id === 'shopping' ? shopping() : null,
     kind === 'account' ? accounts() : null,
     kind === 'settings' || kind === 'account' ? settingPages() : null,
+    kind === 'premium' ? planPages() : null,
+    kind === 'unsure' ? unsure() : null,
   ])
   if (token !== revision) return
   const reading = readingAt(kind, id) !== null
   const aside = reading || isBeside(kind)
   if (aside && !beside) leave()
-  const page = pageFor(kind, id, version, soon, { split, shop, account, settings })
+  const page = pageFor(kind, id, version, soon, { split, shop, account, settings, plans, unsure: unsureOne })
   if (page) {
     const before = shownAt
     const chef = kind === 'chefs' ? (id ?? lastChef) : null

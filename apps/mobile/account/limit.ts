@@ -1,6 +1,7 @@
 /** What is said at the end of what is kept without signing in: once, plainly, and never while cooking. */
 
 import { count } from '../plan/words.ts'
+import { PREMIUM } from '../plans/gate.ts'
 import { theSettings } from '../plans/state.ts'
 import { afterClose } from '../shell/after.ts'
 import { button, el, fill, sheet, t } from '../ui.ts'
@@ -12,9 +13,22 @@ type Instead = { label: string; take: () => void }
 function limit(title: string, instead: Instead = { label: notNow(), take: () => {} }) {
   const panel = sheet(title, 'set-sheet limit-sheet')
   const { person } = theDoor()
-  // Signing in lifts the limit only while no plan is asked for. Otherwise nothing is promised here.
-  const lifts = !person && !theSettings().plans.required
   const later = button('plain', null, () => afterClose(panel, instead.take), instead.label)
+  if (theSettings().plans.required) {
+    // Then only a plan lifts it, signed in or not.
+    const plans = button(
+      'primary',
+      null,
+      () =>
+        afterClose(panel, () => {
+          location.hash = PREMIUM
+        }),
+      t('See the plans', 'Tingnan ang mga plan', 'Vedi i piani'),
+    )
+    panel.body.append(plans, later)
+    plans.focus({ preventScroll: true })
+    return
+  }
   if (person) {
     panel.body.append(later)
     later.focus({ preventScroll: true })
@@ -34,7 +48,7 @@ function limit(title: string, instead: Instead = { label: notNow(), take: () => 
     'Mag-sign in at wala nang limit. Libre ito.',
     'Accedi e non c’è limite. È gratis.',
   )
-  panel.body.append(...(lifts ? [el('p', '', promise)] : []), enter, later)
+  panel.body.append(el('p', '', promise), enter, later)
   enter.focus({ preventScroll: true })
 }
 export const heartsLimit = () =>

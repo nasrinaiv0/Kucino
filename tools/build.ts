@@ -240,6 +240,8 @@ const APART = [
   'apps/mobile/account/page.ts',
   'apps/mobile/account/limit.ts',
   'apps/mobile/week/sync.ts',
+  'apps/mobile/plans/open.ts',
+  'apps/mobile/plans/unsure.ts',
 ]
 const kept = (input: string) => input.startsWith('content/legal/') || APART.includes(input)
 for (const [name, output] of entries) if (Object.keys(output.inputs).some(kept)) include(name)

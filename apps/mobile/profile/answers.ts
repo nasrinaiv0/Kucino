@@ -5,8 +5,10 @@ import type { Asked } from '../diet/ask.ts'
 import { answers, eats } from '../diet/choice.ts'
 import { dietName } from '../diet/steps.ts'
 import { allergenWord } from '../facts/allergy.ts'
-import { ForkKnife, Globe, Person, Warning } from '../icons.ts'
+import { ForkKnife, Globe, Heart, Person, Warning } from '../icons.ts'
 import { readWish } from '../plan/wish.ts'
+import { PREMIUM, plansShown } from '../plans/gate.ts'
+import { planNow } from '../plans/now.ts'
 import { entry, entryTo } from '../shell/entry.ts'
 import { fill, t, writing } from '../ui.ts'
 
@@ -71,5 +73,7 @@ export function answerRows(origin: (country: string) => string, ask: (what: Aske
   // Only where people can sign in. Who is signed in changes with a fresh start of the app.
   const { accounts, person } = theDoor()
   const account = accounts && entryTo(ACCOUNT, Person, person ? accountName() : signInName(), person?.email)
-  return { rows: [...(account ? [account] : []), eat.root, allergies.root, countries.root], refresh }
+  const plan = plansShown() && entryTo(PREMIUM, Heart, 'Kucino Premium', planNow())
+  const own = [account, plan].filter((row) => row !== false)
+  return { rows: [...own, eat.root, allergies.root, countries.root], refresh }
 }

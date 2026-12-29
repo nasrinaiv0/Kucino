@@ -14,7 +14,7 @@ const week = z.strictObject({
   // Dishes by day and meal, and nothing else: who eats and what they must not eat stays on the device.
   days: weekDays,
 })
-export const said = ({ email }: Signed) => ({ email })
+export const said = ({ id, email }: Signed) => ({ id, email })
 
 /**
  * What everybody may have, signed in or not: the recipes, the menu, a plan worked out afresh, and

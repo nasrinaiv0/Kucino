@@ -199,9 +199,10 @@ test('the shop is fetched late: nothing the app opens with imports it', async ()
   const { readdir, readFile } = await import('node:fs/promises')
   const files = await readdir('apps/mobile', { recursive: true })
   for (const file of files) {
-    if (!file.endsWith('.ts') || file.startsWith('plans/')) continue
+    if (!file.endsWith('.ts') || (file.startsWith('plans/') && !/gate|now|state/.test(file))) continue
     const source = await readFile(`apps/mobile/${file}`, 'utf8')
-    // `import('./plans/wire.ts')` when the plan page opens is the only way in.
-    assert.doesNotMatch(source, /from\s+'[^']*\/plans\/[^']*'|contracts\/shop\.ts'/, file)
+    // `import('./plans/open.ts')` when the plan page opens is the only way in. Whether a plan is
+    // needed (gate, now, state) has to be known from the start, and is only a rule and a few words.
+    assert.doesNotMatch(source, /from\s+'[^']*\/plans\/(?!gate|now|state)[^']*'|contracts\/shop/, file)
   }
 })
