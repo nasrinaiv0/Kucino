@@ -929,3 +929,21 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **A new dish in 3D,** built piece by piece from the owner's picture: iron pot with its handles, eight pieces of chicken with their bones, garlic, ginger, chilli, basil and the bubbling sauce. The C++ forge was the last step.
 - **Checked beside its photograph** by a separate reviewer: 8 of 10. **Inferred:** the outside and underside of the pot and the undersides of the pieces, because the picture shows them from above only. The bamboo mat, the rice and the tea are not part of the model.
 - **137,176 triangles in full,** 2.7 MB; 1.6 MB for lighter phones; one still of 0.2 MB.
+
+## 29 December, the same glass in Safari, off by default (Claude)
+
+- **For a person:** nothing changes. Safari keeps its frosted glass. With `?glass=try` in the address it has glass that bends the food behind the bar and the round buttons, and a drop whose rim shows the page above and below the bar in fine colours. Without the word it is off again.
+- **Why it is off:** it costs more than was agreed, and it has never run in a real Safari. The owner tries it on an iPhone first.
+- **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, one file of 28 KB that is fetched only with the switch on. The opening grew by about 100 bytes (405 KiB, limit 420). See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
+
+| On Explore | Frosted | With the switch on | Agreed |
+| --- | --- | --- | --- |
+| Six swipes, work of the page | 0.51 to 0.56 s | 1.16 to 1.19 s, 120 % more | 25 % more, **missed** |
+| A stop of a scroll, main thread | 6 to 15 ms | 19 to 60 ms | 60 ms, met |
+| Longest task, processor four times slower | under 50 ms | 51 to 66 ms | 50 ms, **missed** |
+| At rest | nothing | nothing | nothing, met |
+| Memory of the browser | 960 MB | 1050 MB | |
+
+- **Measured** in Chromium that called itself an iPhone, with the graphics chip done in software, on a busy machine. On a phone that falls behind the glass gives itself up.
+- **On the device:** nothing is stored, so the privacy policy stays complete.
+- **Tests:** Safari fetches nothing of it by default, `?glass=try` turns it on, stays in the address through tabs, dishes, regions, another language, a reload and an erasing, and is stored nowhere, and Chromium does not mind it. The arithmetic of strips, crops and gradients. With the switch on: the glass appears, lasts through a scroll and rests, the rim of the drop, a dish in 3D stays frosted, and none of it on a slow phone or with more contrast.
