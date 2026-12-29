@@ -159,6 +159,7 @@ const sheets = [
   'styles/me',
   'styles/settings',
   'styles/health',
+  'styles/account',
   'styles/shapes',
   'styles/air',
   'styles/ask',
@@ -230,7 +231,15 @@ if (waited > OPENING) throw new Error('Too much code before the app opens. What 
 // privacy policy, the terms and the help open later without a connection as well.
 // So are the making of a copy of one's data and the shopping list, which must work without a
 // connection as well.
-const APART = ['apps/mobile/settings/hand.ts', 'apps/mobile/week/shop.ts']
+const APART = [
+  'apps/mobile/settings/hand.ts',
+  'apps/mobile/settings/index.ts',
+  'apps/mobile/settings/erase.ts',
+  'apps/mobile/week/shop.ts',
+  'apps/mobile/account/page.ts',
+  'apps/mobile/account/limit.ts',
+  'apps/mobile/week/sync.ts',
+]
 const kept = (input: string) => input.startsWith('content/legal/') || APART.includes(input)
 for (const [name, output] of entries) if (Object.keys(output.inputs).some(kept)) include(name)
 for (const name of needed) cache.push(`/${basename(name)}`)

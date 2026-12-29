@@ -3,6 +3,7 @@
  * true to apps/api/store.ts, data.ts and kept.ts. The privacy policy says the rest. Then a
  * copy of all of it to take away, and the way to erase it.
  */
+import { theDoor } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { Download, Trash } from '../icons.ts'
 import { readingName } from '../legal/page.ts'
@@ -11,8 +12,6 @@ import type { Page } from '../shell/page.ts'
 import { action, announce, el, t } from '../ui.ts'
 import { eraseSheet } from './erase.ts'
 import { copyName as copyWords, dataName, eraseName } from './words.ts'
-
-export const DATA = '#/settings/data'
 
 const lines = (name: string, ...texts: string[]) =>
   el('section', 'data-part', el('h2', '', name), ...texts.map((text) => el('p', '', text)))
@@ -63,11 +62,17 @@ export function dataPage(kitchen: Kitchen, back: HTMLElement): Page {
         // The rest is in the privacy policy, one tap below: here it is two lines.
         lines(
           t('On Kucino’s server', 'Sa server ng Kucino', 'Sul server di Kucino'),
-          t(
-            'Hearts, cooked dishes and what you are cooking, without your name. Your answers are sent to make a plan and not kept.',
-            'Mga puso, nalutong putahe at ang niluluto mo, nang wala ang pangalan mo. Ipinapadala ang mga sagot mo para gumawa ng plano at hindi iniimbak.',
-            'Cuori, piatti cucinati e ciò che stai cucinando, senza il tuo nome. Le tue risposte vengono inviate per fare un piano e non conservate.',
-          ),
+          theDoor().person
+            ? t(
+                'Your email, hearts, week, cooked dishes and what you are cooking. Your answers are sent to make a plan and not kept.',
+                'Ang email mo, mga puso, linggo, nalutong putahe at ang niluluto mo. Ipinapadala ang mga sagot mo para gumawa ng plano at hindi iniimbak.',
+                'La tua email, i cuori, la settimana, i piatti cucinati e ciò che stai cucinando. Le tue risposte vengono inviate per fare un piano e non conservate.',
+              )
+            : t(
+                'Hearts, cooked dishes and what you are cooking, without your name. Your answers are sent to make a plan and not kept.',
+                'Mga puso, nalutong putahe at ang niluluto mo, nang wala ang pangalan mo. Ipinapadala ang mga sagot mo para gumawa ng plano at hindi iniimbak.',
+                'Cuori, piatti cucinati e ciò che stai cucinando, senza il tuo nome. Le tue risposte vengono inviate per fare un piano e non conservate.',
+              ),
         ),
         el('div', 'data-links', policy, erasing),
         el(

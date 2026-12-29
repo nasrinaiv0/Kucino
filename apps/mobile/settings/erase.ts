@@ -3,26 +3,19 @@
  * choice. It works without a connection. This device is cleared at once, and the person is told
  * plainly whether Kucino's server has erased too or will be told the next time it is reached.
  */
+import { theDoor } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { forgetAnswers } from '../diet/choice.ts'
 import { Refresh, Trash } from '../icons.ts'
 import { forgetMeat } from '../meats/choice.ts'
 import { forgetWish } from '../plan/wish.ts'
+import { startAgain } from '../shell/after.ts'
 import { forgetCloud } from '../shell/cloud.ts'
 import { action, button, el, fill, forget, sheet, stored, t } from '../ui.ts'
 import { forgetWeek } from '../week/store.ts'
 import { type Erased, LOST } from './owed.ts'
-import { againName, eraseName, eraseNo, eraseYes } from './words.ts'
+import { againName, eraseName, eraseNo, eraseYes, opensOnline } from './words.ts'
 
-/** The app starts again from Home, as on a new device, once the step of the sheet is taken back. */
-function restart() {
-  const home = () => {
-    history.replaceState(null, '', '#/')
-    location.reload()
-  }
-  if (history.state?.sheet) window.addEventListener('popstate', home, { once: true })
-  else home()
-}
 const said = (erased: Erased, number: string) => {
   if (erased === 'both')
     return t(
@@ -67,18 +60,11 @@ export function tellLost() {
     // Another sheet is open. The number is kept, and this is said at the next start.
   }
 }
-/** Without a connection the app has nothing to show. Said in the sheet, and again where it would open. */
-export const opensOnline = () =>
-  t(
-    'Kucino opens again once there is a connection.',
-    'Magbubukas muli ang Kucino kapag may koneksyon.',
-    'Kucino si riapre appena c’è una connessione.',
-  )
 export function eraseSheet(kitchen: Kitchen) {
   let done = false
   // Read before anything is cleared: afterwards nothing is on the stove.
   const cooking = kitchen.active.length > 0
-  const panel = sheet(eraseName(), 'set-sheet erase-sheet', () => done && restart())
+  const panel = sheet(eraseName(), 'set-sheet erase-sheet', () => done && startAgain())
   const keep = button('primary', null, () => panel.close(), eraseNo())
   const erase = action(
     eraseYes(),
@@ -150,6 +136,18 @@ export function eraseSheet(kitchen: Kitchen) {
         'Resta: la lingua e l’aspetto che hai scelto.',
       ),
     ),
+    // The account is deleted on its own page. This empties it.
+    theDoor().person
+      ? el(
+          'p',
+          '',
+          t(
+            'Your account stays, but empty, and you are signed out.',
+            'Mananatili ang account mo pero walang laman, at masa-sign out ka.',
+            'Il tuo account resta, ma vuoto, e vieni disconnesso.',
+          ),
+        )
+      : '',
     el('p', 'quiet', t('This cannot be undone.', 'Hindi na ito maibabalik.', 'Non si può annullare.')),
     el('div', 'erase-choice', keep, erase),
   )

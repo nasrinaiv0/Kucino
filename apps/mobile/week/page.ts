@@ -3,6 +3,7 @@
 import { animate } from 'motion/mini'
 import { MEALS, type Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { daysFull } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { cautionOf } from '../facts/caution.ts'
 import { Basket, ChevronRight } from '../icons.ts'
@@ -62,7 +63,10 @@ export function weekPage(kitchen: Kitchen, actions: Actions): Page {
 
   function put(slot: Slot, id: string | null) {
     // Another tab may have changed the week meanwhile, so the change is made to what is kept now.
-    keepWeek(withMeal(theWeek(), slot.day, slot.meal, id))
+    const before = theWeek()
+    const after = withMeal(before, slot.day, slot.meal, id)
+    if (daysFull(before, after)) return void import('../account/limit.ts').then((one) => one.daysLimit())
+    keepWeek(after)
     const node = row.root.querySelector<HTMLElement>(`[data-slot="${slot.day} ${slot.meal}"]`)
     node?.focus({ preventScroll: true })
     if (!node || !id || !motion()) return

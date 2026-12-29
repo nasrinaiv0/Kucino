@@ -5,6 +5,7 @@
  * and not enough for real users: those need the database in docs/architecture.md.
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { readProject } from '../account/project.ts'
 import { app } from '../server.ts'
 
 const OWN = ['kucino.nasrinai.com']
@@ -15,7 +16,9 @@ const given = [
   process.env.VERCEL_PROJECT_PRODUCTION_URL,
 ]
 const hosts = [...new Set([...OWN, ...given.flatMap((host) => (host ? [host] : []))])]
-const server = app({ db: ':memory:', hosts })
+// Accounts are on only when the owner has named the project in Vercel's settings. Until then
+// everybody is a guest, exactly as before.
+const server = app({ db: ':memory:', hosts, accounts: readProject(process.env) })
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
   server.emit('request', req, res)

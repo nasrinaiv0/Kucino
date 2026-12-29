@@ -53,6 +53,33 @@ function decode(row: Row): Session {
   }
 }
 
+/**
+ * A cooking as it is handed to another keeper and taken back: how far it is, the receipts of the
+ * commands it has answered, and the meal it ended in. The recipe is not in it. Whoever takes it
+ * back brings the recipe from the collection, so a keeper cannot change what a dish is made of.
+ */
+export type Kept = {
+  id: string
+  revision: number
+  state: Session['state']
+  currentStep: string
+  completedSteps: string[]
+  timers: Session['timers']
+  playbackMs: number
+  updatedAt: number
+  receipts: { operation: Command['operation']; key: string; hash: string; revision: number; at: number }[]
+  meal: {
+    id: string
+    at: number
+    portions: string
+    notes: string | null
+    pantry: boolean
+    intent: string
+  } | null
+}
+/** The newest receipts that travel with a cooking. An older repeat meets a revision conflict. */
+const RECEIPTS = 40
+
 export class Store {
   #db
   #sql
@@ -168,8 +195,63 @@ export class Store {
     return row
   }
 
-  start(owner: string, key: string, snapshot: Scaled): Session {
-    return this.#execute(owner, key, { operation: 'start', snapshot })
+  /** `id` is given by a keeper that must find the cooking again from the key alone. */
+  start(owner: string, key: string, snapshot: Scaled, id: string = randomUUID()): Session {
+    if (!isUuid(id)) throw new StoreError(400, 'invalid_key')
+    return this.#execute(owner, key, { operation: 'start', snapshot }, id)
+  }
+
+  keep(owner: string, id: string): Kept {
+    checkOwner(owner)
+    const row = this.#load(owner, id)
+    const session = decode(row)
+    const receipts = this.#sql.all`SELECT * FROM cooking_events WHERE owner=${owner} AND session_id=${id}
+    ORDER BY operation='start' DESC,revision DESC,occurred_at DESC LIMIT ${RECEIPTS}`
+    const meal = this.#sql.get`SELECT * FROM cooking_history WHERE owner=${owner} AND session_id=${id}`
+    const { revision, state, currentStep, completedSteps, timers, playbackMs } = session
+    return {
+      ...{ id, revision, state, currentStep, completedSteps, timers, playbackMs },
+      updatedAt: Number(row.updated_at),
+      receipts: receipts.map((one) => ({
+        operation: one.operation === 'start' ? 'start' : one.operation === 'event' ? 'event' : 'complete',
+        key: String(one.event_id),
+        hash: String(one.request_hash),
+        revision: Number(one.revision),
+        at: Number(one.occurred_at),
+      })),
+      meal: !meal
+        ? null
+        : {
+            id: String(meal.id),
+            at: Number(meal.completed_at),
+            portions: String(meal.actual_portions),
+            notes: meal.notes === null ? null : String(meal.notes),
+            pantry: meal.consume_pantry === 1,
+            intent: String(meal.intent_hash),
+          },
+    }
+  }
+
+  take(owner: string, snapshot: Scaled, kept: Kept): void {
+    checkOwner(owner)
+    checkSnapshot(snapshot)
+    const { recipe } = snapshot
+    const json = canonical(snapshot)
+    const { id, meal } = kept
+    write(this.#db, () => {
+      this.#sql
+        .run`INSERT INTO cooking_sessions(owner,id,recipe_id,version,snapshot,hash,revision,state,current_step,completed_steps,timers,playback_ms,updated_at)
+    VALUES(${owner},${id},${recipe.id},${recipe.version},${json},${hash(json)},${kept.revision},${kept.state},${kept.currentStep},
+    ${JSON.stringify(kept.completedSteps)},${JSON.stringify(kept.timers)},${kept.playbackMs},${kept.updatedAt})`
+      for (const one of kept.receipts)
+        this.#sql
+          .run`INSERT INTO cooking_events(owner,operation,event_id,session_id,request_hash,revision,occurred_at)
+    VALUES(${owner},${one.operation},${one.key},${id},${one.hash},${one.revision},${one.at})`
+      if (meal)
+        this.#sql
+          .run`INSERT INTO cooking_history(owner,id,session_id,completed_at,actual_portions,notes,consume_pantry,intent_hash)
+    VALUES(${owner},${meal.id},${id},${meal.at},${meal.portions},${meal.notes},${Number(meal.pantry)},${meal.intent})`
+    })
   }
 
   event(owner: string, id: string, key: string, expectedRevision: number, event: Progress): Session {
@@ -180,7 +262,7 @@ export class Store {
     return this.#execute(owner, key, { operation: 'complete', id, expectedRevision, finish })
   }
 
-  #execute(owner: string, key: string, command: Command) {
+  #execute(owner: string, key: string, command: Command, id?: string) {
     checkOwner(owner)
     if (!isUuid(key)) throw new StoreError(400, 'invalid_key')
     key = key.toLowerCase()
@@ -202,7 +284,7 @@ export class Store {
       }
       const session =
         command.operation === 'start'
-          ? this.#insert(owner, key, command.snapshot, at)
+          ? this.#insert(owner, key, command.snapshot, at, id ?? randomUUID())
           : this.#update(owner, key, command, at)
       this.#sql
         .run`INSERT INTO cooking_events(owner,operation,event_id,session_id,request_hash,revision,occurred_at)
@@ -211,8 +293,7 @@ export class Store {
     })
   }
 
-  #insert(owner: string, key: string, snapshot: Scaled, at: number) {
-    const id = randomUUID()
+  #insert(owner: string, key: string, snapshot: Scaled, at: number, id: string) {
     const { recipe } = snapshot
     const json = canonical(snapshot)
     this.#sql

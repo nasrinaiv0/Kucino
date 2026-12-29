@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { z } from 'zod'
+import { addCookie } from './account/cookies.ts'
 import { digest } from './media.ts'
 import { StoreError } from './store.ts'
 
@@ -141,7 +142,7 @@ export class Profiles {
     const record = { id, until: Date.now() + WEEK }
     if (this.#directory) writeFileSync(this.#file(key), JSON.stringify(record), { mode: 0o600, flag: 'wx' })
     else this.#active.set(key, record)
-    res.setHeader('Set-Cookie', `kucino=${raw}; ${COOKIE}; Max-Age=${WEEK / 1000}`)
+    addCookie(res, `kucino=${raw}; ${COOKIE}; Max-Age=${WEEK / 1000}`)
     return id
   }
   close(req: IncomingMessage, res: ServerResponse) {
@@ -150,7 +151,7 @@ export class Profiles {
       this.#active.delete(key)
       if (this.#directory && existsSync(this.#file(key))) unlinkSync(this.#file(key))
     }
-    res.setHeader('Set-Cookie', `kucino=; ${COOKIE}; Max-Age=0`)
+    addCookie(res, `kucino=; ${COOKIE}; Max-Age=0`)
   }
 }
 
@@ -169,7 +170,7 @@ export class HostedProfiles extends Profiles {
   }
   override open(res: ServerResponse): string {
     const raw = randomBytes(32).toString('hex')
-    res.setHeader('Set-Cookie', `kucino=${raw}; ${COOKIE}; Secure; Max-Age=${WEEK / 1000}`)
+    addCookie(res, `kucino=${raw}; ${COOKIE}; Secure; Max-Age=${WEEK / 1000}`)
     return hostedId(digest(raw))
   }
 }

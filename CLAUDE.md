@@ -33,6 +33,7 @@ Owner, 26 December 2026: "continue building 3D models, swarm your agents to comp
 
 - Build every dish layer by layer in Blender ([tools/plated](tools/plated/README.md), [tools/cooked](tools/cooked/README.md), [tools/raw](tools/raw/README.md)). Three.js brings light, shadow and movement in the app. The C++ [forge](tools/forge/README.md) is always the last step: shape, shading, shadow, contrast, colour, smooth surfaces and corners.
 - Go on until every dish of the menu that has a picture to work from is in 3D. Say which ones have none.
+- Owner, 29 December 2026: "keep 4 agents working on 3D not less than 4 agents should work on the background". Until the dishes are done at least four helpers build or repair 3D at any time: when one finishes, the next dishes start.
 - When dishes do not depend on each other, let several helpers build them at the same time, each in its own worktree. Look at every result beside its photograph before it is accepted.
 - The picture stays the truth: say what had to be inferred, and never show a guess as the real dish.
 

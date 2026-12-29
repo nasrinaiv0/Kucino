@@ -1,7 +1,9 @@
 /** Keeps a dish, or the menu of one day, in the planner. It asks one thing: which day. */
 import type { DayMenu } from '../../../packages/contracts/plan.ts'
 import { MEALS } from '../../../packages/contracts/plan.ts'
+import { daysFull } from '../account/door.ts'
 import { ChevronRight } from '../icons.ts'
+import { afterClose } from '../shell/after.ts'
 import { announce, button, el, fill, icon, sheet, t } from '../ui.ts'
 import { daysFrom, keyOf, withMeal } from '../week/days.ts'
 import { dayName, dayNumber } from '../week/names.ts'
@@ -30,6 +32,10 @@ export function keepIn(menu: DayMenu, title: (recipeId: string) => string) {
         for (const meal of MEALS) {
           const id = menu[meal]
           if (id) next = withMeal(next, key, meal, id)
+        }
+        if (daysFull(theWeek(), next)) {
+          afterClose(panel, () => void import('../account/limit.ts').then((one) => one.daysLimit()))
+          return
         }
         keepWeek(next)
         announce(fill(t('Saved for {day}.', 'Na-save para sa {day}.', 'Salvato per {day}.'), { day: name }))

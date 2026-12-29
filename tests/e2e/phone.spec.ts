@@ -120,7 +120,10 @@ test('erasing empties iCloud at once, though the server never answers and the ap
   const heart = page.getByRole('button', { name: 'Love this dish' })
   await expect(heart).toBeVisible({ timeout: 30_000 })
   await heart.click()
-  await expect.poll(() => JSON.parse(copies.saved ?? '{}').items?.[first.id]?.on).toBe(true)
+  // Without a graphics chip the 3D dish holds the page up while it starts, and the copy follows after.
+  await expect
+    .poll(() => JSON.parse(copies.saved ?? '{}').items?.[first.id]?.on, { timeout: 30_000 })
+    .toBe(true)
   const sheet = await eraseSheet(page)
   // The server takes the request and never answers it.
   const unanswered: Route[] = []
