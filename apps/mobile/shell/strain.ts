@@ -18,13 +18,14 @@ export function strain() {
   let cost = 0
   let last = 0
   let step: Step = 0
-  return (now: number, moving: boolean, spent: number): Step => {
+  /** Null until it can tell. */
+  return (now: number, moving: boolean, spent: number): Step | null => {
     if (moving && last) {
       gaps.push(now - last)
       cost += spent
     }
     last = moving ? now : 0
-    if (gaps.length < ENOUGH) return step
+    if (gaps.length < ENOUGH) return null
     const late = gaps.filter((gap) => gap > LATE).length / gaps.length > SHARE
     if (late || cost / gaps.length > DEAREST) step = step ? 2 : 1
     gaps = []

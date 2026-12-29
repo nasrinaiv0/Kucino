@@ -13,7 +13,7 @@ type Told = {
 }
 /** Changes are gathered for this long, in ms. */
 const GATHER = 120
-const [SCROLLED, FOLDING] = [34, 700]
+const [SCROLLED, FOLDING] = [34, 520]
 const THEME = ['data-appearance', 'data-palette', 'data-accent']
 
 export function watch(

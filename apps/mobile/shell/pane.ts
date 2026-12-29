@@ -24,12 +24,14 @@ import { watch } from './watch.ts'
 /** A page that has just come has other things to do first. In ms. */
 const SETTLE = 120
 /** While the page moves faster than the first, in px for each ms, a picture of what is in the glass
-    lasts for the second, in ms. Beyond 2 px a bar's height goes by between two pictures anyhow, so
-    nobody could follow it with more of them. */
+    lasts for the second, in ms. What is in the glass is soft and flies by, so more of them would not
+    be seen. Near rest and under a slow finger every frame has its own. */
 const HALF = 28
+const SCROLLS = 40
 const LASTS = [
-  [2, 62],
-  [0.4, HALF],
+  [1.8, 62],
+  [1, 45],
+  [0.15, HALF],
 ] as const
 /** The page has come to rest once nothing has moved for this long, and only then is more of it read
     and drawn. What is missing under the glass on the way comes at this rate. */
@@ -56,6 +58,10 @@ let shrink: ReturnType<typeof shrinker> | undefined
 
 const judge = strain()
 let step: Step = 0
+/** Every frame is looked at while the phone is judged, once for each page. Asking the browser for a
+    frame costs more than skipping a picture saves, so otherwise it is only asked for the next picture. */
+let judging = false
+let ending = 0
 /** Until then the glass itself may move. Else only the page does, and where the glass is is known. */
 let shifting = 0
 let touched = false
@@ -83,7 +89,16 @@ function wake(time = 0, itself = false) {
   const now = performance.now()
   if (time) until = Math.max(until, now + time)
   if (itself) shifting = Math.max(shifting, now + time)
-  tick()
+  if (!time || itself || judging || now - last.drawn >= last.lasts) tick()
+  else end()
+}
+/** Comes back once the page has stopped, for the last picture. */
+function end() {
+  ending ||= window.setTimeout(() => {
+    ending = 0
+    if (performance.now() < until) end()
+    else tick()
+  }, SCROLLS)
 }
 function tick() {
   if (!off && store) ticking ||= requestAnimationFrame((now) => careful(() => frame(now)))
@@ -119,13 +134,18 @@ function frame(now: number) {
     missing = false
     for (const one of views) show(one)
   }
-  step = judge(now, moving, performance.now() - from)
+  const told = judging ? judge(now, moving, performance.now() - from) : null
+  if (told !== null) {
+    judging = told !== step
+    step = told
+  }
   // The phone cannot keep up, not even at half the rate.
   if (step === 2) {
     noteSlow()
     return retire()
   }
-  if (moving) tick()
+  if (moving && (judging || now < shifting)) tick()
+  else if (moving) end()
   if (!moving) plan(Math.max(0, until + RESTS - now))
   else if (missing && !touched && now - last.worked > HURRY) plan()
 }
@@ -204,6 +224,7 @@ function open(whole: HTMLElement, scroll: HTMLElement) {
     plan()
   })
   touched = false
+  judging = true
   const mine = tiles(scroll, shrink)
   store = mine
   for (const one of views) if (one.optics) one.lay()

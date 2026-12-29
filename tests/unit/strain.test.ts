@@ -4,7 +4,7 @@ import { saving, strain } from '../../apps/mobile/shell/strain.ts'
 
 const run = (judge: ReturnType<typeof strain>, frames: number, gap: number, spent = 1, from = 1000) => {
   let step = 0
-  for (let i = 0; i < frames; i++) step = judge(from + i * gap, true, spent)
+  for (let i = 0; i < frames; i++) step = judge(from + i * gap, true, spent) ?? step
   return step
 }
 test('a phone that keeps up keeps all of its glass', () => {
@@ -24,7 +24,7 @@ test('one step is enough where the frames come in time after it, and it is not t
 test('glass that takes too long for what it is gives way as well, and a pause is no late frame', () => {
   assert.equal(run(strain(), 41, 16.7, 6), 1)
   const judge = strain()
-  for (let i = 0; i < 100; i++) assert.equal(judge(i * 400, i % 2 === 0, 1), 0)
+  for (let i = 0; i < 100; i++) assert.equal(judge(i * 400, i % 2 === 0, 1), null)
 })
 test('a phone that saves power is told by its quickest frames', () => {
   assert.ok(saving([33.3, 33.4, 33.3, 66, 33.3, 33.4, 33.3, 33.3, 40, 33.3]))
