@@ -4,6 +4,13 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, food in pots with handles stands larger (Claude)
+
+- **The camera fits the pan and not its handles** (`apps/mobile/viewer/figure.ts`): the handles may reach into the margin by an eighth at most. Kimchi stew, three-cup chicken, tteokbokki and dongpo pork stand larger on every screen, and nothing is cut off. Seen at 320, 390 and 951 px.
+- **GitHub's checks** give up a download of the finished build after two minutes and try again. One had hung for twenty.
+
+Tests: the viewer's unit tests and a typecheck here; all on GitHub.
+
 ## 29 December, a taller touch on Android and one dish taken back (Claude)
 
 - **The tabs keep 48 px to touch on Android.** The slimmer bar had left them 44, which is Apple's measure. The bar stays 52 px high and looks the same. The test on a small Android phone had caught it on GitHub.
