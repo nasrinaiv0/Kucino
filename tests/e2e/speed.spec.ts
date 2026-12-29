@@ -110,6 +110,19 @@ test('scrolling a page does not look up what is under the eye in every frame', a
       )
       return looked(x, y)
     }
+    // A slow computer pauses in the middle of a swipe. The page then rests, and may look.
+    let last = Number.NaN
+    let rests = 1
+    document.addEventListener(
+      'scroll',
+      () => {
+        const now = performance.now()
+        if (now - last > 100) rests++
+        last = now
+        document.documentElement.dataset.rests = String(rests)
+      },
+      { capture: true, passive: true },
+    )
   })
   await page.goto('/#/explore')
   const scroll = page.locator('.explore .page-scroll')
@@ -126,7 +139,10 @@ test('scrolling a page does not look up what is under the eye in every frame', a
   await expect.poll(() => scroll.evaluate((node) => node.scrollTop)).toBeGreaterThan(300)
   // Once the page rests it does look, so that a turned phone still shows the same part.
   await expect.poll(() => page.locator('html').getAttribute('data-looked')).not.toBeNull()
-  expect(Number(await page.locator('html').getAttribute('data-looked'))).toBeLessThanOrEqual(4)
+  const { looked, rests } = await page
+    .locator('html')
+    .evaluate(({ dataset }) => ({ looked: Number(dataset.looked), rests: Number(dataset.rests) }))
+  expect(looked).toBeLessThanOrEqual(rests)
   const before = await scroll.evaluate((node) => node.scrollTop)
   await page.setViewportSize({ width: 600, height: 844 })
   await expect.poll(() => scroll.evaluate((node) => node.scrollTop)).not.toBe(before)

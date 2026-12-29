@@ -1,0 +1,296 @@
+/*
+ * Cooking, where there is room for two halves: what goes in as large pictures, seen from the
+ * other side of the kitchen, and beside it the step's words, its timers and its buttons. Only
+ * the words scroll. On a phone that stands on the table the pictures are above the bend.
+ */
+@layer wide {
+  /* Where the words have the screen to themselves, only what goes in is shown. */
+  .step-dish {
+    display: none;
+  }
+  @media (min-width: 600px) and (min-height: 501px) {
+    .sheet.guided {
+      width: min(100% - 40px, 720px);
+    }
+    .guided .gather.used li {
+      flex: 1 1 6.4rem;
+      max-width: 9rem;
+    }
+    .guided .gather.used img {
+      max-width: 7rem;
+    }
+  }
+  :root:is([data-panes="2"], [data-fold="table"]) .sheet.guided {
+    --rim: 14px;
+    --high: min(100dvh - 2 * var(--rim) - var(--top) - var(--bottom), 860px);
+    --room: calc(100% - 2 * var(--rim) - var(--west, 0px) - var(--east, 0px));
+    right: var(--east, 0px);
+    left: var(--west, 0px);
+    width: min(var(--room), 1180px);
+    margin: auto;
+  }
+  /* The camera and the clock of a Duo stay beside the sheet, not on its button. */
+  :root[data-bars="right"][data-panes="2"] .sheet.guided {
+    --east: var(--strip);
+  }
+  :root[data-bars="left"][data-panes="2"] .sheet.guided {
+    --west: var(--strip);
+  }
+  @media (max-height: 760px) {
+    .sheet.guided {
+      --least: 6.6rem;
+    }
+  }
+  /* Before the first step: all that is needed stays, what is read first scrolls beside it. */
+  :root:is([data-panes="2"], [data-fold="table"]) .guided .sheet-body:has(> .gather) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    align-content: start;
+    column-gap: 28px;
+    padding-bottom: 18px;
+
+    > * {
+      grid-column: 2;
+    }
+    > .gather {
+      position: sticky;
+      top: 0;
+      grid-area: 1 / 1 / span 40;
+      /* Three to a row where the window is low, or the last row would not fit. */
+      grid-template-columns: repeat(auto-fill, minmax(var(--least, 8.6rem), 1fr));
+      grid-auto-rows: minmax(min-content, 1fr);
+      align-self: start;
+      height: calc(var(--high) - 86px);
+      margin: 0;
+      gap: 8px;
+      overflow: hidden auto;
+      scrollbar-width: none;
+    }
+    > .step-actions {
+      bottom: -18px;
+      margin-bottom: -18px;
+    }
+    > .step-actions::before {
+      -webkit-mask-image: linear-gradient(#0000, #000 30%), linear-gradient(90deg, #0000, #000 18px);
+      mask-image: linear-gradient(#0000, #000 30%), linear-gradient(90deg, #0000, #000 18px);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+  :root:is([data-panes="2"], [data-fold="table"]) .guided {
+    .sheet-panel {
+      height: var(--high);
+      max-height: none;
+    }
+    .grip {
+      display: none;
+    }
+    .sheet-header {
+      flex: none;
+      height: 60px;
+      padding-top: 10px;
+    }
+    .sheet-body {
+      flex: 1;
+      min-height: 0;
+    }
+    /* A step: its pictures, its head, its words, its buttons. */
+    .sheet-body:has(> .half) {
+      display: grid;
+      grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 28px;
+      padding-bottom: 18px;
+      overflow: hidden;
+    }
+    .sheet-body > .half:has(.trail) {
+      display: contents;
+    }
+    .sheet-body:has(> .half) > .network {
+      grid-area: 1 / 2;
+    }
+    .half > .count {
+      grid-area: 2 / 2;
+    }
+    .half > .trail {
+      grid-area: 3 / 2;
+      margin-top: 6px;
+    }
+    .half > .step-title {
+      grid-area: 4 / 2;
+      font-size: 2rem;
+    }
+    .sheet-body > .half:not(:has(.trail)) {
+      grid-area: 5 / 2;
+      margin-top: 4px;
+      padding-block: 6px 20px;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), #0000);
+      mask-image: linear-gradient(#000 calc(100% - 20px), #0000);
+    }
+    .step-lines p {
+      font-size: clamp(1.24rem, 1.7vw, 1.6rem);
+    }
+    .sheet-body:has(> .half) > .step-actions {
+      position: static;
+      grid-area: 6 / 2;
+      margin: 0;
+      padding-block: 8px 0;
+    }
+    .sheet-body:has(> .half) > .step-actions::before {
+      content: none;
+    }
+    .voice-note {
+      bottom: 0;
+    }
+    .half > .gather.used {
+      --one: 128px;
+      grid-area: 1 / 1 / 6;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--one), 1fr));
+      grid-auto-rows: minmax(min-content, 1fr);
+      gap: 10px;
+      margin: 0;
+      overflow: hidden auto;
+      scrollbar-width: none;
+    }
+    .half > .gather.used:has(li:nth-child(2)) {
+      --one: 34%;
+    }
+    .half > .gather.used:has(li:nth-child(7)) {
+      --one: 26%;
+    }
+    .gather li {
+      justify-content: center;
+      max-width: none;
+      padding: 10px;
+      border-radius: var(--large);
+    }
+    /* What holds an allergen keeps its reddish tile (styles/facts.css). */
+    .gather li:not(.holds, .may-hold) {
+      background: var(--card);
+    }
+    .gather img {
+      flex: 1 1 0;
+      min-height: 64px;
+      max-width: 340px;
+      max-height: 300px;
+      aspect-ratio: auto;
+    }
+    .gather.used .name {
+      font-size: 1rem;
+    }
+    .gather.used b {
+      font-size: 1.1rem;
+    }
+    /* "Total amounts" belongs to the pictures. */
+    .half > .gather + .quiet {
+      grid-area: 6 / 1;
+      align-self: center;
+      margin: 0;
+      text-align: center;
+    }
+    .step-dish {
+      display: block;
+      grid-area: 1 / 1 / -1;
+      min-height: 0;
+      margin: 0;
+      border-radius: var(--large);
+      overflow: hidden;
+    }
+    .step-dish img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  /* Three, five: the last one takes the row. */
+  :root[data-panes="2"]
+    .guided
+    .half
+    > .gather.used:not(:has(li:nth-child(7)))
+    > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* A phone folded like a book or a laptop: the sheet has the whole screen, and nothing is on the bend. */
+  :root[data-fold] .sheet.guided {
+    --rim: 8px;
+    --high: calc(100dvh - 2 * var(--rim) - var(--top) - var(--bottom));
+    width: var(--room);
+    margin: calc(var(--rim) + var(--top)) auto 0;
+  }
+  :root[data-fold="book"] .guided .sheet-body:is(:has(> .half), :has(> .gather)) {
+    --mine: calc(var(--bend-from) - var(--west, 0px) - var(--rim) - 18px);
+    grid-template-columns: var(--mine) minmax(0, 1fr);
+    column-gap: calc(var(--bend-to) - var(--bend-from) + 12px);
+  }
+  :root[data-fold="book"][dir="rtl"] .guided .sheet-body:is(:has(> .half), :has(> .gather)) {
+    --mine: calc(100vw - var(--bend-to) - var(--east, 0px) - var(--rim) - 18px);
+  }
+  :root[data-fold="table"] .guided {
+    /* The head of the sheet is 60 tall. */
+    --upper: calc(var(--bend-from) - var(--top) - var(--rim) - 78px);
+    --bend: calc(var(--bend-to) - var(--bend-from) + 24px);
+
+    .sheet-body:has(> .half) {
+      grid-template: var(--upper) auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    }
+    .sheet-body:has(> .half) > .network,
+    .half > :is(.count, .trail, .step-title),
+    .sheet-body > .half:not(:has(.trail)),
+    .sheet-body:has(> .half) > .step-actions {
+      grid-column: 1;
+    }
+    .sheet-body:has(> .half) > .network {
+      grid-row: 2;
+    }
+    .half > .count {
+      grid-row: 3;
+      margin-top: var(--bend);
+    }
+    .half > .trail {
+      grid-row: 4;
+    }
+    .half > .step-title {
+      grid-row: 5;
+    }
+    .sheet-body > .half:not(:has(.trail)) {
+      grid-row: 6;
+    }
+    .sheet-body:has(> .half) > .step-actions {
+      grid-row: 7;
+    }
+    .half > .gather.used,
+    .step-dish {
+      grid-area: 1 / 1;
+    }
+    .half > .gather.used:has(li:nth-child(3)) {
+      --one: 104px;
+    }
+    .gather li {
+      padding: 6px;
+    }
+    .gather.used .name {
+      font-size: 0.9rem;
+    }
+    .half > .gather + .quiet {
+      display: none;
+    }
+    .sheet-body:has(> .gather) {
+      grid-template-columns: minmax(0, 1fr);
+
+      > * {
+        grid-column: 1;
+      }
+      > .gather {
+        grid-area: 1 / 1;
+        height: var(--upper);
+        grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+        margin-bottom: var(--bend);
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+/*
+ * What stands beside what is read: a dish and its pictures beside its recipe, a chef beside
+ * their dishes, what goes into a step beside its words. With two panes (shell/shape.ts) the food
+ * has the larger part, on the side reading begins, and stays; the words scroll. A phone that
+ * stands half open has its halves on either side of the bend.
+ */
+@layer wide {
+  #app {
+    /* How far the page is from the edges of the window, because the tabs stand there. */
+    --lead: var(--left);
+    --trail: var(--right);
+    --mid: 0px;
+    --first: min(54%, 100% - 380px);
+  }
+  :root[data-bars="rail"]:not([dir="rtl"]) #app:has(.tabs),
+  :root[data-bars="left"] #app {
+    --lead: calc(var(--strip) + var(--left));
+  }
+  :root[data-bars="rail"][dir="rtl"] #app:has(.tabs),
+  :root[data-bars="right"] #app {
+    --trail: calc(var(--strip) + var(--right));
+  }
+  :root[data-fold="book"] #app {
+    --mid: calc(var(--bend-to) - var(--bend-from));
+    --first: calc(var(--bend-from) - var(--lead));
+  }
+  :root[data-fold="book"][dir="rtl"] #app {
+    --first: calc(100vw - var(--bend-to) - var(--trail));
+  }
+
+  /* The one thing to do has a row of its own: it lies over no word and no food. */
+  @media (min-width: 600px) and (min-height: 501px) {
+    .recipe {
+      grid-template-rows: 40% minmax(0, 1fr) auto;
+    }
+    .recipe > .dock {
+      position: static;
+      padding-block: 8px calc(14px + var(--bottom));
+    }
+    .recipe .scroll {
+      -webkit-mask-image: linear-gradient(#000 calc(100% - 22px), #0000);
+      mask-image: linear-gradient(#000 calc(100% - 22px), #0000);
+    }
+    .recipe .content {
+      padding-bottom: 30px;
+    }
+    /* Few pictures share the width, many scroll. */
+    .strip li {
+      flex: 1 0 clamp(120px, 23%, 260px);
+      max-width: 320px;
+    }
+  }
+
+  /* Closed, a Duo keeps a strip free beside the page. The table under a dish melts before it. */
+  @media (min-height: 501px) {
+    :root:is([data-bars="left"], [data-bars="right"]) .recipe {
+      grid-template-rows: 34% minmax(0, 1fr) auto;
+    }
+    :root:is([data-bars="left"], [data-bars="right"]) .recipe > .dock {
+      position: static;
+      padding-block: 8px calc(14px + var(--bottom));
+    }
+    :root:is([data-bars="left"], [data-bars="right"]) .recipe .content {
+      padding-bottom: 24px;
+    }
+  }
+  :root:is([data-bars="left"], [data-bars="right"])[data-panes="1"] {
+    --off: 90deg;
+
+    .viewer::before,
+    .viewer .track,
+    .chef-portrait {
+      -webkit-mask-image:
+        linear-gradient(var(--away, 180deg), #000 66%, #0000 98%),
+        linear-gradient(var(--off), #000 calc(100% - 44px), #0000);
+      mask-image:
+        linear-gradient(var(--away, 180deg), #000 66%, #0000 98%),
+        linear-gradient(var(--off), #000 calc(100% - 44px), #0000);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+  }
+  :root[data-bars="left"][data-panes="1"] {
+    --off: 270deg;
+  }
+
+  /* The food's own side: the dish, and its pictures under it. */
+  :root[data-panes="2"] {
+    --shelf: clamp(150px, 25svh, 260px);
+  }
+  :root[data-panes="2"] :is(.recipe, .chef) {
+    --below: 0px;
+  }
+  :root[data-panes="2"] :is(.recipe:has(> .photos), .chef:has(.page-scroll > .photos)) {
+    --below: var(--shelf);
+  }
+  :root[data-panes="2"] .recipe {
+    grid-template: minmax(0, 1fr) auto / var(--first) minmax(0, 1fr);
+    column-gap: var(--mid);
+  }
+  :root[data-panes="2"] .recipe > .viewer {
+    grid-area: 1 / 1 / -1;
+    margin-bottom: var(--below);
+  }
+  :root[data-panes="2"] .recipe > .scroll {
+    grid-area: 1 / 2;
+  }
+  :root[data-panes="2"] .recipe > .dock {
+    grid-area: 2 / 2;
+  }
+  :root[data-panes="2"] .recipe .content {
+    width: min(100% - 2 * clamp(20px, 2.4vw, 44px), 1080px);
+    padding-top: calc(18px + var(--top));
+  }
+  /* The table under the dish melts into the page beside it and into the pictures below. */
+  :root[data-panes="2"] .viewer {
+    --away: 90deg;
+  }
+  :root[data-panes="2"][dir="rtl"] .viewer {
+    --away: 270deg;
+  }
+  :root[data-panes="2"] .viewer::before {
+    -webkit-mask-image: linear-gradient(var(--away), #000 70%, #0000), linear-gradient(#000 78%, #0000);
+    mask-image: linear-gradient(var(--away), #000 70%, #0000), linear-gradient(#000 78%, #0000);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  :root[data-panes="2"] :is(.recipe, .page-scroll) > .photos {
+    grid-area: 1 / 1 / -1;
+    align-self: end;
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 12px;
+    height: var(--shelf);
+    min-width: 0;
+    margin: 0;
+    padding: 0 16px calc(14px + var(--bottom));
+  }
+  :root[data-panes="2"] .photos .strip {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(max(108px, (100% - 24px) / 4), 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    margin-inline: -16px;
+    padding: 8px 16px 0;
+    scroll-padding-inline: 16px;
+  }
+  :root[data-panes="2"] .photos .strip li {
+    max-width: none;
+  }
+  :root[data-panes="2"] .photos .shot {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  @media (orientation: portrait) {
+    /* An upright iPad has height to spare on this side, so the pictures are two by two. */
+    :root[data-panes="2"]
+      :is(.recipe:has(> .photos), .chef:has(.page-scroll > .photos)):has(li:nth-child(3) > .shot) {
+      --below: 44svh;
+      --shelf: 44svh;
+    }
+    :root[data-panes="2"] .photos .strip:has(li:nth-child(3)) {
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-auto-columns: calc(50% - 4px);
+    }
+  }
+
+  /* A dish of the menu, and a chef. */
+  :root[data-panes="2"] .chef .page-scroll {
+    display: grid;
+    grid-template-columns: var(--first) minmax(0, 1fr);
+    column-gap: var(--mid);
+    padding: 0;
+  }
+  :root[data-panes="2"] .chef .page-scroll > :is(.plate, .chef-portrait) {
+    grid-area: 1 / 1;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: calc(100dvh - var(--below));
+    margin: 0;
+  }
+  :root[data-panes="2"] .chef .page-scroll > .chef-portrait {
+    -webkit-mask-image: linear-gradient(var(--off, 90deg), #000 86%, #0000);
+    mask-image: linear-gradient(var(--off, 90deg), #000 86%, #0000);
+  }
+  :root[data-panes="2"] .chef .page-scroll > .photos {
+    position: sticky;
+    top: calc(100dvh - var(--shelf));
+    grid-row: 1;
+    align-self: start;
+  }
+  :root[data-panes="2"] .chef .chef-text {
+    grid-area: 1 / 2;
+    align-content: start;
+    margin: 0;
+    padding: calc(24px + var(--top)) clamp(20px, 2.4vw, 44px) calc(32px + var(--bottom));
+  }
+  :root[data-panes="2"] .chef-text h1 {
+    font-size: clamp(2.2rem, 3.9vw, 4rem);
+  }
+  /* A picture of the dish melts into the row of pictures as the table does. */
+  :root[data-panes="2"] .dish .page-scroll:has(> .photos) > .chef-portrait {
+    -webkit-mask-image: linear-gradient(var(--off, 90deg), #000 86%, #0000), linear-gradient(#000 92%, #0000);
+    mask-image: linear-gradient(var(--off, 90deg), #000 86%, #0000), linear-gradient(#000 92%, #0000);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  :root[data-panes="2"][dir="rtl"] {
+    --off: 270deg;
+  }
+  /* A face does not fit a side as narrow and tall as that of an upright iPad: it leads the page. */
+  @media (orientation: portrait) {
+    :root[data-panes="2"]:not([data-fold]) .chef:not(.dish) .page-scroll {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+    :root[data-panes="2"]:not([data-fold]) .chef:not(.dish) .page-scroll > .chef-portrait {
+      position: relative;
+      height: 54svh;
+      -webkit-mask-image: linear-gradient(#000 70%, #0000);
+      mask-image: linear-gradient(#000 70%, #0000);
+    }
+    :root[data-panes="2"]:not([data-fold]) .chef:not(.dish) .chef-text {
+      grid-area: 2 / 1;
+      margin-top: -64px;
+      padding: 0 var(--edge) calc(32px + var(--bottom));
+    }
+    :root[data-panes="2"]:not([data-fold]) .chef:not(.dish) .plates .collection {
+      --many: 4;
+    }
+  }
+  /* Where the words are wide, what is needed stands beside its picture. */
+  @media (min-width: 600px) and (min-height: 501px) {
+    .dish .chef-text {
+      container-type: inline-size;
+    }
+    .plates .collection {
+      --many: 3;
+    }
+  }
+  :root[data-panes="2"] .plates .collection {
+    --many: 2;
+  }
+  @container (min-width: 600px) {
+    .menu-recipe {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      align-items: start;
+    }
+    .menu-recipe > :not(.shot, .all-needs),
+    .menu-recipe:not(:has(> .shot)) > .all-needs {
+      grid-column: 1 / -1;
+    }
+    .menu-recipe:not(:has(> .shot)) .needs {
+      columns: 2;
+      column-gap: 28px;
+    }
+    .menu-recipe .needs li {
+      break-inside: avoid;
+    }
+    .menu-recipe > .shot {
+      aspect-ratio: 1;
+    }
+    .menu-recipe .all-needs h3:first-child {
+      margin-top: 0;
+    }
+  }
+
+  /* At the side of a Duo, below its camera, the way back lies over nothing (Apple puts it there too). */
+  :root:is([data-bars="left"], [data-bars="right"]) :is(.chef, .table) > .back,
+  :root:is([data-bars="left"], [data-bars="right"]) .recipe .shelf {
+    position: absolute;
+    inset: calc(max(8px, var(--clear)) + var(--top)) auto auto;
+  }
+  :root[data-bars="right"] :is(.chef, .table) > .back,
+  :root[data-bars="right"] .recipe .shelf {
+    right: calc((var(--side) + var(--corner)) / -2);
+  }
+  :root[data-bars="left"] :is(.chef, .table) > .back,
+  :root[data-bars="left"] .recipe .shelf {
+    left: calc((var(--side) + var(--corner)) / -2);
+  }
+  :root:is([data-bars="left"], [data-bars="right"]) .table .page-head {
+    margin-top: 0;
+    padding-inline-start: 0;
+  }
+
+  /* Half open like a laptop: the dish on the upper half, everything to read and press below. */
+  :root[data-fold="table"] .recipe {
+    grid-template-rows: calc(var(--bend-from) - var(--top)) minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  :root[data-fold="table"] .recipe > .scroll {
+    margin-top: calc(var(--bend-to) - var(--bend-from));
+  }
+  :root[data-fold="table"] .dish .plate,
+  :root[data-fold="table"] .chef .chef-portrait {
+    height: var(--bend-from);
+  }
+  :root[data-fold="table"] .chef .page-scroll > .chef-text {
+    margin-top: calc(var(--bend-to) - var(--bend-from) + 8px);
+  }
+}

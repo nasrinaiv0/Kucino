@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { z } from 'zod'
 import { Drafts, readDrafts } from '../../apps/api/drafts.ts'
@@ -31,7 +31,7 @@ test('every dish on The Vegetarian Table has no meat and a recipe or a reason to
   }
 })
 test('the only dishes still to come are named here, with the reason', () => {
-  const whole = ['adobo', 'halo', 'kare', 'sinigang'] // These have a recipe in content/recipes.
+  const whole = readdirSync('content/recipes').map((file) => file.replace('.json', ''))
   const written = new Set([...whole, ...drafts.map(({ id }) => id)])
   // Its stones are heated to 230 °C and closed in a pot. Nobody has shown us that this is safe at home.
   assert.deepEqual(

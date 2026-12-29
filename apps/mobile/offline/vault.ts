@@ -12,6 +12,13 @@ export type State = {
 type Box = { token: string; key: CryptoKey; iv: Uint8Array<ArrayBuffer>; body: ArrayBuffer }
 const encoder = new TextEncoder()
 let memory: State | null = null
+/**
+ * The newest state while the device refuses to keep its key: an iPhone that is locked, or an app
+ * without access to its key chain. It is saved with the next change that the device takes, and is
+ * never stored unsealed. `token` names the copy it follows, so that a newer one always wins.
+ */
+let held: { state: State | null; token: string | undefined } | null = null
+const refusesKey = (error: unknown) => error instanceof DOMException && error.name === 'DataCloneError'
 
 function connect(): Promise<IDBDatabase | null> {
   if (!globalThis.indexedDB || !globalThis.crypto?.subtle) return Promise.resolve(null)
@@ -43,14 +50,20 @@ function commit(db: IDBDatabase, token: string | undefined, next: Box | null) {
     const tx = db.transaction('secure', 'readwrite')
     const store = tx.objectStore('secure')
     let matched = false
-    tx.onabort = () => reject(tx.error ?? problem(507, 'offline_write_failed'))
+    let refused: unknown
+    tx.onabort = () => reject(refused ?? tx.error ?? problem(507, 'offline_write_failed'))
     tx.oncomplete = () => resolve(matched)
     const request = store.get('profile')
     request.onsuccess = () => {
       if (request.result?.token !== token) return
       matched = true
-      if (next) store.put(next, 'profile')
-      else store.delete('profile')
+      try {
+        if (next) store.put(next, 'profile')
+        else store.delete('profile')
+      } catch (error) {
+        refused = error
+        tx.abort()
+      }
     }
   })
 }
@@ -81,7 +94,7 @@ export class Vault {
     this.#db = db
   }
   get persistent() {
-    return this.#db !== null
+    return this.#db !== null && held === null
   }
 
   static async open() {
@@ -99,6 +112,7 @@ export class Vault {
 
   static async clear() {
     memory = null
+    held = null
     const db = await connect()
     if (!db) return
     try {
@@ -116,13 +130,21 @@ export class Vault {
   async read() {
     if (!this.#db) return structuredClone(memory)
     const box = await readBox(this.#db)
+    if (held && held.token === box?.token) return structuredClone(held.state)
     return box ? unseal(box) : null
   }
 
   async change<T>(edit: (state: State | null) => [State | null, T]) {
     for (let attempt = 0; attempt < 5; attempt++) {
       const box = this.#db ? await readBox(this.#db) : undefined
-      const state = box ? await unseal(box) : this.#db ? null : structuredClone(memory)
+      const waiting = held?.token === box?.token ? held : null
+      const state = !this.#db
+        ? structuredClone(memory)
+        : waiting
+          ? structuredClone(waiting.state)
+          : box
+            ? await unseal(box)
+            : null
       const generation = state?.generation
       const [next, result] = edit(state)
       const bytes = encoder.encode(JSON.stringify(next))
@@ -132,7 +154,14 @@ export class Vault {
         return result
       }
       const sealed = next ? await seal(bytes, next.generation === generation ? box?.key : undefined) : null
-      if (await commit(this.#db, box?.token, sealed)) return result
+      try {
+        if (!(await commit(this.#db, box?.token, sealed))) continue
+        held = null
+      } catch (error) {
+        if (!refusesKey(error)) throw error
+        held = { state: structuredClone(next), token: box?.token }
+      }
+      return result
     }
     throw problem(409, 'offline_busy')
   }

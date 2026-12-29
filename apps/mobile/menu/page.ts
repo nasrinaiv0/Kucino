@@ -1,6 +1,7 @@
 import { alsoCookedBy } from '../chefs/mark.ts'
 import { soonCaution, warning } from '../diet/sign.ts'
 import { allergyNotice, labelNote } from '../facts/allergy.ts'
+import { beside } from '../gallery/beside.ts'
 import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
 import { enlargeName, madeByAI } from '../gallery/made.ts'
@@ -46,6 +47,7 @@ export function soonPage(
       })
     : null
   const sign = caution && el('p', 'dish-caution', warning(caution))
+  const strip = finished ? photoStrip(photos, name, madeByAI()) : null
   const root = el(
     'main',
     'page chef dish',
@@ -62,7 +64,7 @@ export function soonPage(
           : caution && el('p', 'dish-caution', warning(caution), el('span', 'quiet', labelNote())),
         alsoCookedBy(dish.id),
         recipe?.root ?? el('p', 'summary', soonName()),
-        finished ? photoStrip(photos, name, madeByAI()) : el('p', 'quiet', madeByAI()),
+        strip ?? el('p', 'quiet', madeByAI()),
         !recipe &&
           raw &&
           el('section', 'raw-picture', el('h2', '', t('Ingredients', 'Mga sangkap', 'Ingredienti')), raw),
@@ -70,7 +72,9 @@ export function soonPage(
     ),
     from ? backLink(from.href, from.name) : backLink('#/explore', t('Explore', 'Tuklasin', 'Esplora')),
   )
+  const unseat = beside(strip, frame)
   const dispose = () => {
+    unseat()
     plate?.dispose()
     recipe?.dispose()
   }

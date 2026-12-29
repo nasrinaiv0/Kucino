@@ -8,6 +8,7 @@ import { warned } from './diet/sign.ts'
 import { allergyNotice } from './facts/allergy.ts'
 import { heldBy, markHeld } from './facts/held.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
+import { beside } from './gallery/beside.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
 import { halalMark } from './halal/about.ts'
@@ -219,6 +220,7 @@ export class Detail {
   #actions: Actions
   #checked = new Set<string>()
   #unsubscribe: () => void
+  #unseat: () => void
   #disposed = false
   #hold = false
   #selected = -1
@@ -294,6 +296,7 @@ export class Detail {
     const notes = el('div', 'notes', warnings(data.recipe), provenance(data.recipe))
     this.#sections = [pantry, method, notes]
     this.#sectionNav()
+    const photos = photoStrip(photosFor(data.recipe.id), local(data.recipe.title))
     const content = el(
       'div',
       'content enter',
@@ -301,7 +304,7 @@ export class Detail {
       this.#tip,
       this.#heading(),
       card.facts && allergyNotice(card.facts.allergens, warned(card, null)),
-      photoStrip(photosFor(data.recipe.id), local(data.recipe.title)),
+      photos,
       this.#nav,
       el('div', 'columns', pantry, method),
       notes,
@@ -326,6 +329,7 @@ export class Detail {
     )
     dock.setAttribute('aria-label', t('Recipe actions', 'Mga aksiyon', 'Azioni'))
     this.root.append(this.#viewer.root, this.#scroll, dock)
+    this.#unseat = beside(photos, this.#viewer.root)
     this.#unsubscribe = kitchen.listen(() => this.refresh())
     this.refresh()
   }
@@ -687,6 +691,7 @@ export class Detail {
     cancelAnimationFrame(this.#frame)
     this.#disposed = true
     this.#unsubscribe()
+    this.#unseat()
     this.#viewer.dispose()
     this.root.remove()
   }

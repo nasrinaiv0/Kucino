@@ -4,6 +4,29 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, Filters and Me flow into one pill, and the iPhone app opens (Claude)
+
+The owner: "I want filters and Me button will combine like a liquid then becomes two buttons when scrolling. Me is at the right side."
+
+- **Explore's head:** at the top of the page Me and Filters are two drops of glass. As the search comes up to them they reach for each other, a neck forms, and they are one pill of two buttons, Me on the right. It follows the finger and turns back anywhere. With less motion it simply changes over. Where Me stands with the tabs (a Duo's side strip, an upright rail) nothing flows, and each keeps its own glass.
+- **How:** `explore/drops.ts` holds the sums for the outline, `explore/flow.ts` moves and cuts, `styles/flow.css` draws. Only transforms and a clip are changed while scrolling. In the iPhone app these three surfaces are now drawn by the page and not by Apple's glass, because that cannot flow between two buttons of a page.
+- **The iPhone app could not open** in Apple's simulator: WebKit refused to keep the key of the encrypted copy for offline, and the page gave up. It now goes on without that copy. A locked phone can refuse in the same way, so what could not be saved is held and saved with the next change. Nothing is ever stored unsealed.
+- **Cooking on a wide screen:** ingredients that hold an allergen have their reddish tile there too.
+
+Tests: `drops.test.ts` and `flow.spec.ts` (new), two in `offline.spec.ts`; `settings.spec.ts` and `apart.spec.ts` follow the new head.
+
+## 29 December, the owner's pictures of 58 dishes (Claude)
+
+- **In the app:** 240 pictures. Forty-six dishes that had only their ingredients now show the finished dish from above, close, cooking and on the table. The recipes of the kitchen (adobo, kare-kare, sinigang, pancit, tinola, aglio e olio, lemon gelato, pear compote) have all five, and halo-halo has its first. Nothing on the menu waits for a picture any more; tacos al pastor alone has four.
+- **Sinigang shows the meat that was chosen:** beef, chicken and lamb each have five pictures of their own.
+- **Adobo and kare-kare** no longer have a picture of pork kept back: the new ones show chicken and oxtail.
+- Dishes of `content/recipes` that the library has no number for have one that begins with k.
+- **Home still opens on halo-halo.** It used to because that was the only recipe with a photograph.
+- **Gone with this:** a recipe with a photograph shows it on its card in place of the 3D still, so no card has steam any more. The dish in 3D on the recipe page is as it was, with its steam.
+- Every picture was looked at beside its recipe. No pork on a dish marked halal, no meat on a vegetarian one. What differs is in the review request, section 62; the allergen facts follow the recipe.
+- `content/menu` grew by 62 MB to 490.
+- Tests: `tests/unit/menu.test.ts`, `tests/e2e/air.spec.ts`, `tests/e2e/experience.spec.ts`. The browser tests were changed and not run here.
+
 ## 29 December, every check on GitHub (Claude)
 
 - **Every change that is proposed for main is now checked on GitHub** (`.github/workflows/checks.yml`): types, style, unit tests, the build, and every browser test in eight parts. No secret, nothing is published, and it does not start in a private repository, so it costs nothing.
@@ -34,6 +57,17 @@ The owner: "use the actions in github scan how vayad did that".
 - **Mac retry** asks again when GitHub had no Mac, and never repeats what ran and failed.
 - Build numbers rise by themselves. The steps for the owner are in [app-builds.md](app-builds.md).
 - Not tried: nothing was signed or uploaded, and Apple was never asked. For Codex: section 61 of [the review request](review-request.md).
+
+## 29 December, the food has a side of its own on wide screens (Claude)
+
+- **Recipes** (`styles/beside.css`, `gallery/beside.ts`): with two panes the dish and its pictures stay large on the first side, and the words, ingredients and steps scroll beside them. The same on a menu dish and a chef's page. "Start cooking" has a row of its own from 600 px and on a closed iPhone Duo, so it covers neither words nor food. On an upright iPad a chef's portrait leads the page, because a face does not fit half of it.
+- **Home** (`styles/wide.css`): the deck is as large as the window allows, the menu tables stand side by side, and the chefs are in one row. **Explore, the menus and the chefs** have three to twelve columns, the search and the filter share one row with the name, and a last row is filled where the number of cards allows it.
+- **Cooking** (`styles/cooking.css`): what goes in is on one side as large pictures; the words, the timers and the buttons are on the other, and only the words scroll. A step that needs nothing shows the dish.
+- **Half open:** like a laptop, the food is above the bend and the words and buttons are below it; like a book, nothing lies on the bend. On an iPhone Duo the way back stands in the strip under the camera.
+- Phones under 600 px and a phone on its side keep their layout.
+- Not looked at on a real iPad, foldable or iPhone Duo; the bend was told to the page by the test.
+- Tests: `tests/e2e/wide.spec.ts`.
+
 
 ## 29 December, corner buttons in one place (Claude)
 

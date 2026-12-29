@@ -21,7 +21,7 @@ const QUALITIES = [80, 75, 70, 65] as const
 const ROOM = 512 * 1024
 const MAX_BYTES = 40 * 1024 * 1024
 const MAX_PIXELS = 60_000_000
-const FOLDER = /^(\d{3}[AB]?|[env]\d{3})_[a-z0-9_]+$/
+const FOLDER = /^(\d{3}[AB]?|[envk]\d{3})_[a-z0-9_]+$/
 const PICTURE = /^0([1-5])_[a-z_]+\.(?:jpg|jpeg|png|webp|avif)$/
 const digest = (data: Buffer) => createHash('sha256').update(data).digest('hex')
 const isShot = (value: number): value is Shot => value >= 1 && value <= 5

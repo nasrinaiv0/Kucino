@@ -397,12 +397,6 @@ for (const [tab, address] of [
     expect(Math.min(box?.width ?? 0, box?.height ?? 0)).toBeGreaterThanOrEqual(44)
     // It stays within reach while the page is read.
     await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 300))
-    if (tab === 'Explore') {
-      // There the search takes its place under the clock, so the button makes room until the top is back.
-      await expect(me).toBeHidden()
-      await page.locator('.page-scroll').evaluate((node) => node.scrollTo(0, 0))
-      await expect(me).toBeVisible()
-    }
     await expect(me).toBeInViewport()
     await me.click()
     await expect(title(page)).toHaveText('Me')

@@ -260,6 +260,11 @@ class TestNative(unittest.TestCase):
         for path in (ROOT / ".github/workflows").glob("*.yml"):
             self.assertNotIn("KUCINO_PICTURES", path.read_text(), path.name)
         self.assertIn(STORE["id"], (folder / "PicturesTests.swift").read_text())
+        # The simulator gets the one right every signed app has, for the app's own keychain, and no other.
+        rights = plistlib.loads((folder / "Simulator.entitlements").read_bytes())
+        self.assertEqual(rights, {"application-identifier": f"FAKETEAMID.{STORE['id']}"})
+        self.assertIn("'kucino-offline'", (ROOT / "apps/mobile/offline/vault.ts").read_text())
+        self.assertIn("'kucino-offline'", helper)
         # It opens the app as the browser tests do: past the welcome and the first questions.
         for key in re.findall(r"name: '(kucino-[a-z-]+)', value", (ROOT / "playwright.config.ts").read_text()):
             self.assertIn(f"'{key}'", helper)
