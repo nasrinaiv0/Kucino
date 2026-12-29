@@ -214,6 +214,9 @@
   }
 
   /* The planner: seven days beside each other, so the whole week is on the screen. */
+  :root[data-panes="2"] .planner {
+    --edge: 20px;
+  }
   :root[data-panes="2"] .planner .page-scroll {
     display: grid;
     grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
