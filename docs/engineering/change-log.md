@@ -934,7 +934,7 @@ The owner asked for a separate page for settings and for the person, on the patt
 
 - **For a person:** nothing changes. Safari keeps its frosted glass. With `?glass=try` in the address it has glass that bends the food behind the bar and the round buttons, and a drop whose rim shows the page above and below the bar in fine colours. Without the word it is off again.
 - **Why it is off:** it costs more than was agreed, and it has never run in a real Safari. The owner tries it on an iPhone first.
-- **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, one file of 28 KB that is fetched only with the switch on. The opening did not grow (418 KiB, limit 420). See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
+- **How:** Safari cannot bend a page as it draws it, so the strips of the page near the glass are drawn a second time, small and beforehand, and the graphics chip bends those. `apps/mobile/shell/{pane,view,watch,tiles,squares,easel,sketch,brush,behind,shrink,chip,shaders,optics,rim}.ts`, one file of 28 KB that is fetched only with the switch on. The opening grew by about 100 bytes (405 KiB, limit 420). See "Glass in Safari" in [ui-kit.md](../design/ui-kit.md).
 
 | On Explore | Frosted | With the switch on | Agreed |
 | --- | --- | --- | --- |
