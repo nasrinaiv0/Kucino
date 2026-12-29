@@ -15,6 +15,7 @@ import { BOOKS } from '../menu/books.ts'
 import { comingSoon } from '../menu/load.ts'
 import { bookCard, bookGhost } from '../menu/table.ts'
 import { readWish } from '../plan/wish.ts'
+import { noticeLine } from '../plans/state.ts'
 import { head } from '../shell/chrome.ts'
 import { logo } from '../shell/logo.ts'
 import { glass } from '../shell/material.ts'
@@ -22,7 +23,7 @@ import { meLink } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
 import { dishRow } from '../shell/row.ts'
 import type { Tab } from '../shell/tabs.ts'
-import { action, el, icon, local, t } from '../ui.ts'
+import { action, el, icon, language, local, t } from '../ui.ts'
 import { deck } from './deck.ts'
 import { pictured } from './face.ts'
 
@@ -69,6 +70,8 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
   )
   face(start)
   const mine = el('section', 'mine')
+  const notice = el('p', 'owner-notice')
+  notice.setAttribute('role', 'note')
   const row = (card: RecipeCard, note: string) => dishRow({ card, note, open: () => actions.open(card) })
   const refresh = () => {
     const busy = kitchen.active.flatMap((session) => {
@@ -82,6 +85,9 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
       ...kept.map((c) => row(c, t('Saved', 'Naka-save', 'Salvata'))),
     )
     mine.hidden = !mine.childElementCount
+    // One line from the owner, as plain text, until its last day. Nothing where there is none.
+    notice.textContent = noticeLine(language)
+    notice.hidden = !notice.textContent
     love.refresh()
     top.refresh()
   }
@@ -101,6 +107,7 @@ export function homePage(kitchen: Kitchen, actions: Actions): Page {
       'div',
       'page-scroll',
       el('header', 'bar', el('span', 'wordmark', logo(LOGO), 'Kucino')),
+      notice,
       el(
         'section',
         'counter',

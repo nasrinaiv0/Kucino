@@ -6,6 +6,7 @@ import { duration, timerTools, timeUp } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, warnings } from './detail.ts'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
+import { partOn } from './plans/state.ts'
 import { awake } from './shell/awake.ts'
 import {
   action,
@@ -43,7 +44,7 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
     alive = true,
     clock = 0
   // Reading aloud, and in the phone apps the spoken commands. Its pause is not a cooking pause.
-  const spoken = cookVoice()
+  const spoken = partOn('voice') ? cookVoice() : null
   let onStep = false
   // Whether a step is on the screen, rather than what comes before the first or after the last.
   let cooking = false

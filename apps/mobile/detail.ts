@@ -28,6 +28,7 @@ import {
 } from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
+import { partOn } from './plans/state.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
 import { meLink } from './shell/me.ts'
@@ -285,7 +286,7 @@ export class Detail {
     const method = el(
       'div',
       'column method',
-      videoSection(videosFor(data.recipe.id), card.preview?.url),
+      videoSection(partOn('videos') ? videosFor(data.recipe.id) : [], card.preview?.url),
       this.#prep(),
       this.#steps(),
     )

@@ -16,7 +16,7 @@ const born = () => psql(`insert into auth.users (id) values ('${PERSON}')`)
 const gone = () =>
   psql(`delete from auth.users where id = '${PERSON}';
     select count(setval(c.oid, 1)) from pg_class c
-      where c.relnamespace = 'private'::regnamespace and c.relkind = 'S'`)
+      where c.relnamespace = 'private'::regnamespace and c.relkind = 'S' and c.relname ~ '^tried_'`)
 /** Tries one statement so often, each on its own as the Data API sends it, and says how each ended. */
 const TRIED = (times: number, statement: string) => `
 ${AS}

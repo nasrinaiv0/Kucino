@@ -49,7 +49,7 @@ select current_setting('probe.ended', true);`
 const gone = () =>
   psql(`delete from auth.users where id = '${PERSON}';
     select count(setval(c.oid, 1)) from pg_class c
-      where c.relnamespace = 'private'::regnamespace and c.relkind = 'S'`)
+      where c.relnamespace = 'private'::regnamespace and c.relkind = 'S' and c.relname ~ '^tried_'`)
 const megabytes = () => Number(psql('select pg_database_size(current_database())')) / 2 ** 20
 
 test(

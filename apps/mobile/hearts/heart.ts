@@ -3,6 +3,7 @@ import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { heartsFull } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { Heart } from '../icons.ts'
+import { partOn } from '../plans/state.ts'
 import { announce, button, el, icon, motion, pressed, t } from '../ui.ts'
 import { peopleFor } from './ranking.ts'
 import { count, spoken } from './tally.ts'
@@ -44,8 +45,8 @@ export function heart(kitchen: Kitchen, dish: () => RecipeCard | undefined) {
   let drawn = ''
   const refresh = () => {
     const card = dish()
-    root.hidden = !card
-    if (!card) return
+    root.hidden = !card || !partOn('hearts')
+    if (!card || root.hidden) return
     pressed(root, asked ?? kitchen.bookmarked(card.id, card.version))
     const people = peopleFor(kitchen.popular, card.id, 'loved')
     const token = `${card.id} ${people}`

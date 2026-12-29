@@ -1155,3 +1155,22 @@
     height: 5rem;
   }
 }
+/* What the owner set (shell/parts.ts): one line on Home, and no link to a part that is switched off. */
+@layer pages {
+  .owner-notice {
+    margin: 0 var(--edge, 1rem) 0.75rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.875rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  [data-off~="chat"] a[href="#/plan"],
+  [data-off~="chat"] a[href^="#/plan/"],
+  [data-off~="planner"] a[href^="#/planner"],
+  [data-off~="hearts"] .heart {
+    display: none;
+  }
+}

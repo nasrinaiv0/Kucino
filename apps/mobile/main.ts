@@ -22,6 +22,7 @@ import { comingSoon, everyDish } from './menu/load.ts'
 import { soonPage } from './menu/page.ts'
 import { bookName, bookPage, splitter } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
+import { onPlans, partOn, recallPlans } from './plans/state.ts'
 import { profilePage } from './profile/page.ts'
 import { LOST } from './settings/owed.ts'
 import { againName, opensOnline } from './settings/words.ts'
@@ -37,6 +38,7 @@ import { morph, settle } from './shell/morph.ts'
 import { judgePace } from './shell/pace.ts'
 import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
+import { markParts, partGone } from './shell/parts.ts'
 import { followPhone } from './shell/phone.ts'
 import { plannerName, type Tab } from './shell/tabs.ts'
 import { action, dismissSheet, el, local, modalOpen, speak, stored, t, tongue } from './ui.ts'
@@ -354,6 +356,11 @@ async function route(portions?: string, arrival = 0) {
   const first = !opened
   opened = true
   const [kind, id, version] = parts(location.hash)
+  if (partGone(kind)) {
+    // A part the owner switched off has no page: an address kept from before leads Home.
+    history.replaceState(null, '', '#/')
+    return route()
+  }
   if (kind === 'account' && !theDoor().accounts) {
     // Nobody signs in here: an address kept from elsewhere leads to "Me".
     history.replaceState(null, '', ME)
@@ -502,6 +509,14 @@ async function begin() {
   if (theDoor().person) void import('./week/sync.ts').then(({ followWeek }) => followWeek(kitchen))
   void comingSoon()
 }
+// What the owner set, as this device last heard it: before the first page is drawn.
+recallPlans()
+markParts()
+onPlans(() => {
+  markParts()
+  // A tab, a row or a button that came or went is drawn with the next page; this one is drawn again.
+  screen?.refresh?.()
+})
 applyPalette()
 applyAccent()
 followPhone()
@@ -547,7 +562,7 @@ void speak(tongue, 'start')
     // A first visit is welcomed at once. The dishes go on loading behind the welcome, and under
     // it wait the first questions, so no dish is seen before they are answered.
     if (navigator.onLine) question()
-    welcome()
+    if (partOn('intro')) welcome()
     return kitchen.init().finally(tellLost)
   })
   .then(begin)

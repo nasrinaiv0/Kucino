@@ -1,4 +1,5 @@
 import { CalendarHeart, Chats, ChefHat, type Glyph, House, Tiles } from '../icons.ts'
+import { partOn } from '../plans/state.ts'
 import { el, icon, t } from '../ui.ts'
 import { wanted } from './engine.ts'
 import { lens } from './lens.ts'
@@ -37,10 +38,13 @@ const TABS: readonly { tab: Tab; href: string; glyph: Glyph; label: () => string
 const ICON = 28
 /** The tab last open, so the page's own pill can set out from there. */
 let last = -1
-let tabs: { parts: readonly HTMLElement[]; show: (at: number) => void } | undefined
+let tabs: { parts: readonly HTMLElement[]; show: (at: number) => void; of: string } | undefined
+/** The tabs there are: a part the owner switched off has none. */
+const there = () =>
+  TABS.filter(({ tab }) => !(tab === 'plan' && !partOn('chat')) && !(tab === 'week' && !partOn('planner')))
 
 /** Icons only: each link carries its name for screen readers and as a tooltip. */
-function make() {
+function make(TABS: ReturnType<typeof there>) {
   const parts = TABS.map(({ href, glyph, label }) => {
     const name = el('span', 'sr')
     const link = el('a', 'tab-link', icon(glyph, ICON), name)
@@ -82,7 +86,7 @@ function make() {
     fold.replaceChildren(...(canvas ? [canvas] : []), icon(TABS[at]?.glyph ?? House, ICON))
     follow()
   }
-  return { parts: [glass(nav, part), bead, glass(fold)], show }
+  return { parts: [glass(nav, part), bead, glass(fold)], show, of: TABS.map(({ tab }) => tab).join() }
 }
 /** The place a page keeps for the tabs, and which of them it belongs to. */
 export function tabSeat(current: Tab) {
@@ -98,9 +102,16 @@ export function tabSeat(current: Tab) {
  */
 export function takeSeat(page: HTMLElement) {
   const seat = page.querySelector<HTMLElement>('.seat')
-  const at = TABS.findIndex(({ tab }) => tab === seat?.dataset.tab)
+  const now = there()
+  const at = now.findIndex(({ tab }) => tab === seat?.dataset.tab)
   if (!seat || at < 0) return
-  tabs ??= make()
+  if (tabs && tabs.of !== now.map(({ tab }) => tab).join()) {
+    // The owner switched a part on or off: the row is made anew, without or with its tab.
+    for (const part of tabs.parts) part.remove()
+    tabs = undefined
+    last = -1
+  }
+  tabs ??= make(now)
   seat.append(...tabs.parts)
   tabs.show(at)
 }

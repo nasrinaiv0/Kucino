@@ -11,7 +11,9 @@ export type Heard = { status: number; json: unknown; text: string; cookies: stri
 
 /** A Kucino server with accounts, kept at a stand-in. Asking for a code takes 60 ms here. */
 export async function kucino(t: After, project: Project | null, clock?: () => number, pace = 60) {
-  const server = app({ db: ':memory:', accounts: project, pace, clock })
+  // The owner console's page is read from its source: these tests need no build.
+  const console = { ownerPages: 'apps/owner', ownerPace: pace }
+  const server = app({ db: ':memory:', accounts: project, pace, clock, ...console })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => {

@@ -1,7 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { z } from 'zod'
 import type { KeptWeek } from '../../../packages/contracts/account.ts'
+import type { Standing } from '../../../packages/domain/standing.ts'
 import { body } from '../http.ts'
+import { mayPlan } from '../settings/apply.ts'
 import { StoreError } from '../storage/errors.ts'
 import type { Accounts, Signed } from './door.ts'
 import { type Kitchen, weekDays } from './kitchen.ts'
@@ -83,9 +85,17 @@ export async function door(
 }
 
 /** `GET|PUT /v1/me/week`: the plan of a signed-in person. A guest's plan is on the guest's device. */
-export async function keptWeek(kitchen: Kitchen | null, req: IncomingMessage): Promise<KeptWeek> {
+export async function keptWeek(
+  kitchen: Kitchen | null,
+  req: IncomingMessage,
+  held: Standing | null,
+): Promise<KeptWeek> {
   if (!kitchen) throw new StoreError(401, 'sign_in')
   if (req.method === 'GET') return kitchen.week()
-  if (req.method === 'PUT') return kitchen.keepWeek(await body(req, week))
-  throw new StoreError(404, 'unavailable')
+  if (req.method !== 'PUT') throw new StoreError(404, 'unavailable')
+  const next = await body(req, week)
+  // Only somebody held to a limit is looked up once more: what was planned before stays theirs.
+  if (held?.go === 'plan' || held?.limits?.days)
+    mayPlan(held, Object.keys((await kitchen.week()).days), Object.keys(next.days))
+  return kitchen.keepWeek(next)
 }

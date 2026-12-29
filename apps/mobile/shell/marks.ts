@@ -1,6 +1,7 @@
 import { chefBadge } from '../chefs/mark.ts'
 import { halalBadge } from '../halal/mark.ts'
 import { healthBadge } from '../health/ring.ts'
+import { partOn } from '../plans/state.ts'
 import { el } from '../ui.ts'
 
 /**
@@ -9,6 +10,10 @@ import { el } from '../ui.ts'
  * `hat` is off on the page of a chef who does not cook the dish.
  */
 export function marksOf(dish: string, score: number | undefined, hat = true) {
-  const marks = [hat && chefBadge(dish), halalBadge(dish), score ? healthBadge(score) : null]
+  const marks = [
+    hat && chefBadge(dish),
+    halalBadge(dish),
+    score && partOn('healthRing') ? healthBadge(score) : null,
+  ]
   return marks.some(Boolean) ? el('span', 'marks', ...marks) : null
 }

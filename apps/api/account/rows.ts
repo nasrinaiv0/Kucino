@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { SOURCES } from '../../../packages/contracts/plan-of.ts'
 import { StoreError } from '../storage/errors.ts'
 import type { Project } from './project.ts'
 import { ask, away } from './wire.ts'
@@ -51,6 +52,13 @@ const meal = z.object({
   version: z.string(),
   portions: z.string(),
   completed_at: z.iso.datetime({ offset: true }),
+})
+const moment = z.iso.datetime({ offset: true }).transform((text) => Date.parse(text))
+const planRow = z.object({
+  plan: z.enum(['free', 'premium']),
+  source: z.enum(SOURCES).nullable(),
+  until: moment.nullable(),
+  joined: moment,
 })
 export type Cooking = z.output<typeof cooking>
 const COOKING = 'select=id,recipe_id,version,state,revision,data'
@@ -162,6 +170,12 @@ export class Rows {
   meals() {
     const shape = 'select=id,session_id,recipe_id,version,portions,completed_at'
     return this.#ask(z.array(meal).max(1000), `cooking_history?${shape}&order=completed_at.desc,id.asc`)
+  }
+
+  /** The person's own plan and the day they joined, as the database says them. Nothing: the person is gone. */
+  async myPlan() {
+    const [row] = await this.#ask(z.array(planRow).max(1), 'rpc/my_plan', 'POST', {})
+    return row ?? null
   }
 
   /** "Erase my data": every row, and the account stays. */

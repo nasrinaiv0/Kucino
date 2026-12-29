@@ -2,9 +2,18 @@
 
 This running record accompanies [the feature scope](immersive-recipes.md). Each checkpoint has a local Git inventory from `npm run handoff` in `.cache/handoffs` and the implementation history is reviewable with `git log --stat`. Regenerate the inventory with a known base after a new checkout. No release approval is implied. Uncommitted work remains subject to review.
 
-## 29 December, signing in without a guest or an admin (Claude)
+## 29 December, the owner console's engine, settings and plans (Claude)
 
-Newest first from here on: the entries below this one are in the order they were written.
+Newest first from here on: the entries below the next one are in the order they were written.
+
+- Owner, 29 December: a console for the owner; seven limited days, then a plan bought only in the App Store and Google Play. This is the engine: contract, database migration (applied nowhere), server, and the settings applied by the server and the page. The console's pages and the shop are other work. Review request, section 57.
+- `packages/contracts/settings.ts`: one catalogue (`parts`, `limits`, `dishes`, `notice`, `look`, `plans`), every key with a built-in value, read key by key so that a broken one falls back alone. No price in it. `packages/domain/standing.ts`: the one rule "may this person go on", used by server and page.
+- `supabase/migrations/20261229090000_owner.sql`: `private.owners`, `settings`, `plans`, `owner_log`, and the functions over them; every call checks the table of owners, the second factor and the live sign-in in the database itself.
+- `apps/api/owner`: `/owner/` and `/owner/v1/*` (enter, factor, verify, me, leave, people, plan, delete, settings, log, dishes), its own cookie, brakes and headers; 404 without a project. `apps/api/settings`: public settings read with the publishable key, kept a minute, never waited for; hidden dishes, parts and limits held by the server.
+- The page reads `settings` and `plans` from `POST /v1/demo` (`apps/mobile/plans/state.ts`, `shell/parts.ts`): no tab, link or button for a part that is off, the owner's line on Home, the default look, limits from the settings. No new text for the 71 catalogues.
+- Evidence and what was not run: in the handoff of this branch and in section 57.
+
+## 29 December, signing in without a guest or an admin (Claude)
 
 - Owner, 29 December: "no guest no admin. Just implement the signing in features. But user can use the app without signing in but limited." This stage changes no database and uses only the tables already applied. It stays switched off while the project is not named in the environment.
 - The admin is gone: the page "Are you the admin?", `KUCINO_ADMIN_EMAIL`, `admin` in the contract and in every test, and the reading of `amr` that only served it (`apps/api/account/project.ts`, `token.ts`, `door.ts`, `routes.ts`, `packages/contracts/account.ts`).

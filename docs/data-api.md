@@ -145,7 +145,60 @@ Built on the server and not yet used by any page. **Off unless the owner names a
 - `503 accounts_unavailable` also comes when one sign-in was renewed more than six times in a quarter of an hour on one server (an honest device renews once an hour), or one address more than sixty times. Renewals that fail are counted too. After a renewal of its own that the project failed to answer, a sign-in is not asked about again for ten seconds, and after a second one in a row for two and a half minutes; everybody waits ten seconds only when the renewals of three different sign-ins failed within half a minute. It passes by itself.
 - **Recipes never wait for accounts.** `GET /recipes…`, `GET /menu/…`, `GET /popular`, `POST /plans/generate` and `POST /plans/week` are answered without asking the project who it is, also when it is asleep and the hour of a sign-in is over, on a server that has just started and has not fetched the project's keys yet, and for a device whose guest cookie has run out (it lasts a week, a sign-in sixty days). Everything else of a signed-in person then answers `503 accounts_unavailable`, **`POST /demo` included: the page must take that as "go on from the copy on this device and ask again later", not as an error and not as signed out.** `apps/mobile/data.ts` does so: the person stays who they were on this device, and what they change waits.
 - There is no admin (owner's decision, 29 December): `person` holds the address and nothing else, the server reads no `KUCINO_ADMIN_EMAIL`, and how a token says its sign-in happened (`amr`) is no longer read.
-- The guest limits are not enforced by the server. A guest's saved dishes and week are on the guest's device, where the page holds them to `guest`.
+- Limits (changed 29 December, with the owner's settings below): where a project is named, the server holds to them itself. One more heart than `settings.limits.hearts` is `422 too_many`, for whoever has no plan; a week of more days than `settings.limits.days` likewise for a signed-in person (a week kept only on a device is still held by the page). While `settings.plans.required` is off, a signed-in person has no limit, as before. `guest` keeps its two numbers for older pages; the page now reads `settings.limits`.
 - Allergies, diet and the household are never sent to these routes. `PUT /me/week` refuses a body that carries them.
 
 Private resources and DELETE require `X-Kucino-Profile` matching the session cookie. This precondition prevents stale tabs from acting on a replacement profile. It cannot select an identity. For mutations require same-origin, `X-Kucino: recipe` and JSON for bodies. Session writes require a UUID `Idempotency-Key`. Reuse exactly the same body on retry. Handle 401/403 by closing private views, 404/410 by withdrawing that edition, 409 by reviewing concurrent changes, 422 by correcting invalid input and 429 by backing off. Media uses a separate registered path and policy. Production requires real authentication, tenant enforcement and reviewed retention and rights policies.
+
+### 6b. The owner's settings in the app, and plans
+
+Only where a project is named; without one none of this exists and every answer is as before. The server reads the settings from the project with the publishable key (`rpc/kucino_settings`, no token), keeps them a minute, answers at once with what it read last and asks again behind the answer. Until the first answer, and on a project that does not have the function, the built-in settings hold ([settings contract](../packages/contracts/settings.ts)): Kucino as built. Code: `apps/api/settings`, `apps/api/account/standing.ts`, [the rule](../packages/domain/standing.ts).
+
+`POST /demo` gains two fields:
+
+```json
+{
+  "settings": {
+    "parts": { "chat": true, "planner": true, "hearts": true, "voice": true, "intro": true, "videos": true, "healthRing": true, "steam": true },
+    "limits": { "hearts": 20, "days": 3 },
+    "dishes": { "hidden": [], "premium": [], "picks": [] },
+    "notice": { "en": "", "fil": "", "it": "", "until": null },
+    "look": { "palette": "cozy", "theme": "system" },
+    "plans": { "required": false, "freeDays": 7 }
+  },
+  "plans": {
+    "required": false,
+    "freeDays": 7,
+    "known": { "plan": { "kind": "free", "source": null, "until": null }, "joined": 1798761600000, "at": 1798848000000 }
+  }
+}
+```
+
+- `plans.known` is the signed-in person's plan as the project said it on this very request (`at`, the server's clock; `joined`, when the account was made), or `null`: nobody is signed in, or the project did not answer. The page keeps the last one it got and applies the one rule to it: first day on the device (or `joined`, if earlier), now, plan, switch, last answer. A plan is `premium` with `source` `gift`, `apple` or `google` and `until` in milliseconds or `null` (no end). There is no price anywhere.
+- What the server holds to by itself: a hidden dish is not in `cards` or `GET /recipes` and answers `404 unavailable` at `GET /recipes/<id>/…`, `GET /menu/<id>` and `POST /cooking-sessions`; a dish in `premium` answers `403 plan_needed` there to whoever has no running plan, and `503 accounts_unavailable` when that cannot be found out (never `plan_needed` on a guess); with `parts.chat` off `POST /plans/generate` is `404 unavailable`, with `parts.planner` off `POST /plans/week` and `/me/week`, with `parts.hearts` off the writes under `/me/bookmarks` (its two reading calls answer `[]`, so a page from before still opens).
+- Once `plans.required` is on: the limits hold signed in too, a running plan lifts them, and after `freeDays` days from the day the account was made a new heart or a new planned day is `403 plan_needed`. Reading, removing, cooking, signing out and deleting the account stay open. The server knows no device, so for somebody not signed in the days are counted by the page alone.
+
+### 6c. The owner console: `/owner/v1`
+
+A page of its own at `/owner/` with its own server code (`apps/api/owner`), types in the [owner contract](../packages/contracts/owner.ts). Without a project everything under `/owner` is `404`. Not reviewed by Codex. **Every call needs the header `x-kucino: owner`** (reading ones too), `Origin` of the page itself on writes, and JSON bodies of at most 8 kB (30 kB for one section of settings). Every answer has `Cache-Control: no-store`. Errors have the usual shape; `code` is what the console puts into words.
+
+Signing in is the owner's address and password at the project, then the code of an authenticator app (TOTP). The sign-in is one cookie, `__Secure-kucino-owner` (`Path=/owner/v1`, HttpOnly, Secure, SameSite=Strict), an hour at most and never renewed. Every call below the line goes to the database with the owner's own token, and **the database itself** checks the table of owners, the second factor (`aal2`) and that the sign-in still exists; what the server believes opens nothing.
+
+| Call | Answer |
+| --- | --- |
+| `POST enter` with `{email, password}` | `{"step":"enrol","email":"owner@example.test","until":1798851600000}`; `step` is `verify` once an authenticator is set up. `401 wrong` for a wrong password, an unknown address and a person who is no owner alike, after the same wait. `429 too_soon`: five tries for one address or ten from one place in a quarter of an hour. |
+| `POST factor` with `{}` | First time only: `{"qr":"<svg …>…</svg>","secret":"JBSWY3DPEHPK3PXP…"}`. `qr` is a picture as text: show it as an image (`data:` URL), never as markup. `409 enrolled` once a factor is confirmed. |
+| `POST verify` with `{code}` | Six digits. `{"step":"in","email":"owner@example.test","until":1798851600000}` and the cookie of the stronger sign-in. `401 wrong`, `409 not_enrolled`, `429 too_soon` after five wrong codes in a quarter of an hour. |
+| `GET me` | `{"step":"in","email":"owner@example.test","until":1798851600000}`. `401 sign_in` without a sign-in, `403 no_owner` when the database no longer lets this one in. |
+| `POST leave` with `{}` | `{"left":true,"ended":true}`; `ended` false when the project was not told. |
+| `GET people?starts=an&after=<next>` | `{"people":[{"id":"7b1c…","email":"ana@example.test","joined":"2026-12-29T08:00:00+00:00","lastSeen":null,"owner":false,"plan":"free","source":null,"until":null,"hearts":2,"meals":0}],"next":null}`. By the start of the address, fifty at a time in the order of the address; `next` goes into `after`. Counts only: never which dishes, nothing of allergies or diet. |
+| `GET people/<id>` | One such person. `404 unavailable`. |
+| `PUT people/<id>/plan` with `{until}` | Gives or lengthens a gift; `until` is an ISO time in the future or `null` for no end. Answers the person. `409 bought` for a plan from a store, `422 wrong_time`. |
+| `DELETE people/<id>/plan` | Ends a gift; answers the person. `409 bought`. |
+| `POST people/<id>/delete` with `{email}` | The address typed once more: `{"deleted":true}`. `422 wrong_address`, `409 is_owner`, `409 bought` (the store would go on charging). |
+| `GET settings` | `{"sections":{"limits":{"value":{"hearts":20,"days":3},"revision":0,"updatedAt":null}, …},"defaults":{…},"fixed":["Allergy notices","Disclaimers","Food-safety steps","Legal texts","Keys and passwords","3D models and pictures"]}`. `fixed` is what can never be set, for the console to say so. |
+| `PUT settings/<section>` with `{value, revision}` | The whole section with the revision it was read at: `{"revision":1}`. `400 invalid_request` for a key too many, too few or out of bounds, `409 revision_conflict`, `422 unknown_dish`, `409 no_purchase_yet` when switching `plans.required` on before a store's purchase was verified. Sections: `parts`, `limits`, `dishes`, `notice`, `look`, `plans`. |
+| `GET log?before=<next>` | `{"lines":[{"id":3,"at":"2026-12-29T09:00:00+00:00","owner":"owner@example.test","what":"plan_given","subject":null,"person":"ana@example.test","before":null,"after":{"source":"gift","until":null}}],"next":null}`. Newest first, fifty at a time. Of a deleted person a line says only `person_deleted`. |
+| `GET dishes` | `{"dishes":[{"id":"adobo","name":"Chicken Adobo","cooked":true}]}`: every dish by id and name, for picking. |
+
+Other refusals: `403 origin` (header, origin or host wrong), `403 second_factor` (the code is still to be given), `403 no_owner`, `401 sign_in`, `503 accounts_unavailable`.
