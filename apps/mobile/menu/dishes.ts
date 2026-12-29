@@ -1,5 +1,7 @@
 import type { Allergen } from '../../../packages/contracts/nutrition.ts'
 import type { FileRef } from '../../../packages/contracts/scene.ts'
+import type { Alcohol } from '../../../packages/domain/alcohol.ts'
+import type { Poison } from '../../../packages/domain/danger.ts'
 import type { Strict } from '../../../packages/domain/diet.ts'
 import type { MAINS, TYPES } from '../explore/facets.ts'
 import { AI_IMAGE, type Focus, type Photo, photosFor } from '../gallery/photos.ts'
@@ -31,6 +33,10 @@ export type Soon = {
   /** What it usually holds, and what it may hold. Nobody has checked this against a recipe. */
   contains: Allergen[]
   may: Allergen[]
+  /** What in it is poisonous until an expert has prepared it. */
+  danger?: Poison
+  /** Whether its recipe has alcohol in it, and whether it is a drink that was never heated. */
+  alcohol?: Alcohol
   photos: Photo[]
   /** The picture of its raw ingredients. */
   ingredients: Photo | null

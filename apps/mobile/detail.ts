@@ -4,8 +4,11 @@ import type { RecipeCard } from '../../packages/contracts/scene.ts'
 import { minutes, portionLabel, quantityLabel, shown, unitLabel } from './amounts.ts'
 import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
-import { warned } from './diet/sign.ts'
+import { warning } from './diet/sign.ts'
+import { shelves } from './explore/facets.ts'
 import { allergyNotice } from './facts/allergy.ts'
+import { cautionOf } from './facts/caution.ts'
+import { alcoholNotice, dangerNotice } from './facts/danger.ts'
 import { heldBy, markHeld } from './facts/held.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
 import { beside } from './gallery/beside.ts'
@@ -30,6 +33,7 @@ import {
 } from './icons.ts'
 import type { Meat } from './meats/family.ts'
 import { swapButton } from './meats/swap.ts'
+import { readWish } from './plan/wish.ts'
 import { partOn } from './plans/state.ts'
 import { portionRange, readPortions } from './portions.ts'
 import { glass } from './shell/material.ts'
@@ -296,6 +300,7 @@ export class Detail {
     const notes = el('div', 'notes', warnings(data.recipe), provenance(data.recipe))
     this.#sections = [pantry, method, notes]
     this.#sectionNav()
+    const caution = cautionOf(card, readWish())
     const photos = photoStrip(photosFor(data.recipe.id), local(data.recipe.title))
     const content = el(
       'div',
@@ -303,7 +308,9 @@ export class Detail {
       this.#status,
       this.#tip,
       this.#heading(),
-      card.facts && allergyNotice(card.facts.allergens, warned(card, null)),
+      dangerNotice(shelves[card.id]?.danger),
+      alcoholNotice(shelves[card.id]?.alcohol),
+      card.facts && allergyNotice(card.facts.allergens, caution && warning(caution)),
       photos,
       this.#nav,
       el('div', 'columns', pantry, method),

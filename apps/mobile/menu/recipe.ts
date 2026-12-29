@@ -2,8 +2,9 @@ import type { ServedDraft } from '../../../packages/contracts/draft.ts'
 import { minutes, quantityLabel } from '../amounts.ts'
 import { markHeld } from '../facts/held.ts'
 import { nutritionFacts } from '../facts/nutrition.ts'
+import { CookingPot } from '../icons.ts'
 import { stepper } from '../shell/stepper.ts'
-import { announce, button, type Child, el, fill, t } from '../ui.ts'
+import { action, announce, button, type Child, el, fill, t } from '../ui.ts'
 
 /** Asks the server for the recipe, for this many people or for as many as it was written for. */
 export type Serve = (people?: number) => Promise<ServedDraft>
@@ -59,8 +60,16 @@ const cooking = ({ steps }: ServedDraft) =>
     ),
   )
 
-/** The recipe of a dish from a menu. The server works the amounts out; this only shows them. */
-export function menuRecipe(serve: Serve, raw: Child, from: (place: string) => void) {
+/**
+ * The recipe of a dish from a menu. The server works the amounts out; this only shows them. With
+ * something to `ask` first it stays closed, and is not even fetched, until that is answered.
+ */
+export function menuRecipe(
+  serve: Serve,
+  raw: Child,
+  from: (place: string) => void,
+  ask?: (go: () => void) => void,
+) {
   const needs = el('div', 'all-needs')
   const rest = el('div', 'rest')
   const told = el('p', 'quiet')
@@ -152,7 +161,14 @@ export function menuRecipe(serve: Serve, raw: Child, from: (place: string) => vo
       )
     }
   }
-  void load()
+  if (ask) {
+    const open = () => {
+      root.tabIndex = -1
+      void load()
+      root.focus({ preventScroll: true })
+    }
+    root.append(action(t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'), CookingPot, () => ask(open)))
+  } else void load()
   return {
     root,
     dispose() {

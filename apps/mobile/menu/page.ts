@@ -1,6 +1,7 @@
 import { alsoCookedBy } from '../chefs/mark.ts'
 import { soonCaution, warning } from '../diet/sign.ts'
 import { allergyNotice, labelNote } from '../facts/allergy.ts'
+import { alcoholNotice, dangerNotice, expertFirst, withExpert } from '../facts/danger.ts'
 import { beside } from '../gallery/beside.ts'
 import { framed } from '../gallery/framed.ts'
 import { openPhotos } from '../gallery/lightbox.ts'
@@ -42,9 +43,14 @@ export function soonPage(
   const home = el('p', 'place', dish.country.map(origin).join(', '))
   // The recipe knows the town or the region too.
   const recipe = dish.recipe
-    ? menuRecipe(serve, raw, (place) => {
-        home.textContent = [...dish.country.map(origin), place].join(', ')
-      })
+    ? menuRecipe(
+        serve,
+        raw,
+        (place) => {
+          home.textContent = [...dish.country.map(origin), place].join(', ')
+        },
+        dish.danger && ((go) => withExpert(dish.danger, go)),
+      )
     : null
   const sign = caution && el('p', 'dish-caution', warning(caution))
   const strip = finished ? photoStrip(photos, name, madeByAI()) : null
@@ -59,11 +65,14 @@ export function soonPage(
         'article',
         'chef-text',
         el('div', 'dish-head', el('div', '', el('h1', '', name), home), healthRing(dish.health)),
+        dangerNotice(dish.danger),
+        alcoholNotice(dish.alcohol),
         recipe
           ? allergyNotice(dish, sign)
           : caution && el('p', 'dish-caution', warning(caution), el('span', 'quiet', labelNote())),
         alsoCookedBy(dish.id),
         recipe?.root ?? el('p', 'summary', soonName()),
+        !recipe && dish.danger && el('p', 'quiet expert-first', expertFirst()),
         strip ?? el('p', 'quiet', madeByAI()),
         !recipe &&
           raw &&

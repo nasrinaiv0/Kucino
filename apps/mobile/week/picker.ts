@@ -2,6 +2,7 @@ import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { shelves } from '../explore/facets.ts'
 import { cautionOf } from '../facts/caution.ts'
+import { proposable } from '../facts/danger.ts'
 import { Check } from '../icons.ts'
 import type { Food } from '../plan/food.ts'
 import { count } from '../plan/words.ts'
@@ -41,10 +42,11 @@ export function chooseDish({ cards, meal, title, food, now, choose }: Options) {
     pressed(node, card.id === now)
     return node
   }
-  const fit = cards.filter((card) => !cautionOf(card, food))
+  const offered = cards.filter(({ id }) => proposable(id))
+  const fit = offered.filter((card) => !cautionOf(card, food))
   const suits = fit.filter(({ id }) => shelves[id]?.meals?.includes(meal))
   const others = fit.filter((card) => !suits.includes(card))
-  const out = cards.length - fit.length
+  const out = offered.length - fit.length
   const group = (dishes: RecipeCard[]) => el('div', 'pick-grid', ...dishes.map(tile))
   const parts = [
     suits.length > 0 && group(suits),

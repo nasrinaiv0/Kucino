@@ -18,7 +18,9 @@ A dish with a recipe shows these pictures ahead of any added in the photo consol
 
 `recipes/` holds the recipe of each dish on a menu, in English, Filipino and Italian, checked by `packages/domain/draft.ts`. A recipe with `book` is the English of the owner's book, word for word (at most 60 words a step, 25 otherwise). The others were written for Kucino after comparing published recipes. Nobody has cooked any of them, and they have no 3D ingredients. The server works out the amounts: [`GET /v1/menu/{id}`](../../docs/data-api.md#6-implemented-recipe-evaluation-contract).
 
-`diet.json` says what each dish holds, for the vegetarian, halal and allergy answers. `node tools/allergy-facts.ts` adds what the written recipes show to it. These are estimates.
+`diet.json` says what each dish holds, for the vegetarian, halal and allergy answers. `node tools/allergy-facts.ts` adds what the written recipes show to it. These are estimates. It also works out `alcohol` there from the ingredients (`packages/domain/alcohol.ts`): `food` for a dish that is cooked with it or may be, `drink` for a drink. Never type it by hand: the tool writes it anew each time, and takes the halal mark away with it.
+
+`../danger.json` names the dishes that are poisonous unless they are made the right way, and what is poisonous in them. Every notice, the word on the cards, the question before the recipe and the planner follow that one list ([held](held/README.md)).
 
 ## When a recipe arrives
 

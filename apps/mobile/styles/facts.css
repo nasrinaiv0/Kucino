@@ -208,4 +208,70 @@
   .nutrition-more[open] + .nutrition-note {
     margin-top: 12px;
   }
+
+  /* What comes before the allergies: a dish that can poison, and one with alcohol in it. */
+  .heed {
+    --hue: var(--alarm);
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--large);
+    background: color-mix(in srgb, var(--hue) var(--blush), var(--card));
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .heed.alcohol {
+    --hue: var(--perhaps);
+  }
+  .heed h2 {
+    display: flex;
+    gap: 8px;
+    font-size: 1.05rem;
+    font-weight: 780;
+    line-height: 1.25;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  /* As tall as a line of the title, and beside the first one when large letters need more. */
+  .heed svg {
+    flex: none;
+    width: 1.25em;
+    height: 1.25em;
+  }
+  .heed.poison h2 {
+    color: var(--danger);
+  }
+  .heed p {
+    margin-top: 4px;
+  }
+  .heed.poison p:last-child {
+    font-weight: 750;
+  }
+  .heed + :is(.heed, .allergy, .dish-caution) {
+    margin-top: 10px;
+  }
+  /* The page of a menu dish has room between its parts already. */
+  .chef-text > .heed {
+    margin-top: 4px;
+  }
+  .chef-text > .heed + :is(.heed, .allergy, .dish-caution) {
+    margin-top: -4px;
+  }
+  .signs {
+    display: inline-grid;
+    gap: 3px;
+  }
+  /* "Coming soon" and its reason belong together. */
+  .chef-text > .expert-first {
+    margin-top: -10px;
+  }
+  .expert-sheet .sheet-body > button {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .expert-sheet .sheet-body > .primary {
+    margin-top: 18px;
+  }
+  .menu-recipe:focus {
+    outline: none;
+  }
 }

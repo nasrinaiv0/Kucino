@@ -17,7 +17,9 @@ import {
   type Understood,
   type Week,
 } from '../../packages/contracts/plan.ts'
+import { alcoholOf } from '../../packages/domain/alcohol.ts'
 import { slug } from '../../packages/domain/catalog.ts'
+import { type Dangers, POISONS } from '../../packages/domain/danger.ts'
 import { FOODS, foodOf, likedIn } from '../../packages/domain/foods.ts'
 import { type Nameable, naming } from '../../packages/domain/words.ts'
 import { Facts } from './facts.ts'
@@ -74,7 +76,11 @@ const servings = z.record(
   slug,
   z.strictObject({ meals: z.array(z.enum(MEALS)).min(1), feeds: z.int().positive().nullable() }),
 )
-const shelving = z.record(z.string(), z.looseObject({ main: z.array(z.string()), of: z.string().optional() }))
+const shelving = z.record(
+  z.string(),
+  z.looseObject({ type: z.string(), main: z.array(z.string()), of: z.string().optional() }),
+)
+const dangers = z.record(slug, z.enum(POISONS))
 const load = (path: string): unknown => JSON.parse(readFileSync(path, 'utf8'))
 
 /** The meal most people are about to cook at this hour. */
@@ -101,6 +107,16 @@ const made = ({ ingredients }: Recipe) => ingredients.map(({ ingredientId }) => 
 const refused = (recipe: Recipe, avoid: string[]) =>
   avoid.includes(`dish_${recipe.id}`) || made(recipe).some((food) => avoid.includes(food))
 
+/**
+ * Whether the planner may ever name a dish. One that is dangerous without an expert, or a drink with
+ * alcohol, is there for whoever looks for it, and is never proposed.
+ */
+export function proposable({ id, ingredients }: Recipe, danger: Dangers, type?: string) {
+  if (danger[id]) return false
+  const lines = ingredients.map(({ name, prep }) => ({ food: name.en, how: prep.en }))
+  return type !== 'drink' || alcoholOf(lines, true) === null
+}
+
 export class Planner {
   readonly prices = book.parse(load('content/prices.json'))
   #servings = servings.parse(load('content/meals.json'))
@@ -109,8 +125,15 @@ export class Planner {
   #reader: Reader
   #facts: Facts
   /** The reader is the fixed rules unless the owner's environment switches a model on. */
-  constructor(recipes: () => Recipe[], reader: Reader = readerFor(process.env), facts = new Facts()) {
-    this.#recipes = recipes
+  constructor(
+    recipes: () => Recipe[],
+    reader: Reader = readerFor(process.env),
+    facts = new Facts(),
+    danger: Dangers = dangers.parse(load('content/danger.json')),
+  ) {
+    // Nothing further on ever sees these, so no plan, week or answer in the chat can name one.
+    this.#recipes = () =>
+      recipes().filter((recipe) => proposable(recipe, danger, this.#shelves[recipe.id]?.type))
     this.#reader = reader
     this.#facts = facts
     for (const [id, { source, price_minor }] of Object.entries(this.prices.items))

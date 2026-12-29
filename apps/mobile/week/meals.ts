@@ -1,6 +1,7 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { warning } from '../diet/sign.ts'
+import { signed } from '../diet/sign.ts'
+import { shelves } from '../explore/facets.ts'
 import type { Caution } from '../facts/caution.ts'
 import { dishFace } from '../home/face.ts'
 import { Plus } from '../icons.ts'
@@ -35,7 +36,7 @@ export function mealCard(meal: Meal, card: RecipeCard | null, caution: Caution |
     ' ',
     el('strong', '', local(card.title)),
     ' ',
-    caution && warning(caution),
+    signed(shelves[card.id]?.danger, caution, null),
   )
   if (tone) node.style.setProperty('--tone', tone)
   return node

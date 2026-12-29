@@ -9,7 +9,7 @@ import { chefLibrary } from './chefs.ts'
 import { introLibrary } from './intro.ts'
 import { legalPages } from './legal.ts'
 import { licences, shipped } from './licences.ts'
-import { menuLibrary, records } from './menu.ts'
+import { dangers, menuLibrary, records } from './menu.ts'
 import { ownerSite } from './owner.ts'
 import { photoLibrary } from './photos.ts'
 import { plateLibrary } from './plates.ts'
@@ -56,6 +56,7 @@ const { cooked, soon, all, books } = await menuLibrary(
   recipeIds,
   emit,
   await plateLibrary('content/plated', emit),
+  dangers.parse(JSON.parse(await readFile('content/danger.json', 'utf8'))),
 )
 for (const [dish, own] of Object.entries(cooked)) photos[dish] = [...own, ...(photos[dish] ?? [])]
 const shelves = await shelfLibrary('content/shelves.json', 'content/recipes', recipeIds)

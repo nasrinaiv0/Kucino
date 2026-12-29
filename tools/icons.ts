@@ -151,6 +151,7 @@ const ICONS: readonly (readonly [name: string, file: string])[] = [
   ['Warning', 'alert'],
   ['WifiOff', 'wifi-off'],
   ['Wind', 'wind'],
+  ['Wineglass', 'wineglass'],
   ['X', 'close'],
 ]
 const SOURCE = 'node_modules/@iconify-json/mingcute/icons.json'

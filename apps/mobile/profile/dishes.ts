@@ -3,9 +3,8 @@
 import { MEALS } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
-import { warning } from '../diet/sign.ts'
+import { warned } from '../diet/sign.ts'
 import { tile } from '../explore/results.ts'
-import { cautionOf } from '../facts/caution.ts'
 import { ArrowRight, CalendarHeart, Heart } from '../icons.ts'
 import { standIn } from '../meats/family.ts'
 import { readWish } from '../plan/wish.ts'
@@ -75,9 +74,8 @@ export function weekPart(kitchen: Kitchen, { open }: Doing) {
       leads,
     )
   const next = meals.slice(0, AHEAD).map(({ card, day, meal }) => {
-    const caution = cautionOf(card, food)
     const note = fill(t('{day}, {meal}', '{day}, {meal}', '{day}, {meal}'), { day, meal })
-    return dishRow({ card, note, open: () => open(card), under: caution && warning(caution) })
+    return dishRow({ card, note, open: () => open(card), under: warned(card, null, food) })
   })
   const more = el('a', 'more', t('See all', 'Lahat', 'Vedi tutti'), icon(ArrowRight, 17))
   more.href = '#/planner'

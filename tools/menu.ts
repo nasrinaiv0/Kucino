@@ -16,6 +16,7 @@ import type { Picture } from '../apps/mobile/intro/pictures.ts'
 import type { Book, Places, Region, Shape } from '../apps/mobile/menu/books.ts'
 import type { Packed, Plated } from '../apps/mobile/menu/dishes.ts'
 import { ALLERGENS } from '../packages/contracts/nutrition.ts'
+import { type Dangers, POISONS } from '../packages/domain/danger.ts'
 import { STRICT } from '../packages/domain/diet.ts'
 import { wholeTime } from '../packages/domain/draft.ts'
 import { mini, tile } from './crop.ts'
@@ -84,8 +85,18 @@ const maybe = z.boolean().nullable()
 /** What a dish without a recipe usually holds: an estimate, still to be checked (review-request.md). */
 export const diets = z.record(
   id,
-  z.strictObject({ vegetarian: maybe, halal: maybe, contains: allergens, may: allergens }),
+  z.strictObject({
+    vegetarian: maybe,
+    halal: maybe,
+    /** Written by tools/allergy-facts.ts from the recipe. Left out, its recipe has none, or there is no recipe. */
+    alcohol: z.enum(['food', 'drink']).optional(),
+    contains: allergens,
+    may: allergens,
+  }),
 )
+export type Diets = z.infer<typeof diets>
+/** Which dishes are poisonous unless an expert prepares them, and through what (packages/domain/danger.ts). */
+export const dangers = z.record(id, z.enum(POISONS))
 export const fileOf = (dish: string, number: number, kind: Packing = 'webp') =>
   `${dish.replaceAll('_', '-')}-${number}.${kind}`
 const digestOf = (data: Buffer) => createHash('sha256').update(data).digest('hex')
@@ -173,6 +184,7 @@ export async function menuLibrary(
   emit: (file: string, data: Buffer) => Promise<string>,
   /** The dish in 3D, if there is one raised from this photograph. */
   raised: (dish: string, photo: string | undefined) => Promise<Plated | undefined> = async () => undefined,
+  danger: Dangers = {},
 ) {
   const { known, held } = await records(directory)
   const eaten = diets.parse(await read(join(directory, 'diet.json')))
@@ -185,9 +197,13 @@ export async function menuLibrary(
   const written = new Map(drafts.map((draft) => [draft.id, wholeTime(draft)]))
   const counted = new Drafts(drafts, readMenuBook(join(directory, 'foods.json')))
   const healthy = (dish: string) => counted.worked(dish)?.health?.score
-  const stray = [...Object.keys(held), ...Object.keys(eaten), ...listed, ...written.keys()].filter(
-    (one) => !known[one],
-  )
+  const stray = [
+    ...Object.keys(held),
+    ...Object.keys(eaten),
+    ...Object.keys(danger),
+    ...listed,
+    ...written.keys(),
+  ].filter((one) => !known[one] && !(danger[one] && recipes.includes(one)))
   if (stray.length) throw new Error(`Pictures or facts of an unknown dish: ${stray.join(', ')}`)
   async function publish(file: string, digest: string) {
     const data = await readFile(join(directory, file))
@@ -233,6 +249,8 @@ export async function menuLibrary(
         suits: STRICT.filter((diet) => eaten[dish]?.[diet] === true),
         contains: eaten[dish]?.contains ?? [],
         may: eaten[dish]?.may ?? [...ALLERGENS],
+        ...(danger[dish] && { danger: danger[dish] }),
+        ...(eaten[dish]?.alcohol && { alcohol: eaten[dish].alcohol }),
         ...(written.has(dish) && { recipe: true as const, minutes: written.get(dish) ?? 0 }),
         ...(healthy(dish) !== undefined && { health: healthy(dish) }),
         ...(places.has(dish) && { places: places.get(dish) ?? {} }),

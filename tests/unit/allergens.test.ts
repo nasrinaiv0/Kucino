@@ -9,9 +9,10 @@ import { ALLERGENS, type Allergen } from '../../packages/contracts/nutrition.ts'
 import { ALLERGEN_WORDS } from '../../packages/domain/allergens.ts'
 import { readRequest } from '../../packages/domain/ask.ts'
 import { factsFrom, heldBy } from '../../tools/allergy-facts.ts'
-import { diets } from '../../tools/menu.ts'
+import { diets, dishes } from '../../tools/menu.ts'
 
 const eaten = diets.parse(JSON.parse(readFileSync('content/menu/diet.json', 'utf8')))
+const known = dishes.parse(JSON.parse(readFileSync('content/menu/dishes.json', 'utf8')))
 const drafts = readDrafts()
 const factsOf = (id: string) => {
   const found = eaten[id]
@@ -54,8 +55,10 @@ test('every recipe line that names one of these foods has its allergen on the di
 })
 test('nothing the rules find in a recipe is missing from the kept facts', () => {
   // Whoever writes diet.json again runs `node tools/allergy-facts.ts` after it.
-  for (const draft of drafts)
-    assert.deepEqual(factsFrom(draft, factsOf(draft.id)), factsOf(draft.id), draft.id)
+  for (const draft of drafts) {
+    const drink = known[draft.id]?.type === 'drink'
+    assert.deepEqual(factsFrom(draft, factsOf(draft.id), drink), factsOf(draft.id), draft.id)
+  }
 })
 test('the rules read a line as a cook would', () => {
   const of = (line: string) => {

@@ -4,6 +4,19 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, danger and alcohol are said on the dish (Claude)
+
+The owner: "Add danger notice for poisonous and contains alcohol. notice to not cook if they don't have experts."
+
+- **Danger: poisonous.** Isombe, kondowole, matapa and vakalolo say under their name, on a reddish tile, that raw cassava sets free cyanide and "Do not cook this without an expert." Their cards say "Danger". Their recipes stay closed until a food expert has read them. One list, `content/danger.json`, decides all of it.
+- **If one of them opens,** Kucino first asks "Only with an expert", with "Go back" chosen. The planner, the chat, the week and Home never propose one.
+- **Contains alcohol.** One rule in `packages/domain/alcohol.ts` reads the ingredients of every recipe. It finds 32 dishes cooked with wine, beer or spirits: a yellowish tile on the page, "Not for children or during pregnancy", "Cooking does not remove all of it", and a small glass on the card. None of them carries the halal mark, and a test keeps it so.
+- **Read again before it went on:** sweet wine and sweet sherry were taken for harmless, and the test that no week holds a dangerous dish could not fail. Both are put right.
+- Fourteen new texts in all 71 languages. No native speaker has read them. For a food expert: [review request 64](review-request.md).
+- The three mixed drinks come with the North American menu.
+
+Tests: `danger`, `alcohol` (unit), `danger.spec.ts`; all on GitHub.
+
 ## 29 December, food in pots with handles stands larger (Claude)
 
 - **The camera fits the pan and not its handles** (`apps/mobile/viewer/figure.ts`): the handles may reach into the margin by an eighth at most. Kimchi stew, three-cup chicken, tteokbokki and dongpo pork stand larger on every screen, and nothing is cut off. Seen at 320, 390 and 951 px.
