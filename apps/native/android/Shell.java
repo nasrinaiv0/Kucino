@@ -17,7 +17,8 @@ import java.util.function.Consumer;
 
 /**
  * Gives the page the parts of Android that a web page cannot reach: the size of the system bars,
- * so it can draw behind them, bar icons that suit its theme, and a knock in the hand.
+ * so it can draw behind them, where the screen bends, bar icons that suit its theme, and a knock
+ * in the hand.
  *
  * <p>They talk over a private channel, handed only to the page itself. An injected object would
  * be open to every frame, the video player's included.
@@ -33,6 +34,9 @@ final class Shell {
     private WebMessagePort port;
     /** Whether the page keeps clear of the bars itself. Until it says so, the frame does. */
     private boolean edges;
+    private final Fold fold;
+    /** What the page was last told of the bend. Nothing until it has asked. */
+    private String room;
 
     @SuppressWarnings("deprecation") // Android 15 enforces edge-to-edge automatically.
     Shell(Activity activity, View frame, Consumer<String> voice) {
@@ -44,7 +48,32 @@ final class Shell {
             fit(insets);
             return WindowInsets.CONSUMED;
         });
+        fold = new Fold(activity, this::tellRoom);
+        // The bend is told from the page's own corner, which moves with the frame.
+        frame.addOnLayoutChangeListener((view, l, t, r, b, wasL, wasT, wasR, wasB) -> tellRoom());
         frame.requestApplyInsets();
+    }
+
+    void start() { fold.start(); }
+
+    void stop() { fold.stop(); }
+
+    /** The window has another size or density, so everything told in points is no longer true. */
+    void measure() {
+        frame.requestApplyInsets();
+        tellRoom();
+    }
+
+    /** The tabs stand where the page itself puts them on Android, so it is only told of the bend. */
+    private void tellRoom() {
+        if (room == null) return;
+        int[] corner = new int[2];
+        page.getLocationInWindow(corner);
+        String now = "room:-:0:" + Fold.said(fold.bend(), corner[0], corner[1],
+                activity.getResources().getDisplayMetrics().density);
+        if (now.equals(room)) return;
+        room = now;
+        say(now);
     }
 
     private void fit(WindowInsets insets) {
@@ -84,6 +113,7 @@ final class Shell {
         if (page != null) page.setKeepScreenOn(false);
         page = null;
         edges = false;
+        room = null;
         frame.requestApplyInsets();
     }
 
@@ -110,6 +140,11 @@ final class Shell {
             case EDGES -> {
                 edges = true;
                 frame.requestApplyInsets();
+            }
+            case ROOM -> {
+                // Asked again, it is told again.
+                room = "";
+                tellRoom();
             }
             case SYSTEM -> dress(activity.getResources().getConfiguration().isNightModeActive());
             case LIGHT -> dress(false);

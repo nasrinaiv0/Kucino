@@ -11,11 +11,13 @@ enum ShellOrder {
     SYSTEM, LIGHT, DARK,
     /** The page is ready to draw behind the system bars and wants to know their size. */
     EDGES,
+    /** Where the screen bends, now and each time that changes. */
+    ROOM,
     /** A recipe is being cooked, so the screen stays on. Then it may sleep again. */
     ON, OFF;
 
     private static final Pattern WORDS = Pattern.compile(
-            "touch:(tick|tap|done)|look:(system|light|dark):#[0-9a-fA-F]{6}|(edges)|awake:(on|off)");
+            "touch:(tick|tap|done)|look:(system|light|dark):#[0-9a-fA-F]{6}|(edges|room)|awake:(on|off)");
 
     static ShellOrder of(String text) {
         Matcher words = WORDS.matcher(text == null ? "" : text);

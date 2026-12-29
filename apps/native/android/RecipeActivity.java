@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Build;
@@ -340,6 +341,19 @@ public final class RecipeActivity extends Activity {
         if (!goBack()) super.onBackPressed();
     }
 
+    /** Folding, turning or another window size. The page stays; only its measures are taken again. */
+    @Override
+    public void onConfigurationChanged(Configuration now) {
+        super.onConfigurationChanged(now);
+        shell.measure();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        shell.start();
+    }
+
     @Override
     protected void onPause() {
         frame.setVisibility(View.INVISIBLE);
@@ -358,6 +372,7 @@ public final class RecipeActivity extends Activity {
     @Override
     protected void onStop() {
         voice.leave();
+        shell.stop();
         super.onStop();
     }
 

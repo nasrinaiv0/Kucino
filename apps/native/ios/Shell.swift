@@ -13,6 +13,9 @@ extension WKScriptMessage {
 @MainActor
 final class Shell: NSObject, WKScriptMessageHandler {
     static let name = "shell"
+    private let room: Room
+
+    init(room: Room) { self.room = room }
 
     func userContentController(_ controller: WKUserContentController,
                                didReceive message: WKScriptMessage) {
@@ -24,6 +27,7 @@ final class Shell: NSObject, WKScriptMessageHandler {
         case .touch(.done): done(page)
         case let .look(theme, accent): dress(page.window, theme, accent)
         case let .awake(on): UIApplication.shared.isIdleTimerDisabled = on
+        case .room: room.tell(page)
         }
     }
 

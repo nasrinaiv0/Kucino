@@ -41,6 +41,8 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     private var voice: Voice?
     /// One for the app's whole life, so that it hears of purchases whatever page is loaded.
     private let shop = Shop()
+    /// Lies exactly under the page, so what it measures is in the page's own points.
+    private let room = Room()
     private var status: UIContentUnavailableView?
     /// When iOS last took the page's process away.
     private var lost = Date.distantPast
@@ -118,7 +120,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         if Glass.isOffered {
             config.userContentController.addScriptMessageHandler(Glass(), contentWorld: .page, name: Glass.name)
         }
-        config.userContentController.add(Shell(), name: Shell.name)
+        config.userContentController.add(Shell(room: room), name: Shell.name)
         let voice = Voice()
         config.userContentController.add(voice, name: Voice.name)
         config.userContentController.add(shop, name: Shop.name)
@@ -151,6 +153,8 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         shop.serve(web)
         self.voice = voice
         view.insertSubview(web, at: 0)
+        room.frame = view.bounds
+        view.insertSubview(room, belowSubview: web)
         statusTap.frame = view.bounds
         view.insertSubview(statusTap, belowSubview: web)
         web.load(URLRequest(url: home, timeoutInterval: 15))

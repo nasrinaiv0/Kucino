@@ -77,6 +77,21 @@ public enum UIUserInterfaceStyle: Int, Sendable { case unspecified, light, dark 
     open func removeFromSuperview() {}
     open func didMoveToSuperview() {}
     open func layoutSubviews() {}
+    open func updateConstraints() {}
+    open func setNeedsUpdateConstraints() {}
+    open func setNeedsLayout() {}
+    open func safeAreaInsetsDidChange() {}
+    open class var requiresConstraintBasedLayout: Bool { false }
+    open var safeAreaInsets: UIEdgeInsets { UIEdgeInsets() }
+    open var effectiveUserInterfaceLayoutDirection: UIUserInterfaceLayoutDirection { madeUpTurned ? .rightToLeft : .leftToRight }
+    open var traitCollection: UITraitCollection { UITraitCollection(edge: madeUpEdge) }
+    open var centerXAnchor: NSLayoutXAxisAnchor { .init() }
+    open var widthAnchor: NSLayoutDimension { .init() }
+    open var heightAnchor: NSLayoutDimension { .init() }
+    /// Not UIKit's: what RoomTest puts in the way of a view.
+    public var madeUpRegions: [(kind: Int, frame: CGRect)] = []
+    public var madeUpEdge = 0
+    public var madeUpTurned = false
     public static func performWithoutAnimation(_ change: () -> Void) { change() }
     @available(iOS 26.0, *) open var cornerConfiguration: UICornerConfiguration {
         get { UICornerConfiguration() } set {}
@@ -91,12 +106,17 @@ extension NSObject {
 }
 @MainActor public final class NSLayoutYAxisAnchor: NSLayoutAnchor<Int> {}
 @MainActor public final class NSLayoutXAxisAnchor: NSLayoutAnchor<Double> {}
+@MainActor public final class NSLayoutDimension: NSLayoutAnchor<Bool> {
+    public func constraint(equalToConstant constant: CGFloat) -> NSLayoutConstraint { .init() }
+}
 @MainActor public final class NSLayoutConstraint: NSObject {
+    public static func deactivate(_ constraints: [NSLayoutConstraint]) {}
     public static func activate(_ constraints: [NSLayoutConstraint]) {}
 }
 @MainActor public final class UILayoutGuide: NSObject {
     public let topAnchor = NSLayoutYAxisAnchor(), bottomAnchor = NSLayoutYAxisAnchor()
     public let leadingAnchor = NSLayoutXAxisAnchor(), trailingAnchor = NSLayoutXAxisAnchor()
+    public let centerXAnchor = NSLayoutXAxisAnchor()
 }
 @MainActor public protocol UIScrollViewDelegate: NSObjectProtocol {
     func scrollViewShouldScrollToTop(_ scrollView: UIScrollView) -> Bool
@@ -112,6 +132,66 @@ extension NSObject {
     open var showsVerticalScrollIndicator = true
     open var contentInsetAdjustmentBehavior = ContentInsetAdjustmentBehavior.automatic
     open var keyboardDismissMode = KeyboardDismissMode.none
+}
+
+// MARK: iPhone Duo. Apple's pages for each of these names were read on 29 December 2026.
+public struct UIEdgeInsets: Hashable, Sendable {
+    public init(top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0) {
+        self.top = top; self.left = left; self.bottom = bottom; self.right = right
+    }
+    public var top, left, bottom, right: CGFloat
+}
+public enum UIUserInterfaceLayoutDirection: Int, Sendable { case leftToRight, rightToLeft }
+public struct NSDirectionalRectEdge: OptionSet, Sendable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public static let top = Self(rawValue: 1), leading = Self(rawValue: 2)
+    public static let bottom = Self(rawValue: 4), trailing = Self(rawValue: 8)
+}
+public protocol UITraitDefinition {}
+public typealias UITrait = any UITraitDefinition.Type
+@available(iOS 27.1, *) public enum UIVerticalBarEdge: Int, Sendable { case unspecified, leading, trailing }
+open class UITraitCollection: NSObject, @unchecked Sendable {
+    fileprivate let edge: Int
+    fileprivate init(edge: Int) { self.edge = edge }
+    @available(iOS 27.1, *) open var verticalBarEdge: UIVerticalBarEdge { .init(rawValue: edge)! }
+    @available(iOS 27.1, *) public static var systemTraitsAffectingVerticalBarEdge: [UITrait] { [] }
+}
+@MainActor public protocol UITraitEnvironment: NSObjectProtocol {}
+public protocol UITraitChangeRegistration {}
+private struct Registration: UITraitChangeRegistration {}
+@MainActor public protocol UITraitChangeObservable {
+    typealias TraitChangeHandler<Watched> = @MainActor (Watched, UITraitCollection) -> Void
+}
+extension UITraitChangeObservable {
+    @discardableResult public func registerForTraitChanges<Watched: UITraitEnvironment>(
+        _ traits: [UITrait], handler: @escaping TraitChangeHandler<Watched>) -> any UITraitChangeRegistration {
+        Registration()
+    }
+}
+extension UIView: UITraitEnvironment, UITraitChangeObservable {
+    @available(iOS 26.0, *) public struct LayoutRegion: Hashable, Sendable {
+        @available(iOS 27.1, *) public static func bar(onEdge edge: NSDirectionalRectEdge, extent: CGFloat)
+            -> LayoutRegion { LayoutRegion() }
+    }
+    @available(iOS 26.0, *) public func layoutGuide(for region: LayoutRegion) -> UILayoutGuide { UILayoutGuide() }
+    @available(iOS 27.1, *) public struct ReservedRegion: Sendable {
+        public struct Kind: Hashable, Sendable {
+            fileprivate let number: Int
+            public static let occlusion = Kind(number: 0), division = Kind(number: 1)
+        }
+        public struct QueryOptions: OptionSet, Sendable {
+            public let rawValue: Int
+            public init(rawValue: Int) { self.rawValue = rawValue }
+            public static let includeInactive = Self(rawValue: 1)
+        }
+        public let frame: CGRect
+    }
+    @available(iOS 27.1, *) public func reservedRegions(kind: ReservedRegion.Kind,
+                                                        options: ReservedRegion.QueryOptions = [])
+        -> [ReservedRegion] {
+        madeUpRegions.filter { $0.kind == kind.number }.map { ReservedRegion(frame: $0.frame) }
+    }
 }
 
 // MARK: Colour and glass

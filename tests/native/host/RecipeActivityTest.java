@@ -1,9 +1,12 @@
 package dev.kucino.recipes.demo;
 
 import android.Manifest;
+import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Insets;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -31,12 +34,17 @@ import android.webkit.WebViewClient;
 import android.webkit.WebSettings;
 import android.widget.Button;
 import android.window.WindowOnBackInvokedDispatcher;
+import androidx.window.extensions.WindowExtensionsProvider;
+import androidx.window.extensions.layout.FoldingFeature;
+import androidx.window.extensions.layout.WindowLayoutComponent;
+import androidx.window.extensions.layout.WindowLayoutInfo;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Consumer;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -460,6 +468,103 @@ public final class RecipeActivityTest {
             page.port.say("look:light:#9e472a");
             assertEquals(0xFFFBF7F2, ((ColorDrawable) frame.getBackground()).getColor());
             assertEquals(light, activity.getWindow().getInsetsController().getSystemBarsAppearance() & light);
+        }
+    }
+
+    /** The library of a folding phone's maker. It answers at once, as the real one does. */
+    private static final class Bends implements WindowLayoutComponent {
+        final List<Consumer<WindowLayoutInfo>> heard = new ArrayList<>();
+        WindowLayoutInfo now = new WindowLayoutInfo(List.of());
+
+        @Override public void addWindowLayoutInfoListener(Activity activity, Consumer<WindowLayoutInfo> consumer) {
+            heard.add(consumer);
+            consumer.accept(now);
+        }
+        @Override public void removeWindowLayoutInfoListener(Consumer<WindowLayoutInfo> consumer) {
+            assertTrue(heard.remove(consumer));
+        }
+        void bend(int type, int state, Rect bounds) {
+            now = new WindowLayoutInfo(List.of(() -> new Rect(0, 0, 9, 9), new FoldingFeature(bounds, type, state)));
+            for (Consumer<WindowLayoutInfo> one : List.copyOf(heard)) one.accept(now);
+            shadowOf(Looper.getMainLooper()).idle();
+        }
+    }
+
+    @Test
+    public void bendPassesFromThePhoneToThePage() {
+        Bends bends = new Bends();
+        WindowExtensionsProvider.extensions = () -> bends;
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup()) {
+            assertEquals(1, bends.heard.size());
+            ViewGroup frame = frame(controller.get());
+            Page page = load((WebView) frame.getChildAt(0));
+            // A page that has not asked is told nothing.
+            bends.bend(FoldingFeature.TYPE_FOLD, FoldingFeature.STATE_HALF_OPENED, new Rect(100, 0, 100, 400));
+            assertEquals(List.of(), page.port.sent);
+            page.port.say("edges");
+            page.port.say("room");
+            List<String> sent = page.port.sent;
+            float point = controller.get().getResources().getDisplayMetrics().density;
+            String book = String.format(Locale.ROOT, "room:-:0:%.2f,0.00,0.00,%.2f", 100 / point, 400 / point);
+            assertEquals(book, sent.get(sent.size() - 1));
+            // The size of the bars comes in between, once the window has laid itself out.
+            shadowOf(Looper.getMainLooper()).idle();
+            // The same again is not said twice.
+            int before = sent.size();
+            bends.bend(FoldingFeature.TYPE_FOLD, FoldingFeature.STATE_HALF_OPENED, new Rect(100, 0, 100, 400));
+            assertEquals(before, sent.size());
+            // Lying flat there is no bend. Two screens with a hinge between them are always two.
+            bends.bend(FoldingFeature.TYPE_FOLD, FoldingFeature.STATE_FLAT, new Rect(100, 0, 100, 400));
+            assertEquals("room:-:0:-", sent.get(sent.size() - 1));
+            bends.bend(FoldingFeature.TYPE_HINGE, FoldingFeature.STATE_FLAT, new Rect(0, 200, 300, 220));
+            assertEquals(String.format(Locale.ROOT, "room:-:0:0.00,%.2f,%.2f,%.2f", 200 / point, 300 / point,
+                    20 / point), sent.get(sent.size() - 1));
+            controller.pause().stop();
+            assertTrue(bends.heard.isEmpty());
+            controller.restart().resume();
+            assertEquals(1, bends.heard.size());
+        } finally {
+            WindowExtensionsProvider.extensions = null;
+        }
+    }
+
+    @Test
+    public void phoneWithoutABendSaysSo() {
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup()) {
+            Page page = load((WebView) frame(controller.get()).getChildAt(0));
+            page.port.say("room");
+            assertEquals(List.of("room:-:0:-"), page.port.sent);
+        }
+        assertEquals("-", Fold.said(null, 0, 0, 1));
+        assertEquals("-", Fold.said(new Rect(5, 5, 5, 5), 0, 0, 1));
+        assertEquals("-10.00,40.00,0.00,300.00", Fold.said(new Rect(0, 100, 0, 700), 20, 20, 2));
+    }
+
+    @Test
+    public void foldingKeepsThePageOpen() throws Exception {
+        try (ActivityController<RecipeActivity> controller =
+                Robolectric.buildActivity(RecipeActivity.class).setup()) {
+            RecipeActivity activity = controller.get();
+            WebView web = (WebView) frame(activity).getChildAt(0);
+            Page page = load(web);
+            page.port.say("edges");
+            page.port.say("room");
+            Configuration open = new Configuration(activity.getResources().getConfiguration());
+            open.screenWidthDp = 840;
+            open.screenHeightDp = 900;
+            open.smallestScreenWidthDp = 840;
+            open.densityDpi = 420;
+            open.screenLayout = Configuration.SCREENLAYOUT_SIZE_XLARGE | Configuration.SCREENLAYOUT_LONG_NO;
+            open.colorMode = Configuration.COLOR_MODE_HDR_YES | Configuration.COLOR_MODE_WIDE_COLOR_GAMUT_YES;
+            open.keyboard = Configuration.KEYBOARD_QWERTY;
+            open.navigation = Configuration.NAVIGATION_TRACKBALL;
+            // Robolectric reads configChanges from the manifest: one that is missing makes a new Activity.
+            controller.configurationChange(open);
+            assertSame(activity, controller.get());
+            assertSame(web, frame(controller.get()).getChildAt(0));
+            assertFalse(page.port.closed);
         }
     }
 
