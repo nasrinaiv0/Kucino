@@ -433,6 +433,14 @@
     gap: 4px;
     text-align: center;
   }
+  .dish-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .plan-fit {
     display: inline-flex;
     align-items: center;

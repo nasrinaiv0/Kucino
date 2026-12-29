@@ -22,6 +22,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--talk);
     grid-template-rows: minmax(0, 1fr);
+    column-gap: 12px;
     padding: calc(var(--top) + var(--head)) 0 0;
     overflow: hidden;
   }
@@ -38,17 +39,116 @@
     padding-bottom: calc(24px + var(--bottom));
     container: show / inline-size;
   }
+  /* The dish in 3D takes all that its name and its button leave. These stand in one row below it. */
+  .plan-live {
+    height: clamp(280px, 100svh - var(--top) - var(--head) - 210px, 640px);
+    margin-inline-start: 12px;
+    border-radius: 28px 28px 0 0;
+    overflow: clip;
+  }
+  :root[data-panes="2"] .plan-window:not([hidden]) {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: 100%;
+  }
+  .plan-window .plan-live {
+    height: 100%;
+  }
+  .plan-live > .viewer {
+    height: 100%;
+  }
+  :root[data-panes="2"] .plan-show .counter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-panes="2"] .plan-show .counter-text {
+    margin: 0 var(--edge);
+  }
+  :root[data-panes="2"] .plan-window .counter-text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+  .plan-window .facing {
+    text-align: start;
+  }
+  /* The answer: the name, the price and for how many at one side, what can be done at the other. */
+  :root[data-panes="2"] .plan-dishes .counter-text {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 20px;
+    align-items: center;
+    padding-top: 10px;
+  }
+  :root[data-panes="2"] .plan-facing {
+    grid-row: 1 / span 2;
+    justify-items: start;
+    text-align: start;
+  }
+  /* On the counter of a phone the card carries the name. The dish in 3D has none. */
+  :root[data-panes="2"] .plan-live + .counter-text .dish-name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  :root[data-panes="2"] .plan-dishes .counter-text .primary {
+    min-width: 200px;
+  }
+  .plan-window .counter-text .primary {
+    min-width: 200px;
+  }
+  /* What to buy stands beside the day's meals where the first side is wide enough by itself. */
+  :root[data-panes="2"] .plan-show .plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-panes="2"] .plan-show .plan-side {
+    position: static;
+  }
   :root[data-panes="2"] .plan-talking {
     grid-column: 2;
+    height: calc(100% - 76px - var(--bottom) - var(--keyboard, 0px));
     margin-inline-end: 12px;
-    padding: 6px 0 96px;
-    border-radius: 28px 28px 0 0;
+    padding: 6px 0 20px;
+    border-radius: 28px;
     background: var(--card);
   }
-  /* The field stands at the foot of the talk, and the talk ends before it. */
+  :root[data-panes="2"] .plan .plan-talking > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
+    width: auto;
+    max-width: none;
+    margin-inline: var(--edge);
+  }
+  :root[data-panes="2"] .plan .plan-title {
+    margin-top: 18px;
+    padding-inline-end: 0;
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+  }
+  :root[data-panes="2"] .plan-start {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 14px;
+  }
+  /* A low window, such as an iPhone Duo lying: everything asked, and the answer's button, at once. */
+  @media (max-height: 760px) {
+    :root[data-panes="2"] .plan .plan-title {
+      margin-top: 8px;
+    }
+    :root[data-panes="2"] .plan-start {
+      gap: 6px;
+      margin-top: 6px;
+    }
+    :root[data-panes="2"] .plan-fields {
+      gap: 6px;
+    }
+  }
+  /* The field stands under the talk, which ends before it. */
   :root[data-panes="2"] .plan .dock > .ask {
     inset-inline: auto 12px;
-    bottom: 0;
+    bottom: calc(10px + var(--bottom));
     width: calc(var(--talk) - 12px);
     margin: 0;
   }
@@ -58,7 +158,7 @@
 
   /* The settings: the list, and what was opened from it. */
   .desk {
-    --list: clamp(300px, 34%, 400px);
+    --list: clamp(320px, 38%, 410px);
     display: grid;
     grid-template: minmax(0, 1fr) / var(--list) minmax(0, 1fr);
     gap: 12px;
@@ -83,7 +183,7 @@
     background: var(--chosen);
   }
   .desk > .desk-detail {
-    --edge: clamp(20px, 5%, 56px);
+    --edge: max(20px, (100% - 660px) / 2);
     height: auto;
     margin-top: calc(var(--top) + 12px);
     border-radius: 28px 28px 0 0;
@@ -94,25 +194,31 @@
     background: var(--ground);
   }
   /* The way back and the small name belong to a page of its own. */
-  .desk-detail > :is(.back, .top, .reading-top) {
+  .desk-detail > :is(.back, .top) {
     display: none;
   }
   .desk-detail::before {
     display: none;
   }
-  .desk-detail.reading {
-    grid-template-rows: minmax(0, 1fr);
-  }
   .desk-detail .page-scroll {
     --top: 0px;
   }
+  .desk .desk-detail .page-head {
+    margin-top: 28px;
+  }
+  .desk-detail .page-head h1 {
+    font-size: 2.1rem;
+  }
 
   /* The planner: seven days beside each other, so the whole week is on the screen. */
+  :root[data-panes="2"] .planner {
+    --edge: 20px;
+  }
   :root[data-panes="2"] .planner .page-scroll {
     display: grid;
     grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
     column-gap: 20px;
-    padding-top: calc(var(--top) + var(--head) - 12px);
+    padding-top: calc(var(--top) + var(--head) + 4px);
     padding-bottom: calc(16px + var(--bottom));
   }
   :root[data-panes="2"] .planner .page-head {

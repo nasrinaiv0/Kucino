@@ -68,7 +68,7 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
   const talk = thread()
   const places = placesOf(kitchen, actions.origin)
   const sentence = brief({ places, change: (next) => ask(next) })
-  const row = dishes({ open: actions.open, turned, keep: keepMeal })
+  const row = dishes({ kitchen, open: actions.open, turned, keep: keepMeal })
   const meals = day({ title: named, pin })
   const shop = groceries({ cards: () => kitchen.cards, change: edit })
   // What this person eats is one line: in the form before the first answer, under the sentence after.
@@ -374,7 +374,6 @@ export function planPage(kitchen: Kitchen, actions: Actions, forWeek = false): P
     root,
     title: `${t('AI Plan', 'AI Plan', 'Piano AI')} · Kucino`,
     attached() {
-      display.settle()
       if (week.active()) return week.resume()
       if (forWeek) return week.start()
       if (wish.budget !== null) void ask(wish)

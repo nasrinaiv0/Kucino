@@ -77,11 +77,13 @@ The page works fully without an app. In an app it asks for a few things that a w
 | A knock on a tab, a switch or a step, and on sending | Selection and light impact feedback | `SEGMENT_TICK` (Android 14) or `CLOCK_TICK`, and `CONTEXT_CLICK` |
 | Status bar follows the theme chosen in Kucino | Yes, with the accent for the text cursor and selection | Yes, bars and window colour |
 | A tap on the status bar goes back to the top | Yes | Not an Android habit |
+| Where the tabs may stand, what the camera takes, where the screen bends | `Room.swift`, from iOS 27.1 | The bend only, `Fold.java`, from the phone maker's own library |
 | Page behind the system bars | WebKit's own safe areas | The app sends the size of the bars, because older web views do not |
 | Going back | Edge swipe | System gesture. The app takes it only while the page can go back, so Android can show its own way home |
 
 - iPhone: `ShellOrder.swift` and `Shell.swift`, handler `shell`. Android: `ShellOrder.java` and `Shell.java`. Page: `phone.ts` and `haptics.ts` in `apps/mobile/shell`.
 - Android passes the page a private message channel after each load. `addJavascriptInterface` would open the app to every frame, the video player's included.
+- **The room around the page.** The page says `room`; the app answers, and again on every change, `room:<left, right or ->:<points taken down that side>:<x,y,width,height of the bend or ->`. iPhone: the event `kucino-room` on `document`. Android: the same text over the channel. `-` for the side means that the page's own rule decides (`apps/mobile/shell/shape.ts`). The second number does not hold the safe area above, because the page adds that itself. What was built from Apple's pages alone: [review request 59](review-request.md).
 - The bottom bar stays in the page. A second, native one would show the same tabs twice.
 - Not built: a share sheet, because the page has nothing to share but its own address.
 
@@ -165,7 +167,7 @@ The same builds run by hand:
 
 ```sh
 python3 -B apps/native/android/bundle.py --tools "$KUCINO_ANDROID_TOOLS" --fetch
-sh apps/native/ios/archive.sh unsigned   # on a Mac with Xcode 26 or later
+sh apps/native/ios/archive.sh unsigned   # on a Mac with Xcode 26, or 27.1 or later
 ```
 
 `archive.sh` writes `build/Info.plist` first (`store_plist.py`). Someone who opens the project in Xcode has to run that once, or Xcode finds no Info.plist.

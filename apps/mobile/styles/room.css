@@ -86,12 +86,38 @@
       transform: translateY(calc(var(--place) - var(--at, 0px)));
     }
   }
-  /* A rail stands in the middle of its side. */
-  :root[data-bars="rail"] .page .dock > .seat {
-    inset-inline-start: calc((var(--side) - var(--start) - var(--slim)) / 2 - var(--side) + var(--start));
-    top: 0;
-    bottom: 0;
-    margin-block: auto;
+  /* A rail stands in the middle of its side, measured by the page and not by the foot of it. */
+  :root[data-bars="rail"] {
+    .page:has(.tabs) .dock {
+      position: static;
+    }
+    .page .dock > .seat {
+      inset-inline-start: calc((var(--side) - var(--start) - var(--slim)) / 2 - var(--side) + var(--start));
+      top: 0;
+      bottom: 0;
+      z-index: 3;
+      margin-block: auto;
+    }
+    .page .dock > .ask {
+      z-index: 3;
+    }
+  }
+  /* Beside two panes the round buttons go into the rail as well: at the head they would lie on one. */
+  :root[data-bars="rail"][data-panes="2"] {
+    .page:has(.tabs) > .top {
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      top: calc(12px + var(--top));
+      inset-inline: calc((var(--side) + var(--tap)) / -2) auto;
+      width: var(--tap);
+      height: auto;
+    }
+    .page:has(.tabs) > .top > .top-name {
+      display: none;
+    }
+    .page .dock > .seat {
+      top: calc(var(--top) + 2 * var(--tap) + 28px);
+    }
   }
   /* A Duo has the tabs low at its side: above them are the camera, the clock and the page's buttons. */
   :root[data-bars="right"] .page .dock > .seat {

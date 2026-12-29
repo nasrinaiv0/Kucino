@@ -236,6 +236,21 @@ class TestNative(unittest.TestCase):
                 HERE / "OrdersTest.swift", "-o", binary)
             run(binary)
 
+    def test_swift_room(self):
+        """What the page is told, first as words, then by the view itself among stand-ins for UIKit."""
+        with tempfile.TemporaryDirectory() as directory:
+            cache = ["-j", "2", "-module-cache-path", directory, "-parse-as-library", "-swift-version", "5"]
+            for name in ("UIKit", "WebKit"):
+                run("swiftc", *cache, "-emit-module", "-emit-library", "-I", directory, "-L", directory,
+                    *(["-lUIKit"] if name == "WebKit" else []), "-module-name", name,
+                    "-emit-module-path", Path(directory) / f"{name}.swiftmodule",
+                    "-o", Path(directory) / f"lib{name}.so", HERE / f"apple/{name}.swift")
+            binary = Path(directory) / "test"
+            run("swiftc", *cache, "-warnings-as-errors", "-I", directory, "-L", directory, "-lUIKit", "-lWebKit",
+                "-Xlinker", "-rpath", "-Xlinker", directory, IOS / "RoomWord.swift", IOS / "Room.swift",
+                HERE / "RoomTest.swift", "-o", binary)
+            run(binary)
+
     def test_swift_types(self):
         """Checks the whole app against stand-ins for its frameworks. This is not Apple's SDK."""
         with tempfile.TemporaryDirectory() as directory:
@@ -252,9 +267,15 @@ class TestNative(unittest.TestCase):
                 copies[-1].write_text(text.replace("@objc ", ""))
             # Once as the simulator's demo and once as the app people install, whose module is named
             # after the product and which is given the live address.
-            for module in (["-module-name", "KucinoDemo"], ["-module-name", STORE["name"], "-D", "KUCINO_STORE"]):
+            demo = ["-module-name", "KucinoDemo"]
+            for module in (demo, ["-module-name", STORE["name"], "-D", "KUCINO_STORE"]):
                 run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
                     *module, "-I", directory, *copies)
+            # Once more as Xcode 26 reads it, which knows nothing of the iPhone Duo.
+            for copy in copies:
+                copy.write_text(copy.read_text().replace("#if compiler(>=6.4)", "#if false"))
+            run("swiftc", *cache, "-parse-as-library", "-warnings-as-errors", "-typecheck",
+                *demo, "-I", directory, *copies)
 
     def test_swift_syntax(self):
         run("swiftc", "-frontend", "-parse", *sorted(IOS.glob("*.swift")))
@@ -290,6 +311,10 @@ class TestNative(unittest.TestCase):
         self.assertEqual(info["CFBundleSupportedPlatforms"], ["iPhoneSimulator"])
         self.assertEqual(info["CFBundleDevelopmentRegion"], "en")
         self.assertFalse(info.get("UIBackgroundModes"))
+        # Every way round and every size of window: no lock, or iPadOS and the iPhone Duo keep a frame round it.
+        self.assertEqual(len(info["UISupportedInterfaceOrientations"]), 4)
+        self.assertNotIn("UIRequiresFullScreen", info)
+        self.assertIn("UILaunchScreen", info)
         # Offered only by a build that carries the entitlement.
         self.assertNotIn("KucinoCloud", info)
         reasons = {key for key in info if key.endswith("UsageDescription")}
@@ -388,6 +413,7 @@ class TestNative(unittest.TestCase):
                 styles = {item.get("name"): item.text for item in theme.iter("item")}
                 for bar in ("statusBarColor", "navigationBarColor"):
                     self.assertEqual(styles[f"android:{bar}"], "@android:color/transparent")
+                self.assertEqual(styles["android:windowLayoutInDisplayCutoutMode"], "always")
                 for bar in ("windowLightStatusBar", "windowLightNavigationBar"):
                     self.assertEqual(styles[f"android:{bar}"], light)
 
@@ -406,6 +432,17 @@ class TestNative(unittest.TestCase):
         self.assertEqual(app.get(ATTR + "debuggable", "false"), "false")
         self.assertEqual(app.get(ATTR + "networkSecurityConfig"), "@xml/network_security")
         self.assertEqual(app.findall(".//data"), [])
+        # Folding, turning, a keyboard or a second screen must not start the app again.
+        activity = app.find("activity")
+        self.assertLessEqual({"screenSize", "smallestScreenSize", "screenLayout", "orientation", "density",
+                              "colorMode", "keyboard", "keyboardHidden", "navigation"},
+                             set(activity.get(ATTR + "configChanges").split("|")))
+        # The app fills whatever window it is given.
+        for node in (app, activity):
+            for lock in ("screenOrientation", "maxAspectRatio", "minAspectRatio", "resizeableActivity"):
+                self.assertIsNone(node.get(ATTR + lock), lock)
+        self.assertEqual([(node.get(ATTR + "name"), node.get(ATTR + "required")) for node in app.iter("uses-library")],
+                         [("androidx.window.extensions", "false")])
         config = xml.parse(ANDROID / "res/xml/network_security.xml")
         self.assertEqual(config.find("base-config").get("cleartextTrafficPermitted"), "false")
         self.assertEqual([node.text for node in config.iter("domain")], ["127.0.0.1"])
@@ -433,7 +470,8 @@ class TestNative(unittest.TestCase):
         self.assertEqual([node.get(ATTR + "name") for node in root.findall("permission")], ["com.example.app.OWN"])
         self.assertEqual(len(root.find("queries")), 3)
         app = root.find("application")
-        self.assertEqual([node.get(ATTR + "name") for node in app], [".RecipeActivity", "made.up.Sheet", "made.up.Start"])
+        self.assertEqual([node.get(ATTR + "name") for node in app],
+                         ["androidx.window.extensions", ".RecipeActivity", "made.up.Sheet", "made.up.Start"])
         self.assertEqual(app.find("provider").get(ATTR + "authorities"), "com.example.app.start")
         for odd in ("<uses-feature/>", "<application><activity-alias/></application>",
                     '<application><meta-data android:value="${other}"/></application>'):

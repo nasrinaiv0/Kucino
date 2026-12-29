@@ -7,8 +7,8 @@ import type { Allergen, Held } from '../../../packages/contracts/nutrition.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import { Warning } from '../icons.ts'
 import { readWish } from '../plan/wish.ts'
-import { el, icon, inSentence, t, writing } from '../ui.ts'
-import { allergenWord } from './allergy.ts'
+import { el, icon, inSentence, writing } from '../ui.ts'
+import { allergenWord, containsName } from './allergy.ts'
 import { cautionLine } from './caution.ts'
 
 const listed = (allergens: Allergen[]) =>
@@ -29,7 +29,7 @@ export function markHeld(row: HTMLElement, words: HTMLElement, held: Held | unde
   if (!found) return
   const { sure, allergens } = found
   row.classList.add(sure ? 'holds' : 'may-hold')
-  const spoken = el('span', 'sr', `${t('Allergen', 'Allergen', 'Allergene')}: `)
+  const spoken = sure && el('span', 'sr', `${containsName()}: `)
   const says = sure ? listed(allergens) : cautionLine({ kind: 'may', allergens })
   words.append(el('span', 'held', icon(Warning, 13), el('span', '', spoken, says)))
 }

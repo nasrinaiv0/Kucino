@@ -45,7 +45,7 @@ def run(tools, work, fetch):
     )
     build.run(*build.JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none",
               "-Xlint:all,-classfile", "-Werror", "-cp", classpath, "-d", classes,
-              HERE / "RecipeActivityTest.java")
+              HERE / "RecipeActivityTest.java", *sorted((HERE / "extensions").rglob("*.java")))
     build.run(*build.JAVA, "-Xmx900m", "-Drobolectric.usePreinstrumentedJars=false",
               "-Drobolectric.offline=true", f"-Drobolectric.dependency.dir={work}",
               "-cp", classpath, "org.junit.runner.JUnitCore", "dev.kucino.recipes.demo.RecipeActivityTest")

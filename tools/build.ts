@@ -243,6 +243,7 @@ const APART = [
   'apps/mobile/settings/index.ts',
   'apps/mobile/settings/erase.ts',
   'apps/mobile/week/shop.ts',
+  'apps/mobile/plan/page.ts',
   'apps/mobile/account/page.ts',
   'apps/mobile/account/limit.ts',
   'apps/mobile/week/sync.ts',

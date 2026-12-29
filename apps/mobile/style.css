@@ -2570,3 +2570,11 @@
     outline: 2px solid Highlight;
   }
 }
+/*
+ * A heading or a sentence takes the focus so that a screen reader begins there. Nobody can press
+ * it, so nothing is drawn around it, in no browser and at no contrast.
+ */
+:is(h1, h2, h3, h4, p, main, section, div)[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
