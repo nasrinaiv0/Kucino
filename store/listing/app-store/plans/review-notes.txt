@@ -1,0 +1,38 @@
+Thank you for reviewing Kucino. This version sells two auto-renewable subscriptions, and one signs in to buy them.
+
+DEMO ACCOUNT
+The sign-in information is filled in above. Kucino has no password: one signs in with an e-mail address and a code. The code to use is given there in place of a password.
+
+THE TWO PLANS
+• Kucino Premium Monthly: com.nasrinai.kucino.premium.monthly, 1 month
+• Kucino Premium Yearly: com.nasrinai.kucino.premium.yearly, 1 year
+Both give the same: all of Kucino, without limits, on every device where the person signs in.
+Open "Me" at the top right of Explore, then "Kucino Premium". The page shows both plans, their length, the App Store's own price, how they renew and end, "Restore purchase", and links to our Terms of Use, our Privacy Policy and Apple's Terms of Use (EULA). "Manage plan" opens Apple's own page.
+Please buy with the demo account signed in. Our server takes a sandbox purchase from this account only.
+
+THE FIRST DAYS
+Kucino is free for the first days on a device. "Me" and the plan page say how many are left and that a plan is needed afterwards. Then the plan page opens instead of the recipes. Settings, help, the legal pages, the account and one's own data stay open, and a dish being cooked can be finished.
+
+DELETING THE ACCOUNT
+"Me", then the account, then "Delete my account". It is done at once. Where a plan is running, the page first says that this does not cancel it, and offers "Manage plan".
+
+WHAT THE APP IS
+A recipe app. Its pages come from our own site, https://kucino.nasrinai.com, in a WKWebView limited to that address. Native: the voice while cooking, Liquid Glass behind bars and sheets, haptics, the purchases, the loading and "Recipes unavailable" screens, and the question before an outside link opens in the browser. Dishes you opened are kept for cooking without a connection for up to 24 hours.
+
+HOW TO TRY THE VOICE
+Open any dish, press "Start cooking", then "Talk". iOS asks for the microphone and for speech recognition. Speech is recognised on the device only (requiresOnDeviceRecognition), and the page says "Listening" while it is. Everything works if you answer "Don't Allow".
+
+WHAT IS MADE WITH AI
+Many dish pictures, and the voice and pictures of the welcome film, were made with AI before release. The tab "AI Plan" builds a menu from a budget and a diet with fixed rules on our server. No outside AI company receives anything. Code that lets an AI model read the typed line exists, is switched off, and would ask each person first.
+
+DATA
+Allergies, diet and budget stay on the device, go to our server with a request for a plan, and are not kept there. The account holds an e-mail address, saved and cooked dishes, the week plan, and which plan was bought until when. No name, location, contacts or card. No tracking and no analytics code.
+
+VIDEOS
+Some dishes offer a video in YouTube's own embedded player. Nothing is asked of YouTube until someone presses play. A video may carry YouTube's own adverts. Kucino shows none.
+
+FOOD AND HEALTH
+Allergy warnings, nutrition and prices are marked as estimates. Kucino gives no medical advice and tells people to read the label and to ask a doctor.
+
+CONTACT
+support@nasrinai.com

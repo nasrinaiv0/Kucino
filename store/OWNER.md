@@ -4,6 +4,10 @@ Kucino's two apps are ready to be built for the stores, up to the signature. Sig
 
 **Before first upload** means: without it no build can reach a store. **Before review** means: the build can be uploaded and tried, but do not press *Submit* yet.
 
+## The lesson from Apple's message about your other app
+
+Apple refuses an app that sells a plan when its App Store description has no link to the terms of use. Kucino's description now has that link, in Apple's own words, and a check stops any description without it. **You only have to paste the description as it is in `listing/app-store`, whole, with its last four lines.** For a second language, those lines go into that description too.
+
 ## What is ready
 
 - **Android:** an unsigned bundle was built on Linux from this repository and accepted by Google's bundletool. It was never installed on a phone.
@@ -27,7 +31,7 @@ GitHub builds both apps, as it does for Vayad. **[The guide](../docs/engineering
 | 6 | Say yes to putting this release on `https://kucino.nasrinai.com`. Both apps show that site | Before review |
 | 7 | Say yes or no to a real database. Without one the server forgets hearts and cooked dishes at every restart | Before review |
 | 8 | Leave iCloud off for the first version | Before review |
-| 9 | On the web host, look at the settings of the live site: `KUCINO_READER` must not be set. Keep it unset until App Privacy, Data safety, the policy and the review notes are changed as the README says. With it set, typed lines go to an outside AI company, and no upload is needed to change it | Before review |
+| 9 | On the web host, at Vercel, *Kucino → Settings → Environment Variables*, look at the settings of the live site: `KUCINO_READER` must not be set. Keep it unset until App Privacy, Data safety, the policy and the review notes are changed as the README says. With it set, typed lines go to an outside AI company, and no upload is needed to change it | Before review |
 
 **Only if you choose Codemagic:** say yes to the cost of its Mac minutes, add the repository there with `codemagic.yaml` and leave webhooks off. Store the Android key (`upload.p12` from step 4, with its password twice and the alias `upload`) as `kucino_upload`, the Apple certificate and an App Store profile for `com.nasrinai.kucino` under *Code signing identities*, and the App Store Connect key as `KUCINO_ASC`. Then start `kucino-ios-verify` first.
 
@@ -40,27 +44,33 @@ Never send a key in a chat or an e-mail. Type it into the secret field yourself.
 | 1 | Say yes to `com.nasrinai.kucino`. It can never change after the first upload | Before first upload |
 | 2 | Register that identifier at developer.apple.com | Before first upload |
 | 3 | Create the app: name Kucino, language English, that identifier | Before first upload |
-| 4 | Accept the current agreements, and give your trader status for the European Union | Before first upload |
+| 4 | *Business*: accept the current agreements. In the same place, at *Digital Services Act*, press *Complete Compliance Requirements* and say whether you are a trader. Without it Apple does not offer Kucino in the European Union | Before first upload |
 | 5 | Add yourself to an internal TestFlight group and install the build on a real iPhone and a real iPad | Before review |
 | 6 | Only after the settings and legal branches are on `main` and on the live site: try every sentence of `listing/app-store/review-notes.txt` on that iPhone. Take out what does not hold | Before review |
 | 7 | Paste the texts from `listing/app-store` and type in the fields listed in the README | Before review |
 | 8 | Check that `/privacy`, `/terms`, `/support`, `/delete-data` and `/delete-account` open on the live site, and that Settings in the app shows the same texts | Before review |
-| 9 | Fill in App Privacy, Content Rights, the age rating and, if asked, encryption, from the README | Before review |
+| 9 | Fill in, from the README: *App Privacy*; *App Information → Content Rights*; *App Information → Age Ratings → Set Up Age Ratings* (it comes out at 13+); and encryption, if asked | Before review |
+| 9a | *General → App Compliance → Regulated Medical Devices → Declare*, answer **No**, *Save*. This question is new | Before review |
+| 9b | *App Information → License Agreement*: leave it as it is. The description links to Apple's own | Before review |
 | 10 | Upload screenshots for a large iPhone and a 13-inch iPad, taken from the finished app | Before review |
 | 11 | Give the reviewer's contact: your name, telephone and e-mail | Before review |
 | 12 | Choose the build on the version page and press *Add for Review*. Choose to release by hand | Before review |
+
+### Only on the day you sell plans
+
+Work through [the list in the README](README.md#the-day-plans-are-sold) from top to bottom. The three things most easily forgotten: a demo account for the reviewer, that account on the table of testers, and both subscriptions chosen on the version page. **Set the prices in the two consoles only.**
 
 ## 3. Play Console
 
 | # | Step | Needed |
 | --- | --- | --- |
-| 1 | Find out whether the account is a person's or an organisation's, and finish its identity check | Before first upload |
+| 1 | Find out whether the account is a person's or an organisation's, and finish its identity check. On *Home*, look whether Google asks you to register apps | Before first upload |
 | 2 | Create the app: Kucino, English, app, free | Before first upload |
 | 3 | Accept Play App Signing, and add the signed bundle by hand to *Internal testing*. The first bundle of a new app cannot be sent by a machine | Before first upload |
 | 4 | Install it from the test link on a real Android phone, on Android 16 if you have one, and on a tablet | Before review |
 | 5 | Look at the bundle in *App bundle explorer*: target Android 16, and no warning about 16 KB pages | Before review |
 | 6 | Paste the texts from `listing/google-play`, and upload `google-play/icon.png`, a feature graphic and screenshots | Before review |
-| 7 | Fill in *App content*: privacy policy, ads, app access, content rating, target audience, Data safety, Advertising ID and Health apps, from the README | Before review |
+| 7 | *Monitor and improve → Policy and programs → App content*, from the README: privacy policy, ads, sign-in details, content rating, target audience, Data safety, Advertising ID and Health apps | Before review |
 | 8 | A person's account made after November 2023: run a closed test with at least 12 people for 14 days, then ask for production access | Before review |
 | 9 | Turn on *Managed publishing*, then send the release for review | Before review |
 
@@ -71,8 +81,9 @@ Never send a key in a chat or an e-mail. Type it into the secret field yourself.
 3. **Your Apple team already has as many distribution certificates as Apple allows.** Vayad's record of 26 and 27 December says Apple refused to make another. Kucino therefore needs the private key of one that exists, and Vayad's or Movo's will do: one certificate signs every app of the team. Do not revoke one before you know which apps use it. Vayad's record also says that GitHub is short of Macs with Xcode 27.2. A build that gets none is asked for again by itself.
 4. **The live site must carry this release before either app is reviewed.** The reviewer sees whatever the site shows on that day. Since 28 December it has the privacy, terms, support, delete-data and delete-account pages, but it still tells search engines to stay away because it was a preview.
 5. **There is no real database.** The hosted server keeps hearts and cooked dishes in memory. It forgets them at a restart, more than one server may answer one person, and *Erase my data* reaches only the server that answers. The privacy answers already describe a server that keeps them. After 7 days the app gets a new random number, and with a database the rows of the old one would stay.
-6. **Neither app has run on a phone.** The Android app is built against Android 15 files while it declares Android 16. Its question for the microphone comes without a screen of explanation before it, which Google asks for.
-7. **Privacy answers are drafts.** YouTube's player may reach two advertising addresses of Google's. Until Codex decides that point, "no tracking" and the ads answer are not certain. No lawyer has read the policy or these answers.
+6. **Neither app has run on a phone.** The Android app is built against Android 15 files while it declares Android 16. Before Android asks for the microphone, the app explains what listening does, as Google wants; that was tried in a browser only.
+7. **Privacy answers are drafts.** YouTube's player may reach two advertising addresses of Google's. Until you decide that point, "no tracking" and the ads answer are not certain. The safest is to open videos outside the app. No lawyer has read the policy or these answers.
 8. **The tab "AI Plan" is made by fixed rules.** A reviewer may ask where the AI is. A plainer name would remove the question.
 9. **Rights.** Chefs' names and pictures are in the app, and many pictures were made with AI. Rule 5.2 asks that you may use all of it.
-10. **AGENTS.md gives store builds, signing and release to Codex.** You asked for this work here. It is listed for Codex in `docs/engineering/review-request.md`, section 46. Signing and uploading still need your own yes each time.
+10. **Your own free days.** Apple's way for free days is a trial set up in App Store Connect. Kucino counts its own days instead. No rule forbids it, none allows it by name, and a reviewer may object. You decide before plans are sold: keep them, or let the two stores give the free days.
+11. **Four sentences in the privacy policy, the erase page and Help name "the Android app"**, and the iPhone app shows them. Apple wants no other phone named (rule 2.3.10). Your yes is needed for a new version of these texts.

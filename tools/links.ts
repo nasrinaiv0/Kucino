@@ -4,6 +4,7 @@
  * node tools/links.ts
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { APPLE_TERMS } from '../packages/domain/legal.ts'
 
 const CONTENT = new URL('../content/', import.meta.url)
 const KEYS = new Set(['source', 'url', 'licenseURL', 'safetyURL'])
@@ -31,7 +32,8 @@ const files = [
   'prices.json',
   'nutrition.json',
 ]
-const found = new Set<string>()
+// The plan page of the iPhone app leads to Apple's own agreement (apps/mobile/plans/page.ts).
+const found = new Set<string>([APPLE_TERMS])
 for (const file of files) links(read(file), found)
 writeFileSync(
   new URL('../apps/native/assets/sources.txt', import.meta.url),

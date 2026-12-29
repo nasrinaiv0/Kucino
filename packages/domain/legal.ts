@@ -5,6 +5,11 @@
 export const SITE = 'https://kucino.nasrinai.com'
 export const PRIVACY_MAIL = 'dpo@nasrinai.com'
 export const SUPPORT_MAIL = 'support@nasrinai.com'
+/**
+ * Apple's standard agreement for apps. It applies to the iPhone app because App Store Connect holds
+ * no agreement of our own. Apple asks for a link to it in the description of an app that sells plans.
+ */
+export const APPLE_TERMS = 'https://www.apple.com/legal/internet-services/itunes/appstore/dev/stdeula/'
 
 export type LegalId = 'privacy' | 'terms' | 'delete' | 'account' | 'support'
 /** `address` is the short one given to the stores, `file` what the web build holds, `inApp` the page of the app. */

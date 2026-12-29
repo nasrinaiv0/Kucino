@@ -6,7 +6,7 @@
  * This is the state and the rule only. The page that offers plans, and the shop behind it, are
  * not here (apps/mobile/plans/shop.ts is theirs).
  */
-import { type Known, readKnown } from '../../../packages/contracts/plan-of.ts'
+import { type Known, readKnown, type Source } from '../../../packages/contracts/plan-of.ts'
 import {
   DEFAULTS,
   noticeNow,
@@ -16,6 +16,8 @@ import {
 } from '../../../packages/contracts/settings-plain.ts'
 import { type Standing, standing } from '../../../packages/domain/standing.ts'
 import { setLimits, theDoor } from '../account/door.ts'
+import { handler } from '../shell/native.ts'
+import { say } from '../shell/phone.ts'
 import { forget, preference, stored } from '../ui.ts'
 
 const FIRST = 'kucino-first-day'
@@ -93,6 +95,22 @@ export function standingNow(now = Date.now()): Standing {
   })
 }
 setLimits(() => standingNow().limits)
+/** The store that goes on charging this person, or nothing: no plan, or one that was given. */
+export function paidAt(): Exclude<Source, 'gift'> | null {
+  const { source } = known?.plan ?? { source: null }
+  return standingNow().premium && source !== 'gift' ? source : null
+}
+/**
+ * Opens the store's own page for ending the plan, where this phone is of the store that sold it.
+ * The shop itself is fetched late (wire.ts), and the account page must not wait for it.
+ */
+export function endPlan(): (() => void) | null {
+  const [store, apple] = [paidAt(), handler('shop')]
+  const order = { do: 'manage' }
+  if (store === 'apple') return apple && (() => apple(order))
+  const android = document.documentElement.dataset.phone === 'android'
+  return store === 'google' && android ? () => say(JSON.stringify(order)) : null
+}
 /** A dish that is not shown here: hidden for everybody, or only for a plan this person has not. */
 export function withheld(id: string) {
   const { hidden, premium } = settings.dishes
