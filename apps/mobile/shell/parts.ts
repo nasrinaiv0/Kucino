@@ -3,7 +3,7 @@
  * somebody who has not chosen one, and the line on Home. What is off is not drawn: no tab, no
  * row, no button. The server holds to the same settings by itself (apps/api/settings/apply.ts).
  */
-import { PARTS } from '../../../packages/contracts/settings.ts'
+import { PARTS } from '../../../packages/contracts/settings-plain.ts'
 import { picks } from '../explore/picks.ts'
 import { partOn, theSettings } from '../plans/state.ts'
 import { allowSteam, applyTheme, ownerLook } from '../ui.ts'
