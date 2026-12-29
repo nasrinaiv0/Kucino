@@ -83,8 +83,7 @@ export function glass<Surface extends HTMLElement>(surface: Surface, part?: Part
   const bridge = window.webkit?.messageHandlers?.glass
   if (bridge) lay(surface, bridge)
   else if (wanted()) liquid(surface, part)
-  // Glass that carries marks. A sheet and a field hold words, which want an even ground.
-  else if (surface.matches('nav, button, a'))
-    void import('./bend.ts').then(({ bend }) => bend(surface), plain)
+  // Every small piece. A sheet holds many words, which want an even ground.
+  else if (!surface.matches('.sheet-panel')) void import('./bend.ts').then(({ bend }) => bend(surface), plain)
   return surface
 }

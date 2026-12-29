@@ -1,5 +1,6 @@
 /** What Kucino asks for after the first days: one picture, three reasons, a plan and one button. */
 
+import { APPLE_TERMS } from '../../../packages/domain/legal.ts'
 import { signInName } from '../account/names.ts'
 import { framed } from '../gallery/framed.ts'
 import type { Photo } from '../gallery/photos.ts'
@@ -8,7 +9,7 @@ import { readingName } from '../legal/page.ts'
 import { head } from '../shell/chrome.ts'
 import { settingsName } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
-import { button, el, fill, icon, t } from '../ui.ts'
+import { button, el, fill, icon, link, t } from '../ui.ts'
 import { choiceOf } from './choice.ts'
 import { daysSaid } from './now.ts'
 import type { Offer, Plans, View } from './view.ts'
@@ -23,6 +24,8 @@ export type PlanPage = {
   /** Free days left, today included. Nothing where no days are counted. */
   daysLeft: number | null
   signedIn: boolean
+  /** In the iPhone app Apple's own agreement applies as well, and is one press away. */
+  apple: boolean
   /** Only while days are left, or for somebody who has a plan. */
   back: HTMLElement | null
   home: () => void
@@ -42,12 +45,30 @@ const said = (words: string, role: 'status' | 'alert' = 'status') => {
 }
 
 export function premiumPage(shown: PlanPage): Page {
-  const { plans, photo, over, daysLeft, signedIn, back, home } = shown
+  const { plans, photo, over, daysLeft, signedIn, apple, back, home } = shown
   let chosen: Offer['plan'] | null = null
   const body = el('div', 'plan-body')
   const again = () => button('secondary', null, plans.again, t('Try again', 'Subukan muli', 'Riprova'))
   const restore = () =>
     button('plain', null, plans.restore, t('Restore purchase', 'Ibalik ang binili', 'Ripristina acquisto'))
+
+  /** Under the names Apple uses for them, beside the button to buy. Shown whatever the store answers. */
+  const papers = () =>
+    el(
+      'div',
+      'plan-links',
+      page('#/legal/terms', t('Terms of Use', 'Mga Tuntunin ng Paggamit', 'Termini di utilizzo')),
+      page('#/legal/privacy', t('Privacy Policy', 'Patakaran sa Privacy', 'Informativa sulla privacy')),
+      apple &&
+        link(
+          APPLE_TERMS,
+          t(
+            'Apple’s Terms of Use (EULA)',
+            'Mga Tuntunin ng Paggamit ng Apple (EULA)',
+            'Condizioni d’uso di Apple (EULA)',
+          ),
+        ),
+    )
 
   function sale(offers: readonly [Offer, ...Offer[]], view: Extract<View, { at: 'ready' | 'buying' }>) {
     const busy = view.at === 'buying'
@@ -55,7 +76,7 @@ export function premiumPage(shown: PlanPage): Page {
     chosen = now.plan
     const terms = el('p', 'plan-terms')
     const tell = (offer: Offer) => {
-      terms.textContent = fill(
+      const renews = fill(
         t(
           '{price} {period}. Renews by itself until you cancel. Cancel any time in your store account.',
           '{price} {period}. Kusang nare-renew hanggang kanselahin mo. Puwedeng kanselahin anumang oras sa store account mo.',
@@ -63,6 +84,7 @@ export function premiumPage(shown: PlanPage): Page {
         ),
         { price: offer.price, period: perTime(offer) },
       )
+      terms.replaceChildren(el('b', '', `${name()} · ${planName(offer)}`), ' ', renews)
     }
     tell(now)
     const choice = choiceOf(offers, chosen, (plan) => {
@@ -83,7 +105,7 @@ export function premiumPage(shown: PlanPage): Page {
     )
     go.disabled = busy
     const why = view.at === 'ready' && view.why ? said(troubleSaid(view.why), 'alert') : null
-    return [choice, why, go, terms, restore()]
+    return [choice, why, go, terms, papers(), restore()]
   }
   function parts(view: View) {
     switch (view.at) {
@@ -157,7 +179,11 @@ export function premiumPage(shown: PlanPage): Page {
         ]
     }
   }
-  const draw = () => body.replaceChildren(...parts(plans.view()).filter((part) => part !== null))
+  const draw = () => {
+    const view = plans.view()
+    const selling = view.at === 'ready' || view.at === 'buying'
+    body.replaceChildren(...parts(view).filter((part) => part !== null), ...(selling ? [] : [papers()]))
+  }
   draw()
   const title = el(
     'h1',
@@ -183,9 +209,9 @@ export function premiumPage(shown: PlanPage): Page {
               'p',
               'plan-over',
               t(
-                'Your free days are over. Nothing is lost.',
-                'Tapos na ang mga libreng araw mo. Walang nawala.',
-                'I tuoi giorni gratis sono finiti. Non hai perso nulla.',
+                'Your free days are over. Kucino now needs a plan. Nothing is lost.',
+                'Tapos na ang mga libreng araw mo. Kailangan na ng plan ang Kucino. Walang nawala.',
+                'I tuoi giorni gratis sono finiti. Ora Kucino richiede un piano. Non hai perso nulla.',
               ),
             )
           : daysLeft !== null && el('p', 'plan-over', daysSaid(daysLeft)),
@@ -214,14 +240,7 @@ export function premiumPage(shown: PlanPage): Page {
           ),
         ),
         body,
-        el(
-          'nav',
-          'plan-links',
-          page('#/legal/terms', readingName('terms')),
-          page('#/legal/privacy', readingName('privacy')),
-          page('#/settings', settingsName()),
-          page('#/help', readingName('help')),
-        ),
+        el('nav', 'plan-links', page('#/settings', settingsName()), page('#/help', readingName('help'))),
       ),
     ),
     head(name()),

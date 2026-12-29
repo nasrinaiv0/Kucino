@@ -4,6 +4,7 @@ import type { Kitchen } from '../data.ts'
 import type { Soon } from '../menu/dishes.ts'
 import { backName, ME, stepBack } from '../shell/me.ts'
 import type { Page } from '../shell/page.ts'
+import { bridge } from '../shell/phone.ts'
 import { openedFrom } from '../shell/trail.ts'
 import { PREMIUM } from './gate.ts'
 import { premiumPage } from './page.ts'
@@ -35,6 +36,8 @@ export function plansAt(kitchen: Kitchen, dishes: readonly Soon[], { before, go 
     plans,
     photo: pictureOf(dishes),
     ...{ over: may !== 'on', daysLeft, signedIn: !!theDoor().person },
+    // Only the iPhone app has handlers of its own.
+    apple: bridge('shell') !== null,
     // Once the free days are over there is no page to go back to.
     back: may === 'on' ? stepBack(href, backName(href)) : null,
     home: () => go('#/'),

@@ -146,6 +146,8 @@ The owner wants steps read aloud, and the spoken words "pause" and "continue". N
 
 ## App Store review
 
+> **The current answers are in [store/README.md](../../store/README.md#review-rules), checked against the code and Apple's pages on 29 December 2026.** The rows of this part, and of "Privacy and AI" below, are what was seen when this list was written. Since then: the policy, terms and help are live and in the app, the microphone is explained before Android asks, an account can be deleted in the app, and the store builds are signed bundles.
+
 All rules here are in the [App Store Review Guidelines][review], last updated 16 October 2026.
 
 | Rule | Status | What we saw |
@@ -164,14 +166,7 @@ All rules here are in the [App Store Review Guidelines][review], last updated 16
 
 ## Google Play policy
 
-Google's policy pages (`support.google.com/googleplay`) were blocked in this session. Only the rows below rest on a Google page we read.
-
-| Rule and source | Status | What we saw |
-| --- | --- | --- |
-| Target Android 16, level 36, for new apps since 31 August 2026. [Target level][target] | Gap | Item 7 above. |
-| Upload an Android App Bundle, and do not load code from outside the package. [Core quality][core] | Gap | The build makes a plain unsigned package, and all screens come from a server. Codex. |
-| Fill in the Data safety form for everything the app and its parts collect or share. [Data types][data] | Codex or legal | Likely to consider: health (allergies), other text people type, app activity (cooked meals), and what YouTube's player collects. |
-| Policies on AI content, health, families, and privacy links. | Could not check | Codex must read the live policy pages before release. |
+**Read on Google's own pages on 29 December 2026.** The answers stand in one place, [store/README.md](../../store/README.md#google-play), so they cannot differ from a copy here.
 
 ## Privacy and AI
 
@@ -219,7 +214,7 @@ Google's policy pages (`support.google.com/googleplay`) were blocked in this ses
 
 ## What could not be checked
 
-- These sites were blocked by the network settings: `support.google.com` (Google Play policy), `m3.material.io` (Material Design), `developers.google.com` (YouTube terms) and `google.play` (Google's translation checklist). No status here rests on them.
+- These sites were blocked by the network settings: `m3.material.io` (Material Design), `developers.google.com` (YouTube terms) and `google.play` (Google's translation checklist). No status here rests on them.
 - `play.google.com/about` was not tried after those blocks.
 - Anything on a real iPhone, iPad or Android device: Apple's glass, text size settings, screen readers, the keyboard and video.
 - The introduction, spoken guide and iCloud backup, which others are building.

@@ -4,6 +4,14 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, a taller touch on Android and one dish taken back (Claude)
+
+- **The tabs keep 48 px to touch on Android.** The slimmer bar had left them 44, which is Apple's measure. The bar stays 52 px high and looks the same. The test on a small Android phone had caught it on GitHub.
+- **Peking duck is out of the app in 3D again** and shows its photographs. It went live before a second look at the view people see first was finished: there its slices have dull, thick skin, and the photograph is better. It comes back when it wins.
+- **A new rule for every dish in 3D:** it replaces what is in the app only if it wins or draws at the usual view and close up. The form from all sides counts after that.
+
+Tests: `phone`, `glass`, `bend`, `plates`, here; all on GitHub.
+
 ## 29 December, Explore's head, the last corrections (Claude)
 
 - **Filters stays on its glass.** A general animation of buttons also moved this one, so it slid in when Explore
@@ -13,6 +21,19 @@ Newest first from here on: the entries below the first group are in the order th
 - The 3D workshop keeps the outlines a dish uses, so a build comes out the same on another computer.
 
 Tests: Explore's head, small glass, phone gestures and the four files that failed on GitHub, here; all on GitHub.
+## 29 December, made ready for the two stores' reviewers (Claude)
+
+The owner: "learn from this and make sure kucino is fully compliant with apple and google requirements", after Apple stopped another app because its description had no link to the terms of use.
+
+- **App Store description:** the line "Terms of Use (EULA)" with Apple's own agreement, beside our terms and policy. `tools/store.ts` refuses an Apple description without it, in every language.
+- **A second set of store texts** for the day plans are sold (`store/listing/*/plans`). The tool refuses one that says "nothing to buy", leaves out a plan's name, its length, that it renews or how it ends, and refuses a price anywhere.
+- **Plan page:** right under the button to buy stand the plan's name and length, "Terms of Use", "Privacy Policy" and, in the iPhone app, Apple's agreement. After the free days it says that Kucino needs a plan.
+- **Account:** "Manage plan" for somebody with a plan of this phone's store, and before an account is deleted a sentence that this does not stop the store from charging. Apple and Google ask for these.
+- **Google's words** "not a medical device and does not diagnose, treat, cure, or prevent any medical condition", exactly.
+- **Terms for that day** are a draft in `docs/legal/drafts`. Nothing shows it and the build refuses it.
+- **Every rule of both stores** was read again on the stores' own pages and compared with the code: [store/README.md](../../store/README.md#review-rules).
+- **Not done, and needed before plans are sold:** a demo account for the reviewers that needs no one-time code; the reviewer on the table of testers; screenshots; a try on real phones.
+- Tests: `store`, `plan-papers`, `terms-plans` (unit), three new ones in `plans.spec.ts`. **The unit test of the catalogues fails until three new texts are translated.** The button on the account page and the longer sentence after the free days came after the one build of this work and were not seen in a browser.
 
 ## 29 December, Filters and Me flow into one pill, and the iPhone app opens (Claude)
 
@@ -100,6 +121,18 @@ Tests: `corner.spec.ts` (new, phone and tablet with a notch), `desk.spec.ts`, `f
 - **Reddish tile** (`apps/mobile/facts/held.ts`, `packages/domain/allergen-lines.ts`): every ingredient with an allergen stands on one, with the allergen in words. Whoever named allergies sees only those, and on yellow what may be in it. The rules read the ingredient's name and need a food expert (review request, section 60). They found one fact the dishes lacked: chestnuts in matcha anmitsu.
 - Not looked at on a real iPad, foldable or iPhone Duo.
 - Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
+## 29 December, glass after iOS 27.3 and a slimmer bar (Claude)
+
+Newest first from here on: the entries below "signing in" are in the order they were written.
+
+- Owner, 29 December: "fix the glass effect it should be the same with ios 27.3" and "make the bottom nav bar slimmer".
+- The look, one set of values for Chromium and Safari (`pane` in `apps/mobile/shell/bend.ts`, `styles/material.css`): the edge bends nearly to the middle (depth and reach 0.48 of the height), frost of 4.5 px so that words behind it cannot be read, light from straight above (a fine line on top, a weaker one below), an edge a little darker than the middle, no white ring. In the dark theme the glass is a light grey over the page and the open tab a darker place in it.
+- The Ask field has the same glass with a thicker veil. Sheets stay frosted, and so does the head of Explore, whose glass flows from two buttons into one pill.
+- The drop stands 7 px above and below the bar, is drawn longer and thinner by a fast finger, and settles with a stiffness of 300 and a damping of 28.
+- The drop is a lens now: its rim squeezes what lies past it into one thin soft band along the whole outline. Before it had a flat, hard end at the top and bottom, and marks were cut there.
+- **Drawn glass in Safari stays off by default**, `?glass=on` shows it. A swipe costs the page 58 % more than frosted glass, 140 % before; 35 % was agreed. It is drawn only at the foot, less often the faster the page moves, read ahead at rest, and steps down and off by itself on a phone that cannot keep up (`shell/strain.ts`). Numbers in [ui-kit.md](../design/ui-kit.md).
+- The bar is 52 px high instead of 60, its marks 25 px instead of 28. Every tab keeps 44 px to touch.
+- Repaired on the way: in Safari the rim of the drop could show another part of the page than the one behind it. The Ask field was 58 px high and its round button off centre, because of a margin meant for another button.
 
 ## 29 December, two faults seen on an iPhone (Claude)
 

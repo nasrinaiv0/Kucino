@@ -5,6 +5,7 @@ import { forgetAnswers } from '../diet/choice.ts'
 import { Trash } from '../icons.ts'
 import { forgetMeat } from '../meats/choice.ts'
 import { forgetWish } from '../plan/wish.ts'
+import { endPlan, paidAt } from '../plans/state.ts'
 import { startAgain } from '../shell/after.ts'
 import { forgetCloud } from '../shell/cloud.ts'
 import { action, button, el, sheet, t } from '../ui.ts'
@@ -13,6 +14,29 @@ import { troubleWords } from './words.ts'
 
 const deleteName = () => t('Delete my account', 'Burahin ang account ko', 'Elimina il mio account')
 
+/** The way to the store's page for ending a plan. Google wants it in the account as well (Subscriptions policy). */
+function managing() {
+  const end = endPlan()
+  return end && button('secondary', null, end, t('Manage plan', 'Pamahalaan ang plan', 'Gestisci piano'))
+}
+/** Deleting an account ends no plan: only the store can stop charging. Said before anything is deleted. */
+function planGoesOn() {
+  if (!paidAt()) return null
+  return el(
+    'div',
+    'account-plan',
+    el(
+      'p',
+      '',
+      t(
+        'This does not cancel your plan. The store keeps charging you until you cancel it there.',
+        'Hindi nito kinakansela ang plan mo. Patuloy kang sisingilin ng store hanggang kanselahin mo ito roon.',
+        'Questo non disdice il tuo piano. Lo store continua ad addebitarlo finché non lo disdici lì.',
+      ),
+    ),
+    managing(),
+  )
+}
 function deleteSheet(kitchen: Kitchen) {
   let done = false
   const panel = sheet(deleteName(), 'set-sheet erase-sheet', () => done && startAgain())
@@ -50,6 +74,7 @@ function deleteSheet(kitchen: Kitchen) {
     },
     'danger',
   )
+  const goesOn = planGoesOn()
   panel.body.append(
     el(
       'p',
@@ -60,6 +85,7 @@ function deleteSheet(kitchen: Kitchen) {
         'Va via ovunque: il tuo account, i cuori, la settimana, i piatti cucinati e le tue risposte su questo dispositivo.',
       ),
     ),
+    ...(goesOn ? [goesOn] : []),
     el('p', 'quiet', t('This cannot be undone.', 'Hindi na ito maibabalik.', 'Non si può annullare.')),
     said,
     el('div', 'erase-choice', keep, erase),
@@ -96,6 +122,7 @@ export function mine(kitchen: Kitchen, { email }: Person) {
       ),
     ),
     said,
+    managing(),
     out,
     button('plain account-delete', null, () => deleteSheet(kitchen), deleteName()),
   )

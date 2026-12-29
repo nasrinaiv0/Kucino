@@ -1,0 +1,152 @@
+{
+  "id": "terms",
+  "title": "Terms of use",
+  "version": "draft for the day plans are sold",
+  "sections": [
+    {
+      "heading": "Who provides Kucino",
+      "paragraphs": [
+        "Kucino is a product of NasrinAI. In these terms, “we” and “us” mean NasrinAI. “You” means the person using Kucino.",
+        "Help: support@nasrinai.com",
+        "Privacy: dpo@nasrinai.com"
+      ]
+    },
+    {
+      "heading": "Who can use Kucino",
+      "paragraphs": [
+        "Kucino is made for adults. If you are under 18, use it with a parent or guardian. It is not directed to children under 13.",
+        "Kucino is free to download and free for the first days. After them it needs a plan. The next part says how plans work.",
+        "We run Kucino from the Philippines. It has not been checked against the rules of every country."
+      ]
+    },
+    {
+      "heading": "Plans and paying",
+      "paragraphs": [
+        "There are two plans. Both give the same: all of Kucino on every device where you sign in, as many saved dishes as you like, and the whole week planned."
+      ],
+      "list": [
+        "Kucino Premium Monthly lasts 1 month.",
+        "Kucino Premium Yearly lasts 1 year.",
+        "The first days are free and need no plan. The page “Me” shows how many are left. Nothing is charged when they end, because nothing was bought. Kucino then asks for a plan.",
+        "The store you got the app from shows the price before you buy, and charges you when you confirm. It may add tax. Kucino never sees your card.",
+        "A plan renews by itself for the same length, at the price the store shows, until you cancel it.",
+        "Cancel at any time in your account at the store, at least 24 hours before the plan renews. The button “Manage plan” in Kucino opens that page. Deleting the app or your account does not cancel a plan.",
+        "After you cancel, the plan goes on until the end of the time you paid for.",
+        "If the price goes up, the store tells you before, and where the law or the store asks for it, the plan goes on only with your yes.",
+        "“Restore purchase” brings back a plan you already bought. One purchase belongs to one Kucino account.",
+        "When a plan ends, what you saved stays. You can still get a copy of it and erase it."
+      ],
+      "after": [
+        "The store that charged you decides about refunds, under its own rules. If something is wrong with Kucino, write to support@nasrinai.com as well. Your rights as a consumer, such as a right to withdraw or to a refund, stay as they are.",
+        "For the app from the App Store, Apple’s standard agreement applies next to these terms: https://www.apple.com/legal/internet-services/itunes/appstore/dev/stdeula/"
+      ]
+    },
+    {
+      "heading": "Signing in",
+      "paragraphs": [
+        "You can start without signing in. Then Kucino keeps at most 20 saved dishes and 3 planned days. You sign in to buy a plan, so that it works on every device of yours.",
+        "You sign in with your e-mail address and a code that Kucino sends to it. There is no password. Your saved dishes and your week then follow you to every device where you sign in. With a plan the two limits do not apply.",
+        "Use an address that is yours. Whoever can read its mail can sign in as you. Sign out on a device you share.",
+        "The database keeps at most 500 saved dishes, 10 cookings in progress and 1,000 cooked dishes for one account, and limits how much one account can write in an hour.",
+        "You can delete your account at any time, inside the app. This page says how: https://kucino.nasrinai.com/delete-account Deleting your account does not cancel a plan: cancel it at the store first."
+      ]
+    },
+    {
+      "heading": "What Kucino is, and is not",
+      "paragraphs": [
+        "Kucino is a recipe app. It shows dishes, plans meals around a budget and guides you while you cook."
+      ],
+      "list": [
+        "Kucino is not a medical device. It does not diagnose, treat, cure or prevent any condition, and it does not give medical or nutrition advice. Ask a doctor or a dietitian about your health.",
+        "Kucino cannot promise that food is safe. You cook, and you decide when food is done.",
+        "A cooking time in a recipe, or a timer that ends, is not proof that food is cooked through or safe to eat.",
+        "The allergen marks, and the vegetarian and halal marks, are Kucino’s own reading of the written ingredients. No food expert, laboratory or halal authority has confirmed them. The halal mark is not a certificate.",
+        "Products differ from shop to shop. Check every label, every time. If an allergy could be dangerous for you, do not rely on Kucino.",
+        "Nutrition figures and prices are estimates. A shop charges what it charges.",
+        "Kucino is not an emergency service."
+      ]
+    },
+    {
+      "heading": "Recipes, pictures and voice",
+      "paragraphs": [
+        "Recipes are recreated or written for Kucino. No chef made them, checked them or endorses them. The chefs named in Kucino are not affiliated with Kucino.",
+        "The dish pictures are made with AI, and the 3D dishes are built from such pictures. They show a serving idea. Your cooked dish may look different.",
+        "The voice of the welcome is made by a computer. It is not a real person.",
+        "Kucino is written in English. No native speaker has checked its Filipino and Italian yet. The other languages are translated by machine, and their recipes and safety notes stay in English. These terms are written in English.",
+        "If a recipe or a picture is wrong, tell us at support@nasrinai.com and name the dish."
+      ]
+    },
+    {
+      "heading": "Videos from YouTube",
+      "paragraphs": [
+        "Some dishes have a video. It plays in YouTube’s own player, and YouTube’s terms apply to it: https://www.youtube.com/t/terms",
+        "Kucino does not own these videos. The cook in a video is not Kucino, and a channel’s name does not mean that it works with Kucino.",
+        "The recipe in a video may differ from Kucino’s. Check its allergens yourself."
+      ]
+    },
+    {
+      "heading": "Fair use",
+      "paragraphs": [
+        "Use Kucino for yourself and the people you cook for. Please do not:"
+      ],
+      "list": [
+        "Break into Kucino, or try to.",
+        "Flood it with automatic requests.",
+        "Copy its recipes, pictures or 3D dishes in bulk.",
+        "Pass Kucino or its content off as your own.",
+        "Use it to break the law."
+      ],
+      "after": [
+        "We may limit requests to keep Kucino working for everyone."
+      ]
+    },
+    {
+      "heading": "Kucino’s name, design and content",
+      "paragraphs": [
+        "Kucino’s name, logo, design, pictures, 3D dishes and software belong to NasrinAI or to others. You may use them inside Kucino for your own cooking.",
+        "Some recipes come from Wikibooks under a share-alike licence. Their pages say so, and you may reuse those recipes under that licence.",
+        "Open-source parts keep their own licences. The app lists them under “Licences”.",
+        "Other owners’ names and marks, such as YouTube, belong to them. Showing them does not mean a partnership."
+      ]
+    },
+    {
+      "heading": "Changes and interruptions",
+      "paragraphs": [
+        "We work to keep Kucino available and correct, but we cannot promise that it will never stop or contain a mistake. A device, a connection or another provider can interrupt it.",
+        "We may change or remove parts of Kucino.",
+        "Without signing in, Kucino keeps your things on your device, and today the public server keeps them only in its working memory. Signed in, they are kept in a database, and a database can fail too. Saved dishes and cooked dishes can be lost. Write down a recipe you cannot do without.",
+        "If Kucino cannot find out whether you have a plan, it goes by the last answer for up to 3 days."
+      ]
+    },
+    {
+      "heading": "Our responsibility to you",
+      "paragraphs": [
+        "We will provide Kucino with reasonable care and skill. You are responsible for what you cook and eat, for checking labels and for deciding whether food is safe. As far as the law allows, we are not responsible for losses caused by a recipe followed without that care, by information you entered or by services we do not control.",
+        "This does not limit responsibility for fraud, deliberate wrongdoing, gross negligence, our data privacy duties or anything else the law does not let us limit. If you are a consumer, you keep all your rights under consumer law.",
+        "We have not yet set out the governing law, where disputes are heard or any limit on liability. We will add them here, with a new version and date, before they apply to you. Local consumer protections and other mandatory rights continue to apply."
+      ]
+    },
+    {
+      "heading": "Changes to these terms",
+      "paragraphs": [
+        "This version applies from [THE DAY PLANS ARE SOLD]. If a change affects your rights, we will say so on this page before it applies. If you do not agree, you can cancel your plan, stop using Kucino, erase your data and delete your account.",
+        "The app shows the version it holds. Without a connection that can be an older one. The newest is at https://kucino.nasrinai.com/terms"
+      ]
+    },
+    {
+      "heading": "Complaints",
+      "paragraphs": [
+        "Write to support@nasrinai.com with the word Complaint in the subject and say what happened. You do not have to wait for us to use your rights.",
+        "Consumers in the Philippines can complain to the Department of Trade and Industry. For personal data, you can complain to the National Privacy Commission."
+      ]
+    },
+    {
+      "heading": "Contact",
+      "paragraphs": [
+        "Kucino is a product of NasrinAI, Philippines.",
+        "Help: support@nasrinai.com",
+        "Privacy: dpo@nasrinai.com"
+      ]
+    }
+  ]
+}
