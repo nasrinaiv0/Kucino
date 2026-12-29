@@ -23,10 +23,14 @@ import { watch } from './watch.ts'
 
 /** A page that has just come has other things to do first. In ms. */
 const SETTLE = 120
-/** While the page moves faster than this, in px for each ms, nobody can follow what is in the glass,
-    and every other frame is enough. */
-const FAST = 0.9
+/** While the page moves faster than the first, in px for each ms, a picture of what is in the glass
+    lasts for the second, in ms. Beyond 2 px a bar's height goes by between two pictures anyhow, so
+    nobody could follow it with more of them. */
 const HALF = 28
+const LASTS = [
+  [2, 62],
+  [0.4, HALF],
+] as const
 /** The page has come to rest once nothing has moved for this long, and only then is more of it read
     and drawn. What is missing under the glass on the way comes at this rate. */
 const RESTS = 110
@@ -57,7 +61,7 @@ let shifting = 0
 let touched = false
 /** Something under a piece of glass is not drawn yet. */
 let missing = false
-const last = { frame: 0, drawn: 0, worked: 0 }
+const last = { drawn: 0, lasts: 0, worked: 0 }
 type Place = { box: Box; hidden: boolean }
 const places = new Map<View, Place>()
 
@@ -106,10 +110,10 @@ function frame(now: number) {
   if (!store) return
   const from = performance.now()
   const moving = now < until
-  const gone = store.look()
-  const fast = gone / Math.max(1, now - last.frame) > FAST
-  last.frame = now
-  if (!moving || now - last.drawn >= (fast || step ? HALF : 0)) {
+  if (!moving || now - last.drawn >= last.lasts) {
+    const speed = store.look() / Math.max(1, now - last.drawn)
+    const lasts = LASTS.find(([fast]) => speed > fast)?.[1] ?? 0
+    last.lasts = step ? Math.max(HALF, lasts) : lasts
     last.drawn = now
     if (now <= shifting || !moving) places.clear()
     missing = false

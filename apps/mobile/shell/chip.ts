@@ -61,8 +61,21 @@ export function chip(code: string, fine: number) {
     }
     gl.linkProgram(program)
     const known = new Map<string, WebGLUniformLocation | null>()
+    const given = new Map<string, string>()
     return {
       use: program,
+      /** Gives it values, up to four. A program keeps them, so the same ones are not sent again. */
+      give(name: string, ...values: readonly number[]) {
+        const now = values.join()
+        if (given.get(name) === now) return
+        given.set(name, now)
+        const [x = 0, y = 0, z = 0, w = 0] = values
+        const place = this.at(name)
+        if (values.length === 1) gl.uniform1f(place, x)
+        else if (values.length === 2) gl.uniform2f(place, x, y)
+        else if (values.length === 3) gl.uniform3f(place, x, y, z)
+        else gl.uniform4f(place, x, y, z, w)
+      },
       at(name: string) {
         if (!known.has(name)) known.set(name, gl.getUniformLocation(program, name))
         return known.get(name) ?? null
@@ -90,10 +103,10 @@ export function chip(code: string, fine: number) {
     if (texture) gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
     gl.viewport(0, 0, width, height)
   }
-  const draw = ({ at }: typeof glass, to: Box, up: 1 | -1, of: Box = FULL) => {
-    gl.uniform4f(at('to'), to.x, to.y, to.width, to.height)
-    gl.uniform4f(at('from'), of.x, of.y, of.width, of.height)
-    gl.uniform1f(at('up'), up)
+  const draw = (by: typeof glass, to: Box, up: 1 | -1, of: Box = FULL) => {
+    by.give('to', to.x, to.y, to.width, to.height)
+    by.give('from', of.x, of.y, of.width, of.height)
+    by.give('up', up)
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
   }
   /** Softens a picture by way of a second one into a third. Those have `each` dots for a px. */
@@ -105,7 +118,7 @@ export function chip(code: string, fine: number) {
     ] as const) {
       onto(to, w, h)
       gl.bindTexture(gl.TEXTURE_2D, source)
-      gl.uniform2f(soften.at('along'), across * SOFT * each, down * SOFT * each)
+      soften.give('along', across * SOFT * each, down * SOFT * each)
       draw(soften, FULL, 1)
     }
   }
@@ -162,7 +175,7 @@ export function chip(code: string, fine: number) {
       onto(bench.texture, w, h)
       gl.useProgram(soften.use)
       // Without a step to the side it only copies.
-      gl.uniform2f(soften.at('along'), 0, 0)
+      soften.give('along', 0, 0)
       gl.enable(gl.BLEND)
       gl.enable(gl.SCISSOR_TEST)
       for (const { texture, w: across, h: down, to, clip } of parts) {
@@ -181,13 +194,13 @@ export function chip(code: string, fine: number) {
     begin() {
       onto(null, canvas.width, canvas.height)
       gl.useProgram(glass.use)
-      return glass.at
+      return glass
     },
     end: () => draw(glass, FULL, -1),
     /** The colours of a glass, for both kinds. */
     colours({ rich, lift, dim, veil: [red = 0, green = 0, blue = 0, opacity = 0] }: Look) {
-      gl.uniform3f(glass.at('light'), rich, lift, dim)
-      gl.uniform4f(glass.at('veil'), red, green, blue, opacity)
+      glass.give('light', rich, lift, dim)
+      glass.give('veil', red, green, blue, opacity)
     },
   }
 }

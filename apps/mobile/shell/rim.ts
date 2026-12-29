@@ -106,32 +106,26 @@ export function rim(gloss: HTMLElement, { behind, look, wanted, careful }: Told)
       gl.activeTexture(gl.TEXTURE0)
       share = [w / bench.width, h / bench.height]
     }
-    const at = optics.begin()
+    const by = optics.begin()
     // A part that has come in since for later use would be seen instead.
     gl.bindTexture(gl.TEXTURE_2D, whole)
-    for (const [unit, name] of ['map', 'soft', 'marks'].entries()) gl.uniform1i(at(name), unit)
+    for (const [unit, name] of ['map', 'soft', 'marks'].entries()) gl.uniform1i(by.at(name), unit)
     const [drops, bars] = [boxOf(bead), boxOf(bar)]
     const round = drop(Math.min(wide, tall))
     const middle = [drops.x + drops.width / 2 - box.x, drops.y + drops.height / 2 - box.y] as const
     const [red = 0, green = 0, blue = 0, opacity = 1] = channels(getComputedStyle(bead).color)
     const corner = Number.parseFloat(getComputedStyle(bead).borderTopLeftRadius) || 0
-    gl.uniform2f(at('size'), wide, tall)
-    gl.uniform2f(at('whole'), box.width, box.height)
-    gl.uniform2f(at('share'), ...share)
-    gl.uniform2f(at('middle'), ...middle)
-    gl.uniform2f(at('lens'), round.pull, round.mist)
-    gl.uniform3fv(at('spots'), spots(parts, one))
-    gl.uniform2f(at('stretch'), drops.width / wide, drops.height / tall)
-    gl.uniform4f(at('shape'), Math.min(corner, wide / 2, tall / 2), round.depth, round.reach, round.split)
-    gl.uniform4f(
-      at('bar'),
-      bars.x + bars.width / 2 - box.x,
-      bars.y + bars.height / 2 - box.y,
-      bars.width,
-      bars.height,
-    )
-    gl.uniform3f(at('pane'), tint.radius, tint.depth, tint.reach)
-    gl.uniform4f(at('ink'), red, green, blue, opacity)
+    by.give('size', wide, tall)
+    by.give('whole', box.width, box.height)
+    by.give('share', ...share)
+    by.give('middle', ...middle)
+    by.give('lens', round.pull, round.mist)
+    gl.uniform3fv(by.at('spots'), spots(parts, one))
+    by.give('stretch', drops.width / wide, drops.height / tall)
+    by.give('shape', Math.min(corner, wide / 2, tall / 2), round.depth, round.reach, round.split)
+    by.give('bar', bars.x + bars.width / 2 - box.x, bars.y + bars.height / 2 - box.y, bars.width, bars.height)
+    by.give('pane', tint.radius, tint.depth, tint.reach)
+    by.give('ink', red, green, blue, opacity)
     optics.colours(tint)
     optics.end()
     optics.canvas.classList.add('seen')
