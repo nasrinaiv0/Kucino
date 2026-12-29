@@ -22,12 +22,16 @@ type Row = {
 }
 const LIFT: Feel = [0.25, 1]
 const FOLLOW: Feel = [0.2, 0.85]
-const SETTLE: Feel = [0.4, 0.85]
+/** A stiffness of 300 with a damping of 28, as the pill of iOS 27 comes to rest. */
+const SETTLE: Feel = [0.363, 0.81]
 const GIVE: Feel = [0.5, 0.9]
 const LARGER = 0.16
+/** From here to there, in shares of the way to its rim, the marks go back to the size they have in
+    the bar: one that lies half under the rim goes through it in one piece. */
+const [FULL, PLAIN] = [0.3, 0.75]
 /** How much longer than a tab and taller than its cell the drop is once it is up, in px. It stands
-    a third higher than the bar, so the page shows in it above and below, as on iOS. */
-const PROUD = { along: 40, across: 28 }
+    7 px higher than the bar on either side, so the page shows in it there, as on iOS. */
+const PROUD = { along: 30, across: 22 }
 /** A tap shows the drop as well: it stays up this long, in seconds, and until it is nearly there. */
 const HANG = 0.22
 const NEAR = 16
@@ -35,7 +39,9 @@ const NEAR = 16
 const LONGEST = 0.05
 const EASE = 0.7
 const FRAMES = 60
-/** Pulled away it grows along its way and thins, stopped it does the opposite. */
+/** A fast finger draws it longer and thinner. Pulled away it does so more, stopped it does the opposite. */
+const FAST = 2400
+const [LONGER, THINNER] = [0.14, 0.1]
 const PUSH = 2500
 const WIDER = 0.15
 const NARROWER = 0.25
@@ -112,14 +118,15 @@ export function drop({ bar, parts, bead, chosen, choose }: Row) {
     for (const mark of marks()) mark.style.removeProperty('clip-path')
     row.replaceChildren()
   }
-  /** What a pull does to the drop, from how its speed changes. */
+  /** What a pull does to the drop, from its speed and how that changes. */
   const give = (time: number) => {
     const share = 1 - EASE ** (time * FRAMES)
     const last = Math.abs(pace)
     pace += (place.speed - pace) * share
     push += ((Math.abs(pace) - last) / time - push) * share
-    wide.to = 1 + within((push / PUSH) * WIDER, -NARROWER, WIDER)
-    tall.to = 1 + within((-push / PUSH) * NARROWER, -NARROWER, WIDER)
+    const fast = Math.min(1, Math.abs(pace) / FAST)
+    wide.to = 1 + LONGER * fast + within((push / PUSH) * WIDER, -NARROWER, WIDER)
+    tall.to = 1 - THINNER * fast + within((-push / PUSH) * NARROWER, -NARROWER, WIDER)
     advance(wide, GIVE, time)
     advance(tall, GIVE, time)
   }
@@ -143,7 +150,17 @@ export function drop({ bar, parts, bead, chosen, choose }: Row) {
     bead.style.setProperty('--at', at)
     bead.style.setProperty('--lift', within(lift.at, 0, 1).toFixed(3))
     bead.style.transform = `${upright() ? `translateY(${at})` : `translateX(${at})`} scale(${x.toFixed(4)}, ${y.toFixed(4)})`
-    row.style.scale = `${((1 + LARGER * lift.at) / x).toFixed(4)} ${((1 + LARGER * lift.at) / y).toFixed(4)}`
+    row.style.scale = `${(1 / x).toFixed(4)} ${(1 / y).toFixed(4)}`
+    const half = ((upright() ? height + taller : width + wider) * (upright() ? y : x)) / 2
+    for (const [index, copy] of [...row.children].entries()) {
+      const one = parts[index]
+      if (!one || !(copy instanceof HTMLElement)) continue
+      const away = within((Math.abs(middle(one) - place.at) / half - FULL) / (PLAIN - FULL), 0, 1)
+      copy.style.setProperty(
+        '--larger',
+        (1 + LARGER * lift.at * (1 - away * away * (3 - 2 * away))).toFixed(4),
+      )
+    }
     cut((width + wider) * x, (height + taller) * y)
     frame = requestAnimationFrame(draw)
   }

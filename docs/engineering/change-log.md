@@ -100,6 +100,18 @@ Tests: `corner.spec.ts` (new, phone and tablet with a notch), `desk.spec.ts`, `f
 - **Reddish tile** (`apps/mobile/facts/held.ts`, `packages/domain/allergen-lines.ts`): every ingredient with an allergen stands on one, with the allergen in words. Whoever named allergies sees only those, and on yellow what may be in it. The rules read the ingredient's name and need a food expert (review request, section 60). They found one fact the dishes lacked: chestnuts in matcha anmitsu.
 - Not looked at on a real iPad, foldable or iPhone Duo.
 - Tests: `tests/e2e/{apart,desk,facts}.spec.ts`, `tests/unit/{shape,allergens}.test.ts`.
+## 29 December, glass after iOS 27.3 and a slimmer bar (Claude)
+
+Newest first from here on: the entries below "signing in" are in the order they were written.
+
+- Owner, 29 December: "fix the glass effect it should be the same with ios 27.3" and "make the bottom nav bar slimmer".
+- The look, one set of values for Chromium and Safari (`pane` in `apps/mobile/shell/bend.ts`, `styles/material.css`): the edge bends nearly to the middle (depth and reach 0.48 of the height), frost of 4.5 px so that words behind it cannot be read, light from straight above (a fine line on top, a weaker one below), an edge a little darker than the middle, no white ring. In the dark theme the glass is a light grey over the page and the open tab a darker place in it.
+- The Ask field has the same glass with a thicker veil. Sheets stay frosted, and so does the head of Explore, whose glass flows from two buttons into one pill.
+- The drop stands 7 px above and below the bar, is drawn longer and thinner by a fast finger, and settles with a stiffness of 300 and a damping of 28.
+- The drop is a lens now: its rim squeezes what lies past it into one thin soft band along the whole outline. Before it had a flat, hard end at the top and bottom, and marks were cut there.
+- **Drawn glass in Safari stays off by default**, `?glass=on` shows it. A swipe costs the page 58 % more than frosted glass, 140 % before; 35 % was agreed. It is drawn only at the foot, less often the faster the page moves, read ahead at rest, and steps down and off by itself on a phone that cannot keep up (`shell/strain.ts`). Numbers in [ui-kit.md](../design/ui-kit.md).
+- The bar is 52 px high instead of 60, its marks 25 px instead of 28. Every tab keeps 44 px to touch.
+- Repaired on the way: in Safari the rim of the drop could show another part of the page than the one behind it. The Ask field was 58 px high and its round button off centre, because of a margin meant for another button.
 
 ## 29 December, two faults seen on an iPhone (Claude)
 

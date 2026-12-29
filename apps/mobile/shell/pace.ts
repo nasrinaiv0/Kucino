@@ -30,6 +30,14 @@ export function wasSlow() {
     return false
   }
 }
+/** Keeps in mind that the phone fell behind. */
+export function noteSlow() {
+  try {
+    localStorage.setItem(KEY, String(Date.now()))
+  } catch {
+    // Storage is closed to the page, so the next start is judged again.
+  }
+}
 /** Looks on while the page scrolls, until it can tell. */
 export function judgePace() {
   const gaps: number[] = []
@@ -50,12 +58,7 @@ export function judgePace() {
       return
     }
     document.removeEventListener('scroll', step, true)
-    if (good) return
-    try {
-      localStorage.setItem(KEY, String(Date.now()))
-    } catch {
-      // Storage is closed to the page, so the next start is judged again.
-    }
+    if (!good) noteSlow()
   }
   const step = () => {
     moved = performance.now()

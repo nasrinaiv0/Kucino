@@ -139,7 +139,7 @@
       --under: 0px;
     }
     .page .dock.composing {
-      grid-template-columns: 56px minmax(0, 1fr);
+      grid-template-columns: 48px minmax(0, 1fr);
       align-items: center;
     }
     .composing > * {

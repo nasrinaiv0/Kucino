@@ -208,7 +208,7 @@
     width: 100%;
     margin: 0 0 12px;
   }
-  .ask-more {
+  .plain.ask-more {
     justify-self: start;
     min-height: var(--tap);
     margin-top: 6px;
