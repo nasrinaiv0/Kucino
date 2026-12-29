@@ -393,7 +393,9 @@ export function kitchenJourneys(name: string, make: () => Promise<StandIn>, opti
       assert.doesNotMatch(logged.join('\n'), /@kucino\.test|eyJ/)
       // An error never repeats an address, and no answer carries what the project said in its own words.
       for (const one of heard)
-        if (one.includes('"request_id"')) assert.doesNotMatch(one, /@|otp_expired|PGRST|PT4|42501/)
+        if (one.includes('"request_id"'))
+          // The number of the request is made by chance and may hold any digits.
+          assert.doesNotMatch(one.replace(/"request_id":"[^"]*"/g, ''), /@|otp_expired|PGRST|PT4|42501/)
     },
   )
 }

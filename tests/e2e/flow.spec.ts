@@ -78,6 +78,8 @@ test('where Me stands with the tabs nothing flows, and each keeps its own glass'
 test('the pill comes apart again on the way back, and follows the finger anywhere', async ({ page }) => {
   await page.goto('/#/explore')
   await expect.poll(() => pieces(page)).toBe(2)
+  // The name above the row is taller in its own font.
+  await page.evaluate(() => document.fonts.ready)
   const start = await boxes(page)
   await roll(page, 40)
   await expect.poll(() => pieces(page)).toBe(1)
@@ -87,6 +89,25 @@ test('the pill comes apart again on the way back, and follows the finger anywher
   await roll(page, 0)
   await expect.poll(() => pieces(page)).toBe(2)
   await expect.poll(() => boxes(page)).toEqual(start)
+})
+test('Filters lies on its glass from the first picture on, and never lags behind it', async ({ page }) => {
+  await page.goto('/#/explore')
+  await expect.poll(() => pieces(page)).toBe(2)
+  const apart = () =>
+    page.evaluate(async () => {
+      const button = document.querySelector('.explore .filter-button')
+      const field = document.querySelector('.explore .search input')
+      const scroll = document.querySelector('.explore .page-scroll')
+      const far: number[] = []
+      for (const top of [0, 12, 24, 36, 24, 0]) {
+        scroll?.scrollTo({ top, behavior: 'instant' })
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+        const [a, b] = [button, field].map((one) => one?.getBoundingClientRect().top ?? Number.NaN)
+        far.push(Math.abs((a ?? 0) - (b ?? 0)))
+      }
+      return Math.max(...far)
+    })
+  expect(await apart()).toBeLessThan(1)
 })
 test('with less motion there is no liquid in between: two buttons, then one pill', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })

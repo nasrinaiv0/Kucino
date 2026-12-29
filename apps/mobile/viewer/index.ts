@@ -90,6 +90,8 @@ export class Viewer {
   #grid: Grid | null = null
   #page = 0
   #selected = -1
+  /** The size of letters for which the names went over to the list, or nothing while they are here. */
+  #listed = ''
   #missing = new Set<number>()
   #stage: Stage | null = null
   #intersect = true
@@ -584,10 +586,14 @@ export class Viewer {
       for (let i = 0; i < grid.pages; i++) this.#pager.append(el('i', i === this.#page ? 'current' : ''))
     }
     const first = slots[0]?.index
-    if (grid.moveText && first !== undefined && this.#selected !== first) {
+    // A phone that was turned, or larger letters, move the names or the list. The one that is
+    // chosen comes into sight again, but not each time a bar of the browser slides away.
+    const listed = grid.moveText ? getComputedStyle(document.documentElement).fontSize : ''
+    if (listed && first !== undefined && (this.#selected !== first || listed !== this.#listed)) {
       this.#selected = first
       this.#options.select(first, true)
     }
+    this.#listed = listed
   }
   #turn(delta: number) {
     const grid = this.#grid

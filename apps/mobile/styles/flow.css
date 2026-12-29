@@ -42,6 +42,14 @@
     inset-block-start: 0;
     inset-inline-end: 0;
   }
+  /* It lies on its glass at every moment, so it never travels there on its own. A press shows in
+     its size, which the way it moves leaves alone. */
+  .explore .top > .filter-button {
+    transition: scale 0.3s var(--snap);
+  }
+  .explore .top > .filter-button:active {
+    scale: 0.94;
+  }
   .drops {
     height: 340px;
     pointer-events: none;

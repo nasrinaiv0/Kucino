@@ -165,8 +165,8 @@ test('zoom input, double tap, interruption, pause and loss of graphics context',
     await expect(root).toHaveAttribute('data-zoom', '1.12')
   }
   await expect(root).toHaveAttribute('data-state', 'ASSEMBLED')
-  await page.touchscreen.tap(195, 115)
-  await page.touchscreen.tap(195, 115)
+  // Sent in one go: a slow computer would leave more time between them than a finger does.
+  await Promise.all([page.touchscreen.tap(195, 115), page.touchscreen.tap(195, 115)])
   await expect(root).toHaveAttribute('data-zoom', '1')
   await expect(root).toHaveAttribute('data-state', 'ASSEMBLED')
   // Capture a real intermediate frame and reverse before it can settle.

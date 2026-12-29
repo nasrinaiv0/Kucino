@@ -64,7 +64,9 @@
       grid-template-columns: repeat(var(--many, 3), minmax(0, 1fr));
       gap: 18px 14px;
     }
-
+  }
+  /* Also on a phone on its side, where height is dear. */
+  @media (min-width: 600px) {
     /* Explore: its name, the search and the filters are one row. */
     .explore .page-head {
       float: left;

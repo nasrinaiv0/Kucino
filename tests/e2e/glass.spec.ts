@@ -31,8 +31,9 @@ test('the iPhone app is offered every sheet, bar and field, and may replace each
   await expect(page.locator('.ask')).toHaveClass(/native/)
   expect(await frost(page, '.ask')).toBe('none')
   await page.goto('/#/explore')
-  await expect(page.locator('.search label')).toHaveClass(/native/)
-  await expect(page.locator('.filter-button')).toHaveClass(/native/)
+  // Filters and Me flow into each other there, which only the page can draw (explore/flow.ts).
+  await expect(page.locator('.drops')).toBeAttached()
+  await expect(page.locator('.explore :is(.drops, .search label, .top .circle).native')).toHaveCount(0)
   await page.getByRole('button', { name: 'Filters' }).click()
   await expect(page.locator('.sheet-panel')).toHaveClass(/native/)
   // Each box really overflows, by its own amount, which is how the app finds it.
@@ -246,9 +247,9 @@ test.describe('with the kit turned on', () => {
     }) => {
       test.slow()
       await page.emulateMedia({ colorScheme: scheme })
-      await page.goto('/#/explore')
+      await page.goto('/#/plan')
       await expect(page.locator('.tabs')).toHaveAttribute('data-glass-shown', '', { timeout: 20_000 })
-      await expect(page.locator('.search label')).toHaveAttribute('data-glass-shown', '', { timeout: 20_000 })
+      await expect(page.locator('.ask')).toHaveAttribute('data-glass-shown', '', { timeout: 20_000 })
       await page.evaluate(() => {
         const wall = document.createElement('div')
         wall.id = 'wall'
@@ -291,9 +292,9 @@ test.describe('with the kit turned on', () => {
                 return {
                   open: paint(open),
                   shut: paint(document.querySelector('.tab-link:not([aria-current])')),
-                  words: paint(document.querySelector('.search input'), '::placeholder'),
+                  words: paint(document.querySelector('.ask input'), '::placeholder'),
                   tab: box(open),
-                  field: box(document.querySelector('.search label')),
+                  field: box(document.querySelector('.ask')),
                 }
               })
               const { tab, field } = seen
@@ -387,11 +388,12 @@ test('where the kit cannot draw, the page keeps its own glass', async ({ baseURL
   try {
     const page = await browser.newPage({ baseURL })
     await page.addInitScript(KIT)
-    await page.goto('/#/explore')
-    const field = page.locator('.search label.material')
+    await page.goto('/#/plan')
+    const field = page.locator('.ask.material')
     await expect(field).toHaveAttribute('data-lg-fallback', '', { timeout: 20_000 })
     await expect(field).not.toHaveAttribute('data-lg-entered')
-    expect(await frost(page, '.search label.material')).toContain('blur')
+    expect(await frost(page, '.ask.material')).toContain('blur')
+    await page.goto('/#/explore')
     await page.getByRole('button', { name: 'Filters' }).click()
     await expect(page.locator('.sheet-panel')).toBeVisible()
     expect(await frost(page, '.sheet-panel')).toContain('blur')
