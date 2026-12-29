@@ -44,6 +44,6 @@ python3 -B tests/native/check.py                     # phone shells, without a p
 ## What is not done
 
 - No accounts, payments, live prices, maps, offers, rewards, merchant or chef tools. Those are [proposals](docs/product-requirements.md).
-- The phone apps have not been run on a real phone, and nothing is signed or in a store. Store builds open the live site; debug builds open the local server ([builds](docs/engineering/native-recipes.md#build-workflow)).
+- The phone apps have not been run on a real phone, and nothing is signed or in a store. Store builds open the live site; debug builds open the local server ([builds](docs/engineering/app-builds.md)).
 - No food expert, lawyer or native speaker has approved anything, and nobody has cooked the menu recipes. See [compliance.md](docs/engineering/compliance.md).
 - No independent review of the current work.

@@ -27,6 +27,7 @@ Read [AGENTS.md](../AGENTS.md) before any work. To pick up the work, read [CONTI
 | Document | Read it when |
 | --- | --- |
 | [CONTINUE.md](engineering/CONTINUE.md) | Picking up the work |
+| [app-builds.md](engineering/app-builds.md) | Building, signing and sending the phone apps |
 | [change-log.md](engineering/change-log.md) | What changed and why, oldest first |
 | [review-request.md](engineering/review-request.md) | Reviewing |
 | [compliance.md](engineering/compliance.md) | Food, privacy, AI labels, rights: before any release |

@@ -4,6 +4,17 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, the phone apps build in GitHub as Vayad does (Claude)
+
+The owner: "use the actions in github scan how vayad did that".
+
+- **Two store builds.** *iPhone app to TestFlight* and *Android app (AAB)* run when a merge to `main` changes that app, or from the button. The first job asks Apple, or opens the upload key, before a Mac is taken. Without keys a merge ends well with a note, and a press of the button names what is missing. Nothing goes to App Review or Google Play.
+- **The same secrets as Vayad**, in the environment `app-stores`. The older set (`IOS_CERTIFICATE_BASE64`, `ANDROID_KEYSTORE_BASE64` and so on) is no longer read. No certificate is ever revoked, and only Kucino's own profile is replaced.
+- **Native build** needs no key any more. It checks pull requests that change the apps, and asks for a Mac only when the iPhone app changed. By hand it also takes pictures of the app on an iPhone, an iPad and an iPhone Duo.
+- **Mac retry** asks again when GitHub had no Mac, and never repeats what ran and failed.
+- Build numbers rise by themselves. The steps for the owner are in [app-builds.md](app-builds.md).
+- Not tried: nothing was signed or uploaded, and Apple was never asked. For Codex: section 61 of [the review request](review-request.md).
+
 ## 29 December, corner buttons in one place (Claude)
 
 The owner, with a screen recording of Explore, "Me" and Settings: "the settings and the me icon is not aligned".

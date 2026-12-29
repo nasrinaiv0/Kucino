@@ -821,3 +821,23 @@ Owner, 29 December 2026: "add red border in the ingredients if it detects that c
 - **Please check, with a food expert:** every rule in the file. They were made by reading, not from a source. Doubtful ones: soy sauce as wheat, hoisin and oyster sauce as wheat, dark chocolate and sausages as "may" for milk, kimchi as "may" for fish and shellfish, rye listed as wheat, "shrimp" standing for all shellfish and squid.
 - **Known gap.** Twelve dishes contain something no ingredient line explains, because it is only seen in the picture or served beside it, such as bread (`tests/unit/allergens.test.ts` lists them). Their notice says it; no line can.
 - Changed content: `content/menu/diet.json`, matcha anmitsu now contains nuts (chestnuts).
+
+## 61. Store builds on GitHub, as in the owner's Vayad (signing, CI, supply chain, release: Codex's domain)
+
+Owner, 29 December 2026: "use the actions in github scan how vayad did that". **Codex owns signing, CI and release and must review this before the keys are entered.** The files follow Vayad's; its code was read, not changed. The owner's guide is [app-builds.md](app-builds.md).
+
+- **What is new:** `iphone-testflight.yml`, `android-aab.yml`, `mac-retry.yml`; `native-build.yml` is now key-free and also runs for pull requests; `tools/app_release.py`, `tools/apple_signing.py`, `tools/mac_checks.py`; in `apps/native/ios` a key-free `archive.sh`, `testflight.sh`, `signing-keychain.sh`, `try-signing.sh`, `check_signing.py`; in `apps/native/android` `sign.sh` and `make-upload-key.sh`. Section 46 describes the older signing and the typed build number, which are gone from GitHub.
+- **How it was checked:** `tests/native/stores` with keys made on the spot, a stand-in for Apple that issues real certificates, and the real `testflight.sh` among stand-ins for Apple's tools; `tests/native/check.py`; actionlint and shellcheck.
+- **Not verified, because no key exists and nothing may be sent:**
+  - [ ] **Apple was never asked.** The addresses and fields of the App Store Connect API are Vayad's, which have worked there up to the certificate. New here and never tried: `bundleIds/{id}/bundleIdCapabilities`, with the types `IN_APP_PURCHASE` and `ICLOUD`.
+  - [ ] **Signing for the store has never succeeded, in Vayad either.** Vayad's record ends at Apple's refusal. The export with a certificate named by its SHA-1 fingerprint and a manual profile is written from `xcodebuild -help`.
+  - [ ] **`archive.sh` signs locally after an unsigned archive**, so that the export keeps the entitlements. That Xcode takes them over is Vayad's experience, not Kucino's. With `IOS_ICLOUD=true` the two placeholders of `Cloud.entitlements` are filled in with `sed`.
+  - [ ] **`seedId` is used as the team**, as in Vayad. In old accounts the prefix of an identifier can differ from the team. The profile check then stops the build before the export.
+  - [ ] **The three new workflows and the pull request trigger have never run.** That Swift on GitHub's Ubuntu passes `tests/native/check.py` was not tried.
+  - [ ] **The pictures job** has its own list: the UI test project is written by hand, `XCUIHinge` needs Xcode 27.3, and whether an iPhone Duo turns in the simulator is unknown.
+- **Please decide:**
+  - [ ] **A merge now signs and uploads by itself** once the keys exist. AGENTS.md asks for the owner's separate yes for signing and uploads. The owner asked for Vayad's way, which is this one. A required reviewer on `app-stores` would bring the yes back for every build, asked once for each job that uses the keys.
+  - [ ] **The environment must exist, limited to `main`, before this is merged.** Otherwise GitHub makes it at the first run without that limit. The workflows also refuse any other branch, but a changed workflow file on another branch would not.
+  - [ ] **One Admin key and one certificate for two apps.** Whoever gets Kucino's secrets has Vayad's as well. A key of its own for Kucino costs nothing; a second certificate has no place in the team.
+  - [ ] **`mac-retry.yml` holds `actions: write`.** It runs only the version on `main`, takes nothing from a pull request and only asks for failed jobs again, at most 12 times.
+  - [ ] **Purchases without the capability are a warning, not a stop**, so that the app can be tried before the store products exist.
