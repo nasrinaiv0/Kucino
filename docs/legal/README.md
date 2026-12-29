@@ -31,6 +31,21 @@ Written on 28 December 2026 by a coding assistant. **No lawyer has read any of t
 | 2026-12-28.2 | privacy, delete, account, help | The settings pages "Your data" and the new way to erase were joined with these texts. Version .1 is live, so the four texts whose words changed have a new version; the terms did not change and keep theirs. Erasing: Me, the gear, "Your data", "Erase my data", "Erase it" or "Keep it"; it needs no connection, the device is cleared at once, the server is told then or at the next start, and a note of the random number stays until it has answered or 7 days have passed; then Kucino says once that it could not tell the server, with the number and the address to write to. "Start again". A copy: "Download a copy" makes one page in English, on the device, sent to nobody; the random number is in a copy made with a connection, so a request by e-mail can name it. The notes the app keeps for itself: when the device was last found too slow for the detailed 3D dishes (it had said "for the glass effect"), and the notes of an erasing. Answers are changed on "Me" or in "Settings". |
 | 2026-12-28.3 | privacy, help | The owner asked for what is stored and what is not. Two short lists stand after "In short": "What Kucino stores", by place, and "What Kucino does not store". They repeat what the parts below already said, and nothing about how Kucino works changed. Help points to them. The lists in the database for signed-in people are not named: nobody can sign in yet, so nothing is stored there. They are added with the version that opens signing in. |
 
+## Prepared for the day plans are sold
+
+`docs/legal/drafts/terms-plans.json` holds terms with a part "Plans and paying". They start from the sign-in version (branch `work/legal-in`, 2026-12-29.1). **They are not published, no lawyer has read them, and nothing shows them:** they have no version, and their day is still in brackets, so the build refuses them. `tests/unit/terms-plans.test.ts` holds that.
+
+On that day, after a lawyer and the owner said yes: write the day, copy the text into `content/legal/documents.json` with a new version, pin the new fingerprint, and add a line to the table above. These sentences of the other texts stop being true on the same day and need a new version too:
+
+| Text | Sentence today or in the sign-in version | What it has to say |
+| --- | --- | --- |
+| Privacy | "Card or bank details. Nothing in Kucino costs money today." | "Card or bank details. The store takes the payment and tells Kucino none of them." |
+| Privacy | The lists of what Kucino stores and for how long | Which plan was bought, until when, and the store's number of the purchase, kept with the account. Who is told: the store. How long after the account is deleted: today it goes with the account (`supabase/migrations/20261229120000_shop.sql`, `on delete cascade`) |
+| Delete your account | What goes and what stays | A plan is not cancelled by it. How to cancel first |
+| Help | Nothing about plans | How to cancel, how to restore, who gives money back |
+
+**Four sentences name "the Android app"** (two in the privacy policy, one in "Erase your Kucino data", one in Help), and the iPhone app shows the same texts. Apple's rule 2.3.10 wants no other platform named in an app. "The app tells you before that what listening does" says the same and is true of both. This changes published words, so it goes into the next version and was not done here. The sign-in version has the same four.
+
 ## How they are made
 
 - `packages/contracts/legal.ts` is the form a text must have. `packages/domain/legal.ts` holds the addresses and the two e-mail addresses.

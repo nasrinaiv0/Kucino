@@ -4,6 +4,20 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the first group are in the order they were written.
 
+## 29 December, made ready for the two stores' reviewers (Claude)
+
+The owner: "learn from this and make sure kucino is fully compliant with apple and google requirements", after Apple stopped another app because its description had no link to the terms of use.
+
+- **App Store description:** the line "Terms of Use (EULA)" with Apple's own agreement, beside our terms and policy. `tools/store.ts` refuses an Apple description without it, in every language.
+- **A second set of store texts** for the day plans are sold (`store/listing/*/plans`). The tool refuses one that says "nothing to buy", leaves out a plan's name, its length, that it renews or how it ends, and refuses a price anywhere.
+- **Plan page:** right under the button to buy stand the plan's name and length, "Terms of Use", "Privacy Policy" and, in the iPhone app, Apple's agreement. After the free days it says that Kucino needs a plan.
+- **Account:** "Manage plan" for somebody with a plan of this phone's store, and before an account is deleted a sentence that this does not stop the store from charging. Apple and Google ask for these.
+- **Google's words** "not a medical device and does not diagnose, treat, cure, or prevent any medical condition", exactly.
+- **Terms for that day** are a draft in `docs/legal/drafts`. Nothing shows it and the build refuses it.
+- **Every rule of both stores** was read again on the stores' own pages and compared with the code: [store/README.md](../../store/README.md#review-rules).
+- **Not done, and needed before plans are sold:** a demo account for the reviewers that needs no one-time code; the reviewer on the table of testers; screenshots; a try on real phones.
+- Tests: `store`, `plan-papers`, `terms-plans` (unit), three new ones in `plans.spec.ts`. **The unit test of the catalogues fails until three new texts are translated.** The button on the account page and the longer sentence after the free days came after the one build of this work and were not seen in a browser.
+
 ## 29 December, Filters and Me flow into one pill, and the iPhone app opens (Claude)
 
 The owner: "I want filters and Me button will combine like a liquid then becomes two buttons when scrolling. Me is at the right side."
