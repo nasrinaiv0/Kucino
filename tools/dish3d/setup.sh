@@ -1,8 +1,14 @@
 #!/bin/bash
-# setup.sh: prepares the workshop for dishes in 3D once. Everything goes to .cache/dish3d and node_modules, which Git ignores.
+# setup.sh [--system]: prepares the workshop for dishes in 3D once. Everything goes to .cache/dish3d and node_modules, which Git ignores.
 # Needs Linux on a 64-bit Intel or AMD processor, the internet once, about 3 GB of disk, and no graphics card.
 set -uo pipefail
 . "$(dirname "$0")/env.sh"
+# What Blender needs from the system. With --system it is installed first (Debian and Ubuntu, as root or with sudo).
+SYSTEM="libx11-6 libxrender1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgomp1 g++ git"
+if [ "${1:-}" = --system ]; then
+  as=; [ "$(id -u)" = 0 ] || as=sudo
+  $as apt-get update -q && $as apt-get install -y -q --no-install-recommends $SYSTEM || stop "The system packages were not installed, see above"
+fi
 has() { command -v "$1" > /dev/null 2>&1; }
 missing=()
 
@@ -13,11 +19,11 @@ elif [ "$(node -p 'process.versions.node.split(".")[0]')" != 24 ]; then missing+
 has npm || missing+=("npm, which comes with Node")
 has uv || has python3.13 || missing+=("Python 3.13 with venv (Debian and Ubuntu: apt-get install python3.13 python3.13-venv), or uv, which fetches it by itself")
 CXX=${CXX:-g++}
-has "$CXX" || missing+=("a C++20 compiler (apt-get install g++)")
+has "$CXX" || missing+=("a C++20 compiler (Debian and Ubuntu: run this again with --system)")
 for one in git tar flock awk sha256sum; do has $one || missing+=("the program $one"); done
-free=$(df -Pk "$WORK" | awk 'NR==2{print int($4/1024)}')
-[ -x "$WORK/venv/bin/python" ] || [ -n "${DISH3D_PYTHON:-}" ] || [ "$free" -gt 2200 ] || missing+=("disk: about 3 GB, found $free MB")
 if [ ${#missing[@]} -gt 0 ]; then echo "Missing:" >&2; printf ' - %s\n' "${missing[@]}" >&2; exit 1; fi
+free=$(df -Pk "$WORK" | awk 'NR==2{print int($4/1024)}')
+[ -d "$WORK/venv" ] || [ "$free" -gt 3000 ] || echo "  note: $free MB of disk are free. The packages need about 3 GB."
 memory=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
 [ "$memory" -gt 5000 ] || echo "  note: $memory MB of memory. One run needs about 4 GB, so make only one dish at a time."
 
@@ -37,7 +43,7 @@ fi
 blender=$("$PYTHON" -c 'import importlib.util as u; print(u.find_spec("bpy").submodule_search_locations[0])' 2> /dev/null) || stop "bpy is not installed"
 lost=$(find "$blender" -maxdepth 1 -name '*.so' -exec ldd {} + 2> /dev/null | awk '/not found/{print $1}' | sort -u | tr '\n' ' ')
 [ -z "$lost" ] || stop "Blender misses these system libraries: $lost
-On Debian and Ubuntu: apt-get install libx11-6 libxrender1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgomp1"
+On Debian and Ubuntu: bash tools/dish3d/setup.sh --system"
 "$PYTHON" -c 'import bpy, cv2, numba, numpy, onnxruntime, scipy; print("  Blender", bpy.app.version_string, "numpy", numpy.__version__, "OpenCV", cv2.__version__, "ONNX", onnxruntime.__version__)' || stop "The Python packages do not start, see above"
 
 echo "4/6 the two measuring models"

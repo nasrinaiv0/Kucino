@@ -10,7 +10,7 @@ Contents: [the folder](#the-folder) · [the way](#the-way) · [a new dish](#a-ne
 
 | Here | What it is |
 | --- | --- |
-| `setup.sh` | Prepares everything once, in `.cache/dish3d` |
+| `setup.sh` | Prepares everything once, in `.cache/dish3d`. With `--system` it first installs what Blender needs from Debian or Ubuntu |
 | `make.sh <dish>` | Photograph, outlines, Blender, forge, sheet. Measures a new dish from nothing |
 | `turn.sh <dish>` | The dish turned in eight steps, from low and from high. With a turn, a height and a zoom: one large picture, `turn.sh <dish> 90 12 2.4` |
 | `pack.sh <dish>` | The app's files in `ready/`, a picture beside the version that is live, and the checks |
@@ -33,6 +33,8 @@ The photographs are `content/menu/<dish-with-hyphens>-<1 to 5>`, some `.webp` an
 3. Look at a finished example that is most like your dish (`bodies/<dish>.json`, and make its sheet if `examples/` lacks it): `borshch_z_pampushkamy` soup, `fabada_asturiana` stew in a pot with handles, `svenska_kottbullar` plate with balls, mash, sauce, berries and slices, `sachertorte` cut cake with its visible side and cream, `fish_and_chips` fried food and a small bowl, `spaghetti_al_limone` pasta nest with cheese, `kimchi_jjigae` a full pot with everything single.
 4. Write the file from the bottom up. Run. Compare with pictures 2 and 3 piece by piece. Correct. Run again.
 5. Turn it (`turn.sh`). A dish that is right only from above has failed.
+
+Every pull request that changes a `bodies` file also builds up to four of its dishes on a clean computer (`.github/workflows/dish3d.yml`) and keeps their sheets for seven days.
 
 The sheet is 3 by 3: photograph, model from above, outlines / usual view, turned, low / close, close from behind, picture 3. It shows the dish as the app draws it: forged, slimmed and packed, in the soft light people see when it stands still.
 
