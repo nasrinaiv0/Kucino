@@ -47,6 +47,10 @@ The 3D dishes in `content/plated` are raised from the overhead pictures among th
 
 `three` 0.188.0, `motion` 15.0.3, `zod` 4.6.7 and `meshoptimizer` 1.3.0, all MIT, run in the app or on the server. `@anthropic-ai/sdk` 1.25.0 (Apache 2.0), an AI company's kit, is on the server only and is used only when the AI reader is switched on. Each licence file is in the package under `node_modules`.
 
+## Google Play Billing in the Android app
+
+The Android app holds Google's [Play Billing Library](https://developer.android.com/google/play/billing) 9.2.1 and what it needs, 56 files pinned in `apps/native/android/billing.lock`. The billing library and the five Play services files are **not open source**: they come under the [Android Software Development Kit License](https://developer.android.com/studio/terms), which lets an app carry them and forbids changing them. Google's data transport and Firebase encoders, the AndroidX files, Kotlin's standard library and coroutines are under the Apache License 2.0. `listenablefuture` (Guava, Apache 2.0) and `javax.inject` (Apache 2.0) name no licence in their own files; those two are from memory. The iPhone app uses Apple's StoreKit, which is part of iOS.
+
 ## The voice and the sounds of the introduction
 
 The mother's voice is made by a computer and copies no person. It is "Kitchen Storyteller Mom", a voice the owner designed in their own ElevenLabs account, recorded once on 26 December 2026 and shipped as three MP3 files. Selling an app with it needs an ElevenLabs plan that allows commercial use; the owner should confirm theirs does. Nothing is sent to ElevenLabs while the app runs.

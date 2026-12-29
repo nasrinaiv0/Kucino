@@ -55,7 +55,7 @@ final class Glass: NSObject, WKScriptMessageHandlerWithReply {
         glass.tintColor = UIColor(red: order.tint[0], green: order.tint[1], blue: order.tint[2],
                                   alpha: order.tint[3])
         let pane = box.subviews.lazy.compactMap { $0 as? Pane }.first ?? Pane(effect: nil)
-        let corner = UICornerRadius(floatLiteral: order.radius)
+        let corner = UICornerRadius.fixed(order.radius)
         pane.cornerConfiguration = .corners(topLeftRadius: corner, topRightRadius: corner,
                                             bottomLeftRadius: corner, bottomRightRadius: corner)
         pane.overrideUserInterfaceStyle = order.dark ? .dark : .light

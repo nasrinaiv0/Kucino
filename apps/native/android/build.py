@@ -7,16 +7,26 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import libraries  # noqa: E402
+
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
 GOOGLE = "https://dl.google.com/dl/android/maven2/com/android/tools"
+MAVEN = "https://repo.maven.apache.org/maven2"
+# The groups Google publishes on its own Maven host. Everything else comes from Maven Central.
+GOOGLE_GROUPS = ("androidx.", "com.android.", "com.google.android.", "com.google.firebase")
 TOOLS = {
     "aapt2.jar": (
         f"{GOOGLE}/build/aapt2/9.5.3-16666295/aapt2-9.5.3-16666295-linux.jar",
@@ -39,13 +49,25 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def fetched(url):
+    """One pinned file. Maven Central answers "too many requests" at times: wait and ask again."""
+    for wait in (0, 20, 60, 120):
+        time.sleep(wait)
+        try:
+            with urllib.request.urlopen(url, timeout=120) as response:
+                return response.read(256 * 1024 * 1024)
+        except urllib.error.HTTPError as refused:
+            if refused.code != 429 or wait == 120:
+                raise
+    raise SystemExit(f"No answer for {url}")
+
+
 def check_tools(directory, fetch, artifacts=TOOLS):
     for name, (url, expected) in artifacts.items():
         path = directory / name
         if not path.exists() and fetch:
             directory.mkdir(parents=True, exist_ok=True)
-            with urllib.request.urlopen(url, timeout=120) as response:
-                data = response.read(256 * 1024 * 1024)
+            data = fetched(url)
             if hashlib.sha256(data).hexdigest() != expected:
                 raise SystemExit(f"Unexpected download for {name}")
             with path.open("xb") as stream:
@@ -60,8 +82,7 @@ def locked(path):
     for row in path.read_text().splitlines():
         expected, coordinate, kind = row.split()
         group, name, version = coordinate.split(":")
-        base = ("https://dl.google.com/dl/android/maven2" if group.startswith(("androidx.", "com.android."))
-                else "https://repo.maven.apache.org/maven2")
+        base = "https://dl.google.com/dl/android/maven2" if group.startswith(GOOGLE_GROUPS) else MAVEN
         filename = f"{name}-{version}.{kind}"
         artifacts[filename] = f"{base}/{group.replace('.', '/')}/{name}/{version}/{filename}", expected
     return artifacts
@@ -76,6 +97,14 @@ def once(path, old, new):
     if text.count(old) != 1:
         raise SystemExit(f"{path.name} no longer has {old!r} once")
     path.write_text(text.replace(old, new))
+
+
+def build_number():
+    """The version code, from ANDROID_BUILD and nowhere else. Google Play wants a higher one for every upload."""
+    text = os.environ.get("ANDROID_BUILD", "1")
+    if not re.fullmatch(r"[1-9][0-9]{0,9}", text) or int(text) > 2_100_000_000:
+        raise SystemExit("ANDROID_BUILD must be a whole number from 1 to 2100000000")
+    return int(text)
 
 
 def for_store(work):
@@ -94,8 +123,7 @@ def for_store(work):
         '    <base-config cleartextTrafficPermitted="false" />\n</network-security-config>\n')
     manifest = copy / "AndroidManifest.xml"
     once(manifest, 'android:label="Kucino Demo"', f'android:label="{store["name"]}"')
-    # Google Play wants a higher number for every upload.
-    once(manifest, 'android:versionCode="1"', f'android:versionCode="{int(os.environ.get("ANDROID_BUILD", 1))}"')
+    once(manifest, 'android:versionCode="1"', f'android:versionCode="{build_number()}"')
     once(manifest, 'android:versionName="0.1.0"', f'android:versionName="{store["version"]}"')
     return copy, ["--rename-manifest-package", store["id"]]
 
@@ -103,30 +131,47 @@ def for_store(work):
 def assemble(tools, work, *, bundle=False, store=False):
     """Builds the package. A bundle needs the resources in Google Play's own form."""
     source, renamed = for_store(work) if store else (HERE, [])
+    files = locked(HERE / "billing.lock")
+    check_tools(tools / "billing", False, files)
+    libs = libraries.unpack(tools / "billing", files, work)
+    manifest = libraries.merge(source / "AndroidManifest.xml", libs.manifests, work / "AndroidManifest.xml",
+                               renamed[-1] if renamed else None)
     aapt = work / "aapt2"
     with zipfile.ZipFile(tools / "aapt2.jar") as archive:
         aapt.write_bytes(archive.read("aapt2"))
     aapt.chmod(0o700)
     framework = tools / "robo.jar"
     classes = work / "classes"
-    resources = work / "resources.zip"
     generated = work / "generated"
     apk = work / "base.apk"
-    run(aapt, "compile", "--dir", source / "res", "-o", resources)
-    run(aapt, "link", "-I", framework, "--manifest", source / "AndroidManifest.xml",
-        "-A", HERE.parent / "assets", "--java", generated, "-o", apk,
-        *renamed, *(["--proto-format"] if bundle else []), resources)
+    # From inside the folder: aapt2 writes the path it was given into the resource table, and a
+    # temporary folder has a new name each time. So the same source gives the same bytes.
+    tables = []
+    for index, folder in enumerate((*libs.resources, source / "res")):
+        tables.append(work / f"resources-{index}.zip")
+        subprocess.run([aapt, "compile", "--dir", "res", "-o", tables[-1]], check=True, cwd=folder.parent)
+    # Each table lies over the ones before it, so the app's own resources, the last, always win.
+    over = [part for table in tables[1:] for part in ("-R", table)]
+    run(aapt, "link", "-I", framework, "--manifest", manifest, "-A", HERE.parent / "assets",
+        "--java", generated, "-o", apk, "--auto-add-overlay", "--proguard", work / "named.pro", "--extra-packages", ":".join(libs.packages),
+        *renamed, *(["--proto-format"] if bundle else []), *over, tables[0])
     run(*JAVA, "-m", "jdk.compiler/com.sun.tools.javac.Main", "-proc:none", "-Xlint:all,-classfile",
-        "-Werror", "-cp", framework, "-d", classes, *sorted(source.glob("*.java")),
-        *sorted(generated.rglob("R.java")))
-    # android-all supplies the Android framework. The JDK supplies java.lang et al.
+        "-Werror", "-cp", os.pathsep.join(map(str, (framework, *libs.jars))), "-d", classes,
+        *sorted(source.glob("*.java")), *sorted(generated.rglob("R.java")))
+    # android-all supplies the Android framework. The JDK supplies java.lang et al. R8 leaves out
+    # every part of a library that nothing reaches. What must stay is said by keep.pro, by each
+    # library's own rules, and by aapt2 for every class the manifest names (named.pro).
     java_home = Path(shutil.which("java")).resolve().parent.parent
-    run(*JAVA, "-cp", tools / "r8.jar", "com.android.tools.r8.D8",
+    dex = work / "dex"
+    dex.mkdir()
+    run(*JAVA, "-cp", tools / "r8.jar", "com.android.tools.r8.R8",
         "--release" if bundle or store else "--debug", "--min-api", "30",
-        "--lib", framework, "--lib", java_home, "--output", work, *sorted(classes.rglob("*.class")))
+        "--lib", framework, "--lib", java_home, "--output", dex,
+        *(part for rules in (HERE / "keep.pro", work / "named.pro", *libs.rules) for part in ("--pg-conf", rules)),
+        *sorted(classes.rglob("*.class")), *libs.jars)
     with zipfile.ZipFile(apk, "a") as package:
-        package.writestr(zipfile.ZipInfo("classes.dex"), (work / "classes.dex").read_bytes(),
-                         compress_type=zipfile.ZIP_DEFLATED)
+        for code in sorted(dex.glob("classes*.dex")):
+            package.writestr(zipfile.ZipInfo(code.name), code.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     if not bundle:
         run(aapt, "dump", "badging", apk)
     return apk
@@ -140,6 +185,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=HERE / "build/Kucino-unsigned.apk")
     args = parser.parse_args()
     check_tools(args.tools, args.fetch)
+    check_tools(args.tools / "billing", args.fetch, locked(HERE / "billing.lock"))
     with tempfile.TemporaryDirectory() as directory:
         package = assemble(args.tools, Path(directory), store=args.store)
         args.out.parent.mkdir(parents=True, exist_ok=True)

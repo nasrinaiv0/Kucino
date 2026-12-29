@@ -39,6 +39,8 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
     private var policy = Navigation(sources: [])
     private var page: WKWebView?
     private var voice: Voice?
+    /// One for the app's whole life, so that it hears of purchases whatever page is loaded.
+    private let shop = Shop()
     private var status: UIContentUnavailableView?
     /// When iOS last took the page's process away.
     private var lost = Date.distantPast
@@ -119,6 +121,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         config.userContentController.add(Shell(), name: Shell.name)
         let voice = Voice()
         config.userContentController.add(voice, name: Voice.name)
+        config.userContentController.add(shop, name: Shop.name)
         let cloud = Cloud.isOffered ? Cloud() : nil
         if let cloud {
             config.userContentController.addScriptMessageHandler(cloud, contentWorld: .page, name: Cloud.name)
@@ -145,6 +148,7 @@ final class RecipeController: UIViewController, WKNavigationDelegate, WKUIDelega
         page = web
         cloud?.watch(web)
         voice.serve(web)
+        shop.serve(web)
         self.voice = voice
         view.insertSubview(web, at: 0)
         statusTap.frame = view.bounds

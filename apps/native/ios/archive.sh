@@ -35,21 +35,13 @@ esac
 
 rm -rf build/archive
 mkdir -p build/archive
-# The simulator's own keys go, and Xcode writes the device's.
+# The Info.plist of the app people install. Python, so the same file is checked on Linux.
 plist=build/Info.plist
-cp Info.plist "$plist"
-for key in CFBundleSupportedPlatforms MinimumOSVersion UIDeviceFamily; do plutil -remove "$key" "$plist"; done
-plutil -replace CFBundleIdentifier -string '$(PRODUCT_BUNDLE_IDENTIFIER)' "$plist"
-plutil -replace CFBundleShortVersionString -string "$(store version)" "$plist"
-plutil -replace CFBundleVersion -string "${IOS_BUILD:-1}" "$plist"
-plutil -replace CFBundleDisplayName -string "$(store name)" "$plist"
-plutil -replace CFBundleName -string "$(store name)" "$plist"
-# The live address is HTTPS, so the opening for the local server goes.
-plutil -remove NSAppTransportSecurity "$plist"
-plutil -replace WKAppBoundDomains -json "[\"${site#https://}\"]" "$plist"
+python3 -B store_plist.py "$plist"
+plutil -lint "$plist"
 
 archive=build/archive/Kucino.xcarchive
-set -- -project Kucino.xcodeproj -scheme KucinoDemo -configuration Release \
+set -- -project Kucino.xcodeproj -scheme Kucino -configuration Release \
     -destination generic/platform=iOS -derivedDataPath build/derived "PRODUCT_BUNDLE_IDENTIFIER=$bundle" \
     SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE
 
@@ -58,8 +50,8 @@ if [ "$mode" = unsigned ]; then
     exit
 fi
 
+# store_plist.py has already written the switch into Info.plist.
 if [ "${IOS_ICLOUD:-}" = true ]; then
-    plutil -replace KucinoCloud -bool true "$plist"
     set -- "$@" CODE_SIGN_ENTITLEMENTS=Cloud.entitlements
 fi
 
@@ -93,8 +85,14 @@ security import "$secret/certificate.p12" -P "$IOS_CERTIFICATE_PASSWORD" -k "$ke
 security set-key-partition-list -S apple-tool:,apple: -s -k "$lock" "$keychain" > /dev/null
 security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
 
+# Apple has issued two kinds of store certificate, and an older one is named "iPhone Distribution".
+# The kind is read from the keychain just filled. Where it cannot be read, the newer name is tried.
+identity=$(security find-identity -p codesigning "$keychain" |
+    grep -o -E '(Apple|iPhone) Distribution' | head -n 1)
+identity=${identity:-Apple Distribution}
+echo "Signing as $identity"
 xcodebuild archive "$@" -archivePath "$archive" "DEVELOPMENT_TEAM=$IOS_TEAM_ID" \
-    "CODE_SIGN_IDENTITY=Apple Distribution" "PROVISIONING_PROFILE_SPECIFIER=$profile"
+    "CODE_SIGN_IDENTITY=$identity" "PROVISIONING_PROFILE_SPECIFIER=$profile"
 
 options="$secret/export.plist"
 plutil -create xml1 "$options"

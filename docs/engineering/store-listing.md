@@ -1,101 +1,106 @@
-# Store pack: words, forms and steps
+# Store pack: moved
 
-Written on 27 December 2026 for the owner. **These are drafts, not legal advice.** Nothing here has been sent to a store. A lawyer should read the privacy policy, and Codex the forms, before anyone presses submit. What each rule asks is in [platform-checklist.md](platform-checklist.md) and [compliance.md](compliance.md).
+Since 28 December 2026 everything for the two stores is in the [`store`](../../store/README.md) folder at the top of the repository. This page only points there, so that old links still lead somewhere.
 
-Words in **[square brackets]** are the owner's to fill in. The policy must not be published while any are left.
+| Looking for | Now in |
+| --- | --- |
+| Name, subtitle, keywords, descriptions, release notes | [`store/listing`](../../store/listing), one file for each field. `node tools/store.ts` holds each to its store's limit |
+| Which file goes into which field of which console | [store/README.md](../../store/README.md#where-each-file-goes) |
+| Apple's App Privacy and Google's Data safety answers, with the reason for each | [store/README.md](../../store/README.md#privacy-answers) |
+| Health apps declaration, age rating, encryption | [store/README.md](../../store/README.md#the-other-forms) |
+| What a reviewer checks, and what is still missing | [store/README.md](../../store/README.md#review-rules) |
+| Notes for App Review | [`store/listing/app-store/review-notes.txt`](../../store/listing/app-store/review-notes.txt) |
+| The owner's steps, in order, and the risks | [store/OWNER.md](../../store/OWNER.md) |
+| How the two apps are built, signed and uploaded | [native-recipes.md](native-recipes.md#build-workflow) |
 
-## Listing, English
+## Privacy policy and terms
 
-| Field | Limit | Text |
+The draft that stood here is gone. The texts people read are the public pages, written in another part of the work, and the stores are given their addresses:
+
+- Privacy policy: <https://kucino.nasrinai.com/privacy>
+- Terms: <https://kucino.nasrinai.com/terms>
+- Erasing your data: <https://kucino.nasrinai.com/delete-data>
+- Deleting an account: <https://kucino.nasrinai.com/delete-account> (there is none yet, and the page says so)
+- Help: <https://kucino.nasrinai.com/support>
+
+On 27 December 2026 these addresses did not answer yet. They have to be live, and say the same as the pages inside the app, before either app is sent for review. No lawyer has read them.
+
+What each rule asks is still in [platform-checklist.md](platform-checklist.md) and [compliance.md](compliance.md).
+
+## In-app purchases: the two plans
+
+Written 29 December 2026. The code for buying is in both apps and in the server, and it is **off**: the server answers "not available" until its variables are set, and no plan is asked for until `plans.required` is switched on. Nothing below was tried. There was no store account, no key, no purchase and no upload. The names of menus are as Apple's and Google's guides gave them on that day, or from memory where a guide could not be read (said at each place); consoles move their buttons.
+
+**No price is written in this repository.** You choose the two prices in the two consoles. The app shows only the text the App Store or Google Play returns for the person's country. When the store does not answer, the app shows no price and no button to buy, only "Try again".
+
+The names are fixed in the code. A different spelling in a console means the app finds nothing to sell.
+
+| | Apple | Google |
 | --- | --- | --- |
-| Name, both stores | 30 | Kucino |
-| Subtitle, Apple | 30 | Real dishes, down to the gram |
-| Short description, Google | 80 | See every ingredient of a dish, with the right amount for the people you feed. |
-| Keywords, Apple | 100 | recipe,cooking,ingredients,portion,meal,planner,grocery,filipino,vegetarian,halal,allergy,kitchen |
-| Category | | Food & Drink |
-| Promotional text, Apple | 170 | Turn a dish around in 3D, take it apart, and see what goes in. Say how many people eat, and every amount follows. |
+| Group or subscription | Subscription group `premium` | Subscription with product ID `premium` |
+| Monthly | Product ID `com.nasrinai.kucino.premium.monthly`, 1 month | Base plan ID `monthly`, auto-renewing, 1 month |
+| Yearly | Product ID `com.nasrinai.kucino.premium.yearly`, 1 year | Base plan ID `yearly`, auto-renewing, 1 year |
 
-**Description, both stores (at most 4,000):**
+### App Store Connect
 
-> See what is really in a dish.
->
-> Kucino shows food the way it looks on the table, then takes it apart into its raw ingredients, each with its amount. Say how many people eat, and every amount follows.
->
-> • Turn dishes in 3D and open them up
-> • Cook step by step with large text, timers and a voice that reads aloud
-> • Say your budget and how many you feed, and get dishes with a shopping list
-> • Plan breakfast, lunch, dinner and snacks for the week
-> • Vegetarian, halal-friendly or anything: you choose what you see
-> • Tell Kucino your allergies and get a warning on dishes that hold them
-> • Browse dishes by country, from the Philippines to Finland
->
-> No account needed.
->
-> Prices and nutrition are estimates. Always read the label: Kucino can miss an allergen. "Halal-friendly" is our reading of the ingredients, not a certificate. Many pictures are made with AI. Many recipes have not been cooked by us yet.
+| # | Click | Why |
+| --- | --- | --- |
+| 1 | *Business* (once called *Agreements, Tax, and Banking*): accept the **Paid Apps** agreement, and give the bank account and the tax forms | Without it the App Store returns no product, and the app shows only "Try again" |
+| 2 | *Apps → Kucino → Monetization → Subscriptions → Subscription Groups → +*. Reference name `premium` | One group, so nobody can hold both plans at once and Apple handles the change from one to the other (rule 3.1.2(b)) |
+| 3 | In the group, *+* twice: reference name of your choice, product ID exactly as in the table. Duration *1 month*, and *1 year* | |
+| 4 | Put the yearly plan above the monthly one in the group (level 1 is the highest) | Apple then treats monthly → yearly as an upgrade, at once |
+| 5 | For each: *Subscription Prices* → choose the price. *App Store Localization* → a display name and a description. Add a localization for the group too | The display name is the title the app shows beside the price |
+| 6 | **Do not add an introductory offer.** | The seven free days are the app's own rule, the same on both stores. A store trial on top would give free days twice. See [what the rules say](#what-the-rules-say-about-sign-in-and-free-days) |
+| 7 | For each: *Review Information* → a screenshot of the plan page and a note. Each must reach *Ready to Submit* | The first subscriptions of an app are reviewed together with an app version: on the version page, *In-App Purchases and Subscriptions* → select both, then *Add for Review* |
+| 8 | *App Information → App Store Server Notifications*: *Production Server URL* and *Sandbox Server URL*, both `https://kucino.nasrinai.com/v1/shop/apple`, both **Version 2** | Apple tells the server of renewals, refunds and endings. Without it a refund is only noticed at the next proof from the phone ([Apple's guide](https://developer.apple.com/documentation/appstoreservernotifications/enabling-app-store-server-notifications)) |
+| 9 | *App Information → General Information → Apple ID*: copy the number into the variable `KUCINO_SHOP_APPLE_APP` | The server then refuses a transaction signed for any other app of the same team |
+| 10 | *Users and Access → Sandbox → Test Accounts → +*: an e-mail address that is no Apple account yet | To buy without money on a test phone |
+| 11 | On the test iPhone, with a TestFlight build: buy with the sandbox account. The server refuses it (`shop_sandbox`) until that person is marked as a tester in the owner console | A sandbox purchase never opens the live app for anybody else |
 
-Do not add: chefs' names, "certified", health promises, or "AI" as a feature while plans are made by fixed rules (Apple 2.3.1).
+No key of Apple's is needed by the server: it checks Apple's signature with the Apple root certificate, and asks Apple nothing.
 
-**Screenshots** are taken from the finished version, never drawn. Apple wants a set for a large iPhone and one for a 13-inch iPad. Google wants a phone set, a tablet set and a 1024 × 500 banner. The current sizes must be read on both consoles.
+### Play Console
 
-## Privacy policy, draft
+| # | Click | Why |
+| --- | --- | --- |
+| 1 | *Settings → Payments profile*: create the merchant account | Without it no subscription can be created |
+| 2 | Upload a bundle built from this branch to *Internal testing* first | The *Subscriptions* page opens only once a bundle with the billing permission was uploaded. The bundle from this branch carries it |
+| 3 | *Monetize with Play → Products → Subscriptions → Create subscription*: product ID `premium`, a name, and its benefits | The name is the title the app shows |
+| 4 | *Add base plan* twice: ID `monthly`, *Auto-renewing*, billing period *Monthly*; ID `yearly`, *Auto-renewing*, *Yearly*. *Set prices* for each, then **Activate** each | A base plan that is a draft is not returned to the app |
+| 5 | **Add no offer** (no free trial, no introductory price) | As for Apple. The app also uses only the plain base plan and ignores offers |
+| 6 | Google Cloud console, in a project of yours: enable the **Google Play Android Developer API**, then *IAM → Service accounts → Create*, and under *Keys* create a JSON key | The server asks Google what a purchase is worth, and tells Google that it was honoured |
+| 7 | Play Console → *Users and permissions → Invite new users*: the e-mail of the service account, for the app Kucino, with *View financial data* and *Manage orders and subscriptions* | Google's API refuses the account otherwise. A new permission can take a day to work (from memory, not read) |
+| 8 | Put `client_email` of the JSON key into `KUCINO_SHOP_GOOGLE_EMAIL` and `private_key` into `KUCINO_SHOP_GOOGLE_KEY`, in Vercel, marked sensitive. Delete the downloaded file | The key is a secret. It belongs in no file of the repository |
+| 9 | *Monetize with Play → Monetization setup → Real-time developer notifications*: a Pub/Sub topic. In Google Cloud, give `google-play-developer-notifications@system.gserviceaccount.com` the role *Pub/Sub Publisher* on the topic, and add a **push** subscription to `https://kucino.nasrinai.com/v1/shop/google` | Google tells the server of renewals and refunds. **Wait for Codex's word first:** see review request 58, the server does not yet check who sends the push |
+| 10 | *Settings → License testing*: add the testers' Google accounts | They buy without money. The server refuses such a purchase (`shop_sandbox`) until the person is marked as a tester in the owner console |
 
-> **Kucino privacy policy**
-> Last changed: **[date]**
->
-> Kucino is made by **[company or person, address]**. Questions: **[contact e-mail]**.
->
-> **In short.** There is no account. We do not ask for your name, e-mail or location. We show no adverts and sell nothing about you.
->
-> **What stays on your device.** Your allergies, how you eat, the countries you like, your budget, your household, your week plan, your language and your colours. Dishes you loved or cooked are kept there too. The app asks your phone to leave the answers out of its backup.
->
-> **What our server gets.** When you ask for a plan, your answers, allergies and diet go to our server so it can do the sums. It does not keep them. Hearts and the dishes you marked as cooked are kept under a random number, not your name, and are counted together with other people's. Our server is in Singapore and is run for us by Vercel. Like every web host it sees your internet address.
->
-> **iPhone and iCloud.** If you use iCloud, your saved recipes and your colours may be copied to your own iCloud. Your allergies, diet and plans are not.
->
-> **Your voice.** If you press Talk, your phone listens for words such as "next" and "pause". We never receive the sound.
->
-> **Videos.** They are played by YouTube. Nothing goes to YouTube until you press play. Then Google receives your internet address and may use cookies under its own policy.
->
-> **Health and belief.** An allergy can say something about your health, and halal about your belief. You choose whether to answer. We use the answers only to show and warn about dishes.
->
-> **How to erase it.** Settings, "Erase my data". It clears your device and what our server holds for you. It needs an internet connection. Or write to us.
->
-> **Children.** Kucino is not made for children under **[age, for the lawyer]**.
->
-> **Your rights.** You may ask what we hold, have it corrected or erased, and complain to your data protection office. In the Philippines that is the National Privacy Commission.
->
-> **Changes.** We will write the new date here.
+### On the web host (Vercel)
 
-**For the lawyer:** is a separate "yes" needed for allergies and diet? What is the legal ground for keeping data in Singapore? Must the owner register, or name someone inside the European Union? How long does the host keep internet addresses (not checked)?
+| Variable | What | Secret |
+| --- | --- | --- |
+| `KUCINO_SHOP_WRITER` | A long random text of your own making, 32 characters or more. It is the only thing that may write a plan. Codex's migration stores its hash in the database | **Yes** |
+| `KUCINO_SUPABASE_URL`, `KUCINO_SUPABASE_KEY` | The project's address and its publishable key, as the accounts work already asks for | No |
+| `KUCINO_SHOP_APPLE_APP` | Apple's number of the app (step 9 above) | No |
+| `KUCINO_SHOP_GOOGLE_EMAIL`, `KUCINO_SHOP_GOOGLE_KEY` | The service account (step 8 above) | The key: **yes** |
+| `KUCINO_SHOP` | `off` switches the shop off and keeps the other values | No |
 
-## The stores' privacy forms, draft answers
+The page never holds `KUCINO_SHOP_WRITER`. The plan was a database role that may only call the one function. Supabase's documentation ([signing keys](https://supabase.com/docs/guides/auth/signing-keys), read through its documentation search, the site itself could not be opened) says a token signed with a key of ours may name any database role. But that same key could then also name the all-powerful role, so it would be no smaller a secret than the secret key. Chosen instead: four database functions that anybody may call and that do nothing without the writer's text, which they compare with a stored hash. Codex writes them and decides (review request 58).
 
-From reading the code. If a shared database is switched on, the hearts row becomes certain.
+### What the rules say about sign-in and free days
 
-| Data | Leaves the phone | Kept | Suggested answer |
-| --- | --- | --- | --- |
-| Allergies, diet | Yes, with each plan | No | Not "collected" if used once and not kept. Codex and the lawyer decide, as it can count as health or belief. |
-| Hearts, cooked dishes | Yes | Yes, under a random number | Collected, for the app to work. Not linked to a name. |
-| Typed words in the chat | Yes, with each plan | No | As allergies |
-| Voice | No | No | Not collected |
-| Location, contacts, photos, advertising number | Never asked for | | Not collected |
-| YouTube player | After a press | By Google | **Open.** The iPhone app lets the player reach two of Google's advertising addresses. Codex checks whether "no tracking" still holds. |
+Apple's [review guidelines](https://developer.apple.com/app-store/review/guidelines/), read on the page on 28 December 2026:
 
-`apps/native/ios/PrivacyInfo.xcprivacy` declares, since 28 December, a user ID, other user content and product interaction, each for the app to work, linked to the random number and not for tracking. Codex confirms these against the form before the first upload.
+- **Sign-in before buying.** 5.1.1(v): "If your app doesn't include significant account-based features, let people use it without a login. If your app supports account creation, you must also offer account deletion within the app." 3.1.2(a): a subscription must "be available across all of the user's devices", and "Subscriptions must work on all of the user's devices where the app is available." A plan that follows the person across devices is an account-based feature, so asking for sign-in at the moment of buying is defensible. Asking for it merely to cook is not. The reviewer decides; reviewers have also asked apps to let people buy first and sign in afterwards, and that is not built (the channel refuses `buy` without a person).
+- **Free days that are not a store trial.** 3.1.2(a): "Auto-renewable subscription apps may offer a free trial period to customers by providing the relevant information set forth in App Store Connect." 3.1.1: "Apps may not use their own mechanisms to unlock content or functionality, such as license keys…", and for apps without subscriptions a trial is a free purchase named "XX-day Trial". The text names the store's own trial as the way for a subscription app. It does not forbid an app that is simply free for its first days, but **nothing in it says our own seven days are allowed either**, and a reviewer may read the paywall after day 7 as a trial outside in-app purchase. The safe reading: before the days start, say how long they are, what stops afterwards and that a plan then has to be bought (3.1.1 asks this of trials), and never call them a "free trial" beside a button to buy.
+- **Before asking for money.** 3.1.2(c): "Before asking a customer to subscribe, you should clearly describe what the user will get for the price", and Schedule 2 of the developer agreement asks for the title, the length, the price and working links to the terms and the privacy policy on that page.
+- **Restore.** 3.1.1: "you should make sure you have a restore mechanism for any restorable in-app purchases." The channel has `restore`.
 
-**Age:** no violence, gambling or chat between people. Some recipes hold wine or beer, so say yes to mild alcohol references.
+**Google's rules could not be read.** The policy pages (`support.google.com`) and the API reference (`developers.google.com`) were refused by this machine's network. From memory, to be checked on the page before anything is sent: Google's Subscriptions policy asks that the offer be clear about the price, the period and how to cancel, and that a free trial says when it turns into a paid plan and what it will cost; it has no rule against asking for sign-in before a purchase. Read from [Google's billing guide](https://developer.android.com/google/play/billing/integrate), which did open: a purchase must be acknowledged "within three days" or Google gives the money back, and the account ID handed to Google must not be personal data in plain text. The server acknowledges; the ID is the random account number.
 
-**Encryption:** the app only uses the phone's own and the web's standard encryption. `Info.plist` says so.
+### What is not built
 
-## Steps only the owner can take
+- The plan page's look, the settings, the database migration and the seven-day rule: other work.
+- The routes `/v1/shop/accept`, `/v1/shop/apple` and `/v1/shop/google` exist (`apps/api/shop/routes.ts`) but `apps/api/server.ts` does not call them yet: who is signed in comes from the accounts work on another branch.
+- Android: changing from monthly to yearly while a plan runs. Google wants the old purchase named in the request. Today the person ends the plan in Google Play and buys the other.
+- A purchase that arrives while the plan page is closed (a parent says yes a day later) waits in the phone until the plan page is next opened. Apple also tells the server itself. On Android the server learns of it only then; after three days without it, Google gives the money back.
 
-1. Give the contact e-mail and the name of the company or person for the policy.
-2. Say yes to the app's name in the stores, `com.nasrinai.kucino`. **It can never be changed after the first upload.**
-3. Join the Apple Developer Program and open a Google Play Console account. Both cost money, and Google may ask new personal accounts to test with a group of people first. Read the present rules there.
-4. Say yes to putting the new version on the live address, because the phone apps open it from there.
-5. Say yes or no to a real database. Without one, hearts are not shared between people.
-6. Make the signing keys and store them in GitHub's secrets. The names are in `.github/workflows/`. Never send a key in a chat or an e-mail.
-7. Run the build once on GitHub. A Mac there costs build minutes.
-8. Try the app on a real iPhone, iPad and Android phone before it is sent in.
-
-**A risk to know:** Apple may refuse an app that is mostly a website in a frame (rule 4.2). Kucino answers with its own iPhone glass, speech, vibration, offline cooking and iCloud, but the reviewer decides.

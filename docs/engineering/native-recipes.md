@@ -139,7 +139,14 @@ Android has no iCloud. A Google equivalent would need its own decision.
 
 ## Build workflow
 
-`.github/workflows/native-build.yml` builds when a person presses **Run workflow** in GitHub's Actions tab. It appears there once the file is on the default branch. It never starts by itself and uploads nothing to a store. Files are kept with the run for 7 days.
+Brought up to date on 28 December 2026. What goes into which store field, both privacy forms and the review rules are in [the store folder](../../store/README.md). The owner's steps and the risks are in [store/OWNER.md](../../store/OWNER.md).
+
+**Two pipelines build the same two apps, and neither starts by itself.** No file here sends a build to App Review or to Google Play. Those stay the owner's presses in the two consoles.
+
+| Where | How it starts | What it can do |
+| --- | --- | --- |
+| `.github/workflows/native-build.yml` | **Run workflow** in GitHub's Actions tab, once the file is on the default branch | Unsigned or signed AAB, unsigned archive or signed IPA, kept with the run for 7 days. Signing only from `main`, and only after the owner approves the run. With **testflight** ticked as well: the signed IPA goes to App Store Connect and shows under TestFlight |
+| `codemagic.yaml` | **Start new build** in Codemagic | `kucino-ios-verify` (unsigned, run it first), `kucino-ios-ipa`, `kucino-android-aab`, and `kucino-ios-testflight`, which is the only one that uploads |
 
 | Choice | Android | iOS |
 | --- | --- | --- |
@@ -148,7 +155,11 @@ Android has no iCloud. A Google equivalent would need its own decision.
 
 **An unsigned IPA cannot be installed on an iPhone**, so none is made. The unsigned archive only shows that the app compiles for a device. A signed run stops with the name of the missing secret if one is not there.
 
-**The store builds are not the demo.** `apps/native/store.json` holds the name, the app id, the live address and the version. The bundle and the iOS archive use it, open `https://kucino.nasrinai.com`, and allow no unencrypted traffic. Only the plain Android build and the simulator build open the local server, for tests. Google Play and Apple never let an app id change after the first upload, so confirm `com.nasrinai.kucino` before then. The run number of the workflow is the build number.
+**The store builds are not the demo.** `apps/native/store.json` holds the name, the app id, the live address and the version. The bundle and the iOS archive use it, open `https://kucino.nasrinai.com`, and allow no unencrypted traffic. Only the plain Android build and the simulator build (`build.sh`) open the local server, for tests. The Xcode project now builds only the store app: target, scheme and product are `Kucino`, the bundle id is `com.nasrinai.kucino`, and a test refuses the word "Demo" in it. Google Play and Apple never let an app id change after the first upload, so confirm `com.nasrinai.kucino` before then.
+
+**The build number is typed by the person who starts a build.** It is the same for both apps: `ANDROID_BUILD` becomes the Android version code and `IOS_BUILD` the iPhone build number, and nothing else sets them. **Use 1 the first time.** After that use one more than the last number either store has seen; both consoles show it. A number that is not a whole number from 1 upwards stops the build at once. The version people see, 1.0.0, is in `store.json`.
+
+**Xcode is named, not taken as it comes.** Both pipelines use Xcode 27.2, like the owner's other two apps: `runs-on: xcode-27` with `DEVELOPER_DIR` on GitHub, `xcode: '27.2'` on Codemagic. Apple takes uploads only from Xcode 26 or later with an iOS 26 SDK, since 28 April 2026. `check_ipa.py` opens every signed IPA and refuses an older one, the demo, the local address, a missing icon, privacy file or signature, before anything is uploaded.
 
 The same builds run by hand:
 
@@ -157,34 +168,60 @@ python3 -B apps/native/android/bundle.py --tools "$KUCINO_ANDROID_TOOLS" --fetch
 sh apps/native/ios/archive.sh unsigned   # on a Mac with Xcode 26 or later
 ```
 
-Secrets, under Settings, Secrets and variables, Actions. Files go in as Base64 text.
+`archive.sh` writes `build/Info.plist` first (`store_plist.py`). Someone who opens the project in Xcode has to run that once, or Xcode finds no Info.plist.
+
+Secrets on GitHub live in a protected environment named `app-stores` (Settings, Environments), with the owner as required reviewer and `main` as the only branch allowed, as in the owner's Vayad. Both jobs name that environment only when **sign** is ticked, so a signed run waits for the owner's approval, a workflow file on another branch cannot read the keys, and an unsigned run asks for nothing. Each step that is handed a secret also refuses any branch but `main` first. The environment does not exist yet: the owner makes it. That GitHub reads an empty environment name as "none" is remembered, not tried; if it does not, the unsigned run fails at once and costs nothing. Files go in as Base64 text.
 
 | Secret | What |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | The upload keystore |
+| `ANDROID_KEYSTORE_BASE64` | The upload keystore. The key in it has to be RSA: `sign.sh` signs with SHA256withRSA and says so when it cannot |
 | `ANDROID_KEYSTORE_PASSWORD` | Its password |
 | `ANDROID_KEY_ALIAS` | The name of the upload key in it |
 | `ANDROID_KEY_PASSWORD` | The password of that key |
 | `IOS_TEAM_ID` | The Apple team |
-| `IOS_CERTIFICATE_BASE64` | An Apple Distribution certificate with its private key, as `.p12` |
+| `IOS_CERTIFICATE_BASE64` | A store distribution certificate with its private key, as `.p12`. `archive.sh` reads from it whether it is named "Apple Distribution" or the older "iPhone Distribution" |
 | `IOS_CERTIFICATE_PASSWORD` | The password of the `.p12` |
 | `IOS_PROFILE_BASE64` | An App Store provisioning profile for the app and that certificate |
+| `APP_STORE_CONNECT_ISSUER_ID` | Only for **testflight**: the issuer of an App Store Connect API key |
+| `APP_STORE_CONNECT_KEY_ID` | The id of that key |
+| `APP_STORE_CONNECT_PRIVATE_KEY` | The whole text of its `.p8` file |
 
 | Variable | What |
 | --- | --- |
-| `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability |
+| `IOS_ICLOUD` | `true` once the identifier and the profile have the iCloud key-value capability. A variable of the repository or of the environment |
 
-A step gets its secrets by name and deletes the files it makes from them. Both actions are pinned to a commit. GitHub bills Mac minutes at many times the price of Linux ones, so iOS is never the default. Look up the current price before the first run.
+A step gets its secrets by name and deletes the files it makes from them. The three App Store Connect secrets reach a step only when **testflight** is ticked. Both actions are pinned to a commit. A Mac is billed by the minute, so iOS is never the default. Look up the current price before the first run.
 
-**What was checked, 25 December 2026, on Linux.** The Android app and bundle were compiled, and Google's bundletool accepted the bundle. The Android screen ran in Robolectric. The Swift was type-checked against small stand-ins for Apple's frameworks (`tests/native/apple`), written from Apple's documentation. The Xcode project was read back by the `xcodeproj` library. Nothing was compiled for iOS, run on a phone or simulator, signed, or uploaded, and the workflow has never run.
+**On Codemagic nothing secret is in the repository either.** The file names three things the owner makes in Codemagic's own settings: the Android keystore under the reference `kucino_upload`, the certificate and App Store profile for `com.nasrinai.kucino` under *Code signing identities*, and an App Store Connect API key named `KUCINO_ASC`. Codemagic's pages could not be opened from here, so the keys in the file were taken from the source of those pages on GitHub and each gap is marked "not read" in the file. No Codemagic workflow has run.
 
-**Still in the way of a store.** Codex and the owner decide these.
+**The upload, when asked for.** `apps/native/ios/testflight.sh` follows the same script in the owner's Vayad: it checks the IPA, lets Apple validate it (`altool --validate-app`), then uploads that same file (`--upload-app`). On Codemagic the `publishing` block does the upload, with `submit_to_testflight` and `submit_to_app_store` both written out as false. Android has no upload step: the first bundle of a new app has to be added in Play Console by hand.
 
-- The owner has to open the two store accounts, register `com.nasrinai.kucino`, and put the signing files above into GitHub.
-- The iOS app has never been compiled by Apple's tools, and neither app has run on a phone.
-- The Android app aims at Android 16 (API 36), as Google Play asks since 31 August 2026. It is still compiled against API 35, and was not tried on Android 16.
-- The hosted copy forgets saved dishes and cooking history when its server restarts. It needs a real database first.
-- A privacy policy, a contact address and store texts in each language. See [compliance](compliance.md).
+**The Android bundle of 28 December 2026**, built on Linux from this branch with the pinned tools (aapt2 9.5.3, R8 9.6.3, bundletool 1.18.3, JDK 21.0.13) and `ANDROID_BUILD` not set. Built twice, the same bytes both times. As bundletool reads it back:
+
+| | |
+| --- | --- |
+| Size | 48,593 bytes |
+| SHA-256 | `3bf3f146e2d9a08514513bb18b5ae6c3d15715557d37cc711af63c476db34d4c` |
+| Package | `com.nasrinai.kucino` |
+| Version | 1.0.0, code 1 |
+| Lowest Android | 11 (API 30) |
+| Aims at | Android 16 (API 36), compiled against API 35 |
+| Permissions | `INTERNET`, `RECORD_AUDIO` |
+| Inside | One `base` module with Java code only: no native library, so nothing for the 16 KB page rule |
+
+**Since 29 December 2026** the bundle also holds Google Play Billing 9.2.1 ([what was added](review-request.md), section 58): 426,059 bytes, built twice with the same bytes (SHA-256 `8298e24635b308cd050dc7154575900bd5b6695484d178ac1987b76794bb538c`), permissions `INTERNET`, `RECORD_AUDIO`, `com.android.vending.BILLING`, `ACCESS_NETWORK_STATE` and the app's own `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, still Java code only. The pinned libraries are fetched into `billing` inside the tools folder. `tests/native/check.py` then ran 30 checks and the host tests 15.
+
+It is not signed and is not kept in the repository. The class names inside still begin with `dev.kucino.recipes.demo`. Nobody sees them and the stores do not ask, so they were left.
+
+**What was checked, 28 December 2026, on Linux.** `python3 -B tests/native/check.py`: 28 checks. They build the store Info.plist and read it back, hold the project, the scheme and `archive.sh` to one name and id, type-check the Swift twice (as the demo and as the store app) against small stand-ins for Apple's frameworks (`tests/native/apple`), read both pipeline files as YAML and refuse any start but by hand, any upload but TestFlight, and any secret written out. The Xcode project was read back by the `xcodeproj` library (1.28.1): one target, ten Swift files, six resources, no missing file. **Nothing was compiled by Xcode, run on a phone or simulator, signed, or uploaded, and neither pipeline has ever run.**
+
+**Still in the way of a store.** The full list, in order, is [store/OWNER.md](../../store/OWNER.md). In short:
+
+- The iPhone app has never been compiled by Apple's tools, and neither app has run on a phone. The first unsigned Mac build is the first thing to do.
+- The owner has to register `com.nasrinai.kucino`, create both app records and put the signing files into GitHub or Codemagic. The Apple team already has as many distribution certificates as Apple allows (the owner's Vayad notes), so an existing one has to be used.
+- The Android app aims at Android 16 (API 36), as Google Play asks since 31 August 2026. It is still compiled against API 35, and was not tried on Android 16. Android asks for the microphone without a screen of explanation first, which Google wants.
+- The live site must carry this release, with its privacy, terms, support and delete-data pages, before either app is reviewed.
+- The hosted copy forgets hearts and cooking history when its server restarts. It needs a real database first.
 - App Review may refuse an app that is only a website in a frame (guideline 4.2).
 
 ## Platform runtime gate

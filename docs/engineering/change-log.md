@@ -13,6 +13,17 @@ Newest first from here on: the entries below this one are in the order they were
 - Without signing in 20 hearts and 3 planned days are kept. At the limit the sheet names it ("You saved 20 dishes", "You can plan 3 days") and offers "Sign in" and "Not now". What was kept before stays.
 - Evidence at this commit: `npm test` 624 of 624 (623 before, one new); `tests/e2e/account.spec.ts` in Chromium 11 of 11 against the stand-in (390 wide, and 320/390 dark/834 for the scan); typecheck clean; lint 49 warnings as before, no error; 405 KiB of code before the app opens. Not run: the other browser tests, WebKit, any phone, any real project.
 
+## 29 December, in-app purchases: two plans, both stores, switched off (Claude)
+
+- **Server** (`apps/api/shop`): reads Apple's signed transactions and V2 notifications with Node's own crypto and no new package, asks Google through an interface, and keeps one rule: a purchase belongs to one person, the newest word of the store wins, a sandbox purchase opens nothing except for a marked tester. Off unless its variables are set. 31 tests with keys and certificates made in the tests: other bundle, other person, expired, revoked, sandbox, forged chain, wrong algorithm, replay, two people with one purchase, notifications out of order.
+- **Page** (`packages/contracts/shop.ts`, `apps/mobile/plans/shop.ts`): the channel `shop` and the state of buying as one of eleven kinds, with no look. Fetched when the plan page opens; a test holds that nothing the app starts with imports it. A Google proof may now come without its plan: Google Play does not tell the phone the plan of a purchase it finds later, and the server takes it from Google anyway.
+- **iPhone** (`Shop.swift`, `ShopOrder.swift`): StoreKit 2. Listens for transactions from the first moment, finishes one only after the server accepted it, and "manage" opens Apple's own sheet. Checked on Linux against a stand-in for StoreKit, never by Xcode.
+- **Android** (`Shop.java`, `ShopOrder.java`): Google Play Billing 9.2.1, the newest on 28 December. The build still has no Gradle: `billing.lock` pins 56 files by hash, `libraries.py` unpacks them, refuses machine code and joins the manifests, and R8 leaves out what nothing reaches. The unsigned store bundle grew from 48,593 to 426,059 bytes. Built twice, the same bytes.
+- **Papers:** [the owner's clicks in both consoles, the variables, and what the rules say](store-listing.md#in-app-purchases-the-two-plans); [review request 58](review-request.md); the privacy answers now declare Purchase History on both stores, and the privacy manifest with them.
+- **No price is in any file.** The app shows only what the App Store or Google Play returns.
+- **Not done:** no account, key, purchase, upload or signing; no phone ran it. The pinned Apple root and Google's field names are from memory, because `www.apple.com`, `developers.google.com`, `support.google.com` and `supabase.com` were refused by this machine's network. The server's routes are not yet joined to `server.ts`.
+
+
 ## 20–21 December 2026, foundation
 
 - Inspected both upstream branch trees, merged architecture PR #1 and the complete design and requirements set. Baseline e19b8b7eb57f364e2c4b6b4ccb9cfb948685ebc2. Scoped Codex ownership was explicitly authorized. No application code existed. Added the isolated Node 24 TypeScript workspace, exact dependency lock, formatter, strict compiler settings, build exclusions and contract tests. No project secrets or production endpoints.
@@ -615,6 +626,21 @@ The first six translators found texts still glued together in code. "Prep 20 min
 - **Weight:** a picture behind a dish may be 25 KB at most. Stills now come in three sizes: 288, 480 and 760 px.
 - **Not yet:** the dishes shown with the owner's photograph keep that photograph and need nothing behind it.
 - **Tests:** `tests/unit/backdrops.test.ts`, `tests/e2e/air.spec.ts`.
+
+## 28 December, ready to build for the stores (Claude)
+
+The owner asked for the Android bundle and the iPhone app to be prepared and uploaded for review. From here that goes as far as the signature: keys, accounts and every upload are the owner's. **Nothing was signed or uploaded, no paid machine was started, and no build starts by itself.** Store builds are Codex's by AGENTS.md; the owner asked for them here, so they are listed for Codex in [the review request](review-request.md), section 46.
+
+- **Android:** the unsigned bundle was built here twice with the same bytes: 48,593 bytes, `com.nasrinai.kucino`, version 1.0.0, code 1, Android 11 to 16, permissions for the internet and the microphone. The details are in [native-recipes.md](native-recipes.md#build-workflow). It was never on a phone.
+- **One build number for both apps,** typed when a build is started. Use **1** the first time. It no longer comes from the count of runs, which each pipeline would count differently.
+- **iPhone:** the Xcode project now builds only the app people install. Target, scheme and product were still called "KucinoDemo" and the bundle id was empty. The translated texts for Filipino and Italian were not in the project, so an archive would have shown English. The store Info.plist is now written by a small Python script that Linux can check. **Xcode has still never built it.**
+- **Privacy file of the iPhone app** (`PrivacyInfo.xcprivacy`) said that nothing is collected. It now names what the server keeps: hearts and cooked dishes, the random number they are kept under, and the web host's record of requests. Allergies and diet only pass through, which Apple does not count and Google does. The reason for each answer is in [store/README.md](../../store/README.md#privacy-answers).
+- **GitHub workflow:** Xcode 27.2 is named, as in the owner's other apps. A new box, off by default, lets Apple check a signed iPhone app and uploads it to TestFlight, from `main` only. It can never send anything to App Review. Android stays a file to download.
+- **`codemagic.yaml`, new,** in the owner's pattern: an unsigned first build, a signed IPA, a signed AAB, and a TestFlight upload as a workflow of its own. Codemagic's pages could not be opened; the keys come from the source of those pages, and each gap is marked in the file.
+- **A store folder, new** ([`store`](../../store/README.md)): one file for each store text, both privacy forms with reasons, the Health apps declaration, age rating, encryption, the review rules with "Missing" where something is not there, and notes for App Review. [OWNER.md](../../store/OWNER.md) has the owner's steps in order and the risks. `store-listing.md` now only points there, and its privacy draft gave way to the public pages.
+- **Not done, and in the way:** no screenshots; the live site does not carry this release or the four public pages; no real database; Android asks for the microphone without a screen before it; Apple may refuse an app that shows a website (rule 4.2); the Apple team has no free distribution certificate. No lawyer has read anything.
+- **After a second reader went through it, the same day:** on GitHub the two signing steps now refuse any branch but `main`, as the upload already did, and the keys move to a protected environment, `app-stores`, that the owner makes and approves each signed run from, as in Vayad. A failed Android signature now says what to check. The iPhone build reads the kind of certificate from the certificate. The glass corner is made the way Apple's page documents. The subtitle is "Every dish, down to the gram", because many pictures are AI-made. The owner's steps say what has to come first, name two more forms (Advertising ID, Content Rights), and ask for a look at the web host, where the AI reader is a setting and not part of a build.
+- **Tests:** `tests/native/check.py` (28 checks, 4 of them new: Codemagic, the build number, the IPA check and the privacy file), `tests/unit/store.test.ts` (6).
 
 ## 28 December, Settings and Me again (Claude)
 

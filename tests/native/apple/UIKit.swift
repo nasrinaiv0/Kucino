@@ -31,6 +31,7 @@ extension UIApplicationDelegate { public static func main() {} }
     public init(windowScene: UIWindowScene) { super.init(frame: .zero) }
     @available(*, unavailable) public required init?(coder: NSCoder) { nil }
     open var rootViewController: UIViewController?
+    open var windowScene: UIWindowScene? { nil }
     open func makeKeyAndVisible() {}
 }
 @MainActor open class UIViewController: UIResponder {
@@ -131,8 +132,9 @@ open class UIColor: NSObject, @unchecked Sendable {
     public init(style: Style) {}
     open var tintColor: UIColor?
 }
-@available(iOS 26.0, *) public struct UICornerRadius: Sendable, ExpressibleByFloatLiteral {
-    public init(floatLiteral value: Double) {}
+// Apple's page for the type, read 28 December 2026: `static func fixed(Double) -> UICornerRadius`.
+@available(iOS 26.0, *) public struct UICornerRadius: Sendable {
+    public static func fixed(_ radius: Double) -> UICornerRadius { UICornerRadius() }
 }
 @available(iOS 26.0, *) public struct UICornerConfiguration: Sendable {
     public static func corners(topLeftRadius: UICornerRadius?, topRightRadius: UICornerRadius?,
