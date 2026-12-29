@@ -923,3 +923,9 @@ The owner asked for a separate page for settings and for the person, on the patt
 - **Behind the first page:** the account, the settings and the erasing are fetched after it, which took 14 KiB off the opening.
 - **Not done:** the legal texts for accounts (they change on the day it is switched on), Apple's and Google's own sign-in, a check against bots. No real e-mail was ever sent. Nothing was reviewed by Codex: [section 48](review-request.md).
 - **Tests:** `tests/e2e/account.spec.ts` (12, with a stand-in for the database), `tests/unit/account-door.test.ts`, `tests/unit/week-sync.test.ts`.
+
+## 29 December, three-cup chicken in 3D (Claude)
+
+- **A new dish in 3D,** built piece by piece from the owner's picture: iron pot with its handles, eight pieces of chicken with their bones, garlic, ginger, chilli, basil and the bubbling sauce. The C++ forge was the last step.
+- **Checked beside its photograph** by a separate reviewer: 8 of 10. **Inferred:** the outside and underside of the pot and the undersides of the pieces, because the picture shows them from above only. The bamboo mat, the rice and the tea are not part of the model.
+- **137,176 triangles in full,** 2.7 MB; 1.6 MB for lighter phones; one still of 0.2 MB.
