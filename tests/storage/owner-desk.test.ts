@@ -260,11 +260,18 @@ test('settings are written a section at a time, with the revision they were read
     '409 no_purchase_yet',
   )
   assert.equal((await read()).sections.plans.value.required, false)
-  // Once a store's purchase was verified (here: put in by hand), the switch can be set.
+  // A plan with a store's name on it is not enough: a tester's trial purchase has one too.
   const ana = supabase.make(ANA, 'her own password')
   psql(
     `insert into private.plans (user_id, source, until) values ('${ana}', 'google', now() + interval '1 month')`,
   )
+  assert.equal(
+    code(await boss.ask('settings/plans', 'PUT', { value: { required: true, freeDays: 14 }, revision: 1 })),
+    '409 no_purchase_yet',
+  )
+  // Once a purchase from a live store was kept (here: marked by hand), the switch can be set.
+  psql('update private.shop_door set proven_at = now()')
+  t.after(() => psql('update private.shop_door set proven_at = null'))
   assert.deepEqual(
     (await boss.ask('settings/plans', 'PUT', { value: { required: true, freeDays: 14 }, revision: 1 })).json,
     { revision: 2 },
