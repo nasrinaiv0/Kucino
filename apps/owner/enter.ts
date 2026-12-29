@@ -2,7 +2,9 @@ import type { z } from 'zod'
 import { type Answer, ask } from './api.ts'
 import { bones, busy, button, copied, el, heading, isBusy, line } from './dom.ts'
 import { field } from './fields.ts'
+import { firstTime } from './first.ts'
 import * as reads from './reads.ts'
+import { carried, keep, whole } from './setup.ts'
 import { TROUBLE } from './words.ts'
 
 type Me = z.output<typeof reads.me>
@@ -17,19 +19,26 @@ export function enterPage(note: string, next: Said) {
   })
   address.input.setAttribute('autocapitalize', 'none')
   const word = field('Password', 'password', { autocomplete: 'current-password', required: true })
-  const form = question('Kucino owner', note, 'Sign in', [address.node, word.node], async () => {
+  const first = firstTime()
+  const form = question('Kucino owner', note, 'Sign in', [address.node, word.node, first.node], async () => {
     const [email, password] = [address.input.value.trim(), word.input.value]
     if (!email || !password) return 'Type your address and your password.'
-    const answer = await ask(reads.me, 'enter', { method: 'POST', body: { email, password } })
+    const setup = first.code()
+    if (setup !== '' && !whole(setup)) return 'The set-up code has twelve letters and digits.'
+    keep('')
+    const body = { email, password, ...(setup ? { setup } : {}) }
+    const answer = await ask(reads.me, 'enter', { method: 'POST', body })
     if (answer.kind === 'ok') {
+      if (answer.value.setup) keep(setup)
       next(answer.value)
       return ''
     }
     word.input.value = ''
-    // The server tells nobody which of the two was wrong, and neither does this page.
-    return answer.code === 'wrong' || answer.code === 'invalid_request'
-      ? 'The sign-in did not work.'
-      : TROUBLE[answer.code]
+    if (answer.code !== 'wrong' && answer.code !== 'invalid_request') return TROUBLE[answer.code]
+    // The server tells nobody which of them was wrong, and neither does this page.
+    return setup
+      ? 'The sign-in did not work. A set-up code works for 30 minutes and a few tries.'
+      : 'The sign-in did not work.'
   })
   return form.node
 }
@@ -45,8 +54,9 @@ function codeField(send: () => void) {
 }
 async function verify(input: HTMLInputElement, next: Said) {
   if (input.value.length < 6) return 'The code has six digits.'
-  const answer = await ask(reads.me, 'verify', { method: 'POST', body: { code: input.value } })
+  const answer = await ask(reads.me, 'verify', { method: 'POST', body: { code: input.value, ...carried() } })
   if (answer.kind === 'ok') {
+    keep('')
     next(answer.value)
     return ''
   }
@@ -78,7 +88,7 @@ export function enrolPage(next: Said, again: () => void) {
     () => verify(code.input, next),
     button('plain', again, 'Use another address'),
   )
-  void ask(reads.enrolment, 'factor', { method: 'POST', body: {} }).then((answer) =>
+  void ask(reads.enrolment, 'factor', { method: 'POST', body: carried() }).then((answer) =>
     place.replaceChildren(...shown(answer)),
   )
   return form.node

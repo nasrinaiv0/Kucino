@@ -4,6 +4,21 @@ This running record accompanies [the feature scope](immersive-recipes.md). Each 
 
 Newest first from here on: the entries below the next three are in the order they were written.
 
+## 29 December, what an independent attack found in the console and the shop, closed (Claude)
+
+An attacker's session tried the joined branch (812ac52) on a throwaway copy and found seven things. Each is now a test that failed before and holds after. Nothing was applied to a hosted project; both migrations were changed in place, because neither is applied anywhere. The applied `20261228202144_accounts.sql` is untouched.
+
+- **HIGH, the password alone made anybody the owner until the owner had enrolled.** Now the owner sits down with a one-time set-up code from the SQL editor (`select private.owner_new('<address>');`), and the database pins the one authenticator that was set up with it. Until then, and for every other authenticator, nobody is the owner. The console's first page has the field "Set-up code" behind "First time, or a new phone?". [The owner's steps](store-listing.md#the-owner-console-sitting-down-the-first-time).
+- **MEDIUM, junk kept the stores' notices out.** The stores' addresses count per caller and only what came to nothing; what Apple signed is always kept.
+- **MEDIUM, a stranger locked the console's sign-in.** The sign-in counts by caller first; the count for everybody is only reached by callers within their own.
+- **MEDIUM, one address used up the whole server's minute.** A count per caller stands in front (1,200 calls a minute), the one for everybody is 12,000, pages and pictures are counted apart. Behind a proxy the caller the proxy names is believed only from the proxy's own addresses (`KUCINO_PROXIES`); without the list nothing a caller can write is believed.
+- **LOW:** a brake per person on `/v1/shop/accept`; a gift takes the shop's lock for the person and never overwrites a bought plan; on an equal moment a word never undoes "taken back".
+- **Also:** `/v1/demo` says `person.id` beside the address (the store needs the account's tag), and the tests expect it; the console's browser test buys through the shop's own call instead of writing a plan row.
+- **Taking it out again:** `docs/engineering/undo/shop.sql` and `owner.sql`, held to the migrations by a test (undo, then both apply again without an error).
+- **Papers:** [data and API 6a, 6b, 6b-2, 6c](../data-api.md), [review request 57 and 58](review-request.md).
+- **Not verified, said in the review request:** Supabase's own behaviour (`auth.sessions.factor_id`, enrolling below `aal2`, reading `auth.mfa_factors` as `postgres`) is from its source and documentation, not from a run; Vercel behind Cloudflare was not tried, and Cloudflare's pages could not be opened from here.
+- **Checked here:** RESULTS
+
 ## 29 December, in-app purchases joined to the accounts and the owner's tables (Claude)
 
 - **Server:** `/v1/shop/accept` is answered for who is signed in, as the accounts' own door says, and for nobody the page names. `/v1/shop/apple` and `/v1/shop/google` are for the stores' servers: no page, no cookie, their own size limit and their own pace. Without the shop's secret every one of them is `404 shop_unavailable`. The hosted entry reads the same settings; the web host's routes already sent `/v1/…` to the function.

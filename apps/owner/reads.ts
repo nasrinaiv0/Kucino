@@ -11,6 +11,7 @@ export const me = z.object({
   step: z.enum(['enrol', 'verify', 'in']),
   email: z.string(),
   until: z.number(),
+  setup: z.boolean(),
 })
 export const enrolment = z.object({ qr: z.string().startsWith('<svg'), secret: z.string().min(1) })
 export const person: z.ZodType<OwnerPerson> = z.object({

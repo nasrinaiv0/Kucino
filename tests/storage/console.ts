@@ -37,7 +37,23 @@ export const kept = (psql: Psql) => ({
  */
 export const swept = (psql: Psql) =>
   psql(`set session_replication_role = replica; truncate private.owner_log;
-    set session_replication_role = origin; delete from private.settings; delete from auth.users`)
+    set session_replication_role = origin; delete from private.settings; delete from auth.users;
+    update private.shop_door set proven_at = null`)
+/**
+ * A purchase from a live store, kept the only way there is: by the shop's own call, with the
+ * shop's secret in the header, as the server sends it after the store's signature held.
+ */
+export function purchased(psql: Psql, person: string, store: 'apple' | 'google', until: string) {
+  const writer = psql('set role owner_like; select private.shop_new_writer()').trim()
+  const row = { store, original: `kept-${person}`, person, plan: 'yearly', revoked: false, sandbox: false }
+  const sent = JSON.stringify({ ...row, until: Date.parse(until), seen: Date.now(), replaces: null })
+  const outcome = psql(`begin;
+select set_config('request.headers', '${JSON.stringify({ 'x-kucino-shop': writer })}', true) \\gset ignored_
+set local role anon;
+select public.shop_keep('${sent}');
+commit;`).trim()
+  assert.equal(outcome, 'kept')
+}
 export async function world(t: After, psql: Psql) {
   const supabase = await standIn(kept(psql))
   t.after(() => {

@@ -6,7 +6,7 @@ import { AxeBuilder } from '@axe-core/playwright'
 import { type Browser, expect, type Page, test } from '@playwright/test'
 import { totp } from '../integration/supabase.ts'
 import { installed, postgres } from '../storage/cluster.ts'
-import { kept, owner, PASSWORD, swept } from '../storage/console.ts'
+import { kept, owner, ownerNew, PASSWORD, purchased, setupOf, swept } from '../storage/console.ts'
 import { doorway } from './doorway.ts'
 
 const ME = 'owner@example.com'
@@ -53,14 +53,20 @@ async function open(
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: true })
 const title = (page: Page) => page.getByRole('heading', { level: 1 })
 const code = () => totp(house.supabase.factors(ME).at(-1)?.secret ?? '')
-async function password(page: Page, word = PASSWORD) {
+async function password(page: Page, word = PASSWORD, setup = '') {
   await page.getByLabel('Email address').fill(ME)
   await page.getByLabel('Password').fill(word)
+  if (setup) {
+    const first = page.getByText('First time, or a new phone?')
+    if (!(await page.getByLabel('Set-up code').isVisible())) await first.click()
+    await page.getByLabel('Set-up code').fill(setup)
+  }
   await button(page, 'Sign in').click()
 }
+const seated = () => psql(`select count(*) from private.owners where factor is not null`).trim() === '1'
 /** All the way in, whatever the page was opened at. */
 async function enter(page: Page) {
-  await password(page)
+  await password(page, PASSWORD, seated() ? '' : setupOf(ME))
   await expect(title(page)).toHaveText(/^(Your code|Set up your code)$/)
   if ((await title(page).textContent()) === 'Set up your code')
     await expect(page.locator('.qr')).toBeVisible()
@@ -68,10 +74,7 @@ async function enter(page: Page) {
   await expect(page.getByRole('navigation')).toBeVisible()
 }
 const person = (email: string) => house.supabase.make(email, 'their own password')
-const bought = (id: string, source: string) =>
-  psql(
-    `insert into private.plans (user_id, source, until) values ('${id}', '${source}', '2027-07-17T12:00:00Z')`,
-  )
+const bought = (id: string, source: 'apple' | 'google') => purchased(psql, id, source, '2027-07-17T12:00:00Z')
 const written = (section: string): unknown => {
   const found = psql(`select value from private.settings where section = '${section}'`).trim()
   return found ? JSON.parse(found) : null
@@ -83,7 +86,22 @@ test('the first time an authenticator is set up, and from then on its code is as
   await password(page, 'not the password')
   await expect(page.getByRole('status').first()).toHaveText('The sign-in did not work.')
   await expect(page.getByLabel('Password')).toHaveValue('')
+  // The right password alone opens nothing before the owner has sat down, and says nothing else.
+  await expect(page.getByLabel('Set-up code')).toBeHidden()
   await password(page)
+  await expect(page.getByRole('status').first()).toHaveText('The sign-in did not work.')
+  expect(house.supabase.factors(ME)).toEqual([])
+  // Neither does a set-up code that is not the one the database gave.
+  await password(page, PASSWORD, 'aaaa')
+  await expect(page.getByLabel('Set-up code')).toHaveValue('AAAA')
+  await expect(page.getByRole('status').first()).toHaveText('The set-up code has twelve letters and digits.')
+  await password(page, PASSWORD, 'AAAA-BBBB-CCCC')
+  await expect(page.getByRole('status').first()).toHaveText(
+    'The sign-in did not work. A set-up code works for 30 minutes and a few tries.',
+  )
+  // Typed as people type it: small, without the lines.
+  await password(page, PASSWORD, setupOf(ME).toLowerCase().replaceAll('-', ''))
+  await expect(page.getByLabel('Set-up code')).toHaveValue(setupOf(ME))
   await expect(title(page)).toHaveText('Set up your code')
   const picture = page.getByRole('img', { name: 'QR code for your authenticator app' })
   await expect(picture).toHaveAttribute('src', /^data:image\/svg\+xml/)
@@ -104,12 +122,26 @@ test('the first time an authenticator is set up, and from then on its code is as
   await expect(title(page)).toHaveText('Kucino owner')
   await page.reload()
   await expect(title(page)).toHaveText('Kucino owner')
-  // The second time there is no picture and no key any more, only the code.
-  await password(page)
+  // The second time there is no picture and no key any more, only the code. The set-up code is spent.
+  expect(seated()).toBe(true)
+  await password(page, PASSWORD, setupOf(ME))
   await expect(title(page)).toHaveText('Your code')
   await expect(page.locator('.qr, .secret')).toHaveCount(0)
   await page.getByLabel('Code', { exact: true }).fill(code())
   await expect(title(page)).toHaveText('People')
+  // A new phone: a new set-up code unseats, the old authenticator is taken away, and a new one is set up.
+  await button(page, 'Your sign-in').click()
+  await button(page, 'Leave').click()
+  house.supabase.unfactor(ME)
+  const again = ownerNew(psql, ME)
+  await password(page)
+  await expect(page.getByRole('status').first()).toHaveText('The sign-in did not work.')
+  await password(page, PASSWORD, again)
+  await expect(title(page)).toHaveText('Set up your code')
+  await expect(page.locator('.qr')).toBeVisible()
+  await page.getByLabel('Code', { exact: true }).fill(code())
+  await expect(title(page)).toHaveText('People')
+  expect(seated()).toBe(true)
 })
 test('Premium is given for a month and ended, and the history says both', async ({ browser }) => {
   const ana = person(ANA)
@@ -350,7 +382,9 @@ for (const colorScheme of ['light', 'dark'] as const)
         const { wide, small } = await page.evaluate(() => ({
           wide: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           small: [
-            ...document.querySelectorAll<HTMLElement>('button, a, input:not(.unseen), label:has(> .unseen)'),
+            ...document.querySelectorAll<HTMLElement>(
+              'button, a, summary, input:not(.unseen), label:has(> .unseen)',
+            ),
           ]
             .filter((one) => one.checkVisibility() && one.getBoundingClientRect().height < 44)
             .map((one) => one.outerHTML.slice(0, 90)),
@@ -359,7 +393,10 @@ for (const colorScheme of ['light', 'dark'] as const)
         expect(small, what).toEqual([])
       }
       await sound('sign in')
-      await password(page)
+      await page.getByText('First time, or a new phone?').click()
+      await expect(page.getByLabel('Set-up code')).toBeVisible()
+      await sound('sign in, the first time')
+      await password(page, PASSWORD, setupOf(ME))
       await expect(page.locator('.qr')).toBeVisible()
       await sound('first code')
       await page.getByLabel('Code', { exact: true }).fill(code())

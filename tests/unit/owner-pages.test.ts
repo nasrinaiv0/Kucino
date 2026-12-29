@@ -7,6 +7,7 @@ import { endOf, standingOf } from '../../apps/owner/people/plan.ts'
 import { hrefOf, readRoute } from '../../apps/owner/route.ts'
 import { lineOf, previewOf } from '../../apps/owner/settings/draft.ts'
 import { found } from '../../apps/owner/settings/find.ts'
+import { carried, keep, shaped, whole } from '../../apps/owner/setup.ts'
 import type { OwnerPerson } from '../../packages/contracts/owner.ts'
 
 const UTC = { timeZone: 'UTC' }
@@ -116,4 +117,26 @@ test('the address names the page, and anything else is the list of people', () =
   assert.deepEqual(readRoute('#settings'), { page: 'settings' })
   assert.deepEqual(readRoute(hrefOf({ page: 'people', id })), { page: 'people', id })
   assert.equal(hrefOf({ page: 'history' }), '#history')
+})
+
+test('the set-up code is written in fours while it is typed, and goes along only during the set-up', () => {
+  assert.equal(shaped('abcd'), 'ABCD')
+  assert.equal(shaped('abcde'), 'ABCD-E')
+  assert.equal(shaped(' k7mq-2xvn 9hbt '), 'K7MQ-2XVN-9HBT')
+  assert.equal(shaped('K7MQ2XVN9HBTZZZZ'), 'K7MQ-2XVN-9HBT')
+  assert.equal(shaped('<b>!'), 'B')
+  assert.equal(shaped(''), '')
+  assert.deepEqual(['K7MQ-2XVN-9HBT', 'k7mq2xvn9hbt', 'K7MQ-2XVN-9HB', '', '------------'].map(whole), [
+    true,
+    true,
+    false,
+    false,
+    false,
+  ])
+  // Nothing is sent with a call until a set-up began, and nothing after it is over.
+  assert.deepEqual(carried(), {})
+  keep('K7MQ-2XVN-9HBT')
+  assert.deepEqual(carried(), { setup: 'K7MQ-2XVN-9HBT' })
+  keep('')
+  assert.deepEqual(carried(), {})
 })

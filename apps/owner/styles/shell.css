@@ -188,6 +188,44 @@
   gap: 16px;
   margin-top: 16px;
 }
+/* Asked for the first time only: closed, it is one quiet line under the password. */
+.first-body {
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+.first summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--tap);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.first summary::-webkit-details-marker {
+  display: none;
+}
+.first summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+.first[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.setup {
+  font:
+    600 1.0625rem / 1 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
 .code {
   font-size: 1.5rem;
   font-weight: 700;

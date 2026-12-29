@@ -27,6 +27,27 @@ On 27 December 2026 these addresses did not answer yet. They have to be live, an
 
 What each rule asks is still in [platform-checklist.md](platform-checklist.md) and [compliance.md](compliance.md).
 
+## The owner console: sitting down the first time
+
+The console is at `/owner/` of the site. It opens for one person, with three things together: the password, a set-up code that is used once, and from then on the code of one authenticator app. Nothing of this is switched on until the two database files were applied, which waits for your yes.
+
+1. **Make your account.** In Supabase's dashboard: *Authentication*, *Users*, *Add user*, *Create new user*. Type your address and a long password that you use nowhere else, and tick *Auto Confirm User*.
+2. **Make your set-up code.** In the dashboard open *SQL Editor*, paste this one line with your address in it, and press *Run*:
+   `select private.owner_new('you@example.com');`
+   It shows a code like `K7MQ-2XVN-9HBT`. It works once, for 30 minutes and five tries. If it says that no confirmed account has this address, step 1 is not done yet.
+3. **Sit down.** Open `/owner/` on the site. Type your address and password, press *First time, or a new phone?*, type the set-up code, and sign in.
+4. **Scan the picture** with an authenticator app (Passwords on iPhone, Google Authenticator, or another), and type the six digits it shows. You are in. From now on signing in asks for the password and the six digits, and never for a set-up code again.
+
+**A new or lost phone.** In the dashboard: *Authentication*, *Users*, your account, and remove the old authenticator there (under its multi-factor entries). Then do steps 2 to 4 again. Running the line of step 2 again always ends what was before: until you have sat down again, nobody is the owner.
+
+**If the sign-in says that an authenticator is already set up, and it is not yours.** Somebody who had your password put an authenticator on your account at Supabase. It opens nothing here, because only the one you sat down with counts, but it is in the way. In the dashboard remove every authenticator of your account, change the password, and do steps 2 to 4 again.
+
+**If the set-up code is refused.** It is older than 30 minutes, or was tried five times. Run the line of step 2 again and use the new one.
+
+**Taking the tables out again**, should you ever want that: the two files in [docs/engineering/undo](undo/owner.sql), `shop.sql` first and then `owner.sql`, each pasted into the SQL editor. They delete what the console and the shop keep (who the owner is, the settings, the plans, the purchases) and leave the accounts and what people saved.
+
+**If the site stands behind Cloudflare** (the orange cloud is on for its name): add the variable `KUCINO_PROXIES` at the web host, with the address blocks from cloudflare.com/ips, both lists, separated by commas. Without it everything works, and the counts that stop a flood are per Cloudflare address instead of per visitor. It is no secret.
+
 ## In-app purchases: the two plans
 
 Written 29 December 2026. The code for buying is in both apps and in the server, and it is **off**: the server answers "not available" until its variables are set, and no plan is asked for until `plans.required` is switched on. Nothing below was tried. There was no store account, no key, no purchase and no upload. The names of menus are as Apple's and Google's guides gave them on that day, or from memory where a guide could not be read (said at each place); consoles move their buttons.
