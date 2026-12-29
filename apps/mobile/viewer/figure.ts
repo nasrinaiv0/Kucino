@@ -17,6 +17,8 @@ export const blankPose = (): Pose => ({ x: 0, y: 0, scale: 1, yaw: 0, pitch: 0, 
 export type Part = { node: Object3D; start: Vector3; scale: Vector3; turn: Quaternion; center: Vector3 }
 export const degrees = Math.PI / 180
 const UP = new Vector3(0, 1, 0)
+/** Handles of a pan, made as a piece of their own (tools/plated). */
+const HANDLES = /handles/i
 const ACROSS = new Vector3(1, 0, 0)
 
 // Cylindrical support intervals use the actual mesh vertices. Projecting rotated
@@ -30,6 +32,8 @@ export class Figure {
   readonly extent = new Box3()
   readonly mid = new Vector3()
   readonly radius: number
+  /** The radius that is fitted into a frame. Handles may reach a little into the margin, or they would keep the food far away. */
+  readonly #fit: number
   /** The food's own traced shadow, if it came with one. */
   readonly ground: Ground | null
   /** Half the width of the foot it stands on, and tips over. */
@@ -44,6 +48,7 @@ export class Figure {
       span = this.extent.max.y - y0
     if (!Number.isFinite(span) || span <= 0) throw new Error('Degenerate geometry')
     const point = new Vector3()
+    let body = 0
     this.#rings.fill(-1)
     asset.traverse((obj) => {
       if (!(obj instanceof Mesh)) return
@@ -57,9 +62,11 @@ export class Figure {
         )
         const radius = Math.hypot(point.x - this.mid.x, point.z - this.mid.z)
         this.#rings[band] = Math.max(this.#rings[band] ?? -1, radius)
+        if (!HANDLES.test(obj.name)) body = Math.max(body, radius)
       }
     })
     this.radius = Math.max(...this.#rings)
+    this.#fit = Math.max(body, this.radius * 0.88)
     this.foot = Math.max(...this.#rings.subarray(0, 4))
     if (!Number.isFinite(this.radius) || this.radius <= 0) throw new Error('Invalid bounds')
     this.ground = Ground.under(asset, this.extent.min, this.extent.max)
@@ -99,7 +106,7 @@ export class Figure {
   /** Fits the figure into `frame`. Give `into` to fill a pose that already exists. */
   pose(frame: Rect, yaw: number, pitch: number, fill: number, into: Pose = blankPose()): Pose {
     const bounds = this.#bounds(pitch, into.bounds)
-    const scale = fill * Math.min(frame.w / (2 * this.radius), frame.h / (bounds.max.y - bounds.min.y))
+    const scale = fill * Math.min(frame.w / (2 * this.#fit), frame.h / (bounds.max.y - bounds.min.y))
     into.x = frame.x + frame.w / 2
     into.y = frame.y + frame.h / 2 + (scale * (bounds.max.y + bounds.min.y)) / 2
     into.scale = scale
