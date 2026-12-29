@@ -23,6 +23,17 @@ The owner, 29 December: "remember codex will only help to create 3Ds", "make cod
 
 Tests: `dish3d.test.ts` (new), `plates`, `slim`, `forge`, `gloss`, `retouch`, `wares`.
 
+## 29 December, the phone apps build in GitHub as Vayad does (Claude)
+
+The owner: "use the actions in github scan how vayad did that".
+
+- **Two store builds.** *iPhone app to TestFlight* and *Android app (AAB)* run only when somebody presses the button on `main`, because each signature and upload needs the owner’s own yes. The first job asks Apple, or opens the upload key, before a Mac is taken. Without keys the run names what is missing. Nothing goes to App Review or Google Play.
+- **The same secrets as Vayad**, in the environment `app-stores`. The older set (`IOS_CERTIFICATE_BASE64`, `ANDROID_KEYSTORE_BASE64` and so on) is no longer read. No certificate is ever revoked, and only Kucino's own profile is replaced.
+- **Native build** needs no key any more. It checks pull requests that change the apps, and asks for a Mac only when the iPhone app changed. By hand it also takes pictures of the app on an iPhone, an iPad and an iPhone Duo.
+- **Mac retry** asks again when GitHub had no Mac, and never repeats what ran and failed.
+- Build numbers rise by themselves. The steps for the owner are in [app-builds.md](app-builds.md).
+- Not tried: nothing was signed or uploaded, and Apple was never asked. For Codex: section 61 of [the review request](review-request.md).
+
 ## 29 December, corner buttons in one place (Claude)
 
 The owner, with a screen recording of Explore, "Me" and Settings: "the settings and the me icon is not aligned".

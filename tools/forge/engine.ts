@@ -1,5 +1,5 @@
 import { execFile, spawn } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, rename } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -44,7 +44,7 @@ export async function compile() {
   const target = `build/forge-${mark.digest('hex').slice(0, 12)}`
   if (existsSync(target)) return target
   await mkdir('build', { recursive: true })
-  const fresh = `${target}.${process.pid}`
+  const fresh = `${target}.${randomUUID()}`
   await run(compiler, [...flags, '-o', fresh, join(source, 'main.cpp')])
   await rename(fresh, target)
   return target
