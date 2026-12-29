@@ -11,6 +11,7 @@ Newest first from here on: the entries below the next two are in the order they 
 - `tools/owner.ts` bundles it into `build/owner/{index.html,owner.js,owner.css}` and can be run alone. The app's files, its offline cache and its opening are untouched. zod's messages in other languages are left out, which halves the script.
 - The look is Kucino's Cozy colours by the device's light or dark, with the system's own letters: the page's rules (`apps/api/owner/page.ts`) allow no font file.
 - Tests: `tests/unit/owner-pages.test.ts`, `owner-sentences.test.ts`, two more in `owner-apart.test.ts`; `tests/e2e/owner-console.spec.ts` runs the real server on a throwaway Postgres with the migrations on it, with sign-in by the stand-in. For that `tests/storage/cluster.ts` and `console.ts` give their parts to a browser test as well, and `doorway.ts` takes a keeper of rows.
+- Evidence, with work/owner at bb59a1b merged in: `npm test` 675 of 675; `owner-console.spec.ts` in Chromium 17 of 17 (axe, width and 44 px targets on every page at 320, 390, 834, 1440 in light and dark, and 2560 in both); typecheck clean; lint 49 warnings as before, no error; the whole build passes with 411 KiB of code before the app opens. The other browser tests were not run again, but for `account.spec.ts`, which shares the doorway.
 - Not tried: a real project, a real authenticator picture, a phone, Safari or any browser but Chromium, a screen reader.
 
 ## 29 December, the owner console's engine, settings and plans (Claude)
