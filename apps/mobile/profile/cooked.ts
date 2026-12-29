@@ -1,8 +1,7 @@
 /** The dishes this person cooked: the last few at a glance, and the rest when asked for. */
 import type { History } from '../../../packages/contracts/cooking.ts'
 import type { Kitchen } from '../data.ts'
-import { warning } from '../diet/sign.ts'
-import { cautionOf } from '../facts/caution.ts'
+import { warned } from '../diet/sign.ts'
 import { CookingPot } from '../icons.ts'
 import { readWish } from '../plan/wish.ts'
 import { dishRow } from '../shell/row.ts'
@@ -53,13 +52,12 @@ export function cookedPart(kitchen: Kitchen, { open, heard, again }: Asking, sho
     const note = day.format(meal.completedAt)
     // It was cooked, so it is shown. It is not offered again, and the row says why.
     if (!offered) return dishRow({ card, note, under: unfit() })
-    const caution = cautionOf(card, food)
     return dishRow({
       card,
       note,
       // For as many people as last time.
       open: () => open(card, meal.actualPortions),
-      under: caution && warning(caution),
+      under: warned(card, null, food),
       does: t('Cook again', 'Lutuin muli', 'Cucina ancora'),
     })
   })

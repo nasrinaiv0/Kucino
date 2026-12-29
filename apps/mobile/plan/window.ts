@@ -4,6 +4,7 @@
  */
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
 import type { Kitchen } from '../data.ts'
+import { proposable } from '../facts/danger.ts'
 import { CookingPot } from '../icons.ts'
 import { chosenMeat } from '../meats/choice.ts'
 import { gather } from '../meats/family.ts'
@@ -38,7 +39,7 @@ export function shopWindow(kitchen: Kitchen, { open, origin }: Actions) {
     root.hidden = !wanted || panes() < 2
     if (root.hidden) return away()
     if (table) return
-    cards = gather(kitchen.cards, chosenMeat())
+    cards = gather(kitchen.cards, chosenMeat()).filter(({ id }) => proposable(id))
     if (!cards.length) return
     table = liveTable(kitchen, { turned: face, failed: () => root.replaceChildren() })
     const see = action(t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'), CookingPot, () => {

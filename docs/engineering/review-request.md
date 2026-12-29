@@ -852,3 +852,21 @@ The owner's pictures of 29 December were looked at beside each recipe. No dish t
 - **Meat that is cut or shown differently:** fesenjan looks like chicken and its recipe is duck; chelow kabab shows only the minced skewers; adobo shows thighs where the recipe says wings; bún bò Huế has what looks like a slab of blood in the picture from above (that dish is not marked halal).
 - **Missing from the picture:** the prawns of nasi goreng, the egg yolk of chelow kabab.
 - The four kinds of sinigang, adobo, kare-kare and the other recipes of the kitchen take their pictures from `content/menu` like every dish, under numbers that begin with k where the library has none.
+
+## 64. Danger and alcohol: what the notices say (food safety, allergens, legal)
+
+Written by Claude on 29 December 2026 from general knowledge and the owner's words. Nobody with training in food safety has read it. Another session than the author has to review the code; that is not an outside review.
+
+**A food expert, before any of the four recipes opens:**
+
+- [ ] **The lines.** "Raw cassava sets free cyanide." "Unripe ackee is poisonous." "Undercooked fiddleheads make people ill." Are they true and enough? The last two are for dishes that are not on the menu yet. Boiled fiddleheads have also been linked to illness, and nobody has named the poison.
+- [ ] **The dishes:** isombe, kondowole, matapa, vakalolo. For each: may the recipe open, and does it keep the notice afterwards? The owner decides after the expert.
+- [ ] **Yuca con mojo is open today without a notice.** It boils peeled cassava roots until soft. Decide whether that needs the notice, a sentence about sweet and bitter roots, or nothing. The danger test names it, so that no other cassava dish slips through. Tapioca starch and pearls are not marked.
+- [ ] **Other foods that can poison** and have no notice: red kidney and navy beans that are not boiled hard, taro and its leaves, bamboo shoots, wild fungi, green potatoes, pufferfish (Kucino has none). Decide whether any belongs in `packages/domain/danger.ts`.
+- [ ] **"An expert is with me"** is the reader's own word. Kucino keeps no record of it and cannot check it.
+
+**Alcohol:**
+
+- [ ] **The sentence:** "Not for children or during pregnancy. Cooking does not remove all of it." Is it right for a dish that simmered for hours as much as for a quick sauce?
+- [ ] **What is not marked:** vinegar of wine or cider, soy sauce, miso, mustard, vanilla extract (about a third alcohol, used by the spoon), and bought sauces whose label may name alcohol. People who avoid every trace are not told. Decide whether vanilla extract needs a word.
+- [ ] **Words for alcohol** in 71 languages were written by the author; most have not been read by a native speaker. Begin with "Danger: poisonous" and "Do not cook this without an expert."

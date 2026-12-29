@@ -1,5 +1,7 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import type { Alcohol } from '../../../packages/domain/alcohol.ts'
+import type { Poison } from '../../../packages/domain/danger.ts'
 import type { Strict } from '../../../packages/domain/diet.ts'
 import type { Buying } from '../../../packages/domain/halal.ts'
 import { addressOf, picker } from './address.ts'
@@ -38,6 +40,10 @@ export type Shelving = {
   halal?: Buying | null
   /** The strict ways of eating it suits. Left out, nobody knows, and it suits none. */
   suits?: Strict[]
+  /** What in it is poisonous until an expert has prepared it. */
+  danger?: Poison
+  /** Whether its recipe has alcohol in it, and whether it is a drink that was never heated. */
+  alcohol?: Alcohol
 }
 export const FACETS = ['type', 'country', 'meal', 'main', 'diet', 'time', 'level', 'served'] as const
 export type Facet = (typeof FACETS)[number]

@@ -1,4 +1,4 @@
-import { soonCaution, warning } from '../diet/sign.ts'
+import { signed, soonCaution } from '../diet/sign.ts'
 import { readWish } from '../plan/wish.ts'
 import { photoCard } from '../shell/card.ts'
 import { marksOf } from '../shell/marks.ts'
@@ -11,15 +11,14 @@ const from = (dish: Soon, origin: (country: string) => string) => dish.country.m
 
 export function soonCard(dish: Soon, origin: (country: string) => string, hat = true, food = readWish()) {
   const [photo] = dish.photos
-  const caution = soonCaution(dish, food)
   const image = photo && picture(photo.thumb)
   if (image) image.loading = 'lazy'
   const node = el('a', 'catalog-item')
   node.href = `#/dish/${dish.id}`
   return photoCard(node, {
     ...{ subject: dish.id, image, tone: photo?.tone, title: dish.name },
-    note: caution ? warning(caution) : from(dish, origin),
-    marks: marksOf(dish.id, dish.health, hat),
+    note: signed(dish.danger, soonCaution(dish, food), from(dish, origin)),
+    marks: marksOf(dish.id, dish.health, hat, dish.alcohol),
   })
 }
 /** Enough to look through without a long scroll, and full rows for two, three, four or six in a row. */

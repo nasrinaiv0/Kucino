@@ -6,6 +6,7 @@ import { answers } from '../diet/choice.ts'
 import { warned } from '../diet/sign.ts'
 import { categories } from '../explore/categories.ts'
 import { cautionOf } from '../facts/caution.ts'
+import { proposable } from '../facts/danger.ts'
 import { heart } from '../hearts/heart.ts'
 import { topDishes } from '../hearts/top.ts'
 import { ArrowRight, CookingPot } from '../icons.ts'
@@ -39,7 +40,7 @@ type Actions = {
 const GREETING = 'halo'
 export function homePage(kitchen: Kitchen, actions: Actions): Page {
   const { cards: all } = kitchen
-  const cards = gather(all, chosenMeat())
+  const cards = gather(all, chosenMeat()).filter(({ id }) => proposable(id))
   const last = cards.findIndex((c) => actions.last && familyOf(c.id) === familyOf(actions.last.id))
   const food = readWish()
   const loved = answers()?.countries ?? []

@@ -304,6 +304,13 @@
     font-size: 0.86rem;
     color: #ffe0a3;
   }
+  /* A dish that can poison (facts/danger.ts) is red, where an allergy is yellow. */
+  .danger-sign.caution {
+    color: var(--danger);
+  }
+  .photo-card .danger-sign.caution {
+    color: #ffc2bd;
+  }
   .meal.photo-card > .caution {
     position: relative;
     margin-top: 3px;

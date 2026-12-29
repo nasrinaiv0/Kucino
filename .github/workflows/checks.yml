@@ -74,8 +74,13 @@ jobs:
       - name: The build
         env:
           GH_TOKEN: ${{ github.token }}
+        timeout-minutes: 10
+        # A download once hung for twenty minutes, so it gives up after two and tries again.
         run: |
-          gh run download "$GITHUB_RUN_ID" --name build
+          for try in 1 2 3 4; do
+            timeout 120 gh run download "$GITHUB_RUN_ID" --name build && break
+            rm -f build.tar
+          done
           tar -xf build.tar && rm build.tar
       - name: Browser tests
         run: npx playwright test --project=chromium --shard="$PART/8" --trace off --reporter=list

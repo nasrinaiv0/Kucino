@@ -67,6 +67,7 @@ const CONTENT = [
   'halal.json',
   'nutrition.json',
   'allergens.json',
+  'danger.json',
 ]
 for (const path of CONTENT) await cp(`content/${path}`, `${API}/content/${path}`, { recursive: true })
 await cp('db/migrations', `${API}/db/migrations`, { recursive: true })

@@ -33,3 +33,22 @@ test('conservative all-yaw support bounds enclose every real vertex, including o
   clearModel(asset)
   assert.equal(disposed, 2)
 })
+
+test('the frame is filled by the pan, and its handles reach at most an eighth past it', () => {
+  const frame = { x: 0, y: 0, w: 200, h: 400 }
+  const pan = (reach: number, name: string) => {
+    const asset = new Group()
+    asset.add(new Mesh(new SphereGeometry(1, 48, 24), new MeshBasicMaterial()))
+    const grip = new Mesh(new SphereGeometry(0.05, 12, 12), new MeshBasicMaterial())
+    grip.position.x = reach - 0.05
+    const other = grip.clone()
+    other.position.x = -grip.position.x
+    grip.name = other.name = name
+    asset.add(grip, other)
+    return new Figure(asset).pose(frame, 0, 20, 1).scale
+  }
+  const bare = pan(1, 'vessel_handles')
+  assert(Math.abs(pan(1.1, 'vessel_handles') / bare - 1) < 0.01, 'short handles change nothing')
+  assert(Math.abs(pan(1.5, 'vessel_handles') / (bare / (1.5 * 0.88)) - 1) < 0.01, 'long ones hold it back')
+  assert(Math.abs(pan(1.1, 'food_bone') / (bare / 1.1) - 1) < 0.01, 'anything else counts in full')
+})

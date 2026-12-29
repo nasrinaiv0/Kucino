@@ -1,6 +1,7 @@
 import type { Meal } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
-import { warning } from '../diet/sign.ts'
+import { signed } from '../diet/sign.ts'
+import { shelves } from '../explore/facets.ts'
 import type { Caution } from '../facts/caution.ts'
 import { ArrowLeftRight, CookingPot, Trash } from '../icons.ts'
 import { mealIn } from '../plan/words.ts'
@@ -28,7 +29,8 @@ export function plannedMeal({ card, meal, day, caution, see, change, remove }: O
     frame,
     el('p', 'slot-when', icon(LIGHT[meal], 20), el('span', '', `${day}, ${mealIn(meal)}`)),
   )
-  if (caution) panel.body.append(warning(caution))
+  const sign = signed(shelves[card.id]?.danger, caution, null)
+  if (sign) panel.body.append(sign)
   panel.body.append(
     action(t('See recipe', 'Tingnan ang resipe', 'Vedi ricetta'), CookingPot, then(see)),
     el(

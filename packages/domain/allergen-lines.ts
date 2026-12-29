@@ -61,6 +61,8 @@ const RULES: readonly Rule[] = [
 
   // Peanuts and nuts.
   { food: /peanut/, contains: ['peanut'] },
+  // A spiced syrup that some makers steep on almonds.
+  { food: /falernum/, may: ['nut'] },
   { food: /farsan/, may: ['peanut', 'nut'] },
   {
     food: /almond|walnut|cashew|pistachio|hazelnut|\bpecan|praline|marzipan|chestnut|pine nuts?|candlenut|ginkgo/,

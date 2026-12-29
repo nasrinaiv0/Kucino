@@ -9,6 +9,8 @@ import { Detail, origin } from './detail.ts'
 import { type Ask, type Asked, askFirst, askOne } from './diet/ask.ts'
 import { eats } from './diet/choice.ts'
 import { explorePage } from './explore/explore.ts'
+import { shelves } from './explore/facets.ts'
+import { withExpert } from './facts/danger.ts'
 import { startGuide } from './guide.ts'
 import { homePage } from './home/home.ts'
 import { BookOpen, Refresh } from './icons.ts'
@@ -174,7 +176,8 @@ function failure() {
   )
 }
 function cook(data: Scaled, resume?: Session) {
-  startGuide(kitchen, data, resume)
+  // A dish that is already on the stove was asked about when it began.
+  withExpert(resume ? undefined : shelves[data.recipe.id]?.danger, () => startGuide(kitchen, data, resume))
 }
 /** Counts what the kitchen has had to say. */
 let news = 0
