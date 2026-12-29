@@ -80,8 +80,8 @@ test('with less motion nothing is lifted, and with more contrast nothing is bent
   await page.mouse.up()
   await expect(page).toHaveURL(/#\/explore$/)
 })
-/** What keeps the browser's own frosted glass in Safari. */
-const OFF = '/?glass=off'
+/** What turns the drawn glass on in Safari. */
+const ON = '/?glass=on'
 /** Safari on an iPhone, as far as the app can tell. */
 const safari = (browser: Browser, baseURL = '', keys: Record<string, string> = {}) =>
   browser.newPage({
@@ -122,51 +122,51 @@ const parts = (page: Page) => {
     return own.filter(Boolean).length
   }
 }
-test('Safari draws the glass by itself, unless the address says no', async ({ browser, baseURL }) => {
+test('Safari keeps its frosted glass and fetches nothing more, until the address asks for it', async ({
+  browser,
+  baseURL,
+}) => {
   const page = await safari(browser, baseURL)
   const fetched = parts(page)
   const bar = page.locator('.tabs')
-  const frosted = async () => {
+  for (const start of ['/', '/?glass=off']) {
+    await page.goto(`${start}#/explore`)
     await expect(bar).toBeVisible()
     await page.waitForTimeout(2000)
     expect(await frost(page, '.tabs')).toContain('blur')
     await expect(page.locator('.sight, .tab-rim, .bent, .clear')).toHaveCount(0)
   }
-  await page.goto(`${OFF}#/explore`)
-  await frosted()
-  await page.reload()
-  await frosted()
   expect(await fetched()).toBe(0)
-  // Nothing of it stays on the device: without the word the glass is there.
-  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain('glass')
-  await page.goto('/#/explore')
+  await page.goto(`${ON}#/explore`)
   await expect(bar).toHaveClass(/clear/, { timeout: 20_000 })
   expect(await fetched()).toBeGreaterThan(0)
+  // Nothing of it stays on the device.
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain('glass')
   await page.close()
 })
 test('the word stays in the address while somebody looks around', async ({ browser, baseURL }) => {
   const page = await safari(browser, baseURL)
   const kept = async (hash: RegExp) => {
     await expect.poll(() => page.evaluate(() => location.hash)).toMatch(hash)
-    expect(await page.evaluate(() => location.pathname + location.search)).toBe(OFF)
+    expect(await page.evaluate(() => location.pathname + location.search)).toBe(ON)
   }
-  await page.goto(OFF)
+  await page.goto(ON)
   await page.locator('.tab-link').nth(1).click()
   await kept(/^#\/explore$/)
   // Choices are written into the address, a dish gets its own, and Back leaves it.
-  await page.goto(`${OFF}#/explore?country=IT`)
+  await page.goto(`${ON}#/explore?country=IT`)
   await page.locator('.page-scroll a[href^="#/dish/"], .page-scroll a[href^="#/recipe/"]').first().click()
   await kept(/^#\/(dish|recipe)\//)
   await page.goBack()
   await kept(/^#\/explore/)
   // A recipe's short address is made whole, and another region replaces the one before.
-  await page.goto(`${OFF}#/recipe/adobo`)
+  await page.goto(`${ON}#/recipe/adobo`)
   await kept(/^#\/recipe\/adobo\/./)
-  await page.goto(`${OFF}#/menu/vegetarian`)
+  await page.goto(`${ON}#/menu/vegetarian`)
   await page.locator('.regions a, .regions button, [role="tab"]').nth(1).click()
   await kept(/^#\/menu\/vegetarian\/./)
   // Another language, and a sheet that has an entry of its own in the history.
-  await page.goto(`${OFF}#/settings`)
+  await page.goto(`${ON}#/settings`)
   await page.getByRole('button', { name: /^Language/ }).click()
   await page.getByRole('button', { name: /Italiano/ }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'it')
@@ -175,22 +175,23 @@ test('the word stays in the address while somebody looks around', async ({ brows
   await kept(/^#\/settings$/)
   await page.locator('.back').first().click()
   await kept(/^#\//)
-  await expect(page.locator('.sight, .tab-rim, .clear')).toHaveCount(0)
+  await page.goto(`${ON}#/explore`)
+  await expect(page.locator('.tabs')).toHaveClass(/clear/, { timeout: 20_000 })
   await page.close()
 })
 test('the word is still there after everything was erased', async ({ browser, baseURL }) => {
   const page = await safari(browser, baseURL)
-  await page.goto(`${OFF}#/settings/data`)
+  await page.goto(`${ON}#/settings/data`)
   await page.getByRole('button', { name: 'Erase my data' }).click()
   await page.getByRole('button', { name: 'Erase it' }).click()
   const again = page.waitForEvent('load')
   await page.getByRole('button', { name: 'Start again' }).click()
   await again
-  expect(await page.evaluate(() => location.pathname + location.search)).toBe(OFF)
+  expect(await page.evaluate(() => location.pathname + location.search)).toBe(ON)
   await page.close()
 })
 test('Chromium bends as before, whatever the address asks for', async ({ page }) => {
-  await page.goto(`${OFF}#/explore`)
+  await page.goto(`${ON}#/explore`)
   await expect(page.locator('.tabs')).toHaveClass(/bent/)
   await expect(page.locator('.sight, .tab-rim')).toHaveCount(0)
 })
@@ -209,7 +210,7 @@ test('Safari draws the bend, keeps it while the page scrolls, and rests with the
       return plain(work)
     }
   })
-  await page.goto('/#/explore')
+  await page.goto(`${ON}#/explore`)
   const bar = page.locator('.tabs')
   await expect(bar).toHaveClass(/clear/, { timeout: 20_000 })
   await expect(bar.locator('.sight.seen > canvas')).toBeVisible()
@@ -241,7 +242,7 @@ test('Safari draws the bend, keeps it while the page scrolls, and rests with the
 })
 test('Safari draws the rim of the drop while a finger holds it', async ({ browser, baseURL }) => {
   const page = await safari(browser, baseURL)
-  await page.goto('/')
+  await page.goto(ON)
   await expect(page.locator('.tabs')).toHaveClass(/clear/, { timeout: 20_000 })
   await expect(page.locator('.tab-rim')).toHaveCount(1, { timeout: 20_000 })
   await page.mouse.move(...(await tab(page, 0)))
@@ -254,10 +255,10 @@ test('Safari draws the rim of the drop while a finger holds it', async ({ browse
 })
 test('where Safari cannot know what is behind the glass, it stays frosted', async ({ browser, baseURL }) => {
   const page = await safari(browser, baseURL)
-  await page.goto('/#/explore')
+  await page.goto(`${ON}#/explore`)
   await expect(page.locator('.tabs')).toHaveClass(/clear/, { timeout: 20_000 })
   // A dish in 3D.
-  await page.goto('/#/recipe/adobo')
+  await page.goto(`${ON}#/recipe/adobo`)
   await expect(page.locator('.recipe .shelf')).toBeVisible()
   await page.waitForTimeout(800)
   expect(await frost(page, '.recipe .shelf')).toContain('blur')
@@ -283,7 +284,7 @@ test('a phone that cannot keep up gives the drawn glass back, once, and keeps th
 }) => {
   const page = await safari(browser, baseURL)
   await page.addInitScript(SLOW)
-  await page.goto('/#/explore')
+  await page.goto(`${ON}#/explore`)
   const bar = page.locator('.tabs')
   await expect(bar).toHaveClass(/clear/, { timeout: 20_000 })
   await page.evaluate(() => {
@@ -326,7 +327,7 @@ test('a phone that fell behind, or a person who wants more contrast, gets no dra
   await saving.addInitScript(SLOW)
   await saving.addInitScript(() => Reflect.set(window, 'late', 34))
   for (const page of [slow, plain, saving]) {
-    await page.goto('/')
+    await page.goto(ON)
     await expect(page.locator('.tabs')).toBeVisible()
     await page.waitForTimeout(1500)
     await expect(page.locator('.clear, .seen, .tab-rim, .bent')).toHaveCount(0)

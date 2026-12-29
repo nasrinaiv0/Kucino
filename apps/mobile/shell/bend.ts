@@ -67,9 +67,15 @@ function safari() {
     !window.webkit?.messageHandlers?.glass
   )
 }
-/** The way out for one visit: `?glass=off` in the address. The app moves by what follows the `#`, so
-    that word stays while somebody looks around, and nothing of it is kept on the device. */
-const refused = () => new URLSearchParams(location.search).get('glass') === 'off'
+/** Whether Safari draws its glass without being asked. It costs a swipe more of the page's time than
+    was agreed (docs/design/ui-kit.md), so not yet. */
+const BY_ITSELF = false
+/** For one visit the address decides: `?glass=on` or `?glass=off`. The app moves by what follows the
+    `#`, so that word stays while somebody looks around, and nothing of it is kept on the device. */
+function wished() {
+  const word = new URLSearchParams(location.search).get('glass')
+  return BY_ITSELF ? word !== 'off' : word === 'on'
+}
 export function bends() {
   return /Chrom(e|ium)\//.test(navigator.userAgent) && !quiet() && !wasSlow()
 }
@@ -204,7 +210,7 @@ function shape(surface: HTMLElement, kind: Kind) {
 export function bend(surface: HTMLElement, kind: Kind = 'glass') {
   // Only at the foot, where food runs behind. Behind what floats at the head there is plain paper,
   // which looks the same through the browser's own frosted glass.
-  if (surface.matches('.tabs, .fold, .ask, .tab-gloss') && safari() && !refused() && !quiet() && !wasSlow())
+  if (surface.matches('.tabs, .fold, .ask, .tab-gloss') && safari() && wished() && !quiet() && !wasSlow())
     void import('./pane.ts').then(
       ({ clear, lift }) => (kind === 'glass' ? clear(surface) : lift(surface)),
       () => {},
