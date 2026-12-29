@@ -116,16 +116,15 @@ class TestNative(unittest.TestCase):
 
     def test_workflows_can_be_read(self):
         """What they may do is in tests/native/stores/test_workflows.py. This reads them as GitHub would."""
-        jobs = {}
-        for path in (ROOT / ".github/workflows").glob("*.yml"):
-            flow = parsed(path)
+        jobs = {"android-aab.yml": {"ready", "build", "sign"}, "iphone-testflight.yml": {"ready", "testflight"},
+                "mac-retry.yml": {"retry"}, "native-build.yml": {"plan", "android", "ios", "pictures"}}
+        for name, wanted in jobs.items():
+            flow = parsed(ROOT / ".github/workflows" / name)
             if flow is None:
                 self.skipTest("No YAML reader here")
-            jobs[path.name] = set(flow["jobs"])
+            self.assertEqual(set(flow["jobs"]), wanted)
             for job in flow["jobs"].values():
                 self.assertTrue(job["steps"] and job["timeout-minutes"])
-        self.assertEqual(jobs, {"android-aab.yml": {"ready", "build", "sign"}, "iphone-testflight.yml": {"ready", "testflight"},
-                                "mac-retry.yml": {"retry"}, "native-build.yml": {"plan", "android", "ios", "pictures"}})
 
     def test_codemagic(self):
         """The owner's pattern: started by hand, and nothing is sent to review or to Google Play."""

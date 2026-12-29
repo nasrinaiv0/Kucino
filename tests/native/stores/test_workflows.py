@@ -7,6 +7,8 @@ from package import ROOT
 from tools import app_release, mac_checks
 
 FOLDER = ROOT / ".github/workflows"
+# The four of the phone apps. Other workflows, such as the checks of the web app, answer for themselves.
+OURS = ("android-aab.yml", "iphone-testflight.yml", "mac-retry.yml", "native-build.yml")
 STORES = {"iphone-testflight.yml": 2, "android-aab.yml": 3}
 PINNED = {"actions/checkout": "v7.0.1", "actions/upload-artifact": "v7.0.2", "actions/download-artifact": "v8.0.2"}
 
@@ -35,9 +37,9 @@ def starts(path, patterns):
 
 
 class WorkflowTests(unittest.TestCase):
-    def test_there_are_four_and_each_starts_as_it_should(self):
+    def test_each_starts_as_it_should(self):
         started = {name: re.findall(r"(?m)^  (\w+):$", text(name).split("\non:\n")[1].split("\npermissions:")[0])
-                   for name in sorted(path.name for path in FOLDER.glob("*.yml"))}
+                   for name in OURS}
         self.assertEqual(started, {"android-aab.yml": ["push", "workflow_dispatch"],
                                    "iphone-testflight.yml": ["push", "workflow_dispatch"],
                                    "mac-retry.yml": ["workflow_run"],
@@ -46,24 +48,24 @@ class WorkflowTests(unittest.TestCase):
             self.assertNotIn("pull_request_target", text(name))
 
     def test_actions_are_pinned_and_text_never_enters_a_command(self):
-        for path in FOLDER.glob("*.yml"):
-            whole = path.read_text()
+        for name in OURS:
+            whole = text(name)
             for action, commit, version in re.findall(r"uses: ([^@\s]+)@(\S+) # (\S+)", whole):
                 self.assertRegex(commit, r"^[0-9a-f]{40}$")
                 self.assertEqual(version, PINNED[action])
             self.assertEqual(whole.count("uses: "), len(re.findall(r"uses: \S+@[0-9a-f]{40} # v", whole)))
             self.assertEqual(whole.count("actions/checkout@"), whole.count("persist-credentials: false"))
             for step in re.findall(r"(?m)^( *)(?:- )?run: (.*\n(?:\1   *.*\n|\n)*)", whole):
-                self.assertNotIn("${{", step[1], path.name)
+                self.assertNotIn("${{", step[1], name)
 
     def test_macs_are_only_asked_for_in_a_public_repository_and_by_the_iphone_app(self):
         found = {}
-        for path in FOLDER.glob("*.yml"):
-            for name, block in jobs(path.name).items():
+        for file in OURS:
+            for name, block in jobs(file).items():
                 # Every job says so itself, or waits for one that does.
                 self.assertTrue("github.event.repository.private == false" in block or re.search(r"    needs: \w+\n", block))
                 if not re.search(r"    runs-on: ubuntu-24.04\n", block):
-                    found[path.name, name] = re.search(r"    runs-on: (\S+)\n", block)[1]
+                    found[file, name] = re.search(r"    runs-on: (\S+)\n", block)[1]
         self.assertEqual(found, dict.fromkeys([("iphone-testflight.yml", "testflight"), ("native-build.yml", "ios"),
                                                ("native-build.yml", "pictures")], mac_checks.MAC))
         for name in ("iphone-testflight.yml", "native-build.yml"):
@@ -106,8 +108,11 @@ class WorkflowTests(unittest.TestCase):
     def test_nothing_goes_to_review_or_to_google(self):
         uploads = [path.name for path in FOLDER.glob("*.yml") if "testflight.sh" in path.read_text()]
         self.assertEqual(uploads, ["iphone-testflight.yml"])
-        for path in FOLDER.glob("*.yml"):
-            self.assertNotRegex(path.read_text(), r"(?i)submit|fastlane|androidpublisher|appStoreVersions")
+        # The store keys live in one environment, and no other workflow may name it.
+        keyed = {path.name for path in FOLDER.glob("*.yml") if "app-stores" in path.read_text()}
+        self.assertEqual(keyed, set(STORES))
+        for name in OURS:
+            self.assertNotRegex(text(name), r"(?i)submit|fastlane|androidpublisher|appStoreVersions")
         build = jobs("android-aab.yml")["build"]
         self.assertNotIn("sign.sh", build)
         self.assertIn("bundle.py", build)
