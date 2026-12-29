@@ -36,6 +36,8 @@ test('the bar and the buttons bend what is behind them; the head of Explore, whi
   await expect(page.locator('.sheet-panel')).toBeVisible()
   expect(await frost(page, '.sheet-panel')).not.toContain('url(')
   expect(await frost(page, '.sheet-panel')).toContain('blur')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.sheet-panel')).toBeHidden()
   await page.goto('/#/')
   await expect(page.locator('.top > .material').first()).toHaveClass(/bent/)
   await expect(page.locator('svg.bends')).toHaveCount(1)
