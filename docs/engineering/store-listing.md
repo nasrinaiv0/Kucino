@@ -44,7 +44,7 @@ The console is at `/owner/` of the site. It opens for one person, with three thi
 
 **If the set-up code is refused.** It is older than 30 minutes, or was tried five times. Run the line of step 2 again and use the new one.
 
-**Taking the tables out again**, should you ever want that: the two files in [docs/engineering/undo](undo/owner.sql), `shop.sql` first and then `owner.sql`, each pasted into the SQL editor. They delete what the console and the shop keep (who the owner is, the settings, the plans, the purchases) and leave the accounts and what people saved.
+**Taking the tables out again**, should you ever want that: the two files in [docs/engineering/undo](undo/owner.sql), `shop.sql` first and then `owner.sql`, each pasted into the SQL editor. The second refuses, and changes nothing, while the shop's tables are still there. They delete what the console and the shop keep (who the owner is, the settings, the plans, the purchases) and leave the accounts and what people saved.
 
 **If the site stands behind Cloudflare** (the orange cloud is on for its name): add the variable `KUCINO_PROXIES` at the web host, with the address blocks from cloudflare.com/ips, both lists, separated by commas. Without it everything works, and the counts that stop a flood are per Cloudflare address instead of per visitor. It is no secret.
 

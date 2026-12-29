@@ -89,8 +89,9 @@ export class Console {
    * them has not set up yet. Whoever is turned away is signed out again at once.
    *
    * The brakes: one caller first, so that a flood from one place stops there and counts against
-   * nobody else. Then one address from one place; one address from everywhere, far higher, so
-   * that a stranger's guesses do not lock the owner out; and last, all that reaches the project.
+   * nobody else. Then one address from one place; and last, all that reaches the project.
+   * One address over all places is not counted: whatever the number, that many wrong passwords
+   * from a few places would lock out the very owner it is there for.
    */
   async enter(req: IncomingMessage, res: ServerResponse, caller: string): Promise<Me> {
     const { email, password, setup: shown } = await body(req, entering)
@@ -98,7 +99,6 @@ export class Console {
     const mine = `${caller}\0${who}`
     this.#brake.take('enter by', caller, 10, QUARTER)
     this.#brake.take('enter as', mine, 5, QUARTER)
-    this.#brake.take('enter at', who, 100, QUARTER)
     this.#brake.take('enter', 'everybody', 1200, QUARTER)
     const until = performance.now() + this.#pace
     const found = await (async () => {
@@ -114,7 +114,6 @@ export class Console {
     if (!found) throw wrong()
     this.#brake.back('enter by', caller)
     this.#brake.back('enter as', mine)
-    this.#brake.back('enter at', who)
     const { verified } = await this.#factors(found.owner)
     // Seated, and the authenticator was taken away at the project: the set-up is to be done again.
     if (!found.first && !verified) throw new StoreError(409, 'not_enrolled')

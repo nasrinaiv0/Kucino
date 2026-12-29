@@ -16,6 +16,7 @@ import { type Heard, kucino, projectOf, visitor } from './visitor.ts'
 
 type After = { after: (done: () => void) => void }
 const HOST = 'kucino.example'
+const NOON = Date.UTC(2026, 11, 29, 12)
 const code = (answer: Heard) => `${answer.status} ${(answer.json as { code?: string } | null)?.code ?? ''}`
 const tally = (all: readonly string[]) =>
   Object.fromEntries([...new Set(all)].sort().map((one) => [one, all.filter((said) => said === one).length]))
@@ -77,7 +78,7 @@ test('junk at the stores’ addresses keeps no notice of a store out', async (t)
   assert.equal(await post('/v1/shop/apple', told(bought), STORE), '200 ')
   assert.equal((await ledger.find('apple', '2000000000000001'))?.revoked, false)
   // 700 posts of junk in a few seconds, at both addresses: more than was ever let in for everybody together.
-  const junk = await together(700, 20, (n) =>
+  const junk = await together(700, 100, (n) =>
     post(n % 2 ? '/v1/shop/google' : '/v1/shop/apple', n % 4 < 2 ? 'x' : '{"signedPayload":"junk"}', JUNK),
   )
   assert.equal(junk.filter((said) => said.startsWith('200')).length, 0)
@@ -102,8 +103,51 @@ test('junk at the stores’ addresses keeps no notice of a store out', async (t)
   assert.equal(await post('/v1/shop/apple', 'x'.repeat(70_000), STORE), '413 too_large')
 })
 
+test('forged notices at Apple’s address are counted, and the true one still gets through', async (t) => {
+  const { apple, ledger, post } = await hosted(t)
+  const [SHARED, OTHER] = ['203.0.113.9', '198.51.100.8']
+  const bought = transaction({ signedDate: Date.now() - 5000, expiresDate: Date.now() + 300 * 86_400_000 })
+  const told = (by: typeof apple, payload: Record<string, unknown>) =>
+    JSON.stringify({ signedPayload: notice(by, {}, payload) })
+  const forged = told(authority(), bought)
+  const first = await together(120, 20, () => post('/v1/shop/apple', forged, SHARED))
+  assert.deepEqual(tally(first), { '400 shop_forged': 120 })
+  // From here on a forged one is told to slow down, and only after a second.
+  const began = performance.now()
+  const more = await together(20, 10, () => post('/v1/shop/apple', forged, SHARED))
+  assert.deepEqual(tally(more), { '429 rate_limit': 20 })
+  assert.ok(performance.now() - began >= 1900, 'two rounds of ten did not wait')
+  // What Apple signed is kept from that very address, while forged ones are still being held.
+  const held = Promise.all(Array.from({ length: 10 }, () => post('/v1/shop/apple', forged, SHARED)))
+  const refund = { ...bought, revocationDate: Date.now() - 2000 }
+  assert.equal(await Promise.race([post('/v1/shop/apple', told(apple, refund), SHARED), held]), '200 ')
+  assert.equal((await ledger.find('apple', '2000000000000001'))?.revoked, true)
+  await held
+  // Another address is not held for it, and neither is Google's word from the shared one.
+  assert.equal(await post('/v1/shop/apple', forged, OTHER), '400 shop_forged')
+  assert.equal(await post('/v1/shop/google', 'x', SHARED), '400 invalid_request')
+})
+
+test('ten addresses at once, each up to its own count, stop nobody else', async (t) => {
+  // The minute stands still, however long a busy machine takes over the calls.
+  const url = await kucino(t, null, () => NOON)
+  const places = Array.from({ length: 10 }, (_, n) => visitor(url, `127.0.5.${n + 1}`))
+  const said = await together(12_100, 40, async (n) => {
+    const place = places[n % places.length]
+    assert.ok(place)
+    return code(await place.ask('/v1/nothing'))
+  })
+  assert.deepEqual(tally(said.map((one) => (one === '429 rate_limit' ? one : 'answered'))), {
+    answered: 12_000,
+    '429 rate_limit': 100,
+  })
+  const other = visitor(url, '127.0.7.8')
+  assert.equal((await other.ask('/v1/demo', 'POST', {})).status, 200)
+  assert.equal((await other.ask('/v1/recipes')).status, 200)
+})
+
 test('one address that calls without end is stopped alone, and everybody else goes on', async (t) => {
-  const url = await kucino(t, null)
+  const url = await kucino(t, null, () => NOON)
   const flood = visitor(url, '127.0.6.6')
   const said = await together(3700, 40, async () => code(await flood.ask('/v1/nothing')))
   assert.deepEqual(tally(said.map((one) => (one === '429 rate_limit' ? one : 'answered'))), {
