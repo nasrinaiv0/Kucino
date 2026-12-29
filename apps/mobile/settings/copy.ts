@@ -28,7 +28,7 @@ const NAMES: Readonly<Record<string, string>> = {
   'kucino-ui-glass': 'Glass drawing, a switch for support',
   'kucino-ui-pace': 'When this device was found slow',
   'kucino-intro-seen': 'Intro seen',
-  'kucino-voice-told': 'That the Android app said what listening does',
+  'kucino-voice-told': 'That the app said what listening does',
   'kucino-cloud': 'Notes for the iCloud copy',
   'kucino-erase': 'An erasing the server has not heard of yet',
   'kucino-erase-lost': 'An erasing the server could not be told of',

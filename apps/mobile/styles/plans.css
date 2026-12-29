@@ -152,6 +152,11 @@
     line-height: 1.45;
     text-align: center;
   }
+  .plan-terms b {
+    display: block;
+    color: var(--ink);
+    font-weight: 620;
+  }
   .plan-said[role="alert"] {
     color: var(--danger);
     font-weight: 560;

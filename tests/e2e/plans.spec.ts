@@ -162,3 +162,102 @@ test('while no plan is needed the first day is not kept, and the free days begin
   await expect(page.getByRole('link', { name: /Kucino Premium/ })).toContainText('Free for 7 more days')
   expect(Date.now() - Number(await kept())).toBeLessThan(DAY)
 })
+
+/** The App Store as the iPhone app speaks for it. The price texts are invented. */
+const OFFERS = [
+  { plan: 'yearly', price: '¤ 9.87', period: 'year', title: 'Made-up yearly' },
+  { plan: 'monthly', price: '¤ 1.23', period: 'month', title: 'Made-up monthly' },
+]
+async function inIPhone(page: Page) {
+  await page.addInitScript((plans) => {
+    const orders: unknown[] = []
+    const shop = {
+      postMessage(order: { do: string }) {
+        orders.push(order)
+        const detail = { plans }
+        if (order.do === 'plans') setTimeout(() => dispatchEvent(new CustomEvent('kucino-shop', { detail })))
+      },
+    }
+    const messageHandlers = { shop, shell: { postMessage() {} } }
+    Object.defineProperty(window, 'webkit', { value: { messageHandlers } })
+    Object.defineProperty(window, 'shopOrders', { value: orders })
+  }, OFFERS)
+}
+test('beside the button to buy stand the plan, its price, how it ends, and every paper Apple asks for', async ({
+  browser,
+}) => {
+  const page = await device(browser, 2)
+  await inIPhone(page)
+  await page.goto(`${house.url}/#/premium`)
+  const body = page.locator('.plan-body')
+  const line = body.locator('.plan-terms')
+  await expect(line).toContainText('Kucino Premium · Yearly')
+  await expect(line).toContainText('¤ 9.87 every year. Renews by itself until you cancel.')
+  await body.getByRole('radio', { name: /Monthly/ }).check()
+  await expect(line).toContainText('Kucino Premium · Monthly')
+  await expect(line).toContainText('¤ 1.23 every month')
+  await expect(button(page, 'Restore purchase')).toBeVisible()
+  const paper = (name: string) => body.getByRole('link', { name, exact: true })
+  await expect(paper('Apple’s Terms of Use (EULA)')).toHaveAttribute(
+    'href',
+    'https://www.apple.com/legal/internet-services/itunes/appstore/dev/stdeula/',
+  )
+  for (const width of [320, 390, 834]) {
+    await page.setViewportSize({ width, height: 844 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  for (const [name, title] of [
+    ['Terms of Use', 'Terms of use'],
+    ['Privacy Policy', 'Privacy policy'],
+  ] as const) {
+    await page.goto(`${house.url}/#/premium`)
+    await paper(name).click()
+    await expect(page.locator('main h1')).toHaveText(title)
+  }
+})
+test('in a browser the terms and the policy are there too, and Apple’s agreement is not', async ({
+  browser,
+}) => {
+  const page = await device(browser, 2)
+  await page.goto(`${house.url}/#/premium`)
+  await expect(page.getByRole('link', { name: 'Terms of Use', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Privacy Policy', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: /EULA/ })).toHaveCount(0)
+})
+test('whoever deletes an account while a plan runs is told that the store goes on charging', async ({
+  browser,
+}) => {
+  const page = await device(browser, 2)
+  await inIPhone(page)
+  await page.goto(`${house.url}/#/account`)
+  await page.getByRole('textbox', { name: 'Email' }).fill(ANA)
+  await button(page, 'Send code').click()
+  await expect.poll(() => house.supabase.mail.get(ANA)).toBeTruthy()
+  await page.getByRole('textbox', { name: 'Code' }).fill(house.supabase.mail.get(ANA) ?? '')
+  await button(page, 'Sign in').click()
+  const warning = page.getByText('This does not cancel your plan.')
+  const open = async () => {
+    await page.goto(`${house.url}/#/account`)
+    await page.reload()
+    await button(page, 'Delete my account').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+  }
+  await expect(page.getByRole('link', { name: `Account ${ANA}` })).toBeVisible()
+  await open()
+  await expect(warning).toHaveCount(0)
+  const until = new Date(Date.now() + 20 * DAY).toISOString()
+  const id = house.supabase.id(ANA) ?? ''
+  house.supabase.memory.owner.plans.set(id, { source: 'apple', until })
+  await open()
+  await expect(warning).toBeVisible()
+  // The same way out stands in the account itself, behind the sheet.
+  const manage = page.getByRole('dialog').getByRole('button', { name: 'Manage plan', exact: true })
+  await manage.click()
+  expect(await page.evaluate(() => Reflect.get(window, 'shopOrders'))).toContainEqual({ do: 'manage' })
+  // Bought at the other store: nothing here can end it, so there is no button.
+  house.supabase.memory.owner.plans.set(id, { source: 'google', until })
+  await open()
+  await expect(warning).toBeVisible()
+  await expect(manage).toHaveCount(0)
+})
