@@ -30,7 +30,6 @@ from apps.native.android import build  # noqa: E402
 from apps.native.ios import check_ipa, store_plist  # noqa: E402
 
 JAVA = ["java", "-XX:ActiveProcessorCount=2"]
-APPLE_KEYS = {"APP_STORE_CONNECT_ISSUER_ID", "APP_STORE_CONNECT_KEY_ID", "APP_STORE_CONNECT_PRIVATE_KEY"}
 
 
 def parsed(path):
@@ -115,67 +114,18 @@ class TestNative(unittest.TestCase):
         self.assertEqual(entitlements, {"com.apple.developer.ubiquity-kvstore-identifier":
                                         "$(TeamIdentifierPrefix)$(CFBundleIdentifier)"})
 
-    def test_build_workflow(self):
-        folder = ANDROID.parents[2] / ".github/workflows"
-        text = (folder / "native-build.yml").read_text()
-        # Started by a person only, with no right to change the repository.
-        self.assertEqual(re.findall(r"^on:\n  (\w+):", text, re.MULTILINE), ["workflow_dispatch"])
-        self.assertNotRegex(text, r"(?m)^\s*(push|pull_request\w*|schedule|release|workflow_run):")
-        self.assertEqual(re.findall(r"(?m)^\s*permissions:\n((?:\s+\S+: \w+\n)+)", text), ["  contents: read\n"])
-        for action in re.findall(r"uses: (\S+)", text):
-            self.assertRegex(action, r"^actions/[a-z-]+@[0-9a-f]{40}$")
-        guide = (ANDROID.parents[2] / "docs/engineering/native-recipes.md").read_text()
-        for name in set(re.findall(r"(?:secrets|vars)\.(\w+)", text)):
-            self.assertIn(f"`{name}`", guide)
-            # A secret only ever enters a step by name, never inside a command.
-            self.assertRegex(text, rf"(?m)^\s+{name}: \${{{{ (?:secrets|vars)\.{name} }}}}$")
-        # The Xcode of the owner's other apps, named and checked, not whatever the machine has.
-        self.assertIn("runs-on: xcode-27\n", text)
-        self.assertIn("DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer\n", text)
-        self.assertIn('test "$(xcrun --sdk iphoneos --show-sdk-version)" = 27.2\n', text)
-        # Uploading is asked for each time, and only ever reaches TestFlight.
-        self.assertEqual(len(re.findall(r"testflight\.sh", text)), 1)
-        self.assertNotRegex(text, r"(?i)submit|altool|fastlane")
-        self.assertEqual(len(re.findall(r"(?m)^    environment: \$\{\{ inputs\.sign && 'app-stores' \|\| '' \}\}$", text)), 2)
-        self.assertEqual(len(re.findall(r'test "\$GITHUB_REF" = refs/heads/main', text)), 5)
-        workflow = parsed(folder / "native-build.yml")
-        if workflow is None:
-            self.skipTest("No YAML reader here. The text checks above passed.")
-        # YAML reads a bare `on` as true.
-        self.assertEqual(list(workflow[True]), ["workflow_dispatch"])
-        inputs = workflow[True]["workflow_dispatch"]["inputs"]
-        self.assertEqual(set(inputs), {"platform", "build", "sign", "testflight"})
-        self.assertEqual((inputs["sign"]["default"], inputs["testflight"]["default"]), (False, False))
-        self.assertEqual(inputs["platform"]["default"], "android")
-        self.assertNotIn("default", inputs["build"])
-        jobs = workflow["jobs"]
-        self.assertEqual(set(jobs), {"android", "ios", "pictures"})
-        # The job that takes pictures is given nothing: no secret, no environment, no signing.
-        pictures = jobs.pop("pictures")
-        self.assertNotIn("environment", pictures)
-        self.assertNotIn("secrets.", json.dumps(pictures))
-        self.assertIn("github.event.repository.private == false", pictures["if"])
-        used = {}
-        for job in workflow["jobs"].values():
-            for step in job["steps"]:
-                for name, value in step.get("env", {}).items():
-                    if "secrets." in str(value):
-                        used.setdefault(name, []).append(step.get("if"))
-        # The App Store Connect key reaches a step only when the upload was ticked.
-        for name in APPLE_KEYS:
-            self.assertEqual(used[name], ["inputs.testflight", "inputs.sign && inputs.testflight"])
-        self.assertTrue(all(conditions == ["inputs.sign"] for name, conditions in used.items()
-                            if name not in APPLE_KEYS))
-        # Every step that is handed a secret first refuses any branch but main, and the secrets sit
-        # in an environment the owner guards. A build that signs nothing names no environment.
-        for job in workflow["jobs"].values():
-            self.assertEqual(job["environment"], "${{ inputs.sign && 'app-stores' || '' }}")
-            for step in job["steps"]:
-                if "secrets." in str(step.get("env", "")):
-                    self.assertRegex(step["run"], r'\A(test "\$SIGNED" = true [^\n]+\n)?'
-                                                  r'test "\$GITHUB_REF" = refs/heads/main( \|\| [^\n]+)?\n')
-        upload = workflow["jobs"]["ios"]["steps"][-1]
-        self.assertIn("sh apps/native/ios/testflight.sh artifacts/Kucino-signed.ipa\n", upload["run"])
+    def test_workflows_can_be_read(self):
+        """What they may do is in tests/native/stores/test_workflows.py. This reads them as GitHub would."""
+        jobs = {}
+        for path in (ROOT / ".github/workflows").glob("*.yml"):
+            flow = parsed(path)
+            if flow is None:
+                self.skipTest("No YAML reader here")
+            jobs[path.name] = set(flow["jobs"])
+            for job in flow["jobs"].values():
+                self.assertTrue(job["steps"] and job["timeout-minutes"])
+        self.assertEqual(jobs, {"android-aab.yml": {"ready", "build", "sign"}, "iphone-testflight.yml": {"ready", "testflight"},
+                                "mac-retry.yml": {"retry"}, "native-build.yml": {"plan", "android", "ios", "pictures"}})
 
     def test_codemagic(self):
         """The owner's pattern: started by hand, and nothing is sent to review or to Google Play."""
@@ -653,10 +603,6 @@ class TestStore(unittest.TestCase):
             os.environ.pop("ANDROID_BUILD", None)
             if before is not None:
                 os.environ["ANDROID_BUILD"] = before
-        workflow = (ROOT / ".github/workflows/native-build.yml").read_text()
-        self.assertIn("ANDROID_BUILD: ${{ inputs.build }}\n", workflow)
-        self.assertIn("IOS_BUILD: ${{ inputs.build }}\n", workflow)
-        self.assertNotIn("run_number", workflow)
 
     def test_ios_package(self):
         script = (IOS / "archive.sh").read_text()
@@ -664,6 +610,9 @@ class TestStore(unittest.TestCase):
                      "SWIFT_ACTIVE_COMPILATION_CONDITIONS=KUCINO_STORE", '"PRODUCT_BUNDLE_IDENTIFIER=$bundle"'):
             self.assertIn(line, script)
         self.assertNotIn("plutil -replace", script)
+        # Built without a key, for a pull request and for the store alike.
+        self.assertIn("CODE_SIGNING_ALLOWED=NO", script)
+        self.assertNotRegex(script, r"security |CERTIFICATE|PRIVATE_KEY")
         demo = plistlib.loads((IOS / "Info.plist").read_bytes())
         self.assertIs(demo["ITSAppUsesNonExemptEncryption"], False)
         info = store_plist.store_info("12")
@@ -686,7 +635,9 @@ class TestStore(unittest.TestCase):
         self.assertEqual({key: value for key, value in info.items() if key not in changed},
                          {key: value for key, value in demo.items() if key not in changed and key not in gone})
         self.assertIs(store_plist.store_info("3", cloud=True)["KucinoCloud"], True)
-        for text in ("0", "1.2", "", "next", "01"):
+        # The run and the try of GitHub's build, such as 104.2.
+        self.assertEqual(store_plist.build_number("104.2"), "104.2")
+        for text in ("0", "1.0", "1.02", "1.2.3", "1.", ".1", "", "next", "01"):
             with self.assertRaises(SystemExit, msg=text):
                 store_plist.store_info(text)
 
@@ -729,8 +680,9 @@ class TestStore(unittest.TestCase):
         upload = (IOS / "testflight.sh").read_text()
         # Apple checks the package, then the same file goes up. Nothing else is asked of Apple.
         self.assertEqual(re.findall(r"^deliver (--[\w-]+)$", upload, re.MULTILINE), ["--validate-app", "--upload-app"])
-        self.assertIn('python3 -B "$here/check_ipa.py" "$ipa"', upload)
+        self.assertIn('python3 -B "$ios/check_ipa.py" "$ipa" --build "$IOS_BUILD"', upload)
         self.assertEqual(upload.count("altool \""), 1)
+        # What a run of it does is in tests/native/stores/test_testflight.py.
 
 
 def check_apk(path):

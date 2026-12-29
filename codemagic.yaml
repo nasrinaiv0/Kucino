@@ -84,7 +84,7 @@ workflows:
       - name: Archive for a real iPhone, without signing
         script: |
           set -eu
-          sh apps/native/ios/archive.sh unsigned
+          sh apps/native/ios/archive.sh
           # iOS installs nothing unsigned, so this is an archive to look into and not an IPA.
           ditto -c -k --keepParent apps/native/ios/build/archive/Kucino.xcarchive \
             apps/native/ios/build/Kucino-unsigned.xcarchive.zip
@@ -114,7 +114,7 @@ workflows:
   kucino-android-aab:
     name: Kucino Android · signed AAB artifact
     # The pinned Android tools run on x86-64 Linux only. Codemagic's page says Linux machines need
-    # billing switched on. The same bundle can be made on GitHub instead (.github/workflows/native-build.yml).
+    # billing switched on. The same bundle can be made on GitHub instead (.github/workflows/android-aab.yml).
     instance_type: linux_x2
     max_build_duration: 20
     inputs:
@@ -124,7 +124,7 @@ workflows:
       ubuntu: 24.04
       java: 21
       # The upload keystore, under this reference name in the team's code signing identities.
-      # Codemagic then sets CM_KEYSTORE_PATH, CM_KEYSTORE_PASSWORD, CM_KEY_ALIAS and CM_KEY_PASSWORD.
+      # Codemagic then sets CM_KEYSTORE_PATH and CM_KEYSTORE_PASSWORD, and two more that are not needed.
       android_signing:
         - kucino_upload
       vars:
@@ -144,12 +144,11 @@ workflows:
       - name: Sign with the upload key
         script: |
           set -eu
-          # sign.sh takes the keystore as text and the passwords by name.
-          export ANDROID_KEYSTORE_BASE64="$(base64 -w0 "$CM_KEYSTORE_PATH")"
-          export ANDROID_KEYSTORE_PASSWORD="$CM_KEYSTORE_PASSWORD"
-          export ANDROID_KEY_ALIAS="$CM_KEY_ALIAS"
-          export ANDROID_KEY_PASSWORD="$CM_KEY_PASSWORD"
-          sh apps/native/android/sign.sh artifacts/Kucino-unsigned.aab artifacts/Kucino-signed.aab
+          # sign.sh takes the keystore as text and the password by name. The keystore is the one
+          # make-upload-key.sh makes, where the key is named `upload` and one password opens everything.
+          export ANDROID_UPLOAD_KEY="$(base64 -w0 "$CM_KEYSTORE_PATH")"
+          export ANDROID_UPLOAD_KEY_PASSWORD="$CM_KEYSTORE_PASSWORD"
+          bash apps/native/android/sign.sh artifacts/Kucino-unsigned.aab artifacts/Kucino-signed.aab
           rm artifacts/Kucino-unsigned.aab
           sha256sum artifacts/Kucino-signed.aab > artifacts/sha256.txt
     artifacts:
