@@ -1,0 +1,160 @@
+/*
+ * Two pages side by side, where the window has room for them (shell/shape.ts): a tablet on its
+ * side, an open foldable or iPhone Duo, a desk. What is looked at has the larger part and the
+ * reading side; what is chosen, typed or read stands beside it. Each scrolls by itself.
+ */
+@layer desk {
+  :root[data-panes="2"] {
+    --head: 12px;
+  }
+  /* The tabs of an iPad and the round buttons float over the head, so both panes begin under them. */
+  :root[data-panes="2"][data-bars="head"] {
+    --head: calc(var(--tap) + 16px);
+  }
+
+  /* The chat: dishes, plans and lists on the first side, the talk on the other. */
+  :root[data-panes="2"] .plan {
+    --talk: clamp(330px, 36%, 460px);
+    --edge: 20px;
+    --foot: 0px;
+  }
+  :root[data-panes="2"] .plan .page-scroll {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--talk);
+    grid-template-rows: minmax(0, 1fr);
+    padding: calc(var(--top) + var(--head)) 0 0;
+    overflow: hidden;
+  }
+  :root[data-panes="2"] :is(.plan-talking, .plan-show) {
+    grid-row: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  :root[data-panes="2"] .plan-show {
+    grid-column: 1;
+    padding-bottom: calc(24px + var(--bottom));
+    container: show / inline-size;
+  }
+  :root[data-panes="2"] .plan-talking {
+    grid-column: 2;
+    margin-inline-end: 12px;
+    padding: 6px 0 96px;
+    border-radius: 28px 28px 0 0;
+    background: var(--card);
+  }
+  /* The field stands at the foot of the talk, and the talk ends before it. */
+  :root[data-panes="2"] .plan .dock > .ask {
+    inset-inline: auto 12px;
+    bottom: 0;
+    width: calc(var(--talk) - 12px);
+    margin: 0;
+  }
+  :root[data-panes="2"] .plan .composing::before {
+    content: none;
+  }
+
+  /* The settings: the list, and what was opened from it. */
+  .desk {
+    --list: clamp(300px, 34%, 400px);
+    display: grid;
+    grid-template: minmax(0, 1fr) / var(--list) minmax(0, 1fr);
+    gap: 12px;
+    padding-inline-end: 12px;
+  }
+  .desk::before {
+    display: none;
+  }
+  .desk > .page {
+    min-width: 0;
+  }
+  .desk-list {
+    --edge: 16px;
+  }
+  .desk-list .page-head h1 {
+    font-size: 2.1rem;
+  }
+  .desk-list .set-groups {
+    columns: 1;
+  }
+  .desk-list .set-row[aria-current] {
+    background: var(--chosen);
+  }
+  .desk > .desk-detail {
+    --edge: clamp(20px, 5%, 56px);
+    height: auto;
+    margin-top: calc(var(--top) + 12px);
+    border-radius: 28px 28px 0 0;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .desk > .desk-detail.reading {
+    background: var(--ground);
+  }
+  /* The way back and the small name belong to a page of its own. */
+  .desk-detail > :is(.back, .top, .reading-top) {
+    display: none;
+  }
+  .desk-detail::before {
+    display: none;
+  }
+  .desk-detail.reading {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .desk-detail .page-scroll {
+    --top: 0px;
+  }
+
+  /* The planner: seven days beside each other, so the whole week is on the screen. */
+  :root[data-panes="2"] .planner .page-scroll {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+    column-gap: 20px;
+    padding-top: calc(var(--top) + var(--head) - 12px);
+    padding-bottom: calc(16px + var(--bottom));
+  }
+  :root[data-panes="2"] .planner .page-head {
+    margin-bottom: 8px;
+  }
+  :root[data-panes="2"] .planner .page-head h1 {
+    font-size: 2.1rem;
+  }
+  :root[data-panes="2"] .planner .week-strip {
+    display: none;
+  }
+  :root[data-panes="2"] .planner .planner-foot {
+    grid-area: 1 / 2;
+    align-self: end;
+    margin-block: 0 8px;
+  }
+  :root[data-panes="2"] .planner .days {
+    grid-area: 2 / 1 / auto / -1;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin-inline: var(--edge);
+    overflow: visible;
+  }
+  :root[data-panes="2"] .planner .day {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding: 0;
+  }
+  :root[data-panes="2"] .planner .day h2 {
+    overflow: hidden;
+    font-size: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :root[data-panes="2"] .planner .meals {
+    grid-template: repeat(4, minmax(104px, 1fr)) / minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  :root[data-panes="2"] .planner .meal {
+    height: 100%;
+    border-radius: 20px;
+  }
+}

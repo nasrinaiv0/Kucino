@@ -38,6 +38,52 @@
     font-size: 0.83rem;
   }
 
+  /* An ingredient that holds a food people are allergic to: the owner's red border, and its name. */
+  :root {
+    --alarm: #d3291c;
+    --perhaps: #b87a00;
+  }
+  :root[data-appearance="dark"] {
+    --alarm: #ff5b4c;
+    --perhaps: #f2b53c;
+  }
+  :is(.ingredients, .gather, .needs) li:is(.holds, .may-hold) {
+    outline: 2px solid var(--alarm);
+    outline-offset: -2px;
+    border-radius: var(--large);
+  }
+  :is(.ingredients, .gather, .needs) li.may-hold {
+    outline-color: var(--perhaps);
+  }
+  .gather li:is(.holds, .may-hold) {
+    padding: 6px 6px 9px;
+    border-radius: var(--medium);
+  }
+  /* A line of a list has no room of its own around it, so it takes some from the page's edge. */
+  .needs li:is(.holds, .may-hold) {
+    margin: 4px -10px;
+    padding: 8px 10px;
+    border-radius: var(--medium);
+  }
+  .held {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-top: 3px;
+    color: var(--danger);
+    font-size: max(11px, 0.76rem);
+    font-weight: 750;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .may-hold .held {
+    color: var(--sub);
+  }
+  .held svg {
+    flex: none;
+    align-self: center;
+  }
+
   .nutrition {
     margin-top: 1.6rem;
     padding: 16px;

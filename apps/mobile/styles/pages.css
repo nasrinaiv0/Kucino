@@ -222,7 +222,20 @@
     flex-wrap: nowrap;
     position: sticky;
     top: calc(8px + var(--top));
-    z-index: 2;
+    z-index: 3;
+  }
+  /* One row at the head, never two: once the large name has left, the search is the head. */
+  .explore .top-name {
+    display: none;
+  }
+  .explore .top {
+    transition:
+      opacity 0.18s var(--ease),
+      visibility 0.18s;
+  }
+  .explore.named .top {
+    visibility: hidden;
+    opacity: 0;
   }
   .explore .search input {
     width: 100%;

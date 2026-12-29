@@ -4,6 +4,7 @@ import test from 'node:test'
 import { readCandidates } from '../../apps/api/catalog.ts'
 import { readDrafts } from '../../apps/api/drafts.ts'
 import { Facts } from '../../apps/api/facts.ts'
+import { serveDraft } from '../../packages/calculation/draft.ts'
 import { ALLERGENS, type Allergen } from '../../packages/contracts/nutrition.ts'
 import { ALLERGEN_WORDS } from '../../packages/domain/allergens.ts'
 import { readRequest } from '../../packages/domain/ask.ts'
@@ -137,4 +138,62 @@ test('each allergen can be typed in English, Filipino and Italian', () => {
   // Kucino keeps no fact about oats of their own, so it says that it cannot check them.
   assert.deepEqual(readRequest('allergic to oats', []).unknown, ['oats'])
   assert.deepEqual(Object.keys(ALLERGEN_WORDS).sort(), [...ALLERGENS].sort())
+})
+test('each ingredient says what it holds itself, and near words are not taken for the thing', () => {
+  const of = (line: string) => heldBy([line]).contains.join(' ')
+  const holds: Record<string, string> = {
+    Butter: 'milk',
+    'Coconut milk': 'coconut',
+    'Vegetarian feta': 'milk',
+    'Large egg yolks': 'egg',
+    Eggplant: '',
+    'Fish sauce': 'fish',
+    'Dried shrimp': 'shrimp',
+    'Peanut butter': 'peanut',
+    'Flaked almonds': 'nut',
+    'Silken tofu': 'soy',
+    Flour: 'wheat',
+    'Rice flour': '',
+    'Buckwheat flour': '',
+    'Corn tortillas': '',
+    'Injera flatbread': '',
+    'Fresh ramen noodles': 'wheat',
+    'Rice vermicelli': '',
+    'Cooked chickpeas': '',
+    'Cleaned cuttlefish': 'shrimp',
+    'Black pepper': '',
+  }
+  for (const [line, expected] of Object.entries(holds)) assert.equal(of(line), expected, line)
+})
+test('what a dish contains is found on one of its ingredients, but for what is only served with it', () => {
+  // From the pictures, not from the recipe: bread on the side, a sauce, a filling some cooks use.
+  const beside = [
+    'bouillabaisse_marseillaise',
+    'cassoulet_de_castelnaudary',
+    'chapli_kebab',
+    'dublin_coddle',
+    'erwtensoep',
+    'gazpacho_andaluz',
+    'kapustnica',
+    'kleicha',
+    'pozharsky_cutlets',
+    'ratatouille_nicoise',
+    'spanakopita',
+    'zeama_de_pui',
+  ]
+  const unexplained = drafts
+    .filter(({ id }) => {
+      const found = heldBy(lines.filter((line) => line.id === id).map(({ food }) => food)).contains
+      return factsOf(id).contains.some((name) => !found.includes(name))
+    })
+    .map(({ id }) => id)
+  assert.deepEqual(unexplained.sort(), beside)
+})
+test('the recipe the page gets says it line by line', () => {
+  const [dosa] = drafts.filter(({ id }) => id === 'masala_dosa')
+  assert.ok(dosa)
+  const served = serveDraft(dosa, '4', 'en').parts.flatMap((part) => part.lines)
+  const ghee = served.find(({ food }) => food.startsWith('Ghee'))
+  assert.deepEqual(ghee?.held, { contains: ['milk'], may: [] })
+  assert.deepEqual(served.find(({ food }) => food === 'Rice')?.held, { contains: [], may: [] })
 })

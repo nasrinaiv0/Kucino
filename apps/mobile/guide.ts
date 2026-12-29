@@ -5,6 +5,7 @@ import { readyBell, ring } from './cooking/bell.ts'
 import { duration, timerTools, timeUp } from './cooking/timer.ts'
 import type { Kitchen } from './data.ts'
 import { list, optional, warnings } from './detail.ts'
+import { heldBy, markHeld } from './facts/held.ts'
 import { ArrowLeft, ArrowRight, Check, Pause, Play, ShieldCheck, Undo, X } from './icons.ts'
 import { partOn } from './plans/state.ts'
 import { awake } from './shell/awake.ts'
@@ -259,18 +260,18 @@ export function startGuide(kitchen: Kitchen, data: Scaled, resume?: Session) {
       if (!line) continue
       const note = optional(line.optional, local(line.prep))
       const image = card?.thumbnails[at]
-      items.append(
-        el(
-          'li',
-          '',
-          image ? picture(image.url) : null,
-          el('span', 'name', line.label),
-          ' ',
-          el('b', '', line.measurement),
-          ' ',
-          notes && note ? el('small', '', note) : null,
-        ),
+      const item = el(
+        'li',
+        '',
+        image ? picture(image.url) : null,
+        el('span', 'name', line.label),
+        ' ',
+        el('b', '', line.measurement),
+        ' ',
+        notes && note ? el('small', '', note) : null,
       )
+      markHeld(item, item, heldBy(card, line.ingredientId))
+      items.append(item)
     }
     return items
   }

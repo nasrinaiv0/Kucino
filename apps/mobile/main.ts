@@ -41,6 +41,7 @@ import type { Page } from './shell/page.ts'
 import { applyPalette } from './shell/palette.ts'
 import { markParts, partGone } from './shell/parts.ts'
 import { followPhone } from './shell/phone.ts'
+import { onRoom, panes } from './shell/room.ts'
 import { plannerName, type Tab } from './shell/tabs.ts'
 import { action, dismissSheet, el, local, modalOpen, speak, stored, t, tongue } from './ui.ts'
 import { weekPage } from './week/page.ts'
@@ -195,7 +196,8 @@ function show(page: Page, subject: string | null) {
     if (heard !== news) page.refresh?.()
     page.attached?.()
     document.title = page.title
-    returnTo(page, places.get(shownAt) ?? 0)
+    if (page.rests) page.rests()
+    else returnTo(page, places.get(shownAt) ?? 0)
   })
 }
 /** Back to where a page was left. Home fills in its tables a moment later, and is too short until then. */
@@ -214,7 +216,7 @@ type Late = {
   split: Awaited<ReturnType<typeof splitter>>
   shop: typeof import('./week/shop.ts').shoppingPage | null
   account: typeof import('./account/page.ts').accountPage | null
-  settings: typeof import('./settings/index.ts').settingsAt | null
+  settings: typeof import('./settings/index.ts') | null
   plans: typeof import('./plans/open.ts').plansAt | null
   unsure: typeof import('./plans/unsure.ts').unsurePage | null
 }
@@ -231,11 +233,7 @@ const accounts = (): Promise<Late['account']> =>
     () => null,
   )
 /** Kept on the phone from the start as well: erasing works without a connection. */
-const settingPages = (): Promise<Late['settings']> =>
-  import('./settings/index.ts').then(
-    ({ settingsAt }) => settingsAt,
-    () => null,
-  )
+const settingPages = (): Promise<Late['settings']> => import('./settings/index.ts').catch(() => null)
 /** Kept on the phone too: with the free days over, the app has to say so without a connection. */
 const planPages = (): Promise<Late['plans']> =>
   import('./plans/open.ts').then(
@@ -256,6 +254,13 @@ function go(address: string) {
 const tellLost = () => {
   if (stored(LOST)) void import('./settings/erase.ts').then((one) => one.tellLost()).catch(() => {})
 }
+/** What a row of the settings can do. */
+const setting = () => ({
+  ask: (what: Asked) => askOne(asking, what),
+  origin,
+  again: () => void route(),
+  account: null,
+})
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
 function pageFor(
   kind: string | undefined,
@@ -322,9 +327,8 @@ function pageFor(
       )
     case 'account':
     case 'settings': {
-      const ask = (what: Asked) => askOne(asking, what)
-      const at = settings?.(kind === 'account' ? ACCOUNT : here(), shownAt, kitchen, {
-        ...{ ask, origin, again: () => void route() },
+      const at = settings?.settingsAt(kind === 'account' ? ACCOUNT : here(), shownAt, kitchen, {
+        ...setting(),
         account: account && ((back, leave) => account(kitchen, back, leave)),
       })
       stepped = at?.behind ?? false
@@ -336,11 +340,14 @@ function pageFor(
     case 'help': {
       const reading = readingAt(kind, id)
       if (!reading) return null
-      return readingPage(reading, (address) => {
+      const page = readingPage(reading, (address) => {
         // Another tab of the same page: the address is replaced, so Back still leaves in one step.
         history.replaceState(history.state, '', address)
         shownAt = address
+        desk?.mark(address)
       })
+      const desk = settings && panes() === 2 ? settings.readingDesk(page, here(), shownAt, setting()) : null
+      return desk ?? page
     }
     default:
       return null
@@ -385,6 +392,7 @@ function withMeat(card: RecipeCard | undefined, back: Left | null) {
   if (!card || !back || meat === back.meat) return card
   return versionsOf(kitchen.cards, card.id).find((one) => one.meat === meat)?.card ?? card
 }
+const isReading = (kind?: string) => kind === 'legal' || kind === 'help'
 /** Pages that show dishes of the menu, and so wait for its list. */
 const waits = (kind?: string, id?: string) =>
   kind === 'explore' || kind === 'dish' || kind === 'premium' || kind === 'menu' || (kind === 'chefs' && !!id)
@@ -415,7 +423,7 @@ async function route(portions?: string, arrival = 0) {
     kind === 'menu' ? splitter(id) : null,
     kind === 'planner' && id === 'shopping' ? shopping() : null,
     kind === 'account' ? accounts() : null,
-    kind === 'settings' || kind === 'account' ? settingPages() : null,
+    kind === 'settings' || kind === 'account' || (panes() === 2 && isReading(kind)) ? settingPages() : null,
     kind === 'premium' ? planPages() : null,
     kind === 'unsure' ? unsure() : null,
   ])
@@ -571,6 +579,11 @@ followPhone()
 feel()
 if (history.state?.sheet) history.replaceState(null, '', location.href)
 window.addEventListener('hashchange', () => void route())
+// The settings have one pane or two. A page that only moves its parts does that by itself.
+onRoom(() => {
+  const [kind] = parts(here())
+  if (screen && (kind === 'settings' || isReading(kind))) void route()
+})
 window.addEventListener('storage', ({ key }) => {
   if (key === null || key.startsWith('kucino-')) elsewhere()
 })

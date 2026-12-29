@@ -57,7 +57,7 @@
     gap: 6px;
     max-width: 62ch;
   }
-  .page-scroll > .plan-privacy {
+  .plan-talking > .plan-privacy {
     margin-top: 8px;
   }
   .plan-private {
@@ -157,7 +157,7 @@
     width: 22px;
     height: 22px;
   }
-  .page-scroll > .food-line {
+  .plan-talking > .food-line {
     width: fit-content;
     max-width: 100%;
     margin-top: 4px;
@@ -393,8 +393,13 @@
     gap: 8px;
     margin-top: 6px;
   }
-  .page-scroll > .plan-grid {
+  .plan .page-scroll > *,
+  .plan-show > .plan-grid {
     margin-inline: 0;
+  }
+  .plan-talking > *,
+  .plan-show > .plan-week {
+    margin-inline: var(--edge);
   }
   .plan-body > *,
   .plan-side > * {
@@ -725,7 +730,7 @@
   }
   /* Before the first answer there is one column, standing over the field it belongs to. */
   @media (min-width: 560px) {
-    .plan[data-stage="asking"] .page-scroll > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
+    .plan[data-stage="asking"] .plan-talking > :is(.plan-title, .plan-talk, .plan-start, .plan-privacy) {
       width: 420px;
       margin-inline: auto;
     }

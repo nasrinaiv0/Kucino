@@ -6,6 +6,7 @@ import { alsoCookedBy } from './chefs/mark.ts'
 import type { Kitchen } from './data.ts'
 import { warned } from './diet/sign.ts'
 import { allergyNotice } from './facts/allergy.ts'
+import { heldBy, markHeld } from './facts/held.ts'
 import { nutritionFacts } from './facts/nutrition.ts'
 import { photosFor } from './gallery/photos.ts'
 import { photoStrip } from './gallery/strip.ts'
@@ -509,6 +510,7 @@ export class Detail {
         el('strong', 'name', line.label),
         el('span', 'hint', optional(line.optional, local(line.prep))),
       )
+      markHeld(row, select, heldBy(this.#card, line.ingredientId))
       row.dataset.line = line.id
       const checked = this.#checked.has(line.id)
       row.classList.toggle('checked', checked)

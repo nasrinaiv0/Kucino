@@ -105,7 +105,7 @@
   "mango_sticky_rice": { "vegetarian": true, "halal": true, "contains": ["coconut"], "may": ["milk", "soy", "sesame", "sulphites"] },
   "gulab_jamun": { "vegetarian": true, "halal": true, "contains": ["milk", "nut", "wheat"], "may": ["peanut", "sulphites"] },
   "kunefe": { "vegetarian": true, "halal": true, "contains": ["milk", "nut", "wheat"], "may": ["egg", "peanut", "soy", "sesame", "lupin", "sulphites"] },
-  "matcha_anmitsu": { "vegetarian": true, "halal": true, "contains": ["milk"], "may": ["egg", "peanut", "nut", "soy", "wheat", "sulphites"] },
+  "matcha_anmitsu": { "vegetarian": true, "halal": true, "contains": ["milk", "nut"], "may": ["egg", "peanut", "soy", "wheat", "sulphites"] },
   "cendol": { "vegetarian": true, "halal": true, "contains": ["coconut"], "may": ["wheat", "sulphites"] },
   "mango_pomelo_sago": { "vegetarian": true, "halal": true, "contains": ["milk", "coconut"], "may": ["soy", "sulphites"] },
   "patbingsu": { "vegetarian": true, "halal": true, "contains": ["milk", "nut", "soy"], "may": ["peanut", "wheat", "sesame", "sulphites"] },

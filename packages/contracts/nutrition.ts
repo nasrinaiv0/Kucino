@@ -74,9 +74,11 @@ export type Macros = {
   /** Macros there is more of than could be counted. */
   atLeast: Macro[]
 }
+/** What one ingredient holds of these foods, and what the one from some shops may hold. */
+export type Held = { contains: Allergen[]; may: Allergen[] }
 export type DishFacts = {
   /** How healthy it is. Null where too much of it could not be counted. Missing on an old card. */
   health?: Health | null
-  allergens: { contains: Allergen[]; may: Allergen[] }
+  allergens: Held
   nutrition: Nutrition | null
 }

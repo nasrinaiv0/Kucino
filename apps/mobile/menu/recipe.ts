@@ -1,5 +1,6 @@
 import type { ServedDraft } from '../../../packages/contracts/draft.ts'
 import { minutes, quantityLabel } from '../amounts.ts'
+import { markHeld } from '../facts/held.ts'
 import { nutritionFacts } from '../facts/nutrition.ts'
 import { stepper } from '../shell/stepper.ts'
 import { announce, button, type Child, el, fill, t } from '../ui.ts'
@@ -36,14 +37,12 @@ const shopping = ({ parts }: ServedDraft) =>
     el(
       'ul',
       'needs',
-      ...lines.map(({ food, how, measurement }) =>
-        el(
-          'li',
-          '',
-          el('span', 'need', el('strong', '', food), how && el('small', '', how)),
-          el('span', 'amount', measurement),
-        ),
-      ),
+      ...lines.map(({ food, how, measurement, held }) => {
+        const need = el('span', 'need', el('strong', '', food), how && el('small', '', how))
+        const row = el('li', '', need, el('span', 'amount', measurement))
+        markHeld(row, need, held)
+        return row
+      }),
     ),
   ])
 const cooking = ({ steps }: ServedDraft) =>

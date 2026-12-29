@@ -1,4 +1,5 @@
 import { motion } from '../ui.ts'
+import { followRoom, hearRoom } from './room.ts'
 
 /**
  * What the page asks of the app around it. In a browser there is no app, and every call here
@@ -53,7 +54,10 @@ function edges(message: unknown) {
 function open(port: MessagePort) {
   channel?.close()
   channel = port
-  port.onmessage = ({ data }) => edges(data)
+  port.onmessage = ({ data }) => {
+    edges(data)
+    if (typeof data === 'string') hearRoom(data)
+  }
   // The name and shape that the voice control expects (apps/mobile/voice/driver.ts).
   Object.defineProperty(window, 'KucinoVoice', {
     configurable: true,
@@ -64,6 +68,7 @@ function open(port: MessagePort) {
   last = ''
   look()
   say('edges')
+  say('room')
 }
 /** iOS passes on a tap on the status bar, which cannot reach what scrolls inside the page. */
 function toTop() {
@@ -87,4 +92,7 @@ export function followPhone() {
     look()
   })
   look()
+  followRoom()
+  // The iPhone app answers with an event of its own; Android is asked once its channel is open.
+  say('room')
 }

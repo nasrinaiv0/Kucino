@@ -43,10 +43,10 @@ let tabs: { parts: readonly HTMLElement[]; show: (at: number) => void; of: strin
 const there = () =>
   TABS.filter(({ tab }) => !(tab === 'plan' && !partOn('chat')) && !(tab === 'week' && !partOn('planner')))
 
-/** Icons only: each link carries its name for screen readers and as a tooltip. */
+/** Icons only, but where there is room for names (styles/room.css): each link always carries its own for screen readers. */
 function make(TABS: ReturnType<typeof there>) {
   const parts = TABS.map(({ href, glyph, label }) => {
-    const name = el('span', 'sr')
+    const name = el('span', 'tab-name')
     const link = el('a', 'tab-link', icon(glyph, ICON), name)
     link.href = href
     return { link, name, label }
@@ -112,6 +112,11 @@ export function takeSeat(page: HTMLElement) {
     last = -1
   }
   tabs ??= make(now)
+  // Moving an element takes the keyboard off it: whoever was on a tab is still on it afterwards.
+  const held = document.activeElement
+  seat.style.setProperty('--count', `${now.length}`)
   seat.append(...tabs.parts)
+  if (held instanceof HTMLElement && held !== document.activeElement && seat.contains(held))
+    held.focus({ preventScroll: true })
   tabs.show(at)
 }

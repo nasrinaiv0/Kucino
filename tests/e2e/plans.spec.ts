@@ -133,7 +133,7 @@ test('while no plan is needed the first day is not kept, and the free days begin
 }) => {
   const page = await device(browser, 90)
   const kept = () => page.evaluate(() => localStorage.getItem('kucino-first-day'))
-  const heard = () => page.waitForResponse(({ url, ok }) => url().endsWith('/v1/demo') && ok())
+  const heard = () => page.waitForResponse((answer) => answer.url().endsWith('/v1/demo') && answer.ok())
   await page.addInitScript(() => {
     if (localStorage.getItem('forgot-once')) return
     localStorage.setItem('forgot-once', '1')
