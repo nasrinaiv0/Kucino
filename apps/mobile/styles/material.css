@@ -262,9 +262,12 @@
   }
   /* What scrolls under the buttons of a sheet melts away instead of meeting a panel. */
   .sheet .step-actions::before {
-    background: color-mix(in srgb, var(--paper) 18%, transparent);
+    /* Words that are scrolled under the buttons are gone before they get there. */
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
     -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
+    -webkit-mask-image: linear-gradient(#0000, #000 16px);
+    mask-image: linear-gradient(#0000, #000 16px);
   }
   .sheet.gallery .sheet-panel {
     --glass: color-mix(in srgb, var(--night) 84%, transparent);

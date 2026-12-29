@@ -13,6 +13,13 @@ Newest first from here on: the entries below "signing in" are in the order they 
 - The bar is 52 px high instead of 60, its marks 25 px instead of 28. Every tab keeps 44 px to touch.
 - Repaired on the way: in Safari the rim of the drop could show another part of the page than the one behind it. The Ask field was 58 px high and its round button off centre, because of a margin meant for another button.
 
+## 29 December, two faults seen on an iPhone (Claude)
+
+- **A glowing box around "Get ready"** and other headings. A heading takes the focus so that a screen reader begins there; Safari then drew the mark that belongs to buttons. Now nothing that cannot be pressed is marked. Buttons and fields keep theirs.
+- **The head of Explore lay over the search field** after scrolling. The search row is now the head once the large name has left, and what is scrolled fades out before it reaches it.
+- Seen in Chromium only, not yet on the phone.
+- Tests: `tests/e2e/focus.spec.ts`, `tests/e2e/apart.spec.ts` (15 pages in 8 sizes at 5 places each).
+
 ## 29 December, signing in without a guest or an admin (Claude)
 
 - Owner, 29 December: "no guest no admin. Just implement the signing in features. But user can use the app without signing in but limited." This stage changes no database and uses only the tables already applied. It stays switched off while the project is not named in the environment.
