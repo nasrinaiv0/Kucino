@@ -1,3 +1,4 @@
+import type { Door, KeptWeek } from '../../packages/contracts/account.ts'
 import type {
   Bookmark,
   Finish,
@@ -11,6 +12,7 @@ import type {
 import type { ServedDraft } from '../../packages/contracts/draft.ts'
 import type { Plan, PlanRequest, Week, WeekRequest } from '../../packages/contracts/plan.ts'
 import type { RecipeCard, SnapshotMeta } from '../../packages/contracts/scene.ts'
+import { closed, readDoor, setDoor, theDoor } from './account/door.ts'
 import { shownTo } from './diet/choice.ts'
 import { clearFirst } from './diet/kept.ts'
 import { cautionOf } from './facts/caution.ts'
@@ -22,6 +24,7 @@ import type { OfflineCopy, ServerCopy } from './settings/copy.ts'
 import { type Erased, LOST, lapsed, OWED, readOwed, settled, writeOwed } from './settings/owed.ts'
 import { forget, language, preference, stored } from './ui.ts'
 import { sameWeek } from './week/ask.ts'
+import { forgetWeek } from './week/store.ts'
 
 /** A plan, when it was worked out, and whether it is an old copy shown while offline. */
 export type Answer = { plan: Plan; at: number; old: boolean }
@@ -115,6 +118,8 @@ async function tellOwed(later = true) {
 }
 const LOVED = 'kucino-loved'
 const COOKED = 'kucino-cooked'
+/** Whose hearts, week and meals this device holds: the number of an account, once they are in it. */
+const HOLDER = 'kucino-holder'
 /** Read each time: another tab may have changed it. */
 const lovedHere = () => readSaves(stored(LOVED), Date.now())
 type Edition = Pick<RecipeCard, 'id' | 'version'>
@@ -133,6 +138,11 @@ function erasedOf(data: unknown): string | null {
   const number: unknown = Reflect.get(data, 'erased')
   return typeof number === 'string' ? number : null
 }
+/** The hearts, the week and the meals of one person leave this device. Another's must not meet them. */
+function forgetThings() {
+  for (const key of [LOVED, COOKED, HOLDER]) forget(key)
+  forgetWeek()
+}
 export class Kitchen {
   /** The whole collection. Only for what must not depend on taste: a dish on the stove, and iCloud. */
   every: RecipeCard[] = []
@@ -149,6 +159,8 @@ export class Kitchen {
   /** Another tab of this browser erased everything. This one has nothing left to show, and says why. */
   erasedElsewhere = false
   #account = ''
+  /** Cooked before signing in, so in no account. They stay on this device when somebody signs out. */
+  #before: History[] = []
   #left = false
   #expires = 0
   #counting = 0
@@ -170,6 +182,22 @@ export class Kitchen {
     window.addEventListener('pageshow', (e) => {
       if (e.persisted) location.reload()
     })
+  }
+  /** The number of this profile, to prove to the server whom a page speaks for. */
+  get number() {
+    return this.#account
+  }
+  /** The week of a signed-in person, as the server keeps it (week/sync.ts). */
+  readonly keptWeek = {
+    read: () => this.#request<KeptWeek>('me/week'),
+    write: async (week: KeptWeek) => {
+      try {
+        return await this.#request<KeptWeek>('me/week', 'PUT', week)
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 409) return null
+        throw error
+      }
+    },
   }
   async #request<T>(
     path: string,
@@ -202,7 +230,7 @@ export class Kitchen {
   #state() {
     const cards = this.every.map((card) => `${card.id}@${card.version}`).join()
     const lists = [this.saved, this.history, this.active, this.popular]
-    const flags = [this.told, this.disconnected, this.denied, stored(LOVED), stored(COOKED)]
+    const flags = [this.told, this.disconnected, this.denied, stored(LOVED), stored(COOKED), theDoor()]
     return JSON.stringify([cards, lists, flags])
   }
   #notify() {
@@ -273,7 +301,8 @@ export class Kitchen {
     try {
       // An erasing the server has not heard of goes first. Until it has, nothing else is sent.
       if ((await tellOwed()) === 'later') throw new TypeError('owed')
-      profile = await this.#request<SnapshotMeta>('demo', 'POST', {})
+      const opened = await this.#request<SnapshotMeta & Partial<Door>>('demo', 'POST', {})
+      profile = opened
       if (this.#account && this.#account !== profile.account) {
         await this.purge()
         throw new ApiError(401, 'changed_profile')
@@ -281,8 +310,14 @@ export class Kitchen {
       this.#account = profile.account
       this.every = profile.cards
       this.disconnected = false
+      const { person = null, accounts = false, guest = closed().guest } = opened
+      setDoor({ person, accounts, guest })
+      const holder = stored(HOLDER)
+      if (person && holder && holder !== profile.account) forgetThings()
     } catch (e) {
-      if (e instanceof ApiError) throw e
+      // Who is signed in cannot be found out just now. The device goes on from its own copy, and is
+      // neither taken for a guest nor signed out.
+      if (e instanceof ApiError && e.code !== 'accounts_unavailable') throw e
       this.disconnected = true
     }
     if (!this.recovery || profile) {
@@ -300,7 +335,9 @@ export class Kitchen {
       }
       await this.#cache('cards', profile.cards)
       await this.#cache('expiry', profile.until)
+      await this.#cache('door', theDoor())
     } else {
+      setDoor(readDoor(await this.#read('door')))
       this.every = (await this.#read<RecipeCard[]>('cards')) ?? []
       this.#account = this.recovery?.account ?? ''
       this.saved = (await this.#read<Bookmark[]>('saved')) ?? []
@@ -366,6 +403,7 @@ export class Kitchen {
       ])
       const visible = (row: Bookmark) => this.has({ id: row.recipeId, version: row.version })
       this.saved = (await this.#remind(saved)).filter(visible)
+      this.#before = readMeals(stored(COOKED)).filter((meal) => !history.some((one) => one.id === meal.id))
       const meals = joinMeals(readMeals(stored(COOKED)), history)
       if (meals.length) preference(COOKED, JSON.stringify(meals))
       this.history = meals.filter(visible)
@@ -398,6 +436,12 @@ export class Kitchen {
   }
   /** Asks again for the hearts the server has forgotten. The list on this device is what counts. */
   async #remind(served: Bookmark[]) {
+    // Once an account holds them, its list is what counts: a heart taken back on another device is gone here too.
+    if (theDoor().person && stored(HOLDER) === this.#account) {
+      preference(LOVED, writeSaves(match(readSaves(null, Date.now()), served).saves))
+      return served
+    }
+    let all = true
     const { loved, again, saves } = match(lovedHere(), served)
     if (loved.length) preference(LOVED, writeSaves(saves))
     for (const { recipeId, version } of again) {
@@ -405,10 +449,12 @@ export class Kitchen {
       try {
         await this.#request(`me/bookmarks/${recipeId}`, 'PUT', { version })
       } catch (error) {
+        all = false
         // The next look asks again. Only a profile that is no longer ours has to stop this one.
         if (!(error instanceof ApiError) || [401, 403].includes(error.status)) throw error
       }
     }
+    if (all && theDoor().person) preference(HOLDER, this.#account)
     return loved
   }
   /** Nice to know, so nothing waits for it, and the last numbers stay where new ones cannot be had. */
@@ -441,6 +487,18 @@ export class Kitchen {
     await recovery?.forget()
   }
   /**
+   * Somebody else from here on: this page shows nothing more and the app starts again. After
+   * signing out (`person`) what the account holds leaves the device. With the account gone (`all`)
+   * everything does.
+   */
+  async handOver(gone: 'nothing' | 'person' | 'all' = 'nothing') {
+    this.#left = true
+    const before = this.#before
+    if (gone !== 'nothing') forgetThings()
+    if (gone === 'person' && before.length) preference(COOKED, JSON.stringify(before))
+    await this.purge()
+  }
+  /**
    * "Erase my data". Everything about this person leaves the device at once, connection or not.
    * Then the server is told. Where it cannot be, a note stays, and it is told before anything
    * else is sent (`#load`). Says which of the two happened, and the number that was erased.
@@ -450,6 +508,7 @@ export class Kitchen {
     if (number) preference(OWED, writeOwed(number, Date.now()))
     forget(LOVED)
     forget(COOKED)
+    forget(HOLDER)
     this.#left = true
     if (number) this.#channel?.postMessage({ erased: number })
     await this.purge()
@@ -468,12 +527,15 @@ export class Kitchen {
     const timer = window.setTimeout(() => limit.abort(), wait)
     const ask = <T>(path: string) => this.#request<T>(path, 'GET', undefined, undefined, limit.signal)
     try {
-      const [hearts, cooked, cooking] = await Promise.all([
+      const { person } = theDoor()
+      const [hearts, cooked, cooking, week] = await Promise.all([
         ask<Bookmark[]>('me/bookmarks'),
         ask<History[]>('me/cooking-history'),
         ask<Session[]>(sessions),
+        person ? ask<KeptWeek>('me/week') : null,
       ])
-      return { number: this.#account, hearts, cooked, cooking }
+      const mine = { number: this.#account, hearts, cooked, cooking }
+      return person ? { ...mine, account: { email: person.email, week: week?.days } } : mine
     } catch {
       return null
     } finally {

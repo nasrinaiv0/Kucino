@@ -1101,6 +1101,53 @@
   "yaw": 0,
   "air": "hot"
  },
+ "three_cup_chicken": {
+  "photo": "331d7be35cab45c1bd73b3b14d6c7ad7dfbb9e39b6ae2af4e401538b2e85c471",
+  "full": {
+   "sha256": "19f2012705d398a22cab2ca05721fa2034a77ddbfe32ff2e2f023b02001b7d1a",
+   "bytes": 2684680,
+   "triangles": 137176,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_ginger",
+    "food_garlic",
+    "food_bone",
+    "food_chicken",
+    "food_greens",
+    "food_stem",
+    "food_chilli",
+    "food_seeds",
+    "food_basil",
+    "food_bubble",
+    "vessel_handles"
+   ]
+  },
+  "lite": {
+   "sha256": "73e41c0d0cfdead01367baaf32939bc0dab01a14ca06d1018d9d0892cda025e5",
+   "bytes": 1639316,
+   "triangles": 42374,
+   "nodes": [
+    "vessel",
+    "food_bed",
+    "food_ginger",
+    "food_garlic",
+    "food_bone",
+    "food_chicken",
+    "food_greens",
+    "food_stem",
+    "food_chilli",
+    "food_seeds",
+    "food_basil",
+    "food_bubble",
+    "vessel_handles"
+   ]
+  },
+  "still": "021a588185281997ac4c818a9d65e1f22de7d7288ddaff71575979d0ed33c727",
+  "shape": 1.5169,
+  "yaw": 0,
+  "air": "hot"
+ },
  "tonkatsu": {
   "photo": "3544c150d6dbf03a67cad3fb98af03a60ff44784795a5ec3602052eda181f1ae",
   "full": {

@@ -10,3 +10,13 @@ export const eraseName = () => t('Erase my data', 'Burahin ang datos ko', 'Cance
 export const eraseYes = () => t('Erase it', 'Burahin', 'Cancella')
 export const eraseNo = () => t('Keep it', 'Panatilihin', 'Tienili')
 export const againName = () => t('Start again', 'Magsimula muli', 'Ricomincia')
+
+/** Without a connection the app has nothing to show. Said in the sheet, and again where it would open. */
+export const opensOnline = () =>
+  t(
+    'Kucino opens again once there is a connection.',
+    'Magbubukas muli ang Kucino kapag may koneksyon.',
+    'Kucino si riapre appena c’è una connessione.',
+  )
+/** The page "Your data". */
+export const DATA = '#/settings/data'

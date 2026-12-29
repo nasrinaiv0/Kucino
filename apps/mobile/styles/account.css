@@ -1,0 +1,98 @@
+/* Signing in and the account: one line, one field, one button. The field is a soft fill like every other. */
+@layer account {
+  .account-body,
+  .account-step,
+  .account-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 26rem;
+  }
+  .account-page .page-scroll > .quiet {
+    max-width: 26rem;
+    margin: 0 0 18px;
+  }
+  .account-step {
+    gap: 14px;
+  }
+  .account-step > p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .account-form {
+    gap: 10px;
+  }
+  .account-field {
+    width: 100%;
+    min-width: 0;
+    min-height: max(52px, var(--tap));
+    padding: 0 18px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--soft);
+    color: var(--ink);
+    font: inherit;
+    /* Below 16 px an iPhone zooms the page in when the field is touched. */
+    font-size: max(16px, 1.05rem);
+    font-weight: 500;
+    appearance: none;
+  }
+  .account-field::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .account-field:focus-visible {
+    outline: 0;
+    box-shadow: var(--focus-in);
+  }
+  .account-code {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+  }
+  .account-code::placeholder {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  /* Keeps its line, so the button below does not jump under a thumb when something is said. */
+  .account-said {
+    min-height: 1.4em;
+    margin: 0 4px;
+    color: var(--danger);
+    font-size: 0.92rem;
+    font-weight: 560;
+    line-height: 1.4;
+  }
+  .account-said[role="status"]:empty,
+  .sheet .account-said:empty {
+    display: none;
+  }
+  .account-form .primary,
+  .account-step > .secondary {
+    width: 100%;
+  }
+  .account-step > .plain,
+  .limit-sheet .plain {
+    justify-self: center;
+  }
+  .account-others {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 18px;
+  }
+  .account-step .plain:disabled {
+    opacity: 0.5;
+  }
+  .account-who {
+    font-size: 1.12rem;
+    font-weight: 650;
+  }
+  .account-delete {
+    color: var(--danger);
+  }
+  .account-page .data-links {
+    margin-top: 26px;
+  }
+}

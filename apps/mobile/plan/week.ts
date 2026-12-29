@@ -6,6 +6,7 @@
 
 import { DAILY, type Meal, type Plan, type Week } from '../../../packages/contracts/plan.ts'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { daysFull, firstDays } from '../account/door.ts'
 import { ApiError, type Kitchen, type WeekAnswer } from '../data.ts'
 import { cautionOf } from '../facts/caution.ts'
 import { CalendarHeart, ChevronDown, Refresh } from '../icons.ts'
@@ -111,14 +112,29 @@ export function weekTalk({ kitchen, wish, keep, say, changed, leave }: Host) {
       again()
     })
   }
+  const saved = () => t('Saved to your planner.', 'Na-save sa planner mo.', 'Salvato nella tua settimana.')
+  function toPlanner() {
+    draft = null
+    location.hash = '#/planner'
+  }
+  function put(week: Dated) {
+    keepWeek(week)
+    announce(saved())
+    toPlanner()
+  }
   function finish() {
     if (!draft) return
     if (!sameDays(draft.shown, keptWeek())) {
-      keepWeek(withHidden(draft.shown, theWeek(), kitchen.cards))
-      announce(t('Saved to your planner.', 'Na-save sa planner mo.', 'Salvato nella tua settimana.'))
+      const before = theWeek()
+      const after = withHidden(draft.shown, before, kitchen.cards)
+      if (daysFull(before, after)) {
+        const first = () => put(firstDays(before, after))
+        void import('../account/limit.ts').then((one) => one.daysLimit(first))
+        return
+      }
+      return put(after)
     }
-    draft = null
-    location.hash = '#/planner'
+    toPlanner()
   }
   function close() {
     pending?.abort()

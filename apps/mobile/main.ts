@@ -1,5 +1,6 @@
 import type { Scaled, Session } from '../../packages/contracts/cooking.ts'
 import type { RecipeCard } from '../../packages/contracts/scene.ts'
+import { theDoor } from './account/door.ts'
 import { quantityLabel } from './amounts.ts'
 import { chefById, chefPath } from './chefs/chefs.ts'
 import { chefPage, chefsPage } from './chefs/pages.ts'
@@ -22,9 +23,8 @@ import { soonPage } from './menu/page.ts'
 import { bookName, bookPage, splitter } from './menu/table.ts'
 import { planPage } from './plan/page.ts'
 import { profilePage } from './profile/page.ts'
-import { opensOnline, tellLost } from './settings/erase.ts'
-import { settingsAt } from './settings/index.ts'
-import { againName } from './settings/words.ts'
+import { LOST } from './settings/owed.ts'
+import { againName, opensOnline } from './settings/words.ts'
 import { applyAccent } from './shell/accent.ts'
 import type { Way } from './shell/back.ts'
 import { chrome } from './shell/chrome.ts'
@@ -210,6 +210,8 @@ function returnTo(page: Page, top: number) {
 type Late = {
   split: Awaited<ReturnType<typeof splitter>>
   shop: typeof import('./week/shop.ts').shoppingPage | null
+  account: typeof import('./account/page.ts').accountPage | null
+  settings: typeof import('./settings/index.ts').settingsAt | null
 }
 /** Kept on the phone from the start (tools/build.ts), so the list also opens in a shop without a signal. */
 const shopping = (): Promise<Late['shop']> =>
@@ -217,13 +219,29 @@ const shopping = (): Promise<Late['shop']> =>
     ({ shoppingPage }) => shoppingPage,
     () => null,
   )
+/** Only few open it, and it is kept on the phone as well, so it can say that there is no connection. */
+const accounts = (): Promise<Late['account']> =>
+  import('./account/page.ts').then(
+    ({ accountPage }) => accountPage,
+    () => null,
+  )
+/** Kept on the phone from the start as well: erasing works without a connection. */
+const settingPages = (): Promise<Late['settings']> =>
+  import('./settings/index.ts').then(
+    ({ settingsAt }) => settingsAt,
+    () => null,
+  )
+/** An erasing the server could never be told of is said once, whether or not the app opens. */
+const tellLost = () => {
+  if (stored(LOST)) void import('./settings/erase.ts').then((one) => one.tellLost()).catch(() => {})
+}
 /** Home, Explore and Chefs need no recipe data beyond the collection. */
 function pageFor(
   kind: string | undefined,
   id: string | undefined,
   part: string | undefined,
   soon: readonly Soon[],
-  { split, shop }: Late,
+  { split, shop, account, settings }: Late,
 ): Page | null {
   switch (kind) {
     case undefined:
@@ -263,9 +281,13 @@ function pageFor(
         cook: (session) => cook(session.snapshot, session),
         back: stepBack(left?.address ?? '#/', t('Back', 'Bumalik', 'Indietro')),
       })
+    case 'account':
     case 'settings': {
       const ask = (what: Asked) => askOne(asking, what)
-      const at = settingsAt(here(), shownAt, kitchen, { ask, origin, again: () => void route() })
+      const at = settings?.(here(), shownAt, kitchen, {
+        ...{ ask, origin, again: () => void route() },
+        account: account && ((back, leave) => account(kitchen, back, leave)),
+      })
       stepped = at?.behind ?? false
       // Opened anew, the page starts at its top. Come back to, it is where it was left.
       if (stepped) places.delete(here())
@@ -332,16 +354,23 @@ async function route(portions?: string, arrival = 0) {
   const first = !opened
   opened = true
   const [kind, id, version] = parts(location.hash)
-  const [soon, split, shop] = await Promise.all([
+  if (kind === 'account' && !theDoor().accounts) {
+    // Nobody signs in here: an address kept from elsewhere leads to "Me".
+    history.replaceState(null, '', ME)
+    return route()
+  }
+  const [soon, split, shop, account, settings] = await Promise.all([
     waits(kind, id) ? comingSoon() : [],
     kind === 'menu' ? splitter(id) : null,
     kind === 'planner' && id === 'shopping' ? shopping() : null,
+    kind === 'account' ? accounts() : null,
+    kind === 'settings' || kind === 'account' ? settingPages() : null,
   ])
   if (token !== revision) return
   const reading = readingAt(kind, id) !== null
   const aside = reading || isBeside(kind)
   if (aside && !beside) leave()
-  const page = pageFor(kind, id, version, soon, { split, shop })
+  const page = pageFor(kind, id, version, soon, { split, shop, account, settings })
   if (page) {
     const before = shownAt
     const chef = kind === 'chefs' ? (id ?? lastChef) : null
@@ -350,7 +379,10 @@ async function route(portions?: string, arrival = 0) {
     show(page, chef && !seen ? `chef-${chef}` : (dish ?? seen))
     // A page to read is left the way it was reached, whichever page that was.
     if (reading) noteBehind(before !== '')
-    else if (aside) noteBehind(kind === 'settings' ? stepped : before !== '' && before === left?.address)
+    else if (aside)
+      noteBehind(
+        kind === 'settings' || kind === 'account' ? stepped : before !== '' && before === left?.address,
+      )
     beside = aside
     lastChef = chef
     lastDish = dish
@@ -467,6 +499,7 @@ async function begin() {
   question()
   followCloud(kitchen, () => void route())
   await route()
+  if (theDoor().person) void import('./week/sync.ts').then(({ followWeek }) => followWeek(kitchen))
   void comingSoon()
 }
 applyPalette()
@@ -515,7 +548,6 @@ void speak(tongue, 'start')
     // it wait the first questions, so no dish is seen before they are answered.
     if (navigator.onLine) question()
     welcome()
-    // An erasing the server could never be told of is said once, whether or not the app opens.
     return kitchen.init().finally(tellLost)
   })
   .then(begin)

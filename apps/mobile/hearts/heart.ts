@@ -1,5 +1,6 @@
 import { animate } from 'motion/mini'
 import type { RecipeCard } from '../../../packages/contracts/scene.ts'
+import { heartsFull } from '../account/door.ts'
 import type { Kitchen } from '../data.ts'
 import { Heart } from '../icons.ts'
 import { announce, button, el, icon, motion, pressed, t } from '../ui.ts'
@@ -66,6 +67,8 @@ export function heart(kitchen: Kitchen, dish: () => RecipeCard | undefined) {
   async function press() {
     const card = dish()
     if (!card || asked !== null) return
+    if (!kitchen.bookmarked(card.id, card.version) && heartsFull(kitchen.saved.length))
+      return void import('../account/limit.ts').then((one) => one.heartsLimit())
     asked = !kitchen.bookmarked(card.id, card.version)
     if (asked) release(mark)
     refresh()
