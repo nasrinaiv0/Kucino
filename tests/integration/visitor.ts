@@ -4,7 +4,18 @@ import { once } from 'node:events'
 import { request } from 'node:http'
 import type { Project } from '../../apps/api/account/project.ts'
 import { app } from '../../apps/api/server.ts'
+import type { PlansTold } from '../../packages/contracts/plan-of.ts'
+import type { Settings } from '../../packages/contracts/settings.ts'
 import type { StandIn } from './supabase.ts'
+
+/** What `POST /v1/demo` answers, as far as the tests read it. */
+export type Opened = {
+  account: string
+  person: { email: string } | null
+  cards: { id: string; version: string }[]
+  settings?: Settings
+  plans?: PlansTold
+}
 
 type After = { after: (done: () => void) => void }
 export type Heard = { status: number; json: unknown; text: string; cookies: string[] }
@@ -88,7 +99,7 @@ export function visitor(url: string, from = '') {
     async open() {
       const answer = await it.ask('/v1/demo', 'POST', {})
       assert.equal(answer.status, 200, answer.text)
-      const said = answer.json as { account: string; person: { email: string } | null }
+      const said = answer.json as Opened
       it.profile = said.account
       return said
     },

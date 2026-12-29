@@ -32,8 +32,9 @@ export function memoryRows() {
     cooking_history: [],
   }
   /** What the owner set, and the plans of people by id: for a test to fill. */
+  const settings: unknown = {}
   const owner = {
-    settings: {} as Record<string, unknown>,
+    settings,
     plans: new Map<string, { source: string; until: string | null }>(),
     joined: new Map<string, string>(),
   }

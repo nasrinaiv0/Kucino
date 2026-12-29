@@ -7,8 +7,10 @@ import { app } from '../../apps/api/server.ts'
 import { standIn } from '../integration/supabase.ts'
 import { projectOf } from '../integration/visitor.ts'
 
-export async function doorway() {
+/** `set`: what the owner set in the project, read by the server as it starts. */
+export async function doorway(set: unknown = {}) {
   const supabase = await standIn()
+  supabase.memory.owner.settings = set
   let ahead = 0
   const clock = () => Date.now() + ahead
   const server = app({ db: ':memory:', accounts: projectOf(supabase), pace: 60, clock })
